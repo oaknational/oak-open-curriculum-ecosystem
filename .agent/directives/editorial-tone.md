@@ -44,10 +44,11 @@ technical English.
 
 The README's public-facing part is small, because it is a repository README (owner,
 2026-11-15: "it is not our job to describe Oak or to define Oak, this is a repo README, it
-is not a press release nor a product landing page"). It opens with one paragraph on what
-the repository contains and a pointer away for readers who want the product, then says
-what is here, how to use it, how to run it, how it is built, and where the documentation,
-the contributing guide and the licence are. It carries no description of the organisation,
+is not a press release nor a product landing page"). The README opens with one paragraph on
+what the repository contains and a pointer away for readers who want the product; those two
+are its public-facing part. The sections after them say what is here, how to use it, how to
+run it, how it is built, and where the documentation, the contributing guide and the licence
+are, and they are developer-facing. The README carries no description of the organisation,
 no tagline, no mission and no quoted marketing status. Ask what a good README is before
 assembling one from approved sentences: the owner, the same day, of a draft made that way:
 "an assemblage with no spirit, no audience, no intention".
