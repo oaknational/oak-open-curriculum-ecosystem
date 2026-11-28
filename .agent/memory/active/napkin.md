@@ -182,3 +182,32 @@ Written at the owner's word to prepare for a compaction and stop. The seat stays
     private entries are named in tracked text only as "three private by the owner's word".
   - Fixed point. A further pass would re-find the eleven gaps, the two corrections owed and
     the unread bounds above. The recursion closes here.
+
+## 2026-11-28 — Leopard seeks Whisper (89d5c1): after the compaction
+
+- **What worked:** each of the two doctrine pull requests asked its reviewer for
+  contradictions with standing text, and each review found some (one on 1108, three on
+  1109). All four held when read against the passages cited.
+- **Mistake (mine):** the pickup block's first act 3 ordered a sentence for
+  `consolidate-docs` (the rotation record states the bullet count and the verdict count). The
+  rule `permanent-doc-is-the-consolidation-record`, loaded in this seat all day, names a count
+  line as the thing not to write. I wrote the act at the wrap and carried it out after the
+  compaction without searching for its subject. The reviewer found it.
+- **Mistake (mine):** three more compound commands began with `cd` and moved the shell's
+  directory; one exit code was read through a pipe (the heartbeat, which had failed with
+  exit 2 and printed 0); and "375 lines" went into the pickup block before the count, which
+  was 373. Each is a class the design plan's worked instance lists, and the seat's own
+  recurrences are now in that instance.
+- **Correction (the advisor, before the first directive edit):** two of the four directive
+  entries quoted the owner from sessions in other repositories. One was anchored on this
+  repository's own instance, and the other went to the owner by question prompt. The owner's
+  answer widened the reach himself: "strict, everywhere, all the time" applies to all
+  Practice repos.
+- **Surprise:** the per-user memory's "how to apply" for the README said the outward voice
+  leaves the README's body. Graduating that would have made four other surfaces false (the
+  entry-point line, the prose reviewer's template in five places, the reviewer guidance in
+  four). The owner's words supported a smaller claim, and the smaller claim changed one
+  paragraph.
+- **Tool feedback:** `merge-bot pull-request` has no verb to edit a description, so a stale
+  description is corrected by a comment. The claims heartbeat needs `--active` and `--now`
+  and its usage line is the only place that says so.

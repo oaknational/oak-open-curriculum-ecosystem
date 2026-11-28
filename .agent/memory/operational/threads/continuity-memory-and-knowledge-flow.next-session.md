@@ -113,9 +113,62 @@ first in every report. This job is higher priority than the daily branch fold." 
 `coordination/2026-11-24-a1ba48` is late by that ranking, for this session only, and pull
 request 1103 carries a comment saying so.
 
+**AFTER THE COMPACTION (2026-11-28, the same seat, at the owner's word to continue).** This
+paragraph is the newest state and supersedes the wrap paragraphs and the first-acts list below
+wherever they differ. Context read 13.3 % and then 17.8 % at the first directive edit.
+
+Landed: pull request 1107 merged as `SHA:4f1d75ac3` (the follow-up rule and five
+checkout-level restatements); pull request 1108 merged as `SHA:a3347b5c2` (the four directive
+entries: two clauses in `user-collaboration.md`, the Strict gloss in `principles.md`, the
+README paragraph in `editorial-tone.md`). Both lanes are retired and their worktrees removed.
+Pull request 1109 (`docs/consolidation-2026-11-28-distilled`, worktree
+`.claude/worktrees/consolidation-2026-11-28-d`) carries the eleven distilled lessons, the two
+corrections owed to 1106, the guidance on repository-general and checkout-specific text as a
+landing check and a graduation paragraph, and two skills restated to it; its one review thread
+(three contradictions with standing text, all valid) is cured and resolved at `SHA:31247cfab`.
+When 1109 merges: empty the section of `distilled.md` it homes, retire the per-user memory
+line "Repo-general guidance names no instance bot", retire the lane.
+
+The owner's two decisions after the compaction (2026-11-28, by question prompt). On the Strict
+gloss: the short gloss in this repository's own words, and "strict, everywhere, all the time"
+applies to all Practice repos, not just Castr, and that has always been true. On the push
+guard: it is built conditional on a bot, as tracked policy that refuses an agent's plain push
+only where the checkout's identity configuration names a bot.
+
+What the reviews taught, which the next doctrine author needs: both reviews were asked for
+contradictions with standing text and both found some. On 1108 a pronoun put the README's
+usage sections inside its public-facing part. On 1109 the sentence this block's first act 3
+ordered (the rotation record states two counts) contradicted
+`permanent-doc-is-the-consolidation-record`, a rule this seat had loaded; it is now a gate
+before the archive move, kept in the working table. A first act written into a pickup block
+is a clause like any other and is searched by its subject before it is written.
+
+Not graduated, by decision: the per-user memory's reading that the outward voice leaves the
+README's body (the directive's scope lists are unchanged); the "do the least" phrasing of the
+edge-case lesson (the proportionality gate forbids sizing strictness).
+
+Next, in order: the push guard lane (below, act 4, with the owner's condition: the policy
+entry fires only where the clone's merge-bot configuration exists; the evaluator has no
+conditional entry today, so this is a code change with tests first); the Practice Core review;
+the oversized records; the fold when ranked. Observed and left: `cross-fork-integration` step
+8 says "Push as the bot"; `user-collaboration.md` read above its critical fitness line before
+this pass touched it (358 lines against 330) and is at 373 after it, a signal for a structural
+pass and not acted on.
+
+The thread-register audit, run by command on 2026-11-28 (findings for the owner, nothing
+changed): of the ten threads in the Active table, two had a session in the last fourteen days
+(`continuity-memory-and-knowledge-flow`, `open-pull-requests-to-zero`); `attendant-workflow`
+was last touched 2026-11-12; the other seven show no identity row newer than 2026-10-19
+(`oce-rearchitecting-programme` 2026-10-19, `estate-coordination` 2026-10-05,
+`codex-dialogues` 2026-09-27, `agentic-engineering-enhancements` 2026-09-25,
+`design-system-integration` 2026-09-05, `open-surface-zero` 2026-09-02,
+`oak-slack-assistants` 2026-07-08). The dates are from a pattern match on each record's
+table rows, not a read of each record. Every record under `threads/` is in the Active or the
+Paused table. The claims audit: one active claim, this seat's, fresh.
+
 **AT THE WRAP OF 2026-11-28 (the owner's word: prepare for a compaction, then stop; the seat
-stays live and continues at the owner's next message).** Read this paragraph and the next
-before anything else in the block.
+stays live and continues at the owner's next message).** Superseded by the paragraphs above
+where they differ; kept for the reasoning.
 
 State, each read first-hand at the wrap. `main` is at `SHA:6d69807f0` (pull request 1106
 merged) and the primary checkout holds it, clean. The coordination branch's records are
@@ -213,11 +266,10 @@ First acts after the compaction, in order, with the reason for the order:
    `main` is merged into the coordination branch in the primary and lanes are cut from
    `origin/main` in worktrees as now.
 
-**Counts** (the live readings are the register's and the files'): pending graduations 5 due,
-all written by this pass (four directive-bound and held by PDR-052, one for the next doctrine
-pull request); two slow-lane rows not due before 2026-12-15; distilled 11, written at the wrap
-(the napkin's lessons that a bullet-by-bullet walk found without a home); open questions 0;
-the per-user memory index 14 lines, from 45;
+**Counts** (the live readings are the register's and the files'): pending graduations 0 by
+the fitness readout, after the five entries this pass wrote landed in pull requests 1107 and
+1108; two slow-lane rows not due before 2026-12-15; distilled 11 until pull request 1109
+merges, then 0; open questions 0; the per-user memory index 11 lines, from 45;
 napkin rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole, archived
 byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
 

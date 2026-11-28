@@ -4979,3 +4979,32 @@ has not read the code behind any of them.
 - **Target surface**: agent-tools `version-guard`.
 - **Status**: open (unverified; one instance).
 - **Owner direction status**: unsolicited (a seat's observation).
+
+### F-305 — `merge-bot pull-request` cannot edit a pull request's description (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand, oaknational pull request 1107.
+- **Surface**: `agent-tools merge-bot pull-request`.
+- **Observed**: the verbs are open, comment, reply, resolve, ready and request-review. A
+  description written at the first commit went stale after two more commits, and the only
+  bot-route correction was a comment under it.
+- **Expected**: a verb that replaces the body from a file, under the same token scope as
+  `open`.
+- **Candidate cure**: `edit --pr <n> --body-file <path>` (and `--title`), with the refusals
+  `open` already has for an empty file.
+- **Target surface**: agent-tools `merge-bot`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-306 — `claims heartbeat` requires `--active` and `--now`, and its failure is easy to miss (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand.
+- **Surface**: `agent-tools collaboration-state claims heartbeat`.
+- **Observed**: called with `--claim-id` alone it exits 2 with "missing required option
+  --now". The registry's path and the clock's time are both things the tool can derive, and
+  a seat that reads the result through a pipe sees exit 0.
+- **Expected**: `--active` defaults to the clone's registry and `--now` to the clock, as the
+  other claims verbs resolve the registry.
+- **Candidate cure**: default both; keep the flags for tests.
+- **Target surface**: agent-tools `collaboration-state`.
+- **Status**: open (one instance; the seat has not read the code).
+- **Owner direction status**: unsolicited (a seat's observation).
