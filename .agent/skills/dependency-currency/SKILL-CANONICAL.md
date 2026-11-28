@@ -145,6 +145,24 @@ and parse output, generated artefacts outside the fixture tree), run the
 pre-bump command and save its output to scratch first, then diff the
 post-bump run against that capture firsthand.
 
+Read the lockfile diff line by line, with the expected lines filtered out and
+what is left counted. A comparison of the set of versions before and after
+misses a consumer that moves between two versions both already present. When
+a combined in-range update moves a transitive major or leaves two copies of
+one package, split it: each package's diff is then the package and what is
+keyed on it. For a build-tool bump the proof is the task input sets from
+`turbo run <task> --dry=json` before and after, since a patch release can
+change what every task hashes while the build stays green.
+
+A change to what a production SDK collects or sends is classified under
+[`production-change-sign-off`](../../rules/production-change-sign-off.md)
+before its pull request is marked ready, however small the version step. A
+privacy or redaction claim about such a change is tested on the emitted
+payload with a real value in it; resolved options do not show what is sent.
+Review of a bump also asks of the code around the diff: where does a trust
+decision rest on the vendor's behaviour, and would a test catch a silent
+change in it?
+
 A new lint rule enabled by a plugin bump is adopted by fixing the sites
 (precedent: adopt-now) **unless it contradicts a standing decision record**
 — then resolve the conflict with the gate kept active, in this order:

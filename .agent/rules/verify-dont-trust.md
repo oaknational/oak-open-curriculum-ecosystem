@@ -519,7 +519,14 @@ instead of traced (two instances, 2026-09-21); **a modification time is
 evidence that something wrote, never of who** — trace, then claim (an outside
 writer inferred from an index mtime was the seat's own status read,
 2026-09-21); **a set claim is a per-member check, never a category word** —
-"byte-identical in both estates" held for one file of three (2026-09-23); and
+"byte-identical in both estates" held for one file of three (2026-09-23);
+**a refusal that names two causes is two hypotheses** — each is tested before
+either is reported as the cause; **a claim about the past is tested against a
+record of the past** — a check run today (a count, a listing, a fetch) says
+what is true today, and the forge's activity log, a commit or a transcript
+says what was true then; **a thing that blocks is read before the block is
+reported** — the diff, the refusal's text or the file itself, since the
+route past it is usually in what it says; and
 **a reviewer is rejected only against the primary source**
 — a re-derivation from memory with a wrong region order nearly rejected a
 CORRECT finding, and the falsifier for any reject-verdict is the artefact's

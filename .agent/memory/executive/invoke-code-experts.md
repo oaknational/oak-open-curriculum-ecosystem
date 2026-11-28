@@ -235,6 +235,21 @@ caller-selectable (e.g. a harness safety classifier) → retry on a short
 cadence and keep working on unblocked surfaces meanwhile. Fallback
 output is critically assessed before it steers anything.
 
+**Surveys and checks of one body of material (owner's method,
+2026-11-20).** The owner's words: "Generally for multiple overlapping
+surveys at different altitudes, perspectives, frames etc use Opus, and
+synthesise yourself, then send in one or two Fable agents to spot check to
+help detect problem areas. For very large reads use overlapping suites or
+Sonnet with Opus spot checks and Fable holistic checks. The final
+responsibility for correctness and accuracy always stays with you"
+("suites or Sonnet" means suites of Sonnet agents, confirmed the same day).
+The surveys are cut along different boundaries (by kind, by attribute, by
+structure, by altitude or frame), so each area is seen by more than one
+agent and no two agents see the same slice; the seat synthesises and
+adjudicates first-hand. A dedicated consolidation is outside this method:
+its reading is single-agent
+(`consolidate-until-done` §Approach).
+
 ## Delegation Snapshot
 
 Every bounded reviewer or worker lane should receive this minimum snapshot:
@@ -300,6 +315,37 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   found beside those homes (2026-09-16); four context-free verifiers checked
   about 415 claims on a records fold, and all 31 findings survived the seat's
   own check at their sources (2026-09-17).
+- **Brief with the artefact and an adversarial question, and invite correction
+  of the brief.** A reviewer given the diff and "how could this merge what it
+  should not" (and not the seat's reading of the diff) found two real faults
+  in a merge-gate change the seat's own tests had passed (2026-11-22). Where
+  the brief must carry observations and candidate causes, it says so and asks
+  the reviewer to say where the brief is wrong: one such reviewer corrected
+  six statements in its brief and found the cause from the vendor's reference
+  pages (2026-11-22). For a claim about a dependency, ask the specialist to
+  disprove the seat's reading and name the vendor's installed source as the
+  place to check (2026-11-23, twice: one confirmed the reading and found what
+  the next major would break; one found a leak wider than recorded).
+- **Passes by different reviewers sample different regions.** Three passes
+  over one merge-gate change gave twelve findings with none in common
+  (2026-11-22), so one reviewer's clean pass says little about what another
+  will find, and on a gate a round's yield is not bounded by the size of its
+  last push.
+- **Every reported item gets a decision before the work merges.** The owner's
+  words (2026-11-21): "Subagents DO NOT make decisions, they provide
+  information to be checked, you make decisions, and when you are unsure I
+  make decisions"; "we don't wave away issues, if it's a 'won't fix' that is
+  fine, with a reason". Each thing a subagent or side agent reports (an
+  issue, "unsure, left in place", "you may want this back") is checked
+  first-hand and is then fixed, closed as won't-fix with its reason, or put
+  to the owner as a question; nothing is carried as a list of unchecked
+  findings. A side agent's note is the same kind of input: its branch names,
+  counts and labels are checked first-hand and its framing is tested against
+  the owner's stated intent before the note is acted on or repeated (the
+  owner, 2026-11-08: "the sideagent feedback is always to be carefully and
+  critically analysed before being acted on").
+- **Stop a returned agent in the turn its findings are acted on.** A returned
+  in-process agent stays alive until it is stopped.
 
 ## Reviewer Dispatch vs Peer Collaboration
 

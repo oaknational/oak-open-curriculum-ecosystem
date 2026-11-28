@@ -223,6 +223,23 @@ under this seat" was true of the process table and false of the agent list). A c
 not reliably end them either: monitors and scheduled prompts have survived one, so after a
 resume the seat verifies by the task list and re-arms only what is absent.
 
+**A wrap the owner asks for before a compaction ends with the report, and then the turn
+ends.** "Prepare for compaction, then we continue" means the owner and the seat continue
+together at the owner's next message, which says what continues. If the compaction lands
+before the report, the seat finishes the records, gives the report and ends the turn there.
+A compaction that arrives unasked in the middle of work is resumed from as usual.
+
+**The handoff is written from the session's own dialogue, read back from the transcript.** A
+compaction summary reports problems as solved; the transcript holds the promises made to the
+owner and the claims that were never checked, and the promises sweep reads them there. A
+thing the seat told the owner was due at a named moment is done at that moment or withdrawn
+aloud at that moment.
+
+**A summary carries a reason with every workaround.** A line that records what made a
+refusal go away (a flag value, an override, a different command) records a workaround; the
+seat that reads it after a compaction repeats the workaround and has lost the limit it stepped
+over. The reason the refusal exists is written beside it, or the fact is not carried.
+
 ## Success Test
 
 A successor holding only the durable surfaces could continue every thread,

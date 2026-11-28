@@ -105,7 +105,7 @@ than re-running the frame (2026-10-02).
 
 A handoff message, continuation opener, or next-session record does not only
 *transfer* information — it *teaches* the receiver by its voice. Beyond being
-self-contained, it carries three form disciplines:
+self-contained, it carries four form disciplines:
 
 1. **Write as present-truth plus destination.** An opener written as a
    remediation-recap trains the next agent to think in remediation terms; one
@@ -125,6 +125,15 @@ self-contained, it carries three form disciplines:
    opener that has no durable source is a *proposal* and must be marked as
    such — the opener-genre sibling of the no-unauthorised-scope-invention
    discipline.
+4. **An entry point is ready when its instructions have been read against
+   the day's state.** That an opener file exists says nothing about whether
+   its base branch, its target branch and its credential route are still the
+   estate's; a ruling that reverses an earlier one leaves the earlier one's
+   instructions standing in every opener written under it. A seat reads the
+   opener's operative lines against the current rules before telling anyone
+   the work has a ready entry point, and a seat that lands such a ruling
+   searches the prompts and thread records for instructions it has made
+   wrong.
 
 ## Source attribution
 
