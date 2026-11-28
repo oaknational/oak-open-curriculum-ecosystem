@@ -236,9 +236,9 @@ a zero-match sweep reads as a confirmed negative.
   rewrite on a production path: a ticket, not a PR). A security cure does not
   lower the class: a patch to a dependency on the request path is still
   class C, and the cure waits for the go-ahead.
-- **PR opens as draft with the `jimbot` label** (owner ruling
-  2026-08-11: every PR under the owner's or the bot's identity carries
-  it at creation) and **gates green**; reachability reasoning for
+- **PR opens as draft with the labels this checkout's merge-bot
+  configuration states** (`pullRequestLabels`; where a bot is configured,
+  `merge-bot pull-request open` adds them at creation) and **gates green**; reachability reasoning for
   production-chain advisories recorded in the PR body (cure regardless
   — reachability prices urgency, never skips the cure).
 - **Multi-PR waves may use GitHub PR stacks** (owner sanction

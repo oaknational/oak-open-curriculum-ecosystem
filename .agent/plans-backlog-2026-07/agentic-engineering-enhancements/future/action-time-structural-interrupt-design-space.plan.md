@@ -945,3 +945,62 @@ its next anecdote:
   fire at the authoring moment; the plan skill now states the capture-surface reading
   beside the permanent-page clause, and the traction question — what fires at the moment
   a plan author writes "this log is the durable home" — stays this lane's.
+
+## Worked Instance — 2026-11-19 to 2026-11-28: three seats, ten homed classes, and one seat's own measure of what fired
+
+Filed at the dedicated consolidation of 2026-11-28 from the napkin of that window (three solo
+seats on one thread, read whole by one seat) and the per-user memory. Each class below had a
+tracked home that the seat had loaded or had itself written; the counts are of instances the
+seats recorded, so they are a floor.
+
+- **A tracked file edited with a script, not the editing tool**: five instances at two seats,
+  one an hour after the same seat had recorded the lesson, one on the napkin itself by heredoc.
+  What stopped the second was "noticing while reading my own output", not the entry.
+- **A dependent act in the same call as the act it depends on** (an edit and its commit; a
+  push and the reply that says "cured"; two commits on one line): five instances at one seat
+  across two days, each recorded with the same cure.
+- **A piped command's exit code read as the command's**: three instances at two seats, with
+  `exit-codes-in-band-never-piped` loaded each time.
+- **A push or branch deletion under the checkout owner's sign-in**: nine pushes at one seat on
+  2026-11-22, then six writes at its successor on 2026-11-24. The first seat's record sat in
+  the napkin, a formation letter and the thread record for two days; the successor had read
+  none of the three before its first push. The one loaded line on the subject named the `gh`
+  client and pull requests, and the seat pushed with git.
+- **A statement about the system read as the system** (a tool's evidence line, a header
+  comment, a refusal's first clause, one ruleset of four, a verdict name): at least seven
+  instances at one seat in two days, two after the seat had named the generator in writing.
+- **A number written into a record before it was counted**: three instances.
+- **Decisions owed by the owner listed in status prose, not carded**: one seat, a whole
+  session, with the card rule's eight earlier escalations loaded. The seat's account: "The
+  lists read to me as openness, so the rule did not fire."
+- **A returned subagent left alive** (twelve hours here; eight for three days at a sibling
+  repository's seat), with the wrap skill's line loaded.
+- **A notification taken as an instruction**: a watcher re-armed about twenty times over ten
+  hours with no peer, against two loaded rules. This one drew a blunter rule
+  (`watcher-stops-after-three-quiet-periods`).
+- **The napkin not kept during the session**: one seat, eight corrections, no line until the
+  wrap.
+
+The third seat's own reading at its wrap is the first statement in the ledger of what did fire:
+every act that something outside the seat refuses in its wrong form went right at the first
+refusal (the unused-code gate, the link validator, the family-conformance check, the names
+check, the commit-message hook, the permission layer), and every act that nothing refuses went
+wrong (the plain push, the delete route, the skipped removed-lines sweep, the napkin, a promise
+to the owner). One seat, one afternoon; it agrees with this plan's thesis and with the
+2026-09-02 rate. For the design it gives a sorted list: of the ten classes, four have a literal
+surface signature a hook or the merge tool could refuse (a plain `git push` or
+`git push --delete` to the bot's remote; a commit or push in a compound call that also writes
+to the forge; a pipe after a gated command; a merge started with no removed-lines sweep
+recorded), and six are judgements with no surface a program can read. That seat's exploration
+report of 2026-11-28, "Unguarded acts and stale entry points", proposes the first of the four
+as one entry in the hook policy, with its falsifiers.
+
+The consolidating seat's own count belongs with the ten. Within hours of reading them it
+repeated three: a number written into a record before it was counted (a commit message's
+"sixteen" against eighteen in its diff, and two uncounted figures in a napkin entry); a shell
+variable holding several paths passed unsplit under zsh, so that four searches matched nothing
+without an error, an hour after it had read that fact in the gotchas reference; and a seat's
+reading of an owner word graduated as the owner's ruling, twice, each caught by a reader
+outside its context. After its compaction it also moved the shell's working directory with a
+leading `cd` three more times. None of the acts had a refuser; each was caught by a count run
+afterwards, by a reviewer, or by the harness printing the changed directory.

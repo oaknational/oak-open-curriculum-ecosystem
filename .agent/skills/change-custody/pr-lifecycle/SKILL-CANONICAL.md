@@ -175,9 +175,11 @@ into the permanent record):
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../directives/cloud-environment-routing.md#chatgpt-work-cloud-profile)
    routes it (the configured credential, `HUSKY=0`, no pnpm and no bot
-   minting). Every other push goes through
-   `pnpm agent-tools merge-bot push --branch <name>`, never a plain
-   `git push`, and the pre-push gate chain runs once per push invocation, so
+   minting). Every other push goes by the transport the estate's identity
+   contract names (the same rule, §Action): where that is a bot,
+   `pnpm agent-tools merge-bot push --branch <name>` and never a plain
+   `git push`; where the checkout has no bot configured, the operator's own
+   credential. The pre-push gate chain runs once per push invocation, so
    batch a branch's cures into one push rather than paying the ~3-minute
    suite once per cure.
 3. **Worktree PRs**: a worktree's branch should have carried a draft PR from
@@ -843,15 +845,15 @@ contradicts (2026-10-02).
   loop that sees only its own gates cannot see itself diverge (three seats,
   2026-09-03).
 - **A red required check with an external cause is re-run after the cause
-  settles, never answered with a push** — an apt mirror returning "Hash Sum
+  settles, and is never answered with a change to the code; a push is
+  avoided wherever the checkout can re-run the job** — an apt mirror returning "Hash Sum
   mismatch" at the Playwright install step failed three runs in sixteen
-  minutes (2026-09-09). The bot re-runs the failed job under its
-  `workflow-dispatch` scope (the installation holds Actions write in each
-  estate: OCE read it from the installations endpoint on 2026-09-11 and
-  cites two bot re-runs of 2026-09-12; `.agent/reference/merge-bot.md`
-  records the host's evidence), so no push is made: an empty-commit
-  re-trigger was the route only while the bot used a scope without that
-  permission.
+  minutes (2026-09-09). Where the checkout's bot is granted Actions write,
+  it re-runs the failed job under its `workflow-dispatch` scope (the mint
+  is the test: an ungranted permission fails it with 422;
+  `.agent/reference/merge-bot.md` says how to read the grant), so no push
+  is made. Where the grant is absent, or the checkout has no bot, an
+  empty commit pushed by the checkout's own route re-triggers the run.
 
 ## The review-round state machine (single definition)
 
@@ -1951,9 +1953,11 @@ posted, then fired within the minute — fully auditable). Then:
   merge without the flag and delete the branch separately. The separate
   delete is `merge-bot retire` (a proven-ancestor compare-and-swap through
   the API as the bot, with read-back), never `git push --delete`: a
-  push-based delete runs the full pre-push gate on the shared host inside
-  whoever holds the push slot (2026-09-15: a Director's branch delete ran
-  the whole gate inside a lane's slot; the lane's API delete ran no hook).
+  push-based delete goes out under the sign-in of whoever owns the checkout,
+  not as the bot, and it proves nothing about the branch. (Until the hook
+  learned to pass a deletions-only push, it also ran the full pre-push gate:
+  on 2026-09-15 a Director's branch delete ran the whole gate inside a
+  lane's slot.)
 - **A deferred or denied merge does not end shepherding.** "Truly green" has
   a shelf life: bots re-review every push asynchronously, so comment-clean
   verified at one instant expires at the next event. When the merge is handed
@@ -2066,8 +2070,12 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   way: `--wip-limit` is read against the open pull requests of the authors
   the clone counts as its own (`laneAuthors` in its merge-bot config, or by
   default git's `user.name` and the clone's own bot), so a seat passes the
-  limit itself and never a number chosen to get past other people's work. The
-  operating steps:
+  limit itself and never a number chosen to get past other people's work. A
+  merge wait, or a wait for the owner, is the time for closing work: ledger
+  rows, branch retirement, records, and local commits for the next change.
+  Nothing new reaches the forge in a merge wait; a pull request held at its
+  door for the owner's reading is the one case below where the next lane
+  opens beside it. The operating steps:
   - No PR that starts new work opens while the count is at the limit or over
     it, other than a repository's one coordination PR. The reservation comes
     first: the opener posts

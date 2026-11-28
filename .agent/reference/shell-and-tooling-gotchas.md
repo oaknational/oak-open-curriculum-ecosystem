@@ -982,3 +982,77 @@ Director's landing record of 2026-09-06, event f05a54da).
   is a print of: read its pages and state its extent before planning around it (2026-11-06;
   2026-11-12).
 
+## 2026-11-28 consolidation batch (from the napkin of 2026-11-19 to 2026-11-28; each searched for in this file, the rules and the skills first)
+
+- **`gh pr checks` lists the checks that have reported.** A required context that never
+  reported (a commit status with no check run, such as a deployment that published none) is
+  absent from the list, so "nothing pending" there is not "ready". Read the required contexts
+  from the branch rules and compare by name; an empty commit brought a missing deployment
+  status once (2026-11-21; 2026-11-23).
+- **Remote branches are listed with `git ls-remote --heads origin`.** `git branch -r` reads the
+  clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
+  branches the bot had deleted at their merges were listed as live four days later
+  (2026-11-24).
+- **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
+  deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).
+- **`git status` in a shared checkout takes the index lock to refresh the index.** A reader
+  that only looks passes `--no-optional-locks`; a stale `.git/index.lock` sat for 35 minutes
+  in the primary checkout with no git process alive (2026-11-20).
+- **`git pull --ff-only` compares the working file with the index, not with the incoming
+  content**: it refuses over a modified file even when the file already equals the incoming
+  commit's version (2026-11-22).
+- **A `pnpm --filter` script turns every non-zero exit code into 1 and prints its own command
+  line on stdout.** A caller that reads a verdict from stdout, or tells one exit code from
+  another, calls the script with `pnpm exec` (2026-11-24).
+- **A second branch checked out in a worktree while its push hook runs fails the push**: the
+  hook proves the working tree. Leave the tree alone until the push returns, and take a second
+  look in a second worktree (2026-11-23).
+- **A patch release of a build tool can change what every task hashes.** `turbo` 2.11.11
+  follows pnpm workspace links under `node_modules` for a `**` input glob, and the task graph's
+  inputs went from 41,002 files to 361,157. The proof for a build-tool bump is the input sets
+  from `--dry=json` before and after, not a green build (2026-11-23).
+- **A range in `package.json` can be held at a version by the lockfile alone**: `^1.9.1` stayed
+  at 1.9.1 until a cold rebuild resolved 1.10.0 with an unmet peer (2026-11-23).
+- **A strict config schema read from one shared, untracked file by a build each worktree owns**
+  breaks every worktree whose build predates a new field. Build first, then change the config
+  (2026-11-23).
+- **commitlint refuses a body line over 100 characters, and the command guard reads a commit
+  message's words as it reads a command's.** Write the message to a file with the file tool and
+  commit with that file (2026-11-21).
+- **In a Linear description a bare `#1094` becomes a link to another repository's pull
+  request**; write the full reference (2026-11-23).
+- **Deleting a head branch bumps its closed pull request's update time**, so a
+  `review-cost survey` by date lists pull requests the window never touched (2026-11-24).
+- **`merge-bot merge` exits at once when GitHub has not yet computed mergeability for a new
+  tip**; a second run a minute later waits as usual. A second concurrent call on one pull
+  request waits as the first does, so one caller in one loop is enough (2026-11-21;
+  2026-11-22).
+- **A lint limit on one function that refuses a rearrangement twice is asking for a named
+  helper**: each rearrangement moved the count from the statement limit to the line limit
+  (2026-11-22).
+- **A grep for test cases that matches `it(` misses `it.each(`** (2026-11-22).
+- **Commits carried to a successor branch by cherry-pick leave the old branch unprovable as
+  merged**, and `merge-bot retire` refuses it. Cut the successor from the old tip and merge the
+  default branch in; the ancestry then proves itself (2026-11-20).
+- **A change to the merge tool is merged by the tool as it is installed**, so a pull request's
+  own new merge rule does not apply to its own merge (2026-11-20). The same holds for a guard
+  policy: an entry in a form the installed build cannot parse matches nothing until each
+  checkout rebuilds, so a policy change is written to be read correctly by the build already
+  installed (2026-11-20).
+- **A file that was once replaced whole is compared with its earlier version before any line in
+  it is edited.** Nine reviewer templates had described another repository since a whole-file
+  replacement; sentence edits built from a one-string search were the wrong cure, and each
+  template's earlier body (`git log --follow -- <path>`, then `git show <sha>:<path>`) was the
+  right one (2026-11-20).
+- **A phrase substituted for a name is read where it lands.** A role phrase that begins with an
+  article broke four sentences ("after the" followed by "the sibling estate's"). After the
+  substitution, search the changed files for the phrase after an article on the same line or
+  the line before. Three shapes cover nearly every name in a record: a role phrase in prose, a
+  placeholder inside a code span, and square brackets inside a quoted message (2026-11-21).
+- **A link into an archive directory is written as a code span.** The link validator leaves
+  `/archive/` out of its path set, so a Markdown link to an archived file reads as broken
+  (2026-11-24).
+- **A waiver that a hook reads is one exact word on stdout with exit 0, never an exit code**, so
+  a crash can never read as permission. The push hook's deletions-only waiver is written this
+  way (2026-11-24).
+

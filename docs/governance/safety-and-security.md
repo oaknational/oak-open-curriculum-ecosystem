@@ -487,6 +487,16 @@ points to Oak's canonical security disclosure process at
 
 Do not report security issues via public GitHub issues.
 
+### Observations Found While Working
+
+A possible weakness on an authentication or trust boundary that a contributor
+or an agent notices while working, and has not yet verified, stays out of
+every tracked file, commit message, pull request and public ticket until the
+person responsible for the repository's security has routed it. The working
+record carries only a pointer to a private note. This holds whether or not
+the observation turns out to be real: an unverified claim in a public record
+is either a disclosure or a false alarm, and neither belongs there.
+
 ### Update Process
 
 1. Security patches released as soon as possible

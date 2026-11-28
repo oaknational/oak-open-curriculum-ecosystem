@@ -246,6 +246,14 @@ permitted response is:
 
 This is the only legitimate shape; "I'll get to it" is not.
 
+When a warning is escalated to the owner and nothing shows it causing
+harm (a platform notice about variables no build reads, for example), the
+question put to the owner includes "leave it until there is evidence of a
+problem" beside the fix. Leaving it is the owner's choice and never the
+seat's: a seat does not present the fix as forced, and does not choose to
+leave a warning itself. A warning the owner has chosen to leave is not
+raised again until a build or runtime problem traces to it.
+
 A newly authored ESLint rule lands at `error`, with its existing
 violations fixed in the landing that introduces it
 ([PDR-126](../practice-core/decision-records/PDR-126-gates-land-strict-in-one-landing.md):

@@ -248,9 +248,11 @@ copy on the next fast-forward, and the ignore rule then hides its absence, so
 the very next `merge-bot` command exits 2 with the config-not-readable
 message. Recreate the file at the primary checkout from the template, naming
 the app that clone used, before the next merge or push.
-The installation holds `actions: write`, and the `workflow-dispatch` scope requests it, so a bot
-token can dispatch a workflow and re-run a failed job. The mint is the proof: an ungranted
-permission fails it with 422, and a `workflow-dispatch` mint succeeded on 2026-09-25. When a
+The `workflow-dispatch` scope requests `actions: write`. Where a checkout's installation holds
+it, a bot token can dispatch a workflow and re-run a failed job. Whether it does is a fact of
+that installation, and the mint is the proof: an ungranted permission fails it with 422. One
+installation's `workflow-dispatch` mint succeeded on 2026-09-25, and another's was refused with
+422 on 2026-11-28; the second re-triggered its run with an empty commit pushed by the bot. When a
 required check failed on the runner side rather than in the change (2026-09-06), the only cure
 taken was a new push, and that push re-opened the review round. Whether a re-run should be a
 routine bot act travels with the MCP-391 scope split.
