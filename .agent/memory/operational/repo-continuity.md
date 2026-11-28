@@ -572,6 +572,14 @@ for the owner (eight of the ten threads in the Active table are past the fourtee
 are in the same pickup block, under "AFTER THE COMPACTION". Pull request 1110 carried the job re-run route
 stated per checkout and a pointer in the Sonar rule.
 
+FOLD, 2026-11-28 (the same seat): the coordination branch of 2026-11-24 folded as oaknational#1103,
+merged as `b9dec799e`. The successor is `coordination/2026-11-28-b9dec7`, cut from that tip in the primary
+checkout, which now holds it by the owner's ruling of the day; the worktree that carried the folded branch
+is removed. moved for teachers: nothing / moved for the Practice: the working notes of 19 to 28 November
+are read and homed (pull requests 1106 to 1110), the notes file is rotated, the pending-graduations
+register and the distilled file are empty, and the owner's guidance that tracked text states what is true
+of every checkout is recorded with what it changed.
+
 STATE, 2026-10-13T13:0xZ (Walrus seeks Maelstrom, 9585cc, the reviewer seat at n=1, at its compaction
 boundary at the owner's word): the review lane for pull request #356 is open under claim `b13d5c39`;
 the discovery is reported. Next safe steps for that seat, in order, from the thread record
