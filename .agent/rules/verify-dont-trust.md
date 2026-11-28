@@ -530,8 +530,9 @@ route past it is usually in what it says; **a count of zero is a measurement
 only once the instrument has been seen to say one** — a "lanes already open: 0"
 line prints alike when no lane is open and when the login it counts by matches
 nobody; **a record read for one kind of event is read for every kind before a
-claim about what happened** — a pull request's timeline read for one reviewer's
-request also held four requests to people at each ready mark; and
+claim about what happened** — a pull request's timeline holds review requests
+to people beside the request to a reviewer bot, and a read for the one misses
+the other; and
 **a reviewer is rejected only against the primary source**
 — a re-derivation from memory with a wrong region order nearly rejected a
 CORRECT finding, and the falsifier for any reject-verdict is the artefact's

@@ -2073,7 +2073,9 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   limit itself and never a number chosen to get past other people's work. A
   merge wait, or a wait for the owner, is the time for closing work: ledger
   rows, branch retirement, records, and local commits for the next change.
-  Nothing new reaches the forge in a wait. The operating steps:
+  Nothing new reaches the forge in a merge wait; a pull request held at its
+  door for the owner's reading is the one case below where the next lane
+  opens beside it. The operating steps:
   - No PR that starts new work opens while the count is at the limit or over
     it, other than a repository's one coordination PR. The reservation comes
     first: the opener posts

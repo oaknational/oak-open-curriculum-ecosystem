@@ -411,10 +411,9 @@ telling you, that means we are doing it wrong ... question your framing and
 assumptions." The pull requests a plan implies are its cost, counted before
 work starts. An estimate is summed from the artefact's own closures (files,
 hunks, gate runs), never from feel. A change is sized after its consumers are
-counted: one sized as half a pull request had its declared reviewer set in
-about 45 files. An estimate of reading work is made after a search for the
-known kinds of thing to find, never before: "at least half a day" was an hour
-once a two-minute search gave three hits. When two outputs must be the same bytes,
+counted: the files that declare, import or cite the thing changed are part of
+the change. An estimate of reading work is made after a search for the known
+kinds of thing to find, never before. When two outputs must be the same bytes,
 one producer and `cmp`, never two authors; a report is sunk at authoring and
 findings on it are rows for one closing revision; a DRIFTING Cricket changes
 the next hour or is answered in writing.
