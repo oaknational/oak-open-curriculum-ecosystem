@@ -188,7 +188,7 @@ Conditions that keep the policy honest:
      hook's own scope (pushed commits, not history — CI's full
      `--branches --tags` scan is the comprehensive backstop):
      `gitleaks detect --redact=100 --source . --log-opts="origin/<branch>..HEAD"`
-     (first push of a branch: range from `origin/engraph`). That range covers
+     (first push of a branch: range from `origin/main`). That range covers
      the one push shape this policy authorises — the checked-out branch to its
      matching `origin` branch. A push naming anything else (a tag, another
      branch, multiple refs) is outside that shape: scan it with the repo's

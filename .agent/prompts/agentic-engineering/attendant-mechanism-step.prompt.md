@@ -38,10 +38,11 @@ kept to this.
 This session, in order:
 
 1. Register your identity on the thread record and open your claim.
-2. Work on this session's designated branch from the tip of origin/engraph, commit
-   the registration, push, and open a draft pull request against engraph using the
-   repository's template. GitHub writes go out under my account: mark them as
-   agent-authored, and never submit a review.
+2. Work in a lane worktree on a branch cut from the tip of origin/main, commit the
+   registration, push with merge-bot push, and open a draft pull request against main
+   with merge-bot pull-request open, using the repository's template. GitHub writes go
+   out as Oak's bot, and the description says an agent wrote and opened it. Never
+   submit a review.
 3. Write this step's delivery node. The strategic node delegates that to you, so it
    needs no stamp of its own. It must say what the mechanism has to do, how it will be
    tested against the scenarios before anything is relied on, and what would show it

@@ -144,7 +144,7 @@ About five seat-hours in all; finished within one day of the resume.
      tracked count lands beside its output, and a record cites only what the tip can read, or
      quotes the content. A generator in a gitignored session directory makes its report's count a
      number, not a count."
-2. **OCE slice 2w** (`docs/consolidation-2w-write-list-residue`), from `origin/engraph`, five
+2. **OCE slice 2w** (`docs/consolidation-2w-write-list-residue`), from `origin/main`, five
    files, the same sentences: the pull-request skill's Copilot paragraph (W84); the surface matrix
    needs nothing (it is the source); `.agent/rules/review-feedback-defaults-to-triage.md` (W12);
    `.agent/rules/validators-must-recompute-not-just-record.md` (the count clause);
