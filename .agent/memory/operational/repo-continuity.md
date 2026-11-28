@@ -541,6 +541,18 @@ the napkin is past its limit, and this seat repeated the previous seat's correct
 days after it was recorded; not bounded for this boundary. The thinking is in
 `.agent/reports/unguarded-acts-and-stale-entry-points-exploration-2026-11-28.md`.
 
+STATE, 2026-11-28, later (Leopard seeks Whisper, 89d5c1, a solo seat on the owner's machine, the dedicated
+consolidation the owner launched that day and ranked above the fold): the napkin of 2026-11-19 to
+2026-11-28 and the Claude per-user memory are read and homed (pull request 1106, merged), the napkin is
+rotated, and the comms window since 2026-10-14 is read at its closeouts and owner words. The pass is not
+complete: five register entries are due (four directive edits wait for a context reading below 30 %), and
+the audits, the Practice Core review and the oversized continuity records are not started. The finish list,
+the owner's three decisions of the day and what each owes are in the thread record
+`continuity-memory-and-knowledge-flow`, the pickup block of 2026-11-28. Two of the decisions change what the
+next seat does: the primary checkout goes back onto the live coordination branch at the next fold (the rule
+`coordination-branch-24h-lifetime` stands; the owner's ruling by question prompt), and a hook-policy entry
+that refuses an agent's plain `git push` is the next small lane.
+
 STATE, 2026-10-13T13:0xZ (Walrus seeks Maelstrom, 9585cc, the reviewer seat at n=1, at its compaction
 boundary at the owner's word): the review lane for pull request #356 is open under claim `b13d5c39`;
 the discovery is reported. Next safe steps for that seat, in order, from the thread record

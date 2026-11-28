@@ -116,25 +116,44 @@ request 1103 carries a comment saying so.
 **Counts** (the live readings are the register's and the files'): pending graduations 5 due,
 all written by this pass (four directive-bound and held by PDR-052, one for the next doctrine
 pull request); two slow-lane rows not due before 2026-12-15; distilled 0; open questions 0;
-napkin not yet rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole; its lessons
-are homed or filed as below, and the rotation waits for the doctrine pull request to merge).
+napkin rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole, archived
+byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
 
 **Finish list, in order** (a front not on it does not open until the list is changed here):
 
-1. Claude per-user memory, 50 files: read; dispositions made. Owed: the "Graduated to" markers
-   and the index-line retirements, after the doctrine pull request merges; the operator
-   profile's re-truing (below).
-2. The napkin's lessons: homed on the lane `docs/consolidation-2026-11-28` (one commit, eleven
-   files). Owed: merge, then the rotation here.
-3. The three exploration reports of 2026-11-23 and 2026-11-28 and the letters since
-   2026-11-19: the newest report is read and its proposals decided (below); the two of
-   2026-11-23 are unread by this seat.
-4. Platform plans (`~/.claude/plans`, five files of 2026-10-26 to 2026-11-13) and the Codex,
-   Cursor and Gemini surfaces: not yet read.
+1. Claude per-user memory, 50 files: DONE for this pass. Every entry is marked with its home
+   or its supersession and its index line retired, except what stays by design (three private
+   by the owner's word; seven pointers to other repositories) and four whose home is a
+   register entry below. The operator profile is re-trued and pushed.
+2. The napkin's lessons: DONE. Pull request 1106 merged as `SHA:6d69807f0`; the lane is
+   retired; the napkin is rotated.
+3. The three exploration reports of 2026-11-23 and 2026-11-28 and the six letters since
+   2026-11-19: DONE. Every proposal in the two reports of 2026-11-23 was decided and built by
+   its seat. Of the report of 2026-11-28: the push guard is decided (below); "no new rule"
+   stands; still open are the rewritten step 2 of the Attendant opener (the owner's message;
+   the proposed wording is in the thread record `open-pull-requests-to-zero`, block
+   "Handoff 2026-11-28") and two lines that still name the fork's old default branch
+   (`cloud-environment.md`, the plan `write-list-residue-and-notebook-close`), both for the
+   next doctrine pull request.
+4. Platform plans and other platforms: DONE as far as the surfaces allow. Three of the five
+   Claude platform plans were removed from the plans folder during the pass, not by this seat
+   (all over thirty days old); two were landed work and one was the sibling site's. The two
+   that remain are the README plan (landed as the nodes `public-explanatory-system` and
+   `public-pages-to-standard`) and a Castr plan. The Codex memory was last written on
+   2026-10-09, before the consolidation of 2026-10-14; the Gemini file is empty; Cursor was
+   not looked at.
 5. The comms stream: non-heartbeat events were swept through 2026-09-25T11:17:35Z. The primary
-   checkout holds 714 events created since 2026-10-01 (22 directed, 339 narrative, 353
-   lifecycle; about 463,000 bytes of body). Not yet read. Every directed, lane-closed,
-   owner-word and over-length event is body-read; that read needs a context of its own.
+   checkout holds 714 events created since 2026-10-01; 482 of them are of 2026-10-01 to
+   2026-10-03, inside the window the consolidation of 2026-10-14 says it walked (this seat has
+   not recomputed that). Read by this seat: of the 91 non-lifecycle events created from
+   2026-10-14 to 2026-11-28T15:18Z, every closeout, lane-closed, wrap, owner-word and
+   knowledge-sweep event, and about a quarter of the rest whole (some two thirds of the
+   window's bytes), plus the four untracked handoff records of 2026-11-11 to 2026-11-16 at
+   their open-item sections. Un-homed signals found: one (a closeout's "follow-up lists are
+   observations, not lanes", now a register entry). Every owner word in the window is in a
+   rule, the Director rulings ledger or a thread record. The 122 lifecycle events were not
+   read. No archive move was run; the watermark this read supports is 2026-11-28T15:18Z for
+   non-lifecycle events from 2026-10-14.
 6. The directive edits: the four register entries, first act of a context whose reading is
    below 30 %.
 7. The thread-register and claims audits, the Practice Core review.
@@ -148,6 +167,19 @@ node `rules-and-skills-system-design`, todo 4) starts as its own lane after the 
 The hook-policy entry that refuses an agent's plain `git push` and names `merge-bot push` and
 `merge-bot retire` (the proposal of the exploration report of 2026-11-28) is built as the next
 small lane after the doctrine pull request merges, tested against the report's falsifiers.
+
+**The owner's ruling on the primary checkout (2026-11-28, by question prompt).** A review of
+pull request 1106 found that the rule `coordination-branch-24h-lifetime` and the fold skill
+say the coordination branch is the primary checkout's own branch, while the primary has held
+`main` with the coordination branch in a worktree since early November. Asked which is the
+rule now, the owner chose the option worded: "The 2026-08-06 ruling stands: the primary
+checkout goes back onto the live coordination branch, with `main` merged into it, and the
+worktree arrangement ends at the next fold." So no rule text changes. The seat that folds
+`coordination/2026-11-24-a1ba48` re-homes the primary onto the successor branch by the fold
+skill's own ceremony and removes the coordination worktree; until then no seat switches the
+primary's branch. Records that describe the primary as kept on `main` (the per-user memory
+entry of 2026-11-23, thread-record lines of November) describe the practice the ruling ends;
+the owner's words of 2026-11-23 were to keep the checkout up to date.
 
 **Dispositions that are decided and not yet acted on.** The operator profile's index still
 holds a section that puts Oak's internal systems off limits; its scope file carries the lift
