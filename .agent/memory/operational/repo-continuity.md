@@ -559,17 +559,17 @@ that refuses an agent's plain `git push` is the next small lane.
 
 STATE, 2026-11-28, evening (the same seat, after its compaction): four buffers were measured and are
 empty. Pending graduations read 0 by the fitness readout, `distilled.md` is empty, open questions are 0,
-and the Claude per-user memory index holds ten lines that stay by design. The napkin's rotation rides the
-coordination branch, so the default branch holds the pre-rotation napkin until the fold. Of the comms
+and the Claude per-user memory index holds ten lines that stay by design. The napkin's rotation was made
+on the coordination branch of 2026-11-24 and reaches the default branch with that branch. Of the comms
 stream, the non-lifecycle events since 2026-10-14 are read whole and the lifecycle events are not. Pull requests 1107, 1108 (four directive
 clauses) and 1109 (eleven lessons, and the owner's guidance that tracked text states what is true of every
 checkout) are merged and their lanes retired. Not done by this seat: the push guard (the owner decided it is
 conditional on the checkout having a bot configured; it is a code change with tests first), the Practice
-Core review, the oversized continuity records, and the fold of `coordination/2026-11-24-a1ba48`, at which
-the primary checkout returns to the successor coordination branch. The thread-register audit's findings
+Core review and the oversized continuity records. The primary checkout holds the live coordination branch
+(the owner's ruling of 2026-11-28). The thread-register audit's findings
 for the owner (eight of the ten threads in the Active table are past the fourteen-day line) and the rest
-are in the same pickup block, under "AFTER THE COMPACTION". Pull request 1110 (the job re-run route stated
-per checkout, and a pointer in the Sonar rule) was open when this was written.
+are in the same pickup block, under "AFTER THE COMPACTION". Pull request 1110 carried the job re-run route
+stated per checkout and a pointer in the Sonar rule.
 
 STATE, 2026-10-13T13:0xZ (Walrus seeks Maelstrom, 9585cc, the reviewer seat at n=1, at its compaction
 boundary at the owner's word): the review lane for pull request #356 is open under claim `b13d5c39`;

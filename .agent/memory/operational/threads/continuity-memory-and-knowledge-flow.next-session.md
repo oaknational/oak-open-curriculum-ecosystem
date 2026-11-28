@@ -155,7 +155,7 @@ edge-case lesson (the proportionality gate forbids sizing strictness).
 Next, in order: the push guard lane (below, act 4, with the owner's condition: the policy
 entry fires only where the clone's merge-bot configuration exists; the evaluator has no
 conditional entry today, so this is a code change with tests first); the Practice Core review;
-the oversized records; the fold when ranked. Observed and left: `cross-fork-integration` step
+the oversized records. Observed and left: `cross-fork-integration` step
 8 says "Push as the bot"; `user-collaboration.md` read above its critical fitness line before
 this pass touched it (358 lines against 330) and is at 373 after it, a signal for a structural
 pass and not acted on.
@@ -276,15 +276,11 @@ First acts after the compaction, in order, with the reason for the order:
    execution, and a Copilot review requested, since it is guard tooling.
 5. The audits (thread register, claims), the Practice Core review and the oversized records,
    each priced before it is opened.
-6. The fold of this branch, when the owner ranks it or the pass ends. At that fold the primary
-   checkout goes back onto the coordination branch (the owner's ruling below). This seat's
-   reading of the steps, to be checked against the fold skill before use: fold and retire
-   `coordination/2026-11-24-a1ba48` from its worktree as the skill says; fast-forward the
-   primary to the merged `main`; cut the successor in the primary with the skill's step 9
-   (the `git switch -c` there is the ceremony's own switch, and the session is solo); remove
-   the coordination worktree `.claude/worktrees/coordination-2026-10-28-32c907`; from then on
-   `main` is merged into the coordination branch in the primary and lanes are cut from
-   `origin/main` in worktrees as now.
+6. The primary checkout holds the live coordination branch (the owner's ruling below): the
+   successor of `coordination/2026-11-24-a1ba48` is cut in the primary by the fold skill's
+   step 9, the worktree `.claude/worktrees/coordination-2026-10-28-32c907` is removed, `main`
+   is merged into the coordination branch in the primary, and lanes are cut from
+   `origin/main` in worktrees.
 
 **Counts** (the live readings are the register's and the files'): pending graduations 0 by
 the fitness readout, after the five entries this pass wrote landed in pull requests 1107 and
