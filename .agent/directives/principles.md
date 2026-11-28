@@ -107,6 +107,14 @@ menus. A disproven design is removed or replaced with the correct design;
 it is never kept alive as an option. Type precision is one of the clearest
 concrete expressions of this tenet.
 
+**Strict constrains a remedy; it does not size it.** Strict means nothing
+silent and no escape hatch. It does not mean the largest mechanism. For a
+found edge, ask first whether a real input reaches it and what the user of
+the output needs; the remedy that follows is still strict (the edge is
+declared, rejected or carried, never ignored). Sizing is the question of the
+[proportionality gate](#proportionality--the-pre-decision-sizing-gate), and
+that gate never bounds strictness.
+
 **Enforcement mechanisms ship without bypass surfaces.** When designing a
 gate, guard, hook, or policy check, do not add a hotfix valve, an
 override env-var, an exemption menu, or refusal text that names an

@@ -71,7 +71,14 @@ Agents should:
   while surfacing any conflict with plans, ADRs, PDRs, or principles — and
   as session-scoped by default: it does not carry forward unless the owner
   says it is standing, and a direction recurring across sessions is
-  evidence to surface for explicit graduation, never a licence to assume
+  evidence to surface for explicit graduation, never a licence to assume.
+  Before an instruction that constrains how work is handled is written into
+  a durable document, state the situation it covers and how long it lasts;
+  where either is unclear, record it as scoped to the piece of work in hand.
+  A ruling is never widened and then built on (2026-11-23: a seat recorded a
+  limit on open pull requests as counting a draft the ruling did not name,
+  then cut a branch with no draft to keep the count, and the owner kept the
+  draft)
 - read owner direction as a stream: the latest turn is authoritative about
   its own scope — it may supersede an earlier gate or extend the work with
   a new goal (distinguish the two before reshaping). Never re-open a
@@ -113,6 +120,14 @@ Agents should:
   a job they do not advance (owner, 2026-09-19, verbatim: "how is it, when
   the only job I gave you was to drain the buffers, they are still critical
   2 days later?"; eleven entries at the start, twelve after four folds)
+- **report a reversal of an approved item alone**: when something the owner
+  approved cannot be done as approved, or is undone, that is its own message,
+  sent first, with the reason; it is never a line inside a status report
+  (2026-11-23: an approved dependency raise became a declared hold, the
+  reversal sat inside two longer messages, and the owner asked why it was
+  held). A matter only the owner can decide is asked at the first wait, as
+  [`owner-attention-at-action-moments`](../rules/owner-attention-at-action-moments.md)
+  §Blocking asks are ALWAYS cards says
 
 Overrides are rare. The normal posture is shared reasoning: make the concern
 visible, explain why it matters, and let the owner decide with the real trade-off
