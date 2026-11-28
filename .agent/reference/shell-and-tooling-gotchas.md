@@ -1039,4 +1039,20 @@ Director's landing record of 2026-09-06, event f05a54da).
   policy: an entry in a form the installed build cannot parse matches nothing until each
   checkout rebuilds, so a policy change is written to be read correctly by the build already
   installed (2026-11-20).
+- **A file that was once replaced whole is compared with its earlier version before any line in
+  it is edited.** Nine reviewer templates had described another repository since a whole-file
+  replacement; sentence edits built from a one-string search were the wrong cure, and each
+  template's earlier body (`git log --follow -- <path>`, then `git show <sha>:<path>`) was the
+  right one (2026-11-20).
+- **A phrase substituted for a name is read where it lands.** A role phrase that begins with an
+  article broke four sentences ("after the" followed by "the sibling estate's"). After the
+  substitution, search the changed files for the phrase after an article on the same line or
+  the line before. Three shapes cover nearly every name in a record: a role phrase in prose, a
+  placeholder inside a code span, and square brackets inside a quoted message (2026-11-21).
+- **A link into an archive directory is written as a code span.** The link validator leaves
+  `/archive/` out of its path set, so a Markdown link to an archived file reads as broken
+  (2026-11-24).
+- **A waiver that a hook reads is one exact word on stdout with exit 0, never an exit code**, so
+  a crash can never read as permission. The push hook's deletions-only waiver is written this
+  way (2026-11-24).
 

@@ -155,6 +155,16 @@ while the procedure's substance homes in the skill.
   evolution that arrived at them." Dated incidents, worked instances
   and the record of earlier rulings belong in the napkin, a report or
   a decision record, not in the payload.
+- **True of every checkout**: the payload states what holds for anyone
+  who clones the repository, on any machine, in any organisation
+  (`principles.md` §Any User, Any Machine). Which bot a checkout pushes
+  as, whether it has one, which credential, which named model a
+  subscription offers and what a remote or branch is called are facts
+  about one checkout or one operator; the payload names the role and
+  the route ("the route this checkout's identity configuration names",
+  "the default branch", "the most capable model available"), and the
+  instance fact lives in untracked per-checkout configuration or the
+  operator profile.
 - **Status-independence**: the payload's operative prose must not
   depend on a terminal status that can die silently (a ticket state,
   a "current" pointer, an in-force marker). Restate it
