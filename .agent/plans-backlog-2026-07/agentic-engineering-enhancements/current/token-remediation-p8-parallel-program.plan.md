@@ -41,7 +41,7 @@ session.
 **Collection**: `agentic-engineering-enhancements/current` (program
 spans two threads — see §Threads Touched).
 **Threads Touched**:
-[`agentic-engineering-enhancements`](../../../memory/operational/threads/agentic-engineering-enhancements.next-session.md)
+[`agentic-engineering-enhancements`](../../../memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md)
 (steps 1, 2, 3, and step-4 cost-of-collab lane);
 [`connecting-oak-resources`](../../../memory/operational/threads/paused/connecting-oak-resources.next-session.md)
 (step-4 graph-foundations lane).
@@ -326,7 +326,7 @@ step opens.
   (step 3 owning plan; step 4A owning plan).
 - [`connecting-oak-resources.next-session.md`](../../../memory/operational/threads/paused/connecting-oak-resources.next-session.md)
   (step 4B owning thread).
-- [`agentic-engineering-enhancements.next-session.md`](../../../memory/operational/threads/agentic-engineering-enhancements.next-session.md)
+- [`agentic-engineering-enhancements.next-session.md`](../../../memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md)
   (steps 1, 2, 3, and step-4A owning thread).
 - [`repo-continuity.md`](../../../memory/operational/repo-continuity.md)
   (pointer surface).

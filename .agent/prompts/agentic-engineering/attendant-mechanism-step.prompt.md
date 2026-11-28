@@ -14,7 +14,7 @@ The seat that takes this step must not be Limpet lifts Spray, which did the rese
 Start right, thorough. Identity and claims first.
 
 Continue the thread attendant-workflow from
-.agent/memory/operational/threads/attendant-workflow.next-session.md.
+.agent/memory/operational/threads/paused/attendant-workflow.next-session.md.
 Treat this opener as a hypothesis until live grounding confirms it.
 
 Your work is step 2 of the Attendant lane: design and test the mechanism for

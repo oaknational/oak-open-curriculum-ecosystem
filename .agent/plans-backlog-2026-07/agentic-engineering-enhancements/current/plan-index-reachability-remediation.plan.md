@@ -110,7 +110,7 @@ through its owning collections, not through root-level spine files.
   any one workspace's implementation.
 - Independent of the broken/accelerator lens being applied to paused
   steps in
-  [`agentic-engineering-enhancements`](../../../memory/operational/threads/agentic-engineering-enhancements.next-session.md);
+  [`agentic-engineering-enhancements`](../../../memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md);
   this plan does not affect program advancement.
 - Should run alongside graph tooling rather than ahead of it: reachability
   is structurally important but not a graph-tooling accelerator. The

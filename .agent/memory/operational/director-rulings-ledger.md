@@ -156,7 +156,7 @@ blocks (relocating byte-conserved at plan S4) and git history.
 - The `ALSO STANDING` rider at line 486 (cricket legs dispatch unnamed;
   MCP-386 ledger; MCP-406 rules-corpus-unloadable) — row at S3.
 - Board/assumptions/plan authority verdicts live on the
-  [thread record](threads/estate-coordination.next-session.md) §Inheritance
+  [thread record](threads/paused/estate-coordination.next-session.md) §Inheritance
   audit outcomes — they are lane state, not rulings.
 
 ## Provenance

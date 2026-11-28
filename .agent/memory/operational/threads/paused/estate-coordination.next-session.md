@@ -14,7 +14,7 @@ the estate-coordination thread (the thread name every Director claim since
 2026-07 has carried). Founded 2026-08-13 by the
 `director-continuity-surface-redesign` plan: before this record existed, the
 Director was the one lane with no thread record, and
-[`director-handoff.md`](../director-handoff.md) absorbed the journal job —
+[`director-handoff.md`](../../director-handoff.md) absorbed the journal job —
 the accretion that plan cures. The handoff file keeps the role brief and the
 single live snapshot block; **this record carries the journal and lane
 state**, under the same conventions as every other thread.

@@ -17,7 +17,7 @@ Goal: the Attendant Workflow, a reusable idea-to-merge process in which the owne
 comes at the points only the owner can supply (what is wanted and whether the criteria capture
 it, in one conversation from initiation through approval; then the sense check before merge),
 with a middle run on Practice norms and a mechanism for automatically stepping back. The owner's words are quoted and dated in the brief
-[`idea-to-merge-process-design.prompt.md`](../../../prompts/agentic-engineering/idea-to-merge-process-design.prompt.md);
+[`idea-to-merge-process-design.prompt.md`](../../../../prompts/agentic-engineering/idea-to-merge-process-design.prompt.md);
 the design notes beside it are input to assess critically. Opened 2026-11-08 by Limpet lifts
 Spray at the design session's open; the brief and notes landed in pull request 390 before any
 thread record existed.
@@ -33,17 +33,17 @@ thread record existed.
   Limpet lifts Spray. That seat writes the step's delivery node at pickup; the strategic node
   delegates it, so it needs no stamp of its own.
 - Invocation pointer: the opener
-  [`attendant-mechanism-step.prompt.md`](../../../prompts/agentic-engineering/attendant-mechanism-step.prompt.md).
+  [`attendant-mechanism-step.prompt.md`](../../../../prompts/agentic-engineering/attendant-mechanism-step.prompt.md).
   The brief above holds the owner's words.
 - Controlling plan: the strategic node
-  [`attendant-workflow`](../../../plans/strategic/attendant-workflow.plan.md), ratified on
+  [`attendant-workflow`](../../../../plans/strategic/attendant-workflow.plan.md), ratified on
   2026-11-10, its research summary revised on 2026-11-12. The delivery node
-  [`attendant-research`](../../../plans/delivery/attendant-research.plan.md) is complete and
+  [`attendant-research`](../../../../plans/delivery/attendant-research.plan.md) is complete and
   controls nothing further.
 - What step 2 reads: the findings,
-  [`attendant-research-findings.md`](../../../research/agentic-engineering/attendant-research-findings.md);
+  [`attendant-research-findings.md`](../../../../research/agentic-engineering/attendant-research-findings.md);
   the open scenarios, `attendant-step-back-scenarios.md` beside it; PDR-098. The working notes
-  ([`attendant-creation-plan-working-notes.md`](../../../research/agentic-engineering/attendant-creation-plan-working-notes.md),
+  ([`attendant-creation-plan-working-notes.md`](../../../../research/agentic-engineering/attendant-creation-plan-working-notes.md),
   §7) are an earlier seat's proposals, as input.
 - What step 2 does not open: `attendant-step-back-held-back.md` and
   `attendant-research-working/scenario-review.md`. They are for a fresh scorer after the design
