@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-11-16
+last_updated: 2026-11-28
 ---
 
 # Design the rules and skills system
@@ -202,7 +202,9 @@ Each is one pull request.
    together: the `author-skills` skill, the rules `skill-naming-and-description-quality` and
    `capability-landing-decision-procedure`, and the portability validator's one size
    threshold. Building the skills and the checks is work after the design, which this node
-   does not authorise; the owner's word on when it starts has not been given.
+   does not authorise. Dated note, 2026-11-28: asked the same day when it starts, the owner
+   chose that it starts as its own lane after that day's consolidation; its plan is the
+   sketch node [`skill-and-rule-authoring-standards`](skill-and-rule-authoring-standards.plan.md).
 
 ## Out of scope
 
