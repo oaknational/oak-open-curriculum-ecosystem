@@ -54,6 +54,14 @@ small PRs."*
   object (a type-only PR with no consumer). An exception granted on such
   proof is explicitly not precedent for bundling on convenience.
 
+- **A follow-up item is an observation until an evidenced problem is named
+  for it.** Work stays bounded and does not expand to fill the space
+  available. An item on a pull request's "out of scope" or follow-up list is
+  stated in a sentence and left, unless the seat can name the evidenced
+  problem that doing it would cure; only then is it proposed as work. When a
+  low-value change meets friction, the change is dropped, and the friction
+  is not taken to the owner as a question of policy.
+
 Related: `pr-lifecycle` §Phase 1 (the downstream check), `ticket-management`
 (one story per ticket), `proportionality` (the SCOPE axis), PDR-132 (round
 budgets bind at authoring time).

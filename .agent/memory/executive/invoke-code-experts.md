@@ -235,14 +235,16 @@ caller-selectable (e.g. a harness safety classifier) → retry on a short
 cadence and keep working on unblocked surfaces meanwhile. Fallback
 output is critically assessed before it steers anything.
 
-**Surveys and checks of one body of material (owner's method,
-2026-11-20).** The owner's words: "Generally for multiple overlapping
-surveys at different altitudes, perspectives, frames etc use Opus, and
-synthesise yourself, then send in one or two Fable agents to spot check to
-help detect problem areas. For very large reads use overlapping suites or
-Sonnet with Opus spot checks and Fable holistic checks. The final
-responsibility for correctness and accuracy always stays with you"
-("suites or Sonnet" means suites of Sonnet agents, confirmed the same day).
+**Surveys and checks of one body of material.** Several overlapping
+surveys at different altitudes, perspectives or frames run on a capable
+model that is cheap enough to run several of; the seat synthesises
+first-hand; one or two agents on the most capable model available then
+spot check to point at problem areas. A very large read uses overlapping
+suites on a smaller model, spot checked a tier up, with one holistic check
+on the most capable. Which named models fill those tiers is a fact about
+the operator's subscription and the vendor's current range, so it lives in
+the operator profile, never here. Responsibility for correctness and
+accuracy stays with the seat.
 The surveys are cut along different boundaries (by kind, by attribute, by
 structure, by altitude or frame), so each area is seen by more than one
 agent and no two agents see the same slice; the seat synthesises and
