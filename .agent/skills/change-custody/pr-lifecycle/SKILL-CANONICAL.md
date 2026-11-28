@@ -847,13 +847,12 @@ contradicts (2026-10-02).
 - **A red required check with an external cause is re-run after the cause
   settles, never answered with a push** — an apt mirror returning "Hash Sum
   mismatch" at the Playwright install step failed three runs in sixteen
-  minutes (2026-09-09). The bot re-runs the failed job under its
-  `workflow-dispatch` scope (the installation holds Actions write in each
-  estate: OCE read it from the installations endpoint on 2026-09-11 and
-  cites two bot re-runs of 2026-09-12; `.agent/reference/merge-bot.md`
-  records the host's evidence), so no push is made: an empty-commit
-  re-trigger was the route only while the bot used a scope without that
-  permission.
+  minutes (2026-09-09). Where the checkout's bot is granted Actions write,
+  it re-runs the failed job under its `workflow-dispatch` scope (the mint
+  is the test: an ungranted permission fails it with 422;
+  `.agent/reference/merge-bot.md` says how to read the grant), so no push
+  is made. Where the grant is absent, or the checkout has no bot, an
+  empty commit pushed by the checkout's own route re-triggers the run.
 
 ## The review-round state machine (single definition)
 
