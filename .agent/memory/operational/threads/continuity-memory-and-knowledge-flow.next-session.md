@@ -160,16 +160,31 @@ the oversized records; the fold when ranked. Observed and left: `cross-fork-inte
 this pass touched it (358 lines against 330) and is at 373 after it, a signal for a structural
 pass and not acted on.
 
-The thread-register audit, run by command on 2026-11-28 (findings for the owner, nothing
-changed): of the ten threads in the Active table, two had a session in the last fourteen days
-(`continuity-memory-and-knowledge-flow`, `open-pull-requests-to-zero`); `attendant-workflow`
-was last touched 2026-11-12; the other seven show no identity row newer than 2026-10-19
-(`oce-rearchitecting-programme` 2026-10-19, `estate-coordination` 2026-10-05,
+The thread-register audit of 2026-11-28 (findings for the owner, nothing changed), with what
+was and was not run. Check 1, stale identity rows, by a pattern match on each record's table
+rows and not a read of each record: of the ten threads in the Active table, two had a session
+in the last fourteen days (`continuity-memory-and-knowledge-flow`,
+`open-pull-requests-to-zero`) and eight are past the fourteen-day line: `attendant-workflow`
+2026-11-12, `oce-rearchitecting-programme` 2026-10-19, `estate-coordination` 2026-10-05,
 `codex-dialogues` 2026-09-27, `agentic-engineering-enhancements` 2026-09-25,
 `design-system-integration` 2026-09-05, `open-surface-zero` 2026-09-02,
-`oak-slack-assistants` 2026-07-08). The dates are from a pattern match on each record's
-table rows, not a read of each record. Every record under `threads/` is in the Active or the
-Paused table. The claims audit: one active claim, this seat's, fresh.
+`oak-slack-assistants` 2026-07-08. Check 5: each of the thirteen records at the top level of
+`threads/` is named in the Active or the Paused table. Check 6: each of the eleven records
+under `threads/retired/` carries a retirement banner in its first twenty lines; the
+twenty-eight under `threads/paused/` were not compared with the Paused table. Checks 2 to 4
+(empty identity tables, missing identity fields, duplicate rows) were not run. The
+collaboration-state audit: one active claim, this seat's, fresh; the closed-claims archive
+holds 2,067 entries, the newest of 2026-11-24; one conversation file besides the two examples
+(of 2026-09-11); no escalation.
+
+The comms stream, as read by this seat: every one of the 90 non-lifecycle events created from
+2026-10-14 to 2026-11-28T15:18Z is now read whole, and the two closeout bundles they point at
+(untracked, of 2026-11-12 and 2026-11-15) are read whole. Most of what those closeouts called
+unlanded had been lifted by the consolidation of 2026-11-19. What had no home went to pull
+request 1110 (the pointer in the Sonar rule to the local scan recipe) and to the frictions
+register (F-309 to F-311). The 122 lifecycle events were not read, and no archive move was
+run. Cursor's surfaces were looked at: no memory file exists for this repository, and its
+newest plan is of 2026-07-15, before the consolidations of September and October.
 
 **AT THE WRAP OF 2026-11-28 (the owner's word: prepare for a compaction, then stop; the seat
 stays live and continues at the owner's next message).** Superseded by the paragraphs above

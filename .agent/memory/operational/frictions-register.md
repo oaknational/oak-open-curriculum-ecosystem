@@ -4984,9 +4984,10 @@ has not read the code behind any of them.
 
 - **Source**: Leopard seeks Whisper (89d5c1), first-hand, oaknational pull request 1107.
 - **Surface**: `agent-tools merge-bot pull-request`.
-- **Observed**: the verbs are open, comment, reply, resolve, ready and request-review. A
-  description written at the first commit went stale after two more commits, and the only
-  bot-route correction was a comment under it.
+- **Observed**: the verbs are open, comment, reply, resolve, ready, request-review, close and
+  dispatch-workflow. A description written at the first commit went stale after two more
+  commits, and the only bot-route correction was a comment under it. A seat recorded the same
+  gap on 2026-11-22 in a closeout event and on a pull request's thread only.
 - **Expected**: a verb that replaces the body from a file, under the same token scope as
   `open`.
 - **Candidate cure**: `edit --pr <n> --body-file <path>` (and `--title`), with the refusals
@@ -5042,6 +5043,48 @@ has not read the code behind any of them.
   text states what is true of every checkout); a `rerun --job <id>` verb that mints at that
   scope and refuses with the reason when the grant is absent.
 - **Target surface**: `.agent/reference/merge-bot.md`, `pr-lifecycle`, agent-tools `merge-bot`.
-- **Status**: open (one instance).
+- **Status**: open (one instance). The two passages are restated in oaknational pull request
+  1110; the verb is not built.
 - **Owner direction status**: unsolicited (a seat's observation; the guidance it applies is
   owner-directed).
+
+Entries F-309 to F-311 were registered on 2026-11-28 from closeout events and two untracked
+closeout bundles of 2026-11-05 to 2026-11-15. Each states what another seat observed; the
+consolidating seat has not reproduced any of them.
+
+### F-309 — an owner-run `pnpm check` failed in vitest with ENOTEMPTY on the root cache directory (2026-11-05)
+
+- **Source**: the closeout event of Elder rides Topsoil (65857c), 2026-11-06.
+- **Surface**: vitest's cache under the root `node_modules/.vitest-cache`.
+- **Observed**: the run failed on the removal of that directory with ENOTEMPTY. The seat
+  recorded that no tracked configuration names the directory.
+- **Expected**: two test processes do not share and remove one cache directory.
+- **Candidate cure**: unknown; find which workspace's vitest writes to the root cache.
+- **Target surface**: the workspaces' vitest configuration.
+- **Status**: open (one instance, on a branch since merged; not reproduced).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-310 — the lint rule against shell-form process launches does not see a re-export (2026-11-12)
+
+- **Source**: the closeout bundle of Hydra holds Lightyear (d827c5), 2026-11-12.
+- **Surface**: `@oaknational/no-shell-form-process-launch` in the estate's ESLint plugin.
+- **Observed**: the rule does not catch `export * from 'node:child_process'`, so a module
+  that re-exports the process API hands `exec` to its importers unseen.
+- **Expected**: the rule flags the re-export, or the limit is stated where the Sonar policy
+  names the rule as its substitute check.
+- **Candidate cure**: a case for `ExportAllDeclaration` with a test.
+- **Target surface**: the ESLint plugin package.
+- **Status**: open (one instance; the seat has not read the rule).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-311 — a full local Sonar scan logged an invalid UTF-8 Protobuf message twice (2026-11-15)
+
+- **Source**: the closeout bundle of Hydra holds Lightyear (d827c5), 2026-11-15.
+- **Surface**: the Sonar scanner on a local verbose scan.
+- **Observed**: "Failed to deserialize Protobuf message: Protocol message had invalid UTF-8",
+  twice in one scan. It raised no project warning and was not investigated.
+- **Expected**: unknown.
+- **Candidate cure**: none proposed; read the log around the two lines on the next local scan.
+- **Target surface**: the analyser, or a file it reads.
+- **Status**: open (one instance; no effect observed).
+- **Owner direction status**: unsolicited (a seat's observation).
