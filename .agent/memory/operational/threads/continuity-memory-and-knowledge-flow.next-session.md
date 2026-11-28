@@ -104,6 +104,69 @@ owns the *memory/context substrate* lane it spawned from the 2026-07-03
   `git:index/head` claim from the corpus-salvage lane (shared branch) before
   staging.
 
+### 2026-11-28 — the dedicated consolidation of Leopard seeks Whisper (89d5c1): the pickup block
+
+Read this block before the first act. The owner's launch word (2026-11-28, native chat),
+verbatim: "This is a dedicated consolidation session. The goal is knowledge curation, never
+fitness numbers. Done means empty pending graduations and empty buffers: say those counts
+first in every report. This job is higher priority than the daily branch fold." The fold of
+`coordination/2026-11-24-a1ba48` is late by that ranking, for this session only, and pull
+request 1103 carries a comment saying so.
+
+**Counts** (the live readings are the register's and the files'): pending graduations 5 due,
+all written by this pass (four directive-bound and held by PDR-052, one for the next doctrine
+pull request); two slow-lane rows not due before 2026-12-15; distilled 0; open questions 0;
+napkin not yet rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole; its lessons
+are homed or filed as below, and the rotation waits for the doctrine pull request to merge).
+
+**Finish list, in order** (a front not on it does not open until the list is changed here):
+
+1. Claude per-user memory, 50 files: read; dispositions made. Owed: the "Graduated to" markers
+   and the index-line retirements, after the doctrine pull request merges; the operator
+   profile's re-truing (below).
+2. The napkin's lessons: homed on the lane `docs/consolidation-2026-11-28` (one commit, eleven
+   files). Owed: merge, then the rotation here.
+3. The three exploration reports of 2026-11-23 and 2026-11-28 and the letters since
+   2026-11-19: the newest report is read and its proposals decided (below); the two of
+   2026-11-23 are unread by this seat.
+4. Platform plans (`~/.claude/plans`, five files of 2026-10-26 to 2026-11-13) and the Codex,
+   Cursor and Gemini surfaces: not yet read.
+5. The comms stream: non-heartbeat events were swept through 2026-09-25T11:17:35Z. The primary
+   checkout holds 714 events created since 2026-10-01 (22 directed, 339 narrative, 353
+   lifecycle; about 463,000 bytes of body). Not yet read. Every directed, lane-closed,
+   owner-word and over-length event is body-read; that read needs a context of its own.
+6. The directive edits: the four register entries, first act of a context whose reading is
+   below 30 %.
+7. The thread-register and claims audits, the Practice Core review.
+8. The oversized continuity records (frictions register, estate-coordination, this estate's
+   open-pull-requests-to-zero record, the review-cost ledger, codex-dialogues, repo-continuity:
+   about 1.3 MB), one per piece, each priced before it is opened.
+
+**The owner's decisions in this session (2026-11-28, by question prompt).** The owner's word
+on best-practice skills and deterministic checks for skills and rules (verbatim on the plan
+node `rules-and-skills-system-design`, todo 4) starts as its own lane after the consolidation.
+The hook-policy entry that refuses an agent's plain `git push` and names `merge-bot push` and
+`merge-bot retire` (the proposal of the exploration report of 2026-11-28) is built as the next
+small lane after the doctrine pull request merges, tested against the report's falsifiers.
+
+**Dispositions that are decided and not yet acted on.** The operator profile's index still
+holds a section that puts Oak's internal systems off limits; its scope file carries the lift
+(ratified 2026-11-20). Owed to the profile, each on the owner's recorded word: the index
+section re-trued; the owner's word of 2026-11-24 that the fork is a simple mirror and needs no
+consideration; the paid MCPJam account's existence (never its email); pointers to the
+education research library and to Castr's own frame. Entries that belong to other repositories
+(Castr, the library) stay in the buffer as pointers, since those repositories hold their own
+records. Entries held private by the owner's word stay.
+
+**Facts that shape the work.** The session opened on `main`; the live memory rides the
+coordination branch, in the worktree directory still named `coordination-2026-10-28-32c907`.
+The context meter has no row for `claude-fable-5-2` (F-302) and reads from the primary
+checkout only (F-296). The world-return contract of the exploration report of 2026-11-28 names
+this seat: after the first push the forge's activity log names the bot, or the push guard
+becomes urgent. The seat's working table is in the instance tier,
+`.agent/state/collaboration/consolidation-2026-11-28/working-table.md`; it is reasoning and is
+deleted at the close.
+
 ### 2026-09-25 — the dedicated consolidation of Myrtle turns Canopy (bf4957): the pickup block
 
 Read this block, not the section below it, before the first act. The owner's launch word
@@ -517,6 +580,7 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | --- | --- | --- | --- | --- | --- | --- |
 | Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter and JC.net's Siren herds Rudder live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source; the owner's word via the Director at 11:35Z: this seat takes the exchange seat at the consolidation's close | 2026-09-25 | 2026-09-25 |
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
+| Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the pickup block of that date carries the finish list | 2026-11-28 | 2026-11-28 |
 | Sardine spins Estuary | claude-code | fable-5 | 69af8c | curator | 2026-07-03 | 2026-07-03 |
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |

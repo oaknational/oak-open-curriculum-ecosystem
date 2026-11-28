@@ -4876,3 +4876,89 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: agent-tools CLI (`merge-bot`, `pr-watch`).
 - **Status**: closed 2026-11-21, by oaknational#1041 and oaknational#1043.
 - **Owner direction status**: owner-directed (2026-11-20).
+
+Entries F-299 to F-303 were registered at the dedicated consolidation of 2026-11-28 from the
+napkin of 2026-11-19 to 2026-11-28. Each states what a seat observed; the consolidating seat
+has not read the code behind any of them.
+
+### F-299 — a review whose summary carries the objection and opens no thread reads to the merge tool as settled (2026-11-23)
+
+- **Source**: the napkin block "after the pass" of 2026-11-23 (Petrel mends Pinnacle, ea9cea),
+  on oaknational#1099.
+- **Surface**: `agent-tools merge-bot merge` (the reviewer leg).
+- **Observed**: a Copilot review put its one objection in the summary body ("needs a closer
+  look") with no thread; the tool settled and merged. The objection was right. The seat had
+  started the tool before the review existed.
+- **Expected**: a summary whose verdict line asks for changes or a closer look holds the merge
+  until the seat records a disposition for it.
+- **Candidate cure**: read the summary's verdict line where the reviewer writes one; until
+  then the seat's order is mark ready, wait for the review, read its body, start the tool
+  (the pull-request lifecycle skill's "A review row is not a review").
+- **Target surface**: agent-tools CLI (`merge-bot`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-300 — nothing records or checks that the removed-lines sweep ran before a merge (2026-11-24)
+
+- **Source**: the napkin block of 2026-11-24 to 2026-11-28 (Wyvern tracks Draught, fefee9), on
+  oaknational#1104 and oaknational#1105.
+- **Surface**: the pull-request lifecycle skill's merge-base deletion sweep; `merge-bot merge`.
+- **Observed**: the seat ran the merge tool on two pull requests without the sweep the skill
+  requires before any merge. Read afterwards, every removed line was intended.
+- **Expected**: a merge does not start without the sweep's result on record.
+- **Candidate cure**: the merge tool prints the removed-line count against the merge base and
+  the paths that carry them, and takes an acknowledgement, so the sweep is something the tool
+  shows and not something the seat remembers.
+- **Target surface**: agent-tools CLI (`merge-bot`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-301 — `review-cost survey` misses a cured round and lists pull requests its window never touched (2026-11-20; 2026-11-24)
+
+- **Source**: the napkin blocks of 2026-11-20 (Sandpiper guards Wind, 690653) and of 2026-11-24
+  to 2026-11-28 (Wyvern tracks Draught, fefee9).
+- **Surface**: `agent-tools review-cost survey`.
+- **Observed**: the survey counted no round on oaknational#1033, where a review raised two
+  findings that a push cured (the ledger row says so). A survey since 2026-11-24 listed ten
+  closed pull requests the session never reviewed, one priced as exhausted from its own
+  history: deleting a head branch bumps the closed pull request's update time.
+- **Expected**: a round with findings cured by a push is counted, and a survey's window is
+  read from review and push activity, not from the pull request's update time.
+- **Candidate cure**: select by the newest review, comment or push inside the window.
+- **Target surface**: agent-tools CLI (`review-cost`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-302 — `session-metadata` has no window row for `claude-fable-5-2` (2026-11-28)
+
+- **Source**: the dedicated consolidation of 2026-11-28 (Leopard seeks Whisper, 89d5c1), first
+  hand: the command printed "unknown model: claude-fable-5-2 (no window size registered)" and
+  exited 2.
+- **Surface**: `agent-tools session-metadata` (the model window registry); the same class as
+  F-191.
+- **Observed**: no percentage is available, so the 30 % check of `directive-file-context-budget`
+  has no reading. The seat read the used tokens with a registered model id as a stand-in, from
+  the primary checkout (F-296), and treated directive edits as gated.
+- **Expected**: the registry carries a row for each model the harness reports, or the command
+  prints the used tokens with the window marked unknown and exits 0.
+- **Candidate cure**: add the row; and print used tokens for an unregistered model.
+- **Target surface**: agent-tools session-metadata.
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-303 — the permission layer refuses a forced local branch delete that the owner has named (2026-11-04; 2026-11-23)
+
+- **Source**: the napkin block "after the pass" of 2026-11-23 (Petrel mends Pinnacle, ea9cea)
+  and the per-user memory entry of 2026-11-04 on deleting integrated branches.
+- **Surface**: the Claude Code permission layer and the repository's command guard, on
+  `git branch -D`.
+- **Observed**: the owner's explicit word to delete named abandoned branches did not lift the
+  refusal; the command went back to the owner to run. `merge-bot retire` deletes a merged
+  branch and refuses an unmerged one, so an abandoned branch has no agent route.
+- **Expected**: a branch the owner has named as abandoned can be deleted by the seat through a
+  tool that records the owner's word.
+- **Candidate cure**: a `merge-bot retire --abandoned` form that takes the pull request or the
+  owner's word as its evidence and deletes local and remote names; no guard is weakened.
+- **Target surface**: agent-tools CLI (`merge-bot retire`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
