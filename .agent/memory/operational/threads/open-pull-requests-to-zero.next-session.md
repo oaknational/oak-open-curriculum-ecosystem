@@ -3034,9 +3034,11 @@ other matches for that ref under `.agent` and `docs` are history.
   (`agent-tools/src/validators/markdown-links/validate-markdown-links-helpers.ts`, the
   excluded segments), so a link into one reads as a missing target.
 - Every merged branch on origin but one is deleted; the one is the colleague's branch named
-  above. The ten merged bot branches this seat found already gone on 2026-11-24 were
-  deleted under the bot's account, by the activity log; which seat ran it is not known.
-  The clone's remote refs are current (54 heads on origin, 54 in the clone).
+  above. The ten merged bot branches this seat listed for deletion on 2026-11-24 and then
+  found gone had each been deleted by the bot at its merge, on 2026-11-23 and the morning
+  of 2026-11-24, before the session opened: the activity log dates each. The seat's first
+  listing read remote refs that had not been pruned. They are current now (54 heads on
+  origin, 54 in the clone); list remote branches with `git ls-remote --heads origin`.
 - This seat's writes under the owner's sign-in on 2026-11-24, by the activity log, are six:
   one push to the coordination branch at 15:42Z, the creation of the knip lane's branch at
   15:51Z, three deletions at 17:21Z and one at 17:24Z. The four deletions at 15:42Z were
@@ -3066,6 +3068,12 @@ napkin line until this wrap, after telling the owner on 2026-11-24 that a watche
 team-start report were due once it took work. The claims registry carried its two lanes.
 The one peer on the stream, working in another repository, stopped its own watcher at
 16:46Z after three quiet periods, in which this seat merged 1104.
+
+**Where the rest is.** The lessons are in the napkin, under this seat's name and the dates
+2026-11-24 to 2026-11-28. A letter to the next seat is
+`.agent/experience/2026-11-28-wyvern-tracks-draught-the-letter-i-did-not-read.md`. The
+letter it answers, on whose name a push carries, is
+`.agent/experience/2026-11-22-petrel-mends-pinnacle-whose-name-was-on-the-push.md`.
 
 **Proposals, none built.** The reasoning, with a warrant and a falsifier for each, is in
 `.agent/reports/unguarded-acts-and-stale-entry-points-exploration-2026-11-28.md`.

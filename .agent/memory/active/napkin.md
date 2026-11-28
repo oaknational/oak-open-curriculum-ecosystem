@@ -509,10 +509,10 @@ first entry.
 - **Mistake (caught by the advisor, 2026-11-24):** my first six writes to the forge went out
   by plain `git push`, under the keychain sign-in of the checkout's owner: one push to the
   coordination branch, one branch creation and four branch deletions. The route is
-  `merge-bot push`, in `pr-lifecycle`. The previous seat had made the same mistake two days
-  before and written it into the skill, a letter in `.agent/experience/` and the thread
-  record. I had read none of the three when I pushed. The one line on the subject in what I
-  had loaded named the `gh` client and pull requests, and I pushed with git.
+  `merge-bot push`, in `pr-lifecycle` since 2026-09-16. The previous seat had made the same
+  mistake two days before and written it into a letter in `.agent/experience/` and the
+  thread record. I had read none of the three when I pushed. The one line on the subject in
+  what I had loaded named the `gh` client and pull requests, and I pushed with git.
 - **Mistake (caught by the advisor, 2026-11-24):** I deleted merged branches with
   `git push --delete`. `merge-bot retire` deletes through the API as the bot and proves
   ancestry first, and `pr-lifecycle` names it as the only route.
@@ -548,10 +548,17 @@ first entry.
 - **What worked:** reading back my own dialogue from the session transcript before writing
   the handoff. The compaction summary said every problem was solved. The transcript held a
   promise I had dropped and a claim I had not checked.
-- **What worked:** one command against a fluent explanation. Ten merged branches had gone
-  from origin between two of my listings, and I had a neat cause: this clone's remote refs
-  were stale. `git ls-remote --heads origin` counted 54 heads and the clone had 54. The
-  forge's activity log shows the bot's account deleted them. Which seat ran it is not known.
+- **Mistake (found at the wrap, twice over):** on 2026-11-24 my first report listed ten
+  merged bot branches to delete. Two hours later they were gone and I told the owner
+  "something deleted them before I got there". The forge's activity log shows the bot
+  deleted each at its merge, on 2026-11-23 and the morning of 2026-11-24, before my session
+  opened. My listing had read remote refs that nobody had pruned. At the wrap I guessed
+  that cause, then counted 54 heads on origin against 54 in the clone and wrote the guess
+  off as refuted, in this napkin, as a thing that worked. The count was of 2026-11-28,
+  after this session's own `git fetch --prune`. A check run today says nothing about a
+  listing made four days ago. Remote branches are listed with
+  `git ls-remote --heads origin`, and a claim about the past is tested against a record of
+  the past.
 - **What worked:** the advisor before the hook lane's first commit. It moved the waiver of
   the gates from an exit code to one exact word on stdout with exit 0, so a crash can never
   read as permission.
@@ -583,11 +590,42 @@ first entry.
   one's instructions lying in prompts. A peer's watcher stopped after three quiet periods
   while I merged a pull request beside it and posted nothing. The exploration is in
   `.agent/reports/unguarded-acts-and-stale-entry-points-exploration-2026-11-28.md`.
-- **Loss scan at the wrap (what only this context held):** the three items marked "found at
-  the wrap" above; the corrected wording for the opener (thread record, the handoff block
+- **Loss scan at the wrap (what only this context held):** the items marked "found at the
+  wrap" above; the corrected wording for the opener (thread record, the handoff block
   of 2026-11-28); that no review reached 1105's second commit; six unmerged branches with
   only closed pull requests that my review of 2026-11-24 did not list (thread record, same
   block). Bounds: I read my own dialogue and not the tool output behind it, so a fact that
   appeared only in a command's output and that I never repeated is not in this scan; the
   cloud seat's state is not visible from this machine; I read no event on the comms stream
   older than this session.
+- **Metaloss, the scan of the scan (2026-11-28):**
+  - Compressed reasoning. Each conclusion in the handoff block has its reason in the report
+    named above, and I judge that enough to decide from: why no fold ran in the wrap, why
+    the proposed guard is the hook policy and not the push hook, why the opener was left
+    unchanged. The hook's design reasons are in the description of pull request 1105.
+  - Promises. Made and kept, or kept late: the corrections to the handoff record, the
+    cleanup, the record of the day. Superseded by the owner's decision: the scope of a
+    deletion command. Dropped, and recorded above: the watcher and the team-start report.
+    Forwarded to the seat that folds: the coordination worktree's directory name. Standing
+    with nothing owed: one sentence about the fork in the message of commit `6199ccbc7`,
+    true and not needed.
+  - Attribution. Two statements in my records were inference and are corrected in this
+    commit: who deleted the ten branches, and who put the push route into `pr-lifecycle`.
+    One is still inference: that the cloud seat, and not the seat before it, folded 1091
+    and opened draft 1103.
+  - Bounds. The scan ran on a compaction summary and the text of my own dialogue. Whatever
+    the first context held that reached neither is gone, and I cannot list it.
+  - Index of homes. The continuity index's state block of 2026-11-28 names the thread
+    record's handoff block, which names the report, this napkin entry and the letter.
+  - External bound. Each pass is my own reading of my own work. Outside eyes caught, in this
+    session: which sign-in a write used; an exit code used as a waiver; a "zero" counted
+    with errors hidden; "ready" said of a file that exists; reviews that might have arrived
+    after a merge. A second reader of this seat's work looks there first, and at any
+    statement of mine that a check "refuted" something.
+  - Fence. The added lines of both wrap commits were searched for account names, an email
+    address, links into archives and the topics held off the repository. None was found.
+  - Fixed point. A further pass would re-find the dropped promise and the two corrected
+    attributions. The recursion closes here.
+- **Other surfaces read at the wrap:** no platform plan was written by this session; the
+  Codex, Cursor and Gemini memory surfaces on this machine were last changed before it
+  opened; the four entry-point files at the repository root were not touched by it.
