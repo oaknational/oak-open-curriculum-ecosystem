@@ -125,6 +125,53 @@ is a DRAFT on purpose: it was opened at the compaction word as the work-safety f
 is not marked ready, so no review has started. Claim `9da37f73` is held. No monitor, loop,
 cron or subagent of this seat is alive, and none needs re-arming: the session is solo.
 
+**The owner's correction after the wrap report (2026-11-28), and the guidance it gives.**
+The rewritten opener step in pull request 1107 said "GitHub writes go out as Oak's bot". The
+owner, verbatim: "That is only true for this checkout of the repo, and the others on this
+machine. A checkout on another machine may have different Oak bots, on another it may use
+non-Oak bots, on many it could use no bot at all, the bots are not mandatory because that
+would prevent the repo being useful open source software for other people and organisations.
+We must always distinguish between repo general guidance and instance specific guidance".
+
+The guidance, briefly, as this seat reads it (the reading is the seat's; the words above are
+the owner's):
+
+- A tracked rule, skill, prompt, plan or reference page states what is true of every checkout
+  of the repository. A fact about one checkout, one machine, one operator or one organisation
+  (which bot, whether there is a bot, which credential, which named model a subscription
+  offers, which remote is called what, which project a tool is linked to) is instance
+  guidance. Its homes are untracked per-checkout configuration and the operator profile.
+- The general form names the role and the route, never the instance: "by the route this
+  checkout's identity configuration names: a bot where one is configured, otherwise the
+  operator's own identity"; "the default branch"; "the most capable model available".
+- The test before a sentence lands: would it be true, and would it be useful, for someone
+  who cloned the repository into another organisation with no bot and other tools?
+- A dated record of what happened in a checkout (a napkin line, a gotchas entry, a thread
+  record) names what happened there; it is not guidance and is left as written.
+- The tracked principle is `principles.md` §Any User, Any Machine. This correction is a
+  recurrence with that home in place, and it happened while graduating notes written from
+  one checkout.
+
+Done at the owner's word, as a quick scan of this session's text: the opener step (1107,
+`SHA:ef182580c`); the owner's allocation of named models taken out of `invoke-code-experts`
+and into the operator profile, and the first-push range in the cloud-environment page stated
+by the default branch (1107, its third commit); the Attendant thread record's line.
+
+Still to finish and integrate (first act 3a below): (a) the push guard as briefed in first
+act 4 is checkout-level framing: a tracked policy that refuses every plain `git push` would
+break a checkout with no bot, so the guard is either conditional on the checkout having a bot
+configured or lives in per-checkout policy, and this goes back to the owner before it is
+built; (b) the pull-request lifecycle skill's "Every other push goes through
+`pnpm agent-tools merge-bot push`, never a plain `git push`" predates this session and has
+the same shape, as may other passages on the bot route: read
+`bot-identity-on-third-party-systems`, which already speaks of the estate's identity
+contract, and re-true the skills to it; (c) 1107's description says "the bot route" and
+describes two commits fewer than the branch holds; (d) the eleven distilled entries and the
+text 1106 merged were scanned by word search only (bot, branch, remote, model and vendor
+names), not re-read; (e) where the guidance itself lands: the candidate is one landing check
+in `capability-landing-decision-procedure` beside "current requirements only", and a
+sentence in `consolidate-docs` at the graduation step.
+
 First acts after the compaction, in order, with the reason for the order:
 
 1. Read the context figure twice, a few calls apart (the command is under "Facts that shape
@@ -142,7 +189,12 @@ First acts after the compaction, in order, with the reason for the order:
    `consolidate-docs` step 6 (the rotation record states the napkin's bullet count and the
    count of verdicts, both run by command). Its description asks the reviewer for
    contradictions with standing rules, which the author's own search does not find.
-4. The push guard, at the owner's decision: one hook-policy entry that refuses an agent's
+   3a. Finish and integrate the guidance on repository-general and instance-specific text
+   (the paragraph above this list): items (b) to (e) there ride this pull request or one of
+   their own, each passage read before it is changed; item (a) is put to the owner by
+   question prompt before act 4 starts.
+4. The push guard, at the owner's decision, subject to 3a's item (a): as first briefed, one
+   hook-policy entry that refuses an agent's
    plain `git push` and names `merge-bot push` and `merge-bot retire`. Before code, verify and
    do not assume: whether `merge-bot push`'s own git call passes through the guard; whether a
    command the owner types does; that matching is on parsed arguments (`git -C <path> push`,

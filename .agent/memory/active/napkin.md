@@ -82,6 +82,19 @@ homed" is true once those eleven are placed.
   Practice Core review were not run by this context; the pickup block of 2026-11-28 in the
   thread record `continuity-memory-and-knowledge-flow` lists what remains.
 
+## 2026-11-28 — Leopard seeks Whisper (89d5c1): after the wrap report
+
+- **Correction (the owner):** I rewrote a stale prompt step to say "GitHub writes go out as
+  Oak's bot". The owner: that is true of this checkout only; another may use other bots or
+  none; "We must always distinguish between repo general guidance and instance specific
+  guidance". I had replaced one checkout's stale fact with another checkout's current fact.
+  The scan that followed found two more of the kind in my own text of the day (named models
+  in the reviewer guidance, a branch name in the cloud-environment page), one in a thread
+  record, and one in work not yet built: the push guard as I briefed it would refuse a plain
+  push in a checkout that has no bot. The guidance and what remains are in the pickup block.
+  A note written from one checkout carries that checkout's facts, and graduation is where
+  they are taken out.
+
 ## 2026-11-28 — Leopard seeks Whisper (89d5c1): the wrap before a compaction
 
 Written at the owner's word to prepare for a compaction and stop. The seat stays live.
