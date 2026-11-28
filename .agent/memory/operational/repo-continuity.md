@@ -580,6 +580,18 @@ are read and homed (pull requests 1106 to 1110), the notes file is rotated, the 
 register and the distilled file are empty, and the owner's guidance that tracked text states what is true
 of every checkout is recorded with what it changed.
 
+STATE, 2026-11-28, night (the same seat, after its second compaction; supersedes the "evening" block where
+they differ): at the owner's word the eight threads past the fourteen-day line are moved to the Paused
+table with their records, three paused records that sat at the root of `threads/` are filed under
+`paused/`, and the Active table holds two threads. The work the pass left not done is planned: four steps of
+`consolidate-docs` (the rest of the thread-register audit, the comms rotation, the Practice Core review and
+the continuity surfaces one at a time) have short plans under `## Lanes` in the thread record
+`continuity-memory-and-knowledge-flow`, and three pieces with a design in them are sketch plan nodes on
+draft pull request 1112 (branch `docs/plans-after-consolidation-2026-11-28`), each waiting for the
+owner's ratification (the push guard where a bot is configured; authoring standards for skills and rules;
+the structure of the user-collaboration directive). No directive was edited after the second compaction.
+Next safe step: the owner's word on the three sketches; any of the four lanes is takeable without it.
+
 STATE, 2026-10-13T13:0xZ (Walrus seeks Maelstrom, 9585cc, the reviewer seat at n=1, at its compaction
 boundary at the owner's word): the review lane for pull request #356 is open under claim `b13d5c39`;
 the discovery is reported. Next safe steps for that seat, in order, from the thread record

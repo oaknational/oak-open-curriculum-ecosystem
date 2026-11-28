@@ -241,3 +241,59 @@ Written at the owner's word to prepare for a compaction and stop. The seat stays
   non-lifecycle comms events since 2026-10-14. Not done: the Practice Core review
   (`consolidate-docs` step 8), the oversized continuity records, the 122 lifecycle comms
   events and their archive move, and checks 2 to 4 of the thread-register audit.
+
+## 2026-11-28 — Leopard seeks Whisper (89d5c1): the thread move and the plans
+
+- **What worked:** moving a thread record is three sets of links, and each was found by its
+  own search before the commit: the record's own relative links (one more step up each), the
+  markdown links to it from files the link validator scans, and plain path citations in live
+  prompts and plans that no validator reads. The push gate's link check passed first time.
+- **Surprise:** the Paused table had three rows whose records still sat at the root, from a
+  move of 2026-07-30 that changed the table only. The folder comparison I had left unrun
+  would have found it in one command.
+- **Surprise:** `coordination-fold` step 10 tells a folding seat to add a tenure entry to the
+  record of `estate-coordination`. The last entry there is the fold of 2026-11-03; by the
+  merge log nineteen folds since have written none, mine of this afternoon among them, and
+  that thread is now paused at the owner's word. I followed the skill "whole" at the fold and
+  did not see that I had skipped part of a step.
+- **Correction (my own, before it was committed):** I first wrote that no fold had written
+  there since 2026-10-05. I had listed the record's headings with a cut-off at thirty lines,
+  and its journal is not in date order. The two later entries were at the end of the file.
+- **Surprise:** "the oversized continuity records" was one name for two kinds of work. Five
+  of the six files hold finished history, which step 6b moves. The largest, the frictions
+  register, read 158 entries as open by a status search: it is a backlog, and its work is
+  checking each entry against the tool, not archiving.
+- **Surprise:** this checkout's live comms stream holds 5,482 events, 4,767 of them of
+  September. I had reported "122 lifecycle events" as what remained, which was the count
+  inside the window I had read and not the count of what an archive move would move.
+- **Pattern (my reading):** I size a remainder from the window I worked in. Both surprises
+  above came from one count over the whole surface, which I had not run before I named the
+  remainder to the owner.
+- **Correction (a write-time refusal):** I described the push guard's condition with the
+  phrase the hedging guard refuses, as if the condition were a carve-out from a rule. Reading
+  the rule again showed its own scope is "wherever a bot identity exists", so the guard and
+  the rule have one scope and the sentence was restated as that.
+- **Correction (the plan-readiness reviewer, fourteen findings on three first drafts, each
+  true at its source):** three of them have one cause each, and all three causes were steps
+  I had in hand and did not take.
+  - I wrote "one entry" for the push guard without trying to write the entry. One probe of
+    the built guard showed that a pattern naming only a subcommand matches nothing. The
+    reviewer ran that probe; I had read five files around the matcher and not the matcher.
+  - I planned a review of `user-collaboration.md` without searching for an earlier one. A
+    review of the whole directives tier from 2026-09-10 gave that file a verdict, which my
+    draft partly ran against. The plan skill's "search by the object" was on my screen an
+    hour before.
+  - I prescribed a test over a temporary repository and an eval check on every skill. The
+    testing directive forbids the first and the validation directive contradicts the second.
+    After the compaction I had re-read the plan contract and not the foundation directives
+    that the thorough start names, and both faults were in those directives.
+- **What worked:** the review was asked for false claims at source and contradictions with
+  standing text, in that order, and was told what was deliberately left out. Nothing it
+  found was a matter of taste.
+- **Play seeds (associations, not findings), from a whole read of `user-collaboration.md`:**
+  the file states the test for its own review (the owner's words of 2026-10-01 on tidying and
+  numbers); its late paragraphs all have one anatomy (instruction, explanation, dated
+  quotation, incident); two sections seem to be missing when it is read by the question a
+  seat brings (how to write to the owner, and whose decision a matter is); and its growth
+  comes from the graduation step, which I ran on it twice today. Discarded as forced: that
+  the file is shaped like a README with a changelog.
