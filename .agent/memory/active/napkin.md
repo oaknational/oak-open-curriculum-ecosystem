@@ -23,7 +23,7 @@ exact-match anchor or append-only — never rewrite from a positional marker (tr
 ## Napkin rotated (2026-11-28, Leopard seeks Whisper, 89d5c1)
 
 Rotated in a dedicated consolidation at the owner's word of 2026-11-28. The window (the
-2026-11-19 rotation record and every entry from 2026-11-19 to 2026-11-28, 623 lines) is
+2026-11-19 rotation record and every entry from 2026-11-19 to 2026-11-28, 631 lines) is
 preserved byte-identical in `archive/napkin-2026-11-28.md`, proved with `cmp` against the
 committed file.
 
@@ -31,18 +31,18 @@ Method: one seat read every line first-hand, and no sub-agent read for it. Each 
 searched for across `.agent` and `docs` before it was written anywhere. Most already had a
 home; the classes that recurred with their home loaded went to the action-time design plan as
 evidence, and others went to their homes in oaknational pull request 1106. Four lessons whose
-home is a directive, and one for the next doctrine pull request, are in the pending-graduations
-register. The commits and the homes are the record of what went where.
+home is a directive, and one more, went to the pending-graduations register and landed the same
+day in pull requests 1107 and 1108. The commits and the homes are the record of what went where.
 
 Corrected the same day: the rotation ran before every bullet had a verdict. A walk of the
 archive afterwards, bullet by bullet, found eleven lessons with no home and one friction
-unregistered. The eleven are in `distilled.md` and the friction is F-304. "Its lessons are
-homed" is true once those eleven are placed.
+unregistered. The eleven went to `distilled.md` and landed in pull request 1109, and the
+friction is F-304.
 
 ## 2026-11-28 — Leopard seeks Whisper (89d5c1): the consolidation's own lessons
 
 - **Surprise:** the register, the distilled file and the open questions all read zero at
-  open, and the pass still had fifty per-user memory entries, a 623-line napkin and a comms
+  open, and the pass still had fifty per-user memory entries, a 631-line napkin and a comms
   window to read. The three zeros are the top of the staircase and say nothing of the
   buffers below it.
 - **Surprise:** of the forty-five indexed per-user memory entries, eighteen already had
@@ -209,5 +209,6 @@ Written at the owner's word to prepare for a compaction and stop. The seat stays
   four). The owner's words supported a smaller claim, and the smaller claim changed one
   paragraph.
 - **Tool feedback:** `merge-bot pull-request` has no verb to edit a description, so a stale
-  description is corrected by a comment. The claims heartbeat needs `--active` and `--now`
-  and its usage line is the only place that says so.
+  description is corrected by a comment. The claims heartbeat needs `--now` and its usage
+  line is the only place that says so; I also passed `--active`, which the tool already
+  resolves, and first wrote that both were required.

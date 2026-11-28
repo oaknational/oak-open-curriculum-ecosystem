@@ -542,7 +542,8 @@ days after it was recorded; not bounded for this boundary. The thinking is in
 `.agent/reports/unguarded-acts-and-stale-entry-points-exploration-2026-11-28.md`.
 
 STATE, 2026-11-28, later (Leopard seeks Whisper, 89d5c1, a solo seat on the owner's machine, the dedicated
-consolidation the owner launched that day and ranked above the fold): the napkin of 2026-11-19 to
+consolidation the owner launched that day and ranked above the fold; the state at the seat's wrap before a
+compaction, superseded by the "evening" block below it wherever they differ): the napkin of 2026-11-19 to
 2026-11-28 and the Claude per-user memory are read and homed (pull request 1106, merged), the napkin is
 rotated, and the comms window since 2026-10-14 is read at its closeouts and owner words. The pass is not
 complete, and the seat wrapped before a compaction at the owner's word and stays live: five register
@@ -557,16 +558,16 @@ next seat does: the primary checkout goes back onto the live coordination branch
 `coordination-branch-24h-lifetime` stands; the owner's ruling by question prompt), and a hook-policy entry
 that refuses an agent's plain `git push` is the next small lane.
 
-STATE, 2026-11-28, evening (the same seat, after its compaction): four buffers were measured and are
-empty. Pending graduations read 0 by the fitness readout, `distilled.md` is empty, open questions are 0,
-and the Claude per-user memory index holds ten lines that stay by design. The napkin's rotation was made
-on the coordination branch of 2026-11-24 and reaches the default branch with that branch. Of the comms
-stream, the non-lifecycle events since 2026-10-14 are read whole and the lifecycle events are not. Pull requests 1107, 1108 (four directive
+STATE, 2026-11-28, evening (the same seat, after its compaction): pending graduations read 0 by the
+fitness readout, `distilled.md` holds no entry and open questions are 0. The Claude per-user memory index
+is down to the ten lines that stay by design (three private by the owner's word, seven pointers for other
+repositories). The napkin was rotated on the coordination branch of 2026-11-24. Of the comms stream, the non-lifecycle events since 2026-10-14 are read whole and the lifecycle events are not. Pull requests 1107, 1108 (four directive
 clauses) and 1109 (eleven lessons, and the owner's guidance that tracked text states what is true of every
 checkout) are merged and their lanes retired. Not done by this seat: the push guard (the owner decided it is
 conditional on the checkout having a bot configured; it is a code change with tests first), the Practice
-Core review and the oversized continuity records. The primary checkout holds the live coordination branch
-(the owner's ruling of 2026-11-28). The thread-register audit's findings
+Core review and the oversized continuity records. The owner ruled on 2026-11-28 that the primary
+checkout's own branch is the live coordination branch, as the rule `coordination-branch-24h-lifetime`
+says; the successor of the branch of 2026-11-24 is cut in the primary. The thread-register audit's findings
 for the owner (eight of the ten threads in the Active table are past the fourteen-day line) and the rest
 are in the same pickup block, under "AFTER THE COMPACTION". Pull request 1110 carried the job re-run route
 stated per checkout and a pointer in the Sonar rule.

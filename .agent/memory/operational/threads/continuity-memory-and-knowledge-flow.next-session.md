@@ -110,12 +110,12 @@ Read this block before the first act. The owner's launch word (2026-11-28, nativ
 verbatim: "This is a dedicated consolidation session. The goal is knowledge curation, never
 fitness numbers. Done means empty pending graduations and empty buffers: say those counts
 first in every report. This job is higher priority than the daily branch fold." The fold of
-`coordination/2026-11-24-a1ba48` is late by that ranking, for this session only, and pull
-request 1103 carries a comment saying so.
+`coordination/2026-11-24-a1ba48` was held behind the consolidation by that ranking, for this
+session only, and a comment on pull request 1103 said so.
 
 **AFTER THE COMPACTION (2026-11-28, the same seat, at the owner's word to continue).** This
-paragraph is the newest state and supersedes the wrap paragraphs and the first-acts list below
-wherever they differ. Context read 13.3 % and then 17.8 % at the first directive edit.
+paragraph is the newest state and supersedes the wrap paragraphs, the first-acts list and the
+finish list below wherever they differ. Context read 13.3 % and then 17.8 % at the first directive edit.
 
 Landed: pull request 1107 merged as `SHA:4f1d75ac3` (the follow-up rule and five
 checkout-level restatements); pull request 1108 merged as `SHA:a3347b5c2` (the four directive
@@ -180,9 +180,10 @@ holds 2,067 entries, the newest of 2026-11-24; one conversation file besides the
 The comms stream, as read by this seat: every one of the 90 non-lifecycle events created from
 2026-10-14 to 2026-11-28T15:18Z is now read whole, and the two closeout bundles they point at
 (untracked, of 2026-11-12 and 2026-11-15) are read whole. Most of what those closeouts called
-unlanded had been lifted by the consolidation of 2026-11-19. What had no home went to pull
-request 1110 (the pointer in the Sonar rule to the local scan recipe) and to the frictions
-register (F-309 to F-311). The 122 lifecycle events were not read, and no archive move was
+unlanded had been lifted by the consolidation of 2026-11-19. What had no home landed in pull
+request 1110, merged as `SHA:3b2ee8699` (the pointer in the Sonar rule to the local scan
+recipe, and the job re-run route stated per checkout), and in the frictions register (F-309 to
+F-311). The 122 lifecycle events were not read, and no archive move was
 run. Cursor's surfaces were looked at: no memory file exists for this repository, and its
 newest plan is of 2026-07-15, before the consolidations of September and October.
 
@@ -276,20 +277,25 @@ First acts after the compaction, in order, with the reason for the order:
    execution, and a Copilot review requested, since it is guard tooling.
 5. The audits (thread register, claims), the Practice Core review and the oversized records,
    each priced before it is opened.
-6. The primary checkout holds the live coordination branch (the owner's ruling below): the
-   successor of `coordination/2026-11-24-a1ba48` is cut in the primary by the fold skill's
-   step 9, the worktree `.claude/worktrees/coordination-2026-10-28-32c907` is removed, `main`
-   is merged into the coordination branch in the primary, and lanes are cut from
-   `origin/main` in worktrees.
+6. The owner's ruling below makes the live coordination branch the primary checkout's own
+   branch. It is carried out when the successor of `coordination/2026-11-24-a1ba48` is cut:
+   in the primary, by the fold skill's step 9, with the worktree
+   `.claude/worktrees/coordination-2026-10-28-32c907` removed. From then `main` is merged
+   into the coordination branch in the primary and lanes are cut from `origin/main` in
+   worktrees.
 
 **Counts** (the live readings are the register's and the files'): pending graduations 0 by
 the fitness readout, after the five entries this pass wrote landed in pull requests 1107 and
 1108; two slow-lane rows not due before 2026-12-15; distilled 0, after pull request 1109;
 open questions 0; the per-user memory index 10 lines, from 45;
-napkin rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole, archived
+napkin rotated (the window 2026-11-19 to 2026-11-28, 631 lines, read whole, archived
 byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
 
-**Finish list, in order** (a front not on it does not open until the list is changed here):
+**Finish list, in order, as it stood at the wrap** (history: the paragraphs under "AFTER THE
+COMPACTION" supersede it item by item. Since the wrap, item 2's eleven lessons landed in pull
+request 1109; item 3's open lines landed in 1107; Cursor in item 4 was looked at; item 5's
+events are read whole; item 6's directive edits landed in 1108; of item 7 the audits ran in
+part and the Practice Core review did not; item 8 is not started):
 
 1. Claude per-user memory, 50 files: DONE for this pass. Every entry is marked with its home
    or its supersession and its index line retired, except what stays by design (three private
@@ -364,8 +370,8 @@ education research library and to Castr's own frame. Entries that belong to othe
 (Castr, the library) stay in the buffer as pointers, since those repositories hold their own
 records. Entries held private by the owner's word stay.
 
-**Facts that shape the work.** The session opened on `main`; the live memory rides the
-coordination branch, in the worktree directory still named `coordination-2026-10-28-32c907`.
+**Facts that shaped the work.** The session opened on `main`; through this session the live
+memory rode the coordination branch in a worktree directory named `coordination-2026-10-28-32c907`.
 The context meter has no row for `claude-fable-5-2` (F-302) and reads from the primary
 checkout only (F-296). The world-return contract of the exploration report of 2026-11-28 names
 this seat: after the first push the forge's activity log names the bot, or the push guard

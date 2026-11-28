@@ -4996,18 +4996,19 @@ has not read the code behind any of them.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited (a seat's observation).
 
-### F-306 — `claims heartbeat` requires `--active` and `--now`, and its failure is easy to miss (2026-11-28)
+### F-306 — `claims heartbeat` requires `--now`, and its failure is easy to miss (2026-11-28)
 
 - **Source**: Leopard seeks Whisper (89d5c1), first-hand.
 - **Surface**: `agent-tools collaboration-state claims heartbeat`.
 - **Observed**: called with `--claim-id` alone it exits 2 with "missing required option
-  --now". The registry's path and the clock's time are both things the tool can derive, and
-  a seat that reads the result through a pipe sees exit 0.
-- **Expected**: `--active` defaults to the clone's registry and `--now` to the clock, as the
-  other claims verbs resolve the registry.
-- **Candidate cure**: default both; keep the flags for tests.
+  --now". The registry's path is resolved by the tool (a reviewer read
+  `withResolvedActive(heartbeatClaim)` in `cli-specs.ts`); the clock's time is not. A seat
+  that reads the result through a pipe sees exit 0.
+- **Expected**: `--now` defaults to the clock.
+- **Candidate cure**: default it; keep the flag for tests.
 - **Target surface**: agent-tools `collaboration-state`.
-- **Status**: open (one instance; the seat has not read the code).
+- **Status**: open (one instance; this entry first said `--active` was required too, which
+  the code does not support).
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-307 — two cases of the MCP host's `robots.txt` integration test timed out on a CI runner (2026-11-28)
