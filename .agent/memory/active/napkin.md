@@ -212,3 +212,32 @@ Written at the owner's word to prepare for a compaction and stop. The seat stays
   description is corrected by a comment. The claims heartbeat needs `--now` and its usage
   line is the only place that says so; I also passed `--active`, which the tool already
   resolves, and first wrote that both were required.
+
+## 2026-11-28 — Leopard seeks Whisper (89d5c1): the fold and the close of the pass
+
+- **What worked:** the fold skill's records pass. A read-only reviewer, given the fold's
+  diff and the day's merge commits, found eight slips in my records before the ready-mark,
+  and the fold pull request then drew no finding. Six of the eight were sentences that were
+  true when I wrote them and that a later merge of my own had made false.
+- **Pattern (my reading, one seat, one day):** I update the newest paragraph of a record and
+  leave the older paragraphs of the same record standing. The pickup block held a state
+  paragraph, a first-acts list, a counts line and a finish list, and each landing made me
+  correct one of the four. A record that states one fact in four places is corrected in one.
+- **Correction (the advisor, at the first "done"):** I wrote "the buffers are empty" into
+  the continuity index after checking my own pickup block and not the completion contract of
+  `consolidate-until-done`. Reading the contract opened two more pieces of work: the rest of
+  the comms extract with the two closeout bundles it pointed at, and the re-read of pull
+  request 1106's text.
+- **Surprise:** a seat's closeout event of 2026-11-12 said its lessons were not in any
+  tracked file because no coordination branch was live to carry them. The consolidation of
+  2026-11-19 had lifted most of them from an untracked bundle. Two of my probes for them
+  missed because the pattern was too narrow, and I began writing a lesson that was already
+  at line 947 of the gotchas reference.
+- **Observation:** the fold took 21.3 minutes from the ready-mark to the merge against the
+  owner's bound of ten. The checks took 10.8 of them and the tool's quiet window most of the
+  rest.
+- **Verdict on the pass, against the completion contract:** partial. Empty: the register,
+  the distilled file, the open questions. Read whole: the napkin, the per-user memory, the
+  non-lifecycle comms events since 2026-10-14. Not done: the Practice Core review
+  (`consolidate-docs` step 8), the oversized continuity records, the 122 lifecycle comms
+  events and their archive move, and checks 2 to 4 of the thread-register audit.

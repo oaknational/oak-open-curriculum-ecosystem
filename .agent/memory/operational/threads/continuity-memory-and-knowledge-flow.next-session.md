@@ -129,6 +129,16 @@ retired, `distilled.md` is empty, and the per-user memory index is at ten lines 
 by the owner's word, seven pointers for other repositories). No lane pull request of this seat
 is open and no lane worktree remains.
 
+The coordination branch of 2026-11-24 folded as pull request 1103 (`SHA:b9dec799e`). Its
+successor `coordination/2026-11-28-b9dec7` was cut in the primary checkout, which holds it
+from now on by the owner's ruling; the worktree that carried the old branch is removed and
+the old branch retired. The successor's standing draft is pull request 1111. A seat opening in
+the primary finds the live memory there. The pass's verdict against the completion contract
+of `consolidate-until-done` is partial: the register, the distilled file and the open
+questions are empty and the napkin, the per-user memory and the non-lifecycle comms events are
+read whole; the Practice Core review, the oversized continuity records, the lifecycle comms
+events with their archive move, and checks 2 to 4 of the thread-register audit are not done.
+
 One CI run on 1109 failed on a timeout in an unchanged test (F-307). This checkout's bot is
 not granted the permission to re-run a job (the mint was refused with 422), so the run was
 re-triggered by an empty commit; the reference page that says the installation holds that
@@ -375,9 +385,8 @@ memory rode the coordination branch in a worktree directory named `coordination-
 The context meter has no row for `claude-fable-5-2` (F-302) and reads from the primary
 checkout only (F-296). The world-return contract of the exploration report of 2026-11-28 names
 this seat: after the first push the forge's activity log names the bot, or the push guard
-becomes urgent. The seat's working table is in the instance tier,
-`.agent/state/collaboration/consolidation-2026-11-28/working-table.md`; it is reasoning and is
-deleted at the close.
+becomes urgent. The seat's working table was reasoning in the instance tier and was deleted
+after the eleven lessons it found had merged.
 
 ### 2026-09-25 — the dedicated consolidation of Myrtle turns Canopy (bf4957): the pickup block
 
