@@ -4876,3 +4876,216 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: agent-tools CLI (`merge-bot`, `pr-watch`).
 - **Status**: closed 2026-11-21, by oaknational#1041 and oaknational#1043.
 - **Owner direction status**: owner-directed (2026-11-20).
+
+Entries F-299 to F-303 were registered at the dedicated consolidation of 2026-11-28 from the
+napkin of 2026-11-19 to 2026-11-28. Each states what a seat observed; the consolidating seat
+has not read the code behind any of them.
+
+### F-299 — a review whose summary carries the objection and opens no thread reads to the merge tool as settled (2026-11-23)
+
+- **Source**: the napkin block "after the pass" of 2026-11-23 (Petrel mends Pinnacle, ea9cea),
+  on oaknational#1099.
+- **Surface**: `agent-tools merge-bot merge` (the reviewer leg).
+- **Observed**: a Copilot review put its one objection in the summary body ("needs a closer
+  look") with no thread; the tool settled and merged. The objection was right. The seat had
+  started the tool before the review existed.
+- **Expected**: a summary whose verdict line asks for changes or a closer look holds the merge
+  until the seat records a disposition for it.
+- **Candidate cure**: read the summary's verdict line where the reviewer writes one; until
+  then the seat's order is mark ready, wait for the review, read its body, start the tool
+  (the pull-request lifecycle skill's "A review row is not a review").
+- **Target surface**: agent-tools CLI (`merge-bot`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-300 — nothing records or checks that the removed-lines sweep ran before a merge (2026-11-24)
+
+- **Source**: the napkin block of 2026-11-24 to 2026-11-28 (Wyvern tracks Draught, fefee9), on
+  oaknational#1104 and oaknational#1105.
+- **Surface**: the pull-request lifecycle skill's merge-base deletion sweep; `merge-bot merge`.
+- **Observed**: the seat ran the merge tool on two pull requests without the sweep the skill
+  requires before any merge. Read afterwards, every removed line was intended.
+- **Expected**: a merge does not start without the sweep's result on record.
+- **Candidate cure**: the merge tool prints the removed-line count against the merge base and
+  the paths that carry them, and takes an acknowledgement, so the sweep is something the tool
+  shows and not something the seat remembers.
+- **Target surface**: agent-tools CLI (`merge-bot`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-301 — `review-cost survey` misses a cured round and lists pull requests its window never touched (2026-11-20; 2026-11-24)
+
+- **Source**: the napkin blocks of 2026-11-20 (Sandpiper guards Wind, 690653) and of 2026-11-24
+  to 2026-11-28 (Wyvern tracks Draught, fefee9).
+- **Surface**: `agent-tools review-cost survey`.
+- **Observed**: the survey counted no round on oaknational#1033, where a review raised two
+  findings that a push cured (the ledger row says so). A survey since 2026-11-24 listed ten
+  closed pull requests the session never reviewed, one priced as exhausted from its own
+  history: deleting a head branch bumps the closed pull request's update time.
+- **Expected**: a round with findings cured by a push is counted, and a survey's window is
+  read from review and push activity, not from the pull request's update time.
+- **Candidate cure**: select by the newest review, comment or push inside the window.
+- **Target surface**: agent-tools CLI (`review-cost`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-302 — `session-metadata` has no window row for `claude-fable-5-2` (2026-11-28)
+
+- **Source**: the dedicated consolidation of 2026-11-28 (Leopard seeks Whisper, 89d5c1), first
+  hand: the command printed "unknown model: claude-fable-5-2 (no window size registered)" and
+  exited 2.
+- **Surface**: `agent-tools session-metadata` (the model window registry); the same class as
+  F-191.
+- **Observed**: no percentage is available, so the 30 % check of `directive-file-context-budget`
+  has no reading. The seat read the used tokens with a registered model id as a stand-in, from
+  the primary checkout (F-296), and treated directive edits as gated.
+- **Expected**: the registry carries a row for each model the harness reports, or the command
+  prints the used tokens with the window marked unknown and exits 0.
+- **Candidate cure**: add the row; and print used tokens for an unregistered model.
+- **Target surface**: agent-tools session-metadata.
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-303 — the permission layer refuses a forced local branch delete that the owner has named (2026-11-04; 2026-11-23)
+
+- **Source**: the napkin block "after the pass" of 2026-11-23 (Petrel mends Pinnacle, ea9cea)
+  and the per-user memory entry of 2026-11-04 on deleting integrated branches.
+- **Surface**: the Claude Code permission layer and the repository's command guard, on
+  `git branch -D`.
+- **Observed**: the owner's explicit word to delete named abandoned branches did not lift the
+  refusal; the command went back to the owner to run. `merge-bot retire` deletes a merged
+  branch and refuses an unmerged one, so an abandoned branch has no agent route.
+- **Expected**: a branch the owner has named as abandoned can be deleted by the seat through a
+  tool that records the owner's word.
+- **Candidate cure**: a `merge-bot retire --abandoned` form that takes the pull request or the
+  owner's word as its evidence and deletes local and remote names; no guard is weakened.
+- **Target surface**: agent-tools CLI (`merge-bot retire`).
+- **Status**: open.
+- **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-304 — a commit subject with the breaking-change marker passed the local version guard (2026-11-20)
+
+- **Source**: the napkin block of 2026-11-20 (Sandpiper guards Wind, 690653); registered at the
+  wrap of 2026-11-28, found by the bullet-by-bullet walk of the archived napkin.
+- **Surface**: the commit-message hook `prevent-accidental-major-version`.
+- **Observed**: a subject written `refactor!` on the owner-gates removal passed the hook; the
+  seat reworded it before the push. The seat recorded that it had not checked whether the hook
+  should have refused it, and the consolidating seat has not read the hook's code either.
+- **Expected**: unknown until the hook is read: either it refuses a `!` marker on a type that
+  the release configuration maps to a major version, or the marker on `refactor` does not
+  produce a major and the pass was correct.
+- **Candidate cure**: read the hook and the release configuration; if the marker can produce a
+  major release, add the case with a test.
+- **Target surface**: agent-tools `version-guard`.
+- **Status**: open (unverified; one instance).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-305 — `merge-bot pull-request` cannot edit a pull request's description (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand, oaknational pull request 1107.
+- **Surface**: `agent-tools merge-bot pull-request`.
+- **Observed**: the verbs are open, comment, reply, resolve, ready, request-review, close and
+  dispatch-workflow. A description written at the first commit went stale after two more
+  commits, and the only bot-route correction was a comment under it. A seat recorded the same
+  gap on 2026-11-22 in a closeout event and on a pull request's thread only.
+- **Expected**: a verb that replaces the body from a file, under the same token scope as
+  `open`.
+- **Candidate cure**: `edit --pr <n> --body-file <path>` (and `--title`), with the refusals
+  `open` already has for an empty file.
+- **Target surface**: agent-tools `merge-bot`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-306 — `claims heartbeat` requires `--now`, and its failure is easy to miss (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand.
+- **Surface**: `agent-tools collaboration-state claims heartbeat`.
+- **Observed**: called with `--claim-id` alone it exits 2 with "missing required option
+  --now". The registry's path is resolved by the tool (a reviewer read
+  `withResolvedActive(heartbeatClaim)` in `cli-specs.ts`); the clock's time is not. A seat
+  that reads the result through a pipe sees exit 0.
+- **Expected**: `--now` defaults to the clock.
+- **Candidate cure**: default it; keep the flag for tests.
+- **Target surface**: agent-tools `collaboration-state`.
+- **Status**: open (one instance; this entry first said `--active` was required too, which
+  the code does not support).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-307 — two cases of the MCP host's `robots.txt` integration test timed out on a CI runner (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand, the failed job's log read; oaknational
+  pull request 1109, commit `SHA:31247cfab`, a prose-only change.
+- **Surface**: `apps/oak-curriculum-mcp-streamable-http/src/robots-txt.integration.test.ts`.
+- **Observed**: the first two cases failed at 5,024 ms and 5,001 ms against the five-second
+  test timeout, and the third passed at 3,049 ms; the last three took 7 to 11 ms. The same
+  file passed on the commit before and on the default branch. One red run among the forty
+  most recent runs of the workflow.
+- **Expected**: the test's result does not depend on the runner's load.
+- **Candidate cure**: unknown until the file is read with its helper: the first cases look as
+  though they pay for building the application. The disposition in
+  `docs/engineering/testing-patterns.md` §Flaky-Test Disposition applies (fix what the test
+  couples to, never a retry or a longer timeout).
+- **Target surface**: the MCP app's test helpers.
+- **Status**: open (one instance; the seat read the log and not the test's helper).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-308 — the merge-bot reference and the pull-request skill state one installation's Actions permission as every checkout's (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand.
+- **Surface**: `.agent/reference/merge-bot.md` ("The installation holds `actions: write`") and
+  `pr-lifecycle` ("The bot re-runs the failed job under its `workflow-dispatch` scope").
+- **Observed**: in this checkout `merge-bot mint-token --scope workflow-dispatch` was refused
+  with HTTP 422, "The level of access for permissions requested are not granted to this
+  installation". The seat fell back to an empty commit pushed by the bot.
+- **Expected**: the tracked text says the re-run route exists where the checkout's bot is
+  granted Actions write, and names the empty-commit route otherwise; which installation holds
+  what is a fact of the checkout.
+- **Candidate cure**: restate both passages by the owner's guidance of 2026-11-28 (tracked
+  text states what is true of every checkout); a `rerun --job <id>` verb that mints at that
+  scope and refuses with the reason when the grant is absent.
+- **Target surface**: `.agent/reference/merge-bot.md`, `pr-lifecycle`, agent-tools `merge-bot`.
+- **Status**: open (one instance). The two passages are restated in oaknational pull request
+  1110; the verb is not built.
+- **Owner direction status**: unsolicited (a seat's observation; the guidance it applies is
+  owner-directed).
+
+Entries F-309 to F-311 were registered on 2026-11-28 from closeout events and two untracked
+closeout bundles of 2026-11-05 to 2026-11-15. Each states what another seat observed; the
+consolidating seat has not reproduced any of them.
+
+### F-309 — an owner-run `pnpm check` failed in vitest with ENOTEMPTY on the root cache directory (2026-11-05)
+
+- **Source**: the closeout event of Elder rides Topsoil (65857c), 2026-11-06.
+- **Surface**: vitest's cache under the root `node_modules/.vitest-cache`.
+- **Observed**: the run failed on the removal of that directory with ENOTEMPTY. The seat
+  recorded that no tracked configuration names the directory.
+- **Expected**: two test processes do not share and remove one cache directory.
+- **Candidate cure**: unknown; find which workspace's vitest writes to the root cache.
+- **Target surface**: the workspaces' vitest configuration.
+- **Status**: open (one instance, on a branch since merged; not reproduced).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-310 — the lint rule against shell-form process launches does not see a re-export (2026-11-12)
+
+- **Source**: the closeout bundle of Hydra holds Lightyear (d827c5), 2026-11-12.
+- **Surface**: `@oaknational/no-shell-form-process-launch` in the estate's ESLint plugin.
+- **Observed**: the rule does not catch `export * from 'node:child_process'`, so a module
+  that re-exports the process API hands `exec` to its importers unseen.
+- **Expected**: the rule flags the re-export, or the limit is stated where the Sonar policy
+  names the rule as its substitute check.
+- **Candidate cure**: a case for `ExportAllDeclaration` with a test.
+- **Target surface**: the ESLint plugin package.
+- **Status**: open (one instance; the seat has not read the rule).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-311 — a full local Sonar scan logged an invalid UTF-8 Protobuf message twice (2026-11-15)
+
+- **Source**: the closeout bundle of Hydra holds Lightyear (d827c5), 2026-11-15.
+- **Surface**: the Sonar scanner on a local verbose scan.
+- **Observed**: "Failed to deserialize Protobuf message: Protocol message had invalid UTF-8",
+  twice in one scan. It raised no project warning and was not investigated.
+- **Expected**: unknown.
+- **Candidate cure**: none proposed; read the log around the two lines on the next local scan.
+- **Target surface**: the analyser, or a file it reads.
+- **Status**: open (one instance; no effect observed).
+- **Owner direction status**: unsolicited (a seat's observation).

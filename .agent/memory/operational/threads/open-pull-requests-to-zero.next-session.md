@@ -24,6 +24,8 @@ the writes it lacked; then start the analyser plan's units. Owning plans:
 | --- | --- | --- | --- | --- | --- | --- |
 | Smelter herds Basalt | claude-code | claude-fable-5-1 | 871ba4 | solo seat (its own Director): the analyser triage and plan, the drain of the open pull requests, the merge-bot write command; delegated three bounded implementer agents and one security read in-session; then the analyser plan's remainder as one lint pull request, six lane agents' cures verified and corrected by the seat (2026-11-01 to 2026-11-02) | 2026-10-27 | 2026-11-02 |
 | Sandpiper guards Wind | claude-code | claude-opus-5-5 | 690653 | solo seat (its own Director), implementer on the lint lane: assessed the unpushed series, pushed it, landed items 13 and 14 and merged 375; archived the two expired-gate plans; ran the Oak 1.186.4 sync through carrier 376 (2026-11-03); the later carriers, oaknational#1023 to its merge, the fork to a mirror and the first Oak pull requests as Oak's bot (to 2026-11-19; claude-fable-5-2 from 2026-11-18) | 2026-11-03 | 2026-11-19 |
+| Petrel mends Pinnacle | claude-code | not recorded (the seat's records name no model) | ea9cea | solo seat on the owner's machine: the pickup of 2026-11-22 (five pull requests merged, the estate's own at zero), the dependency-currency pass of 2026-11-23, the limit and waiting-line changes to the merge tool, and the watcher rule of 2026-11-24; row added on 2026-11-28 by Leopard seeks Whisper (89d5c1) from that seat's napkin blocks and comms events, at the next seat's note that the table lacked it | 2026-11-22 | 2026-11-24 |
+| Wyvern tracks Draught | claude-code | claude-fable-5-2 | fefee9 | solo seat on the owner's machine: a review of the estate at the owner's word, then the Director handoff's state emptied, the knip gate cure (1104), the cleanup of merged and named-abandoned branches, and the push hook's handling of deletions with its rule (1105), all on 2026-11-24; the wrap for a handoff on 2026-11-28 | 2026-11-24 | 2026-11-28 |
 
 ## Lane state at 2026-10-27 (the owner's compaction word; the 2026-10-28 state below supersedes it where they differ)
 
@@ -2871,3 +2873,233 @@ comment and a security assumption nobody had read to its far end (the security r
 meant (the owner). The seat caught a floor named from memory, a finding written into a
 public record, and a counter read at zero. The pattern is counts, lists and scopes stated
 by this seat.
+
+### Update 2026-11-24, afternoon: a review of the estate, a gate cure and a cleanup (Wyvern tracks Draught, fefee9)
+
+The owner asked for a review of the repository, the plans and the handoff, then gave each
+item below as an instruction in session. This seat ran on the owner's machine; the cloud
+session the handoff above describes folded 1091 and opened the standing draft 1103.
+
+**Correction to the handoff above.** "The coordination draft 1091 stands" is no longer
+true: 1091 merged on 2026-11-24 at 10:36Z, and the live coordination branch is
+`coordination/2026-11-24-a1ba48`, draft 1103.
+
+**The Director handoff's state section is emptied.** The blocks it held, the newest of
+2026-11-04, are byte-identical in
+`archive/director-handoff-current-handoff-state-2026-11-24.md`. The Director Brief stays.
+The seat read "empty the director handoff" as the state section, since the file's own
+disposition line keeps the Brief; the owner was told and did not correct it.
+
+**The knip gate was failing in the primary checkout, and is cured (1104, `6ae4ee780`).**
+Knip's MCP plugin read the git-ignored `.mcp.json`. A checkout that had one saw `mcpjam`
+as used and failed on the `@mcpjam/cli` ignore; CI and a fresh worktree had none and
+needed it. The plugin is now given the two tracked client configs. Copilot's one finding,
+that the tracked `.codex/config.toml` names an `mcpjam` server, was tested and not
+upheld: the file names none.
+
+**Branches deleted from origin at the owner's word**, verbatim: "all provably merged or
+explicitly abandoned branches and worktrees should be deleted". Each tip, for recovery:
+
+- Abandoned, each with only closed pull requests: `docs/first-class-copilot-agent-support`
+  at `4ead1345b` (522, 708, 777); `feat/mcp-103-content-workspace` at `04b91b02e` (956);
+  the MCP-372 hub-demo conformance branch at
+  `30d0e81c5` (644, 779, 806); the MCP-487 numeric-input branch at
+  `9b6da6178` (752); `fix/chatgpt-oak-mcp-config` at `b6d0a3ef8` (1001), which the owner
+  named abandoned by word. The first four the owner deleted by command.
+- Merged, each tip an ancestor of `main`: `agent/n8n-practice-comparative-research` and
+  `agent/persistent-reflex-layer-report` (both at `f0de159eb`), and
+  the next-steps note branch of 2026-08-04 (pull request 765) at `5f7d656b2`.
+- Locally: the `deps-currency` worktree removed without force (its ignored files were
+  build output, fetched assets and a `.env.local` identical to the primary's); the local
+  branches `engraph` and the knip lane's, both merged.
+- Left: `claude/objective-nightingale-b4ba25`, merged, a colleague's.
+
+**Two faults of this seat, both told to the owner.**
+
+- Every push this seat made before the hook lane's went out by plain `git push`, which
+  uses the keychain credential of the checkout's owner. GitHub's activity log names the
+  owner as the actor for the knip lane's branch creation and the four deletions the seat
+  made; the seat's one push to the coordination branch went the same way. The commits are the bot's. The route is `merge-bot push`
+  (`pr-lifecycle`, the push step), used from that point.
+- The merged branches were deleted by `git push --delete`. `merge-bot retire` existed and
+  `pr-lifecycle` names it as the only route. The seat had read neither skill before
+  acting. Each push-delete ran the full pre-push gate, and the first was refused by the
+  knip fault above, which is how that fault was found.
+
+**In flight when this was written.** The lane `feat/push-hook-handles-deletions`, at the
+owner's word: the pre-push hook reads the pushed refs first, passes a deletions-only push
+with no gate and refuses a push that deletes a ref and sends commits; the new rule
+`deletions-never-ride-a-push`. The owner also chose, by question prompt, an agent-tools
+command for deletion. That choice was made before the seat found `merge-bot retire`, so
+what remains to build is the case `retire` refuses, a branch that is abandoned and not
+merged, and its scope goes back to the owner before any code.
+
+**Still standing.** Deep consolidation is due (the napkin at 498 lines against a limit of
+300). The coordination worktree's directory is named for 2026-10-28 while it holds the
+2026-11-24 branch. The owner names the next feature; the candidates on record are the
+Attendant Workflow's step 2 and the decoupling of the thin Oak apps.
+
+**Later the same afternoon: the hook lane landed (1105, `68ce7de7e`).** The pre-push hook
+reads the pushed refs before any gate: a deletions-only push passes with no gate, and a
+push that deletes a ref and sends commits is refused under the new rule
+`deletions-never-ride-a-push`. The classifier is `agent-tools/src/push-shape/`. Two things
+the lane met on the way:
+
+- The family-conformance leg refused the first push: `.husky/pre-push` must be the same
+  bytes as `.agent/family/typescript/hooks/pre-push`. The owner, asked nothing, said of
+  the fork the same hour: "the Engraph fork is reduced to a simple mirror of the Oak fork,
+  it does not require any consideration". So this repository is the whole family.
+- Copilot's one finding was upheld: husky runs the hook under `sh -e`, so a status read
+  from `$?` on the line after a failing step is never reached. Each status in the hook,
+  the secret scan's and the cost gate's included, is now caught with an or-list.
+
+The lane was pushed with `merge-bot push` and its branch retired with `merge-bot retire`.
+The merge-base deletion sweep of `pr-lifecycle` was not run before either merge of this
+seat (1104, 1105); read afterwards, every removed line of both is an intended edit.
+
+**No command for abandoned branches: the owner's decision.** `merge-bot retire` covers a
+merged branch, so what remained of the deletion command chosen by question prompt was a
+branch that is abandoned and not merged. Told that, the owner said, verbatim: "we won't
+build a command for abandoned branches, it is higher risk and rare, so it is best handled
+carefully and on an individual basis". Nothing is built and nothing is owed. An abandoned
+branch is assessed one at a time, named abandoned by the owner, and its tip recorded
+before it is deleted; how each is deleted is settled with the owner at the time.
+
+### Handoff 2026-11-28: the seat ends and a fresh session takes over (Wyvern tracks Draught, fefee9)
+
+_Re-trued the same day by the next seat (Leopard seeks Whisper, 89d5c1); the block below is
+left as written._ Four things in it have changed. The owner launched a dedicated
+consolidation and ranked it above the fold, so the fold is not the first act; the
+consolidation's pickup block is in the thread record `continuity-memory-and-knowledge-flow`.
+The owner ruled by question prompt that the coordination branch is the primary checkout's own
+branch, as the rule `coordination-branch-24h-lifetime` says, so the fold's successor gets no
+worktree directory: the primary re-homes onto it and the coordination worktree is removed
+(the steps are in that pickup block). The opener's step 2 was rewritten in pull request 1107,
+not as proposed below: the owner corrected "GitHub writes go out as Oak's bot" the same day,
+and the merged step names the route the checkout's identity configuration names. The lane's
+thread record is re-trued to match. The push guard this block's report proposes is decided:
+the owner chose to build it as the next small lane, conditional on the checkout having a bot
+configured.
+
+The owner asked on 2026-11-28 for a full handoff to a fresh session. Nothing of this seat's
+is in flight: no lane, no claim, no worktree but the coordination one, and no open pull
+request but the coordination draft 1103. The afternoon of 2026-11-24 is the block above.
+This block holds what the wrap found and what the next seat needs first.
+
+**Where this record is.** It is on the coordination branch `coordination/2026-11-24-a1ba48`
+(draft 1103) and not on `main`. A session that starts on `main` reads the handoff of
+2026-11-24 to a cloud session as the newest state, and that state is four days and two
+merged pull requests old. Start in the coordination worktree, or fold first.
+
+**First acts, in order.**
+
+1. Fold the coordination branch (`coordination-fold`). It carries the records of
+   2026-11-24 and of this wrap, so it has work to fold and is past its guide clock. The
+   successor's worktree directory takes its date from the new cut, which ends the mismatch
+   between the directory named for 2026-10-28 and the branch it holds.
+2. After the first push, read the forge's activity log
+   (`gh api repos/<owner>/<repo>/activity`). The actor is the bot.
+3. The owner names the feature.
+
+**Routes for the first write of each kind**, since this seat learnt each by getting it
+wrong. A push is `merge-bot push --branch <name>`. A merged remote branch is deleted with
+`merge-bot retire --branch <name>`. A pull request is opened, commented on, replied to,
+resolved and merged with `merge-bot pull-request <verb>` and `merge-bot merge`. Before a
+merge comes the sweep of removed lines in `pr-lifecycle`. A plain `git push` from an
+agent's shell succeeds, under the sign-in of the checkout's owner. An unmerged branch is
+deleted only after the owner names it abandoned, and how is settled with the owner then.
+
+**Correction: the Attendant lane's step 2 does not have a ready entry point.** This seat
+said three times on 2026-11-24 that it did, having checked that the opener exists
+(`.agent/prompts/agentic-engineering/attendant-mechanism-step.prompt.md`, written
+2026-11-12). Step 2 of the opener's numbered list predates the reunification of 2026-11-18
+and the push ruling of 2026-11-22. As written:
+
+> Work on this session's designated branch from the tip of origin/engraph, commit the
+> registration, push, and open a draft pull request against engraph using the repository's
+> template. GitHub writes go out under my account: mark them as agent-authored, and never
+> submit a review.
+
+What the same step says under today's state, for the owner to accept or reword, since the
+opener is the owner's message:
+
+> Work in a lane worktree on a branch cut from the tip of origin/main, commit the
+> registration, push with merge-bot push, and open a draft pull request against main with
+> merge-bot pull-request open, using the repository's template. GitHub writes go out as
+> Oak's bot, and the description says an agent wrote and opened it. Never submit a review.
+
+The lane's thread record says the old thing in one line ("A new session works on its own
+designated branch from `engraph`"). Neither file is changed by this wrap: both are work
+products on `main`, and a change to them is a lane's. Two more live files carry one
+forward instruction each that names `origin/engraph`: `cloud-environment.md` (the range of
+a first push) and the plan `write-list-residue-and-notebook-close` (its slice 2w). The
+other matches for that ref under `.agent` and `docs` are history.
+
+**Read on 2026-11-28, each first-hand.**
+
+- No review and no comment reached 1104 or 1105 after their merges. On 1105, the second
+  commit `555ff60ef`, which cures Copilot's finding, was reviewed by nobody: Copilot's one
+  review is of `6199ccbc7`, and the `claude` reviewer posted "Code review skipped" on both
+  pull requests for want of usage credit, which is no review.
+- The checks on the merge commit of 1105 are 19 passed and 2 skipped. The tip of `main` is
+  the release commit after it, where three analysis checks passed and the other 25 jobs
+  report skipped.
+- The guess in the message of commit `db93f438e` is true: the link validator leaves archive
+  directories out of its path set
+  (`agent-tools/src/validators/markdown-links/validate-markdown-links-helpers.ts`, the
+  excluded segments), so a link into one reads as a missing target.
+- Every merged branch on origin but one is deleted; the one is the colleague's branch named
+  above. The ten merged bot branches this seat listed for deletion on 2026-11-24 and then
+  found gone had each been deleted by the bot at its merge, on 2026-11-23 and the morning
+  of 2026-11-24, before the session opened: the activity log dates each. The seat's first
+  listing read remote refs that had not been pruned. They are current now (54 heads on
+  origin, 54 in the clone); list remote branches with `git ls-remote --heads origin`.
+- This seat's writes under the owner's sign-in on 2026-11-24, by the activity log, are six:
+  one push to the coordination branch at 15:42Z, the creation of the knip lane's branch at
+  15:51Z, three deletions at 17:21Z and one at 17:24Z. The four deletions at 15:42Z were
+  the owner's own command.
+- Nothing runs under this seat: no scheduled prompt, no subagent, no watcher, no monitor.
+
+**Six unmerged branches this seat's review of 2026-11-24 did not list.** Each was last
+committed to under the owner's name and has no open pull request; its pull requests are
+closed, and one branch also has an early merged one. They are the same kind as the five
+the owner named abandoned on 2026-11-24, and they wait on the same word, one at a time.
+Each tip, for recovery:
+
+| Branch | Tip | Pull requests |
+| --- | --- | --- |
+| `chore/aip-131-primary-estate-snapshot` | `f979572e5` | 395 closed |
+| `docs/agent-operability-deferred-work-map` | `171965d0c` | 264 and 400 closed |
+| `docs/copilot-cli-practice-citizenship` | `f96149836` | 529 merged; 567, 707 and 776 closed |
+| `fix/claude-hook-hardening` | `c4fae0b83` | 403, 705 and 778 closed |
+| the commit-queue routing branch named for the owner | `26709b7ee` | 673 closed |
+| the MCP-506 spike-plan branch named for the owner | `cdf422566` | 774 closed |
+
+Six branches under `gh-readonly-queue/main/`, dated 2026-07-20, are also on origin. The
+forge's merge queue made them and left them.
+
+**What this seat did not do.** It posted no comms event, armed no watcher and wrote no
+napkin line until this wrap, after telling the owner on 2026-11-24 that a watcher and a
+team-start report were due once it took work. The claims registry carried its two lanes.
+The one peer on the stream, working in another repository, stopped its own watcher at
+16:46Z after three quiet periods, in which this seat merged 1104.
+
+**Where the rest is.** The lessons are in the napkin, under this seat's name and the dates
+2026-11-24 to 2026-11-28. A letter to the next seat is
+`.agent/experience/2026-11-28-wyvern-tracks-draught-the-letter-i-did-not-read.md`. The
+letter it answers, on whose name a push carries, is
+`.agent/experience/2026-11-22-petrel-mends-pinnacle-whose-name-was-on-the-push.md`.
+
+**Proposals, none built.** The reasoning, with a warrant and a falsifier for each, is in
+`.agent/reports/unguarded-acts-and-stale-entry-points-exploration-2026-11-28.md`.
+
+1. Rewrite the opener's step and the thread record's branch line before the opener is sent.
+2. One entry in the hook policy (`.agent/hooks/policy.json`) that refuses an agent's plain
+   `git push` and names the bot's routes. Two seats, two days apart, pushed under the
+   owner's sign-in, with the lesson written down between them.
+3. No new rule.
+
+**Still standing.** Deep consolidation is due and is not bounded for this boundary: the
+napkin is past its limit and this wrap adds to it. The owner names the next feature; the
+candidates on record are the Attendant lane's step 2, the decoupling of the thin Oak apps,
+and the two tickets MCP-985 and MCP-978.

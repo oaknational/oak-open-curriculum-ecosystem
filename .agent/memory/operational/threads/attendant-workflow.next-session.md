@@ -53,7 +53,9 @@ thread record existed.
   archives and the run-by-run rows of the Cricket tallies were not read; a reader fan-out was
   designed, reviewed and not launched (the owner, 2026-11-12: "Agreed on both, no fan-out;
   carry on with questions 4 and 5"); the feasibility check is one trial.
-- Branch: none held. A new session works on its own designated branch from `engraph`.
+- Branch: none held. A new session works in a lane worktree on a branch cut from the
+  default branch, and pushes by the route its checkout's identity configuration names
+  (re-trued 2026-11-28; the line named the fork's old default branch).
 - Team expectation: solo cloud seat, the owner as design partner.
 - Acceptance bar for the next session: the step's delivery node, brought to the owner, saying
   what the mechanism has to do, how it will be tested against the scenarios before anything is
