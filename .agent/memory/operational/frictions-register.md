@@ -4962,3 +4962,20 @@ has not read the code behind any of them.
 - **Target surface**: agent-tools CLI (`merge-bot retire`).
 - **Status**: open.
 - **Owner direction status**: unsolicited (a seat's tool friction).
+
+### F-304 — a commit subject with the breaking-change marker passed the local version guard (2026-11-20)
+
+- **Source**: the napkin block of 2026-11-20 (Sandpiper guards Wind, 690653); registered at the
+  wrap of 2026-11-28, found by the bullet-by-bullet walk of the archived napkin.
+- **Surface**: the commit-message hook `prevent-accidental-major-version`.
+- **Observed**: a subject written `refactor!` on the owner-gates removal passed the hook; the
+  seat reworded it before the push. The seat recorded that it had not checked whether the hook
+  should have refused it, and the consolidating seat has not read the hook's code either.
+- **Expected**: unknown until the hook is read: either it refuses a `!` marker on a type that
+  the release configuration maps to a major version, or the marker on `refactor` does not
+  produce a major and the pass was correct.
+- **Candidate cure**: read the hook and the release configuration; if the marker can produce a
+  major release, add the case with a test.
+- **Target surface**: agent-tools `version-guard`.
+- **Status**: open (unverified; one instance).
+- **Owner direction status**: unsolicited (a seat's observation).

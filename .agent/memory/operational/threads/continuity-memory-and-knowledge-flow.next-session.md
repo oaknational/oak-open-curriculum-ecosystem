@@ -113,9 +113,59 @@ first in every report. This job is higher priority than the daily branch fold." 
 `coordination/2026-11-24-a1ba48` is late by that ranking, for this session only, and pull
 request 1103 carries a comment saying so.
 
+**AT THE WRAP OF 2026-11-28 (the owner's word: prepare for a compaction, then stop; the seat
+stays live and continues at the owner's next message).** Read this paragraph and the next
+before anything else in the block.
+
+State, each read first-hand at the wrap. `main` is at `SHA:6d69807f0` (pull request 1106
+merged) and the primary checkout holds it, clean. The coordination branch's records are
+pushed. Pull request 1107 (`docs/consolidation-2026-11-28-follow-ups`, one commit
+`SHA:1b933ff03`, four files, worktree `.claude/worktrees/consolidation-2026-11-28-b`, built)
+is a DRAFT on purpose: it was opened at the compaction word as the work-safety floor, and it
+is not marked ready, so no review has started. Claim `9da37f73` is held. No monitor, loop,
+cron or subagent of this seat is alive, and none needs re-arming: the session is solo.
+
+First acts after the compaction, in order, with the reason for the order:
+
+1. Read the context figure twice, a few calls apart (the command is under "Facts that shape
+   the work"; run it from the primary checkout with the stand-in model id). If it reads below
+   30 %, the four directive entries in the register come first, because the reading only
+   rises: read each target directive passage, write the clause, remove the entry by its exact
+   title, and read the register's count from the fitness readout. Directive edits ride a lane
+   pull request of their own.
+2. Pull request 1107: mark ready, wait for the review, read its body, run the removed-lines
+   sweep, merge. Then remove the register entry "An item on a pull request's follow-up list is
+   an observation…" by its exact title and retire the per-user memory line "Do nothing is an
+   owner option…".
+3. The next doctrine pull request: the eleven lessons in `distilled.md` and the two
+   corrections named there, each after reading its candidate home; and one sentence in
+   `consolidate-docs` step 6 (the rotation record states the napkin's bullet count and the
+   count of verdicts, both run by command). Its description asks the reviewer for
+   contradictions with standing rules, which the author's own search does not find.
+4. The push guard, at the owner's decision: one hook-policy entry that refuses an agent's
+   plain `git push` and names `merge-bot push` and `merge-bot retire`. Before code, verify and
+   do not assume: whether `merge-bot push`'s own git call passes through the guard; whether a
+   command the owner types does; that matching is on parsed arguments (`git -C <path> push`,
+   `push --delete`, and text that only mentions the words each behave correctly); that the
+   entry is in a form the installed build reads. Tests first, a code-expert read before
+   execution, and a Copilot review requested, since it is guard tooling.
+5. The audits (thread register, claims), the Practice Core review and the oversized records,
+   each priced before it is opened.
+6. The fold of this branch, when the owner ranks it or the pass ends. At that fold the primary
+   checkout goes back onto the coordination branch (the owner's ruling below). This seat's
+   reading of the steps, to be checked against the fold skill before use: fold and retire
+   `coordination/2026-11-24-a1ba48` from its worktree as the skill says; fast-forward the
+   primary to the merged `main`; cut the successor in the primary with the skill's step 9
+   (the `git switch -c` there is the ceremony's own switch, and the session is solo); remove
+   the coordination worktree `.claude/worktrees/coordination-2026-10-28-32c907`; from then on
+   `main` is merged into the coordination branch in the primary and lanes are cut from
+   `origin/main` in worktrees as now.
+
 **Counts** (the live readings are the register's and the files'): pending graduations 5 due,
 all written by this pass (four directive-bound and held by PDR-052, one for the next doctrine
-pull request); two slow-lane rows not due before 2026-12-15; distilled 0; open questions 0;
+pull request); two slow-lane rows not due before 2026-12-15; distilled 11, written at the wrap
+(the napkin's lessons that a bullet-by-bullet walk found without a home); open questions 0;
+the per-user memory index 14 lines, from 45;
 napkin rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole, archived
 byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
 
@@ -125,8 +175,11 @@ byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull 
    or its supersession and its index line retired, except what stays by design (three private
    by the owner's word; seven pointers to other repositories) and four whose home is a
    register entry below. The operator profile is re-trued and pushed.
-2. The napkin's lessons: DONE. Pull request 1106 merged as `SHA:6d69807f0`; the lane is
-   retired; the napkin is rotated.
+2. The napkin's lessons: NOT DONE. Pull request 1106 merged as `SHA:6d69807f0`, its lane is
+   retired and the napkin is rotated, but the rotation ran before every bullet had a verdict.
+   The walk made afterwards (the working table, section B2) found eleven lessons with no home,
+   now in `distilled.md`, and one friction, now F-304. The item is done when those eleven are
+   placed (first act 3 above).
 3. The three exploration reports of 2026-11-23 and 2026-11-28 and the six letters since
    2026-11-19: DONE. Every proposal in the two reports of 2026-11-23 was decided and built by
    its seat. Of the report of 2026-11-28: the push guard is decided (below); "no new rule"
@@ -143,16 +196,17 @@ byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull 
    2026-10-09, before the consolidation of 2026-10-14; the Gemini file is empty; Cursor was
    not looked at.
 5. The comms stream: non-heartbeat events were swept through 2026-09-25T11:17:35Z. The primary
-   checkout holds 714 events created since 2026-10-01; 482 of them are of 2026-10-01 to
+   checkout holds 714 events created since 2026-10-01; 492 of them are of 2026-10-01 to
    2026-10-03, inside the window the consolidation of 2026-10-14 says it walked (this seat has
-   not recomputed that). Read by this seat: of the 91 non-lifecycle events created from
+   not recomputed that). Read by this seat: of the 90 non-lifecycle events created from
    2026-10-14 to 2026-11-28T15:18Z, every closeout, lane-closed, wrap, owner-word and
-   knowledge-sweep event, and about a quarter of the rest whole (some two thirds of the
-   window's bytes), plus the four untracked handoff records of 2026-11-11 to 2026-11-16 at
-   their open-item sections. Un-homed signals found: one (a closeout's "follow-up lists are
-   observations, not lanes", now a register entry). Every owner word in the window is in a
-   rule, the Director rulings ledger or a thread record. The 122 lifecycle events were not
-   read. No archive move was run; the watermark this read supports is 2026-11-28T15:18Z for
+   knowledge-sweep event, and the first quarter of the extract whole; the rest were read at
+   their titles only. Also the four untracked handoff records of 2026-11-11 to 2026-11-16, one
+   of them at its open-item section and the others at their names. Un-homed signals found: one
+   (a closeout's "follow-up lists are observations, not lanes", now a register entry). Each
+   owner word read in the window names its tracked home in its event, and the ones this seat
+   checked were there (the fold cadence, safe and complete work, one review per pull request).
+   The 122 lifecycle events were not read. No archive move was run; the watermark this read supports is 2026-11-28T15:18Z for
    non-lifecycle events from 2026-10-14.
 6. The directive edits: the four register entries, first act of a context whose reading is
    below 30 %.

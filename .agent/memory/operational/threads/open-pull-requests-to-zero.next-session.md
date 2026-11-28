@@ -24,6 +24,7 @@ the writes it lacked; then start the analyser plan's units. Owning plans:
 | --- | --- | --- | --- | --- | --- | --- |
 | Smelter herds Basalt | claude-code | claude-fable-5-1 | 871ba4 | solo seat (its own Director): the analyser triage and plan, the drain of the open pull requests, the merge-bot write command; delegated three bounded implementer agents and one security read in-session; then the analyser plan's remainder as one lint pull request, six lane agents' cures verified and corrected by the seat (2026-11-01 to 2026-11-02) | 2026-10-27 | 2026-11-02 |
 | Sandpiper guards Wind | claude-code | claude-opus-5-5 | 690653 | solo seat (its own Director), implementer on the lint lane: assessed the unpushed series, pushed it, landed items 13 and 14 and merged 375; archived the two expired-gate plans; ran the Oak 1.186.4 sync through carrier 376 (2026-11-03); the later carriers, oaknational#1023 to its merge, the fork to a mirror and the first Oak pull requests as Oak's bot (to 2026-11-19; claude-fable-5-2 from 2026-11-18) | 2026-11-03 | 2026-11-19 |
+| Petrel mends Pinnacle | claude-code | not recorded (the seat's records name no model) | ea9cea | solo seat on the owner's machine: the pickup of 2026-11-22 (five pull requests merged, the estate's own at zero), the dependency-currency pass of 2026-11-23, the limit and waiting-line changes to the merge tool, and the watcher rule of 2026-11-24; row added on 2026-11-28 by Leopard seeks Whisper (89d5c1) from that seat's napkin blocks and comms events, at the next seat's note that the table lacked it | 2026-11-22 | 2026-11-24 |
 | Wyvern tracks Draught | claude-code | claude-fable-5-2 | fefee9 | solo seat on the owner's machine: a review of the estate at the owner's word, then the Director handoff's state emptied, the knip gate cure (1104), the cleanup of merged and named-abandoned branches, and the push hook's handling of deletions with its rule (1105), all on 2026-11-24; the wrap for a handoff on 2026-11-28 | 2026-11-24 | 2026-11-28 |
 
 ## Lane state at 2026-10-27 (the owner's compaction word; the 2026-10-28 state below supersedes it where they differ)
@@ -2965,6 +2966,17 @@ branch is assessed one at a time, named abandoned by the owner, and its tip reco
 before it is deleted; how each is deleted is settled with the owner at the time.
 
 ### Handoff 2026-11-28: the seat ends and a fresh session takes over (Wyvern tracks Draught, fefee9)
+
+_Re-trued the same day by the next seat (Leopard seeks Whisper, 89d5c1); the block below is
+left as written._ Four things in it have changed. The owner launched a dedicated
+consolidation and ranked it above the fold, so the fold is not the first act; the
+consolidation's pickup block is in the thread record `continuity-memory-and-knowledge-flow`.
+The owner ruled by question prompt that the coordination branch is the primary checkout's own
+branch, as the rule `coordination-branch-24h-lifetime` says, so the fold's successor gets no
+worktree directory: the primary re-homes onto it and the coordination worktree is removed
+(the steps are in that pickup block). The opener's step 2 is rewritten as proposed below, in
+pull request 1107; the lane's thread record still carries the old line. The push guard this
+block's report proposes is decided: the owner chose to build it as the next small lane.
 
 The owner asked on 2026-11-28 for a full handoff to a fresh session. Nothing of this seat's
 is in flight: no lane, no claim, no worktree but the coordination one, and no open pull

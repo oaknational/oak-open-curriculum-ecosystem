@@ -545,10 +545,14 @@ STATE, 2026-11-28, later (Leopard seeks Whisper, 89d5c1, a solo seat on the owne
 consolidation the owner launched that day and ranked above the fold): the napkin of 2026-11-19 to
 2026-11-28 and the Claude per-user memory are read and homed (pull request 1106, merged), the napkin is
 rotated, and the comms window since 2026-10-14 is read at its closeouts and owner words. The pass is not
-complete: five register entries are due (four directive edits wait for a context reading below 30 %), and
-the audits, the Practice Core review and the oversized continuity records are not started. The finish list,
-the owner's three decisions of the day and what each owes are in the thread record
-`continuity-memory-and-knowledge-flow`, the pickup block of 2026-11-28. Two of the decisions change what the
+complete, and the seat wrapped before a compaction at the owner's word and stays live: five register
+entries are due (four directive edits wait for a context reading below 30 %); eleven lessons that a
+bullet-by-bullet walk of the archived napkin found without a home are in `distilled.md`; pull request 1107
+(three stale base-branch instructions and one rule paragraph) is a draft on purpose; the audits, the
+Practice Core review and the oversized continuity records are not started. The first acts after the
+compaction, the finish list, the owner's three decisions of the day and what each owes are in the thread
+record `continuity-memory-and-knowledge-flow`, the pickup block of 2026-11-28. The thinking is in
+`.agent/reports/what-a-consolidation-verifies-exploration-2026-11-28.md`. Two of the decisions change what the
 next seat does: the primary checkout goes back onto the live coordination branch at the next fold (the rule
 `coordination-branch-24h-lifetime` stands; the owner's ruling by question prompt), and a hook-policy entry
 that refuses an agent's plain `git push` is the next small lane.
