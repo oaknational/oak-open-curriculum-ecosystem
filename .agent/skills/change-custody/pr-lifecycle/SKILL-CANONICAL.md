@@ -845,7 +845,8 @@ contradicts (2026-10-02).
   loop that sees only its own gates cannot see itself diverge (three seats,
   2026-09-03).
 - **A red required check with an external cause is re-run after the cause
-  settles, never answered with a push** — an apt mirror returning "Hash Sum
+  settles, and is never answered with a change to the code; a push is
+  avoided wherever the checkout can re-run the job** — an apt mirror returning "Hash Sum
   mismatch" at the Playwright install step failed three runs in sixteen
   minutes (2026-09-09). Where the checkout's bot is granted Actions write,
   it re-runs the failed job under its `workflow-dispatch` scope (the mint
