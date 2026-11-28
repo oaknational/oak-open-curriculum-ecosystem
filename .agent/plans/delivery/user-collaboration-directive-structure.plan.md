@@ -28,7 +28,8 @@ place. No part of this goal is a size, and a reorder does not shorten the file.
 
 What was observed, by a whole read on 2026-11-28.
 
-- The directive is 373 lines. Its own frontmatter gives a target of 160 and a limit of 220.
+- The directive is 373 lines by a line count of the file, and the fitness readout reads 367.
+  Its own frontmatter gives a target of 160 and a limit of 220.
 - It has six sections. The paragraphs added since mid-2026 share one anatomy: an instruction
   in bold, a sentence of explanation, a dated owner quotation, and the incident.
 - Instructions on how to write to the owner sit in two sections, among others on other

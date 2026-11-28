@@ -138,13 +138,15 @@ fires and what does not. This lane opens in one.
 
 ## Acceptance criteria (each with a proof)
 
-1. With the fact present, a push with `-C` to the session's own repository, a push after `&&`
-   or `;`, and a delete made by a push are each denied, and the message names both bot
-   commands and does not tell the reader to avoid a replacement. `repo-safe`: unit tests of
-   evaluation with the fact injected, written first and seen to fail.
-2. With the fact absent or unreadable, each of those commands is allowed; so is a push with
-   the dry-run option, a push aimed at another repository, and a command whose text only
-   mentions the words. `repo-safe`: the same suite.
+1. With the configuration file present, whether or not its content can be read, a push with
+   `-C` to the session's own repository, a push after `&&` or `;`, and a delete made by a
+   push are each denied, and the message names both bot commands and does not tell the reader
+   to avoid a replacement. `repo-safe`: unit tests of evaluation with the fact injected,
+   written first and seen to fail.
+2. With the file absent, or with its presence impossible to read, each of those commands is
+   allowed. With the file present, a push with the dry-run option, a push aimed at another
+   repository, and a command whose text only mentions the words are allowed too. `repo-safe`:
+   the same suite.
 3. The fact reads present, absent and cannot-tell correctly, from a primary checkout and from
    a worktree. `repo-safe`: unit tests over an injected probe, as
    `repository-identity.unit.test.ts` does. No test touches the disk.
