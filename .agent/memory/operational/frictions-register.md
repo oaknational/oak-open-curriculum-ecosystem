@@ -5008,3 +5008,40 @@ has not read the code behind any of them.
 - **Target surface**: agent-tools `collaboration-state`.
 - **Status**: open (one instance; the seat has not read the code).
 - **Owner direction status**: unsolicited (a seat's observation).
+
+### F-307 — two cases of the MCP host's `robots.txt` integration test timed out on a CI runner (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand, the failed job's log read; oaknational
+  pull request 1109, commit `SHA:31247cfab`, a prose-only change.
+- **Surface**: `apps/oak-curriculum-mcp-streamable-http/src/robots-txt.integration.test.ts`.
+- **Observed**: the first two cases failed at 5,024 ms and 5,001 ms against the five-second
+  test timeout, and the third passed at 3,049 ms; the last three took 7 to 11 ms. The same
+  file passed on the commit before and on the default branch. One red run among the forty
+  most recent runs of the workflow.
+- **Expected**: the test's result does not depend on the runner's load.
+- **Candidate cure**: unknown until the file is read with its helper: the first cases look as
+  though they pay for building the application. The disposition in
+  `docs/engineering/testing-patterns.md` §Flaky-Test Disposition applies (fix what the test
+  couples to, never a retry or a longer timeout).
+- **Target surface**: the MCP app's test helpers.
+- **Status**: open (one instance; the seat read the log and not the test's helper).
+- **Owner direction status**: unsolicited (a seat's observation).
+
+### F-308 — the merge-bot reference and the pull-request skill state one installation's Actions permission as every checkout's (2026-11-28)
+
+- **Source**: Leopard seeks Whisper (89d5c1), first-hand.
+- **Surface**: `.agent/reference/merge-bot.md` ("The installation holds `actions: write`") and
+  `pr-lifecycle` ("The bot re-runs the failed job under its `workflow-dispatch` scope").
+- **Observed**: in this checkout `merge-bot mint-token --scope workflow-dispatch` was refused
+  with HTTP 422, "The level of access for permissions requested are not granted to this
+  installation". The seat fell back to an empty commit pushed by the bot.
+- **Expected**: the tracked text says the re-run route exists where the checkout's bot is
+  granted Actions write, and names the empty-commit route otherwise; which installation holds
+  what is a fact of the checkout.
+- **Candidate cure**: restate both passages by the owner's guidance of 2026-11-28 (tracked
+  text states what is true of every checkout); a `rerun --job <id>` verb that mints at that
+  scope and refuses with the reason when the grant is absent.
+- **Target surface**: `.agent/reference/merge-bot.md`, `pr-lifecycle`, agent-tools `merge-bot`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited (a seat's observation; the guidance it applies is
+  owner-directed).

@@ -121,13 +121,18 @@ Landed: pull request 1107 merged as `SHA:4f1d75ac3` (the follow-up rule and five
 checkout-level restatements); pull request 1108 merged as `SHA:a3347b5c2` (the four directive
 entries: two clauses in `user-collaboration.md`, the Strict gloss in `principles.md`, the
 README paragraph in `editorial-tone.md`). Both lanes are retired and their worktrees removed.
-Pull request 1109 (`docs/consolidation-2026-11-28-distilled`, worktree
-`.claude/worktrees/consolidation-2026-11-28-d`) carries the eleven distilled lessons, the two
+Pull request 1109 merged as `SHA:092ada84d`: the eleven distilled lessons, the two
 corrections owed to 1106, the guidance on repository-general and checkout-specific text as a
-landing check and a graduation paragraph, and two skills restated to it; its one review thread
-(three contradictions with standing text, all valid) is cured and resolved at `SHA:31247cfab`.
-When 1109 merges: empty the section of `distilled.md` it homes, retire the per-user memory
-line "Repo-general guidance names no instance bot", retire the lane.
+landing check and a graduation paragraph, and two skills restated to it. Its one review thread
+(three contradictions with standing text, all valid) was cured in one push. Its lane is
+retired, `distilled.md` is empty, and the per-user memory index is at ten lines (three private
+by the owner's word, seven pointers for other repositories). No lane pull request of this seat
+is open and no lane worktree remains.
+
+One CI run on 1109 failed on a timeout in an unchanged test (F-307). This checkout's bot is
+not granted the permission to re-run a job (the mint was refused with 422), so the run was
+re-triggered by an empty commit; the reference page that says the installation holds that
+permission is F-308, a checkout-level fact stated as general.
 
 The owner's two decisions after the compaction (2026-11-28, by question prompt). On the Strict
 gloss: the short gloss in this repository's own words, and "strict, everywhere, all the time"
@@ -268,8 +273,8 @@ First acts after the compaction, in order, with the reason for the order:
 
 **Counts** (the live readings are the register's and the files'): pending graduations 0 by
 the fitness readout, after the five entries this pass wrote landed in pull requests 1107 and
-1108; two slow-lane rows not due before 2026-12-15; distilled 11 until pull request 1109
-merges, then 0; open questions 0; the per-user memory index 11 lines, from 45;
+1108; two slow-lane rows not due before 2026-12-15; distilled 0, after pull request 1109;
+open questions 0; the per-user memory index 10 lines, from 45;
 napkin rotated (the window 2026-11-19 to 2026-11-28, 623 lines, read whole, archived
 byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
 
