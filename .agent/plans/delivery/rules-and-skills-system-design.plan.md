@@ -190,6 +190,19 @@ Each is one pull request.
    Inputs for these parts from a comparison with a second skills repository, 2026-11-16:
    [`inputs-from-oak-agent-skills-review.md`](../../research/agentic-engineering/rules-and-skills-system-design-2026-11/inputs-from-oak-agent-skills-review.md).
    Four candidates and one question, to take or decline; they decide nothing.
+   A further input, the owner's word of 2026-11-28, given to the seat running that day's
+   dedicated consolidation, verbatim: "we should also have skills defining best practice in
+   structure, size, content, evals, scripts, standards compliance, etc, etc for skills and
+   rules, and deterministic checks for those best practices where appropriate, for instance
+   description presence and length, body length, eval presence for skills, etc". It asks for
+   two things these parts must place: the contracts of part 2 stated as skills an author
+   follows (one for skills, one for rules), and each contract that a program can decide
+   (a description present and within its length, a body within its length, evals present for a
+   skill) stated in part 5 as a check that fails the build. Present homes it would draw
+   together: the `author-skills` skill, the rules `skill-naming-and-description-quality` and
+   `capability-landing-decision-procedure`, and the portability validator's one size
+   threshold. Building the skills and the checks is work after the design, which this node
+   does not authorise; the owner's word on when it starts has not been given.
 
 ## Out of scope
 

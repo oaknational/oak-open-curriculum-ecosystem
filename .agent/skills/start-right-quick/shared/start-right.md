@@ -59,7 +59,10 @@ help is read before its first attempt, since a shape carried in a summary is
 not the command (a direct-message command refused twice on a shape carried in
 a summary, 2026-10-03); and the context meter is read twice, a few calls
 apart, before anything is priced on it (its first read after a compaction
-described another moment, twice, 2026-10-02).
+described another moment, twice, 2026-10-02). The seat's own claims and its
+comms watcher are read at the same resume: a claim on work that has since
+merged is closed, and a watcher that died with the compaction is re-armed
+only where the session still has a peer to hear.
 
 ### 1. Durable directives
 
@@ -271,6 +274,21 @@ validation.
 git status --short
 git log --oneline --decorate -5
 ```
+
+The seat that looks after the repository keeps the primary checkout up to
+date with the remote of the branch it holds: at session open and after each
+merge it fast-forwards the primary checkout and runs the install, because
+tools that read per-checkout configuration there (the merge tool among them)
+otherwise run an old build. Which branch the primary holds is not decided
+here; a seat never switches it. An uncommitted change to a tracked configuration file in the
+primary checkout that reads as the owner's deliberate change (a plugin
+enabled, a setting) is landed like any other change: reproduced with the
+editing tool on a lane cut from the default branch, stated in the pull request as
+the owner's change, and merged; the primary file is then made to match its own
+HEAD with the editing tool and the checkout fast-forwarded. The owner's change
+is never discarded before it has merged, and a change whose intent is unclear
+is asked about. Before either is reported to the owner as a block, the diff is
+read.
 
 ### 6a. Collaborating human (resolve, don't assume)
 

@@ -9,6 +9,13 @@ Operationalises [PDR-023 (Documentation Structure Discipline)](../practice-core/
 and the **Misleading docs are blocking** principle in
 [`.agent/directives/principles.md` § Code Quality](../directives/principles.md).
 
+The owner's general standard for a document is six qualities: "correct,
+complete, relevant, proportionate, cogent, and cohesive". Each is checked
+on its own, because a document that is correct in every statement can
+still fail complete, relevant or proportionate. The six are a starting
+point, not the whole list, and they go into the brief of any agent that
+writes or reviews a document.
+
 Six surfaces operationalised by this rule:
 
 ## 1. Misleading-doc detection
@@ -100,6 +107,14 @@ Rules, PDRs, ADRs, commands, and READMEs must state enough "why" for a
 future reader to re-derive the rule under novel conditions. What-only
 doctrine decays into ritual: it is followed when convenient and broken
 under pressure.
+
+Where a change applies standing practice (a gate at error, no allowlist,
+fix the problem), its comment or record cites the principle and the rule
+that state the practice, and does not quote the owner. A quotation frames
+the ordinary application of a principle as a one-off ruling, and the next
+reader then treats other cases as exceptions. The owner's words are quoted
+only where they are themselves the record of a ruling no principle carries
+yet.
 
 ## 5. Runnable examples are run
 
