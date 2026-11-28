@@ -24,6 +24,7 @@ the writes it lacked; then start the analyser plan's units. Owning plans:
 | --- | --- | --- | --- | --- | --- | --- |
 | Smelter herds Basalt | claude-code | claude-fable-5-1 | 871ba4 | solo seat (its own Director): the analyser triage and plan, the drain of the open pull requests, the merge-bot write command; delegated three bounded implementer agents and one security read in-session; then the analyser plan's remainder as one lint pull request, six lane agents' cures verified and corrected by the seat (2026-11-01 to 2026-11-02) | 2026-10-27 | 2026-11-02 |
 | Sandpiper guards Wind | claude-code | claude-opus-5-5 | 690653 | solo seat (its own Director), implementer on the lint lane: assessed the unpushed series, pushed it, landed items 13 and 14 and merged 375; archived the two expired-gate plans; ran the Oak 1.186.4 sync through carrier 376 (2026-11-03); the later carriers, oaknational#1023 to its merge, the fork to a mirror and the first Oak pull requests as Oak's bot (to 2026-11-19; claude-fable-5-2 from 2026-11-18) | 2026-11-03 | 2026-11-19 |
+| Wyvern tracks Draught | claude-code | claude-fable-5-2 | fefee9 | solo seat on the owner's machine: a review of the estate at the owner's word, then the Director handoff's state emptied, the knip gate cure (1104), the cleanup of merged and named-abandoned branches, and the push hook's handling of deletions with its rule (1105), all on 2026-11-24; the wrap for a handoff on 2026-11-28 | 2026-11-24 | 2026-11-28 |
 
 ## Lane state at 2026-10-27 (the owner's compaction word; the 2026-10-28 state below supersedes it where they differ)
 
@@ -2962,3 +2963,120 @@ build a command for abandoned branches, it is higher risk and rare, so it is bes
 carefully and on an individual basis". Nothing is built and nothing is owed. An abandoned
 branch is assessed one at a time, named abandoned by the owner, and its tip recorded
 before it is deleted; how each is deleted is settled with the owner at the time.
+
+### Handoff 2026-11-28: the seat ends and a fresh session takes over (Wyvern tracks Draught, fefee9)
+
+The owner asked on 2026-11-28 for a full handoff to a fresh session. Nothing of this seat's
+is in flight: no lane, no claim, no worktree but the coordination one, and no open pull
+request but the coordination draft 1103. The afternoon of 2026-11-24 is the block above.
+This block holds what the wrap found and what the next seat needs first.
+
+**Where this record is.** It is on the coordination branch `coordination/2026-11-24-a1ba48`
+(draft 1103) and not on `main`. A session that starts on `main` reads the handoff of
+2026-11-24 to a cloud session as the newest state, and that state is four days and two
+merged pull requests old. Start in the coordination worktree, or fold first.
+
+**First acts, in order.**
+
+1. Fold the coordination branch (`coordination-fold`). It carries the records of
+   2026-11-24 and of this wrap, so it has work to fold and is past its guide clock. The
+   successor's worktree directory takes its date from the new cut, which ends the mismatch
+   between the directory named for 2026-10-28 and the branch it holds.
+2. After the first push, read the forge's activity log
+   (`gh api repos/<owner>/<repo>/activity`). The actor is the bot.
+3. The owner names the feature.
+
+**Routes for the first write of each kind**, since this seat learnt each by getting it
+wrong. A push is `merge-bot push --branch <name>`. A merged remote branch is deleted with
+`merge-bot retire --branch <name>`. A pull request is opened, commented on, replied to,
+resolved and merged with `merge-bot pull-request <verb>` and `merge-bot merge`. Before a
+merge comes the sweep of removed lines in `pr-lifecycle`. A plain `git push` from an
+agent's shell succeeds, under the sign-in of the checkout's owner. An unmerged branch is
+deleted only after the owner names it abandoned, and how is settled with the owner then.
+
+**Correction: the Attendant lane's step 2 does not have a ready entry point.** This seat
+said three times on 2026-11-24 that it did, having checked that the opener exists
+(`.agent/prompts/agentic-engineering/attendant-mechanism-step.prompt.md`, written
+2026-11-12). Step 2 of the opener's numbered list predates the reunification of 2026-11-18
+and the push ruling of 2026-11-22. As written:
+
+> Work on this session's designated branch from the tip of origin/engraph, commit the
+> registration, push, and open a draft pull request against engraph using the repository's
+> template. GitHub writes go out under my account: mark them as agent-authored, and never
+> submit a review.
+
+What the same step says under today's state, for the owner to accept or reword, since the
+opener is the owner's message:
+
+> Work in a lane worktree on a branch cut from the tip of origin/main, commit the
+> registration, push with merge-bot push, and open a draft pull request against main with
+> merge-bot pull-request open, using the repository's template. GitHub writes go out as
+> Oak's bot, and the description says an agent wrote and opened it. Never submit a review.
+
+The lane's thread record says the old thing in one line ("A new session works on its own
+designated branch from `engraph`"). Neither file is changed by this wrap: both are work
+products on `main`, and a change to them is a lane's. Two more live files carry one
+forward instruction each that names `origin/engraph`: `cloud-environment.md` (the range of
+a first push) and the plan `write-list-residue-and-notebook-close` (its slice 2w). The
+other matches for that ref under `.agent` and `docs` are history.
+
+**Read on 2026-11-28, each first-hand.**
+
+- No review and no comment reached 1104 or 1105 after their merges. On 1105, the second
+  commit `555ff60ef`, which cures Copilot's finding, was reviewed by nobody: Copilot's one
+  review is of `6199ccbc7`, and the `claude` reviewer posted "Code review skipped" on both
+  pull requests for want of usage credit, which is no review.
+- The checks on the merge commit of 1105 are 19 passed and 2 skipped. The tip of `main` is
+  the release commit after it, where three analysis checks passed and the other 25 jobs
+  report skipped.
+- The guess in the message of commit `db93f438e` is true: the link validator leaves archive
+  directories out of its path set
+  (`agent-tools/src/validators/markdown-links/validate-markdown-links-helpers.ts`, the
+  excluded segments), so a link into one reads as a missing target.
+- Every merged branch on origin but one is deleted; the one is the colleague's branch named
+  above. The ten merged bot branches this seat found already gone on 2026-11-24 were
+  deleted under the bot's account, by the activity log; which seat ran it is not known.
+  The clone's remote refs are current (54 heads on origin, 54 in the clone).
+- This seat's writes under the owner's sign-in on 2026-11-24, by the activity log, are six:
+  one push to the coordination branch at 15:42Z, the creation of the knip lane's branch at
+  15:51Z, three deletions at 17:21Z and one at 17:24Z. The four deletions at 15:42Z were
+  the owner's own command.
+- Nothing runs under this seat: no scheduled prompt, no subagent, no watcher, no monitor.
+
+**Six unmerged branches this seat's review of 2026-11-24 did not list.** Each was last
+committed to under the owner's name and has no open pull request; its pull requests are
+closed, and one branch also has an early merged one. They are the same kind as the five
+the owner named abandoned on 2026-11-24, and they wait on the same word, one at a time.
+Each tip, for recovery:
+
+| Branch | Tip | Pull requests |
+| --- | --- | --- |
+| `chore/aip-131-primary-estate-snapshot` | `f979572e5` | 395 closed |
+| `docs/agent-operability-deferred-work-map` | `171965d0c` | 264 and 400 closed |
+| `docs/copilot-cli-practice-citizenship` | `f96149836` | 529 merged; 567, 707 and 776 closed |
+| `fix/claude-hook-hardening` | `c4fae0b83` | 403, 705 and 778 closed |
+| the commit-queue routing branch named for the owner | `26709b7ee` | 673 closed |
+| the MCP-506 spike-plan branch named for the owner | `cdf422566` | 774 closed |
+
+Six branches under `gh-readonly-queue/main/`, dated 2026-07-20, are also on origin. The
+forge's merge queue made them and left them.
+
+**What this seat did not do.** It posted no comms event, armed no watcher and wrote no
+napkin line until this wrap, after telling the owner on 2026-11-24 that a watcher and a
+team-start report were due once it took work. The claims registry carried its two lanes.
+The one peer on the stream, working in another repository, stopped its own watcher at
+16:46Z after three quiet periods, in which this seat merged 1104.
+
+**Proposals, none built.** The reasoning, with a warrant and a falsifier for each, is in
+`.agent/reports/unguarded-acts-and-stale-entry-points-exploration-2026-11-28.md`.
+
+1. Rewrite the opener's step and the thread record's branch line before the opener is sent.
+2. One entry in the hook policy (`.agent/hooks/policy.json`) that refuses an agent's plain
+   `git push` and names the bot's routes. Two seats, two days apart, pushed under the
+   owner's sign-in, with the lesson written down between them.
+3. No new rule.
+
+**Still standing.** Deep consolidation is due and is not bounded for this boundary: the
+napkin is past its limit and this wrap adds to it. The owner names the next feature; the
+candidates on record are the Attendant lane's step 2, the decoupling of the thin Oak apps,
+and the two tickets MCP-985 and MCP-978.
