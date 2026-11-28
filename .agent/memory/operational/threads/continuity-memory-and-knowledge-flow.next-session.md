@@ -267,18 +267,27 @@ developer guide's opener example, which now uses a placeholder slug. Those last 
 records, and they ride the coordination branch to `main` at its next fold; the fold statement
 names them.
 
-Two things the move showed, neither acted on. First, `coordination-fold` step 10 tells a
+Three things the move showed, none acted on. First, `coordination-fold` step 10 tells a
 folding seat to add a dated entry to the record of `estate-coordination`. The last such entry
 is the fold of 2026-11-03; nineteen folds since, by the merge log, wrote none, this seat's of
-2026-11-28 among them, and the thread is now paused. The step is re-trued in a doctrine lane
-to where folds now record themselves (the continuity index), or the owner returns that thread
-to Active; this seat's recommendation is the first. Second, the Attendant opener prompt names
-its thread record at the paused path, so sending it is the owner reactivating that thread.
+2026-11-28 among them, and the thread is now paused. This seat's fold recorded itself in the
+continuity index; where the other eighteen recorded themselves was not checked, and the index
+names none of them. Either the step is re-trued in a doctrine lane or the owner returns that
+thread to Active. That choice is the owner's and is not made; this seat's advice is the
+first. Second, the Attendant opener prompt names its thread record at the paused path, so
+sending it is the owner reactivating that thread. Third, the paused record of
+`estate-coordination` has a section headed "Held by the owner" with about thirteen items of
+September 2026. This seat read it on 2026-11-28 and gave no item a verdict. Most concern the
+fork arrangement that ended on 2026-11-18, and one, the ratification of
+`landing-instruments-read-the-evidence`, is done by that node's own frontmatter. Reading each
+against today is the first step of lane 4's fifth item.
 
 The plans are written. Four pieces are steps of `consolidate-docs` and have short plans in
 `## Lanes` at the top of this record. Three are sketch plan nodes on draft pull request 1112,
-from the branch `docs/plans-after-consolidation-2026-11-28` at `SHA:3206e6d05` (worktree
-`.claude/worktrees/plans-2026-11-28`, built), and each waits for the owner's ratification:
+from the branch `docs/plans-after-consolidation-2026-11-28` (first commit `SHA:3206e6d05`,
+two corrections in `SHA:ebf55a5e7`; worktree `.claude/worktrees/plans-2026-11-28`, built). Its
+description lacks the template's sections, which are in its second comment because the bot's
+tool cannot edit a description (F-305). Each node waits for the owner's ratification:
 `push-guard-where-a-bot-is-configured`, `skill-and-rule-authoring-standards` and
 `user-collaboration-directive-structure`. What the planning changed in what was reported to
 the owner: the comms stream on this checkout holds 5,482 live events, not the 122 the report

@@ -290,6 +290,15 @@ Written at the owner's word to prepare for a compaction and stop. The seat stays
 - **What worked:** the review was asked for false claims at source and contradictions with
   standing text, in that order, and was told what was deliberately left out. Nothing it
   found was a matter of taste.
+- **Correction (the advisor, at the close):** I broadcast that folds since 2026-11-03 "have
+  recorded themselves in the continuity index". I had checked my own fold only, and the
+  index names no other. The claim is narrowed in the thread record and corrected on the
+  comms stream. The same close found one node contradicting itself on an unreadable
+  configuration, and a pull request opened without the template's sections, which this
+  session's earlier lane descriptions carried.
+- **Pattern (my reading, third instance today):** a sentence about "the folds", "the
+  remainder" or "the records" came from the one case in front of me. The count over the
+  whole set was one command each time.
 - **Play seeds (associations, not findings), from a whole read of `user-collaboration.md`:**
   the file states the test for its own review (the owner's words of 2026-10-01 on tidying and
   numbers); its late paragraphs all have one anatomy (instruction, explanation, dated
