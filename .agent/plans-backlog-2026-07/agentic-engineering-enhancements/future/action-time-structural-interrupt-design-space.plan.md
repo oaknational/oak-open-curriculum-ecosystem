@@ -994,3 +994,13 @@ to the forge; a pipe after a gated command; a merge started with no removed-line
 recorded), and six are judgements with no surface a program can read. That seat's exploration
 report of 2026-11-28, "Unguarded acts and stale entry points", proposes the first of the four
 as one entry in the hook policy, with its falsifiers.
+
+The consolidating seat's own count belongs with the ten. Within hours of reading them it
+repeated three: a number written into a record before it was counted (a commit message's
+"sixteen" against eighteen in its diff, and two uncounted figures in a napkin entry); a shell
+variable holding several paths passed unsplit under zsh, so that four searches matched nothing
+without an error, an hour after it had read that fact in the gotchas reference; and a seat's
+reading of an owner word graduated as the owner's ruling, twice, each caught by a reader
+outside its context. After its compaction it also moved the shell's working directory with a
+leading `cd` three more times. None of the acts had a refuser; each was caught by a count run
+afterwards, by a reviewer, or by the harness printing the changed directory.

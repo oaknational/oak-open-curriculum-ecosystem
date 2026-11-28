@@ -334,7 +334,9 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   will find, and on a gate a round's yield is not bounded by the size of its
   last push.
 - **Every reported item gets a decision before the work merges.** The owner's
-  words (2026-11-21): "Subagents DO NOT make decisions, they provide
+  words (2026-11-21, given in a session on another repository; that they
+  hold here is a seat's reading, in line with
+  `review-feedback-defaults-to-triage`): "Subagents DO NOT make decisions, they provide
   information to be checked, you make decisions, and when you are unsure I
   make decisions"; "we don't wave away issues, if it's a 'won't fix' that is
   fine, with a reason". Each thing a subagent or side agent reports (an

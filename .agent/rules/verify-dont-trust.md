@@ -526,7 +526,12 @@ record of the past** — a check run today (a count, a listing, a fetch) says
 what is true today, and the forge's activity log, a commit or a transcript
 says what was true then; **a thing that blocks is read before the block is
 reported** — the diff, the refusal's text or the file itself, since the
-route past it is usually in what it says; and
+route past it is usually in what it says; **a count of zero is a measurement
+only once the instrument has been seen to say one** — a "lanes already open: 0"
+line prints alike when no lane is open and when the login it counts by matches
+nobody; **a record read for one kind of event is read for every kind before a
+claim about what happened** — a pull request's timeline read for one reviewer's
+request also held four requests to people at each ready mark; and
 **a reviewer is rejected only against the primary source**
 — a re-derivation from memory with a wrong region order nearly rejected a
 CORRECT finding, and the falsifier for any reject-verdict is the artefact's

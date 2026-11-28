@@ -307,13 +307,19 @@ target homes had not yet been written, and were restored at review.
 
 **A buffer too large for one sitting is read whole, in halves, never sampled.** List its
 headings, read each half, and keep one analysis table per buffer in the session's state
-directory (lesson, verdict, home or reason) with a closed verdict vocabulary: homed,
+directory (lesson, verdict, home or reason), with one row for each bullet of the buffer so that
+a bullet with no verdict shows, and with a closed verdict vocabulary: homed,
 superseded, tracked (lives in code or a plan), released (state of its day), unhomed, private
 (the owner's), check. Test every unhomed verdict by a probe of the doctrine paths at the
 default branch, a regex batch with a known-positive control term first (the control shows the
 probe reaches the doctrine, never that a lesson is absent), matched on short distinctive terms
 because a phrase wraps across lines and is paraphrased; then read the likely homes the probe
-points at before the verdict stands. Where a sibling estate shares the Practice, probe both.
+points at before the verdict stands. The probe covers the whole of `.agent` and `docs`, less
+the buffers, archives, state, experience, reports and research: a probe that names directories
+leaves one out. The probe asks whether a lesson has a home. It does not find standing text that
+says otherwise, so before a clause is written, search also for the clause's subject (the thing
+it is about, which the lesson's own words may not name) and read what the rules already say of
+it. Where a sibling estate shares the Practice, probe both.
 The writes that survive are anchored scripts (dry, then apply) run on a lane branch, so the
 home lands as reviewable bytes, and the buffer archives by proof only after those writes merge.
 Three rotated napkins of 1,706 lines yielded about 200 lessons and four writes this way
@@ -593,7 +599,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    a. **Extract** — read every "Patterns to Remember", "Mistakes Made", "Key Insight", and "Lessons" section from the outgoing napkin. Collect all entries that would change behaviour if read next session.
    b. **Merge** — compare extracted entries against existing `distilled.md`. For each entry: new insight → add it to the appropriate section; duplicate → skip; refinement of existing rule → update with the sharper formulation; contradiction → investigate (the more recent finding usually wins, but verify before overwriting).
    c. **Prune** — remove entries from `distilled.md` that have already been captured in permanent documentation. No duplication across tiers. (Graduation of settled content happens in step 7.)
-   d. **Archive** — move the processed outgoing napkin to `.agent/memory/active/archive/napkin-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move napkin (or its committed blob) before the fresh napkin starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Archive only a processed napkin: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
+   d. **Archive** — move the processed outgoing napkin to `.agent/memory/active/archive/napkin-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move napkin (or its committed blob) before the fresh napkin starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). The rotation record also states the outgoing napkin's bullet count and the count of verdicts in the working table, each run by command, so a rotation that ran ahead of its verdicts shows as two numbers that differ. Archive only a processed napkin: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
    e. **Start fresh** — create a new `.agent/memory/active/napkin.md` with a session heading documenting the distillation.
 
    Target: `distilled.md` should stay under 200 lines of high-signal content.
@@ -676,6 +682,8 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 7. **Graduate settled content.** This is the "enforce" edge of the knowledge flow (ADR-131 §Interaction Points, ADR-150 §Decision §5 — capture → distil → **graduate → enforce**). Treat it as a structural step, not a pass-through.
 
    **Graduating a learned lesson into its doctrine home is non-deferrable — it is the point of the pass.** Learning from a captured note (a Director brief's standing lessons, a session's distilled entry, a curator-pass finding) and writing it into its permanent home (rule / PDR / ADR / pattern / governance doc) IS consolidation; "owner-routed", "owner-gated", or "deferred to a future/synthesis session" is valid *only* for a genuinely owner-constitutive **decision** (a verdict, a product-scope call) — never for the **homing** of an already-settled lesson. Do not let an adjacent owner-gated decision's gating bleed onto a graduation: the model *verdict* may be owner-routed while the *craft lessons* graduate now. The one legitimate graduation-time deferral is **collision avoidance** — when the home is owned by an *active mid-flight thread* (see 7b), defer to that thread rather than author a colliding standalone artefact; a stable doctrine surface (a PDR, a governance doc) is never "mid-flight", so that exemption does not license parking a homing there. Deferring a homing as "owner-routed" when the home is a stable surface is the deferral-dressed-as-deference failure (`patterns/legitimate-principle-as-avoidance-cover.md`).
+
+   **Graduation is where a note's local facts are taken out.** A note is written from one checkout, by one seat, and carries what is true there: which bot pushes, or that there is one; which credential; which named model a subscription offers; what a remote or a branch is called. A tracked rule, skill, prompt, plan or reference page states what is true of every checkout of the repository (`principles.md` §Any User, Any Machine), so the home names the role and the route ("the route this checkout's identity configuration names: a bot where one is configured, otherwise the operator's own identity"; "the default branch"; "the most capable model available"), and the instance fact goes to untracked per-checkout configuration or the operator profile. The test: would the sentence be true, and useful, for someone who cloned the repository into another organisation with no bot and other tools? A dated record of what happened in one checkout (a napkin line, a thread record, a dated tool fact) is not guidance and is left as written. The same step separates voices: a per-user memory entry holds the owner's words and a seat's reading of them side by side, each marked, and a rule or skill carries no such marks. The home carries the owner's words as the owner's, carries a seat's reading as a reading or not at all, and says so when the words were given in another repository.
 
    **Inputs to the graduation scan**:
 

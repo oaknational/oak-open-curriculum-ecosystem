@@ -175,9 +175,11 @@ into the permanent record):
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../directives/cloud-environment-routing.md#chatgpt-work-cloud-profile)
    routes it (the configured credential, `HUSKY=0`, no pnpm and no bot
-   minting). Every other push goes through
-   `pnpm agent-tools merge-bot push --branch <name>`, never a plain
-   `git push`, and the pre-push gate chain runs once per push invocation, so
+   minting). Every other push goes by the transport the estate's identity
+   contract names (the same rule, §Action): where that is a bot,
+   `pnpm agent-tools merge-bot push --branch <name>` and never a plain
+   `git push`; where the checkout has no bot configured, the operator's own
+   credential. The pre-push gate chain runs once per push invocation, so
    batch a branch's cures into one push rather than paying the ~3-minute
    suite once per cure.
 3. **Worktree PRs**: a worktree's branch should have carried a draft PR from
@@ -2068,8 +2070,10 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   way: `--wip-limit` is read against the open pull requests of the authors
   the clone counts as its own (`laneAuthors` in its merge-bot config, or by
   default git's `user.name` and the clone's own bot), so a seat passes the
-  limit itself and never a number chosen to get past other people's work. The
-  operating steps:
+  limit itself and never a number chosen to get past other people's work. A
+  merge wait, or a wait for the owner, is the time for closing work: ledger
+  rows, branch retirement, records, and local commits for the next change.
+  Nothing new reaches the forge in a wait. The operating steps:
   - No PR that starts new work opens while the count is at the limit or over
     it, other than a repository's one coordination PR. The reservation comes
     first: the opener posts
