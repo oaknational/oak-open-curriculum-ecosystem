@@ -35,12 +35,17 @@ Each line carries its state: `open`, `done` with its proof, or `owner` where onl
 word closes it.
 
 1. Thread-register audit, checks 2 to 4 and 6 (lane 1). `done`: the result is under lane 1.
-2. Comms, the 56 non-lifecycle events of 2026-10-03 to 2026-10-14, read whole. `open`
+2. Comms, the 56 non-lifecycle events of 2026-10-03 to 2026-10-14, read whole. `done`: every
+   lesson but two had a home. One is friction F-312 (a root script whose filter matches no
+   workspace exits 0). The other is a cure to the `under-the-hood` skill's probe table that
+   two seats agreed on 2026-10-03 and that never landed here; it is in the skill now.
 3. Comms, the windows of 2026-09-25T11:17Z to 2026-10-03 (1,611 non-lifecycle events on this
    checkout). The pass of 2026-10-01 walked 1,395 of them through bundles and analysts (its
    index is in the instance tier), before the owner's word of 2026-10-11 that a consolidation
-   reads first-hand. This seat reads first-hand every closeout, owner word, ruling, correction
-   and every body over the tool's 1,500 characters, and a sample of the routine genres. `open`
+   reads first-hand. A first-hand sweep reads every directed event, closeout, owner word,
+   ruling and correction and every body over the tool's 1,500 characters: 480 events and
+   about 740 KB, counted on 2026-11-29. That is a context of its own and is not started in
+   this one; until it runs, these two windows stay in the live stream. `open`
 4. Comms, the lifecycle cadence aggregate, the provenance check, the archive move and the
    statement "swept through T" (lane 2). All 3,399 lifecycle events are heartbeats. `open`
 5. Platform memories other than Claude's (Codex, Gemini, Cursor) and the Claude plans folder:

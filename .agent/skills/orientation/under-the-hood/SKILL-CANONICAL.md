@@ -210,7 +210,7 @@ enables, or writes. Anything state-changing (installs, `corepack enable`,
 | `pnpm --version` | pnpm available? |
 | `gitleaks version` | Pre-push secrets scanner installed? |
 | Optional tools named in the live prerequisites (`docs/engineering/setup.md`) | Present or absent, per tool |
-| `node_modules/` exists at repo root | Dependencies installed? |
+| `node_modules/` exists at repo root | Dependencies were installed at some point. The directory does not say whether the install is complete or current (a failed postinstall leaves it behind, and it can predate a lockfile change), so report the state as unknown and offer the Quick Start install step with go-ahead |
 | `git remote -v` | Clone wired to the expected origin? |
 | For each `**/.env.example`: does a `.env.local` sibling exist? | Workspace env set up (structural — never hardcode workspace names) |
 

@@ -5089,3 +5089,24 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: the analyser, or a file it reads.
 - **Status**: open (one instance; no effect observed).
 - **Owner direction status**: unsolicited (a seat's observation).
+
+### F-312 — a root script whose `--filter` matches no workspace exits 0 having run nothing (2026-10-05, registered 2026-11-29)
+
+- **Source**: the closeout event of Sycamore holds Spore (18d874), 2026-10-05T17:23Z, which
+  named the cure "for ordinary work" as a first follow-up pull request; no tracked file held
+  it until this entry. Observed again by the registering seat on 2026-11-29.
+- **Surface**: the root `package.json` scripts that run a workspace's script through
+  `pnpm --filter <package>`.
+- **Observed**: `pnpm --filter <a name no workspace has> run <script>` prints "No projects
+  matched the filters" and exits 0. Of the 47 root scripts that use `--filter`, three carry
+  `--fail-if-no-match` (`agent-tools:repo-check`, `agent-tools:gate-slot`,
+  `agent-tools:review-cost`) and 44 do not, among them `docs-validators:check`,
+  `portability:check`, `subagents:check` and the three `practice:fitness` scripts. A renamed
+  or removed workspace would leave any of those reading green with nothing run.
+- **Expected**: a filtered alias that matches no workspace fails.
+- **Candidate cure**: `--fail-if-no-match` on every filtered root alias, with a check in a
+  validator that every root script using `--filter` carries the flag.
+- **Target surface**: the root `package.json`; a repository validator.
+- **Status**: open (the exit code observed first-hand; no script has been seen to pass this
+  way).
+- **Owner direction status**: unsolicited (a seat's follow-up pointer, found by a later seat).

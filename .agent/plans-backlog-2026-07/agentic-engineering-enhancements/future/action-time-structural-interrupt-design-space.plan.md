@@ -1004,3 +1004,16 @@ reading of an owner word graduated as the owner's ruling, twice, each caught by 
 outside its context. After its compaction it also moved the shell's working directory with a
 leading `cd` three more times. None of the acts had a refuser; each was caught by a count run
 afterwards, by a reviewer, or by the harness printing the changed directory.
+
+The same seat's second day (2026-11-28, evening, and 2026-11-29) adds one class to the ten and
+more counts to three of them. The new class is **a sentence about a whole set written from the
+one case in front of the seat**, six instances in two days: "122 lifecycle events remain" where
+the stream held 5,482; "the folds have recorded themselves" from one fold; a journal's last
+entry dated from a listing cut off at thirty lines; "no record covers" a comms window whose
+index of 1,395 events sat in the instance tier; and a list of work left, twice, built from the
+seat's own record of what it had skipped and not from the skill's completion contract. Each
+was one command away from being right, and each was caught by an advisor or by a count run
+later for another reason. The repeats: a leading `cd` moved the shell's directory once more, an
+exit code was read through `tail` once more, and a record's newest paragraph was corrected
+while its older paragraphs stated the same fact three more times (the continuity directive's
+runbook has the home: one surface owns each volatile fact).

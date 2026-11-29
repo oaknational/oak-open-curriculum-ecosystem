@@ -306,3 +306,39 @@ Written at the owner's word to prepare for a compaction and stop. The seat stays
   seat brings (how to write to the owner, and whose decision a matter is); and its growth
   comes from the graduation step, which I ran on it twice today. Discarded as forced: that
   the file is shaped like a README with a changelog.
+
+## 2026-11-29 — Leopard seeks Whisper (89d5c1): the finish
+
+- **Correction (the advisor, before the first edit):** I began the finish from the four lanes
+  I had written the night before. They came from my own list of what I had skipped. Walking
+  the completion contract and the ten steps found six more items: the napkin since its
+  rotation, the eleventh memory line, two experience files, the platform memories, the
+  audience-freshness checks and the frictions register's closed entries.
+- **Correction (my own, at source):** my lane plan said no record covered the comms window of
+  late September. An index of 1,395 of its 1,396 events sat in the instance tier, from the
+  pass of 2026-10-01, and that pass's fold entry names what its walk yielded. I had searched
+  the tracked records for the words "swept through" and nothing else.
+- **Correction (my own, at source):** my lane plan headed the frictions register "not a
+  continuity surface". The continuity directive names it in the section's first paragraph.
+- **Surprise:** 99 KB of comms events read as 37,600 tokens, where I had priced them at
+  bytes over four. Text dense with commit identifiers costs about two and a half bytes a
+  token.
+- **Surprise:** a probe for "go-ahead for its updates" matched nothing and the sentence was in
+  the skill, wrapped across two lines. The consolidation skill says to match on short terms
+  for this reason, and I had read it an hour before.
+- **Mistake (mine):** one more compound command that began with `cd` into a subdirectory, and
+  one exit code read through `tail`.
+- **Correction (my own, at source):** I took draft pull request 1112, which waits for the
+  owner's ratification, as holding the seat's one lane slot. The pull-request skill says a
+  pull request held for the owner's reading is the one case where the next lane opens beside
+  it. I read that after choosing; the day's doctrine sentences ride the coordination branch,
+  which its rule allows for doctrine and memory and never for code.
+- **Observation (the owner's question, about forty minutes in):** "are we moving towards this
+  piece of work being complete and finished and this session stopped?" One commit had landed.
+  The grounding, the contract walk and the pricing had taken seventeen points of context
+  before the second. My first report gave a list of twenty-two items and a price, and did not
+  say where the session would stop.
+- **What worked:** reading the 56 unread events whole took one sitting and found two
+  lessons with no home, one on a closeout and one in a message between two seats that had
+  agreed a cure. None was on a landing line or a status line. I first counted three; the
+  third was the wrapped sentence above.
