@@ -354,7 +354,8 @@ the authority frame, in this commit, with citations. Confirm the index rows.
 
 ### 8. Open the round, settle, land
 
-Push as the bot with `pnpm --silent agent-tools merge-bot push --json`, the
+Push by the route this checkout's identity configuration names. Where a merge
+bot is configured, that is `pnpm --silent agent-tools merge-bot push --json`, the
 worktree as the working directory (the entry point exactly as it runs;
 `--branch <name>` only when HEAD's branch is not the name to push): HEAD's
 branch by name, the bot identity over a file-backed token that is never in

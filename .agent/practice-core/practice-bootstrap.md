@@ -204,8 +204,8 @@ Read [AGENT.md](.agent/directives/AGENT.md)
 The operational entry point. Sections (in order): **Grounding** (spelling,
 date format, link to metacognition), **The Practice** (link to
 `.agent/practice-core/index.md` and start-right), **First Question**,
-**Project Context** (what, package manager, framework, scope, key
-artefacts), **Principles** (link to principles.md), **Sub-agents**
+**First Principle** (strict, everywhere, all the time), **Project Context**
+(what, package manager, framework, scope, key artefacts), **Principles** (link to principles.md), **Sub-agents**
 (installed roster, or an explicit not-yet-installed status), **Development
 Commands** (project-specific), **Structure** (directory tree).
 
@@ -226,7 +226,10 @@ expediency; apps thin, libraries own domain logic. Sections:
 domain-specific, refactoring, tooling, code quality, types, testing summary,
 developer experience). Each rule is stated as a command, not a suggestion.
 Make the strict-and-complete tenet explicit rather than leaving it implied by
-tone. Link to `testing-strategy.md` from the testing section.
+tone. It is the Practice's first principle in every repository that carries the
+Practice, in the words "strict, everywhere, all the time", and is never one
+repository's house style. Link to `testing-strategy.md` from the testing
+section.
 
 ### testing-strategy.md (.agent/directives/)
 
