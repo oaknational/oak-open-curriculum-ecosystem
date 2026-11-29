@@ -128,12 +128,27 @@ word closes it.
     where the guidance puts which bot, or none, in configuration outside the tree. That is a
     refinement of one cell and it is put to the owner, not written: the table is his. The
     other four use the word for a review bot or a bot's comments and state nothing about a
-    checkout. The whole-file read of the trinity for drift (about 125 KB) is not done.
-21. `consolidate-docs` step 9: each fitness signal read and routed, and the strict readout at
-    the close. `open`
-22. The close: the counts, the verdict against the contract, the report, and then the fold of
-    `coordination/2026-11-28-b9dec7`, which passed its day at 20:22Z on 2026-11-29 and is held
-    behind this job by the owner's launch word (said on pull request 1111). `open`
+    checkout. The whole-file read of the Core's six files for drift (125 KB) is not done.
+21. `consolidate-docs` step 9: each fitness signal read and routed, and the readout at the
+    close. `done` as a readout: the register reads pending 0, due 0, overdue 0. Every surface
+    that reads past a limit is either an item of this list that is still open (14 to 18), a
+    surface curated on 2026-11-29 whose remaining lines are live (`repo-continuity.md` and
+    this record), or `collaboration-state-conventions.md`, which the pass of 2026-09-20 read
+    whole and found live throughout. No line was moved, split or trimmed for a number.
+22. The close: the counts, the verdict against the contract and the report. `done`, and the
+    verdict is the paragraph below.
+
+**The verdict of 2026-11-29: partial against the contract, and done by the owner's measure.**
+Pending graduations 0, the distilled file and the open-questions file empty, the napkin rotated
+with a verdict for every entry. Not done, each a lane any seat can take, with its price: items
+3 and 4 together (the first-hand comms sweep of 2026-09-25 to 2026-10-03, about 740 KB of
+events at two and a half bytes a token, then the archive move: one context of its own); item 9
+(a successor progress report drafted for the owner's review, and the onboarding check); items
+14 and 16 to 18 (four large records of 133 KB, 233 KB, 257 KB and 119 KB, each read whole in
+pieces before anything moves: a context of its own for each of the two largest); item 15 (the
+frictions register, 380 KB: the closed entries verified at their sources and moved; the open
+backlog waits on the owner's word about how much of it is checked); and the rest of item 20
+(the Core's six files read whole for drift, 125 KB).
 
 Priced at the open, on the stand-in meter (`claude-opus-4-8[1m]`; the registry has no row for
 this model, F-302): 33.6 % used, and the list's reads are about 520,000 tokens, so the job
@@ -142,8 +157,7 @@ goes to the pending-graduations register and lands after the next compaction.
 
 Written 2026-11-28 by Leopard seeks Whisper (89d5c1) at the owner's word of that day: "plan
 each of the not done pieces of work and the user collaboration structural review". This
-section is where a seat starts. The `Current Continuation` block below it is of 2026-09-14 and
-is kept as history until this record is itself curated (lane 4).
+section is where a seat starts.
 
 Seven pieces, of two kinds. Four are steps of the `consolidate-docs` skill that the pass of
 2026-11-28 did not run. The skill is their method, so each has a short plan here and no plan
