@@ -19,6 +19,68 @@ owns the *memory/context substrate* lane it spawned from the 2026-07-03
 
 ## Lanes
 
+### The finish list of 2026-11-29 (read this first)
+
+The owner's word (2026-11-29, native chat), verbatim: "Finish the dedicated consolidation work".
+It ratifies none of the three sketch nodes and settles neither the fold skill's step 10 nor the
+items the paused `estate-coordination` record holds for the owner. The list below was built by
+walking the completion contract of `consolidate-until-done` and steps 1 to 10 of
+`consolidate-docs`, which is wider than the four lanes of 2026-11-28 under it: those came from
+this seat's own list of what it had skipped. A front that is not on the list does not open
+until the list is changed here first. The order is the order knowledge flows (raw sources, the
+napkin, the continuity surfaces, the Practice Core last), and each item is one commit or one
+pull request, so a compaction at any point loses nothing.
+
+Each line carries its state: `open`, `done` with its proof, or `owner` where only the owner's
+word closes it.
+
+1. Thread-register audit, checks 2 to 4 and 6 (lane 1). `done`: the result is under lane 1.
+2. Comms, the 56 non-lifecycle events of 2026-10-03 to 2026-10-14, read whole. `open`
+3. Comms, the windows of 2026-09-25T11:17Z to 2026-10-03 (1,611 non-lifecycle events on this
+   checkout). The pass of 2026-10-01 walked 1,395 of them through bundles and analysts (its
+   index is in the instance tier), before the owner's word of 2026-10-11 that a consolidation
+   reads first-hand. This seat reads first-hand every closeout, owner word, ruling, correction
+   and every body over the tool's 1,500 characters, and a sample of the routine genres. `open`
+4. Comms, the lifecycle cadence aggregate, the provenance check, the archive move and the
+   statement "swept through T" (lane 2). All 3,399 lifecycle events are heartbeats. `open`
+5. Platform memories other than Claude's (Codex, Gemini, Cursor) and the Claude plans folder:
+   one disposition each. `open`
+6. The eleventh line of the Claude per-user memory index: a disposition, with the recurrence
+   check. `open`
+7. The two experience files of 2026-11-28 (`consolidate-docs` step 4). `open`
+8. The napkin since its rotation (about 285 lines): a verdict for each bullet, the homes, then
+   the rotation. `open`
+9. `consolidate-docs` steps 1 and 2: documentation and plan status are current, and the two
+   audience-freshness checks (the newest progress report is of 2026-04-20). `open`
+10. `consolidate-docs` step 7d, the collaboration-state audit, run whole. `open`
+11. `consolidate-docs` step 10, the practice exchange. `open`
+12. Continuity surface: `repo-continuity.md` (lane 4, step 6b). `open`
+13. Continuity surface: this record. `open`
+14. Continuity surface: `review-cost-ledger.md`, after finding what reads it. `open`
+15. Continuity surface: `frictions-register.md`. `continuity-practice.md` §Disposition names it
+    in scope, so its finished entries are step 6b work and its open entries are left live with
+    the verdict written on the surface. Checking each open entry against the tool as it stands
+    is separate work, and its size is the owner's to set. `open`
+16. Continuity surface: the record of `open-pull-requests-to-zero`. `open`
+17. Continuity surface: the paused record of `estate-coordination`, at "Held by the owner" and
+    "Open items the journal named, with no other home" first. `open`
+18. Continuity surface: the paused record of `codex-dialogues`. `open`
+19. `consolidate-docs` steps 5 and 7a: patterns, and the two candidate lists for the owner
+    (decision records for the architecture and for the Practice). `open`
+20. `consolidate-docs` step 8, the Practice Core review (lane 3), bounded by the subjects this
+    pass graduated. The bound is this seat's; the step names every decision record, so the
+    verdict for this item is partial unless the owner grants the bound. `open`
+21. `consolidate-docs` step 9: each fitness signal read and routed, and the strict readout at
+    the close. `open`
+22. The close: the counts, the verdict against the contract, the report, and then the fold of
+    `coordination/2026-11-28-b9dec7`, which passed its day at 20:22Z on 2026-11-29 and is held
+    behind this job by the owner's launch word (said on pull request 1111). `open`
+
+Priced at the open, on the stand-in meter (`claude-opus-4-8[1m]`; the registry has no row for
+this model, F-302): 33.6 % used, and the list's reads are about 520,000 tokens, so the job
+needs one compaction. The reading is already above 30 %, so a lesson whose home is a directive
+goes to the pending-graduations register and lands after the next compaction.
+
 Written 2026-11-28 by Leopard seeks Whisper (89d5c1) at the owner's word of that day: "plan
 each of the not done pieces of work and the user collaboration structural review". This
 section is where a seat starts. The `Current Continuation` block below it is of 2026-09-14 and
@@ -41,13 +103,25 @@ consolidation sessions are single agent only).
   record with its row. Three paused records that still sat at the root were filed under
   `paused/`. The paused folder and the Paused table were compared by name: 39 and 39, no
   difference.
-- **One finding already known and not acted on.** `codex-to-codex-hook-review-experiment` is
-  in the Paused table and under `paused/`, and its own row says the owner retired it on
-  2026-08-02. By the convention in `threads/README.md` it belongs under `retired/` with a
-  banner and in neither table.
-- **Size.** Two identity tables and one comparison of names. One sitting.
-- **Acceptance.** Each check has a written result in this record and each finding is one line
-  for the owner.
+- **Run on 2026-11-29, the result of each check.**
+  - Check 2, orphan threads: none. This record's identity table has eleven rows and the record
+    of `open-pull-requests-to-zero` has four.
+  - Check 3, missing fields: one. In `open-pull-requests-to-zero` the row of Petrel mends
+    Pinnacle (ea9cea) gives its model as "not recorded (the seat's records name no model)".
+  - Check 4, duplicate rows: none in either table.
+  - Check 5, each Active row has its record at the root: both do, and the root holds no other.
+  - Check 6, the three folders against the two tables: the root's two records are the two
+    Active rows; the 38 records under `paused/` are the 38 Paused rows; none of the twelve
+    under `retired/` is in a table and each carries a banner. The banner of
+    `agent-collaboration-research` sits under its heading and not above it, and reads as
+    retired at the first screen.
+- **One change made.** `codex-to-codex-hook-review-experiment` sat in the Paused table and
+  under `paused/` while its own first section and its row both said the owner retired it on
+  2026-08-02. It is now filed under `retired/` with a banner and its row is removed, as
+  `threads/README.md` states for a retired thread. One closed channel record of 2026-07-16
+  cites the old path in code and is left as written.
+- **For the owner, one line.** The model of the seat Petrel mends Pinnacle is not recorded
+  anywhere this seat can read; the row stays as it is unless the owner knows it.
 
 ### Lane 2: the comms rotation (takeable now)
 
@@ -120,7 +194,12 @@ consolidation sessions are single agent only).
   the verdict written on it, or found homed and archived whole), with its proof. Never a count
   of files done, and never a smaller file as the measure.
 
-### Not a continuity surface: the frictions register
+### The frictions register (corrected 2026-11-29: it is in the directive's scope)
+
+This heading first read "Not a continuity surface". `continuity-practice.md` §Disposition of
+Continuity Surfaces names `frictions-register.md` among the registers it covers, so the
+register's finished entries are step 6b work and item 15 of the finish list above carries it.
+What follows stands for the open entries only.
 
 `frictions-register.md` is the largest of the files the pass called oversized (377 KB). A
 search of its status lines on 2026-11-28 read 158 entries as open. It is a backlog of tool
@@ -992,7 +1071,7 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | --- | --- | --- | --- | --- | --- | --- |
 | Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter and JC.net's Siren herds Rudder live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source; the owner's word via the Director at 11:35Z: this seat takes the exchange seat at the consolidation's close | 2026-09-25 | 2026-09-25 |
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
-| Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the pickup block of that date carries the finish list | 2026-11-28 | 2026-11-28 |
+| Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the pickup block of that date carries the finish list; the finish of 2026-11-29 at the owner's word, by the finish list at the top of `## Lanes` | 2026-11-28 | 2026-11-29 |
 | Sardine spins Estuary | claude-code | fable-5 | 69af8c | curator | 2026-07-03 | 2026-07-03 |
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |
