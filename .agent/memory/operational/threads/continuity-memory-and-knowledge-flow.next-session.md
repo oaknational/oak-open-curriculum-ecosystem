@@ -49,17 +49,42 @@ word closes it.
 4. Comms, the lifecycle cadence aggregate, the provenance check, the archive move and the
    statement "swept through T" (lane 2). All 3,399 lifecycle events are heartbeats. `open`
 5. Platform memories other than Claude's (Codex, Gemini, Cursor) and the Claude plans folder:
-   one disposition each. `open`
+   one disposition each. `done`: the Codex memory was last written on 2026-10-09, and
+   the pass of 2026-11-19 had left one of its groups for a curator. Its three sections that
+   name this repository were read on 2026-11-29: the operating lessons restate rules the
+   estate holds, the pull request facts are of their day, and the conflict it recorded
+   between two READMEs' release status is gone from both files. Gemini's memory file is
+   empty. Cursor held no memory file for this repository on 2026-11-28 and was not looked at
+   again. The Claude plans folder holds the same two plans as on 2026-11-28 (one landed,
+   one Castr's). Nothing was drawn from any of them.
 6. The eleventh line of the Claude per-user memory index: a disposition, with the recurrence
-   check. `open`
-7. The two experience files of 2026-11-28 (`consolidate-docs` step 4). `open`
-8. The napkin since its rotation (about 285 lines): a verdict for each bullet, the homes, then
-   the rotation. `open`
+   check. `done` but for one act: the lesson's home already existed (the hedged-statement
+   section of `owner-signal-interpretation.md`), so the instance of 2026-11-28 is a dated
+   count there, with the wording that works. The index line is retired when the fold lands
+   that count on `main`.
+7. The two experience files of 2026-11-28 (`consolidate-docs` step 4). `done`: both are
+   letters in the subjective register with no technical content stranded in them. Read
+   together with the letter of 2026-11-22 they say one thing, that what a hook, a tool or a
+   reviewer refuses goes right and what nothing refuses goes wrong; the exploration report of
+   2026-11-28 on unguarded acts and the push-guard sketch already carry it.
+8. The napkin since its rotation: a verdict for each bullet, the homes, then the rotation.
+   `done`: rotated as `archive/napkin-2026-11-29.md`, proved with `cmp`, after the lessons
+   with no home were placed.
 9. `consolidate-docs` steps 1 and 2: documentation and plan status are current, and the two
    audience-freshness checks (the newest progress report is of 2026-04-20). `open`
 10. `consolidate-docs` step 7d, the collaboration-state audit, run whole. `open`
 11. `consolidate-docs` step 10, the practice exchange. `open`
-12. Continuity surface: `repo-continuity.md` (lane 4, step 6b). `open`
+12. Continuity surface: `repo-continuity.md` (lane 4, step 6b). `done`: read whole, entry by
+    entry. Five finished ranges (the state entries of 2026-10-13 to 2026-11-13, the state
+    blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16, and the ten owner
+    items retired on 2026-10-02) moved whole to `archive/repo-continuity-2026-11-29.md`,
+    proved identical to the same ranges cut from the committed file. Each owner word in them
+    was found in its home first; two items with no home became frictions F-312 and F-313.
+    Left live with the verdict written beside it: the state block of 2026-10-19, which holds
+    the owner's ordering for the next feature work. Left live and not judged entry by entry:
+    the lane pointers of June to September under Current State and the older subsections of
+    Next Safe Steps, each already a pointer to a record or a plan. The section of open owner
+    decisions now lists the five that are open.
 13. Continuity surface: this record. `open`
 14. Continuity surface: `review-cost-ledger.md`, after finding what reads it. `open`
 15. Continuity surface: `frictions-register.md`. `continuity-practice.md` §Disposition names it

@@ -5110,3 +5110,21 @@ consolidating seat has not reproduced any of them.
 - **Status**: open (the exit code observed first-hand; no script has been seen to pass this
   way).
 - **Owner direction status**: unsolicited (a seat's follow-up pointer, found by a later seat).
+
+### F-313 — two reviewer observations on shared modules had no home but a continuity state block (2026-10-05, registered 2026-11-29)
+
+- **Source**: the continuity index's state block of 2026-10-14, item 3, "carried from the
+  2026-10-05 states": "the two Copilot observations on one-body modules (the cluster
+  signature's `|` join, the review-cost base-merge exemption)". The review threads are on the
+  fork's pull request of 2026-10-05, which the registering seat has not read.
+- **Surface**: by the item's words, the clustering code and the review-cost gate in
+  agent-tools; the registering seat has not located either passage.
+- **Observed**: not reproduced. Only the two phrases survive in this estate.
+- **Expected**: unknown.
+- **Candidate cure**: read the cluster signature for a join character that can occur inside a
+  member, and the review-cost gate for the condition of its base-merge exemption; close each
+  as cured or state the defect.
+- **Target surface**: agent-tools.
+- **Status**: open (carried for eight weeks, not verified).
+- **Owner direction status**: unsolicited (a reviewer's observations, declined at a spent
+  budget).
