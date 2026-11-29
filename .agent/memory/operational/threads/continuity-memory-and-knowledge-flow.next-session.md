@@ -145,6 +145,11 @@ word closes it.
     `practice-bootstrap.md`, which read hard on characters before item 20's edit and reads
     further past its limit after it. No line was moved, split or trimmed for a number.
 22. The close: the counts and the verdict against the contract. `done`: the paragraph below.
+23. The prediction line that PDR-130 asks of every graduation, found missing at the wrap's arc
+    check. `open`: the six pull requests that carried this pass's graduations (1106 to 1111)
+    add no line of the form "Prediction (PDR-130): …; falsifier: …", by a search of each
+    merge's diff. Each lesson they wrote into a rule, a skill or a directive is owed that one
+    sentence, in the artefact.
 
 **The verdict of 2026-11-29: partial against the contract, and done by the owner's measure.**
 Pending graduations 0, the distilled file and the open-questions file empty, the napkin rotated
@@ -157,8 +162,9 @@ pieces before anything moves: a context of its own for each of the two largest);
 frictions register, 380 KB: the closed entries verified at their sources and moved; the open
 backlog waits on the owner's word about how much of it is checked); the rest of item 20 (the
 Core's six files read whole for drift, 125 KB, and a search of the Core for each of the other
-subjects that pull requests 1106 to 1110 graduated); and the rest of item 21 (the eleven
-critical readings named there, and the hard ones).
+subjects that pull requests 1106 to 1110 graduated); the rest of item 21 (the eleven critical
+readings named there, and the hard ones); and item 23 (one sentence for each lesson the six
+pull requests graduated).
 
 Priced at the open, on the stand-in meter (`claude-opus-4-8[1m]`; the registry has no row for
 this model, F-302): 33.6 % used, and the list's reads are about 520,000 tokens, so the job
