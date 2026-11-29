@@ -537,9 +537,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     Sample composition, from measured yield: the 2026-09-02 full body-read of 496
     post-watermark events found zero un-homed signals; the 2026-09-06 full read of 218
     (about 120k tokens) found eight, all on lane-closed events (follow-up pointers with no
-    tracked home) and owner-word events; the 2026-11-29 full read of 56 found two, one on
-    a closeout and one on a directed event in which two seats had agreed a cure that never
-    landed. The body-read sample therefore always includes
+    tracked home) and owner-word events. The body-read sample therefore always includes
     every lane-closed, owner-word and directed event beside every over-length body, and the prior
     pass's yield sizes the next pass's depth; this shapes the sample and lowers no bar.
     Broadcast a one-line rotation notice before each batch (live watchers

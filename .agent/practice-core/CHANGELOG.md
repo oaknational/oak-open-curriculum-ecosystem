@@ -11,10 +11,10 @@ tag in both repositories; the other repository's slug is never written here
 - `practice-bootstrap.md`: the entry-point template lists **First Principle** ("strict,
   everywhere, all the time") beside **First Question**, and the principles template says the
   strict-and-complete tenet is the Practice's first principle in every repository that
-  carries the Practice. At the owner's word of 2026-11-28 that the principle "applies to all
-  Practice repos" and that this "has always been true". `practice.md` §Philosophy already
-  states the principle; until now the entry-point template did not list it, so a new
-  repository was told the tenet's name and not its words.
+  carries the Practice. At the owner's decision of 2026-11-28 that the principle applies to
+  every Practice repository and always has. `practice.md` §Philosophy already states the
+  principle; until now the entry-point template did not list it, so a new repository was
+  told the tenet's name and not its words.
 
 ## [jimcresswell.net] 2026-10-28 — PDR-141 amended: the scope key is the root package name, never the origin
 

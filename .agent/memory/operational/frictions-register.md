@@ -5093,8 +5093,9 @@ consolidating seat has not reproduced any of them.
 ### F-312 — a root script whose `--filter` matches no workspace exits 0 having run nothing (2026-10-05, registered 2026-11-29)
 
 - **Source**: the closeout event of Sycamore holds Spore (18d874), 2026-10-05T17:23Z, which
-  named the cure "for ordinary work" as a first follow-up pull request; no tracked file held
-  it until this entry. Observed again by the registering seat on 2026-11-29.
+  named the cure "for ordinary work" as a first follow-up pull request. Its only tracked home
+  until this entry was the continuity index's state blocks of 2026-10-05 to 2026-10-19.
+  Observed again by the registering seat on 2026-11-29.
 - **Surface**: the root `package.json` scripts that run a workspace's script through
   `pnpm --filter <package>`.
 - **Observed**: `pnpm --filter <a name no workspace has> run <script>` prints "No projects

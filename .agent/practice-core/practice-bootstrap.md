@@ -205,9 +205,10 @@ The operational entry point. Sections (in order): **Grounding** (spelling,
 date format, link to metacognition), **The Practice** (link to
 `.agent/practice-core/index.md` and start-right), **First Question**,
 **First Principle** (strict, everywhere, all the time), **Project Context**
-(what, package manager, framework, scope, key artefacts), **Principles** (link to principles.md), **Sub-agents**
-(installed roster, or an explicit not-yet-installed status), **Development
-Commands** (project-specific), **Structure** (directory tree).
+(what, package manager, framework, scope, key artefacts), **Principles**
+(link to principles.md), **Sub-agents** (installed roster, or an explicit
+not-yet-installed status), **Development Commands** (project-specific),
+**Structure** (directory tree).
 
 Keep it stable -- no mutable session state. Mutable state belongs in plans.
 

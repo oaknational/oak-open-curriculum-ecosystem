@@ -57,11 +57,12 @@ word closes it.
    empty. Cursor held no memory file for this repository on 2026-11-28 and was not looked at
    again. The Claude plans folder holds the same two plans as on 2026-11-28 (one landed,
    one Castr's). Nothing was drawn from any of them.
-6. The eleventh line of the Claude per-user memory index: a disposition, with the recurrence
-   check. `done` but for one act: the lesson's home already existed (the hedged-statement
-   section of `owner-signal-interpretation.md`), so the instance of 2026-11-28 is a dated
-   count there, with the wording that works. The index line is retired when the fold lands
-   that count on `main`.
+6. The entry `a-leaning-is-not-a-decision` of the Claude per-user memory index, written on
+   2026-11-28: a disposition, with the recurrence check. `done` but for one act: the
+   lesson's home already existed (the hedged-statement section of
+   `owner-signal-interpretation.md`), so the instance of 2026-11-28 is a dated count there,
+   with the wording that works. By this thread's standing order the index line is retired
+   only once that count is on `main`.
 7. The two experience files of 2026-11-28 (`consolidate-docs` step 4). `done`: both are
    letters in the subjective register with no technical content stranded in them. Read
    together with the letter of 2026-11-22 they say one thing, that what a hook, a tool or a
@@ -81,16 +82,16 @@ word closes it.
 11. `consolidate-docs` step 10, the practice exchange. `done`: the incoming box is empty and
     the outgoing folder holds its README only.
 12. Continuity surface: `repo-continuity.md` (lane 4, step 6b). `done`: read whole, entry by
-    entry. Five finished ranges (the state entries of 2026-10-13 to 2026-11-13, the state
-    blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16, and the ten owner
-    items retired on 2026-10-02) moved whole to `archive/repo-continuity-2026-11-29.md`,
+    entry. Four groups of finished entries (the state entries of 2026-10-13 to 2026-11-13,
+    the state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16, and the ten
+    owner items retired on 2026-10-02) moved whole to `archive/repo-continuity-2026-11-29.md`,
     proved identical to the same ranges cut from the committed file. Each owner word in them
     was found in its home first; two items with no home became frictions F-312 and F-313.
     Left live with the verdict written beside it: the state block of 2026-10-19, which holds
     the owner's ordering for the next feature work. Left live and not judged entry by entry:
     the lane pointers of June to September under Current State and the older subsections of
     Next Safe Steps, each already a pointer to a record or a plan. The section of open owner
-    decisions now lists the five that are open.
+    decisions lists what this pass met as open and says it is not a search of every record.
 13. Continuity surface: this record. `done`: read whole. The continuation block of
     2026-09-14 and the superseded paragraphs of the 2026-11-28 pickup block moved whole to
     `.agent/memory/operational/archive/continuity-memory-and-knowledge-flow-thread-2026-11-29.md`,
@@ -128,15 +129,22 @@ word closes it.
     where the guidance puts which bot, or none, in configuration outside the tree. That is a
     refinement of one cell and it is put to the owner, not written: the table is his. The
     other four use the word for a review bot or a bot's comments and state nothing about a
-    checkout. The whole-file read of the Core's six files for drift (125 KB) is not done.
+    checkout. Not done: the whole-file read of the Core's six files for drift (125 KB), and the
+    search of the Core for each of the other subjects the pass graduated.
 21. `consolidate-docs` step 9: each fitness signal read and routed, and the readout at the
-    close. `done` as a readout: the register reads pending 0, due 0, overdue 0. Every surface
-    that reads past a limit is either an item of this list that is still open (14 to 18), a
-    surface curated on 2026-11-29 whose remaining lines are live (`repo-continuity.md` and
-    this record), or `collaboration-state-conventions.md`, which the pass of 2026-09-20 read
-    whole and found live throughout. No line was moved, split or trimmed for a number.
-22. The close: the counts, the verdict against the contract and the report. `done`, and the
-    verdict is the paragraph below.
+    close. `partial`: the readout was read whole and the signals were not all routed. The
+    register reads pending 0, due 0, overdue 0. Of the tracked files the readout covers, 18
+    read critical, 34 hard and 10 soft. Seven of the 18 are items 12 to 18 of this list: two
+    curated on 2026-11-29 with their remaining lines live, five still open. The other eleven
+    were not read by this pass: `collaboration-state-conventions.md` (the pass of 2026-09-20
+    read it whole and found it live throughout), the paused records of `curriculum-hub-demo`,
+    `design-system-integration` and `strategy-and-plan-estate-holistic-review`, the reference
+    and governance copies of `typescript-gotchas.md`, `testing-patterns.md`,
+    `development-practice.md`, and three directives (`principles.md`, `testing-strategy.md`,
+    `user-collaboration.md`). None of the 34 hard readings was routed. One of them is
+    `practice-bootstrap.md`, which read hard on characters before item 20's edit and reads
+    further past its limit after it. No line was moved, split or trimmed for a number.
+22. The close: the counts and the verdict against the contract. `done`: the paragraph below.
 
 **The verdict of 2026-11-29: partial against the contract, and done by the owner's measure.**
 Pending graduations 0, the distilled file and the open-questions file empty, the napkin rotated
@@ -147,17 +155,19 @@ events at two and a half bytes a token, then the archive move: one context of it
 14 and 16 to 18 (four large records of 133 KB, 233 KB, 257 KB and 119 KB, each read whole in
 pieces before anything moves: a context of its own for each of the two largest); item 15 (the
 frictions register, 380 KB: the closed entries verified at their sources and moved; the open
-backlog waits on the owner's word about how much of it is checked); and the rest of item 20
-(the Core's six files read whole for drift, 125 KB).
+backlog waits on the owner's word about how much of it is checked); the rest of item 20 (the
+Core's six files read whole for drift, 125 KB, and a search of the Core for each of the other
+subjects that pull requests 1106 to 1110 graduated); and the rest of item 21 (the eleven
+critical readings named there, and the hard ones).
 
 Priced at the open, on the stand-in meter (`claude-opus-4-8[1m]`; the registry has no row for
 this model, F-302): 33.6 % used, and the list's reads are about 520,000 tokens, so the job
 needs one compaction. The reading is already above 30 %, so a lesson whose home is a directive
 goes to the pending-graduations register and lands after the next compaction.
 
-Written 2026-11-28 by Leopard seeks Whisper (89d5c1) at the owner's word of that day: "plan
-each of the not done pieces of work and the user collaboration structural review". This
-section is where a seat starts.
+**The plan of 2026-11-28, which the finish list above supersedes where the two differ.**
+Written by Leopard seeks Whisper (89d5c1) at the owner's word of that day: "plan each of the
+not done pieces of work and the user collaboration structural review".
 
 Seven pieces, of two kinds. Four are steps of the `consolidate-docs` skill that the pass of
 2026-11-28 did not run. The skill is their method, so each has a short plan here and no plan
@@ -168,7 +178,7 @@ The four are ordered by what each costs a reader today. All are records work on 
 coordination branch, by one seat, with no reader dispatched (the owner, 2026-10-11:
 consolidation sessions are single agent only).
 
-### Lane 1: the thread-register audit, the remainder (takeable now)
+### Lane 1: the thread-register audit, the remainder (done 2026-11-29)
 
 - **Method.** `consolidate-docs` step 7c: checks 2 to 4 over the two Active records, and check
   6 over the three folders.
@@ -200,23 +210,22 @@ consolidation sessions are single agent only).
 
 - **Method.** `consolidate-docs` step 3a, with its three gates.
 - **What this checkout holds**, counted 2026-11-28: 5,482 live events (3,399 lifecycle, 1,917
-  narrative, 166 directed), 4,767 of them of September; the archive holds 15,580. The 122
-  lifecycle events since 2026-10-14 that the pickup block names are a small part of it.
+  narrative, 166 directed), 4,767 of them of September; the archive holds 15,580.
 - **What is swept, by record.** Non-heartbeat events through 2026-09-25T11:17:35Z (the pass of
   2026-09-25). The events of 2026-10-01 to 2026-10-03 (the pass of 2026-10-14, by its own
   record, which this seat did not recompute). Non-lifecycle events from 2026-10-14 to
   2026-11-28T15:18Z, read whole by this seat.
-- **What no record covers.** Non-lifecycle events from 2026-09-25T11:17Z to 2026-10-01, and
-  from 2026-10-03 to 2026-10-14.
+- **What is left.** Items 2 to 4 of the finish list above: the window of 2026-10-03 to
+  2026-10-14 is read whole, and the windows of 2026-09-25T11:17Z to 2026-10-03 wait for a
+  first-hand sweep.
 - **Steps.** Recompute the counts by class and date on the checkout. Read the record of the
-  pass of 2026-10-14, then read what no record covers: every lane-closed and owner-word event
-  and every over-length body always, and the rest at the depth the last pass's yield sets.
+  pass of 2026-10-14, then make the sweep item 3 of the finish list describes.
   Extract the lifecycle cadence aggregate once. Run `comms-provenance-check` and read zero
   violations. Read `comms-archive-move`'s usage before trusting it: the skill says its
   per-event ledger was to be replaced by the watermark, and this seat did not check whether
   that landed. Broadcast one line, then move what is past its class window and at or before
   the watermark.
-- **Size.** The two uncovered windows are counted first; nothing is estimated before that.
+- **Size.** Counted on 2026-11-29, in item 3 of the finish list.
 - **Acceptance.** This record states "swept through T", the live stream holds only events
   inside their class window or named one by one as held back, and a second checkout is told
   to recompute and never to trust these numbers.
@@ -231,28 +240,26 @@ consolidation sessions are single agent only).
   every hit whole, and give a verdict (contradicts, extends, refines, supersedes, or none).
   That bound is this seat's reading of a step that names every decision record. What it does
   not cover is drift in a record that no subject search reaches, and the review says so.
-- **Two candidates already in view.** The owner's words that "strict, everywhere, all the
-  time" applies to all Practice repos, which is a statement about the Practice and is so far
-  written only in this repository's principles. And the owner's guidance that tracked text
-  states what is true of every checkout, read against the Core's text on bots and identity.
+- **Two candidates, read on 2026-11-29.** The owner's decision that "strict, everywhere, all
+  the time" applies to every Practice repository, and his guidance that tracked text states
+  what is true of every checkout. Their results are item 20 of the finish list above.
 - **Who writes.** The main agent only, on best effort, with no pre-approval for each change
   (PDR-104, PDR-003). The candidates go to the owner as one numbered list.
-- **Acceptance.** Every graduated subject has its verdict here, every amendment lands through
-  a lane pull request with ordinary review and a line in the Core's changelog where it is
-  substantive, and "nothing qualifies" is said only where the reads were made.
+- **Acceptance.** Every graduated subject has its verdict here, every amendment is read by a
+  reviewer before it merges and has a line in the Core's changelog where it is substantive,
+  and "nothing qualifies" is said only where the reads were made. The bootstrap amendment of
+  2026-11-29 did not take a lane pull request: it rode the coordination branch's fold, pull
+  request 1111, and the estate's documentation reviewer read it in that fold's records pass.
 
-### Lane 4: the continuity surfaces, one at a time (takeable now, several sittings)
+### Lane 4: the continuity surfaces, one at a time (two done, four takeable)
 
 - **Method.** `consolidate-docs` step 6b and the runbook in `continuity-practice.md`
   §Disposition of Continuity Surfaces: each entry read by the curating seat and judged live or
   finished; what would change a reader's behaviour written into its home and read back; the
   finished range moved whole to a dated archive and proven byte-identical.
 - **The order, by reader cost.**
-  1. `repo-continuity.md` (105 KB). Every session reads it end to end at its start. Its state
-     blocks of 2026-10-13 to 2026-11-23 and the dated subsections under Next Safe Steps are
-     the ranges to read.
-  2. This record (66 KB): the `Current Continuation` block of 2026-09-14 and the pickup blocks
-     before 2026-11-28.
+  1. `repo-continuity.md`. Done on 2026-11-29: item 12 of the finish list.
+  2. This record. Done on 2026-11-29: item 13 of the finish list.
   3. The record of `open-pull-requests-to-zero` (233 KB). It is another live thread's record:
      curated by that thread's next seat, or by this one after a word on the comms stream.
   4. `review-cost-ledger.md` (133 KB). Before any row moves, find what reads the file: the
@@ -305,7 +312,7 @@ waits for the owner's ratification, and the stamps land on that pull request.
 
 The first drafts of the three were read by the `assumptions-expert` reviewer before any push.
 It found fourteen faults, each checked at its source and cured in one rewrite; the list is the
-first comment on the pull request.
+agent's first comment on the pull request.
 
 ## Current Continuation
 
@@ -333,9 +340,12 @@ audit below names as past the fourteen-day line are in the Paused table, each wi
 its last identity touch, and their records are under `threads/paused/`. Three records whose
 rows were already in the Paused table are filed there too. The Active table holds this thread
 and `open-pull-requests-to-zero`. Each moved record's relative links were corrected, and so
-were the links and path citations to them: in the continuity index, the Director's rulings
-ledger, one paused record, six plan files, one README in a plans folder, two prompts and the
-developer guide's opener example, which now uses a placeholder slug. Those last ten are not
+were the links to them and the path citations the validators read: in the continuity index,
+the Director's rulings ledger, one paused record, six plan files, one README in a plans folder,
+two prompts and the developer guide's opener example, which now uses a placeholder slug. A
+reviewer's search on 2026-11-29 found 41 other tracked files that cite the old root paths in
+code spans (plans, reports, research, closed records and fixtures; no rule, skill, directive
+or `docs/` file), and they are left as written. Those last ten are not
 records, and they ride the coordination branch to `main` at its next fold; the fold statement
 names them.
 
@@ -344,8 +354,8 @@ folding seat to add a dated entry to the record of `estate-coordination`. The la
 is the fold of 2026-11-03; nineteen folds since, by the merge log, wrote none, this seat's of
 2026-11-28 among them, and the thread is now paused. This seat's fold recorded itself in the
 continuity index; where the other eighteen recorded themselves was not checked, and the index
-names none of them. Either the step is re-trued in a doctrine lane or the owner returns that
-thread to Active. That choice is the owner's and is not made; this seat's advice is the
+named at least one of them (1073, in its state block of 2026-11-23). Either the step is
+re-trued in a doctrine lane or the owner returns that thread to Active. That choice is the owner's and is not made; this seat's advice is the
 first. Second, the Attendant opener prompt names its thread record at the paused path, so
 sending it is the owner reactivating that thread. Third, the paused record of
 `estate-coordination` has a section headed "Held by the owner" with about thirteen items of
@@ -358,7 +368,7 @@ The plans are written. Four pieces are steps of `consolidate-docs` and have shor
 `## Lanes` at the top of this record. Three are sketch plan nodes on draft pull request 1112,
 from the branch `docs/plans-after-consolidation-2026-11-28` (first commit `SHA:3206e6d05`,
 two corrections in `SHA:ebf55a5e7`; worktree `.claude/worktrees/plans-2026-11-28`, built). Its
-description lacks the template's sections, which are in its second comment because the bot's
+description lacks the template's sections, which are in the agent's second comment because the bot's
 tool cannot edit a description (F-305). Each node waits for the owner's ratification:
 `push-guard-where-a-bot-is-configured`, `skill-and-rule-authoring-standards` and
 `user-collaboration-directive-structure`. What the planning changed in what was reported to
