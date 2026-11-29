@@ -58,11 +58,11 @@ word closes it.
    again. The Claude plans folder holds the same two plans as on 2026-11-28 (one landed,
    one Castr's). Nothing was drawn from any of them.
 6. The entry `a-leaning-is-not-a-decision` of the Claude per-user memory index, written on
-   2026-11-28: a disposition, with the recurrence check. `done` but for one act: the
-   lesson's home already existed (the hedged-statement section of
-   `owner-signal-interpretation.md`), so the instance of 2026-11-28 is a dated count there,
-   with the wording that works. By this thread's standing order the index line is retired
-   only once that count is on `main`.
+   2026-11-28: a disposition, with the recurrence check. `done`: the lesson's home already
+   existed (the hedged-statement section of `owner-signal-interpretation.md`), so the
+   instance of 2026-11-28 is a dated count there, with the wording that works. The count
+   reached `main` in pull request 1111 on 2026-11-29; the entry was then marked with its
+   home and its index line retired, by this thread's standing order.
 7. The two experience files of 2026-11-28 (`consolidate-docs` step 4). `done`: both are
    letters in the subjective register with no technical content stranded in them. Read
    together with the letter of 2026-11-22 they say one thing, that what a hook, a tool or a

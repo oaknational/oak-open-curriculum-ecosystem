@@ -311,6 +311,12 @@ written there with its price, and any seat can take one. Three sketch plan nodes
 ratification on draft pull request 1112. Next safe step: the owner names the feature work; the STATE
 block of 2026-10-19 below holds his ordering for it.
 
+FOLD, 2026-11-29T22:04Z (the same seat): pull request 1111 merged as `b4bc79000`, and its successor
+was cut as `coordination/2026-11-29-b4bc79`. moved for teachers: nothing. / moved for the Practice:
+the dedicated consolidation's finish (the buffers empty, this index and one thread record curated,
+two frictions registered, lessons written into six skills and two executive memory files, one
+Practice Core template refined).
+
 The state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16 that stood here are
 archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The record of
 `open-pull-requests-to-zero` holds the first group's lane state; its block "Handoff 2026-11-28" lists
