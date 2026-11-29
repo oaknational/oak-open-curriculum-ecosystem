@@ -85,7 +85,7 @@ one thread spans:
   coordination section below.
 
 **Cross-thread note:** statusline lane state is also referenced from the
-[`agentic-engineering-enhancements`](../agentic-engineering-enhancements.next-session.md)
+[`agentic-engineering-enhancements`](agentic-engineering-enhancements.next-session.md)
 thread record (§Statusline lane) and from `repo-continuity.md`. This record is
 the canonical home for the thread; the agentic-engineering reference is a
 historical pointer, not a second owner. Consolidate any future statusline lane

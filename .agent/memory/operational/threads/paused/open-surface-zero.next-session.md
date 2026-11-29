@@ -24,7 +24,7 @@ immediately. Preserve pushed work through a PR or an explicit disposition.
 
 ## Lane state
 
-- **Owning plan**: [`open-surface-zero.plan.md`](../../../plans/delivery/open-surface-zero.plan.md).
+- **Owning plan**: [`open-surface-zero.plan.md`](../../../../plans/delivery/open-surface-zero.plan.md).
 - **Current objective**: finish the owner-routed remainder without adding approval gates or
   ceremony. Green CI plus every comment properly addressed is the merge condition.
 - **Landed state**:

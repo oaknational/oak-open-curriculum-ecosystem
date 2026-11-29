@@ -17,9 +17,9 @@ Curriculum MCP, first-class machine identity). Internal-use only, allow-listed
 installations. Distinct from `connecting-oak-resources` (data/knowledge-graph
 integration) — this thread is the *surface*, not the resource. Governing
 decision record:
-[PDR-027](../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md);
+[PDR-027](../../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md);
 architectural seam:
-[ADR-154](../../../../docs/architecture/architectural-decisions/154-separate-framework-from-consumer.md).
+[ADR-154](../../../../../docs/architecture/architectural-decisions/154-separate-framework-from-consumer.md).
 
 ## Current Continuation
 
@@ -28,11 +28,11 @@ architectural seam:
   remote branch is retirable per worktree-hygiene (content confirmed in main).
 - **Invocation pointer**: continue `oak-slack-assistants` from this record.
 - **Controlling plan**:
-  [`ask-oisin.plan.md`](../../../plans-backlog-2026-07/slack-assistants/current/ask-oisin.plan.md)
+  [`ask-oisin.plan.md`](../../../../plans-backlog-2026-07/slack-assistants/current/ask-oisin.plan.md)
   (`current/`, 🟢 **DECISION-COMPLETE / READY FOR EXECUTION**, 2026-07-08). Design source:
-  [`oisin-oce-navigator-design.md`](../../../research/outreach/oisin-oce-navigator-design.md).
+  [`oisin-oce-navigator-design.md`](../../../../research/outreach/oisin-oce-navigator-design.md).
   Telemetry resolution:
-  [`slack-assistant-logging-observability-design.md`](../../../research/outreach/slack-assistant-logging-observability-design.md).
+  [`slack-assistant-logging-observability-design.md`](../../../../research/outreach/slack-assistant-logging-observability-design.md).
 - **Next safe step**: execute the plan — **WS-E1 (logger portability) is
   parallel-safe immediately; WS0 scaffolds the three new workspaces and lays
   the stratified adapter tier; WS-E2 (Sentry provider decomposition) lands

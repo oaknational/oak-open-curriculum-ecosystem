@@ -24,7 +24,12 @@ side-artefacts an offer bundled with it: a "yes, please create a sketch"
 was read as covering the offer's earlier "with a ticket to anchor it"
 clause, and the owner corrected the unrequested write on an owner-facing
 surface (2026-08-05). When an offer bundles a write on an owner surface
-with a main deliverable, ask for the write separately or omit it.
+with a main deliverable, ask for the write separately or omit it. The class
+recurred on 2026-11-28 in another repository the owner works in: "that seems
+reasonable", said with one hesitation, was announced as decided and work
+began; the owner agreed with the choice and said it "should have been my
+decision on your advice". The form that works: "my advice is X; is that your
+decision?", carrying on only with work that does not depend on the answer.
 
 ## A Demonstrated Action Is a Directive
 

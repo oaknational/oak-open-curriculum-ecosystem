@@ -38,7 +38,7 @@ scenarios that will test the stepping-back mechanism are written.
 
 **Entry.** Ground with `start-right-thorough`; read the brief's quotations, the strategic node `attendant-workflow` and this plan;
 register on the thread `attendant-workflow`
-(`.agent/memory/operational/threads/attendant-workflow.next-session.md`).
+(`.agent/memory/operational/threads/paused/attendant-workflow.next-session.md`).
 
 **Discipline.** Every quotation is checked against its file before it is used; a reader
 sub-agent's quotation is a pointer to a source, never the source.

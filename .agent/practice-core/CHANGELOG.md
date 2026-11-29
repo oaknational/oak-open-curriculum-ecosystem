@@ -6,6 +6,16 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-11-29 — the first principle named in the bootstrap templates
+
+- `practice-bootstrap.md`: the entry-point template lists **First Principle** ("strict,
+  everywhere, all the time") beside **First Question**, and the principles template says the
+  strict-and-complete tenet is the Practice's first principle in every repository that
+  carries the Practice. At the owner's decision of 2026-11-28 that the principle applies to
+  every Practice repository and always has. `practice.md` §Philosophy already states the
+  principle; until now the entry-point template did not list it, so a new repository was
+  told the tenet's name and not its words.
+
 ## [jimcresswell.net] 2026-10-28 — PDR-141 amended: the scope key is the root package name, never the origin
 
 - Decision 4, at the owner's word of 2026-10-28: a named document that is absent

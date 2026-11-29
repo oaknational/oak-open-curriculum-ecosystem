@@ -22,7 +22,7 @@ internal proof-of-concept.** Roadmap: [`roadmap.md`](roadmap.md).
 
 ## Thread
 
-`oak-slack-assistants` (PDR-027) — [`oak-slack-assistants.next-session.md`](../../memory/operational/threads/oak-slack-assistants.next-session.md).
+`oak-slack-assistants` (PDR-027) — [`oak-slack-assistants.next-session.md`](../../memory/operational/threads/paused/oak-slack-assistants.next-session.md).
 
 ## Plans
 

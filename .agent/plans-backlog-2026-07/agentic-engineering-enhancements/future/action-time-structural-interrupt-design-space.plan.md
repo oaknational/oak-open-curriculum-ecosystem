@@ -1004,3 +1004,27 @@ reading of an owner word graduated as the owner's ruling, twice, each caught by 
 outside its context. After its compaction it also moved the shell's working directory with a
 leading `cd` three more times. None of the acts had a refuser; each was caught by a count run
 afterwards, by a reviewer, or by the harness printing the changed directory.
+
+The same seat's second day (2026-11-28, evening, and 2026-11-29) adds one class to the ten and
+more counts to three of them. The new class is **a sentence about a whole set written from the
+one case in front of the seat**, six instances in two days: "122 lifecycle events remain" where
+the stream held 5,482; "the folds have recorded themselves" from one fold; a journal's last
+entry dated from a listing cut off at thirty lines; "no record covers" a comms window whose
+index of 1,395 events sat in the instance tier; and a list of work left, twice, built from the
+seat's own record of what it had skipped and not from the skill's completion contract. Each
+was one command away from being right, and each was caught by an advisor or by a count run
+later for another reason. The repeats: a leading `cd` moved the shell's directory once more, an
+exit code was read through `tail` once more, and a record's newest paragraph was corrected
+while its older paragraphs stated the same fact three more times (the continuity directive's
+runbook has the home: one surface owns each volatile fact). The close of 2026-11-29 added
+four more counts, all caught by an advisor before the fold was marked ready. Two are of the
+new class: a sentence that every fitness reading past a limit was accounted for, written from
+the first 24 lines of a readout that listed 18 critical files; and a list headed "the five
+that are open" where the records held at least nine owner decisions. One is a state sentence written
+into the fold's own files that the fold's merge would have made false. One is a rule read
+after the commit it governs: the rule that a change making a Practice element more general
+carries a trailer in the commit that makes it. One commit made two such moves without one (the
+bootstrap template's first principle, and step 8 of `cross-fork-integration`), and the
+trailers are on the cure commit that followed it. The reviewer's records pass before that
+ready-mark then returned fourteen findings on the same diff, seven of them a count, a
+position or a "none" that one command refutes.

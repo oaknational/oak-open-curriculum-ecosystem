@@ -8,6 +8,11 @@ overflow_disposition: 'leave-if-live; else graduate, then archive to a dated fil
 merge_class: index-narrative-tables
 ---
 
+> **RETIRED — thread closed at the owner's ruling, 2026-08-02.** The research report and its
+> hand-labelled corpora are landed under `.agent/research/developer-experience/`, pull requests
+> 403 and 705 are closed and the branch is deleted. Retained as continuity history; not a live
+> lane. Not listed in `repo-continuity.md` Active or Paused threads.
+
 # Next-Session Record — `codex-to-codex-hook-review-experiment`
 
 ## Current Continuation

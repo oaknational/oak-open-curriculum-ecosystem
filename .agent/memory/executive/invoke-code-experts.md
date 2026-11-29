@@ -328,6 +328,15 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   disprove the seat's reading and name the vendor's installed source as the
   place to check (2026-11-23, twice: one confirmed the reading and found what
   the next major would break; one found a leak wider than recorded).
+- **For doctrine and plans, ask for false claims and for contradictions.** A
+  reviewer of a rule, a skill, a directive clause or a plan is asked, in this
+  order, for claims that are false at their source and for contradictions with
+  standing text, and is told what the author deliberately left out. The
+  author's own search finds whether a lesson has a home and seldom finds
+  standing text that says otherwise. Three reviews briefed this way found
+  eighteen faults, each true at the passage it cited and none a matter of taste
+  (2026-11-28: one on a directive change, three on a doctrine batch, fourteen on
+  three plan drafts).
 - **Passes by different reviewers sample different regions.** Three passes
   over one merge-gate change gave twelve findings with none in common
   (2026-11-22), so one reviewer's clean pass says little about what another
