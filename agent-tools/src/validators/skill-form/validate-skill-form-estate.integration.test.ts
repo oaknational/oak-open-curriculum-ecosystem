@@ -86,6 +86,8 @@ const HOST_VALUES = '.agent/family/host.json';
 const FAMILY_SCHEMA = '.agent/practice-core/schemas/family-conformance.schema.json';
 /** The kinds of entry named `evals` that are not a folder. */
 const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
+/** The kinds of entry at a trigger file's path that are not a regular file. */
+const NOT_REGULAR_FILES: readonly ('directory' | 'other')[] = ['directory', 'other'];
 /** The text of a `trigger-validation.json` the eval runner reads. */
 const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([{ query: 'Do the thing.', should_trigger: true }]);
 /** The text of an `evals.json` the eval runner reads, for the skill named. */
@@ -133,6 +135,7 @@ const CONFORMING: FakeEstate = {
     [ALPHA, found('file')],
     [BETA, found('file')],
     [ALPHA_EVALS, found('directory')],
+    [ALPHA_TRIGGERS_FILE, found('file')],
   ]),
   reads: new Map<string, Read>([
     [HOST_VALUES, found(hostValuesText('example-'))],
@@ -419,6 +422,21 @@ describe('inspectSkillEstate: when the scan cannot be made', () => {
 
     expect(unwrapErr(inspection).join('\n')).toContain(path);
   });
+
+  it.each(NOT_REGULAR_FILES)(
+    'refuses the scan when a trigger-validation.json is not a regular file (%s), naming it',
+    async (kind) => {
+      const estate: FakeEstate = {
+        ...CONFORMING,
+        probes: new Map([...CONFORMING.probes, [ALPHA_TRIGGERS_FILE, found(kind)]]),
+        reads: new Map([...CONFORMING.reads, [ALPHA_TRIGGERS_FILE, found(undefined)]]),
+      };
+
+      const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+      expect(unwrapErr(inspection).join('\n')).toContain(ALPHA_TRIGGERS_FILE);
+    },
+  );
 
   it('refuses the scan when a canonical file is not a regular file, naming it', async () => {
     const estate: FakeEstate = {

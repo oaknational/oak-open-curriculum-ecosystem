@@ -131,11 +131,30 @@ async function observeEvals(
   if (file.value === undefined) {
     return ok({ kind: 'evals-json-absent' });
   }
-  const triggers = await fs.readRegularFileText(triggersFileOf(canonicalPath));
-  if (triggers.kind === 'failure') {
-    return err(triggers.message);
+  const triggersText = await readOptionalTriggersText(fs, triggersFileOf(canonicalPath));
+  if (!triggersText.ok) {
+    return triggersText;
   }
-  return ok({ kind: 'evals-json', text: file.value, triggersText: triggers.value });
+  return ok({ kind: 'evals-json', text: file.value, triggersText: triggersText.value });
+}
+
+/**
+ * The text of a skill's trigger file, `undefined` where nothing is at its
+ * path, or why it could not be read. An entry there that is not a regular file
+ * cannot be judged, and the eval runner refuses it, so the scan is refused.
+ */
+async function readOptionalTriggersText(
+  fs: SkillFormFs,
+  triggersPath: string,
+): Promise<Result<string | undefined, string>> {
+  const entry = await fs.entryKind(triggersPath);
+  if (entry.kind === 'failure') {
+    return err(entry.message);
+  }
+  if (entry.value === 'absent') {
+    return ok(undefined);
+  }
+  return readRequiredText(fs, triggersPath);
 }
 
 /**
@@ -144,7 +163,8 @@ async function observeEvals(
  * @param fs - The file view to read the estate through.
  * @param canonicalPath - The skill's canonical file, relative to the repository root.
  * @returns The observation, or why the skill could not be read: a read or a
- * probe that failed, or a canonical file that is not a regular file.
+ * probe that failed, or a canonical file or a trigger file that is not a
+ * regular file.
  */
 export async function observeSkill(
   fs: SkillFormFs,

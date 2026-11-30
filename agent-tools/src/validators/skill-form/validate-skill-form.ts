@@ -31,8 +31,8 @@
  *
  * Exit 0: every skill read meets every standard. Exit 1: at least one finding.
  * Exit 2: the scan could not be made (a listing, probe or read failed, a
- * canonical file is not a regular file, the estate's skill prefix could not be
- * read, or no skill was found).
+ * canonical file or a trigger file is not a regular file, the estate's skill
+ * prefix could not be read, or no skill was found).
  *
  * @packageDocumentation
  */
