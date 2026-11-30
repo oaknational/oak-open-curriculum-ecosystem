@@ -34,9 +34,8 @@ account's allowance is used, and when each window resets, with one command.
   window. The status line command is the one place this repository's code receives those
   figures. The adapter reads two windows from them, draws them as gauges, and writes them
   nowhere. A user's own status line script can save its input, but a session of this
-  repository runs the tracked status line and not that script. Observed on one machine on
-  2026-11-30: a file such a script writes went five minutes without a write while a
-  session of this repository worked.
+  repository runs the tracked status line and not that script, so such a file is not
+  written while only this repository's sessions work.
 - **Who it costs.** A seat pricing a fan-out, which tiers its legs without knowing how much
   allowance is left. And the owner, who is then the only check on quota. His words in the
   rule `fleet-design-review-before-expensive-fleets`: "You can't start a suite of Fable
@@ -72,30 +71,41 @@ account's allowance is used, and when each window resets, with one command.
    holds what that session's gauges show. It is built from the four numbers
    `planStatuslineExecution` returns, so the payload is parsed once, as now. Nothing else
    in the payload is saved.
-2. **Where.** `practice-statusline-allowance/<session>.json` under the user's state home
-   (`XDG_STATE_HOME`, or `.local/state` in the home directory), named from the session's
-   resolved seed as the frame counters in the directory beside it are
-   (`statusline-frame-store.ts`, `frameCounterPath`). Files gather there one for each
-   session, as the frame counters do.
-3. **A reader never sees half a file, and temporary files do not pile up.** The save
+2. **Where.** `practice-statusline-allowance/<seed>.json` under the user's state home
+   (`XDG_STATE_HOME`, or `.local/state` in the home directory), in a directory beside the
+   frame counters' (`statusline-frame-store.ts`). The name is the session's resolved seed
+   itself, unchanged, and a file is saved only for a seed of the harness's form: letters,
+   digits, hyphens and underscores, at most 128 characters. The frame counters replace
+   other characters, which lets two seeds share a name; here a seed outside the form saves
+   nothing, so no two sessions share a file and a seat finds its own by the seed as it
+   stands.
+3. **What the saved data is.** Local and thrown away: never tracked, about 150 bytes for
+   each session, rewritten on every refresh. A file stays after its session ends, as the
+   frame counters do, and the directory can be deleted at any time: a live session writes
+   its file again on its next refresh.
+4. **A reader never sees half a file, and temporary files do not pile up.** The save
    writes a
    temporary file named for its session and its process, renames it over the session's
    file, and first removes any other temporary file of its own session. A file of another
    session is never touched: the names differ by session. Removing a temporary file that a
    second run of the same session still holds costs that run its rename and loses nothing,
-   because the session saves again on its next refresh. The store's seam is the frame
+   because the session saves again on its next refresh. A rename makes each write whole
+   and does not order two runs: where a cancelled run finishes after a later one, the file
+   holds the earlier payload, one update old, until the session's next refresh, which is
+   at most ten seconds on this repository's setting. The save takes no lock to prevent
+   that, because a lock is a way for a status line to hang. The store's seam is the frame
    store's, with rename, list and remove added. Neither temp-and-rename writer the
    repository has fits: `mcp-conformance/owner-only-write.ts` refuses a file that is not
    owner-only and refuses a platform without POSIX modes, and
    `collaboration-state/atomic-file.ts` is asynchronous and syncs to disk, where the status
    line's emit and bin are synchronous and this state is thrown away and rebuilt. So this is
    the frame store's write with a rename, and makes no claim of durability.
-4. **The bar is never disturbed, and a failed save is visible to the reader.** The save is
+5. **The bar is never disturbed, and a failed save is visible to the reader.** The save is
    synchronous and never throws: a failure is discarded at the adapter, as the frame
    store's and the payload log's are. A seat sees a failing save as no file, or as a `written_at`
    that has stopped: the reading instruction treats a file older than ten minutes, which
    is sixty refreshes, as no figure.
-5. **The reading instruction.** A short note in `.agent/claude-harness-integrations/`
+6. **The reading instruction.** A short note in `.agent/claude-harness-integrations/`
    gives the command, which reads the file named by the session id the session-identity
    hook exports to shell tools (`PRACTICE_AGENT_SESSION_ID_CLAUDE`). It says when to read:
    before a fan-out, and at each pull request boundary. It says what to do: state the
@@ -141,9 +151,10 @@ A user's own script, and the shared file it writes, are untouched and outside th
 
 1. After a run, the session's file holds exactly the windows its payload carried, in the
    closed shape, with the time of the save: both, one, or none. A payload that does not
-   parse, or resolves no session seed, saves nothing. `repo-safe`: an integration test of the save
-   over an in-memory file system that reads the file's state afterwards, beside the code
-   and modelled on `agent-tools/tests/claude/statusline-debug-log.integration.test.ts`.
+   parse, or resolves no seed of the harness's form, saves nothing. `repo-safe`: an
+   integration test of the save over an in-memory file system that reads the file's state
+   afterwards, beside the code and modelled on
+   `agent-tools/tests/claude/statusline-debug-log.integration.test.ts`.
 2. A save for one session changes no file, and no temporary file, of another session.
    `repo-safe`: the same test, with a second session's file and temporary file in place.
 3. Every state of the session's file a reader can observe during a save parses as the
@@ -154,10 +165,11 @@ A user's own script, and the shared file it writes, are untouched and outside th
 5. With a file system that refuses every call, `emitStatusline` returns the same text as
    without the save, and throws nothing. `repo-safe`: an integration test through
    `emitStatusline` with the real save over the failing file system.
-6. The path the adapter writes for a session seed is the documented one. `repo-safe`: a
-   unit test of the pure path function against a literal path for a seed of the harness's
-   form. The README and the note are kept to that literal by review, and criterion 7 finds
-   the real file through the variable.
+6. The path the adapter writes for a session seed is the documented one, and two seeds
+   never share a path. `repo-safe`: a unit test of the pure path function: a literal path
+   for a seed of the harness's form, and no path for a seed outside it. The README and
+   the note are kept to that literal by review, and criterion 7 finds the real file
+   through the variable.
 7. In a session of this repository, in a built checkout, the session's file appears,
    holds only `rate_limits` and `written_at`, and its `written_at` advances within one
    refresh. `owner-held`, because it is the state of a running installation: a seat on the
@@ -224,7 +236,7 @@ The first is first because the second names a file that the first creates.
   response; its windows are `five_hour`, `seven_day` and `spend_limit`, each of which may
   be absent; a window is dropped once its reset time passes; a command still running when
   the next update arrives is cancelled; no entry is specific to a model. Not on that page:
-  how a command is cancelled, so step 3 assumes a cancelled run may still finish. Observed
+  how a command is cancelled, so step 4 assumes a cancelled run may still finish. Observed
   in a session of this repository the same day: the shell a seat's commands run in holds
   `PRACTICE_AGENT_SESSION_ID_CLAUDE`, and its value names that session's frame counter
   file. The implementer reads the page again at pickup. Capability locus: the status line
@@ -239,9 +251,9 @@ The first is first because the second names a file that the first creates.
 - **Rules tier.** No file under `.claude/` changes, so the surface ADR-187 covers is
   untouched. The shape is closed (`strict-validation-at-boundary`,
   `closed-shape-design-optionality`). The store adds a rename to the frame store's write
-  and copies neither durable writer, for the reasons in step 3
+  and copies neither durable writer, for the reasons in step 4
   (`consolidate-at-second-consumer`). The rule's sentence lands in both estates
   (`cross-estate-work-must-reduce-divergence`). A failed save is discarded at the adapter,
-  as the frame store's is, and the reader is given the absence and age tests of step 4
+  as the frame store's is, and the reader is given the absence and age tests of step 5
   (`silence-is-never-liveness`). No tracked file holds the saved data or a machine-local
   path.
