@@ -189,9 +189,11 @@ on the forge; this says what each carries and what is owed.
 1. Plans and records: pull request 1116, merged that day. The documentation read of the
    status line sketch that criterion 2 names was taken after the merge and is recorded on
    that pull request. What it found is cured in pull request 1121.
-2. ADR-187: pull request 1117. It is held. The owner reads the amended ADR, and his word is
-   recorded on the pull request before it merges (criterion 4). No seat starts the merge tool
-   on it before that.
+2. ADR-187: pull request 1117, merged that day. Criterion 4 asks that the owner read the
+   amended ADR and that his word be recorded on the pull request before it merges, and the
+   pull request was held for that. His word, the same day in native chat, was "merge our
+   open PRs then stop". It is recorded on the pull request, and the merge followed it. The
+   record holds that instruction and no statement from him about the amended text.
 3. The September additions: pull request 1118, merged that day. The documentation read of
    the six decisions that criterion 5 names was taken after the merge and is recorded on that
    pull request. It agreed with the decisions but for one part of the sixth addition, that a
@@ -229,8 +231,9 @@ on the forge; this says what each carries and what is owed.
    no carry of this node gives back.
 7. The close: after the carry merges. One pull request with the measure taken again, the
    review-cost rows still owed, and the node archived. The ledger holds the rows for pull
-   requests 1116, 1118, 1119, 1120 and 1121. Owed at the close: the rows for 1117, for the
-   pull request that added those five rows, and for the carry's.
+   requests 1116 to 1121. Owed at the close: the row for pull request 1122, which added
+   those six, the row for the carry's pull request, and the close's own row, which the
+   node's mechanism 4 has written in its last push before the merge.
 
 Pull request 1121, merged that day, is the node's as well, though no todo names it. It cures
 what the two documentation reads found: the remedy in one sentence of the rule
