@@ -335,14 +335,6 @@ Two sketch plan nodes of 2026-11-30 start nothing until the owner ratifies them:
 its seat can read them) and `skill-standard-remaining-checks` (the six skill files of 500 lines or
 more, and a home for the checks on evals and on the design's budgets).
 
-ADR-187 §Platform-engagement vehicle assigns the repository owner one action: to open a route to the
-vendor for its two deferred cure shapes and record it in an amendment to the ADR. No route is recorded.
-The ADR asks that the gap be surfaced in this index until one is, under a section of open owner
-decisions that the index has not held since 2026-11-30, and reviewed at a quarterly sweep that no
-record schedules. That section never carried the gap, so this paragraph is its first surfacing. The
-clause is the owner's to amend (the ADR's §Change authority). He answered on that date: no route,
-and none wanted. The amendment that says so is planned, and this paragraph goes with it.
-
 The state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16 that stood here are
 archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The state and fold blocks of
 2026-11-29, and the section of open owner decisions this index carried until 2026-11-30, are in
