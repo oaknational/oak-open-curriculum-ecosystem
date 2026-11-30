@@ -1,6 +1,8 @@
 # ADR-187: Claude Self-Modification Authorisation Cure-Shape (C2 + C5 + C4)
 
-**Status**: Accepted 2026-05-25
+**Status**: Accepted 2026-05-25. Amended 2026-11-30 by owner direction:
+no route to the vendor is opened (see §Amendment: No Route to the Vendor
+Is Opened).
 **Date**: 2026-05-25
 **Related**:
 [PDR-079](../../../.agent/practice-core/decision-records/PDR-079-pdr-vs-adr-portability-distinction.md)
@@ -15,7 +17,7 @@ extracted to a PDR if the pattern recurs across host repos);
 [ADR-183](183-comms-event-tag-namespace-substrate.md) (comms-event
 tag namespace substrate — Re-ratification trigger A below uses
 this substrate's `behaviour-note` / `failure-mode` channels to
-surface platform-engagement responses; the substrate is the
+surface a platform response; the substrate is the
 recording surface, not the authority);
 [ADR-186](186-comms-event-heartbeat-lifecycle-substrate.md) (heartbeat
 substrate — sibling substrate ADR; both this ADR and ADR-186 are
@@ -84,7 +86,9 @@ operative states and the distinction is binding:
 - **In-effect-now (the contract that governs today)**: **C4 only.**
   Until C2 or C5 lands platform-side, every Claude self-mod write to
   `.claude/...` substrate proceeds through the C4 owner-direct path.
-  The agent stops, surfaces, and waits for owner authorisation.
+  The agent stops, surfaces, and waits for owner authorisation. With
+  no route to the vendor (§Platform-engagement vehicle), C4 is the
+  standing contract, not a holding one.
 - **Platform-deferred (the target shape, awaiting platform support)**:
   **C2 + C5.** When the Anthropic platform supports either scoped
   session-context trust grants (C2) or binding self-mod authz
@@ -114,38 +118,28 @@ arrive independently of C2's trigger, before it, or after it.
 
 ### Platform-engagement vehicle
 
-The platform-side dependency for both C2 and C5 currently has **no
-named engagement vehicle in this repository**. This is a
-load-bearing gap, not an architectural oversight: the cure-shape
-combination is internally complete (C4 carries the contract), but
-the deferred triggers cannot fire absent an Anthropic-side
-engagement track. **Action assigned**: repository owner opens an
-engagement vehicle (a documented Anthropic-side issue, a feedback
-channel, a contact, a feature request, or equivalent) and records
-the vehicle's pointer in a follow-on amendment to this ADR. Until
-that vehicle exists, the C2 + C5 deferral risks decaying into
-"named but unrouted" — which is the C1 failure mode reappearing
-one layer up.
+**No route to the vendor is opened** for C2 or C5, by owner
+direction of 2026-11-30 (§Amendment: No Route to the Vendor Is
+Opened). The cure-shape combination is internally complete without
+one: C4 carries the contract. C2 and C5 stay adopted and deferred,
+and each becomes operative only if the platform ships what its
+trigger names. No one pursues either shape with the vendor, and no
+seat is assigned to watch for it.
 
-**Recurring-surfacing cadence (to prevent the named gap from
-becoming silent tolerance)**: absence of a named vehicle SHALL be
-surfaced in `.agent/memory/operational/repo-continuity.md` under
-§"Open Owner-Decision Items" until landed, and reviewed at every
-quarterly continuity-cycle sweep. The recurring signal converts
-"named owner-action" into a fitness pressure that compounds with
-each cycle the gap remains open — preventing the C1-at-one-layer-up
-regression that "named but unrouted = indefinite tolerance" would
-otherwise produce.
+As accepted, this section assigned the repository owner an action,
+to open an engagement vehicle, and required the absence of one to be
+surfaced in the continuity index and reviewed every quarter. Both
+are withdrawn. The risk that text named is real, and the owner
+accepts it: a deferral that no one pursues may never end, and C4 is
+then the contract for good.
 
 ### Multi-part handshake framing
 
 C2 and C5 are filed as a **sequenced pair**, not as independent
-deferrals: the platform-engagement vehicle SHOULD pursue both
-shapes through the same engagement track, treating them as a
+deferrals: if the platform offers either, the two are read as a
 multi-part handshake (C2 lands first as near-term enabling
-primitive; C5 lands second as the long-term substrate). The
-engagement track MUST reserve the right to evaluate any
-C6-shaped counter-proposal from Anthropic on its merits without
+primitive; C5 lands second as the long-term substrate). A
+C6-shaped offer from Anthropic is evaluated on its merits without
 treating the C2+C5 sequence as a closed verdict; the verdict
 matrix is the current best shape, not a contract with the platform.
 
@@ -167,7 +161,7 @@ cycle, not silently — when any of the following fires:
 
 - **A — Anthropic platform response**: the platform ships a
   capability that lands C2, lands C5, or proposes a C6-shaped
-  counter to either, OR explicitly declines the engagement.
+  counter to either.
 - **B — Owner direction**: the repository owner explicitly amends
   the cure-shape combination.
 - **C — Substrate-pointer-pattern v3 cure with schema amendment**:
@@ -195,8 +189,8 @@ cycle, not silently — when any of the following fires:
   the owner observes self-stamp-quality degradation (rubber-stamp
   reflex returning despite C4's surface-discipline), the team
   surfaces the cumulative-tax signal to the owner and a fresh
-  ratification cycle re-evaluates whether the platform-deferred
-  triggers (A) need active engagement-track intervention, whether
+  ratification cycle re-evaluates whether a route to the vendor
+  should be opened after all, whether
   the C4 surface-shape itself needs amendment, or whether a
   reduced-scope C2 stopgap should be authored as an in-repo
   interim. Trigger D handles the _acute_ availability case;
@@ -217,8 +211,8 @@ events the substrate emits and claims the substrate records. **In
 that conditional world**, schema-stability becomes an obligation
 that does not exist under C4: critical amendments to these
 substrates after C5 lands MUST carry a coordination clause naming
-the platform-side classifier impact (the amendment broadcasts the
-schema change to the engagement-vehicle inbox before landing).
+the platform-side classifier impact (how the schema change is made
+known to the platform is drafted with C5's ratification).
 
 **Substrate authentication and integrity requirement (C5-only)**:
 when C5 lands, substrate writes that influence authz outcomes MUST
@@ -250,10 +244,9 @@ Change authority over this ADR's substance is:
   intersects this ADR's substrate-as-API reserve, a coauthored
   amendment between the agent landing the cure and the Director
   in the same session is required.
-- **Platform-engagement-track owner**: amendments triggered by
-  Anthropic response (re-ratification trigger A) are coauthored by
-  the agent absorbing the response and the owner's named
-  platform-engagement-track contact.
+- **Platform response**: amendments triggered by an Anthropic
+  response (re-ratification trigger A) are coauthored by the agent
+  absorbing the response and the owner.
 
 ### Upstream alternative explicitly noted
 
@@ -473,9 +466,6 @@ transition is a separate ratification cycle, not a silent shift:
 - An explicit re-ratification trigger set with named conditions
   prevents the decision from drifting silently as platform context
   shifts.
-- A platform-engagement-vehicle action assigned to the owner
-  prevents the C2/C5 deferral from decaying into indefinite
-  tolerance (the C1 failure mode at one layer up).
 - A schema-versioning reserve for C5's substrate-as-API contract
   prevents future substrate amendments from silently breaking the
   platform-side classifier when C5 eventually lands.
@@ -489,9 +479,10 @@ transition is a separate ratification cycle, not a silent shift:
   re-ratification triggers section before assuming the operative
   state has shifted. The state-thresholds table above is the
   fast-read reference.
-- The platform-engagement-vehicle gap is a real coupling cost
-  until the owner opens a vehicle. Naming it explicitly is the
-  cure shape that prevents the gap from being silently tolerated.
+- No route to the vendor is opened (amended 2026-11-30), so C2
+  and C5 may never arrive, and C4's cost in owner time is then
+  permanent. Re-ratification triggers D and E are the guard on
+  that cost.
 - The substrate-as-API reserve creates a schema-versioning
   obligation that doesn't fire until C5 lands. Authors of future
   substrate amendments need to read this ADR before amending the
@@ -543,6 +534,38 @@ self-mod authz\|platform-level"` returns ≥ 1.
    `docs/architecture/architectural-decisions/README.md` includes
    the ADR-187 entry.
 6. `pnpm check` passes.
+
+## Amendment: No Route to the Vendor Is Opened (2026-11-30)
+
+**Authority**: owner direction (§Change authority). Asked on
+2026-11-30 whether a route to the vendor for C2 and C5 existed, the
+repository owner answered: "No route, none wanted".
+
+**What changed**:
+
+- §Platform-engagement vehicle: the owner's action to open an
+  engagement vehicle, and the recurring-surfacing cadence for its
+  absence, are withdrawn.
+- §Operative-state distinction: C4 is named the standing contract.
+- §Multi-part handshake framing, re-ratification triggers A and E,
+  the coordination clause of the C5 reserve, and the third change
+  authority: each spoke of an engagement vehicle or track, and none
+  now does.
+- §Consequences: the gain the owner's action bought is removed, and
+  the cost of having no route is stated.
+
+**What did not change**: the cure-shape combination, the two
+rejected shapes, the C2 and C5 triggers, and the C4 contract in
+force.
+
+**Why**: the accepted text called a deferral with no route "the C1
+failure mode reappearing one layer up", and set a recurring signal
+against it. The signal named a section of the continuity index and
+a quarterly sweep. The index never carried the gap under that
+section, the section has since been removed, and no record
+scheduled the sweep. The owner has now decided the matter the
+signal was to raise, and accepts the risk it guarded: C2 and C5 may
+never arrive.
 
 ## Notes
 
