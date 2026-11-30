@@ -143,6 +143,7 @@ const config: KnipConfig = {
         'src/validators/policy-reappraisal/validate-policy-reappraisal.ts',
         'src/validators/claim-freshness/validate-claim-freshness.ts',
         'src/validators/identity-naming/validate-identity-naming.ts',
+        'src/validators/skill-form/validate-skill-form.ts',
         'src/validators/check-ci-parity/validate-check-ci-parity.ts',
         'src/validators/plan-schema/validate-plan-corpus.ts',
         'src/validators/workspace-config-isolation/validate-workspace-config-isolation.ts',

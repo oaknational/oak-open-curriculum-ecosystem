@@ -34,9 +34,10 @@ interface AdapterFrontmatter extends SpecPortableFrontmatter {
  * `name` is the prefixed lowercase-hyphen id and `description` is required
  * non-empty prose whose inner quotes would be escaped for no gain. Neither
  * can be a bare scalar of another type without already violating the
- * specification's own field rules — a canonical-contract check (`name`
- * regex, description limits) that does not exist yet, not an emission
- * concern. Stating the rule as an EXEMPTION rather than a key list is
+ * specification's own field rules — the canonical-contract check (`name`
+ * regex, description limits) the skill-form validator makes over every
+ * canonical (`validators/skill-form/validate-skill-form.ts`), not an
+ * emission concern. Stating the rule as an EXEMPTION rather than a key list is
  * deliberate: a spec-portable field added to the schema later is quoted
  * automatically instead of silently missing from a second list.
  */

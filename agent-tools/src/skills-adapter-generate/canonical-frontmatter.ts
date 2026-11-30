@@ -24,8 +24,10 @@
  * specification's numeric and format limits (description ≤1024,
  * compatibility ≤500, the `name` regex, the `name`-matches-directory
  * rule) belong to an estate-wide contract check over every canonical
- * rather than to per-emission validation, and NO such check exists
- * anywhere yet — do not read this module as providing one.
+ * rather than to per-emission validation. That check is the skill-form
+ * validator (`validators/skill-form/validate-skill-form.ts`), which judges
+ * each canonical as this module's schema reads it; this module validates
+ * shape only.
  */
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
