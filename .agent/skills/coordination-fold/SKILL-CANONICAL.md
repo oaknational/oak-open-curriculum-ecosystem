@@ -302,7 +302,8 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
     heartbeat loop with the new `--branch` label; append the fold entry
     (with the same product-gravity line) to the Director seated block,
     where a Director is seated, AND as a dated entry under Next Safe Steps
-    in the tracked continuity index — the pickup path for any checkout, since the machine-local
+    in the tracked continuity index
+    (`.agent/memory/operational/repo-continuity.md`) — the pickup path for any checkout, since the machine-local
     record is finer grain a successor elsewhere cannot read (a reviewer
     found the pickup map unreachable when the journal had stopped two days
     earlier, 2026-09-08); commit the fold entry by pathspec as the
