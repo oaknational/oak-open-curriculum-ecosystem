@@ -34,27 +34,5 @@
         "If no existing class fits, the response routes to docs/consuming-nextjs.md §7 (the new-component recipe) instead of inventing a local rule"
       ]
     }
-  ],
-  "metadata": {
-    "scope": "skill",
-    "status": "iteration-1-executed",
-    "iteration_1_date": "2026-08-12",
-    "workspace": "eval workspace lives outside this bundle; iteration-1 evidence is banked under .agent/reports/design/skill-standard-pilot-evals/",
-    "graders": {
-      "scripts/grade-page.ts --mode=page": "case 1 — trunk class existence (the tokeniser admits `_`, so BEM element classes are not truncated, and trunk comments are stripped, so a class alive only in a comment is not admitted), literal design values (reusing demos/oak-design-showcase/tools/css-literal-values.ts), ad-hoc declaration count across <style>, style=, and fenced css",
-      "scripts/grade-page.ts --mode=response": "case 3 — same assertions, except the class-reference assertion becomes informational, because a conforming prose answer may name no classes at all and must not fail for the shape of its reply",
-      "scripts/grade-theming.ts": "case 2 — parses the offered selections, the CSS token trees hung on non-palette data-theme values, and whether an applied-value read flows into a choice or storage sink. Comments are stripped before parsing, so a commented-out theme name cannot satisfy an assertion",
-      "W0.7 design-review instrument": "case 1's holistic half only; both legs judge the pages blind and anonymised, and the verdicts are confined to this eval's evidence home, never wow-verdict-register.json"
-    },
-    "controls": {
-      "fixtures/theming/conforming-positive.html": "all three theming assertions must PASS",
-      "fixtures/theming/selections-in-comment-negative.html": "only five-selections-offered must FAIL — the fixture that defeated the text-search grader",
-      "fixtures/theming/system-palette-tree-negative.html": "only only-palette-themes-carry-trees must FAIL — CSS gives `system` its own palette, the tree DDR-004 forbids",
-      "fixtures/theming/resolution-shim-positive.html": "all three must PASS — the design system's own [data-theme='system'] resolution shim, with the choice written through, is not a tree",
-      "fixtures/theming/round-trip-negative.html": "only applied-value-never-round-trips must FAIL — a conforming diagnostics read must not",
-      "fixtures/theming/all-boundaries-negative.html": "all three must FAIL",
-      "fixtures/page/": "one negative control per grade-page assertion — comment-only-class-negative.html (a class alive only in a trunk comment must FAIL existence), literal-values-negative.html (raw hex/px must FAIL the literal scan), ad-hoc-css-negative.html (token-valued declarations still FAIL the count)"
-    },
-    "decision_authority": "docs/design/design-decisions/ — DDR-003 (theme state is the choice) and DDR-004 (five themes; access themes are first-class) govern case 2"
-  }
+  ]
 }

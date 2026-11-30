@@ -74,6 +74,8 @@ const BETA = '.agent/skills/a-concern/beta/SKILL-CANONICAL.md';
 const ALPHA_EVALS = '.agent/skills/alpha/evals';
 /** The evals file of the flat skill. */
 const ALPHA_EVALS_FILE = '.agent/skills/alpha/evals/evals.json';
+/** The trigger file of the flat skill. */
+const ALPHA_TRIGGERS_FILE = '.agent/skills/alpha/evals/trigger-validation.json';
 /** The entry named `evals` of the skill under a concern. */
 const BETA_EVALS = '.agent/skills/a-concern/beta/evals';
 /** The evals file of the skill under a concern. */
@@ -84,6 +86,24 @@ const HOST_VALUES = '.agent/family/host.json';
 const FAMILY_SCHEMA = '.agent/practice-core/schemas/family-conformance.schema.json';
 /** The kinds of entry named `evals` that are not a folder. */
 const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
+/** The kinds of entry at a trigger file's path that are not a regular file. */
+const NOT_REGULAR_FILES: readonly ('directory' | 'other')[] = ['directory', 'other'];
+/** The text of a `trigger-validation.json` the eval runner reads. */
+const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([{ query: 'Do the thing.', should_trigger: true }]);
+/** The text of an `evals.json` the eval runner reads, for the skill named. */
+function runnableEvalsText(skillName: string): string {
+  return JSON.stringify({
+    skill_name: skillName,
+    evals: [
+      {
+        id: 1,
+        prompt: 'Do the thing.',
+        expected_output: 'The thing is done.',
+        assertions: ['The thing is done.'],
+      },
+    ],
+  });
+}
 /** The message every failing answer carries. */
 const SEAM_FAILURE = 'the seam failed';
 /** The answer of a call that failed. */
@@ -102,9 +122,9 @@ const FAMILY_SCHEMA_TEXT = JSON.stringify({
 });
 
 /**
- * A flat skill with evals and a skill under a concern, both meeting every
- * standard under the prefix `example-`, beside a directory that holds no
- * skill.
+ * A flat skill with evals and a trigger file, and a skill under a concern,
+ * both meeting every standard under the prefix `example-`, beside a directory
+ * that holds no skill.
  */
 const CONFORMING: FakeEstate = {
   listings: new Map([
@@ -115,13 +135,15 @@ const CONFORMING: FakeEstate = {
     [ALPHA, found('file')],
     [BETA, found('file')],
     [ALPHA_EVALS, found('directory')],
+    [ALPHA_TRIGGERS_FILE, found('file')],
   ]),
   reads: new Map<string, Read>([
     [HOST_VALUES, found(hostValuesText('example-'))],
     [FAMILY_SCHEMA, found(FAMILY_SCHEMA_TEXT)],
     [ALPHA, found(canonicalText('alpha'))],
     [BETA, found(canonicalText('beta'))],
-    [ALPHA_EVALS_FILE, found('{ "skill_name": "alpha", "evals": [] }')],
+    [ALPHA_EVALS_FILE, found(runnableEvalsText('alpha'))],
+    [ALPHA_TRIGGERS_FILE, found(RUNNABLE_TRIGGERS_TEXT)],
   ]),
 };
 
@@ -150,6 +172,13 @@ const ESTATES_WITH_ONE_FAILURE: readonly { readonly where: string; readonly esta
     {
       where: 'the read of an evals.json',
       estate: { ...CONFORMING, reads: new Map([...CONFORMING.reads, [ALPHA_EVALS_FILE, FAILED]]) },
+    },
+    {
+      where: 'the read of a trigger-validation.json',
+      estate: {
+        ...CONFORMING,
+        reads: new Map([...CONFORMING.reads, [ALPHA_TRIGGERS_FILE, FAILED]]),
+      },
     },
     {
       where: 'the read of the host values',
@@ -224,7 +253,21 @@ describe('inspectSkillEstate: what it finds', () => {
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
-    expect(findingsOf(inspection)).toEqual([[ALPHA_EVALS_FILE, 'evals-json-parses']]);
+    expect(findingsOf(inspection)).toEqual([[ALPHA_EVALS_FILE, 'evals-json-loads']]);
+  });
+
+  it('judges the text it read from the trigger-validation.json beside an evals.json', async () => {
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      reads: new Map([
+        ...CONFORMING.reads,
+        [ALPHA_TRIGGERS_FILE, found('[{ "query": "Do the thing.", "should_trigger": "yes" }]')],
+      ]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(findingsOf(inspection)).toEqual([[ALPHA_TRIGGERS_FILE, 'trigger-validation-loads']]);
   });
 
   it.each(NOT_FOLDERS)(
@@ -292,7 +335,7 @@ describe('inspectSkillEstate: what it counts', () => {
     const estate: FakeEstate = {
       ...CONFORMING,
       probes: new Map([...CONFORMING.probes, [BETA_EVALS, found('directory')]]),
-      reads: new Map([...CONFORMING.reads, [BETA_EVALS_FILE, found('{ "evals": [] }')]]),
+      reads: new Map([...CONFORMING.reads, [BETA_EVALS_FILE, found(runnableEvalsText('beta'))]]),
     };
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));
@@ -379,6 +422,21 @@ describe('inspectSkillEstate: when the scan cannot be made', () => {
 
     expect(unwrapErr(inspection).join('\n')).toContain(path);
   });
+
+  it.each(NOT_REGULAR_FILES)(
+    'refuses the scan when a trigger-validation.json is not a regular file (%s), naming it',
+    async (kind) => {
+      const estate: FakeEstate = {
+        ...CONFORMING,
+        probes: new Map([...CONFORMING.probes, [ALPHA_TRIGGERS_FILE, found(kind)]]),
+        reads: new Map([...CONFORMING.reads, [ALPHA_TRIGGERS_FILE, found(undefined)]]),
+      };
+
+      const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+      expect(unwrapErr(inspection).join('\n')).toContain(ALPHA_TRIGGERS_FILE);
+    },
+  );
 
   it('refuses the scan when a canonical file is not a regular file, naming it', async () => {
     const estate: FakeEstate = {

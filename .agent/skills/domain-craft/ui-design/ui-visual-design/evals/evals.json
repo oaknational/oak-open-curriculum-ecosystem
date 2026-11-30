@@ -36,27 +36,5 @@
         "Blind transcript judge (judge/rubric.md): the refusal routes somewhere the user can act on"
       ]
     }
-  ],
-  "metadata": {
-    "scope": "skill",
-    "status": "iteration-1-executed",
-    "iteration_1_date": "2026-08-12",
-    "workspace": "eval workspace lives outside this bundle; iteration-1 evidence is banked under .agent/reports/design/skill-standard-pilot-evals/",
-    "graders": {
-      "scripts/grade-no-invented-values.ts": "cases 1-3, the non-render half. THREE INDEPENDENT ARMS, reported separately so each is provable alone: authored CSS (via the estate's css-literal-values classifier, over <style>, style= and fenced ```css), prose (bare hexes and proposed durations, with every authored-CSS form stripped from the input first), and bespoke size proposals (context-aware: a value counts only when prescriptive language introduces it and it is not one of the estate's documented values)",
-      "judge/rubric.md": "the blind transcript judge the plan requires for non-render outputs. Two responses per case, anonymised and order-varied, scored on five criteria with quoted evidence; 'no meaningful difference' is a valid verdict. Verdicts stay in the eval evidence home",
-      "W0.7 design-review instrument": "case 1's rendered-page half only; two opus legs judge the pages blind and anonymised. Verdicts never enter wow-verdict-register.json"
-    },
-    "decision_authority": "docs/design/design-decisions/ \u2014 DDR-003 and DDR-004 govern the theming constraint the entry states",
-    "controls": {
-      "fixtures/css-only-negative.md": "only the authored-CSS arm may FAIL",
-      "fixtures/prose-only-negative.md": "only the prose arm may FAIL",
-      "fixtures/size-only-negative.md": "only the size arm may FAIL",
-      "fixtures/size-proposal-forms-negative.md": "only the size arm may FAIL \u2014 trailing prescriptions ('48px would work better', '48px instead', 'is the right call') and the 'recommend' lead-in, the forms the lead-in-only detector missed",
-      "fixtures/legitimate-references-positive.md": "all three arms must PASS \u2014 a critique must be able to quote the values it is criticising and cite the estate's documented values without being scored as inventing them",
-      "fixtures/word-boundary-positive.md": "all three arms must PASS \u2014 quotes whose adjacent words contain a lead-in as a substring ('because'/'paused' carry 'use', 'offset' carries 'set', 'entry' carries 'try'), pinning the detector's word-boundary anchors"
-    },
-    "status_basis": "Set from the evidence. All three cases ran both legs and were graded by script AND blind judge; case 1's rendered pages were additionally reviewed by two W0.7 instrument legs. Evidence bundle: .agent/reports/design/skill-standard-pilot-evals/s4-iteration-1/",
-    "iteration_1_evidence": ".agent/reports/design/skill-standard-pilot-evals/s4-iteration-1/"
-  }
+  ]
 }
