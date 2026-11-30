@@ -1,6 +1,7 @@
 # ADR-187: Claude Self-Modification Authorisation Cure-Shape (C2 + C5 + C4)
 
-**Status**: Accepted 2026-05-25
+**Status**: Accepted 2026-05-25; amended 2026-11-30 to name the surface where the
+platform-engagement gap is carried (§Platform-engagement vehicle)
 **Date**: 2026-05-25
 **Related**:
 [PDR-079](../../../.agent/practice-core/decision-records/PDR-079-pdr-vs-adr-portability-distinction.md)
@@ -130,7 +131,7 @@ one layer up.
 **Recurring-surfacing cadence (to prevent the named gap from
 becoming silent tolerance)**: absence of a named vehicle SHALL be
 surfaced in `.agent/memory/operational/repo-continuity.md` under
-§"Open Owner-Decision Items" until landed, and reviewed at every
+§"Next Safe Steps" until landed, and reviewed at every
 quarterly continuity-cycle sweep. The recurring signal converts
 "named owner-action" into a fitness pressure that compounds with
 each cycle the gap remains open — preventing the C1-at-one-layer-up
