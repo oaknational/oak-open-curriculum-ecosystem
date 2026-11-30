@@ -300,9 +300,9 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
    instance 2026-08-01: cross-branch format skew read as read-model drift).
 10. **Refresh every branch-labelled surface**: stop and re-arm the
     heartbeat loop with the new `--branch` label; append the fold entry
-    (with the same product-gravity line) to the Director seated block AND
-    as a dated tenure entry on the tracked estate-coordination thread
-    record — the pickup path for any checkout, since the machine-local
+    (with the same product-gravity line) to the Director seated block,
+    where a Director is seated, AND as a dated entry under Next Safe Steps
+    in the tracked continuity index — the pickup path for any checkout, since the machine-local
     record is finer grain a successor elsewhere cannot read (a reviewer
     found the pickup map unreachable when the journal had stopped two days
     earlier, 2026-09-08); commit the fold entry by pathspec as the

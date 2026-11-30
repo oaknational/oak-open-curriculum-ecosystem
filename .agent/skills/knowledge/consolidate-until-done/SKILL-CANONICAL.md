@@ -3,8 +3,8 @@ name: consolidate-until-done
 classification: active
 description: >-
   Run a persistent dedicated Oak knowledge-curation goal until every live
-  curation buffer is empty or explicitly owner-decision-gated and its insight is
-  conserved into permanent homes; wraps start-right-quick and consolidate-docs.
+  curation buffer is empty and its insight is conserved into permanent homes;
+  wraps start-right-quick and consolidate-docs.
   Fitness is a signal that routes work, never a completion gate or a reason to
   trim, archive, split, shard, or rename.
 ---
@@ -22,8 +22,8 @@ Use this wrapper when the owner starts or resumes a persistent goal like:
 This is a strict superset of
 [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md). It is the
 strict, persistent version of `dedicated-knowledge-curation`: keep working
-until the proof exists, or report the exact remaining owner decisions without
-calling the goal complete.
+until the proof exists, or report exactly what is not done without calling the
+goal complete.
 
 The goal, in the owner's words (2026-10-01): "we are not here to tidy things
 away or hit numerical goals, we are here to make sure that knowledge is
@@ -350,16 +350,18 @@ check pass; the action is conserving and homing knowledge.
 
 ## Work Loop
 
-The pass opens with a counted finish list at the top of its record, each
-item with its landing path; a front not on the list does not open until the
-list is changed in writing first (a drain whose fronts opened as they were
-found had no finish, 2026-10-02). The list is built by walking the Completion
-Contract above and each step of `consolidate-docs`, one verdict per step with
-its proof; a seat's own record of what it left undone is narrower than the
-contract and never stands in for the walk. A remainder named in a report is
-counted over the whole surface by command when the report is written, never
+The pass works from a plan at the top of its record: the pieces it will do,
+each with its landing path. Where the owner has stated the measure of done
+for the pass, the plan is written from that measure and holds what reaches
+it; the Completion Contract above governs where the owner has stated none. A
+front that is not in the plan does not open until the plan is changed in
+writing first (a drain whose fronts opened as they were found had no finish,
+2026-10-02). Every piece ends the pass completed, changed or closed. A piece
+the pass will not do is closed in the record with what leaving it costs, and
+the pass ends with nothing listed for a later session. A count in a report is
+taken over the whole surface by command when the report is written, never
 sized from the window the seat worked in. Then repeat this loop until the
-completion contract is met:
+plan is complete:
 
 1. **Inventory.** Run the current fitness validator and build a buffer
    inventory that includes all live drainable buffers and their split or child
@@ -425,7 +427,9 @@ completion contract is met:
 Report **value and impact**, not accounting:
 
 - What knowledge reached which permanent home, and what behaviour it changes.
-- Any remaining owner decisions, and where they live.
+- Each decision the pass met, as made: the seat decides as `principles.md`
+  §Decision Lenses says and reports the verdict. What that section reserves for
+  the owner is put to the owner as a question in the report itself.
 - Verdict: `complete` only if the completion contract is satisfied; otherwise
   `pending` or `partial slice landed`.
 
