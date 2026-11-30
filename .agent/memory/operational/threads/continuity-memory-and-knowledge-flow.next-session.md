@@ -73,12 +73,8 @@ work. An answer from the owner to anything named to him here is recorded in this
     checked against the tool when a seat takes it.
   - The fifteen items the paused record of `estate-coordination` held for the owner are
     sorted there by what each is, and five left it.
-- Named to the owner, who decides: the six unmerged branches listed in the record of
-  `open-pull-requests-to-zero`; the seven product defects of the September syncs; F-189,
-  where a seat's verdict on gate-script names waits for his ratification; and the clause of
-  ADR-187 that names a section of the continuity index which is gone.
-- Found while pull request 1112 was built and reviewed, named to the owner, and held by no
-  plan:
+- Found while pull request 1112 was built and reviewed. The owner planned each on
+  2026-11-30 (items 11, 3 and 12 of the list below):
   - No check reads a skill body's length, the two budgets of the rules and skills design, or
     whether a skill has evals. The estate fails each, and a check lands when the estate
     passes it. The counts are in the archived node `skill-and-rule-authoring-standards`.
@@ -100,12 +96,76 @@ work. An answer from the owner to anything named to him here is recorded in this
       complete that are never told apart; three, four and five disposition classes with no
       mapping between them; "pointer-linked" beside "no provenance pointers"; "owner", "user"
       and "Director" for the deciding party; and one count named once and never used.
-- Not checked: the other four decisions the block of 2026-09-16 below lists as open.
 - Left with the plan or record that owns each, and not asked by this pass: the direction for
   architectural fitness and mutation testing, the decisions of the Practice↔IDE integration
   plane, the `data-sources-governance` policy, the validator direction of
   `architectural-budget-system`, and the one question in the rules and skills design's
   `open-items.md`.
+
+**What the owner decided about what the pass left**, 2026-11-30, native chat. The seat listed
+fourteen items to him. His word on them, verbatim: "plan 1-4, 5 stays a sketch, plan 6, 7-8
+remain paused, plan 11, plan 12, 13 remains paused, 14 remains paused."
+
+1. The sketch `statusline-saves-account-allowance` says nothing of a clear. Planned.
+2. `author-skills` and `validation-strategy.md` differ on whether a skill must have evals.
+   Planned.
+3. Two eval files the runner's reader refuses. Planned.
+4. Records that had no branch to carry them: review-cost rows for pull requests 1113 and
+   1115, and a continuity line for the new sketch. Planned.
+5. Whether the status line sketch is ratified. It stays a sketch.
+6. The clause of ADR-187 that names a section of the continuity index which is gone.
+   Planned.
+7. F-189, where a seat's verdict on gate-script names waits for his ratification. Paused.
+8. The six unmerged branches listed in the record of `open-pull-requests-to-zero`. Paused.
+9. The seven product defects of the September syncs. He has not spoken on it. The seat
+   proposed leaving it paused with 7 and 8, as product work that belongs with the feature
+   work.
+10. The September patch `lane-doctrine.patch`, not landed. His message did not name it. The
+    seat proposed planning it, and the scope he ratified includes it.
+11. Three checks not built: a skill body's length, the two budgets of the rules and skills
+    design, and whether a skill has evals. Planned, as its own node.
+12. The contradictions that stand in `consolidate-until-done`, listed above. Planned.
+13. Two lists of owed work in the paused record of `estate-coordination`, of seven and eight
+    items. Paused.
+14. The other four decisions the block of 2026-09-16 below lists as open, which this pass did
+    not check. Paused.
+
+Items 1, 2, 3, 4, 6, 10 and 12 are the delivery node `consolidation-findings-made-true`.
+Item 11 is the sketch `skill-standard-remaining-checks`, which starts nothing.
+
+**The two questions the seat put to him that day, by question dialog, and his answers.**
+
+- "ADR-187 assigns you one action: open a route to Anthropic for the two cure shapes it
+  defers to the platform (scoped trust grants, and a platform primitive for authorising
+  self-modification), and record that route in the ADR. No route is recorded. Which is true?"
+  His answer: "No route, none wanted". The seat had marked that option as its
+  recommendation, and described it so: "The amendment closes the action and removes the
+  clause that asks for the gap to be surfaced. The two shapes stay deferred until the
+  platform offers them."
+- "The second plan is one delivery node for items 1, 2, 3, 4, 6, 10 and 12, as the
+  assessment sized them (item 10 is September's lane-doctrine patch, which I proposed
+  adding). Do you ratify that scope now, or read the written node first?" His answer:
+  "Ratify the scope now", described so: "This answer is the ratification, and the node's
+  stamp points at it. If the readiness read changes the scope, that comes back to you before
+  work continues. The plan for item 11 stays a sketch either way."
+
+The size of each item as the seat had shown it to him: item 1, "One sentence and one more
+observation in criterion 7"; item 2, "One sentence in that directive's host bindings"; item
+3, "One code pull request, tests first"; item 4, "Record lines"; item 6, "One paragraph, by
+your direction"; item 10, "I read its six additions once, land what is still true, close the
+rest and delete the patch"; item 12, "One pull request, one fresh read after the cure, then
+stop".
+
+The readiness read then changed that scope in three ways, and each went back to him with the
+node as written. ADR-187 is ten changes across seven sections, and it removes what the ADR
+calls its guard against a deferral nobody pursues. The sentence on evals has to answer the
+directive's passage on what is not eval-shaped, and returns to him if a sentence in the host
+bindings cannot. And the rule `cross-estate-work-must-reduce-divergence` asks that the shared
+files land in the sibling estate too, which adds a pull request there. He approved the node
+as written the same day, by the session's plan approval.
+
+His sentence of the same day on session ids, verbatim: "session IDs change after a clear,
+they do not change after a resume". The status line sketch now holds it.
 
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
@@ -146,8 +206,8 @@ patch `lane-doctrine.patch`, in the research folder
 `.agent/research/agentic-engineering/continuity-memory-and-knowledge-flow/consolidation-2026-09-25`.
 It adds a passage to each of six files (one pattern, one decision record, three rules and the
 commit skill). A search for phrases from each addition found none of the six in its target,
-and `git apply --check` refuses the patch on two of the files. It was named to the owner that
-day.
+and `git apply --check` refuses the patch on two of the files. It is item 10 of the list in
+§State, which the owner planned that day.
 
 ### 2026-09-25 — the dedicated consolidation of Myrtle turns Canopy (bf4957): the pickup block
 
