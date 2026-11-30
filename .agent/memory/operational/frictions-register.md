@@ -5129,3 +5129,24 @@ consolidating seat has not reproduced any of them.
 - **Status**: open (carried for eight weeks, not verified).
 - **Owner direction status**: unsolicited (a reviewer's observations, declined at a spent
   budget).
+
+### F-314 — a records fold's door takes twenty-two minutes against the owner's bound of ten (2026-11-28 and 2026-11-29)
+
+- **Source**: `coordination fold-clock` for the folds of pull requests 1103 and 1111; each
+  line is in that fold's row of the review-cost ledger.
+- **Surface**: the required checks on a pull request that changes only prose, and the quiet
+  window of `merge-bot merge`.
+- **Observed**: 1103: checks green 10.8 minutes after the ready-mark, merged at 21.3. 1111:
+  checks green at 11.1, merged at 22.1. On 1111 the merge command's poll lines read
+  CHECKS-RUNNING until the checks were green, `unit-tests` the last to finish, and
+  SETTLING-QUIET-WINDOW for the eleven minutes after. No review round was asked of either
+  tip, and neither had an open thread.
+- **Expected**: the owner's bound on a fold, ten minutes from the ready-mark (his words of
+  2026-10-10 are in the `coordination-fold` skill, which calls a longer fold a finding).
+- **Candidate cure**: not chosen. Two questions for the seat that takes it: whether a pull
+  request with no code needs the unit-test and build jobs, and what the quiet window protects
+  on a pull request where no review is owed. The registering seat read neither the workflow's
+  change-scope rules nor the merge tool's source.
+- **Target surface**: the CI workflow's change-scope; `merge-bot merge`.
+- **Status**: open (two folds measured).
+- **Owner direction status**: the bound is the owner's; the cure is unsolicited.

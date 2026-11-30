@@ -66,36 +66,26 @@ pointers."); they are history in the archive and no seat on this line acts on th
 ## Open items the journal named, with no other home
 
 Each is kept in the words of the entry that recorded it, with that entry's date. An item leaves
-this section when it lands or the owner closes it.
+this section when it lands or is closed.
 
-### Held by the owner
+On 2026-11-30, at the owner's word of that day ("Owner decisions are not a category, they are a
+problem"), the fifteen items this section then held under the heading "Held by the owner" were
+each read and sorted by what they are. Ten are kept below, each in its own words, so an item may
+still say that it waits for the owner; the heading over it says what it is. Five left the
+section:
 
-- **F-189**, the ecosystem-wide gate-script names (the seat's verdict is in the F-189 entry).
-- **Two structural proposals on the carrier machinery** (Dynamo turns Temper's approved plan of
-  2026-09-17, routed here at their closeout, not absorbed): (1) the carrier workflow re-cuts an
-  unworked carrier (draft, no seat commit beyond the mirror tip, no review round) when the mirror
-  moves, instead of leaving it stale — warrant: at Oak's cadence (five releases in two days) a
-  carrier is stale before any seat reaches it; falsifier: the owner wants one carrier per Oak
-  release for audit reasons. (2) The mirror runs more often than every six hours on weekdays, or
-  on Oak's release event — warrant: the 2026-09-17 nineteen-commit lag was a timing artefact of a
-  10:47Z run; falsifier: the owner prefers the batching.
-- **The directives-tier placement** (from Efreet guards Patina's review, 2026-09-10): whether
-  `cloud-environment-routing` and `editorial-tone` move to the rules tier under situational
-  triggers; whether `validation-strategy` is a stub, a directive, or a decision record; and the
-  queued principles.md fitness decision that gates its stance/contract separation (graduation
-  downward, never trimming). Findings conserved verbatim:
-  `.agent/research/directives-tier-review-2026-09-10-efreet-findings.md`.
-- **#100**: the two blanket deny lines `Bash(git reset:*)` and `Bash(git revert:*)` replacing
-  the nine targeted entries — the classifier refused the seat three times; or the word "sed it".
-- **The four sync-workflow findings** — the owner's card answer stands: "Cure all four in one
-  lane." The mirror-provenance one has TWO routes and the choice is still the owner's: apply the
-  carrier's parent-check remedy, or protect the mirror branch. Each finding is written out in
-  full, with its scenario, remedy and gate, in the review dispositions of
-  `upstream-carrier-workflow.plan.md` and `upstream-mirror-workflow.plan.md`. On 2026-09-20 a
-  ruleset on `main` (`deletion`, `non_fast_forward`; id 23729318) was created at the owner's word.
-  Those two rules do not by themselves restrict who may push to the mirror; whether the owner
-  meant the ruleset as the answer to the mirror-provenance route is on Dynamo turns Temper's
-  records (draft #161) and was not read here.
+- three were settled. The node `landing-instruments-read-the-evidence` is ratified (2026-09-20,
+  by its frontmatter). The fork's pull requests #100 and #120 merged and #123 closed, all on
+  2026-09-10 (read at the fork on 2026-11-30); the tracked Claude settings hold the targeted
+  `git reset` and `git revert` entries that #100 discussed replacing.
+- two had lapsed with nothing resting on them: the two retrospectives offered in September
+  2026 and not run, and the question of whether the Cricket-suite reading of 2026-09-16 was
+  right.
+
+The product defects below were named to the owner the same day.
+
+### Owner words that stand
+
 - **The redaction delivery node** — decided, unbuilt, and **PAUSED by the owner on 2026-09-12
   until the issue recurs**. Do not author the node speculatively. The option-C decision
   ("redact at boundary, but do not touch any .env files") and its `.env` prohibition stand
@@ -109,21 +99,9 @@ this section when it lands or the owner closes it.
 - **The AI tutoring research** — owner, 2026-09-12: "You will know when I want to work on the
   tutoring research because I will tell you." Nothing to do until then: no shaping question, no
   brief prepared in advance, no material sought out.
-- **#120** (the owner's jim-next return map) and **#123** (the windows changeset: fifteen commits,
-  146 files, no patch-equivalent on `engraph` or upstream `main`; a re-implementation lane, not a
-  sync) hold for the owner's word, dispositions posted on each (2026-09-10).
-- **Two retrospectives offered, not run**: on the merge train's arc of 2026-09-09/10 (nineteen
-  landings in one Director tenure, the review-tail lessons, the ruling's first proofs), and on
-  the 2026-09-12/13 arc.
-- **Ratification of `landing-instruments-read-the-evidence`** (a sketch; it absorbs
-  `review-round-predicates`, whose status flip to `superseded_by` is the owner's word at
-  ratification).
-- **Whether the Cricket-suite reading of 2026-09-16 is right.** It ran medium, high and
-  procedure, and left out `cricket-judgement-low` because that definition pins `model: fable`.
-- **F-181** (the relative statusline log path) and the stray `.logs/statusline.log` in
-  `visitors/pedagogy-library` (untouched).
-- **The slow-lane row** for "A signal is not the fact it stands for" (review 2026-12-15), in
-  `pending-graduations.md`.
+
+### Product defects carried in with the September syncs
+
 - **The seven local defects from the 1.181.3 sync** and the 1.181.1 draft: by the owner's
   correction of 2026-09-16 ("there is no 'upstream' there are two forks of OCE") these are LOCAL
   WORK LISTS cured on this fork, reaching the Oak fork at the merge-back; nothing is sent. The
@@ -131,6 +109,46 @@ this section when it lands or the owner closes it.
   `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md`. The 1.185.0
   landing's ledger is beside them, with the owner's ruling of 2026-09-20 (cure on this line only
   the items that mislead operators: A2, A5, A15; hold the rest for the Oak line).
+  Since 2026-11-18 this checkout is the Oak line. No seat has checked which of the items still
+  reproduce.
+
+### The fork's own machinery
+
+The owner's word of 2026-11-24, verbatim: "the Engraph fork is reduced to a simple mirror of the Oak
+fork, it does not require any consideration". The carrier and mirror workflows are on this
+repository's default branch and each scheduled run of them reads skipped (read 2026-11-30).
+
+- **Two structural proposals on the carrier machinery** (Dynamo turns Temper's approved plan of
+  2026-09-17, routed here at their closeout, not absorbed): (1) the carrier workflow re-cuts an
+  unworked carrier (draft, no seat commit beyond the mirror tip, no review round) when the mirror
+  moves, instead of leaving it stale — warrant: at Oak's cadence (five releases in two days) a
+  carrier is stale before any seat reaches it; falsifier: the owner wants one carrier per Oak
+  release for audit reasons. (2) The mirror runs more often than every six hours on weekdays, or
+  on Oak's release event — warrant: the 2026-09-17 nineteen-commit lag was a timing artefact of a
+  10:47Z run; falsifier: the owner prefers the batching.
+- **The four sync-workflow findings** — the owner's card answer stands: "Cure all four in one
+  lane." The mirror-provenance one has TWO routes and the choice is still the owner's: apply the
+  carrier's parent-check remedy, or protect the mirror branch. Each finding is written out in
+  full, with its scenario, remedy and gate, in the review dispositions of
+  `upstream-carrier-workflow.plan.md` and `upstream-mirror-workflow.plan.md`. On 2026-09-20 a
+  ruleset on `main` (`deletion`, `non_fast_forward`; id 23729318) was created at the owner's word.
+  Those two rules do not by themselves restrict who may push to the mirror; whether the owner
+  meant the ruleset as the answer to the mirror-provenance route is on Dynamo turns Temper's
+  records (draft #161) and was not read here.
+
+### Items with a home of their own
+
+- **F-189**, the ecosystem-wide gate-script names (the seat's verdict is in the F-189 entry).
+- **F-181** (the relative statusline log path) and the stray `.logs/statusline.log` in
+  `visitors/pedagogy-library` (untouched).
+- **The slow-lane row** for "A signal is not the fact it stands for" (review 2026-12-15), in
+  `pending-graduations.md`.
+- **The directives-tier placement** (from Efreet guards Patina's review, 2026-09-10): whether
+  `cloud-environment-routing` and `editorial-tone` move to the rules tier under situational
+  triggers; whether `validation-strategy` is a stub, a directive, or a decision record; and the
+  queued principles.md fitness decision that gates its stance/contract separation (graduation
+  downward, never trimming). Findings conserved verbatim:
+  `.agent/research/directives-tier-review-2026-09-10-efreet-findings.md`.
 
 ### Doctrine and records owed
 

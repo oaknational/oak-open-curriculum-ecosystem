@@ -31,5 +31,6 @@ Method: one seat read every entry first-hand and gave each bullet a verdict befo
 Most lessons were already in their homes. The rest were placed in the commit before the
 rotation: in the two consolidation skills, the session-handoff and thorough-start skills, the
 orientation skill, the reviewer guidance and the owner-signal record. The seat's own
-recurrences went to the action-time design plan as evidence. One entry waits for the owner:
-what the fold skill's step 10 should name.
+recurrences went to the action-time design plan as evidence. One entry waited for the owner,
+on what the fold skill's step 10 should name; on 2026-11-30 the step was re-trued to name the
+continuity index (pull request 1112).

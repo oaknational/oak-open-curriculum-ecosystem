@@ -82,9 +82,11 @@ An entry belongs ONLY if all three hold:
 - **An open question** (*"what liveness primitive should the operating model
   carry?"*) → [`open-questions.md`](open-questions.md) if strategic, or an
   exploration plan if it is a design decision needing a session.
-- **An operational what-next or owner decision** (*"should we re-establish the
-  Director seat?"*) → [`repo-continuity.md`](repo-continuity.md) (Next Safe Steps
-  / Open Owner-Decision Items) or the owning thread record.
+- **An operational what-next, or a decision met in the work** (*"should we
+  re-establish the Director seat?"*) → [`repo-continuity.md`](repo-continuity.md)
+  (Next Safe Steps) or the owning plan or thread record. A decision is made as
+  `principles.md` §Decision Lenses says and recorded there as made; what that
+  section reserves for the owner is asked at the moment it gates the work.
 - **A tooling gap** → the frictions register.
 
 The test: if you cannot name the *exact* rule / PDR / ADR / pattern / doc section
