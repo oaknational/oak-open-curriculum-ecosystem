@@ -232,7 +232,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Collaboration             | `comms-channels`, `coordination-fold`, `cut-coordination-branch`, `set-up-worktree-lane`, `inter-practice-collaboration`, `sif`, `slack-watcher`, `talk-to-slack-watcher`, `the-codex-dialogues`, `codex-helper`    |
 | Craft                     | `domain-craft/ui-design/*`, `domain-craft/project-spec-creation`, `tsdoc`, `dependency-currency`, `update-dependencies`, `working-with-graphs`, `orientation/working-with-agentic-ai`, `orientation/under-the-hood` |
 | Reviewer companions       | `reviewer-companions/accessibility`, `architecture`, `config`, `docs-adr`, `react-component`, `security`, `subagent-architecture`                                                                                   |
-| Lever authoring           | `lever-authoring/author-skills`                                                                                                                                                                                     |
+| Lever authoring           | `lever-authoring/author-skills`, `author-rules`                                                                                                                                                                     |
 | Product domain (local)    | `ground-truth-design`, `ground-truth-evaluation`, `update-bulk-download-schema`, `update-upstream-api-spec`                                                                                                         |
 
 ### Rules

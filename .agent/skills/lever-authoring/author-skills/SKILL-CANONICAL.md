@@ -1,7 +1,7 @@
 ---
 name: author-skills
 classification: active
-description: Create or update repo-local skills and their generated platform adapters. Use when adding a new skill under `.agent/skills/`, revising an existing skill, registering a skill in the repository's skill indexes, or deciding whether reusable guidance belongs in a skill rather than a rule, command, directive, sub-agent, or plan.
+description: Create or update repo-local skills and their generated platform adapters, to the estate's standard for a skill's structure, size, content, evals and scripts, with the checks that read each. Use when adding a new skill under `.agent/skills/`, revising an existing skill, registering a skill in the repository's skill indexes, or deciding whether reusable guidance belongs in a skill rather than a rule, command, directive, sub-agent, or plan. Not for rules (`author-rules`).
 ---
 
 # Author Skills
@@ -68,6 +68,78 @@ Before writing anything, ask:
   judgement.
 - Use a **plan** for ephemeral delivery work, not durable
   capability.
+
+## The Standard
+
+This is the whole standard for a skill, under six headings. The workflow below
+explains how to meet each line.
+
+### Structure
+
+- One folder for each skill, `.agent/skills/<family>/<name>/`, holding
+  `SKILL-CANONICAL.md`.
+- Frontmatter carries `name`, `classification` (`active` or `passive`) and
+  `description`.
+- `name` is lowercase letters and digits joined by single hyphens, at most 64
+  characters, and equal to the folder's name.
+- `references/`, `scripts/`, `assets/` and `evals/` are optional folders. Each is
+  present only when it holds something the skill uses.
+
+### Size
+
+- `description` is at most 1,024 characters. A `compatibility` field, where a skill
+  declares one, is at most 500.
+- `SKILL-CANONICAL.md` stays under 500 lines. A skill heading past that is split by
+  responsibility into `references/`. It is never compressed to fit.
+
+### Content
+
+- The description is the trigger. It says what the skill does, when to use it, when
+  to leave it alone, and what good and bad look like
+  (`.agent/rules/skill-naming-and-description-quality.md`).
+- The body is imperative. It states current requirements only, and only what is true
+  of every checkout (the landing checks of
+  `.agent/rules/capability-landing-decision-procedure.md`).
+- British spelling. Files outside the skill's folder are named by repo-root-relative
+  code paths.
+
+### Evals
+
+- A skill's evaluations live in its own folder as `evals/evals.json`
+  (`.agent/directives/validation-strategy.md` §Eval home). The runner is
+  `pnpm agent-tools:skill-evals`.
+- How much assurance a skill owes follows that directive's tiers, by the harm of
+  getting it wrong. Evals are mandatory where a judgement-laden skill can cause
+  harm that is hard to reverse, expected where its output is user-facing and
+  judgement-laden, and optional for Practice tooling. Doctrine and planning
+  discipline are not shaped as a prompt and a graded output, and take none.
+- An `evals/` folder that exists holds an `evals.json` that parses.
+
+### Scripts
+
+- A script is deterministic, has minimal dependencies, is run after it is written,
+  and is named from `SKILL-CANONICAL.md` with when to use it.
+
+### Standards compliance
+
+- The Agent Skills specification governs `name` and `description`. The generated
+  adapter is the `SKILL.md` a platform loads, and it carries the description and a
+  pointer to the canonical.
+- Adapters are generated and never written by hand.
+
+### Checks that read a skill
+
+- `pnpm repo-validators:check` runs `validate-skill-form`, which fails on a name that
+  breaks the name rules, on a missing or empty description, on a description over
+  1,024 characters, on a `compatibility` field over 500, and on an `evals/` folder
+  with no `evals.json` that parses.
+- `pnpm skills:check` fails when a generated adapter differs from what its canonical
+  renders.
+- `pnpm portability:check` reads the canonical's frontmatter and the skill's
+  permission entries.
+
+No check reads the 500-line limit, the description's quality or the body's content.
+Those are held by this skill and by review.
 
 ## Workflow
 
@@ -237,6 +309,9 @@ integration:
    sub-agent adapters, not the rendered skill adapters (a
    description change that skipped the render failed the push,
    2026-10-02)
+6. run `pnpm --filter @oaknational/agent-tools validate-skill-form`: it
+   reads the name, the description and any `evals/` folder of every
+   canonical
 
 Useful checks:
 
