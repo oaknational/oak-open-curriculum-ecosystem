@@ -49,6 +49,10 @@ steps, not the rule: steps that said "merge", "push", "request Copilot" with
 the credential implicit produced three writes under the owner's credential in
 one day (2026-09-24).
 
+A decision that no live seat will carry out is recorded as unassigned, in that
+word, when it is recorded. A handoff carries a point only if ignoring it would
+lose something or mislead someone; a point that fails that test is left out.
+
 A handoff's content is of two kinds, and the receiver treats them differently. Owner rulings,
 deliberate oddities and recorded mistakes are inherited as written: nothing in the tree can
 recompute them. Lane state, branch state and pull-request state are recomputed from the live
