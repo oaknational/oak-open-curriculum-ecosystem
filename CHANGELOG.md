@@ -1,3 +1,12 @@
+## [1.195.4](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.3...v1.195.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agent-tools:** hold a skill's trigger file to the runner's reader too ([511cbaf](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/511cbaf8034ff9bfae6ebc662e803227d456ccec))
+* **agent-tools:** refuse an evals.json the eval runner cannot load ([996c5b6](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/996c5b64b032044e8af485b4371abff30da5fd22))
+* **agent-tools:** refuse the scan for a trigger path that is not a file ([c20dc76](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/c20dc76e8b02fbf5456a9cebbbc2b6c5c112b33a))
+
 ## [1.195.3](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.2...v1.195.3) (2026-11-30)
 
 ## [1.195.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.1...v1.195.2) (2026-11-30)
