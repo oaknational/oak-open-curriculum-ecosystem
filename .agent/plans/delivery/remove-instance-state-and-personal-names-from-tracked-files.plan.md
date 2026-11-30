@@ -173,6 +173,18 @@ Still open under this plan: the reviewer templates not yet read line by line, an
 places where the restored template bodies are behind this repository's records (both under
 "Found during delivery" above).
 
+Dated note, 2026-11-30. Also still open: text that speaks of a sibling estate. The owner,
+that day, in native chat with the seat Leopard seeks Whisper (89d5c1): "There is no "sibling
+estate", that is utterly outdated guidance". He said it after that seat planned a pull
+request in a second repository from the rule `cross-estate-work-must-reduce-divergence`,
+which oaknational#1047 had kept, reworded. That rule is removed with this note. A search of
+the default branch the same day, for "sibling estate", "two-estate", "both estates" and the
+other repository's name, outside the archives, reports and research, matched 86 tracked
+files: 17 under memory, 15 plans, 14 rules, 14 files of the Practice Core (out of scope
+below), 12 skills, 3 directives and 11 others. They were not read line by line, so the count
+is of matches and not of passages to change. His answer of 2026-11-21 above covers the rules
+and skills among them.
+
 ## Out of scope
 
 - Git history. Removing a name from past commits is a separate decision with its own costs.
