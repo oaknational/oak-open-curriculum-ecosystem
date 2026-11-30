@@ -180,6 +180,33 @@ shared paths are tracked files of this repository; whether each is tracked in th
 estate was not checked. The node's criterion 8 compares this with the same measure taken
 after the carry.
 
+**Where that node's work stands**, written on 2026-11-30 by the seat that did it. The node
+`consolidation-findings-made-true` has seven todos. The state of each pull request is its own
+on the forge; this says what each carries and what is owed.
+
+1. Plans and records: pull request 1116, merged that day.
+2. ADR-187: pull request 1117. It is held. The owner reads the amended ADR, and his word is
+   recorded on the pull request before it merges (criterion 4). No seat starts the merge tool
+   on it before that.
+3. The September additions: pull request 1118, merged that day.
+4. The eval files, the validator and the evals bar: pull request 1119. The validator also
+   holds a skill's trigger file to the runner's reader, which a review added to the scope.
+   Two readers given the directive alone answered that a Practice skill here must have evals,
+   so item 2 did not return to the owner (criterion 3).
+5. The skill: the pull request that carries this record, `consolidate-until-done` with its one
+   fresh read done and cured (criterion 6).
+6. The carry to the sibling estate: not started. It takes four files as they stand on `main`
+   once todos 3 to 5 are merged: the rules `handoff-messages-self-contained` and
+   `records-are-technical-not-emotional`, and the skills `author-skills` and
+   `consolidate-until-done`. Two things are not carried: the directive's change, which is in
+   the host bindings each estate keeps as its own, and the validator, since the sibling's tree
+   holds no skill-form validator (its twelve eval files load in the runner's reader). The
+   carry is one pull request in the sibling estate, made from a session there by that
+   estate's own ceremony. The session that did todos 1 to 5 did not include that
+   repository.
+7. The close: after the carry merges. One pull request with the measure taken again, the
+   review-cost rows for every pull request of the node, and the node archived.
+
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
 - No comms event was moved to the archive by this pass. On this checkout the non-lifecycle

@@ -34,3 +34,31 @@ orientation skill, the reviewer guidance and the owner-signal record. The seat's
 recurrences went to the action-time design plan as evidence. One entry waited for the owner,
 on what the fold skill's step 10 should name; on 2026-11-30 the step was re-trued to name the
 continuity index (pull request 1112).
+
+## 2026-11-30 — Leopard seeks Whisper (89d5c1): the consolidation findings node
+
+- **A search for a patch's own words missed the same requirement in other words** (pull
+  request 1118). The seat decided each September addition by searching its target for the
+  addition's phrases. The handoff rule already asked that a decision nobody will carry out say
+  "nobody"; the patch said "unassigned", so the search found nothing and the addition was
+  applied as new. Copilot caught the two markers. What worked on the recheck: reading the
+  target's section by meaning before calling an addition new.
+- **Sub-agent reports reached the seat only when its turn ended** (Claude Code, pane
+  teammates, this day). Reports from five sub-agents waited while the seat worked on, the
+  first for about fifteen minutes, and each arrived at the seat's next turn boundary. The two
+  reviewer sub-agents had no
+  message tool and returned their reports in the idle notification. A seat that needs a
+  report before a push ends its turn to receive it.
+- **The worktree guard read a search pattern as a command**: a `grep` whose pattern was the
+  bare word for shell evaluation was refused as "runs a string through eval". The same search
+  through the file-reading tool passed. Scope: a session resident in a worktree, this day.
+- **A validator read a deleted file from the index**: with a tracked file removed from the
+  tree and the removal not staged, `validate-no-machine-local-paths` failed with "cannot read
+  tracked file". Staging the removal cured it (the September patch, pull request 1118).
+- **The merge tool has no verb that edits a pull request's description**: a correction to
+  the description of pull request 1118 went in a reply on its thread. Scope: `merge-bot
+  pull-request`, read from its help text this day.
+- **A deliberate mutant proved a fixture**: the test review of pull request 1119 said a
+  product that dropped a trigger file's text would pass. The seat made that mutant by hand
+  after giving the conforming estate a trigger file; five tests failed, and the mutant was
+  removed.

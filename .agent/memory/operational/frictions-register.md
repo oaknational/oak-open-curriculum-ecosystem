@@ -2842,6 +2842,14 @@ commit SHA and the closing plan reference.
 - **Sixth instance, 2026-09-28** (Myrtle turns Canopy): `session-metadata` printed nothing for
   `claude-fable-5-1`, so the directive context-budget check rested on an estimate (about 357k
   tokens of a window of at least 1M); the model was registered two days later.
+- **Seventh instance, 2026-11-30** (Leopard seeks Whisper, 89d5c1): the registry has no row
+  for `claude-fable-5-2` (`unknown model: claude-fable-5-2 (no window size registered)`, and
+  the same for a `[1m]` suffix). Read with `claude-fable-5` as a stand-in it gave 244,303
+  tokens of 200,000 and the zone "degraded", with the advice that directive edits wait. The
+  harness's status payload for a session of the same model gave `context_window_size`
+  1,000,000, so the reading was 24 % and the edit was in budget. The pattern holds: each new
+  model id is refused until a seat registers it, and the status payload already carries the
+  window.
 
 - **Second estate (2026-10-02)**: JC.net's window registry registers both the Fable 5.1 and the
   Opus 5 windows; this estate's registers Fable 5.1 (beside its Fable 5, Opus 4.x, Sonnet 4.6 and
