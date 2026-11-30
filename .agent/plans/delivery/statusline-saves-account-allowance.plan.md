@@ -66,7 +66,9 @@ account's allowance is used, and when each window resets, with one command.
 1. **Each session saves its own figures.** On every run that renders, the adapter writes one
    file for its session: the two windows it already extracts, `five_hour` and `seven_day`,
    each present only if the payload carried it, each as `used_percentage` and `resets_at`,
-   under one `rate_limits` key, with `written_at`, the time of the save. Each save mirrors
+   under one `rate_limits` key, with `written_at`, the time of the save. The payload's four
+   numbers are each optional on their own, and what is saved for a window that carries one
+   of its two and not the other is not decided here: the first todo decides it. Each save mirrors
    that session's payload and carries nothing forward from an earlier one, so the file
    holds what that session's gauges show. It is built from the four numbers
    `planStatuslineExecution` returns, so the payload is parsed once, as now. Nothing else
@@ -77,9 +79,10 @@ account's allowance is used, and when each window resets, with one command.
    itself, unchanged, and a file is saved only for a seed of the harness's form: letters,
    digits, hyphens and underscores, at most 128 characters. The frame counters replace
    other characters, which lets two seeds share a name; here a seed outside the form saves
-   nothing, so no two sessions share a file and a seat finds its own by the seed as it
-   stands. A clear gives the session a new id. A resume keeps the id, and so does a
-   compaction. The owner, 2026-11-30: "session IDs change after a clear, they do not change
+   nothing, so two sessions with different seeds never share a file and a seat finds its
+   own by the seed as it stands. Two sessions that hold one seed, as two started with the
+   same variable set would, share one. A clear gives the session a new id. A resume keeps
+   the id, and so does a compaction, so each keeps its file. The owner, 2026-11-30: "session IDs change after a clear, they do not change
    after a resume". The compaction was observed in a session of this repository the same
    day. Where the seed is taken from the harness's id, a clear gives a new seed and a new
    file, and the old file stops being written and stays. Whether it is taken from that id
@@ -112,7 +115,9 @@ account's allowance is used, and when each window resets, with one command.
    is sixty refreshes, as no figure.
 6. **The reading instruction.** A short note in `.agent/claude-harness-integrations/`
    gives the command, which reads the file named by the session id the session-identity
-   hook exports to shell tools (`PRACTICE_AGENT_SESSION_ID_CLAUDE`). It says when to read:
+   hook exports to shell tools (`PRACTICE_AGENT_SESSION_ID_CLAUDE`). The hook exports it
+   only where the harness gives it an environment file (`CLAUDE_ENV_FILE`), and the note
+   says what a seat without the variable does. It says when to read:
    before a fan-out, and at each pull request boundary. It says what to do: state the
    figures, or that there are none, in the fan-out's cost estimate or the report, and ask
    for any figure a choice needs that the file lacks, by the route the session's rules give
@@ -191,8 +196,8 @@ A user's own script, and the shared file it writes, are untouched and outside th
    before the work, so the observation can fail. The seat then observes a clear in that
    session. It records the variable's value and the file's path before the clear and after
    it, and whether they differ, and reads that the file the variable names after the clear
-   has a `written_at` that advances. That observation can fail too, and step 6 says what
-   each outcome is.
+   has a `written_at` that advances. That observation can fail too, and steps 2 and 6 say
+   what each outcome is.
 8. A reader given only the rule and the note is shown three cases and answers as follows:
    a file with a window at eighty percent, where it states that figure and its reset time
    in its estimate; no file, and a file an hour old, where for each it states in its
@@ -221,7 +226,9 @@ the default budget of two review rounds.
    register gains the row that carries the adapter's step to that estate. Until that
    estate's adapter saves, its seats find no file, which the note reads as no figure. On
    a machine where a per-user note already carries a reading instruction, that note is
-   retired when the tracked note lands.
+   retired when the tracked note lands. If criterion 7's observation of a clear finds the
+   shell naming a file that has stopped, the hook is cured first, in this todo, and the
+   note lands after it.
 
 The first is first because the second names a file that the first creates.
 
