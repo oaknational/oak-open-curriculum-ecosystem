@@ -2,11 +2,19 @@
 name: consolidate-until-done
 classification: active
 description: >-
-  Run a persistent dedicated Oak knowledge-curation goal until every live
-  curation buffer is empty or explicitly owner-decision-gated and its insight is
-  conserved into permanent homes; wraps start-right-quick and consolidate-docs.
-  Fitness is a signal that routes work, never a completion gate or a reason to
-  trim, archive, split, shard, or rename.
+  Run a dedicated Oak knowledge-curation pass to its end: the curation
+  buffers in scope drained by reading each entry first-hand, deciding it and
+  homing its insight where it will be read, with the scope set by the owner's
+  measure of done. Wraps start-right-quick and consolidate-docs. Use when the owner
+  starts or resumes a dedicated consolidation ("consolidate until done",
+  "drain the buffers", "finish the consolidation"). Not for the consolidation
+  step of a session close (consolidate-docs) or for graduating one entry.
+  Good looks like raw sources read by the seat itself, every piece of the
+  plan completed or closed, and each decision made and reported. Bad looks
+  like content moved, split or archived to change a fitness reading, a pass
+  called finished with its open work moved to a list for later, or sub-agents
+  sent to do the reading. Fitness is a signal that routes work, never a completion gate
+  or a reason to trim, archive, split, shard, or rename.
 ---
 
 # Consolidate Until Done
@@ -15,15 +23,18 @@ description: >-
 
 Use this wrapper when the owner starts or resumes a persistent goal like:
 
-> Continue knowledge curation until no files are worse than soft, and buffer
-> files are either empty or only contain items flagged explicitly for user
-> decisions.
+> This is a dedicated consolidation session. The goal is knowledge curation,
+> never fitness numbers. Done means empty pending graduations and empty
+> buffers.
+
+A goal put like this states the owner's measure of done, and that measure
+sets the scope of the pass (§Completion Contract).
 
 This is a strict superset of
 [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md). It is the
 strict, persistent version of `dedicated-knowledge-curation`: keep working
-until the proof exists, or report the exact remaining owner decisions without
-calling the goal complete.
+until the proof exists, or report exactly what is not done without calling the
+goal complete.
 
 The goal, in the owner's words (2026-10-01): "we are not here to tidy things
 away or hit numerical goals, we are here to make sure that knowledge is
@@ -90,8 +101,8 @@ Before substantive work:
 3. Declare mode `dedicated-knowledge-curation`.
 4. State this bridge explicitly in your own words:
    fitness output is routing evidence, while the value is conserving insight
-   and completion requires real item-level buffer disposition plus no file
-   worse than soft at rest.
+   and completion is the completion contract's, decided item by item in the
+   buffers and never by a fitness reading.
 5. Check active claims, comms, and git state before edits. Open narrow claims
    for touched surfaces.
 6. **Recompute any staged base first-hand.** A pre-staged session input — a
@@ -230,8 +241,16 @@ Before substantive work:
 
 ## Completion Contract
 
-You may mark the goal complete only when all conditions are verified in the
-current session:
+**The owner's measure sets the scope.** Where the owner has stated what done
+means for the pass, that statement decides which surfaces the pass must
+finish. Where the owner has stated none, the scope is every live drainable
+buffer. Only the owner's words set it. The seat's selection, its estimate of
+the effort and what it finds on the way never narrow the scope, and what the
+pass finds beyond the scope is named to the owner in the report and not taken
+on.
+
+You may mark the goal complete only when all of these conditions are verified
+in the current session, over that scope:
 
 1. **The insight lives where it does the most good.** Completion is an
    **impact-placement** condition, not a threshold condition: for the knowledge this
@@ -279,7 +298,8 @@ current session:
 5. Every decidable item has been decided (graduated, rejected, or duplicate). An
    item that genuinely cannot be decided this pass remains a live decision-debt
    entry (status `pending` / `due` / `overdue`) visible in the count, to be
-   graduated or rejected on a later pass.
+   graduated or rejected on a later pass. While one remains in a buffer in
+   scope, condition 2 is not met and the pass's verdict is `pending`.
 6. The closeout reports the **value and impact** — what knowledge reached which
    permanent home, what behaviour it changes — not an accounting of dispositions.
    The commits and the permanent homes ARE the record that the pass happened. Per
@@ -350,16 +370,22 @@ check pass; the action is conserving and homing knowledge.
 
 ## Work Loop
 
-The pass opens with a counted finish list at the top of its record, each
-item with its landing path; a front not on the list does not open until the
-list is changed in writing first (a drain whose fronts opened as they were
-found had no finish, 2026-10-02). The list is built by walking the Completion
-Contract above and each step of `consolidate-docs`, one verdict per step with
-its proof; a seat's own record of what it left undone is narrower than the
-contract and never stands in for the walk. A remainder named in a report is
-counted over the whole surface by command when the report is written, never
-sized from the window the seat worked in. Then repeat this loop until the
-completion contract is met:
+The pass works from a plan at the top of its thread record: the pieces it
+will do, each with the route by which it lands. The plan is written from the
+completion contract and holds what the contract needs and nothing else. A
+front the pass finds opens only when the contract needs it, and only after the
+plan is changed in writing, because a drain whose fronts open as they are
+found has no finish. One the contract does not need is named to the owner in
+the report. The pass has ended when every piece is completed or closed. A
+piece the contract needs is completed, and while it is not, the verdict is
+`pending` and the piece stays open in the plan: the seat does not close it,
+and does not end the pass by moving it to a list for later. A piece is closed
+only when the contract does not need it, with what leaving it costs written
+beside it. The seat judges that against the owner's words, and asks the owner
+where they do not settle it. An entry the pass could not decide stays in its
+own buffer, counted (condition 5). A count in a report is taken over the whole
+surface by command when the report is written, never sized from the window
+the seat worked in. Then repeat this loop until the pass has ended:
 
 1. **Inventory.** Run the current fitness validator and build a buffer
    inventory that includes all live drainable buffers and their split or child
@@ -424,14 +450,20 @@ completion contract is met:
 
 Report **value and impact**, not accounting:
 
+- The contract's own counts as they stand (the entries left in each buffer in
+  scope), first, as in every report to the owner.
 - What knowledge reached which permanent home, and what behaviour it changes.
-- Any remaining owner decisions, and where they live.
+- Each decision the pass met, as made: the seat decides as `principles.md`
+  §Decision Lenses says and reports the verdict. What that section reserves for
+  the owner was asked when it gated the work, and the report gives the answer,
+  or says that it is unanswered and what waits on it.
+- What the pass found beyond its scope, named for the owner to decide.
 - Verdict: `complete` only if the completion contract is satisfied; otherwise
   `pending` or `partial slice landed`.
 
 Per [`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md):
-no disposition-ledger paths, no item counts, no before/after buffer inventories,
-no before/after fitness table, no provenance pointers. The commits and the
-permanent homes are the record. If a fitness file is still worse than soft at
+no disposition-ledger paths, no counts of what was moved, no before/after buffer
+inventories, no before/after fitness table, no provenance pointers. The commits
+and the permanent homes are the record that the pass happened. If a fitness file is still worse than soft at
 rest, name it as a live signal and what it points to — that is an observation,
 not closeout accounting.

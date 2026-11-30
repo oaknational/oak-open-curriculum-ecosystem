@@ -19,7 +19,7 @@ todos:
     content: "DESIGN-GATED: settle the bulk type-derivation approach with the owner (WS3.0), then dry-run blast-radius probe (WS3.1, STOP on consumer type errors), then land (WS3.2) — generate bulk Zod/types/predicates from schema.json, retire templates, commit schema.json + manifest.json"
     status: pending
   - id: ws4-ux-discoverability
-    content: "DONE: (a) programmes surfaced in get-curriculum-model — Programme entity, programmes tool category, byProgramme workflow, co-equal with sequences (D2), verified full-form slugs; (b) the loose upstream 'y7' slug example is clarified in the get-subjects-programmes/get-programmes tool descriptions via an injected per-tool additions map (declarative config, not a switch string) at codegen — augments, does not contradict, the upstream text. Fixing the upstream description AT SOURCE stays optional (Open Owner-Decision #6, now mitigated at the tool layer)"
+    content: "DONE: (a) programmes surfaced in get-curriculum-model — Programme entity, programmes tool category, byProgramme workflow, co-equal with sequences (D2), verified full-form slugs; (b) the loose upstream 'y7' slug example is clarified in the get-subjects-programmes/get-programmes tool descriptions via an injected per-tool additions map (declarative config, not a switch string) at codegen — augments, does not contradict, the upstream text. Fixing the upstream description AT SOURCE stays optional (the owner's to decide, and now mitigated at the tool layer)"
     status: completed
   - id: ws5-live-proof-recipe
     content: Establish the repeatable post-regen live-execution proof (decision needed on a committed network-permitted smoke lane)
@@ -95,7 +95,7 @@ large-payload) became declarative entries in that map. Tests prove the **append 
 against an injected fake map (testing-strategy.md "Assert effects, not constants" / "test the
 engine, not the configuration") — not the canonical note content or which tool is wired.
 
-**Still optional — OWNER-DECISION #6:** fixing the loose text *at source* in the `oak-openapi`
+**Still optional, and the owner's to decide:** fixing the loose text *at source* in the `oak-openapi`
 repo (so the swagger `description` matches its own schema example) remains the upstream/SDK-fork
 decision. It is now **mitigated** at both the orientation layer (get-curriculum-model guidance)
 and the tool-description layer (the clarification note), so it is no longer blocking.

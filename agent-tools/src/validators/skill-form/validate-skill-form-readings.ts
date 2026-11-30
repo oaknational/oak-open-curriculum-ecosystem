@@ -1,0 +1,161 @@
+/**
+ * What the skill-form validator reads through its file view: the estate's
+ * skill prefix, and the observation of one skill.
+ *
+ * @remarks
+ * The file view distinguishes failure from absence on every call, and every
+ * reading here carries a failure back as its error. Nothing is read as absent
+ * because it could not be read.
+ *
+ * The skill prefix is the value the estate declares in `.agent/family/host.json`
+ * (`skill_prefix`). The family conformance validator holds the root
+ * `skills:check` and `skills:generate` scripts, which hand the adapter
+ * generator its prefix, to that same value, so it is the prefix the adapters
+ * are generated with. It is read here through the family's own guard for that
+ * file (`compileFamilySchemas` and `validateWithSchema` in
+ * `validators/family-conformance/family-conformance-manifest.ts`), which is
+ * compiled from the family schema document; both files are therefore read.
+ *
+ * @packageDocumentation
+ */
+
+import { err, ok, type Result } from '@oaknational/result';
+
+import { parseJsonTextResult } from '../../core/json.js';
+import type { FsRead } from '../../skills-adapter-generate/carriage-fs.js';
+import { parseFrontmatter } from '../../skills-adapter-generate/discovery.js';
+import {
+  compileFamilySchemas,
+  FAMILY_CONFORMANCE_SCHEMA_REL_PATH,
+  HOST_VALUES_REL_PATH,
+  validateWithSchema,
+} from '../family-conformance/family-conformance-manifest.js';
+
+import {
+  evalsDirectoryOf,
+  evalsFileOf,
+  type EvalsObservation,
+} from './validate-skill-form-evals.js';
+import type { SkillObservation } from './validate-skill-form-standards.js';
+
+/**
+ * The file view the validator reads through.
+ *
+ * @remarks
+ * Every path is relative to the repository root and written with forward
+ * slashes; the entry file joins it to the root for the host. Each method
+ * answers with the value or with a typed failure, and absence is a value.
+ */
+export interface SkillFormFs {
+  /** The names of the directories directly inside a directory; none when it is absent. */
+  listSubdirectoryNames(relativeDirectory: string): Promise<FsRead<readonly string[]>>;
+  /** What an entry is, a link never followed; `absent` when nothing is there. */
+  entryKind(relativePath: string): Promise<FsRead<'file' | 'directory' | 'other' | 'absent'>>;
+  /** The text of a regular file; `undefined` when no regular file is at the path. */
+  readRegularFileText(relativePath: string): Promise<FsRead<string | undefined>>;
+}
+
+/** The text of a file the scan cannot be made without, or why it was not read. */
+async function readRequiredText(
+  fs: SkillFormFs,
+  relativePath: string,
+): Promise<Result<string, string>> {
+  const read = await fs.readRegularFileText(relativePath);
+  if (read.kind === 'failure') {
+    return err(read.message);
+  }
+  if (read.value === undefined) {
+    return err(`${relativePath}: no regular file is there to read (a link is not followed)`);
+  }
+  return ok(read.value);
+}
+
+/** A JSON document the scan cannot be made without, or why it was not read. */
+async function readRequiredJson(
+  fs: SkillFormFs,
+  relativePath: string,
+): Promise<Result<unknown, string>> {
+  const text = await readRequiredText(fs, relativePath);
+  if (!text.ok) {
+    return text;
+  }
+  const parsed = parseJsonTextResult(text.value, relativePath);
+  return parsed.ok ? parsed : err(parsed.error.message);
+}
+
+/**
+ * The estate's skill prefix, as `.agent/family/host.json` declares it.
+ *
+ * @param fs - The file view to read the estate through.
+ * @returns The prefix, or why it could not be read: a file that failed to
+ * read or is not there, text that is not JSON, a schema document that does
+ * not compile, or host values the family's guard refuses.
+ */
+export async function readSkillPrefix(fs: SkillFormFs): Promise<Result<string, string>> {
+  const schemaDocument = await readRequiredJson(fs, FAMILY_CONFORMANCE_SCHEMA_REL_PATH);
+  if (!schemaDocument.ok) {
+    return schemaDocument;
+  }
+  const hostDocument = await readRequiredJson(fs, HOST_VALUES_REL_PATH);
+  if (!hostDocument.ok) {
+    return hostDocument;
+  }
+  const guards = compileFamilySchemas(schemaDocument.value);
+  if (!guards.ok) {
+    return err(`${FAMILY_CONFORMANCE_SCHEMA_REL_PATH}: ${guards.error.message}`);
+  }
+  const host = validateWithSchema(guards.value.host, hostDocument.value, HOST_VALUES_REL_PATH);
+  return host.ok ? ok(host.value.skill_prefix) : err(host.error.message);
+}
+
+/** What a skill's directory holds under the name `evals`, or why it could not be read. */
+async function observeEvals(
+  fs: SkillFormFs,
+  canonicalPath: string,
+): Promise<Result<EvalsObservation, string>> {
+  const entry = await fs.entryKind(evalsDirectoryOf(canonicalPath));
+  if (entry.kind === 'failure') {
+    return err(entry.message);
+  }
+  if (entry.value === 'absent') {
+    return ok({ kind: 'no-evals-entry' });
+  }
+  if (entry.value !== 'directory') {
+    return ok({ kind: 'evals-not-a-folder', found: entry.value });
+  }
+  const file = await fs.readRegularFileText(evalsFileOf(canonicalPath));
+  if (file.kind === 'failure') {
+    return err(file.message);
+  }
+  if (file.value === undefined) {
+    return ok({ kind: 'evals-json-absent' });
+  }
+  return ok({ kind: 'evals-json', text: file.value });
+}
+
+/**
+ * What was read about one skill.
+ *
+ * @param fs - The file view to read the estate through.
+ * @param canonicalPath - The skill's canonical file, relative to the repository root.
+ * @returns The observation, or why the skill could not be read: a read or a
+ * probe that failed, or a canonical file that is not a regular file.
+ */
+export async function observeSkill(
+  fs: SkillFormFs,
+  canonicalPath: string,
+): Promise<Result<SkillObservation, string>> {
+  const canonical = await readRequiredText(fs, canonicalPath);
+  if (!canonical.ok) {
+    return canonical;
+  }
+  const evals = await observeEvals(fs, canonicalPath);
+  if (!evals.ok) {
+    return evals;
+  }
+  return ok({
+    canonicalPath,
+    frontmatter: parseFrontmatter(canonical.value),
+    evals: evals.value,
+  });
+}

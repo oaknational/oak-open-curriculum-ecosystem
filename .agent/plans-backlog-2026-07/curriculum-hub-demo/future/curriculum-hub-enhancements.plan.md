@@ -174,9 +174,8 @@ commit). The following three are the deferred remainder:
 - **A2 — reusable-workspace extraction + seams.** Decide which parts of the app are reusable vs
   demo-specific (candidates: the exhaustive typed `BlockRenderer` + block union, the search seams, the
   canonical-export render tool + generators) and extract the reusable ones to proper package homes with
-  clean seams. NOTE: monorepo workspace topology is an **owner-gated decision** (repo-continuity §Open
-  Owner-Decision Items), so this is doubly owner-territory — its promotion is additionally gated on that
-  topology decision.
+  clean seams. NOTE: monorepo workspace topology is an **owner-gated decision**, so this is doubly
+  owner-territory — its promotion is additionally gated on that topology decision.
 - **A3 — Claude Design ingest pipeline.** Formalise a pipeline to pull Claude Design updates and
   intelligently integrate them (pull fresh export → diff vs committed → re-run generators + render tool
   → reconcile). NOT greenfield: the seed is
