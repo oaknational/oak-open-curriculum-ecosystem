@@ -305,10 +305,10 @@ not the current session-priority lane. Reactivation is owner-directed.
 
 STATE, 2026-11-30 (Leopard seeks Whisper, 89d5c1, the close of the dedicated consolidation at the
 owner's word): pending graduations 0, the distilled file and the open-questions file empty, the
-napkin rotated. The consolidation is closed, and no plan or list holds its unfinished pieces. §State
-of the thread record `continuity-memory-and-knowledge-flow` says what was decided, what was closed
-without being done, what that leaves true and what was named to the owner, whose answers are
-recorded there. Pull request 1112 states the standard for a skill and for a
+napkin rotated. The consolidation is closed. §State of the thread record
+`continuity-memory-and-knowledge-flow` says what was decided, what was closed without being done,
+what that leaves true, and what the owner then planned, paused or left of the fourteen items the
+seat listed to him. Pull request 1112 states the standard for a skill and for a
 rule in two skills (`author-skills`, which gained it, and `author-rules`, which is new) and adds the
 validator `validate-skill-form` to `pnpm repo-validators:check`. The owner's word of this date on
 coordination branches, verbatim: "do not create any more coordination branches until I say so".
@@ -326,15 +326,22 @@ none, commits nothing on `main`, and writes its records on the branch of the wor
 session that finds the primary checkout on a coordination branch already merged to `main` retires
 that branch through the bot's tool and moves the checkout to `main`. A record that describes no
 branch's work (a napkin entry, a handoff with nothing in flight) has no home under this reading,
-and that was named to the owner on this date. Next safe step: the owner names the feature work;
-the STATE block of 2026-10-19 below holds his ordering for it.
+and that was named to the owner on this date. Next safe step: the work of any ratified plan that
+§State of that thread record names as in hand; then the owner names the feature work, and the
+STATE block of 2026-10-19 below holds his ordering for it.
+
+Two sketch plan nodes of 2026-11-30 start nothing until the owner ratifies them:
+`statusline-saves-account-allowance` (each session's status line saves its allowance figures where
+its seat can read them) and `skill-standard-remaining-checks` (the six skill files of 500 lines or
+more, and a home for the checks on evals and on the design's budgets).
 
 ADR-187 §Platform-engagement vehicle assigns the repository owner one action: to open a route to the
 vendor for its two deferred cure shapes and record it in an amendment to the ADR. No route is recorded.
 The ADR asks that the gap be surfaced in this index until one is, under a section of open owner
 decisions that the index has not held since 2026-11-30, and reviewed at a quarterly sweep that no
 record schedules. That section never carried the gap, so this paragraph is its first surfacing. The
-clause is the owner's to amend (the ADR's §Change authority), and it was named to him on that date.
+clause is the owner's to amend (the ADR's §Change authority). He answered on that date: no route,
+and none wanted. The amendment that says so is planned, and this paragraph goes with it.
 
 The state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16 that stood here are
 archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The state and fold blocks of
