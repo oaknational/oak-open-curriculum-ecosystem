@@ -413,12 +413,13 @@ the seat worked in. Then repeat this loop until the pass has ended:
    owner's words, which surfaces "empty" covers: empty means no un-homed knowledge,
    and a file count is never the measure (owner, 2026-10-01). A bulk act (an archive
    lifecycle, a frontmatter sweep) needs no owner word when every moved entry is
-   byte-identical, every link to it points at its new place and its lessons stand at their
-   homes, and the close report names the move; the owner's word is asked for a bulk act only
-   where one of those does not hold, and never for the homing of a lesson (step 4)
-   (owner's card, 2026-10-01, re-truing the 2026-09-17
+   byte-identical, pointer-linked and its lessons stand at their homes, and the
+   close report names the move; for such an act the owner's word is asked only where the
+   move loses or relocates knowledge (owner's card, 2026-10-01, re-truing the 2026-09-17
    reading under which "Graduate, then archive" was ruled because the seat asked
-   first).
+   first). "Pointer-linked" there means that a link a reader follows still reaches each
+   entry: it is navigation, and not the provenance pointer the closeout forbids. The homing
+   of a lesson (step 4) is not a bulk act and is never owner-routed.
 2. **Choose the next real item.** The organising axis is the **knowledge flow**
    (sources → napkin → distilled → pending-graduations → permanent homes;
    PDR-046's staircase, walked **bottom-up**), NOT the fitness report's
