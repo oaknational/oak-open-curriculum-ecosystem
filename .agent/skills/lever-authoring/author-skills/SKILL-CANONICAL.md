@@ -1,7 +1,7 @@
 ---
 name: author-skills
 classification: active
-description: Create or update repo-local skills and their generated platform adapters, to the estate's standard for a skill's structure, size, content, evals and scripts, with the checks that read each. Use when adding a new skill under `.agent/skills/`, revising an existing skill, registering a skill in the repository's skill indexes, or deciding whether reusable guidance belongs in a skill rather than a rule, command, directive, sub-agent, or plan. Not for rules (`author-rules`).
+description: Create or update repo-local skills and their generated platform adapters, to the estate's standard for a skill's structure, size, content, evals and scripts, with the checks that read each. Use when adding a new skill under `.agent/skills/`, revising an existing skill, registering a skill in the repository's skill indexes, or deciding whether reusable guidance belongs in a skill rather than a rule, command, directive, sub-agent, or plan. Good looks like a description that routes (what the skill does, when to use it, when to leave it alone, what right and wrong look like), an imperative body that states current requirements, and adapters rendered by `pnpm skills:generate`. Bad looks like a hand-written adapter, history or dated incidents in the body, a fact that is true of one checkout only, or a placeholder folder. Not for rules (`author-rules`).
 ---
 
 # Author Skills
@@ -71,26 +71,37 @@ Before writing anything, ask:
 
 ## The Standard
 
-This is the whole standard for a skill, under six headings. The workflow below
-explains how to meet each line.
+The standard for a skill, under six headings, followed by the checks that read
+one. The workflow below is the order of the work. Where a step is silent, the
+line of the standard is the instruction.
 
 ### Structure
 
-- One folder for each skill, `.agent/skills/<family>/<name>/`, holding
-  `SKILL-CANONICAL.md`.
-- Frontmatter carries `name`, `classification` (`active` or `passive`) and
-  `description`.
-- `name` is lowercase letters and digits joined by single hyphens, at most 64
-  characters, and equal to the folder's name.
-- `references/`, `scripts/`, `assets/` and `evals/` are optional folders. Each is
-  present only when it holds something the skill uses.
+- One folder for each skill, named for the skill and holding `SKILL-CANONICAL.md`.
+  A new skill sits under `.agent/skills/` inside the concern it belongs to, as
+  `<concern>/<name>/` or `<concern>/<domain>/<name>/` (`.agent/skills/README.md`).
+  Some skills sit at the root; a new one does not.
+- Frontmatter carries `name`, `classification` and `description`, and may carry
+  `compatibility`. A new skill is `active`. A procedure that must be in force in every session lands as a skill
+  with a paired rule (step 5 of
+  `.agent/rules/capability-landing-decision-procedure.md`).
+- `name` is lowercase letters and digits joined by single hyphens, and equal to
+  the folder's name. The generated adapter carries it behind the estate's prefix,
+  and the two together are at most 64 characters.
+- `references/`, `scripts/` and `assets/` are optional folders. Each is present
+  only when it holds something the skill uses. `evals/` is present where the
+  skill has evals (§Evals).
+- Each skill has its permission pair in `.claude/settings.json`,
+  `Skill(<prefix><name>)` and `Skill(<prefix><name>:*)`. Until the pair exists
+  the harness does not offer the skill (`docs/engineering/extending.md`, the
+  two-gate landing).
 
 ### Size
 
 - `description` is at most 1,024 characters. A `compatibility` field, where a skill
-  declares one, is at most 500.
-- `SKILL-CANONICAL.md` stays under 500 lines. A skill heading past that is split by
-  responsibility into `references/`. It is never compressed to fit.
+  declares one, is not blank and is at most 500.
+- `SKILL-CANONICAL.md` stays under roughly 500 lines. A skill heading past that is
+  split by responsibility into `references/`. It is never compressed to fit.
 
 ### Content
 
@@ -108,12 +119,12 @@ explains how to meet each line.
 - A skill's evaluations live in its own folder as `evals/evals.json`
   (`.agent/directives/validation-strategy.md` §Eval home). The runner is
   `pnpm agent-tools:skill-evals`.
-- How much assurance a skill owes follows that directive's tiers, by the harm of
-  getting it wrong. Evals are mandatory where a judgement-laden skill can cause
-  harm that is hard to reverse, expected where its output is user-facing and
-  judgement-laden, and optional for Practice tooling. Doctrine and planning
-  discipline are not shaped as a prompt and a graded output, and take none.
-- An `evals/` folder that exists holds an `evals.json` that parses.
+- How much assurance a skill owes is set by that directive's §Assurance tiers,
+  keyed on the harm of getting it wrong. For Practice tooling, which is the Light
+  tier, evals are optional. Its §What is not eval-shaped names the capability
+  that takes a different instrument.
+- An entry named `evals` is a folder, and it holds an `evals.json` that parses as
+  JSON.
 
 ### Scripts
 
@@ -122,24 +133,31 @@ explains how to meet each line.
 
 ### Standards compliance
 
-- The Agent Skills specification governs `name` and `description`. The generated
-  adapter is the `SKILL.md` a platform loads, and it carries the description and a
-  pointer to the canonical.
-- Adapters are generated and never written by hand.
+- The Agent Skills specification governs `name`, `description` and `compatibility`.
+  Two refusals are this estate's own: a blank `compatibility`, and a name with any
+  character outside unaccented lowercase letters, digits and hyphens.
+- The generated adapter is the `SKILL.md` a platform loads. It carries the
+  prefixed name, the description and a pointer to the canonical. Adapters are
+  generated and never written by hand.
 
 ### Checks that read a skill
 
-- `pnpm repo-validators:check` runs `validate-skill-form`, which fails on a name that
-  breaks the name rules, on a missing or empty description, on a description over
-  1,024 characters, on a `compatibility` field over 500, and on an `evals/` folder
-  with no `evals.json` that parses.
+- `pnpm repo-validators:check` runs `validate-skill-form`. It fails on a `name` that
+  is not lowercase letters and digits joined by single hyphens, differs from its
+  folder, or is over 64 characters with the estate's prefix; on a `description` that is missing, blank or over 1,024
+  characters; on a `compatibility` field that is blank or over 500; and on an
+  `evals` entry that is not a folder holding an `evals.json` that parses as JSON.
 - `pnpm skills:check` fails when a generated adapter differs from what its canonical
   renders.
-- `pnpm portability:check` reads the canonical's frontmatter and the skill's
-  permission entries.
+- `pnpm portability:check` checks the canonical's `classification` and the
+  skill's permission entries. It does not compare a description with its
+  adapters; `pnpm skills:check` does.
+- The commit hook lints the file's markdown.
+- `pnpm docs-validators:check`, which the push hook and CI run, checks the file's
+  links and the paths and scripts it cites.
 
-No check reads the 500-line limit, the description's quality or the body's content.
-Those are held by this skill and by review.
+No check reads the length of the body, the quality of the description, or whether
+the body says the right thing. Those are held by this skill and by review.
 
 ## Workflow
 
@@ -150,7 +168,8 @@ skill. The description in the frontmatter is the trigger, so
 make it specific and complete:
 
 - say what the skill does
-- say when to use it
+- say when to use it, and when to leave it alone
+- say what good and bad look like
 - include the file or workflow context if that helps
 - prefer real trigger phrases over abstract labels
 
@@ -161,17 +180,17 @@ Ground the skill in concrete examples before writing it.
 List the requests that should trigger it and the jobs it
 must handle repeatedly.
 
-Decide the classification up front:
-
-- `active` for explicitly invoked or situational skills
-- `passive` only for skills that should apply every session
-  without prompting
+Set `classification: active`. A procedure that must be in force in
+every session is a skill with a paired rule (step 5 of
+`.agent/rules/capability-landing-decision-procedure.md`), declared
+as one landing.
 
 ### 2. Choose a stable name
 
-Use lowercase letters, digits, and hyphens only.
+Use lowercase letters and digits joined by single hyphens.
 
-- prefer short, verb-led names
+- prefer short, verb-led names; with the estate's prefix the name is at
+  most 64 characters
 - keep the folder name identical to the skill name
 - avoid vague names like `helper` or `workflow`
 - namespace by tool or domain only when it improves
@@ -190,14 +209,14 @@ Add bundled resources only when they remove repeated work:
 
 Put reusable resources in the canonical skill folder, never in
 a platform adapter: the adapters are generated and carry only
-the description and the pointer to the canonical.
+the prefixed name, the description and the pointer to the canonical.
 
 Do not add auxiliary docs such as `README.md`,
 `CHANGELOG.md`, or setup guides inside the skill folder.
 
 ### 4. Create the canonical skill
 
-Canonical skills live at `.agent/skills/<family>/<name>/SKILL-CANONICAL.md`. Canonicals group by concern in a family directory (`.agent/skills/README.md`); the generated adapters stay flat.
+Canonical skills live under `.agent/skills/`, each in a folder named for the skill, as `SKILL-CANONICAL.md`. Canonicals group by concern in a family directory (`.agent/skills/README.md`), as `<concern>/<name>/` or `<concern>/<domain>/<name>/`; the generated adapters stay flat.
 
 Local frontmatter convention:
 
@@ -306,12 +325,10 @@ integration:
 4. confirm any file references you added actually resolve
 5. run `pnpm portability:check`: it validates each canonical's
    frontmatter and the skill permissions along with the rule and
-   sub-agent adapters, not the rendered skill adapters (a
-   description change that skipped the render failed the push,
-   2026-10-02)
+   sub-agent adapters, not the rendered skill adapters
 6. run `pnpm --filter @oaknational/agent-tools validate-skill-form`: it
-   reads the name, the description and any `evals/` folder of every
-   canonical
+   reads the name, the description, a `compatibility` field and any
+   `evals` entry of every canonical (§Checks that read a skill)
 
 Useful checks:
 
@@ -384,15 +401,13 @@ A skill change is complete when:
   any skill edit (the sibling estate under its prefix flag), both
   before the push and in both estates when the bytes are shared;
   `portability:check` does not read descriptions, `skills:check`
-  does. A new slash skill also needs its `Skill(<prefix>-<name>)`
-  entry in the tracked Claude settings, and a description
-  containing ": " is quoted or the declaration parser refuses it
-  (four seats, 2026-10-03 to 2026-10-08)
+  does. A new skill also needs its permission pair in
+  `.claude/settings.json` (§The Standard), and a description
+  containing ": " is quoted or its parser refuses it
 - Adding a passage without reading it against the skill's other
-  sections and the rules it cites: a skills slice took six review
-  findings, every one a contradiction between an added passage and
-  a contract the same skill or a cited rule already stated
-  (2026-10-02), and two later rounds found the same class
+  sections and the rules it cites, for a contradiction between the
+  added passage and a contract the same skill or a cited rule
+  already states
 - Leaving reusable scripts or references outside the
   canonical skill folder
 - Hiding trigger conditions in the body instead of the

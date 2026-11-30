@@ -6,43 +6,53 @@ description: "Write or change a rule under `.agent/rules/` to the estate's stand
 
 # Author Rules
 
-A rule is one authored file, `.agent/rules/<name>.md`. Its index row and its platform
-adapters are rendered from it. Write the file so that a seat which loads it, whole or
-cut short, does the right thing at the moment the rule is for.
+A rule is one authored file, `.agent/rules/<name>.md`, and the file's name is the rule's
+name. Its index row and its platform adapters are rendered from it. Write the file so
+that a seat which reads it, whole or cut short, does the right thing at the moment the
+rule is for.
+
+The seat writes a rule. A sub-agent never does
+(`.agent/rules/subagent-practice-core-protection.md`). A reviewer of a rule judges it
+against the standard below.
+
+The standard states each requirement in a sentence. Where another file holds the detail,
+the sentence names that file, and that file governs: correct this skill when the two
+differ.
 
 ## Before Writing
 
 1. **Check that it is a rule.** Follow
    `.agent/rules/capability-landing-decision-procedure.md`. A rule carries a standing
-   invariant. A multi-step procedure is a skill (`author-skills`). Judgement applied at a
-   decision moment is a sub-agent. Enforcement that must hold with no context loaded is a
-   hook or a validator, landed with its test. A procedure that must always be in force
-   lands as a skill and a paired rule, each pointing at the other.
-2. **Check that it is a new rule.** Follow `.agent/rules/new-rule-vs-pdr-clause.md`: a
-   clause in an existing decision record comes before a new rule, and a new rule before a
-   new decision record.
+   invariant. A multi-step procedure is a skill (`author-skills`). A procedure that must
+   always be in force lands as a skill and a paired rule, each pointing at the other.
+2. **Check that it is a new rule.** Follow `.agent/rules/new-rule-vs-pdr-clause.md`.
+   Where two homes look plausible, the cheaper comes first: a pattern file, then a clause
+   in an existing decision record, then a new rule, then a new decision record.
 3. **Check that no rule says it already.** Search `RULES_INDEX.md` and the rule bodies.
-   Sharpen the rule that exists before adding a second.
+   Sharpen the rule that exists in place of adding a second.
 
 ## The Standard
 
 ### Structure
 
+The contract for a rule's file is `docs/engineering/extending.md` §Adding a Rule, Skill,
+Command, or Sub-agent, and the closed shape of its declaration is
+`agent-tools/src/rule-declarations/rule-declaration.ts`. In brief:
+
 - **Frontmatter is the declaration.** `classification` is `core` or `situational`.
   `description` is one line. A situational rule adds `trigger`, and `globs` where the
   trigger is a file surface. A core rule carries `classification` and `description` only.
-  The closed shape is `agent-tools/src/rule-declarations/rule-declaration.ts`, and
-  `docs/engineering/extending.md` §Adding a Rule, Skill, Command, or Sub-agent explains
-  the trigger families.
-- **Classify `core` when in doubt.** A rule is `situational` only when a loader can
-  recognise its moment: a path match, a tool-call match, a session shape, or a ceremony
-  skill that always runs. A trigger that depends on the seat noticing its own situation
-  is not a trigger.
-- **The title is followed by the Operationalises line**, which names the principle or
-  decision record the rule puts into practice.
-- **The opening carries the whole instruction**: the command, the ordering constraint,
-  the thing that must be true. A reader who gets only the first lines still gets the
-  rule. Reasons and detail come after.
+- **Classify `core` when in doubt whether a loader can recognise the rule's moment.** A
+  rule is `situational` only when one can: a file surface, a tool call, a session shape,
+  or a ceremony skill that always runs. A trigger that depends on the seat noticing its
+  own situation is not a trigger. A move between the two classes is decided by the test
+  for a new rule (`.agent/rules/new-rule-vs-pdr-clause.md`), and its commit explains the
+  change.
+- **The title is followed by the Operationalises line**, which names the decision
+  records (ADRs or PDRs) the rule puts into practice.
+- **The opening of the body carries the whole instruction**: the command, the ordering
+  constraint, the thing that must be true. A reader who gets only the first lines of the
+  body still gets the rule. Reasons and detail come after.
 - **Quote a description that contains a colon followed by a space.** The declaration
   parser refuses it unquoted.
 
@@ -50,10 +60,14 @@ cut short, does the right thing at the moment the rule is for.
 
 A rule is small enough to afford in loaded context. When the text grows into steps,
 branches or a worked method, the method is a skill and the rule keeps the invariant and
-points at it. A core rule is loaded in every session, so each sentence in one is paid
-for in every session.
+points at it. `RULES_INDEX.md` tells every session to read each core rule, so each
+sentence in a core rule is paid for by every session. The index itself has a size limit
+that `pnpm portability:check` enforces, and every rule's row counts towards it.
 
 ### Content
+
+The landing checks of `.agent/rules/capability-landing-decision-procedure.md` bind a rule
+as they bind a skill. The first two bullets below are theirs, in brief.
 
 - **Current requirements only.** State what is required now. Dated incidents, worked
   instances and the record of earlier rulings belong in the napkin, a report or a
@@ -65,8 +79,9 @@ for in every session.
   (`.agent/rules/rules-have-no-exceptions.md`). When a case does not fit, rewrite the
   single statement until it covers the case.
 - **Name and description meet `.agent/rules/skill-naming-and-description-quality.md`.**
-  The description is the routing surface: it says what the rule is for, when it applies
-  and when it does not.
+  The description is the routing surface. It serves the three targets that rule sets:
+  discovery, applicability (a use-when and a do-not-use-when), and what right and wrong
+  look like.
 - **Positive statement.** Say what the seat does. A rule that names a removed idea in
   order to forbid it keeps the idea alive
   (`.agent/rules/no-tombstones-for-removed-ideas.md`).
@@ -76,45 +91,49 @@ for in every session.
 
 ### Evals
 
-A rule takes no evaluation suite. Doctrine is not shaped as a prompt and a graded output
-(`.agent/directives/validation-strategy.md` §What is not eval-shaped). A rule is checked
-by review at landing and by whether the behaviour it names stops recurring.
+A rule takes no evaluation suite. Of the levers, only a skill carries evals, so substance
+that must be tested against behaviour is homed in a skill and the rule points at it
+(`.agent/rules/capability-landing-decision-procedure.md` §Overlap and de-duplication). In
+place of evals, a rule is read by a reviewer when it lands.
 
 ### Scripts
 
 A rule holds no scripts. Where a rule needs a deterministic step, the step is a command
 in `agent-tools` and the rule names it. Where the requirement must hold whatever the
-seat has read, it is a hook-policy entry or a validator in the gate chain, and the rule
-names that enforcement.
+seat has read, the rule is paired with a hook-policy entry or a validator in the gate
+chain, and names it.
 
 ### Standards compliance
 
 - British spelling. Markdown that passes `markdownlint`. Links that resolve.
-- A change to a rule that makes it more general carries the trailer
+- A change that makes a rule more general carries the trailer
   `.agent/rules/record-generalisation-moves.md` describes, in the commit that makes it.
-- A sub-agent never writes a rule (`.agent/rules/subagent-practice-core-protection.md`).
-  The seat writes it.
 
 ## Procedure
 
 1. Write or edit `.agent/rules/<name>.md` to the standard above.
 2. Run `pnpm portability:fix`. It renders the rule's row in `RULES_INDEX.md` and its
-   adapters under `.cursor/rules/`, `.claude/rules/` and `.agents/rules/`. Those four
-   surfaces are never edited by hand.
+   adapters under `.cursor/rules/`, `.claude/rules/` and `.agents/rules/`. The row and
+   the three adapters are never edited by hand.
 3. Read the rule from the top as a seat that has read nothing else. Then read it against
-   every rule it cites: an added passage that contradicts a contract the same rule or a
-   cited rule already states is the most common review finding.
-4. Commit the canonical file and the four rendered surfaces together.
+   every rule it cites, and correct any passage that contradicts a contract the rule or a
+   cited rule already states.
+4. Run `pnpm portability:check`.
+5. Commit the canonical file together with everything `pnpm portability:fix` changed.
 
 ## Checks That Read A Rule
 
 - `pnpm portability:check` reads the declaration, recomputes the index row and the three
-  adapters byte for byte, and fails on drift or on a declaration outside the closed shape.
-- The commit hook formats and lints the file. The push hook and CI run the link and
-  path validators over it.
+  adapters byte for byte, and fails on drift, on a declaration outside the closed shape,
+  and on an index over its size limit.
+- The commit hook lints the file's markdown.
+- `pnpm docs-validators:check`, which the push hook and CI run, checks the file's links
+  and the paths and scripts it cites.
+- The write-time hook policy (`.agent/hooks/policy.json`) refuses some strings in a rule
+  body as the edit is made.
 
-No check reads a rule's Operationalises line or its size. Those, and what the rule says,
-are held by this skill and by review.
+No check verifies that a rule has its Operationalises line, that its body is short, or
+that it says the right thing. Those are held by this skill and by review.
 
 ## Done
 
