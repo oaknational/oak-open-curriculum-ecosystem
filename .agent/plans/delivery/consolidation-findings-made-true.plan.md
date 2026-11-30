@@ -3,10 +3,10 @@ id: consolidation-findings-made-true
 node_type: delivery
 name: "Seven findings of the November consolidation are made true"
 overview: "Seven things the consolidation of 2026-11-28 to 2026-11-30 found false, missing or unapplied are corrected in the records, the skill standard, one decision record and one validator, and the shared changes are carried to the sibling estate."
-status: sketch
-ratified_by: null
-ratified_date: null
-ratified_where: null
+status: ratified
+ratified_by: "Jim Cresswell"
+ratified_date: 2026-11-30
+ratified_where: "The owner, 2026-11-30, in native chat with the seat Leopard seeks Whisper (89d5c1): his answer 'Ratify the scope now' for items 1, 2, 3, 4, 6, 10 and 12, and then his approval of this node as written, after three changes to that scope were put back to him. The question, the answers and the size of each item as shown are in the thread record continuity-memory-and-knowledge-flow, section State."
 serves: planning-and-intent-estate
 impact_areas:
   - practice-and-estate
