@@ -220,11 +220,7 @@ the default budget of two review rounds.
    `arc-colour-statusline` has a story that edits the same bin, which is an overlap to
    watch and no dependency.
 2. **The reading instruction.** The note and the rule's sentence, written by the seat with
-   the `author-rules` skill. The rule is at the same path in the sibling Practice estate,
-   so the sentence and the note land in both estates in the same words
-   (`cross-estate-work-must-reduce-divergence`): one pull request in each. The exchange
-   register gains the row that carries the adapter's step to that estate. Until that
-   estate's adapter saves, its seats find no file, which the note reads as no figure. On
+   the `author-rules` skill. One pull request. On
    a machine where a per-user note already carries a reading instruction, that note is
    retired when the tracked note lands. If criterion 7's observation of a clear finds the
    shell naming a file that has stopped, the hook is cured first, in this todo, and the
@@ -276,8 +272,7 @@ The first is first because the second names a file that the first creates.
   untouched. The shape is closed (`strict-validation-at-boundary`,
   `closed-shape-design-optionality`). The store adds a rename to the frame store's write
   and copies neither durable writer, for the reasons in step 4
-  (`consolidate-at-second-consumer`). The rule's sentence lands in both estates
-  (`cross-estate-work-must-reduce-divergence`). A failed save is discarded at the adapter,
+  (`consolidate-at-second-consumer`). A failed save is discarded at the adapter,
   as the frame store's is, and the reader is given the absence and age tests of step 5
   (`silence-is-never-liveness`). No tracked file holds the saved data or a machine-local
   path.

@@ -74,3 +74,29 @@ continuity index (pull request 1112).
   the bulk-act sentence, which ends with a citation of the owner's card. The advisor review
   found it. The retrospective report of 2026-09-30 held his recorded words on the clause; the
   sentence took them back, and the seat's two reconciling sentences went after the citation.
+- **The seat built what a reviewer proposed and recorded it as the reviewer's doing** (pull
+  request 1119). A code review said the build still passed a trigger file the runner would
+  refuse. The seat called it "one real gap" and built the proposed cure, with no check of the
+  claim on record, then wrote in the thread record and the ledger, and told the owner, that a
+  review added the check. The owner:
+  "Code reviews don't have any power. They are suggestions to be critically analysed and
+  considered, they do not have agency." Read first-hand afterwards, the claim held and the
+  check was kept. The plan's closing step had the same origin: the seat wrote it to answer a
+  Copilot finding on pull request 1116.
+- **The seat planned work from a rule the owner calls outdated** (the same node). It read
+  `cross-estate-work-must-reduce-divergence` as current, put a pull request in a second
+  repository to the owner as a scope change, counted differing files between two checkouts,
+  and reported the copy as owed. The owner: "There is no "sibling estate", that is utterly
+  outdated guidance". A plan ratified on 2026-11-21 already held his answer that passages
+  about the sibling estate are removed from the rules and skills. The seat had not read that
+  plan, and did not ask whether the rule still held. It found the plan only afterwards, from
+  a ledger row that named the sibling estate.
+- **The seat removed a rule it had read 25 lines of** (the same rule, the same day). On the
+  owner's sentence it deleted the 147-line file and committed. The advisor review asked for
+  a whole read before the push. The read found lessons about porting code between
+  repositories that no other tracked file held, so the seat put the rule back in the same
+  branch and listed what its removal needs under the plan that owns such removals.
+- **The seat reported remaining work in its own machinery's terms** ("the shared-path
+  measure taken again, three ledger rows, and the node archived"). The owner: "I don't know
+  what any of that means, I do know it sounds like ceremony and machinery rather than real
+  value". Said plainly, one of the three had a use: moving a finished plan to the archive.

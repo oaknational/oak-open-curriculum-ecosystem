@@ -141,7 +141,8 @@ async function observeEvals(
 /**
  * The text of a skill's trigger file, `undefined` where nothing is at its
  * path, or why it could not be read. An entry there that is not a regular file
- * cannot be judged, and the eval runner refuses it, so the scan is refused.
+ * cannot be judged, so the scan is refused. A directory there fails the eval
+ * runner's load too.
  */
 async function readOptionalTriggersText(
   fs: SkillFormFs,

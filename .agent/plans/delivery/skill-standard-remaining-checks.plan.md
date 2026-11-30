@@ -209,9 +209,6 @@ change any when he ratifies.
 11. **A line has no length limit**, since the markdown lint sets none. So the limit bounds
     nothing in characters, and criterion 4 observes the six once. Position: lines, as the
     standard states it. A bound in characters is the design's B6.
-12. **The six are shared with the sibling estate.** The rule
-    `cross-estate-work-must-reduce-divergence` asks that each change land in both. Position:
-    one carry after the last file, measured at the open and the close.
 
 ## First-principles check
 
@@ -232,4 +229,4 @@ change any when he ratifies.
   request. Their reader is the reviewer deciding whether anything was lost.
 - **Rules tier.** `never-disable-checks` and PDR-126; the functional conservation of
   2026-08-02; `knowledge-preservation-over-fitness-warnings`; `author-skills`;
-  `validate-full-target-estate`; `cross-estate-work-must-reduce-divergence`.
+  `validate-full-target-estate`.
