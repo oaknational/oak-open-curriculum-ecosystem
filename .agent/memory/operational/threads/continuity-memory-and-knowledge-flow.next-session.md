@@ -217,8 +217,9 @@ block of 2026-09-14 is in
 One item of the block of 2026-09-25 was decided on 2026-11-30: the doctrine patch
 `lane-doctrine.patch`, which that block names as owed and gives a path for. It was never
 applied. Each of its six additions was read against its file as it stood that day. Two are
-applied, restated as current requirements: the unassigned decision and the test for what a
-handoff carries, in `handoff-messages-self-contained`; and the search of a draft for five
+applied, restated as current requirements: the test for what a handoff carries, in
+`handoff-messages-self-contained` (the other half of that addition, the decision nobody will
+carry out, was already there in the rule's own words); and the search of a draft for five
 absolute words, in `records-are-technical-not-emotional`. Four are not: the zsh and pnpm facts
 are in `.agent/reference/shell-and-tooling-gotchas.md`; PDR-063 §Context readings never stop
 a seat carries the owner's later word; friction F-207 and `hook-policy-substring-discipline`
