@@ -43,17 +43,21 @@ from that.
   the sake of machinery". A plain push in a checkout whose commits and pull requests already
   go out as its bot leaks one name in the forge's activity log, the guard was two pull
   requests of hook machinery with a condition wider than the rule's, and the rule
-  `bot-identity-on-third-party-systems` already lets a checkout wire a bot as its ambient push
-  credential.
+  `bot-identity-on-third-party-systems` (§Personal per-person ambient bots) already describes
+  a bot wired as one machine's ambient commit and push identity.
 - The reorder of `user-collaboration.md`: closed, and the directive is as it was. The owner's
   condition was "clear value", and the plan's own text called the cost of the present order
   "not known" and its value "hoped for and not shown".
 
+The two closed plans were never on `main`. Their text is in the commit `3206e6d05`, which is
+reachable from `main` through pull request 1112.
+
 **The four lanes of 2026-11-28.** The thread-register audit is done. The comms rotation, the
 Practice Core review and the curation of four large records are closed without being done.
 
-**Decisions of 2026-11-30**, on the ten items the continuity index listed that day as open
-owner decisions. The first is the three plans above.
+**Decisions of 2026-11-30.** Ten are the items the continuity index listed that day as open
+owner decisions, and the first of those is the three plans above. The rest arose in the day's
+work. An answer from the owner to anything named to him here is recorded in this section.
 
 - Made by the seat:
   - `coordination-fold` step 10 names the continuity index as the home of a fold entry (pull
@@ -80,10 +84,22 @@ owner decisions. The first is the three plans above.
     passes it. The counts are in the archived node `skill-and-rule-authoring-standards`.
   - The eval runner's own reader refuses two of the sixteen eval files
     (`design-system-usage` and `ui-visual-design`, for a top-level `metadata` key), and no
-    gate reads an eval file's shape.
-  - A fresh reader found thirteen contradictions in the `consolidate-until-done` skill. The
-    ones that bear on how a pass ends are cured in pull request 1112. The older ones are
-    listed in that pull request's review comment.
+    gate applies the runner's schema to an eval file.
+  - A fresh reader found thirteen groups of contradictions in the `consolidate-until-done`
+    skill. The ones that bear on how a pass ends are cured in pull request 1112. These stand
+    in the skill:
+    - item-level dispositions are to be recorded (the anti-patterns, the platform-file step)
+      and are "not a record to persist" (the classification step);
+    - "the reading, paid by the analysts" beside a read that is single-agent;
+    - a stage that stops at a context reservation beside "context readings never stop a
+      seat";
+    - "the first act of a consolidation is to open one raw source" beside the eight grounding
+      steps before it;
+    - smaller pairs: "the whole procedure" beside a wrapper of two other skills; solo
+      grounding applied and then replaced by the team grounding; two verdicts short of
+      complete that are never told apart; three, four and five disposition classes with no
+      mapping between them; "pointer-linked" beside "no provenance pointers"; "owner", "user"
+      and "Director" for the deciding party; and one count named once and never used.
 - Not checked: the other four decisions the block of 2026-09-16 below lists as open.
 - Left with the plan or record that owns each, and not asked by this pass: the direction for
   architectural fitness and mutation testing, the decisions of the Practice↔IDE integration
@@ -96,8 +112,9 @@ owner decisions. The first is the three plans above.
 - No comms event was moved to the archive by this pass. On this checkout the non-lifecycle
   events of 2026-09-25T11:17Z to 2026-10-03 (1,611, counted on 2026-11-29) have been read
   first-hand by no seat: the pass of 2026-10-01 walked 1,395 of them through analysts. The
-  events either side were read whole, through 2026-09-25T11:17:35Z by the pass of that day and
-  from 2026-10-03 to 2026-11-28T15:18Z by this seat.
+  non-lifecycle events from 2026-10-03 to 2026-11-28T15:18Z were read whole by this seat.
+  Those before 2026-09-25T11:17:35Z were swept by the pass of that day, whose record names
+  analyst outputs, so a first-hand read of them is not recorded either.
 - The Practice Core was read against two subjects only, by a search for each: that "strict,
   everywhere, all the time" applies to every Practice repository, and that tracked text
   states what is true of every checkout. Its six files were not read whole.

@@ -41,8 +41,8 @@ forward-asks remain.
   The delivery node `rules-and-skills-system-design` holds his words of 2026-11-13 on the spike,
   and one question is open in the design's `open-items.md` (whether the nine vendor skills are
   needed). On 2026-11-28 he
-  chose that the authoring-standards work starts as its own lane: a sketch node on draft pull
-  request 1112. The lane's entries of 2026-11-10 to 2026-11-13 are in
+  chose that the authoring-standards work starts as its own lane, and on 2026-11-30 he asked
+  for it complete: it is built in pull request 1112, and its node is archived. The lane's entries of 2026-11-10 to 2026-11-13 are in
   `archive/repo-continuity-2026-11-13.md`.
 - **The next feature priority, in the owner's words of 2026-10-19:** "The architecture work for
   decoupling the thin Oak apps is the next feature priority, we should deal with partial plans and
@@ -253,7 +253,7 @@ each thread record; this table is the repo-level index.
 | Thread | Purpose | Record | Latest identity |
 | --- | --- | --- | --- |
 | `open-pull-requests-to-zero` | Land or close every open pull request through the door after a full-surface harvest and a usefulness verdict, then the merge-bot's missing writes, then the analyser plan's units; the drain complete 2026-10-28 (362, 358, 363, 360, 364 merged; 357, 361 closed); 366 (unit 0), 368, 369 (unit 1), 370, 371 (the bot's writes command) and 372 landed; the plan's remainder (units 2 to 14) landed as one lint pull request, 375 (`4adcfc069`, 2026-11-03), and the analyser's filter on `engraph` read zero after it; the Oak 1.186.4 sync landed as 376 (`71e727ec5`), the mirror cure as 378 (`8fc338d84`), and the Oak 1.186.5 sync as 380 (`c2bcfe7e9`, 2026-11-04, replacing the unworked 379); oaknational#1023 merged on 2026-11-18 (`dae303661`), the fork's default branch is its mirror `main`, and the lane's work now lands on Oak as Oak's bot (1026 to 1029). The lane's state is in the record. | [record](threads/open-pull-requests-to-zero.next-session.md) | claude-code / claude-fable-5-2 / Wyvern tracks Draught (fefee9) / the solo seat, 1104 and 1105 merged, wrapped for a handoff to a fresh session / 2026-11-28 ← claude-code / claude-opus-5-5 / Sandpiper guards Wind (690653) / the solo seat, 380 merged and the carrier claim closed / 2026-11-04 ← claude-code / claude-fable-5-1 / Smelter herds Basalt (871ba4) / the solo seat, wrapped at the owner's word / 2026-11-02 |
-| `continuity-memory-and-knowledge-flow` | The memory and context substrate and the knowledge-flow staircase (PDR-124; the operator profile at `~/.practice/profile/` under PDR-141; buffer lifecycle under `per-user-memory-is-a-buffer`). The dedicated consolidation of 2026-11-28 left the pending-graduations register and the distilled file empty and rotated the napkin; its finish of 2026-11-29 curated this index and the thread record; the owner closed it on 2026-11-30, and §State of the record says what was decided and what the pass left true. The drains of 2026-07-05, 2026-09-14 and 2026-09-19 to 2026-09-21 are in the record. | [record](threads/continuity-memory-and-knowledge-flow.next-session.md) | claude-code / claude-fable-5-2 / Leopard seeks Whisper (89d5c1) / curator — the dedicated consolidation, landed as oaknational pull requests 1106 to 1110 and 1112, and folded as 1103 and 1111 / 2026-11-30 ← claude-code / claude-opus-5 then claude-fable-5-1 / Zephyr guards Leeward (281e44) / curator — the memory-file pass folded as #159 (`SHA:efb2942e9`) and the consolidation's close as #169 (`SHA:72cab5667`) / 2026-09-21 |
+| `continuity-memory-and-knowledge-flow` | The memory and context substrate and the knowledge-flow staircase (PDR-124; the operator profile at `~/.practice/profile/` under PDR-141; buffer lifecycle under `per-user-memory-is-a-buffer`). The dedicated consolidation of 2026-11-28 left the pending-graduations register and the distilled file empty and rotated the napkin; its finish of 2026-11-29 curated this index and the thread record; the owner closed it on 2026-11-30, and §State of the record says what was decided and what the pass left true. The drains of 2026-07-05, 2026-09-14 and 2026-09-19 to 2026-09-21 are in the record. | [record](threads/continuity-memory-and-knowledge-flow.next-session.md) | claude-code / claude-fable-5-2 / Leopard seeks Whisper (89d5c1) / curator — the dedicated consolidation, landed as oaknational pull requests 1106 to 1110 and 1112, and folded as 1103 and 1111, with the records of its close in 1113 / 2026-11-30 ← claude-code / claude-opus-5 then claude-fable-5-1 / Zephyr guards Leeward (281e44) / curator — the memory-file pass folded as #159 (`SHA:efb2942e9`) and the consolidation's close as #169 (`SHA:72cab5667`) / 2026-09-21 |
 
 ## Paused Threads
 
@@ -305,31 +305,43 @@ not the current session-priority lane. Reactivation is owner-directed.
 
 STATE, 2026-11-30 (Leopard seeks Whisper, 89d5c1, the close of the dedicated consolidation at the
 owner's word): pending graduations 0, the distilled file and the open-questions file empty, the
-napkin rotated. The consolidation is closed and nothing of it is carried forward: §State of the
-thread record `continuity-memory-and-knowledge-flow` says what was decided, what was closed without
-being done, and what that leaves true. Pull request 1112 states the standard for a skill and for a
+napkin rotated. The consolidation is closed, and no plan or list holds its unfinished pieces. §State
+of the thread record `continuity-memory-and-knowledge-flow` says what was decided, what was closed
+without being done, what that leaves true and what was named to the owner, whose answers are
+recorded there. Pull request 1112 states the standard for a skill and for a
 rule in two skills (`author-skills`, which gained it, and `author-rules`, which is new) and adds the
 validator `validate-skill-form` to `pnpm repo-validators:check`. The owner's word of this date on
-coordination branches, verbatim: "do not create any more coordination branches until I say so". It
-sets aside, until he says otherwise, the successor cut in step 9 of `coordination-fold`, the cut the
-rule `coordination-branch-24h-lifetime` orders, and his ruling of 2026-11-28 that the primary
-checkout holds the coordination branch. A session that opens with the primary checkout on `main`
-and no coordination branch on the remote is in the state that word made: it cuts none, commits
-nothing on `main`, and writes its records on the branch of the work they describe. Next safe step:
-the owner names the feature work; the STATE block of 2026-10-19 below holds his ordering for it.
+coordination branches, verbatim: "do not create any more coordination branches until I say so".
+Until he says otherwise it sets aside every instruction that cuts a coordination branch or presumes
+that one exists. Among them are the successor cut and the successor's first commit in steps 9 and
+10 of `coordination-fold`, the cut and the primary-checkout clause of the rule
+`coordination-branch-24h-lifetime`, and his ruling of 2026-11-28 that the primary checkout holds
+the coordination branch. The records of this close reach `main` in pull request 1113, the fold of
+the branch `coordination/2026-11-29-b4bc79`, and with no successor this block stands as the fold
+entry that step 10 asks for.
+
+The seat's reading of that word, flagged as the seat's: a session that opens with the primary
+checkout on `main` and no coordination branch on the remote is in the state the word made. It cuts
+none, commits nothing on `main`, and writes its records on the branch of the work they describe. A
+session that finds the primary checkout on a coordination branch already merged to `main` retires
+that branch through the bot's tool and moves the checkout to `main`. A record that describes no
+branch's work (a napkin entry, a handoff with nothing in flight) has no home under this reading,
+and that was named to the owner on this date. Next safe step: the owner names the feature work;
+the STATE block of 2026-10-19 below holds his ordering for it.
 
 ADR-187 §Platform-engagement vehicle assigns the repository owner one action: to open a route to the
 vendor for its two deferred cure shapes and record it in an amendment to the ADR. No route is recorded.
 The ADR asks that the gap be surfaced in this index until one is, under a section of open owner
-decisions that the index has not held since 2026-11-30. This paragraph is that surfacing. The clause
-is the owner's to amend (the ADR's §Change authority), and it was named to him on that date.
+decisions that the index has not held since 2026-11-30, and reviewed at a quarterly sweep that no
+record schedules. That section never carried the gap, so this paragraph is its first surfacing. The
+clause is the owner's to amend (the ADR's §Change authority), and it was named to him on that date.
 
 The state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16 that stood here are
 archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The state and fold blocks of
 2026-11-29, and the section of open owner decisions this index carried until 2026-11-30, are in
 `archive/repo-continuity-2026-11-30.md`; the outcome of each item of that section is in §State of
 the thread record `continuity-memory-and-knowledge-flow`. The record of
-`open-pull-requests-to-zero` holds the first group's lane state; its block "Handoff 2026-11-28" lists
+`open-pull-requests-to-zero` holds the lane state of the blocks of 2026-11-22 to 2026-11-28; its block "Handoff 2026-11-28" lists
 six unmerged branches, which were named to the owner on 2026-11-30. Two reviewer observations that
 only the block of 2026-10-14 carried are friction F-313, and its `--fail-if-no-match` item is F-312.
 The state blocks of 2026-09-21 to 2026-10-11 are in
