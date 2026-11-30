@@ -13,11 +13,13 @@
 type SkillFormStandard =
   | 'frontmatter-readable'
   | 'name-format'
-  | 'name-length'
+  | 'adapter-name-length'
   | 'name-matches-directory'
   | 'description-not-empty'
   | 'description-length'
+  | 'compatibility-not-empty'
   | 'compatibility-length'
+  | 'evals-is-folder'
   | 'evals-json-present'
   | 'evals-json-parses';
 
@@ -25,14 +27,27 @@ type SkillFormStandard =
 const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
   'frontmatter-readable': 'frontmatter the adapter generator reads',
   'name-format': 'name characters',
-  'name-length': 'name length',
+  'adapter-name-length': 'adapter name length',
   'name-matches-directory': 'name equal to its directory name',
   'description-not-empty': 'description not empty',
   'description-length': 'description length',
+  'compatibility-not-empty': 'compatibility not empty',
   'compatibility-length': 'compatibility length',
+  'evals-is-folder': 'evals being a folder',
   'evals-json-present': 'evals folder holding evals.json',
   'evals-json-parses': 'evals.json parsing as JSON',
 };
+
+/**
+ * The standards whose measurement is a reader's own reason for refusing a
+ * file: the YAML reader's for a frontmatter, the JSON parser's for an
+ * `evals.json`. Such a reason can span lines (it may quote the text it
+ * refused), and it is the one measurement {@link formatFinding} folds.
+ */
+const REASON_STANDARDS: ReadonlySet<SkillFormStandard> = new Set([
+  'frontmatter-readable',
+  'evals-json-parses',
+]);
 
 /** One standard one skill breaks, with what an author needs to cure it. */
 export interface SkillFormFinding {
@@ -51,16 +66,20 @@ export interface SkillFormFinding {
  * limit.
  *
  * @remarks
- * A measurement that spans lines (a YAML reader's refusal carries a code
- * frame) is folded onto the one line, so every finding stays one line of the
- * gate's output.
+ * A reader's reason that spans lines is folded onto the one line, so every
+ * finding stays one line of the gate's output. Every other measurement is
+ * printed as the finding carries it: a quoted name is the name in the file,
+ * with its white space as written.
  *
  * @param finding - The finding to print.
- * @returns The line, with no line break in it.
+ * @returns The line.
  */
 export function formatFinding(finding: SkillFormFinding): string {
-  const line =
+  const measured = REASON_STANDARDS.has(finding.standard)
+    ? finding.measured.replaceAll(/\s+/gu, ' ')
+    : finding.measured;
+  return (
     `${finding.file}: ${STANDARD_TITLES[finding.standard]}: ` +
-    `measured ${finding.measured}; limit ${finding.limit}`;
-  return line.replaceAll(/\s+/gu, ' ');
+    `measured ${measured}; limit ${finding.limit}`
+  );
 }

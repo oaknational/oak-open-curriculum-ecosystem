@@ -3,26 +3,34 @@
 /**
  * Skill-form validator.
  *
- * Every skill the estate authors (every `SKILL-CANONICAL.md` under
- * `.agent/skills/`) meets the form standards: the Agent Skills specification's
- * limits on the frontmatter `name`, `description` and `compatibility`
- * (`validate-skill-form-standards.ts`), and an `evals/evals.json` that parses
- * wherever a skill has an `evals` folder (`validate-skill-form-evals.ts`). A
- * skill that breaks one fails the run, and each finding names the file, the
- * standard, what was measured and the limit.
+ * Each skill the shared skill walk finds under `.agent/skills/` meets the form
+ * standards: the Agent Skills specification's limits on the frontmatter
+ * `name` (`validate-skill-form-name.ts`) and on the `description` and the
+ * `compatibility` (`validate-skill-form-text-fields.ts`), and an
+ * `evals/evals.json` that parses wherever a skill has an entry named `evals`
+ * (`validate-skill-form-evals.ts`). A skill that breaks one fails the run, and
+ * each finding names the file, the standard, what was measured and the limit.
+ *
+ * The skills read are the walk's: a real directory, at one of the three tiers
+ * of `.agent/skills/`, that holds a `SKILL-CANONICAL.md`. A canonical file
+ * beneath another skill's directory, and a skill directory that is a link, are
+ * outside the walk and are not read (`validate-skill-form-estate.ts` says
+ * why).
  *
  * The validator reads the estate and judges it. It keeps no baseline and no
  * list of exemptions, reads no argument and writes nothing. It is a validator
  * and not a test because its subject is the estate's authored content, which a
- * test never reads; the judgement itself is the pure function the unit tests
- * prove.
+ * test never reads. Everything it decides is decided in functions the tests
+ * prove: the judgement, the inspection over an injected file view, and the
+ * verdict. This file only wires them to the disk and to the process.
  *
  * It runs in the root `repo-validators:check`, which `pnpm check` runs at the
  * push hook and CI runs in its static checks.
  *
- * Exit 0: every skill meets every standard. Exit 1: at least one finding.
- * Exit 2: the scan could not be made (a read failed, a canonical file is not
- * a regular file, or no skill was found).
+ * Exit 0: every skill read meets every standard. Exit 1: at least one finding.
+ * Exit 2: the scan could not be made (a listing, probe or read failed, a
+ * canonical file is not a regular file, the estate's skill prefix could not be
+ * read, or no skill was found).
  *
  * @packageDocumentation
  */
@@ -34,11 +42,9 @@ import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 import { realCarriageReadFs } from '../../skills-adapter-generate/carriage-fs.js';
 import { readRegularFileTextNoFollow } from '../../skills-adapter-generate/read-regular-file.js';
 
-import { inspectSkillEstate, type SkillFormFs } from './validate-skill-form-estate.js';
-import { formatFinding } from './validate-skill-form-finding.js';
-
-/** The name this validator prints its lines under. */
-const TOOL = 'validate-skill-form';
+import { inspectSkillEstate } from './validate-skill-form-estate.js';
+import type { SkillFormFs } from './validate-skill-form-readings.js';
+import { describeVerdict } from './validate-skill-form-verdict.js';
 
 /**
  * The repository this run reads.
@@ -59,33 +65,11 @@ const estateOnDisk: SkillFormFs = {
     readRegularFileTextNoFollow(path.join(repoRoot, relativePath)),
 };
 
-const inspection = await inspectSkillEstate(estateOnDisk);
-if (!inspection.ok) {
-  writeErrorLine(`✖ ${TOOL}: the scan could not be made:`);
-  for (const reason of inspection.error) {
-    writeErrorLine(`  ${reason}`);
-  }
-  process.exit(2);
+const verdict = describeVerdict(await inspectSkillEstate(estateOnDisk));
+for (const line of verdict.outputLines) {
+  writeLine(line);
 }
-
-const { skillCount, evalsFolderCount, findings } = inspection.value;
-const scanned = `${String(skillCount)} skills, ${String(evalsFolderCount)} with an evals folder`;
-
-if (findings.length === 0) {
-  writeLine(`✓ ${TOOL}: every skill meets the form standards (${scanned})`);
-  process.exit(0);
+for (const line of verdict.errorLines) {
+  writeErrorLine(line);
 }
-
-writeErrorLine(`✖ ${TOOL}: ${String(findings.length)} finding(s) (${scanned}):`);
-for (const finding of findings) {
-  writeErrorLine(`  ${formatFinding(finding)}`);
-}
-writeErrorLine('');
-writeErrorLine(
-  'Each line names the file, the standard, what was measured and the limit. The limits on ' +
-    '`name`, `description` and `compatibility` are those of the Agent Skills specification ' +
-    '(https://agentskills.io/specification); `evals/evals.json` is the eval home of ' +
-    '.agent/directives/validation-strategy.md. Edit the file until it is inside the limit: ' +
-    'this validator has no baseline and no exemption.',
-);
-process.exit(1);
+process.exit(verdict.exitCode);

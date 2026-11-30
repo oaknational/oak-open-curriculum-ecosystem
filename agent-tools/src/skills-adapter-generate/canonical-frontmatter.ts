@@ -38,8 +38,10 @@ import { z } from 'zod';
  * value carries exactly the specification's fields and the canonical-only
  * keys stay behind in the source file.
  *
- * The `.min(1)` constraints are repo-added strictness, not the
- * specification: it bounds these fields from above, never below. A
+ * The `.min(1)` constraints restate the specification's own lower bound
+ * on `name`, `description` and `compatibility` (it says 1-64, 1-1024 and
+ * 1-500 characters) and are this repository's added strictness on
+ * `license` and `allowed-tools`, for which it states no length. A
  * declared field holding an empty string is malformed here because
  * projecting it would publish a field that says nothing.
  */

@@ -3,9 +3,11 @@
  * in, its findings come out.
  *
  * @remarks
- * Every boundary input is built from the exported limits, so each test states
- * the relation (at the limit passes, one character over is a finding) and
- * never the number. A finding is read by the standard it names and by the
+ * Every limit is written here as the number in the Agent Skills
+ * specification's own sentence (https://agentskills.io/specification: "Must be
+ * 1-64 characters", "Must be 1-1024 characters", "Must be 1-500 characters if
+ * provided"), so these tests hold the product to the specification and never
+ * to its own constants. A finding is read by the standard it names and by the
  * values it carries, never by its prose.
  */
 
@@ -13,13 +15,7 @@ import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { EvalsObservation } from './validate-skill-form-evals.js';
-import {
-  MAX_COMPATIBILITY_CHARACTERS,
-  MAX_DESCRIPTION_CHARACTERS,
-  MAX_NAME_CHARACTERS,
-  findSkillFormFindings,
-  type SkillObservation,
-} from './validate-skill-form-standards.js';
+import { findSkillFormFindings, type SkillObservation } from './validate-skill-form-standards.js';
 
 /** What a test says about one skill before it becomes an observation. */
 interface SkillInput {
@@ -33,16 +29,31 @@ interface SkillInput {
   readonly evals: EvalsObservation;
 }
 
-/** A skill that meets every standard and has no evals folder. */
+/**
+ * The estate prefix these skills are judged under. It is eight characters
+ * long, so a product that assumed a prefix of another length fails here.
+ */
+const PREFIX = 'example-';
+
+/** A skill that meets every standard and has nothing named `evals`. */
 const CONFORMING: SkillInput = {
   directory: 'a-skill',
   name: 'a-skill',
   description: 'Does one thing. Use when that thing is needed.',
-  evals: { kind: 'no-evals-directory' },
+  evals: { kind: 'no-evals-entry' },
 };
 
-/** The path of the evals file of the skill in the directory `a-skill`. */
+/** The canonical file of the skill in the directory `a-skill`. */
+const CANONICAL_FILE = '.agent/skills/a-concern/a-skill/SKILL-CANONICAL.md';
+
+/** The entry named `evals` of the skill in the directory `a-skill`. */
+const EVALS_ENTRY = '.agent/skills/a-concern/a-skill/evals';
+
+/** The evals file of the skill in the directory `a-skill`. */
 const EVALS_FILE = '.agent/skills/a-concern/a-skill/evals/evals.json';
+
+/** The kinds of entry named `evals` that are not a folder. */
+const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
 
 /** The observation of a skill whose frontmatter the reader accepted. */
 function observe(input: SkillInput): SkillObservation {
@@ -53,15 +64,10 @@ function observe(input: SkillInput): SkillObservation {
   };
 }
 
-/** The standards the findings for one skill name. */
-function standardsBroken(input: SkillInput): string[] {
-  return findSkillFormFindings(observe(input)).map((finding) => finding.standard);
-}
-
 /** The observation of the conforming skill when it declares a `compatibility`. */
 function observeDeclaring(compatibility: string): SkillObservation {
   return {
-    canonicalPath: `.agent/skills/a-concern/${CONFORMING.directory}/SKILL-CANONICAL.md`,
+    canonicalPath: CANONICAL_FILE,
     frontmatter: ok({
       name: CONFORMING.name,
       description: CONFORMING.description,
@@ -71,33 +77,100 @@ function observeDeclaring(compatibility: string): SkillObservation {
   };
 }
 
-describe('findSkillFormFindings', () => {
-  it('finds nothing in a skill that meets every standard and has no evals folder', () => {
-    expect(findSkillFormFindings(observe(CONFORMING))).toEqual([]);
+/** The standards the findings on one observation name, in the order reported. */
+function standardsOf(observation: SkillObservation): string[] {
+  return findSkillFormFindings(observation, PREFIX).map((finding) => finding.standard);
+}
+
+/** The file and the standard of each finding on one observation, in the order reported. */
+function sitesOf(observation: SkillObservation): string[][] {
+  return findSkillFormFindings(observation, PREFIX).map((finding) => [
+    finding.file,
+    finding.standard,
+  ]);
+}
+
+describe('findSkillFormFindings: the frontmatter as a whole', () => {
+  it('finds nothing in a skill that meets every standard and has nothing named evals', () => {
+    expect(findSkillFormFindings(observe(CONFORMING), PREFIX)).toEqual([]);
   });
 
   it('reports a frontmatter the reader refused, at the canonical file, with the reason', () => {
     const reason = 'name: Invalid input: expected string, received undefined';
-    const canonicalPath = '.agent/skills/a-skill/SKILL-CANONICAL.md';
 
-    const findings = findSkillFormFindings({
-      canonicalPath,
-      frontmatter: err(reason),
-      evals: { kind: 'no-evals-directory' },
-    });
+    const findings = findSkillFormFindings(
+      { canonicalPath: CANONICAL_FILE, frontmatter: err(reason), evals: CONFORMING.evals },
+      PREFIX,
+    );
 
     expect(findings).toHaveLength(1);
     expect(findings[0]).toMatchObject({
-      file: canonicalPath,
+      file: CANONICAL_FILE,
       standard: 'frontmatter-readable',
       measured: reason,
     });
   });
 
+  it('reports a refused frontmatter and an evals finding together, the frontmatter first', () => {
+    const observation: SkillObservation = {
+      canonicalPath: CANONICAL_FILE,
+      frontmatter: err('no YAML frontmatter fence'),
+      evals: { kind: 'evals-json-absent' },
+    };
+
+    expect(sitesOf(observation)).toEqual([
+      [CANONICAL_FILE, 'frontmatter-readable'],
+      [EVALS_FILE, 'evals-json-present'],
+    ]);
+  });
+
+  it('reports every standard a skill breaks, in the order name, description, evals', () => {
+    const observation = observe({
+      directory: 'the-directory',
+      name: 'Bad--Name',
+      description: 'a'.repeat(1025),
+      evals: { kind: 'evals-json-absent' },
+    });
+
+    expect(standardsOf(observation)).toEqual([
+      'name-format',
+      'name-matches-directory',
+      'description-length',
+      'evals-json-present',
+    ]);
+  });
+
+  it('reports every frontmatter standard broken at once, each field in the order promised', () => {
+    const observation: SkillObservation = {
+      canonicalPath: CANONICAL_FILE,
+      frontmatter: ok({
+        name: 'Bad--Name-'.repeat(6),
+        description: ' '.repeat(1025),
+        compatibility: ' '.repeat(501),
+      }),
+      evals: CONFORMING.evals,
+    };
+
+    expect(standardsOf(observation)).toEqual([
+      'name-format',
+      'adapter-name-length',
+      'name-matches-directory',
+      'description-not-empty',
+      'description-length',
+      'compatibility-not-empty',
+      'compatibility-length',
+    ]);
+  });
+});
+
+describe('findSkillFormFindings: the name', () => {
   it.each(['Bad-Name', '-leading', 'trailing-', 'dou--bled', 'under_score', 'two words', 'café'])(
     'reports the name %j, which is not lowercase letters and digits joined by single hyphens',
     (name) => {
-      const findings = findSkillFormFindings(observe({ ...CONFORMING, directory: name, name }));
+      const findings = findSkillFormFindings(
+        observe({ ...CONFORMING, directory: name, name }),
+        PREFIX,
+      );
 
       expect(findings.map((finding) => finding.standard)).toEqual(['name-format']);
       expect(findings[0]?.measured).toContain(name);
@@ -105,134 +178,161 @@ describe('findSkillFormFindings', () => {
   );
 
   it.each(['a', 'skill-2', '0-start', 'one-two-three'])('accepts the name %j', (name) => {
-    expect(standardsBroken({ ...CONFORMING, directory: name, name })).toEqual([]);
+    expect(standardsOf(observe({ ...CONFORMING, directory: name, name }))).toEqual([]);
   });
 
-  it('accepts a name exactly at the length limit', () => {
-    const name = 'a'.repeat(MAX_NAME_CHARACTERS);
+  it('reports a name that ends in a line break, as a block scalar gives it, and shows the break', () => {
+    const name = 'a-skill\n';
 
-    expect(standardsBroken({ ...CONFORMING, directory: name, name })).toEqual([]);
+    const findings = findSkillFormFindings(observe({ ...CONFORMING, name }), PREFIX);
+
+    expect(findings.map((finding) => finding.standard)).toEqual([
+      'name-format',
+      'name-matches-directory',
+    ]);
+    expect(findings[0]?.measured).toContain(JSON.stringify(name));
   });
 
-  it('reports a name one character over the limit, with its length and the limit', () => {
-    const name = 'a'.repeat(MAX_NAME_CHARACTERS + 1);
+  it('accepts a name whose adapter name, the prefix and the name, is exactly 64 characters', () => {
+    const name = 'a'.repeat(64 - PREFIX.length);
 
-    const findings = findSkillFormFindings(observe({ ...CONFORMING, directory: name, name }));
+    expect(standardsOf(observe({ ...CONFORMING, directory: name, name }))).toEqual([]);
+  });
 
-    expect(findings.map((finding) => finding.standard)).toEqual(['name-length']);
-    expect(findings[0]?.measured).toContain(String(MAX_NAME_CHARACTERS + 1));
-    expect(findings[0]?.limit).toContain(String(MAX_NAME_CHARACTERS));
+  it('reports a name within 64 characters alone whose adapter name is 65, with both numbers', () => {
+    const name = 'a'.repeat(65 - PREFIX.length);
+
+    const findings = findSkillFormFindings(
+      observe({ ...CONFORMING, directory: name, name }),
+      PREFIX,
+    );
+
+    expect(findings.map((finding) => finding.standard)).toEqual(['adapter-name-length']);
+    expect(findings[0]?.measured).toContain('65');
+    expect(findings[0]?.measured).toContain(`${PREFIX}${name}`);
+    expect(findings[0]?.limit).toContain('64');
   });
 
   it('reports a name that is not the name of its directory, naming both', () => {
     const findings = findSkillFormFindings(
       observe({ ...CONFORMING, directory: 'the-directory', name: 'the-name' }),
+      PREFIX,
     );
 
     expect(findings.map((finding) => finding.standard)).toEqual(['name-matches-directory']);
     expect(findings[0]?.measured).toContain('the-name');
     expect(findings[0]?.limit).toContain('the-directory');
   });
+});
 
+describe('findSkillFormFindings: the description', () => {
   it('reports a description that is only white space', () => {
-    expect(standardsBroken({ ...CONFORMING, description: ' \n\t ' })).toEqual([
+    expect(standardsOf(observe({ ...CONFORMING, description: ' \n\t ' }))).toEqual([
       'description-not-empty',
     ]);
   });
 
-  it('accepts a description exactly at the length limit', () => {
-    const description = 'a'.repeat(MAX_DESCRIPTION_CHARACTERS);
-
-    expect(standardsBroken({ ...CONFORMING, description })).toEqual([]);
+  it('accepts a description of exactly 1024 characters', () => {
+    expect(standardsOf(observe({ ...CONFORMING, description: 'a'.repeat(1024) }))).toEqual([]);
   });
 
-  it('reports a description one character over the limit, with its length and the limit', () => {
-    const description = 'a'.repeat(MAX_DESCRIPTION_CHARACTERS + 1);
-
-    const findings = findSkillFormFindings(observe({ ...CONFORMING, description }));
+  it('reports a description of 1025 characters, with its length and the limit', () => {
+    const findings = findSkillFormFindings(
+      observe({ ...CONFORMING, description: 'a'.repeat(1025) }),
+      PREFIX,
+    );
 
     expect(findings.map((finding) => finding.standard)).toEqual(['description-length']);
-    expect(findings[0]?.measured).toContain(String(MAX_DESCRIPTION_CHARACTERS + 1));
-    expect(findings[0]?.limit).toContain(String(MAX_DESCRIPTION_CHARACTERS));
+    expect(findings[0]?.measured).toContain('1025');
+    expect(findings[0]?.limit).toContain('1024');
   });
 
   it('measures the description as the reader returned it, surrounding white space included', () => {
-    const description = `${'a'.repeat(MAX_DESCRIPTION_CHARACTERS)} `;
+    const description = `${'a'.repeat(1024)} `;
 
-    expect(standardsBroken({ ...CONFORMING, description })).toEqual(['description-length']);
+    expect(standardsOf(observe({ ...CONFORMING, description }))).toEqual(['description-length']);
   });
 
   it('counts a character outside the Basic Multilingual Plane as one character', () => {
-    const description = '\u{1F600}'.repeat(MAX_DESCRIPTION_CHARACTERS);
+    const description = '\u{1F600}'.repeat(1024);
 
-    expect(standardsBroken({ ...CONFORMING, description })).toEqual([]);
+    expect(standardsOf(observe({ ...CONFORMING, description }))).toEqual([]);
   });
 
-  it('accepts a compatibility exactly at the length limit', () => {
-    const compatibility = 'a'.repeat(MAX_COMPATIBILITY_CHARACTERS);
+  it('counts code points, so 513 letters each with a combining mark are 1026 characters', () => {
+    const description = 'e\u0301'.repeat(513);
 
-    expect(findSkillFormFindings(observeDeclaring(compatibility))).toEqual([]);
+    const findings = findSkillFormFindings(observe({ ...CONFORMING, description }), PREFIX);
+
+    expect(findings.map((finding) => finding.standard)).toEqual(['description-length']);
+    expect(findings[0]?.measured).toContain('1026');
+  });
+});
+
+describe('findSkillFormFindings: the compatibility', () => {
+  it('reports a compatibility that is only white space', () => {
+    expect(standardsOf(observeDeclaring(' \n\t '))).toEqual(['compatibility-not-empty']);
   });
 
-  it('reports a compatibility one character over the limit, with its length and the limit', () => {
-    const compatibility = 'a'.repeat(MAX_COMPATIBILITY_CHARACTERS + 1);
+  it('accepts a compatibility of exactly 500 characters', () => {
+    expect(standardsOf(observeDeclaring('a'.repeat(500)))).toEqual([]);
+  });
 
-    const findings = findSkillFormFindings(observeDeclaring(compatibility));
+  it('reports a compatibility of 501 characters, with its length and the limit', () => {
+    const findings = findSkillFormFindings(observeDeclaring('a'.repeat(501)), PREFIX);
 
     expect(findings.map((finding) => finding.standard)).toEqual(['compatibility-length']);
-    expect(findings[0]?.measured).toContain(String(MAX_COMPATIBILITY_CHARACTERS + 1));
-    expect(findings[0]?.limit).toContain(String(MAX_COMPATIBILITY_CHARACTERS));
+    expect(findings[0]?.measured).toContain('501');
+    expect(findings[0]?.limit).toContain('500');
   });
 
   it('measures the compatibility as the reader returned it, surrounding white space included', () => {
-    const compatibility = `${'a'.repeat(MAX_COMPATIBILITY_CHARACTERS)} `;
+    expect(standardsOf(observeDeclaring(`${'a'.repeat(500)} `))).toEqual(['compatibility-length']);
+  });
+});
 
-    const findings = findSkillFormFindings(observeDeclaring(compatibility));
+describe('findSkillFormFindings: the entry named evals', () => {
+  it.each(NOT_FOLDERS)(
+    'reports an entry named evals that is not a folder (%s), at that entry',
+    (found) => {
+      const observation = observe({ ...CONFORMING, evals: { kind: 'evals-not-a-folder', found } });
 
-    expect(findings.map((finding) => finding.standard)).toEqual(['compatibility-length']);
+      expect(sitesOf(observation)).toEqual([[EVALS_ENTRY, 'evals-is-folder']]);
+    },
+  );
+
+  it('says which kind of entry it found in place of the folder', () => {
+    const forFile = findSkillFormFindings(
+      observe({ ...CONFORMING, evals: { kind: 'evals-not-a-folder', found: 'file' } }),
+      PREFIX,
+    );
+    const forOther = findSkillFormFindings(
+      observe({ ...CONFORMING, evals: { kind: 'evals-not-a-folder', found: 'other' } }),
+      PREFIX,
+    );
+
+    expect(forFile[0]?.measured).not.toEqual(forOther[0]?.measured);
   });
 
   it('reports an evals folder that holds no evals.json, at the path of the missing file', () => {
-    const findings = findSkillFormFindings(
-      observe({ ...CONFORMING, evals: { kind: 'evals-json-absent' } }),
-    );
+    const observation = observe({ ...CONFORMING, evals: { kind: 'evals-json-absent' } });
 
-    expect(findings.map((finding) => [finding.file, finding.standard])).toEqual([
-      [EVALS_FILE, 'evals-json-present'],
-    ]);
+    expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-present']]);
   });
 
   it('accepts an evals folder whose evals.json parses as JSON', () => {
     const evals: EvalsObservation = { kind: 'evals-json', text: '{ "evals": [] }' };
 
-    expect(standardsBroken({ ...CONFORMING, evals })).toEqual([]);
+    expect(standardsOf(observe({ ...CONFORMING, evals }))).toEqual([]);
   });
 
-  it('reports an evals.json that does not parse as JSON, at the path of that file', () => {
-    const evals: EvalsObservation = { kind: 'evals-json', text: '{ "evals": [' };
+  it.each([
+    { what: 'cut short', text: '{ "evals": [' },
+    { what: 'empty', text: '' },
+    { what: 'led by a byte-order mark', text: '\uFEFF{ "evals": [] }' },
+  ])('reports an evals.json that is $what, at the path of that file', ({ text }) => {
+    const observation = observe({ ...CONFORMING, evals: { kind: 'evals-json', text } });
 
-    const findings = findSkillFormFindings(observe({ ...CONFORMING, evals }));
-
-    expect(findings.map((finding) => [finding.file, finding.standard])).toEqual([
-      [EVALS_FILE, 'evals-json-parses'],
-    ]);
-  });
-
-  it('reports every standard a skill breaks, not only the first', () => {
-    const standards = standardsBroken({
-      directory: 'the-directory',
-      name: 'Bad--Name',
-      description: 'a'.repeat(MAX_DESCRIPTION_CHARACTERS + 1),
-      evals: { kind: 'evals-json-absent' },
-    });
-
-    expect(new Set(standards)).toEqual(
-      new Set([
-        'name-format',
-        'name-matches-directory',
-        'description-length',
-        'evals-json-present',
-      ]),
-    );
+    expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-parses']]);
   });
 });

@@ -1,27 +1,28 @@
 /**
- * The estate inspection of the skill-form validator: every skill the estate
- * authors, read through an injected file view and judged against the form
- * standards.
+ * The estate inspection of the skill-form validator: the estate's skills, read
+ * through an injected file view and judged against the form standards.
  *
  * @remarks
- * Three existing instruments do the reading, so this validator sees the
- * corpus and the strings the adapter generator sees:
+ * The skills read are the ones the shared skill walk finds
+ * (`collectCanonicalSkillPaths`, the validators' consumer of
+ * `skills-adapter-generate/skill-tree-walk.ts`, which owns the three-tier
+ * shape of `.agent/skills/`): a real directory, at one of the three tiers,
+ * that holds a `SKILL-CANONICAL.md`. Two shapes are outside that walk and are
+ * not read here:
  *
- * - the skills this validator reads are the ones the shared skill walk finds
- *   (`collectCanonicalSkillPaths`, the validators' consumer of
- *   `skills-adapter-generate/skill-tree-walk.ts`, which owns the three-tier
- *   shape of `.agent/skills/`);
- * - each canonical file's frontmatter is read by the adapter generator's own
- *   reader (`parseFrontmatter` in `skills-adapter-generate/discovery.ts`);
- * - the standards are judged by the pure `findSkillFormFindings`.
+ * - a `SKILL-CANONICAL.md` beneath another skill's directory, because the walk
+ *   stops at the first canonical file it meets on the way down;
+ * - a skill directory that is a link, because the file view lists real
+ *   directories only, as the adapter generator's own does.
  *
- * A directory under `.agent/skills/` that holds no canonical file at any tier
- * is not a skill and is left to the adapter checker, which reports it.
+ * A directory that holds no canonical file at any tier is not a skill; the
+ * adapter checker reports it.
  *
- * The file view distinguishes failure from absence on every read. A read that
- * fails, a canonical file that is not a regular file, and an estate in which
- * no skill is found are each a refusal of the scan, never a pass over fewer
- * skills than the estate holds.
+ * Within the skills the walk finds, the scan is whole or it is refused. A
+ * listing, probe or read that fails, a canonical file that is not a regular
+ * file, a skill prefix that cannot be read, and a walk that finds no skill are
+ * each a refusal of the scan, never a pass over fewer skills than the walk
+ * would have found.
  *
  * @packageDocumentation
  */
@@ -29,36 +30,16 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { FsRead } from '../../skills-adapter-generate/carriage-fs.js';
-import { CANONICAL_FILENAME, parseFrontmatter } from '../../skills-adapter-generate/discovery.js';
+import { CANONICAL_FILENAME } from '../../skills-adapter-generate/discovery.js';
 import { collectCanonicalSkillPaths } from '../portability/skills-walk.js';
 
-import {
-  evalsDirectoryOf,
-  evalsFileOf,
-  type EvalsObservation,
-} from './validate-skill-form-evals.js';
+import { hasEvalsFolder } from './validate-skill-form-evals.js';
 import type { SkillFormFinding } from './validate-skill-form-finding.js';
+import { observeSkill, readSkillPrefix, type SkillFormFs } from './validate-skill-form-readings.js';
 import { findSkillFormFindings, type SkillObservation } from './validate-skill-form-standards.js';
 
 /** The directory the estate's skills live under, relative to the repository root. */
 const SKILLS_ROOT = '.agent/skills';
-
-/**
- * The file view the inspection reads through.
- *
- * @remarks
- * Every path is relative to the repository root and written with forward
- * slashes; the entry file joins it to the root for the host. Each method
- * answers with the value or with a typed failure, and absence is a value.
- */
-export interface SkillFormFs {
-  /** The names of the directories directly inside a directory; none when it is absent. */
-  listSubdirectoryNames(relativeDirectory: string): Promise<FsRead<readonly string[]>>;
-  /** What an entry is, a link never followed; `absent` when nothing is there. */
-  entryKind(relativePath: string): Promise<FsRead<'file' | 'directory' | 'other' | 'absent'>>;
-  /** The text of a regular file; `undefined` when no regular file is at the path. */
-  readRegularFileText(relativePath: string): Promise<FsRead<string | undefined>>;
-}
 
 /** What one inspection of the estate found. */
 export interface SkillEstateReport {
@@ -101,7 +82,7 @@ function valueOrRecorded<T>(read: FsRead<T>, whenFailed: T, failures: string[]):
   return read.value;
 }
 
-/** The canonical file of every skill, or why the walk could not be made. */
+/** The canonical file of every skill the walk finds, or why the walk could not be made. */
 async function walkCanonicalPaths(
   fs: SkillFormFs,
 ): Promise<Result<readonly string[], readonly string[]>> {
@@ -123,88 +104,14 @@ async function walkCanonicalPaths(
   return ok(canonicalPaths);
 }
 
-/** What a skill's directory holds under the name `evals`, or why it could not be read. */
-async function observeEvals(
+/** The observation of every skill, or every reason a skill could not be read. */
+async function observeSkills(
   fs: SkillFormFs,
-  canonicalPath: string,
-): Promise<Result<EvalsObservation, string>> {
-  const directory = await fs.entryKind(evalsDirectoryOf(canonicalPath));
-  if (directory.kind === 'failure') {
-    return err(directory.message);
-  }
-  if (directory.value !== 'directory') {
-    return ok({ kind: 'no-evals-directory' });
-  }
-  const file = await fs.readRegularFileText(evalsFileOf(canonicalPath));
-  if (file.kind === 'failure') {
-    return err(file.message);
-  }
-  if (file.value === undefined) {
-    return ok({ kind: 'evals-json-absent' });
-  }
-  return ok({ kind: 'evals-json', text: file.value });
-}
-
-/** What was read about one skill, or why it could not be read. */
-async function observeSkill(
-  fs: SkillFormFs,
-  canonicalPath: string,
-): Promise<Result<SkillObservation, string>> {
-  const canonical = await fs.readRegularFileText(canonicalPath);
-  if (canonical.kind === 'failure') {
-    return err(canonical.message);
-  }
-  if (canonical.value === undefined) {
-    return err(`${canonicalPath}: not a regular file, so it was not read (a link is not followed)`);
-  }
-  const evals = await observeEvals(fs, canonicalPath);
-  if (!evals.ok) {
-    return evals;
-  }
-  return ok({
-    canonicalPath,
-    frontmatter: parseFrontmatter(canonical.value),
-    evals: evals.value,
-  });
-}
-
-/**
- * The report of the skills observed.
- *
- * @remarks
- * The findings are put in the order of the files they name, whatever order
- * the host listed the directories in. The sort is stable, so the findings on
- * one file keep the order the standards were judged in.
- */
-function reportOf(observations: readonly SkillObservation[]): SkillEstateReport {
-  return {
-    skillCount: observations.length,
-    evalsFolderCount: observations.filter(
-      (observation) => observation.evals.kind !== 'no-evals-directory',
-    ).length,
-    findings: observations
-      .flatMap((observation) => findSkillFormFindings(observation))
-      .sort((left, right) => byCodeUnit(left.file, right.file)),
-  };
-}
-
-/**
- * Inspect every skill the estate authors against the form standards.
- *
- * @param fs - The file view to read the estate through.
- * @returns The report, or every reason the scan could not be made: a read
- * that failed, a canonical file that is not a regular file, or no skill found.
- */
-export async function inspectSkillEstate(
-  fs: SkillFormFs,
-): Promise<Result<SkillEstateReport, readonly string[]>> {
-  const walked = await walkCanonicalPaths(fs);
-  if (!walked.ok) {
-    return walked;
-  }
+  canonicalPaths: readonly string[],
+): Promise<Result<readonly SkillObservation[], readonly string[]>> {
   const observations: SkillObservation[] = [];
   const failures: string[] = [];
-  for (const canonicalPath of walked.value) {
+  for (const canonicalPath of canonicalPaths) {
     const observation = await observeSkill(fs, canonicalPath);
     if (observation.ok) {
       observations.push(observation.value);
@@ -212,5 +119,52 @@ export async function inspectSkillEstate(
       failures.push(observation.error);
     }
   }
-  return failures.length > 0 ? err(failures) : ok(reportOf(observations));
+  return failures.length > 0 ? err(failures) : ok(observations);
+}
+
+/**
+ * The report of the skills observed.
+ *
+ * @remarks
+ * The findings are put in the order of the files they name, whatever order
+ * the host listed the directories in.
+ */
+function reportOf(
+  observations: readonly SkillObservation[],
+  skillPrefix: string,
+): SkillEstateReport {
+  return {
+    skillCount: observations.length,
+    evalsFolderCount: observations.filter((observation) => hasEvalsFolder(observation.evals))
+      .length,
+    findings: observations
+      .flatMap((observation) => findSkillFormFindings(observation, skillPrefix))
+      .sort((left, right) => byCodeUnit(left.file, right.file)),
+  };
+}
+
+/**
+ * Inspect the estate's skills against the form standards.
+ *
+ * @param fs - The file view to read the estate through.
+ * @returns The report, or every reason the scan could not be made: a skill
+ * prefix that could not be read, a walk that failed or found no skill, or
+ * skills that could not be read.
+ */
+export async function inspectSkillEstate(
+  fs: SkillFormFs,
+): Promise<Result<SkillEstateReport, readonly string[]>> {
+  const skillPrefix = await readSkillPrefix(fs);
+  if (!skillPrefix.ok) {
+    return err([skillPrefix.error]);
+  }
+  const walked = await walkCanonicalPaths(fs);
+  if (!walked.ok) {
+    return walked;
+  }
+  const observed = await observeSkills(fs, walked.value);
+  if (!observed.ok) {
+    return observed;
+  }
+  return ok(reportOf(observed.value, skillPrefix.value));
 }
