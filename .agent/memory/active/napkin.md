@@ -91,6 +91,11 @@ continuity index (pull request 1112).
   about the sibling estate are removed from the rules and skills. The seat had not read that
   plan, and did not ask whether the rule still held. It found the plan only afterwards, from
   a ledger row that named the sibling estate.
+- **The seat removed a rule it had read 25 lines of** (the same rule, the same day). On the
+  owner's sentence it deleted the 147-line file and committed. The advisor review asked for
+  a whole read before the push. The read found lessons about porting code between
+  repositories that no other tracked file held, so the seat put the rule back in the same
+  branch and listed what its removal needs under the plan that owns such removals.
 - **The seat reported remaining work in its own machinery's terms** ("the shared-path
   measure taken again, three ledger rows, and the node archived"). The owner: "I don't know
   what any of that means, I do know it sounds like ceremony and machinery rather than real

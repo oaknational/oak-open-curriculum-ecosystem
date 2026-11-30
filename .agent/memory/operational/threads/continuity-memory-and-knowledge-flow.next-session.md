@@ -183,8 +183,10 @@ The seat's note, not the owner's words. The copy came from the rule
 `remove-instance-state-and-personal-names-from-tracked-files` already held his answer of
 2026-11-21, that passages about the sibling estate are removed from this estate's rules and
 skills; pull request 1047 took such sentences out of nineteen rules and kept that rule,
-reworded. The rule is removed in the pull request that archived the node. What else still
-speaks of a second estate is listed in that plan, under what is still open.
+reworded. The rule still stands: read whole, it also holds lessons about porting code
+between repositories that no other tracked file holds, so removing it is not a bare
+deletion. That plan lists it, with what else still speaks of a second estate, under what is
+still open.
 
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
