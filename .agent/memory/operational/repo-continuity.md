@@ -349,7 +349,8 @@ archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The state an
 `archive/repo-continuity-2026-11-30.md`; the outcome of each item of that section is in §State of
 the thread record `continuity-memory-and-knowledge-flow`. The record of
 `open-pull-requests-to-zero` holds the lane state of the blocks of 2026-11-22 to 2026-11-28; its block "Handoff 2026-11-28" lists
-six unmerged branches, which were named to the owner on 2026-11-30. Two reviewer observations that
+six unmerged branches, which were named to the owner on 2026-11-30 and which he left paused that
+day. Two reviewer observations that
 only the block of 2026-10-14 carried are friction F-313, and its `--fail-if-no-match` item is F-312.
 The state blocks of 2026-09-21 to 2026-10-11 are in
 `archive/repo-continuity-next-safe-steps-2026-09-21-to-2026-10-11.md`.
