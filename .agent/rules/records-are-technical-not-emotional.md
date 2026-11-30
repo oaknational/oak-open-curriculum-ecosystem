@@ -74,7 +74,8 @@ A record's REGISTER encodes its authority, and readers obey the register
   source and when the source was read, or is cut (two of three wrong claims in
   one wrap were extras its function never needed, 2026-09-23). Before
   review, search the draft for "no", "never", "only", "every" and
-  "reliably", and give each a source beside it or cut the word.
+  "reliably": each claim that holds one names its source the same way, or
+  the claim is cut.
 - **A rule that needs repeated shrinking corrections was never
   grounded.** When a constraint contracts correction by correction (a
   full prohibition, then a may-share residue, then coincidence-not-concept,
