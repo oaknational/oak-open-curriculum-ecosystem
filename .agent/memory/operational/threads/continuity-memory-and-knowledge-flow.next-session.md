@@ -186,16 +186,24 @@ estate's edits with no carry yet.
 `consolidation-findings-made-true` has seven todos. The state of each pull request is its own
 on the forge; this says what each carries and what is owed.
 
-1. Plans and records: pull request 1116, merged that day.
+1. Plans and records: pull request 1116, merged that day. The documentation read of the
+   status line sketch that criterion 2 names was taken after the merge and is recorded on
+   that pull request. What it found is cured in pull request 1121.
 2. ADR-187: pull request 1117. It is held. The owner reads the amended ADR, and his word is
    recorded on the pull request before it merges (criterion 4). No seat starts the merge tool
    on it before that.
-3. The September additions: pull request 1118, merged that day.
-4. The eval files, the validator and the evals bar: pull request 1119. The validator also
+3. The September additions: pull request 1118, merged that day. The documentation read of
+   the six decisions that criterion 5 names was taken after the merge and is recorded on that
+   pull request. It agreed with the decisions but for one part of the sixth addition, that a
+   lock with no holder is reported at once, which it judged worth having. That part is not
+   applied: friction F-235 holds the case, open, with the commit skill's premise as a target.
+   It also found the remedy of one applied sentence wrong, which pull request 1121 cures.
+4. The eval files, the validator and the evals bar: pull request 1119, merged that day. The
+   validator also
    holds a skill's trigger file to the runner's reader, which a review added to the scope.
    Two readers given the directive alone answered that a Practice skill here must have evals,
    so item 2 did not return to the owner (criterion 3).
-5. The skill: the pull request that carries this record, `consolidate-until-done` with its one
+5. The skill: pull request 1120, merged that day, `consolidate-until-done` with its one
    fresh read done and cured (criterion 6).
 6. The carry to the sibling estate: not started. It is one pull request in the sibling
    estate, made from a session there by that estate's own ceremony; the session that did
@@ -220,7 +228,14 @@ on the forge; this says what each carries and what is owed.
    differed by at the open, and the directive's binding and `author-skills` add eight that
    no carry of this node gives back.
 7. The close: after the carry merges. One pull request with the measure taken again, the
-   review-cost rows for every pull request of the node, and the node archived.
+   review-cost rows still owed, and the node archived. The ledger holds the rows for pull
+   requests 1116, 1118, 1119, 1120 and 1121. Owed at the close: the rows for 1117, for the
+   pull request that added those five rows, and for the carry's.
+
+Pull request 1121, merged that day, is the node's as well, though no todo names it. It cures
+what the two documentation reads found: the remedy in one sentence of the rule
+`records-are-technical-not-emotional`, and five passages of the status line sketch. The carry
+takes that sentence as it stands after 1121.
 
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
