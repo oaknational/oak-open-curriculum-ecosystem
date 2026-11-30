@@ -72,7 +72,9 @@ A record's REGISTER encodes its authority, and readers obey the register
   the number is read from the instrument before it enters a record. **A record
   carries the minimum its function needs**: any claim beyond that names its
   source and when the source was read, or is cut (two of three wrong claims in
-  one wrap were extras its function never needed, 2026-09-23).
+  one wrap were extras its function never needed, 2026-09-23). Before
+  review, search the draft for "no", "never", "only", "every" and
+  "reliably", and give each a source beside it or cut the word.
 - **A rule that needs repeated shrinking corrections was never
   grounded.** When a constraint contracts correction by correction (a
   full prohibition, then a may-share residue, then coincidence-not-concept,

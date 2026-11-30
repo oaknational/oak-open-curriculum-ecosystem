@@ -167,6 +167,19 @@ as written the same day, by the session's plan approval.
 His sentence of the same day on session ids, verbatim: "session IDs change after a clear,
 they do not change after a resume". The status line sketch now holds it.
 
+**The shared-path measure at the open of that node's work**, taken on 2026-11-30 before the
+first edit to a file the two estates share (`cross-estate-work-must-reduce-divergence`), over
+the working trees of this repository and of the sibling Practice estate: 427 shared files, 97
+differing, 5,371 differing lines. Of the shared files the node edits, `author-skills` differed
+by 152 lines, `consolidate-until-done` by 89, `validation-strategy.md` by 76 (its host
+bindings differ by design), `records-are-technical-not-emotional` by 15 and
+`handoff-messages-self-contained` by 11. The method is the script in
+`.agent/reports/agentic-engineering/2026-09-30-two-estate-consolidation-retrospective.md`,
+changed in one way: the listing of each tree is a walk of its files, with no git call. All 427
+shared paths are tracked files of this repository; whether each is tracked in the sibling
+estate was not checked. The node's criterion 8 compares this with the same measure taken
+after the carry.
+
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
 - No comms event was moved to the archive by this pass. On this checkout the non-lifecycle
@@ -201,13 +214,18 @@ since have landed, and this seat verified none of them but the one below. The co
 block of 2026-09-14 is in
 `.agent/memory/operational/archive/continuity-memory-and-knowledge-flow-thread-2026-11-29.md`.
 
-One item of the block of 2026-09-25 was checked on 2026-11-30 and is not landed: the doctrine
-patch `lane-doctrine.patch`, in the research folder
-`.agent/research/agentic-engineering/continuity-memory-and-knowledge-flow/consolidation-2026-09-25`.
-It adds a passage to each of six files (one pattern, one decision record, three rules and the
-commit skill). A search for phrases from each addition found none of the six in its target,
-and `git apply --check` refuses the patch on two of the files. It is item 10 of the list in
-§State, which the owner planned that day.
+One item of the block of 2026-09-25 was decided on 2026-11-30: the doctrine patch
+`lane-doctrine.patch`, which that block names as owed and gives a path for. It was never
+applied. Each of its six additions was read against its file as it stood that day. Two are
+applied, restated as current requirements: the test for what a handoff carries, in
+`handoff-messages-self-contained` (the other half of that addition, the decision nobody will
+carry out, was already there in the rule's own words); and the search of a draft for five
+absolute words, in `records-are-technical-not-emotional`. Four are not: the zsh and pnpm facts
+are in `.agent/reference/shell-and-tooling-gotchas.md`; PDR-063 §Context readings never stop
+a seat carries the owner's later word; friction F-207 and `hook-policy-substring-discipline`
+cover the refused prose; and the read of the index lock after a push contradicts the `commit`
+skill's prohibition on contact with the lock, with friction F-235 holding the incident. The
+patch is deleted. It was item 10 of the list in §State.
 
 ### 2026-09-25 — the dedicated consolidation of Myrtle turns Canopy (bf4957): the pickup block
 
