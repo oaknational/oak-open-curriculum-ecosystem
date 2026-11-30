@@ -205,12 +205,13 @@ Each is one pull request.
    does not authorise. Dated note, 2026-11-30: the owner authorised that work on this date
    and it is built, under the archived node `skill-and-rule-authoring-standards`. The skills
    `author-skills` and `author-rules` state the standard for a skill and for a rule. The
-   validator `validate-skill-form`, in `pnpm repo-validators:check`, fails the build on a
-   skill's name, on its description's presence and length, on the length of a
-   `compatibility` field, and on an eval folder with no `evals.json`. What stays with part
-   5 of this design: a check on a body's length (six
-   skills are over the 500 lines `author-skills` states, and bringing them under it is this
-   design's content work), the budgets B4 and B6, and any check on a rule's form.
+   validator `validate-skill-form`, in `pnpm repo-validators:check`, fails the build on the
+   form of a skill's name, description, `compatibility` field and `evals` entry. Part 5 of
+   this design still states, as design, the checks that node did not build: the budgets
+   B4 (a description's length) and B6 (a body's length), and a rule's form. No plan holds
+   building them. On 2026-11-28, 57 descriptions and 51 bodies were over those budgets, a
+   check lands when the estate passes it, and sorting the present content is outside this
+   node (§Out of scope).
 
 ## Out of scope
 
