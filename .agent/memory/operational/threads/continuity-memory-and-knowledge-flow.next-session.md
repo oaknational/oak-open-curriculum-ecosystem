@@ -30,7 +30,9 @@ they are completed, changed, or closed, we do not ever, ever create any kind of 
 'later'"; "Owner decisions are not a category, they are a problem"; and "Our very clear goal
 was to finish the dedicated consolidation pass, so the learning loop was complete, in
 preparation for an immediate return to feature development work." Pull request 1112 writes the
-first two into the `consolidate-until-done` skill, in its Work Loop and its Closeout Shape.
+first two into the `consolidate-until-done` skill: its Completion Contract says that the owner's
+stated measure of done sets the scope of the pass, and its Work Loop and Closeout Shape follow
+from that.
 
 **What became of the three plans of 2026-11-28**, each decided on 2026-11-30.
 
@@ -68,8 +70,20 @@ owner decisions. The first is the three plans above.
   - The fifteen items the paused record of `estate-coordination` held for the owner are
     sorted there by what each is, and five left it.
 - Named to the owner, who decides: the six unmerged branches listed in the record of
-  `open-pull-requests-to-zero`; the seven product defects of the September syncs; and F-189,
-  where a seat's verdict on gate-script names waits for his ratification.
+  `open-pull-requests-to-zero`; the seven product defects of the September syncs; F-189,
+  where a seat's verdict on gate-script names waits for his ratification; and the clause of
+  ADR-187 that names a section of the continuity index which is gone.
+- Found while pull request 1112 was built and reviewed, named to the owner, and held by no
+  plan:
+  - No check reads a skill body's length, the two budgets of the rules and skills design, or
+    whether a skill has evals. The estate fails each, and a check lands when the estate
+    passes it. The counts are in the archived node `skill-and-rule-authoring-standards`.
+  - The eval runner's own reader refuses two of the sixteen eval files
+    (`design-system-usage` and `ui-visual-design`, for a top-level `metadata` key), and no
+    gate reads an eval file's shape.
+  - A fresh reader found thirteen contradictions in the `consolidate-until-done` skill. The
+    ones that bear on how a pass ends are cured in pull request 1112. The older ones are
+    listed in that pull request's review comment.
 - Not checked: the other four decisions the block of 2026-09-16 below lists as open.
 - Left with the plan or record that owns each, and not asked by this pass: the direction for
   architectural fitness and mutation testing, the decisions of the Practice↔IDE integration

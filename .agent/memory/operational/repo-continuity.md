@@ -320,7 +320,9 @@ the owner names the feature work; the STATE block of 2026-10-19 below holds his 
 
 ADR-187 §Platform-engagement vehicle assigns the repository owner one action: to open a route to the
 vendor for its two deferred cure shapes and record it in an amendment to the ADR. No route is recorded.
-The ADR asks that this stand here until one is.
+The ADR asks that the gap be surfaced in this index until one is, under a section of open owner
+decisions that the index has not held since 2026-11-30. This paragraph is that surfacing. The clause
+is the owner's to amend (the ADR's §Change authority), and it was named to him on that date.
 
 The state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16 that stood here are
 archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The state and fold blocks of
