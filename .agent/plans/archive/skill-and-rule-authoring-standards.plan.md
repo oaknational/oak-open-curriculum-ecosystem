@@ -165,11 +165,14 @@ owner directed that day, and the build met a third.
   under the design's budgets is content work that no node authorises. The limit in force for
   a description is the specification's 1,024 characters, and that is checked. The design's
   part 5 still states the two budget checks as design.
-- **Decision 2, what the eval check asserts: the form of the `evals` entry.** A check that
-  every skill has evals would contradict the validation directive, which makes evals
-  optional for Practice tooling. No skill declares a tier, so a program cannot decide which
-  skills owe evals. The check reads what it can decide: an `evals` entry is a folder that
-  holds an `evals.json` that parses. The skill points at the directive's tiers.
+- **Decision 2, what the eval check asserts: the form of the `evals` entry.** The question
+  was already answered. The owner's word of 2026-08-17, recorded in
+  [`skills-estate-organisation`](../delivery/skills-estate-organisation.plan.md), is that
+  every Practice skill is to have evals, so the sketch's reading of the validation directive
+  was wrong and `author-skills` states the owner's bar. A check that every skill has evals
+  fails 63 of the 79 skills, so it cannot land yet: that node's workstream 8 carries the work
+  of writing them, and no plan holds building the check. The check built reads what the
+  estate passes: an `evals` entry is a folder that holds an `evals.json` that parses.
 - **Body length, met in the build: no check.** `author-skills` keeps its guidance that a
   skill stays under roughly 500 lines. Six skills were over 500 on 2026-11-30
   (`pr-lifecycle`, `start-right-team`, `commit`, `consolidate-docs`, `session-handoff`,

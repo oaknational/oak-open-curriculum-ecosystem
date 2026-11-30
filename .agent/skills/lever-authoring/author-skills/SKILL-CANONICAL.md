@@ -119,10 +119,11 @@ line of the standard is the instruction.
 - A skill's evaluations live in its own folder as `evals/evals.json`
   (`.agent/directives/validation-strategy.md` §Eval home). The runner is
   `pnpm agent-tools:skill-evals`.
-- How much assurance a skill owes is set by that directive's §Assurance tiers,
-  keyed on the harm of getting it wrong. For Practice tooling, which is the Light
-  tier, evals are optional. Its §What is not eval-shaped names the capability
-  that takes a different instrument.
+- Every Practice skill is to have evals. That is the owner's bar, and it is
+  recorded in `.agent/plans/delivery/skills-estate-organisation.plan.md`, which
+  carries the work of writing them for the skills that have none.
+- How much assurance a skill owes beyond that is set by the directive's
+  §Assurance tiers, keyed on the harm of getting it wrong.
 - An entry named `evals` is a folder, and it holds an `evals.json` that parses as
   JSON.
 
@@ -156,8 +157,9 @@ line of the standard is the instruction.
 - `pnpm docs-validators:check`, which the push hook and CI run, checks the file's
   links and the paths and scripts it cites.
 
-No check reads the length of the body, the quality of the description, or whether
-the body says the right thing. Those are held by this skill and by review.
+No check reads the length of the body, the quality of the description, whether a
+skill has evals, or whether the body says the right thing. Those are held by this
+skill and by review.
 
 ## Workflow
 
