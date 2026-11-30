@@ -52,8 +52,9 @@ an incoming engineer's design, or evidence that does not yet exist.
 - **"What should we do next?"** (sequencing / operational priority) →
   [`repo-continuity.md`](repo-continuity.md) Next Safe Steps, or the owning plan.
 - **An operational / coordination decision** (*"should we re-establish the
-  Director seat?"*) → an owner decision recorded in `repo-continuity.md` Open
-  Owner-Decision Items or the owning thread record — not a standing open question.
+  Director seat?"*) → made as `principles.md` §Decision Lenses says and recorded as
+  made in the owning plan or thread record; what that section reserves for the
+  owner is asked at the moment it gates the work — not a standing open question.
 - **A design decision that just needs a session** (candidate options exist; it
   only needs the time to choose) → an exploration / research plan in `plans/`.
 - **Learned doctrine awaiting a home** → [`pending-graduations.md`](pending-graduations.md).

@@ -56,7 +56,8 @@ of these:
 | **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the rule/PDR/ADR/pattern/doc, then remove the entry; never a home for future work, proposals, or questions) |
 | **Strategic, genuinely-open** architectural / design question (lenses do not resolve it; not blocking) | `.agent/memory/operational/open-questions.md` (flow-control register — answered/withdrawn entries are removed, the answer lives in its home) |
 | **Future work** / a build to do later (including trigger-gated "do X when Y") | a `.agent/plans/` entry (`future/` with a promotion trigger) — NOT pending-graduations |
-| **Operational "what next" / where-are-we / an owner decision** | `.agent/memory/operational/repo-continuity.md` (Next Safe Steps / Open Owner-Decision Items) or the owning thread record — NOT open-questions |
+| **Operational "what next" / where-are-we** | `.agent/memory/operational/repo-continuity.md` (Next Safe Steps) or the owning thread record — NOT open-questions |
+| **A decision met in the work** | made as `.agent/directives/principles.md` §Decision Lenses says and recorded as made in the owning plan or thread record; what that section reserves for the owner is asked at the moment it gates the work, and the answer is recorded in the same place |
 | **Proposal / feasibility finding** (a design awaiting owner GO) | `.agent/reports/` or `.agent/research/`, promoted to a `plans/` entry on owner GO |
 | **Tooling / ergonomics gap** | the frictions register (`.agent/memory/operational/frictions-register.md`)     |
 | Repo-wide canonical rules / principles                         | `.agent/directives/principles.md` or rule files at `.agent/rules/`              |

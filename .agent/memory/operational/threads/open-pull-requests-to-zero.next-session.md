@@ -2977,9 +2977,13 @@ worktree directory: the primary re-homes onto it and the coordination worktree i
 (the steps are in that pickup block). The opener's step 2 was rewritten in pull request 1107,
 not as proposed below: the owner corrected "GitHub writes go out as Oak's bot" the same day,
 and the merged step names the route the checkout's identity configuration names. The lane's
-thread record is re-trued to match. The push guard this block's report proposes is decided:
-the owner chose to build it as the next small lane, conditional on the checkout having a bot
-configured.
+thread record is re-trued to match. The push guard this block's report proposes was decided
+on 2026-11-28 (build it, conditional on the checkout having a bot configured) and closed on
+2026-11-30 with nothing built: the owner called it possible "machinery for the sake of
+machinery", and the reasons are in §State of the thread record
+`continuity-memory-and-knowledge-flow`. The ruling above on the primary checkout's branch is
+also set aside from 2026-11-30, until the owner says otherwise: his words are in the
+continuity index's state block of that date.
 
 The owner asked on 2026-11-28 for a full handoff to a fresh session. Nothing of this seat's
 is in flight: no lane, no claim, no worktree but the coordination one, and no open pull
