@@ -14,6 +14,8 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import type { SkillEvalsFixture, TriggerExample } from '../../skill-evals/fixture.js';
+
 import type { EvalsObservation } from './validate-skill-form-evals.js';
 import { findSkillFormFindings, type SkillObservation } from './validate-skill-form-standards.js';
 
@@ -55,21 +57,43 @@ const EVALS_FILE = '.agent/skills/a-concern/a-skill/evals/evals.json';
 /** The kinds of entry named `evals` that are not a folder. */
 const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
 
-/** The text of one eval case the eval runner reads. */
-const A_CASE =
-  '{ "id": 1, "prompt": "Do the thing.", "expected_output": "The thing is done.", "assertions": ["The thing is done."] }';
+/**
+ * What an `evals.json` the eval runner reads holds. Each text the tests call
+ * refused for its content is this object with one thing changed.
+ */
+const RUNNABLE = {
+  skill_name: 'a-skill',
+  evals: [
+    {
+      id: 1,
+      prompt: 'Do the thing.',
+      expected_output: 'The thing is done.',
+      assertions: ['The thing is done.'],
+    },
+  ],
+} satisfies SkillEvalsFixture;
 
 /** The text of an `evals.json` the eval runner reads. */
-const RUNNABLE_EVALS = `{ "skill_name": "a-skill", "evals": [${A_CASE}] }`;
+const RUNNABLE_EVALS = JSON.stringify(RUNNABLE);
 
 /** The text of an `evals.json` that holds a top-level key the eval runner does not read. */
-const EVALS_WITH_METADATA = `{ "skill_name": "a-skill", "metadata": {}, "evals": [${A_CASE}] }`;
+const EVALS_WITH_METADATA = JSON.stringify({ ...RUNNABLE, metadata: {} });
 
 /** The trigger file of the skill in the directory `a-skill`. */
 const TRIGGERS_FILE = '.agent/skills/a-concern/a-skill/evals/trigger-validation.json';
 
+/** What a `trigger-validation.json` the eval runner reads holds. */
+const RUNNABLE_TRIGGER_LIST = [
+  { query: 'Do the thing.', should_trigger: true },
+] satisfies TriggerExample[];
+
 /** The text of a `trigger-validation.json` the eval runner reads. */
-const RUNNABLE_TRIGGERS = '[{ "query": "Do the thing.", "should_trigger": true }]';
+const RUNNABLE_TRIGGERS = JSON.stringify(RUNNABLE_TRIGGER_LIST);
+
+/** The text of a `trigger-validation.json` whose answer is neither true nor false. */
+const TRIGGERS_WITH_A_WORD_FOR_AN_ANSWER = JSON.stringify(
+  RUNNABLE_TRIGGER_LIST.map((entry) => ({ ...entry, should_trigger: 'yes' })),
+);
 
 /**
  * The observation of an `evals` folder that holds an `evals.json` with the
@@ -352,8 +376,8 @@ describe('findSkillFormFindings: the entry named evals', () => {
     { what: 'cut short', text: '{ "evals": [' },
     { what: 'empty', text: '' },
     { what: 'led by a byte-order mark', text: `\uFEFF${RUNNABLE_EVALS}` },
-    { what: 'without a case', text: '{ "skill_name": "a-skill", "evals": [] }' },
-    { what: 'without the name of its skill', text: `{ "evals": [${A_CASE}] }` },
+    { what: 'without a case', text: JSON.stringify({ ...RUNNABLE, evals: [] }) },
+    { what: 'without the name of its skill', text: JSON.stringify({ evals: RUNNABLE.evals }) },
     { what: 'carrying a key the eval runner does not read', text: EVALS_WITH_METADATA },
   ])('reports an evals.json that is $what, at the path of that file', ({ text }) => {
     const observation = observe({ ...CONFORMING, evals: evalsFolder(text) });
@@ -380,12 +404,24 @@ describe('findSkillFormFindings: the entry named evals', () => {
     { what: 'cut short', text: '[{ "query": "Do the thing."' },
     {
       what: 'holding an answer that is neither true nor false',
-      text: '[{ "query": "Do the thing.", "should_trigger": "yes" }]',
+      text: TRIGGERS_WITH_A_WORD_FOR_AN_ANSWER,
     },
   ])('reports a trigger-validation.json that is $what, at the path of that file', ({ text }) => {
     const observation = observe({ ...CONFORMING, evals: evalsFolder(RUNNABLE_EVALS, text) });
 
     expect(sitesOf(observation)).toEqual([[TRIGGERS_FILE, 'trigger-validation-loads']]);
+  });
+
+  it('names the field of a trigger-validation.json the eval runner refuses', () => {
+    const findings = findSkillFormFindings(
+      observe({
+        ...CONFORMING,
+        evals: evalsFolder(RUNNABLE_EVALS, TRIGGERS_WITH_A_WORD_FOR_AN_ANSWER),
+      }),
+      PREFIX,
+    );
+
+    expect(findings[0]?.measured).toContain('should_trigger');
   });
 
   it('reports both files of an evals folder when the eval runner reads neither', () => {

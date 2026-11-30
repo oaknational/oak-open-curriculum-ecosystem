@@ -86,6 +86,8 @@ const HOST_VALUES = '.agent/family/host.json';
 const FAMILY_SCHEMA = '.agent/practice-core/schemas/family-conformance.schema.json';
 /** The kinds of entry named `evals` that are not a folder. */
 const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
+/** The text of a `trigger-validation.json` the eval runner reads. */
+const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([{ query: 'Do the thing.', should_trigger: true }]);
 /** The text of an `evals.json` the eval runner reads, for the skill named. */
 function runnableEvalsText(skillName: string): string {
   return JSON.stringify({
@@ -118,9 +120,9 @@ const FAMILY_SCHEMA_TEXT = JSON.stringify({
 });
 
 /**
- * A flat skill with evals and a skill under a concern, both meeting every
- * standard under the prefix `example-`, beside a directory that holds no
- * skill.
+ * A flat skill with evals and a trigger file, and a skill under a concern,
+ * both meeting every standard under the prefix `example-`, beside a directory
+ * that holds no skill.
  */
 const CONFORMING: FakeEstate = {
   listings: new Map([
@@ -138,6 +140,7 @@ const CONFORMING: FakeEstate = {
     [ALPHA, found(canonicalText('alpha'))],
     [BETA, found(canonicalText('beta'))],
     [ALPHA_EVALS_FILE, found(runnableEvalsText('alpha'))],
+    [ALPHA_TRIGGERS_FILE, found(RUNNABLE_TRIGGERS_TEXT)],
   ]),
 };
 
