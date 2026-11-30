@@ -42,8 +42,8 @@ forward-asks remain.
   and one question is open in the design's `open-items.md` (whether the nine vendor skills are
   needed). On 2026-11-28 he
   chose that the authoring-standards work starts as its own lane, and on 2026-11-30 he asked
-  for it complete: it is built in pull request 1112, and its node is archived. The lane's entries of 2026-11-10 to 2026-11-13 are in
-  `archive/repo-continuity-2026-11-13.md`.
+  for it complete: it is built in pull request 1112, and its node is archived. The lane's
+  entries of 2026-11-10 to 2026-11-13 are in `archive/repo-continuity-2026-11-13.md`.
 - **The next feature priority, in the owner's words of 2026-10-19:** "The architecture work for
   decoupling the thin Oak apps is the next feature priority, we should deal with partial plans and
   fixes and graduations before that." The steps and their measures are the STATE block of
