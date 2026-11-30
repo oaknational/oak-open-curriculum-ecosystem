@@ -42,7 +42,7 @@ preserved, discoverable and accessible. Where there is ceremony it is only
 permitted to exist where it serves practical purpose, the ceremony is there as a
 sometime required enabler, it has no value in its own right, but it does have
 cost." Every count this skill reports (buffer entries, register entries, a
-fitness reading, the two-estate divergence measure) is a noticer for that goal
+fitness reading) is a noticer for that goal
 and never the goal; every move answers where a seat will look for the knowledge
 afterwards; and every step this skill names is performed only where it serves a
 reader or a purpose that day.
@@ -95,7 +95,10 @@ Never chase fitness functions, they are a signal, not a goal. Caring for underst
 Before substantive work:
 
 1. Read and apply
-   [`start-right-quick`](../../start-right-quick/SKILL-CANONICAL.md).
+   [`start-right-quick`](../../start-right-quick/SKILL-CANONICAL.md). Where the
+   claims registry or the stream shows another live seat, read and apply
+   [`start-right-team`](../../start-right-team/SKILL-CANONICAL.md) in its place
+   (watcher first).
 2. Read and apply
    [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md).
 3. Declare mode `dedicated-knowledge-curation`.
@@ -114,7 +117,7 @@ Before substantive work:
    up the stale-capture-wins silent revert (worked instance 2026-07-20: a
    staged consolidation worktree was cut from the default branch while the
    live memory rode the coordination branch; caught only by this
-   recomputation, Director-confirmed). Prediction (PDR-130): with this step
+   recomputation). Prediction (PDR-130): with this step
    loaded, staged-base mismatches surface AT pickup and stale-base rotations
    drop to zero; if the check never fires across a quarter of staged
    sessions, fold it into the general grounding line. Second instance
@@ -155,7 +158,7 @@ Before substantive work:
    does both still reaches its directive step over the line, or still reports folds as
    progress while the register's count stands.
    **Price the pass at open, not only the level.** A context figure says where the seat
-   is; it does not say whether the next step fits. Every surface the pass must read whole
+   is; it does not say whether the next step fits. Every surface the pass must read in full
    is sized before the plan is staked (`wc -c`, bytes over four is a fair token estimate
    for prose, and bytes over two and a half for records dense with commit identifiers and
    numbers, such as comms events and fold journals;
@@ -177,8 +180,7 @@ Before substantive work:
    checks over the whole file by grep (every cross-reference resolves, every id occurs once, a
    status stated in another entry agrees), because the join is where a split loses
    information. Worked instance (2026-09-20): two records of 3,794 and 4,612 lines read whole
-   into one context cost about 160,000 tokens; the reading by pieces, notes kept per piece,
-   holds one piece in context at a time.
+   into one context cost about 160,000 tokens.
    A context's budget for the job runs to the compaction itself, never to a wrap the seat
    chooses early: a seat cannot trigger its own compaction, so a wrap followed by
    "holding for the compaction" only stops the job (owner, 2026-09-20: "wrapping and pushing is
@@ -187,29 +189,32 @@ Before substantive work:
    record, one commit) with its records current, and runs the compaction drill when the owner
    calls a compaction (PDR-063 §Context readings never stop a seat); an owner's freeze order
    governs only the compaction it names.
-   The job's scope, in the owner's words (2026-09-20): "you are supposed to analyse the
+   That job's scope, in the owner's words (2026-09-20), was "you are supposed to analyse the
    buffers, preserve the knowledge, then analyse and preserve the knowledge in the oversized
-   memory files, nothing else". A report reads as an end to its writer, so a seat that cannot
+   memory files, nothing else"; a pass's own scope is set as §Completion Contract says. A
+   report reads as an end to its writer, so a seat that cannot
    trigger its own compaction stops at the same mark as many times as it reports; the piece
    that follows a report is a named unit of loss-tolerant work, never "continue" (three stops
-   at one mark, 2026-09-20). A curation's cost has two parts: the reading, paid by the
-   analysts, and the re-emission of every kept line, paid by the seat; the split method halves
-   only the first, so the seat chooses Write when the kept text is shorter than the removed
+   at one mark, 2026-09-20). A curation's cost has two parts, and the seat pays both: the
+   reading, and the re-emission of every kept line. The split method does nothing for the
+   second, so the seat chooses Write when the kept text is shorter than the removed
    range and Edit otherwise (about a quarter of one context went on re-emitted kept lines,
    2026-09-20). "Left live" is a verdict with a proof, not a deferral: a record is handled when
    the lifecycle question has been answered for every section and the answer left a proof (an
-   archive blob, a recorded verdict, a named home), and a left-live verdict costs one deleted
-   snapshot.
+   archive blob, a named home, or the verdict in the message of the commit that leaves it
+   live), and a left-live verdict costs one deleted snapshot.
    A price is set against the figure of the context that will pay it, so a plan carried
    across a compaction is priced again at resume before it is repeated to the owner. The
-   30 % gate prices directive edits only; a memory file needs headroom to be read whole,
-   and nothing more. Worked instance (2026-09-20): a plan written at 65 % ("each large
+   30 % gate prices directive edits only; a memory file needs headroom for its pieces to be
+   read, and nothing more. Worked instance (2026-09-20): a plan written at 65 % ("each large
    record needs a context of its own") was told to the owner as a blocker at 40 % of a
    million-token window, with about 600,000 tokens free, and the owner corrected it.
    **Reserve the last step's price.** Directive work is the pass's final step and the one the
    30 % gate closes on, so its cost is set aside at open (the bytes of the directives to be
-   read whole, over four, plus the edits), and an earlier stage stops when the headroom
-   reaches that reservation, however unfinished it is. Where a standing rule with a deadline
+   read in full, over four, plus the edits). When the headroom reaches that reservation with
+   an earlier stage unfinished, the seat does not stop: the earlier stage goes on, and the
+   directive edits are queued in the continuity record and made after the next compaction
+   (`directive-file-context-budget`). Where a standing rule with a deadline
    (a DUE branch fold) would spend the reservation, that collision is put to the owner once,
    as a question about which gives way for this job, at its first occurrence. Where the
    owner's launch prompt already answers it (the dedicated-consolidation prompt ranks the
@@ -219,13 +224,12 @@ Before substantive work:
    its register stayed at twelve for three days.
    Falsifier: a pass that reserved still reaches its directive step over the line.
 
-8. **Choose the instruments once, at open; the launch prompt need not.** This skill is the
-   whole procedure, so a launch prompt can be one line naming it, the owner's measure and
-   anything specific to the day. Loading several skill bodies at open spends the headroom
-   step 7 reserves, so each of these is decided here and loaded only when it fires:
-   - *Other seats live?* If the claims registry or the stream shows one, apply
-     [`start-right-team`](../../start-right-team/SKILL-CANONICAL.md) (watcher first) in
-     place of the solo grounding; on a shared host each seat's gate runs stay inside its own
+8. **Choose the instruments once, at open; the launch prompt need not.** This skill names
+   every skill the pass loads, so a launch prompt can be one line naming it, the owner's
+   measure and anything specific to the day. Loading several skill bodies at open spends the
+   headroom step 7 reserves, so each of these is decided here and loaded only when it fires:
+   - *Other seats live?* Step 1 has chosen the grounding. On a shared host each seat's gate
+     runs stay inside its own
      worktree, at most two side by side
      ([`no-unbounded-host-load`](../../../rules/no-unbounded-host-load.md) item 6), and a
      seat says on the seats' channel when one starts.
@@ -236,7 +240,7 @@ Before substantive work:
    - *Metacognition, free play, concept exploration?* At boundaries (a stage's end, the
      wrap), written to the napkin as they are done; a proposal they produce is landed in its
      home in the same commit when it is small.
-   - *Tombstones* found or made along the way are removed as met
+   - *Tombstones* found or made in the surfaces the pass edits are removed as met
      ([`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md)).
 
 ## Completion Contract
@@ -278,8 +282,12 @@ in the current session, over that scope:
 2. Every live drainable buffer in scope is empty or ready-empty. The
    **open-questions register is driven to zero exactly as pending-graduations is**
    (owner directive 2026-06-28): every entry decided — answered, withdrawn, re-homed
-   into its owning artefact, or **explicitly kept open by the user, live, in this
-   pass**. A recorded `keep-open granted by user, <date>` note from a prior session
+   into its owning artefact, or **explicitly kept open by the owner, live, in this
+   pass**. In the classes of Work Loop step 5, a question answered or re-homed is
+   `graduated` and one withdrawn is `rejected`. One the owner keeps open is given
+   no disposition: it stays in the register by his word, and it is the one entry
+   this condition lets stand. A recorded `keep-open granted by user, <date>` note
+   from a prior session
    is a claim to re-verify, never a standing satisfier (`precedence-is-not-approval`;
    owner correction 2026-07-02). An undecided "leave open" does not satisfy this
    contract in a dedicated pass.
@@ -297,9 +305,10 @@ in the current session, over that scope:
    the knowledge disposition is not optional.
 5. Every decidable item has been decided (graduated, rejected, or duplicate). An
    item that genuinely cannot be decided this pass remains a live decision-debt
-   entry (status `pending` / `due` / `overdue`) visible in the count, to be
-   graduated or rejected on a later pass. While one remains in a buffer in
-   scope, condition 2 is not met and the pass's verdict is `pending`.
+   entry (status `pending` / `due` / `overdue`) visible in the count, until it is
+   graduated or rejected. While one remains in a buffer in scope, condition 2 is
+   not met, the pass's verdict is `pending` and the pass has not ended: a session
+   that stops there reports exactly what is not done (§Purpose).
 6. The closeout reports the **value and impact** — what knowledge reached which
    permanent home, what behaviour it changes — not an accounting of dispositions.
    The commits and the permanent homes ARE the record that the pass happened. Per
@@ -309,7 +318,9 @@ in the current session, over that scope:
    (buffers drained by deciding, substance live in its permanent home) plus the
    commit, not by an accounting artefact.
 
-Anything else is `pending` or `partial slice landed`, not complete.
+Anything else is `pending`, not complete. `partial slice landed` is the verdict
+of a bounded session close in `consolidate-docs`, and a dedicated pass does not
+give it.
 
 ## Forbidden Anti-patterns
 
@@ -321,7 +332,8 @@ Never do these to satisfy the goal:
   exists) yields plausible artefacts that no mind has understood. The owner stopped a
   consolidation session over this on 2026-06-16, after three corrections had each changed the
   output and left the reflex, and affirmed the lesson. A rich harness invites orchestration,
-  so the first act of a consolidation is to open one raw source and read it. No fleet reads for
+  so once the plan and the inventory name the sources (§Work Loop), the next act is to open one
+  raw source and read it. No fleet reads for
   a consolidation (the owner's word of 2026-10-11, §Approach); where the owner asks for
   reviewers or a Cricket panel, they judge the seat's output, and the seat still reads every
   raw source itself and writes each lesson in its own words.
@@ -329,8 +341,8 @@ Never do these to satisfy the goal:
 - Move content to an archive, backup, split file, shard, or differently named
   surface merely to change the fitness report.
 - Treat a softer fitness report as proof that curation happened.
-- Delete, archive, or hide a buffer before reading each item, routing its
-  substance, and recording item-level disposition evidence.
+- Delete, archive, or hide a buffer before reading each item and routing its
+  substance.
 - Convert unresolved work into `carried-forward`, `pending`, `not now`,
   `trigger not fired`, or `out of scope` and then call the buffer done.
 - Raise hard limits, character limits, or line-length limits without explicit
@@ -342,17 +354,17 @@ Never do these to satisfy the goal:
   2026-09-30); a ceremony is an enabler with a cost, never a value in itself
   (owner, 2026-10-01).
 
-Archive moves are allowed only as normal lifecycle cleanup after the item-level
-disposition already proves the source content is graduated, duplicate, or
-rejected.
+Archive moves are allowed only as normal lifecycle cleanup, after every item in
+the source has been decided as graduated, duplicate or rejected and the
+Pre-Archive Verification Gate has been passed.
 
 A capture surface that accepts appends is a buffer from its birth: name its drain when it is
 created. (An append-only record kept as evidence, a diagnostics trace or a provenance log
 whose lifecycle the substrate manifest declares as retention, is not a buffer and needs no
 drain.) That holds for the consolidation's own working lists. A list of writes still to make is a
 buffer, and a session that ends with the list closed, grouped and unlanded has moved the
-knowledge from one buffer to another. Count the list's open and landed items first in every
-report, and land the memory-surface items as they are found: they need no pull request of
+knowledge from one buffer to another. Count the list's open and landed items in every
+report, beside the contract's own counts, and land the memory-surface items as they are found: they need no pull request of
 their own, since a records commit on the coordination branch rides its fold (2026-10-02, a list
 of 105 with none landed).
 
@@ -395,17 +407,19 @@ the seat worked in. Then repeat this loop until the pass has ended:
    plans, entry-point drift, any discovery-run rescue set named as intake for
    the pass (`consolidate-docs` §Discovery-Run Rescue Sets), and collaboration
    comms only when those surfaces are in scope. For platform-owned files, inventory the learning items and
-   record knowledge disposition without taking over file rotation, archival, or
-   deletion; if a required platform surface is absent or inaccessible, record
-   that as an explicit inventory disposition. The inventory also settles, in the
+   decide each one's knowledge disposition without taking over file rotation,
+   archival, or deletion; a required platform surface that is absent or
+   inaccessible is named in the report. The inventory also settles, in the
    owner's words, which surfaces "empty" covers: empty means no un-homed knowledge,
    and a file count is never the measure (owner, 2026-10-01). A bulk act (an archive
    lifecycle, a frontmatter sweep) needs no owner word when every moved entry is
    byte-identical, pointer-linked and its lessons stand at their homes, and the
-   close report names the move; the owner's word is asked only for a move that loses
-   or relocates knowledge (owner's card, 2026-10-01, re-truing the 2026-09-17
+   close report names the move; for such an act the owner's word is asked only where the
+   move loses or relocates knowledge (owner's card, 2026-10-01, re-truing the 2026-09-17
    reading under which "Graduate, then archive" was ruled because the seat asked
-   first).
+   first). "Pointer-linked" there means that a link a reader follows still reaches each
+   entry: it is navigation, and not the provenance pointer the closeout forbids. The homing
+   of a lesson (step 4) is not a bulk act and is never owner-routed.
 2. **Choose the next real item.** The organising axis is the **knowledge flow**
    (sources → napkin → distilled → pending-graduations → permanent homes;
    PDR-046's staircase, walked **bottom-up**), NOT the fitness report's
@@ -431,8 +445,11 @@ the seat worked in. Then repeat this loop until the pass has ended:
    "owner-routed" is the deferral-dressed-as-deference failure (see
    `patterns/legitimate-principle-as-avoidance-cover.md`).
 5. **Classify each item's disposition as you process it** — `graduated`,
-   `duplicate`, or `rejected` (`carried-forward` only for an
-   interrupted mid-run handoff, and it does not satisfy the completion contract).
+   `duplicate`, or `rejected`. These three are the only dispositions.
+   `carried-forward` marks an item an interrupted run hands on undecided; it is
+   not a disposition and does not satisfy the completion contract. "Left live"
+   and leave-if-live answer the lifecycle question of a record or a continuity
+   file, never of a buffer item, and are not dispositions either.
    The classification is reasoning, not a record to persist: home the substance,
    confirm a duplicate's home, or reject it with the reason.
    Do not write the dispositions into a ledger — see the Pre-Archive Verification
@@ -451,7 +468,8 @@ the seat worked in. Then repeat this loop until the pass has ended:
 Report **value and impact**, not accounting:
 
 - The contract's own counts as they stand (the entries left in each buffer in
-  scope), first, as in every report to the owner.
+  scope), first, as in every report to the owner, and beside them the open and
+  landed items of any working list the pass kept.
 - What knowledge reached which permanent home, and what behaviour it changes.
 - Each decision the pass met, as made: the seat decides as `principles.md`
   §Decision Lenses says and reports the verdict. What that section reserves for
@@ -459,7 +477,7 @@ Report **value and impact**, not accounting:
   or says that it is unanswered and what waits on it.
 - What the pass found beyond its scope, named for the owner to decide.
 - Verdict: `complete` only if the completion contract is satisfied; otherwise
-  `pending` or `partial slice landed`.
+  `pending`.
 
 Per [`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md):
 no disposition-ledger paths, no counts of what was moved, no before/after buffer
