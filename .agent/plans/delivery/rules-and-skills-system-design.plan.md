@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-11-28
+last_updated: 2026-11-30
 ---
 
 # Design the rules and skills system
@@ -202,9 +202,15 @@ Each is one pull request.
    together: the `author-skills` skill, the rules `skill-naming-and-description-quality` and
    `capability-landing-decision-procedure`, and the portability validator's one size
    threshold. Building the skills and the checks is work after the design, which this node
-   does not authorise. Dated note, 2026-11-28: asked the same day when it starts, the owner
-   chose that it starts as its own lane after that day's consolidation; its plan is the
-   sketch node [`skill-and-rule-authoring-standards`](skill-and-rule-authoring-standards.plan.md).
+   does not authorise. Dated note, 2026-11-30: the owner authorised that work on this date
+   and it is built, under the archived node `skill-and-rule-authoring-standards`. The skills
+   `author-skills` and `author-rules` state the standard for a skill and for a rule. The
+   validator `validate-skill-form`, in `pnpm repo-validators:check`, fails the build on a
+   skill's name, on its description's presence and length, on the length of a
+   `compatibility` field, and on an eval folder with no `evals.json`. What stays with part
+   5 of this design: a check on a body's length (six
+   skills are over the 500 lines `author-skills` states, and bringing them under it is this
+   design's content work), the budgets B4 and B6, and any check on a rule's form.
 
 ## Out of scope
 
