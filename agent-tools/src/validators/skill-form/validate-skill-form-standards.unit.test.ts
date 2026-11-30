@@ -55,6 +55,16 @@ const EVALS_FILE = '.agent/skills/a-concern/a-skill/evals/evals.json';
 /** The kinds of entry named `evals` that are not a folder. */
 const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
 
+/** The text of one eval case the eval runner reads. */
+const A_CASE =
+  '{ "id": 1, "prompt": "Do the thing.", "expected_output": "The thing is done.", "assertions": ["The thing is done."] }';
+
+/** The text of an `evals.json` the eval runner reads. */
+const RUNNABLE_EVALS = `{ "skill_name": "a-skill", "evals": [${A_CASE}] }`;
+
+/** The text of an `evals.json` that holds a top-level key the eval runner does not read. */
+const EVALS_WITH_METADATA = `{ "skill_name": "a-skill", "metadata": {}, "evals": [${A_CASE}] }`;
+
 /** The observation of a skill whose frontmatter the reader accepted. */
 function observe(input: SkillInput): SkillObservation {
   return {
@@ -320,8 +330,8 @@ describe('findSkillFormFindings: the entry named evals', () => {
     expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-present']]);
   });
 
-  it('accepts an evals folder whose evals.json parses as JSON', () => {
-    const evals: EvalsObservation = { kind: 'evals-json', text: '{ "evals": [] }' };
+  it('accepts an evals.json that the eval runner reads', () => {
+    const evals: EvalsObservation = { kind: 'evals-json', text: RUNNABLE_EVALS };
 
     expect(standardsOf(observe({ ...CONFORMING, evals }))).toEqual([]);
   });
@@ -329,10 +339,22 @@ describe('findSkillFormFindings: the entry named evals', () => {
   it.each([
     { what: 'cut short', text: '{ "evals": [' },
     { what: 'empty', text: '' },
-    { what: 'led by a byte-order mark', text: '\uFEFF{ "evals": [] }' },
+    { what: 'led by a byte-order mark', text: `\uFEFF${RUNNABLE_EVALS}` },
+    { what: 'without a case', text: '{ "skill_name": "a-skill", "evals": [] }' },
+    { what: 'without the name of its skill', text: `{ "evals": [${A_CASE}] }` },
+    { what: 'carrying a key the eval runner does not read', text: EVALS_WITH_METADATA },
   ])('reports an evals.json that is $what, at the path of that file', ({ text }) => {
     const observation = observe({ ...CONFORMING, evals: { kind: 'evals-json', text } });
 
-    expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-parses']]);
+    expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-loads']]);
+  });
+
+  it('names the key the eval runner does not read', () => {
+    const findings = findSkillFormFindings(
+      observe({ ...CONFORMING, evals: { kind: 'evals-json', text: EVALS_WITH_METADATA } }),
+      PREFIX,
+    );
+
+    expect(findings[0]?.measured).toContain('metadata');
   });
 });

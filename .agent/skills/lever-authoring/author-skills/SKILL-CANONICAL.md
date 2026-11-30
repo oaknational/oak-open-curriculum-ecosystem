@@ -119,13 +119,14 @@ line of the standard is the instruction.
 - A skill's evaluations live in its own folder as `evals/evals.json`
   (`.agent/directives/validation-strategy.md` §Eval home). The runner is
   `pnpm agent-tools:skill-evals`.
-- Every Practice skill is to have evals. That is the owner's bar, and it is
-  recorded in `.agent/plans/delivery/skills-estate-organisation.plan.md`, which
-  carries the work of writing them for the skills that have none.
+- Every Practice skill is to have evals, whatever its tier (the directive's §This
+  host's bindings). The work of writing them for the skills that have none is
+  carried by `.agent/plans/delivery/skills-estate-organisation.plan.md`.
 - How much assurance a skill owes beyond that is set by the directive's
   §Assurance tiers, keyed on the harm of getting it wrong.
-- An entry named `evals` is a folder, and it holds an `evals.json` that parses as
-  JSON.
+- An entry named `evals` is a folder, and it holds an `evals.json` that the eval
+  runner reads: the name of its skill and at least one case, and no other key.
+  What else an author records about a suite sits in a file beside it.
 
 ### Scripts
 
@@ -147,7 +148,7 @@ line of the standard is the instruction.
   is not lowercase letters and digits joined by single hyphens, differs from its
   folder, or is over 64 characters with the estate's prefix; on a `description` that is missing, blank or over 1,024
   characters; on a `compatibility` field that is blank or over 500; and on an
-  `evals` entry that is not a folder holding an `evals.json` that parses as JSON.
+  `evals` entry that is not a folder holding an `evals.json` the eval runner reads.
 - `pnpm skills:check` fails when a generated adapter differs from what its canonical
   renders.
 - `pnpm portability:check` checks the canonical's `classification` and the

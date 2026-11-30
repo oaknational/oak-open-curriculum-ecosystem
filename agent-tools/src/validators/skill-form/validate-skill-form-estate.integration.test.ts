@@ -84,6 +84,20 @@ const HOST_VALUES = '.agent/family/host.json';
 const FAMILY_SCHEMA = '.agent/practice-core/schemas/family-conformance.schema.json';
 /** The kinds of entry named `evals` that are not a folder. */
 const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
+/** The text of an `evals.json` the eval runner reads, for the skill named. */
+function runnableEvalsText(skillName: string): string {
+  return JSON.stringify({
+    skill_name: skillName,
+    evals: [
+      {
+        id: 1,
+        prompt: 'Do the thing.',
+        expected_output: 'The thing is done.',
+        assertions: ['The thing is done.'],
+      },
+    ],
+  });
+}
 /** The message every failing answer carries. */
 const SEAM_FAILURE = 'the seam failed';
 /** The answer of a call that failed. */
@@ -121,7 +135,7 @@ const CONFORMING: FakeEstate = {
     [FAMILY_SCHEMA, found(FAMILY_SCHEMA_TEXT)],
     [ALPHA, found(canonicalText('alpha'))],
     [BETA, found(canonicalText('beta'))],
-    [ALPHA_EVALS_FILE, found('{ "skill_name": "alpha", "evals": [] }')],
+    [ALPHA_EVALS_FILE, found(runnableEvalsText('alpha'))],
   ]),
 };
 
@@ -224,7 +238,7 @@ describe('inspectSkillEstate: what it finds', () => {
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
-    expect(findingsOf(inspection)).toEqual([[ALPHA_EVALS_FILE, 'evals-json-parses']]);
+    expect(findingsOf(inspection)).toEqual([[ALPHA_EVALS_FILE, 'evals-json-loads']]);
   });
 
   it.each(NOT_FOLDERS)(
@@ -292,7 +306,7 @@ describe('inspectSkillEstate: what it counts', () => {
     const estate: FakeEstate = {
       ...CONFORMING,
       probes: new Map([...CONFORMING.probes, [BETA_EVALS, found('directory')]]),
-      reads: new Map([...CONFORMING.reads, [BETA_EVALS_FILE, found('{ "evals": [] }')]]),
+      reads: new Map([...CONFORMING.reads, [BETA_EVALS_FILE, found(runnableEvalsText('beta'))]]),
     };
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));

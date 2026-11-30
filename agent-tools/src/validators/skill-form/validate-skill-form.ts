@@ -7,9 +7,10 @@
  * standards: the Agent Skills specification's limits on the frontmatter
  * `name` (`validate-skill-form-name.ts`) and on the `description` and the
  * `compatibility` (`validate-skill-form-text-fields.ts`), and an
- * `evals/evals.json` that parses wherever a skill has an entry named `evals`
- * (`validate-skill-form-evals.ts`). A skill that breaks one fails the run, and
- * each finding names the file, the standard, what was measured and the limit.
+ * `evals/evals.json` that the eval runner reads wherever a skill has an entry
+ * named `evals` (`validate-skill-form-evals.ts`). A skill that breaks one fails
+ * the run, and each finding names the file, the standard, what was measured and
+ * the limit.
  *
  * The skills read are the walk's: a real directory, at one of the three tiers
  * of `.agent/skills/`, that holds a `SKILL-CANONICAL.md`. A canonical file

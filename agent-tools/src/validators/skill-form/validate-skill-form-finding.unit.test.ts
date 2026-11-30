@@ -10,9 +10,9 @@ import { describe, expect, it } from 'vitest';
 import { formatFinding } from './validate-skill-form-finding.js';
 
 /** The standards whose measurement is a reader's own reason, which can span lines. */
-const REASON_STANDARDS: readonly ('frontmatter-readable' | 'evals-json-parses')[] = [
+const REASON_STANDARDS: readonly ('frontmatter-readable' | 'evals-json-loads')[] = [
   'frontmatter-readable',
-  'evals-json-parses',
+  'evals-json-loads',
 ];
 
 describe('formatFinding', () => {

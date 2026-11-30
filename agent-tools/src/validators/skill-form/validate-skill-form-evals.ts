@@ -1,20 +1,21 @@
 /**
  * The eval-home standards of the skill-form validator: where a skill's
  * directory holds an entry named `evals`, the entry is a folder, and the
- * folder holds a regular file `evals.json` whose content parses as JSON.
+ * folder holds a regular file `evals.json` that the eval runner reads.
  *
  * @remarks
  * The standards are this repository's eval home
  * (`.agent/directives/validation-strategy.md` §Eval home): "Skills, prompts and
  * sub-agents carry their evals as in-repo `evals/evals.json`". They ask only
- * that an entry named `evals` which exists is well formed. They never ask a
- * skill to have one, because the same directive does not force an
- * `evals/evals.json` onto a capability that is not eval-shaped.
+ * that an entry named `evals` which exists is well formed. They do not ask a
+ * skill to have one: a check that every skill has evals lands when every
+ * skill has them.
  *
- * The content is held to parsing as JSON and to nothing more. Whether it is a
- * well-formed set of eval cases is the eval runner's contract
- * (`parseSkillEvalsFixture` in `skill-evals/fixture.ts`), which the runner
- * applies when the evals run. This validator does not apply it.
+ * The content is held to the eval runner's own contract,
+ * `parseSkillEvalsFixture` in `skill-evals/fixture.ts`, so one schema decides
+ * what an `evals.json` is: a file this validator passes is a file the runner
+ * loads. The runner's other fixture, `trigger-validation.json`, is not read
+ * here.
  *
  * Nothing in this module reads a file.
  *
@@ -23,7 +24,7 @@
 
 import { posix } from 'node:path';
 
-import { parseJsonTextResult } from '../../core/json.js';
+import { parseSkillEvalsFixture } from '../../skill-evals/fixture.js';
 
 import type { SkillFormFinding } from './validate-skill-form-finding.js';
 
@@ -94,18 +95,18 @@ export function hasEvalsFolder(evals: EvalsObservation): boolean {
   return evals.kind === 'evals-json' || evals.kind === 'evals-json-absent';
 }
 
-/** The finding on an `evals.json`'s text, or none when it parses as JSON. */
+/** The finding on an `evals.json`'s text, or none when the eval runner reads it. */
 function evalsTextFindings(file: string, text: string): SkillFormFinding[] {
-  const parsed = parseJsonTextResult(text, EVALS_FILENAME);
+  const parsed = parseSkillEvalsFixture(text);
   if (parsed.ok) {
     return [];
   }
   return [
     {
       file,
-      standard: 'evals-json-parses',
+      standard: 'evals-json-loads',
       measured: parsed.error.message,
-      limit: 'content that parses as JSON',
+      limit: 'content the eval runner reads: the name of its skill and at least one case',
     },
   ];
 }
