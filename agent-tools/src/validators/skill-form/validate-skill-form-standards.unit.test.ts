@@ -65,6 +65,20 @@ const RUNNABLE_EVALS = `{ "skill_name": "a-skill", "evals": [${A_CASE}] }`;
 /** The text of an `evals.json` that holds a top-level key the eval runner does not read. */
 const EVALS_WITH_METADATA = `{ "skill_name": "a-skill", "metadata": {}, "evals": [${A_CASE}] }`;
 
+/** The trigger file of the skill in the directory `a-skill`. */
+const TRIGGERS_FILE = '.agent/skills/a-concern/a-skill/evals/trigger-validation.json';
+
+/** The text of a `trigger-validation.json` the eval runner reads. */
+const RUNNABLE_TRIGGERS = '[{ "query": "Do the thing.", "should_trigger": true }]';
+
+/**
+ * The observation of an `evals` folder that holds an `evals.json` with the
+ * given text and, when a second text is given, a `trigger-validation.json`.
+ */
+function evalsFolder(text: string, triggersText?: string): EvalsObservation {
+  return { kind: 'evals-json', text, triggersText };
+}
+
 /** The observation of a skill whose frontmatter the reader accepted. */
 function observe(input: SkillInput): SkillObservation {
   return {
@@ -330,10 +344,8 @@ describe('findSkillFormFindings: the entry named evals', () => {
     expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-present']]);
   });
 
-  it('accepts an evals.json that the eval runner reads', () => {
-    const evals: EvalsObservation = { kind: 'evals-json', text: RUNNABLE_EVALS };
-
-    expect(standardsOf(observe({ ...CONFORMING, evals }))).toEqual([]);
+  it('accepts an evals.json that the eval runner reads, with no trigger file beside it', () => {
+    expect(standardsOf(observe({ ...CONFORMING, evals: evalsFolder(RUNNABLE_EVALS) }))).toEqual([]);
   });
 
   it.each([
@@ -344,17 +356,44 @@ describe('findSkillFormFindings: the entry named evals', () => {
     { what: 'without the name of its skill', text: `{ "evals": [${A_CASE}] }` },
     { what: 'carrying a key the eval runner does not read', text: EVALS_WITH_METADATA },
   ])('reports an evals.json that is $what, at the path of that file', ({ text }) => {
-    const observation = observe({ ...CONFORMING, evals: { kind: 'evals-json', text } });
+    const observation = observe({ ...CONFORMING, evals: evalsFolder(text) });
 
     expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-loads']]);
   });
 
   it('names the key the eval runner does not read', () => {
     const findings = findSkillFormFindings(
-      observe({ ...CONFORMING, evals: { kind: 'evals-json', text: EVALS_WITH_METADATA } }),
+      observe({ ...CONFORMING, evals: evalsFolder(EVALS_WITH_METADATA) }),
       PREFIX,
     );
 
     expect(findings[0]?.measured).toContain('metadata');
+  });
+
+  it('accepts a trigger-validation.json that the eval runner reads', () => {
+    const evals = evalsFolder(RUNNABLE_EVALS, RUNNABLE_TRIGGERS);
+
+    expect(standardsOf(observe({ ...CONFORMING, evals }))).toEqual([]);
+  });
+
+  it.each([
+    { what: 'cut short', text: '[{ "query": "Do the thing."' },
+    {
+      what: 'holding an answer that is neither true nor false',
+      text: '[{ "query": "Do the thing.", "should_trigger": "yes" }]',
+    },
+  ])('reports a trigger-validation.json that is $what, at the path of that file', ({ text }) => {
+    const observation = observe({ ...CONFORMING, evals: evalsFolder(RUNNABLE_EVALS, text) });
+
+    expect(sitesOf(observation)).toEqual([[TRIGGERS_FILE, 'trigger-validation-loads']]);
+  });
+
+  it('reports both files of an evals folder when the eval runner reads neither', () => {
+    const observation = observe({ ...CONFORMING, evals: evalsFolder('', '') });
+
+    expect(sitesOf(observation)).toEqual([
+      [EVALS_FILE, 'evals-json-loads'],
+      [TRIGGERS_FILE, 'trigger-validation-loads'],
+    ]);
   });
 });

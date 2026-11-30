@@ -34,6 +34,7 @@ import {
 import {
   evalsDirectoryOf,
   evalsFileOf,
+  triggersFileOf,
   type EvalsObservation,
 } from './validate-skill-form-evals.js';
 import type { SkillObservation } from './validate-skill-form-standards.js';
@@ -130,7 +131,11 @@ async function observeEvals(
   if (file.value === undefined) {
     return ok({ kind: 'evals-json-absent' });
   }
-  return ok({ kind: 'evals-json', text: file.value });
+  const triggers = await fs.readRegularFileText(triggersFileOf(canonicalPath));
+  if (triggers.kind === 'failure') {
+    return err(triggers.message);
+  }
+  return ok({ kind: 'evals-json', text: file.value, triggersText: triggers.value });
 }
 
 /**

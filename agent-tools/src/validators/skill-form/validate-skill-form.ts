@@ -7,8 +7,9 @@
  * standards: the Agent Skills specification's limits on the frontmatter
  * `name` (`validate-skill-form-name.ts`) and on the `description` and the
  * `compatibility` (`validate-skill-form-text-fields.ts`), and an
- * `evals/evals.json` that the eval runner reads wherever a skill has an entry
- * named `evals` (`validate-skill-form-evals.ts`). A skill that breaks one fails
+ * `evals/evals.json` that the eval runner's reader accepts wherever a skill has
+ * an entry named `evals`, with the `trigger-validation.json` beside it where
+ * there is one (`validate-skill-form-evals.ts`). A skill that breaks one fails
  * the run, and each finding names the file, the standard, what was measured and
  * the limit.
  *

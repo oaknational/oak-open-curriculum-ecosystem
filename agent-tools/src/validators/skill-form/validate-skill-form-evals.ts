@@ -1,21 +1,22 @@
 /**
  * The eval-home standards of the skill-form validator: where a skill's
- * directory holds an entry named `evals`, the entry is a folder, and the
- * folder holds a regular file `evals.json` that the eval runner reads.
+ * directory holds an entry named `evals`, the entry is a folder, the folder
+ * holds a regular file `evals.json` that the eval runner's reader accepts, and
+ * a `trigger-validation.json` beside it is one that reader accepts too.
  *
  * @remarks
  * The standards are this repository's eval home
  * (`.agent/directives/validation-strategy.md` §Eval home): "Skills, prompts and
  * sub-agents carry their evals as in-repo `evals/evals.json`". They ask only
  * that an entry named `evals` which exists is well formed. They do not ask a
- * skill to have one: a check that every skill has evals lands when every
- * skill has them.
+ * skill to have one, and they do not ask for a trigger file.
  *
- * The content is held to the eval runner's own contract,
- * `parseSkillEvalsFixture` in `skill-evals/fixture.ts`, so one schema decides
- * what an `evals.json` is: a file this validator passes is a file the runner
- * loads. The runner's other fixture, `trigger-validation.json`, is not read
- * here.
+ * The content of each file is held to the eval runner's own contract, the
+ * readers `parseSkillEvalsFixture` and `parseTriggerValidation` in
+ * `skill-evals/fixture.ts`, so one schema decides what each file is. A file
+ * this validator passes is a file those readers accept. What the runner
+ * refuses for another reason (a case that expects a skill the run does not
+ * carry) depends on how it is run and is not judged here.
  *
  * Nothing in this module reads a file.
  *
@@ -24,7 +25,7 @@
 
 import { posix } from 'node:path';
 
-import { parseSkillEvalsFixture } from '../../skill-evals/fixture.js';
+import { parseSkillEvalsFixture, parseTriggerValidation } from '../../skill-evals/fixture.js';
 
 import type { SkillFormFinding } from './validate-skill-form-finding.js';
 
@@ -33,6 +34,9 @@ const EVALS_DIRECTORY_NAME = 'evals';
 
 /** The name of the file that declares a skill's eval cases. */
 const EVALS_FILENAME = 'evals.json';
+
+/** The name of the file that declares the queries a skill should, or should not, fire on. */
+const TRIGGERS_FILENAME = 'trigger-validation.json';
 
 /** What a skill's directory holds under the name `evals`. */
 export type EvalsObservation =
@@ -55,6 +59,11 @@ export type EvalsObservation =
       readonly kind: 'evals-json';
       /** The text of that file. */
       readonly text: string;
+      /**
+       * The text of the `trigger-validation.json` beside it; `undefined` when
+       * the folder holds no regular file of that name.
+       */
+      readonly triggersText: string | undefined;
     };
 
 /** What each kind of entry that is not a folder is called in a finding. */
@@ -85,6 +94,16 @@ export function evalsFileOf(canonicalPath: string): string {
 }
 
 /**
+ * The `trigger-validation.json` file of the skill a canonical file belongs to.
+ *
+ * @param canonicalPath - The canonical file, relative to the repository root.
+ * @returns The file's path, relative to the repository root.
+ */
+export function triggersFileOf(canonicalPath: string): string {
+  return posix.join(evalsDirectoryOf(canonicalPath), TRIGGERS_FILENAME);
+}
+
+/**
  * Whether a skill has an `evals` folder.
  *
  * @param evals - What was observed under the name `evals`.
@@ -95,7 +114,7 @@ export function hasEvalsFolder(evals: EvalsObservation): boolean {
   return evals.kind === 'evals-json' || evals.kind === 'evals-json-absent';
 }
 
-/** The finding on an `evals.json`'s text, or none when the eval runner reads it. */
+/** The finding on an `evals.json`'s text, or none when the runner's reader accepts it. */
 function evalsTextFindings(file: string, text: string): SkillFormFinding[] {
   const parsed = parseSkillEvalsFixture(text);
   if (parsed.ok) {
@@ -106,7 +125,25 @@ function evalsTextFindings(file: string, text: string): SkillFormFinding[] {
       file,
       standard: 'evals-json-loads',
       measured: parsed.error.message,
-      limit: 'content the eval runner reads: the name of its skill and at least one case',
+      limit:
+        'content the eval runner reads: a non-empty skill_name, at least one case, and no other key',
+    },
+  ];
+}
+
+/** The finding on a `trigger-validation.json`'s text, or none when the runner's reader accepts it. */
+function triggersTextFindings(file: string, text: string): SkillFormFinding[] {
+  const parsed = parseTriggerValidation(text);
+  if (parsed.ok) {
+    return [];
+  }
+  return [
+    {
+      file,
+      standard: 'trigger-validation-loads',
+      measured: parsed.error.message,
+      limit:
+        'content the eval runner reads: a list of entries, each a non-empty query and a should_trigger of true or false, and no other key',
     },
   ];
 }
@@ -116,7 +153,9 @@ function evalsTextFindings(file: string, text: string): SkillFormFinding[] {
  *
  * @param canonicalPath - The skill's canonical file, relative to the repository root.
  * @param evals - What was observed under the name `evals`.
- * @returns At most one finding, naming the entry or the `evals.json` to cure.
+ * @returns One finding naming the entry or the missing `evals.json`; or, where
+ * the folder holds an `evals.json`, one finding for each of the two files the
+ * runner's reader refuses, the `evals.json` first.
  */
 export function findEvalsFindings(
   canonicalPath: string,
@@ -146,5 +185,9 @@ export function findEvalsFindings(
       },
     ];
   }
-  return evalsTextFindings(file, evals.text);
+  const triggersFindings =
+    evals.triggersText === undefined
+      ? []
+      : triggersTextFindings(triggersFileOf(canonicalPath), evals.triggersText);
+  return [...evalsTextFindings(file, evals.text), ...triggersFindings];
 }

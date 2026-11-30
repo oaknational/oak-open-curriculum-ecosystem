@@ -125,8 +125,9 @@ line of the standard is the instruction.
 - How much assurance a skill owes beyond that is set by the directive's
   §Assurance tiers, keyed on the harm of getting it wrong.
 - An entry named `evals` is a folder, and it holds an `evals.json` that the eval
-  runner reads: the name of its skill and at least one case, and no other key.
-  What else an author records about a suite sits in a file beside it.
+  runner's reader accepts: a non-empty `skill_name`, at least one case, and no
+  other key. A `trigger-validation.json` beside it is held to the same reader.
+  What else an author records about a suite sits in another file beside them.
 
 ### Scripts
 
@@ -148,7 +149,8 @@ line of the standard is the instruction.
   is not lowercase letters and digits joined by single hyphens, differs from its
   folder, or is over 64 characters with the estate's prefix; on a `description` that is missing, blank or over 1,024
   characters; on a `compatibility` field that is blank or over 500; and on an
-  `evals` entry that is not a folder holding an `evals.json` the eval runner reads.
+  `evals` entry that is not a folder holding an `evals.json` the eval runner's
+  reader accepts, or that holds a `trigger-validation.json` it refuses.
 - `pnpm skills:check` fails when a generated adapter differs from what its canonical
   renders.
 - `pnpm portability:check` checks the canonical's `classification` and the

@@ -74,6 +74,8 @@ const BETA = '.agent/skills/a-concern/beta/SKILL-CANONICAL.md';
 const ALPHA_EVALS = '.agent/skills/alpha/evals';
 /** The evals file of the flat skill. */
 const ALPHA_EVALS_FILE = '.agent/skills/alpha/evals/evals.json';
+/** The trigger file of the flat skill. */
+const ALPHA_TRIGGERS_FILE = '.agent/skills/alpha/evals/trigger-validation.json';
 /** The entry named `evals` of the skill under a concern. */
 const BETA_EVALS = '.agent/skills/a-concern/beta/evals';
 /** The evals file of the skill under a concern. */
@@ -166,6 +168,13 @@ const ESTATES_WITH_ONE_FAILURE: readonly { readonly where: string; readonly esta
       estate: { ...CONFORMING, reads: new Map([...CONFORMING.reads, [ALPHA_EVALS_FILE, FAILED]]) },
     },
     {
+      where: 'the read of a trigger-validation.json',
+      estate: {
+        ...CONFORMING,
+        reads: new Map([...CONFORMING.reads, [ALPHA_TRIGGERS_FILE, FAILED]]),
+      },
+    },
+    {
       where: 'the read of the host values',
       estate: { ...CONFORMING, reads: new Map([...CONFORMING.reads, [HOST_VALUES, FAILED]]) },
     },
@@ -239,6 +248,20 @@ describe('inspectSkillEstate: what it finds', () => {
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
     expect(findingsOf(inspection)).toEqual([[ALPHA_EVALS_FILE, 'evals-json-loads']]);
+  });
+
+  it('judges the text it read from the trigger-validation.json beside an evals.json', async () => {
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      reads: new Map([
+        ...CONFORMING.reads,
+        [ALPHA_TRIGGERS_FILE, found('[{ "query": "Do the thing.", "should_trigger": "yes" }]')],
+      ]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(findingsOf(inspection)).toEqual([[ALPHA_TRIGGERS_FILE, 'trigger-validation-loads']]);
   });
 
   it.each(NOT_FOLDERS)(

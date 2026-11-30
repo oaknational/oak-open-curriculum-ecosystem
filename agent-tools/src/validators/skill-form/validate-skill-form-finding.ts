@@ -21,7 +21,8 @@ type SkillFormStandard =
   | 'compatibility-length'
   | 'evals-is-folder'
   | 'evals-json-present'
-  | 'evals-json-loads';
+  | 'evals-json-loads'
+  | 'trigger-validation-loads';
 
 /** What each standard is called in a finding's line. */
 const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
@@ -36,17 +37,20 @@ const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
   'evals-is-folder': 'evals being a folder',
   'evals-json-present': 'evals folder holding evals.json',
   'evals-json-loads': 'evals.json the eval runner reads',
+  'trigger-validation-loads': 'trigger-validation.json the eval runner reads',
 };
 
 /**
  * The standards whose measurement is a reader's own reason for refusing a
- * file: the YAML reader's for a frontmatter, the eval runner's reader's for
- * an `evals.json`. Such a reason can span lines (it may quote the text it
- * refused), and it is the one measurement {@link formatFinding} folds.
+ * file: the YAML reader's for a frontmatter, the eval runner's readers' for
+ * an `evals.json` and a `trigger-validation.json`. Such a reason can span
+ * lines (it may quote the text it refused), and it is the one measurement
+ * {@link formatFinding} folds.
  */
 const REASON_STANDARDS: ReadonlySet<SkillFormStandard> = new Set([
   'frontmatter-readable',
   'evals-json-loads',
+  'trigger-validation-loads',
 ]);
 
 /** One standard one skill breaks, with what an author needs to cure it. */

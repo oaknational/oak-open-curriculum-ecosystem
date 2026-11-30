@@ -441,9 +441,8 @@ everything above it is the same text in both.
 - **Evals for Practice skills**: every Practice skill is to have evals, in
   its own `evals/evals.json`, whatever its tier. This is the owner's
   direction of 2026-08-17 ("all Practice skills have evals"), and it sits
-  above the Light tier's floor of "evals optional". A skill is summoned by a
-  prompt and its output can be graded, so §What is not eval-shaped does not
-  exempt one.
+  above the Light tier's floor of "evals optional". §What is not eval-shaped
+  speaks of capability that is not a skill.
 - **P14, the founding instance of strict validation**: every MCP tool's
   input and output schemas, and the graph tools.
 - **P19, the ESLint standards plugin**: the `oak-eslint` package under
