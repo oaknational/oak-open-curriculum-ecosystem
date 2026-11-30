@@ -177,13 +177,24 @@ Dated note, 2026-11-30. Also still open: text that speaks of a sibling estate. T
 that day, in native chat with the seat Leopard seeks Whisper (89d5c1): "There is no "sibling
 estate", that is utterly outdated guidance". He said it after that seat planned a pull
 request in a second repository from the rule `cross-estate-work-must-reduce-divergence`,
-which oaknational#1047 had kept, reworded. That rule is removed with this note. A search of
-the default branch the same day, for "sibling estate", "two-estate", "both estates" and the
-other repository's name, outside the archives, reports and research, matched 86 tracked
-files: 17 under memory, 15 plans, 14 rules, 14 files of the Practice Core (out of scope
-below), 12 skills, 3 directives and 11 others. They were not read line by line, so the count
-is of matches and not of passages to change. His answer of 2026-11-21 above covers the rules
-and skills among them.
+which oaknational#1047 had kept, reworded.
+
+- **That rule still stands, and removing it is more than a deletion.** Read whole, it also
+  holds lessons about porting code between repositories that no other tracked file holds: a
+  search of the destination's history for a deliberate removal before text is restored; the
+  type check before the tests on carried code; a carried test file split by cohesion and
+  never trimmed; a gate's directory list computed from the workspace manifest; a search for
+  every importer before a shared module changes. It also holds the owner's sentence of
+  2026-10-14 on one Practice with local instances. Those need a home, or a decision that they
+  go, before the rule does.
+- **Two more by phrase**: the rule `cross-repo-sessions-run-the-join-ceremony` and the skill
+  `inter-practice-collaboration`, which are about work across estates.
+- **By search**: for "sibling estate", "two-estate", "both estates" and the other
+  repository's name, outside the archives, reports and research, the default branch that day
+  matched 86 tracked files: 17 under memory, 15 plans, 14 rules, 14 files of the Practice
+  Core (out of scope below), 12 skills, 3 directives and 11 others. Some of those matches are
+  the wording oaknational#1047 itself put in. They were not read line by line, so the count
+  is of matches and not of passages to change.
 
 ## Out of scope
 
