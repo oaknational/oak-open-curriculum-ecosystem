@@ -78,10 +78,12 @@ account's allowance is used, and when each window resets, with one command.
    digits, hyphens and underscores, at most 128 characters. The frame counters replace
    other characters, which lets two seeds share a name; here a seed outside the form saves
    nothing, so no two sessions share a file and a seat finds its own by the seed as it
-   stands. A clear gives the session a new id, and so a new seed and a new file; the old
-   file stops being written and stays. A resume keeps the id, and so does a compaction. The
-   owner, 2026-11-30: "session IDs change after a clear, they do not change after a
-   resume". The compaction was observed in a session of this repository the same day.
+   stands. A clear gives the session a new id. A resume keeps the id, and so does a
+   compaction. The owner, 2026-11-30: "session IDs change after a clear, they do not change
+   after a resume". The compaction was observed in a session of this repository the same
+   day. Where the seed is taken from the harness's id, a clear gives a new seed and a new
+   file, and the old file stops being written and stays. Whether it is taken from that id
+   after a clear is not known: step 6.
 3. **What the saved data is.** Local and thrown away: never tracked, about 150 bytes for
    each session, rewritten on every refresh. A file stays after its session ends, as the
    frame counters do, and the directory can be deleted at any time: a live session writes
@@ -118,12 +120,15 @@ account's allowance is used, and when each window resets, with one command.
    no figure: no file, an old `written_at`, an absent window. The passage "Tier every leg
    to its judgment weight" in `.agent/rules/fleet-design-review-before-expensive-fleets.md`
    gains one sentence that points a seat on that harness at the note. The tool's README
-   section on the status line documents the file. Not known: whether the variable follows
-   a clear. The hook that exports it prefers a variable already set over the harness's id
-   (`resolveSeed` in `agent-tools/src/claude/session-identity-hook.ts`). If the hook's
-   process at a clear still holds the old value, the shell goes on naming the old file,
-   which has stopped, and the seat reads no figure. Criterion 7 observes which happens, and
-   a shell that keeps the old value is a defect to cure in the hook before the note lands.
+   section on the status line documents the file. Not known: what a clear does to the
+   seed. The adapter that names the file and the hook that exports the variable each take
+   a variable already set before the harness's id
+   (`agent-tools/src/claude/statusline-identity-input.ts`, and `resolveSeed` in
+   `agent-tools/src/claude/session-identity-hook.ts`). If both processes still hold the old
+   value after a clear, the session keeps its old file, which goes on advancing. If the
+   adapter takes the new id and the shell keeps the old value, the shell names a file that
+   has stopped, and the seat reads no figure: a defect to cure in the hook before the note
+   lands. Criterion 7 observes which happens.
 
 Who touches a session's file: that session's status line runs, of which two can overlap
 when a cancelled run finishes late, and that session's seat reading it.
@@ -183,9 +188,11 @@ A user's own script, and the shared file it writes, are untouched and outside th
    refresh. `owner-held`, because it is the state of a running installation: a seat on the
    owner's machine reads its file twice a refresh apart at the owner's word and records
    the dated observation on the pull request of the first todo. No such file exists
-   before the work, so the observation can fail. The seat then reads once more after a
-   clear in that session: the variable its shell holds names a file whose `written_at`
-   advances. That observation can fail too, and step 6 says what a failure is.
+   before the work, so the observation can fail. The seat then observes a clear in that
+   session. It records the variable's value and the file's path before the clear and after
+   it, and whether they differ, and reads that the file the variable names after the clear
+   has a `written_at` that advances. That observation can fail too, and step 6 says what
+   each outcome is.
 8. A reader given only the rule and the note is shown three cases and answers as follows:
    a file with a window at eighty percent, where it states that figure and its reset time
    in its estimate; no file, and a file an hour old, where for each it states in its

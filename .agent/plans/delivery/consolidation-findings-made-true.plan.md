@@ -54,12 +54,13 @@ them; and the owner, who is asked again.
 ## Mechanism
 
 1. **Item 1, the status line sketch.** Its mechanism gains what a clear, a resume and a
-   compaction do: a clear gives a new session id and so a new file; a resume and a
-   compaction keep it (the second observed by the seat on 2026-11-30). Its criterion 7 gains
-   one observation: after a clear, the variable the seat's shell holds names a file whose
-   `written_at` advances. It states what is not known: `resolveSeed` in
-   `agent-tools/src/claude/session-identity-hook.ts` prefers a variable already set over the
-   harness's id. The per-user memory entry that holds the owner's fact is retired.
+   compaction do: a clear gives a new session id; a resume and a compaction keep it (the
+   second observed by the seat on 2026-11-30). Its criterion 7 gains one observation of a
+   clear: the seed and the file's path before and after, and that the file the shell's
+   variable then names has a `written_at` that advances. It states what is not known: the
+   adapter that names the file and the hook that exports the variable each take a variable
+   already set before the harness's id, so a clear may or may not change the file's name.
+   The per-user memory entry that holds the owner's fact is retired.
 2. **Item 2, the evals bar.** One sentence in `validation-strategy.md` §This host's
    bindings: in OCE every Practice skill carries evals, by the owner's word of 2026-08-17,
    and §What is not eval-shaped speaks of capability that is not a skill. The shared text
@@ -67,9 +68,11 @@ them; and the owner, who is asked again.
    item stops and returns to the owner as a change to shared text. `author-skills` §Evals
    and the header of `validate-skill-form-evals.ts`, which gives that passage as the reason
    no skill must have evals, are trued in the same pull request.
-3. **Item 3, the eval files.** Tests first. The whole of each `metadata` object moves to a
-   `README.md` in the same `evals` folder, and the object leaves the file. The form
-   validator applies the runner's reader, `parseSkillEvalsFixture`, in place of a JSON
+3. **Item 3, the eval files.** Tests first. The whole of each `metadata` object moves,
+   unchanged, to a `metadata.json` in the same `evals` folder, and the object leaves the
+   eval file. It is data about the suite and sits beside it as the trigger file does; a
+   skill folder takes no auxiliary document such as a `README.md` (`author-skills`). The
+   form validator applies the runner's reader, `parseSkillEvalsFixture`, in place of a JSON
    parse, so one schema decides. No dependency rule forbids the import. The reader stays
    strict.
 4. **Item 4, the records.** Rows for 1113 and 1115 from `agent-tools review-cost survey`. A
@@ -77,9 +80,9 @@ them; and the owner, who is asked again.
    fourteen items in one line each, the owner's decision on each, the two questions and
    answers of the dialog, his sentence on a clear and a resume, and the size of each item of
    this node as shown to him. Item 9 is recorded as the seat's proposal, on which he has not
-   spoken. The fifth pull request carries the rows of the four before it. Its own row is
-   written in its last push before the merge, counts that push, and says that anything
-   posted after the merge is not in it.
+   spoken. The last pull request, the close, carries the rows of those before it, the
+   carry's among them. Its own row is written in its last push before the merge, counts
+   that push, and says that anything posted after the merge is not in it.
 5. **Item 6, ADR-187.** By owner direction, which is the ADR's change authority. Ten
    changes, in one pull request of its own:
    1. §Platform-engagement vehicle: no route to the vendor is opened. C2 and C5 stay adopted
@@ -120,7 +123,10 @@ them; and the owner, who is asked again.
    taken, and it names which of them are at the same path in the sibling Practice estate.
    After the fifth pull request merges, one pull request in the sibling estate carries those
    files, cut from the merged text, by that estate's own join ceremony. The measure is
-   taken again at the close and both are stated in the closing report.
+   taken again after the carry merges, and both are stated in the close.
+9. **The close.** A plan completes when its criteria are proven, and criterion 8 is proven
+   only after the carry. So the node is archived last, in a pull request of its own that
+   holds the closing measure and the rows.
 
 ## Acceptance criteria (each with a proof)
 
@@ -143,11 +149,11 @@ them; and the owner, who is asked again.
    was done about it, recorded on the pull request.
 7. The ledger holds a row for 1113, for 1115 and for each pull request of this node, and
    the thread record holds what mechanism 4 lists. `owner-held`: the reviewer's read,
-   recorded on the fifth pull request.
-8. At the close, neither the number of differing shared files nor the differing lines is
+   recorded on the last pull request.
+8. After the carry, neither the number of differing shared files nor the differing lines is
    above the open, and at least one is below it. `owner-held`, because it is a measure over
-   two repositories: the seat runs the script and records both measurements in the closing
-   report.
+   two repositories: the seat runs the script and records both measurements on the last
+   pull request.
 
 ## Todos
 
@@ -160,12 +166,14 @@ the intake contract at open.
 3. **The September additions.** Item 10.
 4. **The eval files, the validator and the evals bar.** Items 3 and 2, so that
    `author-skills` §Evals is edited once. Read by the code and test reviewers.
-5. **The skill.** Item 12, with this node archived as complete and the rows for the pull
-   requests before it.
+5. **The skill.** Item 12.
 6. **The carry.** One pull request in the sibling estate.
+7. **The close.** The closing measure, the rows for the pull requests before it, and this
+   node archived as complete. Records only.
 
 The first is first because the others cite the node. The second, third and fourth run side
-by side. The fifth archives the node, and the sixth follows its merge.
+by side. The sixth follows the fifth's merge, because it carries that skill too. The seventh
+is last because the carry proves criterion 8.
 
 ## Out of scope
 
@@ -195,7 +203,7 @@ by side. The fifth archives the node, and the sixth follows its merge.
 - **Vendor literals.** None is taken on trust. What a clear does to a session id is the
   owner's word, and the sketch's added observation tests it.
 - **Optionality.** One observable for each criterion. What is not observed is stated in
-  item 1: whether the shell's variable follows a clear.
+  item 1: what a clear does to the seed.
 - **Record consumer.** The table of the six additions and the reader's findings are records
   in a pull request, read by its reviewer. The ledger rows are read by the seat that next
   calibrates the review-cost gate.
