@@ -150,95 +150,41 @@ The readiness read then changed that scope in three ways, and each went back to 
 node as written. ADR-187 is ten changes across seven sections, and it removes what the ADR
 calls its guard against a deferral nobody pursues. The sentence on evals has to answer the
 directive's passage on what is not eval-shaped, and returns to him if a sentence in the host
-bindings cannot. And the rule `cross-estate-work-must-reduce-divergence` asks that the shared
-files land in the sibling estate too, which adds a pull request there. He approved the node
-as written the same day, by the session's plan approval.
+bindings cannot. And the seat read the rule `cross-estate-work-must-reduce-divergence` as
+current, and put to him a further pull request in a second repository. He approved the node
+as written the same day, by the session's plan approval, and withdrew that part later the
+same day (below).
 
 His sentence of the same day on session ids, verbatim: "session IDs change after a clear,
 they do not change after a resume". The status line sketch now holds it.
 
-**The shared-path measure at the open of that node's work**, taken on 2026-11-30 before the
-first edit to a file the two estates share (`cross-estate-work-must-reduce-divergence`), over
-the working trees of this repository and of the sibling Practice estate: 427 shared files, 97
-differing, 5,371 differing lines. Of the shared files the node edits, `author-skills` differed
-by 152 lines, `consolidate-until-done` by 89, `validation-strategy.md` by 76 (its host
-bindings differ by design), `records-are-technical-not-emotional` by 15 and
-`handoff-messages-self-contained` by 11. The method is the script in
-`.agent/reports/agentic-engineering/2026-09-30-two-estate-consolidation-retrospective.md`,
-changed in one way: the listing of each tree is a walk of its files, with no git call. All 427
-shared paths are tracked files of this repository; whether each is tracked in the sibling
-estate was not checked. The node's criterion 8 compares this with the same measure taken
-after the carry.
+**How that node ended**, 2026-11-30. It is archived at
+`.agent/plans/archive/consolidation-findings-made-true.plan.md`, and its section Disposition
+says how each finding and each criterion ended. Its work is pull requests 1116 to 1122, all
+merged that day.
 
-The basis of that measure has a weakness the carrying seat cures. This repository's side was
-the default branch at `db12667d3`. The sibling's side was its checkout on this machine, on
-its default branch at `1608e4cbe`, last pulled on 2026-11-02; its remote was not read, and
-its working tree was not checked for uncommitted work. So the seat that makes the carry
-takes the open again with the report's own script, by ref on both sides: the sibling's
-default branch as fetched before the carry is cut, against `db12667d3` here. The close is
-then taken on the same basis.
+The owner's words of that day that changed it, each verbatim, in native chat:
 
-An interim measure, taken the same way as the first once todos 3 to 5 were in this tree:
-427 shared files, 97 differing, 5,495 differing lines. The rise of 124 lines is this
-estate's edits with no carry yet.
+- On pull request 1117, which was held for his read of the amended ADR: "merge our open PRs
+  then stop". The sentence is recorded on that pull request, and the merge followed it.
+- On the plan's step that copied its changes to a second repository: "There is no "sibling
+  estate", that is utterly outdated guidance". Nothing was copied. The counts of differing
+  files between two checkouts that this record held are removed, and the two sketches of
+  that day no longer ask for a second pull request elsewhere.
+- On a check the seat had recorded as added by a code review: "Code reviews don't have any
+  power. They are suggestions to be critically analysed and considered, they do not have
+  agency." The seat added the check, and kept it when asked to decide it on its merits. The
+  archived node gives the reason.
+- On the plan's closing step, as the seat had reported it: "it sounds like ceremony and
+  machinery rather than real value". The seat cut that step to the archiving of the node.
 
-**Where that node's work stands**, written on 2026-11-30 by the seat that did it. The node
-`consolidation-findings-made-true` has seven todos. The state of each pull request is its own
-on the forge; this says what each carries and what is owed.
-
-1. Plans and records: pull request 1116, merged that day. The documentation read of the
-   status line sketch that criterion 2 names was taken after the merge and is recorded on
-   that pull request. What it found is cured in pull request 1121.
-2. ADR-187: pull request 1117, merged that day. Criterion 4 asks that the owner read the
-   amended ADR and that his word be recorded on the pull request before it merges, and the
-   pull request was held for that. His word, the same day in native chat, was "merge our
-   open PRs then stop". It is recorded on the pull request, and the merge followed it. The
-   record holds that instruction and no statement from him about the amended text.
-3. The September additions: pull request 1118, merged that day. The documentation read of
-   the six decisions that criterion 5 names was taken after the merge and is recorded on that
-   pull request. It agreed with the decisions but for one part of the sixth addition, that a
-   lock with no holder is reported at once, which it judged worth having. That part is not
-   applied: friction F-235 holds the case, open, with the commit skill's premise as a target.
-   It also found the remedy of one applied sentence wrong, which pull request 1121 cures.
-4. The eval files, the validator and the evals bar: pull request 1119, merged that day. The
-   validator also
-   holds a skill's trigger file to the runner's reader, which a review added to the scope.
-   Two readers given the directive alone answered that a Practice skill here must have evals,
-   so item 2 did not return to the owner (criterion 3).
-5. The skill: pull request 1120, merged that day, `consolidate-until-done` with its one
-   fresh read done and cured (criterion 6).
-6. The carry to the sibling estate: not started. It is one pull request in the sibling
-   estate, made from a session there by that estate's own ceremony; the session that did
-   todos 1 to 5 did not include that repository. Each shared file the node changed was
-   compared with the sibling's copy, as that checkout stood, and the carry differs by file:
-   - `consolidate-until-done`: the whole file. The sibling's copy is an earlier state of the
-     same text, with no passage of its own (its 71 lines that this estate lacks are each an
-     older form of a line changed here or in pull request 1112). It still opens a pass with
-     "a counted finish list".
-   - `handoff-messages-self-contained` and `records-are-technical-not-emotional`: the one
-     sentence this node added to each. The two copies of each rule differ in other passages,
-     which this node did not write and does not carry.
-   - `author-skills`: nothing from this node. The sibling's copy has no section "The
-     Standard", which is where this node's sentences sit. That section came with pull request
-     1112, was not carried, and names the skill-form validator, which the sibling's tree does
-     not hold.
-   - `validation-strategy.md`: nothing. The change is in the host bindings, which each estate
-     keeps as its own.
-   - The validator: nothing. The sibling's tree holds no skill-form validator; its twelve
-     eval files load in the runner's reader.
-   On those terms criterion 8 can be met: the whole take of the skill removes the 89 lines it
-   differed by at the open, and the directive's binding and `author-skills` add eight that
-   no carry of this node gives back.
-7. The close: after the carry merges. One pull request with the measure taken again, the
-   review-cost rows still owed, and the node archived. The ledger holds the rows for pull
-   requests 1116 to 1121. Owed at the close: the row for pull request 1122, which added
-   those six, the row for the carry's pull request, and the close's own row, which the
-   node's mechanism 4 has written in its last push before the merge.
-
-Pull request 1121, merged that day, is the node's as well, though no todo names it. It cures
-what the two documentation reads found: the remedy in one sentence of the rule
-`records-are-technical-not-emotional`, and five passages of the status line sketch. The carry
-takes that sentence as it stands after 1121.
+The seat's note, not the owner's words. The copy came from the rule
+`cross-estate-work-must-reduce-divergence`, which the seat read as current. The plan
+`remove-instance-state-and-personal-names-from-tracked-files` already held his answer of
+2026-11-21, that passages about the sibling estate are removed from this estate's rules and
+skills; pull request 1047 took such sentences out of nineteen rules and kept that rule,
+reworded. The rule is removed in the pull request that archived the node. What else still
+speaks of a second estate is listed in that plan, under what is still open.
 
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
