@@ -2,7 +2,7 @@
 
 **Status**: Future (not started)
 **Collection**: agent-tooling
-**Thread**: [`agentic-engineering-enhancements`](../../../memory/operational/threads/agentic-engineering-enhancements.next-session.md)
+**Thread**: [`agentic-engineering-enhancements`](../../../memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md)
 **Related**:
 [`no-warning-toleration`](../../../rules/no-warning-toleration.md);
 [`never-ignore-signals`](../../../directives/principles.md);

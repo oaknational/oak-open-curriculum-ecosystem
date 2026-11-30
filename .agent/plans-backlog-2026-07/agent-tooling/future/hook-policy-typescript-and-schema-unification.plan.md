@@ -2,7 +2,7 @@
 
 **Status**: Future (not started)
 **Collection**: agent-tooling
-**Thread**: [`agentic-engineering-enhancements`](../../../memory/operational/threads/agentic-engineering-enhancements.next-session.md)
+**Thread**: [`agentic-engineering-enhancements`](../../../memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md)
 **Related**:
 ADR-038 (Compilation-Time Type Embedding) (`../../../../docs/architecture/architectural-decisions/038-compilation-time-type-embedding.md`);
 [`principles.md` §No shims, no hacks, no workarounds](../../../directives/principles.md);

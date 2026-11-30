@@ -21,7 +21,7 @@ implementation thread. The full 142-session history (curation passes, the
 feedback-mechanism arc, taxonomy work) is retained in git, the commits
 that homed each pass's substance; this record carries the live
 work brief and the recent identity stretch, per
-[`continuity-practice.md` §Disposition](../../../directives/continuity-practice.md).
+[`continuity-practice.md` §Disposition](../../../../directives/continuity-practice.md).
 
 Finished history up to 2026-09-20 is in
 `.agent/memory/operational/archive/agentic-engineering-enhancements-thread-2026-09-20.md`
@@ -73,9 +73,9 @@ unsuitable mutators are distinct evidence. Never add mutant-specific tests or
 exclusions merely to improve a number.
 
 **Next safe step:** read the
-[concept report](../../../reports/mutation-testing-incremental-rollout-concept-exploration-2026-07-15.md),
-the [source plan](../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/mutation-testing-implementation.plan.md),
-and the [active execution plan](../../../plans-backlog-2026-07/agentic-engineering-enhancements/active/phase-5-mutation-testing-execution.md).
+[concept report](../../../../reports/mutation-testing-incremental-rollout-concept-exploration-2026-07-15.md),
+the [source plan](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/mutation-testing-implementation.plan.md),
+and the [active execution plan](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/active/phase-5-mutation-testing-execution.md).
 Re-verify package names and scaffold truth immediately before implementation.
 Write RED config-contract tests and prove a dry run before creating mutants.
 Do not add CI, incremental mode, thresholds, broad workspace scripts, or a new
@@ -169,7 +169,7 @@ resonance's PDR-133), the `inter-practice-collaboration` join-ceremony skill, th
 declaration at `.agent/practice-core/protocol.json`) and the shared wire contract
 (`.agent/practice-core/schemas/inter-practice-wire.schema.json`) with its validators. The
 controlling plan is
-[`agent-tooling/current/inter-practice-collaboration-protocol.plan.md`](../../../plans-backlog-2026-07/agent-tooling/current/inter-practice-collaboration-protocol.plan.md).
+[`agent-tooling/current/inter-practice-collaboration-protocol.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/current/inter-practice-collaboration-protocol.plan.md).
 Remaining on this lane: WS2 (`repo_ref`, extension), WS5 (this estate's protocol-record
 proposal into the resonance Box — their seat holds an arrival-gated receipt watch), WS7 (docs +
 gates consolidation).
@@ -219,17 +219,17 @@ observations. Eight research lenses ran (~894k subagent tokens); load-bearing cl
 first-hand per owner direction. Durable homes:
 
 - **Evidence report** (the anchor):
-  [`corpus-generalisation-research-2026-07-03.md`](../../../reports/agentic-engineering/large-corpus-analysis-tooling/corpus-generalisation-research-2026-07-03.md)
+  [`corpus-generalisation-research-2026-07-03.md`](../../../../reports/agentic-engineering/large-corpus-analysis-tooling/corpus-generalisation-research-2026-07-03.md)
   — five-layer decomposition, regime registry, cross-field precedents, the quorum-diversity
   correctness finding, comms + planning-corpus + graph analysis, alternatives/identity verdict,
   Practice feeder seat, stratum/packaging verdict, ten open questions (the design-session agenda).
 - **Strategic plan** (`future/`):
-  [`corpus-analysis-generalisation-and-knowledge-layer.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/corpus-analysis-generalisation-and-knowledge-layer.plan.md)
+  [`corpus-analysis-generalisation-and-knowledge-layer.plan.md`](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/corpus-analysis-generalisation-and-knowledge-layer.plan.md)
   — Phase 0 design-ratify (ABSORBS salvage ws2), Phase 1 comms (extraction trigger), Phase 2
   planning corpus + graph; cross-cutting knowledge-layer reframe.
 
 The research, its adversarial review
-([`corpus-generalisation-review-2026-07-03.md`](../../../reports/agentic-engineering/large-corpus-analysis-tooling/corpus-generalisation-review-2026-07-03.md))
+([`corpus-generalisation-review-2026-07-03.md`](../../../../reports/agentic-engineering/large-corpus-analysis-tooling/corpus-generalisation-review-2026-07-03.md))
 and the further research (the quorum measured at about 1.4 effective votes of 3) are complete
 and live in those reports. One standing fact for any pass over the comms corpus: the archived
 coordination-tier residual is gone from live disk and intact in git at `255117a43^` (5,202
@@ -238,7 +238,7 @@ events); re-materialise it from git first.
 **PHASE 0 IN FLIGHT — PAUSED 2026-07-05 (owner-directed; Hedgehog stirs Rime, `da727a`).** The
 promotion trigger fired and the design session ran to mid-review-absorption before the owner
 paused it. **State conserved, self-contained:** the draft design record is committed at
-[`corpus-generalisation-phase0-design-record-2026-07-05.md`](../../../reports/agentic-engineering/large-corpus-analysis-tooling/corpus-generalisation-phase0-design-record-2026-07-05.md)
+[`corpus-generalisation-phase0-design-record-2026-07-05.md`](../../../../reports/agentic-engineering/large-corpus-analysis-tooling/corpus-generalisation-phase0-design-record-2026-07-05.md)
 — (a)–(e) drafted to verdicts (identity ratified; five layers + two boundary refinements; D1–D6
 ratified as kernel features PLUS new D7 profiling-derived-briefs/blindness-probe, D8
 raw-exposure/paired-blind-duplication, D9 output-bounding/completion-tracking from the owner's
@@ -283,10 +283,10 @@ pickup trigger; neither blocks the other.
   **PDR-051 reduced-implementation reconciliation review**. Pickup trigger: the owner review
   session, OR the first ingested external skill, OR promotion of the oversized-core
   decomposition brief. Inputs ready — owning plan §Reality Reconciliation gap ledger
-  ([`agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md`](../../../plans-backlog-2026-07/agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md)),
+  ([`agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md)),
   friction F-37, the pending-graduations entry, and two future briefs
-  ([decomposition](../../../plans-backlog-2026-07/agent-tooling/future/skills-oversized-core-decomposition.plan.md),
-  [eval harness](../../../plans-backlog-2026-07/agent-tooling/future/skills-eval-harness.plan.md)). On a
+  ([decomposition](../../../../plans-backlog-2026-07/agent-tooling/future/skills-oversized-core-decomposition.plan.md),
+  [eval harness](../../../../plans-backlog-2026-07/agent-tooling/future/skills-eval-harness.plan.md)). On a
   separate branch (committed `cbf01ae0`); not blocking and not blocked by Lane A.
 - **Lane C — memory/state semantic merge strategy (decided 2026-06-15; ADR
   pending).** git merges lines, but `.agent/memory` and `.agent/state` files carry
@@ -338,7 +338,7 @@ pickup trigger; neither blocks the other.
   `interface` + egress membrane, so the `consistent-type-definitions` lint is green-resolved;
   the branch is clean and pushed). Read Briny for the work; this block for the current gate.
   - **WS1** (`no-type-widening` ESLint rule) plan is at
-    [`current/no-type-widening-enforcement.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/no-type-widening-enforcement.plan.md).
+    [`current/no-type-widening-enforcement.plan.md`](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/no-type-widening-enforcement.plan.md).
     **Fixture caveat**: the EEF `new Set<string>(OBSERVED_PHASES)` widening that motivated the
     rule was since made zero-widening (`Set<DeclaredPhase>` / `Set<EefStrandId>`) — confirm
     against `graph-corpus-sdk/src/eef-strands/` first-hand; author a dedicated fixture if gone.
@@ -346,7 +346,7 @@ pickup trigger; neither blocks the other.
     (discover cure per rule → cluster → discriminate collapse-candidate vs sharpen vs keep;
     do NOT auto-collapse — owner decides). **2c** = per-surface PDR-044 widening (ESLint
     now-eligible; rules-prose after 2b). **WS2** = tripwire wiring; coordinate with
-    [`future/action-time-structural-interrupt-design-space.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md).
+    [`future/action-time-structural-interrupt-design-space.plan.md`](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md).
 
 > **🤝 Session Handoff (2026-06-07 — Briny Plumbing Beacon / claude / Opus 4.8 / `5dd58c`):
 > item 2a LANDED (ESLint reappraisal enforcement); WS1 next**
@@ -456,7 +456,7 @@ pickup trigger; neither blocks the other.
 > HEAD is green, do not assume your work landed as its own commit.
 
 Additive per
-[PDR-027](../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md).
+[PDR-027](../../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md).
 This table carries the **recent active stretch**; the full 142-session trail (older curation
 passes) is in git history, the commits that homed each pass's substance.
 
@@ -545,24 +545,24 @@ passes) is in git history, the commits that homed each pass's substance.
 ## Cross-Plan and Cross-Thread Links
 
 - **Live-work plans**:
-  [`current/no-type-widening-enforcement.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/no-type-widening-enforcement.plan.md),
-  [`future/action-time-structural-interrupt-design-space.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md).
+  [`current/no-type-widening-enforcement.plan.md`](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/no-type-widening-enforcement.plan.md),
+  [`future/action-time-structural-interrupt-design-space.plan.md`](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md).
 - **Evals lane (queued, owner-directed 2026-06-23)**:
-  [`current/skill-evals-pilot-start-right-quick.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/skill-evals-pilot-start-right-quick.plan.md)
+  [`current/skill-evals-pilot-start-right-quick.plan.md`](../../../../plans-backlog-2026-07/agentic-engineering-enhancements/current/skill-evals-pilot-start-right-quick.plan.md)
   — pilot the in-repo skill `evals/` convention on the high-traffic `start-right-quick` grounding skill;
   grounded by the position report `.agent/reports/evals-and-assurance-position-2026-06-23.md`, whose 5 open
   questions — proportionality tiers, in-repo vs hosted eval home, the real-world signal, the Agentic-Quality
   principle wording, the `validation-strategy.md` home — were **ratified by the owner 2026-06-23** and homed
-  in the rewritten [`principles.md` §Agentic Quality](../../../directives/principles.md) + the seeded
-  [`validation-strategy.md`](../../../directives/validation-strategy.md) (3 harm-keyed tiers; eval
+  in the rewritten [`principles.md` §Agentic Quality](../../../../directives/principles.md) + the seeded
+  [`validation-strategy.md`](../../../../directives/validation-strategy.md) (3 harm-keyed tiers; eval
   definitions always in-repo, MCPJam = runner for the MCP-server surface only; telemetry-now loop).
 - **Skills arc** (2026-06-14 audit, agent-tooling collection): owning plan
-  [`agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md`](../../../plans-backlog-2026-07/agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md)
+  [`agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/current/skills-standardisation-and-adapter-generator.plan.md)
   (§Reality Reconciliation gap ledger); enhancement briefs
-  [`agent-tooling/future/skills-oversized-core-decomposition.plan.md`](../../../plans-backlog-2026-07/agent-tooling/future/skills-oversized-core-decomposition.plan.md)
-  and [`agent-tooling/future/skills-eval-harness.plan.md`](../../../plans-backlog-2026-07/agent-tooling/future/skills-eval-harness.plan.md);
+  [`agent-tooling/future/skills-oversized-core-decomposition.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/future/skills-oversized-core-decomposition.plan.md)
+  and [`agent-tooling/future/skills-eval-harness.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/future/skills-eval-harness.plan.md);
   friction F-37; pending-graduations entry "PDR-051 reduced-implementation reconciliation review".
-- **Graduation register**: [`pending-graduations.md`](../pending-graduations.md) (decision-debt
+- **Graduation register**: [`pending-graduations.md`](../../pending-graduations.md) (decision-debt
   candidates — pending/due/overdue — and fired-trigger candidates from this thread's curation passes).
-- **Repo state**: [`repo-continuity.md`](../repo-continuity.md) § Current State (authoritative
+- **Repo state**: [`repo-continuity.md`](../../repo-continuity.md) § Current State (authoritative
   live state across threads).

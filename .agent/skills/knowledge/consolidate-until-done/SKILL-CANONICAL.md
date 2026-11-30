@@ -145,7 +145,9 @@ Before substantive work:
    progress while the register's count stands.
    **Price the pass at open, not only the level.** A context figure says where the seat
    is; it does not say whether the next step fits. Every surface the pass must read whole
-   is sized before the plan is staked (`wc -c`, bytes over four is a fair token estimate;
+   is sized before the plan is staked (`wc -c`, bytes over four is a fair token estimate
+   for prose, and bytes over two and a half for records dense with commit identifiers and
+   numbers, such as comms events and fold journals;
    a reader that refuses a read has priced it for you), and the sum is set against the
    headroom. A surface that does not fit is given a context of its own at the outset, never
    started and abandoned: a half-read surface cannot be curated or archived. Worked
@@ -351,8 +353,13 @@ check pass; the action is conserving and homing knowledge.
 The pass opens with a counted finish list at the top of its record, each
 item with its landing path; a front not on the list does not open until the
 list is changed in writing first (a drain whose fronts opened as they were
-found had no finish, 2026-10-02). Then repeat this loop until the completion
-contract is met:
+found had no finish, 2026-10-02). The list is built by walking the Completion
+Contract above and each step of `consolidate-docs`, one verdict per step with
+its proof; a seat's own record of what it left undone is narrower than the
+contract and never stands in for the walk. A remainder named in a report is
+counted over the whole surface by command when the report is written, never
+sized from the window the seat worked in. Then repeat this loop until the
+completion contract is met:
 
 1. **Inventory.** Run the current fitness validator and build a buffer
    inventory that includes all live drainable buffers and their split or child

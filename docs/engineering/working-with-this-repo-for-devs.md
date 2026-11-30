@@ -70,8 +70,8 @@ For existing threads, prefer a pointer to the thread continuation record rather 
 live state in the prompt:
 
 ```text
-/oak-start-right-team continue agentic-engineering-enhancements from
-.agent/memory/operational/threads/agentic-engineering-enhancements.next-session.md.
+/oak-start-right-team continue <thread-slug> from
+.agent/memory/operational/threads/<thread-slug>.next-session.md.
 Treat this opener as a hypothesis until live grounding confirms it.
 ```
 

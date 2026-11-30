@@ -49,7 +49,7 @@ claims and zero queue. No live background tasks.
 - **Strategic plan (`future/`):**
   `.agent/plans/agentic-engineering-enhancements/future/corpus-analysis-generalisation-and-knowledge-layer.plan.md`
 - **Handoff surfaces edited:** the AEE thread record §CORPUS GENERALISATION
-  (`.agent/memory/operational/threads/agentic-engineering-enhancements.next-session.md`),
+  (`.agent/memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md`),
   the `.agent/memory/operational/repo-continuity.md` large-corpus entry, the collection
   `future/README.md`, and a WS0 note in
   `.agent/plans/agent-tooling/future/agent-tools-architecture-standard.plan.md`.

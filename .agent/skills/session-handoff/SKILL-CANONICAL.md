@@ -269,7 +269,9 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    identity + next-session landing + lane state. Fields (lane state
    section): `Owning plan(s)`, `Current objective`, `Current state`,
    `Blockers / low-confidence areas`, `Next safe step`,
-   `Promotion watchlist`.
+   `Promotion watchlist`. An instruction written here for the next
+   session will be followed as written: before writing one, search the
+   rules and skills for its subject and read what they already require.
 
 4. **Promote or drop short-lived tactical signals.** Tactical coordination
    state lives in the harness task-list, the napkin, and active claims. At

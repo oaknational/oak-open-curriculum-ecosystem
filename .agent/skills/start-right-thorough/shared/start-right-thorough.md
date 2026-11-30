@@ -37,6 +37,8 @@ Read and internalise these documents:
    the host's ADR index (the decision-record directory under `docs/architecture/`).
 
 **Plans must include regularly re-reading and re-committing to these foundation documents.**
+A compaction keeps none of them: a thorough start invoked after one reads them again, and a
+summary of a directive is never read in its place.
 
 For Codex, Gemini, or any other platform that does not auto-load canonical
 rules, read every canonical `.agent/rules/*.md` file listed in

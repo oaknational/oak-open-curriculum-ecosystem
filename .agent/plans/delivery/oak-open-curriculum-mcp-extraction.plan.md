@@ -872,7 +872,7 @@ Amendments:
 The durable home of the rulings below is ADR-227 (the Oak MCP product is
 built in its own repository from packages published here), which carries
 them verbatim; this log and the estate-coordination thread record
-(`.agent/memory/operational/threads/estate-coordination.next-session.md`,
+(`.agent/memory/operational/threads/paused/estate-coordination.next-session.md`,
 §"2026-09-02 ~13:xxZ — FOLD LANDED") are their contemporaneous captures.
 
 - **Owner rulings, verbatim (2026-09-02):** (1) "yes the search app is
