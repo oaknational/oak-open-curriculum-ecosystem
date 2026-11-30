@@ -271,9 +271,10 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-187: Claude Self-Modification Authorisation Cure-Shape](187-claude-self-modification-authorisation-cure-shape.md)
   (WS-8 ratification: C2-near-term + C5-long-term + C4-fallback
   combination with C2/C5 platform-deferred triggers; C1 + C3
-  rejected; C4 operative-in-effect-now; 4 named re-ratification
-  triggers; platform-engagement vehicle as named owner-action;
-  Accepted 2026-05-25)
+  rejected; C4 operative-in-effect-now; five named re-ratification
+  triggers; Accepted 2026-05-25; amended 2026-11-30 — no route to
+  the vendor is opened, by owner direction, and C4 is the standing
+  contract)
 - [ADR-189: Audience-Led Agent Capability Taxonomy](189-audience-led-agent-capability-taxonomy.md)
   (three audience-led categories — repo-working skills, Oak
   developer capabilities, curriculum assistance capabilities —
