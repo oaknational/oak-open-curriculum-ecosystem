@@ -87,8 +87,10 @@ budget mechanics under §New Runbook before adding one.
    `pnpm skills:generate`; **manual edits forbidden**
 3. **Claude settings**: add `Skill(<prefix><name>)` and
    `Skill(<prefix><name>:*)` to `.claude/settings.json` `permissions.allow`
-4. **Verification**: `pnpm skills:check` (adapter drift) and
-   `pnpm portability:check` (permission + canonical frontmatter)
+4. **Verification**: `pnpm skills:check` (adapter drift),
+   `pnpm portability:check` (permission + canonical frontmatter) and
+   `pnpm repo-validators:check` (its `validate-skill-form` leg: the name, the
+   description, a `compatibility` field and any `evals` entry)
 
 Skills are the sole user-and-model-invokable workflow surface; custom
 command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).

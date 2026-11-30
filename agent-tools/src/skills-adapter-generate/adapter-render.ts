@@ -32,13 +32,19 @@ interface AdapterFrontmatter extends SpecPortableFrontmatter {
  * force-quoted by {@link quoteEmittedStrings}.
  *
  * `name` is the prefixed lowercase-hyphen id and `description` is required
- * non-empty prose whose inner quotes would be escaped for no gain. Neither
- * can be a bare scalar of another type without already violating the
- * specification's own field rules — a canonical-contract check (`name`
- * regex, description limits) that does not exist yet, not an emission
- * concern. Stating the rule as an EXEMPTION rather than a key list is
- * deliberate: a spec-portable field added to the schema later is quoted
- * automatically instead of silently missing from a second list.
+ * non-empty prose whose inner quotes would be escaped for no gain. The
+ * serialiser quotes either one where its own YAML version would read it as
+ * another type (`"1e-5"`, `"true"`). A prefixed id whose prefix begins
+ * with a letter is a string in YAML 1.1 and 1.2 alike. Neither field is
+ * checked for what YAML 1.1 alone reads as another type: a description
+ * such as `yes`, `on` or a date is emitted bare, and so is a prefixed id
+ * shaped like a date, which takes a prefix that begins with a digit
+ * (`2026-` before a directory `09-09`). The skill-form validator
+ * (`validators/skill-form/validate-skill-form.ts`) judges a name's form and
+ * length and a description's length and emptiness, never a scalar's type.
+ * Stating the rule as an EXEMPTION rather than a key list is deliberate: a
+ * spec-portable field added to the schema later is quoted automatically
+ * instead of silently missing from a second list.
  */
 const SERIALISER_QUOTED_KEYS: ReadonlySet<string> = new Set(['name', 'description']);
 
