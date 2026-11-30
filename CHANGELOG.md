@@ -1,3 +1,15 @@
+# [1.195.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.194.7...v1.195.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agent-tools:** close the review's gaps in the skill-form validator ([f5550ee](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/f5550ee5429063f4d23627fa15c5aa26f43f782f))
+
+
+### Features
+
+* **agent-tools:** check each skill's form in the build ([8143840](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/8143840e76eef15396567f86a683298b3f2f2c45))
+
 ## [1.194.7](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.194.6...v1.194.7) (2026-11-29)
 
 ## [1.194.6](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.194.5...v1.194.6) (2026-11-28)
