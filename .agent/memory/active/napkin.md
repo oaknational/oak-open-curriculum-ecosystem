@@ -62,3 +62,15 @@ continuity index (pull request 1112).
   product that dropped a trigger file's text would pass. The seat made that mutant by hand
   after giving the conforming estate a trigger file; five tests failed, and the mutant was
   removed.
+- **Two pull requests merged before the read their criteria name was taken** (pull requests
+  1116 and 1118). Criteria 2 and 5 of the node name a documentation reviewer's read. Before
+  each merge the seat checked the reviews, the threads and the deletion sweep, and did not
+  read the node's criteria against the proofs it had commissioned. The seat's advisor review
+  found the gap after both had merged. The read, taken then, found a rule sentence already
+  on the default branch whose remedy could reverse a claim, and five overstatements in a
+  sketch; pull request 1121 cured them.
+- **A cure put the seat's terms inside a sentence attributed to the owner** (pull request
+  1120). Curing a reader's finding in the consolidation skill, the seat replaced two terms of
+  the bulk-act sentence, which ends with a citation of the owner's card. The advisor review
+  found it. The retrospective report of 2026-09-30 held his recorded words on the clause; the
+  sentence took them back, and the seat's two reconciling sentences went after the citation.
