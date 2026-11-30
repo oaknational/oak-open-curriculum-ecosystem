@@ -78,24 +78,14 @@ work. An answer from the owner to anything named to him here is recorded in this
   - No check reads a skill body's length, the two budgets of the rules and skills design, or
     whether a skill has evals. The estate fails each, and a check lands when the estate
     passes it. The counts are in the archived node `skill-and-rule-authoring-standards`.
-  - The eval runner's own reader refuses two of the sixteen eval files
+  - The eval runner's own reader refused two of the sixteen eval files
     (`design-system-usage` and `ui-visual-design`, for a top-level `metadata` key), and no
-    gate applies the runner's schema to an eval file.
+    gate applied the runner's schema to an eval file. Both are cured in pull request 1119:
+    the form validator holds each skill's eval file and trigger file to the runner's readers.
   - A fresh reader found thirteen groups of contradictions in the `consolidate-until-done`
-    skill. The ones that bear on how a pass ends are cured in pull request 1112. These stand
-    in the skill:
-    - item-level dispositions are to be recorded (the anti-patterns, the platform-file step)
-      and are "not a record to persist" (the classification step);
-    - "the reading, paid by the analysts" beside a read that is single-agent;
-    - a stage that stops at a context reservation beside "context readings never stop a
-      seat";
-    - "the first act of a consolidation is to open one raw source" beside the eight grounding
-      steps before it;
-    - smaller pairs: "the whole procedure" beside a wrapper of two other skills; solo
-      grounding applied and then replaced by the team grounding; two verdicts short of
-      complete that are never told apart; three, four and five disposition classes with no
-      mapping between them; "pointer-linked" beside "no provenance pointers"; "owner", "user"
-      and "Director" for the deciding party; and one count named once and never used.
+    skill. The ones that bear on how a pass ends are cured in pull request 1112. The eleven
+    that stood after it are cured in pull request 1120, with what one further fresh read
+    found.
 - Left with the plan or record that owns each, and not asked by this pass: the direction for
   architectural fitness and mutation testing, the decisions of the Practice↔IDE integration
   plane, the `data-sources-governance` policy, the validator direction of
@@ -180,6 +170,18 @@ shared paths are tracked files of this repository; whether each is tracked in th
 estate was not checked. The node's criterion 8 compares this with the same measure taken
 after the carry.
 
+The basis of that measure has a weakness the carrying seat cures. This repository's side was
+the default branch at `db12667d3`. The sibling's side was its checkout on this machine, on
+its default branch at `1608e4cbe`, last pulled on 2026-11-02; its remote was not read, and
+its working tree was not checked for uncommitted work. So the seat that makes the carry
+takes the open again with the report's own script, by ref on both sides: the sibling's
+default branch as fetched before the carry is cut, against `db12667d3` here. The close is
+then taken on the same basis.
+
+An interim measure, taken the same way as the first once todos 3 to 5 were in this tree:
+427 shared files, 97 differing, 5,495 differing lines. The rise of 124 lines is this
+estate's edits with no carry yet.
+
 **Where that node's work stands**, written on 2026-11-30 by the seat that did it. The node
 `consolidation-findings-made-true` has seven todos. The state of each pull request is its own
 on the forge; this says what each carries and what is owed.
@@ -195,15 +197,28 @@ on the forge; this says what each carries and what is owed.
    so item 2 did not return to the owner (criterion 3).
 5. The skill: the pull request that carries this record, `consolidate-until-done` with its one
    fresh read done and cured (criterion 6).
-6. The carry to the sibling estate: not started. It takes four files as they stand on `main`
-   once todos 3 to 5 are merged: the rules `handoff-messages-self-contained` and
-   `records-are-technical-not-emotional`, and the skills `author-skills` and
-   `consolidate-until-done`. Two things are not carried: the directive's change, which is in
-   the host bindings each estate keeps as its own, and the validator, since the sibling's tree
-   holds no skill-form validator (its twelve eval files load in the runner's reader). The
-   carry is one pull request in the sibling estate, made from a session there by that
-   estate's own ceremony. The session that did todos 1 to 5 did not include that
-   repository.
+6. The carry to the sibling estate: not started. It is one pull request in the sibling
+   estate, made from a session there by that estate's own ceremony; the session that did
+   todos 1 to 5 did not include that repository. Each shared file the node changed was
+   compared with the sibling's copy, as that checkout stood, and the carry differs by file:
+   - `consolidate-until-done`: the whole file. The sibling's copy is an earlier state of the
+     same text, with no passage of its own (its 71 lines that this estate lacks are each an
+     older form of a line changed here or in pull request 1112). It still opens a pass with
+     "a counted finish list".
+   - `handoff-messages-self-contained` and `records-are-technical-not-emotional`: the one
+     sentence this node added to each. The two copies of each rule differ in other passages,
+     which this node did not write and does not carry.
+   - `author-skills`: nothing from this node. The sibling's copy has no section "The
+     Standard", which is where this node's sentences sit. That section came with pull request
+     1112, was not carried, and names the skill-form validator, which the sibling's tree does
+     not hold.
+   - `validation-strategy.md`: nothing. The change is in the host bindings, which each estate
+     keeps as its own.
+   - The validator: nothing. The sibling's tree holds no skill-form validator; its twelve
+     eval files load in the runner's reader.
+   On those terms criterion 8 can be met: the whole take of the skill removes the 89 lines it
+   differed by at the open, and the directive's binding and `author-skills` add eight that
+   no carry of this node gives back.
 7. The close: after the carry merges. One pull request with the measure taken again, the
    review-cost rows for every pull request of the node, and the node archived.
 

@@ -47,8 +47,8 @@ continuity index (pull request 1112).
   teammates, this day). Reports from five sub-agents waited while the seat worked on, the
   first for about fifteen minutes, and each arrived at the seat's next turn boundary. The two
   reviewer sub-agents had no
-  message tool and returned their reports in the idle notification. A seat that needs a
-  report before a push ends its turn to receive it.
+  message tool and returned their reports in the idle notification. The seat ended its turn
+  twice that day to receive reports it needed before a push.
 - **The worktree guard read a search pattern as a command**: a `grep` whose pattern was the
   bare word for shell evaluation was refused as "runs a string through eval". The same search
   through the file-reading tool passed. Scope: a session resident in a worktree, this day.
