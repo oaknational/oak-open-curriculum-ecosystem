@@ -44,6 +44,7 @@ table says which.
 | `orientation/working-with-agentic-ai` | A portable primer for people new to working with AI agents, moved here at the owner's word. `AGENT.md`, `CONTRIBUTING.md` and the orientation lens still point people to it, and it is read as a file from this folder. Is it better as a document under `docs/` than as a skill? |
 | `domain-craft/ui-design/visual-comparison` | Written for the front-end workspaces, where work is paused and is to be picked up again. Bring it back when that work resumes; check then whether it is part of `visual-verification`, which stays active. |
 | `ground-truth-evaluation` | Is this a reference of the search workspace's own guide? |
+| `sif` | The Subagent Invocation Framework, with its two instruments inside it at `sif/instruments/`: `the-codex-dialogues` and `codex-helper`. The owner: "it was never finished. I think it could be amazing, but it needs care and thought first". What is the finished design, as one skill with its instruments as references and scripts? |
 | `working-with-graphs` | The MCP app's manual acceptance guide cites this as its doctrine for graph tools. Is it better as a document beside that guide? |
 
 ## Bringing a skill back

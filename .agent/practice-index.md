@@ -229,7 +229,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Change custody            | `change-custody/commit`, `gates`, `pr-lifecycle`, `semantic-merge`, `complex-merge`, `cross-fork-integration`                                                                       |
 | Planning                  | `planning/plan`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
 | Specification             | `specification/specify`, `specification/specify-connection`, `specification/assess-specification`                                                                                                                   |
-| Collaboration             | `comms-channels`, `coordination-fold`, `cut-coordination-branch`, `set-up-worktree-lane`, `inter-practice-collaboration`, `sif`, `the-codex-dialogues`, `codex-helper`                                          |
+| Collaboration             | `comms-channels`, `coordination-fold`, `cut-coordination-branch`, `set-up-worktree-lane`, `inter-practice-collaboration`                                          |
 | Craft                     | `domain-craft/ui-design/visual-verification`, `dependency-currency`, `update-dependencies`, `orientation/under-the-hood`                                    |
 | Product domain (local)    | `ground-truth-design`, `update-bulk-download-schema`, `update-upstream-api-spec`                       |
 

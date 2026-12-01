@@ -1,6 +1,12 @@
 # ADR-180: Codex-Exec Agent Delegation Pattern
 
 **Status**: Accepted 2026-05-12 (Lush Sprouting Thicket session, owner approval)
+
+**Note, 2026-12-01**: the `codex-helper` skill this record names is no longer
+a loaded skill. At the owner's word it sits with the other Sif instruments at
+`.agent/skills-under-assessment/sif/instruments/codex-helper/`, to be assessed with Sif
+as a whole. The `codex exec` delegation pattern this record decides is
+unchanged.
 **Date**: 2026-05-12
 **Amended**: 2026-07-25 — current official Codex documentation now treats
 `codex exec` JSONL and structured output as documented interfaces and exposes
@@ -162,7 +168,7 @@ reach:
   this machine has probed with the current envelope. No version is pinned in the
   repository.
 - **Reads are not bounded.** Anything the owner's account can read can reach the
-  vendor. The [dialogue packet](../../../.agent/skills/the-codex-dialogues/SKILL-CANONICAL.md#the-dialogue-packet),
+  vendor. The [dialogue packet](../../../.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md#the-dialogue-packet),
   the frame a seat composes for each exchange, is the minimisation rule.
 
 This binding is not the deferred `run` subcommand of §2: it has one consumer and

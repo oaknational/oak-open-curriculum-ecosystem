@@ -36,7 +36,7 @@ The cell map, with the estate's instruments placed on it:
 
 | | One-shot | Multi-turn |
 | --- | --- | --- |
-| **Same-vendor** | expert-reviewer fleet, [`cricket`](../cognition/cricket/SKILL-CANONICAL.md), Workflow-fleet legs | named background agents via Agent + SendMessage; session forks |
+| **Same-vendor** | expert-reviewer fleet, [`cricket`](../../skills/cognition/cricket/SKILL-CANONICAL.md), Workflow-fleet legs | named background agents via Agent + SendMessage; session forks |
 | **Cross-vendor** | Cricket Codex legs; `codex exec --json` (the vendor CLI) with `pnpm agent-tools:codex-exec last-message --strict` reading its result, templated by `codex-helper` where the host carries it | `the-codex-dialogues`, where the host carries it |
 
 ## Instrument, not citizen
@@ -57,7 +57,7 @@ Every Sif instrument states these six planks in its own skill; the
 framework defines what each plank must contain. The contract binds at
 adoption:
 `the-codex-dialogues` is the first conforming instrument.
-[`cricket`](../cognition/cricket/SKILL-CANONICAL.md) and `codex-helper`
+[`cricket`](../../skills/cognition/cricket/SKILL-CANONICAL.md) and `codex-helper`
 PRE-DATE the framework and do not yet state all six planks — the cell
 map above routes to them as invocation instruments, but they are not
 claimed as six-plank-conforming; migrating them is a routed follow-on of
@@ -119,7 +119,7 @@ authority to be obeyed.
 ## Routing — which instrument
 
 - A fast conscience check on priority or framing, one bounded exchange,
-  same session: [`cricket`](../cognition/cricket/SKILL-CANONICAL.md).
+  same session: [`cricket`](../../skills/cognition/cricket/SKILL-CANONICAL.md).
 - Delegating a self-contained task for a result, same vendor: a named
   background agent (Agent, then SendMessage) or the reviewer fleet,
   neither of which states the six planks (same-vendor wrappers that
@@ -142,7 +142,7 @@ authority to be obeyed.
 
 **Probe-verified 2026-08-02** (first in OCE), against the pinned
 `codex_cli_version` in
-[`the-codex-dialogues/probe-record.md`](../the-codex-dialogues/references/probe-record.md)
+[`the-codex-dialogues/probe-record.md`](./instruments/the-codex-dialogues/references/probe-record.md)
 (the record
 is the sole holder of the version literal; the runnable probe lives
 beside it, `scripts/probe-codex-mcp-server.mjs`); by plank 2 an

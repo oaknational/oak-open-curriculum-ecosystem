@@ -114,18 +114,17 @@ A skill outside the register is one of three things.
 | Dependency | Read by one other skill, by a sub-agent template or by a test, and by nothing else | A reference file or component of its one reader |
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
-On demand: `plan`, `codex-helper`, `free-play`, the Parallax family, `specify`,
+On demand: `plan`, `free-play`, the Parallax family, `specify`,
 `specify-connection`, `assess-specification`, `user-value`,
-`the-codex-dialogues`, `update-dependencies`, `update-bulk-download-schema`,
+`update-dependencies`, `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 
 `visual-verification` was written for the front-end workspaces. That work
 is paused and is to be picked up again, which is why the skill has not
 been invoked.
 
-Dependency: `sif`, which `the-codex-dialogues` and one unit test read, and
-`ground-truth-design`, which the `ground-truth-designer` sub-agent reads for
-its method.
+Dependency: `ground-truth-design`, which the `ground-truth-designer`
+sub-agent reads for its method.
 
 ## What may change
 
