@@ -1,3 +1,11 @@
+## [1.195.14](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.13...v1.195.14) (2026-12-01)
+
+
+### Bug Fixes
+
+* **agent-tools:** read a concluded check run as finished ([ac1d20d](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ac1d20d56a2826c1a2aa5aa8f55df8c1a8b800e8))
+* **agent-tools:** require a real completion time of a concluded run ([bd37626](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/bd376264ca729ffa874110263def5ef0ea537dc7))
+
 ## [1.195.13](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.12...v1.195.13) (2026-12-01)
 
 ## [1.195.12](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.11...v1.195.12) (2026-12-01)
