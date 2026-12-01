@@ -183,10 +183,13 @@ The seat's note, not the owner's words. The copy came from the rule
 `remove-instance-state-and-personal-names-from-tracked-files` already held his answer of
 2026-11-21, that passages about the sibling estate are removed from this estate's rules and
 skills; pull request 1047 took such sentences out of nineteen rules and kept that rule,
-reworded. The rule still stands: read whole, it also holds lessons about porting code
-between repositories that no other tracked file holds, so removing it is not a bare
-deletion. That plan lists it, with what else still speaks of a second estate, under what is
-still open.
+reworded. The seat first left the rule standing, for the lessons it held about porting code
+between two estates, and kept a private note beside it that called it outdated. The owner,
+2026-12-01, in native chat: "remove the superseded rule, conflicting instructions in place
+of a clean removal is exactly the sort of entropy increasing hack that degrades this code
+base". The rule was removed that day, and with it the sentences in three other rules and
+three skills that told a seat to do something for a second repository. That plan names
+them, and lists what still speaks of a second estate, under what is still open.
 
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 

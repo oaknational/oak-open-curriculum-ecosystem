@@ -15,7 +15,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-11-22
+last_updated: 2026-12-01
 ---
 
 # Remove instance state and personal names from tracked files
@@ -173,28 +173,40 @@ Still open under this plan: the reviewer templates not yet read line by line, an
 places where the restored template bodies are behind this repository's records (both under
 "Found during delivery" above).
 
-Dated note, 2026-11-30. Also still open: text that speaks of a sibling estate. The owner,
-that day, in native chat with the seat Leopard seeks Whisper (89d5c1): "There is no "sibling
-estate", that is utterly outdated guidance". He said it after that seat planned a pull
-request in a second repository from the rule `cross-estate-work-must-reduce-divergence`,
-which oaknational#1047 had kept, reworded.
+Dated note, 2026-11-30, brought up to date on 2026-12-01. Also still open: text that speaks
+of a sibling estate. The owner, 2026-11-30, in native chat with the seat Leopard seeks
+Whisper (89d5c1): "There is no "sibling estate", that is utterly outdated guidance". He said
+it after that seat planned a pull request in a second repository from the rule
+`cross-estate-work-must-reduce-divergence`, which oaknational#1047 had kept, reworded.
 
-- **That rule still stands, and removing it is more than a deletion.** Read whole, it also
-  holds lessons about porting code between repositories that no other tracked file holds: a
-  search of the destination's history for a deliberate removal before text is restored; the
-  type check before the tests on carried code; a carried test file split by cohesion and
-  never trimmed; a gate's directory list computed from the workspace manifest; a search for
-  every importer before a shared module changes. It also holds the owner's sentence of
-  2026-10-14 on one Practice with local instances. Those need a home, or a decision that they
-  go, before the rule does.
-- **Two more by phrase**: the rule `cross-repo-sessions-run-the-join-ceremony` and the skill
-  `inter-practice-collaboration`, which are about work across estates.
-- **By search**: for "sibling estate", "two-estate", "both estates" and the other
-  repository's name, outside the archives, reports and research, the default branch that day
-  matched 86 tracked files: 17 under memory, 15 plans, 14 rules, 14 files of the Practice
-  Core (out of scope below), 12 skills, 3 directives and 11 others. Some of those matches are
-  the wording oaknational#1047 itself put in. They were not read line by line, so the count
-  is of matches and not of passages to change.
+- **That rule was removed on 2026-12-01**, with its adapters and its row in the rules index.
+  The seat had left it standing beside a private note that called it outdated. The owner,
+  that day: "remove the superseded rule, conflicting instructions in place of a clean
+  removal is exactly the sort of entropy increasing hack that degrades this code base". The
+  rule's last text is in the commit `a546c6fc0`.
+- **Removed with it**: the sentences that told a seat to do something for a second
+  repository (pass its docs check, carry a cure there as the same bytes, read its copy, run
+  its tool, search it, regenerate its adapters, port text to it). They were in the rules
+  `lint-after-edit`, `review-feedback-defaults-to-triage` and
+  `records-are-technical-not-emotional`, and in the skills `semantic-merge`,
+  `consolidate-docs` and `author-skills`. One sentence of the records rule, on a record
+  that lands in two estates, was reworded to speak of any record: it is dated, and it holds
+  no "here" and no count without its date. To find them, each line of the rules and skills
+  that matched "both estates", "sibling estate", "each estate", "either estate", "the
+  sibling's", "the twin" or "twin pull request" was read with the lines around it.
+- **Not decided**: the rule `cross-repo-sessions-run-the-join-ceremony`, the skill
+  `inter-practice-collaboration`, and the clause of the rule `record-generalisation-moves`
+  on text taken from a sibling estate. They are about joining another repository's Practice
+  and exchanging text with it. Whether sessions in other repositories still rely on them is
+  the owner's to say.
+- **Left as written** in the rules and skills: a mention inside a dated instance, a
+  quotation of the owner, or a description of this repository's own structure. After the
+  removal the first five of those phrases still match 11 rules and 12 skill files for those
+  reasons, and 3 directives, which were not read.
+- **Not read**: the other files the search of 2026-11-30 matched. That search, for "sibling
+  estate", "two-estate", "both estates" and the other repository's name, outside the
+  archives, reports and research, matched 86 tracked files, among them 17 under memory, 15
+  plans and 14 files of the Practice Core (out of scope below).
 
 ## Out of scope
 
