@@ -1,23 +1,17 @@
 ---
 name: coordination-fold
 classification: active
-description: >-
-  Fold the live coordination branch to main and rotate — the full
-  converge-and-rotate ceremony: ownership-aware dirty-file sweep, merge
-  main in with a stale-capture probe, bot fold PR carrying the
-  product-gravity line, full-condition merge, day-stamped successor cut,
-  branch-labelled surface refresh, rotation broadcast, and a
-  wrap-not-closeout loss scan. Invoked when the rotation rule's 72-hour
-  trigger is reached and rotating now makes sense (the trigger sets no
-  deadline: the owner's word of 2026-12-01), at owner word ("fold and
-  rotate", "converge the coordination branch"), or before any boundary
-  that needs the coordination record durable on main.
+description: "Fold the coordination branch to main and rotate: sweep, merge main in, fold pull request, successor cut, broadcast. Use when the 72-hour trigger is reached or at the owner's word. Not for naming the successor (cut-coordination-branch)."
 ---
 
 # Coordination Fold
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Fold the live coordination branch to main and rotate — the full converge-and-rotate ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line, full-condition merge, day-stamped successor cut, branch-labelled surface refresh, rotation broadcast, and a wrap-not-closeout loss scan. Invoked when the rotation rule's 72-hour trigger is reached and rotating now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold and rotate", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
 Executes the converge-and-rotate shape whose doctrine lives in
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)

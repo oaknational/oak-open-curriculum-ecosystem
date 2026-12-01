@@ -1,6 +1,6 @@
 ---
 name: oak-codex-helper
-description: Invoke Codex as a sub-agent for well-defined tasks using `codex exec`. Provides templates for brief one-shot tasks (no grounding) and longer repo-aware sessions (with oak-start-right-quick). Use when delegating a self-contained task to Codex from Claude Code or from a shell script.
+description: Invoke Codex as a sub-agent with `codex exec`, from templates for a brief one-shot task or a longer repo-aware session. Use when delegating a self-contained task to Codex from Claude Code or a shell script. Not for a dialogue (the-codex-dialogues).
 ---
 
 # Codex Helper (Cross-tool)
