@@ -218,9 +218,10 @@ Before substantive work:
    would spend the reservation, that collision is put to the owner once,
    as a question about which gives way for this job, at its first occurrence. Where the
    owner's launch prompt already answers it, that answer holds for the session the prompt
-   launched and no other. A coordination branch's fold waits for this job:
-   `coordination-branch-rotation` lets a rotation come later for more important work, and
-   the seat says so on the stream. Source: OCE's retrospective of 2026-09-20 on why
+   launched and no other. A coordination branch's fold has no deadline to collide with:
+   under `coordination-branch-rotation` the seat decides at the trigger whether the fold or
+   this job comes first, and says which on the stream. Source: OCE's retrospective of
+   2026-09-20 on why
    its register stayed at twelve for three days.
    Falsifier: a pass that reserved still reaches its directive step over the line.
 
