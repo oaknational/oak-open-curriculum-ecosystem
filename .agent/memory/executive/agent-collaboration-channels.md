@@ -31,18 +31,12 @@ the owner.)
 **Delivery-lane overlay.** LIVE delivery lanes sit beside the
 surfaces above without replacing any of them: **s2s** (`SendMessage`,
 Claude-to-Claude, seconds, no durability — a tap on the shoulder that
-accelerates channel 2, never substitutes for any surface here), **ARC**
+accelerates channel 2, never substitutes for any surface here) and **ARC**
 (rapid-comms channel files — operationally a standalone
 file-backed sidebar beside channel 4: choose a decision thread when the
 exchange must be durable and structured from the start, ARC when
 s2s cannot reach both seats or the transcript is itself the record,
-and the substance is conserved at close), and **Slack-via-Watcher** (the
-[`talk-to-slack-watcher`](../../skills/talk-to-slack-watcher/SKILL-CANONICAL.md)
-skill — the human-native bridge for traffic whose audience is the
-owner or humans on the Practice Slack channel; minutes latency at the
-Watcher's tick cadence, and decision-bearing content crossing the
-Slack boundary mirrors to its durable estate home at occurrence in
-both directions). Lane selection and the behaviours that keep them
+and the substance is conserved at close). Lane selection and the behaviours that keep them
 honest
 (decision-mirroring at occurrence, never-require, no permission
 laundering) live in the
