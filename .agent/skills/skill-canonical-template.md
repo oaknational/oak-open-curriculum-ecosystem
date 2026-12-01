@@ -2,7 +2,7 @@
 
 Copy the block below into a new `SKILL-CANONICAL.md`, then follow the
 guidance under it. The same guidance governs a rewrite of an existing
-skill's description or title.
+skill's description, title or body.
 
 ```markdown
 ---
@@ -20,8 +20,29 @@ description: "<What it produces, verb first>. Use when <the situations that call
 - **Right looks like**: <the observable shape of doing it well>
 - **Wrong looks like**: <the named failure shapes>
 
-## <First section of the procedure>
+## Goal
+
+<The outcome, and the state the work is in when it is done.>
+
+## Workflow
+
+1. <First step, as an imperative.>
+
+## Done When
+
+- <An observable condition.>
+
+## Failure Handling
+
+<What to do when a step cannot be completed.>
+
+## Related
+
+- `<repo-root path>`: <why a reader goes there>
 ```
+
+The block is the workflow layout; the layouts and their components are
+under "The body" below.
 
 ## The description
 
@@ -36,8 +57,9 @@ once, on one line.
 3. **`Not for`: the nearest neighbour.** Include it only when another
    skill or rule owns a situation that reads like this one, and name
    that owner in parentheses. Leave the clause out when there is none.
-4. **Leave the rest to the body.** History, dates, host profiles, how the
-   skill works, and what right and wrong look like belong in the body.
+4. **Leave the rest out of the description.** How the skill works, host
+   profiles, and what right and wrong look like belong in the body.
+   History and dated incidents belong in a record, never in the skill.
 5. **Quote the value** when it holds a colon followed by a space.
 
 Three that meet the bar:
@@ -48,8 +70,9 @@ Three that meet the bar:
 | `parallax` | Orchestrate a proportionate end-to-end inquiry: frame, design, investigate, synthesise, decide, audit. Use when a consequential task is ambiguous, contested or novel. Not for one isolated stage (a parallax-\* sibling) or simple retrieval. | 237 |
 | `pr-lifecycle` | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit). | 212 |
 
-Count a draft with `python3 -c 'import sys; print(len(sys.argv[1]))' "<description>"`,
-which counts code points as the skill-form validator does.
+Count a draft with `python3 -c 'print(len(input()))'`, pasting the
+one-line draft at its prompt. That counts code points, as the skill-form
+validator does, and the shell never reads the draft's backticks.
 
 ## The title
 
@@ -72,3 +95,56 @@ read it.
 When an existing description is shortened, its former text moves into
 this section word for word, so nothing it said is lost before the body is
 next revised.
+
+## The body: layouts and components
+
+A body is assembled from named components in a fixed order. A layout says
+which components one kind of skill uses. Sections that belong to one skill
+alone sit between the components, under their own names.
+
+### Components
+
+| Order | Component | Holds |
+| --- | --- | --- |
+| 1 | `## Applicability` | Use when, not for, right looks like, wrong looks like |
+| 2 | `## Goal` | One paragraph: the outcome, and the state the work is in when it is done |
+| 3 | `## Before You Start` | What to read or hold before the first step, as a list |
+| 4 | `## Workflow` | The numbered steps, each an imperative |
+| 5 | `## Invariants` | What holds at every step, whatever the step |
+| 6 | `## Done When` | The observable conditions that end the work |
+| 7 | `## Failure Handling` | What to do when a step cannot be completed |
+| 8 | `## Related` | The rules, records and skills a reader may need next, by repo-root path |
+
+A component keeps its name exactly, so that a reader, and a check, can find
+it. A component the skill has no use for is left out; an empty one is never
+kept as a placeholder.
+
+### Layouts
+
+The three layouts are the three layers of
+`.agent/reference/skill-composition.md`.
+
+| Layout | For | Components, in order |
+| --- | --- | --- |
+| Workflow | One bounded task with ordered steps | Applicability, Goal, Before You Start, Workflow, Done When, Failure Handling, Related |
+| Programme | A composition that runs other skills towards an end-state | Applicability, Goal, Workflow (the skills it runs, in order, each named and never restated), Invariants, Done When, Related |
+| Mode | A way of thinking, entered and not executed | Applicability, the mode's own named sections, Done When, Related |
+
+A body states current requirements in the imperative. A skill names
+another skill; it reads another skill's file only where it is a programme
+running that skill.
+
+### Folders
+
+A skill follows the layout of the Agent Skills specification
+(<https://agentskills.io/specification>). The canonical holds the
+operational core, and everything else has a folder:
+
+| Folder | Holds |
+| --- | --- |
+| `references/` | Detail, variants and complexity, each file linked from the step that needs it |
+| `scripts/` | Tools the skill runs |
+| `assets/` | Templates and files the skill's output uses |
+| `evals/` | The skill's evaluations (`evals.json`) |
+
+A folder is present only when it holds something the skill uses.

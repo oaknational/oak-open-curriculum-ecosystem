@@ -217,9 +217,7 @@ Each is one pull request.
    template and guidance so that the rewrites are consistent and helpful". The rule
    `skill-naming-and-description-quality` states the bound, the template with its guidance is
    `.agent/skills/skill-canonical-template.md`,
-   and the design's B4 row reads 250 where it read 256. The same change lands the owner's own
-   edit of `.claude/settings.json`, which removes the repository's raised listing share
-   (`skillListingBudgetFraction`), so a session's listing draws on the platform's default.
+   and the design's B4 row reads 250 where it read 256.
 
 ## Out of scope
 

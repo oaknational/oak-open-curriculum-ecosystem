@@ -11,8 +11,8 @@ adapters under `.claude/skills/` and `.agents/skills/` are generated
 by the `agent-tools` skills-adapter generator — edit canonicals,
 never adapters. A new canonical starts from
 [`skill-canonical-template.md`](skill-canonical-template.md), which holds the
-template and the guidance for a skill's description, title and Applicability
-section. Vendored external skills, where the host has any, live
+template and the guidance for a skill's description, title, Applicability
+section and body layout. Vendored external skills, where the host has any, live
 only in the adapter tier, pinned by its `skills-lock.json`.
 
 The canonical definitions here group by concern (a family directory per

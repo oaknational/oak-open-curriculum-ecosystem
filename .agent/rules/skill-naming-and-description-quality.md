@@ -32,10 +32,10 @@ a routing defect to record, not silently accept).
   directory (the open Agent Skills convention the adapter tier
   emits to).
 - **Title**: the canonical's one H1 is the skill's name, its hyphens
-  written as spaces and each word capitalised, so the title a reader
-  meets in the canonical is the title the generated adapter carries.
-  A word with an established written form keeps it (TSDoc, ADR, UI,
-  SIF, ChatGPT). The title has no subtitle and no parenthesis.
+  written as spaces and each word capitalised, so a reader who knows
+  the name knows the title. A word with an established written form
+  keeps it (TSDoc, ADR, UI, SIF, ChatGPT). The title has no subtitle
+  and no parenthesis.
 - **Three optimisation targets**, two in the description and one in
   the body:
   1. **Discovery** (description) — the phrases a session would
