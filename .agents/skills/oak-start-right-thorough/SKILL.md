@@ -1,6 +1,6 @@
 ---
 name: oak-start-right-thorough
-description: "Ground a session thoroughly: foundation documents internalised, one gate at a time from the start. Use for high-risk, cross-workspace, architectural or planning-heavy work. Not for a routine solo task (start-right-quick) or a team (start-right-team)."
+description: "Ground a session thoroughly: foundation documents read, one gate at a time. Use for high-risk, cross-workspace, architectural or planning-heavy work, solo or in a team. Not for a routine solo task (start-right-quick); a team adds start-right-team."
 ---
 
 # Start Right Thorough (Cross-tool)
