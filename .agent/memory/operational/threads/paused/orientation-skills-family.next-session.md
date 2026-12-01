@@ -37,7 +37,7 @@ defined by PDR-112.
   `.agent/plans-backlog-2026-07/sdk-and-mcp-enhancements/active/oak-under-the-hood.plan.md` (the
   reframe; the journal marked it DONE on 2026-06-28).
 - The surfaces as they stand today: the primer skill at
-  `.agent/skills/orientation/working-with-agentic-ai/SKILL-CANONICAL.md`; the one
+  `.agent/skills-under-assessment/orientation/working-with-agentic-ai/SKILL-CANONICAL.md`; the one
   intent-discerning lens at `.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md`
   (renamed from `explain` by `SHA:8c292165b`, "rename explain to Oak: Under the Hood across the
   estate"); the host decision in ADR-202 (`202-orientation-as-one-intent-discerning-lens.md`);

@@ -71,7 +71,7 @@ answer, an overview, or a guided walk that can set up your machine, and meets
 you where you are.
 
 **New to working with AI agents at all?** There is a short, portable
-`working-with-agentic-ai` primer that gives footing before any of this
+[`working-with-agentic-ai` primer](.agent/skills-under-assessment/orientation/working-with-agentic-ai/SKILL-CANONICAL.md) that gives footing before any of this
 repository's specifics — read it first, then come back. Working here does not
 require the fullest agentic delegation: the Practice _enables_ directing a team
 of agents through a structured process, but human-led work with an assistant

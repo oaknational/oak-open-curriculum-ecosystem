@@ -41,10 +41,10 @@ Each operating-procedure skill carries one line under its title:
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
 ```
 
-Three skills are in the register and carry no line. `under-the-hood` is
-served to people by the MCP app and `working-with-agentic-ai` is a portable
-primer, so neither body takes a note about this repository's listing.
-`metacognition` is reached by instruction and is not a procedure.
+Two skills are in the register and carry no line. `under-the-hood` is
+served to people by the MCP app, so its body takes no note about this
+repository's listing. `metacognition` is reached by instruction and is not
+a procedure.
 
 ## A practice is not a procedure
 
@@ -102,7 +102,6 @@ went on that reading.
 | `start-right-thorough` | directive `AGENT`; workflow `start-right-team` |
 | `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |
-| `working-with-agentic-ai` | directive `AGENT` |
 | `wrap` | directive `continuity-practice`, `definition-of-delivery`; workflow `consolidate-docs`, `go`, `session-handoff`, `start-right-team` |
 
 ## The other kinds
