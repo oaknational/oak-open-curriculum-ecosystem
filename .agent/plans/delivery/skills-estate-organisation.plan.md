@@ -295,10 +295,9 @@ with `sif`; (3) names for the three knowledge-loop skills, with the
 suggestions `field-notes`, `checkpoint` and `graduate`. The owner: "Agreed
 on 2 and 3."
 
-**Agent's reading:** the names are `field-notes` (continuous record),
-`checkpoint` (invoked capture) and `graduate` (refinement). The agent asked
-the owner to confirm that reading and had no further word on it when this
-was written.
+The agent then asked the owner to confirm the three names, `field-notes`
+(continuous record), `checkpoint` (invoked capture) and `graduate`
+(refinement). The owner: "Yes, those names are good".
 
 **Direction and value.** "User value is not just about planning, it belongs
 with proportionality in critically assessing the direction and value of
@@ -349,7 +348,9 @@ there".
 
 **A cap.** "let's try capping the total number of custom skills at 35, not
 because it is the right number, but because the constraint itself forces
-reflection on value and meaning".
+reflection on value and meaning". Asked whether the check should be a
+ceiling that ratchets down from the current count or a plain check once the
+count is at 35, the owner: "Ratchet, and 35 as soon as it will pass".
 
 #### What it adds up to (agent)
 
@@ -422,18 +423,28 @@ repoints each reader. Each step is its own small pull request.
 The description standard and the tightened validator bound apply to each
 skill as it is rewritten.
 
-**The cap as a check (agent's proposal).** The count is 53 today, so a
-check that refuses anything over 35 would fail the build at once. The
-proposal is a ceiling the validator enforces that starts at today's count
-and is lowered by each pull request that removes a skill, down to 35, where
-it stays. No pull request can add a skill without removing one or the owner
-raising the number.
+**The cap as a check (agent's design, on the owner's choice of a ratchet).**
+A check that refuses anything over 35 would fail the build while the count is
+above it. So the skill-form validator holds a ceiling. While the ceiling is
+above 35 the count must equal it: a pull request that removes a skill lowers
+the ceiling in the same change, and one that adds a skill fails until it
+removes another or the owner raises the number. At 35 the ceiling stops
+moving and the check is the plain one: no more than 35.
 
 #### Open, for the owner
 
-- Confirmation of the three names, as read above.
-- Whether `under-the-hood`'s description may be rewritten: its text feeds
-  content the MCP app serves, so the change needs sign-off.
+- Nothing at present. The names and the form of the cap are settled above.
+
+**`under-the-hood` (agent's check, 2026-12-01).** The owner asked whether the
+Oak connector still exposes it. It does: the tool answered from the
+production server in session. Its generator strips the skill's frontmatter
+and serves a fixed list of body sections
+(`agent-tools/src/under-the-hood-content-generate/sections.ts`), so the
+skill's description is not served and can be rewritten like any other. Two
+limits hold. The title heading is served, so it stays as written. A new
+heading must be listed as served or excluded, or generation fails. The
+served text also names `oak-wrap`, so the rename of that skill changes
+served content and its pull request regenerates it.
 
 ## Why this shape (first principles, not cowpath)
 

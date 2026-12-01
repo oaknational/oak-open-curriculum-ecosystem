@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 
-/** A form standard a skill is held to, named as the state that meets it. */
+/** A standard a skill, or the estate's count of skills, is held to, named as the state that meets it. */
 type SkillFormStandard =
   | 'frontmatter-readable'
   | 'name-format'
@@ -22,7 +22,8 @@ type SkillFormStandard =
   | 'evals-is-folder'
   | 'evals-json-present'
   | 'evals-json-loads'
-  | 'trigger-validation-loads';
+  | 'trigger-validation-loads'
+  | 'skill-count';
 
 /** What each standard is called in a finding's line. */
 const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
@@ -38,6 +39,7 @@ const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
   'evals-json-present': 'evals folder holding evals.json',
   'evals-json-loads': 'evals.json the eval runner reads',
   'trigger-validation-loads': 'trigger-validation.json the eval runner reads',
+  'skill-count': 'number of skills',
 };
 
 /**
@@ -53,7 +55,7 @@ const REASON_STANDARDS: ReadonlySet<SkillFormStandard> = new Set([
   'trigger-validation-loads',
 ]);
 
-/** One standard one skill breaks, with what an author needs to cure it. */
+/** One standard broken, by one skill or by the count of skills, with what an author needs to cure it. */
 export interface SkillFormFinding {
   /** The file to edit or to create, relative to the repository root. */
   readonly file: string;
