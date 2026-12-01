@@ -12,6 +12,9 @@ description: >-
 
 # Pull Request Lifecycle
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: executes the first slice of the `pr-lifecycle-skill` strategic
 plan (owner-requested). Operationalises
 [`pr-comments-resolve-and-recheck`](../../../rules/pr-comments-resolve-and-recheck.md),

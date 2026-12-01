@@ -223,6 +223,38 @@ Practice skill, not an option. The queue-head order in the same word was
 superseded that day by XPLAT-4. Recorded here on 2026-10-01 from the Director
 records; one instance.
 
+### Amendment 2026-12-01 (owner word, in session): operating-procedure skills, and whether they stay skills
+
+The owner, on skills a session reaches by instruction: "If the built in
+skill metrics are misleading for the operating procedure skills, perhaps
+that indicates they should not be skills. For now, please make sure they are
+labelled as operating procedure, and that we have documentation on what they
+are, why they exist, and what we might do with them in future". The label
+and the documentation are `.agent/reference/operating-procedure-skills.md`
+and the line under each such skill's title. The same day the owner stated
+the direction for every skill: skill-specification compliant, with evals,
+complexity in `references/`, tools in `scripts/` and assets in `assets/`.
+
+What might be done with them, undecided, each with what would settle it:
+
+1. **Keep them as skills, and stop reading invocation counts for them.**
+   The register already says which they are. Settled by: a use measure that
+   counts a path read as well as an invocation.
+2. **Make them a kind.** WS1's KIND vocabulary takes operating procedure as
+   a value, or folds it into `standing-invariant`, so the annotation carries
+   what the label line carries now. Settled by: WS1's vocabulary mint.
+3. **Move the ones that hold every session into a directive-like category**,
+   loaded with the directives and no longer listed as skills. The owner
+   named this for `napkin`: "either it remains a skill, or it moves to a new
+   category, possibly an operational directive". Settled by: the context
+   cost of loading them always, against the cost of a session that skips
+   one; and whether each supported platform can load the category.
+4. **Fold the dependencies into their one reader.** `sif` into
+   `the-codex-dialogues`, `ground-truth-design` into the
+   `ground-truth-designer` sub-agent. Settled by: the owner's assessment of
+   the skills in `.agent/skills-under-assessment/`, which asks the same
+   question of the reviewer companions.
+
 ## Why this shape (first principles, not cowpath)
 
 The estate ratified the machinery already: ADR-221 §6 (concepts as

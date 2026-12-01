@@ -13,6 +13,9 @@ description: >-
 
 # Retrospective
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: a workflow in the
 [skill-composition hierarchy](../../../reference/skill-composition.md).
 Imported and adapted 2026-07-20 from the Resonance estate (a private

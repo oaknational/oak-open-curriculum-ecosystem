@@ -11,6 +11,9 @@ description: >-
 
 # Napkin
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Maintain a per-repo markdown file that tracks mistakes, corrections,
 and patterns that work or don't. Read it before doing anything and
 update it continuously as you work.

@@ -13,6 +13,9 @@ description: >-
 
 # Proportionality
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: the pre-decision sizing gate that runs alongside
 [`concept-exploration`](../concept-exploration/SKILL-CANONICAL.md) and ahead of the
 [`principles.md` decision lenses](../../../directives/principles.md#decision-lenses--order-of-resolution).

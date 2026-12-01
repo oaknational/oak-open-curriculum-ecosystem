@@ -11,6 +11,9 @@ description: >-
 
 # Cricket
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Cricket is the conscience-check panel: a deliberately varied set of fast second opinions about
 whether the primary agent is doing the right work now. It is useful for priority, framing,
 displacement, invented gates, and proportion. It is not an approval gate, and it is not a

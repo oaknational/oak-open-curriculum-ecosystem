@@ -10,6 +10,9 @@ description: >-
 
 # Ticket Management
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Owner ruling (2026-07-27, verbatim): *"we need better scoping and better relationships between
 tickets, that is a thing we do, not a thing that happens to us."* The ticket graph is an authored
 artefact with the same care standard as code: scoped stories, explicit edges, named homes, and a

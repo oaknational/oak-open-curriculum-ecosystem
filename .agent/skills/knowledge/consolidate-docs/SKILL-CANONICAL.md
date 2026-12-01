@@ -8,6 +8,9 @@ description: >-
 
 # Consolidate Docs
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Scope**: **THREAD-SCOPED** (cross-session). This workflow acts on
 artefacts that accumulate across multiple sessions on one or more
 threads — pattern candidates ready to graduate (single-instance

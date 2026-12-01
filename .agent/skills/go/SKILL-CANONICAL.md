@@ -6,6 +6,9 @@ description: Re-ground and structure execution with ACTION/REVIEW/GROUNDING cade
 
 # GO
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 ## Goal
 
 Load `.agent/skills/go/shared/go.md` and enforce its ACTION/REVIEW/GROUNDING cadence in the current session.

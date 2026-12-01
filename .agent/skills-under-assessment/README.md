@@ -13,11 +13,13 @@ skill that comes back moves to the same place.
 No session on the owner's machine had invoked any of these when they
 moved, and nothing a session loads instructed it to read them.
 
-The test is what reads the skill. A skill named by a directive, a rule, an
-active skill, a sub-agent template or a test is operating procedure, and
-stays active however rarely it is invoked. A skill read only by a guide
-for people, or by a pipeline outside the session, moves here, and that
-reader is pointed at the new path. Two are in that second case, and the
+The test is what reads the skill. A skill named by a directive, a rule or a
+session workflow is operating procedure; one read by another active skill,
+a sub-agent template or a test is that reader's dependency. Both stay
+active however rarely they are invoked
+(`.agent/reference/operating-procedure-skills.md`). A skill read only by a
+guide for people, or by a pipeline outside the session, moves here, and
+that reader is pointed at the new path. Two are in that last case, and the
 table says which.
 
 ## What to decide for each

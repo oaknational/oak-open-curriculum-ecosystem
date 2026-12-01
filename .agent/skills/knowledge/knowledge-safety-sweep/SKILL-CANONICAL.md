@@ -11,6 +11,9 @@ description: >-
 
 # Knowledge Safety Sweep
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: extracts the deep loss-scan from
 [`session-handoff`](../../session-handoff/SKILL-CANONICAL.md) (its context-loss scan and metaloss
 exploration) and [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md) (its conservation

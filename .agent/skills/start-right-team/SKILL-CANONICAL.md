@@ -15,6 +15,9 @@ description: >-
 
 # Start Right (Team)
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 ## Environment Classification
 
 Before Mode Selection or any team command, use the tri-state classification in

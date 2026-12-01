@@ -20,6 +20,9 @@ description: >-
 
 # Comms Channels
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Operationalises the owner-directed comms-landscape analysis
 (2026-08-11; see
 [`references/comms-landscape.md`](references/comms-landscape.md) for

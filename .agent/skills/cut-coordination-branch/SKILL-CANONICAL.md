@@ -6,6 +6,9 @@ description: Cut or name a coordination branch with the date + base-sha6 name mi
 
 # Cut Coordination Branch
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 ## Why the name has a suffix
 
 Coordination branches are named `coordination/<UTC date>-<sha6>`, where
