@@ -1,14 +1,10 @@
 ---
 name: author-skills
 classification: active
-description: Create or revise a skill under `.agent/skills/` and render its adapters, to the estate's standard. Use when adding, changing or registering a skill, or deciding whether guidance belongs in one. Not for rules (author-rules).
+description: Create or update repo-local skills and their generated platform adapters, to the estate's standard for a skill's structure, size, content, evals and scripts, with the checks that read each. Use when adding a new skill under `.agent/skills/`, revising an existing skill, registering a skill in the repository's skill indexes, or deciding whether reusable guidance belongs in a skill rather than a rule, command, directive, sub-agent, or plan. Good looks like a description that routes (what the skill does, when to use it, when to leave it alone, what right and wrong look like), an imperative body that states current requirements, and adapters rendered by `pnpm skills:generate`. Bad looks like a hand-written adapter, history or dated incidents in the body, a fact that is true of one checkout only, or a placeholder folder. Not for rules (`author-rules`).
 ---
 
 # Author Skills
-
-## Applicability
-
-Create or update repo-local skills and their generated platform adapters, to the estate's standard for a skill's structure, size, content, evals and scripts, with the checks that read each. Use when adding a new skill under `.agent/skills/`, revising an existing skill, registering a skill in the repository's skill indexes, or deciding whether reusable guidance belongs in a skill rather than a rule, command, directive, sub-agent, or plan. Good looks like a description that routes (what the skill does, when to use it, when to leave it alone, what right and wrong look like), an imperative body that states current requirements, and adapters rendered by `pnpm skills:generate`. Bad looks like a hand-written adapter, history or dated incidents in the body, a fact that is true of one checkout only, or a placeholder folder. Not for rules (`author-rules`).
 
 Create repo-local skills that follow this workspace's
 existing pattern: canonical instructions in `.agent/skills/`,
@@ -102,24 +98,18 @@ line of the standard is the instruction.
 
 ### Size
 
-- `description` is at most 250 characters, each Unicode code point counted once, on
-  one line. That is the estate's bound; the Agent Skills specification allows 1,024.
-  A `compatibility` field, where a skill declares one, is not blank and is at most 500.
+- `description` is at most 250 characters, the estate's bound inside the
+  specification's 1,024 (`.agent/rules/skill-naming-and-description-quality.md`). A
+  `compatibility` field, where a skill declares one, is not blank and is at most 500.
 - `SKILL-CANONICAL.md` stays under roughly 500 lines. A skill heading past that is
   split by responsibility into `references/`. It is never compressed to fit.
 
 ### Content
 
-- The description is the trigger. It says what the skill does, when to use it and,
-  where a near neighbour exists, when to leave it alone
-  (`.agent/rules/skill-naming-and-description-quality.md`).
-- The one H1 is the skill's name, its hyphens written as spaces and each word
-  capitalised, with no subtitle or parenthesis.
-- `## Applicability` sits directly under the title. It expands the description's
-  clauses and says what good and bad look like. It calibrates a reader who has opened
-  the skill and never stands in for the trigger.
-- `assets/skill-canonical-template.md` in this skill's folder is the template for all
-  three, with the guidance for writing each.
+- The description is the trigger, the title is the skill's name, and what good and
+  bad look like sits in the body's `## Applicability` section. The rule
+  `.agent/rules/skill-naming-and-description-quality.md` states all three, and
+  `.agent/skills/skill-canonical-template.md` is the template.
 - The body is imperative. It states current requirements only, and only what is true
   of every checkout (the landing checks of
   `.agent/rules/capability-landing-decision-procedure.md`).
@@ -172,9 +162,8 @@ line of the standard is the instruction.
 - `pnpm docs-validators:check`, which the push hook and CI run, checks the file's
   links and the paths and scripts it cites.
 
-No check reads the estate's 250-character bound, the title, the length of the body,
-the quality of the description, whether a skill has evals, or whether the body says
-the right thing. Those are held by this
+No check reads the length of the body, the quality of the description, whether a
+skill has evals, or whether the body says the right thing. Those are held by this
 skill and by review.
 
 ## Workflow
@@ -190,10 +179,8 @@ make it specific and complete:
 - include the file or workflow context if that helps
 - prefer real trigger phrases over abstract labels
 
-Put trigger information in the frontmatter description, where a
-session reads it before it opens the skill. Say what good and bad
-look like in the body's `## Applicability` section, which expands
-the trigger for a reader who has already opened the skill.
+Put trigger information in the frontmatter description, not
+in a "when to use" section buried in the body.
 
 Ground the skill in concrete examples before writing it.
 List the requests that should trigger it and the jobs it
@@ -237,9 +224,7 @@ Do not add auxiliary docs such as `README.md`,
 
 Canonical skills live under `.agent/skills/`, each in a folder named for the skill, as `SKILL-CANONICAL.md`. Canonicals group by concern in a family directory (`.agent/skills/README.md`), as `<concern>/<name>/` or `<concern>/<domain>/<name>/`; the generated adapters stay flat.
 
-Start from `assets/skill-canonical-template.md` in this skill's folder,
-which carries the frontmatter, the title, the `## Applicability` section
-and the guidance for each. Local frontmatter convention:
+Local frontmatter convention:
 
 ```yaml
 ---

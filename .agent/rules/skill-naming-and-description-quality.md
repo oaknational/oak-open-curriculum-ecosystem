@@ -56,7 +56,7 @@ a routing defect to record, not silently accept).
   has one budget for every skill it lists, and a platform shortens or
   drops descriptions when the listing is over it, so a description
   earns its place by routing and nothing else. The template and its
-  guidance are `.agent/skills/lever-authoring/author-skills/assets/skill-canonical-template.md`.
+  guidance are `.agent/skills/skill-canonical-template.md`.
 
 ## Scope: all three lever corpora (owner rulings, 2026-08-02)
 

@@ -46,7 +46,7 @@ Three that meet the bar:
 | --- | --- | --- |
 | `commit` | Create a conventional commit that passes this repository's hooks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle). | 187 |
 | `parallax` | Orchestrate a proportionate end-to-end inquiry: frame, design, investigate, synthesise, decide, audit. Use when a consequential task is ambiguous, contested or novel. Not for one isolated stage (a parallax-\* sibling) or simple retrieval. | 237 |
-| `author-skills` | Create or revise a skill under `.agent/skills/` and render its adapters, to the estate's standard. Use when adding, changing or registering a skill, or deciding whether guidance belongs in one. Not for rules (author-rules). | 223 |
+| `pr-lifecycle` | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit). | 212 |
 
 Count a draft with `python3 -c 'import sys; print(len(sys.argv[1]))' "<description>"`,
 which counts code points as the skill-form validator does.
