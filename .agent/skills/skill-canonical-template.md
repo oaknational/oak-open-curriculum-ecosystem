@@ -79,7 +79,8 @@ validator does, and the shell never reads the draft's backticks.
 The canonical has one H1, and it is the skill's name: hyphens written as
 spaces, each word capitalised. `user-value` is `# User Value`;
 `start-right-quick` is `# Start Right Quick`. A word with an established
-written form keeps it: `tsdoc` is `# TSDoc`, and a skill named `api-docs` would be `# API Docs`.
+written form keeps it: a skill named `api-docs` would be `# API Docs`, and
+one named `tsdoc-audit` would be `# TSDoc Audit`.
 The title carries no subtitle, dash or parenthesis. What the skill does
 is the description's first sentence.
 

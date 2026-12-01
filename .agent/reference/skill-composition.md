@@ -19,7 +19,7 @@ mapped onto each estate's skill roster.
   sitting: `concept-exploration`, `free-play`, `retrospective`,
   `knowledge-safety-sweep`, `session-handoff`,
   `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
-  `complex-merge`, `gates`, `tsdoc`, and kin. A workflow
+  `complex-merge`, `gates`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared

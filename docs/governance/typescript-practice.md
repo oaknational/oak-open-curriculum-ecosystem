@@ -240,6 +240,42 @@ Compile-time type assertions (e.g. `AssertNoX<T>`)
 are inert unless the resulting type is consumed in a
 binding or type path. Always bind the assertion result.
 
+## Writing TSDoc
+
+Read `tsdoc.json`, the Document Everywhere section of
+[`principles.md`](../../.agent/directives/principles.md), and the TSDoc
+Compliance section of the [tooling reference](../engineering/tooling.md)
+before changing documentation. The
+[`documentation-hygiene`](../../.agent/rules/documentation-hygiene.md) rule
+holds the presence expectation; add
+[`testing-strategy.md`](../../.agent/directives/testing-strategy.md) when
+the behaviour documented is test-facing.
+
+This applies when you add or change a public TypeScript API, fix a
+`tsdoc/syntax` warning or a TypeDoc issue, refactor code whose intent,
+constraints or trade-offs are not obvious, or update a workspace README or
+an ADR beside a code change.
+
+### Where each explanation lives
+
+- **TSDoc** explains API shape, intent, invariants, examples and
+  cross-references, close to the code.
+- **A workspace `README.md`** explains how to use or operate the workspace.
+- **An ADR** captures a significant architectural decision or a boundary
+  change.
+
+Put each concern in its one home and link across the three. The same
+explanation never appears in two of them.
+
+### Checklist
+
+1. Remove non-TSDoc tags such as `@module`.
+2. Replace stale names in TSDoc when a symbol or a concept is renamed.
+3. Check whether the code change also needs a README or an ADR update.
+4. For a non-trivial public API, document `@param` and `@returns`, and add
+   an `@example` where it helps a caller.
+5. Run the lint and docs gates after editing.
+
 ## Common Type Gotchas
 
 See [typescript-gotchas.md](./typescript-gotchas.md) for the
