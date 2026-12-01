@@ -1,6 +1,6 @@
 ---
 name: oak-cross-fork-integration
-description: Integrate the upstream's default branch into this fork as one semantic merge, with generated surfaces rebuilt and fork docs re-trued. Use when a sync carrier exists or is due, or fork docs read stale. Not for branches of one lineage (complex-merge).
+description: Integrate upstream's default branch into this fork as one semantic merge, generated surfaces rebuilt and fork docs re-trued. Use when a sync carrier is due. Not for one lineage's branches (complex-merge) or memory files alone (semantic-merge).
 ---
 
 # Cross Fork Integration (Claude Code)

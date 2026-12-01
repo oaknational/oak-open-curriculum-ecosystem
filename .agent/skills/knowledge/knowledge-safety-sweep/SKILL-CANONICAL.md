@@ -1,7 +1,7 @@
 ---
 name: knowledge-safety-sweep
 classification: active
-description: "Capture durably the knowledge that would be lost if this session's context ended, without closing the seat. Use at the owner's word, at compaction risk, or before a risky operation. Not for a session end (wrap)."
+description: "Capture durably the knowledge that would be lost if this session's context ended, without closing the seat. Use at the owner's word, at compaction risk, before a risky operation, or when a knowledge-heavy arc completes. Not for a session end (wrap)."
 ---
 
 # Knowledge Safety Sweep
