@@ -98,16 +98,18 @@ line of the standard is the instruction.
 
 ### Size
 
-- `description` is at most 1,024 characters. A `compatibility` field, where a skill
-  declares one, is not blank and is at most 500.
+- `description` is at most 250 characters, the estate's bound inside the
+  specification's 1,024 (`.agent/rules/skill-naming-and-description-quality.md`). A
+  `compatibility` field, where a skill declares one, is not blank and is at most 500.
 - `SKILL-CANONICAL.md` stays under roughly 500 lines. A skill heading past that is
   split by responsibility into `references/`. It is never compressed to fit.
 
 ### Content
 
-- The description is the trigger. It says what the skill does, when to use it, when
-  to leave it alone, and what good and bad look like
-  (`.agent/rules/skill-naming-and-description-quality.md`).
+- The description is the trigger, the title is the skill's name, and what good and
+  bad look like sits in the body's `## Applicability` section. The rule
+  `.agent/rules/skill-naming-and-description-quality.md` states all three, and
+  `.agent/skills/skill-canonical-template.md` is the template.
 - The body is imperative. It states current requirements only, and only what is true
   of every checkout (the landing checks of
   `.agent/rules/capability-landing-decision-procedure.md`).
@@ -174,7 +176,6 @@ make it specific and complete:
 
 - say what the skill does
 - say when to use it, and when to leave it alone
-- say what good and bad look like
 - include the file or workflow context if that helps
 - prefer real trigger phrases over abstract labels
 

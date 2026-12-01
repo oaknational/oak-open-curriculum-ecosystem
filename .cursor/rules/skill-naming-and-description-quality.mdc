@@ -1,5 +1,5 @@
 ---
-description: Every skill needs a semantically useful name and a description optimised for discovery, applicability determination (use-when and do-not-use-when), and best/bad-practice examples — apply when creating, renaming, or editing any skill or its description.
+description: Every skill needs a semantically useful name, a title that is its name, and a description of at most 250 characters built for discovery and applicability (use-when and not-for), with right and wrong examples in the body's Applicability section — apply when creating, renaming, or editing any skill, its title or its description.
 alwaysApply: false
 ---
 
