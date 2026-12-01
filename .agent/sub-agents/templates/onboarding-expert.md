@@ -55,7 +55,7 @@ Before reviewing onboarding quality, you MUST also read and internalise these do
 | `.agent/HUMANS.md` | Where a human developer goes instead of the agent infrastructure |
 | `docs/README.md` | Documentation index |
 | `docs/engineering/working-with-this-repo-for-devs.md` | The developer's guide to directing agent work here |
-| `.agent/skills/orientation/working-with-agentic-ai/SKILL-CANONICAL.md` | The newcomer primer on working with agentic AI coding agents |
+| `.agent/skills-under-assessment/orientation/working-with-agentic-ai/SKILL-CANONICAL.md` | The newcomer primer on working with agentic AI coding agents |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Scope and simplicity guardrails |
 
 This table names stable anchors, not an exhaustive path map. Resolve the

@@ -135,9 +135,10 @@ A fresh *"I'm new to agentic AI"* enters the primer first, then forwards into th
 lens via the named edge; every other orientation intent lands on the lens
 directly, with no primer detour.
 
-On a loader platform invoke the skill (`/oak-working-with-agentic-ai`,
-`/oak-under-the-hood`); on a non-loader platform read and follow the canonical
-`.agent/skills/orientation/working-with-agentic-ai/SKILL-CANONICAL.md` or
+The primer is not a loaded skill: read and follow
+`.agent/skills-under-assessment/orientation/working-with-agentic-ai/SKILL-CANONICAL.md`.
+For the lens, on a loader platform invoke the skill (`/oak-under-the-hood`);
+on a non-loader platform read and follow the canonical
 `.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md`.
 
 ## Project Context
