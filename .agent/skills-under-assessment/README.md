@@ -33,7 +33,7 @@ table says which.
 | `reviewer-companions/subagent-architecture` | Is this better as a component of the `subagent-architect` sub-agent? |
 | `lever-authoring/author-skills` | The standard now lives in a rule and a template. Does anything here remain that neither holds? |
 | `lever-authoring/author-rules` | Does the rule-authoring standard belong in a rule and a template, as the skill standard does? |
-| `knowledge/curator-pass` | Consolidate the knowledge-loop skills first: the same thing is said once, in one skill. Does a separate curator pass survive that? |
+| `knowledge/curator-pass` | Moved at the owner's word. Consolidate the knowledge-loop skills first: the same thing is said once, in one skill. Does a separate curator pass survive that? Its surface survey was one of two checks for state left in temporary files; the rule `important-state-not-in-temp-files` now names review alone. |
 | `change-custody/deslop` | Does a platform ability or an official skill now do this? |
 | `distillation` | Does `consolidate-docs` already cover this? |
 | `domain-craft/project-spec-creation` | Do the `specification/` skills and `plan` already cover this? |
