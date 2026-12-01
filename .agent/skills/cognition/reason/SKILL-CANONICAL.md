@@ -1,20 +1,17 @@
 ---
 name: reason
 classification: active
-description: >-
-  Structured outward reasoning for analysis, planning, decisions, diagnosis, and design — a
-  direct-trial-first gate, a decision-relevant value-of-information stop gate, and five firing
-  moves (name the kind, frame the problem not the solution, surface the warrant, decide for
-  reversibility, stress-test) that point to the full grammar of thinking for depth. The outward
-  pair to metacognition's inward reflection. Use when facing a gnarly problem, choice, or
-  analysis; especially when investigation or options keep proliferating and you must decide
-  whether to build and observe, keep analysing, stop, or escalate.
+description: "Reason outward for analysis, planning, a decision, diagnosis or design. Use when it is gnarly, or when investigation or options keep growing and you must choose: build and observe, keep analysing, stop or escalate. Not for reflection (metacognition)."
 ---
 
 # Reason
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Structured outward reasoning for analysis, planning, decisions, diagnosis, and design — a direct-trial-first gate, a decision-relevant value-of-information stop gate, and five firing moves (name the kind, frame the problem not the solution, surface the warrant, decide for reversibility, stress-test) that point to the full grammar of thinking for depth. The outward pair to metacognition's inward reflection. Use when facing a gnarly problem, choice, or analysis; especially when investigation or options keep proliferating and you must decide whether to build and observe, keep analysing, stop, or escalate.
 
 **Governance**: The outward, structured-thinking pair to
 [`metacognition`](../metacognition/SKILL-CANONICAL.md) — metacognition reflects on the thinker

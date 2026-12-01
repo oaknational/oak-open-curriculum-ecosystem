@@ -57,10 +57,25 @@ once, on one line.
 3. **`Not for`: the nearest neighbour.** Include it only when another
    skill or rule owns a situation that reads like this one, and name
    that owner in parentheses. Leave the clause out when there is none.
-4. **Leave the rest out of the description.** How the skill works, host
-   profiles, and what right and wrong look like belong in the body.
-   History and dated incidents belong in a record, never in the skill.
+4. **Keep what routes; leave the rest out.** A session chooses from the
+   description alone: the body and its Applicability section are not
+   shown until the skill is opened. The test for any clause is whether
+   it changes which skill a session picks.
+   - It stays when it is a distinct kind of trigger, a limit on where
+     the skill runs (a host, a seat, a scope), or a near miss.
+   - It goes to the body when it is one quoted instance of a kind
+     already stated, a step, a rule the skill enforces once chosen, or
+     what right and wrong look like.
+   - History and dated incidents belong in a record, never in the skill.
 5. **Quote the value** when it holds a colon followed by a space.
+
+When shortening a description that already exists, list each of its
+`Use when`, `Not for` and host clauses and mark each one kept, folded
+into a broader clause, or moved to the body with the reason. Make room
+by cutting steps, never by cutting a trigger. Add no neighbour the
+former text and the body do not support. Where two skills' bodies claim
+the same situation, report the overlap; a `Not for` clause does not
+settle it.
 
 Three that meet the bar:
 
