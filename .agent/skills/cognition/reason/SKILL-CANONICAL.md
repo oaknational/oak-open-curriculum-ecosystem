@@ -13,6 +13,9 @@ description: >-
 
 # Reason
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: The outward, structured-thinking pair to
 [`metacognition`](../metacognition/SKILL-CANONICAL.md) — metacognition reflects on the thinker
 (inward, "am I about to do the right thing?"); this disciplines the thinking (outward, "how do I

@@ -12,6 +12,9 @@ description: >-
 
 # Concept Exploration
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Convert raw observations into holistic understanding before committing to well-formed options.
 This workflow is the upstream sibling of the decision lenses: it composes
 [`metacognition`](../metacognition/SKILL-CANONICAL.md) inward and

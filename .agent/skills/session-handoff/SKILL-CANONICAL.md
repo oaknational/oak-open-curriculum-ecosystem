@@ -10,6 +10,9 @@ description: >-
 
 # Session Handoff
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Scope**: **SESSION-SCOPED.** This workflow runs at the end of a
 single session and acts on session-scoped artefacts — the session's
 surprises, the session's subjective experience, ADR/PDR candidates

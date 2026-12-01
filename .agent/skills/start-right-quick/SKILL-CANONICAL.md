@@ -16,6 +16,9 @@ description: >-
 
 # Start Right (Quick)
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 ## Goal
 
 Load `.agent/skills/start-right-quick/shared/start-right.md` and enforce

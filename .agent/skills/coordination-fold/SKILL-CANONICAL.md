@@ -16,6 +16,9 @@ description: >-
 
 # Coordination Fold
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Executes the converge-and-rotate shape whose doctrine lives in
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
 — the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The

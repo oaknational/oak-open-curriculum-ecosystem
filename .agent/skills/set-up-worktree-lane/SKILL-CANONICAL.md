@@ -16,6 +16,9 @@ description: >-
 
 # Set Up a Worktree Lane
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: the procedure that composes three rules at the one moment they all
 apply — [`worktree-residency`](../../rules/worktree-residency.md) (where you work and
 how residency is established), [`worktree-hygiene`](../../rules/worktree-hygiene.md)
