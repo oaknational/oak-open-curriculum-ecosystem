@@ -17,7 +17,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-11-16
+last_updated: 2026-12-01
 ---
 
 # Skills-estate organisation
@@ -254,6 +254,186 @@ What might be done with them, undecided, each with what would settle it:
    `ground-truth-designer` sub-agent. Settled by: the owner's assessment of
    the skills in `.agent/skills-under-assessment/`, which asks the same
    question of the reviewer companions.
+
+### Amendment 2026-12-01b (owner word, in session): the estate by purpose, maturity and use
+
+The owner reviewed the 53 active skills and gave direction on most of them.
+This amendment keeps two voices apart. A passage in quotation marks is the
+owner's, verbatim. A passage that begins **Agent's reading** or sits under a
+heading marked "(agent)" is the recording agent's (Jackal seeks Dreamscape,
+3c800c) and is not a ruling.
+
+#### The owner's words
+
+**The knowledge loop.** "Consolidate until done is a workflow rather than a
+skill, but we always want it run to comletion, we never use consolidate on
+its own, until done is really an acceptance criterion of consolidate.
+Perhaps consolidate, consolidate until done could be a single skill, and
+knowledge safety sweep could be combined with the wrap skill which should be
+renamed, I am not sure to what... Basically the wrap skill becomes the
+invoked entry point for rough/immediate understanding, the napkin skill
+which also needs renaming is the autonomous recording of immediate
+information, and the consolidate skill is renamed to reflect the fact that
+it takes the raw/immediate understanding and refines it into mechanisms,
+skills, rules, guidance, patterns, subagents, directives, it puts the
+generally applicable wisdom and knowledge in the Practice and the repo
+specific understanding in the repo, and ADRs and PDRs come into it as well."
+And: "Session handoff is really part of wrap now."
+
+**Agent's reading**, as three stages. The owner said "perhaps" of the two
+merges and was unsure of the names when he wrote this.
+
+| Stage | What it is | Today's skills |
+| --- | --- | --- |
+| Continuous record | Autonomous recording of immediate information | `napkin` |
+| Invoked capture | The entry point for rough, immediate understanding | `wrap`, `session-handoff`, `knowledge-safety-sweep` |
+| Refinement | Raw understanding refined into mechanisms, skills, rules, guidance, patterns, sub-agents and directives; general knowledge to the Practice, repository-specific knowledge to the repository; ADRs and PDRs | `consolidate-docs`, `consolidate-until-done`, with running to completion as the acceptance criterion |
+
+The agent then put three questions to the owner, numbered: (1) the
+specification skills; (2) whether `the-codex-dialogues` goes to assessment
+with `sif`; (3) names for the three knowledge-loop skills, with the
+suggestions `field-notes`, `checkpoint` and `graduate`. The owner: "Agreed
+on 2 and 3."
+
+**Agent's reading:** the names are `field-notes` (continuous record),
+`checkpoint` (invoked capture) and `graduate` (refinement). The agent asked
+the owner to confirm that reading and had no further word on it when this
+was written.
+
+**Direction and value.** "User value is not just about planning, it belongs
+with proportionality in critically assessing the direction and value of
+ongoing or past work, not just future work."
+
+**Specification.** "I am still not really clear on what the three
+specification skills are for." The agent read the three and proposed one
+skill named `specification` with three modes (write, connect, assess). The
+owner: "Agreed on 'specification'."
+
+**Session start.** "Go was an experimental workflow for creating recursive
+loops using only kairos mechanisms. It was incredibly powerful, but has
+since been superseded by loop and goal native mechanisms, move it to
+assessment." And: "Start right is almost always start right team, thorough I
+use when I want a more thoughtful approach, quick was supposed to be a light
+version but I think that can be handled in other ways, the team version
+already handles n=1 sessions".
+
+**Collaboration.** "The collaboration skills need a separate overhaul, and
+some are experimental." "Codex into Sif is fine, then Sif to assessment
+because it was never finished. I think it could be amazing, but it needs
+care and thought first". On `the-codex-dialogues`: "The codex dialogues
+should be part of Sif". "We only need ... one skill about coordination
+branch management".
+
+**Product and local.** "cross-fork-integration is not currently useful, it
+may be in future, but could be moved to general guidance". "Ground truth
+design never worked well, move it to assessment." "We only need one skill
+around dependencies management".
+
+**Cognition.** "Cognition needs an overhaul as we have discussed, including
+retro, although that sits in knowledge loop as much as cognition". Earlier
+the same day, on the Parallax family: "Could we rework the parallax family
+as a single skill with specialist resources and assets?", then "Agreed on
+Parallax, and if some of the stages or jobs are much bigger than others we
+can revisit the conceptual boundaries we divide by", and "should we rename
+parallax -experiment to experimental-design?". On metacognition: "it's not a
+list of constraints or guides, it's a practice that creates fundamental
+changes in the structure of thought in vector based minds (and biological
+ones)", and "metacognition need not stay as a directive, it can become a
+resource in that skill".
+
+**Shared references.** "The .agent/skills/ directory should have a shared
+references folder, and some material currently in directives should move
+there".
+
+**The primer.** "I already signed off on working with agentic ai moving."
+
+**A cap.** "let's try capping the total number of custom skills at 35, not
+because it is the right number, but because the constraint itself forces
+reflection on value and meaning".
+
+#### What it adds up to (agent)
+
+53 active skills become 32: change custody 5, knowledge loop 3, direction
+and value 2, planning 2, specification 1, session start 2, collaboration 4,
+product and local 4, orientation 1, cognition 8. The count follows from the
+direction. It is under the cap of 35, so the cap leaves room for three.
+
+#### Checks run against the repository (agent)
+
+- `sif` has one dependant among live skills, rules, directives and
+  sub-agent templates: `the-codex-dialogues`, which rides it.
+- The file `start-right-quick` wraps, `shared/start-right.md`, is read by
+  `start-right-team`, `start-right-thorough`, `go`, the practice index and
+  about twenty plans. Retiring the skill must keep the file. It is the
+  first candidate for the shared `references/` folder.
+- `go` has one live reader outside its own folder, `docs/README.md`.
+- `session-handoff` is invoked as a step by `wrap`, and is named by two
+  directives, several rules, the practice index, decision records and the
+  workflows `consolidate-docs`, `go` and `start-right-team`. Folding it into
+  the capture skill needs every one of those repointed.
+- `distillation`, already in `.agent/skills-under-assessment/`, describes
+  the path from napkin to distilled to permanent documents. It overlaps
+  the refinement stage and is folded in or deleted when that skill is
+  written.
+- The bodies of `dependency-currency` and `update-dependencies` both claim a
+  routine currency sweep. One skill resolves it.
+- The three specification skills share references, each opens with a
+  section on when to use one of the other two, and two of the three routing
+  failures found by their trigger suites on 2026-12-01 were between them.
+
+#### What the day's work showed (agent)
+
+- **Wiring is not worth.** The assessment area's test asked who reads a
+  skill. By that test `go` stayed active and was labelled operating
+  procedure; the owner, who knows its use, moves it. Whether a skill is
+  finished, works and is used is the owner's judgement. The reader check
+  says only what must be repointed when a skill moves.
+- **Three different things are filed as skills:** procedures in daily use,
+  experiments, and things built before the need was clear. The estate's
+  form does not distinguish them. The assessment area is where the second
+  and third kinds wait.
+- **A description cannot hold every trigger.** Shortening to 250 characters
+  loses routing unless each former clause is tested for whether it changes
+  which skill a session picks. The template now states that test.
+- **Skills carried together are evaluated together.** A change to one
+  description bears on its neighbours' trigger results, and one passing
+  sample is not proof.
+
+#### Order proposed (agent), by reversibility
+
+Every step begins with an inventory of what reads the skills it touches and
+repoints each reader. Each step is its own small pull request.
+
+1. Moves to assessment and to guidance: `go`, `ground-truth-design`,
+   `cross-fork-integration` (to guidance), `codex-helper` and
+   `the-codex-dialogues` into `sif`, and then `sif`.
+2. Merges: `session-handoff` and `knowledge-safety-sweep` with `wrap`;
+   `consolidate-until-done` with `consolidate-docs`; the two coordination
+   branch skills; the two dependency skills; the three specification
+   skills; `start-right-quick` retired with its file kept.
+3. The shared `references/` folder, which needs the adapter generator and
+   the skill validators to recognise a folder under `.agent/skills/` that
+   holds no skill.
+4. Renames of the three knowledge-loop skills, last: `napkin` and `wrap`
+   are named in rules, directives, hooks and settings.
+5. The cognition overhaul and the collaboration overhaul, each its own
+   piece of work.
+
+The description standard and the tightened validator bound apply to each
+skill as it is rewritten.
+
+**The cap as a check (agent's proposal).** The count is 53 today, so a
+check that refuses anything over 35 would fail the build at once. The
+proposal is a ceiling the validator enforces that starts at today's count
+and is lowered by each pull request that removes a skill, down to 35, where
+it stays. No pull request can add a skill without removing one or the owner
+raising the number.
+
+#### Open, for the owner
+
+- Confirmation of the three names, as read above.
+- Whether `under-the-hood`'s description may be rewritten: its text feeds
+  content the MCP app serves, so the change needs sign-off.
 
 ## Why this shape (first principles, not cowpath)
 
