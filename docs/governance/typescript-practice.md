@@ -247,9 +247,9 @@ Read `tsdoc.json`, the Document Everywhere section of
 Compliance section of the [tooling reference](../engineering/tooling.md)
 before changing documentation. The
 [`documentation-hygiene`](../../.agent/rules/documentation-hygiene.md) rule
-holds the presence expectation; add
-[`testing-strategy.md`](../../.agent/directives/testing-strategy.md) when
-the behaviour documented is test-facing.
+holds the presence expectation. Read
+[`testing-strategy.md`](../../.agent/directives/testing-strategy.md) as well
+when the behaviour documented is test-facing.
 
 This applies when you add or change a public TypeScript API, fix a
 `tsdoc/syntax` warning or a TypeDoc issue, refactor code whose intent,
