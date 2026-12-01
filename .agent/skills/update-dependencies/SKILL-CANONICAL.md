@@ -1,26 +1,14 @@
 ---
 name: update-dependencies
 classification: active
-description: >-
-  Update npm dependencies deliberately — summon on "dependabot alert",
-  "pnpm audit findings", "raise a security floor", "dep sweep", "bump a
-  dependency", "pnpm override", or any advisory/currency/forced-bump
-  trigger. Core is the mechanism-decision
-  tree (in-range lockfile refresh → package.json bump → override floor,
-  in that order; existing floors are RAISED, never twinned)
-  plus a verification tail proving floors bind and the fix survives a
-  lockfile rebuild. Do NOT use for github-actions version bumps
-  (Dependabot owns those), and never accept a Dependabot npm PR (its
-  resolver trips minimumReleaseAge — unmergeable here).
-  Failure shapes it prevents: an open floor silently adopting
-  an unreviewed major; loosening or removing a floor to make install
-  pass; crossing a held major (live hold list in build-system.md);
-  hand-editing pnpm-lock.yaml; trusting one advisory instrument's
-  count as the whole picture. For a `package.json` project outside
-  this estate, the bundled script reports and applies safe upgrades.
+description: "Update an npm dependency: lockfile refresh, then bump, then override floor, proved to bind. Use for a Dependabot alert, audit finding, security floor or single bump. Not for a whole-estate pass (dependency-currency) or GitHub Actions versions."
 ---
 
 # Update Dependencies
+
+## Applicability
+
+Update npm dependencies deliberately — summon on "dependabot alert", "pnpm audit findings", "raise a security floor", "dep sweep", "bump a dependency", "pnpm override", or any advisory/currency/forced-bump trigger. Core is the mechanism-decision tree (in-range lockfile refresh → package.json bump → override floor, in that order; existing floors are RAISED, never twinned) plus a verification tail proving floors bind and the fix survives a lockfile rebuild. Do NOT use for github-actions version bumps (Dependabot owns those), and never accept a Dependabot npm PR (its resolver trips minimumReleaseAge — unmergeable here). Failure shapes it prevents: an open floor silently adopting an unreviewed major; loosening or removing a floor to make install pass; crossing a held major (live hold list in build-system.md); hand-editing pnpm-lock.yaml; trusting one advisory instrument's count as the whole picture. For a `package.json` project outside this estate, the bundled script reports and applies safe upgrades.
 
 **Governance**: the knowledge home is
 [`docs/engineering/build-system.md` §Dependency updates](../../../docs/engineering/build-system.md)
