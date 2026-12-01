@@ -63,7 +63,7 @@ it. Procedures enter it at their moments of judgement.
 The register starts from a computation and ends with a reading. The
 candidates are every skill that a file under `.agent/directives/` or
 `.agent/rules/`, or one of the session workflows (`start-right-quick`,
-`start-right-thorough`, `start-right-team`, `go`, `session-handoff`,
+`start-right-thorough`, `start-right-team`, `session-handoff`,
 `consolidate-docs`, `wrap`), names by path, by adapter name or by its name
 in backticks. A name can be an instruction or a passing mention, so each
 candidate that rested on a rule alone was read: it stays when the rule
@@ -77,7 +77,7 @@ went on that reading.
 | `comms-channels` | workflow `consolidate-docs`, `start-right-team` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
 | `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-director` |
-| `consolidate-docs` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; workflow `go`, `session-handoff`, `start-right-quick`, `start-right-thorough`, `wrap` |
+| `consolidate-docs` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; workflow `session-handoff`, `start-right-quick`, `start-right-thorough`, `wrap` |
 | `consolidate-until-done` | directive `continuity-practice`; rule `permanent-doc-is-the-consolidation-record` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
@@ -85,7 +85,6 @@ went on that reading.
 | `cut-coordination-branch` | rule `coordination-branch-rotation` |
 | `dependency-currency` | directive `secops` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
-| `go` | a session-boot and cadence workflow itself |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `knowledge-safety-sweep` | workflow `wrap` |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right-quick`, `wrap` |
@@ -95,14 +94,14 @@ went on that reading.
 | `reason` | directive `metacognition`, `principles`; workflow `start-right-quick`, `start-right-thorough`, `wrap` |
 | `retrospective` | workflow `wrap` |
 | `semantic-merge` | directive `continuity-practice`; rule `pre-merge-divergence-analysis`, `worktree-hygiene` |
-| `session-handoff` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more; workflow `consolidate-docs`, `go`, `start-right-team`, `wrap` |
+| `session-handoff` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more; workflow `consolidate-docs`, `start-right-team`, `wrap` |
 | `set-up-worktree-lane` | directive `cloud-environment-routing`; rule `bot-identity-on-third-party-systems` |
-| `start-right-quick` | directive `AGENT`, `continuity-practice`; workflow `go`, `session-handoff`, `start-right-team`, `start-right-thorough` |
+| `start-right-quick` | directive `AGENT`, `continuity-practice`; workflow `session-handoff`, `start-right-team`, `start-right-thorough` |
 | `start-right-team` | directive `AGENT`; rule `comms-all-channels-watcher`, `handoff-messages-self-contained` and 5 more; workflow `session-handoff`, `start-right-quick`, `wrap` |
 | `start-right-thorough` | directive `AGENT`; workflow `start-right-team` |
 | `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |
-| `wrap` | directive `continuity-practice`, `definition-of-delivery`; workflow `consolidate-docs`, `go`, `session-handoff`, `start-right-team` |
+| `wrap` | directive `continuity-practice`, `definition-of-delivery`; workflow `consolidate-docs`, `session-handoff`, `start-right-team` |
 
 ## The other kinds
 
@@ -123,8 +122,7 @@ On demand: `plan`, `free-play`, the Parallax family, `specify`,
 is paused and is to be picked up again, which is why the skill has not
 been invoked.
 
-Dependency: `ground-truth-design`, which the `ground-truth-designer`
-sub-agent reads for its method.
+Dependency: none at present.
 
 ## What may change
 
