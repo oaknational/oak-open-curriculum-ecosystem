@@ -3,16 +3,14 @@ name: visual-verification
 classification: active
 concern: domain-craft
 domain: ui-design
-description: >-
-  Produce and read rendered proof (screenshots, focus-state renders,
-  DOM-fact echoes) for any verdict on visual work — layout, rendering,
-  theming, or interaction behaviour. Use before claiming a visual
-  surface renders correctly, before and after curing a visual defect,
-  after placement or order changes, and before telling the owner a
-  visual deliverable is done. Runs the design-showcase visual probe.
+description: "Produce and read rendered proof (screenshots, focus renders, DOM facts) for a verdict on visual work. Use before claiming a surface renders right, before and after curing a visual defect, after placement or order changes, and before calling it done."
 ---
 
 # Visual Verification
+
+## Applicability
+
+Produce and read rendered proof (screenshots, focus-state renders, DOM-fact echoes) for any verdict on visual work — layout, rendering, theming, or interaction behaviour. Use before claiming a visual surface renders correctly, before and after curing a visual defect, after placement or order changes, and before telling the owner a visual deliverable is done. Runs the design-showcase visual probe.
 
 Rendered proof for design verdicts: how to produce, read, and pair the
 artefacts that PDR-138 and the `visual-verdicts-require-rendered-proof`

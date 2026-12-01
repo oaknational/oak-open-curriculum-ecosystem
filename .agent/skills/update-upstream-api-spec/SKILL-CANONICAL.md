@@ -1,26 +1,14 @@
 ---
 name: update-upstream-api-spec
 classification: active
-description: >-
-  Align the estate to a changed upstream Oak Open Curriculum API
-  (OpenAPI) spec — summon on "upstream spec changed", "schema drift
-  check fired", "refresh the schema cache", "sdk-codegen refresh", a
-  failing correction-layer removal-condition test after an upstream
-  deploy, or an upstream changelog entry. Drives the owning runbooks:
-  characterise the drift first-hand (doc-only vs structural, additive
-  vs consumer-breaking), refresh deliberately, treat correction-layer
-  test failures as lifecycle signals, re-attest the MCP content audit,
-  verify the served descriptions, and route upstream falsehoods as bug
-  reports. Do NOT use for the bulk-download surface (that is
-  update-bulk-download-schema) or for building new tools against an
-  unchanged spec. Failure shapes it exists to prevent: hand-editing
-  generated files, blind expectation edits on red sentinel tests,
-  loosening validation to make upstream drift pass, and skipping the
-  content-audit re-attestation so the served surface silently diverges
-  from its reviewed record.
+description: "Align the estate to a changed upstream API spec. Use when the spec or its changelog changes, the drift check fires, a schema or codegen refresh is due, or a correction test fails after a deploy. Not for bulk downloads or tools on an unchanged spec."
 ---
 
-# Update the upstream Oak API spec alignment
+# Update Upstream API Spec
+
+## Applicability
+
+Align the estate to a changed upstream Oak Open Curriculum API (OpenAPI) spec — summon on "upstream spec changed", "schema drift check fired", "refresh the schema cache", "sdk-codegen refresh", a failing correction-layer removal-condition test after an upstream deploy, or an upstream changelog entry. Drives the owning runbooks: characterise the drift first-hand (doc-only vs structural, additive vs consumer-breaking), refresh deliberately, treat correction-layer test failures as lifecycle signals, re-attest the MCP content audit, verify the served descriptions, and route upstream falsehoods as bug reports. Do NOT use for the bulk-download surface (that is update-bulk-download-schema) or for building new tools against an unchanged spec. Failure shapes it exists to prevent: hand-editing generated files, blind expectation edits on red sentinel tests, loosening validation to make upstream drift pass, and skipping the content-audit re-attestation so the served surface silently diverges from its reviewed record.
 
 The Cardinal Rule promises that `pnpm sdk-codegen` + `pnpm build`
 realign every workspace when the upstream OpenAPI spec changes. This
