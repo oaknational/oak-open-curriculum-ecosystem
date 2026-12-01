@@ -50,8 +50,10 @@ contributor installs for themselves, so the vendor's updates reach it directly.
   repository's own `oak-author-skills` skill, which holds the local standard.
 - **MCP server and app development**: `mcp-server-dev@claude-plugins-official`,
   enabled by the tracked settings.
-- **MCP server inspection**: the `mcpjam` server in the tracked `.mcp.json`,
-  which connects to a target server and lists and calls its tools.
+- **MCP server inspection**: MCPJam, which `pnpm install` provides
+  (`pnpm exec mcpjam <command>`). Its companion `mcp-inspector` skill has no
+  official plugin, so each contributor who wants it installs it at the machine
+  level; [Setup](setup.md) gives both commands.
 
 ## Forbidden / out-of-scope tooling
 

@@ -61,12 +61,10 @@ SOURCES; it does not waive
 which still fires at every adoption moment.
 
 The installer channel is for a skill that no official plugin or connector
-carries (owner ruling 2026-12-01, given in OCE, verbatim: "Any skill that
-could come from an official plugin or connector should be removed"). Where a
-vendor publishes its skills through a harness vendor's official marketplace
-or connector, each contributor installs that plugin or connector, the estate
-tracks no copy, and the host's contributor documentation lists the suggested
-ones (OCE: `docs/engineering/mcp-servers-for-contributors.md` §Vendor skills).
+carries. Where a vendor publishes its skills through a harness vendor's
+official marketplace or connector, each contributor installs that plugin or
+connector, the estate tracks no copy, and the host's contributor
+documentation lists the suggested ones.
 
 ## Overlap and de-duplication (owner ruling 2026-08-03)
 
