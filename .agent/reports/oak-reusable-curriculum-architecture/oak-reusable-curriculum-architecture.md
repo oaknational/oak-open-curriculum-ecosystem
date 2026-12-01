@@ -1113,7 +1113,7 @@ contract supplies meaning, portability and truth.
 ### Local doctrine and evidence
 
 - [Decision principles](../../../.agent/directives/principles.md)
-- [Graph doctrine](../../../.agent/skills/working-with-graphs/SKILL-CANONICAL.md)
+- [Graph doctrine](../../../.agent/skills-under-assessment/working-with-graphs/SKILL-CANONICAL.md)
 - [Verify data supports shape before building](../../../.agent/rules/verify-data-supports-shape-before-building.md)
 - [ADR-086: vocab-gen graph export](../../../docs/architecture/architectural-decisions/086-vocab-gen-graph-export-pattern.md)
 - [ADR-173: graph-stack topology](../../../docs/architecture/architectural-decisions/173-graph-stack-topology.md)

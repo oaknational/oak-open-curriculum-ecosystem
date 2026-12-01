@@ -303,7 +303,7 @@ context from Section 3.
 
 The four anchored graph tools. Acceptance is the **`working-with-graphs`
 doctrine** (see the
-[skill](../../../.agent/skills/working-with-graphs/SKILL-CANONICAL.md)): every
+[document](../../../.agent/skills-under-assessment/working-with-graphs/SKILL-CANONICAL.md)): every
 response uses **structural bounds only** (anchors / depth or membership /
 granularity), is
 **complete within its bound**, reports **honest windows** (`hasMore`, totals),
@@ -588,7 +588,7 @@ to prove the absence contract (expect JSON-RPC `-32601`).
 - [MCP primitives: intention and intended audience](./mcp-primitives-intention-and-audience.md)
 - [Milestone Release Runbook](../../../docs/engineering/milestone-release-runbook.md) — severity model + go/no-go
 - [Operations runbooks index](../../../docs/operations/README.md)
-- [`working-with-graphs` skill](../../../.agent/skills/working-with-graphs/SKILL-CANONICAL.md) — graph-tool acceptance doctrine
+- [`working-with-graphs`](../../../.agent/skills-under-assessment/working-with-graphs/SKILL-CANONICAL.md) — graph-tool acceptance doctrine
 - [ADR-058 context grounding](../../../docs/architecture/architectural-decisions/058-context-grounding-for-ai-agents.md)
 - [ADR-123 MCP primitives](../../../docs/architecture/architectural-decisions/123-mcp-server-primitives-strategy.md)
 - [ADR-121 quality-gate surfaces](../../../docs/architecture/architectural-decisions/121-quality-gate-surfaces.md) — this guide replaced the retired `pnpm smoke:remote` harness.

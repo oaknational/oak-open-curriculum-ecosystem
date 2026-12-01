@@ -207,8 +207,7 @@ so the narrow grep matches the observed failure mode. Extend the
 regex if a non-`/tmp/` instance surfaces.
 
 A future repo-invariant validator should encode this grep as a
-structural test. Until then, the discipline is review-time + the
-curator-pass's own surface survey.
+structural test. Until then, the discipline is review-time.
 
 ## Forbidden
 

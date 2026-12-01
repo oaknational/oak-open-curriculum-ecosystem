@@ -816,7 +816,7 @@ This repository's part is complete when:
 ## Primary local evidence
 
 - [Decision principles](../../../.agent/directives/principles.md)
-- [Graph doctrine](../../../.agent/skills/working-with-graphs/SKILL-CANONICAL.md)
+- [Graph doctrine](../../../.agent/skills-under-assessment/working-with-graphs/SKILL-CANONICAL.md)
 - [Verify data supports shape before building](../../../.agent/rules/verify-data-supports-shape-before-building.md)
 - [Bulk schema snapshot](../../../apps/oak-search-cli/bulk-downloads/schema.json)
 - [Bulk manifest](../../../apps/oak-search-cli/bulk-downloads/manifest.json)
