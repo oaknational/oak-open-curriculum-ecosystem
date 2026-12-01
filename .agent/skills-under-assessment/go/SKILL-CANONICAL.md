@@ -6,20 +6,17 @@ description: "Re-ground the session and structure execution in an action, review
 
 # Go
 
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
 ## Applicability
 
 Re-ground and structure execution with ACTION/REVIEW/GROUNDING cadence. Use when the user asks to go, re-ground work mid-session, or explicitly apply the GO workflow to structure task execution with periodic self-assessment.
 
 ## Goal
 
-Load `.agent/skills/go/shared/go.md` and enforce its ACTION/REVIEW/GROUNDING cadence in the current session.
+Load `.agent/skills-under-assessment/go/shared/go.md` and enforce its ACTION/REVIEW/GROUNDING cadence in the current session.
 
 ## Workflow
 
-1. Read `.agent/skills/go/shared/go.md`.
+1. Read `.agent/skills-under-assessment/go/shared/go.md`.
 2. Follow the grounding step: read `.agent/skills/start-right-quick/shared/start-right.md` and all linked directives.
 3. Read the session-continuation prompt under `.agent/prompts/` when one exists and bears on the
    active workstream; then identify and state the current plan and its intent. If the plan,

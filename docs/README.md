@@ -115,5 +115,4 @@ For semantic search specific documentation:
 
 ## Additional Resources
 
-- [GO workflow](../.agent/skills/go/shared/go.md) - Grounding workflow for structured task execution (ACTION/REVIEW cadence)
 - [SDK README](../packages/sdks/oak-curriculum-sdk/README.md) - SDK generation and exports
