@@ -36,7 +36,7 @@ a reference and never creates a commit.
 
 - **The owner**: the fork's relationship to upstream is observable in the Actions tab and never
   depends on a vendor's credit or on the owner's hands.
-- **Seats**: `origin/main` is a trustworthy upstream reference for the cross-fork skill's step 1
+- **Seats**: `origin/main` is a trustworthy upstream reference for the cross-fork guide's step 1
   and for comparison, without a per-seat fetch of the parent.
 - **The carrier workflow**: reads the fork's own `main`, so it never names or touches upstream.
 
@@ -213,7 +213,7 @@ workflow is inert until the file lands.
 2. After the file lands, read the workflow state (decision 10) and `gh workflow enable` it if it
    is anything but `active`; then one dispatch, read against criterion 1, before relying on the
    schedule. Nothing here waits on the owner: the gate above is already cleared.
-3. Re-true the cross-fork skill's step 1 to name this workflow as the mirror's producer, and
+3. Re-true the cross-fork guide's step 1 to name this workflow as the mirror's producer, and
    the thread record's continuity line.
 
 ## Review dispositions

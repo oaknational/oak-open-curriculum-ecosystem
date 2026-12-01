@@ -102,7 +102,7 @@ command removes the one step that had no tool.
 3. **#357.** Read the skill for usefulness against the estate's existing report and prose
    surfaces; land it (generate the adapters, run the suite the authoring contract requires, mark
    ready, merge) or close it with the reason.
-4. **#361.** The mirror has moved past the carrier's head: the `cross-fork-integration` skill's
+4. **#361.** The mirror has moved past the carrier's head: the `cross-fork-integration` guide's
    step 1 replaces the carrier, then integrates it (the two-parent merge, the generated surfaces,
    the premise sweep, the round, the door). If the replacement opens a new carrier, the stale one
    closes with its receipt.

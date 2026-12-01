@@ -35,7 +35,7 @@ path or a missing one fails by name.
 ## User groups and value
 
 - **The seat landing a sync** proves the tree in one command and reads a named
-  surplus instead of a number; the skill's step 9 becomes a check.
+  surplus instead of a number; the guide's step 9 becomes a check.
 - **The Director** reads a green validator as the landing fact and a red one as a
   named divergence to route.
 - **The owner** sees the fork's identity as an enumerated, regenerable diff — the
@@ -83,14 +83,14 @@ path or a missing one fails by name.
 2. An added stray file under an allowed directory and a removed manifest member each
    fail the validator by name. Proof: `repo-safe` — unit tests over an in-memory
    diff listing and manifest fixtures, no IO.
-3. The skill's step 9 names the validator and no longer carries the count sentence.
+3. The guide's step 9 names the validator and no longer carries the count sentence.
    Proof: `repo-safe` — the skill's projection check and a read on the landing PR.
 
 ## Todos (optional; proofs on todos optional)
 
 1. The manifest, seeded from the measured 2026-09-09 diff, with the validator and
    its fixtures; one PR.
-2. The skill's step 9 re-pointed; rides todo 1's PR or the next skill amendment.
+2. The guide's step 9 re-pointed; rides todo 1's PR or the next guide amendment.
 
 ## Out of scope
 
