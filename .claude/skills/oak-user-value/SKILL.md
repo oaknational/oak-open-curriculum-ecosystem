@@ -1,6 +1,6 @@
 ---
 name: oak-user-value
-description: "Express, implement and assess the use value of a service, product, tool, API or component: who uses it, to accomplish what, under which conditions, with what evidence. Use when a backlog, user stories, journeys, acceptance criteria or user research leave the usefulness, or its contribution across levels, unclear. Good: connect a consumer's purpose to a bounded guarantee and appropriate evidence. Bad: rename features as needs, or treat local correctness as proven wider benefit. Not for implementing a settled contract (engineering methods), experiment design (parallax-design-experiment) or scheduling (plan)."
+description: "State, implement and assess what a service, product, API or component is useful for: who uses it, to do what, under which conditions, on what evidence. Use when stories or criteria leave usefulness unclear. Not for obligations (specify)."
 ---
 
 # User Value (Claude Code)

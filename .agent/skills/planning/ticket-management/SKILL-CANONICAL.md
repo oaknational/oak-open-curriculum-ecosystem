@@ -1,17 +1,17 @@
 ---
 name: ticket-management
 classification: active
-description: >-
-  Author and curate the ticket graph deliberately — scoping, relationships, milestone homes, and
-  the standing curation sweep. Use when minting any ticket, deferring or sequencing work, wiring
-  blockedBy chains, placing milestone homes, or when the graph has grown dense enough that only
-  its authors can navigate it. The graph is authored, not endured.
+description: "Author and curate the ticket graph: one story per ticket, explicit relationships, milestone homes, the curation sweep. Use when minting, deferring or sequencing a ticket, wiring blockers, or when the graph is hard to read. Not for plans (plan)."
 ---
 
 # Ticket Management
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Author and curate the ticket graph deliberately — scoping, relationships, milestone homes, and the standing curation sweep. Use when minting any ticket, deferring or sequencing work, wiring blockedBy chains, placing milestone homes, or when the graph has grown dense enough that only its authors can navigate it. The graph is authored, not endured.
 
 Owner ruling (2026-07-27, verbatim): *"we need better scoping and better relationships between
 tickets, that is a thing we do, not a thing that happens to us."* The ticket graph is an authored

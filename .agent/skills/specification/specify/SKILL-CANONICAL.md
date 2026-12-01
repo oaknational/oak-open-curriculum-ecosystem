@@ -1,24 +1,14 @@
 ---
 name: specify
 classification: active
-description: >-
-  Define, repair or revise a bounded specification of a named subject: what it
-  must do, preserve or permit, under which conditions, on whose authority, with
-  what evidence. Use when a service, product, API, component, data set, agent
-  behaviour or exploratory project needs its obligations and permitted
-  variation made precise, or when a change to one must be traced through the
-  records that rely on it. Good: one concrete case and its adverse cases, then
-  observable obligations with their conditions, failure behaviour and evidence
-  plan, sized to the subject. Bad: a template stack for a tiny unit, a promise
-  written as a hypothesis or a hypothesis written as a promise, or a large
-  service context copied into every dependency. Not for deciding whether
-  something is useful (user-value), whether two specified things work together
-  (specify-connection), whether evidence justifies a use (assess-specification),
-  scheduling delivery (plan) or implementing a settled contract (engineering
-  methods).
+description: "Define or revise a bounded specification of a named subject: what it must do, preserve or permit, under which conditions. Use when obligations or a contract need making precise. Not for whether two specified things work together (specify-connection)."
 ---
 
-# Specify a subject's obligations and permitted variation
+# Specify
+
+## Applicability
+
+Define, repair or revise a bounded specification of a named subject: what it must do, preserve or permit, under which conditions, on whose authority, with what evidence. Use when a service, product, API, component, data set, agent behaviour or exploratory project needs its obligations and permitted variation made precise, or when a change to one must be traced through the records that rely on it. Good: one concrete case and its adverse cases, then observable obligations with their conditions, failure behaviour and evidence plan, sized to the subject. Bad: a template stack for a tiny unit, a promise written as a hypothesis or a hypothesis written as a promise, or a large service context copied into every dependency. Not for deciding whether something is useful (user-value), whether two specified things work together (specify-connection), whether evidence justifies a use (assess-specification), scheduling delivery (plan) or implementing a settled contract (engineering methods).
 
 A specification is an attributable, versioned account of what an intended subject must do, preserve
 or permit, and what stays free, under stated conditions. This skill writes one, repairs one or revises

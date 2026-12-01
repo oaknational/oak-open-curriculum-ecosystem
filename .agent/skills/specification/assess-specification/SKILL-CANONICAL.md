@@ -1,24 +1,14 @@
 ---
 name: assess-specification
 classification: active
-description: >-
-  Judge a specification at an exact revision for a named reliance:
-  discussion, implementation, integration, operation or a stated claim. Use
-  when asked whether this record and evidence justify this use, or whether a
-  revision is ready. Takes the revision, the reliance scope and the evidence;
-  returns findings by class (material omission, false assurance, misclassified
-  claim, stale or missing evidence, unauthorised readiness, unresolved unknown)
-  and one scoped disposition with its conditions, next action, acceptance
-  authority and reassessment trigger. Good: criteria derived from the intended
-  use, a small case passed without ceremony, a seeded defect and a stale
-  result found and named. Bad: readiness awarded for a use not assessed,
-  independence the assessor lacks, the target repaired during assessment, or a
-  green check read as adequacy. Not for writing or revising the record
-  (specify), analysing a seam (specify-connection), usefulness (user-value) or
-  an evidence audit under Parallax's dispositions (parallax-audit).
+description: "Judge whether a specification and its evidence at an exact revision justify a named use. Use when asked if a record is ready to rely on, or its evidence supports its claim. Not for writing it (specify) or auditing an inquiry (parallax-audit)."
 ---
 
-# Assess a specification for a named reliance
+# Assess Specification
+
+## Applicability
+
+Judge a specification at an exact revision for a named reliance: discussion, implementation, integration, operation or a stated claim. Use when asked whether this record and evidence justify this use, or whether a revision is ready. Takes the revision, the reliance scope and the evidence; returns findings by class (material omission, false assurance, misclassified claim, stale or missing evidence, unauthorised readiness, unresolved unknown) and one scoped disposition with its conditions, next action, acceptance authority and reassessment trigger. Good: criteria derived from the intended use, a small case passed without ceremony, a seeded defect and a stale result found and named. Bad: readiness awarded for a use not assessed, independence the assessor lacks, the target repaired during assessment, or a green check read as adequacy. Not for writing or revising the record (specify), analysing a seam (specify-connection), usefulness (user-value) or an evidence audit under Parallax's dispositions (parallax-audit).
 
 An assessment is a bounded judgement: this revision, this evidence, this use. It derives its criteria
 from the intended use, inspects obligations, examples, seams, evidence and unknowns, classifies what
