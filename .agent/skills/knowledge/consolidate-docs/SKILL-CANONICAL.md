@@ -1,15 +1,17 @@
 ---
 name: consolidate-docs
 classification: active
-description: >-
-  Declare and run session-completion or dedicated-knowledge-curation
-  consolidation, including buffer disposition and closeout proof.
+description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the napkin at rotation, Practice Core drift. Use at a session close when its gate fires, or in a curation pass. Not for session capture (session-handoff)."
 ---
 
 # Consolidate Docs
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Declare and run session-completion or dedicated-knowledge-curation consolidation, including buffer disposition and closeout proof.
 
 **Scope**: **THREAD-SCOPED** (cross-session). This workflow acts on
 artefacts that accumulate across multiple sessions on one or more

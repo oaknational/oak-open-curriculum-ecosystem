@@ -1,6 +1,6 @@
 ---
 name: oak-commit
-description: "Create a well-formed conventional commit. Always active. Classify the host first: standard profiles use repo tooling and hook coordination; detected ChatGPT Work cloud uses manual static/message checks, HUSKY=0, the configured default credential and draft-PR CI without local execution."
+description: Create a conventional commit that meets this repository's commit checks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle).
 ---
 
 # Commit (Cross-tool)

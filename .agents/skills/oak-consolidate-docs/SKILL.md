@@ -1,6 +1,6 @@
 ---
 name: oak-consolidate-docs
-description: Declare and run session-completion or dedicated-knowledge-curation consolidation, including buffer disposition and closeout proof.
+description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the napkin at rotation, Practice Core drift. Use at a session close when its gate fires, or in a curation pass. Not for session capture (session-handoff)."
 ---
 
 # Consolidate Docs (Cross-tool)
