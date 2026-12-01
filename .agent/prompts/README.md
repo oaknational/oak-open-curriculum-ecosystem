@@ -36,8 +36,9 @@ prompts below are domain-specific handover briefs for focused work.
 | [architecture-and-infrastructure/sentry-otel-foundation.prompt.md](architecture-and-infrastructure/sentry-otel-foundation.prompt.md) | handover | Sentry + OTel observability foundation session entry point | [sentry-otel-integration.execution.plan.md](../plans-backlog-2026-07/architecture-and-infrastructure/active/sentry-otel-integration.execution.plan.md) |
 | [strategy-and-plan-estate/strategy-and-vision-refinement.prompt.md](strategy-and-plan-estate/strategy-and-vision-refinement.prompt.md) | handover | **Strategy & vision refinement session**: refactor the strategy corpus to README-index + detail files, settle the deferred decisions (diagnosis + granularity first), per-stream substance + editorial-voice pass, and re-review the vision per its tripwires (flag major upstream needs, never suppress). Supersedes `define-strategy-content.prompt.md` | [vision-strategy-and-plan-estate.plan.md](../plans-backlog-2026-07/product-development-governance/vision-strategy-and-plan-estate.plan.md) |
 
-Complementary execution cadence: use the [`go` skill](../skills/go/SKILL-CANONICAL.md)
-and its [shared GO workflow](../skills/go/shared/go.md).
+A complementary execution cadence, no longer a loaded skill: the
+[`go` skill](../skills-under-assessment/go/SKILL-CANONICAL.md) and its
+[shared GO workflow](../skills-under-assessment/go/shared/go.md).
 
 ## Generalising the team opener as a template
 

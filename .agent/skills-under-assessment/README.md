@@ -43,6 +43,8 @@ table says which.
 | `domain-craft/ui-design/ui-visual-design` | Written for the front-end workspaces, where work is paused and is to be picked up again. Bring it back when that work resumes; check then what `frontend-design`, the official skill, already covers. |
 | `orientation/working-with-agentic-ai` | A portable primer for people new to working with AI agents, moved here at the owner's word. `AGENT.md`, `CONTRIBUTING.md` and the orientation lens still point people to it, and it is read as a file from this folder. Is it better as a document under `docs/` than as a skill? |
 | `domain-craft/ui-design/visual-comparison` | Written for the front-end workspaces, where work is paused and is to be picked up again. Bring it back when that work resumes; check then whether it is part of `visual-verification`, which stays active. |
+| `go` | An experimental workflow for recursive loops built from kairos mechanisms alone; the owner: "incredibly powerful, but has since been superseded by loop and goal native mechanisms". Is anything in it not covered by those mechanisms? |
+| `ground-truth-design` | The owner: "never worked well". The `ground-truth-designer` sub-agent still reads it for its method. Rewrite it, fold what works into the sub-agent, or delete both? |
 | `ground-truth-evaluation` | Is this a reference of the search workspace's own guide? |
 | `working-with-graphs` | The MCP app's manual acceptance guide cites this as its doctrine for graph tools. Is it better as a document beside that guide? |
 
