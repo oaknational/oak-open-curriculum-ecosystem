@@ -165,10 +165,38 @@ describe('parseReviewComments', () => {
 });
 
 describe('classifyCheck', () => {
-  it('treats a not-yet-complete CheckRun as pending regardless of conclusion', () => {
+  it('treats a CheckRun with no conclusion as pending, whatever its status', () => {
     expect(classifyCheck({ __typename: 'CheckRun', status: 'QUEUED', conclusion: null })).toBe(
       'pending',
     );
+    expect(classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: null })).toBe(
+      'pending',
+    );
+    expect(classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: '' })).toBe(
+      'pending',
+    );
+    expect(classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS' })).toBe('pending');
+  });
+
+  // A check run that carries a conclusion is finished, whatever its status
+  // says: GitHub can leave the status at IN_PROGRESS on a run whose steps and
+  // workflow have completed, and its own rollup then reads the conclusion.
+  it('treats an IN_PROGRESS CheckRun with a passing conclusion as passed', () => {
+    expect(
+      classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: 'SUCCESS' }),
+    ).toBe('passed');
+  });
+
+  it('treats an IN_PROGRESS CheckRun with a failing conclusion as failed', () => {
+    expect(
+      classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: 'FAILURE' }),
+    ).toBe('failed');
+  });
+
+  it('treats an IN_PROGRESS CheckRun with an unrecognised conclusion as pending', () => {
+    expect(
+      classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: 'BRAND_NEW' }),
+    ).toBe('pending');
   });
 
   it('treats a COMPLETED CheckRun with an unrecognised conclusion as pending, not failed', () => {

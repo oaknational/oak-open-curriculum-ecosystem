@@ -494,6 +494,52 @@ describe('parseStateView: latest run per check name', () => {
   });
 });
 
+/** A check run whose status reads IN_PROGRESS, with the given conclusion. */
+const concluded = (conclusion: string | null): Record<string, unknown> => ({
+  __typename: 'CheckRun',
+  name: 'schema-drift-status',
+  workflowName: 'CI',
+  status: 'IN_PROGRESS',
+  conclusion,
+  startedAt: '2026-12-01T15:20:02Z',
+  completedAt: conclusion === null ? null : '2026-12-01T15:20:06Z',
+});
+
+describe('parseStateView: a check run with a conclusion is finished', () => {
+  // GitHub can leave a check run's status at IN_PROGRESS after the run has
+  // concluded and its workflow has completed; its own rollup state reads the
+  // conclusion. The status alone held a green head at CHECKS-RUNNING.
+
+  it('an in-progress status with a passing conclusion counts as passed and anchors checksGreenAt', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [concluded('SUCCESS')],
+    });
+    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'passed' }]);
+    expect(parsed.checks).toEqual({ total: 1, passed: 1, failed: 0, pending: 0 });
+    expect(parsed.checksGreenAt).toBe('2026-12-01T15:20:06Z');
+  });
+
+  it('an in-progress status with a failing conclusion counts as failed', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [concluded('FAILURE')],
+    });
+    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'failed' }]);
+    expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 1, pending: 0 });
+  });
+
+  it('an in-progress status with no conclusion still counts as running', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [concluded(null)],
+    });
+    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'pending' }]);
+    expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 0, pending: 1 });
+    expect(parsed.checksGreenAt).toBeNull();
+  });
+});
+
 describe('full-tie survivor: the later completion anchors checksGreenAt', () => {
   // GitHub timestamps are second-granular: two green twins can tie on
   // startedAt AND rank. The survivor's completion feeds checksGreenAt,
