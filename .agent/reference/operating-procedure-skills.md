@@ -48,17 +48,19 @@ listing.
 
 ## The register
 
-The register is computed, not chosen. A skill is in it when a file under
-`.agent/directives/` or `.agent/rules/`, or one of the session workflows
-(`start-right-quick`, `start-right-thorough`, `start-right-team`, `go`,
-`session-handoff`, `consolidate-docs`, `wrap`), names it by path, by adapter
-name or by its name in backticks. A name is a mention as well as an
-instruction, so an entry says that something loaded points at the skill,
-never how strongly.
+The register starts from a computation and ends with a reading. The
+candidates are every skill that a file under `.agent/directives/` or
+`.agent/rules/`, or one of the session workflows (`start-right-quick`,
+`start-right-thorough`, `start-right-team`, `go`, `session-handoff`,
+`consolidate-docs`, `wrap`), names by path, by adapter name or by its name
+in backticks. A name can be an instruction or a passing mention, so each
+candidate that rested on a rule alone was read: it stays when the rule
+sends the session to the skill for the procedure, and goes when the rule
+only uses the name to explain something else. `plan` and `codex-helper`
+went on that reading.
 
 | Skill | Reached from |
 | --- | --- |
-| `codex-helper` | rule `no-unbounded-host-load` |
 | `commit` | directive `AGENT`, `cloud-environment-routing`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 4 more |
 | `comms-channels` | workflow `consolidate-docs`, `start-right-team` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
@@ -76,7 +78,6 @@ never how strongly.
 | `knowledge-safety-sweep` | workflow `wrap` |
 | `metacognition` | directive `principles`; workflow `start-right-quick`, `wrap` |
 | `napkin` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
-| `plan` | rule `present-verdicts-not-menus` |
 | `pr-lifecycle` | rule `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right-team` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
 | `reason` | directive `metacognition`, `principles`; workflow `start-right-quick`, `start-right-thorough`, `wrap` |
@@ -87,7 +88,7 @@ never how strongly.
 | `start-right-quick` | directive `AGENT`, `continuity-practice`; workflow `go`, `session-handoff`, `start-right-team`, `start-right-thorough` |
 | `start-right-team` | directive `AGENT`; rule `comms-all-channels-watcher`, `handoff-messages-self-contained` and 5 more; workflow `session-handoff`, `start-right-quick`, `wrap` |
 | `start-right-thorough` | directive `AGENT`; workflow `start-right-team` |
-| `ticket-management` | rule `design-work-for-small-prs`, `foreign-board-write-discipline` and 2 more |
+| `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |
 | `working-with-agentic-ai` | directive `AGENT` |
 | `wrap` | directive `continuity-practice`, `definition-of-delivery`; workflow `consolidate-docs`, `go`, `session-handoff`, `start-right-team` |
@@ -102,7 +103,7 @@ A skill outside the register is one of three things.
 | Dependency | Read by one other skill, by a sub-agent template or by a test, and by nothing else | A reference file or component of its one reader |
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
-On demand: `free-play`, the Parallax family, `specify`,
+On demand: `plan`, `codex-helper`, `free-play`, the Parallax family, `specify`,
 `specify-connection`, `assess-specification`, `user-value`, `tsdoc`,
 `the-codex-dialogues`, `update-dependencies`, `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
