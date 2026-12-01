@@ -59,14 +59,9 @@ finding's remedy; the observation still passes step 1.
    round-3 rejection of a conditional-guard class rested on "the expect
    throws first"; round 4 found `.not.toBeNull()` passes for
    `undefined`, so the guarded branch was reachable on a passing run —
-   the reviewer's finding was righter than the rejection). A finding on
-   text both estates carry is read against the twin before any cure
-   travels; two reviewers' opposite narrowings of one sentence are cured
-   by citing the governing loop, never by restating it; a cure over the
-   risk bar (a credential in a log, a validator that can pass silently)
-   travels to the sibling as the same bytes, and a wording finding travels
-   as a note (two reviewers on one sentence while the sibling's rule lacked
-   the paragraph, 2026-10-02; eleven findings on one twin, 2026-10-03).
+   the reviewer's finding was righter than the rejection). Two reviewers'
+   opposite narrowings of one sentence are cured by citing the governing
+   loop, never by restating it (two reviewers on one sentence, 2026-10-02).
 2. **Classify against the declared bar** (PDR-140 clause 2): does the
    defect mislead a consumer before the artefact's next verification
    point, or change what gets built? Evaluate against the surface where

@@ -3675,8 +3675,9 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   and adds the three trees; the first run with the wider scope sets a new baseline and is
   reported beside the old one.
 - **Target surface**: agent-tools CLI; the rule's clause 1.
-- **Status**: open
-- **Owner direction status**: standing
+- **Status**: closed 2026-12-01, not built. The rule that made this script the measure was
+  removed that day at the owner's word, so no measure is taken and no command is owed.
+- **Owner direction status**: owner-directed (2026-12-01)
 
 ### F-231 — boundary records sit uncommitted on a cited precedent with no live owner word (2026-09-15)
 

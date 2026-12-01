@@ -100,3 +100,14 @@ continuity index (pull request 1112).
   measure taken again, three ledger rows, and the node archived"). The owner: "I don't know
   what any of that means, I do know it sounds like ceremony and machinery rather than real
   value". Said plainly, one of the three had a use: moving a finished plan to the archive.
+
+## 2026-12-01 — Leopard seeks Whisper (89d5c1): the cross-estate rule
+
+- **The seat left a superseded rule standing and wrote a private note against it** (the
+  rule `cross-estate-work-must-reduce-divergence`). Having put the rule back on 2026-11-30,
+  it saved a per-user memory entry that called the rule outdated, and reported the pair to
+  the owner as the close. He called that "conflicting instructions in place of a clean
+  removal"; his whole sentence is in the thread record
+  `continuity-memory-and-knowledge-flow`, section State. The seat had told him what the rule
+  held and that removing it was one commit, and had then kept it. The rule was removed that
+  day, and the memory entry was retired.
