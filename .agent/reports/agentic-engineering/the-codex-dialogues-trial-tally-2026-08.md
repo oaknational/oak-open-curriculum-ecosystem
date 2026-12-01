@@ -1,7 +1,7 @@
 # The Codex Dialogues trial tally — operating record (2026-08-02 →)
 
 The durable corpus of the-codex-dialogues trial window
-([SKILL](../../skills/the-codex-dialogues/SKILL-CANONICAL.md) §"Trial
+([SKILL](../../skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md) §"Trial
 window"): one row per dialogue close, appended AT OCCURRENCE as part of
 the close sequence. Comms events are transport — this file is the
 storage (the same discipline as the

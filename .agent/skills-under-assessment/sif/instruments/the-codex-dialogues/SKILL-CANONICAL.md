@@ -16,7 +16,7 @@ probed against a different vendor's prior over several genuine turns,
 and conserves a synthesis quoting Codex's final position — without a
 second Practice seat being live. This is the first cross-vendor
 multi-turn instrument riding the
-[Subagent Invocation Framework (Sif)](../sif/SKILL-CANONICAL.md); the
+[Subagent Invocation Framework (Sif)](../../SKILL-CANONICAL.md); the
 general doctrine (authority layering, version gates, close-event
 telemetry, conservation, data contract, pre-registered prior) lives
 there, and this skill states each plank concretely for the
@@ -36,7 +36,7 @@ it over real exchanges could change your position.
 Route elsewhere when:
 
 - you want a fast bounded second opinion on priority, framing, or
-  proportion — [`cricket`](../cognition/cricket/SKILL-CANONICAL.md) (one-shot
+  proportion — [`cricket`](../../../../skills/cognition/cricket/SKILL-CANONICAL.md) (one-shot
   conscience panel; its rubber-ducking triggers are NOT this skill's);
 - you want a task done and a result returned —
   [`codex-helper`](../codex-helper/SKILL-CANONICAL.md) (`codex exec`

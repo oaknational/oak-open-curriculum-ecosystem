@@ -22,6 +22,12 @@ guide for people, or by a pipeline outside the session, moves here, and
 that reader is pointed at the new path. Two are in that last case, and the
 table says which.
 
+Some are here for a different reason: the owner judged the skill unfinished
+or superseded and moved it at his word, whatever read it. The table quotes
+him. A test that checks such a skill's own files against each other moves
+its paths with the skill and keeps running; it guards the files and does
+not need the skill loaded.
+
 ## What to decide for each
 
 | Skill | Question to answer |
@@ -46,6 +52,7 @@ table says which.
 | `go` | An experimental workflow for recursive loops built from kairos mechanisms alone; the owner: "incredibly powerful, but has since been superseded by loop and goal native mechanisms". Is anything in it not covered by those mechanisms? |
 | `ground-truth-design` | The owner: "never worked well". The `ground-truth-designer` sub-agent still reads it for its method. Rewrite it, fold what works into the sub-agent, or delete both? |
 | `ground-truth-evaluation` | Is this a reference of the search workspace's own guide? |
+| `sif` | The Subagent Invocation Framework, with its two instruments inside it at `sif/instruments/`: `the-codex-dialogues` and `codex-helper`. The owner: "it was never finished. I think it could be amazing, but it needs care and thought first". What is the finished design, as one skill with its instruments as references and scripts? |
 | `working-with-graphs` | The MCP app's manual acceptance guide cites this as its doctrine for graph tools. Is it better as a document beside that guide? |
 
 ## Bringing a skill back

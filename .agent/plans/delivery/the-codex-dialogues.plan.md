@@ -270,7 +270,7 @@ second consumer:
    sessions is names-only.
 
 2. **Dialogue-protocol skill.** A canonical skill (three-layer:
-   `.agent/skills/the-codex-dialogues/SKILL-CANONICAL.md` plus generated
+   `.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md` plus generated
    platform adapters) owns the protocol: when to open a dialogue (and
    when to route to Cricket — single-shot second opinion — or ArcAngel —
    live-peer dialogue), the bounded context packet (Cricket's

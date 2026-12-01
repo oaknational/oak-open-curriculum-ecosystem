@@ -25,6 +25,11 @@ the `codex-exec` CLI topic follows the build/dist discipline established there.
 the seat-rollout command-record reader, by which a Codex seat's landing path is
 judged from the harness's own records rather than the model's text; the `run`
 deferral stands.
+**Amended**: 2026-12-01, at the owner's word that day — the `codex-helper` skill is no longer a
+loaded skill and its adapters are no longer generated. It sits with the other Sif instruments at
+`.agent/skills-under-assessment/sif/instruments/codex-helper/`, to be assessed with Sif as a whole. §4's
+statements that the skill is active and generated as a cross-tool adapter describe the state
+before that date. The `codex exec` delegation pattern this record decides is unchanged.
 
 ## Context
 
@@ -162,7 +167,7 @@ reach:
   this machine has probed with the current envelope. No version is pinned in the
   repository.
 - **Reads are not bounded.** Anything the owner's account can read can reach the
-  vendor. The [dialogue packet](../../../.agent/skills/the-codex-dialogues/SKILL-CANONICAL.md#the-dialogue-packet),
+  vendor. The [dialogue packet](../../../.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md#the-dialogue-packet),
   the frame a seat composes for each exchange, is the minimisation rule.
 
 This binding is not the deferred `run` subcommand of §2: it has one consumer and
