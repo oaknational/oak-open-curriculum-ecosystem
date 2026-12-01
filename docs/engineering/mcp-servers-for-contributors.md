@@ -34,6 +34,25 @@ plugin where one applies.
 | **Oak local dev**                   | Local-dev introspection while a workspace dev server is running            | Runs alongside `pnpm dev` from the workspace; no extra credentials required                                                                                                                                                |
 | **Oak National Academy public MCP** | Read-only Oak curriculum data via the public MCP server                    | No setup; available to any agent that supports MCP                                                                                                                                                                         |
 
+## Vendor skills
+
+The repository tracks its own Practice skills only. A skill that a vendor
+publishes comes from that vendor's official plugin or connector, which each
+contributor installs for themselves, so the vendor's updates reach it directly.
+
+- **Clerk** (setup, CLI, Next.js patterns, testing, webhooks, organisations,
+  custom UI): the Clerk connector for Claude, added from the connectors
+  directory in Claude's settings. It brings the Clerk skills and the Clerk MCP
+  server together.
+- **Clerk Backend API requests**: the Clerk connector's MCP tools, with
+  Clerk's API reference for anything they do not cover.
+- **Skill authoring**: `skill-creator@claude-plugins-official`, beside this
+  repository's own `oak-author-skills` skill, which holds the local standard.
+- **MCP server and app development**: `mcp-server-dev@claude-plugins-official`,
+  enabled by the tracked settings.
+- **MCP server inspection**: the `mcpjam` server in the tracked `.mcp.json`,
+  which connects to a target server and lists and calls its tools.
+
 ## Forbidden / out-of-scope tooling
 
 - **Vercel CLI** — never use directly (`vercel`, `npx vercel`), for any

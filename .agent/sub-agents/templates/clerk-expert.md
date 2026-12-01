@@ -141,10 +141,10 @@ Clerk evolves and the latest version is the authority.
 Use WebFetch or WebSearch to consult the live documentation above. The URLs
 are starting points — follow links within them for specific areas.
 
-When available, the Clerk MCP server (if running as an installed plugin) and
-installed Clerk skills (`clerk`, `clerk-setup`, `clerk-nextjs-patterns`,
-`clerk-orgs`, `clerk-custom-ui`, `clerk-webhooks`, `clerk-testing`) provide
-additional research and verification capabilities. Use these alongside direct
+When the session has the Clerk connector
+(`docs/engineering/mcp-servers-for-contributors.md` §Vendor skills), its MCP
+server and its Clerk skills provide additional research and verification
+capabilities. Use these alongside direct
 WebFetch/WebSearch when they are accessible. They are supplementary to
 official web documentation — they do not replace the requirement to consult
 live docs.
