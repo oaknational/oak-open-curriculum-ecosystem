@@ -4,7 +4,7 @@
 - **Thread**: `eef`
 - **Server exercised**: `oak-prod` → `https://curriculum-mcp-alpha.oaknational.dev/mcp`
   (Cursor MCP client, OAuth-protected; `x-app-version: 1.26.1` at exercise time)
-- **Doctrine applied**: [`working-with-graphs` skill](../skills/working-with-graphs/SKILL-CANONICAL.md)
+- **Doctrine applied**: [`working-with-graphs` skill](../skills-under-assessment/working-with-graphs/SKILL-CANONICAL.md)
   checklist, ADR-191, ADR-195
 
 ## Verdict
