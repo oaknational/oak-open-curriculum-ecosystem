@@ -149,8 +149,5 @@ the action that information enabled.
 
 - [PDR-057 (empirical-answerability)](../practice-core/decision-records/PDR-057-empirical-answerability.md)
   — the doctrinal frame this rule implements.
-- [`undo-change` skill](../skills/change-custody/undo-change/SKILL-CANONICAL.md) — the same
-  *render the diagnosis, then halt-ask* shape applied to undo
-  operations.
 - [Pending-graduations register](../memory/operational/pending-graduations.md)
   — graduation log + design/outcome optionality routing labels.

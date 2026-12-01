@@ -31,12 +31,10 @@ the document.
 The job is faithful-copy repair: preserve and reproduce the source content as
 closely as possible while repairing structure and restoring working links.
 
-The **chatgpt-report-normalisation** skill defaults to a **new** sibling
-`*-clean.md` and leaves any export `.md` untouched on disk (see
-`.agent/skills/chatgpt-report-normalisation/SKILL.md`). Promotion into tracked
-canon, mutating DOCX/PDF inputs, or in-place repair of raw markdown belongs in
-an **explicitly scoped** task outside that default — do not treat those patterns
-as interchangeable with the skill’s normal workflow.
+The default is a **new** sibling `*-clean.md`, leaving any export `.md`
+untouched on disk. Promotion into tracked canon, mutating DOCX/PDF inputs, or
+in-place repair of raw markdown belongs in an **explicitly scoped** task
+outside that default — do not treat those patterns as interchangeable with it.
 
 In the common paired-export case, the strongest surviving layer is usually:
 

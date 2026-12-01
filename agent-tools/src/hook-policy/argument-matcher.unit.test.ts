@@ -61,7 +61,7 @@ describe('matchesArgvPattern — git reset', () => {
 
   it('leaves the forward-going reset forms alone', () => {
     // The soft and mixed modes rework an unpushed commit without touching
-    // the working tree (undo-change skill), and the pathspec-only form is
+    // the working tree, and the pathspec-only form is
     // the index-only unstage.
     expect(matchesArgvPattern(hard, 'git reset --so HEAD~1')).toBe(false);
     expect(matchesArgvPattern(hard, 'git reset --soft HEAD~1')).toBe(false);

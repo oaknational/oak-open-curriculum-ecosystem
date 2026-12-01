@@ -19,14 +19,13 @@ mapped onto each estate's skill roster.
   sitting: `concept-exploration`, `free-play`, `retrospective`,
   `knowledge-safety-sweep`, `curator-pass`, `session-handoff`,
   `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
-  `complex-merge`, `gates`, `tsdoc`, `undo-change`, and kin. A workflow
+  `complex-merge`, `gates`, `tsdoc`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared
   end-state across sittings: `wrap` (the close of every session, to the
   metaloss fixed point), `consolidate-until-done` (grounding plus consolidation
-  passes until every buffer is drained), the fidelity review inside
-  `claude-design-pipeline` (capture, diff and disposition rounds), and the
+  passes until every buffer is drained), and the
   session-boot compositions (`start-right-quick`, `start-right-thorough`,
   `start-right-team`) and the cadence harness (`go`) that structure a whole
   session's execution. A programme owns the loop, the exit contract, and the
