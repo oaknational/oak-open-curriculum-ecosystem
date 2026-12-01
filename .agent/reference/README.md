@@ -18,7 +18,7 @@ commit.
 | `tooling.md`                      | Development tools, versions and the latest-versions rule                                           |
 | `pre-merge-analysis.md`           | The pre-merge divergence analysis the `complex-merge` skill wraps                                  |
 | `merge-bot.md`                    | Merge-bot setup, credentials and the ruleset split that `agent-tools/src/merge-bot` enforces       |
-| `claude-design-conversion-playbook.md` | Converting a Claude Design export into a workspace; the recipe behind `claude-design-pipeline` |
+| `claude-design-conversion-playbook.md` | Converting a Claude Design export into a workspace, with its review loop                        |
 | `cost-of-change-gradient.md`      | Host guide to PDR-135: mechanism below, specific value above                                       |
 | `design-token-governance-for-self-contained-ui.md` | Transferable note on token governance for self-contained UI                       |
 | `starter-templates.md`            | Minimum viable reviewer-agent templates                                                            |

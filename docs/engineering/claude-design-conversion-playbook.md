@@ -217,10 +217,8 @@ Three rules make it honest:
   and a date — the register is the divergence register the ingestion
   pipeline's diff stage reads so ratified divergences are not re-flagged on
   a refresh (productionisation plan WS2 stage 2).
-- **The workflow is skill-carried**: the
-  [`claude-design-pipeline` skill](../../.agent/skills/domain-craft/ui-design/claude-design-pipeline/SKILL-CANONICAL.md)
-  owns the review loop (run → read report highest-ratio-first → judge →
-  record → re-run `--report-only`); this playbook owns the porting method:
+- **The review loop**: run → read the report highest-ratio-first → judge →
+  record → re-run `--report-only`. The porting method:
   compose `@oaknational/fidelity-review` (`packages/libs/fidelity-review`,
   consolidated at its second consumer 2026-08-09 — its README's §Modules
   is the authoritative enumeration), and author only the app-local parts
