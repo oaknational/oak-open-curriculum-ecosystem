@@ -231,7 +231,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Specification             | `specification/specify`, `specification/specify-connection`, `specification/assess-specification`                                                                                                                   |
 | Collaboration             | `comms-channels`, `coordination-fold`, `cut-coordination-branch`, `set-up-worktree-lane`, `inter-practice-collaboration`, `sif`, `the-codex-dialogues`, `codex-helper`                                          |
 | Craft                     | `domain-craft/ui-design/visual-verification`, `tsdoc`, `dependency-currency`, `update-dependencies`, `orientation/working-with-agentic-ai`, `orientation/under-the-hood`                                    |
-| Product domain (local)    | `update-bulk-download-schema`, `update-upstream-api-spec`                                              |
+| Product domain (local)    | `ground-truth-design`, `update-bulk-download-schema`, `update-upstream-api-spec`                       |
 
 ### Rules
 

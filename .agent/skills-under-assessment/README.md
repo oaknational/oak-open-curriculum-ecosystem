@@ -1,8 +1,7 @@
 # Skills under assessment
 
 Skills here are not loaded. No adapter is generated for them and no session
-lists them. Three are still read as documents by something else, and the
-table says which. Each one waits on the
+lists them. Each one waits on the
 owner's decision: update it, bring it back, fold it into something else,
 or remove it.
 
@@ -12,9 +11,14 @@ skill that comes back moves to the same place.
 ## Why a skill is here
 
 No session on the owner's machine had invoked any of these when they
-moved, and no directive, rule or workflow instructed a session to read
-them. A skill that is rarely invoked but reached by instruction is
-operating procedure and stays active; none of these is that.
+moved, and nothing a session loads instructed it to read them.
+
+The test is what reads the skill. A skill named by a directive, a rule, an
+active skill, a sub-agent template or a test is operating procedure, and
+stays active however rarely it is invoked. A skill read only by a guide
+for people, or by a pipeline outside the session, moves here, and that
+reader is pointed at the new path. Two are in that second case, and the
+table says which.
 
 ## What to decide for each
 
@@ -36,7 +40,6 @@ operating procedure and stays active; none of these is that.
 | `domain-craft/ui-design/design-system-usage` | Written for an earlier form of the Claude design system. Does the current one need a skill at all? The design-sync pipeline still reads these files from this location. |
 | `domain-craft/ui-design/ui-visual-design` | Does `frontend-design`, the official skill, replace this? |
 | `domain-craft/ui-design/visual-comparison` | Is this part of `visual-verification`, which stays active? |
-| `ground-truth-design` | The `ground-truth-designer` sub-agent reads this file for its method. Is it better as that sub-agent's component? |
 | `ground-truth-evaluation` | Is this a reference of the search workspace's own guide? |
 | `working-with-graphs` | The MCP app's manual acceptance guide cites this as its doctrine for graph tools. Is it better as a document beside that guide? |
 
