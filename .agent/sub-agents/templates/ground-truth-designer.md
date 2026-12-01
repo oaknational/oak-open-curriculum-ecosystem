@@ -52,7 +52,7 @@ Before designing or reviewing ground truths, you MUST also read and internalise 
 |----------|---------|
 | `docs/agent-guidance/semantic-search-architecture.md` | Semantic-search structure and design constraints |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf for scope and complexity |
-| `.agent/skills/ground-truth-design/SKILL.md` | Ground-truth workflow and query-design methodology |
+| `.agent/skills-under-assessment/ground-truth-design/SKILL-CANONICAL.md` | Ground-truth workflow and query-design methodology |
 | `apps/oak-search-cli/src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md` | Ground-truth data model, scoring, and execution details |
 
 ## Core Philosophy
@@ -279,7 +279,7 @@ A successful ground truth design or review:
 
 ## Reference Documents
 
-- `.agent/skills/ground-truth-design/SKILL.md` - Full methodology
+- `.agent/skills-under-assessment/ground-truth-design/SKILL-CANONICAL.md` - Full methodology
 - `apps/oak-search-cli/src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md` - Complete guide
 - `.agent/plans/semantic-search/archive/completed/ground-truth-redesign-plan.md` - Archived redesign plan (completed reference)
 

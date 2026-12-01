@@ -225,15 +225,13 @@ Canonical skills live under [`skills/`](skills/), each at
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Session entry and exit    | `start-right-quick`, `start-right-thorough`, `start-right-team`, `go`, `session-handoff`, `wrap`                                                                                                                    |
 | Cognition                 | `cognition/metacognition`, `reason`, `concept-exploration`, `free-play`, `proportionality`, `retrospective`, `cricket`, `parallax` and its siblings                                                                 |
-| Knowledge                 | `knowledge/napkin`, `consolidate-docs`, `consolidate-until-done`, `curator-pass`, `knowledge-safety-sweep`; `distillation`                                                                                          |
-| Change custody            | `change-custody/commit`, `gates`, `pr-lifecycle`, `semantic-merge`, `complex-merge`, `cross-fork-integration`, `deslop`                                                                                             |
+| Knowledge                 | `knowledge/napkin`, `consolidate-docs`, `consolidate-until-done`, `knowledge-safety-sweep`                                                                    |
+| Change custody            | `change-custody/commit`, `gates`, `pr-lifecycle`, `semantic-merge`, `complex-merge`, `cross-fork-integration`                                                                       |
 | Planning                  | `planning/plan`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
 | Specification             | `specification/specify`, `specification/specify-connection`, `specification/assess-specification`                                                                                                                   |
 | Collaboration             | `comms-channels`, `coordination-fold`, `cut-coordination-branch`, `set-up-worktree-lane`, `inter-practice-collaboration`, `sif`, `the-codex-dialogues`, `codex-helper`                                          |
-| Craft                     | `domain-craft/ui-design/*`, `domain-craft/project-spec-creation`, `tsdoc`, `dependency-currency`, `update-dependencies`, `working-with-graphs`, `orientation/working-with-agentic-ai`, `orientation/under-the-hood` |
-| Reviewer companions       | `reviewer-companions/accessibility`, `architecture`, `config`, `docs-adr`, `react-component`, `security`, `subagent-architecture`                                                                                   |
-| Lever authoring           | `lever-authoring/author-skills`, `author-rules`                                                                                                                                                                     |
-| Product domain (local)    | `ground-truth-design`, `ground-truth-evaluation`, `update-bulk-download-schema`, `update-upstream-api-spec`                                                                                                         |
+| Craft                     | `domain-craft/ui-design/visual-verification`, `tsdoc`, `dependency-currency`, `update-dependencies`, `orientation/working-with-agentic-ai`, `orientation/under-the-hood`                                    |
+| Product domain (local)    | `update-bulk-download-schema`, `update-upstream-api-spec`                                              |
 
 ### Rules
 

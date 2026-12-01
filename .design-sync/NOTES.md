@@ -4,7 +4,7 @@
   skill-standard-pilot S1a): `estate.json` §directWrites now carries
   `references/**` and `scripts/**` for the studio-shipped skill, sourced
   from the canonical's own subdirectories under
-  `.agent/skills/domain-craft/ui-design/design-system-usage/` — the same
+  `.agent/skills-under-assessment/domain-craft/ui-design/design-system-usage/` — the same
   byte-stable carriage the `.claude`/`.agents` projections gained, so the
   studio surface never silently strips the substance `SKILL.md` points
   at. `evals/` never ships. The skill's `assets/` tier is deliberately
@@ -75,7 +75,7 @@
   `lib/docs.mjs` `matchGlob`/`isDocExt` rejects non-md both as literals
   and as glob matches). Also `SKILL.md` (adopted 2026-07-25 under the
   owner's usefulness formula): ship the body of
-  `.agent/skills/domain-craft/ui-design/design-system-usage/SKILL-CANONICAL.md` with the studio
+  `.agent/skills-under-assessment/domain-craft/ui-design/design-system-usage/SKILL-CANONICAL.md` with the studio
   frontmatter block (`name: oak-design`; the canonical's `description`;
   `user-invocable: true`) in place of the repo frontmatter — edit only
   the canonical, never the shipped copy.

@@ -15,9 +15,14 @@ template and the guidance for a skill's description, title, Applicability
 section and body layout. Vendored external skills, where the host has any, live
 only in the adapter tier, pinned by its `skills-lock.json`.
 
+A skill that is not loaded, and waits on a decision to update it, bring it
+back or remove it, sits in
+[`../skills-under-assessment/`](../skills-under-assessment/README.md), which
+has no adapters.
+
 The canonical definitions here group by concern (a family directory per
 concern — cognition, change-custody, knowledge, orientation, planning,
-specification, lever-authoring, reviewer-companions, domain-craft, and so on);
+specification, domain-craft, and so on);
 the generated platform adapters stay flat. That is an owner decision
 (2026-08-07, verbatim: "I want skills grouped by concern, at least in the
 core skills definitions, the vendor specific projections can remain flat.

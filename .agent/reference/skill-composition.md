@@ -17,7 +17,7 @@ mapped onto each estate's skill roster.
   steps to delegate and nothing to loop.
 - **Workflows** — bounded compositions with one purpose and (usually) one
   sitting: `concept-exploration`, `free-play`, `retrospective`,
-  `knowledge-safety-sweep`, `curator-pass`, `session-handoff`,
+  `knowledge-safety-sweep`, `session-handoff`,
   `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
   `complex-merge`, `gates`, `tsdoc`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows

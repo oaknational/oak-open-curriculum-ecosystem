@@ -645,7 +645,7 @@ A session may run a curator lane in parallel with implementer /
 reviewer / marshal lanes; the curator's traceability surface is the
 commit plus the homed substance
 (`permanent-doc-is-the-consolidation-record`), with the close-of-pass
-broadcast (PDR-081 §Amendment Log; the `curator-pass` skill's Step 8).
+broadcast (PDR-081 §Amendment Log).
 
 **The `marshal` / commit-warden runs the team's awareness surface.**
 In a multi-agent window only ONE agent owns `git:index/head`, runs the
