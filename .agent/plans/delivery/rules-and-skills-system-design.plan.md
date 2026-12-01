@@ -212,6 +212,14 @@ Each is one pull request.
    rule's form. No plan holds building them. On 2026-11-28, 57 descriptions and 51 bodies
    were over those budgets and 62 skills had no evals, a check lands when the estate
    passes it, and sorting the present content is outside this node (§Out of scope).
+   Dated note, 2026-12-01: the owner set B4 for a skill at 250 characters, in session,
+   verbatim: "Let's set out custom skill description budget to 250 characters, and create a
+   template and guidance so that the rewrites are consistent and helpful". The rule
+   `skill-naming-and-description-quality` and the `author-skills` skill state the bound, the
+   template is `.agent/skills/lever-authoring/author-skills/assets/skill-canonical-template.md`,
+   and the design's B4 row reads 250 where it read 256. The same change lands the owner's own
+   edit of `.claude/settings.json`, which removes the repository's raised listing share
+   (`skillListingBudgetFraction`), so a session's listing draws on the platform's default.
 
 ## Out of scope
 
@@ -272,7 +280,7 @@ Each is one pull request.
     on 2026-08-09, runs `skills-ref validate` and the specification's limits over every
     projection, and is not built. Part 5 of this design will say what the build refuses. The
     two hold different numbers for one field: the specification's 1,024 characters for a
-    description, and this design's 256. Its evals are evidence part 7 can read: suites
+    description, and this design's 250. Its evals are evidence part 7 can read: suites
     exist for some of the 78 skills, not all. Its ledger row of 2026-09-09 records a
     generator for rule adapters as not started; one has existed since 2026-09-28. Its
     conservation criterion asks that a change to a lever's behaviour be owner-ruled; the

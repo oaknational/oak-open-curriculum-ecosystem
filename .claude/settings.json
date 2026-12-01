@@ -1,5 +1,4 @@
 {
-  "skillListingBudgetFraction": 0.03,
   "permissions": {
     "allow": [
       "EnterWorktree",

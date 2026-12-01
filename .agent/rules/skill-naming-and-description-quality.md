@@ -1,13 +1,14 @@
 ---
 classification: situational
-description: Every skill needs a semantically useful name and a description optimised for discovery, applicability determination (use-when and do-not-use-when), and best/bad-practice examples — apply when creating, renaming, or editing any skill or its description.
+description: Every skill needs a semantically useful name, a title that is its name, and a description of at most 250 characters built for discovery and applicability (use-when and not-for), with right and wrong examples in the body's Applicability section — apply when creating, renaming, or editing any skill, its title or its description.
 trigger: ceremony:skill-authoring — Creating/renaming/editing any skill or its description; vendoring gate
 ---
 
 # Skill Naming and Description Quality
 
-Every skill carries a semantically useful name and a high-quality
-description optimised for three things: discovery, determining
+Every skill carries a semantically useful name, a title that is that
+name, and a high-quality description. Name, description and body
+together are optimised for three things: discovery, determining
 applicability, and best-practice/bad-practice examples. Owner rule,
 verbatim substance, 2026-08-02.
 
@@ -30,22 +31,32 @@ a routing defect to record, not silently accept).
   governs, not how it is implemented; lowercase-hyphen; matches its
   directory (the open Agent Skills convention the adapter tier
   emits to).
-- **Description, three optimisation targets**:
-  1. **Discovery** — the phrases a session would actually think when
-     the skill applies (task words, trigger conditions, named
-     surfaces), so the skill is findable at the moment of need.
-  2. **Determining applicability** — explicit use-when AND
-     do-not-use-when clauses, so near-miss situations route away
-     instead of misfiring (the corpus's strongest examples already do
-     this; it becomes the floor, not the ceiling).
-  3. **Best-practice/bad-practice examples** — the description names
-     or points at concrete worked examples of doing it right and the
-     named failure shapes of doing it wrong, so a reader can
-     calibrate before loading the body.
-- The body carries the full examples; the description carries enough
-  of them to route and calibrate. Length obeys the open-spec bound
-  (≤1024 characters) and earns its tokens — the description corpus is
-  a priced, always-loaded context surface.
+- **Title**: the canonical's one H1 is the skill's name, its hyphens
+  written as spaces and each word capitalised, so the title a reader
+  meets in the canonical is the title the generated adapter carries.
+  A word with an established written form keeps it (TSDoc, ADR, UI,
+  SIF, ChatGPT). The title has no subtitle and no parenthesis.
+- **Three optimisation targets**, two in the description and one in
+  the body:
+  1. **Discovery** (description) — the phrases a session would
+     actually think when the skill applies (task words, trigger
+     conditions, named surfaces), so the skill is findable at the
+     moment of need.
+  2. **Determining applicability** (description) — a use-when clause,
+     and a not-for clause wherever a near-miss skill exists, naming
+     that skill, so near-miss situations route away instead of
+     misfiring.
+  3. **Best-practice/bad-practice examples** (body) — the canonical's
+     `## Applicability` section, directly under the title, holds the
+     near-miss detail, what doing it right looks like and the named
+     failure shapes of doing it wrong, so a reader calibrates on
+     opening the skill.
+- **A skill's description is at most 250 characters**, each Unicode
+  code point counted once, on one line. The listing a session carries
+  has one budget for every skill it lists, and a platform shortens or
+  drops descriptions when the listing is over it, so a description
+  earns its place by routing and nothing else. The template and its
+  guidance are `.agent/skills/lever-authoring/author-skills/assets/skill-canonical-template.md`.
 
 ## Scope: all three lever corpora (owner rulings, 2026-08-02)
 
@@ -58,7 +69,9 @@ platform adapters), and
 a subagent's description (the high-stakes case — proactive
 auto-dispatch clauses fire from it), are routing surfaces exactly as
 a skill description is. All carry the same three optimisation
-targets. The corpus-wide rule-description backfill sequences AFTER
+targets. A rule's and a sub-agent's description hold all three
+within the bounds their own standards set; the 250-character bound
+and the Applicability section are a skill's. The corpus-wide rule-description backfill sequences AFTER
 the owner ratifies the core/situational reclassification sweep, so
 descriptions are written once against final classes; description
 collision measurement runs as a UNION across all three corpora (one
