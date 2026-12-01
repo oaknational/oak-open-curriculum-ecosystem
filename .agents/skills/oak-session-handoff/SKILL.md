@@ -1,6 +1,6 @@
 ---
 name: oak-session-handoff
-description: Lightweight end-of-session continuity update with a conditional consolidation gate — the continuity component the wrap programme runs at every session close (owner ruling 2026-07-28). Wrap is the close entry point; this workflow is its step, not an alternative close.
+description: "Record what this session leaves behind: its surprises, decision candidates and the thread record, with a gate that decides whether consolidation runs. Use as the continuity step inside wrap. Not for closing a session on its own (wrap)."
 ---
 
 # Session Handoff (Cross-tool)
