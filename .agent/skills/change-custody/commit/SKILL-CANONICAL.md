@@ -1,17 +1,17 @@
 ---
 name: commit
 classification: passive
-description: >-
-  Create a well-formed conventional commit. Always active. Classify the host
-  first: standard profiles use repo tooling and hook coordination; detected
-  ChatGPT Work cloud uses manual static/message checks, HUSKY=0, the configured
-  default credential and draft-PR CI without local execution.
+description: "Create a conventional commit that passes this repository's hooks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle)."
 ---
 
-# Commit Current Work
+# Commit
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Create a well-formed conventional commit. Always active. Classify the host first: standard profiles use repo tooling and hook coordination; detected ChatGPT Work cloud uses manual static/message checks, HUSKY=0, the configured default credential and draft-PR CI without local execution.
 
 Create a well-formed commit for the current changes. This skill converts
 commitlint from a post-hoc rejection surface (the `commit-msg` hook fires

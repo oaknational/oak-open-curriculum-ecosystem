@@ -1,6 +1,6 @@
 ---
 name: oak-knowledge-safety-sweep
-description: "Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end."
+description: Capture durably the knowledge that would be lost if this session's context ended, without closing the seat. Use at the owner's word, at compaction risk, or before a risky operation. Not for a session end (wrap).
 ---
 
 # Knowledge Safety Sweep (Cross-tool)
