@@ -1,7 +1,7 @@
 ---
 name: dependency-currency
 classification: active
-description: "Run a whole-estate dependency pass, one proof-gated commit per major, to audit zero. Use when asked to bring dependencies to latest, clear audit or Dependabot findings, or reopen a currency lane. Not for a single bump (update-dependencies)."
+description: "Run a whole-estate dependency-currency pass to audit zero. Use when asked to bring dependencies to latest, clear audit or Dependabot findings, or reopen a currency lane. Not for a single bump, a lockfile-only refresh or one urgent patch."
 ---
 
 # Dependency Currency

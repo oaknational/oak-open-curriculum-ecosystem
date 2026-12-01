@@ -1,6 +1,6 @@
 ---
 name: oak-update-dependencies
-description: "Update an npm dependency: lockfile refresh, then bump, then override floor, proved to bind. Use for a Dependabot alert, audit finding, security floor or single bump. Not for a whole-estate pass (dependency-currency) or GitHub Actions versions."
+description: Update npm dependencies by the least mechanism that binds. Use for a security advisory (Dependabot alert, pnpm audit), a routine currency sweep or a forced bump. Not for GitHub Actions bumps; never accept a Dependabot npm PR.
 ---
 
 # Update Dependencies (Cross-tool)

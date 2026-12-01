@@ -1,6 +1,6 @@
 ---
 name: oak-update-bulk-download-schema
-description: Align the estate to a changed upstream Oak bulk-download schema, never by loosening validation. Use when fresh bulk data fails the gate, upstream ships a format change, or when truing templates. Not for the OpenAPI spec (update-upstream-api-spec).
+description: Align the estate to a changed upstream bulk-download schema. Use when bulk data fails the gate, when refreshing the bulk downloads, when upstream ships a format change, or truing templates. Not for OpenAPI (update-upstream-api-spec).
 ---
 
 # Update Bulk Download Schema (Claude Code)
