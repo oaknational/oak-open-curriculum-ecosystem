@@ -41,10 +41,22 @@ Each operating-procedure skill carries one line under its title:
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
 ```
 
-`under-the-hood` and `working-with-agentic-ai` are in the register and carry
-no line: the first is served to people by the MCP app and the second is a
-portable primer, so neither body takes a note about this repository's
-listing.
+Three skills are in the register and carry no line. `under-the-hood` is
+served to people by the MCP app and `working-with-agentic-ai` is a portable
+primer, so neither body takes a note about this repository's listing.
+`metacognition` is reached by instruction and is not a procedure.
+
+## A practice is not a procedure
+
+`metacognition` is a different class of thing from the rest of the
+register. It is a practice: it is entered, not executed, and what it
+changes is how the thinking is done, not what is done next. The owner's
+words: "it's not a list of constraints or guides, it's a practice that
+creates fundamental changes in the structure of thought". It has no steps
+to complete and no output to hand over, so a count of invocations, a
+checklist and a done-when condition all misdescribe it. The practice
+itself is `.agent/directives/metacognition.md`; the skill is the door to
+it. Procedures enter it at their moments of judgement.
 
 ## The register
 
@@ -76,7 +88,7 @@ went on that reading.
 | `go` | a session-boot and cadence workflow itself |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `knowledge-safety-sweep` | workflow `wrap` |
-| `metacognition` | directive `principles`; workflow `start-right-quick`, `wrap` |
+| `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right-quick`, `wrap` |
 | `napkin` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
 | `pr-lifecycle` | rule `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right-team` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
@@ -107,6 +119,10 @@ On demand: `plan`, `codex-helper`, `free-play`, the Parallax family, `specify`,
 `specify-connection`, `assess-specification`, `user-value`,
 `the-codex-dialogues`, `update-dependencies`, `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
+
+`visual-verification` was written for the front-end workspaces. That work
+is paused and is to be picked up again, which is why the skill has not
+been invoked.
 
 Dependency: `sif`, which `the-codex-dialogues` and one unit test read, and
 `ground-truth-design`, which the `ground-truth-designer` sub-agent reads for

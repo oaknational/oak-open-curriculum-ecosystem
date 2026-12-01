@@ -6,9 +6,6 @@ description: Reflective thinking — read and apply the metacognition directive.
 
 # Metacognition
 
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
 **Governance**: This skill operationalises the first-principles
 metacognition prompt ratified in
 PDR-029 and the rush-impulse structural cue adopted in ADR-172.
