@@ -1,13 +1,17 @@
 ---
 name: go
 classification: active
-description: Re-ground and structure execution with ACTION/REVIEW/GROUNDING cadence. Use when the user asks to go, re-ground work mid-session, or explicitly apply the GO workflow to structure task execution with periodic self-assessment.
+description: "Re-ground the session and structure execution in an action, review, grounding cadence. Use when the user says go, or work needs re-grounding mid-session. Not for opening a session (start-right-quick) or closing one (wrap)."
 ---
 
-# GO
+# Go
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Re-ground and structure execution with ACTION/REVIEW/GROUNDING cadence. Use when the user asks to go, re-ground work mid-session, or explicitly apply the GO workflow to structure task execution with periodic self-assessment.
 
 ## Goal
 
