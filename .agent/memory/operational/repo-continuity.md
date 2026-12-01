@@ -310,25 +310,25 @@ napkin rotated. The consolidation is closed. §State of the thread record
 what that leaves true, and what the owner then planned, paused or left of the fourteen items the
 seat listed to him. Pull request 1112 states the standard for a skill and for a
 rule in two skills (`author-skills`, which gained it, and `author-rules`, which is new) and adds the
-validator `validate-skill-form` to `pnpm repo-validators:check`. The owner's word of this date on
-coordination branches, verbatim: "do not create any more coordination branches until I say so".
-Until he says otherwise it sets aside every instruction that cuts a coordination branch or presumes
-that one exists. Among them are the successor cut and the successor's first commit in steps 9 and
-10 of `coordination-fold`, the cut and the primary-checkout clause of the rule
-`coordination-branch-24h-lifetime`, and his ruling of 2026-11-28 that the primary checkout holds
-the coordination branch. The records of this close reach `main` in pull request 1113, the fold of
-the branch `coordination/2026-11-29-b4bc79`, and with no successor this block stands as the fold
-entry that step 10 asks for.
+validator `validate-skill-form` to `pnpm repo-validators:check`. The records of this close reached
+`main` in pull request 1113, the fold of the branch `coordination/2026-11-29-b4bc79`. That fold cut
+no successor, so this block stands as the fold entry that step 10 asks for.
 
-The seat's reading of that word, flagged as the seat's: a session that opens with the primary
-checkout on `main` and no coordination branch on the remote is in the state the word made. It cuts
-none, commits nothing on `main`, and writes its records on the branch of the work they describe. A
-session that finds the primary checkout on a coordination branch already merged to `main` retires
-that branch through the bot's tool and moves the checkout to `main`. A record that describes no
-branch's work (a napkin entry, a handoff with nothing in flight) has no home under this reading,
-and that was named to the owner on this date. Next safe step: the work of any ratified plan that
-§State of that thread record names as in hand; then the owner names the feature work, and the
-STATE block of 2026-10-19 below holds his ordering for it.
+Coordination branches, 2026-12-01. On 2026-11-30 the owner paused them, verbatim: "do not create
+any more coordination branches until I say so". On 2026-12-01 he lifted the pause and changed the
+rotation trigger, verbatim and as typed: "and the coordination branch pause if lifted, but let's
+change the trigger for rotation from 24 hours to 72 hours. And that is just a trigger, it can
+rotate earlier if that makes sense, later if that would enable more important work to be
+prioritised". The rule `coordination-branch-rotation` holds the trigger. Every instruction the
+pause set aside is in force again, his ruling of 2026-11-28 that the primary checkout holds the
+coordination branch among them. On 2026-12-01 the remote held no coordination branch.
+
+The seat's reading, flagged as the seat's: a session that opens with its primary checkout on
+`main` and no coordination branch on the remote cuts one from the default branch's tip before it
+writes its first record, as step 9 of `coordination-fold` cuts a successor, and opens the draft at
+the first records commit, as step 10 does. Next safe step: the owner names the feature work (his
+words of 2026-12-01: "The next session will look at feature work, I have not decided what yet"),
+and the STATE block of 2026-10-19 below holds his ordering for it.
 
 Two sketch plan nodes of 2026-11-30 start nothing until the owner ratifies them:
 `statusline-saves-account-allowance` (each session's status line saves its allowance figures where
