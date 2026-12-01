@@ -1,6 +1,6 @@
 ---
 name: oak-assess-specification
-description: Judge whether a specification at an exact revision justifies a named use, returning findings and one scoped disposition. Use when asked if a record is ready for discussion, implementation, integration or operation. Not for writing it (specify).
+description: Judge whether a specification and its evidence at an exact revision justify a named use. Use when asked if a record is ready to rely on, or its evidence supports its claim. Not for writing it (specify) or auditing an inquiry (parallax-audit).
 ---
 
 # Assess Specification (Claude Code)
