@@ -2,7 +2,7 @@
 id: upstream-carrier-workflow
 node_type: delivery
 name: "Upstream carrier workflow — a draft pull request from the fork's main into the default branch whenever main moves"
-overview: "A GitHub Actions workflow on the default branch, off by default behind one repository variable, that opens exactly one draft carrier pull request into the default branch at the mirror branch's tip whenever the mirror carries commits the default branch lacks and no carrier is open, with the receipt the cross-fork skill's step 1 reads; it opens as the bot app so the pull request is a first-class pull request on the platform."
+overview: "A GitHub Actions workflow on the default branch, off by default behind one repository variable, that opens exactly one draft carrier pull request into the default branch at the mirror branch's tip whenever the mirror carries commits the default branch lacks and no carrier is open, with the receipt the cross-fork guide's step 1 reads; it opens as the bot app so the pull request is a first-class pull request on the platform."
 status: ratified
 ratified_by: "Jim Cresswell (owner)"
 ratified_date: 2026-09-11
@@ -23,7 +23,7 @@ last_updated: 2026-10-02
 
 Upstream movement is staged for integration without a seat noticing it: whenever the fork's
 `main` (the mirror) carries commits the default branch lacks, one draft carrier pull request
-exists at `main`'s tip carrying the receipt, and seats run the cross-fork skill's semantic
+exists at `main`'s tip carrying the receipt, and seats run the cross-fork guide's semantic
 integration on it. The carrier is never merged, moved or duplicated by the workflow. On
 2026-09-10 forty-nine upstream commits sat uncarried for a day because the previous producer (a
 Codex task) was dark; a seat cut that carrier by hand.
@@ -35,7 +35,7 @@ head is upstream's tip exactly, and the seat's integration is a two-parent merge
 ## User groups and value
 
 - **Seats**: the carrier arrives with its receipt (repository ids, both tips, exclusive counts,
-  the merge base) — the skill's step 1 evidence — instead of a manual fetch and cut.
+  the merge base) — the guide's step 1 evidence — instead of a manual fetch and cut.
 - **The owner**: the merge-back grows no harder while nobody is watching; every upstream
   release is on the board within a slot.
 
@@ -54,7 +54,7 @@ carrier just the same.
 | 5 | The duplicate guard | `GET /repos/{owner}/{repo}/pulls?state=open&base={default}&per_page=100`, every page (`--paginate --slurp`, piped to `jq` because `gh api` refuses `--slurp` beside `--jq`, the filter applied across the flattened pages; amended 2026-09-20), filtered to heads in THIS repository (`.head.repo.full_name == env.GITHUB_REPOSITORY`, read from the runner environment inside the jq program because `gh api` carries no `--arg` flag, so a fork-of-the-fork's branch cannot suppress the carrier) matching `^automation/.*upstream` — which also matches the previous producer's prefix, so a race with the Codex task (should it wake with its credit) is harmless. One match → a `::notice` naming it and how far the mirror has moved since, exit 0; never a second carrier, never a moved head. Amended 2026-09-20: more than one match fails the run by number and writes nothing; one match whose head is behind the mirror's tip is reported in the notice and left for the seat that takes it up (§Amendment below). |
 | 6 | The writes | Two, both as the bot app: `POST /repos/{owner}/{repo}/git/refs` with `ref=refs/heads/automation/upstream-carrier-{mirrorTip}` and `sha={mirrorTip}` (docs read 2026-09-10; 201, 422 on a name already taken); then `POST /repos/{owner}/{repo}/pulls` with `title`, `head`, `base`, `body`, `draft=true` (the owner's draft's call). |
 | 7 | The token | The bot app's installation token minted in the run by `actions/create-github-app-token` pinned at `1b10c78c7865c340bc4f6099eb2f838309f1e8c3` (v3.1.1; inputs `client-id`, `private-key`; output `token`) — the same action, pin and input shape as the estate's `release.yml`, verified in-tree 2026-09-10. Not `GITHUB_TOKEN`: on the fork "Allow GitHub Actions to create and approve pull requests" is off (exploration record observation 5), and a pull request opened by the app is authored by the estate's bot identity, which the merge tooling already recognises. Secrets: `UPSTREAM_CARRIER_APP_CLIENT_ID`, `UPSTREAM_CARRIER_APP_PRIVATE_KEY` (the owner's gate). The app already holds `contents: write` and `pull-requests: write` on the fork — it pushes lane branches and opens pull requests today. Amended 2026-09-20: the mint also names `permission-contents: write` and `permission-pull-requests: write`, so the run's token holds only what the run writes with. |
-| 8 | The head and its checks | The carrier head is the mirror's tip exactly; a release tip carries the CI-skip token, so no check runs on it until the seat's slot-word merge gives it a buildable head (the skill's step 3). The workflow does no merge and requests no review: both belong to the seat's integration round. |
+| 8 | The head and its checks | The carrier head is the mirror's tip exactly; a release tip carries the CI-skip token, so no check runs on it until the seat's slot-word merge gives it a buildable head (the guide's step 3). The workflow does no merge and requests no review: both belong to the seat's integration round. |
 | 9 | The receipt (the body) | Marker line; the parent's full name and the mirror branch at its tip; the default branch at its tip; the merge base; `mirror_ahead_by` and `default_ahead_by`; the workflow run URL; the instruction that the head is upstream's snapshot and the seat's merge lands on top. The title is `chore(upstream): carry the mirror at <sha7> into <default>`. Built with `printf`, never a heredoc (a heredoc inside a YAML block scalar carries the file's indentation into the body). |
 | 9a | Failure semantics | Nothing to carry → one log line, exit 0. A carrier open → the notice, exit 0. The ref step is idempotent: `GET git/ref/heads/{branch}` → reuse when it already sits at the mirror's tip (an earlier run's pull-request step failed after the ref was created), `::error` and exit 1 when it sits elsewhere (a hand-moved branch: a human decides), create otherwise. Any API refusal under `set -euo pipefail` fails the run; the failure is the notification, and the next slot retries from the reuse path, so a one-off refusal never wedges the producer. |
 | 10 | Schedule and concurrency | `30 0,6,12,18 * * 1-5` — thirty minutes after the mirror's slots, so a mirror move in the same slot is carried in the same slot; `workflow_dispatch` retained; concurrency group `upstream-carrier`, `cancel-in-progress: false`. |
@@ -69,7 +69,7 @@ name: Upstream carrier
 # at the mirror branch's tip whenever the mirror carries commits the default
 # branch lacks and no carrier is open. It never merges, moves or duplicates a
 # carrier: the integration is a seat's work on the carrier, and so is replacing
-# a carrier the mirror has moved past (the cross-fork skill's step 1: the seat
+# a carrier the mirror has moved past (the cross-fork guide's step 1: the seat
 # taking it up closes it on its record and dispatches this workflow). This
 # workflow closes and deletes nothing, so it can never act on a carrier a seat
 # is taking up. Off by default:
@@ -179,7 +179,7 @@ jobs:
             exit 0
           fi
           if [ "$count" != "1" ]; then
-            echo "::error title=More than one open carrier::$(jq -r '[.[].number] | map("#" + tostring) | join(", ")' <<<"$carriers") are all open carriers; the skill calls a second carrier a defect to close on the record. Nothing is written."
+            echo "::error title=More than one open carrier::$(jq -r '[.[].number] | map("#" + tostring) | join(", ")' <<<"$carriers") are all open carriers; the guide calls a second carrier a defect to close on the record. Nothing is written."
             exit 1
           fi
           number="$(jq -r '.[0].number' <<<"$carriers")"
@@ -191,7 +191,7 @@ jobs:
           if [ "$head_sha" = "$MIRROR_TIP" ]; then
             echo "::notice title=Carrier already open::PR #${number} is the open carrier at the mirror's tip ${MIRROR_TIP:0:7}; the mirror is ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch."
           else
-            echo "::notice title=Carrier already open::PR #${number} is the open carrier with head ${head_sha:0:7}; the mirror's tip is now ${MIRROR_TIP:0:7}, ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch. This workflow leaves it either way: a seat's commits move the head too, and only an unworked carrier is ever replaced, by the seat that takes it up (cross-fork skill, step 1)."
+            echo "::notice title=Carrier already open::PR #${number} is the open carrier with head ${head_sha:0:7}; the mirror's tip is now ${MIRROR_TIP:0:7}, ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch. This workflow leaves it either way: a seat's commits move the head too, and only an unworked carrier is ever replaced, by the seat that takes it up (cross-fork guide, step 1)."
           fi
 
       - name: Cut the carrier branch and open the draft pull request
@@ -238,11 +238,11 @@ jobs:
             "- Producer: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
             "" \
             "The head is the mirror's tip exactly, upstream's snapshot. A seat integrates it under the" \
-            "cross-fork-integration skill: a two-parent merge of the default branch into this branch at" \
+            "cross-fork-integration guide: a two-parent merge of the default branch into this branch at" \
             "the slot word, the generated surfaces regenerated, the premise sweep recorded here, then the" \
             "review round and the front door. Merge by merge commit only; never squash or rebase, so the" \
             "snapshot stays in the default branch's ancestry. At pickup, read the mirror's tip: where it has" \
-            "moved past this head and no seat has worked this carrier, the seat replaces it by the skill's" \
+            "moved past this head and no seat has worked this carrier, the seat replaces it by the guide's" \
             "step 1. This workflow opens the carrier and does nothing else: it never merges, moves," \
             "closes or duplicates it.")"
 
@@ -288,7 +288,7 @@ landed on a pull request the run then closed, and each cure shrank the interval 
 removing it, which `principles.md` §No timing dependence names as the defect. The cure is the
 one that principle prescribes: remove the second writer. This workflow closes and deletes
 nothing, so it can never act on a carrier a seat is taking up; the seat that takes up a stale,
-unworked carrier replaces it under the cross-fork skill's step 1, holding the claim on the
+unworked carrier replaces it under the cross-fork guide's step 1, holding the claim on the
 carrier branch pattern, so exactly one actor writes. The cost accepted: a stale draft can sit
 on the board until a seat wants it, and the run's notice says how far the mirror has moved.
 
@@ -300,7 +300,7 @@ silently (decision 5, criterion 6).
 
 ## Out of scope
 
-The semantic integration (steps 3–9 of the cross-fork skill are a seat's); merging anything;
+The semantic integration (steps 3–9 of the cross-fork guide are a seat's); merging anything;
 requesting reviews; the mirror itself.
 
 ## Todos
@@ -315,7 +315,7 @@ or variables permission). The workflow is inert until the file lands.
 2. After the file lands, read the workflow state as the mirror node's todo 2 does, then one
    dispatch against the live board (criteria 1, 2 and 4 as the board allows). Nothing here waits
    on the owner: the gate above is already cleared.
-3. Re-true the cross-fork skill's step 1 (the carrier's producer, the new prefix and marker, the
+3. Re-true the cross-fork guide's step 1 (the carrier's producer, the new prefix and marker, the
    receipt's fields) and the pr-lifecycle references to the previous producer's marker.
 
 ## Review dispositions

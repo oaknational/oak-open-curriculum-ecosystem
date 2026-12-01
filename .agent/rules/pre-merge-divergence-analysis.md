@@ -48,7 +48,7 @@ integration, and this obligation does NOT wait for the thresholds above:
 a merge of any size that changes a fact some document states as a premise
 owes the sweep. Derive the sweep terms from the incoming change's claims
 and read the surfaces the other branch could not have edited (the
-[cross-fork integration skill](../skills/change-custody/cross-fork-integration/SKILL-CANONICAL.md)
+[cross-fork integration guide](../reference/cross-fork-integration.md)
 §6 for a lineage sync, which loads for every sync regardless of size; the
 guide's §4i for any other merge that alters a stated premise).
 

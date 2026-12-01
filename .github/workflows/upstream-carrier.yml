@@ -4,7 +4,7 @@ name: Upstream carrier
 # at the mirror branch's tip whenever the mirror carries commits the default
 # branch lacks and no carrier is open. It never merges, moves or duplicates a
 # carrier: the integration is a seat's work on the carrier, and so is replacing
-# a carrier the mirror has moved past (the cross-fork skill's step 1: the seat
+# a carrier the mirror has moved past (the cross-fork guide's step 1: the seat
 # taking it up closes it on its record and dispatches this workflow). This
 # workflow closes and deletes nothing, so it can never act on a carrier a seat
 # is taking up. Off by default:
@@ -114,7 +114,7 @@ jobs:
             exit 0
           fi
           if [ "$count" != "1" ]; then
-            echo "::error title=More than one open carrier::$(jq -r '[.[].number] | map("#" + tostring) | join(", ")' <<<"$carriers") are all open carriers; the skill calls a second carrier a defect to close on the record. Nothing is written."
+            echo "::error title=More than one open carrier::$(jq -r '[.[].number] | map("#" + tostring) | join(", ")' <<<"$carriers") are all open carriers; the guide calls a second carrier a defect to close on the record. Nothing is written."
             exit 1
           fi
           number="$(jq -r '.[0].number' <<<"$carriers")"
@@ -126,7 +126,7 @@ jobs:
           if [ "$head_sha" = "$MIRROR_TIP" ]; then
             echo "::notice title=Carrier already open::PR #${number} is the open carrier at the mirror's tip ${MIRROR_TIP:0:7}; the mirror is ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch."
           else
-            echo "::notice title=Carrier already open::PR #${number} is the open carrier with head ${head_sha:0:7}; the mirror's tip is now ${MIRROR_TIP:0:7}, ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch. This workflow leaves it either way: a seat's commits move the head too, and only an unworked carrier is ever replaced, by the seat that takes it up (cross-fork skill, step 1)."
+            echo "::notice title=Carrier already open::PR #${number} is the open carrier with head ${head_sha:0:7}; the mirror's tip is now ${MIRROR_TIP:0:7}, ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch. This workflow leaves it either way: a seat's commits move the head too, and only an unworked carrier is ever replaced, by the seat that takes it up (cross-fork guide, step 1)."
           fi
 
       - name: Cut the carrier branch and open the draft pull request
@@ -173,11 +173,11 @@ jobs:
             "- Producer: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
             "" \
             "The head is the mirror's tip exactly, upstream's snapshot. A seat integrates it under the" \
-            "cross-fork-integration skill: a two-parent merge of the default branch into this branch at" \
+            "cross-fork-integration guide: a two-parent merge of the default branch into this branch at" \
             "the slot word, the generated surfaces regenerated, the premise sweep recorded here, then the" \
             "review round and the front door. Merge by merge commit only; never squash or rebase, so the" \
             "snapshot stays in the default branch's ancestry. At pickup, read the mirror's tip: where it has" \
-            "moved past this head and no seat has worked this carrier, the seat replaces it by the skill's" \
+            "moved past this head and no seat has worked this carrier, the seat replaces it by the guide's" \
             "step 1. This workflow opens the carrier and does nothing else: it never merges, moves," \
             "closes or duplicates it.")"
 

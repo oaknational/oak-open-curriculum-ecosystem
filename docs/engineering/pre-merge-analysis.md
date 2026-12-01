@@ -228,7 +228,7 @@ partly overtaken; archive a plan whose whole premise the other branch
 delivered; add a dated section to a dated record, never rewrite it. The
 sweep is complete when a second pass over the same terms finds nothing
 new. For a lineage sync (a fork integrating its upstream) the
-cross-fork-integration skill runs this step as §6.
+cross-fork-integration guide runs this step as §6.
 
 ## Phase 5: Create Characterisation Tests
 

@@ -17,6 +17,7 @@ commit.
 | `shell-and-tooling-gotchas.md`    | Dated, first-hand shell and tooling facts with real bite (zsh, pnpm, turbo, git)                    |
 | `tooling.md`                      | Development tools, versions and the latest-versions rule                                           |
 | `pre-merge-analysis.md`           | The pre-merge divergence analysis the `complex-merge` skill wraps                                  |
+| `cross-fork-integration.md`       | The procedure for a fork integrating its upstream's default branch as one semantic merge          |
 | `merge-bot.md`                    | Merge-bot setup, credentials and the ruleset split that `agent-tools/src/merge-bot` enforces       |
 | `claude-design-conversion-playbook.md` | Converting a Claude Design export into a workspace, with its review loop                        |
 | `cost-of-change-gradient.md`      | Host guide to PDR-135: mechanism below, specific value above                                       |

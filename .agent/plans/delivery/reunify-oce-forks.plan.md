@@ -35,7 +35,7 @@ back to being a plain mirror of Oak: one line of development again.
 - **One merge commit** of `engraph` into Oak's `main`, through one pull request
   (oaknational#1023, branch `reunify-oce-forks`). Oak's `main` is an ancestor of `engraph`, so the
   merge has no conflicts and its tree is `engraph`'s tree; a newer Oak release goes into `engraph`
-  first, through the cross-fork integration skill. Merge commits only: no squash, no rebase, and no
+  first, through the cross-fork integration guide. Merge commits only: no squash, no rebase, and no
   staged slices, which would give the same tree with more CI runs and releases.
 - **The head branch lives in Oak's repository**, pushed by Oak's bot, because a pull request from a
   fork gets no secrets and two of Oak's required checks (SonarCloud and Vercel) need them.
