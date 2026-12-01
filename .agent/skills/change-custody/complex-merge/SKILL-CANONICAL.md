@@ -1,16 +1,17 @@
 ---
 name: complex-merge
 classification: active
-description: >-
-  Structured workflow for merging significantly diverged branches. Use when
-  either branch has changed 100+ files, a dry-run merge produces 10+ conflicts,
-  or the other branch refactored core interfaces your branch consumes.
+description: "Merge two significantly diverged branches of one lineage in stages. Use when either branch changed 100+ files, a dry-run merge shows 10+ conflicts, or core interfaces were refactored. Not for a fork's upstream sync (cross-fork-integration)."
 ---
 
 # Complex Merge
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Structured workflow for merging significantly diverged branches. Use when either branch has changed 100+ files, a dry-run merge produces 10+ conflicts, or the other branch refactored core interfaces your branch consumes.
 
 ## Goal
 

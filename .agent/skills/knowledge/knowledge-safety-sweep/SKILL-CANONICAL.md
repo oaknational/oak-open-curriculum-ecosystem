@@ -1,18 +1,17 @@
 ---
 name: knowledge-safety-sweep
 classification: active
-description: >-
-  Sweep the live session context for knowledge that would be lost if the context ceased, and
-  capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and
-  consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes,
-  metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any
-  knowledge-heavy boundary that is not a session end.
+description: "Capture durably the knowledge that would be lost if this session's context ended, without closing the seat. Use at the owner's word, at compaction risk, before a risky operation, or when a knowledge-heavy arc completes. Not for a session end (wrap)."
 ---
 
 # Knowledge Safety Sweep
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
 
 **Governance**: extracts the deep loss-scan from
 [`session-handoff`](../../session-handoff/SKILL-CANONICAL.md) (its context-loss scan and metaloss

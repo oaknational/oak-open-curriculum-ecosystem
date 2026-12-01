@@ -1,6 +1,6 @@
 ---
 name: oak-complex-merge
-description: Structured workflow for merging significantly diverged branches. Use when either branch has changed 100+ files, a dry-run merge produces 10+ conflicts, or the other branch refactored core interfaces your branch consumes.
+description: Merge two significantly diverged branches of one lineage in stages. Use when either branch changed 100+ files, a dry-run merge shows 10+ conflicts, or core interfaces were refactored. Not for a fork's upstream sync (cross-fork-integration).
 ---
 
 # Complex Merge (Claude Code)

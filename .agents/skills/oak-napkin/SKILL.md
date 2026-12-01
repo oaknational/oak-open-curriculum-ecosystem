@@ -1,6 +1,6 @@
 ---
 name: oak-napkin
-description: Maintain a per-repo napkin file at .agent/memory/active/napkin.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and napkin.md before doing anything. Write to the napkin continuously as you work. Log your own mistakes, not just user corrections.
+description: "Keep the napkin: record mistakes, corrections, surprises and what works as they happen, and read it with distilled.md before starting. Use in every session, from the first action. Not for graduating entries into permanent docs (consolidate-docs)."
 ---
 
 # Napkin (Cross-tool)
