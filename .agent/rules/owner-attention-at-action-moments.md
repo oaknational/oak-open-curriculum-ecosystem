@@ -111,7 +111,7 @@ When the agent IS at an action-moment, make it observable:
   their return, so nothing blocks on it meanwhile.
   A card's answer can arrive days later (one raised 2026-09-17 ~20:2xZ was
   answered on 2026-09-19), and every time-bound assumption in the seat's plan
-  expires in between: a branch's 24-hour lifetime, a claim's freshness, a
+  expires in between: a branch's rotation trigger, a claim's freshness, a
   watcher's cap. The pause notice written beside the card names each such
   edge and what the resume does first if it has passed.
   When in doubt at a real action moment, err toward notifying: a needed

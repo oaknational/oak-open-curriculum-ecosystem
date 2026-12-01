@@ -7,16 +7,17 @@ description: >-
   main in with a stale-capture probe, bot fold PR carrying the
   product-gravity line, full-condition merge, day-stamped successor cut,
   branch-labelled surface refresh, rotation broadcast, and a
-  wrap-not-closeout loss scan. Invoked at the lifetime rule's DUE check
-  (when useful, never by the clock alone: the owner's word of
-  2026-10-19), at owner word ("fold and rotate", "converge the coordination branch"), or
-  before any boundary that needs the coordination record durable on main.
+  wrap-not-closeout loss scan. Invoked when the rotation rule's 72-hour
+  trigger is reached and rotating now makes sense (the trigger sets no
+  deadline: the owner's word of 2026-12-01), at owner word ("fold and
+  rotate", "converge the coordination branch"), or before any boundary
+  that needs the coordination record durable on main.
 ---
 
 # Coordination Fold
 
 Executes the converge-and-rotate shape whose doctrine lives in
-[`coordination-branch-24h-lifetime`](../../rules/coordination-branch-24h-lifetime.md)
+[`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
 — the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The
 seat running it is normally the Director/principal (the primary checkout
 resides on the coordination branch).
@@ -70,7 +71,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    pre-push gate's tracked-files checks read the working tree, so an
    uncommitted edit to a tracked file fails the push, whoever made it.
    This checks named files, as the pre-commit hook
-   does; it is not a gate run (`coordination-branch-24h-lifetime` clause 5
+   does; it is not a gate run (`coordination-branch-rotation` clause 5
    at the fold). Link and machine-local-path validation has no by-name
    form: a push that fails on one names the file, which routes as below. A
    failing file that is a live peer's in-flight edit, class (b), routes to
@@ -107,8 +108,8 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    runs no git there, and names the paths to the folding seat.
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
 memory surfaces, the class
-[`coordination-branch-24h-lifetime`](../../rules/coordination-branch-24h-lifetime.md)
-clause 4 names. At the DUE check, read the commits since the cut: a work product with its
+[`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
+clause 4 names. At the trigger check, read the commits since the cut: a work product with its
 own review contract (a report, a source change, a plan under active edit) belongs on its
 own lane, and the Director routes a seat there at claim time. One found already on the
 branch is never re-cut out of history; the fold PR names it in §Scope and declares the class
@@ -291,7 +292,7 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
    pre-merge contract. Two things reach the primary at different moments: a
    rule, plan or hook command is read from source and arrives with the merge of
    the default branch (step 4, or a quiet window between folds, which the
-   lifetime rule allows), while compiled tooling arrives only with the rebuild
+   rotation rule allows), while compiled tooling arrives only with the rebuild
    after it (a `PreCompact` hook registered on the default branch was absent from
    the primary at that day's compaction, 2026-09-25, because the default branch
    had not been merged in there); until the rebuild every seat's primary-dist
@@ -339,8 +340,8 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
 
 ## Related surfaces
 
-- [`coordination-branch-24h-lifetime`](../../rules/coordination-branch-24h-lifetime.md)
-  — the doctrine: lifetime, DUE check, what rides the branch.
+- [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
+  — the doctrine: the rotation trigger and what rides the branch.
 - [`silence-is-never-liveness`](../../rules/silence-is-never-liveness.md)
   — the settle watch and heartbeat re-arm discipline.
 - [`stage-by-explicit-pathspec`](../../rules/stage-by-explicit-pathspec.md),

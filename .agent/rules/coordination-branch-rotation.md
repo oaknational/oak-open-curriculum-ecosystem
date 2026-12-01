@@ -1,53 +1,41 @@
 ---
 classification: situational
-description: Coordination branches fold at 12:00Z and at the UTC rollover as the guide clock (owner, 2026-09-26); the 24 hours is a rough guide whose actual need varies with how much work the branch is carrying, and a fold on the clock alone, with nothing else happening, is not run (owner, 2026-10-19) — day-stamped name at the cut, converge-and-rotate shape, work products stay in worktrees.
+description: A coordination branch reaches its rotation trigger 72 hours after its cut (owner, 2026-12-01). The trigger opens the decision and sets no deadline — rotate earlier when that makes sense, later when that lets more important work come first, and never on the clock alone when the branch carries nothing (owner, 2026-10-19) — day-stamped name at the cut, converge-and-rotate shape, work products stay in worktrees.
 trigger: ceremony:branch-cut — Cutting a coordination branch, or session-open on one
 ---
 
-# Coordination Branch 24-Hour Lifetime
+# Coordination Branch Rotation
 
-Owner-ruled (2026-07-28, in-chat, verbatim intent): coordination branches
-last no more than 24 hours. A coordination branch is cut, carries the
-fleet's shared state for at most one day, converges (merge main in, land
-the branch via its PR), and a fresh branch is cut. The lifetime is a
-bound on divergence, not a deadline on work: rotating daily keeps the
-convergence merge small enough to be routine.
+A coordination branch is cut, carries the fleet's shared state, converges
+(merge the default branch in, land the branch through its pull request), and
+a fresh branch is cut. Rotation bounds how far the branch diverges from the
+default branch, so each convergence merge stays small enough to be routine.
 
-Amended by the owner's word of 2026-09-26 (card answer to the Director, about
-10:50Z, the selected option verbatim: "Fold them twice a day"; the same
-morning's word, 10:09Z: "work is safe when it is merged, the target number
-of open PRs is always zero"): the coordination drafts count toward the
-standing target of zero open pull requests, and each estate's coordination
-branch folds twice a day, at 12:00Z and at the UTC rollover. The 24-hour
-bound stands as the ceiling; the half-day boundary is the DUE clock. The
-fold is the Director's ceremony and takes the first free landing slot. This
-file keeps its name so every citation of it stays valid.
+**The rotation trigger is 72 hours after the cut. It is a trigger and sets no
+deadline.** The owner, 2026-12-01, in native chat, verbatim: "let's change the
+trigger for rotation from 24 hours to 72 hours. And that is just a trigger, it
+can rotate earlier if that makes sense, later if that would enable more
+important work to be prioritised".
 
-Amended again by the owner's word of 2026-10-19 (in-chat to the reviewer
-seat at n=1, after the seat reported that "the 24-hour fold rule stands";
-verbatim: "the 24 hours is a rough guide, but obviously the actual need
-varies with how much work is happening, there would be no point in folding
-every 24 hours if that was the only thing happeneing"): the clock is a
-guide, not what makes a fold due by itself. The need to fold varies with
-how much work the branch is carrying, and a fold whose only reason is the
-clock, on a branch where nothing else is happening, is not run. The seat's
-reading of that word for the DUE check of Action 2, flagged as the seat's:
-the check reads the work on the branch since its cut together with the
-clock (the fold skill already reads the commits since the cut at the DUE
-check); a branch past the boundary and carrying work folds; a branch past
-the boundary carrying nothing beyond the previous fold's own ceremony does
-not, and the seat says so on the stream instead of folding. The half-day
-boundary of 2026-09-26 reads the same way, since his reason does not turn
-on the window's length. What counts as enough work to fold is his to set
-if he wants a number; until then the folding seat judges it and names the
-work in the fold's record.
+- **At the trigger** the folding seat decides whether to rotate now, and says
+  which on the stream.
+- **Earlier** when that makes sense: the branch is carrying a lot of work, or a
+  boundary needs the coordination record on the default branch.
+- **Later** when rotating now would take the place of more important work. The
+  seat names that work when it defers.
+- **A branch that carries nothing** beyond the previous fold's own records is
+  not rotated on the trigger alone (the owner, 2026-10-19: "there would be no
+  point in folding every 24 hours if that was the only thing happeneing").
+
+The fold is the Director's ceremony, and the seat's own at n=1, and takes the
+first free landing slot.
 
 ## Trigger
 
 Cutting a coordination branch; or opening a session whose primary
 checkout sits on a coordination branch. This rule fires at the cut (to
-stamp the lifetime) and at session-open (to check it). The Director's
-check-in cadence reads the DUE clock at each check-in as well.
+stamp the date) and at session-open (to read it). The Director's
+check-in cadence reads the rotation trigger at each check-in as well.
 
 ## Action
 
@@ -62,21 +50,14 @@ check-in cadence reads the DUE clock at each check-in as well.
    `<YYYY-MM-DD>` segment between `coordination/` and the trailing
    `-<sha6>` (older branches may carry legacy forms such as
    `coordination/estate-<YYYY-MM-DD>`; their date segment is still the
-   stamp). The check is the half-day boundary: a branch is DUE at the
-   first 12:00Z or 00:00Z after its cut, so a branch cut before 12:00Z
-   folds at midday and one cut after 12:00Z folds at the rollover, and a
-   branch whose stamp date is before the current UTC date is DUE
-   regardless (the stricter reading of "at most 24 hours": a branch cut
-   late in the day rotates sooner, never later). A date-only stamp cannot
-   express which half of the day, so on a same-day branch read the cut
-   time as the rotation broadcast's `created_at` against the clock, never
-   as the branch's first own commit (a branch cut at 11:59Z whose first
-   commit lands after 12:00Z would skip the midday fold). On a DUE branch, surface convergence to
-   the Director (or, at n=1, act on it) before staking new work onto
-   the branch. An overdue coordination branch is a defect to route, not
-   a home to build on. Overdue reads with the 2026-10-19 amendment above:
-   the clock marks the boundary, the work on the branch decides whether
-   the fold is due.
+   stamp). The trigger is reached 72 hours after the cut: three days
+   after the stamp date, at the cut's time of day. A date-only stamp
+   cannot express the time of day, so where the hour matters read the
+   cut time as the rotation broadcast's `created_at`, never as the
+   branch's first own commit. On a branch past its trigger, put the
+   rotation decision to the Director (or, at n=1, make it) before
+   staking new work onto the branch: rotate now, or later, with the
+   work that comes first named on the stream.
 3. **Converge-and-rotate shape** (the worked shape from the founding
    instance): merge `origin/main` into the coordination branch, push,
    land the branch through its PR at full condition, then cut the fresh
@@ -96,7 +77,7 @@ check-in cadence reads the DUE clock at each check-in as well.
    start in worktrees on their own branches per
    [`worktree-hygiene`](worktree-hygiene.md) and the owner's standing
    word (2026-07-28: work in worktrees where reasonable). A coordination
-   branch that accumulates work products cannot converge in a day. And
+   branch that accumulates work products does not converge cheaply. And
    CODE never rides it directly at all: source, workflows, hooks,
    config-as-code, anything executable or CI-affecting enters the
    repository only on a branch through a pull request with review before
@@ -151,15 +132,15 @@ branch's true check state for days), and its convergence required a
 dedicated owner-directed lane (MCP-333): a multi-PR merge sequence, an
 un-track operation that surfaced a tooling defect (MCP-334), and a
 commit-then-merge-resolve dance around files main had moved. Every cost
-scaled with the branch's age. A 24-hour lifetime keeps each of those
-costs near zero: the merge window is small, sweeps are caught the next
-day, and the branch's checks stay meaningful.
+scaled with the branch's age. Rotation every few days keeps each of
+those costs small: the merge window is small, a sweep is caught within
+days, and the branch's checks stay meaningful.
 
 The companion evidence (Starling, 2026-07-28): the worktree-hygiene
 rule's broad coordination-class exemption allowed a tracked plan edit to
 ride the shared primary and collide with the convergence lane (the F-83
 shape). The cure — work products to worktrees, coordination branch for
-shared state only — is what makes a daily rotation cheap enough to be
+shared state only — is what makes a rotation cheap enough to be
 routine.
 
 ## Related Surfaces
@@ -182,5 +163,5 @@ routine.
 
 Behavioural at the cut and at session-open (the branch name IS the
 check input: stamp date vs now). The practice fitness check is the
-natural future home for a mechanical overdue-branch warning; adding it
+natural future home for a mechanical past-trigger notice; adding it
 is deliberate follow-on work, not part of this rule's landing.

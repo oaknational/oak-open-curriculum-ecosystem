@@ -19,7 +19,7 @@ impact_areas:
 tickets:
   - MCP-521
 depends_on: []
-last_updated: 2026-08-07
+last_updated: 2026-12-01
 ---
 
 # Coordination branch names become a mechanical production with join-before-mint
@@ -99,13 +99,13 @@ exactly the window where a well-formed-looking twin can still appear.
 - [ ] Slice 1 (one PR, code+tests, ≤2 review rounds): the agent-tools
       command — derive, fetch, adopt-or-mint, upstream tracking — with
       the grammar validator and its refusal tests in the same changeset.
-- [ ] Slice 2 (one PR, docs): re-true `coordination-branch-24h-lifetime`
+- [ ] Slice 2 (one PR, docs): re-true `coordination-branch-rotation`
       and the coordination-fold skill to name the command as the only
       door; retire the interim check text where it lives.
 
 ## Out of scope
 
-- Retiring the 24h-lifetime rule or changing fold cadence — this plan
+- Retiring the rotation rule or changing fold cadence — this plan
   changes how the branch is named and joined, not how long it lives.
 - Any change to non-coordination branch naming (lane branches, PR
   branches) — different lifecycle, different owners.
