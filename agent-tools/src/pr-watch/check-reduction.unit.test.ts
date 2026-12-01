@@ -494,6 +494,78 @@ describe('parseStateView: latest run per check name', () => {
   });
 });
 
+/** A check run whose status reads IN_PROGRESS, with the given conclusion. */
+const concluded = (conclusion: string | null): Record<string, unknown> => ({
+  __typename: 'CheckRun',
+  name: 'schema-drift-status',
+  workflowName: 'CI',
+  status: 'IN_PROGRESS',
+  conclusion,
+  startedAt: '2026-12-01T15:20:02Z',
+  completedAt: conclusion === null ? null : '2026-12-01T15:20:06Z',
+});
+
+describe('parseStateView: a check run with a conclusion is finished', () => {
+  // GitHub can leave a check run's status at IN_PROGRESS after the run has
+  // concluded and its workflow has completed; its own rollup state reads the
+  // conclusion. The status alone held a green head at CHECKS-RUNNING.
+
+  it('an in-progress status with a passing conclusion counts as passed and anchors checksGreenAt', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [concluded('SUCCESS')],
+    });
+    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'passed' }]);
+    expect(parsed.checks).toEqual({ total: 1, passed: 1, failed: 0, pending: 0 });
+    expect(parsed.checksGreenAt).toBe('2026-12-01T15:20:06Z');
+  });
+
+  it('an in-progress status with a failing conclusion counts as failed', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [concluded('FAILURE')],
+    });
+    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'failed' }]);
+    expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 1, pending: 0 });
+  });
+
+  // `gh pr view` writes an absent completion as the zero time, not null. A
+  // green run with no real completion would anchor the checks-green time on
+  // year 1, or leave it on an earlier sibling's time, so it stays running.
+  it('an in-progress status with a passing conclusion and no real completion time never yields a green time', () => {
+    const sibling = {
+      __typename: 'CheckRun',
+      name: 'build',
+      workflowName: 'CI',
+      status: 'COMPLETED',
+      conclusion: 'SUCCESS',
+      startedAt: '2026-12-01T15:10:00Z',
+      completedAt: '2026-12-01T15:12:00Z',
+    };
+    for (const completedAt of [null, '0001-01-01T00:00:00Z']) {
+      const parsed = parseStateView({
+        ...stateViewFixture(),
+        statusCheckRollup: [sibling, { ...concluded('SUCCESS'), completedAt }],
+      });
+      expect(parsed.namedChecks).toEqual([
+        { name: 'build', bucket: 'passed' },
+        { name: 'schema-drift-status', bucket: 'pending' },
+      ]);
+      expect(parsed.checksGreenAt).toBeNull();
+    }
+  });
+
+  it('an in-progress status with no conclusion still counts as running', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [concluded(null)],
+    });
+    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'pending' }]);
+    expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 0, pending: 1 });
+    expect(parsed.checksGreenAt).toBeNull();
+  });
+});
+
 describe('full-tie survivor: the later completion anchors checksGreenAt', () => {
   // GitHub timestamps are second-granular: two green twins can tie on
   // startedAt AND rank. The survivor's completion feeds checksGreenAt,

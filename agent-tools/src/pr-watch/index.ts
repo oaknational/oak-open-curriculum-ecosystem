@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { blockingRank, latestRunPerCheck } from './check-rollup.js';
+import { blockingRank, checkRunFinished, latestRunPerCheck } from './check-rollup.js';
 import { parseReviewThreadPages } from './review-threads.js';
 import type { ReviewThreadsSummary } from './review-threads.js';
 
@@ -151,11 +151,8 @@ const FAILED_CONCLUSIONS = new Set([
 
 type RollupItem = z.infer<typeof rollupItemSchema>;
 
-function classifyCheckRun(
-  status: string | undefined,
-  conclusion: string | null | undefined,
-): CheckBucket {
-  if (status !== 'COMPLETED' || conclusion === null || conclusion === undefined) {
+function classifyCheckRun(conclusion: string | null | undefined): CheckBucket {
+  if (conclusion === null || conclusion === undefined) {
     return 'pending';
   }
   if (PASSED_CONCLUSIONS.has(conclusion)) {
@@ -172,13 +169,17 @@ function classifyStatusContext(state: string | undefined): CheckBucket {
 }
 
 /**
- * Classify one status-check rollup item. Unknown or not-yet-complete states
- * resolve to `pending` (conservative: never falsely `passed`, never crying
- * `failed` on an unrecognised state).
+ * Classify one status-check rollup item. A finished check run is classified
+ * by its conclusion; GitHub can leave the status at IN_PROGRESS on a run that
+ * has concluded, so a run with a conclusion and a real completion time is
+ * finished whatever its status says (`checkRunFinished`). An unfinished run,
+ * an absent or unrecognised conclusion, and an unknown item resolve to
+ * `pending` (conservative: never falsely `passed`, never crying `failed`
+ * on an unrecognised state).
  */
 export function classifyCheck(item: RollupItem): CheckBucket {
   if (item.__typename === 'CheckRun') {
-    return classifyCheckRun(item.status, item.conclusion);
+    return checkRunFinished(item) ? classifyCheckRun(item.conclusion) : 'pending';
   }
   if (item.__typename === 'StatusContext') {
     return classifyStatusContext(item.state);

@@ -164,11 +164,83 @@ describe('parseReviewComments', () => {
   });
 });
 
+/** The live shape: status IN_PROGRESS on a run that started and completed. */
+const stuckRun = {
+  __typename: 'CheckRun',
+  status: 'IN_PROGRESS',
+  startedAt: '2026-12-01T15:20:02Z',
+  completedAt: '2026-12-01T15:20:06Z',
+};
+
 describe('classifyCheck', () => {
-  it('treats a not-yet-complete CheckRun as pending regardless of conclusion', () => {
+  it('treats a CheckRun with no conclusion as pending, whatever its status', () => {
     expect(classifyCheck({ __typename: 'CheckRun', status: 'QUEUED', conclusion: null })).toBe(
       'pending',
     );
+    expect(classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: null })).toBe(
+      'pending',
+    );
+    expect(classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: '' })).toBe(
+      'pending',
+    );
+    expect(classifyCheck({ __typename: 'CheckRun', status: 'IN_PROGRESS' })).toBe('pending');
+  });
+
+  // A check run that carries a conclusion and a real completion time is
+  // finished, whatever its status says: GitHub can leave the status at
+  // IN_PROGRESS on a run whose steps and workflow have completed, and its
+  // own rollup then reads the conclusion.
+  it('treats an IN_PROGRESS CheckRun with a passing conclusion and a completion time as passed', () => {
+    expect(classifyCheck({ ...stuckRun, conclusion: 'SUCCESS' })).toBe('passed');
+  });
+
+  it('treats an IN_PROGRESS CheckRun with a failing conclusion and a completion time as failed', () => {
+    expect(classifyCheck({ ...stuckRun, conclusion: 'FAILURE' })).toBe('failed');
+  });
+
+  it('treats an IN_PROGRESS CheckRun with an unrecognised conclusion as pending', () => {
+    expect(classifyCheck({ ...stuckRun, conclusion: 'BRAND_NEW' })).toBe('pending');
+  });
+
+  // Without a real completion time nothing but the conclusion says the run
+  // ended, and a green run would anchor the checks-green time on no instant.
+  // `gh pr view` writes an absent completion as the zero time, not null.
+  it('keeps an IN_PROGRESS CheckRun with a conclusion pending when its completion time is not a real instant', () => {
+    for (const completedAt of [
+      undefined,
+      null,
+      '0001-01-01T00:00:00Z',
+      'not-a-timestamp',
+      '2026-12-01T15:20:01Z', // earlier than the start
+    ]) {
+      expect(classifyCheck({ ...stuckRun, conclusion: 'SUCCESS', completedAt })).toBe('pending');
+      expect(classifyCheck({ ...stuckRun, conclusion: 'FAILURE', completedAt })).toBe('pending');
+    }
+  });
+
+  it('keeps an IN_PROGRESS CheckRun pending when start and completion are both the zero time', () => {
+    expect(
+      classifyCheck({
+        __typename: 'CheckRun',
+        status: 'IN_PROGRESS',
+        conclusion: 'SUCCESS',
+        startedAt: '0001-01-01T00:00:00Z',
+        completedAt: '0001-01-01T00:00:00Z',
+      }),
+    ).toBe('pending');
+  });
+
+  it('classifies a COMPLETED CheckRun by its conclusion whatever its completion time', () => {
+    for (const completedAt of [undefined, null, '0001-01-01T00:00:00Z']) {
+      expect(
+        classifyCheck({
+          __typename: 'CheckRun',
+          status: 'COMPLETED',
+          conclusion: 'SUCCESS',
+          completedAt,
+        }),
+      ).toBe('passed');
+    }
   });
 
   it('treats a COMPLETED CheckRun with an unrecognised conclusion as pending, not failed', () => {
