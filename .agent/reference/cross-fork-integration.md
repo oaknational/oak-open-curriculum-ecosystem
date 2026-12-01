@@ -1,15 +1,9 @@
----
-name: cross-fork-integration
-classification: active
-description: "Integrate upstream's default branch into this fork as one semantic merge, generated surfaces rebuilt and fork docs re-trued. Use when a sync carrier is due. Not for one lineage's branches (complex-merge) or memory files alone (semantic-merge)."
----
+# Cross-fork integration
 
-# Cross Fork Integration
+The procedure a seat follows when a fork integrates its upstream's default
+branch. Read it when a sync is due; it is not loaded as a skill.
 
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
-## Applicability
+## When this applies
 
 Integrate the upstream's default branch into this fork's as a semantic event, never a text merge: verify the mirror and carrier, merge-tree against the live tip, one two-parent merge with an ordinary message, regenerate the generated surfaces, reconcile memory files by concept, sweep the fork's documents and plans for premises the change refutes, resolve numbering collisions, land by merge commit under the required checks. Use when a sync carrier exists or is due, when GitHub calls a sync dirty that git merges cleanly, or when fork docs read stale after an upstream change. Not for two branches of one lineage (complex-merge), memory files alone (semantic-merge), or a finding on carried code that does not block the merge (its own lane). Right: one carrier, two merge commits, docs re-trued in the same landing, the tree diff against upstream equal to the enumerated fork diff. Wrong: squash or rebase; a release-commit head that runs no check; hand-edited generated pages; plans asserting what upstream refuted.
 
@@ -29,9 +23,9 @@ changes meaning in four places git cannot see:
 | Code | signatures, contracts, imports | type-check, tests, the required checks on a combined candidate | the gates |
 | Generated surfaces | anchored excerpts, adapters, corpora, codegen | each generator's own check (byte equality, `--check`) | the generators |
 | Memory and state files | narratives, registers, thread records with a `merge_class` | concept-level reconciliation | semantic-merge |
-| Documents and plans | premises stated as fact | a premise sweep by reading | this skill, §6 |
+| Documents and plans | premises stated as fact | a premise sweep by reading | this guide, §6 |
 
-The fourth row is the one this skill adds. On 2026-09-09 an upstream change
+The fourth row is the one this guide adds. On 2026-09-09 an upstream change
 that touched no plan file left three delivery plans and one research record on
 this fork asserting that Oak's within-thread unit order was published on no
 surface, the day after upstream began serving it. Every one of those files
@@ -44,7 +38,7 @@ no conception of meaning."
 - **Two peer forks, never an upstream** (owner, 2026-09-16, verbatim: "there
   is no 'upstream' there are two forks of OCE. Eventually this fork will be
   merged back to the Oak fork. All of those issues should be fixed locally,
-  they go to Oak when the fork syncs back, not before."). In this skill,
+  they go to Oak when the fork syncs back, not before."). In this guide,
   "upstream" names the Oak fork as the source of a sync, never an authority.
   A reviewer finding on code that arrived with a sync is cure-worthy on this
   fork: cure it in its own lane (on the carrier only where it blocks the
@@ -200,7 +194,7 @@ them by the complex-merge skill (the divergence guide's cascade classes, the
 semantic-merge skill for any `merge_class` file) on the carrier, and rerun
 `merge-tree` until it exits 0 — `git merge` on a genuine conflict stops with
 unresolved files and every later step is inapplicable. On that route the
-complex-merge handler's own merge commit IS this skill's step-3 merge: the
+complex-merge handler's own merge commit IS this guide's step-3 merge: the
 procedure resumes at step 4 with step 3's attributes (author, committer,
 `--no-ff`, the message rule) on that commit.
 
@@ -426,7 +420,7 @@ with ten open threads passed the word to the 1.179.0 carrier). Once a holder
 has taken the word and pushed its sync it RETAINS the slot through the review
 round that push opens, its settlement and its merge — that round never
 re-assigns the slot, and no other lane syncs meanwhile (pr-lifecycle's slot
-contract), or two lanes would knock each other BEHIND in turn. This skill's
+contract), or two lanes would knock each other BEHIND in turn. This guide's
 part is step 3's preparation, so the carrier is ready when the word comes
 early. A lane in flight at a sync parks as a
 draft, keeps its own head, and merges the default branch as its final planned
@@ -466,7 +460,7 @@ seat's worktree, branch or claim (2026-09-09, the #88 follow-up).
 - The landing recorded where the fork's continuity lives; the next upstream tip,
   if any, becomes a new carrier named for its own sha.
 
-## Failure shapes this skill exists to prevent
+## Failure shapes this guide exists to prevent
 
 - A head that is upstream's release commit, so the required checks never run
   and the pull request reads pending forever.
@@ -478,7 +472,7 @@ seat's worktree, branch or claim (2026-09-09, the #88 follow-up).
 - Regenerating one page by hand because "only the excerpt changed".
 - Merging a memory file on the conflict count.
 - Plans and reports left asserting the state before the sync — the class this
-  skill was written for.
+  guide was written for.
 - A reserved fork block of ADR numbers.
 - Squash or rebase on a sync.
 - Moving a carrier head to a newer upstream tip after step 3's merge has opened
@@ -504,7 +498,7 @@ declared" (Finch binds Sundog's panel-refuted frame of 2026-09-06, events 4382df
 
 - `.agent/rules/pre-merge-divergence-analysis.md` and
   `.agent/reference/pre-merge-analysis.md` — the cascade classes; §4i is the
-  premise cascade this skill runs.
+  premise cascade this guide runs.
 - `.agent/skills/change-custody/semantic-merge/SKILL-CANONICAL.md` — layer 3.
 - `.agent/skills/change-custody/complex-merge/SKILL-CANONICAL.md` — two
   branches of one lineage.

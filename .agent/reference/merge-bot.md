@@ -616,7 +616,7 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   `workflow-dispatch` scope, since a dispatch needs `actions: write` alone
   and the scopes stay apart. It refuses (exit 3) a name that is not a plain
   `*.yml` or `*.yaml` basename, and answers a status other than 204 as an
-  operational failure naming it. The cross-fork-integration skill's carrier
+  operational failure naming it. The cross-fork-integration guide's carrier
   dispatch is its first consumer.
 - Exit map: 0 done, 1 operational failure (GitHub answered a status other
   than the one expected, named with GitHub's message; or the mint, a file

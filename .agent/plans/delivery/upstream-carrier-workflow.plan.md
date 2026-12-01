@@ -238,7 +238,7 @@ jobs:
             "- Producer: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
             "" \
             "The head is the mirror's tip exactly, upstream's snapshot. A seat integrates it under the" \
-            "cross-fork-integration skill: a two-parent merge of the default branch into this branch at" \
+            "cross-fork-integration guide: a two-parent merge of the default branch into this branch at" \
             "the slot word, the generated surfaces regenerated, the premise sweep recorded here, then the" \
             "review round and the front door. Merge by merge commit only; never squash or rebase, so the" \
             "snapshot stays in the default branch's ancestry. At pickup, read the mirror's tip: where it has" \

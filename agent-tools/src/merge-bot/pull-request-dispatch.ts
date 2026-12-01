@@ -10,7 +10,7 @@ import type { BotRepository } from './resolve-identity.js';
 /**
  * The `dispatch-workflow` verb of `merge-bot pull-request`: a workflow
  * dispatched on the repository's default branch, as the bot, so the
- * upstream carrier (the cross-fork-integration skill's first step) runs
+ * upstream carrier (the cross-fork-integration guide's first step) runs
  * under the bot's identity. The token this verb runs on is minted at the
  * `workflow-dispatch` scope, not the conversation verbs' `pull-request-work`
  * (`token-scopes.ts` carries why the two stay apart).

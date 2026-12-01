@@ -23,7 +23,7 @@ last_updated: 2026-09-09
 
 ## Goal
 
-The cross-fork integration skill's last proof is that the landed default branch's
+The cross-fork integration guide's last proof is that the landed default branch's
 tree is upstream's tip plus the enumerated fork diff. On both syncs so far
 (2026-09-09) nothing in the tree enumerated what the fork deliberately diverges, so
 the proof reduced to a count (586 files, +7,622/−66,304) read against what the seat
@@ -68,7 +68,7 @@ path or a missing one fails by name.
   landing seat runs the same partition against the LIVE upstream tip on the
   refreshed `<fork-default>` — the post-merge proof, and the moment the recorded
   revision advances.
-- The cross-fork integration skill's step 9 names the validator as its proof, and
+- The cross-fork integration guide's step 9 names the validator as its proof, and
   the count-until-manifest sentence it carries today is retired in the same PR.
 
 ## Acceptance criteria (each with a proof — required)

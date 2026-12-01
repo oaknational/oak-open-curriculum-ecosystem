@@ -81,7 +81,6 @@ went on that reading.
 | `consolidate-until-done` | directive `continuity-practice`; rule `permanent-doc-is-the-consolidation-record` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
-| `cross-fork-integration` | rule `pre-merge-divergence-analysis` |
 | `cut-coordination-branch` | rule `coordination-branch-rotation` |
 | `dependency-currency` | directive `secops` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
