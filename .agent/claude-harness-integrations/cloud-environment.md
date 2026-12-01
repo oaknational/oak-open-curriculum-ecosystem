@@ -124,20 +124,10 @@ Re-add an entry only when a setup-time card implicates a host.
   sources on that host (worked instance 2026-08-23: castr routine sessions
   failed to start).
 
-- **Environment variables**: the Slack Watcher configuration lives here —
-  in the environment, never in a repo — so every Practice repo's sessions
-  share it and changing channel or workspace is an environment edit, not a
-  commit:
-
-  ```text
-  SLACK_WATCHER_CHANNEL_ID=<channel id, e.g. C0XXXXXXXXX>
-  SLACK_WATCHER_WORKSPACE=<workspace name>
-  ```
-
-  Consumed by the `slack-watcher` and `talk-to-slack-watcher` skills
-  (canonical under `.agent/skills/`). These values are visible to anyone
-  using the environment; channel ids are not secrets, and no secret may be
-  added here.
+- **Environment variables**: configuration that every Practice repo's
+  sessions share lives here, in the environment, never in a repo.
+  These values are visible to anyone using the environment, and no
+  secret may be added here.
 
 ## Git-hook policy for Claude cloud sessions (HUSKY=0)
 

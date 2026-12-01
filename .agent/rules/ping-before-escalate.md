@@ -65,10 +65,13 @@ for a response with a short bounded deadline (≤4 minutes — one
 heartbeat cycle). The retirement broadcast lands only after the
 ping deadline expires with no response.
 
-When the seat that routes is the silent one, the next reader is the owner. Send one notice by
-the owner-audience lane the channels contract names (Slack via the Watcher, the
-`talk-to-slack-watcher` skill), never left on an agent-facing surface: a plain statement of
-the state, not a question. A report left in the
+When the seat that routes is the silent one, the next reader is the owner. Send one push
+notification to the owner with the host's notification tool, never left on an agent-facing
+surface: a plain statement of the state, not a question. On a host with no such tool, put the
+same statement on the pull request the state concerns, where the owner's own notifications
+carry it, and say in it that no push was sent.
+[`owner-attention-at-action-moments`](owner-attention-at-action-moments.md) states when a
+notification is owed. A report left in the
 terminal waited nine hours to be read while a ready pull request sat behind a held slot
 (2026-09-27).
 
