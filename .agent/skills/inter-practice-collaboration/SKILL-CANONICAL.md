@@ -1,20 +1,17 @@
 ---
 name: inter-practice-collaboration
 classification: active
-description: >-
-  Join a foreign Practice estate and exchange safely with zero prior knowledge
-  of it — the runnable join ceremony for cross-estate work. Fires whenever a
-  session's worktree repo and coordination home are different repos, or the
-  session is about to write into, register presence in, or claim work in any
-  sibling Practice estate's substrate; read-only estate looks are unceremonied,
-  and a solo write into a QUIET sibling estate takes the lighter
-  governance-only path. Enacts the inter-Practice collaboration protocol PDR.
+description: "Join another Practice estate and exchange with it safely: the join ceremony. Use when a session's worktree repo and coordination home differ, or before writing, registering or claiming in a sibling estate. Not for a read-only look."
 ---
 
-# Inter-Practice Collaboration (the join ceremony)
+# Inter Practice Collaboration
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in any sibling Practice estate's substrate; read-only estate looks are unceremonied, and a solo write into a QUIET sibling estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
 
 **Governance**: the runnable enactment of
 [PDR-125](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)

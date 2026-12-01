@@ -1,26 +1,14 @@
 ---
 name: sif
 classification: active
-description: >-
-  The Subagent Invocation Framework (Sif): general doctrine for invoking
-  another agent — any vendor, any arity — as bounded in-session capability,
-  plus an annex for each binding with its transport, tool-contract
-  and authority facts. Use when building or using any
-  agent-invoking instrument, then route to one the host enables: a
-  conscience check (cricket and its Codex legs), a bounded cross-vendor
-  dialogue (the-codex-dialogues, where the host carries it), a
-  self-contained cross-vendor task (a cricket Codex leg, or the Codex
-  CLI's exec mode read by agent-tools codex-exec last-message
-  --strict, templated by codex-helper where carried), a
-  same-vendor delegation (the reviewer fleet, a named background agent).
-  Not for sustained collaboration with its own clock and claims:
-  that is membership, a peer seat. Right: a bounded packet, a
-  pre-registered prior and budget, a close event, no per-call authority
-  parameters. Wrong: a context dump, dialogue momentum setting the
-  scope, an instrument speaking in the seat's name.
+description: "Invoke another agent as bounded in-session capability under the Subagent Invocation Framework: one doctrine, an annex per binding. Use when building or using any agent-invoking instrument. Not for sustained collaboration, which is a peer seat."
 ---
 
-# Sif — the Subagent Invocation Framework
+# Sif
+
+## Applicability
+
+The Subagent Invocation Framework (Sif): general doctrine for invoking another agent — any vendor, any arity — as bounded in-session capability, plus an annex for each binding with its transport, tool-contract and authority facts. Use when building or using any agent-invoking instrument, then route to one the host enables: a conscience check (cricket and its Codex legs), a bounded cross-vendor dialogue (the-codex-dialogues, where the host carries it), a self-contained cross-vendor task (a cricket Codex leg, or the Codex CLI's exec mode read by agent-tools codex-exec last-message --strict, templated by codex-helper where carried), a same-vendor delegation (the reviewer fleet, a named background agent). Not for sustained collaboration with its own clock and claims: that is membership, a peer seat. Right: a bounded packet, a pre-registered prior and budget, a close event, no per-call authority parameters. Wrong: a context dump, dialogue momentum setting the scope, an instrument speaking in the seat's name.
 
 Sif (owner-named 2026-08-01, "as in Sif, Norse god of the earth") is the
 framework layer for agent-invokes-agent capability: one general doctrine,
