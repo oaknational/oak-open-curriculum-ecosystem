@@ -1,0 +1,6 @@
+---
+description: A coordination branch reaches its rotation trigger 72 hours after its cut (owner, 2026-12-01). The trigger opens the decision and sets no deadline — rotate earlier when that makes sense, later when that lets more important work come first, and never on the clock alone when the branch carries nothing (owner, 2026-10-19) — day-stamped name at the cut, converge-and-rotate shape, work products stay in worktrees.
+alwaysApply: false
+---
+
+Read and follow `.agent/rules/coordination-branch-rotation.md`.
