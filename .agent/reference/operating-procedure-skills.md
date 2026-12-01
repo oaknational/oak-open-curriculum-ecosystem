@@ -104,7 +104,7 @@ A skill outside the register is one of three things.
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
 On demand: `plan`, `codex-helper`, `free-play`, the Parallax family, `specify`,
-`specify-connection`, `assess-specification`, `user-value`, `tsdoc`,
+`specify-connection`, `assess-specification`, `user-value`,
 `the-codex-dialogues`, `update-dependencies`, `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 
