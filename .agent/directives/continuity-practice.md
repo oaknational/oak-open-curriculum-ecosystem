@@ -272,19 +272,21 @@ continuity surface outranks the correction in practice, because the next
 session reads the continuity chain first. (Owner-approved fold,
 2026-06-11 walk.)
 
-## GO
+## Execution cadence
 
-`GO` is a complementary execution cadence, not a handoff surface.
-
-Use it after `start-right-quick` when:
+Re-ground during a session, as well as at its start, when:
 
 - the session is likely to span more than one focused execution block;
 - multiple active plan surfaces are in play;
 - the risk of drift is rising and the todo list needs re-grounding.
 
-`GO` starts from the session-start workflow, `repo-continuity.md`,
-the relevant thread record, and the active plan set. Close every
-session with `wrap` (which runs `session-handoff`). Use
+Use the platform's own loop and goal mechanisms for the cadence, and
+re-ground against the session-start workflow, `repo-continuity.md`, the
+relevant thread record, and the active plan set. The `go` workflow, which
+built this cadence by hand, is not loaded; it is held at
+`.agent/skills-under-assessment/go/`.
+
+Close every session with `wrap` (which runs `session-handoff`). Use
 `consolidate-docs` only when the trigger checklist says deep
 convergence is due.
 
