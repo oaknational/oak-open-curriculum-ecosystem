@@ -1,12 +1,6 @@
 # ADR-180: Codex-Exec Agent Delegation Pattern
 
 **Status**: Accepted 2026-05-12 (Lush Sprouting Thicket session, owner approval)
-
-**Note, 2026-12-01**: the `codex-helper` skill this record names is no longer
-a loaded skill. At the owner's word it sits with the other Sif instruments at
-`.agent/skills-under-assessment/sif/instruments/codex-helper/`, to be assessed with Sif
-as a whole. The `codex exec` delegation pattern this record decides is
-unchanged.
 **Date**: 2026-05-12
 **Amended**: 2026-07-25 — current official Codex documentation now treats
 `codex exec` JSONL and structured output as documented interfaces and exposes
@@ -31,6 +25,11 @@ the `codex-exec` CLI topic follows the build/dist discipline established there.
 the seat-rollout command-record reader, by which a Codex seat's landing path is
 judged from the harness's own records rather than the model's text; the `run`
 deferral stands.
+**Amended**: 2026-12-01, at the owner's word that day — the `codex-helper` skill is no longer a
+loaded skill and its adapters are no longer generated. It sits with the other Sif instruments at
+`.agent/skills-under-assessment/sif/instruments/codex-helper/`, to be assessed with Sif as a whole. §4's
+statements that the skill is active and generated as a cross-tool adapter describe the state
+before that date. The `codex exec` delegation pattern this record decides is unchanged.
 
 ## Context
 

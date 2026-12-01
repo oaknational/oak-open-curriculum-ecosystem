@@ -22,6 +22,12 @@ guide for people, or by a pipeline outside the session, moves here, and
 that reader is pointed at the new path. Two are in that last case, and the
 table says which.
 
+Some are here for a different reason: the owner judged the skill unfinished
+or superseded and moved it at his word, whatever read it. The table quotes
+him. A test that checks such a skill's own files against each other moves
+its paths with the skill and keeps running; it guards the files and does
+not need the skill loaded.
+
 ## What to decide for each
 
 | Skill | Question to answer |
