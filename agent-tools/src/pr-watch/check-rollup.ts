@@ -61,6 +61,36 @@ function anchorOf(item: RollupCheckShape): number | null {
   return Number.isNaN(parsed) ? null : parsed;
 }
 
+/** `gh pr view --json` writes an absent time as Go's zero time, not null. */
+const ZERO_TIME = Date.parse('0001-01-01T00:00:00Z');
+
+// A real instant: present, parseable, and not the zero time.
+function instantOf(raw: string | null | undefined): number | null {
+  if (raw === null || raw === undefined) {
+    return null;
+  }
+  const parsed = Date.parse(raw);
+  return Number.isNaN(parsed) || parsed === ZERO_TIME ? null : parsed;
+}
+
+/**
+ * Whether a check run has finished. A COMPLETED status says so. GitHub can
+ * also leave the status unfinished on a run that has concluded, and such a
+ * run counts as finished only when its completion time is a real instant no
+ * earlier than its start: with no completion time nothing but the conclusion
+ * says the run ended, and a green run would anchor the checks-green time on
+ * no instant (the zero time, or an earlier sibling's time), which could fire
+ * a review timeout early.
+ */
+export function checkRunFinished(item: RollupCheckShape & { readonly status?: string }): boolean {
+  if (item.status === 'COMPLETED') {
+    return true;
+  }
+  const completed = instantOf(item.completedAt);
+  const started = instantOf(item.startedAt);
+  return completed !== null && (started === null || completed >= started);
+}
+
 function participates(item: RollupCheckShape): boolean {
   return (
     item.__typename === 'CheckRun' &&

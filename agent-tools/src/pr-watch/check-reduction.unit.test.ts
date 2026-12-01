@@ -529,6 +529,32 @@ describe('parseStateView: a check run with a conclusion is finished', () => {
     expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 1, pending: 0 });
   });
 
+  // `gh pr view` writes an absent completion as the zero time, not null. A
+  // green run with no real completion would anchor the checks-green time on
+  // year 1, or leave it on an earlier sibling's time, so it stays running.
+  it('an in-progress status with a passing conclusion and no real completion time never yields a green time', () => {
+    const sibling = {
+      __typename: 'CheckRun',
+      name: 'build',
+      workflowName: 'CI',
+      status: 'COMPLETED',
+      conclusion: 'SUCCESS',
+      startedAt: '2026-12-01T15:10:00Z',
+      completedAt: '2026-12-01T15:12:00Z',
+    };
+    for (const completedAt of [null, '0001-01-01T00:00:00Z']) {
+      const parsed = parseStateView({
+        ...stateViewFixture(),
+        statusCheckRollup: [sibling, { ...concluded('SUCCESS'), completedAt }],
+      });
+      expect(parsed.namedChecks).toEqual([
+        { name: 'build', bucket: 'passed' },
+        { name: 'schema-drift-status', bucket: 'pending' },
+      ]);
+      expect(parsed.checksGreenAt).toBeNull();
+    }
+  });
+
   it('an in-progress status with no conclusion still counts as running', () => {
     const parsed = parseStateView({
       ...stateViewFixture(),
