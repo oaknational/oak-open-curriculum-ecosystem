@@ -11,8 +11,9 @@ tag in both repositories; the other repository's slug is never written here
 - `PDR-051`: the note on skill-listing budgets gains a dated note. Raising a platform's
   listing budget is one way to meet the floor the architecture implies; fitting the platform
   default, with fewer loaded skills and a bound on each description's length, is the other.
-  The reference instance took the second and returned its budget to the default, at its
-  owner's word.
+  The reference instance chose the second and returned its budget to the default, at its
+  owner's word. The note says the floor is met only when every loaded skill's description
+  is within its bound; it does not claim that it is.
 
 ## [oak-open-curriculum-ecosystem] 2026-11-29 — the first principle named in the bootstrap templates
 
