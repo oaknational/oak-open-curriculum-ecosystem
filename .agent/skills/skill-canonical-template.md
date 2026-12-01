@@ -92,6 +92,10 @@ looks like and what wrong looks like. It never replaces the trigger in
 the description, because a session that has not opened the skill cannot
 read it.
 
+A skill that a directive, a rule or a session workflow names carries the
+operating-procedure line between its title and this section; the line and
+the register are in `.agent/reference/operating-procedure-skills.md`.
+
 When an existing description is shortened, its former text moves into
 this section word for word, so nothing it said is lost before the body is
 next revised.

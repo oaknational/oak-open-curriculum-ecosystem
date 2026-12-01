@@ -13,6 +13,9 @@ description: >-
 
 # Inter-Practice Collaboration (the join ceremony)
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: the runnable enactment of
 [PDR-125](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
 (the inter-Practice collaboration protocol). The PDR is the portable

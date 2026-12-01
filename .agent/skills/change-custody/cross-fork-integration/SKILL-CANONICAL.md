@@ -22,6 +22,9 @@ description: >-
 
 # Cross-fork integration
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 ## Why this exists
 
 This line is a fork that syncs from its upstream by merge until it merges back.

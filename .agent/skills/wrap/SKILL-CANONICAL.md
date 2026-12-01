@@ -17,6 +17,9 @@ description: >-
 
 # Wrap
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 **Governance**: a PROGRAMME in the
 [skill-composition hierarchy](../../reference/skill-composition.md) — it owns
 the sequence, the metaloss loop, and the exit contract, and summons workflows

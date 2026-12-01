@@ -18,6 +18,9 @@ description: >-
 
 # Dependency Currency
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Bring the dependency estate to latest with the repository's core capability
 **provably unchanged** across every bump. Currency is the outcome; zero
 behaviour regression is the constraint. The method was proven on the

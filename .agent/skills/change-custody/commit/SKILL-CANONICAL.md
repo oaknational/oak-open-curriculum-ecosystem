@@ -10,6 +10,9 @@ description: >-
 
 # Commit Current Work
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Create a well-formed commit for the current changes. This skill converts
 commitlint from a post-hoc rejection surface (the `commit-msg` hook fires
 *after* a full message has been drafted) into an **active, pre-draft tripwire**:

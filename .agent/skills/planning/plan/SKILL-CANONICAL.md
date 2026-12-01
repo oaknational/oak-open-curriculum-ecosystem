@@ -6,6 +6,9 @@ description: Author a plan node in the ratified plan-node estate.
 
 # Author a Plan
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Create a plan node aligned with the foundation documents, the planning
 discipline in
 [PDR-018](../../../practice-core/decision-records/PDR-018-planning-discipline.md),

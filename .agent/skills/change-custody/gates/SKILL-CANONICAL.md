@@ -6,6 +6,9 @@ description: Run all quality gates and fix issues.
 
 # Quality Gates
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 The hooks run the quality gates: the pre-commit hook the light gate, the
 pre-push hook the full aggregate `pnpm check` under a host gate slot and then
 the host's product legs, CI the same legs (owner, 2026-10-04: light commit,

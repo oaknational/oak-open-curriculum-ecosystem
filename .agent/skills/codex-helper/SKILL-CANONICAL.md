@@ -10,6 +10,9 @@ description: >-
 
 # Codex Helper
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 Use `codex exec` to delegate well-defined tasks to a Codex agent.
 The MCP server (`mcp__codex__codex`) is suitable for short continuation
 threads; `codex exec` is preferred for direct invocations because it

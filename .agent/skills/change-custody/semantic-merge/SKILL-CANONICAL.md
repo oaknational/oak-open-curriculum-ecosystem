@@ -10,6 +10,9 @@ description: >-
 
 # Semantic Merge — concept-preserving merge of memory and state
 
+> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
+> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
 ## Why this exists
 
 Agent memory and state files are concept-bearing narratives and indexes, not
