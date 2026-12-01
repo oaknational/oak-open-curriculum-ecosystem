@@ -300,8 +300,9 @@ already handles n=1 sessions".
 **Collaboration.** "The collaboration skills need a separate overhaul, and
 some are experimental." "Codex into Sif is fine, then Sif to assessment
 because it was never finished. I think it could be amazing, but it needs
-care and thought first". "We only need ... one skill about coordination
-branch management".
+care and thought first". Asked whether `the-codex-dialogues` goes with it:
+"The codex dialogues should be part of Sif". "We only need ... one skill
+about coordination branch management".
 
 **Product and local.** "cross-fork-integration is not currently useful, it
 may be in future, but could be moved to general guidance". "Ground truth
@@ -331,8 +332,8 @@ cap of 45 would take; no cap is ruled.
 #### Checks run against the repository (agent)
 
 - `sif` has one dependant among live skills, rules, directives and
-  sub-agent templates: `the-codex-dialogues`, which rides it. Moving `sif`
-  to assessment takes that skill with it unless the owner rules otherwise.
+  sub-agent templates: `the-codex-dialogues`, which rides it. The owner
+  ruled that it becomes part of `sif`, as `codex-helper` does.
 - The file `start-right-quick` wraps, `shared/start-right.md`, is read by
   `start-right-team`, `start-right-thorough`, `go`, the practice index and
   about twenty plans. Retiring the skill must keep the file. It is the
@@ -367,7 +368,7 @@ cap of 45 would take; no cap is ruled.
 
 1. Moves to assessment and to guidance, each with its readers repointed:
    `go`, `ground-truth-design`, `cross-fork-integration` (to guidance),
-   `codex-helper` into `sif` and then `sif` with `the-codex-dialogues`.
+   `codex-helper` and `the-codex-dialogues` into `sif`, and then `sif`.
 2. Merges where one skill is the only caller of the other:
    `session-handoff` and `knowledge-safety-sweep` into `wrap`;
    `consolidate-until-done` into `consolidate-docs`; the two coordination
@@ -388,7 +389,6 @@ tightened validator bound apply to each skill as it is rewritten.
 
 - The three specification skills: keep, merge into one, or move to
   assessment until a use is clear. The agent recommends assessment.
-- Whether `the-codex-dialogues` goes to assessment with `sif`.
 - Names for the three knowledge-loop skills. The agent's suggestions, for
   reaction only: `field-notes`, `checkpoint`, `graduate`.
 - Whether `under-the-hood`'s description may be rewritten: its text feeds
