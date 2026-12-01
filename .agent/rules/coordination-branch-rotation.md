@@ -6,16 +6,15 @@ trigger: ceremony:branch-cut — Cutting a coordination branch, or session-open 
 
 # Coordination Branch Rotation
 
-A coordination branch is cut, carries the fleet's shared state, converges
-(merge the default branch in, land the branch through its pull request), and
-a fresh branch is cut. Rotation bounds how far the branch diverges from the
-default branch, so each convergence merge stays small enough to be routine.
+Operationalises the owner's word of 2026-12-01 on the rotation trigger, and
+his word of 2026-10-19 on a fold with nothing to carry.
 
-**The rotation trigger is 72 hours after the cut. It is a trigger and sets no
-deadline.** The owner, 2026-12-01, in native chat, verbatim: "let's change the
-trigger for rotation from 24 hours to 72 hours. And that is just a trigger, it
-can rotate earlier if that makes sense, later if that would enable more
-important work to be prioritised".
+**A coordination branch reaches its rotation trigger 72 hours after its cut.
+The trigger opens the decision to rotate and sets no deadline.** The owner,
+2026-12-01, in native chat, verbatim: "let's change the trigger for rotation
+from 24 hours to 72 hours. And that is just a trigger, it can rotate earlier
+if that makes sense, later if that would enable more important work to be
+prioritised".
 
 - **At the trigger** the folding seat decides whether to rotate now, and says
   which on the stream.
@@ -27,8 +26,11 @@ important work to be prioritised".
   not rotated on the trigger alone (the owner, 2026-10-19: "there would be no
   point in folding every 24 hours if that was the only thing happeneing").
 
-The fold is the Director's ceremony, and the seat's own at n=1, and takes the
-first free landing slot.
+A rotation converges the branch (merge the default branch in, land the branch
+through its pull request) and cuts a fresh one. It bounds how far the branch
+diverges from the default branch, so each convergence merge stays small enough
+to be routine. The fold is the Director's ceremony, and the seat's own at n=1,
+and takes the first free landing slot.
 
 ## Trigger
 

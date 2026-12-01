@@ -215,12 +215,12 @@ Before substantive work:
    an earlier stage unfinished, the seat does not stop: the earlier stage goes on, and the
    directive edits are queued in the continuity record and made after the next compaction
    (`directive-file-context-budget`). Where a standing rule with a deadline
-   (a DUE branch fold) would spend the reservation, that collision is put to the owner once,
+   would spend the reservation, that collision is put to the owner once,
    as a question about which gives way for this job, at its first occurrence. Where the
-   owner's launch prompt already answers it (the dedicated-consolidation prompt ranks the
-   job above the daily fold), that answer holds for the session the prompt launched and
-   no other, and the seat records on the branch's pull request that the fold is late by
-   the owner's word. Source: OCE's retrospective of 2026-09-20 on why
+   owner's launch prompt already answers it, that answer holds for the session the prompt
+   launched and no other. A coordination branch's fold waits for this job:
+   `coordination-branch-rotation` lets a rotation come later for more important work, and
+   the seat says so on the stream. Source: OCE's retrospective of 2026-09-20 on why
    its register stayed at twelve for three days.
    Falsifier: a pass that reserved still reaches its directive step over the line.
 
