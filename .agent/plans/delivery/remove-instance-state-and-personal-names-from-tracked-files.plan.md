@@ -191,18 +191,22 @@ it after that seat planned a pull request in a second repository from the rule
   `records-are-technical-not-emotional`, and in the skills `semantic-merge`,
   `consolidate-docs` and `author-skills`. One sentence of the records rule, on a record
   that lands in two estates, was reworded to speak of any record: it is dated, and it holds
-  no "here" and no count without its date. To find them, each line of the rules and skills
-  that matched "both estates", "sibling estate", "each estate", "either estate", "the
-  sibling's", "the twin" or "twin pull request" was read with the lines around it.
+  no "here" and no count without its date. To find them, each line that matched "both
+  estates", "sibling estate", "each estate", "either estate", "the sibling's", "the twin" or
+  "twin pull request" was read with the lines around it, in every rule and in every skill
+  but two sets: `inter-practice-collaboration`, which is not decided below, and the skills
+  under `cognition/`, where "sibling" means another skill.
 - **Not decided**: the rule `cross-repo-sessions-run-the-join-ceremony`, the skill
   `inter-practice-collaboration`, and the clause of the rule `record-generalisation-moves`
   on text taken from a sibling estate. They are about joining another repository's Practice
   and exchanging text with it. Whether sessions in other repositories still rely on them is
   the owner's to say.
-- **Left as written** in the rules and skills: a mention inside a dated instance, a
-  quotation of the owner, or a description of this repository's own structure. After the
-  removal the first five of those phrases still match 11 rules and 12 skill files for those
-  reasons, and 3 directives, which were not read.
+- **Left as written** in the rules and skills: a mention that gives a seat nothing to do
+  for a second repository. It sits inside a dated instance, in a quotation of the owner, in
+  a description of what a tool reads, or in a statement that names both estates in passing
+  ("one contract in both estates"). After the removal the first five of those phrases still
+  match 11 rules and 12 skill files: the three that are not decided, and the rest for those
+  reasons. They also match 3 directives, which were not read.
 - **Not read**: the other files the search of 2026-11-30 matched. That search, for "sibling
   estate", "two-estate", "both estates" and the other repository's name, outside the
   archives, reports and research, matched 86 tracked files, among them 17 under memory, 15
