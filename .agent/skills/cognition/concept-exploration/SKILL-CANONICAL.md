@@ -1,19 +1,17 @@
 ---
 name: concept-exploration
 classification: active
-description: >-
-  Explore an unshaped concept, phenomenon, recurring incident class, or messy set of observations
-  before solution options or the decision question are well formed. Use when framing options
-  immediately would foreclose the real question; run four alternating metacognition and reason
-  movements to produce a well-formed understanding with warranted, falsifiable proposals. Do not
-  use it as a separate pre-decision pass once the options or decision question are already well
-  formed; continue through the estate's formed-decision workflow instead.
+description: "Explore an unshaped concept, phenomenon, recurring incident class or messy observations into warranted, falsifiable proposals. Use when framing options now would foreclose the real question. Not once the options or decision question are formed."
 ---
 
 # Concept Exploration
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Explore an unshaped concept, phenomenon, recurring incident class, or messy set of observations before solution options or the decision question are well formed. Use when framing options immediately would foreclose the real question; run four alternating metacognition and reason movements to produce a well-formed understanding with warranted, falsifiable proposals. Do not use it as a separate pre-decision pass once the options or decision question are already well formed; continue through the estate's formed-decision workflow instead.
 
 Convert raw observations into holistic understanding before committing to well-formed options.
 This workflow is the upstream sibling of the decision lenses: it composes

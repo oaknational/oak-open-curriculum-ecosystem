@@ -1,18 +1,17 @@
 ---
 name: cricket
 classification: active
-description: >-
-  Invoke the platform Cricket panel for a fast second opinion on whether the current work is the
-  right work. Use at cycle or decision boundaries; for materially uncertain or high-impact
-  choices; when the path feels suspiciously obvious; or for rubber-ducking and design
-  partnership. Run normal and adversarial stances, and treat every verdict as evidence rather
-  than authority. Do not use Cricket instead of an artefact reviewer.
+description: "Get the Cricket panel's second opinion: is this the right work? Use at cycle or decision boundaries, for uncertain or high-impact choices, when the path feels too obvious, or as a rubber duck or design partner. Not instead of an artefact reviewer."
 ---
 
 # Cricket
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
+
+## Applicability
+
+Invoke the platform Cricket panel for a fast second opinion on whether the current work is the right work. Use at cycle or decision boundaries; for materially uncertain or high-impact choices; when the path feels suspiciously obvious; or for rubber-ducking and design partnership. Run normal and adversarial stances, and treat every verdict as evidence rather than authority. Do not use Cricket instead of an artefact reviewer.
 
 Cricket is the conscience-check panel: a deliberately varied set of fast second opinions about
 whether the primary agent is doing the right work now. It is useful for priority, framing,
