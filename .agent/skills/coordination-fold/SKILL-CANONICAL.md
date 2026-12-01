@@ -1,7 +1,7 @@
 ---
 name: coordination-fold
 classification: active
-description: "Fold the coordination branch to main and rotate: sweep, merge main in, fold pull request, successor cut, broadcast. Use when the 72-hour trigger is reached or at the owner's word. Not for naming the successor (cut-coordination-branch)."
+description: "Fold the coordination branch to main and rotate to a successor. Use at the 72-hour rotation trigger, before a boundary that needs the coordination record on main, or at the owner's word. Not for naming the successor (cut-coordination-branch)."
 ---
 
 # Coordination Fold

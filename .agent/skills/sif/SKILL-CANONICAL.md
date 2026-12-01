@@ -1,7 +1,7 @@
 ---
 name: sif
 classification: active
-description: "The Subagent Invocation Framework: doctrine for invoking another agent as bounded in-session capability, with an annex for each binding. Use when building or using any agent-invoking instrument. Not for sustained collaboration, which is a peer seat."
+description: "Invoke another agent as bounded in-session capability under the Subagent Invocation Framework: one doctrine, an annex per binding. Use when building or using any agent-invoking instrument. Not for sustained collaboration, which is a peer seat."
 ---
 
 # Sif
