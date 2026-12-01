@@ -403,8 +403,7 @@ A skill change is complete when:
   rule's or skill's frontmatter (name, description, declaration)
   is part of the rendered adapters, so `pnpm portability:fix`
   follows any rule frontmatter edit and `pnpm skills:generate`
-  any skill edit (the sibling estate under its prefix flag), both
-  before the push and in both estates when the bytes are shared;
+  any skill edit, both before the push;
   `portability:check` does not read descriptions, `skills:check`
   does. A new skill also needs its permission pair in
   `.claude/settings.json` (§The Standard), and a description

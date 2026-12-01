@@ -319,7 +319,7 @@ the buffers, archives, state, experience, reports and research: a probe that nam
 leaves one out. The probe asks whether a lesson has a home. It does not find standing text that
 says otherwise, so before a clause is written, search also for the clause's subject (the thing
 it is about, which the lesson's own words may not name) and read what the rules already say of
-it. Where a sibling estate shares the Practice, probe both.
+it.
 The writes that survive are anchored scripts (dry, then apply) run on a lane branch, so the
 home lands as reviewable bytes, and the buffer archives by proof only after those writes merge.
 Three rotated napkins of 1,706 lines yielded about 200 lessons and four writes this way
