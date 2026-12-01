@@ -1,7 +1,7 @@
 ---
 name: specify
 classification: active
-description: "Define or revise a bounded specification of a named subject: what it must do, preserve or permit, under which conditions, on whose authority, with what evidence. Use when obligations need making precise. Not for a seam (specify-connection)."
+description: "Define or revise a bounded specification of a named subject: what it must do, preserve or permit, under which conditions. Use when obligations or a contract need making precise. Not for whether two specified things work together (specify-connection)."
 ---
 
 # Specify
