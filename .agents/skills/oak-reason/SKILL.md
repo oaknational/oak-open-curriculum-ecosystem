@@ -1,6 +1,6 @@
 ---
 name: oak-reason
-description: Reason outward on a problem, choice, diagnosis or design. Use when it is gnarly, or when investigation or options keep proliferating and must decide whether to build and observe, keep analysing, stop or escalate. Not for reflection (metacognition).
+description: "Reason outward for analysis, planning, a decision, diagnosis or design. Use when it is gnarly, or when investigation or options keep growing and you must choose: build and observe, keep analysing, stop or escalate. Not for reflection (metacognition)."
 ---
 
 # Reason (Cross-tool)
