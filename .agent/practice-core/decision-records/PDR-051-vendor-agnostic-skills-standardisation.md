@@ -367,6 +367,13 @@ This names the budget *floor implied by the architecture*; the
 companion ceiling discipline (skill-load context budgets are real and
 measurable) is unchanged. Owner-approved fold, 2026-06-11 walk.
 
+Note, 2026-12-01: raising the budget is one of two ways to meet the floor.
+The other is to fit the platform default: keep fewer skills in the loaded
+set and bound the length of each description, so the whole listing is
+shown. The reference instance took the second way and returned its budget
+to the default, at its owner's word: "I deliberately want to use the
+default values, not override them".
+
 ### Relationship to PDR-009
 
 PDR-009 establishes canonical-first cross-platform architecture for

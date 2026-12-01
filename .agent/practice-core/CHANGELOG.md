@@ -6,6 +6,14 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-01 — a second way to meet the skill-listing floor
+
+- `PDR-051`: the note on skill-listing budgets gains a dated note. Raising a platform's
+  listing budget is one way to meet the floor the architecture implies; fitting the platform
+  default, with fewer loaded skills and a bound on each description's length, is the other.
+  The reference instance took the second and returned its budget to the default, at its
+  owner's word.
+
 ## [oak-open-curriculum-ecosystem] 2026-11-29 — the first principle named in the bootstrap templates
 
 - `practice-bootstrap.md`: the entry-point template lists **First Principle** ("strict,

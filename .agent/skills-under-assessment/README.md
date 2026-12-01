@@ -40,8 +40,8 @@ table says which.
 | `distillation` | Does `consolidate-docs` already cover this? |
 | `domain-craft/project-spec-creation` | Do the `specification/` skills and `plan` already cover this? |
 | `domain-craft/ui-design/design-system-usage` | Written for an earlier form of the Claude design system. Does the current one need a skill at all? The design-sync pipeline still reads these files from this location. |
-| `domain-craft/ui-design/ui-visual-design` | Does `frontend-design`, the official skill, replace this? |
-| `domain-craft/ui-design/visual-comparison` | Is this part of `visual-verification`, which stays active? |
+| `domain-craft/ui-design/ui-visual-design` | Written for the front-end workspaces, where work is paused and is to be picked up again. Bring it back when that work resumes; check then what `frontend-design`, the official skill, already covers. |
+| `domain-craft/ui-design/visual-comparison` | Written for the front-end workspaces, where work is paused and is to be picked up again. Bring it back when that work resumes; check then whether it is part of `visual-verification`, which stays active. |
 | `ground-truth-evaluation` | Is this a reference of the search workspace's own guide? |
 | `working-with-graphs` | The MCP app's manual acceptance guide cites this as its doctrine for graph tools. Is it better as a document beside that guide? |
 
