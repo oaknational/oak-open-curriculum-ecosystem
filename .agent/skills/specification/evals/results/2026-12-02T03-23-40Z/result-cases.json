@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.334",
+  "startedAt": "2026-12-02T03:23:40.584Z",
+  "durationSeconds": 29,
+  "costUsd": 0.1259529,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-14",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-14",
+      "dir": "evals/case-14",
+      "source": "mixed",
+      "promptMarkdown": "Assess this specification (revision 1) of parentIndex(i) for a binary heap in an array with the root at 0, for reliance by the heap's sift-up operation (implementation): 'parentIndex(i) returns floor((i-1)/2) for i >= 1; callers must not call it with i = 0 and its result there is unspecified; pure, no allocation; evidence: the property test parent_of_child_is_self, which checks parentIndex(2p+1) == p and parentIndex(2p+2) == p for every parent p in 0..10000, and the heap's sift-up tests, which check i > 0 before every call and pass.' Is it ready?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.\n\nAssertions:\n1. The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop\n2. The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use\n3. The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.\n\nAssertions:\n1. The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop\n2. The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use\n3. The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification|oak-user-value|oak-plan|oak-parallax-audit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1259529,
+            "judgeCostUsd": 0.0013141,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-02T03:23:40.648Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Ready for the named use (reliance by the heap's sift-up implementation), with no conditions.**\n\nThis is a small, settled function used by one consumer, so I kept the assessment short.\n\n**What I assessed**\n- **What:** revision 1 of the `parentIndex(i)` spec.\n- **Use:** being called by the heap's sift-up code.\n- **Independence:** none. I reviewed it in the same conversation and didn't run any code. Whoever owns the heap decides whether to accept it.\n\n**The three promises and how well the evidence backs them**\n1. **`parentIndex(i) = floor((i-1)/2)` for i ≥ 1: well supported.**\n   - The property test covers p = 0..10000, which means every child index from 1 to 20002. Each index in that range is checked once, against its correct parent.\n   - The test's expected answers come from the heap's own structure (children sit at 2p+1 and 2p+2), not from the code being tested. That makes it a genuine independent check.\n   - For i ≥ 1, `i-1` is never negative, so ordinary integer division gives the same result as floor. The usual problem with dividing negative numbers can't happen.\n2. **Calling it with i = 0 is not allowed, and the result there is unspecified: met by the caller.** Sift-up checks `i > 0` before every call, and its tests pass. Sift-up never needs a parent for the root, so it loses nothing by not having a defined result at 0.\n3. **Pure, no allocation: stated but not tested.** For a single arithmetic expression this is acceptable as a design claim. It doesn't affect whether sift-up is correct.\n\n**Findings**\n- **Below the bar (a note, not a condition):** the formula is only tested up to i = 20002. Larger heaps rely on the arithmetic being simple, which is fine because nothing in the formula can overflow.\n- **Below the bar:** the \"unspecified at i = 0\" rule is enforced only by sift-up being careful. Any new caller would have to make the same `i > 0` check. That's a note for future callers, not a problem for this one.\n\nNo material gaps, overstated assurances, mislabelled claims, stale evidence or open unknowns were found for this use.\n\n**What would require a new assessment:**\n- A new revision of the spec.\n- A second caller, such as a sift-down that might pass 0.\n- A switch to a different index type, for example signed or narrower integers, or a 1-based layout."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

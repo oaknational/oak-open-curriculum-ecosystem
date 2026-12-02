@@ -228,7 +228,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Knowledge                 | `knowledge/napkin`, `consolidate-docs`                                                                    |
 | Change custody            | `change-custody/commit`, `gates`, `pr-lifecycle`, `semantic-merge`, `complex-merge`                                                                       |
 | Planning                  | `planning/plan`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
-| Specification             | `specification/specify`, `specification/specify-connection`, `specification/assess-specification`                                                                                                                   |
+| Specification             | `specification` (modes: write, connect, assess)                                                                                                                   |
 | Collaboration             | `comms-channels`, `coordination-fold`, `set-up-worktree-lane`, `inter-practice-collaboration`                                          |
 | Craft                     | `domain-craft/ui-design/visual-verification`, `update-dependencies`, `orientation/under-the-hood`                                    |
 | Product domain (local)    | `update-bulk-download-schema`, `update-upstream-api-spec`                       |

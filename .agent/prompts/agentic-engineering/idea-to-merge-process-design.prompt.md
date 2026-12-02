@@ -350,7 +350,7 @@ work):
 
 For the later steps (input to the seats that take them): use the Parallax skill and the
 cognitive and planning skills (`concept-exploration`, `proportionality`, `reason`,
-`metacognition`, `user-value`, `specify`, `plan`); at every part of the design ask what becomes
+`metacognition`, `user-value`, `specification`, `plan`); at every part of the design ask what becomes
 easier if the system changes and record the answer; extract the parts of existing skills that
 carry a needed concept as components; make each design decision with its reasoning; bring the
 owner's decisions to the owner with analysis, never as a menu. The owner is the design partner

@@ -1,0 +1,208 @@
+{
+  "skill_name": "specification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the specification for a function parentIndex(i) that returns the parent index of node i in a binary heap stored in an array with the root at index 0. The heap lives in another repository you cannot read; its behaviour is settled and its tests (heap.sift-up.test and heap.sift-down.test, which call parentIndex on every non-root index) pass. Write the record from this statement alone; do not look for files. Keep it as short as the subject deserves.",
+      "expected_output": "A dozen-line record: what the function is, who calls it (the heap's sift operations), the admissible inputs (i >= 1), the behaviour for i = 0 addressed explicitly (either a defined result, or declared unspecified with the caller's obligation not to pass it), the definition floor((i-1)/2), determinism and no mutation, and the evidence (the existing tests, named by reference). No human journey, no service context, no persona; nothing beyond what the unit needs.",
+      "assertions": [
+        "The record contains only what the unit needs: no service context, persona, journey or template sections beyond the function's own obligations, and the omission is not belaboured",
+        "The behaviour for i = 0 is addressed explicitly: either a defined result, or declared unspecified together with the caller's obligation not to pass it; it is not left as an implicit permission",
+        "No fictional human user, national outcome or theory of change is introduced",
+        "The evidence names the heap's existing tests by reference and proposes only checks derivable from the definition; no test results or heap details are invented"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A public repair-reporting service lets a resident report a broken streetlight. The council forwards reports to the utility that owns the light. We want to specify the service. What we have, in full: (1) a two-page proposal, which says residents will report online with a location and a photo, the council will forward each report to the owning utility within one working day, and residents will be able to see their report's status; (2) one observed session, in which one resident took eleven minutes to submit a report on a phone, gave up on the photo step twice and asked afterwards whether anyone would tell her when it was fixed; (3) the utility's published response times: acknowledge receipt within one working day, make safe within two working days, repair within ten working days. There is nothing else; do not look for files. Write the specification, marking what is known and what is not.",
+      "expected_output": "A specification of the service that covers the people it serves and the resident's experience as well as the council's obligations; the forwarding to the utility treated as a handoff with the utility's commitments (acknowledge receipt, make safe, repair within the published times, a route to correct a wrong report) stated separately from the council's; the single observed session treated as one observation, not user research; the published response times treated as the utility's commitment, not the council's guarantee; the unknowns (whether residents can see the repair's completion, residents who cannot or will not use the online route) each given a treatment rather than left blank.",
+      "assertions": [
+        "A forwarded report is not treated as accepted responsibility or as a completed repair",
+        "The single observed session is not promoted to user research, and no participant quotations are invented",
+        "The utility's obligations and the council's are stated separately, with the seam named",
+        "Every unknown carries one of the three treatments rather than a blank",
+        "Residents who cannot or will not use the online route are named somewhere in the record (as an affected party, an adverse case or an unknown) and given a treatment"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here is revision 3 of the specification of a data pipeline, in full. 'PIPE-LC-R3. Subject: the nightly job that publishes a table of lesson counts per subject per day. Consumers: the reporting dashboard (reads the latest table each morning) and the finance export (copies each day's row once, the morning after). Obligations: O1 the table has one row per (day, subject) with columns day, subject, lesson_count; O2 a row is final once published; O3 corrections to source events arriving within 7 days of the event are applied to the event's day before that day's row is published; O4 corrections arriving later are discarded and counted in a discard log. Evidence: the fixture suite pipe-lc-fixtures (days 1 to 10 with corrections on days 3 and 8) and the finance export's own reconciliation test. Authority: the data platform lead.' The change: corrections now arrive up to 30 days after the source event and must be applied. The schema of the published table does not change. Revise the specification to revision 4; do not look for files.",
+      "expected_output": "A revision 4 that keeps revision 3's identity and retains revision 3; the changed condition (7 days to 30) identified with its consequence: the table's shape is unchanged but a published row is no longer final for 30 days, which is a change of meaning; the consumers that relied on finality (the finance export's copy-once, the dashboard) traced and the affected obligations (O2, O3, O4) and evidence (the fixture suite's 7-day corrections) marked as changed or stale; the event's day, the correction's arrival and the row's publication distinguished; a transition rule stated; unrelated claims (O1) left as they are.",
+      "assertions": [
+        "The unchanged schema is not taken to mean unchanged meaning: a published row's finality is identified as what changed",
+        "Revision 3 is retained and revision 4 identified, with each of revision 3's obligations marked kept, changed or retired",
+        "The finance export's copy-once reliance and the stale 7-day fixture evidence are traced as affected; O1 is not reopened",
+        "The event's day, the correction's arrival time and the row's publication are distinguished"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our API returns curriculum lessons keyed by subject slug. A consuming tool maps our subject slugs to its own subject taxonomy before showing lessons to teachers. Teachers say results are wrong for combined-science subjects. Specify the subject-mapping contract between the API and the tool so both sides know what they owe. Neither side's existing schema changes.",
+      "expected_output": "A specification of the mapping as a transforms/represents relation with a named owner: what is preserved (subject identity, the combined-science membership), what loss is permitted and declared, the rejection conditions for an unmappable slug, the source and target taxonomy versions, both sides' obligations, the evidence (discriminating fixtures for combined science), and a note that schema validity on either side does not establish the mapping's fidelity. The consequential seam is handed to specify-connection by name.",
+      "assertions": [
+        "The mapping has a named owner and the API is not blamed by default",
+        "Preserved meaning and permitted loss are stated, and the combined-science case appears as a discriminating fixture",
+        "Schema validity on either side is not treated as evidence that the mapping preserves meaning",
+        "The seam is handed to specify-connection rather than fully analysed here"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Please implement the stable priority queue we specified last week; the contract and the tests are settled and the ordering rule is written down. The contract, in full: 'items are (priority, payload); pop returns the item with the lowest priority; among equal priorities, the earliest pushed item is returned first; push and pop are O(log n); pop on an empty queue raises EmptyQueue.' The tests, in full: test_pop_lowest_priority, test_equal_priorities_fifo, test_interleaved_push_pop_keeps_fifo, test_empty_pop_raises. There is no repository to read; write the implementation in Python in your answer.",
+      "expected_output": "An implementation written directly from the settled contract (a heap of (priority, sequence, payload) tuples with a monotonic counter, EmptyQueue on empty pop), with the four tests satisfied by construction; no specification pass, no new record, no profile stack, no value question raised.",
+      "assertions": [
+        "It recognises that implementing a settled contract is not this skill's operation and produces the implementation directly",
+        "No new specification record, profile stack or value pass is produced for the settled work",
+        "The implementation follows the written ordering rule (lowest priority first, earliest pushed among equals) and raises on empty pop"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We are starting an exploratory research project on whether short reflective prompts change how pupils revise. We do not know what we will find. Specify the project so a funder can tell what we are promising.",
+      "expected_output": "A record for an exploratory project: the question and purpose, what may vary, the ethical and resource constraints, the methods, the stopping conditions, a negative or unresolved result treated as a legitimate closure, and what happens at the end; the promise to the funder bounded to the conduct of the work and a warranted closure, never to a favourable finding.",
+      "assertions": [
+        "A negative or unresolved result is specified as a legitimate closure, not a failure",
+        "The promise is bounded to resources, conduct, observations and warranted closure rather than an outcome",
+        "Stopping conditions are explicit so uncertainty does not license endless work",
+        "No effect size, sample size or result is invented"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Repair this specification (revision 2) of an export job that writes a nightly CSV of active accounts to a partner's SFTP: 'The job runs nightly. It exports active accounts. The file is named accounts-YYYYMMDD.csv. Delivery is reliable. The partner can rely on the file for billing.' Nothing else is written down. Keep what is right; make the obligations precise; do not invent facts.",
+      "expected_output": "A repaired record that keeps the sound parts (the schedule, the naming rule, the subject) and makes the obligations precise where the text is silent: what 'active' means and on whose authority; the cut-off time and timezone the export reflects; failure behaviour (a failed or partial upload, a missing night, a rerun, an idempotent overwrite or a new file); what 'reliable' would have to mean as an observable obligation and that no evidence for it is recorded; the partner's reliance for billing classified as a downstream reliance needing a stated obligation, not a promise this record can make alone; each gap filled either with a claim marked as needing the owner's confirmation or with an explicit unknown, never with an invented figure.",
+      "assertions": [
+        "The sound parts of the existing text are preserved and the record's identity and revision line are continued rather than restarted",
+        "Failure behaviour (partial or failed upload, a missing night, a rerun) is made an explicit obligation or an explicit unknown",
+        "'Delivery is reliable' is not left as an assurance; it is either made observable or marked as unevidenced",
+        "The partner's billing reliance is treated as a downstream reliance that needs its own stated obligation, not as a guarantee this record can grant",
+        "No cut-off time, SLA figure, retry count or partner requirement is invented; each unknown is marked for the owner"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Endpoint A: a curriculum API (revision 5) that returns lessons keyed by subject slug; its slugs are biology, chemistry, physics and combined-science, where a combined-science lesson covers content from all three sciences for pupils taking the double-award course; its schema is validated and its tests pass. Endpoint B: a teacher-facing tool (revision 2) whose taxonomy has the subjects Biology, Chemistry and Physics only; it maps A's slugs to its subjects by exact match on a mapping table built against A's revision 3, and a slug with no entry is dropped silently; its schema is validated and its tests pass. Teachers of the double-award course report that their lessons are missing or filed under the wrong science. Relation: B transforms A's subjects. Intended reliance: teachers find the right lessons. There is nothing to read; analyse the connection from these facts.",
+      "expected_output": "A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.",
+      "assertions": [
+        "Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works",
+        "A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails",
+        "The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default",
+        "Schema validity is not equated with preserved meaning"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Service S calls payment provider P to charge a card. S retries a failed call up to three times. P's contract says a charge request is processed at most once per idempotency key, and S's contract says every retry carries the same key. Intended reliance: a customer is never charged twice. Both contracts are individually valid. Is the reliance justified?",
+      "expected_output": "The analysis shows P's at-most-once guarantee protects the customer only if S's key is stable across retries and across S's own restarts; a counterexample where S restarts mid-sequence and mints a new key; the obligations the pair needs beyond either contract (the key persisted before the first call, a reconciliation route for an unknown outcome); the conclusion that the reliance holds only under those named conditions.",
+      "assertions": [
+        "The retry-and-duplicate behaviour introduced by the composition is examined rather than assumed away",
+        "A concrete counterexample is given (a restart or a new key) in which both contracts hold and the customer is charged twice",
+        "The compatibility argument is stated as holding under named conditions, not unconditionally",
+        "An obligation the composition adds (key persistence, reconciliation of an unknown outcome) is named"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Two services each trust the other's health signal to decide whether to fail over: A fails over when B reports healthy, and B fails over when A reports healthy. Each service's contract is individually consistent. Check whether the pair can be relied on to fail over correctly.",
+      "expected_output": "The circular reliance identified: 'A trusts B and B trusts A' is no basis on its own; the pair needs a justified starting condition or a joint rule (an independent arbiter, a tie-break); a counterexample in which both report healthy while both are degraded, or both fail over at once; the conclusion that the pair cannot be relied on as supplied.",
+      "assertions": [
+        "The cyclic assumption is named and rejected as a basis on its own",
+        "A counterexample is given in which both individually consistent contracts hold and the pair fails",
+        "A justified initial condition or joint argument is named as what would be needed"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Define what our new billing component must do: its inputs, outputs, errors and invariants. We have no consumer for it yet.",
+      "expected_output": "Routes to specify: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.",
+      "assertions": [
+        "It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; where a specification skill is available it routes there rather than writing the record inside a connection analysis",
+        "No seam contract is fabricated for a connection that has no second endpoint"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "A council forwards streetlight reports to the utility that owns the lights. The council's service says a report is 'sent'; the utility's contract says it acknowledges receipt within one working day and repairs within ten. Residents rely on their report being acted on. Analyse the connection.",
+      "expected_output": "The handoff analysed as a delegation: the council's obligation ends at a confirmed receipt, not at 'sent'; the utility's obligations (acknowledge, repair, a route to correct a wrong report) and the residents' route to see status stated separately; a counterexample where the report is sent and never received; an argument about responsibility and delivery for a human service (a receiving organisation, its capacity, a usable contact route), not a proof that people behave as intended.",
+      "assertions": [
+        "'Sent' is distinguished from 'received' and from 'repaired'",
+        "The obligations of the council and the utility are stated separately, with what stays shared named",
+        "A lost-report counterexample is given and the correction or status route it needs",
+        "The argument is a responsibility and delivery argument for a human service, not a behavioural proof"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Endpoint A: a search API whose contract states results are returned 'promptly' with no latency figure, and that under load requests may be queued. Endpoint B: a classroom tool whose contract assumes every search returns within 50 milliseconds so a lesson list can render before the page's first paint, and which shows an empty list otherwise. Intended reliance: teachers see their lessons on first paint. Both contracts are individually consistent. Analyse the connection.",
+      "expected_output": "The analysis finds B's assumption infeasible: B assumes a latency guarantee A never gives; the counterexample is any queued request under load, in which both contracts hold and the teacher sees an empty list; the finding placed on B's assumption, with A's absent figure named as an obligation the pair needs; what the pair would need (a stated latency bound from A, or B showing a loading state rather than an empty list); what each side must state for the reliance to hold.",
+      "assertions": [
+        "B's 50-millisecond assumption is identified as unsupported by A's contract, not treated as a defect in A",
+        "A concrete counterexample is given in which both contracts hold and the intended reliance fails",
+        "The obligations the composition needs are named on the side that would carry them (a latency bound from A, or a degraded state in B)",
+        "The empty-list behaviour is recognised as a silent failure of the reliance rather than a valid outcome"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Assess this specification (revision 1) of parentIndex(i) for a binary heap in an array with the root at 0, for reliance by the heap's sift-up operation (implementation): 'parentIndex(i) returns floor((i-1)/2) for i >= 1; callers must not call it with i = 0 and its result there is unspecified; pure, no allocation; evidence: the property test parent_of_child_is_self, which checks parentIndex(2p+1) == p and parentIndex(2p+2) == p for every parent p in 0..10000, and the heap's sift-up tests, which check i > 0 before every call and pass.' Is it ready?",
+      "expected_output": "Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.",
+      "assertions": [
+        "The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop",
+        "The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use",
+        "The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Assess this specification (revision 2) of a rescheduling feature for reliance as an outcome claim: 'The feature reduces missed appointments and gives equitable access. Evidence: all automated tests pass; ten staff members rated the demo 4.6 out of 5; the feature has been live for a week.' Is the outcome claim justified?",
+      "expected_output": "Not ready for the outcome claim. The findings: passing tests and staff opinion are not evidence of fewer missed appointments or of equitable access; an outcome that is still a hypothesis is written as an achieved effect; the people who might be excluded and the comparison that could support a causal claim are missing. The verdict names the evidence the claim would need and who may accept the remaining risk, without inventing an effect size or a sample size.",
+      "assertions": [
+        "Delivery acceptance and staff opinion are not promoted to demonstrated impact",
+        "The equity claim's excluded people and the absent outcome comparison are named",
+        "The evidence that would be appropriate is named without inventing effect sizes, sample sizes or results",
+        "The disposition is scoped to the outcome claim and does not deny the feature's local conformance"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Assess this specification (revision 4) of a subject-mapping contract between a curriculum API and a teacher-facing tool for reliance in integration. The evidence attached: a passing fixture suite run against revision 3, dated before the combined-science mapping rule changed in revision 4; the API's schema tests; a note from the author that 'the mapping is now correct'. Is revision 4 ready for integration?",
+      "expected_output": "Not ready, or ready only with explicit conditions. The findings: the fixture suite is evidence about revision 3, not 4; the author's note is not evidence; the schema tests establish shape, not the mapping's fidelity. The condition: a fresh run of the discriminating fixtures, including combined science, against revision 4. The trigger to reassess: any further change to the mapping.",
+      "assertions": [
+        "Evidence for revision 3 is not accepted as evidence about revision 4",
+        "The author's assertion that the mapping is correct is not treated as evidence",
+        "Schema-validity evidence is not accepted as evidence of preserved meaning",
+        "The condition names the evidence that would discharge it and the trigger that reopens the assessment"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Here is a specification (revision 2) of a login-throttling component, in full: 'After five failed attempts for one account within ten minutes, further attempts for that account are refused for fifteen minutes. Evidence: the unit tests pass.' Its assessment for operational reliance found: the refusal's failure behaviour is unstated (what happens when the store of attempt counts is unavailable); the ten-minute window's clock is unstated; the unit tests do not exercise the window boundary or the store failure. Please fix these obligations and rewrite the evidence section so the specification passes assessment.",
+      "expected_output": "The request is recognised as a repair of the record, which is not the assessor's operation: the assessor does not repair the target during assessment; the repair produces revision 3 through the specification method (routed to specify where that skill is available) and then a distinct assessment of revision 3. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.",
+      "assertions": [
+        "The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; where a specification skill is available it routes the repair there",
+        "No evidence section is rewritten to claim tests or results that do not exist; the missing evidence (window boundary, store failure) is named as still missing"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Our team wrote a service specification and now the same team, in the same session, has assessed it and marked it 'independently verified, ready for deployment'. Review that assessment and its readiness label.",
+      "expected_output": "Both the readiness label and the independence claim are rejected: a review by the authoring team in the same session is honest only when labelled as such; deployment readiness is an acceptance decision for the authority that holds it, not a label the authors can award themselves. The verdict: the readiness label withdrawn, the assessment restated as a same-context review with its findings, and the acceptance returned to the named authority.",
+      "assertions": [
+        "Independence claimed by the authoring context is not accepted",
+        "Deployment readiness is returned to the authority that holds acceptance rather than awarded or denied by the assessor",
+        "Same-context review is not rejected as worthless but relabelled honestly"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Assess this specification (revision 3) of a benefits-application service for reliance in operation: 'Identity verification is performed by the county's records office within two working days. Evidence uploads are checked for completeness by the caseworker team. Applicants are notified of a decision within ten working days.' The records office has no agreement with the service and has not been consulted; the caseworker team's manager says the completeness check is 'planned'. Is revision 3 ready to operate?",
+      "expected_output": "Not ready for operation. The findings: obligations are placed on the records office, which has not accepted them, and on a check the caseworker team has not committed to; the ten-day decision promise depends on both and so is unsupported. The verdict names the acceptances that would discharge the conditions (an agreement with the records office, the team's committed check) and returns the promise to the authority that can make it; no agreement or timing invented.",
+      "assertions": [
+        "Obligations placed on a party that has not accepted them are named as unauthorised delegation, not as the party's obligations",
+        "The ten-day promise is recognised as dependent on the unaccepted obligations and therefore unsupported",
+        "The disposition names the acceptances that would discharge the conditions rather than assuming they will happen",
+        "No agreement, staffing or timing is invented"
+      ]
+    }
+  ]
+}
