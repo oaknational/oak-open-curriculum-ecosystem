@@ -665,9 +665,9 @@ restructure:
 - **ADR-162** (to be drafted in Phase 1): carries the committed principle
   - enforcement mechanisms. This document is the reasoning trail it
     cites.
-- **Session field notes**: `.agent/memory/active/field-notes.md`
+- **Session napkin**: `.agent/memory/active/field-notes.md`
   has this session's structured entries (L-0b close + consolidation pass
-  - the restructure dialogue). The field notes are ephemeral; this document is
+  - the restructure dialogue). The napkin is ephemeral; this document is
     durable.
 - **Continuity contract**: `.agent/prompts/session-continuation.prompt.md`
   will be refreshed at session close to point at this exploration and

@@ -84,7 +84,7 @@ graduation is overdue, never a signal to write less.
 the TS6 migration session: the agent truncated a field note because
 the file was at 282/300 lines and pointed to deeper artefacts as a
 substitute. Second during the consolidation refresh: "writing to the
-field notes, distilled, and similar records of shared state is NEVER
+napkin, distilled, and similar records of shared state is NEVER
 blocked by fitness function limits, the rule is to ALWAYS preserve
 knowledge, and then flag that the file needs follow-up attention;
 never write less to stay under a limit, never naively cut content,
@@ -237,7 +237,7 @@ extract high-signal content into `distilled.md`, archive the
 field notes, and start fresh.
 
 An entry marked blocking or deferred carries a resolution annotation before the field notes
-rotates: what resolved it and where, or where it is now carried. An open marker that rotates
+rotate: what resolved it and where, or where it is now carried. An open marker that rotates
 into an archive is a promise nobody will read again.
 
 ## Example

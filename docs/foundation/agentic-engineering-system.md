@@ -159,7 +159,7 @@ integration, and fitness regulation converge
 ([ADR-131 §Consolidate-Docs](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)).
 
 **Fitness functions** prevent unbounded growth at every stage. The field notes
-triggers distillation at its frontmatter threshold. Distilled carries its own
+trigger distillation at their frontmatter threshold. Distilled carries its own
 fitness frontmatter because its useful size changes as recent lessons ripen or
 graduate. Permanent docs carry YAML frontmatter thresholds (ADR-144):
 `fitness_line_target` (soft), `fitness_line_limit` (hard),

@@ -234,7 +234,7 @@ OCE's archived field notes of 2026-05-24 (an OCE record)
 
 > "my Capture B pointer at
 > `/tmp/ferny-ws8-reviewer-synthesis-window2.md` was the violation —
-> a field note referenced `/tmp/` for ongoing follow-on-author
+> a napkin entry referenced `/tmp/` for ongoing follow-on-author
 > substrate. Cured this turn: synthesis content moved into the active memory
 > tier (the WS-8 ratification reviewer synthesis of 2026-05-24);
 > Capture B pointer updated."

@@ -339,7 +339,7 @@ it is about, which the lesson's own words may not name) and read what the rules 
 it.
 The writes that survive are anchored scripts (dry, then apply) run on a lane branch, so the
 home lands as reviewable bytes, and the buffer archives by proof only after those writes merge.
-Three rotated field notes of 1,706 lines yielded about 200 lessons and four writes this way
+Three rotations of 1,706 lines yielded about 200 lessons and four writes this way
 (2026-10-02). The table's verdicts are reasoning toward the protocol's disposition (graduated,
 duplicate, rejected, carried forward), never the disposition or the record; the permanent home
 and its commit remain the record (`permanent-doc-is-the-consolidation-record`).
@@ -616,7 +616,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    a. **Extract** — read every "Patterns to Remember", "Mistakes Made", "Key Insight", and "Lessons" section from the outgoing field notes. Collect all entries that would change behaviour if read next session.
    b. **Merge** — compare extracted entries against existing `distilled.md`. For each entry: new insight → add it to the appropriate section; duplicate → skip; refinement of existing rule → update with the sharper formulation; contradiction → investigate (the more recent finding usually wins, but verify before overwriting).
    c. **Prune** — remove entries from `distilled.md` that have already been captured in permanent documentation. No duplication across tiers. (Graduation of settled content happens in step 7.)
-   d. **Archive** — move the processed outgoing field notes to `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move field notes (or its committed blob) before the fresh field notes starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Before the move, count the outgoing field notes's bullets and the working table's verdict rows, each by command, and move only when the two agree; the comparison stays in the working table and is not written into the rotation record (`permanent-doc-is-the-consolidation-record`). Archive only a processed field notes: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
+   d. **Archive** — move the processed outgoing field notes to `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move file (or its committed blob) before the fresh file starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Before the move, count the outgoing file's bullets and the working table's verdict rows, each by command, and move only when the two agree; the comparison stays in the working table and is not written into the rotation record (`permanent-doc-is-the-consolidation-record`). Archive only processed field notes: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
    e. **Start fresh** — create a new `.agent/memory/active/field-notes.md` with a session heading documenting the distillation.
 
    Target: `distilled.md` should stay under 200 lines of high-signal content.
@@ -644,15 +644,15 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     window, never an absence read (2026-09-02).
 
     Keep the pass bounded. Before reading, name the corpus window: either all
-    field notes since the last historical-synthesis marker, the last N archived
-    field notes, or the field notes matching a specific thread / theme. Do not reread
+    rotations since the last historical-synthesis marker, the last N archived
+    rotations, or the rotations matching a specific thread / theme. Do not reread
     the whole archive by default unless the consolidation is explicitly a
     historical pass. Even then, an archive-scale corpus is never read into
     the seat's own context: an engine (the corpus-analysis workflow's map
     stage, or dispatched extractors writing their reports to disk) maps
     the windows, and the seat verifies each kept leaf first-hand at the
     point of use (owner correction 2026-09-02: a curator read about
-    16,400 lines of six archived field notes into its context for this step,
+    16,400 lines of six archived rotations into its context for this step,
     compacted mid-corpus, and kept four of the six only as a summary
     paragraph).
 

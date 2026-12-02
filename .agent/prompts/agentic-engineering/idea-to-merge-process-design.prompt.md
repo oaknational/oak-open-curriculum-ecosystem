@@ -308,7 +308,7 @@ words, `owner-signal-interpretation.md`, the `why-…` and other retrospectives 
 ledger, the frictions register and the open questions); the twelve reports listed under facts
 below; the owner's corrections and rulings in the thread records
 (`.agent/memory/operational/threads/`), the Director rulings ledger and `distilled.md`; and
-the field notes and its archives searched on correction markers (the owner's quoted words,
+the field notes and their archives searched on correction markers (the owner's quoted words,
 "verbatim", "ruling", "correction"). Stopping rule: saturation, three consecutive sources
 adding neither a new class nor a new fact. Every claim cited to its source in the bounded
 corpus.

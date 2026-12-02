@@ -61,7 +61,7 @@ seat-scoped conservation.
    the field-notes archives and the corpus-analysis records, and read how it went:
    a 2026-09-16 retrospective chose whole-file reading from the prompt's words
    and met the owner's 2026-09-02 correction of that exact shape ("you used up
-   the entire context window reading huge, old field notes") 600 KB in. Write the
+   the entire context window reading huge, old napkins") 600 KB in. Write the
    analysis to a ledger on disk as each window is read.
 3. **Build the causal stack, ordered by depth.** Technical root, process
    root, meta root — each layer with its evidence, each answering "why was
