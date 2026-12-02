@@ -149,7 +149,7 @@ taking one word, declines by item number.
    product-shaped references are excised or judged one by one — rename when
    the import target exists on the host, excise the importer when it does
    not, and match import syntax, print the list, then delete). The scrub
-   never rewrites records: field notes, experience and archived plans keep their
+   never rewrites records: napkin, experience and archived plans keep their
    old names.
 6. **Merge the judgement set at content grain** (`agent`). Directives first
    (source structure, host sections at role positions); then rules, triaged
