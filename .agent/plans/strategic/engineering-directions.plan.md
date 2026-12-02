@@ -143,7 +143,7 @@ name. The corpus:
 [governed forgetting and temporally governed authority](../../reports/agentic-engineering/governed-forgetting-and-temporally-governed-authority-2026-08-02.md)
 ("the past has standing, not sovereignty") with its
 [foundational cross-disciplinary report](../../reports/cognitive-structure/governed-forgetting-research-foundational-research-report-and-programme.md).
-The three speeds already exist as machinery: instant — napkin and
+The three speeds already exist as machinery: instant — field notes and
 memory captured at occurrence; fast — consolidation and graduation
 passes; slow — the PDR/rule corpus and the ratchet validators. The
 missing arm is governed forgetting: today the estate only accretes

@@ -19,7 +19,7 @@ last_updated: 2026-09-08
 
 ## Goal
 
-Every knowledge item on the estate's capture surfaces — napkin entries,
+Every knowledge item on the estate's capture surfaces — field notes,
 comms events, handoff records, experience letters — carries exactly one
 recorded processing disposition, continuously, across every checkout;
 today that state exists only as convention and per-pass reports.

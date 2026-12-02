@@ -112,7 +112,7 @@ held here as a working name, not doctrine.
   pushed to the satellite's remote is unaffected; unpushed work inside the directory is
   lost, so push first.
 - Step 5: unset the declared home; a decoy substrate seeded by mistake inside the visitor is
-  removed by hand and named in the napkin.
+  removed by hand and named in the field notes.
 - Step 6: the CI file is the visitor's own; revert it with a forward commit in the visitor.
 - Step 7: no rollback for pushed history, which is never unwound (the estate's rule against
   using git to remove work): a wrong push is corrected by a further commit, and a pull

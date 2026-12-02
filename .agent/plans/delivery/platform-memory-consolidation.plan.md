@@ -229,7 +229,7 @@ need is a new owner word. S4 runs once.
   specifies them; running them is new sessions' work).
 - Doctrine-traction findings from PDR-098 recurrence checks route to
   their existing lane.
-- The in-repo buffers (napkin, distilled, pending-graduations) are
+- The in-repo buffers (field notes, distilled, pending-graduations) are
   consolidate-docs' ordinary scope, NOT this plan's; a full pass over
   them is its own session if triggered.
 
