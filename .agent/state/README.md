@@ -29,7 +29,7 @@ survived in git history. The untrack removes that net, so curating comms-log
 knowledge — PDR-066 failure-mode / behaviour-note events, decisions, what-worked
 instances — into permanent homes (napkin → `distilled.md` → ADR/PDR/pattern, the
 PDR-014 / PDR-080 / PDR-081 pipeline) is a **mandatory, non-optional step** of
-session-handoff and consolidate-docs, not best-effort. The same obligation covers
+session-handoff and graduate, not best-effort. The same obligation covers
 out-of-repo platform plans (`~/.claude/plans/`). It is knowledge curation only and
 imposes nothing on the voluntary `.agent/experience/` register.
 
@@ -152,7 +152,7 @@ This directory is governed by:
   `platform`, `model`, `session_id_prefix` (or `unknown`).
 - **Stale entries become noise to be audited at consolidation**, not
   blockers — see
-  [`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`](../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md)
+  [`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`](../skills/knowledge/graduate/SKILL-CANONICAL.md)
   for the audit step. It reports active/stale claims, recent closures,
   open/stale decision threads, open/stale sidebars, unresolved decision
   requests, unacknowledged or evidence-missing joint decisions, active

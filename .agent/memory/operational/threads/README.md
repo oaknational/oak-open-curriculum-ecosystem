@@ -2,7 +2,7 @@
 
 **Proposed 2026-04-21 during the memory-feedback-plan session.**
 Lightweight convention; not yet ratified as Practice doctrine. The
-formal PDR is a candidate for the next `oak-consolidate-docs` pass,
+formal PDR is a candidate for the next `oak-graduate` pass,
 bundled with the three-plane memory taxonomy portability decision
 (see [`repo-continuity.md § Deep consolidation status`](../repo-continuity.md)
 and the memory-feedback execution plan's Phase 6).
@@ -92,7 +92,7 @@ date, and where the work concluded. Shape:
 ```
 
 The banner is enforced at consolidation by
-[`consolidate-docs` step 7c check 6](../../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#thread-register-freshness)
+[`graduate` step 7c check 6](../../../skills/knowledge/graduate/SKILL-CANONICAL.md#thread-register-freshness)
 (retired-record banner hygiene), which flags any on-disk record absent
 from both indexes whose top lacks a banner and applies the missing
 banner as a follow-on diff.

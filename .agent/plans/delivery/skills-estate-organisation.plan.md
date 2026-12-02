@@ -428,7 +428,11 @@ repoints each reader. Each step is its own small pull request.
    are named in rules, directives, hooks and settings. Done for two of the
    three (agent, 2026-12-02): `napkin` is `field-notes` and `wrap` is
    `checkpoint`. Where this plan names `wrap` elsewhere, it means the skill
-   now called `checkpoint`.
+   now called `checkpoint`. The third followed on 2026-12-03:
+   `consolidate-docs` is `graduate`, by name and path only. Its body, its
+   two modes and the word "consolidation" in doctrine are unchanged by the
+   rename. Where this plan names `consolidate-docs` elsewhere, it means the
+   skill now called `graduate`.
 5. The cognition overhaul and the collaboration overhaul, each its own
    piece of work.
 
