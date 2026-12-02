@@ -1,3 +1,5 @@
+## [1.197.13](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.12...v1.197.13) (2026-12-02)
+
 ## [1.197.12](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.11...v1.197.12) (2026-12-02)
 
 ## [1.197.11](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.10...v1.197.11) (2026-12-02)
