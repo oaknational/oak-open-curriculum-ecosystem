@@ -54,11 +54,11 @@ The three-layer architecture ([ADR-125](../architecture/architectural-decisions/
 
 The Practice operates in three layers, each building on the one below. See [`practice.md` §Three Layers](../../.agent/practice-core/practice.md) for the full treatment.
 
-- **Philosophy** — the principles and learning mechanisms that define _why_ it works. The [First Question](../../.agent/directives/AGENT.md) ("could it be simpler?"), [metacognition](../../.agent/directives/metacognition.md), and the knowledge flow. Architectural enforcement is a core commitment: physical constraints (lint rules, boundary tooling) are preferred over human vigilance.
+- **Philosophy** — the principles and learning mechanisms that define _why_ it works. The [First Question](../../.agent/directives/AGENT.md) ("could it be simpler?"), [metacognition](../../.agent/directives/metacognition.md), and the knowledge loop. Architectural enforcement is a core commitment: physical constraints (lint rules, boundary tooling) are preferred over human vigilance.
 - **Structure** — the organisational patterns that define _what_ it consists of. [Directives](../../.agent/directives/), [plans](../../.agent/plans/), [ADRs](../architecture/architectural-decisions/), [specialist reviewers](../../.agent/sub-agents/), [quality gates](../../.agent/directives/principles.md), and [institutional memory](../../.agent/memory/).
 - **Tooling** — the platform-specific implementations that define _how_ it is used. Canonical content in `.agent/`, platform adapters, entry points. This layer means the same rules and capabilities work whether you're using Claude, Cursor, Codex, Gemini, or a Linear coding session.
 
-The layers interact: philosophy governs what structures are created (e.g. "if a behaviour must be automatic, it needs a rule, not just a skill"). Structure enables tooling (e.g. canonical rules become platform-specific always-applied triggers). Tooling feeds back into philosophy through the learning loop.
+The layers interact: philosophy governs what structures are created (e.g. "if a behaviour must be automatic, it needs a rule, not just a skill"). Structure enables tooling (e.g. canonical rules become platform-specific always-applied triggers). Tooling feeds back into philosophy through the knowledge loop.
 
 ## Control Loops — How Quality Is Maintained
 
@@ -144,7 +144,7 @@ found, never to get past the gate.
 **When a bad change gets through anyway**, it is corrected by a new change
 through the same gates. History is never rewritten to hide it.
 
-## Learning Loops — How Knowledge Compounds
+## The Knowledge Loop — How Knowledge Compounds
 
 The system improves over time through the [Knowledge Loop](../../.agent/practice-core/practice.md#the-knowledge-loop) — a progression from raw observation to settled governance.
 
@@ -165,7 +165,7 @@ graduate. Permanent docs carry YAML frontmatter thresholds (ADR-144):
 `fitness_line_target` (soft), `fitness_line_limit` (hard),
 `fitness_char_limit` (hard), and `fitness_line_length` (hard), with a
 `split_strategy` to describe what happens when a ceiling is exceeded. Without
-these governors, the learning loop simply moves accumulation downstream.
+these governors, the knowledge loop simply moves accumulation downstream.
 
 The loop is **self-referential**: rules about rule creation, patterns about distillation quality, and insights about consolidation all flow through the same cycle. If any link breaks — if the field notes stop capturing meta-mistakes, or consolidation never graduates insights about consolidation — the loop is degrading. [ADR-131 §The Self-Referential Property](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md) provides the diagnostic signals.
 
@@ -193,7 +193,7 @@ Each repo carries its own Practice instance; there is no hierarchy.
 
 The mechanism: a sending repo copies its Practice Core into a receiving repo's **Practice Box** (`.agent/practice-core/incoming/`). The receiving repo checks provenance chains, compares against its own Practice, applies a three-part bar (validated by real work? prevents recurring mistakes? stable?), and integrates what clears the bar. Different repos stress-test the Practice against different work, surfacing learnings that travel back to the origin.
 
-This makes the knowledge flow **self-replicating**: a receiving repo inherits not just current rules but the mechanism that produces them.
+This makes the knowledge loop **self-replicating**: a receiving repo inherits not just current rules but the mechanism that produces them.
 
 ## Failure Modes and Diagnostic Signals
 

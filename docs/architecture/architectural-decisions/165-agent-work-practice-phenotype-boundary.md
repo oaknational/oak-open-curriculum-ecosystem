@@ -12,7 +12,7 @@ model;
 [ADR-125](125-agent-artefact-portability.md) — canonical content and
 platform adapters;
 [ADR-150](150-continuity-surfaces-session-handoff-and-surprise-pipeline.md)
-— continuity surfaces and learning loop;
+— continuity surfaces and knowledge loop;
 [ADR-154](154-separate-framework-from-consumer.md) — framework/consumer
 separation and specificity gradient.
 

@@ -125,7 +125,7 @@ serves as the orienting map for day-to-day use.
 
 The practice is stabilised by interlocking feedback loops.
 Negative loops (quality gates, sub-agent reviews, the
-field notes → distilled → rules learning loop) correct errors, create
+field notes → distilled → rules knowledge loop) correct errors, create
 the conditions for emergent stability, and prevent drift.
 Positive loops (agents improving agents, consolidation
 workflows) compound capability over time. This recursive
@@ -161,7 +161,7 @@ Apply the repository consolidation workflow before closing major phases.
 
 - A **framework** is adopted wholesale. The practice evolved
   organically from real work.
-- A **framework** is static. The practice has a learning loop
+- A **framework** is static. The practice has a knowledge loop
   that changes it over time.
 - A **framework** is external. The practice is the environment
   in which the work happens.

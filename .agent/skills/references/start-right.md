@@ -98,7 +98,7 @@ the host's ADR index (the decision-record directory under `docs/architecture/`);
 Cardinal Rule's records (ADR-020, ADR-021) apply to any work that touches a
 rendered surface.
 
-### 3. Learning-loop surfaces (active memory)
+### 3. Knowledge-loop surfaces (active memory)
 
 - @.agent/memory/active/distilled.md — refined cross-session lessons
 - @.agent/memory/active/field-notes.md — current session observations

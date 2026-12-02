@@ -42,7 +42,7 @@ able to understand, challenge, redirect, or retire what the Practice has
 learned. A local incident cannot silently become a universal rule, and
 maintaining the learning substrate does not become the dominant work.
 
-Evidence enters the learning loop with its provenance, limits, custody,
+Evidence enters the knowledge loop with its provenance, limits, custody,
 decision rights, and privacy or safeguarding obligations intact.
 Missing, stale, weak, or conflicting evidence remains visible. A later
 outcome—not the mere production of a rule, document, or metric—judges
@@ -127,7 +127,7 @@ produce their intended effects:
 
 ## Boundaries
 
-This node does not claim that the learning loop is already observable,
+This node does not claim that the knowledge loop is already observable,
 and it selects no package, build, publication, schema, or process
 change. It does not assume that every worthwhile effect is
 quantifiable.

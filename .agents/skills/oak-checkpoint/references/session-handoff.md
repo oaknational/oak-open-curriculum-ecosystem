@@ -52,7 +52,7 @@ let any fitness improvement happen only as the side effect of real curation.
 
 **Relationship to `consolidate-docs`**: this workflow and
 `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) are one
-knowledge-flow pair with different cadences. Handoff runs at every
+knowledge-loop pair with different cadences. Handoff runs at every
 session close, inside `checkpoint`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
 cross-session guidance, handoff may conserve it directly in `distilled.md`
@@ -307,7 +307,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
 
    This is a conservation edge, not a mini-consolidation pass: do not
    sweep old distilled entries, rotate the field notes, or inventory the whole
-   learning loop here. Preserve the new insight at full weight; if the
+   knowledge loop here. Preserve the new insight at full weight; if the
    write pushes `distilled.md` into a fitness zone, record the pressure
    and route the structural follow-up rather than trimming the lesson.
 

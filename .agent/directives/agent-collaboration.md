@@ -386,14 +386,14 @@ The fast-path is not an exception to the protocol; it is the protocol's
 minimum-overhead shape under low contention. Solo sessions do not pay
 parallel-session coordination overhead beyond the single-write seed.
 
-## Conversations as Learning-Loop Inputs
+## Conversations as Knowledge-Loop Inputs
 
 Shared-communication-log entries, active and closed claim entries,
 commit-queue entries, decision-thread files, sidebar entries, joint-decision
 entries, and escalation case files are durable evidence alongside the field notes.
 Refinements to this directive or to the collaboration-state schemas cite
 entries from those surfaces directly. Lessons graduate via the standard
-learning-loop; WS5's seed harvest reads across all of them.
+knowledge-loop; WS5's seed harvest reads across all of them.
 
 ## Schema Evolution
 

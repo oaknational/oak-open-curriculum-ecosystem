@@ -10,7 +10,7 @@ historical during command retirement.
 ADR-119 names the Practice's recursive self-improvement property and
 points to `practice.md` for mechanism detail. ADR-124 specifies how
 the Practice travels between repos. `practice.md`
-(`.agent/practice-core/practice.md`) documents the Knowledge Flow —
+(`.agent/practice-core/practice.md`) documents the Knowledge Loop —
 the five-stage cycle, fitness governors, and feedback properties — as
 operational guidance. `practice-lineage.md` names the "self-applicable"
 property alongside the related "self-replicating" property.
@@ -28,13 +28,13 @@ engineering speed and optionality without sacrificing quality.
 
 The Practice contains a closed improvement loop. The stages, fitness
 governors, and audience progression are documented in `practice.md`
-§The Knowledge Flow. This ADR records two additional architectural
+§The Knowledge Loop. This ADR records two additional architectural
 properties: the interaction map and the self-referential quality.
 
 ### Interaction Points Between Mechanisms
 
-The Knowledge Flow stages do not operate in isolation. The cycle
-diagram in `practice.md` §The Knowledge Flow shows the stage
+The Knowledge Loop stages do not operate in isolation. The cycle
+diagram in `practice.md` §The Knowledge Loop shows the stage
 progression; the table below maps the full set of interactions between
 artefacts and mechanisms, including edges that are implicit in the
 existing operational documentation:

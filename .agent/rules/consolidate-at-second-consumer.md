@@ -7,7 +7,7 @@ description: Consolidate duplicated shapes when the second consumer appears.
 
 Operationalises the no-duplication principle in
 [`principles.md`](../directives/principles.md),
-[PDR-014 (Consolidation and Knowledge-Flow Discipline)](../practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md),
+[PDR-014 (Consolidation and Knowledge-Loop Discipline)](../practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md),
 and [PDR-045 (Workspace-First Investigation Discipline)](../practice-core/decision-records/PDR-045-workspace-first-investigation-discipline.md)
 §Move 2.
 
