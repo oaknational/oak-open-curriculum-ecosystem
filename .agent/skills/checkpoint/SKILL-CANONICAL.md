@@ -58,6 +58,21 @@ programme below, while the seat stays live:
   checkpoint, at a pause between phases, before a long reviewer batch, or
   near a context threshold with work remaining. It runs no consolidation.
 
+**The command and the bare word are different requests.** This skill is named
+for the word that also triggers its lightest instrument, so the two are told
+apart by how the owner asks:
+
+- `/oak-checkpoint`, or the skill asked for by name, runs the programme below:
+  in full at a seat or session end, and without its terminal acts when the
+  owner says the session is not ending (the non-terminal paragraph below).
+- The bare word in conversation, while the seat stays live ("checkpoint
+  here", "save a checkpoint"), runs the mid-session light update and nothing
+  more.
+- When the seat cannot tell which is meant, it runs the light update, which
+  only adds, says which instrument it ran, and asks. The programme's terminal
+  acts (closeout broadcasts, the final heartbeat-end, claim and monitor
+  disposition) are never run on a guess.
+
 The programme below is for ends. An
 owner-called mid-cycle handoff additionally follows PDR-063's five-step
 protocol; wrap supplies the depth of the record it freezes.
