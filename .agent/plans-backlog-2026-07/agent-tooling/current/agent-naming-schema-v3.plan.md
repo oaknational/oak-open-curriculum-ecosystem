@@ -182,7 +182,7 @@ drifted.
 > See [Lifecycle Triggers component](../../../plans/templates/components/lifecycle-triggers.md)
 
 Work shape: executable repo plan (this document). Execution sessions open with
-`oak-start-right-quick`, register an active claim on
+`oak-start-right-team`, register an active claim on
 `agent-tools/src/core/agent-identity/`, `agent-tools/src/collaboration-state/`,
 and `agent-tools/src/{claude,cursor,codex}/` + `agent-tools/src/bin/`, use the
 `oak-commit` skill per cycle, close with `oak-session-handoff`, and run

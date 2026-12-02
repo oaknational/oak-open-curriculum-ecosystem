@@ -45,7 +45,7 @@ rules, read every canonical `.agent/rules/*.md` file listed in
 `RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
 inventory rather than copying the rule list here.
 
-Thorough grounding extends quick grounding. Also apply
+Thorough grounding extends the shared grounding. Also apply
 `.agent/skills/references/start-right.md` §Live state
 (operational memory), §Live branch state, and §Collaborating human
 (resolve, don't assume) so repo-continuity, the touched thread record,

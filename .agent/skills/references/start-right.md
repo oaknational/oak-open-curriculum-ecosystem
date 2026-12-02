@@ -3,7 +3,7 @@ prompt_id: start-right
 title: 'Start Right: the shared grounding'
 type: workflow
 status: active
-last_updated: 2026-09-29
+last_updated: 2026-12-02
 ---
 
 # Start Right: the shared grounding
@@ -217,8 +217,13 @@ consulted. When the session is playing a named coordination role
 the statusline session-shape indicators) can resolve the team shape from
 the registry; the vocabulary is open and honest-by-convention. If no
 entries other than your own exist and the comms log shows no live peer,
-the session is solo: record your claim and proceed without broadcasts
+the session is solo: record your claim, read the registry and the log once
+more straight after recording it (seats opened at the same moment see each
+other only then), and proceed without broadcasts
 (`use-agent-comms-log` §Scale ceremony to the audience; bootstrap fast-path).
+The solo test and what follows from it are stated once, in
+`.agent/skills/start-right-team/SKILL-CANONICAL.md` §Mode Selection; a seat
+entered through `start-right-thorough` alone applies the same test.
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
@@ -452,6 +457,21 @@ else
   || echo "SEEDING FAILED: inspect the failed step above — do not proceed on a half-seeded substrate"
 fi
 ```
+
+## Apply and Report
+
+Reading is not the end of grounding. Whichever start-right skill loaded this file:
+
+1. Turn what was read into commitments for the session: the [Guiding Questions](#guiding-questions),
+   [Commit](#commit) and [Generated Files](#generated-files) among them, and the live claims,
+   comms and git state checked before any edit or commit-window activity.
+2. Tell the user, briefly, that the grounding was applied and which commitments are in force.
+3. Where intent is unclear, settle the first step with the user before committing to a major
+   implementation path.
+4. Put re-grounding checkpoints in any plan that is not trivial, so the session re-reads the
+   foundation files and recommits to them.
+5. If a file this workflow names is missing or unreadable, report its exact path, apply every
+   directive that is available, and ask the user whether to proceed or to supply the file.
 
 ## Practice Box
 

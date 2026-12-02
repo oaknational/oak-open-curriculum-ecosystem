@@ -305,7 +305,7 @@ model-API budget for probes/screening (≥2 models); MCPJam runtime (in repo); l
 Per [`lifecycle-triggers.md`](../../../plans/templates/components/lifecycle-triggers.md), how execution
 sessions pass each required touch point:
 
-- **Session entry**: every execution session opens with `start-right-quick` (or
+- **Session entry**: every execution session opens with `start-right-team` (or
   `start-right-thorough` for the heavier sittings), reading active claims, recent comms, and the
   [`mcp-agent-facing-content` thread record](../../../memory/operational/threads/paused/mcp-agent-facing-content.next-session.md).
 - **Work-shape declaration**: this plan IS the work-shape artefact (executable plan in `current/`).

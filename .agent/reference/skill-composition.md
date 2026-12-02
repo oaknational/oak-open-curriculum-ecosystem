@@ -26,8 +26,8 @@ mapped onto each estate's skill roster.
   end-state across sittings: `wrap` (the close of every session, to the
   metaloss fixed point), the dedicated pass of `consolidate-docs` (grounding plus consolidation
   passes until every buffer is drained), and the
-  session-boot compositions (`start-right-quick`, `start-right-thorough`,
-  `start-right-team`) that structure a whole session's execution. A programme owns the loop, the exit contract, and the
+  session-boot compositions (`start-right-team`,
+  `start-right-thorough`) that structure a whole session's execution. A programme owns the loop, the exit contract, and the
   honest partial-exit; the work inside each pass belongs to the summoned
   workflows.
 
@@ -55,9 +55,9 @@ programmes   wrap ────────────────────�
                                           (conditional); retrospective
                                           (offered); owns the metaloss
                                           recursion to its fixed point
-             consolidate-docs, until done ▶ start-right-quick, its own steps
+             consolidate-docs, until done ▶ shared grounding, its own steps
              start-right-* ────────────▶ grounding over everything
-             go ───────────────────────▶ start-right-quick at each GROUNDING
+             go ───────────────────────▶ shared grounding at each GROUNDING
                                           step; the ACTION/REVIEW/GROUNDING
                                           cadence over a session's todo list
 

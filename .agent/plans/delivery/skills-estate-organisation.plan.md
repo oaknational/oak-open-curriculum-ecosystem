@@ -418,7 +418,12 @@ repoints each reader. Each step is its own small pull request.
    holds no skill. Done ahead of the retirement of `start-right-quick`
    (agent, 2026-12-02): the file that skill wraps is the folder's first
    tenant, and moving it once, to `.agent/skills/references/start-right.md`,
-   repoints its readers once. The retirement follows as its own change.
+   repoints its readers once. The retirement followed the same day: the
+   skill is gone, `start-right-team` is the default session entry for a
+   solo session as for a team, and the commitments that lived only in the
+   retired skill's body are in the shared grounding's "Apply and Report"
+   section. A grounding step inside another procedure reads the shared
+   grounding directly, so it starts no watcher or heartbeat.
 4. Renames of the three knowledge-loop skills, last: `napkin` and `wrap`
    are named in rules, directives, hooks and settings.
 5. The cognition overhaul and the collaboration overhaul, each its own
@@ -450,6 +455,26 @@ moving and the check is the plain one: no more than 35.
   longer. The planned tightening of the validator to 250 waits on it. The
   runs and their readings are under
   `.agent/skills/specification/evals/results/`.
+- **What a routine solo session now carries.** `start-right-team` asks every
+  seat for lane sizing and a Cricket panel at seating. The retired skill
+  asked for neither, so every routine solo session now carries both. The
+  solo mode added to the team skill leaves them in force. The owner's
+  choice: keep them for solo work, or exempt it.
+- **Two backlog plans are about the retired skill.**
+  `skill-evals-pilot-start-right-quick.plan.md` pilots evaluations on it,
+  and Tranche B of `session-open-env-freshness-check.plan.md` integrates
+  with it. Both sit under `.agent/plans-backlog-2026-07/`. The owner's
+  choice: retarget each at `start-right-team` or the shared grounding, or
+  retire it.
+- **Practice Core still names `start-right-quick`.** `practice-bootstrap.md`
+  lists it in its skill table by path and calls it "the default session
+  entry point"; `practice-verification.md` has a check that the
+  `start-right-quick` skill references all foundation documents;
+  `practice.md`, `practice-lineage.md` and four decision records (PDR-024,
+  PDR-026, PDR-029, PDR-082) name it. A host change does not edit the Core.
+  The owner's choice: amend the Core to name the default entry by role, or
+  keep the Core's name as the portable default and record this host's
+  divergence.
 - **Two behaviour cases of `specification` fail their rubrics.** After the
   merge, case 4 (specify a mapping contract between an API and a tool) failed
   in five samples and case 1 (a one-function record) failed in one of two.

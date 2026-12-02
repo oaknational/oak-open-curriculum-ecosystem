@@ -31,9 +31,9 @@ last_reviewed: 2026-08-30
 - **A developer working with agents?** → [Working with this Repo for Devs](engineering/working-with-this-repo-for-devs.md) — the practical guide: how you direct the work, what the agents do around you, and what keeps the quality honest
 - **Wondering what a surface or glyph means?** → [Developer Experience](engineering/developer-experience.md) — session surfaces, feedback loops, and the statusline deep-dive
 - **Working with AI?** → Start with the canonical
-  [`start-right-quick` shared workflow](../.agent/skills/references/start-right.md),
-  or invoke the `oak-start-right-quick` platform adapter (`/oak-start-right-quick`
-  in Claude Code, Cursor, and Gemini; `$oak-start-right-quick` in Codex). Then
+  [shared start-right grounding](../.agent/skills/references/start-right.md),
+  or invoke the `oak-start-right-team` platform adapter (`/oak-start-right-team`
+  in Claude Code, Cursor, and Gemini; `$oak-start-right-team` in Codex). Then
   read [AGENT.md](../.agent/directives/AGENT.md).
 - **Need an optional map of the wider agentic corpus?** → [Agentic Engineering Research Lanes & Hub](../.agent/research/agentic-engineering/README.md) — concept-and-deep-dive hub linking canon, deep dives, research, evidence, reports, and docs surfaces
 - **Architecture source of truth?** → [ADR index](architecture/architectural-decisions/) — Architectural Decision Records define how the system should work

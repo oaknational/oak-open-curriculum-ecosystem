@@ -19,7 +19,7 @@ precursor to any implementer source edit.
 ## Entry ritual (every seat, before any other move)
 
 1. Run [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md) (Director) or
-   [`start-right-quick`](../../skills/references/start-right.md) (implementers) end to
+   [the shared start-right grounding](../../skills/references/start-right.md) (implementers) end to
    end — First Moves order is non-negotiable (watcher, heartbeat, team-start, coordination, claims).
    **Done for all three seats** as of 2026-06-28T16:35Z (team-starts on the comms stream).
 2. **Single-identity check.** PDR-027 identity preflight; confirm exactly ONE name on every surface;

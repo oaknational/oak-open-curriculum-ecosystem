@@ -9,7 +9,7 @@ fitness drain: look for content that earlier passes missed, and for patterns
 that only emerge across long timescales, repeated napkin reads, repeated agent
 failures, or cross-session comparisons.
 
-Use $oak-start-right-quick, $oak-consolidate-docs (its dedicated pass, run until done),
+Use $oak-start-right-team, $oak-consolidate-docs (its dedicated pass, run until done),
 and $oak-napkin. Mode is dedicated-knowledge-curation. Single Codex main-agent
 session by default; do not spawn parallel agents unless the owner explicitly
 widens scope.

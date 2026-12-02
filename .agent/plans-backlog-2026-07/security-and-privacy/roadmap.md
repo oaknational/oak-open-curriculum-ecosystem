@@ -3,7 +3,7 @@
 **Status**: 📋 Phase 0 ready to start
 **Last Updated**: 2026-06-01
 **Session Entry**:
-[start-right-quick](../../skills/start-right-quick/SKILL-CANONICAL.md)
+[start-right-team](../../skills/start-right-team/SKILL-CANONICAL.md)
 
 ---
 

@@ -12,7 +12,7 @@ doctrine moved to
 and
 [`orientation.md`](../directives/orientation.md) (layering contract);
 its ritual moved to
-[`start-right-quick`](../skills/references/start-right.md)
+[the shared start-right grounding](../skills/references/start-right.md)
 (session open) and
 [`session-handoff`](../skills/wrap/references/session-handoff.md) (session close).
 Live state lives in

@@ -1,7 +1,7 @@
 ---
 name: start-right-team
 classification: active
-description: "Ground a coordinated multi-agent session and run the team bootstrap: watcher, heartbeat, team-start report, then the claim. Use when a team is starting, re-grounding or choosing responsibilities. Not for a solo session (start-right-quick)."
+description: "Ground a session and run the team bootstrap: watcher, heartbeat, team-start report, then the claim. Use at every session start, solo or in a team, and when a team re-grounds or chooses responsibilities. High-risk work adds start-right-thorough."
 ---
 
 # Start Right Team
@@ -11,7 +11,7 @@ description: "Ground a coordinated multi-agent session and run the team bootstra
 
 ## Applicability
 
-Apply the repository's grounding plus the team bootstrap for a coordinated multi-agent session after classifying the host (a detected ChatGPT Work host runs no team session and stops to surface that). Use when a team is starting, re-grounding, or choosing temporary responsibilities. Not for a solo session (that is start-right-quick or start-right-thorough). Right looks like: the watcher and heartbeat armed, the team-start report posted, the claim opened only after coordination resolves. Wrong looks like: a source claim opened before the team-start reports surface, or a seat read as live from a heartbeat alone.
+Apply the repository's grounding plus the team bootstrap for a coordinated multi-agent session after classifying the host (a detected ChatGPT Work host runs no team session: it stops when its task names a team, and otherwise proceeds solo on the lane assigned to it). Use when a team is starting, re-grounding, or choosing temporary responsibilities. A solo session uses it too: it is the default session entry, and the steps that need a peer are suspended while no peer is observable. High-risk, cross-workspace, architectural or planning-heavy work adds start-right-thorough. Right looks like, in a team: the watcher and heartbeat armed, the team-start report posted, the claim opened only after coordination resolves. Right looks like, solo: the shared grounding applied, the registry and stream read before and after the claim, and no watcher, broadcast or wait for a peer that is not there. Wrong looks like: a source claim opened before the team-start reports surface, or a seat read as live from a heartbeat alone.
 
 ## Environment Classification
 
@@ -40,6 +40,41 @@ command. Detector error is a stop, not a fall-through.
 This SKILL is mode-aware. Read the section that matches your role; the rest
 remains background.
 
+- **solo**: no team is expected and no other live seat is observable. This
+  is the ordinary case and the default session entry. A team is expected
+  when the owner or the opener names a team, a peer or a role for this
+  session, or live coordination has already assigned one; an expected team
+  is never solo, however quiet the registry. A team shape or a role in a
+  continuation record is a hint about an earlier session and not an
+  expectation (§Continuation Pointer Contract, item 4). The seat is solo
+  only while all three reads of the claims registry and the comms stream
+  show no other live seat:
+  1. at grounding (Foundation step 3);
+  2. again immediately before it records its claim;
+  3. again straight after recording it, because seats opened at the same
+     moment cannot see each other at grounding and the claim is what makes
+     a seat visible.
+
+  A read that shows another live seat ends solo mode at once: the seat
+  runs First Moves from the top, team-start report and wait included,
+  before any source edit. It keeps the claim it already holds and widens
+  or narrows that one at move 7; it never opens a second claim for the
+  same work. A solo seat:
+  - runs §"Non-Negotiable Foundation" in full;
+  - records its claim and makes the rename suggestion;
+  - arms no comms watcher and no heartbeat, posts no team-start report,
+    waits for no peer, elects no gate-runner and makes no closing
+    broadcast about a watcher or heartbeat it never armed
+    ([`comms-all-channels-watcher`](../../rules/comms-all-channels-watcher.md)
+    is a team-session rule, and
+    [`watcher-stops-after-three-quiet-periods`](../../rules/watcher-stops-after-three-quiet-periods.md)
+    says a solo seat does not arm the watcher);
+  - runs the gates on an inherited dirty tree itself;
+  - is its own closeout owner and closes with `wrap`;
+  - takes a blocker to the user, there being no one on comms;
+  - re-reads the registry and the stream at each natural boundary, and
+    when a peer appears runs the team mode that fits, First Moves
+    included.
 - **team-closeout-owner**: the agent named to own the full session
   handoff. Run every section end-to-end including §Closeout Contract
   natural-boundary closeout AND the consolidator role inside §3.
@@ -98,10 +133,12 @@ handoff record).
 
 ## Goal
 
-Run the same shared repository foundation as `start-right-quick`, then add the team protocols needed for a coordinated multi-agent session.
+Run the shared repository grounding (`.agent/skills/references/start-right.md`), then add the team protocols needed for a coordinated multi-agent session.
 
-This skill does not replace `start-right-quick` or `start-right-thorough`.
-It layers team bootstrapping on top of the shared start-right requirements.
+This skill is the default session entry, for one seat as for several. With no
+peer observable and no team expected, the grounding still runs and the steps
+that serve a peer are suspended (see §Mode Selection, solo). It does not replace
+`start-right-thorough`, which adds its discipline on top for high-risk work.
 
 Every seat, the Director included, states the landing target and the finish
 condition in its first message, arms processes only for the gates on that path
@@ -120,7 +157,7 @@ Cricket panel runs on the seat's plan at seating and after each re-plan
 
 1. Read `.agent/skills/references/start-right.md` end to end.
 2. Follow that workflow's referenced reading order. Do not replace it with a
-   smaller subset for team sessions.
+   smaller subset, solo or in a team.
 3. Complete the live collaboration checks named by the shared workflow:
    identity preflight, active claims, shared comms, active commit queue, active
    plans, and git status/log. In detected ChatGPT Work, inspect their durable
@@ -128,7 +165,7 @@ Cricket panel runs on the seat's plan at seating and after each re-plan
    not execute their repo-owned CLIs.
 4. If the task is architectural, high-risk, planning-heavy, cross-workspace, or
    explicitly asks for thorough grounding, apply `start-right-thorough` after
-   the shared quick foundation and before team routing.
+   the shared foundation and before team routing.
 5. Before authoring any work-slicing, plan step, or PR, read
    `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`
    (practice-core decision records): round budgets bind at authoring time.
@@ -153,7 +190,8 @@ source of volatile truth.
    plans, and git status/log.
 4. Treat any team shape in the continuation record as a hint unless it is an
    owner instruction or live coordination has already assigned it. Solo work is
-   valid when no team has registered; a team may self-organise only after live
+   valid when no team has registered and the three reads of §Mode Selection's
+   solo mode show no other live seat; a team may self-organise only after live
    presence and coordination pressure are clear.
 5. Keep volatile facts out of chat openers and permanent skill text. The skill
    owns routing behaviour; the continuation record owns current thread facts.
@@ -166,7 +204,8 @@ contract. Keep it lightweight and revisable.
 ### First Moves (ordered, non-negotiable)
 
 Every participating agent in every team session executes these moves in
-order, before any non-planning source edit:
+order, before any non-planning source edit. A solo seat runs the subset
+§Mode Selection names:
 
 Moves 1 and 2 install the team's visibility surface — incoming (the comms
 watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
@@ -237,7 +276,7 @@ the special case. Run both unless that exemption applies.
    communication to be the precondition for work-start.**
 6. **Suggest the user run `/rename`** per the shared start-right rule
    at
-   [`references/start-right.md` §"Session Title — `/rename` Suggestion"](../references/start-right.md).
+   `.agent/skills/references/start-right.md` §"Session Title — `/rename` Suggestion".
    The team-shaped intent-clarity moment is **coordination-resolution**
    (immediately after move 4 settles cycle / boundary assignment and
    move 5 reports a green inherited tree, or after the team has
@@ -1114,6 +1153,7 @@ the doctrine pipeline (PDR-014 capture → distil → graduate → enforce).
 ## Failure Handling
 
 If a team member cannot complete the shared start-right foundation, stop that
-agent's assignment and route the blocker through comms. If the controller and a
+agent's assignment and route the blocker through comms. A solo seat follows
+the shared grounding's "Apply and Report" instead and asks the user. If the controller and a
 team member disagree about responsibility boundaries, open a focused sidebar or
 decision thread rather than widening source ownership silently.

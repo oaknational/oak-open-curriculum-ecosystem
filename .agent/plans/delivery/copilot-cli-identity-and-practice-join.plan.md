@@ -36,7 +36,7 @@ works, and deliberately enters continuous team participation by invoking
 Extend canonical identity and persistence with Copilot as an honest platform,
 seed model-visible identity from the documented native session-start event,
 and project it through a thin local launcher/bootstrap. Keep identity bootstrap
-separate from team enrolment. Ordinary `oak-start-right-quick` still consults
+separate from team enrolment. Ordinary session grounding still consults
 collaboration state and opens bounded work claims/comms before edits, as it
 does for every platform; only the team skill starts the continuous heartbeat,
 all-channel watcher, and team lifecycle.

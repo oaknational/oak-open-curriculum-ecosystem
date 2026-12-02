@@ -55,10 +55,13 @@ Start with:
 - [practice-lineage.md](../practice-core/practice-lineage.md) — cross-repo
   propagation and plasmid exchange
 
-All work MUST start with the `start-right-quick`, `start-right-thorough`,
-or `start-right-team` skill. If none has been specified then read
-[`start-right-quick/SKILL-CANONICAL.md`](../skills/start-right-quick/SKILL-CANONICAL.md)
-immediately after reading this file, and apply it.
+All work MUST start with the `start-right-team` or `start-right-thorough`
+skill. If none has been specified then read
+[`start-right-team/SKILL-CANONICAL.md`](../skills/start-right-team/SKILL-CANONICAL.md)
+immediately after reading this file, and apply it. It grounds a solo session as
+well as a team. `start-right-thorough` is the entry for high-risk or
+planning-heavy work, alone for a solo session and added to
+`start-right-team` for a coordinated one.
 
 For the layering contract, authority order, and routing rule, see
 [orientation.md](./orientation.md).

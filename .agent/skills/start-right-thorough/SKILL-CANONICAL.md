@@ -1,7 +1,7 @@
 ---
 name: start-right-thorough
 classification: active
-description: "Ground a session thoroughly: foundation documents read, one gate at a time. Use for high-risk, cross-workspace, architectural or planning-heavy work, solo or in a team. Not for a routine solo task (start-right-quick); a team adds start-right-team."
+description: "Ground a session thoroughly: foundation documents read, one gate at a time. Use for high-risk, cross-workspace, architectural or planning-heavy work, solo or in a team. Not for routine work, which start-right-team grounds alone; a team runs both."
 ---
 
 # Start Right Thorough
@@ -11,7 +11,7 @@ description: "Ground a session thoroughly: foundation documents read, one gate a
 
 ## Applicability
 
-Apply the repository's thorough grounding after classifying the host (a detected ChatGPT Work host keeps the reading and static checks and skips local execution). Use for high-risk, cross-workspace, architectural or planning-heavy work, where one-gate-at-a-time discipline is required from the start. Not for a routine solo task (that is start-right-quick) nor as the team bootstrap on its own (start-right-team layers the team protocols on top). Right looks like: the foundation documents internalised before the first edit and each gate run and read on its own. Wrong looks like: thorough grounding skipped for a cross-workspace change because the task "looked small".
+Apply the repository's thorough grounding after classifying the host (a detected ChatGPT Work host keeps the reading and static checks and skips local execution). Use for high-risk, cross-workspace, architectural or planning-heavy work, where one-gate-at-a-time discipline is required from the start. Not for a routine task (start-right-team grounds that alone) nor as the team bootstrap on its own (start-right-team layers the team protocols on top). Right looks like: the foundation documents internalised before the first edit and each gate run and read on its own. Wrong looks like: thorough grounding skipped for a cross-workspace change because the task "looked small".
 
 ## Goal
 
@@ -24,8 +24,10 @@ this skill body is only the invocation contract.
 
 1. Read `.agent/skills/start-right-thorough/shared/start-right-thorough.md`
    end to end.
-2. Follow the workflow's referenced reading order. Thorough grounding extends
-   quick grounding; it does not replace live repo-continuity, thread,
+2. Follow the workflow's referenced reading order, which includes the shared
+   grounding (`.agent/skills/references/start-right.md`) read end to end, its
+   "Apply and Report" section and its solo test included. Thorough grounding
+   extends the shared grounding; it does not replace live repo-continuity, thread,
    active-claim, shared-comms, active-plan, and git-state checks with a
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying

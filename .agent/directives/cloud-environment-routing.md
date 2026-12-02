@@ -97,5 +97,5 @@ canonical gates, this routing decision reopens.
   — records the configured-default-credential route.
 - [`local-broken-code-never-leaves`](../rules/local-broken-code-never-leaves.md)
   — defines the bounded downstream-proof path.
-- The quick and thorough start-right shared workflows — apply this route before
+- The shared and thorough start-right workflows — apply this route before
   any command-bearing grounding step.

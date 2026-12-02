@@ -220,7 +220,7 @@ Before beginning work and at the start of each phase:
 ## Lifecycle Trigger Commitment
 
 1. Record the work shape: executable repo plan.
-2. Run `start-right-quick`; consult active claims and recent
+2. Run `start-right-team`; consult active claims and recent
    collaboration log entries. The manifest sweep touches many files
    across many areas; coordination matters.
 3. Register active areas before edits. Multiple peers may be

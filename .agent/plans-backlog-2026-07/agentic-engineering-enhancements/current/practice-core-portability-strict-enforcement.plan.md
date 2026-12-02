@@ -310,7 +310,7 @@ Before the first non-planning edit:
 
 1. Record the work shape: this is an executable repo plan. The plan
    *is* the lifecycle artefact.
-2. Run `start-right-quick`; consult active claims and recent
+2. Run `start-right-team`; consult active claims and recent
    collaboration log entries.
 3. Register the active areas before edits (scanner code under
    `scripts/`, every file under `.agent/practice-core/`, the

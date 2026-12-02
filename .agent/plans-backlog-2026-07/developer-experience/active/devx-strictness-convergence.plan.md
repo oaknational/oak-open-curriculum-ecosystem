@@ -837,7 +837,7 @@ Use this section to start the next execution session without external context.
 
 Session start checklist:
 
-- [ ] Grounding skill applied (`start-right-quick` or `start-right-thorough`)
+- [ ] Grounding skill applied (`start-right-team` or `start-right-thorough`)
 - [ ] Canonical phase and entry/exit gate identified
 - [ ] Baseline metrics refreshed for touched scope
 - [ ] Reviewer matrix for the phase preselected
