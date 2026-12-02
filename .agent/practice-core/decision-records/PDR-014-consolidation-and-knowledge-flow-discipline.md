@@ -661,11 +661,11 @@ reframing worked instance).
 
 **Driver**. Owner observation during a metacognition pass: the original
 learning loop included a layer that would process current and archived
-field notes holistically for cross-session patterns not visible until the
+napkins holistically for cross-session patterns not visible until the
 Practice had accumulated and preserved enough history. Existing doctrine
 covered current-window cross-session consolidation, but did not clearly
 separate that from rereading the archive as a historical corpus after
-ordinary per-rotation processing had already happened.
+ordinary per-napkin processing had already happened.
 
 **Changes**.
 

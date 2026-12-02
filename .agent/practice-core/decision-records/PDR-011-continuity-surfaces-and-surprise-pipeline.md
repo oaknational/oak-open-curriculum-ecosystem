@@ -263,7 +263,7 @@ A Practice-bearing repo typically already has fragmentary machinery:
 
 - Active plans carry execution authority.
 - Session prompts carry live operational state.
-- Ephemeral memory (a "napkin" or equivalent) captures recent
+- Ephemeral memory ("field notes" or equivalent) captures recent
   learning.
 - Refined memory (distilled learnings) captures stable rules.
 - Consolidation workflows graduate stable understanding into

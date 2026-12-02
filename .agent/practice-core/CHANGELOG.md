@@ -10,17 +10,17 @@ tag in both repositories; the other repository's slug is never written here
 
 - The capture record of the learning loop is named the **field notes**, at the owner's
   ruling of 2026-12-02 ("the napkin file ... needs to be referred to now as the field notes
-  file"), and his word that the rename is a Core change. The reference instance had
-  outgrown the old name: the skill is the practice of keeping field notes, and the name now
-  says what the record is.
+  file"), and the owner's word that the rename is a Core change ("It's a Core change, and I
+  approve it").
 - `practice.md`, `practice-bootstrap.md`, `practice-lineage.md` and
   `practice-verification.md` use the new term, in prose, in the learning-loop diagram and
   tables, and in the templates. The bootstrap template names the skill `field-notes` and the
   record `.agent/memory/active/field-notes.md`. Verification check 8 reads "The field-notes
   rule points to a field-notes skill that exists."
 - 30 decision records use the new term where they state present doctrine, including inside
-  dated amendments. A citation of one dated entry, rotation, corpus or incident keeps the
-  word "napkin", because the archive it points at is named with that word. PDR-119's
+  dated amendments. A quotation, and a citation of one dated entry, rotation, corpus or
+  incident, keeps the word "napkin": the archive such a citation points at is named with
+  that word. PDR-119's
   proposed event layout is `field-notes/<utc-timestamp>-<slug>.md`. PDR-074's pointer to
   its 2026-05-23 entries now cites the archived rotation that holds them.
 - Not changed: earlier entries of this changelog, `provenance.yml`, and the file names of

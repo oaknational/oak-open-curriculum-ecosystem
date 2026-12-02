@@ -36,7 +36,7 @@ session): *"any friction with agent tooling should always be noted
 so the tooling and documentation can be improved. This is not limited
 to this identity-wordlist session. Agents are both users and authors
 of the tooling, so agent-observed friction is first-class user feedback
-and should be routed into the relevant plan, docs, field notes, or tooling
+and should be routed into the relevant plan, docs, napkin, or tooling
 backlog rather than left only in chat."*
 
 Without a permanent home, the standing direction quietly decays
