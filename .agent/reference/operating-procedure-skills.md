@@ -109,8 +109,7 @@ A skill outside the register is one of three things.
 | Dependency | Read by one other skill, by a sub-agent template or by a test, and by nothing else | A reference file or component of its one reader |
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
-On demand: `plan`, `free-play`, the Parallax family, `specify`,
-`specify-connection`, `assess-specification`, `user-value`,
+On demand: `plan`, `free-play`, the Parallax family, `specification`, `user-value`,
 `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 

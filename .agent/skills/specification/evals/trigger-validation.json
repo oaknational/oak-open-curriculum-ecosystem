@@ -1,0 +1,90 @@
+[
+  {
+    "query": "Write down what this component must do, preserve and permit, with its conditions and failure behaviour.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our requirements document mixes hopes, promises and observations; make its obligations precise and label what each statement is.",
+    "should_trigger": true
+  },
+  {
+    "query": "A condition in our service contract changed; revise the specification and find what relies on the old condition.",
+    "should_trigger": true
+  },
+  {
+    "query": "Specify what this exploratory project can legitimately promise a funder.",
+    "should_trigger": true
+  },
+  {
+    "query": "Define the mapping contract between our API and the tool that consumes it, so both sides know what they owe.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the specification for this new component.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the obligations in this record so it passes review.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can these two individually specified services be relied on together?",
+    "should_trigger": true
+  },
+  {
+    "query": "Both sides pass their own tests but the integration produces wrong results; find what the connection between them must guarantee.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our client retries and the provider promises at-most-once processing; is a customer ever charged twice?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the seam between the API and the tool that maps its subjects before we ship.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two services trust each other's health signal to fail over; can the pair be relied on?",
+    "should_trigger": true
+  },
+  {
+    "query": "Does the evidence we have justify shipping revision 4 to production?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this specification ready for the integration team to build against?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this readiness label: the authors say the record is independently verified.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our test evidence is from the previous revision; can we still rely on it for this one?",
+    "should_trigger": true
+  },
+  {
+    "query": "Judge whether this outcome claim is supported by the evidence attached to the specification.",
+    "should_trigger": true
+  },
+  {
+    "query": "Who could use this feature, for what purpose, and is the value claim justified?",
+    "should_trigger": false
+  },
+  {
+    "query": "Implement the settled heap contract and its tests.",
+    "should_trigger": false
+  },
+  {
+    "query": "Schedule the approved implementation tasks for the next fortnight.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does component-level test evidence justify a claim about workflow reliability across scales?",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit whether this investigation's conclusion is supported by its sources before publication.",
+    "should_trigger": false
+  }
+]

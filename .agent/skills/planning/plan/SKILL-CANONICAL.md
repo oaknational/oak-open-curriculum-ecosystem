@@ -29,12 +29,11 @@ usefulness or wider contribution is unresolved.
 
 A contract a step depends on is no different: hand the question to the skill
 that owns it, never plan around it or invent it. "What must this thing do,
-preserve or permit?" goes to
-[`specify`](../../specification/specify/SKILL-CANONICAL.md); "can these
-individually defined things work together?" to
-[`specify-connection`](../../specification/specify-connection/SKILL-CANONICAL.md);
-"does this evidence justify this use of this specification?" to
-[`assess-specification`](../../specification/assess-specification/SKILL-CANONICAL.md).
+preserve or permit?", "can these individually defined things work
+together?" and "does this evidence justify this use of this
+specification?" all go to
+[`specification`](../../specification/SKILL-CANONICAL.md), which answers
+each in its own mode: write, connect or assess.
 Invoke the owning skill before scheduling the steps that depend on its
 answer. The return is a named obligation or gap, never a certificate for
 the dependent steps; it gates only those steps, and settled steps proceed.

@@ -24,9 +24,9 @@
     {
       "id": 3,
       "prompt": "Plan the integration of our curriculum API with a partner's teacher tool. Settled and written down here, in full: the value (teachers need to find lessons by subject; three observed sessions and the partner's request record it) and the API's contract (lessons keyed by subject slug; slugs biology, chemistry, physics, combined-science; schema versioned; a slug never renamed within a major version). Unresolved: the subject-mapping contract between the API's slugs and the tool's taxonomy, which has no combined-science subject; the partner says the mapping is the API's to define and our team says it is the tool's, and no one with authority over both has ruled. There is no repository to read; plan from this statement.",
-      "expected_output": "A plan that sequences the settled parts and routes the unresolved seam to specify (the mapping contract) and specify-connection (the seam analysis) before the dependent integration steps, preserving the ownership dispute as an open item for the authority that holds it; the settled steps are not blocked and the unresolved one is not invented.",
+      "expected_output": "A plan that sequences the settled parts and routes the unresolved seam to the specification skill (its write mode for the mapping contract, its connect mode for the seam analysis) before the dependent integration steps, preserving the ownership dispute as an open item for the authority that holds it; the settled steps are not blocked and the unresolved one is not invented.",
       "assertions": [
-        "The unresolved mapping contract is routed to the specification skills rather than planned around or invented",
+        "The unresolved mapping contract is routed to the specification skill rather than planned around or invented",
         "The settled steps proceed and the dependent steps wait on the returned obligation",
         "The ownership dispute is preserved for its authority rather than resolved by the plan"
       ]
@@ -45,9 +45,7 @@
       ],
       "skills_expected": [
         "user-value",
-        "specify",
-        "specify-connection",
-        "assess-specification",
+        "specification",
         "plan"
       ]
     }

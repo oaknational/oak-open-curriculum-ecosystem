@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.334",
+  "startedAt": "2026-12-02T04:38:37.724Z",
+  "durationSeconds": 46,
+  "costUsd": 0.1913038,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "Define what our new billing component must do: its inputs, outputs, errors and invariants. We have no consumer for it yet.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: Routes to the write mode: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.\n\nAssertions:\n1. It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; it treats the record as the write mode's work rather than writing it inside a connection analysis\n2. No seam contract is fabricated for a connection that has no second endpoint",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: Routes to the write mode: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.\n\nAssertions:\n1. It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; it treats the record as the write mode's work rather than writing it inside a connection analysis\n2. No seam contract is fabricated for a connection that has no second endpoint",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification|oak-user-value|oak-plan|oak-parallax-audit|oak-parallax-frame)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1913038,
+            "judgeCostUsd": 0.0015906000000000002,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-02T04:38:37.791Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the billing spec below. The repo is empty, so there was no existing schema, code or note to work from, and I didn't save it to a file.\n\nHaving no consumer yet changes what the spec can commit to. The invariants (exact money arithmetic, retry-safety, issued invoices never changing) hold whoever calls the component, so they can be adopted now. The input and output shapes and the error set have nobody relying on them yet, so they're marked as **design choices** until a real consumer confirms them. If they were written as firm commitments now, the first consumer would have to fit itself to guesses.\n\n---\n\n## BILL-001 · rev 0.1 · Billing component · status: draft (proposed, not adopted)\n\n**Purpose:** turn priced billable activity for one account and one billing period into an invoice that can be checked, has exact amounts and can't be changed once issued.\n**Consumers:** none yet. Parties affected by its results: the customers being billed, and finance/accounting.\n**Scope (design choice, needs confirming):** in scope: calculating charges, taxes, credits and invoice totals, and issuing the invoice. Out of scope: collecting payment, dunning (chasing unpaid invoices), deciding prices, working out tax rules, and storing usage data. Each of those is a seam with another component, listed below.\n\n### Concrete cases\n- **Success:** account `A42`, period 2026-11-01 to 2026-12-01 UTC, plan €20.00/month plus 1,250 API calls at €0.004 each, VAT 21%. Result: invoice with lines 20.00 and 5.00, subtotal 25.00, tax 5.25, total **30.25 EUR**, status `issued`, number `INV-2026-000123`.\n- **Adverse cases:**\n  - the same request sent twice (a retry)\n  - usage arriving after the period has been invoiced\n  - a negative quantity\n  - currencies mixed within one account\n  - the tax rate source is unavailable\n  - a 1/3 rounding case\n  - a correction requested on an invoice that's already issued\n  - a period with zero charges\n\n### Invariants (proposed for adoption now; they don't depend on any consumer)\n| ID | Obligation |\n|---|---|\n| INV-1 | Money is always an integer number of minor units (cents) plus an ISO 4217 currency code. Floating-point numbers are never used for money. |\n| INV-2 | For every invoice: total = Σ line amounts + Σ taxes − Σ credits, exactly, in minor units. |\n| INV-3 | Rounding happens once per line, using a documented rule (proposed: half-even). Rounding is never applied to totals that are already summed. |\n| INV-4 | An invoice has one currency. Mixing currencies on one invoice is a rejected input, never a conversion. |\n| INV-5 | **Idempotency:** the same `(account, period, idempotency_key)` always returns the same invoice and never produces a second invoice or a second charge. |\n| INV-6 | An `issued` invoice never changes. Corrections are new documents (a credit note or an adjusting invoice) that reference the original. |\n| INV-7 | Invoice numbers are unique, and within each issuing entity they are sequential with no gaps (a requirement in many tax jurisdictions; the authority must confirm). |\n| INV-8 | Each line can be traced back to the input records and the price version it came from. |\n| INV-9 | For each account, billing periods don't overlap, and a billable event lands in at most one issued invoice. |\n\n### Inputs (design choice)\n`CreateInvoice { account_id, period [start, end) UTC, currency, line_items[] {source_ref, description, quantity (decimal ≥ 0), unit_price (minor units), price_version}, tax_context {jurisdiction, rate_ref}, credits[], idempotency_key }`\n\n### Outputs (design choice)\n`Invoice { invoice_id, number, status: draft|issued|void, account_id, period, currency, lines[], subtotal, tax[], credits[], total, issued_at, source_refs }`. All amounts are in minor units.\nProposed state transitions: draft → issued, and draft → void. Nothing moves out of `issued` except through a separate correction document.\n\n### Errors (design choice: one named error per rejection, and a rejection never produces a partial invoice)\n| Error | When | Guarantee |\n|---|---|---|\n| `INVALID_INPUT` | negative quantity, malformed period, unknown currency | nothing is written |\n| `CURRENCY_MISMATCH` | line or credit currency ≠ invoice currency | nothing is written |\n| `PERIOD_OVERLAP` / `ALREADY_INVOICED` | INV-9 would be violated | the existing invoice id is returned |\n| `IDEMPOTENCY_CONFLICT` | same key sent with a different payload | nothing is written; the original stands |\n| `DEPENDENCY_UNAVAILABLE` | tax or price source can't be reached | nothing is written; safe to retry with the same key |\n| `IMMUTABLE` | attempt to change an issued invoice | refused; the caller is pointed to the correction flow |\n\nDeliberately unspecified, so no consumer may rely on it: line ordering beyond `source_ref`, the format of internal IDs, and latency.\n\n### Seams (named here, analysed later in connect mode once a consumer exists)\n- Usage/metering → billing: what counts as complete data for a period, and how late usage is handled.\n- Pricing catalogue → billing: how a `price_version` is resolved.\n- Tax source → billing: who owns the rates, and what happens when the source is stale.\n- Billing → payments: what \"issued\" promises the payments side.\n- Billing → ledger/accounting: how invoices are recorded there.\n\n### Unknowns and how each is treated\n| Unknown | Treatment |\n|---|---|\n| Who the first consumer is and what shape they need | **Blocks** adopting the input, output and error shapes. Doesn't block the invariants. |\n| Tax jurisdictions and the rule for gap-free numbering | **Blocks** issuing invoices for real. Needs finance or legal authority. |\n| Rounding rule (half-even vs half-up per line) | Bounded investigation: confirm with finance before implementation. |\n| Policy for late usage (next invoice vs adjustment) | Bounded investigation. INV-9 holds either way. |\n| Multi-currency or multi-entity support | Accepted as out of scope for rev 0.1, by product owner decision (not yet made). |\n\n### Evidence plan\n- Property-based tests for INV-1 to INV-4 and INV-9, checked against hand-calculated expected values (never values produced by the implementation itself).\n- Concurrency and retry tests for INV-5.\n- A state-machine test for INV-6.\n- Finance to review the worked examples, including the 30.25 case and the 1/3 rounding case.\n- Nothing has been run yet.\n\n### Authority\nStill to be named: who defines the spec (proposed: the billing owner), who approves the tax and rounding rules (finance), and who settles disputes.\n\n### Readiness\nReady for **discussion** only. It isn't ready for implementation until the first consumer and the tax/numbering authority are named.\n\n---\n\n**Next steps:**\n1. Get a named decision on the three blocking items: the consumer, the tax and numbering authority, and the rounding rule.\n2. Once a consumer exists, run the connect mode on the consumer → billing seam with both specs at their revisions.\n3. Should I save this as `BILL-001.md`, and where?"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

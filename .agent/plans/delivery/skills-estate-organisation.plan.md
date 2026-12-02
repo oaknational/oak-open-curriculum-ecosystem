@@ -434,7 +434,29 @@ moving and the check is the plain one: no more than 35.
 
 #### Open, for the owner
 
-- Nothing at present. The names and the form of the cap are settled above.
+- **How long a description may be when one skill carries several modes.** The
+  three specification skills became one, `specification`, on 2026-12-02. Three
+  wordings of its description at the 250-character bound were each run once
+  against its 22 trigger cases and passed 19, 19 and 18, missing a different
+  set each time (56 of 66). A 387-character wording that states all three
+  modes passed 22 and 21 in two runs (43 of 44). The skill landed with the
+  387-character wording, which is inside the validator's present limit of
+  1,024. It replaces three descriptions that totalled about 750 characters.
+  The owner's choice: keep 250 as the bound for every skill and accept that
+  this one is picked less reliably, or let a skill with several modes run
+  longer. The planned tightening of the validator to 250 waits on it. The
+  runs and their readings are under
+  `.agent/skills/specification/evals/results/`.
+- **Two behaviour cases of `specification` fail their rubrics.** After the
+  merge, case 4 (specify a mapping contract between an API and a tool) failed
+  in five samples and case 1 (a one-function record) failed in one of two.
+  Both reach the right mode. Case 4's answers do not hand the seam on to the
+  connect mode by name; its one earlier run under the former `specify` skill
+  passed on a split vote. Case 1 split under the former skill too. No run of
+  the former skills on the present model exists, so the runs do not show
+  whether the merge made either worse. Open: decide whether the rubrics ask
+  for the right thing, and run the full set of nineteen with several samples
+  per case before relying on any single result.
 
 **`under-the-hood` (agent's check, 2026-12-01).** The owner asked whether the
 Oak connector still exposes it. It does: the tool answered from the
