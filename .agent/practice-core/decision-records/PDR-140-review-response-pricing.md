@@ -243,7 +243,7 @@ scope widens by dated amendment, never by improvisation.
    - (c) Post-final-head route writes are bounded: queued writes land
      together in at most ONE ledger push (clause 4's final settlement
      push, which may also carry a late cure). A route arriving after
-     that push writes its row to the seat's napkin — the tracked
+     that push writes its row to the seat's field notes — the tracked
      capture surface every consolidation pass consumes, landing with
      the seat's own capture commits, never by reopening the reviewed
      PR — or to a records PR of the lane that is already open; the
@@ -344,7 +344,7 @@ bar that misleads a reader acting on it before the next records pass
 over that file; 9(b) — a records-class PR whose working notes record
 a second rebudget, or a below-bar cure landing on a post-budget push;
 9(c) — more than one post-final-head ledger push on a records-class
-PR, or a routed write found in no napkin, register or PR by the
+PR, or a routed write found in no field notes, register or PR by the
 seat's session close; 9(d) — a PR whose body carries another PR's
 review residue as its story.
 

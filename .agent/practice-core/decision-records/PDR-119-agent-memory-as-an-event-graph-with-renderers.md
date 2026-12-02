@@ -35,11 +35,11 @@ Phenotype skill superseded for one class: `semantic-merge`
 
 PDR-049 named the structural cause precisely: **the unit of coordination
 (thread / session) is not the unit of git history (file).** Agent memory and
-state surfaces — the napkin, `distilled.md`, registers, `repo-continuity.md`,
+state surfaces — the field notes, `distilled.md`, registers, `repo-continuity.md`,
 thread records — are concept-bearing narratives stored as *lines in shared
 mutable files*. The concept unit is the *entry* (a lesson, a session record, a
 row); git's merge unit is the *line/hunk*. They are orthogonal and finer-than, so
-two **disjoint** concepts (two sessions' independent napkin entries) collide at
+two **disjoint** concepts (two sessions' independent field notes) collide at
 the line level purely because the encoding forces them to share a file region.
 The collision is an artefact of the storage encoding, not of the concepts.
 
@@ -71,7 +71,7 @@ inbox are projections. The rendered markdown is a view, never a source. The
 **Model append-only-narrative agent memory as a graph of immutable events with
 renderers** — generalising the comms event-log phenotype (the host's comms-event rotation decision and PDR-094) from
 coordination state to memory. An *entry* becomes an immutable event file; the
-*document* (napkin.md, distilled.md, a register) becomes a deterministic **render**
+*document* (field-notes.md, distilled.md, a register) becomes a deterministic **render**
 (projection) over the live event set. Concurrent sessions append disjoint event
 files; git unions them; **`semantic-merge` is retired for that class.**
 
@@ -82,7 +82,7 @@ render-time curation, where it is non-destructive (both source events are
 immutable and retained) and never blocks a merge.
 
 It is an event **graph**, not merely a log: events carry typed edges
-(`supersedes`, `refines`, `duplicate-of`, `links-to`). The napkin already uses
+(`supersedes`, `refines`, `duplicate-of`, `links-to`). The field notes already use
 `[[name]]` links between lessons — those become first-class edges. The renderer
 resolves the edges (supersession ordering, duplicate folding), which is what makes
 the projection coherent rather than a raw concatenation.
@@ -114,7 +114,7 @@ from it.
 
 ## Rough design
 
-- **Event.** One immutable file per entry — `napkin/<utc-timestamp>-<slug>.md` (or
+- **Event.** One immutable file per entry — `field-notes/<utc-timestamp>-<slug>.md` (or
   uuid), with frontmatter: author identity tuple (PDR-027), created-at, tags
   (the host's comms-event tag namespace reused where it fits), and typed edges to other events.
   Body = the entry prose. Never edited after write; corrections are new events
@@ -127,7 +127,7 @@ from it.
   loss-detector PDR-049's skill lacked).
 - **Rotation = the comms-event class-tiered archive-move.** Fitness/size handled by archive-moving old
   events (process-then-archive, never delete), not by trimming a file. This
-  **dissolves the recurring fitness-vs-preservation tension** in the napkin: the
+  **dissolves the recurring fitness-vs-preservation tension** in the field notes: the
   render shows the live set; rotation moves events out of it without loss.
 - **Curation = render-time, off critical path.** Duplicate-lesson detection and
   distillation (PDR-014 capture→distil→graduate) become curation passes that add
@@ -135,12 +135,12 @@ from it.
 
 ## Scope — by merge class (honest, the answer differs)
 
-- **`append-only-narrative` (napkin, distilled — the majority, fires
-  semantic-merge most): primary, high-confidence.** Napkin entries are *already*
+- **`append-only-narrative` (field notes, distilled — the majority, fires
+  semantic-merge most): primary, high-confidence.** Field notes are *already*
   immutable timestamped events mis-encoded as headings in a shared file. Strongest
   fit; pilot here. **Caveat:** `distilled.md` is *curated synthesis*, not raw
   append — it needs the `supersedes`/`refines` edge pattern, not plain union, so
-  it is a weaker fit than the napkin and follows it.
+  it is a weaker fit than the field notes and follows them.
 - **Registers (`mostly-append-register`, `active-register-shard`,
   `curation-ledger`): intermediate.** Mostly-append; the shard class is the
   half-step made whole.
@@ -170,16 +170,16 @@ from it.
 ## Warrant and falsifier
 
 The load-bearing assumption is **immutability**: the model is total only where
-entries are append-only-and-immutable. Napkin passes; index-narrative fails in
+entries are append-only-and-immutable. Field notes pass; index-narrative fails in
 place (hence its deferral). **Falsifier:** if a class shows frequent in-place
 edits to old entries, events-and-renderer adds overhead without removing merge
 pain — that class stays a curated document.
 
 **Cheapest probe (resolves the direction before any large commit):** pilot on the
-**napkin alone** — one class, clearest immutable-append fit, highest
+**field notes alone** — one class, clearest immutable-append fit, highest
 merge-frequency, the file that hurts most. Build the per-event write, the
 deterministic renderer, and the render-invariant; prove the zero-merge property
-across two worktrees. If the napkin pilot does not clearly beat the skill in
+across two worktrees. If the field-notes pilot does not clearly beat the skill in
 practice, that falsifies the direction cheaply.
 
 ## Sequencing
@@ -191,7 +191,7 @@ against the intent idea-graph (with which the index-narrative tail converges) an
 
 Three decisions the build must settle, named here (not made):
 
-1. **Class adoption order** — append-only-narrative first (napkin pilot), then
+1. **Class adoption order** — append-only-narrative first (field-notes pilot), then
    registers; the index-narrative tail deferred to the convergence with the intent idea-graph or kept
    as curated docs.
 2. **Distilled.md treatment** — curated synthesis needs `supersedes`/`refines`
@@ -202,7 +202,7 @@ Three decisions the build must settle, named here (not made):
    per-member choice. `graph-core` (RDF/JSON-LD: jsonld/vocab/term/canon/dataset)
    fits the *semantic* members (the curriculum ontology, the host's intent
    idea-graph). The *operational/narrative* members — agent-work-state (PDR-118,
-   derived from `git worktree list` + claims + event-recency) and the napkin
+   derived from `git worktree list` + claims + event-recency) and the field-notes
    event-graph (whose `[[links]]`/`supersedes` edges are lightweight narrative
    edges, not RDF triples) — likely want a lighter event store, **not** `graph-core`.
    *"Is `graph-core` the right substrate for operational/memory state, or a category

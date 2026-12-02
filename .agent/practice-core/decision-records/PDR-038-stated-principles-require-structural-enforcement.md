@@ -183,7 +183,7 @@ grows along the enforcement axis instead of the doctrine axis.
 **Practical consequence for PDR authors at maturity.** A PDR that
 sharpens existing doctrine without naming or landing the enforcement
 surface is a candidate for *deferral*, not for landing. The deferral
-shape is: capture the substance in the napkin or pending-graduations
+shape is: capture the substance in the field notes or pending-graduations
 register; the PDR is authored when the enforcement surface is also
 ready to land. The exception is owner-direction: the owner may
 explicitly authorise capture-now-enforce-later when the insight is

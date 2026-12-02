@@ -45,7 +45,7 @@ After creating all files, validate:
    `testing-strategy.md`.
 7. The `start-right-quick` skill references all foundation documents and
    the collaboration-state consultation surfaces used before mutation.
-8. The napkin rule points to a napkin skill that exists.
+8. The field-notes rule points to a field-notes skill that exists.
 9. **Canonical quality gates** (per PDR-008 as amended) are wired
    in `package.json` (or the host ecosystem's script-layer equivalent):
    `clean`, `build`, `dev`, `format-check:root`, `format:root`,
@@ -114,7 +114,7 @@ consolidation, and transplantation close.
 
 ### Category B — Repo → Core (feedback)
 
-- **Capture surface**: session-local observation storage (napkin or
+- **Capture surface**: session-local observation storage (field notes or
   equivalent) exists and is used, including Practice/tooling feedback from
   host-local implementations of Practice capabilities.
 - **Refinement surface**: settled-rules surface (distilled.md or
@@ -153,7 +153,7 @@ consolidation, and transplantation close.
   does not mechanically deduplicate deliberate cross-document
   repetition.
 - **Explorations tier** (PDR-004): `docs/explorations/` (or host
-  equivalent) exists for design-space work between napkin and ADR.
+  equivalent) exists for design-space work between field notes and ADR.
 
 Any absence is surfaced at consolidation per the upstream-review
 step in `consolidate-docs`.
@@ -214,7 +214,7 @@ and the Practice is structurally present but inert.
 1. **Core and local bridge** — `.agent/practice-core/` (the portable Core
    package), `.agent/directives/AGENT.md` (repo entry point), and
    `.agent/practice-index.md` (local bridge from Core to live estate).
-2. **Memory layer** — `.agent/memory/active/napkin.md`,
+2. **Memory layer** — `.agent/memory/active/field-notes.md`,
    `.agent/memory/active/distilled.md`, `.agent/memory/active/patterns/README.md`. If
    always-active skills reference these files, they must exist on first
    real use.

@@ -36,7 +36,7 @@ session): *"any friction with agent tooling should always be noted
 so the tooling and documentation can be improved. This is not limited
 to this identity-wordlist session. Agents are both users and authors
 of the tooling, so agent-observed friction is first-class user feedback
-and should be routed into the relevant plan, docs, napkin, or tooling
+and should be routed into the relevant plan, docs, field notes, or tooling
 backlog rather than left only in chat."*
 
 Without a permanent home, the standing direction quietly decays
@@ -50,7 +50,7 @@ any canonical surface.
 
 Agent-observed friction with any agent-tooling surface is **first-class
 user feedback** in this Practice, and routes into one or more of
-**napkin / plan / docs / tooling-backlog**, never chat-only.
+**field notes / plan / docs / tooling-backlog**, never chat-only.
 
 The doctrine has four operational corollaries:
 
@@ -61,14 +61,14 @@ The doctrine has four operational corollaries:
    observation lands in a durable surface in the same session, not in
    the conversational stream that disappears at session close.
 2. **The capture surface follows the substance.** Single-instance
-   observations land in the napkin per `capture-practice-tool-feedback`
+   observations land in the field notes per `capture-practice-tool-feedback`
    rule shape. Multi-instance or doctrine-shaped substance graduates
    to `distilled.md` and then to a permanent home (rule, directive,
    PDR, or tooling-backlog plan).
 3. **Chat is not a capture surface.** A friction observation that
    lives only in the session transcript is functionally lost. If the
    conversational context does not have time for a full capture, the
-   minimum surface is a one-line napkin entry naming the friction;
+   minimum surface is a one-line field note naming the friction;
    distillation can happen later. The discipline is *that* capture
    happens, not that capture is well-shaped on first pass.
 4. **Independent convergence is the strongest signal.** When multiple
@@ -101,7 +101,7 @@ adopting repo.
 behavioural cure that operationalises doctrine. The substance here
 is the doctrine itself: the claim that the user/author distinction
 collapses for agents. The behavioural cure ("route into plan / docs
-/ napkin / tooling-backlog, not chat-only") is downstream;
+/ field notes / tooling-backlog, not chat-only") is downstream;
 `capture-practice-tool-feedback.md`
 already operationalises a slice of the cure for Practice-tool
 feedback specifically. A sibling rule or rule amendment may
@@ -113,9 +113,9 @@ work *downstream* of this PDR, not a substitute for it.
 ### Required
 
 - Friction observations land in a durable surface in the session that
-  observed them, even if the surface is a one-line napkin entry.
+  observed them, even if the surface is a one-line field note.
 - Consolidation passes treat captured friction as first-class input
-  alongside napkin observations and pending-graduations entries.
+  alongside field notes and pending-graduations entries.
 - Sessions that *consume* agent-tooling actively look for friction to
   capture; the absence of capture is not evidence that no friction
   occurred.

@@ -20,7 +20,7 @@ protocol describes lands there or on a product branch, never on local
 ## Context
 
 A multi-agent team session accumulates two structurally different kinds of
-change while it runs: **coordination/knowledge state** (napkin, distilled,
+change while it runs: **coordination/knowledge state** (field notes, distilled,
 memory buffers, thread records, ARC channels, claims archives — the
 substance a team needs to see and build on live) and **work product** (source,
 docs, config changes destined for the product). Before this protocol, both
@@ -42,7 +42,7 @@ the ruling would have had no durable, version-controlled home at all.
 ## Decision
 
 **Clause 1 — Scope.** A **team branch** (e.g. `team/<effort-name>`) is where
-collaboration and communication state COMMITS: continuity surfaces, napkin
+collaboration and communication state COMMITS: continuity surfaces, field notes
 and memory buffers, thread records, ARC channels, claims archives. Work
 product NEVER commits there — every source or docs change destined for the
 product still goes worktree → PR → targeting `main`, with the full airlock

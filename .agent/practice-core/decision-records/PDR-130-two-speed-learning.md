@@ -36,7 +36,7 @@ consolidation flow (PDR-104).
 ## Context
 
 This estate's learning pipeline (PDR-014) runs at one speed: fast. A
-lesson is captured in the napkin, distilled, and graduated to a rule,
+lesson is captured in the field notes, distilled, and graduated to a rule,
 skill clause, or validator — often within a day. This is a strength for
 operational lessons: the pipeline's far end is _enforcement_, and lessons
 here genuinely become machine checks. But the same day-scale mill is the
@@ -53,7 +53,7 @@ self-portraiture.
 The estate learns at **two declared speeds**, and **every graduation at
 either speed carries a prediction**.
 
-1. **The fast lane is unchanged in mechanics** — napkin → distilled →
+1. **The fast lane is unchanged in mechanics** — field notes → distilled →
    graduation to rules, skills, and validators, at whatever pace the
    evidence supports — **plus one new obligation**: every graduation
    states, in one sentence, its **expected observable effect and its

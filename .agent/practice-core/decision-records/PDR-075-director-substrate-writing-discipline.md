@@ -63,7 +63,7 @@ therefore moves to Proposed and no further: Accepted waits for a recorded
 successor bootstrap or the owner's ratification. Prediction (PDR-130): a
 Director's successor finds the window's rulings on the stream without opening
 a handoff record; a successor who has to reconstruct a ruling from a handoff
-record or a napkin shows the discipline is not holding.
+record or the field notes shows the discipline is not holding.
 
 ## Context
 
@@ -94,7 +94,7 @@ than absorbing-into-closeout is the Incandescent Banking Flame
 Director tick #1 narrative event at 2026-05-23T12:59:50Z, which
 absorbed three worked instances of the recursion-of-doctrine
 anti-pattern in the live stream rather than capturing them only at
-session-close napkin time.
+session-close field-notes time.
 
 ## Decision
 

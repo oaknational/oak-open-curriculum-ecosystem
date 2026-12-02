@@ -24,7 +24,7 @@ staircase).
 
 ## Context
 
-The knowledge flow (napkin → distilled → permanent docs / patterns /
+The knowledge flow (field notes → distilled → permanent docs / patterns /
 PDRs) is the mechanism by which ephemeral session learning becomes
 stable Practice. Consolidation is the workflow that operates the
 flow. Three disciplines emerged as load-bearing for consolidation
@@ -36,7 +36,7 @@ quality:
    drift, compounding debt, fundamental misframings — only become
    visible when observations from multiple sessions are read
    together. A consolidation that reviews only the current session's
-   napkin misses the patterns that require multi-session synthesis.
+   field notes misses the patterns that require multi-session synthesis.
 
 2. **Learning before fitness.** When writing a concept to a permanent
    home, artificially constraining the concept to stay under a character
@@ -58,7 +58,7 @@ quality:
 
 4. **Archive-scale historical synthesis.** Cross-session consolidation
    over a recent thread or rotation is necessary but not sufficient.
-   Historical capture archives accumulate after each individual napkin
+   Historical capture archives accumulate after each individual rotation
    has already been processed. Reading those archives later as a
    corpus can reveal patterns no earlier pass could see: long-wave
    failure modes, overfit doctrine, repeated graduation bottlenecks,
@@ -96,7 +96,7 @@ fitness handled structurally afterwards. Plans promoted to
 ### Cross-session consolidation
 
 Consolidation reads the full span of recent sessions on a thread,
-not just the most-recent session's napkin. Patterns that only
+not just the most-recent session's field notes. Patterns that only
 emerge across sessions (compounding debt, repeated corrections at
 different abstraction layers, drift visible only in aggregate)
 require the multi-session read.
@@ -104,9 +104,9 @@ require the multi-session read.
 Practically:
 
 - When a thread spans multiple sessions, consolidation reviews
-  the rotated napkins, the distilled entries added during the
+  the rotated field notes, the distilled entries added during the
   thread window, the consolidation reports from prior sessions,
-  and the current napkin — as one corpus.
+  and the current field notes — as one corpus.
 - Patterns observed in a single session are candidate; patterns
   observed across ≥2 sessions on the same thread are stronger
   candidates for graduation.
@@ -125,14 +125,14 @@ known when it was processed.
 Practically:
 
 - Historical synthesis is triggered, not routine. Valid triggers
-  include owner request, repeated patterns spanning multiple napkin
+  include owner request, repeated patterns spanning multiple field-notes
   rotations, repeated consolidation reports naming the same family
   without a deeper cause, or a deliberate Practice-health review.
 - The corpus is bounded before reading begins. The consolidator names
   the selected window: all processed capture since the last historical
   synthesis marker, the last N archived captures, or all current /
   archived captures matching a named thread / theme. Current capture
-  only joins the corpus after ordinary per-napkin processing for that
+  only joins the corpus after ordinary per-rotation processing for that
   pass has completed.
 - Historical synthesis writes a synthesis report before mutating
   doctrine. The report records corpus window, selection rationale,
@@ -195,7 +195,7 @@ executability and delivers confusion.
 
 ## Graduation-target routing
 
-When a captured candidate (in napkin, distilled, register, plan
+When a captured candidate (in field notes, distilled, register, plan
 body, or elsewhere) is ready to graduate, **the home is decided
 from the candidate's shape, not from convenience or proximity**.
 Multiple homes may be appropriate; composition is preferred to
@@ -216,7 +216,7 @@ Knowledge does not move only from doctrine into examples. It loops.
   load-bearing, it may feed recipes, rules, principles, scanners,
   quality gates, ADRs, PDRs, or PDR amendments.
 - Enforcement surfaces feed back into practice. Failures, owner
-  corrections, and surprising successes re-enter napkin/distilled as
+  corrections, and surprising successes re-enter field notes/distilled as
   new evidence.
 
 The routing decision below chooses the next durable home for a
@@ -409,7 +409,7 @@ Alternatives rejected:
 
 ### Forbidden
 
-- Consolidation that reads only the current session's napkin when
+- Consolidation that reads only the current session's field notes when
   multi-session material is relevant.
 - Treating archived capture as fully exhausted because it was already
   processed during its original rotation.
@@ -586,7 +586,7 @@ forward-from-session ("things that happened in this peer-primary
 session"). Owner reframed them backward-from-impact ("improve
 coordination surfaces regardless of topology"). Same observations,
 opposite framing direction, profoundly different home —
-session-forward → napkin anecdote; impact-backward → structural-cure
+session-forward → field-notes anecdote; impact-backward → structural-cure
 candidate for rules / PDR amendments / schema work. The substance did
 not change; the framing determined the destination.
 
@@ -596,7 +596,7 @@ articulate the observation. Two framings produce two destinations:
 
 - **Session-forward framing** ("what did I see this session?") — the
   observation is anchored to its session context. Natural home: the
-  experience file (subjective texture), or a napkin entry as
+  experience file (subjective texture), or a field note as
   session-scoped capture.
 - **Impact-backward framing** ("what coordination surface does this
   cure?") — the observation is anchored to the surface it improves.
@@ -608,7 +608,7 @@ The default direction for most agents at session-end is session-forward
 Impact-backward framing is the more durable shape because it travels
 across the session boundary that produced the observation.
 
-**Change**. At the capture edge (napkin entries, consolidation
+**Change**. At the capture edge (field notes, consolidation
 candidate identification, pending-graduations entries), the
 consolidator MUST ask both framing questions and prefer the
 impact-backward framing when the substance supports a structural-cure
@@ -623,7 +623,7 @@ is the right home. When the substance names a coordination surface
 that could be improved (a rule, a PDR, a schema, a SKILL), the
 impact-backward framing surfaces that destination explicitly. Without
 the impact-backward question, observations with structural-cure
-potential default to napkin-only and never reach the graduation
+potential default to field-notes-only and never reach the graduation
 pipeline.
 
 This discipline applies at three moments:
@@ -632,8 +632,8 @@ This discipline applies at three moments:
    agent asks both framing questions for each observation before
    recording.
 2. **Consolidate-docs step 7a/7b** (graduation scan): the
-   consolidator re-asks the impact-backward framing for napkin
-   entries from prior sessions that may have been captured
+   consolidator re-asks the impact-backward framing for field notes
+   from prior sessions that may have been captured
    session-forward only.
 3. **Owner-direction reframing**: when an owner reframes an agent's
    forward-framed observation impact-backward (as Mistbound's owner
@@ -644,10 +644,10 @@ This discipline applies at three moments:
 **Scope**. Practice-governance amendment to the consolidation
 discipline. Applies to every Practice-bearing repo. No new
 artefact surface; the discipline operates at existing capture
-edges (napkin, pending-graduations, consolidate-docs §7).
+edges (field notes, pending-graduations, consolidate-docs §7).
 
 **Concrete near-term firing trigger**. The next consolidation pass
-that touches a session's napkin entries asks the impact-backward
+that touches a session's field notes asks the impact-backward
 question for each entry before deciding the entry's graduation
 target. If applying the question changes the target for ≥1 entry,
 the discipline is firing usefully.
@@ -661,11 +661,11 @@ reframing worked instance).
 
 **Driver**. Owner observation during a metacognition pass: the original
 learning loop included a layer that would process current and archived
-napkins holistically for cross-session patterns not visible until the
+field notes holistically for cross-session patterns not visible until the
 Practice had accumulated and preserved enough history. Existing doctrine
 covered current-window cross-session consolidation, but did not clearly
 separate that from rereading the archive as a historical corpus after
-ordinary per-napkin processing had already happened.
+ordinary per-rotation processing had already happened.
 
 **Changes**.
 
@@ -682,9 +682,9 @@ ordinary per-napkin processing had already happened.
    historical capture material into the existing bottom-up staircase.
 
 **Concrete near-term firing trigger**. The next archive-scale pass is
-valid when either (a) an owner explicitly asks for a historical napkin
+valid when either (a) an owner explicitly asks for a historical field-notes
 synthesis, or (b) a consolidation finds the same learning-loop failure
-family spanning two or more archived napkin rotations and no existing
+family spanning two or more archived field-notes rotations and no existing
 PDR / rule names the deeper mechanism. That pass writes a synthesis
 report before doctrine mutation and uses the report's processed marker
 as the future boundary.

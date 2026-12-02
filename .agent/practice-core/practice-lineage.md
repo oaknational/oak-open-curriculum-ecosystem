@@ -66,11 +66,11 @@ independently; always compare content, not position, when integrating incoming m
 The Practice adapts to the scope of its context — this is one axis of how it evolves across repos.
 
 **POC (days to weeks)**: Inline agents. Simplified gates. No layered composition, no ADR
-infrastructure, no full learning loop. Metacognition and napkin retained. 3 agents: code-expert,
-test-expert, type-expert.
+infrastructure, no full learning loop. Metacognition and field notes retained. 3 agents:
+code-expert, test-expert, type-expert.
 
 **Production (months to years)**: Layered agent architecture. Full specialist roster. Learning loop
-(napkin -> distilled -> rules). ADR infrastructure. Full quality gate sequence.
+(field notes -> distilled -> rules). ADR infrastructure. Full quality gate sequence.
 
 ## Practice Maturity
 
@@ -88,12 +88,13 @@ Target **Level 3** before declaring integration complete.
 
 ## How the Practice Evolves
 
-Most session learnings go into the napkin. That is the default.
+Most session learnings go into the field notes. That is the default.
 
 The Practice itself changes only when a learning is **structural**. The bar:
 
 1. **Validated by real work?** Speculation doesn't clear the bar.
-2. **Would its absence cause a recurring mistake?** If it's "nice to know," it stays in the napkin.
+2. **Would its absence cause a recurring mistake?** If it's "nice to know," it stays in the
+   field notes.
 3. **Stable?** If you expect it to change again soon, it's not ready. The Practice is a ratchet, not
    a pendulum.
 
@@ -199,7 +200,7 @@ When Practice Core files appear in the Practice Box:
    why.
 6. **On approval, apply.** Update Practice, Lineage, rules, skills, commands, or directives as
    warranted.
-7. **Record what was taken** in the napkin (for traceability, not attribution).
+7. **Record what was taken** in the field notes (for traceability, not attribution).
 8. **Audit cohesion.** Check that all Practice Core files are internally consistent — no
    contradictions, no stale descriptions, no missing cross-references — that
    `.agent/practice-index.md` links resolve, that broader Practice files (directives, rules,
@@ -211,7 +212,7 @@ When Practice Core files appear in the Practice Box:
    from the Practice Box at `.agent/practice-core/incoming/`. The
    integration is complete.
 
-If nothing clears the bar, record that in the napkin too — the
+If nothing clears the bar, record that in the field notes too — the
 incoming material was reviewed and found not applicable to this
 context. That is a valid outcome.
 
@@ -248,7 +249,7 @@ shape; ecosystem-agnostic engineering patterns take PDR shape with
 The graduation ladder:
 
 ```text
-napkin (ephemeral)
+field notes (ephemeral)
   → distilled (settled, local)
     → memory/patterns (repo-specific pattern instances)
          → practice-core/decision-records [PDR with pdr_kind: pattern]

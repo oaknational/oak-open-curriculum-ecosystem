@@ -29,7 +29,7 @@ supported platform:
   agent behaviour (e.g. principles.md derivatives, TDD discipline,
   validation contracts).
 - **Skills** — reusable workflow capabilities (e.g. session start,
-  handoff, consolidation, napkin capture).
+  handoff, consolidation, field-notes capture).
 - **Commands** — named slash-invocations (e.g. `/review`, `/consolidate`,
   `/go`).
 - **Sub-agents / reviewers** — specialist prompts invoked as

@@ -116,7 +116,7 @@ unit).
   the split-loop model, and the contract's authority-subordinate
   relationship to plans are unchanged. Conversation entries from
   state surfaces are first-class learning-loop inputs alongside the
-  napkin (per `agent-collaboration.md` §Conversations as First-Class
+  field notes (per `agent-collaboration.md` §Conversations as First-Class
   Learning-Loop Inputs); WS5's seed harvest reads across both.
   §"Host-local context" extended to name the state surface.
 - **2026-04-21 Session 5 — runtime tactical track cards are
@@ -489,7 +489,7 @@ host shape):
 
 **Optional (host-local placement)** — these may live on the canonical
 contract, on a per-thread next-session record (`Lane state`
-substructure), or on the napkin, but they MUST be present somewhere
+substructure), or on the field notes, but they MUST be present somewhere
 the next session reads before acting:
 
 - **Current session focus** — only when distinct from the
@@ -569,7 +569,7 @@ Memory and state are sibling artefact classes:
 
 | Class | Lifecycle | Truth scope | Examples |
 |---|---|---|---|
-| **Memory** | Durable; entries survive across sessions | Truth-across-time (lessons-learned) | Napkin, distilled, patterns, threads, executive cards |
+| **Memory** | Durable; entries survive across sessions | Truth-across-time (lessons-learned) | Field notes, distilled, patterns, threads, executive cards |
 | **State** | Ephemeral; entries archive or expire | Truth-of-now (signal-like) | Shared communication log, structured claims (WS1+), conversation files (WS3+) |
 
 The state class is introduced for **cross-agent coordination signal**
@@ -582,7 +582,7 @@ by the host's agent-collaboration directive (host-local file;
 bridged via the practice-index).
 
 State surfaces feed memory: live coordination signals generate
-evidence; that evidence is captured in the napkin and graduates into
+evidence; that evidence is captured in the field notes and graduates into
 memory lessons when patterns earn promotion. Memory shapes how state
 surfaces are designed: lessons about agent-to-agent collaboration
 inform what state surfaces need.
@@ -591,7 +591,7 @@ State is not a continuity *type* (operational / epistemic /
 institutional remain the three types). It is a continuity *artefact
 class* that sits alongside memory in the pipeline's capture stage,
 contributing signal that the pipeline distils, graduates, and
-enforces just as it does napkin signal.
+enforces just as it does field-notes signal.
 
 ### The surprise-to-enforcement pipeline
 
@@ -602,7 +602,7 @@ capture → distil → graduate → enforce
 ```
 
 - **Capture**: the moment the surprise occurs, it lands in the
-  ephemeral memory surface (napkin or equivalent) in a structured
+  ephemeral memory surface (field notes or equivalent) in a structured
   surprise format (what was expected / what happened / why the gap /
   what changes as a result).
 - **Distil**: at consolidation, high-signal surprises extract into
@@ -641,7 +641,7 @@ the capture edge must account for each:
   the ephemeral memory surface to be distilled into general rules. Grounded
   execution knowledge is consumed by a *specific* next executor at a *specific*
   surface — the owning plan, the thread next-session record — so it is conserved
-  *there*, where the consumer looks, not only in the napkin.
+  *there*, where the consumer looks, not only in the field notes.
 - **Sub-agent-grounded facts are the most loss-prone of all.** A sub-agent's
   context is already gone, so a fact a reviewer or explorer verified survives
   only if the orchestrating session conserves it explicitly.
@@ -814,7 +814,7 @@ Alternatives rejected:
 - Every repo has a **session-handoff** workflow (lightweight) and a
   **consolidate-docs** workflow (deep convergence), with an explicit
   consolidation gate bridging them.
-- Every repo has an ephemeral memory surface (napkin or equivalent)
+- Every repo has an ephemeral memory surface (field notes or equivalent)
   used for surprise capture in a structured format.
 - Every repo has a refined memory surface (distilled or equivalent)
   used for cross-session rule accumulation.

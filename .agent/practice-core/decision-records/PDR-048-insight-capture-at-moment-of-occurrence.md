@@ -90,7 +90,7 @@ conversation is closing or the turn is ending. The agent
 recognises an insight worth capturing but feels the closure
 pressure: capturing now would extend the turn, burn tokens,
 delay the close. The agent defers ("I'll capture that on session
-handoff" / "I'll add it to the napkin next session"). The
+handoff" / "I'll add it to the field notes next session"). The
 closure-pressure framing is the rush-impulse generator
 [PDR-043](PDR-043-rush-impulse-three-structural-cues.md) names;
 the deferred capture is the local cost-shifting that produces
@@ -153,7 +153,7 @@ Concretely:
    changes, an insight is in flight.
 2. Capture in the same turn it surfaced. The capture is
    typically a paragraph in the active capture surface (the
-   napkin or its host equivalent), with the in-the-moment
+   field notes or their host equivalent), with the in-the-moment
    context preserved verbatim where possible.
 3. If the capture extends the turn beyond what the conversation
    pace allows, the conversation pace is wrong. The
@@ -243,7 +243,7 @@ queue-time write happens after the surrounding context has
 moved on; the headline is preserved but the load-bearing nuance
 that motivated the headline is gone. The queue is a structurally
 worse capture surface than the capture surface itself; replacing
-the napkin with a queue is replacing one good thing with two
+the field notes with a queue is replacing one good thing with two
 worse things.
 
 **Alternative B — only capture insights that are fully formed.**
@@ -314,7 +314,7 @@ exchange for the larger benefit of capturing them at all.
 
 - The discipline does not prescribe the surface form of the
   capture. Hosts vary in whether the active capture surface is
-  a single file (the napkin), a structured queue, a per-thread
+  a single file (the field notes), a structured queue, a per-thread
   record, or a per-conversation log. The discipline applies to
   whichever surface the host uses; the timing rule (capture at
   the moment of occurrence) is invariant.
@@ -362,7 +362,7 @@ consolidation flow operates on).
   (PDR-047). They were authored as adjacent deliverables of the
   same Layer-2 graduation pass that produced
   [PDR-046](PDR-046-layered-knowledge-processing.md).
-- The active capture surface is the host's napkin or equivalent.
+- The active capture surface is the host's field notes or equivalent.
   In adopter Practices the surface name varies; the discipline
   is identical. Capture-at-moment is also the entry point that
   feeds [PDR-046](PDR-046-layered-knowledge-processing.md)'s

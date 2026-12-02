@@ -34,7 +34,7 @@ accumulation signal so both surfaces stay scan-reliable).
 A Practice-bearing repo typically organises agent memory into
 distinguishable modes. A three-mode arrangement is:
 
-- **Active memory** — learning loop (napkin / distilled /
+- **Active memory** — learning loop (field notes / distilled /
   patterns): continuous capture during sessions, fitness-governed
   rotation.
 - **Operational memory** — continuity / session-resume state:
@@ -121,7 +121,7 @@ Three rules govern the section:
 Drift observations enter the feedback loop through a **plane-tag
 capture convention** in active memory. The convention:
 
-> When a napkin entry originates from a stale or drifted
+> When a field note originates from a stale or drifted
 > executive-memory surface, tag it with a `Source plane:
 > executive` marker (or equivalent).
 
@@ -137,14 +137,14 @@ operational-memory layout (host-local; bridged via the
 practice-index Memory section).
 
 At consolidation (see PDR-014 and PDR-011 pipeline stages),
-tagged napkin entries are aggregated into the pending-graduations
+tagged field notes are aggregated into the pending-graduations
 register with the drift's remediation as their trigger-condition.
 From the register, the drift moves through the ordinary
 capture-distil-graduate pipeline:
 
 ```text
 executive-surface drift
-  → napkin capture (tagged: Source plane: executive)
+  → field-notes capture (tagged: Source plane: executive)
   → consolidation aggregation (cross-plane scan)
   → pending-graduations register (trigger-condition named)
   → graduation action (edit the executive surface; remove the
@@ -241,11 +241,11 @@ mode against a new target.
 
 ### Why the graduation channel uses the plane tag
 
-Tagging the capture at source (at napkin-entry time) solves the
+Tagging the capture at source (at field-note time) solves the
 routing problem at the point where it is cheapest to solve.
-Every napkin entry has a source; tagging it is one line. The
+Every field note has a source; tagging it is one line. The
 alternative — letting consolidation rediscover executive-origin
-observations by pattern-matching over unannotated napkin
+observations by pattern-matching over unannotated field-notes
 content — is strictly more expensive and more error-prone.
 
 The plane-tag convention composes with existing consolidation
@@ -263,7 +263,7 @@ session that notices executive drift while doing operational
 work has produced a cross-plane observation (active-capture of
 executive-drift surfaced during operational work). Naming the
 scope makes the pattern greppable and surfaces it during
-consolidation rather than letting it dissolve into the napkin.
+consolidation rather than letting it dissolve into the field notes.
 
 ### Why this must be portable
 
@@ -309,7 +309,7 @@ the Core package and activates on first consolidation.
 - Sessions consulting an executive surface either confirm and
   update `Last verified accurate`, or capture drift as a
   `Known drift` bullet with a trigger-condition, or both.
-- Napkin entries originating from executive-surface drift
+- Field notes originating from executive-surface drift
   carry a `Source plane: executive` tag (or equivalent
   plane-tag convention) at capture time.
 - Consolidation includes a **cross-plane scan** step that

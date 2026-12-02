@@ -34,10 +34,10 @@ every layer without being explicitly named.
   the prior layer's output as input. The directive does not say the
   word "recursion"; the structure is recursion enacted, not described.
 - The capture → distil → graduate → enforce knowledge-flow pipeline
-  is recursion at the cross-session scale. Napkin entries feed
+  is recursion at the cross-session scale. Field notes feed
   distilled curation; distilled entries feed graduated rules, PDRs,
   ADRs, and directives; graduated surfaces shape future observations,
-  which feed the next round of napkin capture. Each stage reads the
+  which feed the next round of field-notes capture. Each stage reads the
   prior stage's output and writes for the next.
 - The team coordination shape is recursion at the real-time scale.
   Focused agents produce outputs into the shared communication
@@ -256,7 +256,7 @@ layer; the downstream surfaces are the operationalisation.
 
 **Enables**:
 
-- Future agents recognise the napkin → distilled → graduated layering
+- Future agents recognise the field notes → distilled → graduated layering
   as recursion stages rather than file types.
 - The portability discipline is named for what it is —
   mind-extension across topology — rather than treated as a

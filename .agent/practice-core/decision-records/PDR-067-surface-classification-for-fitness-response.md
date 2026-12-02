@@ -55,7 +55,7 @@ own correct response to fitness pressure.
 
 | Kind | Examples | What fitness pressure means | Correct response |
 |---|---|---|---|
-| **Memory** | session-narrative napkins, hard-won distilled rules, reusable patterns | Substance has matured; needs durable home | **Graduate upward** to doctrine, never truncate. |
+| **Memory** | session-narrative field notes, hard-won distilled rules, reusable patterns | Substance has matured; needs durable home | **Graduate upward** to doctrine, never truncate. |
 | **State** | continuity records, threads, active claims, conversations, comms log | Historical prose accumulated | **Archive** the dated slice per the surface's split strategy. |
 | **Buffer** | pending-graduations register, capture queues, ephemeral plugin buffers | Downstream consumer is bottlenecked | **Pipeline diagnostic** at producer or consumer; never extend the buffer. |
 | **Doctrine** | decision records, rules, principles, governance directives | Doc outgrew its natural split point | **Split** along the doctrine's axis. |

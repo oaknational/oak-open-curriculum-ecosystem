@@ -47,7 +47,7 @@ layers, named here in the order knowledge flows along them:
 
 | Layer | Role |
 |-------|------|
-| Layer 0 — Capture | Per-session observation surfaces (the napkin and adjacent buffers). Knowledge enters here unrefined and time-tagged. |
+| Layer 0 — Capture | Per-session observation surfaces (the field notes and adjacent buffers). Knowledge enters here unrefined and time-tagged. |
 | Layer 1 — Distillation | Cross-session refinement surface where stable observations consolidate into rules that change behaviour. |
 | Layer 2 — Permanent doctrine | Durable homes for substance that has earned its place: decision records, governance docs, READMEs, principles, rules, patterns, TSDoc. |
 | Layer 3 — Permanent-doctrine internal restructuring | Splits, merges, target/limit revisions, cross-reference re-grounding within the permanent-doctrine surfaces themselves. |
@@ -72,7 +72,7 @@ because the destination is full are all forbidden.
 The per-write rule is sufficient when work happens *one write at a
 time*. It is insufficient when work intentionally traverses
 multiple layers in a single pass — for example, a consolidation
-pass that processes the napkin into the distilled surface (Layer 0
+pass that processes the field notes into the distilled surface (Layer 0
 → Layer 1), then graduates distilled substance into permanent
 doctrine (Layer 1 → Layer 2), then restructures the receiving
 permanent surfaces themselves (Layer 2 → Layer 3 internal

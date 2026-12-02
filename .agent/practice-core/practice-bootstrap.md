@@ -247,7 +247,7 @@ is signal, not exemption (testing-strategy amendment 2026-04-29).
 ## Architectural Decision Records (ADRs)
 
 ADRs are the **graduation target** of the learning loop. When captured
-experience (napkin → distilled) settles into a permanent architectural
+experience (field notes → distilled) settles into a permanent architectural
 decision, it becomes an ADR. ADRs are the architectural source of truth:
 they record _why_ the system is shaped as it is, not just what it does.
 Rules and directives operationalise ADRs; code implements them; quality
@@ -424,7 +424,7 @@ that mapping in its host bridge; this portable contract stays flat.)
 | session-handoff  | `.agent/skills/session-handoff/SKILL-CANONICAL.md`            | Refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, and escalate into the consolidate-docs skill only when due.                     |
 | gates            | `.agent/skills/gates/SKILL-CANONICAL.md`                      | Run `type-check -> lint -> build -> test`. All blocking; restart after any fix.                                                                                                                                                        |
 | commit           | `.agent/skills/commit/SKILL-CANONICAL.md`                     | Check status, review diff, verify gates, stage selectively, and use a conventional commit. Never force push, amend pushed commits, or use `--no-verify`.                                                                                |
-| consolidate-docs | `.agent/skills/consolidate-docs/SKILL-CANONICAL.md`           | Verify docs current. Graduate settled content. Extract patterns. Rotate napkin. Manage fitness. Integrate incoming Practice Box. Broadcast outgoing context. See §Consolidation Workflow.                                              |
+| consolidate-docs | `.agent/skills/consolidate-docs/SKILL-CANONICAL.md`           | Verify docs current. Graduate settled content. Extract patterns. Rotate field notes. Manage fitness. Integrate incoming Practice Box. Broadcast outgoing context. See §Consolidation Workflow.                                              |
 | plan             | `.agent/skills/plan/SKILL-CANONICAL.md`                       | Read directives. Create plan with outcome, impact, value mechanism, acceptance criteria, risks, and non-goals.                                                                                                                         |
 
 ## Skills (.agent/skills/)
@@ -503,12 +503,12 @@ Surprise follows an explicit pipeline: capture → distil → graduate → enfor
 Surprise becomes durable only when it changes future behaviour and clears the
 usual graduation bar.
 
-### Napkin (.agent/skills/napkin/SKILL-CANONICAL.md)
+### Field Notes (.agent/skills/field-notes/SKILL-CANONICAL.md)
 
-The napkin is the capture stage of the learning loop. It is always active.
+The field notes are the capture stage of the learning loop. The skill is always active.
 
 **Session start**: Read `.agent/memory/active/distilled.md` (if exists), then
-`.agent/memory/active/napkin.md` (if exists; create if not).
+`.agent/memory/active/field-notes.md` (if exists; create if not).
 
 **Continuous updates**: Write whenever you learn something worth
 recording -- errors you figure out, user corrections, your own mistakes,
@@ -538,12 +538,12 @@ returns a paginated object with `.items`" not "Made an error."
 
 Add `### Mistakes Made` or `### Corrections` subsections as needed.
 
-**Rotation**: When the napkin exceeds ~500 lines, follow the distillation
+**Rotation**: When the field notes exceed ~500 lines, follow the distillation
 step in the consolidation workflow (`consolidate-docs`).
 
 ### Distillation (consolidation step)
 
-Extracts high-signal patterns from the napkin into `distilled.md` (target:
+Extracts high-signal patterns from the field notes into `distilled.md` (target:
 <200 lines). Protocol: extract actionable entries, merge against existing
 content (add, skip duplicates, update refinements, investigate
 contradictions), prune graduated entries, archive, start fresh. See
@@ -620,8 +620,8 @@ content in PDR form. Specific instances remain in
 ### Design-Space Explorations
 
 Explorations are durable option-weighing documents that sit between
-session observations (napkin) and committed decisions (ADRs). They are
-not refinement of napkin entries; they are research-shaped design-space
+session observations (field notes) and committed decisions (ADRs). They are
+not refinement of field notes; they are research-shaped design-space
 analyses that inform which ADR to write or which plan to promote. An
 exploration may remain `active` indefinitely if the question is not yet
 ripe — that is acceptable. An exploration that has reached a
@@ -654,7 +654,7 @@ status: active                       # or informed-adr-<N> / informed-plan-<name
 5. **Informs** — the ADR / plan / decision this feeds into if known.
 6. **References** — external sources cited.
 
-**Relationship to other tiers**: napkin captures observations;
+**Relationship to other tiers**: field notes capture observations;
 explorations weigh options; ADRs commit decisions; plans execute. The
 exploration survives as the evidence trail the ADR or plan cites; it
 does not substitute for either. A single session may produce multiple
@@ -662,14 +662,14 @@ explorations as different research questions surface; each gets its
 own timestamped file.
 
 **When to create one**: whenever design-space work requires more
-durability than a napkin entry but is not yet ready to commit to a
+durability than a field note but is not yet ready to commit to a
 decision. Trigger examples: "should we dual-export to a second
 telemetry backend?"; "what's the event schema shape data scientists
 actually need?"; "how far does vendor X take us across these axes
 before we hit a gap?"
 
 **When NOT to create one**: routine implementation decisions with
-obvious right answers; session-internal observations (use the napkin);
+obvious right answers; session-internal observations (use the field notes);
 committed decisions (use an ADR); execution instructions (use a plan).
 
 **Cross-repo exchange**: explorations are typically too host-specific
@@ -747,9 +747,9 @@ implement an invokable consolidation skill or workflow with this abstract shape:
    state. Fix stale cross-references, especially after archive moves.
 3. **Extract reusable patterns.** Review completed work for patterns that
    meet the barrier (see §Reusable Patterns). Covers all learning types.
-4. **Rotate the napkin (distillation).** When the napkin exceeds ~500
+4. **Rotate the field notes (distillation).** When the field notes exceed ~500
    lines: extract high-signal entries, merge against `distilled.md`, prune
-   graduated entries, archive the old napkin, start fresh. See
+   graduated entries, archive the old field notes, start fresh. See
    §Distillation.
 5. **Graduate settled content.** For each entry in `distilled.md`, apply
    two criteria: (a) **stable** — not contradicted by recent work,

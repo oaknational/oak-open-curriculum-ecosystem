@@ -32,7 +32,7 @@ immune-layer doctrine that this merge-time PDR serves).
 ## Context
 
 Practice-bearing repos accumulate sessions in parallel branches. Every
-session touches *shared global memory and state surfaces*: the napkin,
+session touches *shared global memory and state surfaces*: the field notes,
 the shared communication log, the active and closed claims registries,
 the pending-graduations register, the repo-continuity index, per-thread
 next-session records, and adjacent files. These surfaces evolve through
@@ -99,7 +99,7 @@ reviewer applies when resolving a conflict, and a canonical
 
 | Class (`merge_class:`) | Examples | Shape | Merge semantic |
 |---|---|---|---|
-| `append-only-narrative` | napkin entries; shared-comms-log narrative | Dated/timestamped headed sections, ordered by the file's own convention (newest-first or oldest-first) | **Union by section identity (date + agent + heading).** Both sides' new sections survive. Order follows the file's natural ordering rule. Conflicts on the *same* section are rare and indicate two agents wrote the same heading independently — investigate and merge their contents, never silently discard either. |
+| `append-only-narrative` | field notes; shared-comms-log narrative | Dated/timestamped headed sections, ordered by the file's own convention (newest-first or oldest-first) | **Union by section identity (date + agent + heading).** Both sides' new sections survive. Order follows the file's natural ordering rule. Conflicts on the *same* section are rare and indicate two agents wrote the same heading independently — investigate and merge their contents, never silently discard either. |
 | `append-only-structured-by-<key>` | closed-claims archive (`by-claim_id`); per-decision-thread conversation files (`by-entry_id`) | Records keyed by a stable identifier; the `<key>` token names the field carrying the identity | **Union by stable key.** Both sides' new entries survive. Duplicate keys after union are not random collisions (UUID v4 makes random collision astronomically unlikely) — they signal **legitimate concurrent archival**: the underlying entry existed on the merge-base, both branches independently transitioned it, and each wrote its own closure / resolution metadata. See §Conflict Investigation Discipline for resolution. |
 | `mostly-append-register` | pending-graduations register; per-thread participating-agent identity tables | Structured entries with a stable schema; entries are added far more often than they are edited | **Union by entry identity.** New entries on either side survive. Edits to the *same existing entry* on both sides are genuine conflicts requiring per-entry semantic merging — apply the field-level rules from the surface's own conventions when present, otherwise route to the entry's owning agent or the next-session reviewer. |
 | `index-narrative-tables` | repo-continuity (per-thread tables, narrative session-close notes, status fields, deep-consolidation status) | Multiple sections, each with its own shape | **Section-aware reconciliation.** Treat each section as belonging to its own class above and apply that class's semantic. Tables merge row-by-row by stable row key (e.g. thread name). Narrative blocks union by identity. Status fields prefer the more recent timestamped status; older statuses move into the file's chronological history if the file maintains one. |
@@ -364,7 +364,7 @@ When a host first encounters a memory/state merge conflict, it SHOULD:
 2. Resolve the conflict using the per-class semantics above.
 3. Record the file-to-class mapping in the host's bridge index if not
    already recorded.
-4. Capture the incident in the host's napkin under the structured
+4. Capture the incident in the host's field notes under the structured
    surprise format, naming any same-key / same-entry collisions as
    coordination signals to investigate.
 5. Cite this PDR in the resolution commit's body as the authority.
