@@ -1,7 +1,7 @@
 ---
 name: update-dependencies
 classification: active
-description: "Update npm dependencies by the least mechanism that binds. Use for a security advisory (Dependabot alert, pnpm audit), a routine currency sweep or a forced bump. Not for GitHub Actions bumps; never accept a Dependabot npm PR."
+description: "Update npm dependencies by the least mechanism that binds, or run the whole-estate pass to audit zero. Use for a security advisory, a currency sweep, a forced bump or bringing everything to latest. Never accept a Dependabot npm PR."
 ---
 
 # Update Dependencies
@@ -22,8 +22,7 @@ the pre-lane floors converge to that shape through the routed
 bounds-and-comments sweep, so read the commented floors as the
 pattern, not every entry as already compliant. Sibling maintenance skills,
 where the host carries them (OCE: `update-upstream-api-spec`,
-`update-bulk-download-schema`); the `dependency-currency` skill runs the
-whole-estate pass in both estates.
+`update-bulk-download-schema`).
 
 ## Use When
 
@@ -32,10 +31,27 @@ whole-estate pass in both estates.
 - A routine currency sweep is due (`pnpm -r outdated` backlog).
 - A consumer forces a bump (peer conflict, needed feature, upstream
   requirement).
+- The owner asks to bring the whole estate to latest, to clear the audit
+  or the Dependabot findings across it, or to reopen a dependency-currency
+  lane: that is the whole-estate pass, below.
 
-Not for: github-actions bumps (`.github/dependabot.yml` owns those);
+Not for: a routine GitHub Actions bump (`.github/dependabot.yml` owns
+those; the whole-estate pass alone verifies and refreshes the SHA pins);
 the held majors' lift decisions (those are owner/ADR moments — this
 skill STOPS at them and surfaces).
+
+## The whole-estate pass
+
+One advisory, one sweep of the outdated backlog or one forced bump is the
+work of this body: the census, the mechanism-decision tree and the
+verification tail. A pass over the whole estate to audit zero is a larger
+procedure with its own ground rules: the end of the pass agreed with the
+owner before the first cycle, every bump triaged by risk tier and by
+sign-off class, one type-affecting major per commit with its baseline
+captured before the bump, the holds, the GitHub Actions pins, and the
+close. Read [`references/whole-estate-pass.md`](references/whole-estate-pass.md)
+in full before starting one. Inside the pass, each package still moves by
+the mechanism-decision tree below and is proved by the verification tail.
 
 ## Step 0 — The census (always, before any edit)
 
@@ -288,6 +304,8 @@ here.
   — the rebuild invariant the verification tail proves.
 - [`never-disable-checks`](../../rules/never-disable-checks.md) — why a
   failing gate is never the thing to loosen.
+- [`references/whole-estate-pass.md`](references/whole-estate-pass.md) —
+  the pass over the whole estate to audit zero.
 - `pnpm-workspace.yaml` — the override comment discipline, modelled in
   place.
 - Future-work pointers (deliberately NOT built here): a

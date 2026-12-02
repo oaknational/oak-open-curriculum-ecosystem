@@ -1996,11 +1996,13 @@ it; the hand-on entry of the earlier seat is the order of work they answer.
   owner's words: the session "will use pnpm -r outdated and pnpm audit and check the GitHub
   action versions to make sure that everything is using the latest stable version. Organise
   by risk, and thoroughly validate the impact of changes". The method is the
-  `dependency-currency` skill (`.agent/skills/dependency-currency/`): survey, triage every
+  whole-estate pass of the `update-dependencies` skill
+  (`.agent/skills/update-dependencies/references/whole-estate-pass.md`, the former
+  `dependency-currency` skill): survey, triage every
   bump by measured risk tier, one type-affecting major at a time with its proof, audit to
   zero by annotated override floors, and SHA-pinned actions refreshed against verified
   stable tags. The held majors are listed in `docs/engineering/build-system.md`; read that
-  list before proposing a major. `update-dependencies` holds the mechanism decision tree.
+  list before proposing a major. The skill's body holds the mechanism decision tree.
   My reading, not the owner's words: this is its own lane and its own pull requests, one
   concern each and one open at a time, on lane branches cut from `origin/main`; it is not
   work for the coordination branch.

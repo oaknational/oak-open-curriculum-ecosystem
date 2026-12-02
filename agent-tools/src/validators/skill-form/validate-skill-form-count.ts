@@ -29,7 +29,7 @@ export const SKILL_COUNT_CAP = 35;
  * {@link SKILL_COUNT_CAP} it stays. Raise it, or the cap, only on the owner's
  * word.
  */
-export const SKILL_COUNT_CEILING = 47;
+export const SKILL_COUNT_CEILING = 46;
 
 /** The file a count finding names: the one that holds the ceiling. */
 export const SKILL_COUNT_FILE =
