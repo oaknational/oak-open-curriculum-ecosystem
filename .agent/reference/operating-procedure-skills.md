@@ -80,7 +80,6 @@ went on that reading.
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
 | `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-director` |
 | `consolidate-docs` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; workflow `session-handoff`, `start-right-quick`, `start-right-thorough`, `wrap` |
-| `consolidate-until-done` | directive `continuity-practice`; rule `permanent-doc-is-the-consolidation-record` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |

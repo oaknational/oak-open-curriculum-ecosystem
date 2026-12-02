@@ -24,7 +24,7 @@ mapped onto each estate's skill roster.
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared
   end-state across sittings: `wrap` (the close of every session, to the
-  metaloss fixed point), `consolidate-until-done` (grounding plus consolidation
+  metaloss fixed point), the dedicated pass of `consolidate-docs` (grounding plus consolidation
   passes until every buffer is drained), and the
   session-boot compositions (`start-right-quick`, `start-right-thorough`,
   `start-right-team`) that structure a whole session's execution. A programme owns the loop, the exit contract, and the
@@ -55,7 +55,7 @@ programmes   wrap ────────────────────�
                                           (conditional); retrospective
                                           (offered); owns the metaloss
                                           recursion to its fixed point
-             consolidate-until-done ──▶ start-right-quick, consolidate-docs
+             consolidate-docs, until done ▶ start-right-quick, its own steps
              start-right-* ────────────▶ grounding over everything
              go ───────────────────────▶ start-right-quick at each GROUNDING
                                           step; the ACTION/REVIEW/GROUNDING

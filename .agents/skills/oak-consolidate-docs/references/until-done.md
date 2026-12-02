@@ -1,21 +1,20 @@
----
-name: consolidate-until-done
-classification: active
-description: "Run a dedicated knowledge-curation pass to its end: every buffer in scope read first-hand, decided and homed. Use when the owner starts or resumes a dedicated consolidation. Not for the consolidation step of a session close (consolidate-docs)."
----
+# Consolidate until done
 
-# Consolidate Until Done
+A reference of the `consolidate-docs` skill: the dedicated pass run to its
+end. Read it in full when the owner starts or resumes a dedicated
+consolidation ("consolidate until done", "drain the buffers", "finish the
+consolidation"). It is the `dedicated-knowledge-curation` mode of
+`consolidate-docs` held to a completion contract: the owner's measure of
+done sets the scope, and the pass ends when the proof exists or with an
+exact report of what is not done. The consolidation step of a session close,
+and the graduation of one entry, are the skill body's work and do not take
+this pass.
 
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
-## Applicability
-
-Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. Wraps start-right-quick and consolidate-docs. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Not for the consolidation step of a session close (consolidate-docs) or for graduating one entry. Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
+Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps start-right-quick and the consolidate-docs steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
 
 ## Purpose
 
-Use this wrapper when the owner starts or resumes a persistent goal like:
+Use this pass when the owner starts or resumes a persistent goal like:
 
 > This is a dedicated consolidation session. The goal is knowledge curation,
 > never fitness numbers. Done means empty pending graduations and empty
@@ -24,8 +23,8 @@ Use this wrapper when the owner starts or resumes a persistent goal like:
 A goal put like this states the owner's measure of done, and that measure
 sets the scope of the pass (§Completion Contract).
 
-This is a strict superset of
-[`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md). It is the
+This is a strict superset of the steps in the `consolidate-docs` skill body
+(`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`). It is the
 strict, persistent version of `dedicated-knowledge-curation`: keep working
 until the proof exists, or report exactly what is not done without calling the
 goal complete.
@@ -35,10 +34,10 @@ away or hit numerical goals, we are here to make sure that knowledge is
 preserved, discoverable and accessible. Where there is ceremony it is only
 permitted to exist where it serves practical purpose, the ceremony is there as a
 sometime required enabler, it has no value in its own right, but it does have
-cost." Every count this skill reports (buffer entries, register entries, a
+cost." Every count this pass reports (buffer entries, register entries, a
 fitness reading) is a noticer for that goal
 and never the goal; every move answers where a seat will look for the knowledge
-afterwards; and every step this skill names is performed only where it serves a
+afterwards; and every step this pass names is performed only where it serves a
 reader or a purpose that day.
 
 ## Conservation Invariant
@@ -89,12 +88,12 @@ Never chase fitness functions, they are a signal, not a goal. Caring for underst
 Before substantive work:
 
 1. Read and apply
-   [`start-right-quick`](../../start-right-quick/SKILL-CANONICAL.md). Where the
+   `start-right-quick` (`.agent/skills/start-right-quick/SKILL-CANONICAL.md`). Where the
    claims registry or the stream shows another live seat, read and apply
-   [`start-right-team`](../../start-right-team/SKILL-CANONICAL.md) in its place
+   `start-right-team` (`.agent/skills/start-right-team/SKILL-CANONICAL.md`) in its place
    (watcher first).
 2. Read and apply
-   [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md).
+   `consolidate-docs` (the skill body).
 3. Declare mode `dedicated-knowledge-curation`.
 4. State this bridge explicitly in your own words:
    fitness output is routing evidence, while the value is conserving insight
@@ -219,14 +218,14 @@ Before substantive work:
    its register stayed at twelve for three days.
    Falsifier: a pass that reserved still reaches its directive step over the line.
 
-8. **Choose the instruments once, at open; the launch prompt need not.** This skill names
+8. **Choose the instruments once, at open; the launch prompt need not.** This pass names
    every skill the pass loads, so a launch prompt can be one line naming it, the owner's
    measure and anything specific to the day. Loading several skill bodies at open spends the
    headroom step 7 reserves, so each of these is decided here and loaded only when it fires:
    - *Other seats live?* Step 1 has chosen the grounding. On a shared host each seat's gate
      runs stay inside its own
      worktree, at most two side by side
-     ([`no-unbounded-host-load`](../../../rules/no-unbounded-host-load.md) item 6), and a
+     (`no-unbounded-host-load` (`.agent/rules/no-unbounded-host-load.md`) item 6), and a
      seat says on the seats' channel when one starts.
    - *A retrospective first?* Only when an arc has finished since the last consolidation
      and its cost or shape surprised; otherwise it follows the pass, at the owner's word.
@@ -236,7 +235,7 @@ Before substantive work:
      wrap), written to the napkin as they are done; a proposal they produce is landed in its
      home in the same commit when it is small.
    - *Tombstones* found or made in the surfaces the pass edits are removed as met
-     ([`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md)).
+     (`no-tombstones-for-removed-ideas` (`.agent/rules/no-tombstones-for-removed-ideas.md`)).
 
 ## Completion Contract
 
@@ -272,7 +271,7 @@ in the current session, over that scope:
    `overflow_disposition` / `continuity-practice` §Disposition (leave-if-live; else
    graduate, then archive, and only after full processing). Never trim understanding or raise a limit to change
    a report: both optimise the proxy and leave the impact untouched (and
-   [`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md)
+   `permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
    forbids the report-gaming).
 2. Every live drainable buffer in scope is empty or ready-empty. The
    **open-questions register is driven to zero exactly as pending-graduations is**
@@ -307,7 +306,7 @@ in the current session, over that scope:
 6. The closeout reports the **value and impact** — what knowledge reached which
    permanent home, what behaviour it changes — not an accounting of dispositions.
    The commits and the permanent homes ARE the record that the pass happened. Per
-   [`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md)
+   `permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
    do NOT produce a durable disposition ledger, before/after counts, or
    provenance pointers; completion is verified by the observable end-state
    (buffers drained by deciding, substance live in its permanent home) plus the
@@ -344,7 +343,7 @@ Never do these to satisfy the goal:
   owner approval.
 - Redefine the goal around a smaller selected buffer once work has begun.
   Selection can order the pass; it cannot narrow the completion contract.
-- Perform a step this skill or a rule names when it has no reader and no purpose
+- Perform a step this pass or a rule names when it has no reader and no purpose
   that day (a whole-file snapshot of what the pre-move commit already preserves,
   2026-09-30); a ceremony is an enabler with a cost, never a value in itself
   (owner, 2026-10-01).
@@ -369,7 +368,7 @@ Before any command or edit that moves, renames, archives, parks, supersedes, or
 replaces a live buffer source, stop and **verify the substance is live in its
 permanent home** — read the home, confirm it is there. That verification is the
 knowledge-preservation screen. Per
-[`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md)
+`permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
 the verification is done in-context and then the item leaves cleanly; do NOT
 create a disposition ledger to record what was moved — the commit and the
 permanent home are the record. Do not describe the action as making the fitness
@@ -474,7 +473,7 @@ Report **value and impact**, not accounting:
 - Verdict: `complete` only if the completion contract is satisfied; otherwise
   `pending`.
 
-Per [`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md):
+Per `permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`):
 no disposition-ledger paths, no counts of what was moved, no before/after buffer
 inventories, no before/after fitness table, no provenance pointers. The commits
 and the permanent homes are the record that the pass happened. If a fitness file is still worse than soft at

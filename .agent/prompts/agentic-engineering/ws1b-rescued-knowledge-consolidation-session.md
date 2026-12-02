@@ -13,12 +13,12 @@ consolidation session. Not doctrine; a pasteable opener. -->
 
 ## Paste this
 
-/oak-consolidate-until-done
+/oak-consolidate-docs until done
 
 You are opening a **dedicated knowledge-curation session**. The goal is **ws1b of
 `.agent/plans/agentic-engineering-enhancements/current/corpus-analysis-salvage-and-topology-redesign.plan.md`**:
 disposition every entry of the 2026-07-02 discovery-run rescue set into its canonical home, via
-`consolidate-until-done` with `consolidate-docs` §Discovery-Run Rescue Sets governing the
+the dedicated pass of `consolidate-docs` with its §Discovery-Run Rescue Sets governing the
 mechanics. This is disposition of recovered knowledge, not execution of the generalisation plan —
 do not build, do not reshape Phase-0-gated design, never re-run the 2026-07-02 validate.
 

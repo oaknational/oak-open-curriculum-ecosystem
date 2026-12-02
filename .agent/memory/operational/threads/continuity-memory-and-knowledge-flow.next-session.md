@@ -114,7 +114,9 @@ remain paused, plan 11, plan 12, 13 remains paused, 14 remains paused."
     seat proposed planning it, and the scope he ratified includes it.
 11. Three checks not built: a skill body's length, the two budgets of the rules and skills
     design, and whether a skill has evals. Planned, as its own node.
-12. The contradictions that stand in `consolidate-until-done`, listed above. Planned.
+12. The contradictions that stand in `consolidate-until-done`, listed above. Planned. (Since
+    2026-12-02 that text is the dedicated pass of `consolidate-docs`,
+    `.agent/skills/knowledge/consolidate-docs/references/until-done.md`; it was moved whole.)
 13. Two lists of owed work in the paused record of `estate-coordination`, of seven and eight
     items. Paused.
 14. The other four decisions the block of 2026-09-16 below lists as open, which this pass did

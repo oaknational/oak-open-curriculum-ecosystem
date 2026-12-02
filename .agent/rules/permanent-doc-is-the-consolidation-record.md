@@ -112,7 +112,7 @@ ceremony.
 - [`knowledge-preservation-over-fitness-warnings`](knowledge-preservation-over-fitness-warnings.md)
   — preserve the substance; this rule says do not also account for having
   preserved it.
-- `consolidate-docs` and `consolidate-until-done` skills — reconciled to stop
+- The `consolidate-docs` skill and its dedicated pass (`references/until-done.md`) — reconciled to stop
   mandating ledgers, closeout proof, and provenance discipline; they defer to
   this rule.
 
