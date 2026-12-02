@@ -1,3 +1,11 @@
+## [1.197.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.0...v1.197.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **skills:** close the solo race in start-right-team; no solo watcher ([280219f](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/280219f99f8a5e9ee3f21c110c4fbdbb3c421af9))
+* **skills:** one solo test, stated once and pointed at ([e6a83f9](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/e6a83f9d5127fc353abaf857b6bcb9f147ffaa14))
+
 # [1.197.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.196.5...v1.197.0) (2026-12-02)
 
 
