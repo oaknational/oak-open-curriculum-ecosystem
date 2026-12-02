@@ -125,7 +125,7 @@ serves as the orienting map for day-to-day use.
 
 The practice is stabilised by interlocking feedback loops.
 Negative loops (quality gates, sub-agent reviews, the
-field-notes, distilled and rules learning loop) correct errors, create
+field notes → distilled → rules learning loop) correct errors, create
 the conditions for emergent stability, and prevent drift.
 Positive loops (agents improving agents, consolidation
 workflows) compound capability over time. This recursive

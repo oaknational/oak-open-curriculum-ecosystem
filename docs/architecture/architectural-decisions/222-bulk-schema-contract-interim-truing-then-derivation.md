@@ -81,5 +81,5 @@ post-release priority, not a deferred hope.
   decision completes for the bulk leg.
 - ADR-093 (bulk-first ingestion strategy) — the consumer pipeline whose
   boundary this contract guards.
-- The upstream-update lane records (field notes 2026-08-03 entries; the lane's
+- The upstream-update lane records (napkin 2026-08-03 entries; the lane's
   drift findings) — the discovery context.

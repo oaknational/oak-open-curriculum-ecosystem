@@ -227,7 +227,7 @@ structural test. Until then, the discipline is review-time.
 
 ### Example 1 — the bug that prompted this rule
 
-OCE's archived field notes of 2026-05-24 (an OCE record)
+OCE's archived napkin of 2026-05-24 (an OCE record)
 § "2026-05-24 — Ferny Fruiting Root / claude / claude-opus-4-7 /
 `ee16a4` — Window 2 session-end captures" → "Capture D — Owner rule
 (2026-05-24): no important state long-term in temp files":

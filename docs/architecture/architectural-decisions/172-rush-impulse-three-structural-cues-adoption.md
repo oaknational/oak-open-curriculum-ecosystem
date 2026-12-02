@@ -201,7 +201,7 @@ Over Expediency` — the host surface this ADR extends.
   `.agent/rules/dont-break-build-without-fix-plan.md`,
   PDR-026, PDR-042.
 - 2026-05-01 metacognition entry (host-local; recorded in the
-  archived field notes
+  archived napkin
   `.agent/memory/active/archive/napkin-2026-05-03.md` and
   surfaced through the pending-graduations register) where the
   three cues were first articulated.

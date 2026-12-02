@@ -10,7 +10,8 @@ canonical extraction is named under Future Work below;
 [ADR-150](150-continuity-surfaces-session-handoff-and-surprise-pipeline.md) —
 surprise pipeline (`capture → distil → graduate → enforce`); this ADR is
 an enforcement-layer landing for a specific surprise captured in
-`field-notes.md` §"2026-04-29 — Misclassified e2e test deletion + coordination-surface skip";
+the archived napkin `.agent/memory/active/archive/napkin-2026-04-29.md`
+§"2026-04-29 — Misclassified e2e test deletion + coordination-surface skip";
 [ADR-160](160-non-bypassable-redaction-barrier-as-principle.md) —
 non-bypassable defensive layers as principle; this ADR addresses a
 case where a defensive layer (`sonar-secrets` PreToolUse hook) was
@@ -372,7 +373,7 @@ and is therefore an ADR rather than a PDR at this stage. The
 graduation path to a PDR is named in Future Work §1.
 
 The reference incident (session `05f2e932-7e1b-46c1-844f-8a162ec6ad53`,
-2026-04-29) is preserved in the field note cited in the Related
+2026-04-29) is preserved in the napkin entry cited in the Related
 links and in the session JSONL transcript on the original developer's
 machine. The fix landed in the same session: wrapper script, settings
 update, gitignore entry, and end-to-end verification. No commit has
