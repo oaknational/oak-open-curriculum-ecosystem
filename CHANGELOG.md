@@ -1,3 +1,10 @@
+# [1.197.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.196.5...v1.197.0) (2026-12-02)
+
+
+### Features
+
+* **skills:** a shared references folder under the skills root ([564bba9](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/564bba9d9ec01e1ba36f157b1fb949ac7ce02f3e))
+
 ## [1.196.5](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.196.4...v1.196.5) (2026-12-02)
 
 
