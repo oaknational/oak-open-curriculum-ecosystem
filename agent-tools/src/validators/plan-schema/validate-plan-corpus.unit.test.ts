@@ -19,7 +19,10 @@ const README = [
   '| Agentic framework | `FRAME-*` | Signed off |',
 ].join('\n');
 
-const STREAMS = ['- **FRAME-1 — The Practice as a meta-learning loop.**', 'Choices: APP-1, APP-2.'];
+const STREAMS = [
+  '- **FRAME-1 — The Practice as a self-improving knowledge loop.**',
+  'Choices: APP-1, APP-2.',
+];
 
 const IMPACT_AREAS_DOC = [
   '# Impact areas — the closed registry',

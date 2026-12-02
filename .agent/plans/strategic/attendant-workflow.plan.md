@@ -22,9 +22,9 @@ The owner's words are quoted and dated in the
 authority; the evidence behind this node is in the
 [working notes](../../research/agentic-engineering/attendant-creation-plan-working-notes.md).
 The owner ratified this node on 2026-11-10 together with its two design choices: the placement
-under FRAME-1 (the Practice as a meta-learning loop), and the stepping-back mechanism designed
-to live in the estate's general surfaces with the Attendant as its first user; and the designs
-to evaluate (working notes §7).
+under FRAME-1 (the Practice as a self-improving knowledge loop), and the stepping-back mechanism
+designed to live in the estate's general surfaces with the Attendant as its first user; and the
+designs to evaluate (working notes §7).
 
 ## Outcome
 
