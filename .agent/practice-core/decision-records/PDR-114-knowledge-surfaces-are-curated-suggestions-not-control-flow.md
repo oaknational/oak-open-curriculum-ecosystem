@@ -12,7 +12,7 @@ records are a projection to verify, not the source; this PDR is the routing-surf
 [PDR-098](PDR-098-doctrine-traction-firing-detection-response.md) (passive guidance loses at
 the action moment — the consumer of a knowledge surface is a judging agent, which is why a
 surface cannot *compel*);
-[PDR-046](PDR-046-layered-knowledge-processing.md) (the knowledge-flow staircase whose surfaces
+[PDR-046](PDR-046-layered-knowledge-processing.md) (the knowledge-loop staircase whose surfaces
 this PDR characterises).
 
 ## Context

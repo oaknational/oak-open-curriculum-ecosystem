@@ -21,7 +21,7 @@ and the `gates-must-be-citable` discipline (the failure mode this policy names).
 
 ## Context
 
-The Practice's knowledge flow requires agents to author and amend Practice
+The Practice's knowledge loop requires agents to author and amend Practice
 doctrine — PDRs, rules, patterns, skills, and the Core trinity — during dedicated
 consolidation sessions. A recurring over-caution reflex led agents to **invent**
 owner-pre-ratification gates for that authoring. The proximate instance
@@ -42,14 +42,14 @@ buffer drains on owner availability and gives the over-caution reflex a fig-leaf
 The owner corrected the reflex and stated the standing policy (2026-06-18): agents
 make **best efforts** in dedicated consolidation sessions; mistakes are accepted;
 **better-tomorrow over perfect-today**; Practice frictions surface through use and
-are fixed by the knowledge flow — **not** by owner-pre-ratification of each PDR.
+are fixed by the knowledge loop — **not** by owner-pre-ratification of each PDR.
 
 ## Decision
 
 In a **dedicated consolidation session**, the **primary conversation agent**
 authors and amends Practice doctrine (PDRs, rules, patterns, skills, and Core
 trinity surfaces) on **best effort, without owner pre-ratification of each
-change.** Mistakes are an accepted normal cost; the knowledge flow (PDR-014
+change.** Mistakes are an accepted normal cost; the knowledge loop (PDR-014
 capture → distil → graduate → enforce, plus the PDR-101 graduation quorum and
 ordinary reviewer dispatch) surfaces and corrects them.
 
@@ -64,7 +64,7 @@ Three boundaries keep this narrow and safe:
    scoping that survived the `owner-gated` purge): merge, plan-promotion / PR-merge,
    Sonar authorisation, `--no-verify`, and fitness-limit raises remain
    owner-gated. Those are *action-authority* controls, a different axis from
-   *knowledge-flow doctrine authoring*. This PDR governs only the latter.
+   *knowledge-loop doctrine authoring*. This PDR governs only the latter.
 
    **The 2026-06-16 list also named "Core-edit" — this PDR disambiguates it, it does
    not silently keep it.** "Core-edit" fused two senses the 2026-06-16 wording left
@@ -110,7 +110,7 @@ cite this PDR.
 - Some best-effort doctrine will be wrong and need correction. This is the cheaper
   failure: an un-drained buffer and a lesson that recurs every session
   (the cost the owner was paying) is worse than a corrected best-effort edit. The
-  knowledge flow exists precisely to catch and fix it.
+  knowledge loop exists precisely to catch and fix it.
 
   **The correction channel differs by session shape (scoping the safety argument).**
   This policy is only as safe as the check that follows it, and that check is
@@ -133,7 +133,7 @@ cite this PDR.
 ## Falsifiability
 
 Falsified if best-effort doctrine authoring in consolidation sessions produces a
-materially harmful Core change that the knowledge flow + PDR-101 quorum + ordinary
+materially harmful Core change that the knowledge loop + PDR-101 quorum + ordinary
 review fail to catch before it causes downstream damage — which would be evidence
 that per-amendment owner pre-ratification was load-bearing after all. Absent such
 evidence, the recurring cost of *not* draining (owner re-issuing the same

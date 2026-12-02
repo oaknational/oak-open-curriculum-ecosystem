@@ -8,7 +8,7 @@ pdr_kind: governance
 **Date**: 2026-05-04
 **Related**:
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge-flow — this PDR is the orchestration
+(consolidation and knowledge-loop — this PDR is the orchestration
 discipline applied during the consolidation flow);
 [PDR-022](PDR-022-governance-enforcement-scanners.md)
 (governance enforcement scanners — fitness diagnostics are one such

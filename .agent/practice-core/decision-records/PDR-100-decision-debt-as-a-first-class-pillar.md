@@ -20,7 +20,7 @@ first-class).
 
 ## Context
 
-The knowledge flow (`capture → distil → graduate → enforce`) is how the
+The knowledge loop (`capture → distil → graduate → enforce`) is how the
 repository learns across ephemeral agent sessions. The buffer between distil and
 graduate — the pending-graduations register — was the last place the Practice
 tolerated softness:

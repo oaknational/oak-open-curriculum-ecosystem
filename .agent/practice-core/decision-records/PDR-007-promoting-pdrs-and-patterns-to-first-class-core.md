@@ -206,7 +206,7 @@ Classification criterion for what belongs in `practice-core/patterns/`
    section, but the Decision is ecosystem-independent.
 2. **Engineering-substance, not Practice-governance** — if the
    substance is about how the Practice itself operates (review,
-   planning, consolidation, knowledge-flow discipline), it belongs
+   planning, consolidation, knowledge-loop discipline), it belongs
    as a PDR in `decision-records/`, not as a pattern. Practice-
    governance patterns ARE decisions about the Practice; they take
    the PDR shape.
@@ -236,7 +236,7 @@ repos grow their own host pattern memory surface against their own
 ecosystems.
 
 Patterns that describe **Practice-governance** (review discipline,
-planning discipline, knowledge-flow discipline, reviewer authority,
+planning discipline, knowledge-loop discipline, reviewer authority,
 etc.) are **not** pattern-shaped under this contract — they are
 decision-shaped and migrate to `decision-records/` as PDRs. The
 host-side pattern entries for those become pointers with
@@ -450,7 +450,7 @@ command — is identical to the pre-PDR-007 flow.
 
 ### Graduation ladder under the new shape
 
-The knowledge-flow ladder (field notes → distilled → patterns / ADRs /
+The knowledge-loop ladder (field notes → distilled → patterns / ADRs /
 principles) gains one clarified step at the top:
 
 ```text

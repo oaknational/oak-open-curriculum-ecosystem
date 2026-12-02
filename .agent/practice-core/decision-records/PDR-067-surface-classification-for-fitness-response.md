@@ -31,7 +31,7 @@ and the per-repo surface inventory the classification applies to).
 
 ## Context
 
-The Practice runs a knowledge-flow pipeline (capture, distil,
+The Practice runs a knowledge loop (capture, distil,
 graduate, enforce) across many surfaces. Each surface has fitness
 metrics (line counts, character counts, line lengths) that signal
 when the surface is under pressure. The recurring failure mode is

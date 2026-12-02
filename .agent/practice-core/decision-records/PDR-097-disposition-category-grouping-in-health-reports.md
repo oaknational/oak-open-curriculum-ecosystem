@@ -8,7 +8,7 @@ pdr_kind: pattern
 **Date**: 2026-06-15
 **Related**:
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(knowledge-flow discipline — disposition categories name where each surface sits
+(knowledge-loop discipline — disposition categories name where each surface sits
 in the flow, so the report routes curation work rather than only measuring it);
 [PDR-011](PDR-011-continuity-surfaces-and-surprise-pipeline.md)
 (continuity surfaces — the drainable-buffer category is the flow-control surface
@@ -51,7 +51,7 @@ catch-all so every surface lands in exactly one category.
 The grouping is a presentation of the same measurements, not a change to them:
 the severity view remains as a complementary cross-cut. And the category is a
 routing _signal_, never a licence to act on a file's content — buffer identity,
-drain order, and preservation duties are governed by the knowledge-flow
+drain order, and preservation duties are governed by the knowledge-loop
 discipline. Grouping never moves, renames, splits, or trims a surface.
 
 ## Consequences

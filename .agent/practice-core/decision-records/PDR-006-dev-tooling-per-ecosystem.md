@@ -11,7 +11,7 @@ adopting a stack).
 ## Context
 
 The Practice is stack-agnostic at the conceptual level: the principles,
-knowledge flow, exchange mechanism, and governance structure translate
+knowledge loop, exchange mechanism, and governance structure translate
 across languages and ecosystems. The templates in `practice-bootstrap.md`
 use TypeScript/Node.js as concrete examples and name the adaptation
 obligation (`*.unit.test.ts` becomes `*_test.go`, `test_*.py`, etc.).

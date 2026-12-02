@@ -35,7 +35,7 @@ consolidation flow (PDR-104).
 
 ## Context
 
-This estate's learning pipeline (PDR-014) runs at one speed: fast. A
+This estate's knowledge loop (PDR-014) runs at one speed: fast. A
 lesson is captured in the field notes, distilled, and graduated to a rule,
 skill clause, or validator — often within a day. This is a strength for
 operational lessons: the pipeline's far end is _enforcement_, and lessons

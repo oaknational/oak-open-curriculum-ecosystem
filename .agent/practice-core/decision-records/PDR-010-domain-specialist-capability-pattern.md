@@ -64,7 +64,7 @@ simplicity must outrank external expertise when the question is
 A third observation: not every agent in the system is a reviewer.
 The roster includes **domain experts** that explore, advise, and
 review; **process executors** that drive Practice workflows (e.g.
-scaffolding new specialists, running the learning loop); and
+scaffolding new specialists, running the knowledge loop); and
 **narrow specialists** with fixed input/output contracts invoked
 agent-to-agent rather than by humans. Treating all three as
 "reviewers" conflates their knowledge shapes, their invocation
@@ -209,7 +209,7 @@ and must-read tier.
 **`process_executor`** drives workflows that produce or maintain
 Practice artefacts. Knows how to _do_ something, not just assess it.
 Runs infrequently but with outsized impact (e.g. scaffolding new
-specialists, driving the learning-loop graduation).
+specialists, driving the knowledge-loop graduation).
 
 **`specialist`** executes narrow, well-defined tasks with fixed input
 contracts. Invoked by other agents rather than by humans.

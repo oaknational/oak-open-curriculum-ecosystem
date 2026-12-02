@@ -247,7 +247,9 @@ unit).
   2026-07-28 entry above names it `wrap`, the name it had. The programme, its steps and the
   ruling that every session close enters through it are unchanged. In the origin estate
   `session-handoff` is now a reference of that skill and not a skill of its own; it remains
-  the programme's required continuity component.
+  the programme's required continuity component. §Mid-session re-grounding no longer gives
+  the re-grounding workflow a name: the origin estate holds its `go` skill as research, at
+  the owner's word of the same date.
 
 ## Context
 
@@ -723,7 +725,7 @@ structural cure the surprise-to-enforcement pipeline prefers.
 ### Mid-session re-grounding (complementary, not a continuity surface)
 
 Mid-session, when context accumulates and direction drifts, a
-re-grounding workflow (typically called `GO` or equivalent) serves as
+re-grounding workflow serves as
 an execution cadence — it re-reads the continuity contract, the
 active plan(s), and the immediate task, and re-enters a structured
 action/review loop.
@@ -733,7 +735,7 @@ It operates within a session; session-handoff operates at the session
 boundary; consolidation operates across sessions. Keep the three
 distinct.
 
-### Inter-session learning loop
+### Inter-session knowledge loop
 
 The continuity surfaces are embedded in the larger self-reinforcing
 improvement loop. Continuity is the mechanism by which **work →

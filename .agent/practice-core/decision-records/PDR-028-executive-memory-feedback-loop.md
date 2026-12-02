@@ -16,7 +16,7 @@ the equivalent rule under their own canonical rule path.
 (the surprise pipeline — executive-memory drift is a form of
 surprise that must enter the pipeline);
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge flow — the loop back into active/
+(consolidation and knowledge loop — the loop back into active/
 memory is a consolidation input);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads and sessions — drift capture happens within a session
@@ -34,7 +34,7 @@ accumulation signal so both surfaces stay scan-reliable).
 A Practice-bearing repo typically organises agent memory into
 distinguishable modes. A three-mode arrangement is:
 
-- **Active memory** — learning loop (field notes / distilled /
+- **Active memory** — knowledge loop (field notes / distilled /
   patterns): continuous capture during sessions, fitness-governed
   rotation.
 - **Operational memory** — continuity / session-resume state:
@@ -46,7 +46,7 @@ distinguishable modes. A three-mode arrangement is:
   session.
 
 Active and operational memory have obvious feedback loops. Active
-memory *is* the learning loop (capture → distil → graduate →
+memory *is* the knowledge loop (capture → distil → graduate →
 enforce); operational memory is refreshed every session-handoff;
 both have explicit rituals that produce writes.
 
@@ -361,7 +361,7 @@ the Core package and activates on first consolidation.
 This PDR does not mandate a three-mode arrangement of memory.
 It assumes the host repo *has* an executive-memory mode or
 equivalent concept (a stable catalogue tier distinct from the
-learning-loop tier and the continuity tier). A host repo with a
+knowledge-loop tier and the continuity tier). A host repo with a
 different memory layout can still apply the decision: the
 convention attaches to "any catalogue surface consulted rather
 than internalised", regardless of the enclosing taxonomy.
@@ -389,6 +389,6 @@ together.
 
 Like other PDRs in the continuity family, this PDR's substance
 is a candidate for eventual graduation into `practice.md`
-(Knowledge Flow section) once the convention has been exercised
+(Knowledge Loop section) once the convention has been exercised
 across multiple cross-repo hydrations. Graduation marks the
 PDR `Superseded by <Core section>` and retains it as provenance.

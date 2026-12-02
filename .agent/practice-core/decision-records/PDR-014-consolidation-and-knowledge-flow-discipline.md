@@ -2,7 +2,7 @@
 pdr_kind: governance
 ---
 
-# PDR-014: Consolidation and Knowledge-Flow Discipline
+# PDR-014: Consolidation and Knowledge-Loop Discipline
 
 **Status**: Accepted
 **Date**: 2026-04-18
@@ -24,7 +24,7 @@ staircase).
 
 ## Context
 
-The knowledge flow (field notes → distilled → permanent docs / patterns /
+The knowledge loop (field notes → distilled → permanent docs / patterns /
 PDRs) is the mechanism by which ephemeral session learning becomes
 stable Practice. Consolidation is the workflow that operates the
 flow. Three disciplines emerged as load-bearing for consolidation
@@ -62,7 +62,7 @@ quality:
    has already been processed. Reading those archives later as a
    corpus can reveal patterns no earlier pass could see: long-wave
    failure modes, overfit doctrine, repeated graduation bottlenecks,
-   and learning-loop throughput problems.
+   and knowledge-loop throughput problems.
 
 Underlying cause: consolidation's value depends on four qualities —
 cross-session breadth, archive-scale hindsight, full-weight
@@ -225,7 +225,7 @@ may travel again when its shape changes.
 
 ### Knowledge artefact roles
 
-These roles define the process foundation for the learning loop. They
+These roles define the process foundation for the knowledge loop. They
 are content roles, not necessarily file names; one file may hold more
 than one role during transition, but settled permanent homes should
 make the primary role explicit.
@@ -692,3 +692,20 @@ as the future boundary.
 **Scope**. Governance clarification plus command-rubric backing. No
 new always-applied rule or automated scanner. The operational firing
 point lives in the consolidation command.
+
+### 2026-12-02 — The loop is named the knowledge loop
+
+**Context**. The owner ruled on 2026-12-02: "we will use "knowledge loop"
+everywhere. There may be other names, but all should be replaced with
+knowledge loop". This record and its neighbours had called the same loop
+the knowledge flow, the learning loop and the knowledge-flow pipeline.
+
+**Changes**.
+
+1. This record's title is "Consolidation and Knowledge-Loop Discipline".
+   Its file name is unchanged, so links to it hold.
+2. Present-tense prose here and across the decision records says
+   "knowledge loop". Dated entries in this log, quotations and the names
+   of files and threads keep the words they were written with.
+
+**Scope**. A name. The stages, roles, routing and triggers are unchanged.

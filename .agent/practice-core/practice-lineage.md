@@ -66,10 +66,10 @@ independently; always compare content, not position, when integrating incoming m
 The Practice adapts to the scope of its context — this is one axis of how it evolves across repos.
 
 **POC (days to weeks)**: Inline agents. Simplified gates. No layered composition, no ADR
-infrastructure, no full learning loop. Metacognition and field notes retained. 3 agents:
+infrastructure, no full knowledge loop. Metacognition and field notes retained. 3 agents:
 code-expert, test-expert, type-expert.
 
-**Production (months to years)**: Layered agent architecture. Full specialist roster. Learning loop
+**Production (months to years)**: Layered agent architecture. Full specialist roster. Knowledge loop
 (field notes -> distilled -> rules). ADR infrastructure. Full quality gate sequence.
 
 ## Practice Maturity
@@ -242,7 +242,7 @@ abstraction).
 **Practice Decision Records (PDRs)** live in
 `.agent/practice-core/decision-records/` and travel with the Core
 package. Pattern-shaped governance (reviewer discipline, planning
-discipline, knowledge-flow discipline, etc.) takes ordinary PDR
+discipline, knowledge-loop discipline, etc.) takes ordinary PDR
 shape; ecosystem-agnostic engineering patterns take PDR shape with
 `pdr_kind: pattern`.
 

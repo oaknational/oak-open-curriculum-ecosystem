@@ -7,7 +7,7 @@
 
 ## Context
 
-The Practice has a well-established knowledge-flow pipeline: field notes
+The Practice has a well-established knowledge loop: field notes
 capture ephemeral session observations; `distilled.md` refines them into
 rules; permanent documents (ADRs, governance docs, READMEs, TSDoc)
 graduate the settled content; rules and always-applied directives
@@ -41,7 +41,7 @@ own rationale became the inaugural entry.
 ## Decision
 
 **Explorations are a durable design-space tier in the Practice's
-knowledge flow, sitting sideways between field notes and ADR.**
+knowledge loop, sitting sideways between field notes and ADR.**
 
 An exploration is:
 
@@ -97,7 +97,7 @@ Every exploration carries:
 5. Informs — the ADR / plan / decision this feeds into if known.
 6. References — external sources cited.
 
-### Relationship to the knowledge flow
+### Relationship to the knowledge loop
 
 ```text
 work → field notes → distilled → permanent docs → rules
@@ -150,7 +150,7 @@ a host-repo convention.
    concrete observation. The innovation came from actual friction,
    not aesthetic refinement.
 
-4. **It strengthens the existing knowledge flow.** Without
+4. **It strengthens the existing knowledge loop.** Without
    explorations, the flow is `field notes → distilled → ADR`, and ADRs
    have to either carry the evidence trail themselves (making them
    heavy) or omit it (losing the reasoning). Explorations absorb that
@@ -181,7 +181,7 @@ a host-repo convention.
 **Accepted cost**:
 
 - One more tier in the documentation hierarchy. The cost is justified
-  by the knowledge-flow correctness: previously, option-weighing work
+  by the knowledge-loop correctness: previously, option-weighing work
   either burdened plans, overloaded ADRs, or disappeared.
 
 ## Notes

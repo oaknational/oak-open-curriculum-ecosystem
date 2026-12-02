@@ -18,7 +18,7 @@ fix retroactively).
 
 ## Context
 
-When the knowledge flow extracts a principle, pattern, rule, or example from the
+When the knowledge loop extracts a principle, pattern, rule, or example from the
 instances that produced it, the author chooses a level of abstraction. Two
 failure modes bracket the choice. **Over-specific**: the extracted form carries
 the accidental detail of its first observation — a particular tool, repo, or
@@ -50,7 +50,7 @@ of the artefact's design, chosen deliberately and recorded.
 
 ## Consequences
 
-- The knowledge flow's output is sharper: lessons fire in every context their
+- The knowledge loop's output is sharper: lessons fire in every context their
   underlying force applies to, and stop being re-learned per surface.
 - The transplantation cost falls: fewer ecosystem-specific orphans survive into
   the portable corpus for a later transplant to fix retroactively.

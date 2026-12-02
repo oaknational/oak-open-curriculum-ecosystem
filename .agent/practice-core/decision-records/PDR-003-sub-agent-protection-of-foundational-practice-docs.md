@@ -76,7 +76,7 @@ working with — retains full authority over these documents. In dedicated
 consolidation sessions the primary agent authors and amends on **best effort
 without per-change owner pre-ratification**
 ([PDR-104](PDR-104-best-effort-doctrine-authoring-in-consolidation.md)); the
-owner's review runs through the knowledge flow (PDR-014) and the kept
+owner's review runs through the knowledge loop (PDR-014) and the kept
 action-authority / safety gates, not a pre-approval of each substantive edit. The
 sub-agent prohibition above is unchanged by that policy.
 

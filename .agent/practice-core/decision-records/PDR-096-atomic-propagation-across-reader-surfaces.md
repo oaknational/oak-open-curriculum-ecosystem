@@ -15,7 +15,7 @@ propagation layer);
 (mechanical firing moments — the durable cure for the recurrence is a mechanical
 reader-surface enumeration, not author vigilance);
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(knowledge-flow discipline — this PDR governs how one change moves across the
+(knowledge-loop discipline — this PDR governs how one change moves across the
 surfaces the flow has produced).
 
 ## Context

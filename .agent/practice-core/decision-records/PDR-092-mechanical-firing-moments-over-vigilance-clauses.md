@@ -9,7 +9,7 @@ register walk, with the balanced shape recorded there)
 **Date**: 2026-06-12
 **Related**:
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge-flow discipline — this PDR governs the
+(consolidation and knowledge-loop discipline — this PDR governs the
 *shape* chosen at the graduation step PDR-014 routes);
 [PDR-038](PDR-038-stated-principles-require-structural-enforcement.md)
 (stated principles require structural enforcement — the same insight at

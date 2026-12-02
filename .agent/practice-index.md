@@ -206,7 +206,7 @@ this repo's day-to-day:
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
 | [PDR-005](practice-core/decision-records/PDR-005-wholesale-practice-transplantation.md)          | Wholesale Practice transplantation (the sibling estate's genesis) |
 | [PDR-009](practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md) | Canonical-first cross-platform architecture              |
-| [PDR-014](practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md) | Consolidation and knowledge-flow discipline              |
+| [PDR-014](practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md) | Consolidation and knowledge-loop discipline              |
 | [PDR-018](practice-core/decision-records/PDR-018-planning-discipline.md)                         | Planning discipline                                      |
 | [PDR-049](practice-core/decision-records/PDR-049-memory-and-state-file-merge-semantics.md)       | Memory and state file merge semantics                    |
 | [PDR-072](practice-core/decision-records/PDR-072-knowledge-curation-as-autonomic-learning.md)    | Knowledge curation as autonomic learning                 |

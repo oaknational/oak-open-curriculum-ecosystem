@@ -8,7 +8,7 @@ pdr_kind: governance
 **Date**: 2026-05-07
 **Related**:
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge-flow discipline);
+(consolidation and knowledge-loop discipline);
 [PDR-038](PDR-038-stated-principles-require-structural-enforcement.md)
 (doctrine needs structural enforcement);
 [PDR-044](PDR-044-memetic-immune-system.md)

@@ -6,6 +6,41 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-02 — the knowledge loop, with the checkpoint in it
+
+- **One name.** At the owner's ruling of 2026-12-02: "we will use "knowledge loop"
+  everywhere. There may be other names, but all should be replaced with knowledge loop". The
+  Core had called it the knowledge flow, the learning loop and the knowledge-flow pipeline.
+  `practice.md` (§The Knowledge Loop, formerly §The Knowledge Flow), `practice-bootstrap.md`,
+  `practice-lineage.md`, `index.md`, `README.md` and 29 decision records now say "knowledge
+  loop". PDR-014's title changes and its file name does not; it carries a dated amendment.
+  Dated entries, quotations, `provenance.yml` and file and thread names keep their words.
+- **The checkpoint has a place in the loop.** The owner, 2026-12-02: "the concept of a
+  checkpoint, and its place in the wider learning loop/knowledge loop" matters, and "the
+  documentation about the Practice should be updated to express that and to not contradict
+  it". `practice.md` §The Knowledge Loop now states the loop's three acts: field notes as
+  the continuous record, a checkpoint as the invoked capture at a session's end or a risky
+  boundary, and graduation as the refinement into durable homes. The capture stage of the
+  cycle diagram names both field notes and checkpoint.
+- **`session-handoff` and `go` are no longer named as skills.** The owner, 2026-12-02:
+  "Session-handoff doesn't matter any more" and ""Go" as a skill is just an interesting
+  piece of research now ... it need not be mentioned in the Practice". The bootstrap skill
+  table lists `checkpoint` where it listed `session-handoff`; the continuity contract and
+  verification checks name `checkpoint` and start-right as the workflows that must point at
+  the continuity host; the session-entry list drops `go`; PDR-011 no longer names a
+  re-grounding workflow. Decision records that describe the handoff as the checkpoint's
+  continuity component are unchanged.
+- **What a receiving repository does:** the bootstrap table of skills a repository must
+  provide now lists `checkpoint` and not `session-handoff`. A repository whose close skill
+  is `session-handoff` provides a `checkpoint` skill that runs the whole close PDR-011's
+  2026-07-28 amendment requires: work-safety verification, the continuity capture its
+  `session-handoff` does, conditional consolidation, and the context-loss scan repeated to
+  a fixed point. Renaming `session-handoff` alone is not enough. The `checkpoint` skill
+  points at the continuity host. A link to
+  `practice.md#the-knowledge-flow` must become `#the-knowledge-loop`, and a link to
+  `practice-bootstrap.md#connection-to-the-learning-loop` must become
+  `#connection-to-the-knowledge-loop`.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-02 — skill names follow the reference instance
 
 - At the owner's ruling of 2026-12-02 that the Core is updated as each skill rename or
