@@ -11,7 +11,7 @@ description: "Fold the coordination branch to main and rotate to a successor, or
 
 ## Applicability
 
-Fold the live coordination branch to main and rotate — the full converge-and-rotate ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line, full-condition merge, day-stamped successor cut, branch-labelled surface refresh, rotation broadcast, and a wrap-not-closeout loss scan. Invoked when the rotation rule's 72-hour trigger is reached and rotating now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold and rotate", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main and rotate — the full converge-and-rotate ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line, full-condition merge, day-stamped successor cut, branch-labelled surface refresh, rotation broadcast, and a checkpoint-not-closeout loss scan. Invoked when the rotation rule's 72-hour trigger is reached and rotating now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold and rotate", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
 Executes the converge-and-rotate shape whose doctrine lives in
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
@@ -332,9 +332,9 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
     sentence that was true when it was written ("one review round" survived
     into a fold that took three, caught before posting, 2026-09-17).
 
-## Wrap-not-closeout
+## Checkpoint-not-closeout
 
-11. The ceremony doubles as the durability wrap at a NON-terminal
+11. The ceremony doubles as the durability checkpoint at a NON-terminal
     boundary: finish with a loss scan — `git status` clean, no unpushed
     refs, the successor's draft PR open, field notes and seated block current —
     with monitors up and the

@@ -5,7 +5,7 @@ import { pricePullRequest, type PricingInput } from './price.js';
 /**
  * `review-cost survey`: every pull request updated since a date, any state,
  * priced as the gate prices it — one line per pull request, a table for the
- * review-cost ledger the wrap appends to, never a refusal. Post-merge reviews
+ * review-cost ledger the checkpoint appends to, never a refusal. Post-merge reviews
  * and comments are in the count: the recording is read at survey time. A pull
  * request whose commits this checkout does not hold (a fork's, a closed one
  * never fetched) is a row that says so, never an abort of the survey.

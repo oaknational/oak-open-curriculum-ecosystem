@@ -282,7 +282,7 @@ acceptance criteria authored before the landing, a live todo for a merged
 PR, a recipe without its operands and a continuity pointer at the previous
 seat's step are each a statement of a state the tree does not hold, and a
 per-push reviewer finds one per round (four rounds on one lane's records,
-2026-09-07). Land a lane's records once, at its wrap, with every status
+2026-09-07). Land a lane's records once, at its close, with every status
 line past tense and everything else as declared next steps.
 
 A tracked continuity record never forecasts the pull request that carries
