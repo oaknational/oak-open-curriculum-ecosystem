@@ -35,7 +35,7 @@ The Practice's knowledge-flow pipeline has four stages:
 
 - **Capture** — observation, surprise, correction surfaced in a
   session.
-- **Distil** — substance extracted from the per-session napkin to
+- **Distil** — substance extracted from the per-session field notes to
   the cross-session distilled-memory surface.
 - **Graduate** — substance promoted from memory to durable
   doctrine (rules, decision records, governance docs).

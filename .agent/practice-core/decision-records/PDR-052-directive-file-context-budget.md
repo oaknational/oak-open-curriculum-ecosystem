@@ -57,7 +57,7 @@ queued directive work and carries on with other work (PDR-063
 The rule has three operational corollaries:
 
 1. **Sequencing**. Directive-file work is the FINAL step of any
-   consolidation pass. The processing order is *napkin → other capture
+   consolidation pass. The processing order is *field notes → other capture
    surfaces (experience, comms-events, plugin buffers) → `distilled.md`
    → `pending-graduations.md` → directive files*. The earlier surfaces
    are processed first so that, by the time directive editing is

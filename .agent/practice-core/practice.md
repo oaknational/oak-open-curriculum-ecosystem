@@ -94,7 +94,7 @@ partial, or hand-wavy systems.
 **Concepts are the unit of exchange.** The Practice learns, teaches, compares,
 and evolves at the concept level — not the file level, not the name level.
 Every major Practice mechanism is an expression of this principle. The
-knowledge flow extracts concepts from instances: the napkin captures what
+knowledge flow extracts concepts from instances: the field notes capture what
 happened, distillation extracts the reusable understanding, graduation places
 it where everyone benefits. Metacognition extracts concepts from thoughts: the
 recursive layers produce insights that are themselves concepts about the work.
@@ -194,7 +194,7 @@ both.
 
 ```mermaid
 graph LR
-    W[Work] -->|"mistakes &<br/>discoveries"| C["Capture<br/><i>napkin</i>"]
+    W[Work] -->|"mistakes &<br/>discoveries"| C["Capture<br/><i>field notes</i>"]
     C -->|"~500 lines"| R["Refine<br/><i>distilled</i>"]
     R -->|"settled patterns"| G["Graduate<br/><i>permanent docs</i>"]
     R -->|"proven abstractions"| P[Code Patterns]
@@ -207,18 +207,18 @@ graph LR
 
 | Stage        | Artefact                                | Audience                                | Fitness governor                                                                                  |
 | ------------ | --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **Capture**  | Napkin                                  | Current session                         | ~500 lines → distillation                                                                         |
+| **Capture**  | Field notes                                  | Current session                         | ~500 lines → distillation                                                                         |
 | **Refine**   | Distilled learnings                     | Future agents                           | ~200 lines → extraction to permanent docs                                                         |
 | **Graduate** | ADRs, governance docs, READMEs, TSDoc   | Everyone — humans and agents            | Per-file fitness frontmatter → split by responsibility                                            |
 | **Enforce**  | Rules, directives, always-applied rules | All agents, automatically               | `fitness_line_target`/`fitness_line_limit` frontmatter on directives (three-zone fitness model)    |
 | **Inform**   | Code patterns                           | Engineers facing a recognised situation  | Barrier: broadly applicable, proven, recurring, stable. Practice-relevant patterns may travel via the exchange pack |
 | **Explore**  | Design-space explorations               | Future decision-makers (human + agent)   | Host-repo fitness on the explorations file; stable `active` / `informed-adr-<N>` / `informed-plan-<name>` / `superseded-by-<ref>` status lines |
 
-Not everything in the napkin survives distillation, and not everything distilled graduates to
+Not everything in the field notes survives distillation, and not everything distilled graduates to
 permanent documentation. Each transition raises the bar. Explorations sit **sideways** — they are
 option-weighing design-space documents between observation and decision. An exploration may inform
 an ADR, inform a plan, or remain `active` indefinitely pending a triggering event. They are
-durable (unlike napkin) and structured (unlike chat), and their conclusions graduate to ADRs or
+durable (unlike field notes) and structured (unlike chat), and their conclusions graduate to ADRs or
 plans — the exploration file remains as the reasoning trail the decision cites. The
 consolidation workflow drives graduation — it checks which distilled
 entries have settled into permanent Practice artefacts and moves them to
@@ -229,7 +229,7 @@ their discoverable permanent home.
 Every stage has a governor that prevents unbounded growth. Without these, the knowledge flow
 simply moves the accumulation problem downstream.
 
-- **Napkin** → ~500 lines triggers distillation (via the consolidation workflow): extract
+- **Field notes** → ~500 lines triggers distillation (via the consolidation workflow): extract
   high-signal patterns, archive the rest
 - **Distilled** → target <200 lines; the primary reduction mechanism is extracting settled
   entries to permanent docs, not compression
@@ -298,7 +298,8 @@ then choose the home.
 
 ### Artefact Locations
 
-- **Napkin** — `.agent/memory/active/napkin.md` — written continuously during every session
+- **Field notes** — `.agent/memory/active/field-notes.md` — written continuously during every
+  session
 - **Distilled** — `.agent/memory/active/distilled.md` — curated rulebook, read at session start
 - **Pattern instances (repo-local)** — `.agent/memory/active/patterns/` — specific,
   ecosystem-grounded instances of engineering patterns proven in the host repo
@@ -352,7 +353,7 @@ graph LR
 ```
 
 - **Skills** (`.agent/skills/`) — canonical skill definitions providing session workflows
-  (start-right-quick, start-right-thorough, go) and passive capabilities (napkin,
+  (start-right-quick, start-right-thorough, go) and passive capabilities (field notes,
   patterns, etc.). Platform adapters in `.cursor/skills/`,
   `.agents/skills/`, etc. are thin wrappers pointing to the canonical skills
 - **Continuity host** — one explicit surface must carry the live continuity
@@ -371,7 +372,7 @@ graph LR
   Timestamps in collaboration state are UTC ISO 8601 with trailing `Z`;
   owner-local time is prose context only.
   The shared-state contract: claims surface coordination, never refuse
-  entry. Shared-state knowledge surfaces (napkin, distilled, patterns,
+  entry. Shared-state knowledge surfaces (field notes, distilled, patterns,
   thread records, repo-continuity, comms log, conversations, escalations,
   claims) are ALWAYS writable and ALWAYS commit-includable regardless of
   any active claim — deliberate anti-log-jam tradeoff. The commit queue /
@@ -411,7 +412,7 @@ graph LR
 | `.agent/directives/`                                                       | Principles, rules, and operational directives                                                                                                                   |
 | `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
 | `.agent/plans/`                                                            | Work planning — active, paused, archived, research, and optional supporting templates                                                                           |
-| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — learning loop (napkin, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
+| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — learning loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, advisory commit queue, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
 | `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |
 | `.agent/skills/`                                                           | Canonical skills — session workflows and passive capabilities (platform-agnostic)                                                                               |
@@ -540,7 +541,7 @@ The Practice is designed to be discoverable through use. `AGENT.md` links to
 structure the work, plans provide execution detail, and quality gates
 validate the output. Where installed, sub-agents review work against the
 same rules that guided its creation.
-The napkin captures what went wrong, distillation extracts rules, and the rules
+The field notes capture what went wrong, distillation extracts rules, and the rules
 prevent repetition.
 
 This self-teaching chain is recursion as method. Each layer reads the prior

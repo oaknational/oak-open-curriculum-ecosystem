@@ -52,7 +52,7 @@ silently misdirect the next agent.
 
 **Repo → Core (feedback).** The session's learning must reach the
 Practice, or the Practice stagnates. This is the knowledge flow
-(napkin → distilled → graduated to PDRs / patterns / trinity
+(field notes → distilled → graduated to PDRs / patterns / trinity
 amendments), the upstream review (session learning contradicts or
 refines existing Core substance), and the practice exchange (incoming
 plasmids from other repos in the network). Without feedback
@@ -155,7 +155,7 @@ these, the Practice stagnates.
 
 | Surface | Role |
 |---|---|
-| **Capture surface** | Session-local observation storage (napkin or equivalent) — where surprises, corrections, and Practice/tooling feedback land at the moment they occur |
+| **Capture surface** | Session-local observation storage (field notes or equivalent) — where surprises, corrections, and Practice/tooling feedback land at the moment they occur |
 | **Refinement surface** | Settled rules distilled from captures (distilled.md or equivalent) — read at session start |
 | **Graduation workflow** | Consolidate-docs or equivalent — the workflow that moves substance from ephemeral to permanent surfaces (PDRs, patterns, trinity amendments) |
 | **Upstream Core review** | The consolidate-docs step that reads existing Core content against current practice and surfaces refinement candidates (contradictions, extensions, refinements, supersessions, drift) |
@@ -194,7 +194,7 @@ Mechanisms that protect the Practice from specific failure modes.
 |---|---|---|
 | **Owner-edited foundations** | PDR-003 | Sub-agents damaging dense, cross-referenced foundational docs via scoped edits |
 | **Deliberate cross-document reinforcement** | PDR-002 | Consolidation/fitness passes mechanically deduplicating intentional pedagogical repetition |
-| **Explorations tier** | PDR-004 | Design-space work being lost between session-ephemeral (napkin) and committed (ADR/PDR) |
+| **Explorations tier** | PDR-004 | Design-space work being lost between session-ephemeral (field notes) and committed (ADR/PDR) |
 
 ### Verification: the Practice ensures its own integrations exist
 

@@ -226,7 +226,7 @@ failure-mode to observable state**, and owner can ratify or override.
 - Capture-and-tag failure-modes from the live session (the comms-event tag namespace's tags)
 - Pre-ground on slices already named in the comms stream — queued, pre-positioned, or owner-stated as imminent (read substrate authority)
 - Draft reviewer briefs for known-pending review work
-- Update napkin with worked instances
+- Update field notes with worked instances
 - Read recent comms forward for broad-awareness signal
 
 **Pattern-creation is NOT authorised standby work**: inventing PDRs,
@@ -354,7 +354,7 @@ This PDR is doctrine. Implementation surfaces emerge from it:
 - **Substrate-observer-of-record** discharge: Directors should be
   using the comms-event tag namespace's `tags: ["failure-mode"]` and `tags: ["behaviour-note"]`
   in real time for substrate moments. The graduation surfaces for
-  these tagged events are napkin + distilled.md per the tag-namespace
+  these tagged events are field notes + distilled.md per the tag-namespace
   decision's §"Skill amendments" closeout discipline.
 - **Autonomy primitives P1-P4** each require their own pending-
   graduations entries; second-instance + cure-design evidence needed
@@ -376,5 +376,5 @@ This PDR is doctrine. Implementation surfaces emerge from it:
   (this — effectiveness as mind-coherence)
 - Handoff record carrying the worked-instance evidence:
   `.agent/state/collaboration/handoffs/director-role-handoff-2026-05-23-velvet-to-next.md`
-- Napkin entry capturing the cross-window observations:
-  `.agent/memory/active/napkin.md` (2026-05-23 entries)
+- Napkin entry capturing the cross-window observations (2026-05-23 entries), now in
+  the archived rotation `.agent/memory/active/archive/napkin-2026-05-24-shaded-silencing-dusk.md`

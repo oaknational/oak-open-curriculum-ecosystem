@@ -95,7 +95,7 @@ continuity unit).
     every session, not periodic graduation passes.
   This composes with the existing 2026-04-29 absolute-capture
   amendment: capture happens at the moment of the surprise; closure
-  graduates the captured substance into napkin → distilled →
+  graduates the captured substance into field notes → distilled →
   rules/governance before the session ends.
 
 - **2026-04-29 amendment — knowledge preservation is absolute and is
@@ -103,7 +103,7 @@ continuity unit).
   claude-code / claude-opus-4-7-1m; owner-directed graduation during
   the 2026-04-29 deep consolidation pass after the napkin SKILL,
   consolidate-docs, and respect-active-agent-claims rule were
-  sharpened).** Writing to shared-state knowledge surfaces (napkin,
+  sharpened).** Writing to shared-state knowledge surfaces (field notes,
   distilled, patterns, thread records, repo-continuity, comms log,
   conversations, escalations, claims, repo-continuity Pending-
   Graduations Register, and any other surface that records what
@@ -137,7 +137,7 @@ continuity unit).
 
   Surfaces operationalising this (host-local; bridged via the
   practice-index Memory and Patterns, Rules, and Commands and skills
-  sections): the host's `napkin` skill §Knowledge Preservation Is
+  sections): the host's `field-notes` skill §Knowledge Preservation Is
   Absolute; the host's `consolidate-docs` command §Learning
   Preservation Overrides Fitness Pressure; the host's
   `respect-active-agent-claims` rule §Shared-state always writable

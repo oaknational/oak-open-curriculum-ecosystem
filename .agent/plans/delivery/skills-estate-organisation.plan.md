@@ -477,8 +477,9 @@ moving and the check is the plain one: no more than 35.
   (`field-notes-always-active`) and every live path citation; then the
   vocabulary in live doctrine. Dated history keeps its words, and archived
   rotations keep the file names they were written with. Practice Core
-  follows as its own change: the owner ruled (2026-12-02) "It's a Core
-  change, and I approve it". Not changed, and open for the owner: the
+  was renamed as its own change, with a Core changelog entry: the owner
+  ruled (2026-12-02) "It's a Core change, and I approve it". Not
+  changed, and open for the owner: the
   evidence kind `napkin` in the claims schema, which live state records
   carry; the contract identifier `memory-active-napkin` in the
   memory-state manifest; the corpus-analysis tooling and its report

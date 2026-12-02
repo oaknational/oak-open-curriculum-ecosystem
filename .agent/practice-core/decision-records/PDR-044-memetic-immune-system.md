@@ -157,7 +157,7 @@ A fingerprint exits the registry when:
   rate; refining is preferred to retiring; retiring is the last resort).
 
 Fingerprints are not retired silently; a retirement is itself a
-doctrinal act recorded in the napkin or distilled.
+doctrinal act recorded in the field notes or distilled.
 
 ### 2026-05-21 amendment — refusal vs approval
 
@@ -306,7 +306,7 @@ not as a platform-specific reviewer.
   established at consolidation time. Refine the fingerprint or
   surface for re-derivation.
 - A near-miss is reported and not captured as a vaccination sample.
-  Capture is owed; route via the napkin → pending-graduations →
+  Capture is owed; route via the field notes → pending-graduations →
   fingerprint pipeline.
 
 ## Worked Instances

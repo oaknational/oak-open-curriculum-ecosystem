@@ -112,7 +112,7 @@ efficient or appropriate, and every repository of a family shares it. The **cont
 binds the family layer to one host: the package scope and workspaces, the product's tasks, the
 required checks beyond the family's, deployment, the host's reviewers, rules and decision
 records, the operator's profile. The **accumulated** layer is what an instance accrues as it
-runs and learns from: the napkin, the registers, claims, comms, handoffs, plan nodes, reports,
+runs and learns from: the field notes, the registers, claims, comms, handoffs, plan nodes, reports,
 experience; it is created empty in a new context and never transmitted. The **loop** is the set
 of mechanisms by which the accumulated layer becomes general, family or contextual (capture,
 distillation, graduation, enforcement by gates and reviewers) and by which one instance's
@@ -136,7 +136,7 @@ machine-local is contextual. The axis adds one distinction the layers need.
 | Language-wide (today, TypeScript) | the binding of each Practice-wide contract to one ecosystem: gate names, test conventions, the tooling's implementation | the entity, as a binding beside the contract it binds |
 | Repo-local, the installed Practice, authored | the bridge index, the bindings this host chooses (bot identity, package scope, default branch, claim areas, adaptation level, the platforms enabled), the adoption record and its deliberate omissions, repo-local extensions | the repository |
 | Repo-local, the installed Practice, rendered | the canonical content and the platform adapters, rendered from the pinned revision and committed, checked against the pin | the repository, derived |
-| Repo-local, the installed Practice, instances | every state and memory instance: claims, comms, handoffs, continuity records, napkin, registers, experience, plans | the repository |
+| Repo-local, the installed Practice, instances | every state and memory instance: claims, comms, handoffs, continuity records, field notes, registers, experience, plans | the repository |
 | Repo-local, the host | product code, content, product decision records, product docs and tests, and the gates the host exposes for the Practice to stand on | the repository |
 | Machine-local | the operator profile (PDR-141) | the home directory |
 
@@ -167,7 +167,7 @@ The loop is PDR-014's: capture, distil, graduate. The extraction changes where g
 and how a distilled claim reaches the entity, and nothing else about the loop.
 
 - **Capture stays at the edge, unchanged.** Observations are made where the Practice meets a
-  repository and a session: the napkin, the experience records, the friction register, the
+  repository and a session: the field notes, the experience records, the friction register, the
   learning signals. Each becomes, under PDR-119 (Proposed), an immutable event in that
   repository.
 - **Distillation stays at the edge.** It becomes PDR-119's render-time curation over the

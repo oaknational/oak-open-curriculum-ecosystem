@@ -176,7 +176,7 @@ its cure text gained a fourth generation — hardened after each recurrence, nev
 commit script). An owner re-raise of an already-homed rule is the same signal read from the
 owner's side: "please remind everyone that visual work must be validated visually as well
 as by other means" (2026-08-18), against `visual-verdicts-require-rendered-proof`, already
-in the rule estate. A napkin corpus measures recurrence and cannot measure extinction — a
+in the rule estate. A field-notes corpus measures recurrence and cannot measure extinction — a
 cured class leaves no entry when it stops firing — so the rate is a floor. These
 measurements select no mechanism (§Scope); they price the empty quadrant.
 

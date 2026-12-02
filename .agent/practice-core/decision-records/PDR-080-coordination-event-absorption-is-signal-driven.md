@@ -227,7 +227,7 @@ back-pressure. Each maps onto the coordination-event stream:
    pass can prioritise by metadata before reading bodies.
 3. **Producer doctrine-drafting in the buffer** — agents emitting
    long substantive content into coordination events instead of
-   writing directly to napkin or distilled-memory surfaces. The
+   writing directly to field notes or distilled-memory surfaces. The
    cure-direction is an emission-shape contract: events carry a
    short body and a pointer to the substantive artefact rather than
    the substance itself.

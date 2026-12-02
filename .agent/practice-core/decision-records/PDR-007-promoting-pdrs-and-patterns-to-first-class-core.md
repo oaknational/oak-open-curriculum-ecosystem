@@ -450,11 +450,11 @@ command — is identical to the pre-PDR-007 flow.
 
 ### Graduation ladder under the new shape
 
-The knowledge-flow ladder (napkin → distilled → patterns / ADRs /
+The knowledge-flow ladder (field notes → distilled → patterns / ADRs /
 principles) gains one clarified step at the top:
 
 ```text
-napkin (ephemeral)
+field notes (ephemeral)
   → distilled (settled, local)
     → memory/patterns (repo-specific patterns)    [local pool]
          → practice-core/patterns (universal)      [graduates on criterion]

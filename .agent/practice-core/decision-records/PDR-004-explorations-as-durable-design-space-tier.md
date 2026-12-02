@@ -7,8 +7,8 @@
 
 ## Context
 
-The Practice has a well-established knowledge-flow pipeline: napkin
-captures ephemeral session observations; `distilled.md` refines them into
+The Practice has a well-established knowledge-flow pipeline: field notes
+capture ephemeral session observations; `distilled.md` refines them into
 rules; permanent documents (ADRs, governance docs, READMEs, TSDoc)
 graduate the settled content; rules and always-applied directives
 enforce it.
@@ -17,7 +17,7 @@ Between observation and decision, a class of work existed with no home.
 Option-weighing analyses — "should we dual-export to a second telemetry
 backend?"; "which of these three event-schema shapes actually serves
 the downstream analytics?"; "how far does vendor X take us before we
-hit a gap?" — required more durability than a napkin entry and more
+hit a gap?" — required more durability than a field note and more
 specificity than a chat transcript, but were not ready to commit to an
 ADR-level decision.
 
@@ -41,11 +41,11 @@ own rationale became the inaugural entry.
 ## Decision
 
 **Explorations are a durable design-space tier in the Practice's
-knowledge flow, sitting sideways between napkin and ADR.**
+knowledge flow, sitting sideways between field notes and ADR.**
 
 An exploration is:
 
-- **Durable** (survives the session it emerged in, unlike napkin entries).
+- **Durable** (survives the session it emerged in, unlike field notes).
 - **Option-weighing** (compares multiple approaches with evidence,
   unlike refined rules which state the adopted stance).
 - **Research-shaped** (gathers evidence, cites external sources, names
@@ -61,7 +61,7 @@ An exploration is **not**:
 - A refined rule (that's `distilled.md` / patterns).
 - A committed decision (that's an ADR).
 - Execution instruction (that's a plan).
-- Session-internal observation (that's the napkin).
+- Session-internal observation (that's the field notes).
 
 ### Home convention
 
@@ -100,12 +100,12 @@ Every exploration carries:
 ### Relationship to the knowledge flow
 
 ```text
-work → napkin → distilled → permanent docs → rules
+work → field notes → distilled → permanent docs → rules
           ↓                       ↑
           └── explorations ───────┘
 ```
 
-Napkin captures observations; explorations weigh options; ADRs commit
+Field notes capture observations; explorations weigh options; ADRs commit
 decisions; plans execute. The exploration survives as the evidence
 trail the ADR or plan cites; it does not substitute for either.
 
@@ -151,7 +151,7 @@ a host-repo convention.
    not aesthetic refinement.
 
 4. **It strengthens the existing knowledge flow.** Without
-   explorations, the flow is `napkin → distilled → ADR`, and ADRs
+   explorations, the flow is `field notes → distilled → ADR`, and ADRs
    have to either carry the evidence trail themselves (making them
    heavy) or omit it (losing the reasoning). Explorations absorb that
    load correctly.

@@ -97,7 +97,7 @@ then stop".
 - No context reading stops a seat, hands its work over or starts a
   succession. A seat works through every threshold.
 - A seat keeps its records current as it goes (its continuity record,
-  its napkin, its claims), so that a compaction can land at any moment
+  its field notes, its claims), so that a compaction can land at any moment
   and lose nothing.
 - When the owner calls a compaction, the seat runs the compaction
   drill: records committed, processes stopped, claims kept, "ready for

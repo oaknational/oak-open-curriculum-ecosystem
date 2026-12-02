@@ -27,7 +27,7 @@ Two sibling decisions in the same bundle introduced
 plane-aware tags on distinct surfaces:
 
 - PDR-028 introduces **`Source plane: <plane>`** as an inline
-  tag in napkin-entry text, marking that an observation
+  tag in field-note text, marking that an observation
   *originated from* a particular plane of memory (typically
   executive; potentially others as the convention extends).
 - PDR-029 introduces **`cross_plane: true`** as a frontmatter
@@ -39,7 +39,7 @@ semantics:
 
 | Question | Answer by tag | Used at | Surface |
 | --- | --- | --- | --- |
-| Where did this observation come from? | `Source plane: <plane>` | Napkin-entry time (capture stage) | Inline text in active-memory surface |
+| Where did this observation come from? | `Source plane: <plane>` | Field-note time (capture stage) | Inline text in active-memory surface |
 | Which planes does this artefact touch? | `cross_plane: true` (and optionally `planes: [<plane>, <plane>]`) | Pattern-authoring time (graduation stage) | Frontmatter on a pattern or doctrine artefact |
 
 Without coordination, the vocabulary will fragment as more
@@ -68,7 +68,7 @@ require PDR amendment.**
 **Origin** — *where did this observation come from?*
 
 - **Canonical form**: `Source plane: <plane-name>` written inline
-  in the capture surface (napkin entry, correction record, or
+  in the capture surface (field note, correction record, or
   equivalent).
 - **Applies to**: capture-stage artefacts — content authored
   during a session that may later graduate into more durable
@@ -166,7 +166,7 @@ failure mode vocabulary standardisation is meant to prevent.
 ### Why inline for origin and frontmatter for span
 
 Origin tags are attached to **ephemeral, dense content**
-(napkin entries are short, many per session, authored fast).
+(field notes are short, many per session, authored fast).
 Inline tagging lets the capture be one line and keeps the tag
 colocated with the content it describes. Frontmatter would be
 overkill for a single-line entry and would fragment the flow

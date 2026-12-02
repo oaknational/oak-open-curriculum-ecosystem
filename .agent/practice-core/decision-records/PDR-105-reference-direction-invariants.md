@@ -48,7 +48,7 @@ more-volatile or more-specific target) is a defect.
 
 Ordered most-ephemeral to most-durable:
 
-1. Operational state (session capture, comms events, claims, the napkin)
+1. Operational state (session capture, comms events, claims, the field notes)
 2. Threads / next-session continuity records
 3. Plans (execution instructions; deletable once complete)
 4. Patterns and distillation buffers
