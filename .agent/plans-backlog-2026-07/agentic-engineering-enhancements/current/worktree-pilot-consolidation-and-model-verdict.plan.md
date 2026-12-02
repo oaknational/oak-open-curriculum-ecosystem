@@ -211,7 +211,7 @@ See [`../../../plans/templates/components/lifecycle-triggers.md`](../../../plans
 
 - **Session entry:** the Director rehydrates from the director brief (seat
   procedure + `CURRENT HANDOFF STATE`) and runs its readiness self-check before
-  claiming authority. An Implementer runs `start-right-quick` and reads its lane's
+  claiming authority. An Implementer runs `start-right-team` and reads its lane's
   handoff record first-hand.
 - **Work-shape declaration:** each session names its landing target (one PR or one
   clean handoff). The Director routes durable lanes, not real-time pickups.

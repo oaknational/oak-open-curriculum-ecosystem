@@ -328,7 +328,7 @@ Before beginning work and at the start of each phase:
 
 1. Record the work shape: executable repo plan; cross-cutting
    infrastructure work.
-2. Run `start-right-quick`; consult active claims and recent
+2. Run `start-right-team`; consult active claims and recent
    collaboration log entries. This plan touches the *coordination*
    substrate; collisions with peer work are particularly likely.
 3. Register active areas before edits — drivers under `scripts/`

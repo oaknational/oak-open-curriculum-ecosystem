@@ -742,7 +742,7 @@ After all six workstreams land and quality gates pass, run `/jc-consolidate-docs
 
 > See [Lifecycle Triggers component](../../../plans/templates/components/lifecycle-triggers.md).
 
-- **Start-right**: the executing session reads `start-right-quick`, the strategic source plan, and this plan body before WS1 opens.
+- **Start-right**: the executing session reads `start-right-team`, the strategic source plan, and this plan body before WS1 opens.
 - **Active-claim**: the executing session opens an active claim against `agent-tools/src/context-cost/**`, `agent-tools/src/bin/agent-tools-cli.ts`, `agent-tools/src/bin/agent-tools-cli-topics.ts`, and `agent-tools/package.json` before any edit.
 - **Decision-thread**: none expected. Every implementation choice is in §Settled Decisions; deviation requires a decision thread, not improvisation.
 - **Session-handoff**: after each landed cycle commit, refresh the agent-tooling thread record with the cycle id, commit SHA, and remaining cycle queue.

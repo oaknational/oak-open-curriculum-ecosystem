@@ -795,7 +795,7 @@ usage shows agents need, and remove fields that no entry needed.
 - `.agent/state/collaboration/closed-claims.archive.json` exists with
   empty `claims` array; consolidate-docs writes archived stale claims
   here (Wilma MAJOR-6).
-- A new agent at session-open who reads start-right-quick performs the
+- A new agent at session-open who reads start-right-team performs the
   claim check and (per the rule) does not proceed until they have
   consulted and decided how to coordinate; a single-agent case
   fast-paths without overhead.

@@ -205,7 +205,7 @@ Before beginning work and at the start of each phase:
 
 1. Record the work shape: executable repo plan; this is the
    lifecycle artefact.
-2. Run `start-right-quick`; consult active claims and recent
+2. Run `start-right-team`; consult active claims and recent
    collaboration log entries.
 3. Register active areas before edits; permanent-doc edits are
    cross-cutting and may collide with peer agents' work.

@@ -385,7 +385,7 @@ git diff --check
 
 ## Next Session Entry Point
 
-1. Apply `start-right-quick`.
+1. Apply `start-right-team`.
 2. Re-read ADR-166, ADR-154, and this plan.
 3. Start with Phase 1 owner ratification, not rule wiring; the 2026-07-15
    baseline is complete but must be cheaply re-verified before code changes.

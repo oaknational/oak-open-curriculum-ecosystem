@@ -144,7 +144,7 @@ its boundary), works-for-any-user-any-machine, and the durability hierarchy
 
 ## Resume map (refreshed 2026-07-31 ~13:10Z, mid-P3)
 
-Ground via start-right-quick; re-derive branch state first (`git status -sb`).
+Ground via start-right-team; re-derive branch state first (`git status -sb`).
 Seat: Ingot tracks Slag (be4ac9), claims d0ba8352 (curator, plan/memory) and
 79149dee (curator, graduation surfaces) both HELD. Fleet: Director Falcon
 hunts Flight (52841f) supportive watch; Badger guards Lair (88e358)

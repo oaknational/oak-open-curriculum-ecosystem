@@ -114,7 +114,7 @@ idea in two layers: **isolate the doing; centralise the awareness.**
   and the ci-and-test-efficiency thread; candidate is a forced pool/threads or
   `fileParallelism`/serialisation setting in `vitest.config.base.ts` or
   per-workspace), and CI timing. **Not** the MCP app, **not** `register-resources.ts`.
-- **First acts:** `start-right-quick`; locate the thread + top item + the exact
+- **First acts:** `start-right-team`; locate the thread + top item + the exact
   workaround; author the WS-A executable plan as its cycle-0.
 - **Evidence (value by measurement, not one green run):** before/after wall-clock
   timings on a host-health-aware basis; stability via K repeated full-suite runs
@@ -140,7 +140,7 @@ idea in two layers: **isolate the doing; centralise the awareness.**
   `.agent/skills/explain/SKILL-CANONICAL.md` as the single source of truth — do
   not duplicate the lens (respect the family-across-portability-seam, PDR-112 /
   ADR-202). **Not** Vitest config, **not** WS-A's surface.
-- **First acts:** `start-right-quick`; consult `mcp-expert` on resource
+- **First acts:** `start-right-team`; consult `mcp-expert` on resource
   annotations (`audience`, `priority`) and whether a resource can carry firing
   guidance; read `register-resources.ts`, the explain canonical, and the
   `documentation-resources` e2e tests; author the WS-B executable plan as cycle-0.

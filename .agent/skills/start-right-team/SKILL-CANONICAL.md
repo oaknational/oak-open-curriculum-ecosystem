@@ -11,7 +11,7 @@ description: "Ground a session and run the team bootstrap: watcher, heartbeat, t
 
 ## Applicability
 
-Apply the repository's grounding plus the team bootstrap for a coordinated multi-agent session after classifying the host (a detected ChatGPT Work host runs no team session: it stops when its task names a team, and otherwise proceeds solo on the lane assigned to it). Use when a team is starting, re-grounding, or choosing temporary responsibilities. A solo session uses it too: it is the default session entry, and the steps that need a peer are suspended while no peer is observable. High-risk, cross-workspace, architectural or planning-heavy work adds start-right-thorough. Right looks like, in a team: the watcher and heartbeat armed, the team-start report posted, the claim opened only after coordination resolves. Right looks like, solo: the shared grounding applied, the watcher armed, the claim recorded, and no broadcast or wait for a peer that is not there. Wrong looks like: a source claim opened before the team-start reports surface, or a seat read as live from a heartbeat alone.
+Apply the repository's grounding plus the team bootstrap for a coordinated multi-agent session after classifying the host (a detected ChatGPT Work host runs no team session: it stops when its task names a team, and otherwise proceeds solo on the lane assigned to it). Use when a team is starting, re-grounding, or choosing temporary responsibilities. A solo session uses it too: it is the default session entry, and the steps that need a peer are suspended while no peer is observable. High-risk, cross-workspace, architectural or planning-heavy work adds start-right-thorough. Right looks like, in a team: the watcher and heartbeat armed, the team-start report posted, the claim opened only after coordination resolves. Right looks like, solo: the shared grounding applied, the registry and stream read before and after the claim, and no watcher, broadcast or wait for a peer that is not there. Wrong looks like: a source claim opened before the team-start reports surface, or a seat read as live from a heartbeat alone.
 
 ## Environment Classification
 
@@ -40,20 +40,36 @@ command. Detector error is a stop, not a fall-through.
 This SKILL is mode-aware. Read the section that matches your role; the rest
 remains background.
 
-- **solo**: no team has been named and no other live seat is observable in
-  the claims registry or the comms stream. This is the ordinary case and
-  the default session entry. A solo seat:
+- **solo**: no team is expected and no other live seat is observable. This
+  is the ordinary case and the default session entry. A team is expected
+  when the owner, the opener or the thread's continuation record names a
+  team, a peer, a Director or a role; an expected team is never solo,
+  however quiet the registry. The seat is solo only while all three reads
+  of the claims registry and the comms stream show no other live seat:
+  1. at grounding (Foundation step 3);
+  2. again immediately before it records its claim;
+  3. again straight after recording it, because seats opened at the same
+     moment cannot see each other at grounding and the claim is what makes
+     a seat visible.
+
+  A read that shows another live seat ends solo mode at once: the seat
+  runs First Moves from the top, team-start report and wait included,
+  before any source edit. A solo seat:
   - runs §"Non-Negotiable Foundation" in full;
-  - runs First Move 1 (the comms monitor), records its claim and makes the
-    rename suggestion;
-  - skips the heartbeat, the team-start report, the wait for peer
-    team-starts, the election of a gate-runner and every closing
-    broadcast that reports a heartbeat it never armed;
+  - records its claim and makes the rename suggestion;
+  - arms no comms watcher and no heartbeat, posts no team-start report,
+    waits for no peer, elects no gate-runner and makes no closing
+    broadcast about a watcher or heartbeat it never armed
+    ([`comms-all-channels-watcher`](../../rules/comms-all-channels-watcher.md)
+    is a team-session rule, and
+    [`watcher-stops-after-three-quiet-periods`](../../rules/watcher-stops-after-three-quiet-periods.md)
+    says a solo seat does not arm the watcher);
   - runs the gates on an inherited dirty tree itself;
   - is its own closeout owner and closes with `wrap`;
   - takes a blocker to the user, there being no one on comms;
-  - re-reads this section when a peer appears, and from then runs the
-    team mode that fits, First Moves included.
+  - re-reads the registry and the stream at each natural boundary, and
+    when a peer appears runs the team mode that fits, First Moves
+    included.
 - **team-closeout-owner**: the agent named to own the full session
   handoff. Run every section end-to-end including §Closeout Contract
   natural-boundary closeout AND the consolidator role inside §3.
@@ -115,8 +131,8 @@ handoff record).
 Run the shared repository grounding (`.agent/skills/references/start-right.md`), then add the team protocols needed for a coordinated multi-agent session.
 
 This skill is the default session entry, for one seat as for several. With no
-peer observable, the grounding and the incoming comms monitor still run and the
-steps that serve a peer are suspended (see First Moves). It does not replace
+peer observable and no team expected, the grounding still runs and the steps
+that serve a peer are suspended (see §Mode Selection, solo). It does not replace
 `start-right-thorough`, which adds its discipline on top for high-risk work.
 
 Every seat, the Director included, states the landing target and the finish

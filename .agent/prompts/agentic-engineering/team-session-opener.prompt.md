@@ -13,10 +13,9 @@ sequencing, acceptance, and validation>`
 
 ## Entry ritual (every seat, before any other move)
 
-1. Run [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md) (Director seat) or
-   [the shared start-right grounding](../../skills/references/start-right.md) (implementer
-   seats), end to end — First Moves order is non-negotiable (watcher, heartbeat, team-start
-   broadcast, coordination, claims).
+1. Run [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md), every seat (an
+   implementer seat in its team-member mode), end to end — First Moves order is
+   non-negotiable (watcher, heartbeat, team-start broadcast, coordination, claims).
 2. **Single-identity check.** Run the PDR-027 identity preflight and confirm your identity
    renders exactly ONE name on every surface (hook injection, CLI derivation, claims registry,
    comms events, owner-facing roster). Carry the full tuple — name, platform, model,
