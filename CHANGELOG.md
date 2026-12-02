@@ -1,3 +1,10 @@
+# [1.196.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.24...v1.196.0) (2026-12-02)
+
+
+### Features
+
+* **agent-tools:** hold the number of skills to a ceiling that ratchets ([10b9374](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/10b93743259a46fe42a8a9475e0743c98b62b7c0))
+
 ## [1.195.24](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.23...v1.195.24) (2026-12-01)
 
 ## [1.195.23](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.195.22...v1.195.23) (2026-12-01)
