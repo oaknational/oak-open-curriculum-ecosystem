@@ -125,7 +125,7 @@ inherited board and assumptions register A1–A15.
   byte-conserved; update the repo-continuity pointer.
 - S5: Validator slice (code, own lane PR with tests and review): one live
   block, size budget, red-first fixtures.
-- S6: Knowledge conservation of this arc itself: napkin capture of the
+- S6: Knowledge conservation of this arc itself: field-notes capture of the
   design lessons and play seeds; consolidation-surface routing.
 - S7 (routed 2026-10-01): the homed-or-not check over the numbered owner
   rulings (about 42) in

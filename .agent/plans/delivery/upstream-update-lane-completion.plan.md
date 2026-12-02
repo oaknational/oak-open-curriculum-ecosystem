@@ -169,7 +169,7 @@ Step 1.4; then MCP-463 → Done and the lane claim closes.
   his visibility; he is tagged on every ticket and PR.
 - Pacing: slow, deliberate, serial. Priority means importance, never
   speed.
-- Fleet surfaces (napkin, thread records, this plan) are edited on the
+- Fleet surfaces (field notes, thread records, this plan) are edited on the
   PRIMARY checkout only — the worktree's copies are pre-fold stale and
   a worktree-side edit would stale-capture-revert the fold at merge.
 

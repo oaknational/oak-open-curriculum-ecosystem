@@ -62,7 +62,7 @@ the classes found so far.
      `.agent/memory/executive/owner-signal-interpretation.md`; the nine `why-…` retrospectives
      under `.agent/reports/agentic-engineering/`, then the other retrospectives there; the
      Cricket tallies in the same directory; `.agent/memory/operational/director-rulings-ledger.md`;
-     the twelve reports the brief lists. The experience files, thread records and napkin
+     the twelve reports the brief lists. The experience files, thread records and field-notes
      archives are searched on correction markers (the owner's quoted words, "verbatim",
      "ruling", "correction"), not read through.
    - Stopping rule, for this question only: a source is one file; stop when three files in a

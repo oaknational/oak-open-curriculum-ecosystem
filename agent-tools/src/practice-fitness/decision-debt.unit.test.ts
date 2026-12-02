@@ -106,7 +106,7 @@ describe('isConceptCounted', () => {
   });
 
   it('is false for a drainable buffer that is not designated for concept-counting', () => {
-    // A prose buffer (napkin/distilled) is a buffer but is not concept-counted.
+    // A prose buffer (field notes/distilled) is a buffer but is not concept-counted.
     expect(
       isConceptCounted('---\nfitness_content_role: drainable-buffer\n---\n# prose buffer'),
     ).toBe(false);

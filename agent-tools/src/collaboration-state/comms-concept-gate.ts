@@ -7,7 +7,7 @@ import { type ScopedContentBlockGroup } from '../hook-policy/types.js';
 /**
  * The PDR-044 concept gates that apply to the comms stream (owner-ratified
  * 2026-07-02). Comms is upstream of doctrine — consolidation copies comms
- * language into thread records, napkins, and plans, where the Edit/Write
+ * language into thread records, field notes, and plans, where the Edit/Write
  * hook then fights the contamination — so the same two concept families the
  * hook enforces on doctrine surfaces are enforced at the comms write path.
  *
