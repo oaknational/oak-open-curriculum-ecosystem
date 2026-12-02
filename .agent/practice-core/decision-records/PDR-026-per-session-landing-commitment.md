@@ -87,7 +87,7 @@ continuity unit).
     at session-end is the unit of loop maintenance. Per-session
     landing extends to per-session closure: a session that landed
     its outcome but skipped closure has not completed its
-    contribution to the knowledge loop.
+    contribution to the learning loop.
   - **Reactive graduation passes are recovery work, not
     steady-state.** When a multi-session corpus needs deep
     consolidation, the pass exists *because* closure was skipped in

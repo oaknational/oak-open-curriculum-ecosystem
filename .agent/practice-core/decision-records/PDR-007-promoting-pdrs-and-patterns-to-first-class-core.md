@@ -131,7 +131,7 @@ section (line 199) is similarly historical. Other PDR-007 substance
 (decision-records as Core, sharpening of memory/active/patterns,
 Pattern Exchange folds into Core travel) is unchanged and remains
 canonical. PDR-024 (vital integration surfaces) and PDR-014
-(consolidation and knowledge loop discipline) carry the corresponding
+(consolidation and knowledge flow discipline) carry the corresponding
 amendments of the same date.
 
 ### The new Core contract

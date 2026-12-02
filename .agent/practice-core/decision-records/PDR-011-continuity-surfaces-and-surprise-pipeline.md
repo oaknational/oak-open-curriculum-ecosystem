@@ -115,7 +115,7 @@ unit).
   learning. The capture → distil → graduate → enforce pipeline,
   the split-loop model, and the contract's authority-subordinate
   relationship to plans are unchanged. Conversation entries from
-  state surfaces are first-class knowledge-loop inputs alongside the
+  state surfaces are first-class learning-loop inputs alongside the
   field notes (per `agent-collaboration.md` §Conversations as First-Class
   Learning-Loop Inputs); WS5's seed harvest reads across both.
   §"Host-local context" extended to name the state surface.
@@ -247,7 +247,9 @@ unit).
   2026-07-28 entry above names it `wrap`, the name it had. The programme, its steps and the
   ruling that every session close enters through it are unchanged. In the origin estate
   `session-handoff` is now a reference of that skill and not a skill of its own; it remains
-  the programme's required continuity component.
+  the programme's required continuity component. §Mid-session re-grounding no longer gives
+  the re-grounding workflow a name: the origin estate holds its `go` skill as research, at
+  the owner's word of the same date.
 
 ## Context
 

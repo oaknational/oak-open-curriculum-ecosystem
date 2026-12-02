@@ -185,14 +185,15 @@ decision records, and operational state.
 
 The loop has three acts, each with one skill. **Field notes** are the
 continuous record: an agent writes them unprompted as it works. A
-**checkpoint** is the invoked capture: at a session's end, or at a risky
-boundary while the session stays live, the agent verifies the work, records
-what the session leaves and scans for what only its context holds.
+**checkpoint** is the invoked capture: at a session's end the agent verifies
+the work, records what the session leaves and scans for what only its
+context holds; mid-session, a lighter form saves what the context holds
+while the work goes on.
 **Graduation** refines what the first two acts captured into mechanisms,
 skills, rules, guidance, patterns and decision records, placing general
 knowledge in the Practice and host-specific knowledge in the host. The first
-two acts are cheap and belong to every session; graduation runs when its
-triggers fire, and then runs until done.
+two acts belong to every session; graduation runs when its triggers fire,
+and then runs until done.
 
 Knowledge curation is not administrative overhead around that loop. It is the
 Practice's autonomic learning function: the substrate prompts agents to capture,

@@ -498,7 +498,7 @@ on the canonical contract or on a per-thread next-session record.
 Keep ordinary continuity and deep convergence separate:
 
 - `checkpoint` refreshes the continuity contract, syncs next-action
-  surfaces, and captures surprises. It is cheap and closes every session.
+  surfaces, and captures surprises. It closes every session.
 - `consolidate-docs` owns graduation, pattern extraction, fitness management,
   and practice exchange. It runs only when its trigger checklist fires.
 
