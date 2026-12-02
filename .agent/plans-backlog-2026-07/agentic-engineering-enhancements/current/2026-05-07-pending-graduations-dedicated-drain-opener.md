@@ -168,7 +168,7 @@ non-pull list:
 
 Apply `/jc-start-right-quick` (no directive-edit work expected
 unless the L137 30%-context entry's PDR is queued and budget
-allows). Apply the napkin skill at session-open. The boundary
+allows). Apply the `field-notes` skill at session-open. The boundary
 rule for this session is: **dedicated drain — no scope creep**.
 Land legitimate graduations; archive completed ones; surface
 residual shape as next-audit input or owner-direction request.

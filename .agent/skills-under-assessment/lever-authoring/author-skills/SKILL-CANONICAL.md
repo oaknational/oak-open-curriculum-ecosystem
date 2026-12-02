@@ -431,6 +431,6 @@ A skill change is complete when:
 - `.agent/directives/AGENT.md`
 - `.agent/directives/principles.md`
 - `.agent/skills/change-custody/gates/SKILL-CANONICAL.md`
-- `.agent/skills/knowledge/napkin/SKILL-CANONICAL.md`
+- `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`
 - the host's editorial directive, where it keeps one (OCE: editorial tone)
 - `.agent/rules/skill-naming-and-description-quality.md`

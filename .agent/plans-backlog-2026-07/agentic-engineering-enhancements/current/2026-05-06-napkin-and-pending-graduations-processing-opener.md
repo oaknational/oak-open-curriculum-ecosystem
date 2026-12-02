@@ -166,7 +166,7 @@ Per quality-gate cadence (one gate at a time):
 
 `/jc-start-right-thorough` (this session may edit directives via
 graduation moves; the standing 30%-context rule applies). Apply the
-napkin skill at session-open. The boundary rule for this session is:
+`field-notes` skill at session-open. The boundary rule for this session is:
 **substance > destination fitness**. Land legitimate graduations
 without truncating; the fitness signals that result are the next
 audit's input, not this session's brake.

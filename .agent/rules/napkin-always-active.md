@@ -9,4 +9,4 @@ Read `.agent/memory/active/distilled.md` and `.agent/memory/active/napkin.md` be
 napkin current as you work: log mistakes, corrections, tool surprises, and patterns that would
 change your next-session behaviour.
 
-See `.agent/skills/knowledge/napkin/SKILL-CANONICAL.md` for the full protocol.
+See the `field-notes` skill, `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`, for the full protocol.
