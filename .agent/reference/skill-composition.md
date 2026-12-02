@@ -50,7 +50,7 @@ mapped onto each estate's skill roster.
 ## Current composition map (2026-09-24)
 
 ```text
-programmes   wrap ────────────────────▶ modes; work-safety evidence;
+programmes   checkpoint ──────────────▶ modes; work-safety evidence;
                                           its session handoff; consolidate-docs
                                           (conditional); retrospective
                                           (offered); owns the metaloss
@@ -64,7 +64,7 @@ programmes   wrap ────────────────────�
 workflows    consolidate-docs ─────────▶ modes at drain-open; loss-scan
                                           discipline per checkpoint's safety sweep;
                                           distillation at the field-notes threshold
-             wrap's session handoff ───▶ modes at scan-open; loss-scan
+             checkpoint's handoff ─────▶ modes at scan-open; loss-scan
                                           discipline per checkpoint's safety sweep
              pr-lifecycle ─────────────▶ retrospective after significant arcs;
                                           semantic-merge on diverged memory

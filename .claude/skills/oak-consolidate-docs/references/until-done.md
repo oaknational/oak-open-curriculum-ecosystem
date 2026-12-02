@@ -232,7 +232,7 @@ Before substantive work:
    - *Parallax?* At screening depth, at a real fork whose frames differ; where each lesson
      belongs is decided by reading the target, not by an inquiry.
    - *Metacognition, free play, concept exploration?* At boundaries (a stage's end, the
-     wrap), written to the field notes as they are done; a proposal they produce is landed in its
+     checkpoint), written to the field notes as they are done; a proposal they produce is landed in its
      home in the same commit when it is small.
    - *Tombstones* found or made in the surfaces the pass edits are removed as met
      (`no-tombstones-for-removed-ideas` (`.agent/rules/no-tombstones-for-removed-ideas.md`)).
