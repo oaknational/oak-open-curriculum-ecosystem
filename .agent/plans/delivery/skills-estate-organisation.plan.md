@@ -492,15 +492,13 @@ moving and the check is the plain one: no more than 35.
   still cite the old path. A citation of one dated entry or rotation
   written before the rename keeps the word "napkin", because the archive
   it points at is named `napkin-<date>.md`.
-- **Practice Core still names `start-right-quick`.** `practice-bootstrap.md`
-  lists it in its skill table by path and calls it "the default session
-  entry point"; `practice-verification.md` has a check that the
-  `start-right-quick` skill references all foundation documents;
-  `practice.md`, `practice-lineage.md` and four decision records (PDR-024,
-  PDR-026, PDR-029, PDR-082) name it. A host change does not edit the Core.
-  The owner's choice: amend the Core to name the default entry by role, or
-  keep the Core's name as the portable default and record this host's
-  divergence.
+- **Practice Core's skill names follow each rename.** The owner ruled
+  (2026-12-02): "Core change now, per rename". The Core names
+  `start-right-team` as the default session entry and records `checkpoint`
+  and the merged consolidation skill, with a Core changelog entry. Still
+  open in the Core: `session-handoff` is listed there as a skill and is a
+  reference of `checkpoint` here; `go` is listed as a session-entry skill
+  and is under assessment here.
 - **Two behaviour cases of `specification` fail their rubrics.** After the
   merge, case 4 (specify a mapping contract between an API and a tool) failed
   in five samples and case 1 (a one-function record) failed in one of two.

@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-011: Continuity Surfaces and the Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17)
+**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02)
 **Date**: 2026-04-18 (amended 2026-04-20 — contract host abstracted
 from "primary session-continuation prompt" to "canonical repo-local
 surface set"; field set split into portable minimum plus optional
@@ -243,6 +243,11 @@ unit).
   verbatim as the historical record per PDR convention. Realised in the origin host's
   continuity directive and its consolidation skill's continuity-archive step; the
   repo-bound twin (the host's continuity-surfaces decision) mirrors this in its Amendment Log.
+- **2026-12-02 — the origin estate's deep-closeout programme is renamed `checkpoint`.** The
+  2026-07-28 entry above names it `wrap`, the name it had. The programme, its steps and the
+  ruling that every session close enters through it are unchanged. In the origin estate
+  `session-handoff` is now a reference of that skill and not a skill of its own; it remains
+  the programme's required continuity component.
 
 ## Context
 

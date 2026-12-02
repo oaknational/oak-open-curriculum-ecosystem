@@ -420,7 +420,7 @@ that mapping in its host bridge; this portable contract stays flat.)
 
 | Skill            | Canonical body                                                | Core logic                                                                                                                                                                                                                             |
 | ---------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| start-right      | `.agent/skills/start-right-quick/SKILL-CANONICAL.md`          | Read and follow the start-right-quick skill at session open.                                                                                                                                                                           |
+| start-right | `.agent/skills/start-right-team/SKILL-CANONICAL.md` | Read and follow the start-right-team skill at session open, solo or in a team. |
 | session-handoff  | `.agent/skills/session-handoff/SKILL-CANONICAL.md`            | Refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, and escalate into the consolidate-docs skill only when due.                     |
 | gates            | `.agent/skills/gates/SKILL-CANONICAL.md`                      | Run `type-check -> lint -> build -> test`. All blocking; restart after any fix.                                                                                                                                                        |
 | commit           | `.agent/skills/commit/SKILL-CANONICAL.md`                     | Check status, review diff, verify gates, stage selectively, and use a conventional commit. Never force push, amend pushed commits, or use `--no-verify`.                                                                                |
@@ -458,10 +458,14 @@ which are generated aliases, and which are unsupported.
 Session workflows live as canonical skills. Commands and platform adapters
 are thin wrappers.
 
-- **start-right-quick** — the default session entry point. Read directives,
-  memory, collaboration state, guiding questions, practice box, then apply session priority:
-  (1) bugs first, (2) unfinished planned work second, (3) new work last.
-- **start-right-thorough** — extends quick with domain context reading,
+- **start-right-team** — the default session entry point, for a solo session
+  as for a team. It reads the start-right grounding (directives, memory,
+  collaboration state, guiding questions, practice box) and applies session
+  priority: (1) bugs first, (2) unfinished planned work second, (3) new work
+  last. In a team it then runs the team bootstrap; a solo session keeps the
+  grounding and skips the team ceremony. The grounding is one text that
+  every entry skill reads, so it is written once.
+- **start-right-thorough** — extends the grounding with domain context reading,
   metacognition, testing-strategy review, practice orientation,
   collaboration-overlap checks, and an execution outline.
 - **go** — mid-session re-grounding. Read directives, identify intent,

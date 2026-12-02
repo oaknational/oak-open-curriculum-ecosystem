@@ -353,7 +353,7 @@ graph LR
 ```
 
 - **Skills** (`.agent/skills/`) — canonical skill definitions providing session workflows
-  (start-right-quick, start-right-thorough, go) and passive capabilities (field notes,
+  (start-right-team, start-right-thorough, go) and passive capabilities (field notes,
   patterns, etc.). Platform adapters in `.cursor/skills/`,
   `.agents/skills/`, etc. are thin wrappers pointing to the canonical skills
 - **Continuity host** — one explicit surface must carry the live continuity

@@ -6,6 +6,29 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-02 — skill names follow the reference instance
+
+- At the owner's ruling of 2026-12-02 that the Core is updated as each skill rename or
+  retirement lands in the reference instance ("Core change now, per rename").
+- **`start-right-team` is the default session entry, solo included.** The reference instance
+  retired `start-right-quick`: its body was the grounding, which is now one text that every
+  entry skill reads. `practice-bootstrap.md` (the skill table and §Session-Entry Skills),
+  `practice.md`, `practice-lineage.md`, `practice-verification.md` (check 7 and the
+  start-flow surface) and PDR-024, PDR-026, PDR-029 and PDR-082 name `start-right-team`
+  where they named `start-right-quick`. Check 7 passes when the skill, or the grounding it
+  reads, references the foundation documents.
+- **The deep-closeout programme is `checkpoint`.** PDR-011 gains a dated amendment; its
+  2026-07-28 entry keeps the name `wrap`, and PDR-063 keeps the owner's quoted `/oak-wrap`.
+- **`consolidate-until-done` is a pass of `consolidate-docs`**, no longer a skill; PDR-122
+  says so.
+- Not changed here: `session-handoff` stays in the bootstrap skill table as a skill a host
+  may have. The reference instance now holds it as a reference of `checkpoint`; whether the
+  portable skill set should say the same is not decided. `go` stays in the session-entry
+  list; the reference instance has it under assessment.
+- **What a receiving repository does:** nothing is forced. A repository with a
+  `start-right-quick` skill keeps working; to match the Core it makes `start-right-team` its
+  entry skill and moves the grounding into a text both entry skills read.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-02 — the napkin is renamed the field notes
 
 - The capture record of the learning loop is named the **field notes**, at the owner's
