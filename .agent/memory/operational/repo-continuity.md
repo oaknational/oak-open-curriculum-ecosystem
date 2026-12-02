@@ -325,7 +325,7 @@ coordination branch among them. On 2026-12-01 the remote held no coordination br
 
 The seat's reading, flagged as the seat's: a session that opens with its primary checkout on
 `main` and no coordination branch on the remote cuts one before it writes its first record, with
-the recipe in the `cut-coordination-branch` skill, which cuts from the default branch's tip and
+the cut recipe of the `coordination-fold` skill (`references/cutting-the-branch.md`), which cuts from the default branch's tip and
 deletes nothing. Step 9 of `coordination-fold` is for a branch that has just folded: it deletes
 the branch it starts from. The draft opens at the first records commit, as step 10 of
 `coordination-fold` says. Next safe step: the owner names the feature work (his

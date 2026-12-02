@@ -1,24 +1,22 @@
----
-name: cut-coordination-branch
-classification: active
-description: "Cut or name a coordination branch with the date and base-sha6 name that agent-tools mints, never transcribed by hand. Use at the fold ceremony's successor cut or a recovery re-cut. Not for the fold itself (coordination-fold)."
----
+# Cutting a coordination branch
 
-# Cut Coordination Branch
+A reference of the `coordination-fold` skill. A coordination branch is cut
+and named with the date and base-sha6 name that the agent-tools coordination
+topic mints, never transcribed by hand. Read it at step 9 of the fold
+ceremony (the successor cut), and for a cut outside a fold: a recovery after
+a broken rotation, or a first branch where the remote has none. A cut outside
+a fold folds nothing and deletes nothing.
 
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
-## Applicability
-
-Cut or name a coordination branch with the date + base-sha6 name minted by the agent-tools coordination topic. The suffix usually separates cuts from DIFFERENT base tips (successor folds, recovery re-cuts) — a probabilistic lineage signal, never a uniqueness proof — and does not discriminate parallel same-tip cuts. Use at the fold ceremony's successor cut or a recovery re-cut, and never hand-transcribe the name.
+The suffix usually separates cuts from DIFFERENT base tips (successor folds,
+recovery re-cuts) — a probabilistic lineage signal, never a uniqueness proof
+— and does not discriminate parallel same-tip cuts.
 
 ## Why the name has a suffix
 
 Coordination branches are named `coordination/<UTC date>-<sha6>`, where
 `sha6` is the first six hex characters of the base commit the branch is
 cut from. The suffix is deliberate owner policy (2026-08-17, restated at
-the convention break that motivated this skill): this is a real repo
+the convention break that motivated this recipe): this is a real repo
 with many live checkouts, and a date-only name lets two checkouts
 cutting from DIFFERENT tips mint the same branch and collide silently.
 The sha suffix makes a checkout cutting from a different tip almost
@@ -79,16 +77,18 @@ name carries is then false from birth.
 
 ## When this fires
 
-- The [coordination-fold ceremony](../coordination-fold/SKILL-CANONICAL.md)
+- The [coordination-fold ceremony](../../../../.agent/skills/coordination-fold/SKILL-CANONICAL.md)
   step 9 — the successor cut after the fold merge.
 - Recovery after a broken rotation — the outside-the-ceremony case
   where a fresh cut is needed and the base tip is expected to differ
   from the broken branch's.
+- A first cut — the remote has no coordination branch and a session is
+  about to write its first record.
 
 ## Failure the mechanism prevents
 
 The convention previously lived only in continuity records while the
 fold skill named a different form; the first seat to read the skill
 literally minted an unsuffixed name (2026-08-17, frictions register
-F-161). A convention that must be transcribed is vigilance; this skill
+F-161). A convention that must be transcribed is vigilance; this recipe
 plus the tool make it structure.

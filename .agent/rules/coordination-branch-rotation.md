@@ -42,12 +42,12 @@ check-in cadence reads the rotation trigger at each check-in as well.
 ## Action
 
 1. **Stamp the cut date in the branch name**:
-   `coordination/<YYYY-MM-DD>-<sha6>`, minted by the
-   [cut-coordination-branch skill](../skills/cut-coordination-branch/SKILL-CANONICAL.md)'s
-   tool (`agent-tools coordination successor-name`) — never
+   `coordination/<YYYY-MM-DD>-<sha6>`, minted by the tool the
+   [`coordination-fold` skill's cut recipe](../skills/coordination-fold/references/cutting-the-branch.md)
+   names (`agent-tools coordination successor-name`) — never
    hand-transcribed. The date segment is the observable clock — no
    side-channel state needed (agent-state-observable); the sha6 segment
-   carries the base-tip lineage (the skill states its exact guarantee).
+   carries the base-tip lineage (the recipe states its exact guarantee).
 2. **At session-open on a coordination branch**, read the stamp — the
    `<YYYY-MM-DD>` segment between `coordination/` and the trailing
    `-<sha6>` (older branches may carry legacy forms such as

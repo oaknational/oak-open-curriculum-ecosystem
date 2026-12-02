@@ -83,7 +83,6 @@ went on that reading.
 | `consolidate-until-done` | directive `continuity-practice`; rule `permanent-doc-is-the-consolidation-record` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
-| `cut-coordination-branch` | rule `coordination-branch-rotation` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `knowledge-safety-sweep` | workflow `wrap` |
