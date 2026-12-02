@@ -11,7 +11,7 @@ warnings of any kind, in any gate.
 
 Pattern reference:
 `acknowledged-warnings-deferred-to-the-stage-they-explode-in`
-(2026-04-23 napkin entry, first hard instance).
+(2026-04-23 field note, first hard instance).
 
 ## Rule
 
@@ -64,7 +64,7 @@ If a system we control emits a warning, the rule is:
    blocking failure is handled: stop, fix, prove fixed, proceed.
 3. **If a third-party system (vendor SDK, CI runner, hosting
    platform) emits a warning the repo cannot suppress at source**,
-   capture it as a structured signal — a CI annotation or a napkin
+   capture it as a structured signal — a CI annotation or the field notes
    entry naming the source — and triage it during the next session.
    Recurring vendor warnings are a dependency-currency signal, not
    background noise.
@@ -273,8 +273,8 @@ lint the moment it fires.
 ## Cross-references
 
 - Pattern: `acknowledged-warnings-deferred-to-the-stage-they-explode-in`
-  (napkin 2026-04-23, first hard instance; no pattern file yet — the
-  napkin archive is the record. Graduation-eligible per PDR-100's
+  (field notes 2026-04-23, first hard instance; no pattern file yet — the
+  field-notes archive is the record. Graduation-eligible per PDR-100's
   single-instance bar; this rule already carries the doctrine, so the
   pattern file adds value only if the shape recurs outside warnings).
 - Adjacent: `passive-guidance-loses-to-artefact-gravity`

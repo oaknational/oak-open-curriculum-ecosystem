@@ -46,7 +46,7 @@ session introduces new doctrine or new patterns.
 Typical placement: at the close of any session whose deliverable
 changes the doctrine surface of the repo (PDR landings, pattern
 extractions, rule installations). Less critical for sessions that
-are purely mechanical (napkin rotation, file moves).
+are purely mechanical (field-notes rotation, file moves).
 
 ## 3. Context-budget thresholds per session
 

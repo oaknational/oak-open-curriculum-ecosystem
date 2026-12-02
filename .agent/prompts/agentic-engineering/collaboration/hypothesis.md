@@ -100,7 +100,7 @@ that would falsify, weaken, or strengthen it.
 11. **Housekeeping ownership at session-close** — captured 2026-05-03
     (Woodland + Prismatic parallel session, owner-stated). Some
     session-close housekeeping is **agent-specific** (own observations in
-    napkin, identity-row last_session refresh, claim close, subjective
+    field notes, identity-row last_session refresh, claim close, subjective
     experience file) and can ONLY be done by the originating agent — no
     other agent has the in-memory context. Other housekeeping is **NOT
     agent-specific** (refresh repo-continuity.md, refresh
@@ -170,7 +170,7 @@ primitives enter as new failure modes are observed.
   file to coordinate.
 - **If you are designing an experiment**: read `experiments.md`. Run the
   experiment, observe outcomes against `falsification-criteria.md`, capture
-  observations in the napkin per the structured surprise format.
+  observations in the field notes per the structured surprise format.
 - **If you are graduating a primitive**: an empirically validated primitive
   (multiple sessions, multiple pairings, no falsifying observations) is a
   candidate for permanent doctrine. Route via consolidate-docs § graduation
@@ -179,7 +179,7 @@ primitives enter as new failure modes are observed.
   enforcement-shaped primitives, an ADR/PDR for decisions worth preserving
   the rationale of.
 - **If you are falsifying a primitive**: write up the observation in the
-  napkin, amend the primitive's entry in `falsification-criteria.md` to
+  field notes, amend the primitive's entry in `falsification-criteria.md` to
   cite the falsifying observation, and either propose a replacement or
   remove the primitive from this file.
 

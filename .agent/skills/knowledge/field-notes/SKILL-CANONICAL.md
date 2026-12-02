@@ -1,7 +1,7 @@
 ---
 name: field-notes
 classification: passive
-description: "Keep field notes as you work: record mistakes, corrections, surprises and what works in the napkin, and read it with distilled.md before starting. Use in every session, from the first action. Not for graduating entries (consolidate-docs)."
+description: "Keep field notes as you work: record mistakes, corrections, surprises and what works, and read them with distilled.md before starting. Use in every session, from the first action. Not for graduating entries (consolidate-docs)."
 ---
 
 # Field Notes
@@ -11,7 +11,7 @@ description: "Keep field notes as you work: record mistakes, corrections, surpri
 
 ## Applicability
 
-Keep field notes: the continuous, unprompted record of what a session learns as it happens. The record is the napkin. Maintain a per-repo napkin file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and field-notes.md before doing anything. Write to the napkin continuously as you work. Log your own mistakes, not just user corrections.
+Keep field notes: the continuous, unprompted record of what a session learns as it happens. Maintain a per-repo field-notes file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and field-notes.md before doing anything. Write to the field notes continuously as you work. Log your own mistakes, not just user corrections.
 
 Maintain a per-repo markdown file that tracks mistakes, corrections,
 and patterns that work or don't. Read it before doing anything and
@@ -39,7 +39,7 @@ handles creating `distilled.md` at rotation time.
 
 **Writing to shared-state records of knowledge is NEVER blocked by
 fitness limits.** This applies to every shared-state knowledge surface:
-the napkin, `distilled.md`, `patterns/*.md`, per-thread next-session
+the field notes, `distilled.md`, `patterns/*.md`, per-thread next-session
 records, repo-continuity, the shared communication log, decision
 threads, escalations, claims, and any other surface that records what
 agents and the owner know together. The rule is to ALWAYS preserve
@@ -81,7 +81,7 @@ Capture is sacred; fitness is a signal that consolidation or
 graduation is overdue, never a signal to write less.
 
 **Why**: Owner-named twice in the 2026-04-29 sessions. First during
-the TS6 migration session: the agent truncated a napkin entry because
+the TS6 migration session: the agent truncated a field note because
 the file was at 282/300 lines and pointed to deeper artefacts as a
 substitute. Second during the consolidation refresh: "writing to the
 napkin, distilled, and similar records of shared state is NEVER
@@ -93,11 +93,11 @@ concepts and knowledge."
 
 ## Continuous Updates
 
-Update the napkin as you work, not just at session start and
+Update the field notes as you work, not just at session start and
 end. Writing is always safe: never withhold a capture out of
 peer-contention caution (the Edit fails safe on mismatch and entries are
 additive), and never skip it because a specific home already holds the
-lesson — a lesson that generalises beyond that home earns the napkin
+lesson — a lesson that generalises beyond that home earns the field notes
 too. Write to it whenever you learn something worth recording:
 
 - **You hit an error and figure out why.** Log it immediately.
@@ -109,7 +109,7 @@ too. Write to it whenever you learn something worth recording:
 - **You try something and it works well.** Log the pattern.
 - **Something surprises you.** Capture the expectation failure while it is
   still fresh.
-- **You re-read the napkin mid-task** because you are about to
+- **You re-read the field notes mid-task** because you are about to
   do something you have gotten wrong before. Good. Do this.
 
 On a primary checkout that several seats share, capture stays immediate
@@ -154,9 +154,9 @@ Be specific. "Made an error" is useless. "Assumed the API
 returns a list but it returns a paginated object with `.items`"
 is actionable.
 
-The napkin is a lesson log, not a state log. Check-ins, cadence ticks,
+The field notes are a lesson log, not a state log. Check-ins, cadence ticks,
 "where things are" blocks and landing lists go on the comms stream and the
-thread record; the napkin takes behaviour-changing lessons only, because
+thread record; the field notes take behaviour-changing lessons only, because
 `start-right` loads it whole into every session. At 876 KB (2026-09-27) it
 passed the Read tool's cap so no reviewer could read it, and two days after
 its rotation it held 5,161 lines, mostly check-ins. Rotate it at its
@@ -165,7 +165,7 @@ trigger, never as relief.
 Append-discipline note for this hot file: anchor edits on the shortest
 unique stable text, and verify the entry's heading line survived after
 any structural edit — long anchors on a frequently-appended file are
-fragile (a napkin Edit once silently dropped an entry's heading,
+fragile (a field-notes Edit once silently dropped an entry's heading,
 2026-07-07).
 
 ## Surprise Format
@@ -206,14 +206,14 @@ and [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-0
   contract). Routes through the session handoff's refresh of the affected
   surface (`wrap`).
 - **`Source plane: active`** — default when the observation is about
-  learning-loop content (other napkin entries, distilled, patterns). Can be
-  omitted as the napkin is itself an active-plane surface.
+  learning-loop content (other field notes, distilled, patterns). Can be
+  omitted as the field notes are themselves an active-plane surface.
 
 The origin tag is consumed by `consolidate-docs` step 5 cross-plane
 scan; it does not mutate anything at capture time. Omit the field when the
 observation is purely active-plane.
 
-## Napkin Structure
+## Field Notes Structure
 
 Each session gets a heading and subsections:
 
@@ -231,13 +231,13 @@ Add `### Mistakes Made` or `### Fixes` subsections as needed.
 
 ## Rotation
 
-When the napkin exceeds ~500 lines, follow step 6 of the
+When the field notes exceed ~500 lines, follow step 6 of the
 [`consolidate-docs` skill](../consolidate-docs/SKILL-CANONICAL.md) to
 extract high-signal content into `distilled.md`, archive the
-napkin, and start fresh.
+field notes, and start fresh.
 
-An entry marked blocking or deferred carries a resolution annotation before the napkin
-rotates: what resolved it and where, or where it is now carried. An open marker that rotates
+An entry marked blocking or deferred carries a resolution annotation before the field notes
+rotate: what resolved it and where, or where it is now carried. An open marker that rotates
 into an archive is a promise nobody will read again.
 
 ## Example
@@ -253,6 +253,6 @@ under "Patterns to Remember":
 
 - This repo uses absolute imports from `src/` — always
 
-**Later** — you re-read the napkin before editing another file
+**Later** — you re-read the field notes before editing another file
 and use absolute imports without being told. That is the loop
 working.

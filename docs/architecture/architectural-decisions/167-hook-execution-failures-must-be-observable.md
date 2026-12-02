@@ -372,7 +372,7 @@ and is therefore an ADR rather than a PDR at this stage. The
 graduation path to a PDR is named in Future Work §1.
 
 The reference incident (session `05f2e932-7e1b-46c1-844f-8a162ec6ad53`,
-2026-04-29) is preserved in the napkin entry cited in the Related
+2026-04-29) is preserved in the field note cited in the Related
 links and in the session JSONL transcript on the original developer's
 machine. The fix landed in the same session: wrapper script, settings
 update, gitignore entry, and end-to-end verification. No commit has

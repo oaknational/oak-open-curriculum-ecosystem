@@ -667,7 +667,7 @@ restructure:
     cites.
 - **Session napkin**: `.agent/memory/active/field-notes.md`
   has this session's structured entries (L-0b close + consolidation pass
-  - the restructure dialogue). Napkin is ephemeral; this document is
+  - the restructure dialogue). The napkin is ephemeral; this document is
     durable.
 - **Continuity contract**: `.agent/prompts/session-continuation.prompt.md`
   will be refreshed at session close to point at this exploration and

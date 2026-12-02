@@ -111,7 +111,7 @@ it where it is used):
 It does NOT apply to:
 
 - Pure recording surfaces explicitly framed as audit logs (the
-  napkin, the comms log, the closed-claims archive). These are
+  field notes, the comms log, the closed-claims archive). These are
   *not* validators; they are append-only history.
 - Provenance fields (e.g. `provenance.yml` UUIDs) that record
   identity rather than content.

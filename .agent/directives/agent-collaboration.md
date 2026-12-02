@@ -111,7 +111,7 @@ linear coordination chain becomes visible — format-drift loops
 bouncing the pre-commit hook across multiple agents, repeated
 commit-queue collisions, or peer-pause cascades. The trigger is the
 symptom, not an agent count; calibration of any numerical threshold
-is held in the friction register and napkin so it can move as
+is held in the friction register and field notes so it can move as
 evidence accumulates.
 
 **For design and decision work, peer-pair sidebars beat
@@ -135,7 +135,7 @@ is the durable record.
 ### Coordination Surface Discipline
 
 **Shared memory/state files are writable and committable by any agent, at any
-time, unconditionally.** The napkin, `distilled.md`, continuity surfaces,
+time, unconditionally.** The field notes, `distilled.md`, continuity surfaces,
 thread records, claims, comms events, and every other shared record of
 knowledge or coordination state accept writes from anyone — a
 memory-preservation or closeout write is never blocked by a claim, a
@@ -390,7 +390,7 @@ parallel-session coordination overhead beyond the single-write seed.
 
 Shared-communication-log entries, active and closed claim entries,
 commit-queue entries, decision-thread files, sidebar entries, joint-decision
-entries, and escalation case files are durable evidence alongside the napkin.
+entries, and escalation case files are durable evidence alongside the field notes.
 Refinements to this directive or to the collaboration-state schemas cite
 entries from those surfaces directly. Lessons graduate via the standard
 learning-loop; WS5's seed harvest reads across all of them.

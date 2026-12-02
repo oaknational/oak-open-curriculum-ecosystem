@@ -573,7 +573,7 @@ substance matches the namespace above.
 The comms-event channel is the primary first-capture vehicle for
 real-time team-session failure modes and behaviour notes. The
 consolidation surfaces remain the absorption destination: session
-closeout reads the session's tagged events forward into napkin /
+closeout reads the session's tagged events forward into field notes /
 `distilled.md` / graduation surfaces as appropriate.
 
 ## Worked Instance

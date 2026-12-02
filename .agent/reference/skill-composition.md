@@ -63,7 +63,7 @@ programmes   wrap ────────────────────�
 
 workflows    consolidate-docs ─────────▶ modes at drain-open; loss-scan
                                           discipline per wrap's safety sweep;
-                                          distillation at the napkin threshold
+                                          distillation at the field-notes threshold
              wrap's session handoff ───▶ modes at scan-open; loss-scan
                                           discipline per wrap's safety sweep
              pr-lifecycle ─────────────▶ retrospective after significant arcs;

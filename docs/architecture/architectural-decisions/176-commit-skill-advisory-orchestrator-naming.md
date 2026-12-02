@@ -81,7 +81,7 @@ commit. Per
 - The rename is a single coordinated change set: filename, test file,
   internal function name, exported types, banner output, and all
   references in `SKILL-CANONICAL.md` and active plans.
-- Historical references in archived napkins, experience files,
+- Historical references in archived field notes, experience files,
   pending-graduations archive, and shared-comms-log archive PRESERVE
   the historical filename — they record what was at the time. Live
   references update.

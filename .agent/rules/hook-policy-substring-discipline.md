@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Hook policy substring-match discipline. Use descriptive language for forbidden-pattern references in instructive content (comms, briefs, napkin); literal strings only in the rule's canonical home.
+description: Hook policy substring-match discipline. Use descriptive language for forbidden-pattern references in instructive content (comms, briefs, field notes); literal strings only in the rule's canonical home.
 ---
 
 # Hook-Policy Substring-Match Discipline in Instructive Content
@@ -12,7 +12,7 @@ guards, or instructional framing — *"do not use X"* and *"use X"*
 trip the same filter when *X* is on the trip-list.
 
 This recurs across sessions and agents: comms-event bodies, dispatch
-briefs, napkin entries, coordinator instructions, and other
+briefs, field notes, coordinator instructions, and other
 agent-authored content that *describes* a forbidden pattern in order
 to warn against it are blocked at write-time, even though the intent
 is to enforce the rule rather than invoke the pattern.
@@ -21,7 +21,7 @@ is to enforce the rule rather than invoke the pattern.
 
 When authoring instructional content that references a forbidden
 pattern — content in comms-event bodies, dispatch briefs to
-sub-agents, napkin entries, team-start broadcasts, conversation
+sub-agents, field notes, team-start broadcasts, conversation
 threads, or any narrative surface that warns peers/sub-agents away
 from a pattern — **use generic descriptive language for the pattern,
 not the literal string that the hook matches**.
@@ -74,7 +74,7 @@ content originates.
 
 - comms-event bodies (broadcast, group, directed)
 - dispatch briefs to sub-agents (Agent-tool invocations)
-- napkin entries
+- field notes
 - team-start broadcasts and coordinator-cadence instructions
 - conversation threads and decision-thread entries
 - any agent-authored narrative content that warns or instructs

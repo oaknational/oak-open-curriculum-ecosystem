@@ -51,14 +51,14 @@ seat-scoped conservation.
    structure, and walking the steps without them produces a report-shaped
    object, not a retrospective.
 2. **Reconstruct from primary sources, never memory.** Timeline from the
-   PR history, commits, comms events, napkin entries, review threads —
+   PR history, commits, comms events, field notes, review threads —
    with instants and SHAs. Counts are derivation-anchored: recompute every
    number from its source at writing time (and state sets as open sets
    with exemplars, per `no-moving-targets-in-permanent-docs`
    §Authoring-Time Open-Set Clause — a retrospective is itself a prose
    artefact entering review). Before choosing the reading method for a
    whole-corpus retrospective, find the last run of the same task class in
-   the napkin archives and the corpus-analysis records, and read how it went:
+   the field-notes archives and the corpus-analysis records, and read how it went:
    a 2026-09-16 retrospective chose whole-file reading from the prompt's words
    and met the owner's 2026-09-02 correction of that exact shape ("you used up
    the entire context window reading huge, old napkins") 600 KB in. Write the

@@ -107,7 +107,7 @@ session is needed. The agents will tell you if they need one.
   pointer keeps the agent grounded in the current truth instead of a paraphrase of an older
   one.
 - **Correct freely, and expect it to stick.** Corrections are fuel: agents are required to
-  capture them (session napkin → distilled lessons → permanent docs and rules), so a
+  capture them (session field notes → distilled lessons → permanent docs and rules), so a
   correction you make today becomes standing guidance for every future session. If you find
   yourself repeating a correction, say so — that is a defect in the learning loop, and the
   Practice treats it as one.

@@ -53,7 +53,7 @@ read positively on their own terms:
   cap" — states what to do. Removing code is ordinary development; the
   instruction describes the work and goes once the work is done.
 - **A history record** — an ADR amendment log, a dated continuity note, the
-  napkin, `.agent/experience/` — has a change as its subject: "on 2026-06-01
+  field notes, `.agent/experience/` — has a change as its subject: "on 2026-06-01
   the query layer became real-operations-only." It states what changed and
   when.
 

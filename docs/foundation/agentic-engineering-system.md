@@ -41,7 +41,7 @@ Before understanding how the pieces interact, it helps to know where they are.
 | [`.agent/rules/`](../../.agent/rules/)                                                   | Individual canonical rules, referenced by platform adapters       | Agents (always-applied)        |
 | [`.agent/practice-core/`](../../.agent/practice-core/)                                   | Portable blueprint: the Practice's DNA that travels between repos | Agents + Practice maintainers  |
 | [`.agent/plans/`](../../.agent/plans/)                                                   | Executable work plans with lifecycle management                   | Agents (execution context)     |
-| [`.agent/memory/`](../../.agent/memory/)                                                 | Session learning: napkin, distilled patterns, code patterns       | Agents (institutional memory)  |
+| [`.agent/memory/`](../../.agent/memory/)                                                 | Session learning: field notes, distilled patterns, code patterns  | Agents (institutional memory)  |
 | [`.agent/experience/`](../../.agent/experience/)                                         | Qualitative records of what work was like                         | Both (reflective learning)     |
 | [`.agent/sub-agents/`](../../.agent/sub-agents/)                                         | Specialist reviewer definitions                                   | Agents (review infrastructure) |
 | [`docs/architecture/architectural-decisions/`](../architecture/architectural-decisions/) | ADRs — the architectural source of truth                          | Both (permanent decisions)     |
@@ -150,7 +150,7 @@ The system improves over time through the [Knowledge Flow](../../.agent/practice
 
 **Capture** → **Refine** → **Graduate** → **Enforce** → **Work** → repeat.
 
-Each stage serves a broader audience: the napkin serves the current session,
+Each stage serves a broader audience: the field notes serve the current session,
 distilled learnings serve future agents, permanent docs (ADRs, governance,
 READMEs) serve everyone. Session handoff may conserve a sharp cross-session
 lesson directly in `distilled.md`; [`/oak-consolidate-docs`](../../.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md)
@@ -158,8 +158,8 @@ remains the deeper graduation pass where the intra-repo loop, inter-repo
 integration, and fitness regulation converge
 ([ADR-131 §Consolidate-Docs](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)).
 
-**Fitness functions** prevent unbounded growth at every stage. The napkin
-triggers distillation at its frontmatter threshold. Distilled carries its own
+**Fitness functions** prevent unbounded growth at every stage. The field notes
+trigger distillation at their frontmatter threshold. Distilled carries its own
 fitness frontmatter because its useful size changes as recent lessons ripen or
 graduate. Permanent docs carry YAML frontmatter thresholds (ADR-144):
 `fitness_line_target` (soft), `fitness_line_limit` (hard),
@@ -167,7 +167,7 @@ graduate. Permanent docs carry YAML frontmatter thresholds (ADR-144):
 `split_strategy` to describe what happens when a ceiling is exceeded. Without
 these governors, the learning loop simply moves accumulation downstream.
 
-The loop is **self-referential**: rules about rule creation, patterns about distillation quality, and insights about consolidation all flow through the same cycle. If any link breaks — if the napkin stops capturing meta-mistakes, or consolidation never graduates insights about consolidation — the loop is degrading. [ADR-131 §The Self-Referential Property](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md) provides the diagnostic signals.
+The loop is **self-referential**: rules about rule creation, patterns about distillation quality, and insights about consolidation all flow through the same cycle. If any link breaks — if the field notes stop capturing meta-mistakes, or consolidation never graduates insights about consolidation — the loop is degrading. [ADR-131 §The Self-Referential Property](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md) provides the diagnostic signals.
 
 ## Continuity — How Context Survives Across Sessions
 
@@ -175,7 +175,7 @@ Different mechanisms serve different time horizons:
 
 | Mechanism                                                 | Time horizon    | Purpose                                             |
 | --------------------------------------------------------- | --------------- | --------------------------------------------------- |
-| [Napkin](../../.agent/memory/active/field-notes.md)       | Current session | Raw capture of mistakes, discoveries, corrections   |
+| [Field notes](../../.agent/memory/active/field-notes.md)  | Current session | Raw capture of mistakes, discoveries, corrections   |
 | [Distilled](../../.agent/memory/active/distilled.md)      | Cross-session   | Refined lessons, read at session start              |
 | [Session prompts](../../.agent/prompts/)                  | Domain-scoped   | Reusable playbooks carrying operational context     |
 | [Execution plans](../../.agent/plans/)                    | Weeks to months | Phased work with acceptance criteria and evidence   |
@@ -200,7 +200,7 @@ This makes the knowledge flow **self-replicating**: a receiving repo inherits no
 The system degrades when:
 
 - **Gates are bypassed** — entropy enters faster than the loop can correct. The "never disable checks" rule exists specifically to prevent this.
-- **The napkin goes silent** — the capture stage has degraded; learning stops.
+- **The field notes go silent** — the capture stage has degraded; learning stops.
 - **Consolidation is skipped** — distilled knowledge accumulates but never becomes permanent governance. The loop stalls at refinement.
 - **Fitness ceilings are ignored** — documents bloat, agents exhaust context windows reading overlapping content, and the self-teaching property breaks down.
 - **Reviewers are not invoked** — architectural drift goes undetected until it compounds into structural problems.

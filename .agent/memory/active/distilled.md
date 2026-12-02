@@ -9,14 +9,14 @@ fitness_content_role: drainable-buffer
 fitness_rationale: >-
   Lowered 2026-05-25 after owner-requested processing through `oak-consolidate-docs`.
   The active file carries the conservation role and graduation pointers.
-  Falsifiability: if a napkin rotation adds high-signal learning that has no
+  Falsifiability: if a field-notes rotation adds high-signal learning that has no
   stable permanent home, preserve it first and revise the envelope by substance
   rather than trimming the lesson.
 ---
 
 # Distilled Cross-Session Lessons
 
-A brief staging surface for cross-session lessons between a napkin rotation and
+A brief staging surface for cross-session lessons between a field-notes rotation and
 their promotion to a permanent home. An entry lands here only when a rotation
 surfaces a lesson that is not immediately homed; it is **promoted on the next
 consolidation by judgment** — to a `patterns/` file, a rule, a PDR/ADR, or a
@@ -29,7 +29,7 @@ this buffer does not fire when the next agent needs it — graduation is the who
 point. Apply judgment about *which* home, not about *whether* the lesson has
 earned promotion.
 
-New napkin rotations append below; the next consolidation promotes them out.
+New field-notes rotations append below; the next consolidation promotes them out.
 
 The dedicated two-estate consolidation of 2026-09-30 (Hawthorn binds Bracken, b3f117, from
 the sibling estate) promoted the seven lessons of the 2026-09-29 rotation into their homes: the

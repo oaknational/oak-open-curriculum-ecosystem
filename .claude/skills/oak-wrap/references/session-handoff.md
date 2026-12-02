@@ -13,7 +13,7 @@ single session and acts on session-scoped artefacts — the session's
 surprises, the session's subjective experience, ADR/PDR candidates
 surfaced during the session, the thread record the session touched.
 Cross-session convergence (pattern extraction, doctrine graduation,
-napkin rotation, fitness management) belongs to
+field-notes rotation, fitness management) belongs to
 `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`), which is
 thread-scoped.
 
@@ -23,7 +23,7 @@ and
 `PDR-011 (Continuity Surfaces and the Surprise Pipeline)` (`.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md`)
 (portable Practice governance). These name the learning path for
 surprise and correction as `capture → distil → graduate → enforce`,
-with the napkin as the capture surface, `distilled.md` as the
+with the field notes as the capture surface, `distilled.md` as the
 refinement surface, `consolidate-docs` as the graduation convergence
 point, and ADRs / PDRs / rules / permanent docs as the enforcement
 surface. Session handoff is the **capture edge** of this pipeline —
@@ -149,7 +149,7 @@ Additive only, never rewrites: append a short comms entry under the session's
 identity (commits landed, decisions, next step); light-append the touched
 thread record's current waypoint and SHAs; refresh a claim only if its scope
 materially changed. Do NOT run consolidation moves at this cadence — no
-napkin/distilled promotion, no pattern graduation, no plan lifecycle moves,
+field notes/distilled promotion, no pattern graduation, no plan lifecycle moves,
 no retrospective memos; those are close-out work, this reference's §Steps.
 
 ## Steps
@@ -248,7 +248,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    - Repo-level active state -> `repo-continuity.md`.
    - Per-thread identity, landing target, or lane state ->
      `threads/<slug>.next-session.md`.
-   - Short-lived tactical coordination -> the harness task-list, the napkin, or
+   - Short-lived tactical coordination -> the harness task-list, the field notes, or
      active claims.
    - Continuity strategy, rules, or process ->
      `.agent/directives/continuity-practice.md`.
@@ -272,10 +272,10 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    rules and skills for its subject and read what they already require.
 
 4. **Promote or drop short-lived tactical signals.** Tactical coordination
-   state lives in the harness task-list, the napkin, and active claims. At
+   state lives in the harness task-list, the field notes, and active claims. At
    session close, promote any short-lived signal worth keeping into the owning
    thread's next-session record lane-state promotion watchlist or into the
-   napkin; the rest lapse with the task-list and claims. A tactical signal is
+   field notes; the rest lapse with the task-list and claims. A tactical signal is
    an observation, a lesson or a pending decision; git state (the checked-out
    branch, ahead/behind, the worktree list) is never one, because git
    recomputes it and a record of it is stale by the next checkout
@@ -306,7 +306,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    `distilled.md`.
 
    This is a conservation edge, not a mini-consolidation pass: do not
-   sweep old distilled entries, rotate the napkin, or inventory the whole
+   sweep old distilled entries, rotate the field notes, or inventory the whole
    learning loop here. Preserve the new insight at full weight; if the
    write pushes `distilled.md` into a fitness zone, record the pressure
    and route the structural follow-up rather than trimming the lesson.
@@ -382,7 +382,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    downstream plan would otherwise re-derive. This is not a surprise and not a
    general lesson; it is consumed by a *specific* next executor, so conserve it
    at the CONSUMER's durable home (the owning plan, the thread next-session
-   record), not only the napkin (per
+   record), not only the field notes (per
    `PDR-011 §Grounded execution knowledge is a second capture edge` (`.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md`)).
    Check, concretely:
 
@@ -411,7 +411,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    `.agent/memory/operational/pending-graduations.md` (`.agent/memory/operational/pending-graduations.md`)
    per its schema (`captured-date`, `source-surface`,
    `graduation-target`, `trigger-condition`, `status`), OR as a
-   distinct napkin entry with a `candidate:` tag that the next
+   distinct field note with a `candidate:` tag that the next
    register refresh promotes. This is capture only; graduation
    happens at `consolidate-docs` step 7a. If nothing qualifies,
    say so and move on — *"nothing qualifies"* is a valid answer
@@ -592,8 +592,8 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    see pending-graduations.) "Nothing survives the sweep" is a valid answer reached by
    asking, not by skipping.
 
-   **Loss-scan and metaloss findings are ALWAYS written to the napkin** (owner
-   standing rule, 2026-07-07) — never chat-only narration. The napkin is the
+   **Loss-scan and metaloss findings are ALWAYS written to the field notes** (owner
+   standing rule, 2026-07-07) — never chat-only narration. The field notes are the
    capture surface the pipeline distils from; a scan whose findings live only
    in the closing message loses them at exactly the boundary the scan guards.
    Write findings AT OCCURRENCE where possible: an end-of-session batch
@@ -622,7 +622,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    - If a new candidate was captured at step 6b, ensure it now
      appears in the register per the schema (`captured-date`,
      `source-surface`, `graduation-target`, `trigger-condition`,
-     `status`). Napkin `candidate:` entries from step 6b that
+     `status`). Field notes `candidate:` entries from step 6b that
      were not directly written to the register surface here.
    - Do *not* review the whole register for stale items — that
      is consolidation work (`consolidate-docs` step 7). The

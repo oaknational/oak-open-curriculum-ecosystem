@@ -301,7 +301,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   Verify transform-level claims AT the transform, not from the JSX
   mental model.
 
-## 2026-09-06 consolidation batch (2026-09-02→06 instances, each measured first-hand by the seat named in the napkin)
+## 2026-09-06 consolidation batch (2026-09-02→06 instances, each measured first-hand by the seat named in the field notes)
 
 - **pnpm forwards a literal `--` to some scripts as an unknown flag.**
   `pnpm agent-tools:check-commit-message -- -F <file>` exits 2; feed the
@@ -366,7 +366,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   pre-migration copy of that day's file exists. Take the archive copy
   before ANY CLI call after a rebuild — a comms send included.
 
-## 2026-09-07 consolidation batch (2026-09-02→07 instances, each measured first-hand by the seat named in the napkin and verified at the drain)
+## 2026-09-07 consolidation batch (2026-09-02→07 instances, each measured first-hand by the seat named in the field notes and verified at the drain)
 
 - **The Actions runs listing returns at most 1,000 results per query and
   raises no error at the cap** (2026-09-02): a day with 1,325 runs produced
@@ -471,7 +471,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   an ADR linking its delivery plan was refused at pre-commit. Doctrine states its own
   contract self-contained; a plan is named in prose at most, never linked.
 
-## 2026-09-09 consolidation batch (2026-09-07→09 instances, each measured first-hand by the seat named in the napkin and verified at the drain)
+## 2026-09-09 consolidation batch (2026-09-07→09 instances, each measured first-hand by the seat named in the field notes and verified at the drain)
 
 - **`gh pr list --search` with a head-name query returns nothing, silently**
   (2026-09-09, the carrier check): filter server-side with `--head <branch>`
@@ -863,7 +863,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   window) under the primary's project directory until the command takes a project-directory
   option (a friction in each estate's register, 2026-10-14).
 
-## 2026-11-19 consolidation batch (from the napkin of 2026-09-29 to 2026-11-19; each searched for in this file and the rules first)
+## 2026-11-19 consolidation batch (from the field notes of 2026-09-29 to 2026-11-19; each searched for in this file and the rules first)
 
 - **Backticks inside an unquoted heredoc are command substitutions**: a heredoc that carries
   Markdown code spans is written `<<'EOF'`. zsh ran a branch name and two short SHAs as
@@ -982,7 +982,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   is a print of: read its pages and state its extent before planning around it (2026-11-06;
   2026-11-12).
 
-## 2026-11-28 consolidation batch (from the napkin of 2026-11-19 to 2026-11-28; each searched for in this file, the rules and the skills first)
+## 2026-11-28 consolidation batch (from the field notes of 2026-11-19 to 2026-11-28; each searched for in this file, the rules and the skills first)
 
 - **`gh pr checks` lists the checks that have reported.** A required context that never
   reported (a commit status with no check run, such as a deployment that published none) is

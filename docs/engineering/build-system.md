@@ -826,7 +826,7 @@ reader a broken `pnpm build`.
   `pnpm make` or `pnpm fix`, not just after a single gate.
   `pnpm check` applies no fixes.
 - **Reviewer fixes must exist on disk**: a disposition recorded in a
-  napkin, summary, or review thread is not evidence. Open or search the
+  field note, summary, or review thread is not evidence. Open or search the
   target file after applying the fix, especially after auto-fix gates.
 - **Never edit generated files** — edit the generators instead.
   Hand-trimming generated output causes regeneration footguns.

@@ -54,9 +54,9 @@ claims and zero queue. No live background tasks.
   `future/README.md`, and a WS0 note in
   `.agent/plans/agent-tooling/future/agent-tools-architecture-standard.plan.md`.
 - **Memory:** `project_corpus_instrument_is_a_knowledge_layer` (in this platform's memory dir).
-- **Napkin capture:** the workflow-orphan-file and model-switch entries in
+- **Field-notes capture:** the workflow-orphan-file and model-switch entries in
   `.agent/memory/active/field-notes.md`.
-- **Commits:** `a5e61a608` (report + plan + surfaces) and `d6d3fb70e` (napkin).
+- **Commits:** `a5e61a608` (report + plan + surfaces) and `d6d3fb70e` (field notes).
 - **Raw source of truth for the synthesis** (secondary check to the primary tree-verification below,
   if still on disk): the two workflow journals at
   `~/.claude/projects/<project-slug>/9f59e103-9b58-4ec1-9c5e-98c7b95f0cd6/subagents/workflows/wf_c21301bf-abd/journal.jsonl`
@@ -79,7 +79,7 @@ Do not trust the `[V]` marks — reproduce a representative sample against the l
 - **The regime drift:** compare `model_reasoning_effort` in `.codex/agents/corpus-mapper.toml`
   against `effort:` in `agent-tools/src/corpus-analysis/workflows/map.workflow.ts` (report says
   `high` vs `low` — live drift).
-- **The napkin leak points:** `agent-tools/src/corpus-analysis/judgment-schemas.ts` (the `napkinDate`
+- **The field-notes leak points:** `agent-tools/src/corpus-analysis/judgment-schemas.ts` (the `napkinDate`
   field) and the four prompt builders in `workflows/prompts.ts`.
 - **The comms forensic finding:** `git ls-tree 255117a43^ -- .agent/state/collaboration/comms/ | wc -l`
   (report: 5202); confirm the falsifier `3cc1fb93` is absent from the live `comms/` dir but present

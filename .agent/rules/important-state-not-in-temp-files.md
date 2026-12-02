@@ -20,11 +20,11 @@ ban is the syntactic distinction (*what* the path looks like).
 Worked instance that prompted graduation: Ferny Capture D in
 `.agent/memory/active/field-notes.md` (2026-05-24) — a synthesis file at
 `/tmp/ferny-ws8-reviewer-synthesis-window2.md` was referenced from a
-napkin entry intended for ongoing follow-on-author consumption. The
-napkin pointer became a broken link the moment `/tmp/` rotated. Cured
+field note intended for ongoing follow-on-author consumption. The
+field-notes pointer became a broken link the moment `/tmp/` rotated. Cured
 by moving the synthesis into the active memory tier (the WS-8 ratification
 reviewer synthesis of 2026-05-24)
-and updating the napkin pointer. The same shape has appeared multiple
+and updating the field-notes pointer. The same shape has appeared multiple
 times across sessions — this rule fixes the class.
 
 ## Rule
@@ -83,7 +83,7 @@ the consumption step.
 ### 2. Forbidden — temp file as durable-reference
 
 ```text
-napkin entry references /tmp/synthesis.md for follow-on author      ❌
+field note references /tmp/synthesis.md for follow-on author      ❌
 comms event references /tmp/handover.md as the handover record      ❌
 plan file references /tmp/cycle-evidence.md as substrate            ❌
 .agent/ surface points at /tmp/ for ongoing context                 ❌
@@ -227,7 +227,7 @@ structural test. Until then, the discipline is review-time.
 
 ### Example 1 — the bug that prompted this rule
 
-OCE's archived napkin of 2026-05-24 (an OCE record)
+OCE's archived field notes of 2026-05-24 (an OCE record)
 § "2026-05-24 — Ferny Fruiting Root / claude / claude-opus-4-7 /
 `ee16a4` — Window 2 session-end captures" → "Capture D — Owner rule
 (2026-05-24): no important state long-term in temp files":

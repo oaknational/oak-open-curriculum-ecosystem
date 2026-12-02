@@ -140,7 +140,7 @@ Owner-ratified, three corrections in a fortnight (2026-08-17
 "BATCH-CADENCE"; 2026-08-26; 2026-08-31, verbatim core: committing "takes
 nearly 15 minutes, if you commit every change then we are limiting
 ourselves to four or five changes per hour... a massive waste of
-tokens"). The ruling sat in the napkin each time and did not fire at the
+tokens"). The ruling sat in the field notes each time and did not fire at the
 reach-for-commit moment; this section is its firing surface.
 
 Before drafting a message, answer one question: **is this parcel's

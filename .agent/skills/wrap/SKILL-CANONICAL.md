@@ -141,7 +141,7 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
    coordination branch, a later seat will handle the commit and push"). The
    work-safety evidence names that branch as the wrap's home. The evidence is
    REPORTED, in the wrap message and the closeout event, and never written
-   into a record: a napkin or thread-record line that restates a checkout's
+   into a record: the field-notes or thread-record line that restates a checkout's
    branch, its ahead/behind or a worktree list is a copy of git's own state,
    stale at the next checkout, and is the defect, not evidence (a seat wrote
    the checkout's position into both records and corrected it within the
@@ -209,7 +209,7 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
      grep every tracked line this seat and its peers wrote for the fenced
      wording before the wrap PR lands. The 2026-09-03 wrap found the morning's
      fenced wording on three tracked lines (a formation letter, the seat's own
-     napkin capture, a dialogue-channel file) and cut each to "the owner's
+     field-notes capture, a dialogue-channel file) and cut each to "the owner's
      local-only wording"; the seat's own capture was one of the leaks.
    - **Exit — the fixed point**: the recursion closes when a further pass
      would only re-find already-named losses, and the wrap SAYS SO

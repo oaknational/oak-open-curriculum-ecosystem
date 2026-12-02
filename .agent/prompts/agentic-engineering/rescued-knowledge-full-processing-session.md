@@ -71,11 +71,11 @@ snapshots, never trusted.
 - Build each commit bundle's file list from `git status`, never from memory of
   the slice's edits.
 - Mind `rg -r` (it is --replace, not recursive) — four fires-despite-home
-  instances in one session are on the napkin.
+  instances in one session are on the field notes.
 
 ### Cadence
 
-One commit per batch; batch boundary = the natural handoff boundary; napkin
+One commit per batch; batch boundary = the natural handoff boundary; field notes
 capture continuous; buffers empty or explicitly dispositioned at each session
 close; closeout reports value and impact, never accounting. zsh does not
 word-split unquoted variables (use arrays); never `--no-verify`.

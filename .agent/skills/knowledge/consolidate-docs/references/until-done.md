@@ -105,8 +105,8 @@ Before substantive work:
    cut worktree, an input manifest, a pre-named branch or base — is a
    hypothesis, and its BASE is the load-bearing part: before substantive
    work, derive first-hand which branch carries the live memory estate
-   (napkin, registers, thread records) and reconcile the working base with
-   it. A dedicated pass run on a stale base rotates a stale napkin and sets
+   (field notes, registers, thread records) and reconcile the working base with
+   it. A dedicated pass run on a stale base rotates stale field notes and sets
    up the stale-capture-wins silent revert (worked instance 2026-07-20: a
    staged consolidation worktree was cut from the default branch while the
    live memory rode the coordination branch; caught only by this
@@ -124,7 +124,7 @@ Before substantive work:
    If any due entry in `pending-graduations.md` targets
    `.agent/directives/`, the pass needs a context below 30 % at the directive
    edits (`directive-file-context-budget`), and a first-hand read of the raw
-   sources, the napkin and the registers spends most of that headroom. So say
+   sources, the field notes and the registers spends most of that headroom. So say
    at open how the pass will meet both, keeping directive work the final step
    the rule sequences: the earlier stages in this context and the directive
    edits alone in the next, or, when the earlier stages are already done, a
@@ -232,7 +232,7 @@ Before substantive work:
    - *Parallax?* At screening depth, at a real fork whose frames differ; where each lesson
      belongs is decided by reading the target, not by an inquiry.
    - *Metacognition, free play, concept exploration?* At boundaries (a stage's end, the
-     wrap), written to the napkin as they are done; a proposal they produce is landed in its
+     wrap), written to the field notes as they are done; a proposal they produce is landed in its
      home in the same commit when it is small.
    - *Tombstones* found or made in the surfaces the pass edits are removed as met
      (`no-tombstones-for-removed-ideas` (`.agent/rules/no-tombstones-for-removed-ideas.md`)).
@@ -415,7 +415,7 @@ the seat worked in. Then repeat this loop until the pass has ended:
    entry: it is navigation, and not the provenance pointer the closeout forbids. The homing
    of a lesson (step 4) is not a bulk act and is never owner-routed.
 2. **Choose the next real item.** The organising axis is the **knowledge flow**
-   (sources → napkin → distilled → pending-graduations → permanent homes;
+   (sources → field notes → distilled → pending-graduations → permanent homes;
    PDR-046's staircase, walked **bottom-up**), NOT the fitness report's
    critical → hard → soft grouping. Process the lower layers first; pending
    graduations and the upper buffers fill *as you climb*, so an empty top buffer

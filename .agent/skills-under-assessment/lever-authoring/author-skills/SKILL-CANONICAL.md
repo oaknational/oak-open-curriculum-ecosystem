@@ -392,7 +392,7 @@ A skill change is complete when:
 - the generated adapters exist and `pnpm skills:check` passes
 - the repository's skill indexes list it
 - validation was actually run, not assumed
-- the napkin records any new durable convention or gotcha
+- the field notes record any new durable convention or gotcha
 
 ## Common Pitfalls
 

@@ -23,7 +23,7 @@ decisions (`docs/architecture/architectural-decisions/`).
   reaches a conclusion stable enough to commit, graduate the conclusion to an
   ADR and leave this document in place as the evidence trail.
 - **Execution instructions** — those are plans (`.agent/plans/**`).
-- **Session observations** — those are napkin entries
+- **Session observations** — those are field notes
   (`.agent/memory/active/field-notes.md`) distilled into rules
   (`.agent/memory/active/distilled.md`) and patterns (`.agent/memory/active/patterns/`).
 - **Reference documentation** — those are READMEs and TSDoc.
@@ -74,7 +74,7 @@ so chronological order is preserved without requiring metadata reads.
 ## Relationship to other documentation tiers
 
 ```text
-napkin (ephemeral observations)
+field notes (ephemeral observations)
    ↓ distil
 distilled.md (refined rules)
    ↓ graduate (if stable + has natural home)

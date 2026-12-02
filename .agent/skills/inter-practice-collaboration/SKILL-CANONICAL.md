@@ -153,7 +153,7 @@ the first comms write, claim, or registration).
    local branch in each, and opened one estate at a time; the second copy carries
    the first review's cures as a second commit before it opens, and a cure to bytes
    the other estate has already merged travels back as its own small slice (three
-   instances, 2026-10-01 to 02). A napkin or register entry is the capture of an
+   instances, 2026-10-01 to 02). The field note or register entry is the capture of an
    observation at the estate where it arose (one made in both estates is captured in
    both) and is never copied across as a capture; the knowledge it yields lands as the
    same bytes in both estates' homes.

@@ -57,7 +57,7 @@ This section is scoped to the **continuity surfaces** —
 journal-shaped records and registers beside them that accumulate finished
 history (`director-handoff.md`, `frictions-register.md` and
 `review-cost-ledger.md`, where the estate keeps them). Other surface
-types (the napkin, distilled, buffers) have their own disposition notes
+types (the field notes, distilled, buffers) have their own disposition notes
 and lifecycles; nothing here changes them or the fitness apparatus.
 
 The fitness checker **only surfaces a signal** when a surface crosses its
@@ -80,7 +80,7 @@ work this content describes?". Two dispositions:
    (`archive/<surface>-YYYY-MM-DD.md`; a second archive of one surface on one
    day takes a letter suffix, `-YYYY-MM-DDb.md`, and an existing archive is
    never overwritten), its body proven byte-identical to the moved
-   range against the committed blob, as the napkin rotation proves its
+   range against the committed blob, as the field-notes rotation proves its
    archive (the body is everything after the archive's own frontmatter, where
    it carries one; where the finished ranges are not contiguous, each range
    moves whole in file order with nothing between them, and the body is
@@ -113,9 +113,9 @@ A memory surface's lifecycle has four parts, and a surface is curated only
 when it has all four: a **role** (what it is for), a **disposition** for
 finished content (the two above), a **trigger** (the moment and the skill
 step that run the disposition: the `consolidate-docs` skill's continuity
-step, beside napkin rotation), and a **proof** that nothing was lost (the
+step, beside field-notes rotation), and a **proof** that nothing was lost (the
 byte-identity check, and the runbook's token and neighbour checks below).
-Until 2026-09-17 only the napkin had all four; the continuity surfaces had
+Until 2026-09-17 only the field notes had all four; the continuity surfaces had
 a disposition and a runbook that no skill step invoked, so they grew. Every
 surface that grows carries fitness frontmatter, and every continuity
 surface's `overflow_disposition` note points here; this section is the
@@ -205,7 +205,7 @@ The component's responsibilities are deliberately narrow:
 - record landed or unlanded outcome against the landing target;
 - refresh compact active state in `repo-continuity.md`;
 - update touched thread records;
-- capture surprises and corrections in the napkin;
+- capture surprises and corrections in the field notes;
 - run the consolidation gate.
 
 It does not imply full review, commit, push, or deep convergence.
@@ -219,11 +219,11 @@ Triggers include:
 - plan or milestone closure;
 - settled doctrine or design rationale stranded in ephemeral artefacts;
 - practice exchange that needs processing;
-- napkin, distilled, pattern, or fitness pressure that requires action;
+- field notes, distilled, pattern, or fitness pressure that requires action;
 - repeated surprises suggesting a rule, pattern, ADR, or PDR;
 - documentation drift or stale cross-references that need graduation.
 
-Deep consolidation owns graduation, pattern extraction, napkin
+Deep consolidation owns graduation, pattern extraction, field notes
 rotation, fitness management, and practice exchange.
 
 ## Continuity Contract
@@ -298,7 +298,7 @@ The pipeline is:
 
 `capture -> distil -> graduate -> enforce`
 
-- **Capture** surprises and corrections in the napkin as they happen.
+- **Capture** surprises and corrections in the field notes as they happen.
 - **Distil** recurring or high-signal observations into `distilled.md`
   or a pattern candidate.
 - **Graduate** stable understanding into an ADR, PDR, governance doc,
@@ -306,7 +306,7 @@ The pipeline is:
 - **Enforce** recurring failure modes through a command boundary,
   pattern, rule, quality gate, or amended decision record.
 
-Use the napkin surprise shape: expected, actual, why the expectation
+Use the field-notes surprise shape: expected, actual, why the expectation
 failed, and behaviour change.
 
 ## Non-Goals

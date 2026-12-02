@@ -81,7 +81,7 @@ role no seat then held).
 
 ## When the receiver IS your future self
 
-After compaction, your future self IS a new receiver. Compaction-boundary handoff records (napkin entries, thread next-session records, claim notes) MUST follow this rule. A receiving-agent that happens to share your `agent_name` does NOT share your transcript memory after the compaction summary replaces it.
+After compaction, your future self IS a new receiver. Compaction-boundary handoff records (field notes, thread next-session records, claim notes) MUST follow this rule. A receiving-agent that happens to share your `agent_name` does NOT share your transcript memory after the compaction summary replaces it.
 
 If runtime monitors, cron jobs, watchers, or loop instructions matter after the
 compaction, flush their exact commands and intended state into the handoff and

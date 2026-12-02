@@ -43,7 +43,7 @@ retire per PDR-063 with your survey index and surprises log as the handoff asset
    Candidate Themes sections, the comms-pattern files in `.agent/memory/active/patterns/`
    (notably `substrate-pointer-read-as-current-state`, `cross-session-pattern-emergence`,
    and `behaviour-nudge-pressure-design-constraints`), and do not go hunting through
-   napkin/distilled for prior comms-pattern commentary, until your WS1 surprises log is
+   field notes/distilled for prior comms-pattern commentary, until your WS1 surprises log is
    recorded.** Ambient exposure you cannot avoid is acknowledged, not fatal: note any priors
    you arrived with in the surprises log preamble and proceed honestly.
 

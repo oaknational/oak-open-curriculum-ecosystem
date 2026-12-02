@@ -67,7 +67,7 @@ current context. No consumer means no value; do not do it.
   ask"*). Doing less than the stated scope — narrower, fewer, partial,
   deferred — is surfaced as a QUESTION before narrowing, never inferred from
   a cost observation. A cost constraint arrives as an owner ruling in the
-  owner's words; a napkin entry or peer observation about cost is never one
+  owner's words; a field note or peer observation about cost is never one
   (founding instance: a seat stood down its watcher and heartbeat on an
   inferred "monitoring cost" ruling that was situational, one account, one
   hour).

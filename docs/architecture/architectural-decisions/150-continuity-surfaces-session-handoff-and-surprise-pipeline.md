@@ -175,7 +175,7 @@ This repository already has strong memory and documentation machinery:
 
 - active plans carry execution authority
 - session prompts carry live operational state
-- the napkin and distilled layers capture recent and stabilised learning
+- the field notes and distilled layers capture recent and stabilised learning
 - `consolidate-docs` graduates stable understanding into permanent surfaces
 
 What it lacked was a clean boundary between ordinary session continuity and
@@ -218,7 +218,7 @@ remains deliberately narrow:
 
 - refresh the live continuity contract
 - sync any changed next-action state in plans/prompts
-- ensure recent surprises or corrections are in the napkin
+- ensure recent surprises or corrections are in the field notes
 - run a consolidation gate that either stops cleanly or escalates into
   `consolidate-docs` when the deeper work is clearly warranted and bounded
 
@@ -237,7 +237,7 @@ or reached through the `session-handoff` consolidation gate:
 - plan or milestone closure
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice exchange needs processing
-- napkin/distilled/pattern fitness pressure requires action
+- field notes/distilled/pattern fitness pressure requires action
 - repeated surprises or corrections suggest a new rule, pattern, ADR, or
   governance change
 - documentation drift or stale cross-references need graduation
@@ -284,7 +284,7 @@ Formalise the learning path for surprise and correction:
 
 `capture -> distil -> graduate -> enforce`
 
-Initial capture happens in the napkin using a structured surprise format.
+Initial capture happens in the field notes using a structured surprise format.
 Promotion still follows the existing bar for distilled learnings, patterns,
 governance updates, or ADRs. No automatic shortcut to permanent doctrine is
 introduced.

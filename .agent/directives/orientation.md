@@ -23,7 +23,7 @@ for the operational-memory surfaces and authority order within them.
 | --- | --- | --- | --- |
 | **Doctrine** | Read-and-internalise; sets stance for every session | `.agent/directives/` (`AGENT.md` is the index, and the rest are read by trigger per its §Essential Links) | Session open — Ground First step 1 |
 | **Portable Doctrine** | Cross-repo Practice doctrine; travels with Practice Core | `.agent/practice-core/` (trinity, PDRs, patterns) | Orientation + when Practice questions arise |
-| **Active Memory** | Learning loop — capture, distil, graduate, enforce | `.agent/memory/active/` (napkin, distilled, patterns, archive) | Session open — Ground First step 3 |
+| **Active Memory** | Learning loop — capture, distil, graduate, enforce | `.agent/memory/active/` (field notes, distilled, patterns, archive) | Session open — Ground First step 3 |
 | **Operational Memory** | Continuity / session-resume state | `.agent/memory/operational/` (repo-continuity, threads) | Session open — Ground First step 4 |
 | **Executive Memory** | Stable organisational contracts and catalogues | `.agent/memory/executive/` (artefact inventory, reviewer catalogue, adapter matrix) | Ad-hoc lookup when taking an action the surface governs |
 | **Plans** | Scope, sequencing, acceptance criteria | `.agent/plans/` (the plan-node estate, laid out as the README in that directory states; the pre-migration corpus is conserved in a dated directory beside it) | When picking up a lane |

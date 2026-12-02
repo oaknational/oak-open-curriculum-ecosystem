@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Continuity-surface edits — field-notes.md, repo-continuity.md, thread records, pending-graduations, comms and claims state — land as their own chore(continuity) commit or an explicit handoff naming the unstaged files, never bundled with the cycle commit. Apply at every commit boundary, not only session-handoff: the failure shape is a mid-session product commit sweeping napkin or claims drift in alongside tested code. Not a constraint on the product commit itself — that is stage-by-explicit-pathspec's ground. Right shape: chore(continuity): land <date> <agent> session reflection."
+description: "Continuity-surface edits — field-notes.md, repo-continuity.md, thread records, pending-graduations, comms and claims state — land as their own chore(continuity) commit or an explicit handoff naming the unstaged files, never bundled with the cycle commit. Apply at every commit boundary, not only session-handoff: the failure shape is a mid-session product commit sweeping field notes or claims drift in alongside tested code. Not a constraint on the product commit itself — that is stage-by-explicit-pathspec's ground. Right shape: chore(continuity): land <date> <agent> session reflection."
 trigger: ceremony:commit
 ---
 
@@ -24,7 +24,7 @@ Continuity edits are structurally produced AFTER the cycle's product code. They 
 Bundling continuity drift into a cycle commit also conflates two different ratifications:
 
 - Cycle commit ratifies a **tested change**: gates pass, reviewer cadence absorbed, atomic-landing invariant met.
-- Continuity commit ratifies an **observation about the session**: napkin entries are surprises, thread records are state snapshots, experience files are subjective texture.
+- Continuity commit ratifies an **observation about the session**: field notes are surprises, thread records are state snapshots, experience files are subjective texture.
 
 Different acceptance criteria. Bundling them obscures both.
 
@@ -61,7 +61,7 @@ The handoff message must name the unstaged files explicitly (per `handoff-messag
 
 ## Source attribution
 
-Graduated 2026-05-22 from `.agent/memory/operational/pending-graduations.md` candidate `continuity-surface-orphan-commit-pattern`. Worked instance: Mistbound Slipping Night session 2026-05-22, where t12-citation-shape cycle's continuity drift (napkin entries + thread record + repo-continuity edit + pending-graduations entries + experience file) was structurally separate from the t12 product-code commit (handed to Stormbound) and required its own commit-or-handoff disposition.
+Graduated 2026-05-22 from `.agent/memory/operational/pending-graduations.md` candidate `continuity-surface-orphan-commit-pattern`. Worked instance: Mistbound Slipping Night session 2026-05-22, where t12-citation-shape cycle's continuity drift (field notes + thread record + repo-continuity edit + pending-graduations entries + experience file) was structurally separate from the t12 product-code commit (handed to Stormbound) and required its own commit-or-handoff disposition.
 
 ## Cross-references
 

@@ -28,7 +28,7 @@ scope: products, surfaces, populations, periods, and platforms to which it may t
 scale_context: assignment, exposure, measurement, inference, rollout, and outcome scales
 confidence: low | medium | high
 urgency: immediate | next-consolidation | portfolio-review
-proposed_destination: active-napkin | operational | distilled-candidate | pattern-candidate | skill-eval
+proposed_destination: active-field-notes | operational | distilled-candidate | pattern-candidate | skill-eval
 proposed_change: optional and never automatic
 revisit_when: evidence or date that should reopen the lesson
 ```

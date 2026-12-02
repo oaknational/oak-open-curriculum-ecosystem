@@ -50,7 +50,7 @@ to the log; opening a decision thread does not replace either. The log
 is the discovery narrative, the registry is the working roster, and a
 decision thread is the structured async record for a specific topic.
 If those responsibilities start to blur, capture that as a domain-model
-signal in the napkin or an active plan rather than adding another
+signal in the field notes or an active plan rather than adding another
 ad-hoc field to an existing surface.
 
 Which channel a message travels by — native session messaging, an ARC channel, or a comms
@@ -178,7 +178,7 @@ worker takes the implementation slice only after the verdict lands.
 
 The comms-event protocol — session-open, pause and closeout broadcasts,
 heartbeat-end — exists for coordination between live agents. In an n=1
-session, with zero peers, there is no audience: the napkin, the continuity
+session, with zero peers, there is no audience: the field notes, the continuity
 surfaces, the thread records, the PRs and git history already carry the
 record, and emitting the events anyway is ritual that costs owner
 wall-clock (owner, 2026-07-18, at a closeout: "this is an n=1 session, stop

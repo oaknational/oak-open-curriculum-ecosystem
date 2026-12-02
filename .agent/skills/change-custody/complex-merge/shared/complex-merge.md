@@ -175,7 +175,7 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
 
 ## Post-Merge
 
-Write session learnings to the napkin:
+Write session learnings to the field notes:
 
 - Merge patterns that worked well
 - Surprises from auto-merge behaviour

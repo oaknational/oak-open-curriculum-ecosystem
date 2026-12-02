@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Stage by naming each path — git status --short, then git add each path — and commit by pathspec (git commit -- <paths>) when a shared index carries peer work. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight napkin, claims, or plan edits into your commit (recorded 372-line incident). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
+description: "Stage by naming each path — git status --short, then git add each path — and commit by pathspec (git commit -- <paths>) when a shared index carries peer work. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight field notes, claims, or plan edits into your commit (recorded 372-line incident). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
 trigger: ceremony:commit
 ---
 
@@ -115,14 +115,14 @@ Wildcard staging silently bundles unrelated work into a single commit.
 Three concrete consequences:
 
 1. **Peer-agent work bleeds into your commit.** When parallel sessions
-   touch shared files (thread records, napkins, plan bodies, comms
+   touch shared files (thread records, field notes, plan bodies, comms
    logs, collaboration state), `git add -A` captures their in-flight
    edits alongside yours. Their work then ships under your commit
    message, with no audit trail of what got swept along.
 2. **Unrelated changes hide behind related ones.** A continuity-
    deferral commit that incidentally bundled 372 lines of parallel
    Practice-thread plan work plus an unrelated plugin enable is the
-   recorded incident (2026-04-30, post-mortem captured in the napkin
+   recorded incident (2026-04-30, post-mortem captured in the field notes
    archive).
 3. **The act of staging stops being deliberate.** Once wildcard
    staging is normalised, the question *"which of these belongs in
@@ -150,7 +150,7 @@ An owner exclusion ("commit everything except X's work") is **semantic, not
 path-based**: a shared append-only file that is normally yours to commit can
 carry the excluded agent's in-flight entry. Resolve membership by reading each
 ambiguous file's diff, never by filename (worked instance 2026-06-13: a
-commit-all-except sweep nearly committed the excluded agent's own napkin
+commit-all-except sweep nearly committed the excluded agent's own field notes
 entry; the diff read caught it).
 
 When a shared index carries a deliberately-staged bundle (e.g. crash-safety

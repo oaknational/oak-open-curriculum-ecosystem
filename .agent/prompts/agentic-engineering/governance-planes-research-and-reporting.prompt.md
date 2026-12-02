@@ -84,7 +84,7 @@ strength × repo readiness; **not** by importance.
    adoption) of repo's inline evidence-check shape against Inspect's
    named, composable scorer surface. Routes to safety-evidence lane.
 3. **Vocabulary-alignment pass on continuity lane**: rename
-   mechanism surfaces (napkin, distilled) externally with the
+   mechanism surfaces (field notes, distilled) externally with the
    ecosystem-shared "compaction", "structured note-taking",
    "just-in-time retrieval" terms. No behaviour change.
 4. **Cross-platform surface matrix refresh**: collapse the surface

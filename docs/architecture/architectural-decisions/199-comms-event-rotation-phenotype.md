@@ -243,7 +243,7 @@ net: durable substance that an agent failed to curate up still survived in
 version history. The untrack removes that net. So curation of comms-log
 knowledge — PDR-066 failure-mode / behaviour-note events, decisions made through
 the comms-default channel, and what-worked instances — into repo-tier homes
-(napkin → `distilled.md` → ADR/PDR/pattern, per the PDR-014 / PDR-080 / PDR-081
+(field notes → `distilled.md` → ADR/PDR/pattern, per the PDR-014 / PDR-080 / PDR-081
 pipeline) becomes a **MANDATORY STANDING obligation**, not best-effort.
 
 **Atomic-propagation hard gate.** A protocol change recorded only in a decision

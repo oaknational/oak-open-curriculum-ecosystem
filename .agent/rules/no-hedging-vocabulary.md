@@ -84,8 +84,8 @@ sub-family carries its own hook group (`concept: acceptance-euphemism`)
 whose scope extends beyond the literal trip-list's doctrine surfaces to
 `.agent/memory/operational/` and `.agent/reports/` — mirroring the
 indefinite-deferral group's habitat reasoning: continuity and thread
-records are where acceptance language hides. The napkin
-(`.agent/memory/active/`) is deliberately NOT in scope: it is the
+records are where acceptance language hides. The field notes
+(`.agent/memory/active/`) are deliberately NOT in scope: they are the
 first-capture observation buffer, where pathogen instances are recorded
 as observations and owner corrections are quoted verbatim — the same
 recursive-exclusion logic that exempts this file as the cataloguing
@@ -278,5 +278,5 @@ When the impulse to hedge surfaces:
 ## Source Landing
 
 WS3 of `doctrine-enforcement-quick-wins.plan` (2026-05-04). The
-trip-list will grow as new shapes graduate from napkin
+trip-list will grow as new shapes graduate from field notes
 observations.
