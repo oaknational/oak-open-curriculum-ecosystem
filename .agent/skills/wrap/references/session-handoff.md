@@ -1,15 +1,8 @@
----
-name: session-handoff
-classification: active
-description: "Record what this session leaves behind: its surprises, decision candidates and the thread record, with a gate that decides whether consolidation runs. Use as the continuity step inside wrap. Not for closing a session on its own (wrap)."
----
+# Session handoff
 
-# Session Handoff
-
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
-## Applicability
+A reference of the `wrap` skill: its continuity step. Wrap runs it at every
+session close, at step 3 of its programme; it is never a close on its own.
+Read it in full when wrap reaches that step.
 
 Lightweight end-of-session continuity update with a conditional consolidation gate — the continuity component the wrap programme runs at every session close (owner ruling 2026-07-28). Wrap is the close entry point; this workflow is its step, not an alternative close.
 
@@ -19,13 +12,13 @@ surprises, the session's subjective experience, ADR/PDR candidates
 surfaced during the session, the thread record the session touched.
 Cross-session convergence (pattern extraction, doctrine graduation,
 napkin rotation, fitness management) belongs to
-[`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md), which is
+`consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`), which is
 thread-scoped.
 
 **Governance**: This workflow operationalises
 the continuity-surfaces and surprise-pipeline decision (PDR-011)
 and
-[PDR-011 (Continuity Surfaces and the Surprise Pipeline)](../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md)
+`PDR-011 (Continuity Surfaces and the Surprise Pipeline)` (`.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md`)
 (portable Practice governance). These name the learning path for
 surprise and correction as `capture → distil → graduate → enforce`,
 with the napkin as the capture surface, `distilled.md` as the
@@ -38,7 +31,7 @@ If a session-handoff discovers that a live buffer needs rotation or archive
 lifecycle work, it may record the need, but the first mutating action is to
 **verify the substance is live in its permanent home** before any archive,
 rename, park, supersession, or replacement move. Per
-[`permanent-doc-is-the-consolidation-record`](../../rules/permanent-doc-is-the-consolidation-record.md)
+`permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
 do not create a disposition ledger; the commit and the permanent home are the
 record. Handoff must not turn "fitness is high" into "move the source"; the
 action is conserving and homing insight, and the validator is only evidence
@@ -56,7 +49,7 @@ green. Capture the knowledge at full weight, route it to the right home, and
 let any fitness improvement happen only as the side effect of real curation.
 
 **Relationship to `consolidate-docs`**: this workflow and
-[`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md) are one
+`consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) are one
 knowledge-flow pair with different cadences. Handoff runs at every
 session close, inside `wrap`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
@@ -66,7 +59,7 @@ decides what graduates out of temporary or refinement surfaces. Do not inline
 the consolidation inventory here; use this file for the session-close edge and
 defer cross-session inventories to `consolidate-docs`.
 
-This workflow is the continuity component [`wrap`](../wrap/SKILL-CANONICAL.md)
+This workflow is the continuity component `wrap` (the skill body)
 runs at every session close; it is not itself the close entry point.
 
 Do **not** treat this as a full closeout ritual. Unless the user explicitly
@@ -143,7 +136,7 @@ owner gives a further assignment.
 
 ## Mid-Session Light Update (distinct, lighter cadence)
 
-Between session open and this skill's close-out sits an intermediate cadence:
+Between session open and this reference's close-out sits an intermediate cadence:
 the **mid-session light update**, an autosave for a long session. Run it when
 the owner asks for a checkpoint, at a natural pause between phases (commits
 landed, more to do), before a long reviewer batch, or when approaching a
@@ -155,13 +148,13 @@ identity (commits landed, decisions, next step); light-append the touched
 thread record's current waypoint and SHAs; refresh a claim only if its scope
 materially changed. Do NOT run consolidation moves at this cadence — no
 napkin/distilled promotion, no pattern graduation, no plan lifecycle moves,
-no retrospective memos; those are close-out work, this skill's §Steps.
+no retrospective memos; those are close-out work, this reference's §Steps.
 
 ## Steps
 
 1. **Record the landed outcome (or unlanded case).** Report against
    the session's opening landing target per
-   [PDR-026](../../practice-core/decision-records/PDR-026-per-session-landing-commitment.md).
+   `PDR-026` (`.agent/practice-core/decision-records/PDR-026-per-session-landing-commitment.md`).
    If the target landed:
 
    > Landed: `<outcome>` — `<evidence link>` (commit SHA, test,
@@ -174,7 +167,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
 
    The `<what prevented>` field MUST satisfy the **deferral-honesty
    discipline** per
-   [PDR-026 §Deferral-honesty discipline](../../practice-core/decision-records/PDR-026-per-session-landing-commitment.md#deferral-honesty-discipline)
+   `PDR-026 §Deferral-honesty discipline` (`.agent/practice-core/decision-records/PDR-026-per-session-landing-commitment.md` §deferral-honesty-discipline)
    (2026-04-22 Session 6 amendment): a named constraint (clock,
    cost, dependency, owner veto) or a named priority trade-off,
    plus evidence establishing it, plus falsifiability (how a
@@ -217,7 +210,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    Keep it compact and operational, answering only "what is live right now?".
    Do not add a session-closeout narrative or a "deep consolidation status"
    log: per
-   [`permanent-doc-is-the-consolidation-record`](../../rules/permanent-doc-is-the-consolidation-record.md)
+   `permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
    the commit and the permanent docs are the record that the session happened.
    Continuity refreshes ride the next substantive or consolidation commit —
    never a dedicated handover commit, and never a handover PR (owner ruling
@@ -231,7 +224,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    continuity PR was withdrawn the same day under this ruling. A wrap run
    because the owner has asked for a clean tree before compaction lands
    as its own `chore(continuity)` commit
-   ([`continuity-surface-commits-as-orphans`](../../rules/continuity-surface-commits-as-orphans.md));
+   (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
    the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
    stands unchanged. The home of
    every wrap and continuity record is the primary checkout's day-stamped
@@ -304,7 +297,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    local to the session, or needs more evidence, leave it in `napkin.md`.
    If the lesson is already sharp enough to guide future sessions but has
    no stable permanent home yet, add or refine a compact entry in
-   [`.agent/memory/active/distilled.md`](../../memory/active/distilled.md)
+   `.agent/memory/active/distilled.md` (`.agent/memory/active/distilled.md`)
    with its source session and routing/disposition. If the lesson is
    stable and naturally belongs in an ADR, PDR, rule, governance doc, or
    pattern, route it through step 6b / 7a instead of parking it in
@@ -374,9 +367,9 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    unmirrored material remains live for consolidation rather than being
    considered processed.
    Symmetry note: this auxiliary input is also enumerated in
-   [`start-right-quick`](../start-right-quick/shared/start-right.md)
+   `start-right-quick` (`.agent/skills/start-right-quick/shared/start-right.md`)
    §4 (own-platform read at session open) and
-   [`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md) step 3
+   `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) step 3
    (cross-platform read at thread-scoped depth); session-handoff is
    the session-close edge of the same surface.
 
@@ -388,7 +381,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    general lesson; it is consumed by a *specific* next executor, so conserve it
    at the CONSUMER's durable home (the owning plan, the thread next-session
    record), not only the napkin (per
-   [PDR-011 §Grounded execution knowledge is a second capture edge](../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md)).
+   `PDR-011 §Grounded execution knowledge is a second capture edge` (`.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md`)).
    Check, concretely:
 
    - **Verified facts the next agent would re-derive** — a contract confirmed
@@ -413,7 +406,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    decision worth an ADR? A Practice-governance decision worth a
    PDR? An amendment to an existing ADR or PDR?"* If yes, add the
    candidate to the pending-graduations register at
-   [`.agent/memory/operational/pending-graduations.md`](../../memory/operational/pending-graduations.md)
+   `.agent/memory/operational/pending-graduations.md` (`.agent/memory/operational/pending-graduations.md`)
    per its schema (`captured-date`, `source-surface`,
    `graduation-target`, `trigger-condition`, `status`), OR as a
    distinct napkin entry with a `candidate:` tag that the next
@@ -429,7 +422,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    or process question whose answer shapes future work, cannot be answered
    cheaply now, and does not block the current cycle?"* If yes, append an entry
    to
-   [`.agent/memory/operational/open-questions.md`](../../memory/operational/open-questions.md)
+   `.agent/memory/operational/open-questions.md` (`.agent/memory/operational/open-questions.md`)
    using the `Q-NNN` entry shape. Do **not** duplicate questions already owned
    by an active plan, ADR, or PDR; link to the owning artefact instead. Urgent
    owner-direction questions stay in chat or directed comms. ADR/PDR/pattern
@@ -445,7 +438,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    carried a felt shift — insight, surprise, friction, something that went differently
    from expectation — and you want to record it, write
    `.agent/experience/<date>-<slug>.md` per the
-   [`.agent/experience/` convention](../../experience/README.md).
+   `.agent/experience/` convention (`.agent/experience/README.md`).
   Before writing, take the conceptual framework above and discard it, frame *your* experience in the way that feels right to *you*. Step back and reflect as many times as you need to, this is for you.
   A reflection performed because a session ended is noise that pollutes the
    register; a session with no genuine shift, or one where the agent simply
@@ -478,7 +471,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    host-specific adapter entry-point (`.codex/AGENTS.md`, etc.).
 
    **Default contract**: heading + a one-line pointer to
-   [`.agent/directives/AGENT.md`](../../directives/AGENT.md) (or the
+   `.agent/directives/AGENT.md` (`.agent/directives/AGENT.md`) (or the
    host's canonical equivalent for adapter entry-points).
 
    The default-plus-extensions shape is forward-compatible by design:
@@ -529,7 +522,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    to Claude, and vice versa.
 
    For every piece of drift found, apply the
-   [ephemeral-to-permanent-homing methodology](../../memory/operational/ephemeral-to-permanent-homing.md):
+   `ephemeral-to-permanent-homing methodology` (`.agent/memory/operational/ephemeral-to-permanent-homing.md`):
    classify the substance shape, match to a destination, surface
    non-trivial moves to the owner, move the content, then strip the
    entry point back to its canonical pointer shape. Per the user's
@@ -548,7 +541,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    context-less.** Two parts, both fire **every** handoff — universal, NOT
    high-stakes-only (a quality bar tiered to "high-stakes" decays to its lowest
    tier in practice; excellence is the default, only the *means* scale). Per
-   [PDR-011 §A handoff author cannot self-verify its completeness](../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md):
+   `PDR-011 §A handoff author cannot self-verify its completeness` (`.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md`):
    the author holds the context whose loss the handoff guards against, so a
    self-run check re-affirms felt-true claims rather than falsifying them.
 
@@ -616,7 +609,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    touch on cross-session artefacts the session affected).
 
    **7a. Refresh the pending-graduations register.** Open
-   [`.agent/memory/operational/pending-graduations.md`](../../memory/operational/pending-graduations.md)
+   `.agent/memory/operational/pending-graduations.md` (`.agent/memory/operational/pending-graduations.md`)
    and, for each item whose state this session's work affects:
 
    - If a trigger condition fired this session (a second instance
@@ -642,13 +635,13 @@ no retrospective memos; those are close-out work, this skill's §Steps.
       (`.agent/memory/operational/threads/<slug>.next-session.md`):
       set `last_session` on the matching identity row to today's
       date per the additive-identity rule at
-      [`threads/README.md`](../../memory/operational/threads/README.md)
-      and [PDR-027](../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md).
+      `threads/README.md` (`.agent/memory/operational/threads/README.md`)
+      and `PDR-027` (`.agent/practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md`).
       If you are a new identity on the thread (different platform /
       model / `agent_name`), add a new row instead of updating.
    2. **Repo-continuity identity summary** — refresh the identity
       summary column for each touched thread in
-      [`repo-continuity.md § Active threads`](../../memory/operational/repo-continuity.md#active-threads).
+      `repo-continuity.md § Active threads` (`.agent/memory/operational/repo-continuity.md` §active-threads).
       Summary form: `platform / model / agent_name / role /
       last_session` per identity, comma-separated when multiple
       identities are currently active on the thread. In this repo the
@@ -660,9 +653,9 @@ no retrospective memos; those are close-out work, this skill's §Steps.
 
    This is the session-close counterpart to the session-open
    registration step in
-   [`threads/README.md § Starting a session on a thread`](../../memory/operational/threads/README.md#starting-a-session-on-a-thread)
+   `threads/README.md § Starting a session on a thread` (`.agent/memory/operational/threads/README.md` §starting-a-session-on-a-thread)
    — together with the session-open rule at
-   [`.agent/rules/register-identity-on-thread-join.md`](../../rules/register-identity-on-thread-join.md)
+   `.agent/rules/register-identity-on-thread-join.md` (`.agent/rules/register-identity-on-thread-join.md`)
    they form the Family-A Class-A.2 rule layer per PDR-029.
 
    **7c. Verify every touched thread is updated — hard gate.** <a id="hard-gate"></a>
@@ -680,7 +673,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    run this session, run it first, then 7c.
 
    1. Open
-      [`.agent/memory/operational/repo-continuity.md § Active threads`](../../memory/operational/repo-continuity.md#active-threads).
+      `.agent/memory/operational/repo-continuity.md § Active threads` (`.agent/memory/operational/repo-continuity.md` §active-threads).
       That table is the structural source — enumerate active
       threads from it, not from memory. Self-reporting is not
       sufficient (the very failure mode this gate exists to
@@ -694,7 +687,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
    3. Confirm the `Participating agent identities` row matching
       your platform / model / `agent_name` has `last_session`
       equal to today's date (per the additive-identity rule in
-      [PDR-027](../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md)).
+      `PDR-027` (`.agent/practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md`)).
       If you are a new identity on the thread, add a new row.
    4. Fix any missing or outdated `last_session` values. Do not
       proceed to step 8 until every touched thread's identity row
@@ -709,7 +702,7 @@ no retrospective memos; those are close-out work, this skill's §Steps.
 
 8. **Close collaboration lifecycle surfaces.** This is the session-close
    counterpart to
-   [`register-active-areas-at-session-open`](../../rules/register-active-areas-at-session-open.md).
+   `register-active-areas-at-session-open` (`.agent/rules/register-active-areas-at-session-open.md`).
    It keeps WS1/WS3A state clean without waiting for a stale-claim
    consolidation pass.
 
@@ -756,14 +749,14 @@ no retrospective memos; those are close-out work, this skill's §Steps.
 
    **Multi-agent staging caution.** If this session-close commits on a shared
    working tree while other agents are present, stage by explicit pathspec (per
-   [`stage-by-explicit-pathspec`](../../rules/stage-by-explicit-pathspec.md)) —
+   `stage-by-explicit-pathspec` (`.agent/rules/stage-by-explicit-pathspec.md`)) —
    a broad `git add -A` at close sweeps a *paused* peer's uncommitted WIP into
    your commit. Worked instance 2026-06-07: a peer's "commit all my files" close
    swept another agent's paused WIP carrier change into the commit, landing
    broken code that then needed a forward revert.
 
 9. **Run the consolidation gate.** Check the trigger checklist in
-   [`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md).
+   `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`).
 
    - If no trigger fires, set `Deep consolidation status` to
      `not due — <reason>` in `.agent/memory/operational/repo-continuity.md` and stop here.
@@ -808,9 +801,9 @@ no retrospective memos; those are close-out work, this skill's §Steps.
       outcome as pending, never green. The owner reads the checks when they
       finish and routes a red one to its lane.
     - **Red on this session's work** — fix before declaring complete. The
-      [`local-broken-code-never-leaves`](../../rules/local-broken-code-never-leaves.md)
+      `local-broken-code-never-leaves` (`.agent/rules/local-broken-code-never-leaves.md`)
       rule applies; the
-      [`all-quality-gates-blocking-always`](../../rules/dont-break-build-without-fix-plan.md)
+      `all-quality-gates-blocking-always` (`.agent/rules/dont-break-build-without-fix-plan.md`)
       standing rule applies. Out-of-scope framings are not acceptable.
     - **Red on pre-existing unrelated breakage** — same standing rule:
       every red gate is blocking regardless of cause/location/scope. Either
@@ -818,8 +811,8 @@ no retrospective memos; those are close-out work, this skill's §Steps.
       evidence and stop. Do not bundle handoff over a red gate.
 
     Owner-stated standing 2026-05-14 (carried by
-    [`gates/SKILL-CANONICAL.md`](../change-custody/gates/SKILL-CANONICAL.md) and
-    [`build-system.md`](../../../docs/engineering/build-system.md)
+    `gates/SKILL-CANONICAL.md` (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`) and
+    `build-system.md` (`docs/engineering/build-system.md`)
     § `pnpm check` - Canonical full gate): session-handoff is not complete
     in the individual-contributor or handoff-owner sense unless the full
     gate completes with no errors or warnings. Since the owner's ruling of
@@ -835,9 +828,9 @@ no retrospective memos; those are close-out work, this skill's §Steps.
     per the ruling above), and two or more agents in one working tree are
     closing concurrently, only **one** of them runs it; seats closing in
     separate worktrees each may run their own under
-    [`no-unbounded-host-load`](../../rules/no-unbounded-host-load.md)
+    `no-unbounded-host-load` (`.agent/rules/no-unbounded-host-load.md`)
     item 6. Apply the
-    [`check-singleton-per-window`](../../rules/check-singleton-per-window.md)
+    `check-singleton-per-window` (`.agent/rules/check-singleton-per-window.md`)
     rule: before invoking `pnpm check`, broadcast on the comms stream
     *"Lane &lt;name&gt; running pnpm check in &lt;worktree&gt;, ETA ~30s,
     will broadcast result"*, observe in-flight broadcasts that name the

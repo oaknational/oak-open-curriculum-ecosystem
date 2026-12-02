@@ -1,6 +1,6 @@
 ---
 name: oak-wrap
-description: "Close a session safely: verify the work with evidence, run session-handoff and any consolidation, then scan for lost context until a pass finds nothing new. Use at every session or seat end. Not where the seat stays live (knowledge-safety-sweep)."
+description: "Close a session safely: verify the work, record what it leaves, and scan for lost context to a fixed point. Use at every session or seat end; or, seat live, as a safety sweep at compaction risk, before a risky operation or at the owner's word."
 ---
 
 # Wrap (Claude Code)
