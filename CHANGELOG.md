@@ -1,3 +1,10 @@
+## [1.196.5](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.196.4...v1.196.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* **skills:** grade the merged specification cases against its modes ([eec4c46](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/eec4c46edc67c04f123a4b92dd3a72ea602efb8b))
+
 ## [1.196.4](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.196.3...v1.196.4) (2026-12-02)
 
 ## [1.196.3](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.196.2...v1.196.3) (2026-12-02)
