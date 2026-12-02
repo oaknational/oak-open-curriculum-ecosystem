@@ -46,7 +46,7 @@ The distinction between broad and deep is captured in the agent's description an
 
 Process executors drive workflows that produce or maintain Practice artefacts. They know _how to do_ something, not just _how to assess_ it. They run infrequently but have outsized impact on future outcomes.
 
-Examples: `subagent-architect` (scaffolds new agent triplets), a learning-loop executor (drives field notes → distilled → permanent graduation), an agent scaffolder (creates new capability following ADR-129).
+Examples: `subagent-architect` (scaffolds new agent triplets), a knowledge-loop executor (drives field notes → distilled → permanent graduation), an agent scaffolder (creates new capability following ADR-129).
 
 #### specialist
 
@@ -112,7 +112,7 @@ The Practice domain splits into three agents matching the existing conceptual bo
 | `practice-applied` | This repo's operationalisation | Deep            | ADR index, `invoke-code-experts.md`, artefact inventory, quality gate configuration |
 
 - `practice` is the entry point for practice-related questions and the gateway for process executors.
-- `practice-core` handles propagation, hydration, consolidation, fitness functions, and the learning loop mechanism.
+- `practice-core` handles propagation, hydration, consolidation, fitness functions, and the knowledge loop mechanism.
 - `practice-applied` handles ADR compliance, agent roster, quality gates, and artefact structure for this specific repo.
 
 ### Full Rename

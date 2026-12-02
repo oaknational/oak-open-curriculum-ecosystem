@@ -52,7 +52,7 @@ Mechanisms by firing moment:
 | PDRs | `.agent/practice-core/decision-records/` | Practice-decision record |
 | Reference docs | `.agent/reference/*.md` | Detailed elaboration |
 | Patterns library | `.agent/memory/active/patterns/*.md` | Recurring solutions / failures |
-| Distilled / pending-graduations | `.agent/memory/active/`, `operational/` | Learning-loop staging |
+| Distilled / pending-graduations | `.agent/memory/active/`, `operational/` | Knowledge-loop staging |
 
 The catalogue is non-exhaustive; a new mechanism category may be
 introduced when an existing principle needs a firing moment none of
@@ -157,7 +157,7 @@ self-referential by design — including for this directive itself.
 - [`principles.md`](principles.md) — Level 1 source.
 - [`orientation.md`](orientation.md) — layering contract this
   directive complements.
-- [PDR-014][pdr-014] — knowledge-flow discipline.
+- [PDR-014][pdr-014] — knowledge-loop discipline.
 - [PDR-029][pdr-029] — perturbation-mechanism bundle (layered
   defences).
 - [PDR-044][pdr-044] — memetic immune system (innate + adaptive).

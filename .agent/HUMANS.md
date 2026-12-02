@@ -8,7 +8,7 @@ developers to read or maintain directly.
 This repository is built through agentic engineering — AI agents write the
 code, the owner provides direction and design guardrails. The `.agent/`
 directory is the operational scaffolding that makes this work: rules, plans,
-session memory, specialist reviewer definitions, and a learning loop that
+session memory, specialist reviewer definitions, and a knowledge loop that
 improves governance over time. It keeps agentic-first engineering knowledge in
 plain text so agents from different vendors can collaborate, learn, and adapt
 without relying on private platform memory.
@@ -67,7 +67,7 @@ self-improving, and it works through a few loops:
   the non-negotiables (test-first, no type shortcuts, fail fast, never
   disable a check, no compatibility layers) and are enforced by lint,
   compiler and reviewer rather than by vigilance.
-- **Learning loops make knowledge compound.** Capture → refine → graduate →
+- **The knowledge loop makes knowledge compound.** Capture → refine → graduate →
   enforce: the session napkin captures mistakes and discoveries, `distilled.md`
   carries the refined cross-session lessons, and the consolidation skill
   (`consolidate-docs`) graduates settled lessons into rules, skills,
@@ -115,7 +115,7 @@ text in both.
   but none of it is part of the product surface.
 - The Practice originated here. Its formal definition is
   [ADR-119](../docs/architecture/architectural-decisions/119-agentic-engineering-practice.md),
-  the learning loop that makes it self-improving is
+  the knowledge loop that makes it self-improving is
   [ADR-131](../docs/architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md),
   and [How the Agentic Engineering System Works](../docs/foundation/agentic-engineering-system.md)
   has a plain-language overview; the sibling estate received the lineage by

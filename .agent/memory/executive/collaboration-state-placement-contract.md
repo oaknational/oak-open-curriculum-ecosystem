@@ -78,7 +78,7 @@ family. Each "yes" is the wrong file:
 
 ## Failure Mode This Contract Exists to Prevent
 
-Graduations from the active-memory learning loop tend to land
+Graduations from the active-memory knowledge loop tend to land
 adjacent to whatever section they cite, not in the file whose
 substance-kind they match. The
 2026-05-06 **apparently-orphaned-claim policy** graduated from

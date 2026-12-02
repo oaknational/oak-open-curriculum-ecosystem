@@ -10,7 +10,7 @@ Specialises the no-machine-local-paths principle
 shapes in
 [privacy.md §Machine-local paths](../directives/privacy.md#machine-local-paths))
 for the durable-reference failure mode at the `/tmp/` class, and
-operationalises PDR-014's knowledge-flow pipeline (capture,
+operationalises PDR-014's knowledge loop (capture,
 distillation, graduation, enforcement) at the buffer-vs-reference
 boundary. Both companion surfaces protect durable substrate from
 non-repo references; this rule is the semantic distinction
@@ -161,7 +161,7 @@ analysis already in place. Repository data does not go in a machine-local folder
   prose** that referenced OS-temp artefacts uses the `<scratch>/`
   placeholder — the artefact was host-local and transient; the
   placeholder records that without the forbidden literal.
-- **PDR-014 knowledge-flow pipeline** (capture, distillation,
+- **PDR-014 knowledge loop** (capture, distillation,
   graduation, enforcement): `/tmp/` and equivalent platform temp
   roots are acceptable at the capture-buffer layer (transient
   pre-consumption); they are forbidden as a distillation or

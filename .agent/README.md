@@ -94,7 +94,7 @@ are in §This host.
 
 | Directory      | Purpose                                                                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `memory/`      | Three-mode persistent content — see [`memory/README.md`](memory/README.md): `active/` (learning loop), `operational/` (continuity and registers), `executive/` (contracts) |
+| `memory/`      | Three-mode persistent content — see [`memory/README.md`](memory/README.md): `active/` (knowledge loop), `operational/` (continuity and registers), `executive/` (contracts) |
 | `experience/`  | Qualitative records of what work was like across sessions                                                                                                                  |
 | `research/`    | Research notes and analysis                                                                                                                                                |
 | `evaluations/` | Skill and experiment evaluation logs                                                                                                                                       |

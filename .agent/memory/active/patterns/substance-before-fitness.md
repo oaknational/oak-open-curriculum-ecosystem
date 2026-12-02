@@ -64,7 +64,7 @@ budget rather than by the concept's own substance. The result looks
 complete but fails to teach — key connections, examples, and
 implications are silently dropped. The agent is often unaware they are
 doing this until the user notices the concept is underweight or the
-learning loop has been starved.
+knowledge loop has been starved.
 
 ## When to Apply
 

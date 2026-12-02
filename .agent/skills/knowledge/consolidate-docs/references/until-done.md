@@ -414,7 +414,7 @@ the seat worked in. Then repeat this loop until the pass has ended:
    first). "Pointer-linked" there means that a link a reader follows still reaches each
    entry: it is navigation, and not the provenance pointer the closeout forbids. The homing
    of a lesson (step 4) is not a bulk act and is never owner-routed.
-2. **Choose the next real item.** The organising axis is the **knowledge flow**
+2. **Choose the next real item.** The organising axis is the **knowledge loop**
    (sources → field notes → distilled → pending-graduations → permanent homes;
    PDR-046's staircase, walked **bottom-up**), NOT the fitness report's
    critical → hard → soft grouping. Process the lower layers first; pending

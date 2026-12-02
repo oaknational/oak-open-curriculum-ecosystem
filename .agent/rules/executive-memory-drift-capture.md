@@ -15,7 +15,7 @@ in
 
 This rule operationalises the **`active → executive` cross-plane path**:
 executive-memory surfaces drift silently by default because they are
-catalogues, not learning loops — there is no capture edge inside executive
+catalogues, not knowledge loops — there is no capture edge inside executive
 memory itself. The active-plane field notes ARE the capture edge; a plane-origin
 tag routes the observation back into the executive surface via consolidation.
 
@@ -72,7 +72,7 @@ executive-plane update.
   — the doctrine this rule operationalises.
 - [PDR-030 Plane-Tag Vocabulary](../practice-core/decision-records/PDR-030-plane-tag-vocabulary.md)
   — canonical form of the `Source plane:` tag.
-- [PDR-014 (Consolidation and Knowledge-Flow Discipline)](../practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md)
+- [PDR-014 (Consolidation and Knowledge-Loop Discipline)](../practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md)
   — architectural basis for the feedback loop shape.
 - [`.agent/directives/orientation.md § Layers`](../directives/orientation.md#layers)
   — three-plane memory taxonomy the tag routes across.

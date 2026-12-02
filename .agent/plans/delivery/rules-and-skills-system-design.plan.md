@@ -236,7 +236,7 @@ Each is one pull request.
 ## Where this sits
 
 - **It serves [`outcome-informed-practice-learning`](../strategic/outcome-informed-practice-learning.plan.md)**
-  through one link of the learning loop: whether a lesson, once written, is in front of the
+  through one link of the knowledge loop: whether a lesson, once written, is in front of the
   agent that needs it. That node routes capability frameworks to `agent-platform-citizenship`;
   this node is placed here because its seventh part is about showing that delivered guidance
   changes later work. The owner, 2026-11-12: "Leave the plan under the current node."

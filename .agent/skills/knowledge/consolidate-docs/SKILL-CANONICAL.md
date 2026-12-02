@@ -229,7 +229,7 @@ target or limit are:
   graduation decision, not a space-making decision.
 - Skipping or deferring capture / distillation / graduation because
   the destination file is full.
-- Preserving a green fitness report by starving the learning loop.
+- Preserving a green fitness report by starving the knowledge loop.
 
 If learning belongs in `field-notes.md`, write it. If field-notes rotation is
 due, distil it. If distilled learning belongs in `distilled.md` or a
@@ -589,7 +589,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
      general principle, author the general form fresh as a PDR. **Instances
      stay in `memory/active/patterns/`** — synthesis does not move them. The
      former Practice Core `patterns/` directory is retired by PDR-007.
-   - **Practice governance** (review discipline, planning discipline, knowledge-flow discipline, reviewer authority, agent infrastructure, etc.) → **not a pattern; it is PDR-shaped.** Surface the candidate under step 7a (PDR scan) instead. Practice-governance patterns absorbed into PDRs keep their instance files in `memory/active/patterns/` with `related_pdr: PDR-NNN` frontmatter linking to the general governance form.
+   - **Practice governance** (review discipline, planning discipline, knowledge-loop discipline, reviewer authority, agent infrastructure, etc.) → **not a pattern; it is PDR-shaped.** Surface the candidate under step 7a (PDR scan) instead. Practice-governance patterns absorbed into PDRs keep their instance files in `memory/active/patterns/` with `related_pdr: PDR-NNN` frontmatter linking to the general governance form.
 
    **Cross-session scan**: Read field notes from the current rotation window as a chronological sequence, not just the latest session. The most important patterns often emerge from the *interaction* of observations across sessions — a correction in session 4 may reframe an observation from session 1, or a recurring mistake across sessions may reveal a structural cause invisible in any single session. Ask: "What do these sessions know together that none knows alone?" See `patterns/cross-session-pattern-emergence.md`.
 
@@ -696,7 +696,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     full processing, never as a means to tick a box (owner, 2026-09-19): never
     archive uncurated content, never shard, and a fitness readout is a reason
     to read the surface, never a reason to move it.
-7. **Graduate settled content.** This is the "enforce" edge of the knowledge flow (ADR-131 §Interaction Points, ADR-150 §Decision §5 — capture → distil → **graduate → enforce**). Treat it as a structural step, not a pass-through.
+7. **Graduate settled content.** This is the "enforce" edge of the knowledge loop (ADR-131 §Interaction Points, ADR-150 §Decision §5 — capture → distil → **graduate → enforce**). Treat it as a structural step, not a pass-through.
 
    **Graduating a learned lesson into its doctrine home is non-deferrable — it is the point of the pass.** Learning from a captured note (a Director brief's standing lessons, a session's distilled entry, a curator-pass finding) and writing it into its permanent home (rule / PDR / ADR / pattern / governance doc) IS consolidation; "owner-routed", "owner-gated", or "deferred to a future/synthesis session" is valid *only* for a genuinely owner-constitutive **decision** (a verdict, a product-scope call) — never for the **homing** of an already-settled lesson. Do not let an adjacent owner-gated decision's gating bleed onto a graduation: the model *verdict* may be owner-routed while the *craft lessons* graduate now. The one legitimate graduation-time deferral is **collision avoidance** — when the home is owned by an *active mid-flight thread* (see 7b), defer to that thread rather than author a colliding standalone artefact; a stable doctrine surface (a PDR, a governance doc) is never "mid-flight", so that exemption does not license parking a homing there. Deferring a homing as "owner-routed" when the home is a stable surface is the deferral-dressed-as-deference failure (`patterns/legitimate-principle-as-avoidance-cover.md`).
 
@@ -720,7 +720,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
    **Is this PDR-shaped?** An entry is PDR-shaped when:
 
-   - It names a **decision about how the Practice itself operates** (review discipline, planning discipline, knowledge-flow discipline, reviewer authority, consolidation discipline, agent infrastructure, cross-platform architecture, etc.) — substance about the Practice as a system, not about a specific repo's product;
+   - It names a **decision about how the Practice itself operates** (review discipline, planning discipline, knowledge-loop discipline, reviewer authority, consolidation discipline, agent infrastructure, cross-platform architecture, etc.) — substance about the Practice as a system, not about a specific repo's product;
    - It is **stable across sessions**;
    - It has **no existing Practice-governance home** (no PDR in `.agent/practice-core/decision-records/`, no section in the trinity that already covers it);
    - It would be **re-derived across repos** in the Practice network if not recorded. The adopter scope test: ADR adopter = next contributor in this repo; PDR adopter = next Practice-bearing repo that hydrates the Core. Decisions that would be re-derived across repos are PDRs; decisions re-derived within this repo are ADRs. See PDR-019 for the full reusability test.
@@ -922,7 +922,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
    **Surfaces reviewed**:
 
-   - **Trinity** (`.agent/practice-core/practice.md`, `practice-lineage.md`, `practice-bootstrap.md`) — blueprint prose: artefact map, knowledge flow, evolution rules, bootstrap templates.
+   - **Trinity** (`.agent/practice-core/practice.md`, `practice-lineage.md`, `practice-bootstrap.md`) — blueprint prose: artefact map, knowledge loop, evolution rules, bootstrap templates.
    - **Entry points** (`.agent/practice-core/README.md`, `index.md`) — orientation and hydration guidance.
    - **Verification and operational** (`.agent/practice-core/practice-verification.md`, `CHANGELOG.md`) — bootstrap checklist, acceptance criteria, change log.
    - **Decision Records** (`.agent/practice-core/decision-records/`) — every existing PDR (001 onward), including PDRs with `pdr_kind: pattern` for authored abstractions.
