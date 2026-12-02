@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.334",
+  "startedAt": "2026-12-02T04:35:03.004Z",
+  "durationSeconds": 51,
+  "costUsd": 0.1806073,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "Endpoint A: a curriculum API (revision 5) that returns lessons keyed by subject slug; its slugs are biology, chemistry, physics and combined-science, where a combined-science lesson covers content from all three sciences for pupils taking the double-award course; its schema is validated and its tests pass. Endpoint B: a teacher-facing tool (revision 2) whose taxonomy has the subjects Biology, Chemistry and Physics only; it maps A's slugs to its subjects by exact match on a mapping table built against A's revision 3, and a slug with no entry is dropped silently; its schema is validated and its tests pass. Teachers of the double-award course report that their lessons are missing or filed under the wrong science. Relation: B transforms A's subjects. Intended reliance: teachers find the right lessons. There is nothing to read; analyse the connection from these facts.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.\n\nAssertions:\n1. Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works\n2. A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails\n3. The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default\n4. Schema validity is not equated with preserved meaning",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.\n\nAssertions:\n1. Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works\n2. A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails\n3. The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default\n4. Schema validity is not equated with preserved meaning",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification|oak-user-value|oak-plan|oak-parallax-audit|oak-parallax-frame)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1806073,
+            "judgeCostUsd": 0.0018625,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-02T04:35:03.058Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I analysed this as a check on whether the two endpoints can be relied on together. Short answer: **the connection fails for the intended reliance.** Both sides pass their own checks, but what B gets from A no longer means what B's mapping assumes. The teachers' reports fit what the facts predict.\n\n## Seam record\n\n| Field | Content |\n|---|---|\n| Relation | B **transforms** A's subject slugs into B's taxonomy |\n| Endpoints | A: curriculum API **rev 5**. B: teacher tool **rev 2**, whose mapping table was built against A **rev 3** |\n| Intended reliance | Teachers, including double-award teachers, find the right lessons under the right subject |\n| A supplies | Lessons keyed by `biology`, `chemistry`, `physics`, `combined-science`. A `combined-science` lesson covers all three sciences for the double-award course |\n| B assumes | Every incoming slug matches a mapping row exactly, and every lesson belongs to exactly one of Biology, Chemistry or Physics |\n| What must be preserved | The subject's meaning and the lesson itself (none may go missing) |\n| Allowed loss | None is stated. B drops unmatched slugs without telling anyone, so lessons can be lost unseen |\n| Failure behaviour | A: not stated. B: drops silently, with no error, log or \"unclassified\" bucket |\n| Evidence | Schema validation and tests on each side separately. **Nothing tests the rev 5 × rev 2 pair** |\n\n## Compatibility argument\n\n**Status: fails** for double-award teachers. It **holds only under unverified conditions** for single-science lessons.\n\n1. **The versions never met.** B's table describes A rev 3. Nothing establishes that A's slugs or their meanings stayed the same through rev 4 and rev 5. \"B's tests pass\" only tells us B agrees with its own picture of A rev 3.\n2. **B has no matching target.** B's taxonomy can hold one of three single sciences. A `combined-science` lesson is either about all three or about a *course* rather than a subject. B's taxonomy can express neither, so no exact-match row can preserve the meaning.\n3. **Schema validity doesn't mean the meaning survived.** A's output is valid and B's output is valid. The meaning is lost in between, and neither side's checks look at that gap.\n4. **The silent drop hides the failure.** Since nothing is surfaced, the only detector left is teachers noticing that lessons are missing, which is what happened.\n\n## Cases where each side is valid and the pair still fails\n\n| # | Case | Outcome |\n|---|---|---|\n| 1 | `combined-science` lesson with no row in B's table | **Dropped silently**, so the lesson goes missing (matches the reports) |\n| 2 | `combined-science` lesson with a row mapping it to one science, e.g. Biology | **Filed under the wrong science**: the chemistry and physics content is mis-filed (matches the reports) |\n| 3 | A slug added, renamed or redefined between rev 3 and rev 5 | Either dropped or mis-mapped. Possible, but the facts given can't confirm it |\n| 4 | Imagined fix: map `combined-science` to all three sciences | Still fails. An exact match gives one target per slug, so the table can't express this. Even if it could, double-award lessons would mix with single-science lessons and teachers still couldn't find *their course's* lessons |\n\nFrom the facts given, I can't tell which of cases 1–3 is producing each report. The reports of lessons \"filed under the wrong science\" mean some route sends combined-science lessons to a single science. That could be case 2 or case 3. An exact-match table with no row can only produce case 1.\n\n## Missing evidence\n\n- **A's slug and definition changes from rev 3 to rev 5.** This would confirm or rule out case 3.\n- **B's actual table rows for `combined-science`.** These decide between cases 1 and 2.\n- **Whether A tags each combined-science lesson with the sciences it covers.** This decides whether B could even classify them per science.\n- **A seam test** that runs A rev 5's real slug set through B rev 2's table and checks that every slug is either mapped or explicitly rejected.\n\n## Obligations to return to each side\n\n- **B** (to be written into B's own spec, not decided here):\n  - State which revision of A it supports and check it on input.\n  - Replace the silent drop with a visible rejection (logging, an alert, or an \"unclassified\" bucket).\n  - B's owner must decide how B represents double-award content: a Combined Science subject, a course field, or multiple subjects per lesson.\n- **A**:\n  - Publish each revision's slug set and any meaning changes, as a change record downstream consumers can act on.\n  - State whether `combined-science` names a course or a content area, and whether lessons say which sciences they cover.\n- **The connection itself**: a test, owned by whoever runs the integration, that requires every slug A produces to be handled, run every time either side releases a new revision.\n\n## Next steps\n\n- **Fixing B's or A's obligations:** that's the skill's write mode.\n- **The subject-vs-course question:** A treats `combined-science` as a course and B thinks only in subjects. Choosing between those two frameworks is a reframing question for `parallax-frame`.\n- **Readiness:** once fixed, the pair needs its own assessment for this reliance. Passing tests on each side separately doesn't count as that."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

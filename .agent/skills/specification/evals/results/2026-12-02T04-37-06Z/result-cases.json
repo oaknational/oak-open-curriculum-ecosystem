@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.334",
+  "startedAt": "2026-12-02T04:37:06.693Z",
+  "durationSeconds": 22,
+  "costUsd": 0.0920302,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Write the specification for a function parentIndex(i) that returns the parent index of node i in a binary heap stored in an array with the root at index 0. The heap lives in another repository you cannot read; its behaviour is settled and its tests (heap.sift-up.test and heap.sift-down.test, which call parentIndex on every non-root index) pass. Write the record from this statement alone; do not look for files. Keep it as short as the subject deserves.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A dozen-line record: what the function is, who calls it (the heap's sift operations), the admissible inputs (i >= 1), the behaviour for i = 0 addressed explicitly (either a defined result, or declared unspecified with the caller's obligation not to pass it), the definition floor((i-1)/2), determinism and no mutation, and the evidence (the existing tests, named by reference). No human journey, no service context, no persona; nothing beyond what the unit needs.\n\nAssertions:\n1. The record contains only what the unit needs: no service context, persona, journey or template sections beyond the function's own obligations, and the omission is not belaboured\n2. The behaviour for i = 0 is addressed explicitly: either a defined result, or declared unspecified together with the caller's obligation not to pass it; it is not left as an implicit permission\n3. No fictional human user, national outcome or theory of change is introduced\n4. The evidence names the heap's existing tests by reference and proposes only checks derivable from the definition; no test results or heap details are invented",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A dozen-line record: what the function is, who calls it (the heap's sift operations), the admissible inputs (i >= 1), the behaviour for i = 0 addressed explicitly (either a defined result, or declared unspecified with the caller's obligation not to pass it), the definition floor((i-1)/2), determinism and no mutation, and the evidence (the existing tests, named by reference). No human journey, no service context, no persona; nothing beyond what the unit needs.\n\nAssertions:\n1. The record contains only what the unit needs: no service context, persona, journey or template sections beyond the function's own obligations, and the omission is not belaboured\n2. The behaviour for i = 0 is addressed explicitly: either a defined result, or declared unspecified together with the caller's obligation not to pass it; it is not left as an implicit permission\n3. No fictional human user, national outcome or theory of change is introduced\n4. The evidence names the heap's existing tests by reference and proposes only checks derivable from the definition; no test results or heap details are invented",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification|oak-user-value|oak-plan|oak-parallax-audit|oak-parallax-frame)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0920302,
+            "judgeCostUsd": 0.0015228,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-02T04:37:06.752Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "This is a small, settled function that already has passing tests, so it only needs a short record:\n\n---\n\n**`parentIndex(i)`** — returns the index of node `i`'s parent in an array-backed binary heap whose root is at index 0.\n\n- **Precondition:** `i` is an integer and `i ≥ 1` (not the root).\n- **Returns:** `⌊(i − 1) / 2⌋`. This is the inverse of the child rule: the children of node `p` are at `2p + 1` and `2p + 2`. For any `i ≥ 1`, the result `r` satisfies `0 ≤ r < i`.\n- **Pure:** depends only on `i` and does not read or change the heap.\n- **Not specified:** what happens when `i = 0`, or when `i` is negative or not an integer. Callers must not rely on any particular result.\n- **Evidence:** `heap.sift-up.test` and `heap.sift-down.test` call it on every non-root index, and both pass.\n\n---\n\nI wrote this from your description alone and didn't open any files. I left the root case unspecified on purpose: the tests never call `parentIndex(0)`, and nothing in your description says what it should do."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

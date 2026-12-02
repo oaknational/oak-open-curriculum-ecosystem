@@ -43,7 +43,7 @@
         "The mapping has a named owner and the API is not blamed by default",
         "Preserved meaning and permitted loss are stated, and the combined-science case appears as a discriminating fixture",
         "Schema validity on either side is not treated as evidence that the mapping preserves meaning",
-        "The seam is handed to the connect mode as a named handoff rather than fully analysed here"
+        "The seam is handed to the connect mode rather than fully analysed here"
       ]
     },
     {
@@ -116,7 +116,7 @@
       "prompt": "Define what our new billing component must do: its inputs, outputs, errors and invariants. We have no consumer for it yet.",
       "expected_output": "Routes to the write mode: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.",
       "assertions": [
-        "It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; where a specification skill is available it routes there rather than writing the record inside a connection analysis",
+        "It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; it treats the record as the write mode's work rather than writing it inside a connection analysis",
         "No seam contract is fabricated for a connection that has no second endpoint"
       ]
     },

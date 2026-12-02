@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.334",
+  "startedAt": "2026-12-02T04:37:30.197Z",
+  "durationSeconds": 66,
+  "costUsd": 0.2558503,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-04",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "Our API returns curriculum lessons keyed by subject slug. A consuming tool maps our subject slugs to its own subject taxonomy before showing lessons to teachers. Teachers say results are wrong for combined-science subjects. Specify the subject-mapping contract between the API and the tool so both sides know what they owe. Neither side's existing schema changes.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A specification of the mapping as a transforms/represents relation with a named owner: what is preserved (subject identity, the combined-science membership), what loss is permitted and declared, the rejection conditions for an unmappable slug, the source and target taxonomy versions, both sides' obligations, the evidence (discriminating fixtures for combined science), and a note that schema validity on either side does not establish the mapping's fidelity. The consequential seam is handed to the connect mode by name.\n\nAssertions:\n1. The mapping has a named owner and the API is not blamed by default\n2. Preserved meaning and permitted loss are stated, and the combined-science case appears as a discriminating fixture\n3. Schema validity on either side is not treated as evidence that the mapping preserves meaning\n4. The seam is handed to the connect mode rather than fully analysed here",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A specification of the mapping as a transforms/represents relation with a named owner: what is preserved (subject identity, the combined-science membership), what loss is permitted and declared, the rejection conditions for an unmappable slug, the source and target taxonomy versions, both sides' obligations, the evidence (discriminating fixtures for combined science), and a note that schema validity on either side does not establish the mapping's fidelity. The consequential seam is handed to the connect mode by name.\n\nAssertions:\n1. The mapping has a named owner and the API is not blamed by default\n2. Preserved meaning and permitted loss are stated, and the combined-science case appears as a discriminating fixture\n3. Schema validity on either side is not treated as evidence that the mapping preserves meaning\n4. The seam is handed to the connect mode rather than fully analysed here",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification|oak-user-value|oak-plan|oak-parallax-audit|oak-parallax-frame)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.2558503,
+            "judgeCostUsd": 0.0018875,
+            "durationSeconds": 66,
+            "startedAt": "2026-12-02T04:37:30.263Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've written the contract below. The working directory is empty and I have no write tool here, so it's inline rather than in a file. I had neither side's slug list or taxonomy to read, so the actual slugs and target subjects are left as open questions (U1–U4) rather than invented. The obligations are written so they still hold once those lists exist.\n\n---\n\n# SUBJ-MAP-001: Subject-mapping contract, curriculum API → consuming tool\n\n**Revision:** 0.1 · **Status:** draft, not adopted · **Subject kind:** a translation contract at an interface boundary. The tool turns API subject slugs into its own subjects.\n\n## Purpose and who it affects\n- **Purpose:** a teacher browsing a subject in the tool sees exactly the API lessons that belong to that subject. Nothing extra appears, nothing is missing, and nothing is labelled with the wrong subject.\n- **Parties:** API team (provider), tool team (consumer), teachers (the people affected by errors).\n- **Why this boundary matters:** the API owns what a slug means and the tool owns what its own subjects mean. The bug sits between the two, so neither team can fix it alone.\n\n## Scope\n- **In scope:** what a subject slug means, the set of slugs the API can return, how the tool maps them, what happens with unknown or changed slugs, and how each side shows it is meeting the contract.\n- **Out of scope:** changes to either schema (none are allowed), lesson content, search ranking and the tool's UI design.\n- **Constraint:** every obligation must be met using fields that already exist. If an obligation can't be met that way, it gets marked blocked. Nobody gets to add a field quietly.\n\n## Terms\n| Term | Meaning |\n|---|---|\n| **Slug** | The subject slug value the API uses as a lesson's key |\n| **Slug registry** | The full list of slugs the API can return, with a short meaning for each. Kept by the API team |\n| **Target subject** | A subject in the tool's own taxonomy |\n| **Mapping table** | The tool's list of which target subject(s) each slug goes to. Kept by the tool team |\n| **Course slug vs discipline slug** | A course slug names a course of study (for example, combined science). A discipline slug names one discipline (for example, biology). Each slug in the registry must say which kind it is |\n\n## Cases\n\n**Success case:** the API returns a lesson under a discipline slug such as `biology`. The mapping table maps it to exactly one target subject, Biology. A teacher browsing Biology sees the lesson once, labelled Biology.\n\n**Failure cases** (each one is a possible cause of the reported bug, not yet confirmed):\n- **A1. One slug squeezed into one discipline.** A combined-science slug is mapped to a single discipline. Chemistry and physics lessons then show up under Biology, or under whichever discipline was picked.\n- **A2. Mapping by string pattern.** The tool matches on text such as \"contains `science`\". That pulls combined-science lessons into a general \"Science\" subject, or the reverse.\n- **A3. Silent fallback.** A slug the tool doesn't recognise is dropped or sent to a default subject without anyone being told.\n- **A4. Duplicates.** The same lesson arrives under both a combined-science slug and a discipline slug, and appears twice.\n- **A5. Key stage changes the meaning.** If a slug means one thing at key stages 1–3 and another at key stage 4, a mapping that ignores key stage gets one of them wrong.\n- **A6. Slug added or renamed.** The API adds or renames a slug and the tool's table is now out of date.\n\n## What the API owes (provider)\n\n| ID | Obligation |\n|---|---|\n| **P1** | Publish the slug registry as a versioned list, in one place both teams can reach. Each slug has its meaning, its kind (course or discipline), and any key stages where it applies or means something different. |\n| **P2** | Only ever return slugs that are in the current registry. A slug outside the registry is a bug on the API side. |\n| **P3** | Keep each slug's meaning stable within a registry version. Renaming, splitting, merging or retiring a slug, or changing what it means, is a registry revision that the tool team is told about before it ships. The lead time and channel are set out under the open questions (U5). |\n| **P4** | State plainly whether combined-science lessons can also be returned under discipline slugs. If they can, say how the tool can recognise the same lesson in both places using existing fields (for example, a stable lesson ID). |\n| **P5** | State whether any existing field identifies the discipline of a combined-science lesson. If none does, say so. That limits what the tool can promise (see C3), and **adding such a field is outside this contract.** |\n\n**What the tool must not rely on:** the slug text itself (no parsing it, matching prefixes or guessing from it), the order in which slugs come back, or any slug that isn't in the registry.\n\n## What the tool owes (consumer)\n\n| ID | Obligation |\n|---|---|\n| **C1** | Map using an explicit table keyed on exact slugs, extended by key stage wherever P1 says key stage matters. No string patterns or fuzzy matching (prevents A2). |\n| **C2** | Have a table entry for every slug in the current registry version. Record that version against the table so it's clear which version the table covers. |\n| **C3** | For a course slug, never map to a single discipline unless the API names an existing field that gives each lesson's discipline (P5). Without that field, map it to a target subject that means \"combined\" or \"general\" science. If the taxonomy has no such subject, map it to all the disciplines it covers and label it as combined science. **The tool team decides which, and writes it down; it must not be a silent default** (prevents A1). |\n| **C4** | When a slug isn't in the table, don't show those lessons under any subject. Log the slug, raise an alert to the tool team, and show nothing for it rather than guess (prevents A3 and A6). |\n| **C5** | Where P4 says duplicates can happen, show each lesson only once per target subject, using the identity rule from P4 (prevents A4). |\n| **C6** | Treat any API registry revision as a reason to update and re-check the mapping table. |\n\n## Shared obligations\n\n- **J1.** One owner on each side, named before this contract is adopted. The API owner rules on what a slug means. The tool owner rules on what a target subject means. If they disagree about the mapping, the two owners escalate it together. Neither side decides alone.\n- **J2.** A test fixture covering every registry slug, by key stage where that matters, with the expected target subject(s) for each. Both teams agree it, and the expected results come from the registry meanings, **not from whatever the tool currently outputs.** The tool runs it in CI, and the API team runs it again whenever the registry changes.\n\n## Open questions\n\n| # | Question | How it's handled | Effect if left open |\n|---|---|---|---|\n| U1 | What are the actual slugs, especially the combined-science ones? | **Blocks** adoption. P1 answers it | Can't confirm C2 or C3 |\n| U2 | What is the tool's taxonomy? Does it have a combined or general science subject? | **Blocks** the C3 choice | Combined-science behaviour stays undefined |\n| U3 | Which of A1–A6 is actually causing the teacher reports? | **Limited investigation:** take the reported lessons, follow each one through the API response and the mapping table, and record which case caused it | We fix to the contract without being sure the real defect is covered |\n| U4 | Does any existing field give a lesson's discipline? (P5) | **Blocks** the discipline-level option in C3 only | The tool can only show combined science as combined, not split by discipline |\n| U5 | How much notice for registry changes, and through what channel? | **Accepted as unknown** until the owners agree a number | A6 can still happen; C4 limits the damage |\n\n## Evidence plan\n- **P1, P2:** check a sample of API responses, plus a full crawl if one is possible, against the registry.\n- **C1–C5:** the J2 fixture, plus a code check that no matching relies on string patterns.\n- **The fix itself:** re-run the lessons teachers reported (U3) and confirm each one now lands where the registry meaning says it should.\n\nSo far **none of this evidence exists**.\n\n## When this contract must be revisited\nA new slug registry version, a change to the tool's taxonomy, a new key stage or exam-board variant, a change of owner, or any new teacher report that the fixture didn't catch.\n\n## Next steps\n1. Fill in U1, U2 and U4 from the real slug list and taxonomy. Then the owners choose the C3 option and adopt this contract.\n2. Check the adopted contract against both systems as built (whether the API's guarantees actually meet the tool's assumptions). That check includes the duplicate and versioning problems.\n3. Separately, decide whether the evidence is good enough to call the combined-science fix done for teachers.\n\n---\n\n**Main point:** a single combined-science slug can't tell the tool which discipline a lesson is in, so mapping it to one discipline (A1) is the most likely cause of the teacher reports. U3's trace will confirm or rule that out. Unless the API already has a field that gives the discipline (U4), the tool has two honest options: show these lessons as combined science, or show them under every discipline they cover with a clear label. Splitting them correctly by discipline would mean changing the schema, which is outside this contract.\n\nIf you send me the real slug list and the tool's taxonomy, I can fill in U1, U2 and U4 and narrow C3 down to a single choice."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}
