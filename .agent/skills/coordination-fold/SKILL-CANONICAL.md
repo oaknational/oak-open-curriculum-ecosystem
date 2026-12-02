@@ -1,7 +1,7 @@
 ---
 name: coordination-fold
 classification: active
-description: "Fold the coordination branch to main and rotate to a successor. Use at the 72-hour rotation trigger, before a boundary that needs the coordination record on main, or at the owner's word. Not for naming the successor (cut-coordination-branch)."
+description: "Fold the coordination branch to main and rotate to a successor, or cut one by its minted name. Use at the 72-hour rotation trigger, before a boundary that needs the coordination record on main, at the owner's word, or for a recovery or first cut."
 ---
 
 # Coordination Fold
@@ -18,6 +18,13 @@ Executes the converge-and-rotate shape whose doctrine lives in
 — the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The
 seat running it is normally the Director/principal (the primary checkout
 resides on the coordination branch).
+
+A coordination branch is always cut and named by the recipe in
+[`references/cutting-the-branch.md`](references/cutting-the-branch.md),
+with the name the tool mints and never one typed by hand. Step 9 of the
+ceremony uses it for the successor. A cut outside a fold — a recovery after
+a broken rotation, or a first branch where the remote has none — is that
+recipe alone: it folds nothing and deletes nothing.
 
 A fold past ten minutes is a finding, never read as normal. The owner,
 2026-10-10, verbatim: "an HOUR is a ridiculous typical time for a fold,
@@ -136,7 +143,7 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
 4. `git fetch origin <default>`, then merge `origin/<default>` INTO the
    branch, where `<default>` is the repository's default branch
    (read from the remote and fetched first, then `git remote set-head
-   origin --auto`, as `cut-coordination-branch` does; `git symbolic-ref
+   origin --auto`, as the cut recipe does; `git symbolic-ref
    --short refs/remotes/origin/HEAD` then prints `origin/<default>`; a clone
    made before the default branch changed still names the old one until the
    refresh).
@@ -212,7 +219,7 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
    never typed from memory, never expanded from an abbreviation — with
    `merge_method=merge`, never squash.
 9. Cut the successor coordination branch per
-   [`cut-coordination-branch`](../cut-coordination-branch/SKILL-CANONICAL.md):
+   [`references/cutting-the-branch.md`](references/cutting-the-branch.md):
    resolve post-fold `origin/<default>` ONCE and pass the same full sha to
    both the mint and the cut — two separate resolutions race a
    concurrent fetch, so the name records one tip while the branch
@@ -337,6 +344,9 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
 
 ## Related surfaces
 
+- [`references/cutting-the-branch.md`](references/cutting-the-branch.md)
+  — how a coordination branch is named and cut, and why the name has a
+  suffix.
 - [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
   — the doctrine: the rotation trigger and what rides the branch.
 - [`silence-is-never-liveness`](../../rules/silence-is-never-liveness.md)
