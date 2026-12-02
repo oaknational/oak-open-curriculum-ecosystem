@@ -6,7 +6,7 @@
 [ADR-119](119-agentic-engineering-practice.md) - agentic engineering practice;
 [ADR-125](125-agent-artefact-portability.md) - canonical skill and adapter
 topology;
-[ADR-131](131-self-reinforcing-improvement-loop.md) - learning loop;
+[ADR-131](131-self-reinforcing-improvement-loop.md) - knowledge loop;
 [ADR-135](135-agent-classification-taxonomy.md) - agent capabilities and modes;
 [ADR-150](150-continuity-surfaces-session-handoff-and-surprise-pipeline.md) -
 continuity and handoff surfaces.
@@ -148,7 +148,7 @@ action.
   organisation structures that do not fit agent teams.
 - Full session handoff happens once, while each participant still contributes
   boundary-specific context.
-- The proposed action-trace surface gives audit and learning-loop readers a
+- The proposed action-trace surface gives audit and knowledge-loop readers a
   clearer record than comms alone.
 
 ### Negative / trade-offs

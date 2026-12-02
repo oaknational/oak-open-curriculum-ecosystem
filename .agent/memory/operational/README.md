@@ -41,7 +41,7 @@ lower-authority surfaces' scope-specific content.
 
 ## Relationship to Other Memory Modes
 
-- **Active memory** (`../active/`) — learning loop (field notes, distilled,
+- **Active memory** (`../active/`) — knowledge loop (field notes, distilled,
   patterns). Operational memory is NOT a second memory doctrine;
   promotable signals in thread records route into active
   memory via the normal capture/distil pipeline.

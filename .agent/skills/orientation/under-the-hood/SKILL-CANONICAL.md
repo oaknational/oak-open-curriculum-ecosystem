@@ -159,7 +159,7 @@ recited from memory):
   *What is it?* (`README.md` §How it's built, then
   `docs/foundation/agentic-engineering-system.md`); *How do quality and safety
   survive agent speed?* (the same explainer and `docs/governance/README.md` — the
-  gates, reviewers, rules tier, and learning loop; relay that gates are blocking,
+  gates, reviewers, rules tier, and knowledge loop; relay that gates are blocking,
   always); *How do I actually work with the agents?*
   (`docs/engineering/working-with-this-repo-for-devs.md` — the practical guide —
   with `CONTRIBUTING.md` §Working with AI Coding Agents for the surfaces beneath

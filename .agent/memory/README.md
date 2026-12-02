@@ -8,7 +8,7 @@ documentation).
 
 ## The Three Modes
 
-### [`active/`](active/) — Learning-loop memory
+### [`active/`](active/) — Knowledge-loop memory
 
 **Purpose**: capture-distil-graduate-enforce. Active memory is the
 ongoing learning record — what happened, what surprised us, what's
@@ -24,7 +24,7 @@ rotation.
   lessons; fitness targets live in the file frontmatter.
 - [`active/patterns/`](active/patterns/) — ecosystem-grounded pattern instances.
 - `active/unconsolidated/` — rotated field notes whose lessons have not yet been
-  consolidated; empty when the learning loop is current, and absent until the
+  consolidated; empty when the knowledge loop is current, and absent until the
   first rotation that needs it.
 - `active/archive/` — processed field-notes rotations only. An archive is where material
   goes after full processing, never before (owner ruling 2026-09-13).

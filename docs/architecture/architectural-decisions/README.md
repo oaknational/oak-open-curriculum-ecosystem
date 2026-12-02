@@ -574,7 +574,7 @@ For understanding the agentic engineering practice:
 - **[ADR-125](125-agent-artefact-portability.md)** - Agent artefact portability: canonical `.agent/` source plus thin platform adapters; commands retired into skills by PDR-051
 - **[ADR-129](129-domain-specialist-capability-pattern.md)** - Domain specialist capability pattern: unified `*-expert` model with situational invocation
 - **[ADR-137](137-specialist-operational-tooling-layer.md)** - Specialist operational tooling layer: optional live-system tooling for domain experts
-- **[ADR-131](131-self-reinforcing-improvement-loop.md)** - Self-reinforcing improvement loop: knowledge flow, consolidation hub, self-referential governance, inter-repo propagation
+- **[ADR-131](131-self-reinforcing-improvement-loop.md)** - Self-reinforcing improvement loop: knowledge loop, consolidation hub, self-referential governance, inter-repo propagation
 - **[ADR-231](231-organisational-identity-below-the-tree.md)** - Organisational identity is held below the tree: who runs this tree is never in the tree; mechanism names no organisation; the default branch derived, never a literal
 - **[ADR-232](232-host-side-adoption-of-practice-core-decisions.md)** - Host-side adoption of Practice Core decisions: this repository's applications of PDR-008 and PDR-132 live here, paired in the practice index; a Core heading never names the host
 - **[ADR-233](233-retained-framework-and-configurable-instances.md)** - Retained framework and configurable instances: owner direction, 10 October 2026; detailed design remains proposed
@@ -644,7 +644,7 @@ For understanding the now deprecated and removed biological architecture:
 ## About ADRs
 
 Architecture Decision Records (ADRs) are the **graduation target** of the
-learning loop. When captured experience settles into a permanent
+knowledge loop. When captured experience settles into a permanent
 architectural decision, it becomes an ADR. ADRs are the architectural
 source of truth: they record _why_ the system is shaped as it is, not
 just what it does. Rules and directives operationalise ADRs; code

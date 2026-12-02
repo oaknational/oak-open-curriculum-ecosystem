@@ -27,7 +27,7 @@ Everything in this repository — code, configuration, documentation — is writ
 agents. Humans set direction, design guardrails, and give corrective feedback. The Practice
 is the system that makes this safe: rules the agents load at session start, quality gates
 that block bad changes mechanically, specialist reviewers that scrutinise every non-trivial
-change, and a learning loop that turns corrections into standing guidance so the same
+change, and a knowledge loop that turns corrections into standing guidance so the same
 mistake is not made twice.
 
 You do not need to learn its internals. The Practice is designed so the agents carry it: an
@@ -109,7 +109,7 @@ session is needed. The agents will tell you if they need one.
 - **Correct freely, and expect it to stick.** Corrections are fuel: agents are required to
   capture them (session field notes → distilled lessons → permanent docs and rules), so a
   correction you make today becomes standing guidance for every future session. If you find
-  yourself repeating a correction, say so — that is a defect in the learning loop, and the
+  yourself repeating a correction, say so — that is a defect in the knowledge loop, and the
   Practice treats it as one.
 - **Expect questions at real decision points.** Agents are required to bring genuine owner
   decisions to you as explicit questions rather than burying choices in prose — and to ask
@@ -238,4 +238,4 @@ a `.agent/` change can turn `pnpm check` red. If you are curious,
 - [ADR-119](../architecture/architectural-decisions/119-agentic-engineering-practice.md) —
   naming, boundary, and the three-layer model;
   [ADR-131](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)
-  — the learning loop
+  — the knowledge loop

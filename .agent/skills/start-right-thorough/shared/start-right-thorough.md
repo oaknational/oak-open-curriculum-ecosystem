@@ -102,7 +102,7 @@ checks for fresh commit-queue intents and `git:index/head` commit-window
 claims, enqueues your intended bundle before staging, verifies the staged
 bundle exactly before `git commit`, and clears the queue entry after success.
 
-## Learning-Loop Surfaces
+## Knowledge-Loop Surfaces
 
 Before engaging with the work, scan the active-memory capture surfaces:
 
