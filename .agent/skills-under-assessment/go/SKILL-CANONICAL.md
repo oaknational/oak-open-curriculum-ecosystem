@@ -1,7 +1,7 @@
 ---
 name: go
 classification: active
-description: "Re-ground the session and structure execution in an action, review, grounding cadence. Use when the user says go, or work needs re-grounding mid-session. Not for opening a session (start-right-team) or closing one (wrap)."
+description: "Re-ground the session and structure execution in an action, review, grounding cadence. Use when the user says go, or work needs re-grounding mid-session. Not for opening a session (start-right-team) or closing one (checkpoint)."
 ---
 
 # Go

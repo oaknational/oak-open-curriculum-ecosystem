@@ -161,6 +161,7 @@ implementations of portable doctrine. Canonical files live under
 | [`consolidate-docs § Learning Preservation Overrides Fitness Pressure`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#learning-preservation-overrides-fitness-pressure) | PDR-042 (the doctrine the signal-distinguishing pre-action gate enforces) | Compression of substance to fit fitness limits is forbidden |
 | [shared start-right grounding](skills/references/start-right.md) | PDR-026 §Notes (target-at-open ritual) | Session-entry workflow carrying landing-target ritual |
 | [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md) | The Core's `start-right-quick` (bootstrap skill table and default session entry) | In this host the default session entry is `start-right-team`, solo included; the grounding the Core's skill names is the shared start-right grounding |
+| [`checkpoint`](skills/checkpoint/SKILL-CANONICAL.md) | The Core's `wrap` (PDR-011 §Amendment Log 2026-07-28, the host's deep-closeout programme; PDR-063 quotes its command as `/oak-wrap`) | In this host the deep-closeout programme that closes every session is `checkpoint`, renamed from `wrap` on 2026-12-02 |
 | [`visual-verification`](skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md) | PDR-138 §Decision (proof classes and decision moments) | Producing and reading rendered proof at design decision moments |
 | [`session-handoff`](skills/checkpoint/references/session-handoff.md) | PDR-026 §Notes (landed-at-close ritual) | Session-close workflow carrying landing-evidence ritual |
 
