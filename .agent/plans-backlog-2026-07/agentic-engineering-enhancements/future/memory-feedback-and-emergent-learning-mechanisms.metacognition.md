@@ -359,7 +359,7 @@ execution plan's shape.
 1. **Instance count is four, not three.** The
    `inherited-framing-without-first-principles-check` pattern has a
    fourth, post-2026-04-20 instance logged in
-   [`.agent/memory/active/napkin.md`](../../../memory/active/napkin.md)
+   [`.agent/memory/active/field-notes.md`](../../../memory/active/field-notes.md)
    (entry dated 2026-04-21, "open" — §L-8 WS1 RED caught before any
    code was written). The napkin's own declaration is
    *"Pattern is graduated — it has earned a permanent home in

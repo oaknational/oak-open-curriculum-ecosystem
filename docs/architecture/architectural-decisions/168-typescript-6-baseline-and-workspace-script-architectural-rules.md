@@ -19,7 +19,7 @@ unavailable to a file that cannot import or build (§4 reference tree, §5).
 [ADR-150](150-continuity-surfaces-session-handoff-and-surprise-pipeline.md) —
 surprise pipeline; this ADR is the enforcement-layer landing for two
 surprises captured in
-`napkin.md` §"2026-04-29 — TS6 migration myopia":
+`field-notes.md` §"2026-04-29 — TS6 migration myopia":
 the workspace-to-root-script architectural smell and the cwd-trap that
 would have applied to any vendor `ignoreCommand` shape;
 `.agent/plans/architecture-and-infrastructure/active/typescript-6-migration-and-workspace-script-rules.plan.md` —

@@ -175,7 +175,7 @@ Different mechanisms serve different time horizons:
 
 | Mechanism                                                 | Time horizon    | Purpose                                             |
 | --------------------------------------------------------- | --------------- | --------------------------------------------------- |
-| [Napkin](../../.agent/memory/active/napkin.md)            | Current session | Raw capture of mistakes, discoveries, corrections   |
+| [Napkin](../../.agent/memory/active/field-notes.md)       | Current session | Raw capture of mistakes, discoveries, corrections   |
 | [Distilled](../../.agent/memory/active/distilled.md)      | Cross-session   | Refined lessons, read at session start              |
 | [Session prompts](../../.agent/prompts/)                  | Domain-scoped   | Reusable playbooks carrying operational context     |
 | [Execution plans](../../.agent/plans/)                    | Weeks to months | Phased work with acceptance criteria and evidence   |

@@ -18,7 +18,7 @@ non-repo references; this rule is the semantic distinction
 ban is the syntactic distinction (*what* the path looks like).
 
 Worked instance that prompted graduation: Ferny Capture D in
-`.agent/memory/active/napkin.md` (2026-05-24) — a synthesis file at
+`.agent/memory/active/field-notes.md` (2026-05-24) — a synthesis file at
 `/tmp/ferny-ws8-reviewer-synthesis-window2.md` was referenced from a
 napkin entry intended for ongoing follow-on-author consumption. The
 napkin pointer became a broken link the moment `/tmp/` rotated. Cured

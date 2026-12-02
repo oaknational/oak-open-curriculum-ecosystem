@@ -466,15 +466,21 @@ moving and the check is the plain one: no more than 35.
   with it. Both sit under `.agent/plans-backlog-2026-07/`. The owner's
   choice: retarget each at `start-right-team` or the shared grounding, or
   retire it.
-- **The record keeps the name napkin; only the skill is `field-notes`.** The
-  owner's words were "the napkin skill which also needs renaming". The
-  skill was renamed on 2026-12-02. The record it keeps,
-  `.agent/memory/active/napkin.md`, the rule `napkin-always-active` and the
-  word for the record are unchanged: the word is in over 1,200 files,
-  among them 41 Practice Core decision records, and Practice Core's
-  verification check 8 and PDR-026 speak of a "napkin skill". The owner's
-  choice: leave the record's name, or rename it too, which needs the Core
-  amended.
+- **The record is renamed with the skill; Practice Core is the open part.**
+  The skill became `field-notes` first, with the record left as the napkin.
+  The owner then ruled (2026-12-02): "We also have the napkin file, which
+  needs to be referred to now as the field notes file, that file needs
+  renaming, and there will likely be many mentions of things like 'record
+  in the napkin' which now should be 'record in the notes'. There are
+  likely others that I have not thought of yet". The work is in two
+  changes: the file (`.agent/memory/active/field-notes.md`), the rule
+  (`field-notes-always-active`) and every live path citation; then the
+  vocabulary in live doctrine. Dated history keeps its words, and archived
+  rotations keep the file names they were written with. Not changed, and
+  open for the owner: Practice Core, which uses "napkin" in 41 decision
+  records and its verification checks; the evidence kind `napkin` in the
+  claims schema, which live state records carry; and the corpus-analysis
+  tooling, which names the historical napkin corpus it reads.
 - **Practice Core still names `start-right-quick`.** `practice-bootstrap.md`
   lists it in its skill table by path and calls it "the default session
   entry point"; `practice-verification.md` has a check that the

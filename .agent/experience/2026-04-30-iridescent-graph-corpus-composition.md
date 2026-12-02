@@ -405,7 +405,7 @@ narrative/scope work was settled in earlier sessions.
 ## Cross-references
 
 - Napkin entry (full session record):
-  [`.agent/memory/active/napkin.md` § 2026-04-30 EEF graph-and-corpus architecture session](../memory/active/napkin.md)
+  [`.agent/memory/active/field-notes.md` § 2026-04-30 EEF graph-and-corpus architecture session](../memory/active/field-notes.md)
 - New EEF subthread README:
   [`.agent/plans/sector-engagement/eef/README.md`](../plans-backlog-2026-07/sector-engagement/eef/README.md)
 - Conservation map (semantic preservation + verification log):

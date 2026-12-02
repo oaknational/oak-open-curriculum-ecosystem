@@ -95,7 +95,7 @@ Live fitness state captured at this session's close (per
 
 | File | State | Lines | Chars | Notes |
 |---|---|---|---|---|
-| `napkin.md` | CRITICAL | 406 / hard 300 / critical 450 | 42562 / critical 27000 | 37 prose lines >100 chars; longest 1938 |
+| `field-notes.md` | CRITICAL | 406 / hard 300 / critical 450 | 42562 / critical 27000 | 37 prose lines >100 chars; longest 1938 |
 | `distilled.md` | HARD | 373 / target 200 / limit 275 / critical 412 | 21090 / hard 16500 | 1 prose line at 118 chars (markdown link — tooling-exempt by intent; tooling fix pending) |
 | `pending-graduations.md` | HARD | 1929 / hard 1400 / critical 2100 | 118826 / hard 90000 | Ashen's session-close added ~6 candidate entries; archival cycle due |
 | `principles.md` | HARD | 479 / target 450 / limit 525 | 24238 / hard 24000 | Char pressure narrow (over by 238 chars); requires directive-file edit (30%-context gated) |
@@ -126,7 +126,7 @@ a 10-surprise entry of substantial line-width and char weight. Action:
 3. Start fresh napkin keyed to the new session with one rotation entry
    recording what was archived and what was graduated.
 
-Expected fitness improvement: napkin.md back to fresh-state shape;
+Expected fitness improvement: field-notes.md back to fresh-state shape;
 distilled.md may grow slightly (which is fine per PDR-046 §Move 2 —
 active-layer fitness suspended during in-flight pass).
 

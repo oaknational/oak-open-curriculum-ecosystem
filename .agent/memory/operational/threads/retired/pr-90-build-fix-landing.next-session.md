@@ -139,7 +139,7 @@ closure register at
   this PR. ADR-168 is the architectural source for workspace-script
   rules; future refinements (vitest-config-base coupling, local-vs-CI
   invocation gap) belong in separate plans.
-- **Cursor Bugbot finding on `.agent/memory/active/napkin.md:174` is
+- **Cursor Bugbot finding on `.agent/memory/active/field-notes.md:174` is
   delegated** to whichever agent owns the napkin at consolidation time.
   Solar Threading Star did not edit it (off-scope for PR #90).
 - **TS-script invocation pattern**: `pnpm exec tsx scripts/<script>.ts`
@@ -167,7 +167,7 @@ plus one owner gate (MCP manual validation).
 - CI `test` job: failing on two `.mjs` references in `.github/workflows/ci.yml`.
 - Sonar gate: failing with 12 OPEN/CONFIRMED issues.
 - CodeQL, Vercel: passing.
-- Cursor Bugbot: one finding (`.agent/memory/active/napkin.md:174` —
+- Cursor Bugbot: one finding (`.agent/memory/active/field-notes.md:174` —
   delegated, not in scope for this thread).
 
 ### Blockers / Low-Confidence Areas

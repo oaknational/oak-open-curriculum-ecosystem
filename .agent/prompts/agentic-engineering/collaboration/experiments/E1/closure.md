@@ -149,7 +149,7 @@ Forward-going artefacts produced during the closure session
   `.agent/plans/observability/archive/superseded/` with explicit
   "DAMAGED — superseded — not complete; we had to start again with
   simpler approaches" notices and pointers to the replacements.
-- **Napkin entries** at the bottom of `.agent/memory/active/napkin.md`
+- **Napkin entries** at the bottom of `.agent/memory/active/field-notes.md`
   capturing the four threads of insight (rollback-is-amnesia, local-
   stub-is-duplicative, session-spiral-diagnosis, strict-reading
   observation; plus Tidal's WS2 cascade finding and framing-trap

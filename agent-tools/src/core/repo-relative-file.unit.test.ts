@@ -5,7 +5,7 @@ import { repoRelativeFileSchema } from './repo-relative-file.js';
 describe('repoRelativeFileSchema', () => {
   it.each([
     'docs/a.md',
-    '.agent/memory/active/napkin.md',
+    '.agent/memory/active/field-notes.md',
     'notes..md',
     'docs/v1..2.md',
     'scope/@pkg/a+b_c-d.md',

@@ -50,6 +50,7 @@ it by hand.
 | `.agent/rules/eef-corpus-grounding.md` | situational | `surface:eef-corpus — Authoring/editing a claim about the EEF corpus or EEF-thread work` |
 | `.agent/rules/executive-memory-drift-capture.md` | core | — |
 | `.agent/rules/exit-codes-in-band-never-piped.md` | core | — |
+| `.agent/rules/field-notes-always-active.md` | core | — |
 | `.agent/rules/fleet-design-review-before-expensive-fleets.md` | core | — |
 | `.agent/rules/follow-agent-collaboration-practice.md` | core | — |
 | `.agent/rules/follow-collaboration-practice.md` | core | — |
@@ -70,7 +71,6 @@ it by hand.
 | `.agent/rules/loop-exit-criteria-required.md` | situational | `tool:loop-cron-monitor` |
 | `.agent/rules/markdown-code-blocks-must-have-language.md` | situational | `surface:markdown-authoring` |
 | `.agent/rules/monitor-branch-touched-files.md` | situational | `ceremony:commit ∪ session:open` |
-| `.agent/rules/napkin-always-active.md` | core | — |
 | `.agent/rules/never-commit-to-main.md` | core | — |
 | `.agent/rules/never-disable-checks.md` | core | — |
 | `.agent/rules/never-use-git-to-remove-work.md` | core | — |

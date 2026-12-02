@@ -13,7 +13,7 @@ Extract actionable rules, patterns, and troubleshooting from
 two feeds into a compact, curated reference (`distilled.md`),
 then promote settled entries to permanent documentation.
 
-**Trigger**: When `.agent/memory/active/napkin.md` exceeds ~500
+**Trigger**: When `.agent/memory/active/field-notes.md` exceeds ~500
 lines, or when the user requests distillation.
 
 ## The pipeline
@@ -23,7 +23,7 @@ through `distilled.md` as a staging area; the third flows
 directly during consolidation:
 
 ```text
-napkin.md ──────────┐
+field-notes.md ──────────┐
                     ├──► distilled.md ──► permanent docs
 AGENTS.md ──────────┘    (staging)        (principles.md, AGENT.md,
 (learning-loop                             the host's directives,
@@ -61,7 +61,7 @@ permanent documentation.
 ```text
 .agent/memory/active/
   distilled.md                    # Staging area (read every session)
-  napkin.md                       # Current session log
+  field-notes.md                       # Current session log
   archive/
     napkin-YYYY-MM-DD.md          # Archived napkins (historical reference)
 ```
@@ -126,7 +126,7 @@ in permanent documentation.
 Move the outgoing napkin to the archive:
 
 ```bash
-cp .agent/memory/active/napkin.md \
+cp .agent/memory/active/field-notes.md \
    .agent/memory/active/archive/napkin-YYYY-MM-DD.md
 ```
 
@@ -134,7 +134,7 @@ Use the current date for the filename.
 
 ### 5. Start Fresh
 
-Create a new `.agent/memory/active/napkin.md` with a session heading
+Create a new `.agent/memory/active/field-notes.md` with a session heading
 documenting the distillation itself.
 
 ## distilled.md Structure

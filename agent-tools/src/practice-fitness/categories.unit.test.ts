@@ -42,7 +42,7 @@ function makeResult(
 
 describe('categorizeFitnessFile', () => {
   it('classifies any drainable-buffer role as a drainable buffer, whatever its path', () => {
-    expect(categorizeFitnessFile('.agent/memory/active/napkin.md', 'drainable-buffer')).toBe(
+    expect(categorizeFitnessFile('.agent/memory/active/field-notes.md', 'drainable-buffer')).toBe(
       'drainable-buffer',
     );
     expect(
@@ -75,7 +75,7 @@ describe('groupFitnessResultsByCategory', () => {
     const results = [
       makeResult('.agent/practice-core/practice.md', 'reference'),
       makeResult('docs/governance/development-practice.md', 'reference'),
-      makeResult('.agent/memory/active/napkin.md', 'drainable-buffer'),
+      makeResult('.agent/memory/active/field-notes.md', 'drainable-buffer'),
       makeResult('.agent/directives/principles.md', 'reference'),
       makeResult('.agent/memory/operational/repo-continuity.md', 'reference'),
     ];
@@ -93,7 +93,7 @@ describe('groupFitnessResultsByCategory', () => {
 
   it('omits empty categories', () => {
     const groups = groupFitnessResultsByCategory([
-      makeResult('.agent/memory/active/napkin.md', 'drainable-buffer'),
+      makeResult('.agent/memory/active/field-notes.md', 'drainable-buffer'),
     ]);
 
     expect(groups.map((group) => group.category)).toStrictEqual(['drainable-buffer']);
@@ -120,12 +120,12 @@ describe('formatFitnessResultsByCategory', () => {
   it('renders a counted header per non-empty category, in display order', () => {
     const rendered = formatFitnessResultsByCategory([
       makeResult('.agent/directives/principles.md', 'reference'),
-      makeResult('.agent/memory/active/napkin.md', 'drainable-buffer'),
+      makeResult('.agent/memory/active/field-notes.md', 'drainable-buffer'),
     ]);
 
     expect(rendered).toContain('Drainable buffers (1):');
     expect(rendered).toContain('Repo doctrine (1):');
-    expect(rendered).toContain('.agent/memory/active/napkin.md');
+    expect(rendered).toContain('.agent/memory/active/field-notes.md');
     // Buffers are rendered before repo doctrine.
     expect(rendered.indexOf('Drainable buffers')).toBeLessThan(rendered.indexOf('Repo doctrine'));
   });

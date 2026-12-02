@@ -57,6 +57,6 @@ the emptier-but-emptied register. Three different costumes on the same temptatio
 
 The reusable lessons (verification-report unreliability; drain-of-an-owner-gated-
 register means substance-eval not emptying; the dead-but-metric-fresh claim) are
-captured in `napkin.md` for graduation via `consolidate-docs`; the per-item
+captured in `field-notes.md` for graduation via `consolidate-docs`; the per-item
 verdicts are in that day's pass record as committed at `63b300496` (the
 per-pass records were retired afterwards, so the commit is their home).

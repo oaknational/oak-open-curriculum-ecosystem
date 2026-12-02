@@ -26,7 +26,7 @@ estate wrote it from the first instance, this estate's Practice into the second 
 2026-09-12, and ratified it there the same day. It was born `sketch` here. The review of this
 copy found fourteen cures, both copies carry them, and the owner ratified the two copies together
 on 2026-09-27 ("Ratify both", answer 10 to the Director's card; recorded verbatim on this estate
-in `.agent/memory/active/napkin.md`, the block "The owner's thirteen answers of 09:1xZ, recorded
+in `.agent/memory/active/field-notes.md`, the block "The owner's thirteen answers of 09:1xZ, recorded
 on the lineage for the runbook stamps", commit 98796ef88). The same day, the review of this
 copy's convergence found the rollback unsafe for a path's type and mode; its cure, a procedure
 change, returned both copies to `sketch` until the owner ratifies again. The next instance, in

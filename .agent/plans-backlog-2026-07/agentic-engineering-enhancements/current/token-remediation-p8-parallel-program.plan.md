@@ -115,7 +115,7 @@ This is the **first observed instance** of a cross-thread program
 artefact in this repo. By the second-instance-trigger doctrine, the
 artefact shape itself does not graduate to a PDR or rule yet —
 napkin entry [`2026-05-14 — Cross-thread program artefact
-shape`](../../../memory/active/napkin.md) holds the second-instance
+shape`](../../../memory/active/field-notes.md) holds the second-instance
 trigger.
 
 ## The Four Steps

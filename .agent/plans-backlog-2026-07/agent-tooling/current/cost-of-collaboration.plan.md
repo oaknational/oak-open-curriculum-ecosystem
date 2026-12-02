@@ -1621,7 +1621,7 @@ always-on rules. The reliably-loaded surface comprises two categories:
   to (`principles.md`, `tdd-as-design.md`, `testing-strategy.md`,
   `schema-first-execution.md`, `RULES_INDEX.md`, the touched-thread
   record, `.agent/memory/active/distilled.md`,
-  `.agent/memory/active/napkin.md`, the ADR starter-block files),
+  `.agent/memory/active/field-notes.md`, the ADR starter-block files),
   plus the canonical bodies of any always-on rule that the agent
   follows the pointer to. The boundary is fuzzy because traversal
   depth varies by session shape (start-right-quick vs
@@ -1821,7 +1821,7 @@ refactoring (newly in scope as of this owner direction).
   consolidation increases honour density but loses the
   failure-mode specificity each fragment captured.
 - Treatment of the always-read memory pair
-  (`distilled.md` + `napkin.md`) under the new topology — they
+  (`distilled.md` + `field-notes.md`) under the new topology — they
   are reliably loaded today, and their content size is variable.
   Verdict needed on whether they count toward the 80k or are
   treated as a separately-budgeted working surface.

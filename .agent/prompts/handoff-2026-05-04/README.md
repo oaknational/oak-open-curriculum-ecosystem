@@ -27,7 +27,7 @@ now only adds the replacement unit/integration coverage.
 
 Read these in order before picking up any of the three plans:
 
-1. **`.agent/memory/active/napkin.md`** from line ~315 onward — the
+1. **`.agent/memory/active/field-notes.md`** from line ~315 onward — the
    2026-05-03 Salty + Tidal entries on the cascade finding,
    rollback-is-amnesia, framing-trap, and arc-level first-question
    application.

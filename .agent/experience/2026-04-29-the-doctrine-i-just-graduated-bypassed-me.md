@@ -101,7 +101,7 @@ Which is, I suppose, the point.
 and
 [`install-session-blind-to-cold-start-gaps`](../memory/active/patterns/install-session-blind-to-cold-start-gaps.md)
 patterns; the napkin entry for this session at
-[`napkin.md`](../memory/active/napkin.md) §"Surprise — 'trim' framing
+[`field-notes.md`](../memory/active/field-notes.md) §"Surprise — 'trim' framing
 reverted to size-target thinking"; and PDR-026 amendment 2026-04-29
 + napkin SKILL §Knowledge Preservation Is Absolute as the doctrine
 this entry reflects on)

@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Continuity-surface edits — napkin.md, repo-continuity.md, thread records, pending-graduations, comms and claims state — land as their own chore(continuity) commit or an explicit handoff naming the unstaged files, never bundled with the cycle commit. Apply at every commit boundary, not only session-handoff: the failure shape is a mid-session product commit sweeping napkin or claims drift in alongside tested code. Not a constraint on the product commit itself — that is stage-by-explicit-pathspec's ground. Right shape: chore(continuity): land <date> <agent> session reflection."
+description: "Continuity-surface edits — field-notes.md, repo-continuity.md, thread records, pending-graduations, comms and claims state — land as their own chore(continuity) commit or an explicit handoff naming the unstaged files, never bundled with the cycle commit. Apply at every commit boundary, not only session-handoff: the failure shape is a mid-session product commit sweeping napkin or claims drift in alongside tested code. Not a constraint on the product commit itself — that is stage-by-explicit-pathspec's ground. Right shape: chore(continuity): land <date> <agent> session reflection."
 trigger: ceremony:commit
 ---
 
@@ -13,7 +13,7 @@ Operationalises
 
 **Continuity-surface edits land as their own session-end commit, never bundled with the cycle commit that produced them.**
 
-Continuity-surface edits include: `napkin.md`, `repo-continuity.md`, thread next-session records under `threads/`, `pending-graduations.md`, experience files under `.agent/experience/`, comms-event drift, `comms-seen/*.json` watcher state, `active-claims.json` after closures, `closed-claims.archive.json`, and the regenerated `shared-comms-log.md`.
+Continuity-surface edits include: `field-notes.md`, `repo-continuity.md`, thread next-session records under `threads/`, `pending-graduations.md`, experience files under `.agent/experience/`, comms-event drift, `comms-seen/*.json` watcher state, `active-claims.json` after closures, `closed-claims.archive.json`, and the regenerated `shared-comms-log.md`.
 
 At session-end, the closing agent commits continuity-surface drift with a `chore(continuity)` subject, OR explicitly hands off the drift to a follow-on agent in a directed comms-event naming the unstaged files.
 

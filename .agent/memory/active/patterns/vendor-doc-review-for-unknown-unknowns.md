@@ -99,7 +99,7 @@ Two empirical instances on Sentry on the same repo on 2026-04-26:
    SDK-side allow-list, flush / shutdownTimeout review under Lambda
    freeze cycle, cron monitoring, Performance Issue auto-detection,
    Spotlight dev-mode sidecar). Captured in
-   `.agent/memory/active/napkin.md` 2026-04-26 entry.
+   `.agent/memory/active/field-notes.md` 2026-04-26 entry.
 
 2. **Contract violation (afternoon)**. Frolicking Toast drafted
    `event.fingerprint = ['<class-name>']` for known error families
@@ -125,7 +125,7 @@ of reviewer is "vendor specialist".
   2026-04-26 amendment — parallel reviewer dispatch makes
   vendor-specialist reviewers a routine member of the dispatch
   set when vendors are involved.
-- `.agent/memory/active/napkin.md` 2026-04-26 entries — original
+- `.agent/memory/active/field-notes.md` 2026-04-26 entries — original
   evidence captures.
 - Vendor-specialist reviewers currently in this Practice:
   `sentry-expert`, `clerk-expert`, `elasticsearch-expert`,

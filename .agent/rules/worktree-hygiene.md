@@ -129,7 +129,7 @@ opens a PR, is a hygiene violation to resolve.
 
 Before a PR goes ready, bring its branch up to date with `main` (it must not merge
 stale — branch protection requires up-to-date). When the update touches agent memory/state files
-(`napkin.md`, `repo-continuity.md`, thread records, registers), do NOT let git
+(`field-notes.md`, `repo-continuity.md`, thread records, registers), do NOT let git
 line-merge them: a git auto-merge silently corrupts concept-bearing files
 (drops/duplicates/stacks entries, often with no conflict marker). Author the union by
 hand per the `semantic-merge` skill. The visible git conflict is the easy case; the

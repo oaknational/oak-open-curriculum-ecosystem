@@ -137,7 +137,7 @@ The owner supplied the framing that re-shaped the whole analysis. In substance:
 | `agentic-engineering-enhancements.next-session.md` | live | 31 | 135 / 100 (L172) | dense narrative + numbered burndown lists |
 | `retired/agent-collaboration-research.next-session.md` | **retired** | 81 | 112 / 100 (L63) | concluded WS7 session-boundary narrative; insight already homed |
 
-(`napkin.md` is also width-`hard` at 109/100 over 9 lines, but it is a drainable
+(`field-notes.md` is also width-`hard` at 109/100 over 9 lines, but it is a drainable
 buffer from the prior session's close, **not** one of the four; out of scope here.)
 
 ### 3.2 The prose-width metric is already structure-aware (correction)
@@ -379,7 +379,7 @@ proportionality, blocking legitimacy).
   plan) at 2026-06-20T05:34:25Z. It is **now closed** (archived to
   `closed-claims.archive.json`) as part of the session-handoff.
 - **Working-tree state**: at the baseline write-time these were uncommitted — a
-  parallel strategy-lane session's edits across `napkin.md`, `repo-continuity.md`, the
+  parallel strategy-lane session's edits across `field-notes.md`, `repo-continuity.md`, the
   strategy thread record, `plans/compliance/roadmap.md`,
   `plans/curriculum-mcp-path-to-ga/launch-readiness-framework.md`,
   `plans/vision-strategy-and-plan-estate.plan.md`, `.vscode/settings.json`, plus the

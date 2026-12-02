@@ -112,7 +112,7 @@ maps the five-layer restart sequence for the next session.
   agent-comms-first-class; plans-cite-ADRs-never-reverse; 30%-
   context-rule for directive-file work; cyclical-loop is full-time
   process even at small N.
-- `memory/active/napkin.md` — promotion-pass entry with explicit
+- `memory/active/field-notes.md` — promotion-pass entry with explicit
   ADR-vs-PDR-vs-both decision matrix; convergence entry on third-
   instance orchestrator-vs-hook conflation; misidentification-as-
   4th-instance addendum.
@@ -246,7 +246,7 @@ clarification / backlog. See comms-event `aa436e03` for the full list:
 
 ## Substance-state map at session-open (next session)
 
-### Layer 0 — Capture (napkin.md)
+### Layer 0 — Capture (field-notes.md)
 
 **Expected state at session-open**: this session's napkin has three
 entries: (a) Dawnlit's three surprises from morning step-05 closure;

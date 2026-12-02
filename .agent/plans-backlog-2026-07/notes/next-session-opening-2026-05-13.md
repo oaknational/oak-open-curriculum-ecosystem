@@ -29,7 +29,7 @@ Two commits landed during the previous session:
 - `c10c75e3` — `chore: learning loop processing` (owner direct) —
   landed the six-file three-napkin consolidation output bundle
   (distilled.md, pending-graduations.md, repo-continuity.md, the new
-  napkin.md, the rotated archive/napkin-2026-05-13.md, and the
+  field-notes.md, the rotated archive/napkin-2026-05-13.md, and the
   synthesis report). This overrode the earlier mid-session
   *"forget commits"* redirect; the consolidation work is on HEAD.
 

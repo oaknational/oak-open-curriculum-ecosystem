@@ -162,7 +162,7 @@ surfaces:
     owner_reviewer_route: "docs-adr + architecture"
     validator: "future practice:substrate:check"
   - id: "memory-active-napkin"
-    path: ".agent/memory/active/napkin.md"
+    path: ".agent/memory/active/field-notes.md"
     plane: "memory"
     lifecycle: "live learning capture"
     portability_tier: "repo-local-contract"

@@ -74,7 +74,7 @@ source mutation, while support agents become useful without colliding.
 Primary evidence:
 
 - `.agent/analysis/team-self-organisation-experiment-2026-05-14.md`
-- `.agent/memory/active/napkin.md`
+- `.agent/memory/active/field-notes.md`
 - `.agent/state/collaboration/shared-comms-log.md` around
   `2026-05-14T11:36Z` through `2026-05-14T12:40Z`
 - `.agent/state/collaboration/closed-claims.archive.json` claim burst:

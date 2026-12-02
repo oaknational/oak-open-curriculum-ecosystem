@@ -59,7 +59,7 @@ issued a foundational directive from them. The concrete fixes (Strands A–C, E)
   the rationale pasted as a comment** on that issue for the audit trail (the MCP status-change tool has
   no comment field).
 - **Strand B — #305 docs closeout: MERGED** (`d14a989a`). Copilot prose-wrap nit on
-  `napkin.md` reworded (`7b6c2c1f`); thread resolved with the "prose class is guarded by review, not a
+  `field-notes.md` reworded (`7b6c2c1f`); thread resolved with the "prose class is guarded by review, not a
   test" note.
 - **Strand C — #300–302: CLOSED by owner** (Sonar bot PRs; quality-gate workflow suppressed for the
   App identity, so green checks were misleading; #300 had a confirmed strict-mode type-break).

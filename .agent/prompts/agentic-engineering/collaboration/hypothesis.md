@@ -155,7 +155,7 @@ primitives enter as new failure modes are observed.
 - `.agent/memory/operational/pending-graduations.md` § *inter-agent
   collaboration protocol gaps* — cures (i)–(x) captured this session;
   these are candidate primitive amendments awaiting validation.
-- `.agent/memory/active/napkin.md` — top entries on the Pelagic ↔ Misty
+- `.agent/memory/active/field-notes.md` — top entries on the Pelagic ↔ Misty
   collaboration are the empirical observations the hypothesis is
   abstracted from.
 - `.agent/directives/agent-collaboration.md` — the current settled doctrine

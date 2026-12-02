@@ -33,6 +33,6 @@ state accurately enough that the next agent does not inherit a tidy lie.
 
 ## Technical content
 
-The behaviour-changing lessons were captured in `napkin.md`; operational state
+The behaviour-changing lessons were captured in `field-notes.md`; operational state
 was captured in the agentic-engineering thread record, repo continuity, the
 active plan, and shared comms.

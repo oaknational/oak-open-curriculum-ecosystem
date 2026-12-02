@@ -195,7 +195,7 @@ Institutional memory lives in `.agent/memory/`:
 
 - distilled.md — refined cross-session
   lessons conserved between capture and graduation
-- napkin.md — current session observations
+- field-notes.md — current session observations
 - [patterns/](../memory/active/patterns/README.md) — reusable solutions and
   failure modes
 - [threads/](../memory/operational/threads/README.md) — thread convention,

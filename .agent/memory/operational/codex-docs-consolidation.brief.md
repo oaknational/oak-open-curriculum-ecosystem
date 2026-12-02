@@ -23,12 +23,12 @@ every source item is graduated, rejected, duplicate, or stale-withdrawn.
 
 Current repair truth:
 - Failed 2026-05-31 archive-only moves have been repaired to live-buffer state.
-- active/napkin.md and active/distilled.md content has been restored to counted
+- active/field-notes.md and active/distilled.md content has been restored to counted
   live buffers.
 - Fresh failed archive sidecars under .agent/memory/active/archive/*2026-05-31*
   and .agent/memory/operational/archive/*2026-05-31* were removed.
 - The original consolidation is NOT complete.
-- Last strict-hard truth during repair: napkin.md CRITICAL, distilled.md HARD,
+- Last strict-hard truth during repair: field-notes.md CRITICAL, distilled.md HARD,
   repo-continuity.md HARD. Rerun before acting.
 
 Read these before editing:
@@ -36,7 +36,7 @@ Read these before editing:
 - .agent/memory/operational/curator-passes/2026-05-31-open-lofting-cliff-docs-consolidation.md
 - .agent/memory/operational/curator-passes/2026-05-31-eclipsed-source-buffer-consolidation.md
 - .agent/memory/active/distilled.md
-- .agent/memory/active/napkin.md
+- .agent/memory/active/field-notes.md
 - .agent/memory/operational/pending-graduations.md
 - .agent/memory/operational/repo-continuity.md
 - .agent/memory/operational/open-questions.md
@@ -47,7 +47,7 @@ Process order:
 2. Start with draft ADRs/PDRs and pending-graduations if unresolved
    acceptance/index drift remains.
 3. Continue item-by-item through `distilled.md`.
-4. Then process `napkin.md` item-by-item, especially entries already covered by
+4. Then process `field-notes.md` item-by-item, especially entries already covered by
    PDR-089 or explicit pending-graduations gates.
 5. Then process `repo-continuity.md` honestly; do not move history to archive
    unless each restored historical item has a valid disposition.

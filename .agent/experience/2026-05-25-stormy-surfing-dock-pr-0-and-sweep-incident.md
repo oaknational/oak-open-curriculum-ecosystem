@@ -155,7 +155,7 @@ state is:
 - **Deferred to next session** (could not safely touch this session due
   to Thermal's in-progress curator-pass edits):
   - `repo-continuity.md` identity-summary update for the EEF thread
-  - `napkin.md` surprise entry for the 4th-instance sweep-incident
+  - `field-notes.md` surprise entry for the 4th-instance sweep-incident
   - `pending-graduations.md` entry for the intent-scoped-message-file
     cure-shape (Cure-1 default reinforced for the 4th time)
 - **Owner-flagged open questions** worth surfacing if the team-coordination

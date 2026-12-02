@@ -11,7 +11,7 @@ description: "Keep field notes as you work: record mistakes, corrections, surpri
 
 ## Applicability
 
-Keep field notes: the continuous, unprompted record of what a session learns as it happens. The record is the napkin. Maintain a per-repo napkin file at .agent/memory/active/napkin.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and napkin.md before doing anything. Write to the napkin continuously as you work. Log your own mistakes, not just user corrections.
+Keep field notes: the continuous, unprompted record of what a session learns as it happens. The record is the napkin. Maintain a per-repo napkin file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and field-notes.md before doing anything. Write to the napkin continuously as you work. Log your own mistakes, not just user corrections.
 
 Maintain a per-repo markdown file that tracks mistakes, corrections,
 and patterns that work or don't. Read it before doing anything and
@@ -26,11 +26,11 @@ First thing, every session — read both files before doing anything:
 1. **`.agent/memory/active/distilled.md`** — Refined cross-session
    lessons, patterns, and troubleshooting. This is the high-signal reference.
    Internalise and apply silently.
-2. **`.agent/memory/active/napkin.md`** — Recent session log. Scan for
+2. **`.agent/memory/active/field-notes.md`** — Recent session log. Scan for
    context from the most recent sessions.
 
-If neither file exists, create `napkin.md` at
-`.agent/memory/active/napkin.md` with a session heading and start
+If neither file exists, create `field-notes.md` at
+`.agent/memory/active/field-notes.md` with a session heading and start
 logging. The distillation rotation in the
 [`consolidate-docs` skill](../consolidate-docs/SKILL-CANONICAL.md)
 handles creating `distilled.md` at rotation time.

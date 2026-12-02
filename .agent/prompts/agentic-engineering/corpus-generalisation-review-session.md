@@ -55,7 +55,7 @@ claims and zero queue. No live background tasks.
   `.agent/plans/agent-tooling/future/agent-tools-architecture-standard.plan.md`.
 - **Memory:** `project_corpus_instrument_is_a_knowledge_layer` (in this platform's memory dir).
 - **Napkin capture:** the workflow-orphan-file and model-switch entries in
-  `.agent/memory/active/napkin.md`.
+  `.agent/memory/active/field-notes.md`.
 - **Commits:** `a5e61a608` (report + plan + surfaces) and `d6d3fb70e` (napkin).
 - **Raw source of truth for the synthesis** (secondary check to the primary tree-verification below,
   if still on disk): the two workflow journals at

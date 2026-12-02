@@ -152,12 +152,12 @@ This exemplifies the first question from `principles.md`: **"Could it be simpler
 
 - One commit per workstream (Phase 1 → CI/docs alignment; Phase 2 → Sonar sweep).
 - No new architectural rules in this PR (ADR-168 already landed; capture future refinements as napkin observations at session close, not as new ADRs in this PR).
-- The Cursor Bugbot finding on `.agent/memory/active/napkin.md:174` is in another agent's claim territory (Squally Diving Anchor's continuity scope) and is left for them; routing already noted in comms event 853b358d.
+- The Cursor Bugbot finding on `.agent/memory/active/field-notes.md:174` is in another agent's claim territory (Squally Diving Anchor's continuity scope) and is left for them; routing already noted in comms event 853b358d.
 
 **Non-Goals** (YAGNI):
 
 - ❌ Add new architectural rules (vitest-config-base coupling, etc.) — these belong to a separate plan.
-- ❌ Touch napkin.md or repo-continuity.md — Squally Diving Anchor's territory.
+- ❌ Touch field-notes.md or repo-continuity.md — Squally Diving Anchor's territory.
 - ❌ Address all 50 Sonar issues — only the 12 OPEN/CONFIRMED affect the gate; the other 38 are already CLOSED.
 - ❌ Refactor the validate-* scripts beyond what Sonar flags — out of scope for this PR.
 - ✅ Keep PR #90 scope to: existing landed work + minimal closure for merge gates.
@@ -536,7 +536,7 @@ sonar list issues -p oaknational_oak-open-curriculum-ecosystem --pull-request 90
 
 1. ✅ `gh pr checks 90` shows `test` = pass, `SonarCloud Code Analysis` = pass, Vercel = pass, CodeQL = pass.
 2. ✅ Sonar OPEN/CONFIRMED count is 0.
-3. ✅ `Cursor Bugbot` finding on `.agent/memory/active/napkin.md:174` remains delegated to the agent owning the napkin (Squally Diving Anchor's continuity claim) — record the delegation in chat at session close, not in this plan.
+3. ✅ `Cursor Bugbot` finding on `.agent/memory/active/field-notes.md:174` remains delegated to the agent owning the napkin (Squally Diving Anchor's continuity claim) — record the delegation in chat at session close, not in this plan.
 
 #### Task 3.3: MCP Manual Validation Surfaced as Owner Precondition
 

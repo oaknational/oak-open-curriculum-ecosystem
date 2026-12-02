@@ -6,7 +6,7 @@ describe('isDocsOnlyChange', () => {
   it('is true when every changed path is Markdown under .agent or the root docs folder', () => {
     expect(
       isDocsOnlyChange([
-        '.agent/memory/active/napkin.md',
+        '.agent/memory/active/field-notes.md',
         'docs/governance/development-practice.md',
         '.agent/plans/delivery/reunify-oce-forks.plan.md',
       ]),

@@ -1300,7 +1300,7 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   SKILL-CANONICAL.md` §Build one identical frame) as this estate's copy, in a small lane of this
   seat's when the lane resumes. The bytes are the same in both estates, so it is also a goal-one
   exchange row, and Siren herds Rudder (158275) carries that row.
-- **The continuity commit**, owed at resume. It lands `napkin.md` (entries from Blazar lifts
+- **The continuity commit**, owed at resume. It lands `field-notes.md` (entries from Blazar lifts
   Corona, Marten mends Shadow and this seat, all handed here), this record,
   `review-cost-ledger.md` (the 2026-09-24 rows for #189 and #190), the pairing channel file and
   this seat's formation letter, as a `chore(continuity)` commit on the coordination branch. It

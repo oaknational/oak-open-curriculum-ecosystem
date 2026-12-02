@@ -38,7 +38,7 @@ revisit_when: evidence or date that should reopen the lesson
 
 If the embedding Practice follows the Oak layout, propose rather than assume routing to:
 
-- `.agent/memory/active/napkin.md` for fresh learning;
+- `.agent/memory/active/field-notes.md` for fresh learning;
 - `.agent/memory/operational/` for live continuity and monitored outcomes;
 - `.agent/memory/active/distilled.md` after cross-case consolidation;
 - `.agent/memory/active/patterns/` for grounded recurring instances;

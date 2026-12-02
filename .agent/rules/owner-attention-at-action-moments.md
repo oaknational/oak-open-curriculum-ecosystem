@@ -210,7 +210,7 @@ observability; reasoning-moments do not.
 
 ## Source attribution
 
-Promoted 2026-05-22 (owner-directed experiment) from `.agent/memory/active/napkin.md`
+Promoted 2026-05-22 (owner-directed experiment) from `.agent/memory/active/field-notes.md`
 2026-05-22 reflection §"Insight (9th)". Observation source: Mistbound
 Slipping Night session of 2026-05-22 — three action-moment owner
 interventions, zero reasoning-moment interventions, across one full

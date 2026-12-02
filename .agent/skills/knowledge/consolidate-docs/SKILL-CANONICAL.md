@@ -231,7 +231,7 @@ target or limit are:
   the destination file is full.
 - Preserving a green fitness report by starving the learning loop.
 
-If learning belongs in `napkin.md`, write it. If napkin rotation is
+If learning belongs in `field-notes.md`, write it. If napkin rotation is
 due, distil it. If distilled learning belongs in `distilled.md` or a
 permanent home, write it there at full weight. Resulting fitness
 pressure routes to step 9 as follow-up structure work — refine,
@@ -453,7 +453,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    substance) and again at consolidation (cross-platform, cross-session
    substance):
 
-   - **Capture surfaces**: `.agent/memory/active/napkin.md`,
+   - **Capture surfaces**: `.agent/memory/active/field-notes.md`,
      `.agent/memory/active/distilled.md` (the staging surface itself,
      not yet graduated), prompt artefacts.
    - **Session comms-events** (mandatory curation — the untrack safety
@@ -596,7 +596,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    **Taxonomy-seam meta-check** (Family B Layer 1 per [PDR-029](../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md); consumes register item `memory-taxonomy-meta-check`): ask — *"Did any napkin entry or pattern candidate in this pass resist classification into the three memory planes (`active/`, `operational/`, `executive/`)? Did any entry naturally belong in multiple planes at once?"* If yes, capture as a seam-review candidate in the pending-graduations register with `graduation-target: taxonomy-review`. Multiple seam-review candidates accumulating (≥3 in a single consolidation, or ≥5 across consecutive consolidations) signal that the three-plane taxonomy itself needs re-evaluation — raise with owner for a `taxonomy-review` session rather than forcing candidates into an ill-fitting plane.
 
    **Cross-plane path scan** (Family B complement; per PDR-028 Executive-Memory Feedback Loop): for each napkin entry or pattern candidate in this pass, ask — *"Does this carry `Source plane: executive` or `cross_plane: true` as an origin / span tag (per [PDR-030](../../../practice-core/decision-records/PDR-030-plane-tag-vocabulary.md))?"* Entries tagged across planes route through the graduation channels defined in PDR-028 rather than the default same-plane channel.
-6. **Rotate the napkin if needed.** If `.agent/memory/active/napkin.md` exceeds ~500 lines, perform the distillation rotation:
+6. **Rotate the napkin if needed.** If `.agent/memory/active/field-notes.md` exceeds ~500 lines, perform the distillation rotation:
 
    **Process before archive**: archiving is the final preservation move for an
    already-processed source, not a parking place for unfinished curation. Do
@@ -617,7 +617,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    b. **Merge** — compare extracted entries against existing `distilled.md`. For each entry: new insight → add it to the appropriate section; duplicate → skip; refinement of existing rule → update with the sharper formulation; contradiction → investigate (the more recent finding usually wins, but verify before overwriting).
    c. **Prune** — remove entries from `distilled.md` that have already been captured in permanent documentation. No duplication across tiers. (Graduation of settled content happens in step 7.)
    d. **Archive** — move the processed outgoing napkin to `.agent/memory/active/archive/napkin-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move napkin (or its committed blob) before the fresh napkin starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Before the move, count the outgoing napkin's bullets and the working table's verdict rows, each by command, and move only when the two agree; the comparison stays in the working table and is not written into the rotation record (`permanent-doc-is-the-consolidation-record`). Archive only a processed napkin: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
-   e. **Start fresh** — create a new `.agent/memory/active/napkin.md` with a session heading documenting the distillation.
+   e. **Start fresh** — create a new `.agent/memory/active/field-notes.md` with a session heading documenting the distillation.
 
    Target: `distilled.md` should stay under 200 lines of high-signal content.
    Every entry earns its place by being specific, actionable, non-obvious,
@@ -705,7 +705,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    **Inputs to the graduation scan**:
 
    - `.agent/memory/active/distilled.md` — refined cross-session entries from prior napkin rotations.
-   - `.agent/memory/active/napkin.md` — recent surprises and candidate tags.
+   - `.agent/memory/active/field-notes.md` — recent surprises and candidate tags.
    - **[`.agent/memory/operational/pending-graduations.md`](../../../memory/operational/pending-graduations.md) (the pending-graduations register)** — the structured list of captured candidates with per-item `captured-date`, `source-surface`, `graduation-target`, `trigger-condition`, and `status`. Items with `status: due` or `status: overdue` are the primary graduation candidates for this pass. Items with `status: pending` are reviewed to see whether their trigger condition has fired since last consolidation. The empty buffer is the target, so any item that has lingered is `overdue`, and every item is **decided in the pass** — graduate it, reject it, or confirm it duplicate. The disposition is recorded by the landed artefact and the commit, not a ledger; the decision-debt count metric (ADR-144) reports the live count and gates on it. The register was split out from `repo-continuity.md § Deep consolidation status` on 2026-04-30; older references to that location route here.
    - **[`.agent/memory/operational/open-questions.md`](../../../memory/operational/open-questions.md) (the open-questions register)** — the structured list of non-urgent unresolved decision-shapes with `Q-NNN` identity, context, deferral reason, suggested resolution path, status, and links. Open entries are not graduation candidates by default; they are consolidation-time questions to answer, surface to owner, withdraw, or leave open with deferral-honesty.
 
@@ -944,7 +944,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
    **When nothing qualifies**: say so and move on. Not every consolidation produces Core refinement. But "nothing qualifies" is a conclusion reached by review, not by skipping review.
 
-   **Scope signal**: if a single consolidation surfaces many Core amendments (> 3), the rate of structural change is high. That count is an **untuned reflection-trigger, not a hard cap** — the `> 3` default was reasoned early and never calibrated under heavy usage. When it fires, run the reflection — *is validation keeping pace with the structural change? is there any instability evidence (a recent Core change reverted, churned, or contradicted)?* — and let the **answer**, not the count, decide whether to pause-and-stabilise before further Core restructuring. The absorbable rate scales with validation capacity (the sessions and agents applying the Core), so under heavy usage the ceiling is plausibly higher; tune it empirically by observing whether Core changes **stabilise** (stay in use) rather than revert in subsequent sessions, not by guessing a new number. This is the diagnostic signal ADR-131 §Self-Referential Property names; when a pause is genuinely warranted, record it in `.agent/memory/active/napkin.md` so the posture persists into the next session.
+   **Scope signal**: if a single consolidation surfaces many Core amendments (> 3), the rate of structural change is high. That count is an **untuned reflection-trigger, not a hard cap** — the `> 3` default was reasoned early and never calibrated under heavy usage. When it fires, run the reflection — *is validation keeping pace with the structural change? is there any instability evidence (a recent Core change reverted, churned, or contradicted)?* — and let the **answer**, not the count, decide whether to pause-and-stabilise before further Core restructuring. The absorbable rate scales with validation capacity (the sessions and agents applying the Core), so under heavy usage the ceiling is plausibly higher; tune it empirically by observing whether Core changes **stabilise** (stay in use) rather than revert in subsequent sessions, not by guessing a new number. This is the diagnostic signal ADR-131 §Self-Referential Property names; when a pause is genuinely warranted, record it in `.agent/memory/active/field-notes.md` so the posture persists into the next session.
 
 9. **Actively manage fitness thresholds** (ADR-144 three-zone model).
    **Fitness warnings must be analysed and routed to the proper structural

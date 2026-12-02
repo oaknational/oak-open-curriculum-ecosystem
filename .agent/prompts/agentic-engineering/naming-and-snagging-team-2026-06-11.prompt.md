@@ -38,7 +38,7 @@ Director, and clears the P1 identity defect the handover surfaced.
   noun-verb-noun shape. Exploration only — a possible v3 follows the owner's decision; the
   single-identity outcome is shape-agnostic and proceeds regardless.
 - **Shared-checkout caution**: the primary checkout (coordination home) carried this lane's
-  branch plus an in-flight `origin/main` merge with a napkin.md conflict at handover time. The
+  branch plus an in-flight `origin/main` merge with a field-notes.md conflict at handover time. The
   handoff record pins the disposition; do no primary-checkout work — adopt a worktree per the
   template convention.
 

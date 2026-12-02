@@ -241,7 +241,7 @@ that record the change. Those are not in scope of this rule.
 
 When you remove work — yours or anyone's — the realisation that drove
 the removal must land somewhere durable. The minimum is one entry in
-`.agent/memory/active/napkin.md` naming what was removed and why, in
+`.agent/memory/active/field-notes.md` naming what was removed and why, in
 the same session as the removal. Without that entry the next agent will
 re-create the work you removed, because the artefact gravity of plans,
 prior commits, and ADR text will pull them back toward it.

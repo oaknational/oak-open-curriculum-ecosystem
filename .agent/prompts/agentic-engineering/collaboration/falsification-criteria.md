@@ -71,7 +71,7 @@ principle*. Graduation order matters: if the PDR's role-set graduates
 before P1 matures, future agents read the role-set as canonical
 topology (P1's failure mode); if P1 matures first, the PDR can graduate
 in whichever shape the evidence supports. Capture observations during
-multi-agent sessions in `napkin.md` tagged with the affected primitive
+multi-agent sessions in `field-notes.md` tagged with the affected primitive
 and the role labels actually used.
 
 ## P2 — Identity-without-negotiation
@@ -271,7 +271,7 @@ graduation-ripe; first instance witnessed in this session's handoff.
 
 When an agent observes a falsifying or weakening event:
 
-1. Capture the observation in `.agent/memory/active/napkin.md` per the
+1. Capture the observation in `.agent/memory/active/field-notes.md` per the
    structured surprise format (expected / observed / why surprising /
    generator / cure shape).
 2. Amend the relevant primitive in this file with a citation to the

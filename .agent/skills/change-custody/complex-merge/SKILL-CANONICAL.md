@@ -33,7 +33,7 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
    - `.agent/rules/pre-merge-divergence-analysis.md`
    - `.agent/reference/pre-merge-analysis.md`
    - [`semantic-merge` skill](../semantic-merge/SKILL-CANONICAL.md) — MANDATORY for any
-     diverged agent memory/state file in the set (`napkin.md`, `repo-continuity.md`, thread
+     diverged agent memory/state file in the set (`field-notes.md`, `repo-continuity.md`, thread
      `*.next-session.md` records, registers, anything with a `merge_class:` key). Git
      line-merges corrupt their meaning even with no conflict marker, and both git and the
      merging agent can be "confident and wrong"; reconcile those by concept, not lines.

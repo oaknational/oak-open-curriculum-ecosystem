@@ -14,7 +14,7 @@ Vendor-managed per-user memory surfaces — Claude Code
 plus `prompt_history.json`, Codex `~/.codex/memories/` — are
 **platform-specific buffers** with a drainage contract into the
 in-repo canonical surfaces. They are not personal accumulators and
-not a substitute for `napkin.md` / `distilled.md` / rules / PDRs.
+not a substitute for `field-notes.md` / `distilled.md` / rules / PDRs.
 
 ## The Invariant
 
@@ -82,7 +82,7 @@ run, the agent sweeps **its own platform's per-user memory
 surface** for substance with cross-platform value. The sweep
 produces either:
 
-- **A positive finding** — substance mirrored to `napkin.md` /
+- **A positive finding** — substance mirrored to `field-notes.md` /
   `distilled.md` / pattern / PDR with a named in-repo
   destination. The per-entry memory file may be marked
   "Graduated to <path>" as an audit trail; its `MEMORY.md` index

@@ -137,7 +137,7 @@ lineage §Provenance.
 ## Situational state (verify with git on pickup; do not trust verbatim)
 
 - **Cutter live** on the strategy/`plan` thread (intent-graph node-schema). Its uncommitted WIP at
-  last check: napkin.md, the strategy thread record, observability-and-quality-metrics.plan.md,
+  last check: field-notes.md, the strategy thread record, observability-and-quality-metrics.plan.md,
   repo-intent-graph.plan.md, measures.md, plan-node-schema.v0.md, dora-2025 research file.
   **STAGE BY EXPLICIT PATHSPEC** — never `git add -A`; never stage Cutter's files. Owner: ignore
   Cutter's work. My claim covers practice-core (disjoint area).

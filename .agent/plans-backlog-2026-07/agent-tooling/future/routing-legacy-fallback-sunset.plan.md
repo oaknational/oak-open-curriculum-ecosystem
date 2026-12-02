@@ -10,7 +10,7 @@ source_incident: comms-watch routing-legacy-fallback runaway (2026-05-28)
 related:
   - .agent/practice-core/decision-records/PDR-076a-agent-identity-tuple-name-and-uuid.md
   - agent-tools/src/collaboration-state/active-agent-routing.ts
-  - .agent/memory/active/napkin.md (2026-05-28 session reflection)
+  - .agent/memory/active/field-notes.md (2026-05-28 session reflection)
 ---
 
 # Routing legacy-fallback sunset

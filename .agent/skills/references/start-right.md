@@ -101,7 +101,7 @@ rendered surface.
 ### 3. Learning-loop surfaces (active memory)
 
 - @.agent/memory/active/distilled.md — refined cross-session lessons
-- @.agent/memory/active/napkin.md — current session observations
+- @.agent/memory/active/field-notes.md — current session observations
 - @.agent/memory/active/patterns/README.md — the pattern index (passive
   guidance needs an active layer to fire under context pressure; check it
   at tripwire-design time)

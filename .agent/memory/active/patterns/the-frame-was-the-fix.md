@@ -125,7 +125,7 @@ session (the *frame-held* variant):
 When you observe an instance of this pattern in a session:
 
 - Capture as a structured surprise in
-  [`napkin.md`](../napkin.md) with date, agent, frame-that-was-wrong,
+  [`field-notes.md`](../field-notes.md) with date, agent, frame-that-was-wrong,
   reframe, and what surface work dissolved.
 - Note whether external feedback arrived as a question or as a
   correction; this is the diagnostic signal.

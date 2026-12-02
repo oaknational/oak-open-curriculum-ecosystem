@@ -53,7 +53,7 @@ recorded the staged fingerprint. Then I ran the gate orchestrator
 (`scripts/check-commit-skill-gates.ts`) as a pre-screen.
 
 It failed on practice fitness violations against four files —
-`principles.md`, `distilled.md`, `napkin.md`,
+`principles.md`, `distilled.md`, `field-notes.md`,
 `pending-graduations.md`. None of them in my staged set. All of them
 peer-authored. All of them pre-existing.
 

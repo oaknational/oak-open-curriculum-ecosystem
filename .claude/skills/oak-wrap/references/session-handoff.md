@@ -290,13 +290,13 @@ no retrospective memos; those are close-out work, this reference's §Steps.
 
    **6a. Capture surprises and corrections.** Record any new
    surprises, corrections, or expectation failures from this
-   session in `.agent/memory/active/napkin.md`. Use the structured
+   session in `.agent/memory/active/field-notes.md`. Use the structured
    surprise format from the `field-notes` skill.
 
    **6a.1. Conserve cross-session lessons in `distilled.md`.** Ask
    whether this session produced a behaviour-changing lesson that a
    future agent should read at session start. If the lesson is still raw,
-   local to the session, or needs more evidence, leave it in `napkin.md`.
+   local to the session, or needs more evidence, leave it in `field-notes.md`.
    If the lesson is already sharp enough to guide future sessions but has
    no stable permanent home yet, add or refine a compact entry in
    `.agent/memory/active/distilled.md` (`.agent/memory/active/distilled.md`)
@@ -325,7 +325,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    failure-mode / behaviour-note events, and worked instances of
    coordination-cure patterns. Scan events authored by your session AND
    events addressed to your session at session close; mirror any entry
-   that would change next-session behaviour into `napkin.md` using the
+   that would change next-session behaviour into `field-notes.md` using the
    structured surprise format (it then rides the PDR-014 capture → distil
    → graduate pipeline). Do not rewrite or delete the event files here —
    archive-move rotation is the curator pass's job (ADR-199), not the
@@ -362,7 +362,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
      present; if Gemini exposes no separate memory surface on the current
      machine, record `not present` rather than inventing a path.
 
-   Mirror any entry that would change next-session behaviour into `napkin.md`
+   Mirror any entry that would change next-session behaviour into `field-notes.md`
    using the structured surprise format. These are vendor-managed file
    surfaces; do not rotate, archive, or delete them — lifecycle is owned by
    the platform. The learning they contain is still a repo knowledge source:

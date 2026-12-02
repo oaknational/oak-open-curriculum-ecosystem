@@ -37,7 +37,7 @@ revisit_when: evidence or date that should reopen the lesson
 
 In an Oak-style Practice, propose routing to:
 
-- `.agent/memory/active/napkin.md` for fresh learning;
+- `.agent/memory/active/field-notes.md` for fresh learning;
 - `.agent/memory/operational/` for an active rollout, incident, or monitoring obligation;
 - `.agent/memory/active/distilled.md` only after consolidation;
 - `.agent/memory/active/patterns/` for grounded recurring cases;

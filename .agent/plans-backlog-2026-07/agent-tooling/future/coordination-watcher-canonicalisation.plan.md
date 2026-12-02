@@ -72,7 +72,7 @@ Today's two-peer session opener exposed two compounding defects in the canonical
 
 `.agent/skills/start-right-team/SKILL-CANONICAL.md:139` carries a fully-specified watch invocation with `<agent-codename>.json` as the seen-file extension. The implementation at `agent-tools/src/collaboration-state/cli-runtime.ts:130-142` reads and writes the seen-file as **plain text, one event-id per line, `\n`-separated, append-only** — extension-agnostic. The `.json` extension in the SKILL is misleading: a fresh agent treats it as a format signal and writes JSON, which the CLI's `split(/\r?\n/u).filter(Boolean)` then treats as one invalid line. Every event becomes "unseen"; the watcher emits the full historical backfill (~1300 events today). The repo-internal `agent-tools/README.md:348` uses `.txt` instead — a third source of truth that contradicts the SKILL.
 
-This is the second instance of seen-file/watcher misconfiguration cost in a single working day (the first was the missing-seen-file backfill flood captured in `.agent/memory/active/napkin.md` § Blustery Lifting Plume / 2026-05-22). Both share the same root cause shape: **the SKILL invocation example is the only authoritative documentation surface, and it can drift from the CLI it claims to specify**. The two-peer rotating-cast operational model amplifies the cost: every fresh peer pays the tax.
+This is the second instance of seen-file/watcher misconfiguration cost in a single working day (the first was the missing-seen-file backfill flood captured in `.agent/memory/active/field-notes.md` § Blustery Lifting Plume / 2026-05-22). Both share the same root cause shape: **the SKILL invocation example is the only authoritative documentation surface, and it can drift from the CLI it claims to specify**. The two-peer rotating-cast operational model amplifies the cost: every fresh peer pays the tax.
 
 ### Worked instance 3 — watcher scope is narrower than the substrate
 
@@ -112,5 +112,5 @@ The reference doc's §"Minimum viable substrate" enumerates only the comms event
 
 - [`comms-watch-liveness-floor.plan.md`](./comms-watch-liveness-floor.plan.md) — peer plan; substrate-primitive layer (liveness record, check companion, `/loop` validation, watch-vs-poll honesty). This plan covers the developer-surface layer (canonical home, executable bootstrap, multi-surface scope, SKILL amendment).
 - [`agent-coordination-cli-ergonomics-and-request-correlation.plan.md`](./agent-coordination-cli-ergonomics-and-request-correlation.plan.md) — peer plan on first-touch CLI friction; this plan complements it by cutting the SKILL-as-authority pattern that today's friction surfaces from.
-- Worked instance defect captured at `.agent/memory/active/napkin.md` § Shaded Whispering Dusk / 2026-05-22 (this session, today).
+- Worked instance defect captured at `.agent/memory/active/field-notes.md` § Shaded Whispering Dusk / 2026-05-22 (this session, today).
 - Pending-graduation candidate at `.agent/memory/operational/pending-graduations.md` § Canonical tool definitions belong code-adjacent (2026-05-22, second-instance trigger fired).
