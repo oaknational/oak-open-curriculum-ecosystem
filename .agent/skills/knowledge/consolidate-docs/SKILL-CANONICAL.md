@@ -53,11 +53,11 @@ does not compress" (the seat's lesson of 2026-09-08, event a2e37223).
 A consolidation runs one truth-maintenance pass over every surface that advertises plan state:
 frontmatter status, narrative status, next-step sections, current-state notes, roadmap and parent
 tables, READMEs; no status divergence between two of them survives the pass, and the record names
-the surfaces swept (field notes 2026-03-09 and 2026-04-03; graduated 2026-10-01 at the owner's card).
+the surfaces swept (napkin 2026-03-09 and 2026-04-03; graduated 2026-10-01 at the owner's card).
 
 A consolidation checks each domain skill the period's findings touch, reading the skill's
 failure-shape and pitfall passages against those findings and re-truing what they contradict; the
-record names at least one skill it checked (field notes 2026-03-07; graduated 2026-10-01 at the owner's
+record names at least one skill it checked (napkin 2026-03-07; graduated 2026-10-01 at the owner's
 card).
 
 Owner words said in the owner's own chat reach the handoff and thread records, and the comms

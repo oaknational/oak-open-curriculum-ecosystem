@@ -122,7 +122,7 @@ Three concrete consequences:
 2. **Unrelated changes hide behind related ones.** A continuity-
    deferral commit that incidentally bundled 372 lines of parallel
    Practice-thread plan work plus an unrelated plugin enable is the
-   recorded incident (2026-04-30, post-mortem captured in the field notes
+   recorded incident (2026-04-30, post-mortem captured in the napkin
    archive).
 3. **The act of staging stops being deliberate.** Once wildcard
    staging is normalised, the question *"which of these belongs in

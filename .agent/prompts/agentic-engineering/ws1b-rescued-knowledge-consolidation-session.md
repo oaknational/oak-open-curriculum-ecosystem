@@ -54,9 +54,9 @@ Three nuances from the corpus-generalisation review/research (2026-07-03), appli
 
 ### Also in this pass (the buffers-empty contract)
 
-The live field notes carry the 2026-07-03 window (the review session's method lessons; the Sardine
+The live napkin carries the 2026-07-03 window (the review session's method lessons; the Sardine
 commit-ceremony tool feedback) — disposition it as part of the same pass. One flagged assessment
-falls due here: the field notes' 2026-07-02 entry asks the next consolidation pass to decide whether
+falls due here: the napkin's 2026-07-02 entry asks the next consolidation pass to decide whether
 the always-on rule surface needs an explicit **critically-assess-subagent-output clause** (ninth
 owner reinforcement) or whether the reinforcements are normal emphasis — decide it, with reasons.
 
