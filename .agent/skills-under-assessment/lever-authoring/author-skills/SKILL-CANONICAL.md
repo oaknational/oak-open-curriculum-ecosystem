@@ -152,7 +152,10 @@ line of the standard is the instruction.
   folder, or is over 64 characters with the estate's prefix; on a `description` that is missing, blank or over 1,024
   characters; on a `compatibility` field that is blank or over 500; and on an
   `evals` entry that is not a folder holding an `evals.json` the eval runner's
-  reader accepts, or that holds a `trigger-validation.json` it refuses.
+  reader accepts, or that holds a `trigger-validation.json` it refuses. It also
+  holds the number of skills to a ceiling that ratchets down to the owner's cap:
+  a new skill takes the place of one, and removing one lowers the ceiling in the
+  same change.
 - `pnpm skills:check` fails when a generated adapter differs from what its canonical
   renders.
 - `pnpm portability:check` checks the canonical's `classification` and the
@@ -334,7 +337,8 @@ integration:
    sub-agent adapters, not the rendered skill adapters
 6. run `pnpm --filter @oaknational/agent-tools validate-skill-form`: it
    reads the name, the description, a `compatibility` field and any
-   `evals` entry of every canonical (§Checks that read a skill)
+   `evals` entry of every canonical, and counts the skills (§Checks that
+   read a skill)
 
 Useful checks:
 

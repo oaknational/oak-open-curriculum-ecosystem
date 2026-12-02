@@ -13,23 +13,29 @@
  * the run, and each finding names the file, the standard, what was measured and
  * the limit.
  *
+ * The number of skills the walk finds is held to a ceiling that ratchets down
+ * to the owner's cap (`validate-skill-form-count.ts`).
+ *
  * The skills read are the walk's: a real directory, at one of the three tiers
  * of `.agent/skills/`, that holds a `SKILL-CANONICAL.md`. A canonical file
  * beneath another skill's directory, and a skill directory that is a link, are
  * outside the walk and are not read (`validate-skill-form-estate.ts` says
  * why).
  *
- * The validator reads the estate and judges it. It keeps no baseline and no
- * list of exemptions, reads no argument and writes nothing. It is a validator
- * and not a test because its subject is the estate's authored content, which a
- * test never reads. Everything it decides is decided in functions the tests
- * prove: the judgement, the inspection over an injected file view, and the
- * verdict. This file only wires them to the disk and to the process.
+ * The validator reads the estate and judges it. It keeps no list of
+ * exemptions, reads no argument and writes nothing. The one number it holds
+ * about the estate is the ceiling on the count of skills, which moves down
+ * only. It is a validator and not a test because its subject is the estate's
+ * authored content, which a test never reads. Everything it decides is decided
+ * in functions the tests prove: the judgement, the inspection over an injected
+ * file view, and the verdict. This file only wires them to the disk, to the
+ * ceiling and to the process.
  *
  * It runs in the root `repo-validators:check`, which `pnpm check` runs at the
  * push hook and CI runs in its static checks.
  *
- * Exit 0: every skill read meets every standard. Exit 1: at least one finding.
+ * Exit 0: every skill read meets every standard and the count is allowed. Exit
+ * 1: at least one finding.
  * Exit 2: the scan could not be made (a listing, probe or read failed, a
  * canonical file or a trigger file is not a regular file, the estate's skill
  * prefix could not be read, or no skill was found).
@@ -44,6 +50,7 @@ import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 import { realCarriageReadFs } from '../../skills-adapter-generate/carriage-fs.js';
 import { readRegularFileTextNoFollow } from '../../skills-adapter-generate/read-regular-file.js';
 
+import { SKILL_COUNT_CAP, SKILL_COUNT_CEILING } from './validate-skill-form-count.js';
 import { inspectSkillEstate } from './validate-skill-form-estate.js';
 import type { SkillFormFs } from './validate-skill-form-readings.js';
 import { describeVerdict } from './validate-skill-form-verdict.js';
@@ -67,7 +74,10 @@ const estateOnDisk: SkillFormFs = {
     readRegularFileTextNoFollow(path.join(repoRoot, relativePath)),
 };
 
-const verdict = describeVerdict(await inspectSkillEstate(estateOnDisk));
+const verdict = describeVerdict(await inspectSkillEstate(estateOnDisk), {
+  ceiling: SKILL_COUNT_CEILING,
+  cap: SKILL_COUNT_CAP,
+});
 for (const line of verdict.outputLines) {
   writeLine(line);
 }
