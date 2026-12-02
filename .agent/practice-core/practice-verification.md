@@ -43,9 +43,8 @@ After creating all files, validate:
 5. Every agent's reading requirements point to files that exist.
 6. `AGENTS.md` links to `AGENT.md`, which links to `principles.md` and
    `testing-strategy.md`.
-7. The `start-right-team` skill, or the grounding it reads, references all
-   foundation documents and the collaboration-state consultation surfaces
-   used before mutation.
+7. The `start-right-team` skill, or the grounding it reads, references all foundation
+   documents and the collaboration-state consultation surfaces used before mutation.
 8. The field-notes rule points to a field-notes skill that exists.
 9. **Canonical quality gates** (per PDR-008 as amended) are wired
    in `package.json` (or the host ecosystem's script-layer equivalent):

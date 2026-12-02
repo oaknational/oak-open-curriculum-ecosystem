@@ -462,9 +462,10 @@ are thin wrappers.
   as for a team. It reads the start-right grounding (directives, memory,
   collaboration state, guiding questions, practice box) and applies session
   priority: (1) bugs first, (2) unfinished planned work second, (3) new work
-  last. In a team it then runs the team bootstrap; a solo session keeps the
-  grounding and skips the team ceremony. The grounding is one text that
-  every entry skill reads, so it is written once.
+  last. In a team it then runs the team bootstrap. A solo session runs the
+  grounding and records its claim, checking for other live seats before and
+  after; it starts none of the team's watchers or reports until a peer
+  appears. The grounding is one text that every entry skill reads.
 - **start-right-thorough** — extends the grounding with domain context reading,
   metacognition, testing-strategy review, practice orientation,
   collaboration-overlap checks, and an execution outline.

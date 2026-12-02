@@ -25,8 +25,8 @@ tag in both repositories; the other repository's slug is never written here
   may have. The reference instance now holds it as a reference of `checkpoint`; whether the
   portable skill set should say the same is not decided. `go` stays in the session-entry
   list; the reference instance has it under assessment.
-- **What a receiving repository does:** nothing is forced. A repository with a
-  `start-right-quick` skill keeps working; to match the Core it makes `start-right-team` its
+- **What a receiving repository does:** its `start-right-quick` skill keeps working, but
+  verification check 7 now names a skill it lacks. To pass, it makes `start-right-team` its
   entry skill and moves the grounding into a text both entry skills read.
 
 ## [oak-open-curriculum-ecosystem] 2026-12-02 — the napkin is renamed the field notes
