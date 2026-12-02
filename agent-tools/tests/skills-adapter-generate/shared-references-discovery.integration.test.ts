@@ -3,6 +3,8 @@
  * skills read, in a root directory that holds no skill. Discovery, the
  * topology walker and frontmatter parsing run together over a literal tree.
  */
+import { sep } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -13,16 +15,19 @@ import {
 const ROOT = '/repo/.agent/skills';
 const canonicalBody = '---\nname: x\ndescription: A canonical skill.\n---\n\nbody\n';
 
+/** The host's path form as the forward-slash form the literal trees below are written in. */
+const posixPath = (hostPath: string): string => hostPath.split(sep).join('/');
+
 /** A discovery filesystem fake over a literal directory tree and the canonical files present. */
 const fakeDiscoveryFs = (
   dirs: ReadonlyMap<string, readonly string[]>,
   canonicals: ReadonlySet<string>,
 ): DiscoveryFs => ({
   async listSubdirectoryNames(path) {
-    return dirs.get(path) ?? [];
+    return dirs.get(posixPath(path)) ?? [];
   },
   async readFileOrUndefined(path) {
-    return canonicals.has(path) ? canonicalBody : undefined;
+    return canonicals.has(posixPath(path)) ? canonicalBody : undefined;
   },
 });
 
