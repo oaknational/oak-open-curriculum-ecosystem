@@ -376,8 +376,9 @@ direction. It is under the cap of 35, so the cap leaves room for three.
   the path from napkin to distilled to permanent documents. It overlaps
   the refinement stage and is folded in or deleted when that skill is
   written.
-- The bodies of `dependency-currency` and `update-dependencies` both claim a
-  routine currency sweep. One skill resolves it.
+- The bodies of `dependency-currency` and `update-dependencies` both claimed a
+  routine currency sweep. They are one skill, `update-dependencies`, with the
+  whole-estate pass as its reference.
 - The three specification skills share references, each opens with a
   section on when to use one of the other two, and two of the three routing
   failures found by their trigger suites on 2026-12-01 were between them.

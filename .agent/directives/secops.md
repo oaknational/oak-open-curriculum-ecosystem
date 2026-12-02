@@ -93,7 +93,7 @@ Escalation path:
 
 ## Dependencies and lockfile
 
-- **Minimal dependencies**, kept current; the dependency-currency skill runs the full pass.
+- **Minimal dependencies**, kept current; the `update-dependencies` skill runs the full pass.
 - **Exact versions** via `pnpm-lock.yaml`.
 - **Vulnerability governance.** An audit finding is cured by a version bump or, where no fixed
   release exists, by an annotated override floor in `pnpm-workspace.yaml`

@@ -41,10 +41,12 @@ Each operating-procedure skill carries one line under its title:
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
 ```
 
-Two skills are in the register and carry no line. `under-the-hood` is
+Three skills are in the register and carry no line. `under-the-hood` is
 served to people by the MCP app, so its body takes no note about this
 repository's listing. `metacognition` is reached by instruction and is not
-a procedure.
+a procedure. `update-dependencies` is named by a directive for its
+whole-estate pass and is also chosen from the listing for an advisory or a
+bump, so the line would misdescribe it.
 
 ## A practice is not a procedure
 
@@ -82,7 +84,6 @@ went on that reading.
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
 | `cut-coordination-branch` | rule `coordination-branch-rotation` |
-| `dependency-currency` | directive `secops` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `knowledge-safety-sweep` | workflow `wrap` |
@@ -100,6 +101,7 @@ went on that reading.
 | `start-right-thorough` | directive `AGENT`; workflow `start-right-team` |
 | `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |
+| `update-dependencies` | directive `secops`, for the whole-estate pass; also chosen from the listing |
 | `wrap` | directive `continuity-practice`, `definition-of-delivery`; workflow `consolidate-docs`, `session-handoff`, `start-right-team` |
 
 ## The other kinds
@@ -114,7 +116,7 @@ A skill outside the register is one of three things.
 
 On demand: `plan`, `free-play`, the Parallax family, `specify`,
 `specify-connection`, `assess-specification`, `user-value`,
-`update-dependencies`, `update-bulk-download-schema`,
+`update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 
 `visual-verification` was written for the front-end workspaces. That work

@@ -1,23 +1,27 @@
----
-name: dependency-currency
-classification: active
-description: "Run a whole-estate dependency-currency pass to audit zero. Use when asked to bring dependencies to latest, clear audit or Dependabot findings, or reopen a currency lane. Not for a single bump, a lockfile-only refresh or one urgent patch."
----
+# The whole-estate pass
 
-# Dependency Currency
+A reference of the `update-dependencies` skill. Read it when the owner asks
+to bring dependencies to latest, to clear the audit or the Dependabot
+findings across the estate, or to reopen a dependency-currency lane. A single
+bump, a lockfile-only refresh or one urgent advisory patch does not take the
+pass: the skill body's mechanism-decision tree and verification tail are the
+whole of that work.
 
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
-## Applicability
-
-Run a full dependency-currency pass — survey with pnpm -r outdated and pnpm audit, triage every bump by measured risk tier, execute one type-affecting major at a time with baseline-capture proof, drive pnpm audit to zero via annotated override floors, and refresh SHA-pinned GitHub Actions against verified stable tags. Use when the owner asks to bring dependencies to latest, clear audit or Dependabot findings, or reopen a dependency-currency lane. Do NOT use for a single dependency bump riding other work, a lockfile-only refresh, or one urgent advisory patch — those take the ordinary commit path, borrowing this skill's tier proofs only as reference. Right — a whole-estate pass of one proof-gated commit per type-affecting cycle ending at audit zero. Wrong — sweeping every major in one commit, or regenerating snapshots to green without reading the diff.
+The pass surveys with `pnpm -r outdated` and `pnpm audit`, triages every bump
+by measured risk tier, takes one type-affecting major at a time with a
+baseline captured first, drives `pnpm audit` to zero through annotated
+override floors, and refreshes the SHA-pinned GitHub Actions against verified
+stable tags. For each package inside the pass, the skill body's
+mechanism-decision tree chooses how it moves and its verification tail proves
+the result. Right: one proof-gated commit per type-affecting cycle, ending at
+audit zero. Wrong: every major swept in one commit, or snapshots regenerated
+to green without the diff being read.
 
 Bring the dependency estate to latest with the repository's core capability
 **provably unchanged** across every bump. Currency is the outcome; zero
 behaviour regression is the constraint. The method was proven on the
 2026-06-21 dependency-currency lane (graduated as PDR-097) and its
-2026-08-26 reopening; this skill is the reusable form.
+2026-08-26 reopening; this reference is the reusable form.
 
 ## Ground rules
 
@@ -111,7 +115,7 @@ root from recursive commands — where it is missing, add
 
 The tier sets the **proof**. A second classification, made in the same step,
 sets the **sign-off**: the four classes of
-[`production-change-sign-off`](../../rules/production-change-sign-off.md), by
+[`production-change-sign-off`](../../../rules/production-change-sign-off.md), by
 what the bump does to the user-facing apps. The two are independent. A
 type-neutral lint tool is class A and merges by the ordinary path. A
 product-runtime patch is class B and names its proof in the pull request. A
@@ -150,7 +154,7 @@ keyed on it. For a build-tool bump the proof is the task input sets from
 change what every task hashes while the build stays green.
 
 A change to what a production SDK collects or sends is classified under
-[`production-change-sign-off`](../../rules/production-change-sign-off.md)
+[`production-change-sign-off`](../../../rules/production-change-sign-off.md)
 before its pull request is marked ready, however small the version step. A
 privacy or redaction claim about such a change is tested on the emitted
 payload with a real value in it; resolved options do not show what is sent.
