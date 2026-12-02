@@ -99,7 +99,7 @@ The complementary layers are, per PDR-029's 2026-04-21 Amendment Log
 (*"active means markdown-ritual, not code execution"*):
 
 - **Session-close identity-update gate** — a documentation walkthrough
-  in [the session handoff's hard gate](../skills/wrap/references/session-handoff.md#hard-gate)
+  in [the session handoff's hard gate](../skills/checkpoint/references/session-handoff.md#hard-gate)
   that instructs the agent to enumerate threads from
   [`repo-continuity.md § Active threads`](../memory/operational/repo-continuity.md#active-threads)
   (authoritative source), open each touched thread's next-session

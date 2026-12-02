@@ -204,7 +204,7 @@ and [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-0
 - **`Source plane: operational`** — the observation is about continuity
   state (thread next-session records, the repo-continuity
   contract). Routes through the session handoff's refresh of the affected
-  surface (`wrap`).
+  surface (`checkpoint`).
 - **`Source plane: active`** — default when the observation is about
   learning-loop content (other field notes, distilled, patterns). Can be
   omitted as the field notes are themselves an active-plane surface.

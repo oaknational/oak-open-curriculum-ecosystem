@@ -10,7 +10,7 @@ differ.
 A skill is operating procedure when a directive, a rule, or a workflow that
 opens or closes a session names it. The session did not pick it from the
 skill listing. `AGENT.md` sends every session to a start-right skill; a rule
-sends every commit to `commit`; `wrap` runs `retrospective`.
+sends every commit to `commit`; `checkpoint` runs `retrospective`.
 
 Two consequences follow.
 
@@ -64,7 +64,7 @@ it. Procedures enter it at their moments of judgement.
 The register starts from a computation and ends with a reading. The
 candidates are every skill that a file under `.agent/directives/` or
 `.agent/rules/`, or one of the session workflows (the shared start-right grounding,
-`start-right-team`, `start-right-thorough`, `consolidate-docs`, `wrap`
+`start-right-team`, `start-right-thorough`, `consolidate-docs`, `checkpoint`
 with its session handoff), names by path, by adapter name or by its name
 in backticks. A name can be an instruction or a passing mention, so each
 candidate that rested on a rule alone was read: it stays when the rule
@@ -78,25 +78,25 @@ went on that reading.
 | `comms-channels` | workflow `consolidate-docs`, `start-right-team` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
 | `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-director` |
-| `consolidate-docs` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; the shared start-right grounding; workflow `start-right-thorough`, `wrap` |
+| `consolidate-docs` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; the shared start-right grounding; workflow `start-right-thorough`, `checkpoint` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
-| `metacognition` | a practice, not a procedure; directive `principles`; the shared start-right grounding; workflow `wrap` |
+| `metacognition` | a practice, not a procedure; directive `principles`; the shared start-right grounding; workflow `checkpoint` |
 | `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
 | `pr-lifecycle` | rule `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right-team` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
-| `reason` | directive `metacognition`, `principles`; the shared start-right grounding; workflow `start-right-thorough`, `wrap` |
-| `retrospective` | workflow `wrap` |
+| `reason` | directive `metacognition`, `principles`; the shared start-right grounding; workflow `start-right-thorough`, `checkpoint` |
+| `retrospective` | workflow `checkpoint` |
 | `semantic-merge` | directive `continuity-practice`; rule `pre-merge-divergence-analysis`, `worktree-hygiene` |
 | `set-up-worktree-lane` | directive `cloud-environment-routing`; rule `bot-identity-on-third-party-systems` |
-| `start-right-team` | directive `AGENT`; rule `comms-all-channels-watcher`, `handoff-messages-self-contained` and 5 more; workflow `start-right-thorough`, `wrap` |
+| `start-right-team` | directive `AGENT`; rule `comms-all-channels-watcher`, `handoff-messages-self-contained` and 5 more; workflow `start-right-thorough`, `checkpoint` |
 | `start-right-thorough` | directive `AGENT`; workflow `start-right-team` |
 | `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |
 | `update-dependencies` | directive `secops`, for the whole-estate pass; also chosen from the listing |
-| `wrap` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more (for its session handoff); workflow `consolidate-docs`, `start-right-team` |
+| `checkpoint` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more (for its session handoff); workflow `consolidate-docs`, `start-right-team` |
 
 ## The other kinds
 

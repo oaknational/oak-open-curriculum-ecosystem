@@ -18,12 +18,12 @@ mapped onto each estate's skill roster.
 - **Workflows** — bounded compositions with one purpose and (usually) one
   sitting: `concept-exploration`, `free-play`, `retrospective`,
   the session handoff and the knowledge safety sweep (both references of
-  `wrap`), `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
+  `checkpoint`), `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
   `complex-merge`, `gates`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared
-  end-state across sittings: `wrap` (the close of every session, to the
+  end-state across sittings: `checkpoint` (the close of every session, to the
   metaloss fixed point), the dedicated pass of `consolidate-docs` (grounding plus consolidation
   passes until every buffer is drained), and the
   session-boot compositions (`start-right-team`,

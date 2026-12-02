@@ -164,7 +164,7 @@ recited from memory):
   (`docs/engineering/working-with-this-repo-for-devs.md` — the practical guide —
   with `CONTRIBUTING.md` §Working with AI Coding Agents for the surfaces beneath
   it; open a session with a start-right skill naming the outcome, close with
-  `oak-wrap`); *What is all that machinery in
+  `oak-checkpoint`); *What is all that machinery in
   `.agent/`?* (`.agent/HUMANS.md`). If the person is new to working with agentic
   AI *in general* — not just new to this repository — the repository carries a
   portable `working-with-agentic-ai` primer: a short, repo-independent
@@ -399,7 +399,7 @@ When a conversation reaches its end, close with one message suited to the mode:
    visit versus already in place (honest attribution).
 2. Next steps for their angle: engineers → the live `CONTRIBUTING.md` development
    process and the two session bookends (open with
-   a start-right skill, close with `oak-wrap`) as the only prescribed
+   a start-right skill, close with `oak-checkpoint`) as the only prescribed
    practices — beyond the bookends the team deliberately does not prescribe how
    anyone works; strategy readers → where new reports land.
 3. They can come back any time (`/oak-under-the-hood`); it picks up where reality is.

@@ -21,6 +21,10 @@ doctrine carried forward in the parallel PDR-011 amendment)
   session-entry skill §4 named, `start-right-quick`, was retired at the
   owner's direction. §4 now names the grounding that skill loaded,
   `.agent/skills/references/start-right.md`. Doctrine unchanged.
+- **2026-12-02 — the `wrap` skill is renamed `checkpoint`.** At the owner's confirmation
+  of the name (2026-12-01). The programme, its steps and the 2026-07-28 ruling that it
+  closes every session are unchanged; §1 and §4 body text use the new name. The
+  2026-07-28 entry below keeps the name it was written with.
 - **2026-04-20** (OAC Phase 4.3): §3 rewritten to abstract the continuity
   contract from the session-continuation prompt to a canonical repo-local
   surface whose exact path is host-local. §4 generalised from "the active
@@ -202,17 +206,17 @@ Treat continuity as a first-class engineering concern with three surfaces:
 
 Adopt the following split-loop model:
 
-### 1. Every session end runs `wrap`; `session-handoff` is its continuity component
+### 1. Every session end runs `checkpoint`; `session-handoff` is its continuity component
 
 _(Amended 2026-07-28 — see Amendment Log. The original decision replaced the
 retired `wrap-up` ritual with `session-handoff` as the ordinary close; the
-owner's 2026-07-28 ruling routes every session close through the `wrap`
+owner's 2026-07-28 ruling routes every session close through the `checkpoint`
 programme instead, with `session-handoff` preserved as the component below.
 The retired `wrap-up` that §Context argues against was an unconditional
-bundle; the `wrap` programme keeps deep convergence behind the consolidation
+bundle; the `checkpoint` programme keeps deep convergence behind the consolidation
 gate, so the §Context rationale still holds against the shape it named.)_
 
-Every session end enters the `wrap` programme, which runs the lightweight
+Every session end enters the `checkpoint` programme, which runs the lightweight
 `session-handoff` workflow as its continuity component. The component's job
 remains deliberately narrow:
 
@@ -274,7 +278,7 @@ three things: the shared start-right grounding; the canonical continuity
 surface, with the relevant workstream brief it links to; and the active plan
 set for the current lane.
 
-It is not a handoff surface. Session closeout goes through `wrap` (which runs
+It is not a handoff surface. Session closeout goes through `checkpoint` (which runs
 `session-handoff`; amended 2026-07-28). Deep convergence goes through
 `consolidate-docs` when the trigger checklist fires.
 

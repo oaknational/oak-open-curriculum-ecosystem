@@ -1,6 +1,6 @@
 # Session handoff
 
-A reference of the `wrap` skill: its continuity step. Wrap runs it at every
+A reference of the `checkpoint` skill: its continuity step. Wrap runs it at every
 session close, at step 3 of its programme; it is never a close on its own.
 Read it in full when wrap reaches that step. One section is read alone,
 without wrap's programme: §Mid-Session Light Update, when the owner asks for
@@ -53,7 +53,7 @@ let any fitness improvement happen only as the side effect of real curation.
 **Relationship to `consolidate-docs`**: this workflow and
 `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) are one
 knowledge-flow pair with different cadences. Handoff runs at every
-session close, inside `wrap`, and captures the session's landed outcome,
+session close, inside `checkpoint`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
 cross-session guidance, handoff may conserve it directly in `distilled.md`
 using step 6a.1. Consolidation runs only when its trigger checklist fires and
@@ -61,7 +61,7 @@ decides what graduates out of temporary or refinement surfaces. Do not inline
 the consolidation inventory here; use this file for the session-close edge and
 defer cross-session inventories to `consolidate-docs`.
 
-This workflow is the continuity component `wrap` (the skill body)
+This workflow is the continuity component `checkpoint` (the skill body)
 runs at every session close; it is not itself the close entry point.
 
 Do **not** treat this as a full closeout ritual. Unless the user explicitly

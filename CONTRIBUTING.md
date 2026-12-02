@@ -82,7 +82,7 @@ The team's skill and command vocabulary lives under
 [`.agent/skills/`](.agent/skills/) (canonical) with platform adapters under
 [`.claude/skills/`](.claude/skills/) and equivalents for other agents. Open
 every session with the platform adapter for a start-right skill and close
-it with the platform adapter for `oak-wrap`. The docs index keeps
+it with the platform adapter for `oak-checkpoint`. The docs index keeps
 the current platform invocation forms in
 [`docs/README.md`](docs/README.md#getting-started).
 

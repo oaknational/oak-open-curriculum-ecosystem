@@ -22,7 +22,7 @@ Substance written into per-user memory with cross-platform or
 cross-session value **MUST** be integrated into in-repo surfaces
 during:
 
-- [the session handoff that `wrap` runs](../skills/wrap/references/session-handoff.md),
+- [the session handoff that `checkpoint` runs](../skills/checkpoint/references/session-handoff.md),
   step 6 — mirror at session close.
 - the `consolidate-docs` skill, step 3 — cross-platform ingestion at
   thread-scoped depth.
