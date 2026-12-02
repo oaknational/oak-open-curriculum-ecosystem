@@ -51,7 +51,7 @@ whether the learning paid off.
 ## The bet
 
 The Practice already captures, refines, graduates, and enforces
-experience. The FRAME-1 bet is that this meta-learning loop becomes more
+experience. The FRAME-1 bet is that this self-improving knowledge loop becomes more
 valuable and less self-sealing when a bounded learning decision carries
 three separate contracts: the capability and operational consequence;
 the intended effect and its assumptions; and the feedback that can

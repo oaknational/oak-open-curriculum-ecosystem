@@ -22,7 +22,7 @@ When the system building a capability hits the capability's absence in real
 time, read it two ways at once:
 
 1. **Directional confirmation.** The work is aimed at a real, live gap — the
-   builders are the users (FRAME-1: the Practice as a meta-learning loop; the
+   builders are the users (FRAME-1: the Practice as a self-improving knowledge loop; the
    proof is in the dogfooding — `docs/strategy/stream-agentic-framework.md`).
 2. **Requirements capture.** Every friction hit during construction IS the
    next backlog item, observed under real load rather than speculated.
