@@ -120,7 +120,7 @@ pause and name the pattern rather than bypass it a third time.
 
 - [`hook-as-question-not-obstacle.md`](hook-as-question-not-obstacle.md) — instance pattern at the pre-commit-hook surface.
 - [`ground-before-framing.md`](ground-before-framing.md) — instance pattern at the reviewer-as-prosthetic surface.
-- [napkin SKILL §Knowledge Preservation Is Absolute][napkin-skill] — the fitness-as-constraint surface.
+- [`field-notes` skill §Knowledge Preservation Is Absolute][napkin-skill] — the fitness-as-constraint surface.
 - [`respect-active-agent-claims` rule][claims-rule] — the read-then-Edit safety contract is the same shape (claims surface a question about overlap; the answer is consult-decide-log, not bypass).
 - PDR-018 §"Tool error as question" amendment — the meta-pattern's home in Practice doctrine.
 

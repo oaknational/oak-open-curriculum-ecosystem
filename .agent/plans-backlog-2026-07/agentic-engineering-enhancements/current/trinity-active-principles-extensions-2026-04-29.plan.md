@@ -324,7 +324,7 @@ trinity claim is later re-examined.
   PDR-018 (planning discipline),
   PDR-026 (per-session landing commitment).
 - Source rule / skill / command:
-  [`napkin/SKILL.md` §Knowledge Preservation Is Absolute][napkin-skill],
+  [`field-notes/SKILL-CANONICAL.md` §Knowledge Preservation Is Absolute][napkin-skill],
   [`consolidate-docs.md` §Learning Preservation][consolidate-docs-pres],
   [`respect-active-agent-claims.md` §Shared-state always writable][respect-shared-state-rule],
   [`testing-strategy.md` §E2E test definition][testing-strategy].
