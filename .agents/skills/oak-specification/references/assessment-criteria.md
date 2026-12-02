@@ -3,8 +3,7 @@
 How an existing specification is judged for a named reliance: the criteria drawn from the intended
 use, the classes a finding falls into, and the scoped dispositions an assessment may issue. Owned
 with the assess mode; it applies the write mode's references `assurance.md` and
-`lifecycle-and-change.md` (canonical home `.agent/skills/specification/specify/references/`)
-without copying them.
+`lifecycle-and-change.md`, which sit beside this file, without copying them.
 Source: the specification framework note, §9, §12 and §13.3.
 
 ## Criteria come from the intended use
