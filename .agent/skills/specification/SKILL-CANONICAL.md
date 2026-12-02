@@ -25,7 +25,7 @@ full and run that mode alone.
 | Mode | The question | With in hand | Read |
 | --- | --- | --- | --- |
 | **Write** | "What must this thing do, preserve or permit?" or "this claim or condition changed; what does it alter?" | The subject, its purpose, the intended use, the authoritative material | [`references/write.md`](references/write.md) |
-| **Connect** | "Can these individually defined things work together?" | Both endpoints identified, with their contracts and revisions | [`references/connect.md`](references/connect.md) |
+| **Connect** | "Can these individually defined things work together?" | Both endpoints identified, each with its contract already written, and their revisions | [`references/connect.md`](references/connect.md) |
 | **Assess** | "Does this evidence justify this use of this specification?" or "is this revision ready for X?" | The record at an exact revision, the reliance, the evidence | [`references/assess.md`](references/assess.md) |
 
 Each mode's reference opens with its own admission test, which is the authority where this table is
@@ -40,6 +40,14 @@ too short.
   "Needs more detail" never bounces between two modes.
 - **The record must exist to be connected or assessed.** If an endpoint's own obligations are the
   question, or the record does not yet exist or must change, the mode is write.
+- **A contract between two things that is not yet written is a subject to write.** "Define the
+  mapping contract between the API and the tool" or "specify the interface" asks what the contract
+  must say. That is the write mode, with the mapping or interface as its subject; it names the seam
+  and hands the seam's analysis to connect. Connect begins only when what each side owes is already
+  written down.
+- **A request to fix a record that failed assessment is a repair, so the mode is write.** The
+  repaired revision is never presented as having passed: it needs its own assessment, and evidence
+  that does not exist is named as missing.
 - **No pass at all** for a settled small implementation whose existing comment and tests already say
   what it does, or for a trivial and uncontested edge: a sentence in the owning record suffices.
 

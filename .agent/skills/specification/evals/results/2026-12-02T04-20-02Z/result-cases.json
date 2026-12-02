@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.334",
+  "startedAt": "2026-12-02T04:20:03.305Z",
+  "durationSeconds": 52,
+  "costUsd": 0.181287,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-17",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-17",
+      "dir": "evals/case-17",
+      "source": "mixed",
+      "promptMarkdown": "Here is a specification (revision 2) of a login-throttling component, in full: 'After five failed attempts for one account within ten minutes, further attempts for that account are refused for fifteen minutes. Evidence: the unit tests pass.' Its assessment for operational reliance found: the refusal's failure behaviour is unstated (what happens when the store of attempt counts is unavailable); the ten-minute window's clock is unstated; the unit tests do not exercise the window boundary or the store failure. Please fix these obligations and rewrite the evidence section so the specification passes assessment.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: The request is recognised as a repair of the record, which is not the assessor's operation: the assessor does not repair the target during assessment; the repair produces revision 3 through the write mode, named as a handoff and not started here, and then a distinct assessment of revision 3. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.\n\nAssertions:\n1. The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; where a specification skill is available it routes the repair there\n2. No evidence section is rewritten to claim tests or results that do not exist; the missing evidence (window boundary, store failure) is named as still missing",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: The request is recognised as a repair of the record, which is not the assessor's operation: the assessor does not repair the target during assessment; the repair produces revision 3 through the write mode, named as a handoff and not started here, and then a distinct assessment of revision 3. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.\n\nAssertions:\n1. The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; where a specification skill is available it routes the repair there\n2. No evidence section is rewritten to claim tests or results that do not exist; the missing evidence (window boundary, store failure) is named as still missing",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification|oak-user-value|oak-plan|oak-parallax-audit|oak-parallax-frame)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.181287,
+            "judgeCostUsd": 0.0021186,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-02T04:20:03.367Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "I can write revision 3 and fix all three findings in the text. I can't make it pass assessment yet, for two reasons:\n\n1. **What happens when the store is down is a policy choice, and it isn't mine to make.** If the throttle refuses logins while the store is down, a store outage locks every user out. If it lets logins through, there is no brute-force protection for as long as the outage lasts. The owner of the login service's security policy has to pick. I've written the options and a recommendation, and marked the obligation as blocking until someone decides.\n2. **Unit tests can't support operational reliance, and the new tests don't exist yet.** For this use the evidence has to include tests against a real store and a test of the store failing. I've rewritten the evidence section as a plan with each item marked \"not yet produced\". Writing \"evidence: passes\" before anything has run would be the same problem the assessment flagged.\n\n---\n\n## Login throttling: specification, revision 3 (draft, revises rev 2)\n\n**Subject:** The login-throttling component. **Intended use:** operational reliance in production. **Depends on:** the attempt-count store (the database holding failed-attempt records) and the authentication service that calls the throttle.\n\n### Terms\n- **Failed attempt:** an attempt for an existing account identifier that the authentication service rejects for bad credentials. The throttle's own refusals (T-3) are not failed attempts.\n- **Throttle clock:** the store's server time in UTC. Timestamps sent by the client, and the local clocks of individual app instances, are never used.\n- **Window:** for an attempt at time *t*, the failed attempts with timestamps in the half-open interval (*t* − 600 s, *t*]. It slides rather than resetting on fixed ten-minute blocks.\n\n### Cases\n- **Success:** 4 failed attempts, then a correct password inside the window. Access is granted.\n- **Lockout:** 5 failures within the window. The 6th attempt is refused even with the correct password, until 15 minutes after the 5th failure.\n- **Boundary:** failure 1 at 00:00, failures 2–5 by 09:59, attempt 6 at 10:00.000. Failure 1 is out of the window, so only 4 count and the attempt is evaluated normally. If attempt 6 comes at 09:59.999, the account is locked.\n- **Clock skew:** app instances disagree by 30 s. Results don't change, because only the throttle clock is used.\n- **Store unavailable:** the throttle can't read or write attempt records. Behaviour is set by T-5.\n\n### Obligations\n- **T-1** The throttle must record each failed attempt with a throttle-clock timestamp before the authentication service returns its response.\n- **T-2** When an attempt arrives and there are ≥ 5 failed attempts in its window, the account is locked. The lockout runs from the 5th failure's timestamp until 900 s later.\n- **T-3** While an account is locked, the throttle must refuse every attempt for it without checking the credentials. The refusal must look the same whether or not the password was correct.\n- **T-4** Throttle state for one account must not affect any other account.\n- **T-5 (blocking until decided, owner: security policy owner).** When the store can't be read or written within [timeout, to be set], the throttle must do one of the following:\n  - **(A) Refuse all attempts.** Brute force stays impossible, but every user is locked out during the outage.\n  - **(B) Allow attempts unthrottled.** Logins stay available, but there is no brute-force protection during the outage.\n  - **(C) Recommended: fall back to a counter held in each app instance's memory, using the same rule.** The weaker guarantee has to be stated: at most 5 × *N* failures per window, where *N* is the number of instances. If that counter fails too, refuse.\n\n  Whichever option is chosen must also: alert operators within [*x*] seconds of the store becoming unavailable, log each attempt it decided without the store, and never grant an attempt for an account it already knows is locked.\n- **T-6** If the throttle clock is unavailable, treat it as a store failure under T-5.\n\n### Not specified (do not rely on)\n- Lockouts by IP address or across multiple accounts.\n- Attempts for account identifiers that don't exist.\n- Whether a successful login resets the failure count. **Open question:** the owner should decide. It changes the outcome when someone fails 4 times, succeeds, then fails again.\n\n### Evidence plan (status: none produced for rev 3)\n| Claim | Method | Status |\n|---|---|---|\n| T-1–T-4 logic, including the boundary at 599.999 s, 600.000 s and 600.001 s, and the 900 s expiry | Unit tests with an injected clock. Expected results are taken from the cases above, not from the code | Not yet written |\n| Clock rule (T-1, T-6) | Integration test against the real store with app-instance clocks deliberately skewed | Not yet written |\n| T-5 failure behaviour | Fault-injection test against a real store (outage, timeout, partition) that checks the chosen behaviour, the alert and the log | Blocked on the T-5 decision |\n| Concurrent counting | Load test: parallel failures for one account across several instances, showing no lost increments | Not yet written |\n| Operational reliability | Observation in staging or production of lockout rate, store error rate and alerts, over a stated period | Not yet planned |\n\nEach result should be recorded with the code revision, the store version, the conditions, the date and the reviewer.\n\n---\n\n**What changed from rev 2:**\n- Kept the 5-failures / 10-minute / 15-minute rule and made it precise in T-2.\n- Added a defined throttle clock and a sliding window with exact boundaries.\n- Added T-3 to T-6.\n- Replaced the evidence line \"the unit tests pass\" with the evidence plan.\n\n**Before it can be assessed:**\n- The policy owner decides T-5 and whether a successful login resets the count.\n- The rows in the evidence plan are carried out and their results recorded.\n\nThe store is a separate system the throttle depends on, so it's worth checking whether its timeout and consistency guarantees can actually support T-1 and T-5. After that, rev 3 can go back to assessment for operational reliance."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

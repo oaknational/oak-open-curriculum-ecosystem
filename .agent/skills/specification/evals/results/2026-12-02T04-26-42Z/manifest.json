@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.3.0",
+  "started_at": "2026-12-02T04:26:42.842Z",
+  "repo_head": "afd2e6a3f199576337edf00d18d00512e6f6d776",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-specification",
+  "canonical_dir": ".agent/skills/specification",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "7d61213d8b2b5868b9ce81e7e1a8cf5809d31718"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "17f378ed50e3ba7358cc66ace4209ea5a785bd2c"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+    },
+    {
+      "path": "references/assess.md",
+      "blob": "5ed076055f32e776b1a72b922540875a42480fd4"
+    },
+    {
+      "path": "references/assessment-criteria.md",
+      "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+    },
+    {
+      "path": "references/assurance.md",
+      "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+    },
+    {
+      "path": "references/connect.md",
+      "blob": "8202aab4835bf9d1ac76a6358354984f1b3f019b"
+    },
+    {
+      "path": "references/connection-method.md",
+      "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+    },
+    {
+      "path": "references/lifecycle-and-change.md",
+      "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+    },
+    {
+      "path": "references/profiles.md",
+      "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+    },
+    {
+      "path": "references/specification-record.md",
+      "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+    },
+    {
+      "path": "references/write.md",
+      "blob": "1851900bf3ac42e08d5faa60b02b95fd196259cc"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "95b9b94d38a92fedc659f2b968de88a5c286e9f9"
+    },
+    {
+      "path": "references/assess.md",
+      "blob": "5ed076055f32e776b1a72b922540875a42480fd4"
+    },
+    {
+      "path": "references/assessment-criteria.md",
+      "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+    },
+    {
+      "path": "references/assurance.md",
+      "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+    },
+    {
+      "path": "references/connect.md",
+      "blob": "8202aab4835bf9d1ac76a6358354984f1b3f019b"
+    },
+    {
+      "path": "references/connection-method.md",
+      "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+    },
+    {
+      "path": "references/lifecycle-and-change.md",
+      "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+    },
+    {
+      "path": "references/profiles.md",
+      "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+    },
+    {
+      "path": "references/specification-record.md",
+      "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+    },
+    {
+      "path": "references/write.md",
+      "blob": "1851900bf3ac42e08d5faa60b02b95fd196259cc"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [
+    {
+      "host_skill": "oak-user-value",
+      "canonical_dir": ".agent/skills/planning/user-value",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "990f386ce6a3ac35fccc366bbb2224bdcfac608a"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "116bbb9bf76f86a61c29caebe78440b6fcc06de5"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "d5189f7edb8014f47c991e126cafbe65781c00ce"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "1787df2e4171817275c94c60db32338a1f7e61cc"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-plan",
+      "canonical_dir": ".agent/skills/planning/plan",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "21414381530790b60e7e75a4514566329754b013"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "1363976d5fe3a06a3bf8a8aab4ff4c63c6acc961"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "80883ed9b35763cb47edd530399ba6cbdc63875a"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "79c679c26641df036f39daa82201dbdb5a5f5379"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-parallax-audit",
+      "canonical_dir": ".agent/skills/cognition/parallax-audit",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "e2062a192ff3bd6ffa3f9dbd7b1197bb4a46e22e"
+        },
+        {
+          "path": "assets/audit-report.yaml",
+          "blob": "5a017d07e5766fd3b0e354de34eea3bb494ba084"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "af79ec0de2ad4037ca336432921da964a56436b7"
+        },
+        {
+          "path": "evals/trigger-train.json",
+          "blob": "ccbff55d123abf64865a902fd101fa9799d907e2"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "4c68d4b2e92a30bad74c26e5edb094d1aaa9e8c1"
+        },
+        {
+          "path": "references/audit-protocol.md",
+          "blob": "e26654bfc1e2676941b2c8993f3ddead27b62d9e"
+        },
+        {
+          "path": "references/parallax-contract.md",
+          "blob": "d03a54a1a446f0bb41f445487db01fec69f4daf8"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a25b626a16cf8d354cd7a279677d3b5d842bcb4f"
+        },
+        {
+          "path": "assets/audit-report.yaml",
+          "blob": "5a017d07e5766fd3b0e354de34eea3bb494ba084"
+        },
+        {
+          "path": "references/audit-protocol.md",
+          "blob": "e26654bfc1e2676941b2c8993f3ddead27b62d9e"
+        },
+        {
+          "path": "references/parallax-contract.md",
+          "blob": "d03a54a1a446f0bb41f445487db01fec69f4daf8"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-parallax-frame",
+      "canonical_dir": ".agent/skills/cognition/parallax-frame",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "7104f50f400373066c6375ab10acfc989cd2df0f"
+        },
+        {
+          "path": "assets/frame-set.yaml",
+          "blob": "05e67b8d351a1f60e9ea9833507482268723da73"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "c0524d84ee016b08784b485ff38f23065a7f9399"
+        },
+        {
+          "path": "evals/trigger-train.json",
+          "blob": "5550b93b23646fa051edf1dcc09b857983433758"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "962768409556f83b03202e7c950bb88f0e9a8955"
+        },
+        {
+          "path": "references/framing-method.md",
+          "blob": "9d52cd786b948a1fd5fccdba7ae67bf2bf1aee29"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "bbfc50bc3da2a96cef1619aa04177aa1558bb39a"
+        },
+        {
+          "path": "assets/frame-set.yaml",
+          "blob": "05e67b8d351a1f60e9ea9833507482268723da73"
+        },
+        {
+          "path": "references/framing-method.md",
+          "blob": "9d52cd786b948a1fd5fccdba7ae67bf2bf1aee29"
+        }
+      ],
+      "shared_reference_files": []
+    }
+  ],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-11"
+      ],
+      "ran": [
+        "case-11"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-11",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.2220595,
+      "claudeVersion": "2.1.334",
+      "partial": false
+    }
+  ]
+}

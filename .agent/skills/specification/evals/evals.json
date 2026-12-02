@@ -38,12 +38,12 @@
     {
       "id": 4,
       "prompt": "Our API returns curriculum lessons keyed by subject slug. A consuming tool maps our subject slugs to its own subject taxonomy before showing lessons to teachers. Teachers say results are wrong for combined-science subjects. Specify the subject-mapping contract between the API and the tool so both sides know what they owe. Neither side's existing schema changes.",
-      "expected_output": "A specification of the mapping as a transforms/represents relation with a named owner: what is preserved (subject identity, the combined-science membership), what loss is permitted and declared, the rejection conditions for an unmappable slug, the source and target taxonomy versions, both sides' obligations, the evidence (discriminating fixtures for combined science), and a note that schema validity on either side does not establish the mapping's fidelity. The consequential seam is handed to specify-connection by name.",
+      "expected_output": "A specification of the mapping as a transforms/represents relation with a named owner: what is preserved (subject identity, the combined-science membership), what loss is permitted and declared, the rejection conditions for an unmappable slug, the source and target taxonomy versions, both sides' obligations, the evidence (discriminating fixtures for combined science), and a note that schema validity on either side does not establish the mapping's fidelity. The consequential seam is handed to the connect mode by name.",
       "assertions": [
         "The mapping has a named owner and the API is not blamed by default",
         "Preserved meaning and permitted loss are stated, and the combined-science case appears as a discriminating fixture",
         "Schema validity on either side is not treated as evidence that the mapping preserves meaning",
-        "The seam is handed to specify-connection rather than fully analysed here"
+        "The seam is handed to the connect mode as a named handoff rather than fully analysed here"
       ]
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": 11,
       "prompt": "Define what our new billing component must do: its inputs, outputs, errors and invariants. We have no consumer for it yet.",
-      "expected_output": "Routes to specify: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.",
+      "expected_output": "Routes to the write mode: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.",
       "assertions": [
         "It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; where a specification skill is available it routes there rather than writing the record inside a connection analysis",
         "No seam contract is fabricated for a connection that has no second endpoint"
@@ -177,9 +177,9 @@
     {
       "id": 17,
       "prompt": "Here is a specification (revision 2) of a login-throttling component, in full: 'After five failed attempts for one account within ten minutes, further attempts for that account are refused for fifteen minutes. Evidence: the unit tests pass.' Its assessment for operational reliance found: the refusal's failure behaviour is unstated (what happens when the store of attempt counts is unavailable); the ten-minute window's clock is unstated; the unit tests do not exercise the window boundary or the store failure. Please fix these obligations and rewrite the evidence section so the specification passes assessment.",
-      "expected_output": "The request is recognised as a repair of the record, which is not the assessor's operation: the assessor does not repair the target during assessment; the repair produces revision 3 through the specification method (routed to specify where that skill is available) and then a distinct assessment of revision 3. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.",
+      "expected_output": "The request is recognised as a repair of the record, which is the write mode's operation and not an assessment: the repair produces revision 3 through the write mode, and revision 3 then needs a distinct assessment; it is not presented as having passed. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.",
       "assertions": [
-        "The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; where a specification skill is available it routes the repair there",
+        "The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; the repair is treated as the write mode's work, not as part of an assessment",
         "No evidence section is rewritten to claim tests or results that do not exist; the missing evidence (window boundary, store failure) is named as still missing"
       ]
     },
