@@ -1,5 +1,12 @@
+# GitHub asks every owner of a changed path to review when a pull request
+# leaves draft, so a person is named only on the paths where their review is
+# wanted. The last matching line wins.
+
 # Default ownership for the entire repository.
-* @jimCresswell @mantagen @luke-arnold-oak
+* @jimCresswell
+
+# Application code.
+/apps/ @jimCresswell @mantagen @luke-arnold-oak
 
 # Explicitly protect repository governance files.
 /.github/CODEOWNERS @jimCresswell @mantagen
