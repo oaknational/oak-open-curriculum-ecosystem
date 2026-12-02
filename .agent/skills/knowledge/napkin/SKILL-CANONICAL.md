@@ -203,8 +203,8 @@ and [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-0
   for when the tag is required.
 - **`Source plane: operational`** — the observation is about continuity
   state (thread next-session records, the repo-continuity
-  contract). Routes through `/session-handoff` refresh of the affected
-  surface.
+  contract). Routes through the session handoff's refresh of the affected
+  surface (`wrap`).
 - **`Source plane: active`** — default when the observation is about
   learning-loop content (other napkin entries, distilled, patterns). Can be
   omitted as the napkin is itself an active-plane surface.

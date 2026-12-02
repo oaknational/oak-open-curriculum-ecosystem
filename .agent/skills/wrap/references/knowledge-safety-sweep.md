@@ -9,7 +9,7 @@ programme, in the skill body.
 Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
 
 **Governance**: extracts the deep loss-scan from
-`session-handoff` (`references/session-handoff.md`) (its context-loss scan and metaloss
+`session-handoff` (`.agent/skills/wrap/references/session-handoff.md`) (its context-loss scan and metaloss
 exploration) and `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) (its conservation
 discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 from the
 Resonance estate (a private sibling Practice repo — no public upstream URL exists; source

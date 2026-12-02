@@ -42,11 +42,23 @@ Every session closes with wrap, ordinary or deep (owner ruling 2026-07-28)
   retirement, seat reduction) and the seat should leave nothing behind that
   only its context holds.
 
-For a mid-session capture WITHOUT closing, run the knowledge safety sweep,
-[`references/knowledge-safety-sweep.md`](references/knowledge-safety-sweep.md),
-alone and in full — the seat stays live there; the programme below is for
-ends. The sweep fires at the owner's word, at compaction risk, before a
-risky operation, or when a knowledge-heavy arc completes mid-session. An
+Two lighter instruments live in this skill and are run ALONE, without the
+programme below, while the seat stays live:
+
+- **The knowledge safety sweep**,
+  [`references/knowledge-safety-sweep.md`](references/knowledge-safety-sweep.md),
+  read in full: a mid-session capture of what only the context holds. It
+  fires at the owner's word, at compaction risk, before a risky operation,
+  or when a knowledge-heavy arc completes mid-session. An owner who asks
+  for a safety sweep, or asks what would be lost, gets the sweep and
+  nothing more, whichever command carried the request.
+- **The mid-session light update**, the section of that name in
+  [`references/session-handoff.md`](references/session-handoff.md): an
+  additive autosave for a long session. It fires when the owner asks for a
+  checkpoint, at a pause between phases, before a long reviewer batch, or
+  near a context threshold with work remaining. It runs no consolidation.
+
+The programme below is for ends. An
 owner-called mid-cycle handoff additionally follows PDR-063's five-step
 protocol; wrap supplies the depth of the record it freezes.
 
@@ -91,7 +103,9 @@ and its final heartbeat-end, and the claims and monitors disposition. The
 seat stays live with its claim held, its watcher and heartbeat running,
 and its handoff record written as a boundary record, not a retirement. The
 routing of non-terminal boundaries to the knowledge safety sweep applies when
-the seat chooses the instrument, never when the owner names wrap.
+the seat chooses the instrument, and when the owner asks for a sweep by
+name. It does not apply when the owner asks for a wrap: then the programme
+runs as this paragraph says.
 
 A seat never infers the session's end from a finished task or an ambiguous boundary; it stands down
 at the owner's word. Two Codex seats wrapped early and rearmed on correction: "Owner clarified this

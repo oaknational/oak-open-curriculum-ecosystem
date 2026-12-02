@@ -32,8 +32,8 @@ Routing`, `§ Temporary Responsibilities With Expiry`). Live empirical
   experiment's outcomes feed PDR-shaped doctrine downstream of this
   ADR, not back-pressure on this ADR's acceptance.
 - **Decision 3** (separate team handoff from individual handoff):
-  operational through the team-aware
-  [the session handoff reference of `wrap`, `§ Team-Member Handoff Mode`](../../../.agent/skills/wrap/references/session-handoff.md).
+  operational through the team-aware session handoff:
+  [`wrap`'s reference, §Session Shape Check](../../../.agent/skills/wrap/references/session-handoff.md).
   Landed at commit `498edcc2`.
 
 Decision 4 (action-trace event surface) remains explicitly proposed-only,

@@ -2,7 +2,9 @@
 
 A reference of the `wrap` skill: its continuity step. Wrap runs it at every
 session close, at step 3 of its programme; it is never a close on its own.
-Read it in full when wrap reaches that step.
+Read it in full when wrap reaches that step. One section is read alone,
+without wrap's programme: §Mid-Session Light Update, when the owner asks for
+a checkpoint or a long session reaches a pause.
 
 Lightweight end-of-session continuity update with a conditional consolidation gate — the continuity component the wrap programme runs at every session close (owner ruling 2026-07-28). Wrap is the close entry point; this workflow is its step, not an alternative close.
 
@@ -696,7 +698,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
       coupling.
 
    The enforcement comes from **the ritual itself**, not from code:
-   the agent running `/session-handoff` reads this step, follows
+   the agent running the session handoff reads this step, follows
    the enumeration, and cannot honestly mark handoff complete
    while any touched thread remains un-updated.
 
