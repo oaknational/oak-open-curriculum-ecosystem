@@ -62,10 +62,10 @@ programmes   wrap ────────────────────�
                                           cadence over a session's todo list
 
 workflows    consolidate-docs ─────────▶ modes at drain-open; loss-scan
-                                          discipline per wrap's safety sweep;
+                                          discipline per checkpoint's safety sweep;
                                           distillation at the field-notes threshold
              wrap's session handoff ───▶ modes at scan-open; loss-scan
-                                          discipline per wrap's safety sweep
+                                          discipline per checkpoint's safety sweep
              pr-lifecycle ─────────────▶ retrospective after significant arcs;
                                           semantic-merge on diverged memory
              plan ─────────────────────▶ modes at the design gate

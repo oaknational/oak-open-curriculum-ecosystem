@@ -37,7 +37,7 @@ export const USAGE = [
   "  exactly git's automatic merge — sits outside the budget (PDR-140 clause 4) and passes",
   '  whatever the verdict.',
   '  survey: every pull request updated since the date, any state, priced as the gate prices it —',
-  '  the review-cost ledger reads this at wrap; post-merge reviews and comments are in the count.',
+  '  the review-cost ledger reads this at checkpoint; post-merge reviews and comments are in the count.',
 ].join('\n');
 
 const POSITIVE_INTEGER = /^[1-9]\d*$/u;

@@ -1,12 +1,12 @@
 # Session handoff
 
-A reference of the `checkpoint` skill: its continuity step. Wrap runs it at every
+A reference of the `checkpoint` skill: its continuity step. Checkpoint runs it at every
 session close, at step 3 of its programme; it is never a close on its own.
-Read it in full when wrap reaches that step. One section is read alone,
-without wrap's programme: §Mid-Session Light Update, when the owner asks for
+Read it in full when checkpoint reaches that step. One section is read alone,
+without checkpoint's programme: §Mid-Session Light Update, when the owner asks for
 a checkpoint or a long session reaches a pause.
 
-Lightweight end-of-session continuity update with a conditional consolidation gate — the continuity component the wrap programme runs at every session close (owner ruling 2026-07-28). Wrap is the close entry point; this workflow is its step, not an alternative close.
+Lightweight end-of-session continuity update with a conditional consolidation gate — the continuity component the checkpoint programme runs at every session close (owner ruling 2026-07-28). Checkpoint is the close entry point; this workflow is its step, not an alternative close.
 
 **Scope**: **SESSION-SCOPED.** This workflow runs at the end of a
 single session and acts on session-scoped artefacts — the session's
@@ -223,13 +223,13 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    the owner rules a shared handoff BRANCH for a day's uncommitted records
    (2026-09-02, `handoff/jim-september`), that branch is the owner's
    instrument, not a licence for per-seat handover PRs — a seat's own draft
-   continuity PR was withdrawn the same day under this ruling. A wrap run
+   continuity PR was withdrawn the same day under this ruling. A checkpoint run
    because the owner has asked for a clean tree before compaction lands
    as its own `chore(continuity)` commit
    (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
    the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
    stands unchanged. The home of
-   every wrap and continuity record is the primary checkout's day-stamped
+   every checkpoint and continuity record is the primary checkout's day-stamped
    coordination branch, by pathspec, riding its fold; no seat mints a private
    records branch (owner, 2026-09-15, verbatim: "the whole point of
    coordination branches is to have a common home for things like wraps").
@@ -507,11 +507,11 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    - `AGENTS.md` also carries the generator-fenced Codex team-session
      alert bootstrap block (between the `CODEX_TEAM_ALERT_BOOTSTRAP_GENERATED`
      start and end markers). It is generator-owned, regenerated and never
-     hand-edited, so it is an extension, not drift; a wrap reports it as
+     hand-edited, so it is an extension, not drift; a checkpoint reports it as
      drift only when the generator's own check refuses the file — a
      marker missing, duplicated, out of order or not on its own line, or
      the fenced content differing from the render (the generator is the
-     test; the wrap runs it rather than re-deriving its rules) (decided at
+     test; the checkpoint runs it rather than re-deriving its rules) (decided at
      the 2026-09-09 consolidation after every wrap since 2026-09-07 had
      reported it).
 

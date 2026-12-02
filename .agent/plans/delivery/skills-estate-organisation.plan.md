@@ -443,7 +443,13 @@ the ceiling in the same change, and one that adds a skill fails until it
 removes another or the owner raises the number. At 35 the ceiling stops
 moving and the check is the plain one: no more than 35.
 
-#### Open, for the owner
+#### Open items, and how each was settled
+
+On 2026-12-02 the owner asked for every open question to be run through
+the decision matrix (`present-verdicts-not-menus`) and only the survivors
+brought back. One survived, the Core's skill names, and the owner answered
+it. The rest carry a recommendation, so each is settled as the agent's
+decision below and the owner overrides if they disagree.
 
 - **How long a description may be when one skill carries several modes.** The
   three specification skills became one, `specification`, on 2026-12-02. Three
@@ -453,22 +459,22 @@ moving and the check is the plain one: no more than 35.
   modes passed 22 and 21 in two runs (43 of 44). The skill landed with the
   387-character wording, which is inside the validator's present limit of
   1,024. It replaces three descriptions that totalled about 750 characters.
-  The owner's choice: keep 250 as the bound for every skill and accept that
-  this one is picked less reliably, or let a skill with several modes run
-  longer. The planned tightening of the validator to 250 waits on it. The
-  runs and their readings are under
+  Settled (agent, 2026-12-02), on that evidence: a skill with several
+  modes may run to 400 characters and every other skill to 250. The
+  validator is tightened to those two bounds; this is owed. The runs and
+  their readings are under
   `.agent/skills/specification/evals/results/`.
 - **What a routine solo session now carries.** `start-right-team` asks every
   seat for lane sizing and a Cricket panel at seating. The retired skill
   asked for neither, so every routine solo session now carries both. The
-  solo mode added to the team skill leaves them in force. The owner's
-  choice: keep them for solo work, or exempt it.
+  solo mode added to the team skill leaves them in force. Settled: a
+  consequence of the owner's choice of one entry skill, not a question.
 - **Two backlog plans are about the retired skill.**
   `skill-evals-pilot-start-right-quick.plan.md` pilots evaluations on it,
   and Tranche B of `session-open-env-freshness-check.plan.md` integrates
-  with it. Both sit under `.agent/plans-backlog-2026-07/`. The owner's
-  choice: retarget each at `start-right-team` or the shared grounding, or
-  retire it.
+  with it. Both sit under `.agent/plans-backlog-2026-07/`. Settled: they
+  are dated backlog records and stay as written; whoever picks one up
+  retargets it at `start-right-team` or the shared grounding.
 - **The record is renamed with the skill; Practice Core is the open part.**
   The skill became `field-notes` first, with the record left as the napkin.
   The owner then ruled (2026-12-02): "We also have the napkin file, which
@@ -506,9 +512,25 @@ moving and the check is the plain one: no more than 35.
   connect mode by name; its one earlier run under the former `specify` skill
   passed on a split vote. Case 1 split under the former skill too. No run of
   the former skills on the present model exists, so the runs do not show
-  whether the merge made either worse. Open: decide whether the rubrics ask
-  for the right thing, and run the full set of nineteen with several samples
-  per case before relying on any single result.
+  whether the merge made either worse. Settled: how to test is the agent's
+  to decide. Owed: run the full set of nineteen with several samples per
+  case, then fix the rubric or the skill as the runs show.
+- **Other dispositions of 2026-12-02.** The identifiers named `napkin` that
+  code reads stay, and so do the retained evaluation runs, which are
+  evidence. `curator-pass` stays unloaded until the collaboration overhaul.
+  The term is "field notes", not "the notes". The skill `checkpoint` keeps
+  the owner's word working two ways: the command or the skill by name runs
+  the close programme, and the bare word mid-session runs the light update.
+  A Codex review is not requested by the bot: on pull request 1160 the tag
+  drew no answer and held the merge until the request was withdrawn.
+- **Directive material for the shared references folder.** Owed, as the
+  agent's recommendation: move `cloud-environment-routing.md` (a procedure
+  read by five skills and the shared grounding) and the two pages about
+  skills in `.agent/reference/` (`skill-composition.md`,
+  `operating-procedure-skills.md`). `metacognition.md` moves into its
+  skill, and `grammar-of-thinking.md` into the shared folder, with the
+  cognition overhaul. The other directives are stance, not procedure, and
+  stay.
 
 **`under-the-hood` (agent's check, 2026-12-01).** The owner asked whether the
 Oak connector still exposes it. It does: the tool answered from the

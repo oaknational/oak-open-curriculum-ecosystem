@@ -3,7 +3,7 @@
 A reference of the `checkpoint` skill: the capture that does not close the seat.
 Read it in full, and run it alone, when the seat stays live: at the owner's
 word, at compaction risk, before a risky operation, or when a
-knowledge-heavy arc completes mid-session. A session end is wrap's own
+knowledge-heavy arc completes mid-session. A session end is checkpoint's own
 programme, in the skill body.
 
 Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.

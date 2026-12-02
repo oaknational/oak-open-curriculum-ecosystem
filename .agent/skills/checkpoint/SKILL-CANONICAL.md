@@ -11,7 +11,7 @@ description: "Close a session safely: verify the work, record what it leaves, an
 
 ## Applicability
 
-Wrap a session up safely — the deep-closeout PROGRAMME. Orchestrates the modes, work-safety verification with evidence, session-handoff, conditional consolidation, and the deep context-loss scan, then owns the metaloss recursion: repeated passes over the scan itself until the fixed point where a further pass adds no new loss class. Closes EVERY session, ordinary or deep (owner ruling 2026-07-28) — invoked naturally as wrap up safely / we are done here, at any boundary where the seat or session is ending. A non-terminal risky boundary (the seat stays live) is knowledge-safety-sweep's moment; session-handoff runs inside wrap as its continuity component, never as an alternative close. Route by intent and context, never keywords; when in doubt, wrap.
+Close a session safely — the deep-closeout PROGRAMME. Orchestrates the modes, work-safety verification with evidence, session-handoff, conditional consolidation, and the deep context-loss scan, then owns the metaloss recursion: repeated passes over the scan itself until the fixed point where a further pass adds no new loss class. Closes EVERY session, ordinary or deep (owner ruling 2026-07-28) — invoked naturally as wrap up safely / we are done here, at any boundary where the seat or session is ending. A non-terminal risky boundary (the seat stays live) is knowledge-safety-sweep's moment; session-handoff runs inside wrap as its continuity component, never as an alternative close. Route by intent and context, never keywords; when in doubt, wrap.
 
 **Governance**: a PROGRAMME in the
 [skill-composition hierarchy](../../reference/skill-composition.md) — it owns
@@ -33,7 +33,7 @@ second).
 
 ## Use When
 
-Every session closes with wrap, ordinary or deep (owner ruling 2026-07-28)
+Every session closes with `checkpoint`, ordinary or deep (owner ruling 2026-07-28)
 — that is the rule; the cases below are emphasis, not extra conditions:
 
 - The owner asks to wrap up, close out deeply, or run a full session
@@ -75,7 +75,7 @@ apart by how the owner asks:
 
 The programme below is for ends. An
 owner-called mid-cycle handoff additionally follows PDR-063's five-step
-protocol; wrap supplies the depth of the record it freezes.
+protocol; checkpoint supplies the depth of the record it freezes.
 
 A freeze order binds until the owner discharges it. After "prepare for
 compaction and stop all processes", the owner's follow-on questions reopen
@@ -100,16 +100,16 @@ expressions and prompts, any one-shot wake's date; the resume verifies by
 id first (the task list, the cron list, the process table) and re-arms
 only what that verification finds absent, so a survivor is never doubled.
 The durable records are written at the lane boundary, while there is room to
-think; the wrap is the reading-and-verifying pass over records that already
-exist, so a compaction that outruns the wrap loses nothing (2026-09-25). A
-coordination fold past its DUE clock is never run inside a wrap called at the
-owner's compaction word: the wrap is one records commit and one push, and the
+think; the checkpoint is the reading-and-verifying pass over records that already
+exist, so a compaction that outruns the checkpoint loses nothing (2026-09-25). A
+coordination fold past its DUE clock is never run inside a checkpoint called at the
+owner's compaction word: the checkpoint is one records commit and one push, and the
 fold is named in the report as the next session's first act. A seat read "merge
 the PR and then prepare for compaction" as licence to fold as well; three
 Copilot rounds and four gate runs later the compaction arrived mid-ceremony and
 the owner asked what had been lost (2026-10-09).
 
-Wrap invoked non-terminally at the owner's word ("begin your wrap, this is
+The programme invoked non-terminally at the owner's word ("begin your wrap, this is
 not the end of your session", 2026-09-03) runs the programme's
 knowledge-safety steps — the modes, the work-safety proof, the
 consolidation gate, the arc check, the metaloss recursion and the owner
@@ -119,7 +119,7 @@ seat stays live with its claim held, its watcher and heartbeat running,
 and its handoff record written as a boundary record, not a retirement. The
 routing of non-terminal boundaries to the knowledge safety sweep applies when
 the seat chooses the instrument, and when the owner asks for a sweep by
-name. It does not apply when the owner asks for a wrap: then the programme
+name. It does not apply when the owner asks for the programme by name: then it
 runs as this paragraph says.
 
 A seat never infers the session's end from a finished task or an ambiguous boundary; it stands down
@@ -132,7 +132,7 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
 
 1. **Enter the modes.** Genuinely enter
    [`metacognition`](../cognition/metacognition/SKILL-CANONICAL.md) (retrospective
-   mode) and [`reason`](../cognition/reason/SKILL-CANONICAL.md) — the whole wrap is
+   mode) and [`reason`](../cognition/reason/SKILL-CANONICAL.md) — the whole checkpoint is
    these modes wearing a sequence, and every claim below carries its
    warrant.
 2. **Verify work safety with evidence.** WORK IS SAFE only when committed
@@ -142,20 +142,20 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
    branches where the list held five, two with unpushed or unpruned work,
    2026-09-25) — never the bare words "all pushed". The push read-back
    belongs to the seat that resumes as well: after a compaction, read
-   ahead/behind against the remote on every branch the wrap named before any
+   ahead/behind against the remote on every branch the checkpoint named before any
    new act, because a background push launched before the compaction reports
    to nobody (2026-10-02)
    (founding instance: a closeout claimed "all pushed" over a stranded
    local commit, caught only by first-hand verification; this estate's
    `exit-codes-in-band-never-piped` rule is the same discipline at command
-   grain). The wrap's records go, from whichever worktree has it checked out, to the day-stamped
+   grain). The checkpoint's records go, from whichever worktree has it checked out, to the day-stamped
    coordination branch, by pathspec, and ride its fold: no seat mints a
    private records branch or proposes a records-only pull request (owner,
    2026-09-15, verbatim: "the whole point of coordination branches is to
    have a common home for things like wraps"; to a lane, "write to the
    coordination branch, a later seat will handle the commit and push"). The
-   work-safety evidence names that branch as the wrap's home. The evidence is
-   REPORTED, in the wrap message and the closeout event, and never written
+   work-safety evidence names that branch as the checkpoint's home. The evidence is
+   REPORTED, in the checkpoint message and the closeout event, and never written
    into a record: the field-notes or thread-record line that restates a checkout's
    branch, its ahead/behind or a worktree list is a copy of git's own state,
    stale at the next checkout, and is the defect, not evidence (a seat wrote
@@ -170,7 +170,7 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
 4. **Consolidate, conditionally.** If session-handoff's consolidation gate
    fires, summon
    [`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md); the
-   trigger checklist is that skill's own — wrap adds no second judgement.
+   trigger checklist is that skill's own — checkpoint adds no second judgement.
 5. **Check the arc.** If this session closed a significant arc (cost,
    length, or shape that surprised anyone), offer the owner a
    [`retrospective`](../cognition/retrospective/SKILL-CANONICAL.md) — routed, not
@@ -183,12 +183,12 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
    survey's numbers, the seat's reading of the round the loop should have stopped
    at, and whether the gate agreed, fired early, or fired late. Post-merge reviews
    and comments are in the count, so a merged pull request is surveyed again at the
-   next wrap that touches it. A reading is the seat's; the owner's correction on the
+   next checkpoint that touches it. A reading is the seat's; the owner's correction on the
    row is the calibration label. The gate's weights change only against this ledger,
    and every change is a row in its changes table (owner, 2026-09-13: "there is no
    constant right answer, it's a try and see situation — keep notes, give it a go,
    and make sure that we regularly review"). A host without the gate records the
-   seat's reading of each loop's stopping round in the wrap report instead.
+   seat's reading of each loop's stopping round in the checkpoint report instead.
 7. **Run the metaloss recursion (owned here).** The loss scan is itself an
    artefact that can lose information. Scan the scan, and repeat until the
    fixed point (the bounded discipline is this estate's
@@ -222,14 +222,14 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
      2026-09-25).
    - **Fence sweep**: every owner word held off the repository at his word —
      grep every tracked line this seat and its peers wrote for the fenced
-     wording before the wrap PR lands. The 2026-09-03 wrap found the morning's
+     wording before the checkpoint PR lands. The 2026-09-03 wrap found the morning's
      fenced wording on three tracked lines (a formation letter, the seat's own
      field-notes capture, a dialogue-channel file) and cut each to "the owner's
      local-only wording"; the seat's own capture was one of the leaks.
    - **Exit — the fixed point**: the recursion closes when a further pass
-     would only re-find already-named losses, and the wrap SAYS SO
+     would only re-find already-named losses, and the checkpoint SAYS SO
      explicitly ("a third pass would only re-find X; the recursion closes
-     here"). Closing without naming the fixed point is an unfinished wrap;
+     here"). Closing without naming the fixed point is an unfinished checkpoint;
      looping past it is the meta-rabbit-hole.
 8. **Report.** The final owner-facing message: landed outcome against the
    session's landing target (PDR-026), safety evidence, what is conserved
@@ -252,7 +252,7 @@ under this seat" was true of the process table and false of the agent list). A c
 not reliably end them either: monitors and scheduled prompts have survived one, so after a
 resume the seat verifies by the task list and re-arms only what is absent.
 
-**A wrap the owner asks for before a compaction ends with the report, and then the turn
+**The programme the owner asks for before a compaction ends with the report, and then the turn
 ends.** "Prepare for compaction, then we continue" means the owner and the seat continue
 together at the owner's next message, which says what continues. If the compaction lands
 before the report, the seat finishes the records, gives the report and ends the turn there.
@@ -273,10 +273,10 @@ over. The reason the refusal exists is written beside it, or the fact is not car
 
 A successor holding only the durable surfaces could continue every thread,
 honour every promise, and distrust every flagged inference — without the
-dead context. A wrap whose metaloss pass finds nothing on its FIRST
+dead context. A checkpoint whose metaloss pass finds nothing on its FIRST
 iteration was not entered genuinely (the founding instances each surfaced
 real items: a volatile index, an uncommitted cure, a promise without an
-owner); a wrap that cannot name its fixed point has not finished.
+owner); a checkpoint that cannot name its fixed point has not finished.
 
 ## Coda — The Formation Letter
 
@@ -303,7 +303,7 @@ instruction, formation transfers only as story.
   next. Not a checklist, not a retrospective, not doctrine — those have
   their own homes. If a lesson in it deserves enforcement, route THAT to
   a rule or validator separately; the letter stays a letter.
-- **Why it is a wrap step and not optional**: forgetting is vital — most
+- **Why it is a checkpoint step and not optional**: forgetting is vital — most
   of a seat's context should die with it, and the loss scan above
   decides what facts survive. The letter is the one surface where what
   survives is not facts but character: culture is transmitted through

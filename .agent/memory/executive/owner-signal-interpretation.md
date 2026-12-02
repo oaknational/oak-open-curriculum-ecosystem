@@ -238,7 +238,7 @@ by a seat that read it softer:
   "cold pause requires stopping all monitors".
 - **"Prepare for compaction … then stop all processes"** (2026-09-25 and
   after): a freeze. Stop wakeups and monitors, start nothing until the
-  compaction lands, run the wrap programme, write the re-arm recipe in the
+  compaction lands, run the checkpoint programme, write the re-arm recipe in the
   boundary block, and resume only on "carry on". The freeze governs the
   compaction it names and no other. A start-right invocation lifts it (the
   owner, 2026-10-03, verbatim: "As a standing rule, if I invoke a start

@@ -174,8 +174,8 @@ Before substantive work:
    status stated in another entry agrees), because the join is where a split loses
    information. Worked instance (2026-09-20): two records of 3,794 and 4,612 lines read whole
    into one context cost about 160,000 tokens.
-   A context's budget for the job runs to the compaction itself, never to a wrap the seat
-   chooses early: a seat cannot trigger its own compaction, so a wrap followed by
+   A context's budget for the job runs to the compaction itself, never to a checkpoint the seat
+   chooses early: a seat cannot trigger its own compaction, so a checkpoint followed by
    "holding for the compaction" only stops the job (owner, 2026-09-20: "wrapping and pushing is
    no use whatsoever if you can't trigger your own compaction, which you can't, all you are
    achieving is stopping"). Past the meter's peak the seat keeps working in bounded pieces (one
