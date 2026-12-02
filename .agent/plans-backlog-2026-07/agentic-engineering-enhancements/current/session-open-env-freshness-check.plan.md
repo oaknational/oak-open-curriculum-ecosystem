@@ -15,7 +15,7 @@ todos:
     content: "Tranche A: implement P2 — a session-open environment-freshness primitive in a new workspace, with one detector (Playwright browser cache) that uses Playwright's own path-resolution API; advisory polarity; owner-required cure_class by default."
     status: pending
   - id: tranche-b-start-right-quick-integration
-    content: "Tranche B: wire the env-freshness advisory CLI into start-right-quick/shared/start-right.md as a named step; explicit advisory-polarity statement; banner-bearing invocation."
+    content: "Tranche B: wire the env-freshness advisory CLI into references/start-right.md as a named step; explicit advisory-polarity statement; banner-bearing invocation."
     status: pending
   - id: closeout-consolidation
     content: "After implementation tranches land, consolidate learning into napkin and pending-graduations, capture any second-instance triggers for the deferred P1 plan, and propose any rule/PDR graduations the worked instances ratify."
@@ -209,7 +209,7 @@ If a JSON Schema substrate is desired for early extensibility (Fred Finding 2 cr
 
 ### Scope
 
-Add a named step to `start-right-quick/shared/start-right.md` before the live-state read:
+Add a named step to `references/start-right.md` before the live-state read:
 
 ```text
 ### 1a. Environment Freshness Advisory (FM-2 cure)
@@ -240,7 +240,7 @@ The SKILL amendment names what the advisory covers and what it does not:
 
 ## Composition With Existing Surfaces
 
-- **`start-right-quick/shared/start-right.md`** — the env-freshness step inserts between identity preflight and the live-state read. Composition is additive; no existing step changes.
+- **`references/start-right.md`** — the env-freshness step inserts between identity preflight and the live-state read. Composition is additive; no existing step changes.
 - **`start-right-team/SKILL-CANONICAL.md` §0 (all-channels comms watcher)** — independent surface; env-freshness does not depend on or block the comms watcher.
 - **`start-right-team/SKILL-CANONICAL.md` §1a (gate-runner election)** — independent; env-freshness fires at session-open, before any gate-state report consideration.
 - **`@oaknational/agent-tools`** — explicitly NOT the workspace home (Fred Finding 1). `agent-tools` and `env-freshness` are siblings; neither depends on the other.

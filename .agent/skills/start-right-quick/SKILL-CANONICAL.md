@@ -15,14 +15,14 @@ Apply the repository's quick grounding to a solo session after classifying the h
 
 ## Goal
 
-Load `.agent/skills/start-right-quick/shared/start-right.md` and enforce
+Load `.agent/skills/references/start-right.md` and enforce
 its directives in the current session before substantial work. The shared
 workflow file is the source of truth for the reading order; this skill body is
 only the invocation contract.
 
 ## Workflow
 
-1. Read `.agent/skills/start-right-quick/shared/start-right.md` end to end.
+1. Read `.agent/skills/references/start-right.md` end to end.
 2. Follow the workflow's referenced reading order. Do not replace it with a
    smaller directive-only subset; the shared file names the current
    foundation, memory, live-state, active-plan, and git-state surfaces.

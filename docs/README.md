@@ -31,7 +31,7 @@ last_reviewed: 2026-08-30
 - **A developer working with agents?** → [Working with this Repo for Devs](engineering/working-with-this-repo-for-devs.md) — the practical guide: how you direct the work, what the agents do around you, and what keeps the quality honest
 - **Wondering what a surface or glyph means?** → [Developer Experience](engineering/developer-experience.md) — session surfaces, feedback loops, and the statusline deep-dive
 - **Working with AI?** → Start with the canonical
-  [`start-right-quick` shared workflow](../.agent/skills/start-right-quick/shared/start-right.md),
+  [`start-right-quick` shared workflow](../.agent/skills/references/start-right.md),
   or invoke the `oak-start-right-quick` platform adapter (`/oak-start-right-quick`
   in Claude Code, Cursor, and Gemini; `$oak-start-right-quick` in Codex). Then
   read [AGENT.md](../.agent/directives/AGENT.md).

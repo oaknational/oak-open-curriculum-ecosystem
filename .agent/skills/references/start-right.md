@@ -1,12 +1,15 @@
 ---
-prompt_id: start-right-quick
-title: 'Start Right (Quick)'
+prompt_id: start-right
+title: 'Start Right: the shared grounding'
 type: workflow
 status: active
 last_updated: 2026-09-29
 ---
 
-# Start Right (Quick)
+# Start Right: the shared grounding
+
+The grounding every start-right skill reads: each loads this file and adds its own steps. It
+lives in the shared references folder because no one skill owns it.
 
 Ground yourself before beginning work. Read in the order below; each
 step leads to the surfaces the next step assumes.
@@ -121,7 +124,7 @@ human you are working with that cannot be tracked: which credential identity
 performs which action class on third-party systems, their tone-of-voice and
 communication preferences, and personal operating preferences. The contract,
 including what must never be stored there, is
-[PDR-141](../../../practice-core/decision-records/PDR-141-operator-profile-in-the-home-directory.md).
+[PDR-141](../../practice-core/decision-records/PDR-141-operator-profile-in-the-home-directory.md).
 
 It lives in the operator's home directory, shared by every Practice
 repository, linked worktree and clone on the machine, and it may be a git
@@ -204,7 +207,7 @@ landing notes or explicit hold-state. Some legitimate slices become visible
 there before a claim or comms event exists.
 
 Apply the
-[`register-active-areas-at-session-open`](../../../rules/register-active-areas-at-session-open.md)
+[`register-active-areas-at-session-open`](../../rules/register-active-areas-at-session-open.md)
 rule before any edit: enumerate the areas you intend to touch, register
 your own active claim through the collaboration-state helper when available,
 and leave an artefact proving the registry was
@@ -296,7 +299,7 @@ Nothing in a session may assume who the human collaborator is — the
 estate serves any user on any machine (`principles.md` §Any User, Any
 Machine). Resolve the collaborating human at session open,
 derive-first per
-[`read-before-asking`](../../../rules/read-before-asking.md):
+[`read-before-asking`](../../rules/read-before-asking.md):
 
 ```bash
 git config user.name && git config user.email
@@ -305,7 +308,7 @@ git config user.name && git config user.email
 1. **Local git identity is the default answer** — zero interaction
    cost and present in every checkout. It resolves nothing when it
    names a bot or shared credential (see
-   [`identify-as-agent-under-shared-credentials`](../../../rules/identify-as-agent-under-shared-credentials.md));
+   [`identify-as-agent-under-shared-credentials`](../../rules/identify-as-agent-under-shared-credentials.md));
    and it is config, not authentication, so treat it as a default,
    never proof.
 2. **A per-user-authenticated service is the authoritative
@@ -335,7 +338,7 @@ A load average well above the core count, or heavy swap, is a
 stop-and-surface signal before work starts — a starved host corrupts
 gate timings, watcher deadlines, and experiment results, and the cause
 may be leaked processes from an earlier session (see
-[`no-unbounded-host-load`](../../../rules/no-unbounded-host-load.md)).
+[`no-unbounded-host-load`](../../rules/no-unbounded-host-load.md)).
 
 **Read the signal correctly for your platform.** The load-avg-vs-cores +
 swap-used reading above is Linux-shaped and **over-reads on macOS** (a healthy
@@ -344,7 +347,7 @@ signal is a **low CPU idle %** (`top -l1`) and a **yellow/red memory-pressure
 colour** (`memory_pressure`), not load-avg or swap; and in a busy multi-agent
 window, watcher drain-step deaths are comms-volume cost, not host starvation.
 Owner-evidenced 2026-06-28; the reasoning is in
-[`no-unbounded-host-load`](../../../rules/no-unbounded-host-load.md) §4.
+[`no-unbounded-host-load`](../../rules/no-unbounded-host-load.md) §4.
 
 ### 8. Worktree / fresh-checkout build
 
@@ -459,7 +462,7 @@ another repo. Full integration happens during the `consolidate-docs` skill.
 ## Per-Session Landing Commitment
 
 State your landing target at session open. See
-[PDR-026: Per-Session Landing Commitment](../../../practice-core/decision-records/PDR-026-per-session-landing-commitment.md)
+[PDR-026: Per-Session Landing Commitment](../../practice-core/decision-records/PDR-026-per-session-landing-commitment.md)
 for the doctrine; the ritual is:
 
 > Target: `<lane-id or artefact>` — `<specific outcome>`.
@@ -501,7 +504,7 @@ The suggestion is surfaced **once**, at the moment intent first clears:
   above is declared.
 - Team sessions: after rendezvous resolves and cycle / boundary
   assignment is settled. See
-  [`start-right-team` First Moves §4](../../start-right-team/SKILL-CANONICAL.md)
+  [`start-right-team` First Moves §4](../start-right-team/SKILL-CANONICAL.md)
   for the team-shaped invocation point.
 
 Never surface `/rename` in closeout summaries — by then the title
@@ -557,14 +560,14 @@ Before diving in, pause and ask:
 5. **What is the goal, and what is the full set of surfaces relevantly in scope for
    it — not just what I was pointed at?** Emit a proportionate `Goal · In · Out`
    artefact before approach, and again before declaring done, per
-   [`scope-from-goal-before-approach`](../../../rules/scope-from-goal-before-approach.md).
+   [`scope-from-goal-before-approach`](../../rules/scope-from-goal-before-approach.md).
 
 These questions are **not** session-open-only: re-ask them at every task/pointer
 arrival and before declaring done, not just here.
 
-For analysis-, planning-, or decision-heavy work, [`reason`](../../cognition/reason/SKILL-CANONICAL.md)
+For analysis-, planning-, or decision-heavy work, [`reason`](../cognition/reason/SKILL-CANONICAL.md)
 structures the thinking outward (the pair to `metacognition`'s inward reflection), and the
-[grammar of thinking](../../../reference/grammar-of-thinking.md) is the yardstick for complex
+[grammar of thinking](../../reference/grammar-of-thinking.md) is the yardstick for complex
 rewrites and high-stakes planning.
 
 ## Commit
@@ -587,7 +590,7 @@ Invoke sub-agent reviewers per the `invoke-code-experts` rule after
 making changes. The full invocation matrix, timing tiers, quick-triage
 checklist, worked examples, and copy/paste-ready platform-specific
 invocation examples live in executive memory:
-[`.agent/memory/executive/invoke-code-experts.md`](../../../memory/executive/invoke-code-experts.md).
+[`.agent/memory/executive/invoke-code-experts.md`](../../memory/executive/invoke-code-experts.md).
 
 ## Process
 
@@ -606,7 +609,7 @@ verbatim: "the commit triggers the gates, there is no point and a fair amount
 of cost running the gates separately as well, never, ever do that"). Running
 one test file while a change is red is development, not a gate run; the ban
 is on running the suites the hooks run. The
-[gates skill](../../change-custody/gates/SKILL-CANONICAL.md) unrolls `check`
+[gates skill](../change-custody/gates/SKILL-CANONICAL.md) unrolls `check`
 one leg per line; the host's list below names the commands outside `check`,
 for reading a failure and for curing one: a command marked "cure" mutates the
 tree and is run only when a hook has refused and named it, never as a gate.

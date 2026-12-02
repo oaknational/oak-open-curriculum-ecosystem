@@ -11,7 +11,7 @@ authority). Evidence:
 [`graph-tools-readiness-seam-analysis-2026-06-09.md`](../../reports/graph-tools-readiness-seam-analysis-2026-06-09.md).
 **Entry ritual**: every seat runs
 [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md) (Director) or
-[`start-right-quick`](../../skills/start-right-quick/shared/start-right.md) (implementers),
+[`start-right-quick`](../../skills/references/start-right.md) (implementers),
 registers its PDR-027 identity on the `eef` thread, and reads this brief end to end. A seat
 continuing another session's lane ALSO reads its seat's latest handoff record under
 `.agent/state/collaboration/handoffs/` end to end before any source edit — natural-boundary

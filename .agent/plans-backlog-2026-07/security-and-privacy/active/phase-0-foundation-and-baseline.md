@@ -43,7 +43,7 @@ Before any non-planning edits:
 
 ```bash
 rg -n "non-trivial claim|verified|partially verified|unverified|evidence" \
-  .agent/skills/start-right-quick/shared/start-right.md \
+  .agent/skills/references/start-right.md \
   .agent/skills/start-right-thorough/shared/start-right-thorough.md \
   .agent/sub-agents/templates/*reviewer*.md
 ```

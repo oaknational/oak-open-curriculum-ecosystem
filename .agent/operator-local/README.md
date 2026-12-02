@@ -28,7 +28,7 @@ surface in the authority order
 identities named, credentials never; nothing load-bearing for a gate,
 validator or build; inferred content marked until the operator ratifies it.
 The single tracked read pointer is the shared start-right grounding
-([`start-right-quick/shared/start-right.md`](../skills/start-right-quick/shared/start-right.md)).
+([`references/start-right.md`](../skills/references/start-right.md)).
 
 This directory stays git-ignored (see the sibling `.gitignore`) so that a
 file placed here by an older habit remains untracked; it is not a home for

@@ -650,7 +650,7 @@ pnpm markdownlint:root
 pnpm test
 ```
 
-(Per the start-right-quick `.agent/skills/start-right-quick/shared/start-right.md` Quality Gates list. `pnpm doc-gen` is not required because no public TSDoc surface lands here. `pnpm test:e2e`, `pnpm test:widget*`, `pnpm test:a11y` are not required because no E2E, widget, or a11y surface is touched.)
+(Per the start-right-quick `.agent/skills/references/start-right.md` Quality Gates list. `pnpm doc-gen` is not required because no public TSDoc surface lands here. `pnpm test:e2e`, `pnpm test:widget*`, `pnpm test:a11y` are not required because no E2E, widget, or a11y surface is touched.)
 
 ---
 

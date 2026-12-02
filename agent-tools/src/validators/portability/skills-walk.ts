@@ -3,8 +3,9 @@
  * (`skills-adapter-generate/skill-tree-walk.ts` — the canonical owner of
  * the three-tier shape, consolidated at its second consumer, 2026-08-10).
  * This consumer collects existing canonical paths for
- * frontmatter/classification validation; dead-end directories are the
- * adapter checker's loud-skip territory, not this validator's.
+ * frontmatter/classification validation; dead-end directories, and a
+ * canonical misplaced inside the shared references folder, are the adapter
+ * checker's loud-skip territory, not this validator's.
  */
 
 import { walkSkillTree } from '../../skills-adapter-generate/skill-tree-walk.js';

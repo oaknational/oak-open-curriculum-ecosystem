@@ -415,7 +415,10 @@ repoints each reader. Each step is its own small pull request.
    skills; `start-right-quick` retired with its file kept.
 3. The shared `references/` folder, which needs the adapter generator and
    the skill validators to recognise a folder under `.agent/skills/` that
-   holds no skill.
+   holds no skill. Done ahead of the retirement of `start-right-quick`
+   (agent, 2026-12-02): the file that skill wraps is the folder's first
+   tenant, and moving it once, to `.agent/skills/references/start-right.md`,
+   repoints its readers once. The retirement follows as its own change.
 4. Renames of the three knowledge-loop skills, last: `napkin` and `wrap`
    are named in rules, directives, hooks and settings.
 5. The cognition overhaul and the collaboration overhaul, each its own

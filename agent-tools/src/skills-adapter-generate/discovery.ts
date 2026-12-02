@@ -10,7 +10,10 @@
  * domain tier under a concern, never deeper). A root entry that is none of
  * these shapes, a member directory without a canonical, a fourth tree
  * level, and a canonical with unparseable frontmatter are all skipped
- * loudly: they hold content no harness can summon.
+ * loudly: they hold content no harness can summon. The root `references/`
+ * folder is the one exception: it holds documents several skills share, so
+ * its files are neither discovered nor skipped, and a canonical placed
+ * inside it (the folder itself or up to two levels below) is skipped loudly.
  *
  * The frontmatter CONTRACT — the Agent Skills schema, what it strips, and
  * the spec-portable slice both adapter surfaces carry — lives in
@@ -27,7 +30,7 @@ import {
   type CanonicalFrontmatter,
   type FrontmatterRead,
 } from './canonical-frontmatter.js';
-import { walkSkillTree } from './skill-tree-walk.js';
+import { SHARED_REFERENCES_DIRECTORY, walkSkillTree } from './skill-tree-walk.js';
 
 export const CANONICAL_FILENAME = 'SKILL-CANONICAL.md';
 
@@ -135,10 +138,21 @@ export async function discoverCanonicals(
           reason: `no readable ${CANONICAL_FILENAME} at any ratified tier`,
         });
       },
+      onMisplacedCanonical(relativeDir) {
+        skipped.push(misplacedInSharedReferences(relativeDir));
+      },
     },
   );
 
   return { canonicals, skipped, duplicates: duplicateLeafIds(canonicals) };
+}
+
+/** The skip for a canonical found inside the shared references folder. */
+function misplacedInSharedReferences(relativeDir: string): SkippedDirectory {
+  return {
+    relativeDir,
+    reason: `a ${CANONICAL_FILENAME} inside the shared references folder (${SHARED_REFERENCES_DIRECTORY}/) is never loaded as a skill; move the skill out of it`,
+  };
 }
 
 type CanonicalRead = Result<ParsedCanonical, string>;

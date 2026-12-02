@@ -292,7 +292,7 @@ commit window." Extend that coordination to write and clear the intent:
 
 Do not implement this section in the queue-first pass unless the owner and
 reviewers explicitly keep the session-counter primitive in scope.
-If kept, `.agent/skills/start-right-quick/shared/start-right.md` and
+If kept, `.agent/skills/references/start-right.md` and
 `.agent/skills/start-right-thorough/shared/start-right-thorough.md` add two
 short steps in the live-state reading order:
 
@@ -510,7 +510,7 @@ When promoted, update propagation surfaces:
 6. `.agent/memory/operational/collaboration-state-conventions.md` — add
    the intent-to-commit lifecycle; add session-counter details only if that
    primitive lands.
-7. `.agent/skills/start-right-quick/shared/start-right.md` and
+7. `.agent/skills/references/start-right.md` and
    `.agent/skills/start-right-thorough/shared/start-right-thorough.md`
    — surface open queue entries; register counter-increment steps only if
    that primitive lands.

@@ -281,7 +281,7 @@ Implementation updated the operational surfaces required for this pass:
 
 1. `.agent/memory/operational/collaboration-state-conventions.md` — add
    the joint-decision lifecycle and role-vocabulary guidance.
-2. `.agent/skills/start-right-quick/shared/start-right.md` and
+2. `.agent/skills/references/start-right.md` and
    `.agent/skills/start-right-thorough/shared/start-right-thorough.md`
    — add joint-decision read at session-open ("are there any decisions
    I'm a recorder/actor on?").

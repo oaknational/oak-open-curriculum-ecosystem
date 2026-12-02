@@ -341,6 +341,24 @@ describe('collectCanonicalSkillPaths', () => {
     ]);
   });
 
+  it('leaves the shared references folder out: a canonical inside it is not a skill', async () => {
+    const fs = fakeWalkFs(
+      new Map([
+        ['.agent/skills', ['flat-one', 'references']],
+        ['.agent/skills/references', ['stray']],
+      ]),
+      new Set([
+        '.agent/skills/flat-one/SKILL-CANONICAL.md',
+        '.agent/skills/references/SKILL-CANONICAL.md',
+        '.agent/skills/references/stray/SKILL-CANONICAL.md',
+      ]),
+    );
+
+    const result = await collectCanonicalSkillPaths(fs);
+
+    expect(result.canonicalPaths).toStrictEqual(['.agent/skills/flat-one/SKILL-CANONICAL.md']);
+  });
+
   it('never walks a fourth level — the tree closes at the domain tier', async () => {
     const fs = fakeWalkFs(
       new Map([
