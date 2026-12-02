@@ -26,7 +26,7 @@ from research-brief normalisation through report, plan, and in-repo build.
 - Branch: `feat/graph-tooling-tidyup` (shared working branch; report
   `36f1d61b`, plan collection `26b7eb77`; gate decisions committed
   2026-06-04 — see git log).
-- Invocation pointer: `start-right-quick`, then this record. (`.remember`
+- Invocation pointer: `start-right-team`, then this record. (`.remember`
   plugin retired 2026-06-04; the baton is this thread record + repo-continuity.)
 - Controlling plan:
   [`school-data-search-poc.plan.md`](../../../../plans-backlog-2026-07/school-data-search/current/school-data-search-poc.plan.md)

@@ -33,7 +33,7 @@ retire per PDR-063 with your survey index and surprises log as the handoff asset
 
 ## Entry ritual
 
-1. Run `start-right-quick` (this is a solo research session; no team bootstrap unless peers
+1. Run `start-right-team` (this is a solo research session; no team bootstrap unless peers
    are visibly active — do a collision-safety read of `active-claims.json`, then proceed).
 2. Register your PDR-027 identity row on the `agent-collaboration-research` thread record.
 3. Open a claim on the research boundary (the corpus read surface + your report outputs;

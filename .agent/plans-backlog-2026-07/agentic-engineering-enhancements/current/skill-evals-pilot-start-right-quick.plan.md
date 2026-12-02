@@ -25,6 +25,8 @@ isProject: false
 
 **Last Updated**: 2026-06-23
 **Status**: 🟡 PLANNING (current/ — queued, not started)
+**Subject retired 2026-12-02**: the skill `start-right-quick` no longer exists. This plan is retargeted or
+closed by its owner; nothing below has been rewritten for that.
 **Scope**: Prove the in-repo skill `evals/` convention on one high-traffic, high-leverage skill — `start-right-quick` — and answer the open questions the evals position report could not: *can a grounding skill be evaluated at all, and does this one earn its context cost?*
 
 > Sibling thread: the MCPJam-driven validation of the **MCP server** surface lives
@@ -52,7 +54,8 @@ correctly. The eval grades the **execution transcript**, not an output file.
 
 ### Existing Capabilities
 
-- The skill: [`start-right-quick/SKILL-CANONICAL.md`](../../../skills/start-right-quick/SKILL-CANONICAL.md).
+- The grounding the skill loaded:
+  [`references/start-right.md`](../../../skills/references/start-right.md), read by `start-right-team`.
 - The methodology and decisions: [`evals-and-assurance-position-2026-06-23.md`](../../../reports/evals-and-assurance-position-2026-06-23.md) — the test/evaluate/assure frame, the with/without-baseline delta, and the proportionality and "not-eval-shaped" cautions this pilot tests in practice.
 - The standard in-repo mechanism: an `evals/evals.json` directory inside the skill (agentskills.io / `skill-creator`). **No Oak skill uses `evals/` yet** — this pilot establishes the first.
 

@@ -49,6 +49,16 @@ status flip). Companion graduation pass landed in the same session; see
 the archived distilled graduation log entry in
 `distilled-graduations-log-2026-05-14.md`.
 
+## Amendment (2026-12-02): the default session entry
+
+`start-right-team` is the default session entry for a solo session as well as
+a team, and the single-agent skill `start-right-quick` is retired. The owner
+directed it: start right is almost always the team skill, which already
+handles a session of one. The team skill carries a solo mode that runs the
+shared grounding and the comms monitor and suspends the steps that serve a
+peer. `start-right-thorough` stays, alone for a solo session and added to the
+team skill for a coordinated one. Decision 1 below stands as written.
+
 ## Context
 
 Recent multi-agent P8 work showed that a team can move faster and safer when

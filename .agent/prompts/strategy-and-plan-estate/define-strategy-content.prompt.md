@@ -21,7 +21,7 @@ questions, and structure; the **owner shapes the product-strategy substance**.
 
 ## Ground first (read end-to-end, first-hand — gate every claim on having read its source)
 
-1. [`.agent/directives/AGENT.md`](../../directives/AGENT.md) and apply `/oak-start-right-quick`
+1. [`.agent/directives/AGENT.md`](../../directives/AGENT.md) and apply `/oak-start-right-team`
    (identity, rules).
 2. Controlling plan
    [`vision-strategy-and-plan-estate.plan.md`](../../plans-backlog-2026-07/product-development-governance/vision-strategy-and-plan-estate.plan.md)

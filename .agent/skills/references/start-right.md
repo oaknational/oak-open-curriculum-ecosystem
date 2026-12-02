@@ -3,7 +3,7 @@ prompt_id: start-right
 title: 'Start Right: the shared grounding'
 type: workflow
 status: active
-last_updated: 2026-09-29
+last_updated: 2026-12-02
 ---
 
 # Start Right: the shared grounding
@@ -452,6 +452,21 @@ else
   || echo "SEEDING FAILED: inspect the failed step above — do not proceed on a half-seeded substrate"
 fi
 ```
+
+## Apply and Report
+
+Reading is not the end of grounding. Whichever start-right skill loaded this file:
+
+1. Turn what was read into commitments for the session: the [Guiding Questions](#guiding-questions),
+   [Commit](#commit) and [Generated Files](#generated-files) among them, and the live claims,
+   comms and git state checked before any edit or commit-window activity.
+2. Tell the user, briefly, that the grounding was applied and which commitments are in force.
+3. Where intent is unclear, settle the first step with the user before committing to a major
+   implementation path.
+4. Put re-grounding checkpoints in any plan that is not trivial, so the session re-reads the
+   foundation files and recommits to them.
+5. If a file this workflow names is missing or unreadable, report its exact path, apply every
+   directive that is available, and ask the user whether to proceed or to supply the file.
 
 ## Practice Box
 

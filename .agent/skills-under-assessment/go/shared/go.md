@@ -19,7 +19,7 @@ Read ALL of this document, then carry out the [Action](#action).
 ## Ground Yourself
 
 Read
-[start-right-quick shared workflow](../../../skills/references/start-right.md)
+[shared start-right grounding](../../../skills/references/start-right.md)
 and follow all instructions in that file and in the files it leads to (rules,
 testing strategy, schema-first execution).
 
@@ -37,7 +37,7 @@ active claims/comms.
 
 See [`.agent/memory/operational/README.md`](../../../memory/operational/README.md) for the authority
 order and contracts. Operational memory is the sole continuity-state host;
-general session entry is `start-right-quick`, not a prompt.
+general session entry is `start-right-team`, not a prompt.
 
 If your current task is driven by a plan collection, also read the relevant
 collection `README.md` and `roadmap.md`, then:
@@ -50,7 +50,7 @@ discoverable.
 
 For MCP App work, start from these three surfaces in order:
 
-1. `start-right-quick`
+1. The shared start-right grounding (`.agent/skills/references/start-right.md`)
 2. `.agent/memory/operational/repo-continuity.md`
 3. the active MCP App plan set
 
@@ -97,7 +97,7 @@ trigger checklist says deep convergence is due.
   items should be prefixed with `QUALITY-GATE:` and happen reasonably
   often.
 - Periodically include a `GROUNDING:` task to re-read this document
-  and the [start-right-quick shared workflow](../../../skills/references/start-right.md), ensuring your
+  and the [shared start-right grounding](../../../skills/references/start-right.md), ensuring your
   todo list stays relevant and aligned with the plan.
 - Every fourth `REVIEW:` should be a **holistic review** invoking
   multiple sub-agents to assess overall coherence.

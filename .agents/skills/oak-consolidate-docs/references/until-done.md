@@ -10,7 +10,7 @@ exact report of what is not done. The consolidation step of a session close,
 and the graduation of one entry, are the skill body's work and do not take
 this pass.
 
-Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps start-right-quick and the consolidate-docs steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
+Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the shared start-right grounding and the consolidate-docs steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
 
 ## Purpose
 
@@ -88,7 +88,7 @@ Never chase fitness functions, they are a signal, not a goal. Caring for underst
 Before substantive work:
 
 1. Read and apply
-   `start-right-quick` (`.agent/skills/start-right-quick/SKILL-CANONICAL.md`). Where the
+   the shared start-right grounding (`.agent/skills/references/start-right.md`). Where the
    claims registry or the stream shows another live seat, read and apply
    `start-right-team` (`.agent/skills/start-right-team/SKILL-CANONICAL.md`) in its place
    (watcher first).

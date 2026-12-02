@@ -26,7 +26,7 @@ existence at multi-session scope, not before).
 
 - Branch: `feat/graph-tooling-tidyup` (shared working branch, unpushed —
   pushing is the owner's call).
-- Invocation pointer: `start-right-quick`, then this record.
+- Invocation pointer: `start-right-team`, then this record.
 - Owning plans:
   - [`schema-change-minimal-adaptation.plan.md`](../../../../plans-backlog-2026-07/sdk-and-mcp-enhancements/current/schema-change-minimal-adaptation.plan.md)
     — owner-ratified ("yes to all", 2026-06-03); queued, executes after or

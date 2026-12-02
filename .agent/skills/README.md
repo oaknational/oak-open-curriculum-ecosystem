@@ -33,10 +33,13 @@ directory at this root that holds no skill:
   walk past it: its files are neither a skill nor an error. A
   `SKILL-CANONICAL.md` placed in it, or up to two levels below, is refused
   by the adapter generator, because no harness would load it.
-- **What it does not do.** It is not copied into the adapters or into a
-  skill-evaluation plugin; only a skill's own `references/` folder is. A
-  skill whose evaluations must read a shared document needs that carriage
-  added first.
+- **What it does not do.** It is not copied into the adapters, and a
+  document cited by its root path is not carried into a skill-evaluation
+  plugin. Cite by root path, never by a relative link: the evaluation
+  runner reads a relative link into any `references/` directory as a
+  sibling skill's reference and would carry the file under the wrong name.
+  A skill whose evaluations must read a shared document needs that
+  carriage designed first.
 
 The canonical definitions here group by concern (a family directory per
 concern — cognition, change-custody, knowledge, orientation, planning,

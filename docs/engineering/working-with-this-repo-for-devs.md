@@ -38,11 +38,10 @@ gates enforce the standards regardless of who — or what — wrote the change.
 
 Open an agent session (Claude Code and Codex have the deepest integration today; every
 adapter listed in [CONTRIBUTING.md](../../CONTRIBUTING.md) works)
-and start with a start-right skill. The three options are:
+and start with a start-right skill. The two options are:
 
-- `/oak-start-right-quick` - Ground a solo session before work
-- `/oak-start-right-thorough` - Ground a deep session before work
-- `/oak-start-right-team` - Ground an agent intended to be part of a coordinated multi-agent session
+- `/oak-start-right-team` - Ground a session before work, solo or as part of a coordinated multi-agent session
+- `/oak-start-right-thorough` - Ground a deep session before work; on its own for solo work, with the team skill for a coordinated session
 
 The start-right skill grounds the agent in the repo's rules, memory, active claims, comms (for teams),
 and git state before it acts.
@@ -52,7 +51,7 @@ Examples:
 ### Solo Session
 
 ```text
-/oak-start-right-quick find the most frequent user-impact bug from Sentry,
+/oak-start-right-team find the most frequent user-impact bug from Sentry,
 create a plan for resolving it, then execute it
 ```
 
@@ -176,9 +175,8 @@ platform adapters alongside (for example `.claude/skills/`); these are the every
 
 | Command                     | What it does                                            |
 | --------------------------- | ------------------------------------------------------- |
-| `/oak-start-right-quick`    | Ground a solo session before work                       |
+| `/oak-start-right-team`     | Ground a session, solo or in a team                     |
 | `/oak-start-right-thorough` | Ground a deep session before work                       |
-| `/oak-start-right-team`     | Ground a coordinated multi-agent session                |
 | `/oak-under-the-hood`       | Orientation lens — answers, overviews, or a guided tour |
 | `/oak-wrap`                 | Safe closeout at every session end                      |
 | `/oak-gates`                | Run all quality gates and fix issues                    |

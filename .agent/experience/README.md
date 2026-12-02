@@ -29,7 +29,7 @@ This directory provides a Chronos time bridge between Kairos time sessions. The 
 Use this as a fast ritual to preserve and extend continuity across sessions.
 
 1. Ground on primary references
-   - Read: [start-right-quick](../skills/references/start-right.md)
+   - Read: [the shared start-right grounding](../skills/references/start-right.md)
    - Read: [GO workflow](../skills-under-assessment/go/shared/go.md)
    - Read: [AGENT.md](../directives/AGENT.md)
    - Skim: [principles.md](../directives/principles.md), [orientation.md](../directives/orientation.md), [TypeScript practice](../../docs/governance/typescript-practice.md)

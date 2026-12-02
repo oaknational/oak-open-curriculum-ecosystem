@@ -150,8 +150,8 @@ $oak-start-right-team continue <thread-slug> from
 Treat this opener as a hypothesis until live grounding confirms it.
 ```
 
-Use `start-right-quick` or `start-right-thorough` instead when the session is
-not a team session. The continuation record owns current facts; the skill owns
+`start-right-team` serves a solo session too; high-risk work uses
+`start-right-thorough`. The continuation record owns current facts; the skill owns
 the routing behaviour. Keep volatile state, live commit ids, branch state, next
 safe step, and team expectation in the record rather than copying them into a
 chat opener or permanent skill text.

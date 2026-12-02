@@ -1,6 +1,6 @@
 # ADR-150: Continuity Surfaces, Session Handoff, and Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17)
+**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02)
 **Date**: 2026-04-02 (amended 2026-04-20 — §3 abstracted from
 prompt-host to canonical repo-local surface; §4 generalised; Rationale
 and Consequences language aligned to the amendment per OAC Phase 4.3;
@@ -17,6 +17,10 @@ doctrine carried forward in the parallel PDR-011 amendment)
 
 ## Amendment Log
 
+- **2026-12-02 — §4 names the shared start-right grounding.** The
+  session-entry skill §4 named, `start-right-quick`, was retired at the
+  owner's direction. §4 now names the grounding that skill loaded,
+  `.agent/skills/references/start-right.md`. Doctrine unchanged.
 - **2026-04-20** (OAC Phase 4.3): §3 rewritten to abstract the continuity
   contract from the session-continuation prompt to a canonical repo-local
   surface whose exact path is host-local. §4 generalised from "the active
@@ -266,9 +270,9 @@ continuity state.
 ### 4. `GO` is a mid-session execution cadence
 
 Retain `GO` as a complementary execution workflow. It starts from
-`start-right-quick`, the canonical continuity surface (plus the relevant
-workstream brief it links to), and the active plan set for the current
-lane.
+three things: the shared start-right grounding; the canonical continuity
+surface, with the relevant workstream brief it links to; and the active plan
+set for the current lane.
 
 It is not a handoff surface. Session closeout goes through `wrap` (which runs
 `session-handoff`; amended 2026-07-28). Deep convergence goes through

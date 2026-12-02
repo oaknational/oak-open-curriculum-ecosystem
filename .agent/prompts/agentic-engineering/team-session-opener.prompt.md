@@ -14,7 +14,7 @@ sequencing, acceptance, and validation>`
 ## Entry ritual (every seat, before any other move)
 
 1. Run [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md) (Director seat) or
-   [`start-right-quick`](../../skills/references/start-right.md) (implementer
+   [the shared start-right grounding](../../skills/references/start-right.md) (implementer
    seats), end to end — First Moves order is non-negotiable (watcher, heartbeat, team-start
    broadcast, coordination, claims).
 2. **Single-identity check.** Run the PDR-027 identity preflight and confirm your identity

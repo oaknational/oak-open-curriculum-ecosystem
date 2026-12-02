@@ -9,7 +9,7 @@ collaboration plan.
 Before implementation starts, name how the work will pass through these
 touch points:
 
-1. **Session entry** — run `start-right-quick` or `start-right-thorough`,
+1. **Session entry** — run `start-right-team` or `start-right-thorough`,
    read active claims, recent collaboration log entries, and relevant
    decision-thread files.
 2. **Work-shape declaration** — record the smallest sufficient plan

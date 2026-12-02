@@ -1,6 +1,6 @@
 ---
 name: oak-start-right-team
-description: "Ground a coordinated multi-agent session and run the team bootstrap: watcher, heartbeat, team-start report, then the claim. Use when a team is starting, re-grounding or choosing responsibilities. Not for a solo session (start-right-quick)."
+description: "Ground a session and run the team bootstrap: watcher, heartbeat, team-start report, then the claim. Use at every session start, solo or in a team, and when a team re-grounds or chooses responsibilities. High-risk work adds start-right-thorough."
 ---
 
 # Start Right Team (Claude Code)
