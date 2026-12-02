@@ -104,7 +104,7 @@ into the permanent record):
   use all appropriate skills", which the Director read as a direction and
   not a deadline, every door keeping its full process). A non-draft
   PR is its seat's landing priority over starting the next unit; drafts are
-  inventory a seat may hold; the count is reported at every wrap and acted
+  inventory a seat may hold; the count is reported at every checkpoint and acted
   on at every boundary — merged when green and clean, closed with its
   reason, or owned with a named seat and a next step.
 - **A review lane's deliverable is the review ON the PR, and a review of a PR
@@ -138,7 +138,7 @@ into the permanent record):
   day): "work sitting on a branch is not 'preserved', merged work is preserved,
   if it is valuable we find a way to merge it, if not we delete it." A branch
   is a decaying claim, not a home; "frozen for reference", "parked" and "kept
-  for pickup" are not dispositions. At a seat's closeout a wrap-mandated
+  for pickup" are not dispositions. At a seat's closeout a checkpoint-mandated
   tracked artefact reaches its safety floor as an open DRAFT PR (remote,
   discoverable, merge-vehicle attached) — never local preservation — and the
   draft still owes a merge-or-delete disposition afterwards.

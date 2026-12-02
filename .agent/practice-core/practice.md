@@ -192,8 +192,8 @@ while the work goes on.
 **Graduation** refines what the first two acts captured into mechanisms,
 skills, rules, guidance, patterns and decision records, placing general
 knowledge in the Practice and host-specific knowledge in the host. The first
-two acts belong to every session; graduation runs when its triggers fire,
-and then runs until done.
+two acts belong to every session; graduation runs when its triggers fire:
+as a bounded pass at a session's close, or as a dedicated pass run until done.
 
 Knowledge curation is not administrative overhead around that loop. It is the
 Practice's autonomic learning function: the substrate prompts agents to capture,
