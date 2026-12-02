@@ -339,7 +339,7 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
     refs, the successor's draft PR open, field notes and seated block current —
     with monitors up and the
     seat live. A terminal boundary (seat or session ending) is
-    [`wrap`](../wrap/SKILL-CANONICAL.md)'s moment instead, which this
+    [`checkpoint`](../checkpoint/SKILL-CANONICAL.md)'s moment instead, which this
     skill never substitutes for.
 
 ## Related surfaces

@@ -1,7 +1,7 @@
 # Ephemeral-to-Permanent Homing
 
 **Shared operational methodology.** Not a standalone workflow. Referenced by
-[`session-handoff`](../../skills/wrap/references/session-handoff.md)
+[`session-handoff`](../../skills/checkpoint/references/session-handoff.md)
 (session-scoped sweep, especially platform-specific entry points) and
 [`consolidate-docs`](../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md)
 (thread-scoped deep sweep across napkin, distilled.md, plans, platform
@@ -142,7 +142,7 @@ phrasings — *"budget consumed"*, *"out of scope"*, *"for later"*,
 
 ## Related
 
-- [`session-handoff`](../../skills/wrap/references/session-handoff.md) —
+- [`session-handoff`](../../skills/checkpoint/references/session-handoff.md) —
   session-scoped caller; sweeps the session's drift surfaces (especially
   platform entry points).
 - [`consolidate-docs`](../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md) —

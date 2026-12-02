@@ -70,7 +70,7 @@ remains background.
     [`watcher-stops-after-three-quiet-periods`](../../rules/watcher-stops-after-three-quiet-periods.md)
     says a solo seat does not arm the watcher);
   - runs the gates on an inherited dirty tree itself;
-  - is its own closeout owner and closes with `wrap`;
+  - is its own closeout owner and closes with `checkpoint`;
   - takes a blocker to the user, there being no one on comms;
   - re-reads the registry and the stream at each natural boundary, and
     when a peer appears runs the team mode that fits, First Moves
@@ -955,7 +955,7 @@ verbatim let a takeover meet no surprise and reverse within two minutes
 run on its behalf.
 
 Non-closeout agents provide a boundary-scoped synthesis instead of running the
-full `wrap` closeout (which carries `session-handoff`):
+full `checkpoint` closeout (which carries `session-handoff`):
 
 ```text
 Team member closeout:

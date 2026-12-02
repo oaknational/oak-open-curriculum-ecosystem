@@ -286,7 +286,7 @@ merges and was unsure of the names when he wrote this.
 | Stage | What it is | Today's skills |
 | --- | --- | --- |
 | Continuous record | Autonomous recording of immediate information | `napkin` |
-| Invoked capture | The entry point for rough, immediate understanding | `wrap`, `session-handoff`, `knowledge-safety-sweep` |
+| Invoked capture | The entry point for rough, immediate understanding | `checkpoint` (named `wrap` until 2026-12-02), with its `session-handoff` and `knowledge-safety-sweep` references |
 | Refinement | Raw understanding refined into mechanisms, skills, rules, guidance, patterns, sub-agents and directives; general knowledge to the Practice, repository-specific knowledge to the repository; ADRs and PDRs | `consolidate-docs`, `consolidate-until-done`, with running to completion as the acceptance criterion |
 
 The agent then put three questions to the owner, numbered: (1) the
@@ -425,7 +425,10 @@ repoints each reader. Each step is its own small pull request.
    section. A grounding step inside another procedure reads the shared
    grounding directly, so it starts no watcher or heartbeat.
 4. Renames of the three knowledge-loop skills, last: `napkin` and `wrap`
-   are named in rules, directives, hooks and settings.
+   are named in rules, directives, hooks and settings. Done for two of the
+   three (agent, 2026-12-02): `napkin` is `field-notes` and `wrap` is
+   `checkpoint`. Where this plan names `wrap` elsewhere, it means the skill
+   now called `checkpoint`.
 5. The cognition overhaul and the collaboration overhaul, each its own
    piece of work.
 
@@ -517,8 +520,9 @@ and serves a fixed list of body sections
 skill's description is not served and can be rewritten like any other. Two
 limits hold. The title heading is served, so it stays as written. A new
 heading must be listed as served or excluded, or generation fails. The
-served text also names `oak-wrap`, so the rename of that skill changes
-served content and its pull request regenerates it.
+served text also named `oak-wrap`, so the rename of that skill changed
+served content: it now names `oak-checkpoint`, regenerated in the rename's
+pull request.
 
 ## Why this shape (first principles, not cowpath)
 

@@ -197,7 +197,7 @@ Two loops exist, and they are not the same.
 
 ### Lightweight Continuity Loop
 
-Every session closes with `wrap` (owner ruling 2026-07-28), which runs
+Every session closes with `checkpoint` (owner ruling 2026-07-28), which runs
 `session-handoff` as its continuity component.
 
 The component's responsibilities are deliberately narrow:
@@ -286,7 +286,7 @@ relevant thread record, and the active plan set. The `go` workflow, which
 built this cadence by hand, is not loaded; it is held at
 `.agent/skills-under-assessment/go/`.
 
-Close every session with `wrap` (which runs `session-handoff`). Use
+Close every session with `checkpoint` (which runs `session-handoff`). Use
 `consolidate-docs` only when the trigger checklist says deep
 convergence is due.
 

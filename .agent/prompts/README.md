@@ -14,7 +14,7 @@ and
 its ritual moved to
 [the shared start-right grounding](../skills/references/start-right.md)
 (session open) and
-[`session-handoff`](../skills/wrap/references/session-handoff.md) (session close).
+[`session-handoff`](../skills/checkpoint/references/session-handoff.md) (session close).
 Live state lives in
 [`.agent/memory/operational/`](../memory/operational/). Remaining
 prompts below are domain-specific handover briefs for focused work.

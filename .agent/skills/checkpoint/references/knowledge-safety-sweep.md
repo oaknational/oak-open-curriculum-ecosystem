@@ -1,6 +1,6 @@
 # Knowledge safety sweep
 
-A reference of the `wrap` skill: the capture that does not close the seat.
+A reference of the `checkpoint` skill: the capture that does not close the seat.
 Read it in full, and run it alone, when the seat stays live: at the owner's
 word, at compaction risk, before a risky operation, or when a
 knowledge-heavy arc completes mid-session. A session end is wrap's own
@@ -9,7 +9,7 @@ programme, in the skill body.
 Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
 
 **Governance**: extracts the deep loss-scan from
-`session-handoff` (`.agent/skills/wrap/references/session-handoff.md`) (its context-loss scan and metaloss
+`session-handoff` (`.agent/skills/checkpoint/references/session-handoff.md`) (its context-loss scan and metaloss
 exploration) and `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) (its conservation
 discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 from the
 Resonance estate (a private sibling Practice repo — no public upstream URL exists; source
@@ -26,7 +26,7 @@ temporary surfaces.
 
 - The owner asks for a knowledge safety sweep (or equivalent: "what would be lost?").
 - A compaction or an owner-called handoff approaches and the seat is NOT closing
-  (a closing seat runs `wrap`; an owner-called mid-cycle handoff runs PDR-063).
+  (a closing seat runs `checkpoint`; an owner-called mid-cycle handoff runs PDR-063).
 - A risky operation is imminent (host change, large refactor of memory surfaces, an operation
   that could kill the session).
 - A knowledge-heavy arc completes mid-session (a design settled in chat, an owner ruling given

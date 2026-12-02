@@ -21,7 +21,7 @@ entries reaching stability, field notes reaching their rotation threshold,
 Practice Core drifting from current practice, fitness pressure
 accumulating. Session-scoped capture (surprises, ADR/PDR
 candidates, subjective experience) belongs to
-[`session-handoff`](../../wrap/references/session-handoff.md) and fires
+[`session-handoff`](../../checkpoint/references/session-handoff.md) and fires
 every session. This workflow is the **distil-and-graduate edge** of
 the capture → distil → graduate → enforce pipeline.
 
@@ -34,8 +34,8 @@ cross-session convergence is due.
 Deep convergence workflow. This is **not** the default end-of-session flow.
 
 Use this workflow only when one or more triggers hold. If none apply, the
-session still closes through [`wrap`](../../wrap/SKILL-CANONICAL.md), whose
-[`session-handoff`](../../wrap/references/session-handoff.md) component runs
+session still closes through [`checkpoint`](../../checkpoint/SKILL-CANONICAL.md), whose
+[`session-handoff`](../../checkpoint/references/session-handoff.md) component runs
 without this deep pass.
 
 ## Approach
@@ -154,7 +154,7 @@ Read that methodology before steps 1, 3, 7, and 10 — it carries the
 destinations table, the entry-point sweep rule, and the
 deferral-honesty discipline that this workflow's homing actions all
 defer to. The session-scoped counterpart is
-[`session-handoff` step 6d](../../wrap/references/session-handoff.md),
+[`session-handoff` step 6d](../../checkpoint/references/session-handoff.md),
 which sweeps platform-specific entry points (`CLAUDE.md`, `AGENTS.md`,
 `GEMINI.md`, `skills.md`, etc.) at every session close.
 

@@ -85,10 +85,10 @@ Habits worth forming:
   form `AgentName - intent`, `AgentName - Director`, `AgentName - Implementer`, `AgentName - Implementer: subject`,
   etc. Named sessions make a busy window navigable, and make it far easier to find the session later.
 - **Set the colour of the session** — if the AI harness allows, use `/color` to set the colour of the session; it makes navigation in teams easier.
-- **Close with a handoff** — Use `/oak-wrap` at the end of every session. This scans the session context for all relevant information and writes it to memory in the repo, ensuring future sessions can both continue the work and learn from the session.
+- **Close with a handoff** — Use `/oak-checkpoint` at the end of every session. This scans the session context for all relevant information and writes it to memory in the repo, ensuring future sessions can both continue the work and learn from the session.
 
 Session open and close are the agents' required ritual: they are bound to ground before
-acting and to hand off before stopping. Invoking the bookends `/oak-start-right-*` and `/oak-wrap` helps them do it.
+acting and to hand off before stopping. Invoking the bookends `/oak-start-right-*` and `/oak-checkpoint` helps them do it.
 
 After a long session, or several smaller ones, you will need to run a dedicated
 consolidation session to make sure the lessons learned are captured and durable. Start a
@@ -178,7 +178,7 @@ platform adapters alongside (for example `.claude/skills/`); these are the every
 | `/oak-start-right-team`     | Ground a session, solo or in a team                     |
 | `/oak-start-right-thorough` | Ground a deep session before work                       |
 | `/oak-under-the-hood`       | Orientation lens — answers, overviews, or a guided tour |
-| `/oak-wrap`                 | Safe closeout at every session end                      |
+| `/oak-checkpoint`           | Safe closeout at every session end                      |
 | `/oak-gates`                | Run all quality gates and fix issues                    |
 | `/oak-commit`               | Well-formed conventional commit with validation         |
 | `/oak-pr-lifecycle`         | Open a PR and shepherd it to a truly green merge        |

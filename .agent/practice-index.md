@@ -156,13 +156,13 @@ implementations of portable doctrine. Canonical files live under
 
 | Workflow (canonical) | Cited by Core | Concept implemented |
 | --- | --- | --- |
-| [`session-handoff`](skills/wrap/references/session-handoff.md) | PDR-026 §Deferral-honesty discipline (close ritual) | Per-session landing-evidence ritual |
+| [`session-handoff`](skills/checkpoint/references/session-handoff.md) | PDR-026 §Deferral-honesty discipline (close ritual) | Per-session landing-evidence ritual |
 | [`consolidate-docs`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md) | PDR-026 §Deferral-honesty discipline + PDR-042 §Decision (the Learning-Preservation doctrine the gate enforces) | Cross-session consolidation workflow that surfaces deferrals and graduates substance |
 | [`consolidate-docs § Learning Preservation Overrides Fitness Pressure`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#learning-preservation-overrides-fitness-pressure) | PDR-042 (the doctrine the signal-distinguishing pre-action gate enforces) | Compression of substance to fit fitness limits is forbidden |
 | [shared start-right grounding](skills/references/start-right.md) | PDR-026 §Notes (target-at-open ritual) | Session-entry workflow carrying landing-target ritual |
 | [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md) | The Core's `start-right-quick` (bootstrap skill table and default session entry) | In this host the default session entry is `start-right-team`, solo included; the grounding the Core's skill names is the shared start-right grounding |
 | [`visual-verification`](skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md) | PDR-138 §Decision (proof classes and decision moments) | Producing and reading rendered proof at design decision moments |
-| [`session-handoff`](skills/wrap/references/session-handoff.md) | PDR-026 §Notes (landed-at-close ritual) | Session-close workflow carrying landing-evidence ritual |
+| [`session-handoff`](skills/checkpoint/references/session-handoff.md) | PDR-026 §Notes (landed-at-close ritual) | Session-close workflow carrying landing-evidence ritual |
 
 ### Plans cited by Practice Core
 
@@ -224,7 +224,7 @@ Canonical skills live under [`skills/`](skills/), each at
 
 | Skill family              | Skills                                                                                                                                                                                                              |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Session entry and exit    | `start-right-team`, `start-right-thorough`, `wrap`                                                                                                                    |
+| Session entry and exit    | `start-right-team`, `start-right-thorough`, `checkpoint`                                                                                                                    |
 | Cognition                 | `cognition/metacognition`, `reason`, `concept-exploration`, `free-play`, `proportionality`, `retrospective`, `cricket`, `parallax` and its siblings                                                                 |
 | Knowledge                 | `knowledge/field-notes`, `consolidate-docs`                                                                    |
 | Change custody            | `change-custody/commit`, `gates`, `pr-lifecycle`, `semantic-merge`, `complex-merge`                                                                       |
@@ -299,7 +299,7 @@ at-a-glance channel register lives in
 [`memory/executive/agent-collaboration-channels.md`](memory/executive/agent-collaboration-channels.md).
 `start-right` reads collaboration state before edits, the commit skill
 opens/closes `git:index/head` claims before staging or committing,
-`wrap`'s session handoff closes the agent's own active state, and
+`checkpoint`'s session handoff closes the agent's own active state, and
 `consolidate-docs` audits stale or unresolved entries.
 
 Operational questions that are non-urgent, not cheaply answerable, and not
@@ -417,7 +417,7 @@ Representative execution surfaces:
 
 | Surface               | Canonical location                                      | Representative entries                                                                                                                                                                                                                                                                                                                                                                          | Purpose                                                       |
 | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Skills                | [`.agent/skills/`](skills/)                             | [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md), [`start-right-thorough`](skills/start-right-thorough/SKILL-CANONICAL.md), [`wrap`](skills/wrap/SKILL-CANONICAL.md), [`gates`](skills/change-custody/gates/SKILL-CANONICAL.md), [`plan`](skills/planning/plan/SKILL-CANONICAL.md), [`consolidate-docs`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md), [`metacognition`](skills/cognition/metacognition/SKILL-CANONICAL.md), [`field-notes`](skills/knowledge/field-notes/SKILL-CANONICAL.md), [`commit`](skills/change-custody/commit/SKILL-CANONICAL.md) | User-invoked workflows and on-demand expertise                |
+| Skills                | [`.agent/skills/`](skills/)                             | [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md), [`start-right-thorough`](skills/start-right-thorough/SKILL-CANONICAL.md), [`checkpoint`](skills/checkpoint/SKILL-CANONICAL.md), [`gates`](skills/change-custody/gates/SKILL-CANONICAL.md), [`plan`](skills/planning/plan/SKILL-CANONICAL.md), [`consolidate-docs`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md), [`metacognition`](skills/cognition/metacognition/SKILL-CANONICAL.md), [`field-notes`](skills/knowledge/field-notes/SKILL-CANONICAL.md), [`commit`](skills/change-custody/commit/SKILL-CANONICAL.md) | User-invoked workflows and on-demand expertise                |
 | Session prompts       | [`.agent/prompts/`](prompts/)                           | Domain-specific handover briefs only (e.g. `gt-review.md` (`./prompts/archive/gt-review.md`), `semantic-search/semantic-search.prompt.md` (`prompts/semantic-search/semantic-search.prompt.md`)). General session orientation is no longer prompt-hosted — see [`orientation.md`](directives/orientation.md) and [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md).                                                     | Stateful session entry points tied to active plans or domains |
 
 ## Artefact Directories

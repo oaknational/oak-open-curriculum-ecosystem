@@ -90,5 +90,5 @@ selection function, and explicit custody for late residue.
   verbatim (not by live pointer) in the dated archive
   `.agent/memory/active/archive/napkin-2026-07-14.md` — Sloop holds Lagoon (13 July 2026), Cedar
   rides Undergrowth (14 July 2026), and Galleon calls Channel (14 July 2026).
-- `.agent/skills/wrap/references/session-handoff.md` step 6e.2, which makes the context-holder's
+- `.agent/skills/checkpoint/references/session-handoff.md` step 6e.2, which makes the context-holder's
   loss scan non-delegable and requires loss and metaloss findings to reach the napkin.
