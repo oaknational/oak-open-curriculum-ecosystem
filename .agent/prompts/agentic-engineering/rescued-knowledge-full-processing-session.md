@@ -14,7 +14,7 @@ Not doctrine; a pasteable opener. -->
 
 ## Paste this
 
-/oak-consolidate-until-done
+/oak-consolidate-docs until done
 
 You are opening a **dedicated knowledge-curation session**. The goal is the next
 tier-E batch(es) of **ws1d in

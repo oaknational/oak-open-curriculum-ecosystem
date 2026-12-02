@@ -8,9 +8,9 @@ every live consolidation/docs buffer is either item-dispositioned (graduated /
 rejected / duplicate) or a visible decision-debt entry with a named blocker. This is a single-agent session: do not spawn parallel agents and do
 not allow another agent to repair the same material independently.
 
-Use $oak-start-right-quick, $oak-consolidate-until-done, and
-$oak-consolidate-docs. Re-read
-.agent/skills/knowledge/consolidate-until-done/SKILL-CANONICAL.md first. Mode is
+Use $oak-start-right-quick and $oak-consolidate-docs (its dedicated pass, run
+until done). Re-read
+.agent/skills/knowledge/consolidate-docs/references/until-done.md first. Mode is
 dedicated-knowledge-curation.
 
 Core rule: fitness output is routing evidence only. Completion requires real

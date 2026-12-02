@@ -1,7 +1,7 @@
 ---
 name: consolidate-docs
 classification: active
-description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the napkin at rotation, Practice Core drift. Use at a session close when its gate fires, or in a curation pass. Not for session capture (session-handoff)."
+description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the napkin, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (session-handoff)."
 ---
 
 # Consolidate Docs
@@ -132,6 +132,18 @@ when the knowledge the pass touched lives in its highest-impact home (verified b
 reading the content) and every drainable buffer item is dispositioned — never
 because a fitness number reached a target. A residual signal at rest is reported,
 not chased.
+
+### The dedicated pass run until done
+
+When the owner starts or resumes a dedicated consolidation ("consolidate until
+done", "drain the buffers", "finish the consolidation"), the mode is
+`dedicated-knowledge-curation` and the pass is held to the completion contract
+in [`references/until-done.md`](references/until-done.md): the owner's measure
+of done sets the scope, the seat reads every source itself, and the pass ends
+when the proof exists or with an exact report of what is not done. Read that
+reference in full before the first step. It adds grounding, a completion
+contract, forbidden anti-patterns, a work loop and a closeout shape around the
+steps below; it replaces none of them.
 
 ## Cardinal Rule: Plans, Memory, Logs, Events, and Entry Points Are Not Documentation
 

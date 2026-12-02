@@ -138,7 +138,7 @@ embedded here in the doctrine it enacts):
    is not the block and the understanding that makes a lesson homeable is formed only in the
    reading. The join checks (every cross-reference resolves, every id occurs once, a status
    stated in another entry agrees) run at the seams between pieces; the split method and its
-   checks are `consolidate-until-done` step 7.
+   checks are step 7 of the dedicated pass (`consolidate-docs`, `references/until-done.md`).
 2. **Route by disposition.** Finished and insight-homed → the entry joins the range to
    archive, but *verify the home holds it first* (the `verify-dont-trust` rule; "it's
    all homed" is a convenient claim to check, not trust). Finished and un-homed → route
