@@ -466,6 +466,15 @@ moving and the check is the plain one: no more than 35.
   with it. Both sit under `.agent/plans-backlog-2026-07/`. The owner's
   choice: retarget each at `start-right-team` or the shared grounding, or
   retire it.
+- **The record keeps the name napkin; only the skill is `field-notes`.** The
+  owner's words were "the napkin skill which also needs renaming". The
+  skill was renamed on 2026-12-02. The record it keeps,
+  `.agent/memory/active/napkin.md`, the rule `napkin-always-active` and the
+  word for the record are unchanged: the word is in over 1,200 files,
+  among them 41 Practice Core decision records, and Practice Core's
+  verification check 8 and PDR-026 speak of a "napkin skill". The owner's
+  choice: leave the record's name, or rename it too, which needs the Core
+  amended.
 - **Practice Core still names `start-right-quick`.** `practice-bootstrap.md`
   lists it in its skill table by path and calls it "the default session
   entry point"; `practice-verification.md` has a check that the

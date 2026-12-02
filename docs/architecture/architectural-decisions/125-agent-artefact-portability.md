@@ -310,7 +310,7 @@ Rules have two conceptually distinct layers:
 
 2. **Activation triggers** (`.cursor/rules/*.mdc`, entry-point chains) — platform-specific mechanisms that determine _when_ and _how_ policies surface during a session. These are not thin wrappers for `principles.md` in the way command wrappers point at commands. They are a separate artefact type: a trigger mechanism that activates specific policies, directives, or skills at the right moment.
 
-Some triggers activate policies from `principles.md` via a canonical rule (e.g., `apply-architectural-principles.mdc` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., `invoke-code-experts.mdc` → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., `napkin-always-active.mdc` → `.agent/rules/napkin-always-active.md` → `.agent/skills/knowledge/napkin/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
+Some triggers activate policies from `principles.md` via a canonical rule (e.g., `apply-architectural-principles.mdc` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., `invoke-code-experts.mdc` → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., `napkin-always-active.mdc` → `.agent/rules/napkin-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
 
 #### Many-to-One Consolidation Pattern
 
@@ -362,7 +362,7 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 | Trigger                          | What it activates                                                                                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                 |
-| `napkin-always-active`           | `.agent/rules/napkin-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/napkin/SKILL-CANONICAL.md`                |
+| `napkin-always-active`           | `.agent/rules/napkin-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`           |
 | start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), always loaded through `read-agent-md`; the former rule retired 2026-10-04 |
 | `follow-the-practice`            | Practice reading, which leads to skills                                                                                                           |
 | `invoke-code-experts`            | All registered reviewers via `.agent/memory/executive/invoke-code-experts.md`                                                                     |

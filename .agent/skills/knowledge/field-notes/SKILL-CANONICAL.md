@@ -1,17 +1,17 @@
 ---
-name: napkin
+name: field-notes
 classification: passive
-description: "Keep the napkin: record mistakes, corrections, surprises and what works as they happen, and read it with distilled.md before starting. Use in every session, from the first action. Not for graduating entries into permanent docs (consolidate-docs)."
+description: "Keep field notes as you work: record mistakes, corrections, surprises and what works in the napkin, and read it with distilled.md before starting. Use in every session, from the first action. Not for graduating entries (consolidate-docs)."
 ---
 
-# Napkin
+# Field Notes
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
 
 ## Applicability
 
-Maintain a per-repo napkin file at .agent/memory/active/napkin.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and napkin.md before doing anything. Write to the napkin continuously as you work. Log your own mistakes, not just user corrections.
+Keep field notes: the continuous, unprompted record of what a session learns as it happens. The record is the napkin. Maintain a per-repo napkin file at .agent/memory/active/napkin.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and napkin.md before doing anything. Write to the napkin continuously as you work. Log your own mistakes, not just user corrections.
 
 Maintain a per-repo markdown file that tracks mistakes, corrections,
 and patterns that work or don't. Read it before doing anything and

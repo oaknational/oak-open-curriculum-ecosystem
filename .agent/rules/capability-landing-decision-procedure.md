@@ -129,7 +129,7 @@ while the procedure's substance homes in the skill.
    in force lands as a skill plus a paired rule, declared as one
    landing, each half carrying a pointer to the other. Never
    improvise the binding. The estate's current always-active
-   bindings (`commit`, `napkin` — frontmatter improvisations on the
+   bindings (`commit`, `field-notes` — frontmatter improvisations on the
    retiring `classification` field) are this step's harm evidence,
    not its exemplar: each converges to a declared pair at its next
    touch.

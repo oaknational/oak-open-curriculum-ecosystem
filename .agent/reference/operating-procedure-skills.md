@@ -15,7 +15,7 @@ sends every commit to `commit`; `wrap` runs `retrospective`.
 Two consequences follow.
 
 - **The invocation count says nothing about it.** A session that reads the
-  file because a rule told it to makes no invocation. `napkin` is read every
+  file because a rule told it to makes no invocation. `field-notes` is read every
   session and is central to how the Practice learns; counting invocations
   would read it as unused.
 - **Its description is not what gets it used.** The instruction is. The
@@ -84,7 +84,7 @@ went on that reading.
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `metacognition` | a practice, not a procedure; directive `principles`; the shared start-right grounding; workflow `wrap` |
-| `napkin` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
+| `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
 | `pr-lifecycle` | rule `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right-team` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
 | `reason` | directive `metacognition`, `principles`; the shared start-right grounding; workflow `start-right-thorough`, `wrap` |

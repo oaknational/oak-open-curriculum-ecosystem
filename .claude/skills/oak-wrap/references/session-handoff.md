@@ -291,7 +291,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    **6a. Capture surprises and corrections.** Record any new
    surprises, corrections, or expectation failures from this
    session in `.agent/memory/active/napkin.md`. Use the structured
-   surprise format from the napkin skill.
+   surprise format from the `field-notes` skill.
 
    **6a.1. Conserve cross-session lessons in `distilled.md`.** Ask
    whether this session produced a behaviour-changing lesson that a

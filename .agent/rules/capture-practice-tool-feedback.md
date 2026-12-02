@@ -45,7 +45,7 @@ about an executive-memory catalogue or register.
 
 ## Related Surfaces
 
-- [napkin skill](../skills/knowledge/napkin/SKILL-CANONICAL.md) — active capture surface.
+- [`field-notes` skill](../skills/knowledge/field-notes/SKILL-CANONICAL.md) — keeps the napkin, the active capture surface.
 - [executive-memory drift rule](executive-memory-drift-capture.md) —
   required executive-plane tag guidance.
 - [agent-tools workspace](../../agent-tools/) — current host-local
