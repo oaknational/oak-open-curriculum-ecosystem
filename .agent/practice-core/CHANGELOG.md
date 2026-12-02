@@ -32,8 +32,11 @@ tag in both repositories; the other repository's slug is never written here
   continuity component are unchanged.
 - **What a receiving repository does:** the bootstrap table of skills a repository must
   provide now lists `checkpoint` and not `session-handoff`. A repository whose close skill
-  is `session-handoff` provides a `checkpoint` skill, by renaming that skill or by adding
-  one that runs it, and points its continuity contract at it. A link to
+  is `session-handoff` provides a `checkpoint` skill that runs the whole close PDR-011's
+  2026-07-28 amendment requires: work-safety verification, the continuity capture its
+  `session-handoff` does, conditional consolidation, and the context-loss scan repeated to
+  a fixed point. Renaming `session-handoff` alone is not enough. The `checkpoint` skill
+  points at the continuity host. A link to
   `practice.md#the-knowledge-flow` must become `#the-knowledge-loop`, and a link to
   `practice-bootstrap.md#connection-to-the-learning-loop` must become
   `#connection-to-the-knowledge-loop`.
