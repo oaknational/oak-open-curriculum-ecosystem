@@ -24,8 +24,10 @@ this skill body is only the invocation contract.
 
 1. Read `.agent/skills/start-right-thorough/shared/start-right-thorough.md`
    end to end.
-2. Follow the workflow's referenced reading order. Thorough grounding extends
-   the shared grounding; it does not replace live repo-continuity, thread,
+2. Follow the workflow's referenced reading order, which includes the shared
+   grounding (`.agent/skills/references/start-right.md`) read end to end, its
+   "Apply and Report" section and its solo test included. Thorough grounding
+   extends the shared grounding; it does not replace live repo-continuity, thread,
    active-claim, shared-comms, active-plan, and git-state checks with a
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying

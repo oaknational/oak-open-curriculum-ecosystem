@@ -42,10 +42,13 @@ remains background.
 
 - **solo**: no team is expected and no other live seat is observable. This
   is the ordinary case and the default session entry. A team is expected
-  when the owner, the opener or the thread's continuation record names a
-  team, a peer, a Director or a role; an expected team is never solo,
-  however quiet the registry. The seat is solo only while all three reads
-  of the claims registry and the comms stream show no other live seat:
+  when the owner or the opener names a team, a peer or a role for this
+  session, or live coordination has already assigned one; an expected team
+  is never solo, however quiet the registry. A team shape or a role in a
+  continuation record is a hint about an earlier session and not an
+  expectation (§Continuation Pointer Contract, item 4). The seat is solo
+  only while all three reads of the claims registry and the comms stream
+  show no other live seat:
   1. at grounding (Foundation step 3);
   2. again immediately before it records its claim;
   3. again straight after recording it, because seats opened at the same
@@ -54,7 +57,9 @@ remains background.
 
   A read that shows another live seat ends solo mode at once: the seat
   runs First Moves from the top, team-start report and wait included,
-  before any source edit. A solo seat:
+  before any source edit. It keeps the claim it already holds and widens
+  or narrows that one at move 7; it never opens a second claim for the
+  same work. A solo seat:
   - runs §"Non-Negotiable Foundation" in full;
   - records its claim and makes the rename suggestion;
   - arms no comms watcher and no heartbeat, posts no team-start report,
@@ -185,7 +190,8 @@ source of volatile truth.
    plans, and git status/log.
 4. Treat any team shape in the continuation record as a hint unless it is an
    owner instruction or live coordination has already assigned it. Solo work is
-   valid when no team has registered; a team may self-organise only after live
+   valid when no team has registered and the three reads of §Mode Selection's
+   solo mode show no other live seat; a team may self-organise only after live
    presence and coordination pressure are clear.
 5. Keep volatile facts out of chat openers and permanent skill text. The skill
    owns routing behaviour; the continuation record owns current thread facts.

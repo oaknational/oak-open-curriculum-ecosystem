@@ -55,8 +55,9 @@ the archived distilled graduation log entry in
 a team, and the single-agent skill `start-right-quick` is retired. The owner
 directed it: start right is almost always the team skill, which already
 handles a session of one. The team skill carries a solo mode that runs the
-shared grounding and the comms monitor and suspends the steps that serve a
-peer. `start-right-thorough` stays, alone for a solo session and added to the
+shared grounding, arms no comms watcher or heartbeat, and suspends the other
+steps that serve a peer; a seat tests whether it is solo before and after it
+records its claim. `start-right-thorough` stays, alone for a solo session and added to the
 team skill for a coordinated one. Decision 1 below stands as written.
 
 ## Context

@@ -217,8 +217,13 @@ consulted. When the session is playing a named coordination role
 the statusline session-shape indicators) can resolve the team shape from
 the registry; the vocabulary is open and honest-by-convention. If no
 entries other than your own exist and the comms log shows no live peer,
-the session is solo: record your claim and proceed without broadcasts
+the session is solo: record your claim, read the registry and the log once
+more straight after recording it (seats opened at the same moment see each
+other only then), and proceed without broadcasts
 (`use-agent-comms-log` §Scale ceremony to the audience; bootstrap fast-path).
+The solo test and what follows from it are stated once, in
+`.agent/skills/start-right-team/SKILL-CANONICAL.md` §Mode Selection; a seat
+entered through `start-right-thorough` alone applies the same test.
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a

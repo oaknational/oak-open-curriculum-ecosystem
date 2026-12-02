@@ -457,7 +457,7 @@ third-party vendor integrated.
 > See [Lifecycle Triggers component](../../../plans/templates/components/lifecycle-triggers.md)
 
 Work shape: **executable repo plan** (multi-cycle, multi-file refactor with a
-behaviour-bearing soft-fail change). Touch points: start-right-quick at session
+behaviour-bearing soft-fail change). Touch points: start-right-team at session
 open; active-claim on `agent-tools/src/claude/**` and the new
 `agent-tools/src/statusline/**` and `.claude/scripts/statusline-identity.mjs`;
 session-handoff if multi-session; consolidation at completion (WS8).
