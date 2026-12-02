@@ -174,17 +174,16 @@ Your assurance does not rest on trusting an agent's self-report:
 The full vocabulary lives in [`.agent/skills/`](../../.agent/skills/) (canonical) with
 platform adapters alongside (for example `.claude/skills/`); these are the everyday ones:
 
-| Command                     | What it does                                                        |
-| --------------------------- | ------------------------------------------------------------------- |
-| `/oak-start-right-quick`    | Ground a solo session before work                                   |
-| `/oak-start-right-thorough` | Ground a deep session before work                                   |
-| `/oak-start-right-team`     | Ground a coordinated multi-agent session                            |
-| `/oak-under-the-hood`       | Orientation lens — answers, overviews, or a guided tour             |
-| `/oak-session-handoff`      | Lighter continuity update — `/oak-wrap` runs it as part of closeout |
-| `/oak-wrap`                 | Safe closeout at every session end                                  |
-| `/oak-gates`                | Run all quality gates and fix issues                                |
-| `/oak-commit`               | Well-formed conventional commit with validation                     |
-| `/oak-pr-lifecycle`         | Open a PR and shepherd it to a truly green merge                    |
+| Command                     | What it does                                            |
+| --------------------------- | ------------------------------------------------------- |
+| `/oak-start-right-quick`    | Ground a solo session before work                       |
+| `/oak-start-right-thorough` | Ground a deep session before work                       |
+| `/oak-start-right-team`     | Ground a coordinated multi-agent session                |
+| `/oak-under-the-hood`       | Orientation lens — answers, overviews, or a guided tour |
+| `/oak-wrap`                 | Safe closeout at every session end                      |
+| `/oak-gates`                | Run all quality gates and fix issues                    |
+| `/oak-commit`               | Well-formed conventional commit with validation         |
+| `/oak-pr-lifecycle`         | Open a PR and shepherd it to a truly green merge        |
 
 (In Codex the same skills are invoked as `$oak-…`.)
 

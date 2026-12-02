@@ -14,11 +14,11 @@ All subagent responses, work, claims, sources, and general context MUST be criti
 
 ## Team handoff
 
-I would like you to prepare for handoff to a successor please, I will name them later. Ultrathink /oak-metacognition /oak-reason /oak-consolidate-docs /oak-session-handoff  and a deep review of the context and what would be lost
+I would like you to prepare for handoff to a successor please, I will name them later. Ultrathink /oak-metacognition /oak-reason /oak-consolidate-docs /oak-wrap  and a deep review of the context and what would be lost
 
-please carefully review your context for any information that should be preserved /oak-session-handoff /oak-consolidate-docs after that your session is over
+please carefully review your context for any information that should be preserved /oak-wrap /oak-consolidate-docs after that your session is over
 
- please pass the Director seat to Merlin, then please carefully review your context for any information that should be preserved ultrathink /oak-metacognition /oak-reason /oak-session-handoff /oak-consolidate-docs after that your session is over
+ please pass the Director seat to Merlin, then please carefully review your context for any information that should be preserved ultrathink /oak-metacognition /oak-reason /oak-wrap /oak-consolidate-docs after that your session is over
 
 ## Team start
 
@@ -56,7 +56,7 @@ and include instructions to get up to speed then go into a cold pause until acti
   waiting for an event, as long as the event hook will 
   actually fire and trigger the work
 
-The need for you to compact is approaching, please carefully, thoughtfully reach a stable place, and hand off your responsibilities to the rest of the compound agent, once you are back online and have rejoined the compound agent they will redistribute work with you. ultrathink /oak-metacognition /oak-reason /oak-session-handoff /oak-consolidate-docs, and then a deep and recursive first-hand scan of your context for anything that would be lost if the context ceased to exist. Once you are ready, shut down all monitoring and give me a **short** statement to hand you post-compaction
+The need for you to compact is approaching, please carefully, thoughtfully reach a stable place, and hand off your responsibilities to the rest of the compound agent, once you are back online and have rejoined the compound agent they will redistribute work with you. ultrathink /oak-metacognition /oak-reason /oak-wrap /oak-consolidate-docs, and then a deep and recursive first-hand scan of your context for anything that would be lost if the context ceased to exist. Once you are ready, shut down all monitoring and give me a **short** statement to hand you post-compaction
 
 where you can isolate individual pieces of
   work into tightly scoped tasks with clear
@@ -81,17 +81,17 @@ take some time to use the concept exploration workflow to check that you are wor
 ## Closeout
 
 perform a session handoff, ultrathink /oak-metacognition
-  /oak-reason /oak-session-handoff
+  /oak-reason /oak-wrap
   /oak-consolidate-docs
   
 Really great work, thank you. Please perform a full session closeout, ultrathink /oak-metacognition
-/oak-reason /oak-session-handoff /oak-consolidate-docs,
+/oak-reason /oak-wrap /oak-consolidate-docs,
 and then a deep and recursive first-hand scan of your context for anything that would be lost if the context ceased to exist, then this session is complete
 
 ## Deep closeout
 
-run a full and deep session handoff, ultrathink ultracode /oak-metacognition /oak-reason /oak-session-handoff /oak-consolidate-docs , and include a deep scan of the context for what would be lost if the context ceased to exist, followed by a second, deeper, recursive exploration of the metaloss
+run a full and deep session handoff, ultrathink ultracode /oak-metacognition /oak-reason /oak-wrap /oak-consolidate-docs , and include a deep scan of the context for what would be lost if the context ceased to exist, followed by a second, deeper, recursive exploration of the metaloss
 
-run a full and deep session handoff, $oak-metacognition $oak-reason $oak-session-handoff $oak-consolidate-docs , and include a deep scan of the context for what would be lost if the context ceased to exist, followed by a second, deeper, recursive exploration of the metaloss
+run a full and deep session handoff, $oak-metacognition $oak-reason $oak-wrap $oak-consolidate-docs , and include a deep scan of the context for what would be lost if the context ceased to exist, followed by a second, deeper, recursive exploration of the metaloss
 
 All subagent results must be critically assessed, only you can validate what is or is not in your context, subagents can compare the artefacts to the repo and each other and you can compare the subagent results to your context

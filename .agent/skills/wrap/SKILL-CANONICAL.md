@@ -1,7 +1,7 @@
 ---
 name: wrap
 classification: active
-description: "Close a session safely: verify the work with evidence, run session-handoff and any consolidation, then scan for lost context until a pass finds nothing new. Use at every session or seat end. Not where the seat stays live (knowledge-safety-sweep)."
+description: "Close a session safely: verify the work, record what it leaves, and scan for lost context to a fixed point. Use at every session or seat end; or, seat live, as a safety sweep at compaction risk, before a risky operation or at the owner's word."
 ---
 
 # Wrap
@@ -42,9 +42,23 @@ Every session closes with wrap, ordinary or deep (owner ruling 2026-07-28)
   retirement, seat reduction) and the seat should leave nothing behind that
   only its context holds.
 
-For a mid-session capture WITHOUT closing, summon
-[`knowledge-safety-sweep`](../knowledge/knowledge-safety-sweep/SKILL-CANONICAL.md)
-directly instead — the seat stays live there; wrap is for ends. An
+Two lighter instruments live in this skill and are run ALONE, without the
+programme below, while the seat stays live:
+
+- **The knowledge safety sweep**,
+  [`references/knowledge-safety-sweep.md`](references/knowledge-safety-sweep.md),
+  read in full: a mid-session capture of what only the context holds. It
+  fires at the owner's word, at compaction risk, before a risky operation,
+  or when a knowledge-heavy arc completes mid-session. An owner who asks
+  for a safety sweep, or asks what would be lost, gets the sweep and
+  nothing more, whichever command carried the request.
+- **The mid-session light update**, the section of that name in
+  [`references/session-handoff.md`](references/session-handoff.md): an
+  additive autosave for a long session. It fires when the owner asks for a
+  checkpoint, at a pause between phases, before a long reviewer batch, or
+  near a context threshold with work remaining. It runs no consolidation.
+
+The programme below is for ends. An
 owner-called mid-cycle handoff additionally follows PDR-063's five-step
 protocol; wrap supplies the depth of the record it freezes.
 
@@ -88,8 +102,10 @@ report — and SKIPS the terminal acts: session-handoff's closeout broadcasts
 and its final heartbeat-end, and the claims and monitors disposition. The
 seat stays live with its claim held, its watcher and heartbeat running,
 and its handoff record written as a boundary record, not a retirement. The
-routing of non-terminal boundaries to `knowledge-safety-sweep` applies when
-the seat chooses the instrument, never when the owner names wrap.
+routing of non-terminal boundaries to the knowledge safety sweep applies when
+the seat chooses the instrument, and when the owner asks for a sweep by
+name. It does not apply when the owner asks for a wrap: then the programme
+runs as this paragraph says.
 
 A seat never infers the session's end from a finished task or an ambiguous boundary; it stands down
 at the owner's word. Two Codex seats wrapped early and rearmed on correction: "Owner clarified this
@@ -131,9 +147,11 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
    the checkout's position into both records and corrected it within the
    hour, 2026-10-07). A record carries only what git cannot recompute: why
    the work sits where it does, and by whose word.
-3. **Run [`session-handoff`](../session-handoff/SKILL-CANONICAL.md)** —
-   its session-shape check, steps, and deep loss scan (the class-by-class
-   context scan, in lock-step with knowledge-safety-sweep's discipline).
+3. **Run the session handoff,
+   [`references/session-handoff.md`](references/session-handoff.md)**, read
+   in full — its session-shape check, steps, and deep loss scan (the
+   class-by-class context scan, in lock-step with the knowledge safety
+   sweep's discipline).
 4. **Consolidate, conditionally.** If session-handoff's consolidation gate
    fires, summon
    [`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md); the

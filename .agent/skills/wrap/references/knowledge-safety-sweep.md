@@ -1,21 +1,16 @@
----
-name: knowledge-safety-sweep
-classification: active
-description: "Capture durably the knowledge that would be lost if this session's context ended, without closing the seat. Use at the owner's word, at compaction risk, before a risky operation, or when a knowledge-heavy arc completes. Not for a session end (wrap)."
----
+# Knowledge safety sweep
 
-# Knowledge Safety Sweep
-
-> **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
-
-## Applicability
+A reference of the `wrap` skill: the capture that does not close the seat.
+Read it in full, and run it alone, when the seat stays live: at the owner's
+word, at compaction risk, before a risky operation, or when a
+knowledge-heavy arc completes mid-session. A session end is wrap's own
+programme, in the skill body.
 
 Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
 
 **Governance**: extracts the deep loss-scan from
-[`session-handoff`](../../session-handoff/SKILL-CANONICAL.md) (its context-loss scan and metaloss
-exploration) and [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md) (its conservation
+`session-handoff` (`.agent/skills/wrap/references/session-handoff.md`) (its context-loss scan and metaloss
+exploration) and `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) (its conservation
 discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 from the
 Resonance estate (a private sibling Practice repo — no public upstream URL exists; source
 repo-relative path `.agent/skills/knowledge/knowledge-safety-sweep/SKILL-CANONICAL.md`; AIP-142;
@@ -41,7 +36,7 @@ temporary surfaces.
 ## Workflow
 
 The sweep is retrospective metacognition under time pressure: enter
-[`metacognition`](../../cognition/metacognition/SKILL-CANONICAL.md) genuinely at its open — what does THIS
+`metacognition` (`.agent/skills/cognition/metacognition/SKILL-CANONICAL.md`) genuinely at its open — what does THIS
 context uniquely hold, and what is the fluent "already captured somewhere" claim that has not
 actually been checked? — before walking the classes. Time pressure is the reason to enter
 properly, not the excuse to tick it.

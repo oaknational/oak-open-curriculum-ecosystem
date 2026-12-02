@@ -17,8 +17,8 @@ mapped onto each estate's skill roster.
   steps to delegate and nothing to loop.
 - **Workflows** — bounded compositions with one purpose and (usually) one
   sitting: `concept-exploration`, `free-play`, `retrospective`,
-  `knowledge-safety-sweep`, `session-handoff`,
-  `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
+  the session handoff and the knowledge safety sweep (both references of
+  `wrap`), `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
   `complex-merge`, `gates`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
@@ -51,7 +51,7 @@ mapped onto each estate's skill roster.
 
 ```text
 programmes   wrap ────────────────────▶ modes; work-safety evidence;
-                                          session-handoff; consolidate-docs
+                                          its session handoff; consolidate-docs
                                           (conditional); retrospective
                                           (offered); owns the metaloss
                                           recursion to its fixed point
@@ -62,10 +62,10 @@ programmes   wrap ────────────────────�
                                           cadence over a session's todo list
 
 workflows    consolidate-docs ─────────▶ modes at drain-open; loss-scan
-                                          discipline per knowledge-safety-sweep;
+                                          discipline per wrap's safety sweep;
                                           distillation at the napkin threshold
-             session-handoff ──────────▶ modes at scan-open; loss-scan
-                                          discipline per knowledge-safety-sweep
+             wrap's session handoff ───▶ modes at scan-open; loss-scan
+                                          discipline per wrap's safety sweep
              pr-lifecycle ─────────────▶ retrospective after significant arcs;
                                           semantic-merge on diverged memory
              plan ─────────────────────▶ modes at the design gate

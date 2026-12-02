@@ -65,6 +65,6 @@ Graduated 2026-05-22 from `.agent/memory/operational/pending-graduations.md` can
 
 ## Cross-references
 
-- Composes with [`session-handoff` SKILL](../skills/session-handoff/SKILL-CANONICAL.md) step 8 (close collaboration lifecycle surfaces) — this rule extends the closeout contract with the orphan-commit disposition.
+- Composes with [the session handoff that `wrap` runs](../skills/wrap/references/session-handoff.md) step 8 (close collaboration lifecycle surfaces) — this rule extends the closeout contract with the orphan-commit disposition.
 - Composes with [`handoff-messages-self-contained.md`](handoff-messages-self-contained.md) — when handoff is the chosen disposition.
 - Adjacent to [PDR-063](../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md) — mid-cycle retirement is one of the cases where handoff (not commit) is correct.
