@@ -31,7 +31,7 @@ canonical buffer instance).
 
 ## Context
 
-The Practice's knowledge-flow pipeline has four stages:
+The Practice's knowledge loop has four stages:
 
 - **Capture** — observation, surprise, correction surfaced in a
   session.

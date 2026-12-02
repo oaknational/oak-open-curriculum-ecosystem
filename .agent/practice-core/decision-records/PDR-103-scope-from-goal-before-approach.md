@@ -142,7 +142,7 @@ Alternatives rejected:
 Authored as a **best-effort artefact under the current consolidation policy** — agents
 author and graduate Practice doctrine on best effort in dedicated consolidation
 sessions, accepting that mistakes will surface through use and be corrected by the
-knowledge flow; perfect-today is not the bar, better-tomorrow is. This PDR is itself
+knowledge loop; perfect-today is not the bar, better-tomorrow is. This PDR is itself
 an instance of that policy: not owner-pre-ratified, offered to the flow to be sharpened
 by the frictions of applying it.
 

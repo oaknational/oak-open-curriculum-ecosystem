@@ -3,7 +3,7 @@
 The Practice is not a single file, and it is not merely a specification. It is
 a philosophy and a commitment expressed through a system of principles,
 structures, contracts, flows, agents, skills, commands, quality gates, and the
-learning loop. Those parts work together to ensure quality, reverse entropy,
+knowledge loop. Those parts work together to ensure quality, reverse entropy,
 and support innovation. `practice.md` is one small part of that whole.
 
 Specification is one of the Practice's strongest tools: it lets portable

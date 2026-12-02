@@ -58,7 +58,7 @@ graph TB
         FQ["First Question<br/><i>Could it be simpler?</i>"]
         MC[Metacognition]
         EX[Experience Records]
-        KF[Knowledge Flow]
+        KF[Knowledge Loop]
     end
 
     subgraph Structure ["Structure — what it consists of"]
@@ -84,7 +84,7 @@ graph TB
 
 The principles and learning mechanisms. The First Question ("could it be
 simpler?"), metacognition (`.agent/directives/metacognition.md`), experience
-records (`.agent/experience/`), and the knowledge flow. **Architectural
+records (`.agent/experience/`), and the knowledge loop. **Architectural
 enforcement** is a core philosophical commitment: preferring physical
 constraints (lint rules, boundary tooling) over human vigilance. **Strict and
 complete, everywhere, all the time** is the operational expression of that
@@ -94,7 +94,7 @@ partial, or hand-wavy systems.
 **Concepts are the unit of exchange.** The Practice learns, teaches, compares,
 and evolves at the concept level — not the file level, not the name level.
 Every major Practice mechanism is an expression of this principle. The
-knowledge flow extracts concepts from instances: the field notes capture what
+knowledge loop extracts concepts from instances: the field notes capture what
 happened, distillation extracts the reusable understanding, graduation places
 it where everyone benefits. Metacognition extracts concepts from thoughts: the
 recursive layers produce insights that are themselves concepts about the work.
@@ -171,9 +171,9 @@ Keep exact supported mappings in a local surface matrix and validate
 authorisation parity as well as wrapper presence. This layer defines _how_
 the Practice is used in a specific environment.
 
-## The Knowledge Flow
+## The Knowledge Loop
 
-The knowledge flow is the Practice's central mechanism. It converts raw
+The knowledge loop is the Practice's central mechanism. It converts raw
 experience into settled knowledge by extracting concepts from instances.
 A specific mistake becomes a reusable pattern; a repeated correction
 becomes a rule; a structural decision becomes an ADR. Each stage serves
@@ -182,6 +182,17 @@ capture to graduation is the progression from instance to concept.
 PDR-014 defines the content roles in this loop: doctrine, recipe books,
 troubleshooting, patterns, rules, command rubrics, scanners/gates,
 decision records, and operational state.
+
+The loop has three acts, each with one skill. **Field notes** are the
+continuous record: an agent writes them unprompted as it works. A
+**checkpoint** is the invoked capture: at a session's end, or at a risky
+boundary while the session stays live, the agent verifies the work, records
+what the session leaves and scans for what only its context holds.
+**Graduation** refines what the first two acts captured into mechanisms,
+skills, rules, guidance, patterns and decision records, placing general
+knowledge in the Practice and host-specific knowledge in the host. The first
+two acts are cheap and belong to every session; graduation runs when its
+triggers fire, and then runs until done.
 
 Knowledge curation is not administrative overhead around that loop. It is the
 Practice's autonomic learning function: the substrate prompts agents to capture,
@@ -194,7 +205,7 @@ both.
 
 ```mermaid
 graph LR
-    W[Work] -->|"mistakes &<br/>discoveries"| C["Capture<br/><i>field notes</i>"]
+    W[Work] -->|"mistakes &<br/>discoveries"| C["Capture<br/><i>field notes · checkpoint</i>"]
     C -->|"~500 lines"| R["Refine<br/><i>distilled</i>"]
     R -->|"settled patterns"| G["Graduate<br/><i>permanent docs</i>"]
     R -->|"proven abstractions"| P[Code Patterns]
@@ -226,7 +237,7 @@ their discoverable permanent home.
 
 ### Fitness Functions
 
-Every stage has a governor that prevents unbounded growth. Without these, the knowledge flow
+Every stage has a governor that prevents unbounded growth. Without these, the knowledge loop
 simply moves the accumulation problem downstream.
 
 - **Field notes** → ~500 lines triggers distillation (via the consolidation workflow): extract
@@ -250,8 +261,8 @@ simply moves the accumulation problem downstream.
 
 ### Feedback Properties
 
-The knowledge flow is stabilised by interlocking feedback. Quality gates, review
-agents (where installed), and the learning loop detect entropy and convert it into corrective
+The knowledge loop is stabilised by interlocking feedback. Quality gates, review
+agents (where installed), and the loop itself detect entropy and convert it into corrective
 knowledge (negative feedback). Agents improve agents, the self-teaching property improves
 documentation, and consolidation extracts common threads into simpler structures (positive
 feedback). These operate at different timescales — gates within seconds, learning within
@@ -259,10 +270,10 @@ sessions, consolidation across sessions — but all keep the Practice aligned wi
 
 ### The Transmission Dimension
 
-The knowledge flow is itself part of the Practice, and the Practice travels via
-[plasmid exchange](#plasmid-exchange). The knowledge flow pattern is therefore self-replicating:
+The knowledge loop is itself part of the Practice, and the Practice travels via
+[plasmid exchange](#plasmid-exchange). The knowledge loop pattern is therefore self-replicating:
 a receiving repo inherits not just current rules but the mechanism that produced them. Each
-repo's learning loop runs locally, producing learnings shaped by local context. When the Practice
+repo's loop runs locally, producing learnings shaped by local context. When the Practice
 returns to its origin via the Practice Box, it may carry patterns that the origin's own loop
 hadn't surfaced — different work, different mistakes, different discoveries.
 
@@ -367,7 +378,7 @@ graph LR
   operational state for Practice-owned agent-to-agent coordination concepts:
   shared communication log, active claims, advisory commit queue, closed claim
   history, decision threads, sidebars, joint decisions, and owner escalations.
-  Start-right reads it before edits, session-handoff closes the agent's own
+  Start-right reads it before edits, a checkpoint closes the agent's own
   lifecycle entries, and consolidate-docs audits stale or unresolved state.
   Timestamps in collaboration state are UTC ISO 8601 with trailing `Z`;
   owner-local time is prose context only.
@@ -412,7 +423,7 @@ graph LR
 | `.agent/directives/`                                                       | Principles, rules, and operational directives                                                                                                                   |
 | `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
 | `.agent/plans/`                                                            | Work planning — active, paused, archived, research, and optional supporting templates                                                                           |
-| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — learning loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
+| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, advisory commit queue, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
 | `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |
 | `.agent/skills/`                                                           | Canonical skills — session workflows and passive capabilities (platform-agnostic)                                                                               |
@@ -573,7 +584,7 @@ the links. The Practice will teach itself.
 
 The Practice can span many files. This volume is managed, not
 accidental — each layer has distinct lifecycles. Three mechanisms keep
-it manageable: knowledge flow fitness functions (§The Knowledge Flow),
+it manageable: knowledge loop fitness functions (§The Knowledge Loop),
 the consolidation workflow, and sub-agent architecture consolidation
 (extracting common prompt patterns into shared templates).
 

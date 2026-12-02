@@ -246,12 +246,12 @@ is signal, not exemption (testing-strategy amendment 2026-04-29).
 
 ## Architectural Decision Records (ADRs)
 
-ADRs are the **graduation target** of the learning loop. When captured
+ADRs are the **graduation target** of the knowledge loop. When captured
 experience (field notes → distilled) settles into a permanent architectural
 decision, it becomes an ADR. ADRs are the architectural source of truth:
 they record _why_ the system is shaped as it is, not just what it does.
 Rules and directives operationalise ADRs; code implements them; quality
-gates enforce them. Without ADR infrastructure, the learning loop has no
+gates enforce them. Without ADR infrastructure, the knowledge loop has no
 permanent destination for architectural knowledge.
 
 ### Location and Index
@@ -295,7 +295,7 @@ Include migration impact if replacing a prior approach.}
   and link to the successor.
 - **Deprecated**: no longer applicable (e.g. workspace removed).
 
-### Connection to the Learning Loop
+### Connection to the Knowledge Loop
 
 ADRs are created when a decision is significant enough to shape future
 work. The consolidation workflow checks whether completed work produced
@@ -421,7 +421,7 @@ that mapping in its host bridge; this portable contract stays flat.)
 | Skill            | Canonical body                                                | Core logic                                                                                                                                                                                                                             |
 | ---------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | start-right | `.agent/skills/start-right-team/SKILL-CANONICAL.md` | Read and follow the start-right-team skill at session open, solo or in a team. |
-| session-handoff  | `.agent/skills/session-handoff/SKILL-CANONICAL.md`            | Refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, and escalate into the consolidate-docs skill only when due.                     |
+| checkpoint | `.agent/skills/checkpoint/SKILL-CANONICAL.md` | Close every session: verify the work, refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, scan for what only the context holds, and escalate into the consolidate-docs skill only when due. |
 | gates            | `.agent/skills/gates/SKILL-CANONICAL.md`                      | Run `type-check -> lint -> build -> test`. All blocking; restart after any fix.                                                                                                                                                        |
 | commit           | `.agent/skills/commit/SKILL-CANONICAL.md`                     | Check status, review diff, verify gates, stage selectively, and use a conventional commit. Never force push, amend pushed commits, or use `--no-verify`.                                                                                |
 | consolidate-docs | `.agent/skills/consolidate-docs/SKILL-CANONICAL.md`           | Verify docs current. Graduate settled content. Extract patterns. Rotate field notes. Manage fitness. Integrate incoming Practice Box. Broadcast outgoing context. See §Consolidation Workflow.                                              |
@@ -469,8 +469,6 @@ are thin wrappers.
 - **start-right-thorough** — extends the grounding with domain context reading,
   metacognition, testing-strategy review, practice orientation,
   collaboration-overlap checks, and an execution outline.
-- **go** — mid-session re-grounding. Read directives, identify intent,
-  structure the todo list with ACTION/REVIEW/GROUNDING cadence.
 
 ### Continuity Contract
 
@@ -480,8 +478,8 @@ contract defines what that surface must provide.
 One explicit canonical host surface must carry the live continuity
 contract. Typical hosts include a dedicated state file (e.g.
 `.agent/memory/operational/repo-continuity.md`) or a section of a continuation prompt
-— the choice is host-local. Whatever the host is, `go`, `session-handoff`,
-and start-right must all point to it. The key rule: **if any workflow
+— the choice is host-local. Whatever the host is, `checkpoint`
+and start-right must both point to it. The key rule: **if any workflow
 references a continuity surface, that surface must exist on a fresh
 checkout.** Hydration is incomplete until the host surface exists and
 the workflows that reference it resolve.
@@ -499,8 +497,8 @@ on the canonical contract or on a per-thread next-session record.
 
 Keep ordinary continuity and deep convergence separate:
 
-- `session-handoff` refreshes the continuity contract, syncs next-action
-  surfaces, and captures surprises. It is cheap and runs every session.
+- `checkpoint` refreshes the continuity contract, syncs next-action
+  surfaces, and captures surprises. It is cheap and closes every session.
 - `consolidate-docs` owns graduation, pattern extraction, fitness management,
   and practice exchange. It runs only when its trigger checklist fires.
 
@@ -510,7 +508,7 @@ usual graduation bar.
 
 ### Field Notes (.agent/skills/field-notes/SKILL-CANONICAL.md)
 
-The field notes are the capture stage of the learning loop. The skill is always active.
+The field notes are the capture stage of the knowledge loop. The skill is always active.
 
 **Session start**: Read `.agent/memory/active/distilled.md` (if exists), then
 `.agent/memory/active/field-notes.md` (if exists; create if not).
@@ -740,7 +738,7 @@ record future agents use to understand why certain adaptations were made.
 
 ### Consolidation Workflow
 
-The consolidation workflow drives the Knowledge Flow's graduation cycle —
+The consolidation workflow drives the Knowledge Loop's graduation cycle —
 converting captured experience into settled Practice. Every repo should
 implement an invokable consolidation skill or workflow with this abstract shape:
 

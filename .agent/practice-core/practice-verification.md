@@ -185,8 +185,8 @@ look correct but fail silently. This check is mandatory, not optional.
    integration itself. If it produces genuine insights, the integration
    is likely healthy. If it produces a summary of steps taken, the
    metacognition directive is probably broken (return to step 1).
-6. **Continuity-host existence** — if `go`, `session-handoff`, or
-   start-right reference a continuity surface, that surface must exist.
+6. **Continuity-host existence** — if `checkpoint` or
+   start-right references a continuity surface, that surface must exist.
    Doctrine without a host surface is not operational continuity.
 7. **Bridge truthfulness** — verify that `practice-index.md` truthfully
    reflects the installed estate: correct counts, correct directories,
@@ -221,7 +221,7 @@ and the Practice is structurally present but inert.
 3. **Continuity host** — one explicit surface for the continuity contract
    (see [practice-bootstrap.md §Continuity Contract](practice-bootstrap.md#continuity-contract)).
    Prompts are a strong default; if a repo chooses a different host,
-   `go`, `session-handoff`, and start-right must point to it explicitly.
+   `checkpoint` and start-right must point to it explicitly.
 4. **Planning scaffold** — `.agent/plans/README.md` and executable-plan
    templates. The repo does not need live workstream plans on day one,
    but it needs the scaffold for the first real multi-session workstream.
@@ -299,7 +299,7 @@ A hydration is complete only when an agent can do all of the following
 
 1. Read `AGENT.md`, the bridge, memory, and continuity surfaces
    successfully.
-2. Use `go` and `session-handoff` against a real continuity host.
+2. Use start-right and `checkpoint` against a real continuity host.
 3. Create the first real plan collection from local templates.
 4. If hooks are supported, run the hook runtimes successfully against
    local canonical policy.

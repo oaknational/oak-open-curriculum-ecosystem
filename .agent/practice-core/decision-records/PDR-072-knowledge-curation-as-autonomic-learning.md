@@ -55,7 +55,7 @@ of value a session may ship:
 Throughput is assessed on both axes. A session that ships no product
 code can still produce substantial value if it advances the Practice
 substrate. A session that ships product code but leaves the work
-unexamined by the learning loop has left value unclaimed.
+unexamined by the knowledge loop has left value unclaimed.
 
 The term **autonomic** names the structural property that healthy
 Practice substrate makes right-shaped curation behaviour more likely
@@ -68,7 +68,7 @@ external instruction.
 
 ## Rationale
 
-The knowledge flow already says that agents convert raw experience
+The knowledge loop already says that agents convert raw experience
 into settled knowledge through the Practice. This PDR names the
 throughput classification that follows from that mechanism: curation is
 output on the Practice-substrate axis.
@@ -84,7 +84,7 @@ Rejected alternatives:
 
 - **Curation as overhead**: treats consolidation, distillation, and
   graduation as a cost around the real work. This undercounts the value
-  of the learning loop and encourages teams to defer the very work that
+  of the knowledge loop and encourages teams to defer the very work that
   lets the Practice improve.
 - **Curation as recovery**: treats knowledge work as cleanup after a
   failed or messy session. Some curation does repair damage, but the

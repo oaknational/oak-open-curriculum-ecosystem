@@ -12,7 +12,7 @@ pdr_kind: governance
 [PDR-010](PDR-010-domain-specialist-capability-pattern.md)
 (capability triplets and optional tooling);
 [PDR-011](PDR-011-continuity-surfaces-and-surprise-pipeline.md)
-(continuity and learning loop);
+(continuity and knowledge loop);
 [PDR-024](PDR-024-vital-integration-surfaces.md)
 (Core/repo integration surfaces);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
@@ -48,7 +48,7 @@ Agent-work capabilities are Practice substance by default.
 The Practice memotype owns the behavioural contract, vocabulary,
 lifecycle, governance rule, and portability expectation for agent
 collaboration, coordination, work management, direction, identity,
-claims, handoff, review routing, learning flow, command/rule
+claims, handoff, review routing, knowledge loop, command/rule
 activation, and adjacent agent-operational mechanisms.
 
 Host repos own only phenotype expressions of those capabilities:

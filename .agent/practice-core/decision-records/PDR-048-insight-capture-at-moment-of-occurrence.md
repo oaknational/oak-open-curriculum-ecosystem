@@ -17,7 +17,7 @@ active-memory complement to grounding-at-session-open: one
 preserves what arrived during work, the other preserves what was
 known before work began);
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge-flow — capture is the bottom of the
+(consolidation and knowledge-loop — capture is the bottom of the
 flow; consolidation is the top. A capture surface that loses
 substance at the moment of occurrence cannot be remediated at
 consolidation, because the substance was never there to consolidate);

@@ -8,7 +8,7 @@ pdr_kind: governance
 **Date**: 2026-05-06
 **Related**:
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge-flow — defines the layered surfaces this
+(consolidation and knowledge-loop — defines the layered surfaces this
 PDR governs at merge time);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads and sessions — names the unit of coordination that *is not* the

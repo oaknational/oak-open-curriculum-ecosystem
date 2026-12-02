@@ -8,7 +8,7 @@ pdr_kind: governance
 **Date**: 2026-05-04
 **Related**:
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation and knowledge-flow — rule authoring and amendment
+(consolidation and knowledge-loop — rule authoring and amendment
 happens at graduation moments; this PDR governs the integrity of
 those moments);
 [PDR-018](PDR-018-planning-discipline.md)

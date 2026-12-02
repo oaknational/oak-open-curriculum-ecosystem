@@ -51,7 +51,7 @@ chain, indexes, the practice-index bridge, READMEs — or the ones left behind
 silently misdirect the next agent.
 
 **Repo → Core (feedback).** The session's learning must reach the
-Practice, or the Practice stagnates. This is the knowledge flow
+Practice, or the Practice stagnates. This is the knowledge loop
 (field notes → distilled → graduated to PDRs / patterns / trinity
 amendments), the upstream review (session learning contradicts or
 refines existing Core substance), and the practice exchange (incoming

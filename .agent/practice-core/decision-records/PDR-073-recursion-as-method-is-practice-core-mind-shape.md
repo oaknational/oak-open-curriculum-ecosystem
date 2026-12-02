@@ -33,7 +33,7 @@ every layer without being explicitly named.
   named layers: *thoughts → reflections → insights*. Each layer reads
   the prior layer's output as input. The directive does not say the
   word "recursion"; the structure is recursion enacted, not described.
-- The capture → distil → graduate → enforce knowledge-flow pipeline
+- The capture → distil → graduate → enforce knowledge loop
   is recursion at the cross-session scale. Field notes feed
   distilled curation; distilled entries feed graduated rules, PDRs,
   ADRs, and directives; graduated surfaces shape future observations,
@@ -107,7 +107,7 @@ enactments converge on the same shape:
   structure (*thoughts → reflections → insights*). Each layer reads
   the prior layer's output; insights are not first-pass thoughts but
   thoughts-about-thoughts-about-thoughts.
-- **Substrate scale** — the knowledge flow's five-stage progression
+- **Substrate scale** — the knowledge loop's five-stage progression
   (work → capture → refine → graduate → enforce → work). The flow is
   drawn explicitly as a cycle with closure: enforced rules govern
   future work, which produces fresh capture, which distils into
@@ -163,7 +163,7 @@ rather than reconstruct it from individual surfaces.
   instantiates the property. Rejected because three independent
   enactments at three scales converge on the same shape. The
   cognition scale enacts recursion by directive design; the
-  substrate scale enacts it via the knowledge-flow pipeline's
+  substrate scale enacts it via the knowledge loop's
   bidirectional loop closure (enforce → work → capture); the team
   scale enacts it via state-bearing artefacts that routing
   decisions recurse on. Treating recursion as a directive-local

@@ -21,7 +21,7 @@ and the host repository's comms-event rotation decision
 never needs a semantic merge; host ADRs resolved via the practice-index bridge,
 not linked from this portable body per PDR-079 / PDR-105);
 [PDR-014](PDR-014-consolidation-and-knowledge-flow-discipline.md)
-(consolidation/knowledge-flow — the capture→distil→graduate pipeline that becomes
+(consolidation and the knowledge loop — the capture→distil→graduate pipeline that becomes
 render-time curation here);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (the unit-of-coordination ≠ unit-of-git-history gap PDR-049 named);

@@ -146,7 +146,7 @@ through the same gates. History is never rewritten to hide it.
 
 ## Learning Loops — How Knowledge Compounds
 
-The system improves over time through the [Knowledge Flow](../../.agent/practice-core/practice.md#the-knowledge-flow) — a progression from raw observation to settled governance.
+The system improves over time through the [Knowledge Loop](../../.agent/practice-core/practice.md#the-knowledge-loop) — a progression from raw observation to settled governance.
 
 **Capture** → **Refine** → **Graduate** → **Enforce** → **Work** → repeat.
 
