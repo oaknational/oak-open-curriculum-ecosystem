@@ -105,7 +105,7 @@ independent of team size:
 
 | Substrate | Why retained |
 |---|---|
-| Identity preflight (`start-right-quick` foundation) | Identity tuple discipline (PDR-027) applies at every n. |
+| Identity preflight (the start-right grounding) | Identity tuple discipline (PDR-027) applies at every n. |
 | All-channels comms watcher | The only out-of-chat channel for cross-agent signals (tree-green, push-landed, gate-state). |
 | Claim opening on substantive source / doctrine edits | Durable substrate; audit trail; conflict-prevention with peer claims if a third joins. |
 | Commit-queue intents for marshal coordination | Marshal commit-window discipline; explicit-pathspec staging. |

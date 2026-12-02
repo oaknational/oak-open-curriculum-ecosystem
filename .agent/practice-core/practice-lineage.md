@@ -172,7 +172,7 @@ exchange layering.
 Every repo with a Practice has a canonical location for incoming material:
 **`.agent/practice-core/incoming/`** (the Practice Box). This directory is normally empty (with a
 `.gitkeep`). When Practice Core files arrive from another repo, they are placed here, and checked at
-two points: **session start** (via `start-right-quick`, alerting the user) and **consolidation**
+two points: **session start** (via `start-right-team`, alerting the user) and **consolidation**
 (via `consolidate-docs`, performing the full integration flow below).
 
 ### Integration Flow

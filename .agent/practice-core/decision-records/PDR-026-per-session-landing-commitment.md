@@ -502,7 +502,7 @@ portable Practice Core, not in a repo-local surface.
   structure).
 - `session-handoff` records the landing outcome as part of its
   ordinary closeout.
-- Workflow surfaces (`start-right-quick`, `start-right-thorough`,
+- Workflow surfaces (`start-right-team`, `start-right-thorough`,
   `session-handoff`) carry the operational ritual; this PDR carries
   the doctrine.
 - When a session closes unlanded, the next-session re-attempt

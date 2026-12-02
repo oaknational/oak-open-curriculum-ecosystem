@@ -442,7 +442,7 @@ workflow.
 | Layer | Firing cadence | Example (markdown-ritual default; code optional) |
 | --- | --- | --- |
 | **Always-applied rule** | Session open (platform-loader) or read-at-grounding | A canonical rule in the Practice rule surface plus per-platform trigger adapters (one per agent platform) |
-| **Read-trigger surface** | Explicitly named in the session-open grounding order | A short file that start-right-quick / start-right-thorough reads before work begins |
+| **Read-trigger surface** | Explicitly named in the session-open grounding order | A short file that start-right-team / start-right-thorough reads before work begins |
 | **Skill / command invocation gate** | When the workflow is run | A named acceptance step inside a command (e.g. `/session-handoff` step 7c) naming the authoritative file to read |
 | **Pre-commit hook / CI gate** | On commit or push | A repo-root script invoked by Husky or CI job (one of the few places code is genuinely required) |
 | **Health probe / scanner** | On-demand or scheduled | A named ritual step that enumerates from authoritative files (e.g. `/jc-consolidate-docs` step 7c walkthrough). A CLI sub-command is one valid instantiation. |
