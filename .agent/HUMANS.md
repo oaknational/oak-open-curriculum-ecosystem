@@ -70,7 +70,7 @@ self-improving, and it works through a few loops:
 - **The knowledge loop makes knowledge compound.** Capture → refine → graduate →
   enforce: the session napkin captures mistakes and discoveries, `distilled.md`
   carries the refined cross-session lessons, and the consolidation skill
-  (`consolidate-docs`) graduates settled lessons into rules, skills,
+  (`graduate`) graduates settled lessons into rules, skills,
   validators or decision records. Fitness frontmatter on the permanent
   documents (line and character ceilings with a split strategy) stops the
   loop from simply moving accumulation downstream. The loop is

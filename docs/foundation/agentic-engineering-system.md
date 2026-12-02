@@ -153,7 +153,7 @@ The system improves over time through the [Knowledge Loop](../../.agent/practice
 Each stage serves a broader audience: the field notes serve the current session,
 distilled learnings serve future agents, permanent docs (ADRs, governance,
 READMEs) serve everyone. Session handoff may conserve a sharp cross-session
-lesson directly in `distilled.md`; [`/oak-consolidate-docs`](../../.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md)
+lesson directly in `distilled.md`; [`/oak-graduate`](../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md)
 remains the deeper graduation pass where the intra-repo loop, inter-repo
 integration, and fitness regulation converge
 ([ADR-131 §Consolidate-Docs](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)).

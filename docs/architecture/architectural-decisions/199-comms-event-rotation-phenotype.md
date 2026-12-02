@@ -207,7 +207,7 @@ survival before any byte leaves the tracked stream.
 4. **Untrack `.agent/state/`** (WS7 step c) as the **atomic Phase-3 bundle**:
    `.gitignore` + `git rm -r --cached .agent/state/` (README anchor re-added) +
    the standing curation obligation landed together across PDR-094, this ADR, the
-   `session-handoff` SKILL, and the `consolidate-docs` SKILL. Must land atomically
+   `session-handoff` SKILL, and the `graduate` SKILL. Must land atomically
    — see §"Repo/instance content boundary".
 5. **Only then execute archive-moves**, by class, per the migration path below —
    now pure disk hygiene over the untracked tree.
@@ -250,7 +250,7 @@ pipeline) becomes a **MANDATORY STANDING obligation**, not best-effort.
 record but absent from the operational surfaces agents actually read is an
 invisible, half-broken state. The Phase-3 untrack is therefore **unsafe unless
 the standing obligation lands atomically** across this ADR, PDR-094, the
-`session-handoff` SKILL, the `consolidate-docs` SKILL, and the `.agent/state/`
+`session-handoff` SKILL, the `graduate` SKILL, and the `.agent/state/`
 README — in one commit. The lifecycle skills are wired to require a comms-log
 knowledge assessment + curation as an explicit, non-optional step.
 

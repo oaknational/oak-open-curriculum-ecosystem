@@ -538,7 +538,7 @@ Replace vague commitments with concrete, checkable criteria:
 
 ## Ecosystem Consolidation
 
-When reviewing the ecosystem as a whole (not just a single agent), apply the same consolidation discipline used in the `consolidate-docs` workflow, but at the prompt architecture level. This is the recursive self-improvement loop: agents improve agents.
+When reviewing the ecosystem as a whole (not just a single agent), apply the same consolidation discipline used in the `graduate` workflow, but at the prompt architecture level. This is the recursive self-improvement loop: agents improve agents.
 
 ### Consolidation Procedure
 

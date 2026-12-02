@@ -353,14 +353,14 @@ describe('practice substrate derived-output and structural fixtures', () => {
 
 describe('practice substrate open-questions register fixtures', () => {
   const validEntry = [
-    '### Q-001: Should the register drain through consolidate-docs?',
+    '### Q-001: Should the register drain through graduate?',
     '',
     '- Raised by: Example Agent (abc123) @ 2026-05-25T06:25Z',
     '- Context: A non-urgent decision-shape surfaced while wiring memory.',
     '- Why deferred: The answer belongs to a consolidation pass.',
-    '- Suggested resolution path: consolidate-docs owner-facing report.',
+    '- Suggested resolution path: graduate owner-facing report.',
     '- Status: open',
-    '- Linked: `.agent/skills/consolidate-docs/SKILL-CANONICAL.md`',
+    '- Linked: `.agent/skills/graduate/SKILL-CANONICAL.md`',
   ].join('\n');
 
   it('accepts an empty open-questions register', () => {
@@ -407,10 +407,7 @@ describe('practice substrate open-questions register fixtures', () => {
       evaluateOpenQuestions({
         surface: 'memory-operational-open-questions',
         path: '.agent/memory/operational/open-questions.md',
-        text: validEntry.replace(
-          '- Linked: `.agent/skills/consolidate-docs/SKILL-CANONICAL.md`',
-          '',
-        ),
+        text: validEntry.replace('- Linked: `.agent/skills/graduate/SKILL-CANONICAL.md`', ''),
       }),
     ).toStrictEqual([
       {

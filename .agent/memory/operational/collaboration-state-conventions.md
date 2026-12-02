@@ -149,7 +149,7 @@ then ENABLES future mining and is never a hedge — it lowers no extraction
 bar). Events past their class window AND covered by a recorded pass-level
 absorption watermark archive-move to `comms-archive/` behind the
 provenance check; nothing in-window moves; no per-event ledger; the
-archive carries no curation obligation — see `consolidate-docs` step 3a
+archive carries no curation obligation — see `graduate` step 3a
 for the operative gates.
 
 **Design constraint — every shared memory/state surface assumes
@@ -188,7 +188,7 @@ This file keeps the operational index compact.
 | Request sidebar              | `conversations/<id>.json`                | `sidebar_*` entries grouped by `sidebar_id`; timeout is reporting only                                      |
 | Record joint commitment      | `conversations/<id>.json`                | `joint_decision*` entries with decider, recorder, actor, ack, and evidence                                  |
 | Escalate to owner            | `escalations/<id>.json` + conversation   | Live case closes only after owner resolution is written back to conversation                                |
-| Consolidate observability    | `consolidate-docs § 7e`                  | Active/stale claims, queue entries, threads, sidebars, decisions, escalations, and malformed state reported |
+| Consolidate observability    | `graduate § 7d`                  | Active/stale claims, queue entries, threads, sidebars, decisions, escalations, and malformed state reported |
 
 ## Trusted-Agents Threat Model
 
@@ -238,7 +238,7 @@ fields:
 - [`escalation.schema.json`][escalation-schema] and
   [`escalations/`][escalations-dir] — owner-escalation contract and live
   case directory.
-- [`consolidate-docs.md § 7e`][consolidate-7e] — stale-claim audit
+- [`graduate § 7d`][consolidate-7e] — stale-claim audit
   step.
 - [`parallel-track-pre-commit-gate-coupling.md`][founding-pattern] —
   founding pattern that motivated the protocol.
@@ -260,7 +260,7 @@ fields:
 [register-rule]: ../../rules/register-active-areas-at-session-open.md
 [log-rule]: ../../rules/use-agent-comms-log.md
 [respect-rule]: ../../rules/respect-active-agent-claims.md
-[consolidate-7e]: ../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#stale-claim-audit
+[consolidate-7e]: ../../skills/knowledge/graduate/SKILL-CANONICAL.md#stale-claim-audit
 [founding-pattern]: ../collaboration/parallel-track-pre-commit-gate-coupling.md
 [p]: ../../plans-backlog-2026-07/agent-tooling/current/multi-agent-collaboration-protocol.plan.md
 [csw-plan]: ../../plans-backlog-2026-07/agent-tooling/current/collaboration-state-write-safety.plan.md

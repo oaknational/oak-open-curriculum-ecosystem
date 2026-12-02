@@ -127,7 +127,7 @@ window unless a session-end signal proves the owner session is gone.
 
 ### Archive Stale Claims
 
-`consolidate-docs § 7e` walks `active-claims.json`, computes
+`graduate § 7d` walks `active-claims.json`, computes
 `claimed_at + freshness_seconds` (or `heartbeat_at + freshness_seconds`
 if newer), and archives any **stale** entry to `closed-claims.archive.json`
 with `archived_at` and `closure.kind: "stale"`. Stale claims are
@@ -149,7 +149,7 @@ are governed by
 §d Cleanup Ethics. Recipe steps:
 
 - Archive only through a deliberate governance pass
-  (`consolidate-docs § 7e`) or an owner-forced close.
+  (`graduate § 7d`) or an owner-forced close.
 - If another session is already performing the cleanup, do not race;
   let the natural claim lifecycle finish. Two agents racing to archive
   the same orphan produces duplicate closure records and obscures
@@ -233,7 +233,7 @@ Open or close escalation files through the same transaction helper using
 
 ## Protocol Observability
 
-`consolidate-docs § 7e` reports active/stale claims, commit queue entries,
+`graduate § 7d` reports active/stale claims, commit queue entries,
 recent closures, open/stale decision threads, unresolved decision requests,
 open/stale sidebars, unacknowledged or evidence-missing joint decisions,
 active escalations, and malformed state.

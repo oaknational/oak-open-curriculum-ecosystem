@@ -170,7 +170,7 @@ doctrine carried forward in the parallel PDR-011 amendment)
   only after full processing (owner, 2026-09-19), never to change a fitness category. The
   repo realisation is
   [`continuity-practice.md` §Disposition of Continuity Surfaces](../../../.agent/directives/continuity-practice.md),
-  the `consolidate-docs` skill's step 6b (the trigger the surfaces lacked), and the
+  the `graduate` skill's step 6b (the trigger the surfaces lacked), and the
   `overflow_disposition` note on each continuity surface.
 
 ## Context
@@ -180,7 +180,7 @@ This repository already has strong memory and documentation machinery:
 - active plans carry execution authority
 - session prompts carry live operational state
 - the field notes and distilled layers capture recent and stabilised learning
-- `consolidate-docs` graduates stable understanding into permanent surfaces
+- `graduate` graduates stable understanding into permanent surfaces
 
 What it lacked was a clean boundary between ordinary session continuity and
 deep convergence.
@@ -224,15 +224,15 @@ remains deliberately narrow:
 - sync any changed next-action state in plans/prompts
 - ensure recent surprises or corrections are in the field notes
 - run a consolidation gate that either stops cleanly or escalates into
-  `consolidate-docs` when the deeper work is clearly warranted and bounded
+  `graduate` when the deeper work is clearly warranted and bounded
 
 The component must not itself trigger full review or commit/push, and deep
 convergence remains gated, never the default — the split-loop model survives
 inside the programme.
 
-### 2. Deep convergence stays in `consolidate-docs`
+### 2. Deep convergence stays in `graduate`
 
-Keep `consolidate-docs` as the convergence workflow for graduation,
+Keep `graduate` as the convergence workflow for graduation,
 distillation, pattern extraction, practice exchange, and fitness management.
 
 Run it only when one or more explicit triggers hold, whether invoked directly
@@ -280,7 +280,7 @@ set for the current lane.
 
 It is not a handoff surface. Session closeout goes through `checkpoint` (which runs
 `session-handoff`; amended 2026-07-28). Deep convergence goes through
-`consolidate-docs` when the trigger checklist fires.
+`graduate` when the trigger checklist fires.
 
 ### 5. Surprise becomes an explicit pipeline
 

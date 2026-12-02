@@ -384,7 +384,7 @@ each with its measure:
    added line of the skills commit is in the same ten files, rewrapped (its content landed as
    `SHA:53f06c866` in pull request 341, merged 2026-10-02); of the routed-cures commit's 345 added lines, 329
    are present and the 16 others are on the default branch in fuller words (the archive clause in the
-   continuity directive and consolidate-docs step 6b, the friction F-219 entry, the commit skill's header
+   continuity directive and graduate step 6b, the friction F-219 entry, the commit skill's header
    check) or superseded by a reviewed landing (PDR-075 "Accepted" with its changelog and index rows; the
    record is Proposed by its own 2026-10-01 review, so adopting the branch would revert it). The holding
    condition in the estate-coordination thread record (the directive clause, todo 7) is discharged by that
@@ -536,7 +536,7 @@ F-41 CLI tail).
 0a. **Deep-consolidation carried work (the only part a next curator needs).** The
    ordinary triggers govern when the next pass fires; there is no inherited debt
    beyond these named items:
-   - **Comms-event rotation (`consolidate-docs` step 3a)** ran on the primary
+   - **Comms-event rotation (`graduate` step 3a)** ran on the primary
      checkout on 2026-09-07 under the recorded 2026-08-14T06:16:28Z watermark
      and the provenance gate (heartbeats past 48 h by the harness; substantive
      events at or before the watermark by hand). Moves are facts about the

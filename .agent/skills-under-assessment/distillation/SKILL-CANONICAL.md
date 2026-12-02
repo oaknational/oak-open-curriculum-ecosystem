@@ -46,10 +46,10 @@ same insights from being rediscovered and re-added.
 
 **Feed 3 — plans and prompts**: Ephemeral work documents
 that accumulate settled knowledge during collaborative
-sessions. Mined during consolidation (the `consolidate-docs` skill);
+sessions. Mined during consolidation (the `graduate` skill);
 settled content moves directly to permanent docs.
 
-**Graduation**: During consolidation (the `consolidate-docs` skill),
+**Graduation**: During consolidation (the `graduate` skill),
 entries in `distilled.md` that have become settled, and
 content in plans that now functions as permanent
 documentation, are moved to their canonical homes.
@@ -103,7 +103,7 @@ For each entry:
 
 The distilled file should not exceed about 200 lines. When
 it does, move insights into permanent documentation — see
-the `consolidate-docs` skill (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`).
+the `graduate` skill (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`).
 
 Note: **IMPORTANT!** — Do not delete any information, only
 move and/or edit. Information loss is unacceptable. If you

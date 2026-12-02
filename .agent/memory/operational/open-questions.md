@@ -4,7 +4,7 @@ fitness_line_limit: 240
 fitness_char_limit: 14000
 fitness_line_length: 100
 drain_strategy: >-
-  Surface strategic open questions to the owner during consolidate-docs. Answer,
+  Surface strategic open questions to the owner during graduate. Answer,
   withdraw, or leave open. A resolved question is removed — its answer lives in the
   permanent home it produced (PDR/ADR/plan/decision), which is the record. Do not
   keep a resolved-question ledger. During a DEDICATED consolidation this register is

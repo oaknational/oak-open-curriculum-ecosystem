@@ -4,7 +4,7 @@
   "$merge_class": "index-narrative-tables",
   "title": "Active Agent Claims Registry",
   "description": "Live, signal-like registry of which agents are currently working on which areas of the repo. Advisory, not enforcing. Claims inform agent judgement; the protocol does not refuse entry to claimed areas. Governed by .agent/directives/agent-collaboration.md.",
-  "$comment_compatibility": "Latest-only runtime support (owner ruling 2026-08-01): the runtime registry parsers pin exactly one schema_version and hard-reject any other, older or newer, with an actionable error. The schema_version enum lists every version this schema file validates in non-runtime flows (the consolidate-docs § 7e schema-validation step and substrate validation) - a wider set than the runtime pin. Schema evolution lands as a coordinated schema_version bump that moves this schema, the parsers, and every writer together. additionalProperties is set to false on the authored shape: it constrains agents who are AUTHORING entries against this schema (use only the named fields; new fields require the coordinated bump), and constrains the consolidate-docs § 7e schema-validation step. A separate runtime multi-writer contract holds alongside the version pin: concurrent-peer claim-row preservation - claim rows are spread on read-modify-write write-back so another live writer's row content survives. Commit-queue intent rows live outside this file since 1.4.0 (per-intent files under commit-queue/, validated by commit-queue-intent.schema.json and reconstructed field-by-field by registry-entry-parser.ts); the `$defs/intent_to_commit` queue-entry def below remains for validating pre-1.4.0 files in non-runtime flows (distinct from the claim-level legacy pointer string, which can appear on 1.4.0 rows written before the MCP-612 cure), and the runtime readers migrate such files once on first contact. Claim closure metadata is defined here so closed-claims.schema.json can reuse the claim contract without duplicating agent identity or area shapes; closure remains a semantic anomaly in active-claims.json and is required only by closed-claims.schema.json.",
+  "$comment_compatibility": "Latest-only runtime support (owner ruling 2026-08-01): the runtime registry parsers pin exactly one schema_version and hard-reject any other, older or newer, with an actionable error. The schema_version enum lists every version this schema file validates in non-runtime flows (the graduate § 7d schema-validation step and substrate validation) - a wider set than the runtime pin. Schema evolution lands as a coordinated schema_version bump that moves this schema, the parsers, and every writer together. additionalProperties is set to false on the authored shape: it constrains agents who are AUTHORING entries against this schema (use only the named fields; new fields require the coordinated bump), and constrains the graduate § 7d schema-validation step. A separate runtime multi-writer contract holds alongside the version pin: concurrent-peer claim-row preservation - claim rows are spread on read-modify-write write-back so another live writer's row content survives. Commit-queue intent rows live outside this file since 1.4.0 (per-intent files under commit-queue/, validated by commit-queue-intent.schema.json and reconstructed field-by-field by registry-entry-parser.ts); the `$defs/intent_to_commit` queue-entry def below remains for validating pre-1.4.0 files in non-runtime flows (distinct from the claim-level legacy pointer string, which can appear on 1.4.0 rows written before the MCP-612 cure), and the runtime readers migrate such files once on first contact. Claim closure metadata is defined here so closed-claims.schema.json can reuse the claim contract without duplicating agent identity or area shapes; closure remains a semantic anomaly in active-claims.json and is required only by closed-claims.schema.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "claims"],
@@ -24,7 +24,7 @@
     },
     "claims": {
       "type": "array",
-      "description": "Currently-active claims. Empty array means no agent has registered an active claim. Stale claims are archived to closed-claims.archive.json by consolidate-docs.",
+      "description": "Currently-active claims. Empty array means no agent has registered an active claim. Stale claims are archived to closed-claims.archive.json by graduate.",
       "items": {
         "$ref": "#/$defs/claim"
       }
@@ -153,11 +153,11 @@
         "archived_at": {
           "type": "string",
           "format": "date",
-          "description": "Optional ISO 8601 date set by consolidate-docs § 7e when archiving a stale claim to closed-claims.archive.json. Presence indicates the entry has been archived; absence indicates it is (or was) active. This field should only appear in closed-claims.archive.json — its presence in active-claims.json is a semantic anomaly that consolidate-docs surfaces for owner review."
+          "description": "Optional ISO 8601 date set by graduate § 7d when archiving a stale claim to closed-claims.archive.json. Presence indicates the entry has been archived; absence indicates it is (or was) active. This field should only appear in closed-claims.archive.json — its presence in active-claims.json is a semantic anomaly that graduate surfaces for owner review."
         },
         "closure": {
           "$ref": "#/$defs/closure",
-          "description": "Structured closure metadata required in closed-claims.archive.json. Presence in active-claims.json is a semantic anomaly that consolidate-docs surfaces for owner review."
+          "description": "Structured closure metadata required in closed-claims.archive.json. Presence in active-claims.json is a semantic anomaly that graduate surfaces for owner review."
         },
         "handoff_record_path": {
           "type": "string",

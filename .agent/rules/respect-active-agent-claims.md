@@ -127,7 +127,7 @@ concrete-now bridge — entries older than 24 hours are noise to be
 audited at consolidation, not blockers. For active claims, freshness is
 authoritative: the `freshness_seconds` field (default 14400 = 4 hours)
 plus optional `heartbeat_at` define the active window; expired claims
-are archived by `consolidate-docs § 7e` to `closed-claims.archive.json`
+are archived by `graduate § 7d` to `closed-claims.archive.json`
 with `closure.kind: "stale"`. Normal and owner-forced closes use the
 same archive with `closure.kind: "explicit"` or `"owner_forced"`.
 

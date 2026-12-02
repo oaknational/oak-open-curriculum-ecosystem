@@ -48,7 +48,7 @@ plane-origin tag:
 ```
 
 The tag is load-bearing: without it, consolidation treats the entry as
-ordinary active-plane learning. With it, the `consolidate-docs` skill's step 5
+ordinary active-plane learning. With it, the `graduate` skill's step 5
 cross-plane scan routes the observation to the affected executive surface
 for amendment.
 

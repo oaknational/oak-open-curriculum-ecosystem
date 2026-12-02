@@ -89,7 +89,7 @@ codebase:
   claims, advisory commit queue, closed claim history, decision threads,
   sidebars, joint decisions, and escalations
 - **Operational state** — repo-owned live state that start-right,
-  session-handoff, and consolidate-docs read or update
+  session-handoff, and graduate read or update
 - **Platform bindings** — canonical `.agent/` content plus thin
   Cursor, Claude, Codex, Gemini, and portable `.agents/` adapters
 
@@ -223,7 +223,7 @@ three successive orders:
   the self-teaching design intentionally avoids
 - The file volume (~1,000+ files) is a consequence of the
   three-layer model and is managed through consolidation
-  mechanisms (distillation, consolidate-docs, sub-agent
+  mechanisms (distillation, graduate, sub-agent
   architect); see [practice.md](../../../.agent/practice-core/practice.md)
   for details
 

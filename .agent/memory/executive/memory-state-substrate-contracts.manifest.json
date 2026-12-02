@@ -812,7 +812,7 @@
       "merge_class": "index-narrative-tables",
       "schema_or_parser": "threads README identity schema plus markdown frontmatter/table conventions",
       "generated_outputs": [],
-      "validator": "future practice:substrate:check and consolidate-docs freshness audit",
+      "validator": "future practice:substrate:check and graduate freshness audit",
       "severity": [
         {
           "invariant": "duplicate incompatible identity rows",
@@ -906,7 +906,7 @@
         "PDR-014-knowledge-artefact-roles"
       ],
       "lifecycle": "live unresolved-decision register",
-      "writer_or_write_api": "any agent appends; consolidate-docs drains and updates status",
+      "writer_or_write_api": "any agent appends; graduate drains and updates status",
       "entry_identity": "Q-NNN heading",
       "merge_class": "mostly-append-register",
       "schema_or_parser": "Markdown frontmatter plus open-questions Q-entry shape",

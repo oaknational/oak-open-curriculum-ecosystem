@@ -40,7 +40,7 @@ Same three-part bar as the active-patterns class:
 
 Practice-governance substance (review discipline, claim discipline,
 sidebar protocol) is PDR-shaped, not pattern-shaped (per PDR-007).
-Surface PDR candidates to the consolidate-docs step 7a scan; keep this
+Surface PDR candidates to the graduate step 7a scan; keep this
 directory for instance-shaped collaboration patterns.
 
 ## Frontmatter schema

@@ -18,13 +18,13 @@ mapped onto each estate's skill roster.
 - **Workflows** — bounded compositions with one purpose and (usually) one
   sitting: `concept-exploration`, `free-play`, `retrospective`,
   the session handoff and the knowledge safety sweep (both references of
-  `checkpoint`), `consolidate-docs`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
+  `checkpoint`), `graduate`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
   `complex-merge`, `gates`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared
   end-state across sittings: `checkpoint` (the close of every session, to the
-  metaloss fixed point), the dedicated pass of `consolidate-docs` (grounding plus consolidation
+  metaloss fixed point), the dedicated pass of `graduate` (grounding plus consolidation
   passes until every buffer is drained), and the
   session-boot compositions (`start-right-team`,
   `start-right-thorough`) that structure a whole session's execution. A programme owns the loop, the exit contract, and the
@@ -51,17 +51,17 @@ mapped onto each estate's skill roster.
 
 ```text
 programmes   checkpoint ──────────────▶ modes; work-safety evidence;
-                                          its session handoff; consolidate-docs
+                                          its session handoff; graduate
                                           (conditional); retrospective
                                           (offered); owns the metaloss
                                           recursion to its fixed point
-             consolidate-docs, until done ▶ shared grounding, its own steps
+             graduate, until done ▶ shared grounding, its own steps
              start-right-* ────────────▶ grounding over everything
              go ───────────────────────▶ shared grounding at each GROUNDING
                                           step; the ACTION/REVIEW/GROUNDING
                                           cadence over a session's todo list
 
-workflows    consolidate-docs ─────────▶ modes at drain-open; loss-scan
+workflows    graduate ─────────▶ modes at drain-open; loss-scan
                                           discipline per checkpoint's safety sweep;
                                           distillation at the field-notes threshold
              checkpoint's handoff ─────▶ modes at scan-open; loss-scan

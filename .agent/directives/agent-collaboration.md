@@ -152,7 +152,7 @@ never to these surfaces. (Canonical home of the repo-continuity
 Before adding a new always-visible coordination surface, widen the regular
 state audit first. Active claims, closure history, decision threads,
 unresolved decision requests, evidence bundles, and schema validation became
-usable once `consolidate-docs` reported them together. Structured state plus
+usable once `graduate` reported them together. Structured state plus
 consolidation output is usually the first dashboard.
 
 Split evidenced durability gaps from speculative coordination mechanisms.
@@ -263,7 +263,7 @@ install on the merged manifests, never by hand-merging the lockfile.
 ### d. Cleanup Ethics for Apparently Orphaned Claims
 
 Resist unilateral cleanup; archive only via deliberate governance passes
-(`consolidate-docs § 7e`) or owner-forced close — manual orphan cleanup
+(`graduate § 7d`) or owner-forced close — manual orphan cleanup
 between scheduled audits is the exception, not the routine. Visibility
 before deletion is the discipline: post a shared-log note naming the
 claim and closure kind before writing the close. Recipe in

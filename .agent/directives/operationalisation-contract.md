@@ -128,7 +128,7 @@ mechanism.
 
 Without the upward link, drift accumulates silently — a rule's
 meaning shifts without the principle moving, or vice versa.
-The `consolidate-docs` skill audits this alignment at consolidation time.
+The `graduate` skill audits this alignment at consolidation time.
 
 ## Citation Directionality
 

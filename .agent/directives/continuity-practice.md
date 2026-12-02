@@ -112,7 +112,7 @@ processed stays where it is, whatever its fitness readout says.
 A memory surface's lifecycle has four parts, and a surface is curated only
 when it has all four: a **role** (what it is for), a **disposition** for
 finished content (the two above), a **trigger** (the moment and the skill
-step that run the disposition: the `consolidate-docs` skill's continuity
+step that run the disposition: the `graduate` skill's continuity
 step, beside field-notes rotation), and a **proof** that nothing was lost (the
 byte-identity check, and the runbook's token and neighbour checks below).
 Until 2026-09-17 only the field notes had all four; the continuity surfaces had
@@ -138,7 +138,7 @@ embedded here in the doctrine it enacts):
    is not the block and the understanding that makes a lesson homeable is formed only in the
    reading. The join checks (every cross-reference resolves, every id occurs once, a status
    stated in another entry agrees) run at the seams between pieces; the split method and its
-   checks are step 7 of the dedicated pass (`consolidate-docs`, `references/until-done.md`).
+   checks are step 7 of the dedicated pass (`graduate`, `references/until-done.md`).
 2. **Route by disposition.** Finished and insight-homed → the entry joins the range to
    archive, but *verify the home holds it first* (the `verify-dont-trust` rule; "it's
    all homed" is a convenient claim to check, not trust). Finished and un-homed → route
@@ -212,7 +212,7 @@ It does not imply full review, commit, push, or deep convergence.
 
 ### Deep Consolidation Loop
 
-Use `consolidate-docs` only when deep convergence is due.
+Use `graduate` only when deep convergence is due.
 
 Triggers include:
 
@@ -287,7 +287,7 @@ built this cadence by hand, is not loaded; it is held at
 `.agent/skills-under-assessment/go/`.
 
 Close every session with `checkpoint` (which runs `session-handoff`). Use
-`consolidate-docs` only when the trigger checklist says deep
+`graduate` only when the trigger checklist says deep
 convergence is due.
 
 ## Surprise Pipeline

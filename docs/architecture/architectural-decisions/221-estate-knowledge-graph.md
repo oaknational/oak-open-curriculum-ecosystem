@@ -488,7 +488,7 @@ they execute in the ratification commit, not before):
    `graph-project` in its foundation/adapter enumeration, so the
    dependency permission this record's §7 composition relies on is
    determined rather than assumed.
-5. The consolidation-pipeline cascade: the `consolidate-docs`
+5. The consolidation-pipeline cascade: the `graduate`
    graduation-target list gains concept nodes
    (`candidate`/`working` per observed usage) as a target class; the
    `consolidate-until-done` Conservation Invariant gains a dated
