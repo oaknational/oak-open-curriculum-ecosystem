@@ -7,9 +7,12 @@
  * (`collectCanonicalSkillPaths`, the validators' consumer of
  * `skills-adapter-generate/skill-tree-walk.ts`, which owns the three-tier
  * shape of `.agent/skills/`): a real directory, at one of the three tiers,
- * that holds a `SKILL-CANONICAL.md`. Two shapes are outside that walk and are
- * not read here:
+ * that holds a `SKILL-CANONICAL.md`. Three shapes are outside that walk and
+ * are not read here:
  *
+ * - a `SKILL-CANONICAL.md` inside the shared references folder at the root
+ *   (`references/`), which holds documents and no skill; the adapter checker
+ *   reports it;
  * - a `SKILL-CANONICAL.md` beneath another skill's directory, because the walk
  *   stops at the first canonical file it meets on the way down;
  * - a skill directory that is a link, because the file view lists real

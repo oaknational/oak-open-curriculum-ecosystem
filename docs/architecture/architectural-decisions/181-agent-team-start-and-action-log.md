@@ -80,7 +80,7 @@ Create a canonical `.agent/skills/start-right-team/SKILL-CANONICAL.md` skill
 with thin platform adapters under `.agents/skills/` and `.claude/skills/`.
 
 The skill must first point every participant at
-`.agent/skills/start-right-quick/shared/start-right.md`. Team sessions inherit
+`.agent/skills/references/start-right.md`. Team sessions inherit
 the same durable directives, rules, identity checks, claims/comms checks, plan
 checks, and git-state checks as existing start-right sessions. Team guidance is
 an additional layer, not a shortcut.

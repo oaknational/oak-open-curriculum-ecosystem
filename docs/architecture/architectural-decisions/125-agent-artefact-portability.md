@@ -389,6 +389,7 @@ the canonical rule or the surface it points at.
 8. **No compatibility aliases**: canonical IDs are stable; only the configurable owned-skill prefix is applied at adapter emission.
 9. **Classification**: every canonical `SKILL-CANONICAL.md` MUST include a `classification` field in its YAML frontmatter: `active` (invoked via slash) or `passive` (guidance consumed by workflows or linked from other artefacts).
 10. **Body portability**: a canonical skill body is either **portable** or **repo-bound**. A portable body carries its own content and contains no host specifics — neither repo names nor host _concepts_ ("Practice", "claims", "threads") — and travels between repos by transplantation or seeding (PDR-005), since skills are not Core-plasmid content. A repo-bound body reads the host corpus at runtime and is hydrated canonical content (ADR-165). Both use the identical placement and adapter surfaces above; portability is a body-content discipline the structural drift and wrapper gates cannot detect, so its guard is the PDR-108 three-context test plus a host-concept screen at authoring and review. The portable teaching-surface pattern is [PDR-112](../../../.agent/practice-core/decision-records/PDR-112-teaching-surface-family-across-a-portability-seam.md).
+11. **Shared references**: one root entry, `.agent/skills/references/`, holds documents that two or more skills read and holds no skill. It is not a concern directory. The topology walker passes its files without a finding and reports a `SKILL-CANONICAL.md` placed in it, or up to two levels below, as a refused directory. It is cited by repository-root path and is not copied into either adapter tree; item 4's carriage covers a skill's own supporting directories only (see the 2026-12-02 amendment).
 
 ### Plan Template Contract
 
@@ -924,6 +925,28 @@ specification's numeric and format limits (description ≤1024,
 compatibility ≤500, the `name` regex, `name` matches directory) are an
 estate-wide canonical contract check that does not yet exist anywhere;
 this amendment does not create it.
+
+### 2026-12-02 — Shared references folder under the skills root
+
+The owner directed that `.agent/skills/` have a shared references folder. Until this
+amendment every root entry there was a skill or a concern directory, and the topology
+walker refused anything else as content no harness can summon.
+
+`.agent/skills/references/` is now the one root entry that is neither. It holds a
+document that two or more skills load and that no one of them owns; a document one
+skill reads stays in that skill's own `references/` directory. The name is reserved at
+the root only: a `references` directory under a concern is still a refused directory.
+
+Two limits are part of the decision:
+
+- **Not carried.** The generator copies a skill's own supporting directories into both
+  adapter trees (contract item 4). It does not copy the shared folder, and the skill
+  evaluation runner does not project it. A skill cites a shared document by its
+  repository-root path, which is the same from a canonical and from an adapter.
+- **Refusal is bounded by the tree.** A `SKILL-CANONICAL.md` in the folder, or up to two
+  levels below it, is refused by the generator and the drift check. A deeper one is not
+  inspected, as at any fourth level of the tree. The portability and skill-form
+  validators do not read such a file and leave the refusal to the generator.
 
 ## References
 

@@ -20,6 +20,24 @@ back or remove it, sits in
 [`../skills-under-assessment/`](../skills-under-assessment/README.md), which
 has no adapters.
 
+A document that several skills read, and that no one of them owns, sits in
+[`references/`](references/), the shared references folder. It is the one
+directory at this root that holds no skill:
+
+- **What belongs there.** A document two or more skills load. A document one
+  skill reads stays in that skill's own `references/` folder.
+- **How a skill cites it.** By its path from the repository root, such as
+  `.agent/skills/references/start-right.md`. The path is the same from a
+  canonical and from its generated adapters.
+- **What the tools do with it.** The adapter generator and the validators
+  walk past it: its files are neither a skill nor an error. A
+  `SKILL-CANONICAL.md` placed in it, or up to two levels below, is refused
+  by the adapter generator, because no harness would load it.
+- **What it does not do.** It is not copied into the adapters or into a
+  skill-evaluation plugin; only a skill's own `references/` folder is. A
+  skill whose evaluations must read a shared document needs that carriage
+  added first.
+
 The canonical definitions here group by concern (a family directory per
 concern — cognition, change-custody, knowledge, orientation, planning,
 specification, domain-craft, and so on);

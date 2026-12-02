@@ -369,7 +369,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    unmirrored material remains live for consolidation rather than being
    considered processed.
    Symmetry note: this auxiliary input is also enumerated in
-   `start-right-quick` (`.agent/skills/start-right-quick/shared/start-right.md`)
+   `start-right-quick` (`.agent/skills/references/start-right.md`)
    §4 (own-platform read at session open) and
    `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) step 3
    (cross-platform read at thread-scoped depth); session-handoff is

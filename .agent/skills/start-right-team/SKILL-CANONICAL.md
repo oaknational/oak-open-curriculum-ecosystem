@@ -118,7 +118,7 @@ Cricket panel runs on the seat's plan at seating and after each re-plan
 
 ## Non-Negotiable Foundation
 
-1. Read `.agent/skills/start-right-quick/shared/start-right.md` end to end.
+1. Read `.agent/skills/references/start-right.md` end to end.
 2. Follow that workflow's referenced reading order. Do not replace it with a
    smaller subset for team sessions.
 3. Complete the live collaboration checks named by the shared workflow:
@@ -237,7 +237,7 @@ the special case. Run both unless that exemption applies.
    communication to be the precondition for work-start.**
 6. **Suggest the user run `/rename`** per the shared start-right rule
    at
-   [`start-right-quick/shared/start-right.md` §"Session Title — `/rename` Suggestion"](../start-right-quick/shared/start-right.md).
+   [`references/start-right.md` §"Session Title — `/rename` Suggestion"](../references/start-right.md).
    The team-shaped intent-clarity moment is **coordination-resolution**
    (immediately after move 4 settles cycle / boundary assignment and
    move 5 reports a green inherited tree, or after the team has

@@ -79,7 +79,7 @@ No active semantic search plans. Future work in the backlog:
 
 ### Step 1: Ground
 
-- [start-right-quick](../skills/start-right-quick/shared/start-right.md)
+- [start-right-quick](../skills/references/start-right.md)
   (or thorough for complex work)
 - [AGENT.md](../directives/AGENT.md)
 - [principles.md](../directives/principles.md)

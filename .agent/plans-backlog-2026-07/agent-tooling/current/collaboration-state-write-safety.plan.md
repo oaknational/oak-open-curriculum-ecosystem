@@ -258,7 +258,7 @@ Before closure, update or record no-change rationale for:
 - `.agent/rules/register-active-areas-at-session-open.md`
 - `.agent/rules/register-identity-on-thread-join.md`
 - `.agent/rules/use-agent-comms-log.md`
-- `.agent/skills/start-right-quick/shared/start-right.md`
+- `.agent/skills/references/start-right.md`
 - `.agent/skills/start-right-thorough/shared/start-right-thorough.md`
 - `.agent/state/README.md`
 - `agent-tools/README.md`

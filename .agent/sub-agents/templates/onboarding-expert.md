@@ -49,7 +49,7 @@ Before reviewing onboarding quality, you MUST also read and internalise these do
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/skills/start-right-quick/shared/start-right.md` | Canonical AI-agent onboarding workflow |
+| `.agent/skills/references/start-right.md` | Canonical AI-agent onboarding workflow |
 | `README.md` | Public entrypoint and top-level onboarding (workspaces, Getting Started, development commands, Development Standards) |
 | `CONTRIBUTING.md` | Human contributor flow: invite-only contributions, development process and quality expectations |
 | `.agent/HUMANS.md` | Where a human developer goes instead of the agent infrastructure |

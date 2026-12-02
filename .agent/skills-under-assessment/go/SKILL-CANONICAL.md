@@ -17,7 +17,7 @@ Load `.agent/skills-under-assessment/go/shared/go.md` and enforce its ACTION/REV
 ## Workflow
 
 1. Read `.agent/skills-under-assessment/go/shared/go.md`.
-2. Follow the grounding step: read `.agent/skills/start-right-quick/shared/start-right.md` and all linked directives.
+2. Follow the grounding step: read `.agent/skills/references/start-right.md` and all linked directives.
 3. Read the session-continuation prompt under `.agent/prompts/` when one exists and bears on the
    active workstream; then identify and state the current plan and its intent. If the plan,
    prompt, and continuity surfaces disagree, reconcile them before editing.

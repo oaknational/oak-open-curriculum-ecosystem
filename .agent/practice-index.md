@@ -159,7 +159,7 @@ implementations of portable doctrine. Canonical files live under
 | [`session-handoff`](skills/wrap/references/session-handoff.md) | PDR-026 §Deferral-honesty discipline (close ritual) | Per-session landing-evidence ritual |
 | [`consolidate-docs`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md) | PDR-026 §Deferral-honesty discipline + PDR-042 §Decision (the Learning-Preservation doctrine the gate enforces) | Cross-session consolidation workflow that surfaces deferrals and graduates substance |
 | [`consolidate-docs § Learning Preservation Overrides Fitness Pressure`](skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#learning-preservation-overrides-fitness-pressure) | PDR-042 (the doctrine the signal-distinguishing pre-action gate enforces) | Compression of substance to fit fitness limits is forbidden |
-| [`start-right-quick`](skills/start-right-quick/shared/start-right.md) | PDR-026 §Notes (target-at-open ritual) | Session-entry workflow carrying landing-target ritual |
+| [`start-right-quick`](skills/references/start-right.md) | PDR-026 §Notes (target-at-open ritual) | Session-entry workflow carrying landing-target ritual |
 | [`visual-verification`](skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md) | PDR-138 §Decision (proof classes and decision moments) | Producing and reading rendered proof at design decision moments |
 | [`session-handoff`](skills/wrap/references/session-handoff.md) | PDR-026 §Notes (landed-at-close ritual) | Session-close workflow carrying landing-evidence ritual |
 

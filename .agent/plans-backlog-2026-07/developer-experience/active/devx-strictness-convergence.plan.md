@@ -792,7 +792,7 @@ The 218-warning burn-down target requires nuanced handling:
 - `.agent/directives/principles.md`
 - `.agent/directives/testing-strategy.md`
 - `.agent/directives/schema-first-execution.md`
-- `.agent/skills/start-right-quick/shared/start-right.md`
+- `.agent/skills/references/start-right.md`
 - `.agent/skills/start-right-thorough/shared/start-right-thorough.md`
 - `.agent/skills/start-right-quick/SKILL.md`
 - `.agent/skills/start-right-thorough/SKILL.md`
@@ -820,7 +820,7 @@ Use this section to start the next execution session without external context.
      `.agent/commands/start-right-thorough.md` (complex/cross-workspace work).
    - Platform adapters may still expose these via Cursor or other tooling, but
      the canonical sources are the `.agent/commands/` files above.
-   - Skill sources: `.agent/skills/start-right-quick/shared/start-right.md`
+   - Skill sources: `.agent/skills/references/start-right.md`
      and `.agent/skills/start-right-thorough/shared/start-right-thorough.md`.
 2. Re-read canonical foundation rules:
    - `.agent/directives/principles.md`
