@@ -79,7 +79,7 @@ want is structure-aware.
 
 ### Issue 1: Append-by-date logs lose ordering and may carry duplicates
 
-**Files**: `napkin.md`, `shared-comms-log.md`, archived napkins,
+**Files**: `field-notes.md`, `shared-comms-log.md`, archived napkins,
 PDR amendment logs, `pending-graduations.md` append sections.
 
 **Failure mode under standard merge**: usually clean (different
@@ -198,7 +198,7 @@ A layered approach, matched to file shape:
 
 | Shape | Files | Merge handling |
 |---|---|---|
-| Append-by-date log | `napkin.md`, `shared-comms-log.md`, archived napkins | Custom merge driver: date-sort + exact-dedupe |
+| Append-by-date log | `field-notes.md`, `shared-comms-log.md`, archived napkins | Custom merge driver: date-sort + exact-dedupe |
 | JSON shared state | `active-claims.json`, `conversations/*.json`, `escalations/*.json` | Custom merge driver: deep-merge by ID, conflict-on-divergent-fields |
 | Curated rule list | `distilled.md`, `principles.md`, directives, trinity prose | Standard merge + `pnpm consolidate-docs:reconcile` |
 | Structured tracker | plans, `repo-continuity.md`, executive tables | Standard merge + `pnpm consolidate-docs:reconcile` |
@@ -646,7 +646,7 @@ pnpm test:root-scripts
 **Deterministic Validation**:
 
 ```bash
-[hook fixture: staged change to napkin.md on a feature branch]
+[hook fixture: staged change to field-notes.md on a feature branch]
 # Expected: warning emitted; commit succeeds.
 ```
 
@@ -659,7 +659,7 @@ pnpm test:root-scripts
 **Acceptance Criteria**:
 
 1. ✅ Two worktrees on different branches each author into
-   napkin.md, distilled.md, and active-claims.json. A merge of one
+   field-notes.md, distilled.md, and active-claims.json. A merge of one
    into the other:
    - Produces correct napkin merge via driver (date-sorted,
      deduped).

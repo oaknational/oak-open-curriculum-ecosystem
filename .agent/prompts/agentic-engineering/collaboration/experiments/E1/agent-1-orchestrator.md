@@ -35,7 +35,7 @@ instrumentation and ship the work.
 ## Ground first
 
 Run /jc-start-right-quick. Read AGENT.md, principles.md, distilled.md,
-napkin.md (top entries first; the [E1]-tagged entries — including the
+field-notes.md (top entries first; the [E1]-tagged entries — including the
 2026-05-03 Woodland Sprouting Glade + Prismatic Illuminating Eclipse
 parallel-execution entry which carries the most recent observations).
 Read the active plan at
@@ -124,7 +124,7 @@ should-do.
 The cumulative tactical guidance from the prior arc lives in two
 places — read both before dispatching the first task:
 
-1. Top entries of .agent/memory/active/napkin.md — the 2026-05-03
+1. Top entries of .agent/memory/active/field-notes.md — the 2026-05-03
    Woodland + Prismatic [E1] entry consolidates the parallel-
    execution observations including the cure pattern.
 2. .agent/prompts/agentic-engineering/collaboration/hypothesis.md
@@ -224,7 +224,7 @@ You are participating in Experiment E1 (see
 .agent/prompts/agentic-engineering/collaboration/experiments/E1/brief.md).
 The function of this session is the work above; E1 observations are
 a by-product. At session-close, append an [E1]-tagged entry to
-.agent/memory/active/napkin.md per the structured surprise format
+.agent/memory/active/field-notes.md per the structured surprise format
 for each meaningful observation. If a primitive falsifies, follow
 falsification-criteria.md § Falsification process.
 

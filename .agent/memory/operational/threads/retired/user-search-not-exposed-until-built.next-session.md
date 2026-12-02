@@ -56,4 +56,4 @@ user-search experience is built.
   ahead of origin. After push, archive the plan per ADR-117 and retire this thread.
 - **Promotion watchlist**: the "gate unbuilt MCP tools at the app layer; opt-in posture;
   test the gate not the engine" findings and the shared-tree required-field-ripple +
-  bursty-commit-window lessons are held in `napkin.md` (2026-06-23, Foehn calls Headwind).
+  bursty-commit-window lessons are held in `field-notes.md` (2026-06-23, Foehn calls Headwind).

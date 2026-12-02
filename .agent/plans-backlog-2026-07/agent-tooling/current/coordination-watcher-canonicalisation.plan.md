@@ -26,7 +26,7 @@ related_rules:
   - ".agent/reference/arc-rapid-communication.md"
 related_frictions:
   - "F-82 (.agent/memory/operational/frictions-register.md)"
-  - "F-81 (.agent/memory/active/napkin.md; register candidate)"
+  - "F-81 (.agent/memory/active/field-notes.md; register candidate)"
 last_updated: 2026-06-21
 isProject: false
 todos:

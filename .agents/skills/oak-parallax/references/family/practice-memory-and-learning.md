@@ -64,7 +64,7 @@ When the Oak Practice memory surfaces exist, learning substances route as follow
 
 | Substance | Practice destination or process |
 |---|---|
-| Fresh surprise, error, or correction | `.agent/memory/active/napkin.md` |
+| Fresh surprise, error, or correction | `.agent/memory/active/field-notes.md` |
 | Refined cross-session lesson | `.agent/memory/active/distilled.md` |
 | Grounded recurring instance | `.agent/memory/active/patterns/` |
 | Live inquiry, monitoring, owner, or next-safe-step state | `.agent/memory/operational/` |

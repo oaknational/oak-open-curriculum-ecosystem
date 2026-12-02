@@ -48,7 +48,7 @@ historical corpus and synthesised into a marker-ledger report
 with every finding dispositioned and conserved into permanent homes. What the
 archive knows that no individual rotation could have known is durable doctrine,
 not archive residue. Owner agreement for the pass: 2026-08-07 (brief homed in
-`napkin.md` §"Next-session brief", commit `4ded82566`).
+`field-notes.md` §"Next-session brief", commit `4ded82566`).
 
 ## Mechanism
 

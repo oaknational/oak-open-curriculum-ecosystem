@@ -342,7 +342,7 @@ relationship that regression attribution depends on.
 > L-7 implementation realised that sequence as a four-file TypeScript
 > orchestrator (`build-scripts/sentry-release-and-deploy-cli.ts` and
 > friends) wrapping those CLI calls. Owner direction during L-7 close
-> (recorded in `napkin.md` 2026-04-20 entry, _ADRs that prescribe HOW
+> (recorded in `field-notes.md` 2026-04-20 entry, _ADRs that prescribe HOW
 > not WHAT foreclose alternatives_) named the framing as the cost of
 > that lane: the ADR specified six bash invocations as if they were the
 > requirement, when the actual requirement is a small set of named
@@ -1190,7 +1190,7 @@ intact.
     test-strategy directive (no subprocess spawn or filesystem-IO in
     in-process tests). Amendment was authored under the
     `inherited-framing-without-first-principles-check` lesson recorded
-    in `napkin.md` 2026-04-20 entry, which named the §6 HOW framing as
+    in `field-notes.md` 2026-04-20 entry, which named the §6 HOW framing as
     the cost the L-7 lane paid; §L-8 WS3.1 pays that cost back.
 - **2026-04-23** — Amendment during the deploy-boundary repair. §7 now
   names the built artefact split explicitly: `dist/server.js` is the

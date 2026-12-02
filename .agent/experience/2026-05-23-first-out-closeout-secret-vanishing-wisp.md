@@ -9,7 +9,7 @@ session_shape: team — multi-agent gate-1a substrate-floor + first-out closeout
 
 This is a subjective texture file — not a substance enumeration.
 Substance lives in `repo-continuity.md`, the two thread next-session
-records, `pending-graduations.md` (six new candidates), `napkin.md`
+records, `pending-graduations.md` (six new candidates), `field-notes.md`
 (first-out perspective + Sparking's parallel entry), and two new
 pattern files
 ([reciprocal-cross-agent-reviewer-dispatch](../memory/active/patterns/reciprocal-cross-agent-reviewer-dispatch.md);

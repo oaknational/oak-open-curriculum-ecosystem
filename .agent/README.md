@@ -59,7 +59,7 @@ its disposition, where §This host says.
 ### Knowledge: napkin → distilled → pending-graduations → permanent homes
 
 Session observations are captured in
-[`memory/active/napkin.md`](memory/active/napkin.md). Distillation extracts
+[`memory/active/field-notes.md`](memory/active/field-notes.md). Distillation extracts
 high-signal learnings into
 [`memory/active/distilled.md`](memory/active/distilled.md). Learned doctrine
 awaiting a home queues in
@@ -128,7 +128,7 @@ Start with [directives/AGENT.md](directives/AGENT.md). The grounding sequence is
 2. [principles.md](directives/principles.md) — authoritative rules
 3. [testing-strategy.md](directives/testing-strategy.md) — TDD at all levels
 4. [`memory/active/distilled.md`](memory/active/distilled.md) and
-   [`memory/active/napkin.md`](memory/active/napkin.md) — learned context
+   [`memory/active/field-notes.md`](memory/active/field-notes.md) — learned context
 5. [`memory/operational/repo-continuity.md`](memory/operational/repo-continuity.md)
    — where we are and what is next
 6. The host's own directives for its product work (§This host)

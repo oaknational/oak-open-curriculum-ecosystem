@@ -248,7 +248,7 @@ records a cure, its Status line says so.
 ### F-32 — `comms send/direct/reply/append --body "..."` silently corrupts bodies containing backticks or dollar signs
 
 - **Source**: cross-session pattern. At least three independent
-  instances captured in `.agent/memory/active/napkin.md`: Cirrus
+  instances captured in `.agent/memory/active/field-notes.md`: Cirrus
   Circling Plume 2026-05-21 archive entry "shell command-substitution
   from markdown backticks in double-quoted body argument"; Ferny
   Swaying Leaf 2026-05-22 (event `0ce0b26b` lost the words `tags` and
@@ -740,7 +740,7 @@ records a cure, its Status line says so.
 ### F-96 — Continuity-buffer handoff commit blocked by markdownlint
 
 - **Source**: Director-handoff "Known friction" (`.agent/memory/operational/director-handoff.md`), 2026-06-25 worktree-pilot Director handoff.
-- **Surface**: `.husky/pre-commit` markdownlint gate over shared multi-agent continuity buffers (`.agent/memory/active/napkin.md`, `distilled.md`, registers, director-handoff, repo-continuity).
+- **Surface**: `.husky/pre-commit` markdownlint gate over shared multi-agent continuity buffers (`.agent/memory/active/field-notes.md`, `distilled.md`, registers, director-handoff, repo-continuity).
 - **Observed**: a mid-arc Director handoff commit can hit a markdownlint wall because the shared continuity buffers it must touch carry pre-existing MD trips from other agents' writes. The only path to land the handoff commit is then a full dedicated-consolidation pass (rotate + lint the whole buffer set) before any handoff commit can land — the handoff is held hostage to the entire buffer set's pre-existing lint debt rather than just its own clean files.
 - **Expected**: a handoff commit can land its own clean files without first clearing the whole buffer set's pre-existing lint debt.
 - **Candidate cure**: a lint-incremental / per-committer-scope path (lint only the committer's own changed files, or only the lines this commit touches) so a clean handoff commit is not blocked by debt it did not introduce. Distinct from F-83's structural cure (per-agent worktrees) in that it targets the handoff-commit unblock specifically.
@@ -1682,7 +1682,7 @@ commit SHA and the closing plan reference.
   (registry absent — untracked tier, ADR-199); `commit-queue` enqueue/show reach the
   PRIMARY registry, but `record-staged` fingerprinted an EMPTY staged set
   (`staged_name_status: ""`) while the worktree index held the file, so the commit
-  workflow failed verify-staged-before ("missing: …napkin.md") and auto-abandoned the
+  workflow failed verify-staged-before ("missing: …field-notes.md") and auto-abandoned the
   intent. There is no split between two schemes: one root (the coordination home) is
   supplied for both, and it is wrong for git operations whenever the invoking tree is a
   worktree.
@@ -2707,7 +2707,7 @@ commit SHA and the closing plan reference.
   and a check says so at commit time rather than a reviewer at round three.
 - **Route**: the practice-fitness validator is the candidate home, keyed on
   the `fitness_content_role: drainable-buffer` designation the four live
-  buffers carry (`napkin.md`, `distilled.md`, `open-questions.md`,
+  buffers carry (`field-notes.md`, `distilled.md`, `open-questions.md`,
   `pending-graduations.md`) — not `item-count.ts`, which parses only the
   concept-counted register (`fitness_item_count: required`, today
   `pending-graduations.md` alone) and so would miss the `distilled.md`

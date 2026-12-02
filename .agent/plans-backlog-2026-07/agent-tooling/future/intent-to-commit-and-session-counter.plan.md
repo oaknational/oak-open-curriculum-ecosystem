@@ -23,7 +23,7 @@ that primitive.
 [`commit/SKILL-CANONICAL.md`](../../../skills/change-custody/commit/SKILL-CANONICAL.md);
 [`register-active-areas-at-session-open.md`](../../../rules/register-active-areas-at-session-open.md);
 `consolidate-docs.md § 7e` (`../../../commands/consolidate-docs.md`);
-[`napkin.md`](../../../memory/active/napkin.md);
+[`field-notes.md`](../../../memory/active/field-notes.md);
 `collaboration log`
 
 ---

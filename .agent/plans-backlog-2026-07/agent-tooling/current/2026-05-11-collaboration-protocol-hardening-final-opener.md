@@ -350,7 +350,7 @@ probes per the predecessor matrix.
   Twining Dew block).
 - [`../../../memory/operational/pending-graduations.md`](../../../memory/operational/pending-graduations.md) —
   two new entries surfaced by the predecessor session.
-- [`../../../memory/active/napkin.md`](../../../memory/active/napkin.md) —
+- [`../../../memory/active/field-notes.md`](../../../memory/active/field-notes.md) —
   five SURPRISE entries authored by the predecessor session;
   read for the live texture of the session arc.
 - Predecessor commits: `9b619a05` (R6 doctrine), `70507d72` (session

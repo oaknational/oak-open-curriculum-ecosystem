@@ -388,7 +388,7 @@ files-first / schema-later in its strictest form.
    - `.agent/experience/README.md`
    - `.agent/experience/2025-08-13-zod-validation-journey.md`
    - `.agent/research/agentic-engineering/reviewer-systems-and-discoverability/reviewer-system-and-review-operations.md`
-   - `.agent/memory/active/napkin.md` (recent entries citing the
+   - `.agent/memory/active/field-notes.md` (recent entries citing the
      directive)
    - `.agent/memory/active/distilled.md`
    - `.agent/memory/operational/threads/observability-sentry-otel.next-session.md`
@@ -1186,7 +1186,7 @@ in 2026-04-24/25 pre-protocol).
 - `.agent/practice-index.md` (WS0)
 - `.agent/experience/README.md` (WS0)
 - `.agent/research/.../reviewer-system-and-review-operations.md` (WS0)
-- `.agent/memory/active/napkin.md`, `distilled.md` (WS0; WS5)
+- `.agent/memory/active/field-notes.md`, `distilled.md` (WS0; WS5)
 - `.agent/memory/operational/repo-continuity.md` (WS0; WS4A)
 - `.agent/plans/agentic-engineering-enhancements/README.md`, `roadmap.md` (WS0)
 - `.agent/plans/agentic-engineering-enhancements/current/practice-and-process-structural-improvements.plan.md` (WS0)

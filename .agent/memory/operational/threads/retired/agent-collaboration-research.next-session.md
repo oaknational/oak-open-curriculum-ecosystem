@@ -181,7 +181,7 @@ research-substrate home (hypothesis, themes, vectors, corpus facts). **Blind-pas
 cold read was kept blind via delegation; the executing seat's own contamination is disclosed and cured.
 
 **Session-boundary state (Bluebell mends Mulch closeout, 2026-06-13).** The WS5/WS6/re-verify bundle is
-committed (`f20680041`). The closeout captures — this thread record, `.agent/memory/active/napkin.md`,
+committed (`f20680041`). The closeout captures — this thread record, `.agent/memory/active/field-notes.md`,
 the `pending-graduations.md` deep-consolidation candidate entry, and the `repo-continuity.md`
 Active-threads row — are durable working-tree edits left UNCOMMITTED per the owner's git-state waiver;
 the incoming session commits them with its work. `feat/comms-research` is a SHARED branch (Bilby hunts
@@ -721,7 +721,7 @@ dispatch contract is unchanged.
 - Comms archive: `.agent/state/collaboration/comms/` (5+ days of accumulated multi-agent events)
 - ADR archive: `docs/architecture/architectural-decisions/` (substrate-phenotype decisions)
 - PDR archive: `.agent/practice-core/decision-records/` (practice-doctrine decisions)
-- Napkin captures: `.agent/memory/active/napkin.md` + archived windows under `archive/`
+- Napkin captures: `.agent/memory/active/field-notes.md` + archived windows under `archive/`
 - Existing pattern files: `.agent/memory/active/patterns/`
 - Pending-graduations register: `.agent/memory/operational/pending-graduations.md` (research-
   vector entry buffer)

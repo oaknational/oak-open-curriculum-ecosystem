@@ -139,7 +139,7 @@ describe('practice substrate metadata and identity fixtures', () => {
       evaluateMergeClassDeclarations([
         {
           surface: 'napkin',
-          path: '.agent/memory/active/napkin.md',
+          path: '.agent/memory/active/field-notes.md',
           surfaceKind: 'markdown',
         },
         {
@@ -160,7 +160,7 @@ describe('practice substrate metadata and identity fixtures', () => {
         severity: 'review-required',
         repair: 'manual-with-provenance',
         message: 'markdown surface is missing merge_class metadata.',
-        evidence: ['.agent/memory/active/napkin.md'],
+        evidence: ['.agent/memory/active/field-notes.md'],
       },
       {
         id: 'merge-class-missing',
@@ -477,7 +477,7 @@ describe('practice substrate topology and repair-preservation fixtures', () => {
         targetRef: 'origin/main',
         parentCount: 2,
         targetRefReachable: true,
-        touchedMemoryStatePaths: ['.agent/memory/active/napkin.md'],
+        touchedMemoryStatePaths: ['.agent/memory/active/field-notes.md'],
         claim: 'completed-memory-state-merge',
         workflow: 'merge',
         nonMergeTreatment: 'blocking',

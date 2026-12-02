@@ -89,7 +89,7 @@ most files; **5 files conflict** and require manual resolution per
 |---|---|---|---|
 | `.agent/state/collaboration/closed-claims.archive.json` | `append-only-structured-by-claim_id` | **Clean union** — 9 ours-added + 25 theirs-added; **zero duplicate `claim_id` values** (per `comm -12` of the diff). No legitimate-concurrent-archival case. | Pure JSON-array union by `claim_id`; preserve top-level `schema_version` |
 | `.agent/state/collaboration/shared-comms-log.md` | `append-only-narrative` | Both sides appended timestamped event entries (ours +36 lines, theirs +48); newest-first ordering convention | Union by entry identity (timestamp + agent prefix in heading); chronological sort |
-| `.agent/memory/active/napkin.md` | `append-only-narrative` | Ours added the Stormy entry at top (+180 lines); theirs added a Pelagic entry + archive split (+76 lines) | Union; both sides' new H2 sections survive; preserve archive pointer edits |
+| `.agent/memory/active/field-notes.md` | `append-only-narrative` | Ours added the Stormy entry at top (+180 lines); theirs added a Pelagic entry + archive split (+76 lines) | Union; both sides' new H2 sections survive; preserve archive pointer edits |
 | `.agent/memory/operational/pending-graduations.md` | `mostly-append-register` | Ours +18 lines (no register-entry edits this session), theirs +25 lines (drain-due-queue + recalibrate-for-queue-lifecycle commits on main) | Theirs likely supersedes; verify entries my session referenced still exist; per-entry investigation if any same-entry edits |
 | `.agent/memory/operational/repo-continuity.md` | `index-narrative-tables` | Largest delta (ours +81, theirs +224). Both sides edited active-threads table, session-close note, current-session-focus, deep-consolidation-status. | Section-by-section reconciliation: tables merge row-by-row by thread name; status fields prefer most-recent-timestamped |
 
@@ -150,7 +150,7 @@ In-scope inventory:
 
 | File | Proposed `merge_class:` |
 |---|---|
-| `.agent/memory/active/napkin.md` | `append-only-narrative` |
+| `.agent/memory/active/field-notes.md` | `append-only-narrative` |
 | `.agent/state/collaboration/shared-comms-log.md` | `append-only-narrative` |
 | `.agent/state/collaboration/closed-claims.schema.json` (`$merge_class`) | `append-only-structured-by-claim_id` |
 | `.agent/state/collaboration/conversation.schema.json` (`$merge_class`) | `append-only-structured-by-entry_id` |

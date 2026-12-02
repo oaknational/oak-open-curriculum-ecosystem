@@ -14,7 +14,7 @@ context_budget_for_directives: <30% reserved (this work may touch directives, pr
 **Target**: process the two oversized cross-session-state surfaces in
 sequence:
 
-1. `.agent/memory/active/napkin.md` — currently 382 lines (HARD against
+1. `.agent/memory/active/field-notes.md` — currently 382 lines (HARD against
    limit 300, char-HARD too).
 2. `.agent/memory/operational/pending-graduations.md` — currently
    2047 lines (HARD against limit 1400, critical at 2100).
@@ -32,7 +32,7 @@ is already a rule" — distilled.md preamble).
 Owner direction at this opener's authoring time: **process the napkin
 without worrying about the limits in the destination files**.
 
-That means: when graduating substance from `napkin.md` and
+That means: when graduating substance from `field-notes.md` and
 `pending-graduations.md` into permanent homes
 (`distilled.md`, rules, ADRs, PDRs, governance docs, patterns),
 do not let destination-file fitness limits gate the move. The
@@ -51,7 +51,7 @@ function-vs-limit audit's input.
 
 ### Step 1 — Process the napkin
 
-Open `.agent/memory/active/napkin.md`. For each session entry (today's
+Open `.agent/memory/active/field-notes.md`. For each session entry (today's
 napkin carries five 2026-05-06 sessions: Briny Plumbing Fjord,
 Cindery Charring Pyre, Umbral Cloaking Silhouette, Hidden Slipping
 Moth, Embered Melting Kiln), apply the standard napkin → distilled →
@@ -72,7 +72,7 @@ permanent flow:
    the held-pending-X marker that the entry already carries (or add
    one); do not delete useful understanding without a home.
 
-Then archive the entire current `napkin.md` to
+Then archive the entire current `field-notes.md` to
 `.agent/memory/active/archive/napkin-2026-05-06-<slot>.md` with the
 top frontmatter and the rotation summary preserved, leaving a fresh
 napkin shell with only the active-session header convention and the
@@ -81,7 +81,7 @@ fitness validation** (verified in the audit:
 `scripts/validate-practice-fitness.ts` line 26 lists `/archive/` in
 `EXCLUDED_PATH_SEGMENTS`), so archiving is a clean release.
 
-After Step 1, `napkin.md` should drop to its rotation-shell size
+After Step 1, `field-notes.md` should drop to its rotation-shell size
 (roughly 20–30 lines: frontmatter + section heading + archive
 pointer + first new entry of the next session).
 
@@ -140,7 +140,7 @@ graduations apply the substance correctly*.
 
 Per quality-gate cadence (one gate at a time):
 
-1. `pnpm practice:fitness:informational` — expect `napkin.md` to drop
+1. `pnpm practice:fitness:informational` — expect `field-notes.md` to drop
    from HARD to ok. `pending-graduations.md` HARD may persist if the
    genuine queue substance still exceeds 1400 lines — surface as
    diagnostic, do not raise limit.

@@ -19,7 +19,7 @@ Three classes of surface accumulate content that does not belong there:
 1. **Plans** — execution instructions. A completed plan MUST be safe to
    delete at any point. If documentation exists ONLY in a plan, it is at
    risk. Extract before marking complete.
-2. **Memory surfaces** (`napkin.md`, `distilled.md`, platform-specific
+2. **Memory surfaces** (`field-notes.md`, `distilled.md`, platform-specific
    memory) — staging surfaces for capture and refinement. Settled content
    belongs in permanent docs (ADRs, governance, READMEs, TSDoc) or in
    `.agent/practice-core/` if it is portable Practice substance.

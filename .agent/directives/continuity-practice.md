@@ -26,7 +26,7 @@ and historical explanation collapse into one file.
 | This directive | Strategy, rules, and process for continuity |
 | `.agent/memory/operational/repo-continuity.md` | Compact repo-level active state |
 | `.agent/memory/operational/threads/<slug>.next-session.md` | Per-thread identity, landing target, and lane state |
-| `.agent/memory/active/napkin.md` | Session observations, surprises, and corrections |
+| `.agent/memory/active/field-notes.md` | Session observations, surprises, and corrections |
 | `.agent/memory/active/distilled.md` | Refined cross-session lessons conserved between capture and graduation |
 | Permanent docs, ADRs, PDRs, rules | Graduated doctrine and enforcement |
 

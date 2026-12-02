@@ -452,7 +452,7 @@ No P0 blockers remain after owner dispositions.
 - [x] **R8. `.agent/experience/` files (88) publicly visible**
   - Source: CEO
   - Evidence: 88 git-tracked files with titles using metaphorical language.
-    `.agent/memory/active/napkin.md` contains "Mistakes and corrections" sections.
+    `.agent/memory/active/field-notes.md` contains "Mistakes and corrections" sections.
   - **Owner disposition**: Add explanatory documentation. Specifically:
     1. Add a note in `.agent/README.md` explaining that these are
        non-technical experience logs capturing the history of the repo in an

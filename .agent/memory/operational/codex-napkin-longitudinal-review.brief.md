@@ -26,11 +26,11 @@ Current context:
 - The 2026-05-31 docs consolidation repair is now `failed pass repaired`.
 - `pnpm practice:fitness:strict-hard` last passed with SOFT only: 18 soft,
   28 healthy, 0 hard, 0 critical.
-- `distilled.md`, `napkin.md`, `pending-graduations.md`, and `repo-continuity.md`
+- `distilled.md`, `field-notes.md`, `pending-graduations.md`, and `repo-continuity.md`
   are healthy / soft-only after the repair.
 - The latest full pre-rotation napkin source is archived as
   `.agent/memory/active/archive/napkin-2026-05-31-foamy-docs-consolidation.md`;
-  active `.agent/memory/active/napkin.md` is now a compact rotation note.
+  active `.agent/memory/active/field-notes.md` is now a compact rotation note.
 - Comms-event rotation remains paused until a dedicated comms research plan
   exists. Do not process or rotate comms events in this session unless the owner
   explicitly changes that boundary.
@@ -39,7 +39,7 @@ Current context:
 
 Read before editing:
 - `.agent/memory/active/distilled.md`
-- `.agent/memory/active/napkin.md`
+- `.agent/memory/active/field-notes.md`
 - `.agent/memory/operational/pending-graduations.md`
 - `.agent/memory/operational/repo-continuity.md`
 - `.agent/memory/operational/curator-passes/2026-05-31-open-lofting-cliff-docs-consolidation.md`
@@ -50,7 +50,7 @@ Read before editing:
 - `.agent/research/agentic-engineering/continuity-memory-and-knowledge-flow/historical-napkin-synthesis-2026-05-09.md`
 
 Corpus:
-- Current active napkin: `.agent/memory/active/napkin.md`.
+- Current active napkin: `.agent/memory/active/field-notes.md`.
 - Then discover the twenty most recent archived napkin files at session start.
   Do not trust this static list if new rotations have landed since the brief was
   written; recompute with `rg --files .agent/memory/active/archive | rg
@@ -128,7 +128,7 @@ Expected outputs:
   the evidence and natural home are strong enough. Otherwise record it as a
   decision-debt entry (pending/due/overdue) to decide by the lenses next pass,
   rather than forcing a graduation.
-- A short note in `napkin.md` only for genuinely new observations from this
+- A short note in `field-notes.md` only for genuinely new observations from this
   session; do not add a note just to prove the pass happened.
 
 Validation cadence:

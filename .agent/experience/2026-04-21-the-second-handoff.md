@@ -68,5 +68,5 @@ record.
   `memory-feedback.next-session.md § Post-handoff additions` (`../memory/operational/threads/memory-feedback.next-session.md`)
 - Pattern candidates surfaced:
   [`repo-continuity.md § Pending-graduations register`](../memory/operational/repo-continuity.md)
-- Pre-consolidation napkin entry: `napkin.md` 2026-04-21
+- Pre-consolidation napkin entry: `field-notes.md` 2026-04-21
   post-handoff `/jc-consolidate-docs` walk block

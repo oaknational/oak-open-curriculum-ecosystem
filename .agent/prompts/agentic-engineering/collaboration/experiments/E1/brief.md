@@ -71,7 +71,7 @@ prompts in this directory operationalise that work.
 **Per-session capture** (at session-close, by each agent
 participating):
 
-1. In `.agent/memory/active/napkin.md`, append an entry tagged with
+1. In `.agent/memory/active/field-notes.md`, append an entry tagged with
    `[E1]` and the session date, using the structured surprise
    format (expected / observed / why surprising / generator / cure
    shape) for each meaningful observation.

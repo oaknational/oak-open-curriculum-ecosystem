@@ -28,7 +28,7 @@ The rule applies to agent-authored content in collaboration state:
 - `.agent/state/collaboration/escalations/*.json` — escalation cases
 - `.agent/state/collaboration/handoffs/*.md` — handoff records
 - `.agent/state/collaboration/active-claims.json` — claim `notes` field
-- `.agent/memory/active/napkin.md` — napkin worked-instance entries
+- `.agent/memory/active/field-notes.md` — napkin worked-instance entries
 - `.agent/memory/operational/threads/*.md` — thread records
 - `.agent/memory/operational/repo-continuity.md` — continuity surface
 - Plan body markdown under `.agent/plans/**/*.plan.md`

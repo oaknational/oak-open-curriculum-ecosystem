@@ -19,7 +19,7 @@ rotation.
 
 **Contents**:
 
-- [`active/napkin.md`](active/napkin.md) — ephemeral capture; ~500-line rotation threshold.
+- [`active/field-notes.md`](active/field-notes.md) — ephemeral capture; ~500-line rotation threshold.
 - [`active/distilled.md`](active/distilled.md) — refined cross-session
   lessons; fitness targets live in the file frontmatter.
 - [`active/patterns/`](active/patterns/) — ecosystem-grounded pattern instances.

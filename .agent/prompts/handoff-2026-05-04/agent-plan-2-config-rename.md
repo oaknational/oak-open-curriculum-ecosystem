@@ -31,7 +31,7 @@ Therefore: one atomic landing of producer + consumers + tests.
 ## Session-open
 
 1. Run `/jc-start-right-quick`.
-2. Read [`.agent/memory/active/napkin.md`](../../memory/active/napkin.md)
+2. Read [`.agent/memory/active/field-notes.md`](../../memory/active/field-notes.md)
    from line ~315 onward (Salty + Tidal 2026-05-03 entries —
    especially Tidal's WS2 cascade finding and framing-trap recognition).
 3. Read [`.agent/prompts/agentic-engineering/collaboration/experiments/E1/closure.md`](../agentic-engineering/collaboration/experiments/E1/closure.md).

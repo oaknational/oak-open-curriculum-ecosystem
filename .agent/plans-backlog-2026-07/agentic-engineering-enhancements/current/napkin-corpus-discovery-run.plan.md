@@ -189,7 +189,7 @@ graduate-or-decide reads recall as confidence-in-the-instrument.
   `groundingLeaves` projection, which `validateRunDataSchema` REQUIRES — a validate artefact cannot
   be seeded without it, so the grounding-strip run-collapse a fresh-reader trawl once caught is no
   longer expressible.
-- **Writing to `napkin.md` before the run** — it is w15 of the pinned corpus, so any write breaks the
+- **Writing to `field-notes.md` before the run** — it is w15 of the pinned corpus, so any write breaks the
   `194fdc704` byte-pin. Capture session learnings to `distilled.md` / the thread record / memory instead;
   rotate the napkin only AFTER the run.
 - The memory event-graph (PDR-119 / ADR-200) — Lens-4 verdict remains defer.

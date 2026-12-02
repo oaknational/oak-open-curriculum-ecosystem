@@ -107,7 +107,7 @@ bundle exactly before `git commit`, and clears the queue entry after success.
 Before engaging with the work, scan the active-memory capture surfaces:
 
 - `.agent/memory/active/distilled.md` — refined cross-session lessons
-- `.agent/memory/active/napkin.md` — current session observations
+- `.agent/memory/active/field-notes.md` — current session observations
 - `.agent/memory/active/patterns/` — reusable patterns (the index README lists them)
 - Your own platform's per-user memory and session logs. Scan the
   surface for the platform you are running on:

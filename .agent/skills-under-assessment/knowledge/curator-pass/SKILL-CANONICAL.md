@@ -61,7 +61,7 @@ Survey the knowledge surfaces. Read each end to end where length
 permits; sample structurally where it does not (section headers
 plus targeted reads). The surfaces:
 
-- Active memory: `napkin.md`, `distilled.md`, `patterns/`.
+- Active memory: `field-notes.md`, `distilled.md`, `patterns/`.
 - Operational memory: `repo-continuity.md`,
   `pending-graduations.md`, thread next-session records, tracks.
 - Platform-specific per-user memory: the surface for the current

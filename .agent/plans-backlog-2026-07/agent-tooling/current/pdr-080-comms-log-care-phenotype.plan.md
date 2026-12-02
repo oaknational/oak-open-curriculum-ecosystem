@@ -18,7 +18,7 @@ todos:
     status: pending
     depends_on: [ws1-cycle-3]
   - id: ws2-cycle-2
-    content: "WS2 cycle 2: cross-reference sweep — grep `.agent/reference/comms-watch-mechanism.md`, `.agent/skills/session-handoff/SKILL-CANONICAL.md`, `.agent/rules/use-agent-comms-log.md`, `distilled.md`, `napkin.md`, the 2026-05-03 Misty experience file; record disposition for each hit; land update-class edits. One commit."
+    content: "WS2 cycle 2: cross-reference sweep — grep `.agent/reference/comms-watch-mechanism.md`, `.agent/skills/session-handoff/SKILL-CANONICAL.md`, `.agent/rules/use-agent-comms-log.md`, `distilled.md`, `field-notes.md`, the 2026-05-03 Misty experience file; record disposition for each hit; land update-class edits. One commit."
     status: pending
     # depends_on: []  — parallel-safe with ws1 (different file scope)
   - id: ws2-cycle-3
@@ -284,7 +284,7 @@ Documentation-shaped workstream. Practice Core surface (`consolidate-docs/SKILL-
 - `.agent/skills/session-handoff/SKILL-CANONICAL.md`
 - `.agent/rules/use-agent-comms-log.md`
 - `.agent/memory/active/distilled.md`
-- `.agent/memory/active/napkin.md`
+- `.agent/memory/active/field-notes.md`
 - `.agent/experience/2026-05-03-misty-two-agent-comms-reflection.md`
 - Anywhere `rg -n "older than seven days|7-day cutoff|7d cutoff|retention processing" .agent/` surfaces hits
 

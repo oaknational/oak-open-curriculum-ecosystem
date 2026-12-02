@@ -1299,7 +1299,7 @@ The seat holds no second-estate claim: `a30304be` was closed at 11:31Z.
     peer's LinkedIn workspace edit in that tree, so the push is hers.
 - **No gate was started under the stop word:** no commit and no push of arc-metrics.
 - This seat's napkin candidates and ledger rows stay in the local boundary record rather than the
-  shared napkin. A peer staging `napkin.md` by pathspec would sweep in another seat's uncommitted
+  shared napkin. A peer staging `field-notes.md` by pathspec would sweep in another seat's uncommitted
   lines.
 - A finding routed to JC.net at 11:2xZ ("parse-flags cells would pin TypeError") was withdrawn on
   both streams a minute later: no such cells exist.
@@ -1645,7 +1645,7 @@ Scripted and waiting for a slice (same bytes for both estates unless marked):
   owner's rulings first; no slice ships text that is false until a later slice lands.
 - `fleet-design-review-before-expensive-fleets`: an agent started near the usage limit returns
   nothing; a narrow verifier can return a stub on its first run, caught only by reading every leg.
-- Napkin skill: on a shared primary a candidate enters `napkin.md` in the records commit that
+- Napkin skill: on a shared primary a candidate enters `field-notes.md` in the records commit that
   carries it; lint the append before a push.
 - Fold skill: a fold is reviewed before it merges (a fold merged unreviewed took six true findings
   afterwards; on 2026-10-01 one estate's vendor reviews found two false entries the other had

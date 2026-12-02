@@ -172,7 +172,7 @@ About five seat-hours in all; finished within one day of the resume.
    `globalThis`) is rejected on the injectable-window test seam, where the seam names `window`
    explicitly so tests can inject it; the rejection carries this reason at each site."
 4. **The notebook rotation in the sibling estate**, after 2w merges: `consolidate-docs` step 6 over
-   `.agent/memory/active/napkin.md` (967 lines at 2026-10-02 18:4xZ, the seats' and the
+   `.agent/memory/active/field-notes.md` (967 lines at 2026-10-02 18:4xZ, the seats' and the
    Director's blocks of the day among them): four read-only Sonnet readers, one per quarter of the
    file, each block's lessons read against their homes with quoted lines; the seat verifies every
    presence claim by grep; unhomed lessons go to their homes as one further slice if any remain

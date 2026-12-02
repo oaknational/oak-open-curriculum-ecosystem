@@ -959,7 +959,7 @@ Per `.agent/plans/templates/components/lifecycle-triggers.md`:
 
 ## Learning loop
 
-- Per-phase: capture surprises in `.agent/memory/active/napkin.md`.
+- Per-phase: capture surprises in `.agent/memory/active/field-notes.md`.
 - At plan close: graduate the three patterns from the source report
   via `/jc-consolidate-docs`.
 - Friction register: any drift caught by the new CLI in its first

@@ -67,7 +67,7 @@ the gaming problem but introduced a semantic cliff. In practice the binary
   "address at the next refinement" from "emergency, stop everything".
 - Because "blocking" felt disproportionate for moderate overages, the live
   Practice drifted into teaching that fitness is advisory, not a blocking gate.
-  `.agent/memory/active/napkin.md` (2026-04-16), `.agent/prompts/session-continuation.prompt.md`,
+  `.agent/memory/active/field-notes.md` (2026-04-16), `.agent/prompts/session-continuation.prompt.md`,
   and the active-memory distilled learning loop all arrived at "limits are
   informational, not gates". The ADR said blocking; the Practice said
   advisory; three incompatible teachings lived in the repo simultaneously.
@@ -165,7 +165,7 @@ its contract.
 
 `drainable-buffer` is for knowledge buffers and back-pressure control files
 whose ideal end state can be empty after every item is curated elsewhere:
-`napkin.md`, `distilled.md`, `pending-graduations.md`, active
+`field-notes.md`, `distilled.md`, `pending-graduations.md`, active
 pending-graduations shards, `open-questions.md`, and MEMORY-style capture
 queues. Only these files may appear in the `ready (empty)` inventory.
 

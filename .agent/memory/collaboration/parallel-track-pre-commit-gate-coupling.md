@@ -111,7 +111,7 @@ agent judgement is the decision-making substance.
 When you observe an instance of this pattern in a session:
 
 - Capture as a structured surprise in
-  [`napkin.md`](../active/napkin.md) with date + agent + gate + what
+  [`field-notes.md`](../active/field-notes.md) with date + agent + gate + what
   broke + how it was resolved.
 - Record the coordination event in the shared communication log
   (`state/collaboration/shared-comms-log.md`) so

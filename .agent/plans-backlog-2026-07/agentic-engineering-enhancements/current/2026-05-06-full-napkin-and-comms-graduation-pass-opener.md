@@ -108,7 +108,7 @@ Reproduced verbatim — do NOT defer to memory:
 
 | File | Status | Lines | Chars | Prose-line max |
 |---|---|---|---|---|
-| `napkin.md` | CRITICAL | 419 / hard 300 / critical 450 | 44401 / critical 27000 | 38 lines >100; longest 2499 at line 46 |
+| `field-notes.md` | CRITICAL | 419 / hard 300 / critical 450 | 44401 / critical 27000 | 38 lines >100; longest 2499 at line 46 |
 | `distilled.md` | HARD | 374 / target 200 / limit 275 / critical 412 | 21035 / hard 16500 | 1 line at 118 (markdown link, tooling-exempt by intent) |
 | `pending-graduations.md` | HARD | 1929 / hard 1400 / critical 2100 | 118826 / hard 90000 | 194 / 200 ✓ |
 | `principles.md` | HARD | 479 / target 450 / limit 525 (soft) | 24238 / hard 24000 | 92 / 100 ✓ |
@@ -187,7 +187,7 @@ Anchor authors to scan (non-exhaustive):
 
 1. This file.
 2. The owner-direction quoted at the top — re-read verbatim.
-3. The current state of `napkin.md` (full file).
+3. The current state of `field-notes.md` (full file).
 4. Live fitness output: `pnpm exec tsx
    scripts/validate-practice-fitness.ts --strict-hard` to
    anchor the in-flight state.

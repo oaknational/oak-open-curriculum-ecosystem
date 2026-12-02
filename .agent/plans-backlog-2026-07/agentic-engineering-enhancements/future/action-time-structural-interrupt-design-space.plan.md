@@ -735,7 +735,7 @@ Three fresh sub-shapes sharpen the t2 semantic-pathogen inventory:
   the owner's, or did someone merely stop short?"
 - **Claims block memory/state writes by false analogy to `respect-active-agent-claims`
   (Perseus, 2026-06-22).** Under a peer's active claim the agent declines to write
-  `napkin.md` / `distilled.md` / `.agent/memory/**` — applying the code-clobbering-protection
+  `field-notes.md` / `distilled.md` / `.agent/memory/**` — applying the code-clobbering-protection
   rule to append/merge surfaces where claims are visibility-only and writes always proceed.
   Owner corrected twice in one session; the contradicting doctrine
   (`collaboration-is-not-claim-coordination`; the commit-skill visibility-signal note) was

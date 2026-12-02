@@ -23,7 +23,7 @@ describe('isPathInScope', () => {
   it('a root-anchored scope matches only from the repository root, never a nested copy', () => {
     const excludes = ['./.agent/hooks/policy.json', './.agent/memory/'];
     expect(isPathInScope('.agent/hooks/policy.json', [''], excludes)).toBe(false);
-    expect(isPathInScope('.agent/memory/active/napkin.md', [''], excludes)).toBe(false);
+    expect(isPathInScope('.agent/memory/active/field-notes.md', [''], excludes)).toBe(false);
     expect(isPathInScope('evil/.agent/hooks/policy.json', [''], excludes)).toBe(true);
     expect(isPathInScope('docs/.agent/memory/x.md', [''], excludes)).toBe(true);
   });

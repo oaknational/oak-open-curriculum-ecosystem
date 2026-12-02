@@ -62,7 +62,7 @@ is a candidate for permanent doctrine. Route via
 
 ## If you are falsifying a primitive
 
-Capture the observation in `.agent/memory/active/napkin.md` tagged
+Capture the observation in `.agent/memory/active/field-notes.md` tagged
 with the experiment ID, amend the primitive's entry in
 `falsification-criteria.md`, and propose the replacement (or argue
 for removal) via comms event and the next consolidate-docs pass.

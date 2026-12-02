@@ -99,7 +99,7 @@ Each active experiment has its own subdirectory with:
   copy-paste at session start.
 
 Per-session observation capture goes to
-[`.agent/memory/active/napkin.md`](../../../../memory/active/napkin.md)
+[`.agent/memory/active/field-notes.md`](../../../../memory/active/field-notes.md)
 tagged with the experiment ID (e.g. `[E1]`) per the structured
 surprise format. Cross-session analysis happens at
 `/jc-consolidate-docs`.

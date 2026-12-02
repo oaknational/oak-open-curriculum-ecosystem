@@ -61,7 +61,7 @@ parallel work coordinated and visible.
 
 The shared-state surfaces this absolutism covers include:
 
-- `.agent/memory/active/napkin.md` and `distilled.md`
+- `.agent/memory/active/field-notes.md` and `distilled.md`
 - `.agent/memory/active/patterns/**`
 - `.agent/memory/operational/repo-continuity.md`
 - `.agent/memory/operational/threads/*.next-session.md` and

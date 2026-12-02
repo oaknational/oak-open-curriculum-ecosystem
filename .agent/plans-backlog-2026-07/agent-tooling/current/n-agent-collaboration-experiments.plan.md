@@ -156,7 +156,7 @@ Per-experiment briefs:
 At session-close, every agent participating in the active experiment:
 
 1. Appends an `[E1]` (or other ID) -tagged entry to
-   [`.agent/memory/active/napkin.md`](../../../memory/active/napkin.md)
+   [`.agent/memory/active/field-notes.md`](../../../memory/active/field-notes.md)
    per the structured surprise format:
    - **Expected** — what you thought would happen.
    - **Observed** — what actually happened.

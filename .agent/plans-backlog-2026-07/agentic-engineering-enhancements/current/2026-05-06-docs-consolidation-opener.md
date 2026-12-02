@@ -62,7 +62,7 @@ next session.
 
 ## Substance-state map at session-open (2026-05-05 close)
 
-### Layer 0 — Capture (napkin.md)
+### Layer 0 — Capture (field-notes.md)
 
 **Fitness**: 1 CRITICAL (prose line 1146 chars at line 29) + HARD
 lines (382/300) + HARD chars (26 559 / 18 000).
@@ -91,7 +91,7 @@ distilled.md):
   extension.
 
 **Recommended action**: napkin rotation per consolidate-docs §6.
-Archive napkin.md in full to `.agent/memory/active/archive/napkin-2026-05-05.md`,
+Archive field-notes.md in full to `.agent/memory/active/archive/napkin-2026-05-05.md`,
 extract behaviour-changing entries to distilled.md (no compression
 per PDR-046 §Move 2), start fresh napkin. Fitness pressure on
 napkin resolves naturally; pressure on distilled grows in proportion

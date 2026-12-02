@@ -135,7 +135,7 @@ Surfaces that cite the doctrine or its mechanisms (left in place;
 not retroactively edited, since rewriting historical session
 records risks compounding the original failure):
 
-- `.agent/memory/active/napkin.md` — multiple session entries
+- `.agent/memory/active/field-notes.md` — multiple session entries
   (Fragrant Sheltering Petal, Vining Whispering Root) cite the
   doctrine as `due` for graduation
 - `.agent/memory/operational/threads/eef.next-session.md` —

@@ -291,7 +291,7 @@ restructure:
 - `graph-query-layer.plan.md` (since archived) — Increment 1 (foundation)
 - `../../../graph-combinatorial-arc.plan.md` — Increment 3 substrate-layer cross-corpus primitives (combinatorial arc, authored 2026-05-11)
 - [`../../../connecting-oak-resources/knowledge-graph-integration/future/cross-source-journeys.plan.md`](../../../connecting-oak-resources/knowledge-graph-integration/future/cross-source-journeys.plan.md) — Increment 3b feature-layer journey orchestration
-- [`../../../../memory/active/napkin.md` § 2026-04-30 EEF graph-and-corpus architecture session](../../../../memory/active/napkin.md) — full session insight
+- [`../../../../memory/active/field-notes.md` § 2026-04-30 EEF graph-and-corpus architecture session](../../../../memory/active/field-notes.md) — full session insight
 
 ## N. Verification log (the "double check" the owner asked for)
 

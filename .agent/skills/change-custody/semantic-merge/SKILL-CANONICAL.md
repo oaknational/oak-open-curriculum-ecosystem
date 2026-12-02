@@ -68,7 +68,7 @@ Two mandatory consequences:
 
 Whenever a memory or state file has diverged on two branches or sessions and a merge,
 rebase, cherry-pick, or post-branch-update `gh pr merge` would combine them. Files in
-scope (non-exhaustive): `repo-continuity.md`, `napkin.md`, `distilled.md`,
+scope (non-exhaustive): `repo-continuity.md`, `field-notes.md`, `distilled.md`,
 `director-handoff.md`, thread `*.next-session.md` records, `pending-graduations.md`,
 `open-questions`, and any file carrying a `merge_class:` frontmatter key.
 
@@ -86,7 +86,7 @@ agents closing on one thread record, 2026-07-02).
 Each memory/state file declares its merge shape in frontmatter (`merge_class:`). Resolve
 per class:
 
-- **`append-only-narrative`** (e.g. `napkin.md`): timestamped, attributed observations.
+- **`append-only-narrative`** (e.g. `field-notes.md`): timestamped, attributed observations.
   Merge = UNION of every entry from both sides; never drop one. Order by append/recency.
   If both sides recorded the same lesson, keep one and note both sessions. The union is a
   git builtin — `git merge-file -p --union ours base theirs` — verified by the heading

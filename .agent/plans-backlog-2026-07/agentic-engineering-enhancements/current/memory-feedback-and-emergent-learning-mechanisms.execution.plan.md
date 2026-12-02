@@ -226,7 +226,7 @@ foreseeable or surfaces a reframe; it does not fire repeatedly.
 1. ✅ Owner confirms (or amends) the three-plane taxonomy
    (`active/`, `operational/`, `executive/`) as the working frame.
 2. ✅ If amended, the amendment is captured as an explicit decision
-   recorded either as a PDR candidate (portable) or a `napkin.md`
+   recorded either as a PDR candidate (portable) or a `field-notes.md`
    entry tagged `decision` (host-local) — whichever matches the
    Phase 0.2 outcome.
 3. ✅ If confirmed, the confirmation is recorded in
@@ -243,7 +243,7 @@ grep -n "three-plane.*ratified\|three-mode.*ratified\|taxonomy.*first-principles
 # Expected: at least one matching line
 
 # 2. If amended, the PDR or napkin entry exists
-ls .agent/practice-core/decision-records/ .agent/memory/active/napkin.md
+ls .agent/practice-core/decision-records/ .agent/memory/active/field-notes.md
 # Expected: the amendment is visible
 ```
 
@@ -612,7 +612,7 @@ notices drift (estimated: a few times per quarter).
 **Changes**:
 
 - Napkin convention documented at
-  `.agent/memory/active/napkin.md` header (or `README.md` of
+  `.agent/memory/active/field-notes.md` header (or `README.md` of
   `active/`): *"Entries originating from a stale/drifted executive
   surface are tagged `Source plane: executive` so consolidation
   step 7 can aggregate them."*
@@ -629,7 +629,7 @@ notices drift (estimated: a few times per quarter).
 
 ```bash
 grep -n "Source plane: executive" \
-  .agent/memory/active/napkin.md \
+  .agent/memory/active/field-notes.md \
   .agent/memory/active/README.md \
   .agent/commands/consolidate-docs.md
 # Expected: at least two matches (convention + step reference)
@@ -800,7 +800,7 @@ spans two or more planes.
 **Deterministic Validation**:
 
 ```bash
-grep -n "cross-plane" .agent/memory/active/napkin.md \
+grep -n "cross-plane" .agent/memory/active/field-notes.md \
   .agent/memory/active/README.md .agent/commands/consolidate-docs.md
 # Expected: ≥3 matches
 ```

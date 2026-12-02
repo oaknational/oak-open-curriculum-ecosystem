@@ -58,7 +58,7 @@ warning lower, that is already repo doctrine"*.
 The preservation-over-fitness invariant applies to **memory and state
 surfaces**:
 
-- `.agent/memory/active/napkin.md` (current session observations)
+- `.agent/memory/active/field-notes.md` (current session observations)
 - `.agent/memory/active/distilled.md` (cross-session hard-won
   rules)
 - `.agent/memory/active/patterns/*.md` (reusable pattern entries)

@@ -53,7 +53,7 @@ measurement fields and reporter integration from the strategic scope register.
 
 The fitness frontmatter (`fitness_line_target`, `fitness_line_limit`,
 `fitness_char_limit`, `fitness_line_length`, `split_strategy`)
-already exists on a subset of files (e.g. `distilled.md`, `napkin.md`,
+already exists on a subset of files (e.g. `distilled.md`, `field-notes.md`,
 `practice-lineage.md`, `repo-continuity.md`, `pending-graduations.md`,
 some patterns and operational memory files). It is consumed by
 `pnpm practice:fitness:informational` and `pnpm practice:fitness:strict-hard`

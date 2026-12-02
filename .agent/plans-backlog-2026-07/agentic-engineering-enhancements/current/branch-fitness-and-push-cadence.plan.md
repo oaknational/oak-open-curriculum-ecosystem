@@ -10,7 +10,7 @@ overview: >
   emitting state-changed comms events, (d) push-authz policy ADR and
   marshal-role-evolution PDR resolving the marshal-as-bottleneck risk
   surfaced by the parallel-worktree shape. Source substrate:
-  `.agent/memory/active/napkin.md` Capture H + 🔆 HIGHLIGHT. Owner
+  `.agent/memory/active/field-notes.md` Capture H + 🔆 HIGHLIGHT. Owner
   direction (paused-state, ratified at post-compaction-5 resume):
   "create protocols and guidance around committing, pushing, PR state
   monitoring and Sonar state monitoring, including a preference towards
@@ -290,7 +290,7 @@ this plan commits directly rather than surfacing as a menu:
 
 - **Substrate is excluded from reviewable-LOC, included in push-payload**.
   Substrate is not line-by-line reviewed (`.agent/state/collaboration/comms/*.json`
-  are append-only event records; `.agent/memory/active/napkin.md` is
+  are append-only event records; `.agent/memory/active/field-notes.md` is
   a working buffer). Counting them in reviewable-LOC would inflate
   the metric in ways that do not predict human-review effort.
   Counting them in push-payload is correct because push cost is real.
@@ -616,7 +616,7 @@ The substrate this plan operates on:
   lines 70–286 — verbatim outgoing active-napkin evidence for Capture H and the
   marshal-monitoring highlight. The archive is evidence, not the knowledge
   home.
-- **Active napkin disposition index** at `.agent/memory/active/napkin.md` —
+- **Active napkin disposition index** at `.agent/memory/active/field-notes.md` —
   current pointer explaining that Capture H routes through the thread record and
   this executable plan.
 - **Memory cross-refs**: `feedback_build_vs_buy_first`,

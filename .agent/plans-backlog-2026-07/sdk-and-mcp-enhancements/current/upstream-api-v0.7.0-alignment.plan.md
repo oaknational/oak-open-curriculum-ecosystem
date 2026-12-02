@@ -655,7 +655,7 @@ Before WS4 lands:
 3. **No README change** in `sdk-and-mcp-enhancements/`. (The collection README sees this plan via its `current/` listing.)
 4. **No `/jc-consolidate-docs` required** — this plan is a single-shot maintenance instance; nothing settles into permanent doctrine from its execution beyond the commit itself.
 
-If WS2's verification step reveals a non-trivial variant-info-reconstruction pattern (A4 partial-falsification), document the pattern in `.agent/memory/active/napkin.md` for graduation candidacy; do not inline it in this plan body.
+If WS2's verification step reveals a non-trivial variant-info-reconstruction pattern (A4 partial-falsification), document the pattern in `.agent/memory/active/field-notes.md` for graduation candidacy; do not inline it in this plan body.
 
 ---
 

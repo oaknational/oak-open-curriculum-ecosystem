@@ -431,7 +431,7 @@ parallel agent sessions inside a 48-hour window (Frodo prettier
 2026-04-24, Pippin auto-staging 2026-04-24, Jazzy knip 2026-04-25)
 motivated this directive. The pattern is captured at
 [`parallel-track-pre-commit-gate-coupling`][founding-pattern]; new
-instances surface in `napkin.md` and feed
+instances surface in `field-notes.md` and feed
 WS5's seed harvest. Commit-window claims apply the same lesson to the
 narrower git transaction surface: expose intent and queue order before
 staging or commit.

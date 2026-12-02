@@ -54,6 +54,6 @@ accept. Filtering isn't disrespect to the reviewer; it's the other half of askin
 ## Technical content
 
 The fail-bricked-vs-fail-closed lesson and the verify-the-premise lesson are in
-`.agent/memory/active/napkin.md`; the behaviour split is homed in `.agent/hooks/README.md`
+`.agent/memory/active/field-notes.md`; the behaviour split is homed in `.agent/hooks/README.md`
 and the `decideMissingGuardArtifact` TSDoc; the ADR-167 question is a candidate in
 `pending-graduations.md`.

@@ -21,7 +21,7 @@ document.
 ## Problem and Intent
 
 The repo already has canonical memory surfaces such as
-[`napkin.md`](../../../memory/active/napkin.md),
+[`field-notes.md`](../../../memory/active/field-notes.md),
 [`distilled.md`](../../../memory/active/distilled.md), patterns, plans, ADRs, and
 implementation code. It also already has graph-shaped SDK and MCP work.
 
@@ -78,7 +78,7 @@ required before promotion.
 - evaluating multiple forward paths without choosing one yet
 - clarifying how a derived graph layer could relate to
   [`practice.md`](../../../practice-core/practice.md),
-  `napkin.md`, `distilled.md`, plans, ADRs, and code
+  `field-notes.md`, `distilled.md`, plans, ADRs, and code
 - identifying pilot corpora and evaluation questions
 - defining attribution, ownership, activation, and boundary constraints
 - identifying explicit prerequisites for each path, including Python 3 if the
@@ -142,7 +142,7 @@ The report suggests starting with scoped corpora rather than the whole repo.
   [`.agent/research/`](../../../research/) bundles plus related active plans
 - Graph/MCP lane: graph-related ADRs, plans, and
   [`packages/sdks/oak-curriculum-sdk/src/mcp/`](../../../../packages/sdks/oak-curriculum-sdk/src/mcp/)
-- Memory-layer corpus: `napkin.md`, `distilled.md`, patterns, plans, ADRs, and
+- Memory-layer corpus: `field-notes.md`, `distilled.md`, patterns, plans, ADRs, and
   adjacent code, if the goal is specifically to test orthogonal memory
 
 ## Dependencies and Sequencing Assumptions

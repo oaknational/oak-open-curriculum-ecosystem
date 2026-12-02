@@ -477,7 +477,7 @@ not yet remove the plugin.
 After Phase 3.1 passes:
 
 - If unexpected behaviour appeared, append it to the napkin
-  (`.agent/memory/active/napkin.md`) per the standard capture flow.
+  (`.agent/memory/active/field-notes.md`) per the standard capture flow.
 - If a pattern emerged worth graduating, surface it in
   `.remember/now.md` for the next consolidation pass.
 

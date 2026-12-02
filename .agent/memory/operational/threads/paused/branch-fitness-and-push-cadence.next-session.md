@@ -171,7 +171,7 @@ Additional marshal-monitoring questions:
 - Source archive:
   `.agent/memory/active/archive/napkin-2026-05-24-pelagic-hard-napkin-window.md`
 - Active napkin disposition index:
-  `.agent/memory/active/napkin.md`
+  `.agent/memory/active/field-notes.md`
 - Repository continuity index:
   `.agent/memory/operational/repo-continuity.md`
 - Relevant rules and memory patterns named by the plan:

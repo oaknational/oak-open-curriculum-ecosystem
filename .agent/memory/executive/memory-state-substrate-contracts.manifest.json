@@ -556,7 +556,7 @@
     },
     {
       "id": "memory-active-napkin",
-      "path": ".agent/memory/active/napkin.md",
+      "path": ".agent/memory/active/field-notes.md",
       "plane": "memory",
       "purpose": "Active session observation and surprise capture before distillation.",
       "authority": [

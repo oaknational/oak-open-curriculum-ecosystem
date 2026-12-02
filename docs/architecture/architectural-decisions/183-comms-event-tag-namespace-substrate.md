@@ -127,7 +127,7 @@ rendering update preserves the watcher's existing channel-tag
 contract and adds tag tokens additively.
 
 The closeout napkin discipline (active napkin file
-`.agent/memory/active/napkin.md`) is updated: agents at session
+`.agent/memory/active/field-notes.md`) is updated: agents at session
 close read their own session's failure-mode events from the comms
 substrate and consolidate them into napkin / `distilled.md`
 entries, rather than capturing fresh.
