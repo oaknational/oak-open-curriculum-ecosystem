@@ -1,10 +1,10 @@
 ---
-name: consolidate-docs
+name: graduate
 classification: active
 description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the field notes, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (checkpoint)."
 ---
 
-# Consolidate Docs
+# Graduate
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/reference/operating-procedure-skills.md`.
@@ -28,7 +28,7 @@ the capture → distil → graduate → enforce pipeline.
 **Governance**: This workflow operationalises ADR-150, PDR-011, PDR-014, and
 PDR-046.
 Those authorities define the pair: `session-handoff` captures at session
-close, while `consolidate-docs` distils, graduates, and enforces only when
+close, while `graduate` distils, graduates, and enforces only when
 cross-session convergence is due.
 
 Deep convergence workflow. This is **not** the default end-of-session flow.
@@ -67,7 +67,7 @@ the records, 2026-10-01).
 
 ## Trigger Checklist
 
-Run `consolidate-docs` when one or more of these is true:
+Run `graduate` when one or more of these is true:
 
 - a plan or milestone has closed
 - settled doctrine or design rationale exists only in ephemeral artefacts
@@ -109,7 +109,7 @@ Start every invocation by declaring one mode. The mode fixes the default scope,
 completion criteria, and closeout evidence for the pass.
 
 - **`session-completion`** - bounded closeout. This is the default when the
-  owner invokes `consolidate-docs` as part of winding down a session or when no
+  owner invokes `graduate` as part of winding down a session or when no
   dedicated curation objective is named. Capture fresh learning, route obvious
   substance to durable homes, and leave unresolved buffers live with honest
   next actions. A truthful `partial slice landed` verdict is valid here.
@@ -804,7 +804,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    5. **Thread tables ↔ next-session record correspondence** — for every thread listed in `§ Active threads`, confirm a file exists at the declared `Next-session record` path (canonical `threads/<slug>.next-session.md`), and for every thread listed in `§ Paused Threads`, confirm its file is under `threads/paused/`. Compare each table with its folder by name in both directions. Flag any mismatch, and flag any record or row whose own text says the thread is retired while it sits in a live folder or table.
    6. **Retired-record banner hygiene** — checks 1–5 verify that *live* threads (active or paused) have well-formed records; this check covers the *retired* case. For every `*.next-session.md` file under [`threads/`](../../../memory/operational/threads/), confirm the thread appears in either [`repo-continuity.md § Active Threads`](../../../memory/operational/repo-continuity.md#active-threads) or `§ Paused Threads`. A record present on disk but absent from **both** indexes is a retired or completed thread (its work has concluded — e.g. a merged single-PR closure thread). Flag any such record whose top lacks a **retirement banner** per the convention in [`threads/README.md`](../../../memory/operational/threads/README.md#retirement-banner-convention) (a leading blockquote naming the retired/completed state, the conclusion date, and where the work concluded). Unlike checks 1–5, this check's remedy is a small edit: apply the missing banner as a follow-on consolidation diff (the same way 7d's archival edits land), not merely a flag — a retired record left unbannered silently reads as live to the next agent who opens it.
 
-   Record each finding as `[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`. Present the aggregated list to the owner at consolidation close. The audit's enforcement force is that this step is part of this workflow (`consolidate-docs`) — any agent running the consolidation ritual is obligated to walk the six checks, not remember them. The "do not silently skip" posture is the same authority as earlier steps (7a ADR/PDR scan, 7b graduation application).
+   Record each finding as `[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`. Present the aggregated list to the owner at consolidation close. The audit's enforcement force is that this step is part of this workflow (`graduate`) — any agent running the consolidation ritual is obligated to walk the six checks, not remember them. The "do not silently skip" posture is the same authority as earlier steps (7a ADR/PDR scan, 7b graduation application).
 
    <a id="stale-claim-audit"></a>**7d. Audit collaboration state for protocol observability.** The
    `active-claims.json`,
@@ -1025,7 +1025,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
 ## Closeout Proof
 
-Close every `consolidate-docs` invocation with a report of **value and impact**
+Close every `graduate` invocation with a report of **value and impact**
 that matches the declared mode:
 
 - mode used;

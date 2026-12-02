@@ -64,7 +64,7 @@ it. Procedures enter it at their moments of judgement.
 The register starts from a computation and ends with a reading. The
 candidates are every skill that a file under `.agent/directives/` or
 `.agent/rules/`, or one of the session workflows (the shared start-right grounding,
-`start-right-team`, `start-right-thorough`, `consolidate-docs`, `checkpoint`
+`start-right-team`, `start-right-thorough`, `graduate`, `checkpoint`
 with its session handoff), names by path, by adapter name or by its name
 in backticks. A name can be an instruction or a passing mention, so each
 candidate that rested on a rule alone was read: it stays when the rule
@@ -75,10 +75,10 @@ went on that reading.
 | Skill | Reached from |
 | --- | --- |
 | `commit` | directive `AGENT`, `cloud-environment-routing`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 4 more |
-| `comms-channels` | workflow `consolidate-docs`, `start-right-team` |
+| `comms-channels` | workflow `graduate`, `start-right-team` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
 | `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-director` |
-| `consolidate-docs` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; the shared start-right grounding; workflow `start-right-thorough`, `checkpoint` |
+| `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; the shared start-right grounding; workflow `start-right-thorough`, `checkpoint` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right-team` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
@@ -96,7 +96,7 @@ went on that reading.
 | `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |
 | `update-dependencies` | directive `secops`, for the whole-estate pass; also chosen from the listing |
-| `checkpoint` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more (for its session handoff); workflow `consolidate-docs`, `start-right-team` |
+| `checkpoint` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more (for its session handoff); workflow `graduate`, `start-right-team` |
 
 ## The other kinds
 

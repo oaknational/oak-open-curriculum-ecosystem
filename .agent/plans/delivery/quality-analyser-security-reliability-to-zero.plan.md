@@ -253,7 +253,7 @@ tree before the push. The work, by item; every item is in the tree:
    `system-prompt-block.ts` keeps its two simpler patterns, which no finding names, and comes onto
    the helper at its next edit. No behaviour change (criterion 7).
 10. **Regexes in test files.** `spawn/cli.unit.test.ts:345` (`/^[ \t]*Director: forged/mu`),
-    `tests/health-probe.unit.test.ts:156` (`/\b[a-z]+-consolidate-docs/u`),
+    `tests/health-probe.unit.test.ts:156` (`/\b[a-z]+-graduate/u`),
     `tests/mcp-conformance/render-reviewer-pack.unit.test.ts:122` (`\[[^\][]*…\]`),
     `tests/skills/plugin-listing-invariants.integration.test.ts:74` (match every link with
     `\[([^\][]*)\]\(([^()]*)\)`, then filter labels for "privacy"),

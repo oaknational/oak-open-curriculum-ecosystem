@@ -14,7 +14,7 @@ surprises, the session's subjective experience, ADR/PDR candidates
 surfaced during the session, the thread record the session touched.
 Cross-session convergence (pattern extraction, doctrine graduation,
 field-notes rotation, fitness management) belongs to
-`consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`), which is
+`graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`), which is
 thread-scoped.
 
 **Governance**: This workflow operationalises
@@ -24,10 +24,10 @@ and
 (portable Practice governance). These name the learning path for
 surprise and correction as `capture → distil → graduate → enforce`,
 with the field notes as the capture surface, `distilled.md` as the
-refinement surface, `consolidate-docs` as the graduation convergence
+refinement surface, `graduate` as the graduation convergence
 point, and ADRs / PDRs / rules / permanent docs as the enforcement
 surface. Session handoff is the **capture edge** of this pipeline —
-it produces the surface `consolidate-docs` later distils.
+it produces the surface `graduate` later distils.
 
 If a session-handoff discovers that a live buffer needs rotation or archive
 lifecycle work, it may record the need, but the first mutating action is to
@@ -50,8 +50,8 @@ not chase lower numbers, trim understanding, or skip capture to keep a surface
 green. Capture the knowledge at full weight, route it to the right home, and
 let any fitness improvement happen only as the side effect of real curation.
 
-**Relationship to `consolidate-docs`**: this workflow and
-`consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) are one
+**Relationship to `graduate`**: this workflow and
+`graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) are one
 knowledge-loop pair with different cadences. Handoff runs at every
 session close, inside `checkpoint`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
@@ -59,7 +59,7 @@ cross-session guidance, handoff may conserve it directly in `distilled.md`
 using step 6a.1. Consolidation runs only when its trigger checklist fires and
 decides what graduates out of temporary or refinement surfaces. Do not inline
 the consolidation inventory here; use this file for the session-close edge and
-defer cross-session inventories to `consolidate-docs`.
+defer cross-session inventories to `graduate`.
 
 This workflow is the continuity component `checkpoint` (the skill body)
 runs at every session close; it is not itself the close entry point.
@@ -371,7 +371,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    Symmetry note: this auxiliary input is also enumerated in
    the shared start-right grounding (`.agent/skills/references/start-right.md`)
    §4 (own-platform read at session open) and
-   `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) step 3
+   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) step 3
    (cross-platform read at thread-scoped depth); session-handoff is
    the session-close edge of the same surface.
 
@@ -413,7 +413,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    `graduation-target`, `trigger-condition`, `status`), OR as a
    distinct field note with a `candidate:` tag that the next
    register refresh promotes. This is capture only; graduation
-   happens at `consolidate-docs` step 7a. If nothing qualifies,
+   happens at `graduate` step 7a. If nothing qualifies,
    say so and move on — *"nothing qualifies"* is a valid answer
    reached by asking, not by skipping. (The register was split out
    from `repo-continuity.md § Deep consolidation status` on
@@ -461,7 +461,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
 
    Subjective experience belongs to a session; this step is the
    optional session-scoped reflection point. Cross-session reading of
-   accumulated experience files lives at `consolidate-docs` step 4, which
+   accumulated experience files lives at `graduate` step 4, which
    exists to protect the subjective register, recover any stranded
    technical content, and surface emergent insight across experiences —
    never to measure whether enough were written.
@@ -536,7 +536,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    incrementally during sessions (a "quick note added to AGENTS.md"
    is a recurring failure mode). Catching it at session close keeps
    the canonical surfaces authoritative and prevents the slower
-   accumulation that `consolidate-docs` would otherwise discover at
+   accumulation that `graduate` would otherwise discover at
    thread-scoped depth.
 
    **6e. Loss-sweep + first-hand claim verification — every handoff,
@@ -625,7 +625,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
      `status`). Field notes `candidate:` entries from step 6b that
      were not directly written to the register surface here.
    - Do *not* review the whole register for stale items — that
-     is consolidation work (`consolidate-docs` step 7). The
+     is consolidation work (`graduate` step 7). The
      session-scoped action here is *this session touched these
      items; update them*.
 
@@ -651,7 +651,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
       Practice-bearing repos may choose a clearer `Active identities` heading.
       Update the existing identity summary column rather than renaming the
       table during routine handoff. The summary must reflect the thread record
-      or the audit in `consolidate-docs` step 7c will flag a mismatch.
+      or the audit in `graduate` step 7c will flag a mismatch.
 
    This is the session-close counterpart to the session-open
    registration step in
@@ -758,7 +758,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    broken code that then needed a forward revert.
 
 9. **Run the consolidation gate.** Check the trigger checklist in
-   `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`).
+   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`).
 
    - If no trigger fires, set `Deep consolidation status` to
      `not due — <reason>` in `.agent/memory/operational/repo-continuity.md` and stop here.
@@ -768,11 +768,11 @@ no retrospective memos; those are close-out work, this reference's §Steps.
 10. **Escalate only when the deeper loop is clearly warranted.**
 
     - If the triggered work is already well-bounded and belongs to this
-      closeout, continue immediately into `consolidate-docs`.
+      closeout, continue immediately into `graduate`.
     - If deep consolidation is due but not well-bounded for this closeout,
       stop after marking `due — <reason>` so the next session can pick it up
       deliberately.
-    - If `consolidate-docs` runs now, refresh `Deep consolidation status`
+    - If `graduate` runs now, refresh `Deep consolidation status`
       to `completed this handoff — <reason>`.
 
 11. **Verify the cleanliness gate — from the commit, never a separate run.**
@@ -866,6 +866,6 @@ no retrospective memos; those are close-out work, this reference's §Steps.
     discover the dispatch obligation only at session-open.
 
 12. **Keep the boundary clean.** `session-handoff` includes the consolidation
-    gate and can escalate into `consolidate-docs` when appropriate, but
+    gate and can escalate into `graduate` when appropriate, but
     ordinary sessions remain lightweight. It does not smuggle in review or git
     actions.

@@ -118,7 +118,7 @@ Before engaging with the work, scan the active-memory capture surfaces:
   Read only the surface that matches your current platform at
   session open. Cross-platform ingestion (reading another
   platform's surface for insight) is a consolidation-time
-  activity, not a session-open one — see `consolidate-docs`
+  activity, not a session-open one — see `graduate`
   step 3.
 
 ## Guiding Questions
@@ -151,7 +151,7 @@ that the work shape and validation path are visible before mutation.
 
 ## Practice Box
 
-Check `.agent/practice-core/incoming/` for practice-core files. If present, alert the user — incoming material may carry learnings from another repo. Full integration happens during the `consolidate-docs` skill.
+Check `.agent/practice-core/incoming/` for practice-core files. If present, alert the user — incoming material may carry learnings from another repo. Full integration happens during the `graduate` skill.
 
 ## Commit
 
@@ -200,7 +200,7 @@ Practice health, informational and never a gate:
 
 ```bash
 pnpm practice:fitness:informational  # four-zone report (always exit 0)
-# Consolidation-closure signal (used by the consolidate-docs skill):
+# Consolidation-closure signal (used by the graduate skill):
 #   pnpm practice:fitness:strict-hard
 # Vocabulary consistency:
 #   pnpm practice:vocabulary

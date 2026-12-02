@@ -96,7 +96,7 @@ system-level intent statements they always were — each a proto idea-node
    promotion bar across PDRs.
 2. **Capture surfaces wire into existing processes, never parallel tracking — tools
    come into the loop, not alongside it.** Realised in the napkin / distilled /
-   consolidate-docs lifecycle.
+   graduate lifecycle.
 3. **Emergent patterns formalise through explicit graduation: candidate →
    cross-session validation → permanent home.** Realised in the patterns README
    lifecycle and the pending-graduations register.

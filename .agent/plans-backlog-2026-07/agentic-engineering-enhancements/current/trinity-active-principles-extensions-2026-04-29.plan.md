@@ -331,6 +331,6 @@ trinity claim is later re-examined.
 - Sub-agent report from 2026-04-29 trinity-drift review.
 
 [napkin-skill]: ../../../skills/knowledge/field-notes/SKILL-CANONICAL.md#knowledge-preservation-is-absolute--fitness-is-never-a-constraint
-[consolidate-docs-pres]: ../../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#approach
+[consolidate-docs-pres]: ../../../skills/knowledge/graduate/SKILL-CANONICAL.md#approach
 [respect-shared-state-rule]: ../../../rules/respect-active-agent-claims.md#shared-state-files-are-always-writable-and-always-commit-includable
 [testing-strategy]: ../../../directives/testing-strategy.md

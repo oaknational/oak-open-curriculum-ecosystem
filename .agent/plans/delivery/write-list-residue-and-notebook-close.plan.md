@@ -60,7 +60,7 @@ write list's source, and the branches hold a directive clause no default branch 
   node from the node alone.
 - Slices land one at a time under one open pull request per repository, each pull request body
   naming the W items it lands, the same bytes in both repositories where the home exists in both.
-- The notebooks move only after the write list reads zero in the sibling estate, by `consolidate-docs` step 6
+- The notebooks move only after the write list reads zero in the sibling estate, by `graduate` step 6
   (read each block against its home, graduate what is unhomed, distil, archive by the byte proof
   of 6b); the one phrase the privacy directive keeps out of version control is omitted from the
   archived copy of the 2026-03-08 notebook.
@@ -76,7 +76,7 @@ write list's source, and the branches hold a directive clause no default branch 
    mechanism, or NOT-AN-ITEM. Proof, `repo-safe`: each LANDED-BOTH row names a file and a line in
    each repository, and `grep` of the named words at both default tips finds them.
 2. `.agent/memory/active/unconsolidated/` in the sibling estate is empty, and the archive commit names the
-   three notebooks with the byte proof of `consolidate-docs` 6b (the archive's body equals the
+   three notebooks with the byte proof of `graduate` 6b (the archive's body equals the
    moved range cut from the pre-move blob; for the 2026-03-08 notebook, equal except the one
    omitted phrase, named in the commit as an omission, not quoted). Proof, `repo-safe`: the
    directory listing and the archive commit.
@@ -171,7 +171,7 @@ About five seat-hours in all; finished within one day of the resume.
    `docs/governance/sonar-disposition-policy.md`: "Sonar rule `javascript:S7764` (prefer
    `globalThis`) is rejected on the injectable-window test seam, where the seam names `window`
    explicitly so tests can inject it; the rejection carries this reason at each site."
-4. **The notebook rotation in the sibling estate**, after 2w merges: `consolidate-docs` step 6 over
+4. **The notebook rotation in the sibling estate**, after 2w merges: `graduate` step 6 over
    `.agent/memory/active/field-notes.md` (967 lines at 2026-10-02 18:4xZ, the seats' and the
    Director's blocks of the day among them): four read-only Sonnet readers, one per quarter of the
    file, each block's lessons read against their homes with quoted lines; the seat verifies every

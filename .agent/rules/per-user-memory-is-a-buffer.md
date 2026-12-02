@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Platform-specific per-user memory (Claude Code, Cursor, Codex per-user stores) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and consolidate-docs; cross-platform ingestion is consolidation-time.
+description: Platform-specific per-user memory (Claude Code, Cursor, Codex per-user stores) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
 ---
 
 # Platform-Specific Per-User Memory Is a Buffer
@@ -24,7 +24,7 @@ during:
 
 - [the session handoff that `checkpoint` runs](../skills/checkpoint/references/session-handoff.md),
   step 6 — mirror at session close.
-- the `consolidate-docs` skill, step 3 — cross-platform ingestion at
+- the `graduate` skill, step 3 — cross-platform ingestion at
   thread-scoped depth.
 
 Until that integration happens, the substance lives in a single
@@ -77,7 +77,7 @@ per-user buffer.
 
 ## How to Apply
 
-At step 6 of every `session-handoff` and step 3 of every `consolidate-docs`
+At step 6 of every `session-handoff` and step 3 of every `graduate`
 run, the agent sweeps **its own platform's per-user memory
 surface** for substance with cross-platform value. The sweep
 produces either:
@@ -107,7 +107,7 @@ line is a re-truing that keeps every seat's head.
 
 At session open, the agent reads **only its own platform's
 surface**. Reading another platform's per-user memory for insight
-is a consolidation-time activity (the `consolidate-docs` skill, step 3),
+is a consolidation-time activity (the `graduate` skill, step 3),
 not a session-open activity. The reason: session-open grounding is
 bounded by the session-open context budget (PDR-124's injected-tier
 economy); sweeping all platforms' memories at every open would

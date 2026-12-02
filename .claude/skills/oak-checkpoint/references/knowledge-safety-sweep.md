@@ -6,11 +6,11 @@ word, at compaction risk, before a risky operation, or when a
 knowledge-heavy arc completes mid-session. A session end is checkpoint's own
 programme, in the skill body.
 
-Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and consolidate-docs, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
+Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and graduate, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
 
 **Governance**: extracts the deep loss-scan from
 `session-handoff` (`.agent/skills/checkpoint/references/session-handoff.md`) (its context-loss scan and metaloss
-exploration) and `consolidate-docs` (`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`) (its conservation
+exploration) and `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) (its conservation
 discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 from the
 Resonance estate (a private sibling Practice repo — no public upstream URL exists; source
 repo-relative path `.agent/skills/knowledge/knowledge-safety-sweep/SKILL-CANONICAL.md`; AIP-142;
@@ -18,7 +18,7 @@ PDR-125 exchange). The seat stays LIVE throughout: no claim
 disposition, no monitor stand-down, no closeout broadcast. This estate's conservation doctrine
 (`knowledge-preservation-over-fitness-warnings`; PDR-046 preserve-first) is the governing
 invariant; the comms event stream is the first-capture vehicle (PDR-066 failure-mode capture;
-consolidate-docs step 3's comms-events curation is the downstream absorption edge); permanent
+graduate step 3's comms-events curation is the downstream absorption edge); permanent
 homes are the destination tier — comms, plans, handoffs, registers, and continuity are
 temporary surfaces.
 

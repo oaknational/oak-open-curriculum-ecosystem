@@ -61,8 +61,8 @@ governs *decisions*, not *homings*). When diagnosing a failure, **bias toward "i
 there a concrete instruction/guardrail fix?" before concluding "emergent."** The
 structural backing for this pattern is the consolidation read-gate and
 graduation-non-deferrable clauses in
-[`consolidate-docs`](../../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md) and
-[its dedicated pass](../../../skills/knowledge/consolidate-docs/references/until-done.md)
+[`graduate`](../../../skills/knowledge/graduate/SKILL-CANONICAL.md) and
+[its dedicated pass](../../../skills/knowledge/graduate/references/until-done.md)
 — the firing gates, since naming the pattern does not inoculate against it
 (`passive-guidance-loses-to-artefact-gravity`).
 

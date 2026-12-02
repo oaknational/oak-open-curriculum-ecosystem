@@ -145,7 +145,7 @@ remove your active entry:
 
 If the owner closes a claim on an agent's behalf, use
 `closure.kind: "owner_forced"` and cite the owner direction. Crashed
-sessions whose claims never close are handled by the consolidate-docs
+sessions whose claims never close are handled by the graduate
 stale-claim audit with `closure.kind: "stale"`. The agent is not stranded
 by a peer's failure to close.
 

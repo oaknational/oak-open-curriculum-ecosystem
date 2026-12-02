@@ -250,7 +250,7 @@ Four PR-shaped units, each inside the sizing bands and safe on its own, in this 
   there is nothing to double and no tree to dirty, so the committed adapters stand.
 - The `Skill(oak-*)` pre-approval entries in the tracked harness settings, the prose that
   names projected skills, and the four runtime strings that name `/oak-start-right-team`
-  and `oak-consolidate-docs`: none is wrong while the names stand; they belong to the
+  and `oak-graduate`: none is wrong while the names stand; they belong to the
   name-change slice, which the strategic node treats as prose migrating once to canonical
   ids plus a generated index.
 - The identity-literal census validator: its own slice; this slice reduces the

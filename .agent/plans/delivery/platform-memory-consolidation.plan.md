@@ -28,7 +28,7 @@ last_updated: 2026-08-11
 
 Owner words (2026-08-11, verbatim): "design a session to review and
 process Claude platform memory with a fleet, using
-/oak-consolidate-docs, preserving knowledge, reducing Claude memory to
+/oak-graduate, preserving knowledge, reducing Claude memory to
 correct, unique points and pointers, bringing anything truly durable
 into the repo … as part of that process we need to design a skill to
 make this easier in future. When the plan is fully ready I will start a
@@ -75,7 +75,7 @@ stamp; the executing seat is the one the owner starts.
   discipline per item, reviewed PRs. Spot-check: of 19 high-value
   absent rows, exactly one home has landed since the audit.
 - The machinery exists and this session EXECUTES it: the
-  `consolidate-docs` skill names this surface as mandatory intake
+  `graduate` skill names this surface as mandatory intake
   (§step 3, four-platform set) in `dedicated-knowledge-curation` mode
   with the drainable-buffer protocol and the conservation invariant.
   The lifecycle is the law (`per-user-memory-is-a-buffer`,
@@ -120,7 +120,7 @@ stamp; the executing seat is the one the owner starts.
   paragraph describes the drained stratum's CORRECT end state
   (verified-homed, index lines retired by the lifecycle), not a
   defect; no seat re-indexes or re-graduates the 234 drained files.
-- **Mode**: `dedicated-knowledge-curation` per consolidate-docs.
+- **Mode**: `dedicated-knowledge-curation` per graduate.
   Complete = every live-set file dispositioned; fitness numbers are
   routing evidence only. Taxonomy mapping for the cold seat: this
   plan's {graduate, duplicate, retire} = the skill's {graduated,
@@ -162,7 +162,7 @@ stamp; the executing seat is the one the owner starts.
   frictions are preserved as authoring substrate; S4 authors
   `platform-memory-consolidation` covering all four platform surfaces
   (Claude executed; Codex/Cursor/Gemini specified from the
-  consolidate-docs step-3 contract), born to the WS8 skill standard
+  graduate step-3 contract), born to the WS8 skill standard
   if `skill-standard-pilot` has proven it by then (beneficial
   dependency), else lean with the standard queued.
 - **Skill name and tree home** adjudicated at S4 open against the
@@ -230,7 +230,7 @@ need is a new owner word. S4 runs once.
 - Doctrine-traction findings from PDR-098 recurrence checks route to
   their existing lane.
 - The in-repo buffers (field notes, distilled, pending-graduations) are
-  consolidate-docs' ordinary scope, NOT this plan's; a full pass over
+  graduate' ordinary scope, NOT this plan's; a full pass over
   them is its own session if triggered.
 
 - The Codex per-user store was sized on 2026-08-07: `~/.codex/memories` held `MEMORY.md`

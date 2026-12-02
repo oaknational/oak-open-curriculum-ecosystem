@@ -114,7 +114,7 @@ rendered surface.
   Read only the surface that matches your current platform at
   session open. Cross-platform ingestion (reading another
   platform's surface for insight) is a consolidation-time
-  activity, not a session-open one — see `consolidate-docs`
+  activity, not a session-open one — see `graduate`
   step 3.
 
 ### 3a. Operator profile (home directory; absence is normal)
@@ -477,7 +477,7 @@ Reading is not the end of grounding. Whichever start-right skill loaded this fil
 
 Check `.agent/practice-core/incoming/` for practice-core files. If
 present, alert the user — incoming material may carry learnings from
-another repo. Full integration happens during the `consolidate-docs` skill.
+another repo. Full integration happens during the `graduate` skill.
 
 ## Per-Session Landing Commitment
 
@@ -653,7 +653,7 @@ pnpm check:profile --dry-run  # outside the hooks: the gate profile a push would
 
 # Practice health — three-zone model, ADR-144
 pnpm practice:fitness:informational  # four-zone report (always exit 0)
-# Consolidation-closure signal (run via the consolidate-docs skill):
+# Consolidation-closure signal (run via the graduate skill):
 #   pnpm practice:fitness:strict-hard
 # Vocabulary consistency:
 #   pnpm practice:vocabulary

@@ -169,7 +169,7 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
    sweep's discipline).
 4. **Consolidate, conditionally.** If session-handoff's consolidation gate
    fires, summon
-   [`consolidate-docs`](../knowledge/consolidate-docs/SKILL-CANONICAL.md); the
+   [`graduate`](../knowledge/graduate/SKILL-CANONICAL.md); the
    trigger checklist is that skill's own — checkpoint adds no second judgement.
 5. **Check the arc.** If this session closed a significant arc (cost,
    length, or shape that surprised anyone), offer the owner a

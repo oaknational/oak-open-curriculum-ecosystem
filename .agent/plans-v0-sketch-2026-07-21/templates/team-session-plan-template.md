@@ -146,7 +146,7 @@ The session succeeds when the outcomes are proven — not when activity occurred
 
 - **Lifecycle triggers**: see [`components/lifecycle-triggers.md`](../../plans/templates/components/lifecycle-triggers.md).
 - **Closeout**: the Director is the team closeout owner; runs the full
-  `session-handoff` + `consolidate-docs` before the final coordination-branch PR
+  `session-handoff` + `graduate` before the final coordination-branch PR
   merges (team-session-opener prompt §Coordination cadence).
 - **Completion**: outcomes proven (acceptance above); the per-lane plans archived per
   ADR-117; the operating-model evidence folded into its home if this session was a

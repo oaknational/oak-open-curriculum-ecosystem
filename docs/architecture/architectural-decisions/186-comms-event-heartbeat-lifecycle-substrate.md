@@ -399,7 +399,7 @@ ADR**.
 The cleaner consolidation-surface filter named in §Consequences
 (`kind='lifecycle' AND event_type='heartbeat'`) is a natural
 follow-on. Consolidation tooling that adopts the filter (e.g. the
-`oak-consolidate-docs` skill's evidence-extraction pass, the
+`oak-graduate` skill's evidence-extraction pass, the
 agent-tools CLI's heartbeat-counting subcommand) does so at its
 own cycle; ADR-186 names the available substrate, not the
 deadline.

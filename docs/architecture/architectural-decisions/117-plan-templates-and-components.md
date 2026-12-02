@@ -246,11 +246,11 @@ the plan content.
 - `current/` and `future/` hold not-yet-started work only — no in-progress
   execution in these directories.
 - No stubs, no redirects, no compatibility layers.
-- Run the consolidation flow (`/oak-consolidate-docs`) after every milestone.
+- Run the consolidation flow (`/oak-graduate`) after every milestone.
 
 ## References
 
 - `.agent/plans/templates/` — templates and components
 - `.agent/plans/templates/README.md` — usage instructions
 - ADR-114 — analogous pattern for sub-agent prompts
-- `.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md` — consolidation flow
+- `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md` — consolidation flow

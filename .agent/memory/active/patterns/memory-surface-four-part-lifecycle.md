@@ -50,7 +50,7 @@ which is why the proof has three legs.
 
 The owner's decision on the disposition ("Graduate, then archive", 2026-09-17) and the
 guard on the trigger ("archiving happens ONLY after full processing, not as a means to tick
-a box", 2026-09-19) are recorded in the directive; the trigger is the `consolidate-docs`
+a box", 2026-09-19) are recorded in the directive; the trigger is the `graduate`
 skill's step 6b.
 
 ## Falsifier

@@ -28,7 +28,7 @@ touch points:
    component: close own active claims into `closed-claims.archive.json`,
    update relevant decision threads, refresh continuity surfaces, and run
    the consolidation trigger check.
-6. **Deep consolidation** — let `consolidate-docs` audit stale claims,
+6. **Deep consolidation** — let `graduate` audit stale claims,
    closure history, decision threads, schema validity, and Practice
    propagation.
 

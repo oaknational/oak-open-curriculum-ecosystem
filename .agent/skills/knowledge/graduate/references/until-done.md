@@ -1,16 +1,16 @@
 # Consolidate until done
 
-A reference of the `consolidate-docs` skill: the dedicated pass run to its
+A reference of the `graduate` skill: the dedicated pass run to its
 end. Read it in full when the owner starts or resumes a dedicated
 consolidation ("consolidate until done", "drain the buffers", "finish the
 consolidation"). It is the `dedicated-knowledge-curation` mode of
-`consolidate-docs` held to a completion contract: the owner's measure of
+`graduate` held to a completion contract: the owner's measure of
 done sets the scope, and the pass ends when the proof exists or with an
 exact report of what is not done. The consolidation step of a session close,
 and the graduation of one entry, are the skill body's work and do not take
 this pass.
 
-Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the shared start-right grounding and the consolidate-docs steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
+Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the shared start-right grounding and the graduate steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
 
 ## Purpose
 
@@ -23,8 +23,8 @@ Use this pass when the owner starts or resumes a persistent goal like:
 A goal put like this states the owner's measure of done, and that measure
 sets the scope of the pass (§Completion Contract).
 
-This is a strict superset of the steps in the `consolidate-docs` skill body
-(`.agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md`). It is the
+This is a strict superset of the steps in the `graduate` skill body
+(`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). It is the
 strict, persistent version of `dedicated-knowledge-curation`: keep working
 until the proof exists, or report exactly what is not done without calling the
 goal complete.
@@ -93,7 +93,7 @@ Before substantive work:
    `start-right-team` (`.agent/skills/start-right-team/SKILL-CANONICAL.md`) in its place
    (watcher first).
 2. Read and apply
-   `consolidate-docs` (the skill body).
+   `graduate` (the skill body).
 3. Declare mode `dedicated-knowledge-curation`.
 4. State this bridge explicitly in your own words:
    fitness output is routing evidence, while the value is conserving insight
@@ -289,11 +289,11 @@ in the current session, over that scope:
    included in the buffer inventory. A file does not stop being a buffer
    because it is called a shard, split, window, archive candidate, backlog, or
    carry-forward surface.
-4. Additional capture/source buffers named by `consolidate-docs` are accounted
+4. Additional capture/source buffers named by `graduate` are accounted
    for when they are in scope: the minimum platform-memory set (Claude, Codex,
    Cursor, Gemini), non-repo plans, entry-point drift, any explicitly named
    comms-event evidence, and any **discovery-run rescue set** named as intake
-   for the pass (a plan-carried work-list per `consolidate-docs`
+   for the pass (a plan-carried work-list per `graduate`
    §Discovery-Run Rescue Sets — every entry dispositioned, the owning plan's
    workstream completed). Platform file lifecycle may be external, but
    the knowledge disposition is not optional.
@@ -313,7 +313,7 @@ in the current session, over that scope:
    commit, not by an accounting artefact.
 
 Anything else is `pending`, not complete. `partial slice landed` is the verdict
-of a bounded session close in `consolidate-docs`, and a dedicated pass does not
+of a bounded session close in `graduate`, and a dedicated pass does not
 give it.
 
 ## Forbidden Anti-patterns
@@ -397,9 +397,9 @@ the seat worked in. Then repeat this loop until the pass has ended:
    inventory that includes all live drainable buffers and their split or child
    files. Include pending-graduations directories, active/recent memory
    buffers, open-questions, relevant practice boxes, the minimum platform-memory
-   set named by `consolidate-docs` (Claude, Codex, Cursor, Gemini), non-repo
+   set named by `graduate` (Claude, Codex, Cursor, Gemini), non-repo
    plans, entry-point drift, any discovery-run rescue set named as intake for
-   the pass (`consolidate-docs` §Discovery-Run Rescue Sets), and collaboration
+   the pass (`graduate` §Discovery-Run Rescue Sets), and collaboration
    comms only when those surfaces are in scope. For platform-owned files, inventory the learning items and
    decide each one's knowledge disposition without taking over file rotation,
    archival, or deletion; a required platform surface that is absent or

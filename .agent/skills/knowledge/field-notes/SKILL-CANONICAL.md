@@ -1,7 +1,7 @@
 ---
 name: field-notes
 classification: passive
-description: "Keep field notes as you work: record mistakes, corrections, surprises and what works, and read them with distilled.md before starting. Use in every session, from the first action. Not for graduating entries (consolidate-docs)."
+description: "Keep field notes as you work: record mistakes, corrections, surprises and what works, and read them with distilled.md before starting. Use in every session, from the first action. Not for graduating entries (graduate)."
 ---
 
 # Field Notes
@@ -32,7 +32,7 @@ First thing, every session — read both files before doing anything:
 If neither file exists, create `field-notes.md` at
 `.agent/memory/active/field-notes.md` with a session heading and start
 logging. The distillation rotation in the
-[`consolidate-docs` skill](../consolidate-docs/SKILL-CANONICAL.md)
+[`graduate` skill](../graduate/SKILL-CANONICAL.md)
 handles creating `distilled.md` at rotation time.
 
 ## Knowledge Preservation Is Absolute — Fitness Is Never a Constraint
@@ -56,7 +56,7 @@ fitness target or limit are:
 2. **Thoughtful, holistic promotion of mature concepts and knowledge**
    out of the file to permanent homes — ADRs, PDRs, principles, rules,
    patterns, READMEs, governance docs — applying the
-   [`consolidate-docs`](../consolidate-docs/SKILL-CANONICAL.md)
+   [`graduate`](../graduate/SKILL-CANONICAL.md)
    graduation scan (step 7) to specific entries that are stable and
    have a natural permanent home. This is the deeper response: not
    "make space" but "the knowledge has matured enough to leave the
@@ -209,7 +209,7 @@ and [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-0
   knowledge-loop content (other field notes, distilled, patterns). Can be
   omitted as the field notes are themselves an active-plane surface.
 
-The origin tag is consumed by `consolidate-docs` step 5 cross-plane
+The origin tag is consumed by `graduate` step 5 cross-plane
 scan; it does not mutate anything at capture time. Omit the field when the
 observation is purely active-plane.
 
@@ -232,7 +232,7 @@ Add `### Mistakes Made` or `### Fixes` subsections as needed.
 ## Rotation
 
 When the field notes exceed ~500 lines, follow step 6 of the
-[`consolidate-docs` skill](../consolidate-docs/SKILL-CANONICAL.md) to
+[`graduate` skill](../graduate/SKILL-CANONICAL.md) to
 extract high-signal content into `distilled.md`, archive the
 field notes, and start fresh.
 

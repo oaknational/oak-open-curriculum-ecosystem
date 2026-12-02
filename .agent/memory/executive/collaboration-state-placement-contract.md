@@ -26,7 +26,7 @@ governed here.
 | Surface index, schema-evolution rules, write-safety contract, default-value rationale, session-close-and-resume semantics | [`collaboration-state-conventions.md`][conventions] | Tables + invariants; index-shaped |
 | Doctrine — knowledge-vs-mechanical-refusal, scope discipline, posture, threat model, cleanup ethics, peer-vs-owner authority, founding patterns | [`agent-collaboration.md`][directive] | Stance + principles; doctrine-shaped |
 | Field-level provenance, semantics, validation, enum constraints, additive-only compatibility | Schema `description` and `$comment_provenance` blocks in [`active-claims.schema.json`][active-schema], [`closed-claims.schema.json`][closed-schema], [`conversation.schema.json`][conv-schema], [`escalation.schema.json`][esc-schema] | Co-located with field; JSON Schema annotation |
-| Reporting contract for protocol observability — what consolidate-docs surfaces and how | [`consolidate-docs.md § 7e`][consolidate-7e] | Skill-step body; command-behaviour-shaped |
+| Reporting contract for protocol observability — what graduate surfaces and how | [`graduate § 7d`][consolidate-7e] | Skill-step body; command-behaviour-shaped |
 
 ## Routing the Hard Cases
 
@@ -67,8 +67,8 @@ family. Each "yes" is the wrong file:
 - [ ] Does the new paragraph explain *which surface owns what*,
       rather than how to operate on it? → conventions (surface
       index), not lifecycle (recipe).
-- [ ] Does the new paragraph tell consolidate-docs *what to report
-      on*? → consolidate-docs skill body, not lifecycle.
+- [ ] Does the new paragraph tell graduate *what to report
+      on*? → graduate skill body, not lifecycle.
 - [ ] Does the new paragraph tell an agent *what sequence of
       actions to take* against a state file? → lifecycle (this is
       the only "yes" that confirms placement).
@@ -107,4 +107,4 @@ about the surfaces themselves still lives in
 [closed-schema]: ../../../agent-tools/src/collaboration-state/schemas/closed-claims.schema.json
 [conv-schema]: ../../../agent-tools/src/collaboration-state/schemas/conversation.schema.json
 [esc-schema]: ../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json
-[consolidate-7e]: ../../skills/knowledge/consolidate-docs/SKILL-CANONICAL.md#stale-claim-audit
+[consolidate-7e]: ../../skills/knowledge/graduate/SKILL-CANONICAL.md#stale-claim-audit

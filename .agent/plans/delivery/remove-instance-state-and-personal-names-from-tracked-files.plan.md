@@ -189,7 +189,7 @@ it after that seat planned a pull request in a second repository from the rule
   its tool, search it, regenerate its adapters, port text to it). They were in the rules
   `lint-after-edit`, `review-feedback-defaults-to-triage` and
   `records-are-technical-not-emotional`, and in the skills `semantic-merge`,
-  `consolidate-docs` and `author-skills`. One sentence of the records rule, on a record
+  `graduate` and `author-skills`. One sentence of the records rule, on a record
   that lands in two estates, was reworded to speak of any record: it is dated, and it holds
   no "here" and no count without its date. To find them, each line that matched "both
   estates", "sibling estate", "each estate", "either estate", "the sibling's", "the twin" or

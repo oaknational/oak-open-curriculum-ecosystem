@@ -143,7 +143,7 @@ side is ever dropped to fit a structure or a limit.**
    `current/`→`active/` link corrections; caught by two reviewers).
 5. **Respect fitness limits.** These files carry line/char limits in frontmatter. If the
    union overflows, the cure is conserve-insight-and-drain per the file's
-   `overflow_disposition` (run `consolidate-docs`) — NEVER drop a concept to fit.
+   `overflow_disposition` (run `graduate`) — NEVER drop a concept to fit.
 6. **Land it as a real 2-parent merge commit** (the `git merge` in §Mechanics produces
    one), not a single-parent squash or cherry-pick of one side. The merge commit records in
    history that the two divergent lines were reconciled, so git's future merge-base

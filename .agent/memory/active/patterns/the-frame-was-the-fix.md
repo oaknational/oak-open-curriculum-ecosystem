@@ -131,7 +131,7 @@ When you observe an instance of this pattern in a session:
   correction; this is the diagnostic signal.
 - If the reframing is substantial enough to motivate a doctrine
   change, surface as an ADR/PDR candidate per the standard
-  consolidate-docs step 7a path.
+  graduate step 7a path.
 
 ## Related surfaces
 
