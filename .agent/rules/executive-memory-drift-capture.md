@@ -1,6 +1,6 @@
 ---
 classification: core
-description: "When a session observation surfaces drift in an executive-memory surface (artefact inventory, reviewer catalogues, adapter/surface matrices, stable canonical paths), capture it in the napkin with a `Source plane: executive` tag so consolidation routes it back to the affected surface for amendment."
+description: "When a session observation surfaces drift in an executive-memory surface (artefact inventory, reviewer catalogues, adapter/surface matrices, stable canonical paths), capture it in the field notes with a `Source plane: executive` tag so consolidation routes it back to the affected surface for amendment."
 ---
 
 # Executive-Memory Drift Capture
@@ -9,14 +9,14 @@ When a session observation surfaces drift, incompleteness, or a learning
 *about* a file in `.agent/memory/executive/` (the stable catalogue plane —
 artefact inventory, reviewer catalogues, adapter matrices, surface
 matrices), capture the observation with a `Source plane: executive` tag in
-the napkin so it routes through the executive-memory feedback loop defined
+the field notes so it routes through the executive-memory feedback loop defined
 in
 [PDR-028](../practice-core/decision-records/PDR-028-executive-memory-feedback-loop.md).
 
 This rule operationalises the **`active → executive` cross-plane path**:
 executive-memory surfaces drift silently by default because they are
 catalogues, not learning loops — there is no capture edge inside executive
-memory itself. The active-plane napkin IS the capture edge; a plane-origin
+memory itself. The active-plane field notes ARE the capture edge; a plane-origin
 tag routes the observation back into the executive surface via consolidation.
 
 ## What counts as executive-memory drift
@@ -33,7 +33,7 @@ tag routes the observation back into the executive surface via consolidation.
 
 ## How to capture
 
-In the napkin, use the standard surprise format augmented with the
+In the field notes, use the standard surprise format augmented with the
 plane-origin tag:
 
 ```markdown

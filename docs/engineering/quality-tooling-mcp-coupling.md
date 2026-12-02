@@ -346,7 +346,7 @@ The recommended flow for a quality-remediation session in this repo:
 
 ### 1. Re-ground
 
-Read `principles.md` headings (§Code Quality, §Compiler Time Types). Re-read the napkin entry on `investigation-mode drifts into disposition-mode`. Open an active claim covering the touched scope.
+Read `principles.md` headings (§Code Quality, §Compiler Time Types). Re-read the field note on `investigation-mode drifts into disposition-mode`. Open an active claim covering the touched scope.
 
 ### 2. Fetch live state
 

@@ -68,7 +68,7 @@ Do **not** create, append to, or accumulate any of these:
   "GRADUATED → home", "(N graduated, see …)" count-line citations. The commit and
   the home are the provenance.
 
-A single **functional** navigation reference is not accounting: a fresh napkin
+A single **functional** navigation reference is not accounting: fresh field notes
 noting "prior capture in archive/" so it is findable, an ADR index entry, a
 cross-reference a reader follows to use the content. The test is whether a
 consumer reads it to do work (functional) or whether it merely records that work

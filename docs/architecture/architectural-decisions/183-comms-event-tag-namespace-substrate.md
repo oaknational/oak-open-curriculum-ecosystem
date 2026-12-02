@@ -126,10 +126,10 @@ all-channels watcher requirement is unchanged; this ADR's CLI
 rendering update preserves the watcher's existing channel-tag
 contract and adds tag tokens additively.
 
-The closeout napkin discipline (active napkin file
+The closeout field-notes discipline (active field-notes file
 `.agent/memory/active/field-notes.md`) is updated: agents at session
 close read their own session's failure-mode events from the comms
-substrate and consolidate them into napkin / `distilled.md`
+substrate and consolidate them into field notes / `distilled.md`
 entries, rather than capturing fresh.
 
 ## Rationale
@@ -154,8 +154,8 @@ update may land in the same commit as the schema, or one commit
 later — but never before the schema. The tranche enforces the
 correctness ordering.
 
-**Why no backfill of existing napkin entries to comms-events.** The
-existing napkin failure-mode entries are already in their
+**Why no backfill of existing field notes to comms-events.** The
+existing field-notes failure-mode entries are already in their
 consolidation home. Re-creating them as historical comms-events
 would inflate the comms substrate without operational benefit (no
 agent is going to "watch" historical failure modes; they are
@@ -172,7 +172,7 @@ only.
   above (Tranche 1 or Tranche 2).
 - The `start-right-team` SKILL points at PDR-066 for the real-time
   failure-mode capture protocol.
-- The closeout napkin discipline reads failure-mode events from the
+- The closeout field-notes discipline reads failure-mode events from the
   comms substrate rather than capturing fresh.
 
 ### Forbidden

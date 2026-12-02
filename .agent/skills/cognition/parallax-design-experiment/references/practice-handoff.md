@@ -29,7 +29,7 @@ scope: where the lesson may and may not transfer
 scale_context: relevant assignment, measurement, inference, and outcome scales
 confidence: low | medium | high
 urgency: immediate | next-consolidation | portfolio-review
-proposed_destination: active-napkin | operational | distilled-candidate | pattern-candidate | skill-eval
+proposed_destination: active-field-notes | operational | distilled-candidate | pattern-candidate | skill-eval
 proposed_change: optional, never applied automatically
 revisit_when: evidence or date that should reopen the lesson
 ```

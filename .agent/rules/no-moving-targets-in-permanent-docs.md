@@ -21,7 +21,7 @@ shaped data lines do not.
 practice-core, principles, testing-strategy, rules, patterns) must
 not embed values that drift over time. Commit SHAs, deployment IDs,
 version numbers, count-of-something figures, and other moving
-targets belong in ephemeral state (plans, threads, comms, napkins,
+targets belong in ephemeral state (plans, threads, comms, field notes,
 release notes) — not in the portable permanent record.
 
 ADRs, which are repo-bound by definition (see
@@ -165,7 +165,7 @@ Three reasons:
    "see `abc1234` for the canonical example" makes the doc
    dependent on `abc1234` continuing to be canonical. Any later
    refactor invalidates the doc without touching it.
-3. **The right place exists.** Plans, threads, comms, and napkins
+3. **The right place exists.** Plans, threads, comms, and field notes
    are explicitly *ephemeral state* — they are read in their
    session-of-origin and rotated. Commit SHAs, timestamps,
    instance counts, and other transient values belong there.
@@ -227,7 +227,7 @@ declared "no plan exists".
 | Impulse | Wrong move | Right move |
 |---|---|---|
 | "Reference the canonical example" | "see `abc1234` in `path/file.ts`" | Name the structural concept; if a worked example helps, code-fence it inline |
-| "Cite the post-mortem incident" | bare SHA in prose | Date + a one-line summary; full SHA in the napkin archive |
+| "Cite the post-mortem incident" | bare SHA in prose | Date + a one-line summary; full SHA in the field-notes archive |
 | "Pin the version" | "v3.7.2 introduces…" | "the version that introduced X (see `package.json`)" |
 | "Reference a commit for historical context" | bare backticked SHA | Add the explicit `(historical reference)` marker on the same line, so the citation is a deliberate audit trail |
 | "Point the vision or a strategy page at the plan that carries a decision" | a dated note naming a delivery-plan id or a ticket | Name the ADR that records the decision (author it first if none exists — "durable homes for decisions are ADRs", owner 2026-09-03) and describe the lane, never a plan node of any type by id — an existing citation of one on a permanent page is a defect to retire, not a precedent (PDR-105 §Axis 1). Worked instance 2026-09-03: a corpus-truing pull request's notes on the vision and three strategy pages cited a delivery plan and a ticket; the owner refused the push, an adversarial review found the rule, and the cure was an ADR folded into the same pull request with every permanent page re-pointed at it. Prediction (PDR-130): no new plan-node id lands on a permanent page within the review window and the pre-existing strategy-index citation is retired at its true-up; if one lands, `validate-reference-direction` extends to plan ids on permanent pages |

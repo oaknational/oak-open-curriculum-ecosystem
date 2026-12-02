@@ -2,7 +2,7 @@
 name: distillation
 classification: active
 description: >-
-  Distil high-signal patterns from napkin and AGENTS.md into
+  Distil high-signal patterns from field notes and AGENTS.md into
   distilled.md, then graduate settled entries to permanent
   docs. Handles archival, deduplication, and rotation.
 ---
@@ -33,9 +33,9 @@ plans & prompts ─────────────────────�
 (ephemeral — mined during consolidation)
 ```
 
-**Feed 1 — napkin**: Session-level mistakes, corrections,
+**Feed 1 — field notes**: Session-level mistakes, corrections,
 and patterns logged during active work. Distilled when the
-napkin exceeds ~500 lines.
+field notes exceed ~500 lines.
 
 **Feed 2 — AGENTS.md**: Insights mined from conversation
 transcripts by the Practice learning loop. `AGENTS.md` is a
@@ -63,14 +63,14 @@ permanent documentation.
   distilled.md                    # Staging area (read every session)
   field-notes.md                       # Current session log
   archive/
-    napkin-YYYY-MM-DD.md          # Archived napkins (historical reference)
+    field-notes-YYYY-MM-DD.md          # Archived field notes (historical reference)
 ```
 
 ## Distillation Protocol
 
 ### 1. Extract
 
-**From the napkin**: Read every "Patterns to Remember",
+**From the field notes**: Read every "Patterns to Remember",
 "Mistakes Made", "Key Insight", and "Lessons" section.
 Collect entries that would change behaviour if read next
 session.
@@ -123,11 +123,11 @@ in permanent documentation.
 
 ### 4. Archive
 
-Move the outgoing napkin to the archive:
+Move the outgoing field notes to the archive:
 
 ```bash
 cp .agent/memory/active/field-notes.md \
-   .agent/memory/active/archive/napkin-YYYY-MM-DD.md
+   .agent/memory/active/archive/field-notes-YYYY-MM-DD.md
 ```
 
 Use the current date for the filename.
@@ -183,9 +183,9 @@ A good `distilled.md` overall is:
 
 ## When NOT to Distil
 
-- Do not distil mid-session — the napkin is a working
+- Do not distil mid-session — the field notes are a working
   document during active work
-- Do not distil if the napkin is under 500 lines — there
+- Do not distil if the field notes are under 500 lines — there
   is not enough content to justify the overhead
 - Do not distil "What Was Done" sections — those are
   session history, not learnings

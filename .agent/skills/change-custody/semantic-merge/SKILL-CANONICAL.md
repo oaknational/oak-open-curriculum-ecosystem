@@ -1,7 +1,7 @@
 ---
 name: semantic-merge
 classification: active
-description: "Merge agent memory and state files (napkin, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use whenever a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge)."
+description: "Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use whenever a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge)."
 ---
 
 # Semantic Merge
@@ -11,7 +11,7 @@ description: "Merge agent memory and state files (napkin, repo-continuity, disti
 
 ## Applicability
 
-Merge agent memory and state files (napkin, repo-continuity, distilled, thread records, registers) by reconciling CONCEPTS, not lines. Use whenever these files diverge across branches or sessions and a merge, rebase, cherry-pick, or post-update `gh pr merge` would combine them — git line-merges silently corrupt the meaning.
+Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling CONCEPTS, not lines. Use whenever these files diverge across branches or sessions and a merge, rebase, cherry-pick, or post-update `gh pr merge` would combine them — git line-merges silently corrupt the meaning.
 
 ## Why this exists
 

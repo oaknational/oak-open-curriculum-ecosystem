@@ -183,7 +183,7 @@ of 41 legs returning one result; 82k–171k per leg on the session model, 87k pe
 leg on a cheaper tier with a twelve-call cap):
 
 1. **Cost is set by what enters a leg's context, times its turns.** The unit
-   itself (a napkin block of thousand-character lines is 10–15k tokens; a
+   itself (a field-notes block of thousand-character lines is 10–15k tokens; a
    record chunk of five-thousand-character lines 30k), the rules, and every tool
    result — each re-sent on every later turn, so tool results dominate. A
    cheaper tier lowers the price per token and never the count; a call cap
@@ -195,7 +195,7 @@ leg on a cheaper tier with a twelve-call cap):
    fan-out, summed across phases in the launch record beside the estimate; abort
    when the sum crosses the budget (a single-phase fleet reduces to pilot × N). A resume by run id is a launch: the pilot and yield are re-decided.
 3. **Sample the yield by hand first.** Three to five units read at the seat show
-   what fraction would move — four fifths of the 2026-09-07 napkin was already
+   what fraction would move — four fifths of the field notes of 2026-09-07 were already
    homed or pure state, a fact a twenty-minute sample would have set before an
    instrument was built. The count chooses the instrument, or no instrument.
 4. **No adversarial verify phase behind a first-hand check.** Adversarial

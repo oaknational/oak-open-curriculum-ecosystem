@@ -23,10 +23,10 @@ rotation.
 - [`active/distilled.md`](active/distilled.md) — refined cross-session
   lessons; fitness targets live in the file frontmatter.
 - [`active/patterns/`](active/patterns/) — ecosystem-grounded pattern instances.
-- `active/unconsolidated/` — rotated napkins whose lessons have not yet been
+- `active/unconsolidated/` — rotated field notes whose lessons have not yet been
   consolidated; empty when the learning loop is current, and absent until the
   first rotation that needs it.
-- `active/archive/` — processed napkin rotations only. An archive is where material
+- `active/archive/` — processed field-notes rotations only. An archive is where material
   goes after full processing, never before (owner ruling 2026-09-13).
 - In the sibling estate, `active/ws-8-ratification-reviewer-synthesis-2026-05-24.md`
   is a reviewer synthesis imported from OCE: the worked-instance artefact
@@ -87,7 +87,7 @@ three tiers, and **only local state is git-ignored**:
 
 | Tier | What it is | Tracked? | Examples |
 | --- | --- | --- | --- |
-| **memory** | Knowledge — learning and doctrine; portable across sessions (and, for Practice Core, across repos) | tracked | `active/` (napkin, distilled, patterns), the knowledge registers (pending-graduations, open-questions), `executive/` contracts, Practice Core |
+| **memory** | Knowledge — learning and doctrine; portable across sessions (and, for Practice Core, across repos) | tracked | `active/` (field notes, distilled, patterns), the knowledge registers (pending-graduations, open-questions), `executive/` contracts, Practice Core |
 | **repo state** | Work-in-progress state — repo-specific but **checkout-portable** (the same content applies on any clone of this repo) | tracked | `operational/` continuity: `repo-continuity.md`, `threads/*.next-session.md`, `director-handoff.md` |
 | **local state** | Checkout/machine/session-specific — true only for this checkout right now | **git-ignored** | `.agent/state/`: `active-claims.json`, comms events, the rendered shared-comms log |
 

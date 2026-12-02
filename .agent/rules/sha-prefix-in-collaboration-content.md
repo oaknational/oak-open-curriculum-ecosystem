@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, napkin, thread records, repo-continuity, plan bodies: prefix it exactly SHA: (optional space), e.g. Landed PDR-073: SHA:6ebaae58, so the .gitleaks.toml allowlist reads it as an audit reference; a bare word-colon-hex citation trips the gitleaks generic-api-key rule and blocks pre-push. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, prefixed or not, per no-moving-targets-in-permanent-docs."
+description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, field notes, thread records, repo-continuity, plan bodies: prefix it exactly SHA: (optional space), e.g. Landed PDR-073: SHA:6ebaae58, so the .gitleaks.toml allowlist reads it as an audit reference; a bare word-colon-hex citation trips the gitleaks generic-api-key rule and blocks pre-push. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, prefixed or not, per no-moving-targets-in-permanent-docs."
 trigger: surface:collaboration-state
 globs:
   - .agent/state/collaboration/**
@@ -28,7 +28,7 @@ The rule applies to agent-authored content in collaboration state:
 - `.agent/state/collaboration/escalations/*.json` — escalation cases
 - `.agent/state/collaboration/handoffs/*.md` — handoff records
 - `.agent/state/collaboration/active-claims.json` — claim `notes` field
-- `.agent/memory/active/field-notes.md` — napkin worked-instance entries
+- `.agent/memory/active/field-notes.md` — field-notes worked-instance entries
 - `.agent/memory/operational/threads/*.md` — thread records
 - `.agent/memory/operational/repo-continuity.md` — continuity surface
 - Plan body markdown under `.agent/plans/**/*.plan.md`

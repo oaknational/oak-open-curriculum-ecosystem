@@ -63,7 +63,7 @@ Three reasons, in increasing order of consequence:
    ends; the crystal was the durable artefact.
 
 2. **You lose peer-agent work.** Parallel sessions touch shared files
-   (thread records, napkin, plans, comms log render). A `git checkout`
+   (thread records, field notes, plans, comms log render). A `git checkout`
    on a "modified" file does not distinguish your edits from your peer's
    edits. Both are wiped. `git fsck` cannot recover them. There is no
    audit trail of what you destroyed.
@@ -76,7 +76,7 @@ Three reasons, in increasing order of consequence:
    gone, and the realisation is fragile (it lives only in the conversation
    that prompted the rollback). The next agent re-creates the same
    needless complexity because the realisation never landed in the
-   napkin or in a rule.
+   field notes or in a rule.
 
 ## What to Do Instead
 
@@ -84,7 +84,7 @@ Three reasons, in increasing order of consequence:
 |---|---|---|
 | "Throw out my draft cycle-1 code" | `git checkout HEAD -- <files>` | `rm <new files>`, then `Edit` the modified files to remove the changes you no longer want, leaving the *kept* parts |
 | "Revert this file to before I touched it" | `git checkout HEAD -- <file>` | `Read` the HEAD version (`git show HEAD:<file>` to a buffer; do not run `git checkout`); `Edit` your version line-by-line to match what you want to keep |
-| "Delete the needless complexity" | `git checkout HEAD -- .` | `rm` the files that should not exist; `Edit` the files that should exist but in simpler form; capture the realisation in the napkin |
+| "Delete the needless complexity" | `git checkout HEAD -- .` | `rm` the files that should not exist; `Edit` the files that should exist but in simpler form; capture the realisation in the field notes |
 | "I went down a wrong path; reset" | `git reset --hard HEAD` | `Edit` the files back toward where you want them; this is slower and that is the point — slow is the rate at which the realisation travels with the action |
 | "Sync my local `main` to `origin/main`" when the local branch carries local-only commits | `git reset --hard origin/main` over the unexamined commits | Preserve the pointer first as a dated branch (`git branch main-local-<date>`), read what it holds, then move `main`; never move a ref over unexamined local-only commits (2026-08-12: two months-old local commits) |
 | "Delete every file this grep matched" | `grep -l … \| xargs rm` | Print the list and read it before any `rm`, and match the import form (`from '…/<module>/`), never a bare path string, which also matches comments (2026-09-12: eight files deleted by a comment match) |
@@ -250,7 +250,7 @@ prior commits, and ADR text will pull them back toward it.
 
 The rule was authored 2026-05-03 after Salty Navigating Jetty (`900b17`)
 ran `git checkout HEAD -- <files>` to revert in-flight cycle-1 code,
-silently wiping (a) Salty's own napkin and thread-record edits and (b)
+silently wiping (a) Salty's own field notes and thread-record edits and (b)
 possibly Tidal Flowing Reef's (`f879e0`) parallel-session edits to the
 same files. Owner correction: *"we don't throw away work, we remove it,
 we go forward not backwards, change the files, don't use git."*
@@ -259,4 +259,4 @@ The destructive command was permitted by the policy because the
 blocked-patterns list named history-rewriting commands (`reset --hard`,
 `rebase -i`, `push --force`, `clean -fd`) but not working-tree-overwrite
 commands. The list is now extended; the rule is explicit; the failure
-is named in the napkin.
+is named in the field notes.

@@ -1,7 +1,7 @@
 ---
 name: consolidate-docs
 classification: active
-description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the napkin, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (wrap)."
+description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the field notes, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (wrap)."
 ---
 
 # Consolidate Docs
@@ -17,7 +17,7 @@ Declare and run session-completion or dedicated-knowledge-curation consolidation
 artefacts that accumulate across multiple sessions on one or more
 threads — pattern candidates ready to graduate (single-instance
 suffices per PDR-100; there is no repeats bar), distilled
-entries reaching stability, napkin reaching its rotation threshold,
+entries reaching stability, field notes reaching their rotation threshold,
 Practice Core drifting from current practice, fitness pressure
 accumulating. Session-scoped capture (surprises, ADR/PDR
 candidates, subjective experience) belongs to
@@ -53,11 +53,11 @@ does not compress" (the seat's lesson of 2026-09-08, event a2e37223).
 A consolidation runs one truth-maintenance pass over every surface that advertises plan state:
 frontmatter status, narrative status, next-step sections, current-state notes, roadmap and parent
 tables, READMEs; no status divergence between two of them survives the pass, and the record names
-the surfaces swept (napkins 2026-03-09 and 2026-04-03; graduated 2026-10-01 at the owner's card).
+the surfaces swept (field notes 2026-03-09 and 2026-04-03; graduated 2026-10-01 at the owner's card).
 
 A consolidation checks each domain skill the period's findings touch, reading the skill's
 failure-shape and pitfall passages against those findings and re-truing what they contradict; the
-record names at least one skill it checked (napkin 2026-03-07; graduated 2026-10-01 at the owner's
+record names at least one skill it checked (field notes 2026-03-07; graduated 2026-10-01 at the owner's
 card).
 
 Owner words said in the owner's own chat reach the handoff and thread records, and the comms
@@ -72,12 +72,12 @@ Run `consolidate-docs` when one or more of these is true:
 - a plan or milestone has closed
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice-box incoming or outgoing needs processing
-- napkin, distilled, pattern, or fitness pressure now needs convergence work
+- field notes, distilled, pattern, or fitness pressure now needs convergence work
 - repeated surprises or corrections suggest a new rule, pattern, ADR, or
   governance change
 - `.agent/memory/operational/open-questions.md` has more than ten open entries
   or the owner asks for unresolved questions to be drained
-- a repeated pattern spans multiple napkin rotations, the owner requests
+- a repeated pattern spans multiple field-notes rotations, the owner requests
   historical synthesis, or prior consolidations keep reporting the same
   family without naming its deeper cause
 - documentation drift or stale cross-references now need graduation
@@ -86,7 +86,7 @@ Run `consolidate-docs` when one or more of these is true:
   research / retention plan
 
 This workflow preserves the full deep-convergence role: graduation, pattern
-extraction, napkin rotation, fitness management, and practice exchange.
+extraction, field-notes rotation, fitness management, and practice exchange.
 
 ## Mode Contract
 
@@ -204,7 +204,7 @@ knowledge has reached its durable home (PDR-046 §Decision).
 fitness limits.** Fitness signals — including SOFT, HARD, and CRITICAL
 — are health indicators about the destination file's structure; they
 are never a constraint on the insight itself. This rule applies to
-the napkin, `distilled.md`, `patterns/*.md`, per-thread next-session
+the field notes, `distilled.md`, `patterns/*.md`, per-thread next-session
 records, repo-continuity, the shared communication log, conversations,
 escalations, claims, and every other surface that records shared
 state.
@@ -231,7 +231,7 @@ target or limit are:
   the destination file is full.
 - Preserving a green fitness report by starving the learning loop.
 
-If learning belongs in `field-notes.md`, write it. If napkin rotation is
+If learning belongs in `field-notes.md`, write it. If field-notes rotation is
 due, distil it. If distilled learning belongs in `distilled.md` or a
 permanent home, write it there at full weight. Resulting fitness
 pressure routes to step 9 as follow-up structure work — refine,
@@ -287,7 +287,7 @@ persist:
 - `duplicate` - already represented in a durable home (verify it is there).
   **Recurrence check ([PDR-098](../../../practice-core/decision-records/PDR-098-doctrine-traction-firing-detection-response.md)):**
   before treating an already-homed concept as a routine duplicate-removal, ask whether it has
-  **recurred despite its home** — multiple instances across napkin rotations or comms events, or the
+  **recurred despite its home** — multiple instances across field-notes rotations or comms events, or the
   owner re-raising the same correction. A recurring-despite-home concept is NOT a silent duplicate: the
   recurrence is first-class evidence that the home's *mechanism is not firing* (the home is passive
   guidance and loses at the action moment — `passive-guidance-loses-to-artefact-gravity`). Route it to
@@ -339,7 +339,7 @@ it is about, which the lesson's own words may not name) and read what the rules 
 it.
 The writes that survive are anchored scripts (dry, then apply) run on a lane branch, so the
 home lands as reviewable bytes, and the buffer archives by proof only after those writes merge.
-Three rotated napkins of 1,706 lines yielded about 200 lessons and four writes this way
+Three rotated field notes of 1,706 lines yielded about 200 lessons and four writes this way
 (2026-10-02). The table's verdicts are reasoning toward the protocol's disposition (graduated,
 duplicate, rejected, carried forward), never the disposition or the record; the permanent home
 and its commit remain the record (`permanent-doc-is-the-consolidation-record`).
@@ -467,7 +467,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
      longer in version control, so curating its durable knowledge into
      permanent homes is a **non-optional** consolidation step — version
      history is no longer a backstop. Extract durable substance to the
-     smallest appropriate home (napkin → `distilled.md` → ADR/PDR/pattern).
+     smallest appropriate home (field notes → `distilled.md` → ADR/PDR/pattern).
      Rotation of the raw events (absorption-gated DELETION per PDR-094 v3;
      owner policy 2026-07-26: once knowledge is retained the source is
      spent) is the curator-pass mechanism in step 3a below; deletion is
@@ -493,10 +493,10 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
        when present; if Gemini exposes no separate memory surface on the
        current machine, record `not present` rather than inventing a path.
 
-     These are platform-specific napkin analogues. Agents
+     These are platform-specific field-notes analogues. Agents
      running on any platform scan the minimum four-platform set above
      when accessible; at consolidation, insights with cross-platform value
-     flow into the canonical napkin or `distilled.md`, or directly to
+     flow into the canonical field notes or `distilled.md`, or directly to
      permanent homes if stable. Do not assume every platform's memory is
      readable on every machine — unavailable surfaces are explicit
      dispositions, not silent skips. Cross-platform ingestion is a
@@ -524,7 +524,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     - **Watermark gate (PDR-094 operative gate, pass-level):** an event
       moves only when a recorded absorption sweep covers it — the
       consolidation pass's own record states "swept through T" (the same
-      shape as a napkin rotation record), and only events with
+      shape as a field-notes rotation record), and only events with
       `created_at ≤ T` AND past their class window move. Bulk
       routine/noise classification on **title genre alone is never
       sufficient**; a sweep body-reads a sample plus every over-length body
@@ -591,32 +591,32 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
      former Practice Core `patterns/` directory is retired by PDR-007.
    - **Practice governance** (review discipline, planning discipline, knowledge-flow discipline, reviewer authority, agent infrastructure, etc.) → **not a pattern; it is PDR-shaped.** Surface the candidate under step 7a (PDR scan) instead. Practice-governance patterns absorbed into PDRs keep their instance files in `memory/active/patterns/` with `related_pdr: PDR-NNN` frontmatter linking to the general governance form.
 
-   **Cross-session scan**: Read napkin entries from the current rotation window as a chronological sequence, not just the latest session. The most important patterns often emerge from the *interaction* of observations across sessions — a correction in session 4 may reframe an observation from session 1, or a recurring mistake across sessions may reveal a structural cause invisible in any single session. Ask: "What do these sessions know together that none knows alone?" See `patterns/cross-session-pattern-emergence.md`.
+   **Cross-session scan**: Read field notes from the current rotation window as a chronological sequence, not just the latest session. The most important patterns often emerge from the *interaction* of observations across sessions — a correction in session 4 may reframe an observation from session 1, or a recurring mistake across sessions may reveal a structural cause invisible in any single session. Ask: "What do these sessions know together that none knows alone?" See `patterns/cross-session-pattern-emergence.md`.
 
-   **Taxonomy-seam meta-check** (Family B Layer 1 per [PDR-029](../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md); consumes register item `memory-taxonomy-meta-check`): ask — *"Did any napkin entry or pattern candidate in this pass resist classification into the three memory planes (`active/`, `operational/`, `executive/`)? Did any entry naturally belong in multiple planes at once?"* If yes, capture as a seam-review candidate in the pending-graduations register with `graduation-target: taxonomy-review`. Multiple seam-review candidates accumulating (≥3 in a single consolidation, or ≥5 across consecutive consolidations) signal that the three-plane taxonomy itself needs re-evaluation — raise with owner for a `taxonomy-review` session rather than forcing candidates into an ill-fitting plane.
+   **Taxonomy-seam meta-check** (Family B Layer 1 per [PDR-029](../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md); consumes register item `memory-taxonomy-meta-check`): ask — *"Did any field note or pattern candidate in this pass resist classification into the three memory planes (`active/`, `operational/`, `executive/`)? Did any entry naturally belong in multiple planes at once?"* If yes, capture as a seam-review candidate in the pending-graduations register with `graduation-target: taxonomy-review`. Multiple seam-review candidates accumulating (≥3 in a single consolidation, or ≥5 across consecutive consolidations) signal that the three-plane taxonomy itself needs re-evaluation — raise with owner for a `taxonomy-review` session rather than forcing candidates into an ill-fitting plane.
 
-   **Cross-plane path scan** (Family B complement; per PDR-028 Executive-Memory Feedback Loop): for each napkin entry or pattern candidate in this pass, ask — *"Does this carry `Source plane: executive` or `cross_plane: true` as an origin / span tag (per [PDR-030](../../../practice-core/decision-records/PDR-030-plane-tag-vocabulary.md))?"* Entries tagged across planes route through the graduation channels defined in PDR-028 rather than the default same-plane channel.
-6. **Rotate the napkin if needed.** If `.agent/memory/active/field-notes.md` exceeds ~500 lines, perform the distillation rotation:
+   **Cross-plane path scan** (Family B complement; per PDR-028 Executive-Memory Feedback Loop): for each field note or pattern candidate in this pass, ask — *"Does this carry `Source plane: executive` or `cross_plane: true` as an origin / span tag (per [PDR-030](../../../practice-core/decision-records/PDR-030-plane-tag-vocabulary.md))?"* Entries tagged across planes route through the graduation channels defined in PDR-028 rather than the default same-plane channel.
+6. **Rotate the field notes if needed.** If `.agent/memory/active/field-notes.md` exceeds ~500 lines, perform the distillation rotation:
 
    **Process before archive**: archiving is the final preservation move for an
    already-processed source, not a parking place for unfinished curation. Do
-   not archive unprocessed napkin content. Steps (a) through (c) must leave each
+   not archive unprocessed field-notes content. Steps (a) through (c) must leave each
    behaviour-changing item with a disposition - merged, refined, explicitly
    skipped as duplicate, routed to pending graduation, or investigated as a
    contradiction - before step (d) moves the outgoing source. If the pass is
    `dedicated-knowledge-curation`, this disposition evidence must satisfy the
    drainable-buffer ledger protocol above.
 
-   In a multi-agent window, the napkin is a moving surface: a peer may commit a
+   In a multi-agent window, the field notes are a moving surface: a peer may commit a
    lesson between your read and your rotation. Diff the archived window against
-   your working read (or `git log -p` the napkin) BEFORE asserting the rotation
+   your working read (or `git log -p` the field notes) BEFORE asserting the rotation
    homed everything; a verbatim archive conserves the peer's entry but your
    graduation pass never saw it.
 
-   a. **Extract** — read every "Patterns to Remember", "Mistakes Made", "Key Insight", and "Lessons" section from the outgoing napkin. Collect all entries that would change behaviour if read next session.
+   a. **Extract** — read every "Patterns to Remember", "Mistakes Made", "Key Insight", and "Lessons" section from the outgoing field notes. Collect all entries that would change behaviour if read next session.
    b. **Merge** — compare extracted entries against existing `distilled.md`. For each entry: new insight → add it to the appropriate section; duplicate → skip; refinement of existing rule → update with the sharper formulation; contradiction → investigate (the more recent finding usually wins, but verify before overwriting).
    c. **Prune** — remove entries from `distilled.md` that have already been captured in permanent documentation. No duplication across tiers. (Graduation of settled content happens in step 7.)
-   d. **Archive** — move the processed outgoing napkin to `.agent/memory/active/archive/napkin-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move napkin (or its committed blob) before the fresh napkin starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Before the move, count the outgoing napkin's bullets and the working table's verdict rows, each by command, and move only when the two agree; the comparison stays in the working table and is not written into the rotation record (`permanent-doc-is-the-consolidation-record`). Archive only a processed napkin: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
+   d. **Archive** — move the processed outgoing field notes to `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md` using the current date. Prove the move: `cmp` the archive against the pre-move field notes (or its committed blob) before the fresh field notes starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Before the move, count the outgoing field notes's bullets and the working table's verdict rows, each by command, and move only when the two agree; the comparison stays in the working table and is not written into the rotation record (`permanent-doc-is-the-consolidation-record`). Archive only a processed field notes: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
    e. **Start fresh** — create a new `.agent/memory/active/field-notes.md` with a session heading documenting the distillation.
 
    Target: `distilled.md` should stay under 200 lines of high-signal content.
@@ -624,35 +624,35 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    and terse. This target is a refinement signal, not a veto: if preserving
    the learning pushes `distilled.md` over target or hard limit, preserve the
    learning first and route the resulting fitness pressure to step 9. Do not
-   distil mid-session, do not distil if the napkin is under 400 lines, and do
+   distil mid-session, do not distil if the field notes are under 400 lines, and do
    not distil "What Was Done" sections — those are session history, not
    learnings.
 6a. **Run archive-scale historical synthesis when triggered.** This is a
     distinct cadence from the current-rotation cross-session scan. Run it when
     the trigger checklist names historical synthesis, when the owner asks for a
-    holistic napkin pass, or when repeated observations span multiple archived
-    rotations. If the current napkin belongs in the selected corpus and is due
+    holistic field-notes pass, or when repeated observations span multiple archived
+    rotations. If the current field notes belong in the selected corpus and are due
     for rotation, complete step 6 first so the historical pass reads processed
     capture rather than in-flight capture.
 
-    Read the selected current + archived napkins as one historical corpus after
-    their ordinary per-napkin processing has happened. Ask: "What does the
+    Read the selected current + archived field notes as one historical corpus after
+    their ordinary per-rotation processing has happened. Ask: "What does the
     archive know now that no individual rotation could have known then?"
-    Know the corpus's limit: a napkin corpus measures recurrence and cannot
+    Know the corpus's limit: the field-notes corpus measures recurrence and cannot
     measure extinction — a cured class leaves no entry when it stops firing —
     so "did the cure work" needs a designed surface-signature census per
     window, never an absence read (2026-09-02).
 
     Keep the pass bounded. Before reading, name the corpus window: either all
-    napkins since the last historical-synthesis marker, the last N archived
-    napkins, or the napkins matching a specific thread / theme. Do not reread
+    field notes since the last historical-synthesis marker, the last N archived
+    field notes, or the field notes matching a specific thread / theme. Do not reread
     the whole archive by default unless the consolidation is explicitly a
     historical pass. Even then, an archive-scale corpus is never read into
     the seat's own context: an engine (the corpus-analysis workflow's map
     stage, or dispatched extractors writing their reports to disk) maps
     the windows, and the seat verifies each kept leaf first-hand at the
     point of use (owner correction 2026-09-02: a curator read about
-    16,400 lines of six archived napkins into its context for this step,
+    16,400 lines of six archived field notes into its context for this step,
     compacted mid-corpus, and kept four of the six only as a summary
     paragraph).
 
@@ -662,10 +662,10 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     the persisted marker ledger; the newest report's processed marker is where
     the next "since last marker" pass starts. The report records:
 
-    - `Corpus window` — exact current / archived napkins read.
+    - `Corpus window` — exact current / archived field notes read.
     - `Selection rationale` — why this window was selected.
     - `Processed marker` — the archive boundary future passes can start after.
-    - `Emergent findings` — what the corpus knows that no single napkin knew.
+    - `Emergent findings` — what the corpus knows that no single rotation knew.
     - `Evidence arcs` — chronological links across entries that support each
       finding.
     - `Rejected near-patterns` — tempting syntheses that did not clear the bar.
@@ -674,7 +674,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     Findings then route through the ordinary destinations: `distilled.md`, the
     pending-graduations register, host pattern instances, ADRs, PDRs (including
     `pdr_kind: pattern` for ecosystem-agnostic abstractions), rules, skills,
-    or permanent docs. Source archived napkins are evidence; do not rewrite
+    or permanent docs. Source archived field notes are evidence; do not rewrite
     them.
 6b. **Archive finished continuity history (graduate, then archive).** For each
     continuity surface, journal-shaped record or register that carries finished
@@ -692,7 +692,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
     the whole pre-curation file); the runbook's token and
     neighbour checks run; the live surface left with its live state and a
     one-line pointer. This is the trigger the continuity surfaces lacked
-    until 2026-09-17, when only the napkin had one. Archiving happens only after
+    until 2026-09-17, when only the field notes had one. Archiving happens only after
     full processing, never as a means to tick a box (owner, 2026-09-19): never
     archive uncurated content, never shard, and a fitness readout is a reason
     to read the surface, never a reason to move it.
@@ -700,16 +700,16 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
    **Graduating a learned lesson into its doctrine home is non-deferrable — it is the point of the pass.** Learning from a captured note (a Director brief's standing lessons, a session's distilled entry, a curator-pass finding) and writing it into its permanent home (rule / PDR / ADR / pattern / governance doc) IS consolidation; "owner-routed", "owner-gated", or "deferred to a future/synthesis session" is valid *only* for a genuinely owner-constitutive **decision** (a verdict, a product-scope call) — never for the **homing** of an already-settled lesson. Do not let an adjacent owner-gated decision's gating bleed onto a graduation: the model *verdict* may be owner-routed while the *craft lessons* graduate now. The one legitimate graduation-time deferral is **collision avoidance** — when the home is owned by an *active mid-flight thread* (see 7b), defer to that thread rather than author a colliding standalone artefact; a stable doctrine surface (a PDR, a governance doc) is never "mid-flight", so that exemption does not license parking a homing there. Deferring a homing as "owner-routed" when the home is a stable surface is the deferral-dressed-as-deference failure (`patterns/legitimate-principle-as-avoidance-cover.md`).
 
-   **Graduation is where a note's local facts are taken out.** A note is written from one checkout, by one seat, and carries what is true there: which bot pushes, or that there is one; which credential; which named model a subscription offers; what a remote or a branch is called. A tracked rule, skill, prompt, plan or reference page states what is true of every checkout of the repository (`principles.md` §Any User, Any Machine), so the home names the role and the route ("the route this checkout's identity configuration names: a bot where one is configured, otherwise the operator's own identity"; "the default branch"; "the most capable model available"), and the instance fact goes to untracked per-checkout configuration or the operator profile. The test: would the sentence be true, and useful, for someone who cloned the repository into another organisation with no bot and other tools? A dated record of what happened in one checkout (a napkin line, a thread record, a dated tool fact) is not guidance and is left as written. The same step separates voices: a per-user memory entry holds the owner's words and a seat's reading of them side by side, each marked, and a rule or skill carries no such marks. The home carries the owner's words as the owner's, carries a seat's reading as a reading or not at all, and says so when the words were given in another repository.
+   **Graduation is where a note's local facts are taken out.** A note is written from one checkout, by one seat, and carries what is true there: which bot pushes, or that there is one; which credential; which named model a subscription offers; what a remote or a branch is called. A tracked rule, skill, prompt, plan or reference page states what is true of every checkout of the repository (`principles.md` §Any User, Any Machine), so the home names the role and the route ("the route this checkout's identity configuration names: a bot where one is configured, otherwise the operator's own identity"; "the default branch"; "the most capable model available"), and the instance fact goes to untracked per-checkout configuration or the operator profile. The test: would the sentence be true, and useful, for someone who cloned the repository into another organisation with no bot and other tools? A dated record of what happened in one checkout (a field-notes line, a thread record, a dated tool fact) is not guidance and is left as written. The same step separates voices: a per-user memory entry holds the owner's words and a seat's reading of them side by side, each marked, and a rule or skill carries no such marks. The home carries the owner's words as the owner's, carries a seat's reading as a reading or not at all, and says so when the words were given in another repository.
 
    **Inputs to the graduation scan**:
 
-   - `.agent/memory/active/distilled.md` — refined cross-session entries from prior napkin rotations.
+   - `.agent/memory/active/distilled.md` — refined cross-session entries from prior field-notes rotations.
    - `.agent/memory/active/field-notes.md` — recent surprises and candidate tags.
    - **[`.agent/memory/operational/pending-graduations.md`](../../../memory/operational/pending-graduations.md) (the pending-graduations register)** — the structured list of captured candidates with per-item `captured-date`, `source-surface`, `graduation-target`, `trigger-condition`, and `status`. Items with `status: due` or `status: overdue` are the primary graduation candidates for this pass. Items with `status: pending` are reviewed to see whether their trigger condition has fired since last consolidation. The empty buffer is the target, so any item that has lingered is `overdue`, and every item is **decided in the pass** — graduate it, reject it, or confirm it duplicate. The disposition is recorded by the landed artefact and the commit, not a ledger; the decision-debt count metric (ADR-144) reports the live count and gates on it. The register was split out from `repo-continuity.md § Deep consolidation status` on 2026-04-30; older references to that location route here.
    - **[`.agent/memory/operational/open-questions.md`](../../../memory/operational/open-questions.md) (the open-questions register)** — the structured list of non-urgent unresolved decision-shapes with `Q-NNN` identity, context, deferral reason, suggested resolution path, status, and links. Open entries are not graduation candidates by default; they are consolidation-time questions to answer, surface to owner, withdraw, or leave open with deferral-honesty.
 
-   **7a. Scan for ADR-shaped and PDR-shaped doctrine** (do this *before* applying the three outcomes below). Walk every entry in `distilled.md` and every recent napkin surprise and ask two questions:
+   **7a. Scan for ADR-shaped and PDR-shaped doctrine** (do this *before* applying the three outcomes below). Walk every entry in `distilled.md` and every recent field-notes surprise and ask two questions:
 
    **Is this ADR-shaped?** An entry is ADR-shaped when:
 
@@ -843,7 +843,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
       `closure.kind: "stale"`, `closure.closed_at`, `closure.closed_by`,
       `closure.summary`, and one or more `closure.evidence[]`
       references. Remove the entry from `active-claims.json`. Archive, do
-      not delete — conversation files, napkin observations, and
+      not delete — conversation files, field notes, and
       shared-communication-log entries may cite archived `claim_id` values
       permanently. A stale commit-window claim is a high-signal interrupted
       staging/commit attempt; archive it as stale and surface the summary.
@@ -937,7 +937,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
    **How to run the review**:
 
-   1. Enumerate Core surfaces. For each, the question is: does recent session content (this session's work, the rotated napkin entries, the graduated PDRs) contradict, extend, refine, or supersede anything here?
+   1. Enumerate Core surfaces. For each, the question is: does recent session content (this session's work, the rotated field notes, the graduated PDRs) contradict, extend, refine, or supersede anything here?
    2. Surface candidates to the user as a numbered list. For each candidate: Core surface affected + type of change (contradict / extend / refine / supersede) + one-sentence summary of the evidence and proposed amendment.
    3. **Author Core amendments on best effort; the owner does NOT pre-approve each one** ([PDR-104](../../../practice-core/decision-records/PDR-104-best-effort-doctrine-authoring-in-consolidation.md)). The main agent — never a sub-agent, per [PDR-003](../../../practice-core/decision-records/PDR-003-sub-agent-protection-of-foundational-practice-docs.md) — drafts and applies, with the care-and-consult posture on dense Core content. Review rigor is the PDR-101 graduation quorum and ordinary reviewer dispatch (does the doctrine hold up?), not an owner pre-ratification (may I write it?). The kept action-authority / safety gates (merge, plan-promotion, Sonar authorisation, `--no-verify`, fitness-limit raise) are unaffected. Surface the candidate list (step 2) so the owner reviews through the normal flow, not as a pre-approval gate. PDRs in `decision-records/` follow the same discipline as the trinity.
    4. Apply amendments as diffs. If substantive, amendments are captured in the Core `CHANGELOG.md` with a short summary.

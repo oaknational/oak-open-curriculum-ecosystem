@@ -159,7 +159,7 @@ while the procedure's substance homes in the skill.
   words: "Regarding history in rules, there should be none of that,
   same for skills, they must describe current requirements, not the
   evolution that arrived at them." Dated incidents, worked instances
-  and the record of earlier rulings belong in the napkin, a report or
+  and the record of earlier rulings belong in the field notes, a report or
   a decision record, not in the payload.
 - **True of every checkout**: the payload states what holds for anyone
   who clones the repository, on any machine, in any organisation

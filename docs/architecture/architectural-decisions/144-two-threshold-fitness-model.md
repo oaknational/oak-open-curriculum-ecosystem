@@ -329,7 +329,7 @@ to local remediation — a short post-mortem:
    declared ceiling?
 3. **Is the file a symptom of a missing graduation?** Content accumulation
    often signals that a governance home (ADR, governance doc, README) is
-   missing for material that `.agent/memory/active/distilled.md` or the napkin has
+   missing for material that `.agent/memory/active/distilled.md` or the field notes have
    been holding.
 
 The post-mortem is short by design — three questions, not a full session. Its

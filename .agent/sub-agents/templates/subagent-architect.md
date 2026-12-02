@@ -561,7 +561,7 @@ When reviewing the ecosystem as a whole (not just a single agent), apply the sam
 
 ### The Recursive Self-Improvement Principle
 
-The sub-agent system is itself a feedback loop. The architect reviews agents, improved agents produce better reviews, better reviews improve code, and improved code raises the bar for what agents must understand. This loop is analogous to the practice's learning loop (napkin -> distilled -> rules -> work) and should be consciously maintained. Each pass through the consolidation procedure should leave the ecosystem simpler, more consistent, and more effective.
+The sub-agent system is itself a feedback loop. The architect reviews agents, improved agents produce better reviews, better reviews improve code, and improved code raises the bar for what agents must understand. This loop is analogous to the practice's learning loop (field notes -> distilled -> rules -> work) and should be consciously maintained. Each pass through the consolidation procedure should leave the ecosystem simpler, more consistent, and more effective.
 
 ## When to Recommend Other Reviews
 

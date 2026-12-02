@@ -63,7 +63,7 @@ WS0d delivers (a). Frame every design choice against those three.
    competing ones. Its teaching 2 (recomputable team state) is now a routed
    agenda item in the AEE thread record for THIS session.
 4. The `agentic-engineering-enhancements` thread record's INTER-PRACTICE EXCHANGE
-   LANE section and the exchange-lane napkin entries (identity join-key;
+   LANE section and the exchange-lane field notes (identity join-key;
    watcher-is-a-writer; ARC-is-fast-not-durable).
 
 ## Deliverables (author together; TDD/reviewed where there is code)

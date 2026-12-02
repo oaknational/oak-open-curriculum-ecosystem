@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Capture Practice and host-local tooling friction, insights, ideas, wishlist items, surprises, and general impressions in the napkin while they are fresh.
+description: Capture Practice and host-local tooling friction, insights, ideas, wishlist items, surprises, and general impressions in the field notes while they are fresh.
 ---
 
 # Capture Practice Tool Feedback
@@ -12,7 +12,7 @@ Operationalises
 [PDR-035](../practice-core/decision-records/PDR-035-agent-work-capabilities-belong-to-the-practice.md).
 
 When you use the Practice itself, or a host-local tool that implements a
-Practice capability, capture fresh feedback in the napkin.
+Practice capability, capture fresh feedback in the field notes.
 
 This is not limited to failures. Record frustrations, friction, surprises,
 insights, ideas, wishlist items, and general impressions while they are
@@ -26,7 +26,7 @@ something else, and some capabilities may need no local tool at all. Capture
 the feedback at the behaviour level so consolidation can separate portable
 Practice substance from local implementation details.
 
-## Suggested Napkin Shape
+## Suggested Field Notes Shape
 
 ```markdown
 ### Practice/tooling feedback
@@ -45,7 +45,7 @@ about an executive-memory catalogue or register.
 
 ## Related Surfaces
 
-- [`field-notes` skill](../skills/knowledge/field-notes/SKILL-CANONICAL.md) — keeps the napkin, the active capture surface.
+- [`field-notes` skill](../skills/knowledge/field-notes/SKILL-CANONICAL.md) — keeps the field notes, the active capture surface.
 - [executive-memory drift rule](executive-memory-drift-capture.md) —
   required executive-plane tag guidance.
 - [agent-tools workspace](../../agent-tools/) — current host-local

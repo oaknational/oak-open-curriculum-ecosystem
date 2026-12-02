@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Durable records (memory, napkin, comms, commit/PR bodies) state technical facts and corrections, never the owner's tone or emotional state. An expunge request sweeps every surface the content reached, not just one file.
+description: Durable records (memory, field notes, comms, commit/PR bodies) state technical facts and corrections, never the owner's tone or emotional state. An expunge request sweeps every surface the content reached, not just one file.
 ---
 
 # Records Are Technical, Not Emotional
@@ -8,7 +8,7 @@ description: Durable records (memory, napkin, comms, commit/PR bodies) state tec
 ## Rule
 
 Every durable record an agent writes about the owner or a session's
-events — memory files, the napkin, comms events, commit and PR bodies,
+events — memory files, the field notes, comms events, commit and PR bodies,
 thread records — states technical facts and corrections. It never records
 the owner's tone, emotional state, or a characterisation of how a
 correction was delivered. Describe the mistake and the cure factually
@@ -28,7 +28,7 @@ date (a records fold drew findings on a count, a date and a "here",
 2026-10-05).
 
 A record's REGISTER encodes its authority, and readers obey the register
-(a napkin observation written in the imperative hardened into a cited
+(the field note written in the imperative hardened into a cited
 "owner ruling" within thirty minutes and stood a peer's monitors down,
 2026-07-28). The cure is a pair, and each half alone is insufficient:
 
@@ -41,7 +41,7 @@ A record's REGISTER encodes its authority, and readers obey the register
   by a newer entry sitting below it.
 - **Reader side**: before citing a recorded constraint as authority,
   check WHOSE word it is — provenance of authority, not just of facts.
-  A napkin entry is evidence of what one mind concluded at one moment;
+  A field note is evidence of what one mind concluded at one moment;
   only an owner ruling — quoted, dated, attributable — is authority.
   When a record and your own durable memory disagree, the disagreement
   IS the finding: a seat transmitted an inherited record's contrary
@@ -150,10 +150,10 @@ adopted in prose.
 If the owner asks for something to be removed from the record, the request
 is never satisfied by editing the one file the owner happened to be looking
 at. **Sweep every surface the content may have reached** — memory files,
-napkin, comms events, commit and PR bodies — and confirm the sweep is
+field notes, comms events, commit and PR bodies — and confirm the sweep is
 complete before telling the owner it is done. A single-file edit is not
 "removed from the record" when the same content was mirrored into other
-homes (a common shape: a napkin entry mirrored into a comms event for
+homes (a common shape: a field note mirrored into a comms event for
 untracked-tier visibility, or a lesson copied into both a pattern file and
 a distilled entry).
 

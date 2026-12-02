@@ -1120,7 +1120,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    finding still cures in a push carrying nothing beyond that cure and any
    queued ledger writes — the cure obligation survives every exhaustion;
    post-final-head route writes land together in at most one ledger push,
-   and a later route's write goes to the seat's napkin (or a records PR of
+   and a later route's write goes to the seat's field notes (or a records PR of
    the lane already open), named in the reply — the reviewed PR never
    reopens for it;
    a routed residue's named home is an existing surface — a register row

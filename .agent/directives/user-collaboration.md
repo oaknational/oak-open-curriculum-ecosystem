@@ -317,7 +317,7 @@ agent describes what it did and why, and defers the standard-setting call.
 Feedback is a correction signal. When the owner gives feedback, apply it fully
 to the current work and update the mental model that produced the miss.
 
-If feedback contradicts a napkin entry, plan body, or prior agent conclusion,
+If feedback contradicts a field note, plan body, or prior agent conclusion,
 do not negotiate a compromise with the older framing. Re-evaluate from first
 principles. If the feedback itself appears to create a problem, discuss the
 problem directly instead of silently obeying or silently resisting.

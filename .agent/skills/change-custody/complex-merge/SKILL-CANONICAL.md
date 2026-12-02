@@ -58,7 +58,7 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
 
 If type-check fails after merge, do not proceed to further phases. Diagnose
 the break using the gap analysis findings. If the break was not predicted by
-gap analysis, add it to the session napkin as a process improvement.
+gap analysis, add it to the session field notes as a process improvement.
 
 ## Handoff-Safe Abort
 

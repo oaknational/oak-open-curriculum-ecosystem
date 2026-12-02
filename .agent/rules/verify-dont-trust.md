@@ -16,7 +16,7 @@ handoff prose, owner recollection, sub-agent summary, or your own prior note as
 verified state until the relevant evidence has been checked.
 
 This rule graduates the 2026-05-24 Knowledge Curator finding captured in the
-active napkin and `pending-graduations.md`: "verification asks need artefacts,
+active field notes and `pending-graduations.md`: "verification asks need artefacts,
 not trust confirmations".
 
 ## Rule
@@ -558,7 +558,7 @@ the repetition is the evidence.
 
 The transmitting-side dual of `patterns/referent-narrowing.md` (which governs
 reading instruments). Consolidated at the 2026-07-30 dedicated pass from
-twelve-plus first-hand instances across four seats in one week (napkin
+twelve-plus first-hand instances across four seats in one week (field notes
 2026-07-28→30; distilled provenance-at-boundary entry, graduated here).
 
 Internal working beliefs stay cheap. The moment a claim is about to be

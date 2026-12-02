@@ -58,7 +58,7 @@ properly, not the excuse to tick it.
 2. **Capture durably, one event.** Compose the inventory as ONE comms event (broadcast,
    titled `KNOWLEDGE SAFETY SWEEP`, explicitly marked NOT-a-handoff, seat-LIVE): per item, the
    substance compressed but decision-complete, its named git-durable home, and its graduation
-   vehicle (typically the napkin then the next consolidation pass). The event is first capture,
+   vehicle (typically the field notes then the next consolidation pass). The event is first capture,
    not the final home — the estate's capture → distil → graduate → enforce pipeline (PDR-014)
    carries it onward.
 3. **Land what already has a vehicle.** Any item whose git-durable landing is already in flight

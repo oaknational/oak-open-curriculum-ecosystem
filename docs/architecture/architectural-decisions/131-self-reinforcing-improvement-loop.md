@@ -41,12 +41,12 @@ existing operational documentation:
 
 | From              | To                        | Interaction                                                                                                                         |
 | ----------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Napkin            | Distilled                 | Distillation extracts high-signal content                                                                                           |
+| Field notes       | Distilled                 | Distillation extracts high-signal content                                                                                           |
 | Distilled         | Permanent docs            | Consolidation graduates settled entries                                                                                             |
 | Distilled         | Practice-core             | Meta-principles graduate to PDRs (or `practice.md` §Meta-Principles)                                                                |
 | Permanent docs    | Rules                     | Principles become enforceable rule extractions                                                                                      |
 | Rules             | Work                      | Governed work generates new learning                                                                                                |
-| Work              | Napkin                    | Mistakes and discoveries are captured continuously                                                                                  |
+| Work              | Field notes               | Mistakes and discoveries are captured continuously                                                                                  |
 | Practice box      | Practice-core             | Integration flow merges incoming material (ADR-124)                                                                                 |
 | Practice-core     | Practice box (other repo) | Plasmid exchange carries evolved files (ADR-124)                                                                                    |
 | Experience files  | Distilled/permanent docs  | Consolidation extracts matured technical patterns                                                                                   |
@@ -72,7 +72,7 @@ never evolves the Practice itself.
 enforce the Practice are themselves subject to the same evolution
 process. The diagnostic implications:
 
-- If the **napkin** stops capturing mistakes about the loop itself,
+- If the **field notes** stop capturing mistakes about the loop itself,
   the capture stage has degraded
 - If **distillation** cannot extract patterns about distillation
   quality, the refinement stage is too narrow

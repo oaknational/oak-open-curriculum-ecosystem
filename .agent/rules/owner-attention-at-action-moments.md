@@ -267,7 +267,7 @@ as cards, always") fix the mechanics:
 A fourth-time owner ask means the first record did not BIND (owner,
 2026-08-10: "for some of them it is the fourth time I have asked for
 something, I don't want there to have to be a fifth"). The asks WERE
-recorded — as prose in chat, plan narrative, even the napkin — and prose
+recorded — as prose in chat, plan narrative, even the field notes — and prose
 records decay into "routable at your word" phrasing that silently
 re-attaches an owner gate the owner already discharged: a skills-grouping
 ruling given with "no debate" was "still not grouped" three days later; a

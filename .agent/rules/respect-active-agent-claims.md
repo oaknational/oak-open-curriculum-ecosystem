@@ -85,7 +85,7 @@ Concretely, when committing:
 - A repo-functionality commit MAY sweep current shared-state edits
   into the same commit when those edits are part of the live bundle
   (handoff records, comms events generated during the session, claim
-  closures, thread record refreshes, napkin observations).
+  closures, thread record refreshes, field notes).
 - A pure governance / docs / shared-state commit MAY include any
   shared-state surface freely.
 - The commit queue and the `git:index/head` window remain the

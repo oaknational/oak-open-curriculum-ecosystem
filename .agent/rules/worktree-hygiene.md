@@ -257,7 +257,7 @@ Confirm (a) and (b) afresh, then
 the whole worktree outside the class, and a path shape the table did not
 name is surfaced, never improvised. Worked instance 2026-09-08: a
 consolidation worktree with three dirty files (an experience page
-identical on the base; a napkin block conserved in the tracked archive; a
+identical on the base; a field-notes block conserved in the tracked archive; a
 register comment landed and since revised on the base) proven per path,
 cleared by forward write, proven clean and ancestor, removed without
 force, zero losses — the instance whose per-instance word became the

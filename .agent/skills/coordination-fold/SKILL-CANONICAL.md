@@ -163,10 +163,10 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
    included, so the equality is the proof, never the print): then say so in
    the pull request body and make no merge commit; otherwise merge
    (2026-10-02).
-   The napkin resolves as a union of both sides' blocks in time order — unless
-   the target branch's napkin was ROTATED since the snapshot, in which case keep
+   The field notes resolve as a union of both sides' blocks in time order — unless
+   the target branch's field notes were ROTATED since the snapshot, in which case keep
    the rotated file and run the semantic-merge skill's archive-coverage check
-   (its step 10): diff every incoming block heading against the rotated napkin
+   (its step 10): diff every incoming block heading against the rotated field notes
    AND the rotation archive, content-grep before declaring a gap, and carry every
    genuinely absent block under a dated union note. Never filter by timestamp
    alone: the rotation's watermark commit is where to start looking, not the
@@ -336,7 +336,7 @@ fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events d
 
 11. The ceremony doubles as the durability wrap at a NON-terminal
     boundary: finish with a loss scan — `git status` clean, no unpushed
-    refs, the successor's draft PR open, napkin and seated block current —
+    refs, the successor's draft PR open, field notes and seated block current —
     with monitors up and the
     seat live. A terminal boundary (seat or session ending) is
     [`wrap`](../wrap/SKILL-CANONICAL.md)'s moment instead, which this

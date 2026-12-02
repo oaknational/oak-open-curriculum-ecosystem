@@ -32,7 +32,7 @@ Then read the live state surfaces in authority order:
    next-session record (identity + landing target + lane state — read its `Lane state`
    section for current state, blockers, promotion watchlist).
 
-Tactical coordination state lives in the harness task-list, the napkin, and
+Tactical coordination state lives in the harness task-list, the field notes, and
 active claims/comms.
 
 See [`.agent/memory/operational/README.md`](../../../memory/operational/README.md) for the authority

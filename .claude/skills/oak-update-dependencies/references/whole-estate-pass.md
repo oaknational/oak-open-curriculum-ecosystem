@@ -221,7 +221,7 @@ it.
 - Update the controlling plan's progress section with per-cycle SHAs and
   proofs.
 - Route findings surfaced but out of scope (a blind gate, a stale include,
-  an architecture question) to the napkin and the plan — never widen the
+  an architecture question) to the field notes and the plan — never widen the
   lane.
 - Run the full aggregate gate (`pnpm check`), push, and
   land via PR. Work is not safe until pushed and on a PR.

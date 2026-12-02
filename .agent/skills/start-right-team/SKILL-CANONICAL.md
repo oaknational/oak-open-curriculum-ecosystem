@@ -1143,7 +1143,7 @@ Per ADR-183 §"Skill amendments" closeout discipline, once the
 failure-mode capture substrate is live (both ADR-183 tranches landed),
 agents at session close read their OWN session's failure-mode
 comms-events from `.agent/state/collaboration/comms/` and consolidate
-them into napkin / `distilled.md` entries — rather than capturing
+them into field notes / `distilled.md` entries — rather than capturing
 fresh at session close. The consolidation surface remains the
 absorption destination for failure-mode substance; the comms stream
 becomes the first capture vehicle during the session, and closeout

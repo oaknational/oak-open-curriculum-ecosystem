@@ -405,7 +405,7 @@ the current understanding.
 - When researching external documentation, fetch `sitemap.xml`,
   `llms.txt`, or the docs index first; do not guess URL patterns.
 - Session prompts in `.agent/prompts/` should be updated at end
-  of each session, not just the napkin.
+  of each session, not just the field notes.
 - Keep pushed checkpoint state and local worktree state explicitly
   separate in plans/prompts/checkpoints.
 

@@ -15,7 +15,7 @@ and platform-specific bindings.
 
 Each piece was created to solve a concrete problem: rules to prevent
 repeated mistakes, sub-agents to provide specialist review, plans to
-organise multi-step work, the napkin to preserve session-level
+organise multi-step work, the field notes to preserve session-level
 learning, experience files to record qualitative shifts. But no
 document named or framed the system as a whole, and no entry point
 explained how the pieces relate.
@@ -83,7 +83,7 @@ codebase:
   architecture (ADR-114)
 - **Workflows** — skills, quality gates, documentation
   consolidation, and historical commands while command retirement is in progress
-- **Learning mechanisms** — napkin, distilled learnings, experience
+- **Learning mechanisms** — field notes, distilled learnings, experience
   records
 - **Agent-to-agent coordination** — shared communication log, active
   claims, advisory commit queue, closed claim history, decision threads,
@@ -125,7 +125,7 @@ serves as the orienting map for day-to-day use.
 
 The practice is stabilised by interlocking feedback loops.
 Negative loops (quality gates, sub-agent reviews, the
-napkin-distilled-rules learning loop) correct errors, create
+field-notes, distilled and rules learning loop) correct errors, create
 the conditions for emergent stability, and prevent drift.
 Positive loops (agents improving agents, consolidation
 workflows) compound capability over time. This recursive

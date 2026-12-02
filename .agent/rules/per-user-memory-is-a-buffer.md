@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Platform-specific per-user memory (Claude Code, Cursor, Codex per-user stores) is a buffer with a drainage contract into in-repo canonical surfaces (napkin/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and consolidate-docs; cross-platform ingestion is consolidation-time.
+description: Platform-specific per-user memory (Claude Code, Cursor, Codex per-user stores) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and consolidate-docs; cross-platform ingestion is consolidation-time.
 ---
 
 # Platform-Specific Per-User Memory Is a Buffer
@@ -151,7 +151,7 @@ does not depend on agent recall.
   session-open-budget work deferred to consolidation per PDR-124.
 - [`executive-memory-drift-capture`](executive-memory-drift-capture.md) —
   when executive-memory drift surfaces, the corrective capture
-  may seed both per-user memory AND napkin; this rule names the
+  may seed both per-user memory AND field notes; this rule names the
   flow from one to the other.
 - [`consolidate-at-second-consumer`](consolidate-at-second-consumer.md) —
   when the same substance appears in a second per-user memory

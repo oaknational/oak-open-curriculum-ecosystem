@@ -70,7 +70,7 @@ The landing checks of `.agent/rules/capability-landing-decision-procedure.md` bi
 as they bind a skill. The first two bullets below are theirs, in brief.
 
 - **Current requirements only.** State what is required now. Dated incidents, worked
-  instances and the record of earlier rulings belong in the napkin, a report or a
+  instances and the record of earlier rulings belong in the field notes, a report or a
   decision record.
 - **True of every checkout.** Name the role and the route ("the default branch", "the
   route this checkout's identity configuration names"). Which bot, which credential and

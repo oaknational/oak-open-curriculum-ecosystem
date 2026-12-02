@@ -24,7 +24,7 @@ The repo's
 [`stage-by-explicit-pathspec`](../../../.agent/rules/stage-by-explicit-pathspec.md)
 rule is a behavioural cure: agents are required to invoke `git commit -- <pathspec>` so that staged files outside their intended scope (foreign
 stage from peer agents) are not absorbed into their commit. The rule is
-documented; the SKILL.md cites it; experience files and napkin entries
+documented; the SKILL.md cites it; experience files and field notes
 record three observed instances.
 
 Per PDR-054, a behavioural cure for a _shared-state_ failure mode that

@@ -7,7 +7,7 @@ For each primitive, three observations are named:
 - **Falsifies** — observation that, if reproduced, invalidates the
   primitive's claim. Refute it; replace or remove.
 - **Weakens** — observation that motivates an amendment but not removal.
-  Capture in napkin; route to an amendment cycle.
+  Capture in field notes; route to an amendment cycle.
 - **Strengthens** — observation that adds evidence. Move the primitive
   closer to graduation candidacy.
 
@@ -230,7 +230,7 @@ Illuminating Eclipse parallel session; owner-stated experiment
 observation).
 
 **Claim**: at session-close some housekeeping is *agent-specific*
-(own observations in napkin, identity-row last_session refresh, claim
+(own observations in field notes, identity-row last_session refresh, claim
 close, subjective experience file) and can ONLY be done by the
 originating agent. Other housekeeping is *not agent-specific* (refresh
 repo-continuity.md, refresh pending-graduations register, sweep
@@ -259,7 +259,7 @@ originating agent's responsibility regardless.
   housekeeping; new agents joining the thread find continuity surfaces
   fresh without needing to investigate stale state.
 
-**Recording**: append `[E1]` napkin entry naming explicit P11
+**Recording**: append `[E1]` field note naming explicit P11
 observations: who owned shared housekeeping this session, whether any
 leftover-modified-files state crossed the session boundary, and any
 friction the rule produced. P11 is candidate; not yet
@@ -275,7 +275,7 @@ When an agent observes a falsifying or weakening event:
    structured surprise format (expected / observed / why surprising /
    generator / cure shape).
 2. Amend the relevant primitive in this file with a citation to the
-   napkin entry, dated.
+   field note, dated.
 3. If falsifying: draft a replacement primitive (or argue for removal)
    and post a comms event proposing the change.
 4. If weakening: draft an amendment to the primitive and post a comms

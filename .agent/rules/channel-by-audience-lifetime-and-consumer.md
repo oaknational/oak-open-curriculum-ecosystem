@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: In team sessions, choose the channel for every cross-seat message by its audience, lifetime and mechanical consumer — native session messaging for dialogue between two live seats on one machine, Practice comms for state and record (liveness, claims, intents, verdicts, blockers, anything a third seat, the owner or a successor must see), ARC only where native messaging cannot reach. A decision reached over a fast channel lands in its durable home (claim intent, commit message, thread record, plan of record, napkin) when it is acted on. Owner-directed 2026-09-13.
+description: In team sessions, choose the channel for every cross-seat message by its audience, lifetime and mechanical consumer — native session messaging for dialogue between two live seats on one machine, Practice comms for state and record (liveness, claims, intents, verdicts, blockers, anything a third seat, the owner or a successor must see), ARC only where native messaging cannot reach. A decision reached over a fast channel lands in its durable home (claim intent, commit message, thread record, plan of record, field notes) when it is acted on. Owner-directed 2026-09-13.
 trigger: session:team — every cross-seat send
 ---
 
@@ -45,11 +45,11 @@ is already open:
 
 **The conservation clause.** The history of _why_ is not conserved by the channel; it is
 conserved by the durable homes that are already mandatory for every decision: the claim's
-intent, the commit message, the thread record, the plan of record, the napkin. **A decision
+intent, the commit message, the thread record, the plan of record, the field notes. **A decision
 reached over a fast channel lands in its durable home at the moment it is acted on**, and the
 first act on a lane assignment received natively is the claim, so the artefact is observable
 even though the conversation was not. A rejected idea whose reason would otherwise live only
-in a transcript is a napkin capture owed by the seat that had the dialogue.
+in a transcript is a field-notes capture owed by the seat that had the dialogue.
 
 ## Failure modes prevented
 

@@ -75,7 +75,7 @@ moment play borrows the foundational pair, and only there.
 
 - A seed with a growing shape → [`concept-exploration`](../concept-exploration/SKILL-CANONICAL.md)
   (it can now name its contribution — the border is crossed honestly).
-- A small sharp observation → the napkin, marked as a play seed.
+- A small sharp observation → the field notes, marked as a play seed.
 - Most seeds → nowhere, and that is correct.
 - **The discard pile is re-read against the live question before it is dropped.**
   A discard judged "documented and nothing more" can be the plain fact a later

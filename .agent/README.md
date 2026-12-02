@@ -56,7 +56,7 @@ plan is born `status: sketch` and governs no work until it carries an owner
 ratification stamp. The pre-schema plans are conserved as records, each with
 its disposition, where §This host says.
 
-### Knowledge: napkin → distilled → pending-graduations → permanent homes
+### Knowledge: field notes → distilled → pending-graduations → permanent homes
 
 Session observations are captured in
 [`memory/active/field-notes.md`](memory/active/field-notes.md). Distillation extracts
@@ -65,7 +65,7 @@ high-signal learnings into
 awaiting a home queues in
 [`memory/operational/pending-graduations.md`](memory/operational/pending-graduations.md)
 and graduates into rules, PDRs, ADRs, directives or documentation through the
-consolidation workflow. Rotation of the napkin is an archive step that follows
+consolidation workflow. Rotation of the field notes is an archive step that follows
 processing; it is never a goal in itself.
 
 ## Directory map

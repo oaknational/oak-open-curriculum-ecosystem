@@ -110,7 +110,7 @@ Defects in the substrate itself — autonomic-curation failures
 surfaces, adoption gaps on landed substrate, classification
 confusions — get surfaced as routing events.
 
-The substance of each defect lives at the comms event (or napkin
+The substance of each defect lives at the comms event (or field notes
 entry if active-memory observation is the right home). The
 close-of-pass broadcast names the defect by short title plus pointer.
 
