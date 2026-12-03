@@ -627,7 +627,8 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
 
    Target: `distilled.md` should stay under 200 lines of high-signal content.
    Every entry earns its place by being specific, actionable, non-obvious,
-   and terse. This target is a refinement signal, not a veto: if preserving
+   and terse. Specific means "ES client v9 uses `document` not `body`", not
+   "the ES API changed"; terse means one or two lines. This target is a refinement signal, not a veto: if preserving
    the learning pushes `distilled.md` over target or hard limit, preserve the
    learning first and route the resulting fitness pressure to step 9. Do not
    distil mid-session, do not distil if the field notes are under 400 lines, and do
