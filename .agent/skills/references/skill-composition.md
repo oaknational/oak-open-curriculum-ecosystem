@@ -6,7 +6,7 @@ apply to code. This reference names the composition hierarchy and the two
 rules that make it an architecture rather than a taxonomy. Imported and
 adapted 2026-07-20 from the Resonance estate (a private sibling Practice repo —
 no public upstream URL exists; source repo-relative path
-`.agent/skills/references/skill-composition.md`; the PDR-125 exchange, into OCE first),
+`.agent/reference/skill-composition.md`; the PDR-125 exchange, into OCE first),
 mapped onto each estate's skill roster.
 
 ## The three layers
