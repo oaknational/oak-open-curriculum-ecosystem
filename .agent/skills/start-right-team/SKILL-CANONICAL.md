@@ -904,9 +904,25 @@ needs it; otherwise choose the lowest-authority resolver that can decide.
 
 ## Closeout Contract
 
+The knowledge loop needs no Director. Every seat keeps `field-notes` from its
+first action, in every session. Every session closes with `checkpoint`, and
+`graduate` runs when the checkpoint's consolidation gate fires or the owner sets
+a dedicated pass. A Director exists only in some sessions of two or more seats;
+who runs the close depends on who is in the session:
+
+| Session                           | Runs `checkpoint` in full                               | Runs `graduate`                                             |
+| --------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------- |
+| One seat                          | The seat. It is its own closeout owner.                 | The seat, when the gate fires.                              |
+| Several seats, a Director         | The Director, as closeout owner.                        | The Director, at every closeout (below).                    |
+| Several seats, no Director        | The seat named closeout owner.                          | The closeout owner, when the gate fires.                    |
+| Several seats, no owner named     | Each seat, for its own work, as a one-seat session does. | Each seat, when its own checkpoint's gate fires.            |
+| A dedicated pass at the owner's word | Not applicable.                                      | The seat the owner gave it to, whatever its role, until done. |
+
 Only one agent owns the full session handoff unless the owner says otherwise.
-In team sessions this is normally the controller or the agent explicitly named
-as closeout owner.
+A seat gives the boundary-scoped team-member closeout below, in place of the
+full `checkpoint`, only when a named closeout owner is live to read it. A seat
+that cannot name that owner runs `checkpoint` itself: a session that ends with
+no checkpoint loses what only its context held.
 
 **Director closeout runs before the final coordination merge**
 ([PDR-064](../../practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
@@ -914,7 +930,9 @@ as closeout owner.
 Director closeout the Director runs `checkpoint` with its full session handoff
 and `graduate`, and runs both before merging the final coordination-branch pull
 request, so their writes ride that pull request and do not force a further one.
-The Director session is not closed until that pull request is merged.
+The Director session is not closed until that pull request is merged. This
+adds an ordering and an unconditional `graduate` for the Director; it removes
+nothing from the seats in the table above.
 
 Every participating agent must close their own team presence explicitly before
 leaving the session, even when they did not own the full handoff. At minimum,
@@ -962,8 +980,9 @@ verbatim let a takeover meet no surprise and reverse within two minutes
 (2026-09-06); a seat that acts before reporting can race the default that was
 run on its behalf.
 
-Non-closeout agents provide a boundary-scoped synthesis instead of running the
-full `checkpoint` closeout (which carries `session-handoff`):
+Non-closeout agents, where a named closeout owner is live to read it, provide a
+boundary-scoped synthesis instead of running the full `checkpoint` closeout
+(which carries `session-handoff`):
 
 ```text
 Team member closeout:

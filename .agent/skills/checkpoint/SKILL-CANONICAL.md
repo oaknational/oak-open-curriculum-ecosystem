@@ -34,7 +34,11 @@ second).
 ## Use When
 
 Every session closes with `checkpoint`, ordinary or deep (owner ruling 2026-07-28)
-— that is the rule; the cases below are emphasis, not extra conditions:
+— that is the rule; the cases below are emphasis, not extra conditions. The rule
+needs no Director and no team: a seat working alone runs it for itself, and so
+does any seat in a team that cannot name a live closeout owner. Who runs it in
+each kind of session is the table in
+[`start-right-team` §Closeout Contract](../start-right-team/SKILL-CANONICAL.md#closeout-contract).
 
 - The owner asks to wrap up, close out deeply, or run a full session
   handoff.
