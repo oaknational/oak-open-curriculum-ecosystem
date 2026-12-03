@@ -1,3 +1,11 @@
+## [1.202.3](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.2...v1.202.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **agent-tools:** register the Fable 5.2 context window at 400k ([72e6a8c](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/72e6a8ca5fc773d9b17aff759fb84c1b56954559))
+* **skills:** leave risk acceptance to the decision-maker in block ([2507f12](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/2507f123c0dbb59563e709363421ce4abb81cc68))
+
 ## [1.202.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.1...v1.202.2) (2026-12-03)
 
 
