@@ -1,3 +1,10 @@
+## [1.202.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.1...v1.202.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **skills:** keep the imported page's source path as it was recorded ([309cef3](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/309cef304474906febb9736c7fc4a53ef735ac1f))
+
 ## [1.202.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.0...v1.202.1) (2026-12-03)
 
 
