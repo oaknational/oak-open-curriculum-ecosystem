@@ -52,7 +52,7 @@ const MODE_FILE_ENDING = '.md';
  * found, or `not-a-mode-path` for a path that is not a plain Markdown path
  * under `references/`, which is never probed.
  */
-export type ModeEntryKind = 'file' | 'directory' | 'other' | 'absent' | 'not-a-mode-path';
+type ModeEntryKind = 'file' | 'directory' | 'other' | 'absent' | 'not-a-mode-path';
 
 /** One path a skill declares as a mode, with what is at it. */
 export interface DeclaredMode {
