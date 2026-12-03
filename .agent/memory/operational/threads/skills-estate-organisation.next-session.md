@@ -29,18 +29,21 @@ merge_class: index-narrative-tables
   offered it, takes it, can read what it needs, and does better work than before. Evidence
   comes from a real run of the skill first, a trigger or behaviour suite second, and a form
   check last (`reason`, the direct trial gate's evidence order).
-- Next, in the seat's order of value:
-  1. Three gaps in `structured-inquiry`, each found by a real single-stage run and confirmed
-     in the files. The audit stage lists five dispositions (`pass`, `qualified`, `reopen`,
-     `block`, `inconclusive`) and no file in the skill defines them. `assets/audit-report.yaml`
-     gives `findings: []` where the stage requires evidence, consequence, severity, confidence
-     and the cheapest resolving action for each finding. `assets/frame-set.yaml` has no key for
-     five things a Frame Card must state (the assumed causal or interpretive structure,
-     entities, time horizons, the claims made visible, risks and likely failure modes) and
-     gives bridge and crosswalk claims as empty lists, though the stage names their fields.
-     One pull request; then the same three single-stage tasks run again, to see whether the
-     outputs change. The definitions will be the seat's draft from the stage's own text, and
-     the pull request says so.
+- Landed on 2026-12-03 after the checkpoint: pull request 1183 merged (`32b2e1a08`). Pull
+  request 1184 defines the five audit dispositions, completes the audit and frame templates,
+  and gives `under-the-hood` its first trigger cases; the skill loaded on nine of nine
+  newcomer phrasings before the run met its cost ceiling, so its should-not-load cases did not
+  run. The owner bounded the session to those items and a close.
+- Next, in the seat's order of value, none started:
+  1. The artefact envelope every `structured-inquiry` stage shares. Two fresh-context runs
+     (audit, frame) on the edited files reported the same friction: `mode`, `host`, `run_id`
+     and the `identity` fields are undefined in the files a single-stage run reads; `inputs`
+     has no item shape; finding severity has no criteria; a scale region has no format, and
+     the five scale roles, the Scale Map, the challenge answers, frame dependencies and the
+     per-frame strengthen, weaken, split or retire statements have no place in the frame
+     template; the stage prose and the framing method name different fields for Bridge and
+     Crosswalk Claims. The runs were told not to read the corpus references, so each point is
+     checked against `references/corpus/artifact-protocol.md` before any text is written.
   2. The trigger suite's stored result is not a reading of the description. It shows 29 of 61
      should-load cases loading the skill. In at least 26 of the 32 misses the prompt names
      material ("these seven reports", "this strategy") that the empty workspace does not hold,
@@ -48,8 +51,7 @@ merge_class: index-narrative-tables
      (cases 26, 34, 43, 49, 50 and 53) and are the only candidates for a description miss.
      The workspace is given that material before any further run. No run is owed until a
      description change needs one.
-  3. `under-the-hood`'s description went from 905 to 242 characters with no trigger measure
-     before or after. A check of about ten newcomer phrasings costs about 1 US dollar.
+  3. `specification`'s nineteen behaviour cases have never run.
   4. `docs/engineering/merge-bot.md` is stale on which rulesets exempt the bot. Truing it
      needs the rulesets read again, and adds no access detail the page does not already carry.
 - A fourth gap the runs named was not one. The stage list's `design-experiment` entry says a
@@ -63,7 +65,8 @@ merge_class: index-narrative-tables
   across 31 on 2026-12-03. A session whose listing came from the earlier estate showed eight
   Oak skills by name with no description. `claude --debug` reports an overflow. A trigger
   suite runs the skill in a small plugin of its own and cannot see this.
-- Paid eval spend stands at 18.80 US dollars against the owner's mark of 20. A run that would
+- Paid eval spend stands at 20.04 US dollars against the owner's mark of 20, after the
+  `under-the-hood` run came to 1.24 against a ceiling of 1.20. A run that would
   pass the mark goes to him as a question card at the moment it is the next action.
 - The seat's earlier line here, that the method's own text is the owner's and not the lane's
   to change, was the seat's caution. No owner message says it.
