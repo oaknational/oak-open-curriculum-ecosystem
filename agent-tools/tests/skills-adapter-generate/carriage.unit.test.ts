@@ -221,7 +221,7 @@ describe('collectCarriedFiles', () => {
       new Map([
         [`${canonicalDir}/SKILL-CANONICAL.md`, bytes('canonical')],
         [`${canonicalDir}/references/orchestration.md`, bytes('a')],
-        [`${canonicalDir}/references/family/graphs/catalogue.json`, bytes('b')],
+        [`${canonicalDir}/references/corpus/graphs/catalogue.json`, bytes('b')],
         [`${canonicalDir}/scripts/render_graph.py`, bytes('c')],
         [`${canonicalDir}/assets/inquiry-charter.yaml`, bytes('d')],
       ]),
@@ -232,7 +232,7 @@ describe('collectCarriedFiles', () => {
     expect(carried.refused).toEqual([]);
     expect(carried.files).toEqual([
       'assets/inquiry-charter.yaml',
-      'references/family/graphs/catalogue.json',
+      'references/corpus/graphs/catalogue.json',
       'references/orchestration.md',
       'scripts/render_graph.py',
     ]);

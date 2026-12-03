@@ -20,7 +20,7 @@
   },
   "execution_context": {
     "run_id": "TODO: host run or session identifier",
-    "mode": "direct",
+    "mode": "native",
     "host": "TODO: embedding host identifier",
     "independence": "shared-context"
   },

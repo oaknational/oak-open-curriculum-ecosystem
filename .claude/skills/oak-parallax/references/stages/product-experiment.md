@@ -166,7 +166,7 @@ Emit a Practice learning handoff for platform defects, SRM causes, metric-validi
 
 ## Validate artifacts
 
-Run:
+Run, from the skill root:
 
 ```bash
 python3 scripts/validate_product_experiment_plan.py path/to/product-experiment-plan.json

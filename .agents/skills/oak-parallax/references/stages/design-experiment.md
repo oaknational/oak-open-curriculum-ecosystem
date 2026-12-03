@@ -154,7 +154,7 @@ Emit a Practice learning handoff when there is a durable surprise, correction, r
 
 ## Validate artifacts
 
-Run:
+Run, from the skill root:
 
 ```bash
 python3 scripts/validate_experiment_plan.py path/to/experiment-plan.json
