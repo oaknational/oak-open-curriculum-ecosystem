@@ -11,9 +11,12 @@ description: "Graduate what has built up across sessions into durable homes: pat
 
 ## Applicability
 
-Declare and run session-completion or dedicated-knowledge-curation consolidation, including buffer disposition and closeout proof.
+Move what has built up across sessions into the durable home where it does the most good. Every run
+declares one of two modes, a bounded pass at a session's close (`session-completion`) or a dedicated
+pass run until done (`dedicated-knowledge-curation`), and ends with buffer disposition and closeout
+proof.
 
-**Scope**: **THREAD-SCOPED** (cross-session). This workflow acts on
+**Scope**: **THREAD-SCOPED** (cross-session). This skill acts on
 artefacts that accumulate across multiple sessions on one or more
 threads — pattern candidates ready to graduate (single-instance
 suffices per PDR-100; there is no repeats bar), distilled
@@ -22,16 +25,16 @@ Practice Core drifting from current practice, fitness pressure
 accumulating. Session-scoped capture (surprises, ADR/PDR
 candidates, subjective experience) belongs to
 [`session-handoff`](../../checkpoint/references/session-handoff.md) and fires
-every session. This workflow is the **distil-and-graduate edge** of
+every session. This skill is the **distil-and-graduate edge** of
 the capture → distil → graduate → enforce pipeline.
 
-**Governance**: This workflow operationalises ADR-150, PDR-011, PDR-014, and
+**Governance**: This skill operationalises ADR-150, PDR-011, PDR-014, and
 PDR-046.
 Those authorities define the pair: `session-handoff` captures at session
 close, while `graduate` distils, graduates, and enforces only when
 cross-session convergence is due.
 
-Deep convergence workflow. This is **not** the default end-of-session flow.
+This is the deep convergence pass. It is **not** the default end-of-session flow.
 
 No role is needed to run it. The seat that runs a session's `checkpoint` runs
 `graduate` when that checkpoint's consolidation gate fires: the seat itself in a
@@ -39,7 +42,7 @@ one-seat session, the closeout owner in a team, the Director where there is one
 (who runs it at every closeout). A dedicated pass belongs to whichever seat the
 owner gives it to.
 
-Use this workflow only when one or more triggers hold. If none apply, the
+Use this skill only when one or more triggers hold. If none apply, the
 session still closes through [`checkpoint`](../../checkpoint/SKILL-CANONICAL.md), whose
 [`session-handoff`](../../checkpoint/references/session-handoff.md) component runs
 without this deep pass.
@@ -91,7 +94,7 @@ Run `graduate` when one or more of these is true:
   deletion trigger — see step 3a), or the owner opens a comms-corpus
   research / retention plan
 
-This workflow preserves the full deep-convergence role: graduation, pattern
+This skill keeps the full deep-convergence role: graduation, pattern
 extraction, field-notes rotation, fitness management, and practice exchange.
 
 ## Mode Contract
@@ -114,13 +117,14 @@ highest-impact-home plus truthful closeout, never a softer fitness report.
 Start every invocation by declaring one mode. The mode fixes the default scope,
 completion criteria, and closeout evidence for the pass.
 
-- **`session-completion`** - bounded closeout. This is the default when the
-  owner invokes `graduate` as part of winding down a session or when no
+- **`session-completion`** - the bounded pass at a session's close. This is the
+  mode when a `checkpoint`'s consolidation gate sends the seat here, when the
+  owner invokes `graduate` as part of winding down a session, or when no
   dedicated curation objective is named. Capture fresh learning, route obvious
   substance to durable homes, and leave unresolved buffers live with honest
   next actions. A truthful `partial slice landed` verdict is valid here.
-- **`dedicated-knowledge-curation`** - proper curation pass. This is the
-  default when the owner sets a curation goal, mentions buffers, asks for a
+- **`dedicated-knowledge-curation`** - the dedicated pass. This is the
+  mode when the owner sets a curation goal, mentions buffers, asks for a
   curation pass, or names fitness pressure as work to process. Place each piece of
   knowledge in its **highest-impact home** — read the content and ask "where does
   this do the most good?"; process drainable buffers item by item toward empty,
@@ -141,8 +145,8 @@ not chased.
 
 ### The dedicated pass run until done
 
-When the owner starts or resumes a dedicated consolidation ("consolidate until
-done", "drain the buffers", "finish the consolidation"), the mode is
+When the owner starts or resumes a dedicated pass ("graduate until done",
+"consolidate until done", "drain the buffers", "finish the consolidation"), the mode is
 `dedicated-knowledge-curation` and the pass is held to the completion contract
 in [`references/until-done.md`](references/until-done.md): the owner's measure
 of done sets the scope, the seat reads every source itself, and the pass ends
