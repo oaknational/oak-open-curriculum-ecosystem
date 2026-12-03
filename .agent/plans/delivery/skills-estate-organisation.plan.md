@@ -553,6 +553,137 @@ served text also named `oak-wrap`, so the rename of that skill changed
 served content: it now names `oak-checkpoint`, regenerated in the rename's
 pull request.
 
+**Trigger suites for the knowledge-loop skills: not written (agent, 2026-12-03).**
+Suites were owed for `graduate`, `checkpoint` and `field-notes`. All three
+are operating procedure, and
+`.agent/reference/operating-procedure-skills.md` says of such a skill: "Its
+description is not what gets it used. The instruction is." A trigger suite
+measures whether a description gets a skill chosen from the listing, so for
+these three it would measure the wrong thing. What would test them is a
+behaviour case that puts the instructing rule in context and checks that the
+session reaches the skill; none is planned.
+
+#### The Parallax family as one skill, `structured-inquiry` (agent's design, 2026-12-03)
+
+The owner asked for the family as "a single skill with specialist resources
+and assets" and settled its name. This section is the design the lane works
+to. It conserves the method: designing the family's content is the owner's
+research, so the procedures, artefacts and reasoning stay as written. What
+changes is everything that described nine skills: names, paths, and the
+wording about how one part calls another.
+
+**Decisions (agent's, the owner overrides).**
+
+- The skill is `structured-inquiry`, at
+  `.agent/skills/cognition/structured-inquiry/`. Its body is the present
+  orchestrator's body plus a routing section.
+- "Parallax" stays as the name of the method in the prose, the artefact
+  vocabulary and the research that cites it. Only the skill, its adapters
+  and paths take the new name.
+- Each member becomes a stage file under `references/stages/`. The routing
+  section carries each member's use-when and not-when conditions, because a
+  reference file is not in the skill listing.
+- The stages are named `frame`, `design-inquiry`, `design-experiment`,
+  `product-experiment`, `synthesise`, `decide`, `audit` and `learn`, the
+  identifiers the family's graph files already used. The former skill names
+  (`parallax-frame` and the rest) leave the text, graphs, templates,
+  validators and cases. An earlier draft of this design kept them as stage
+  identifiers; the owner ruled on 2026-12-03 that this was unfinished work.
+- The reference corpus is rewritten to describe one skill and its stages,
+  with the reasons for each seam kept, and lives at `references/corpus/`.
+- An artefact's `producing_skill` names the skill and, beside it, the
+  `stage`. Its `name` follows the skill's name, so it becomes
+  `structured-inquiry` at the rename; schema identifiers such as
+  `parallax/experimental-design/0.1` keep the method's name.
+- The audit stage says how to run it in a separate context, so independent
+  assurance is something a reader can obtain, not only a warning.
+
+**Where each file goes.**
+
+| Former skill | Stage file | Stage |
+| --- | --- | --- |
+| `parallax-frame` | `references/stages/frame.md` | `frame` |
+| `parallax-design-inquiry` | `references/stages/design-inquiry.md` | `design-inquiry` |
+| `parallax-design-experiment` | `references/stages/design-experiment.md` | `design-experiment` |
+| `parallax-product-experiment` | `references/stages/product-experiment.md` | `product-experiment` |
+| `parallax-synthesise` | `references/stages/synthesise.md` | `synthesise` |
+| `parallax-decide` | `references/stages/decide.md` | `decide` |
+| `parallax-audit` | `references/stages/audit.md` | `audit` |
+| `parallax-learn` | `references/stages/learn.md` | `learn` |
+
+A member's other files keep their names: `references/*` goes to
+`references/<stage>/`, `assets/*` to `assets/`, `scripts/*` to `scripts/`,
+and a test beside a member's cases to `evals/<stage>/`, with its path to
+the skill's root corrected so it still loads its script.
+
+All nine suites merge, the orchestrator's with the members', because the
+eval runner and the skill-form check read only the skill's own
+`evals/evals.json` and trigger files. Behaviour cases join one file and are
+renumbered. In the trigger suites a member's "should not trigger" case that
+is another stage's work now expects the skill; one outside the method
+still expects silence. A case that asked which member should answer is a
+behaviour case, because for one skill the question is which stage runs. A
+behaviour case that accepted a decline for another member's work expects
+the named stage to run.
+
+**Who uses the skill, and what the fold must keep true for each.**
+
+| Who | To do what | Use on record |
+| --- | --- | --- |
+| Someone with a consequential, unsettled question | Run a whole inquiry to a decision record | One inquiry, 2026-11, under `.agent/research/agentic-engineering/` |
+| Someone who wants one stage | Get that stage's artefact alone, labelled with how independent it was | None; cases and three trial runs only |
+| Another skill (`user-value`, `specification`) | Hand work to a stage by name | Links resolve |
+| A reader of an artefact | See which stage made it | Templates and validators |
+| Whoever maintains the estate | One folder and one listing entry | The skill-form check |
+
+The fold's benefit goes to the listing and its maintainers. Its cost falls
+on the one-stage user, whose request now loads the orchestrator's body as
+well as the stage file: two to nearly five times the characters the member
+skill loaded. Passing validators, resolving links and trigger parity are
+conformance. That someone got the audit they asked for is a separate claim,
+and the one-stage bar below is its evidence.
+
+The orchestrator's own files stay where they are. The reference corpus,
+with its manifest and graph files, stays inside the skill as
+`references/corpus/`, and the cross-stage evaluation suites stay in
+`evaluations/`. The earlier default
+in this plan, re-homing them to `.agent/reference/parallax/` and
+`.agent/evaluations/parallax/`, was written for a family of separate skills
+that needed a shared home. One skill is that home, so the default no longer
+applies.
+
+**Slices.** Each is its own pull request.
+
+1. This plan section. The count does not change.
+2. All eight members fold into `parallax`. The count goes from 39 to 31 and
+   the ceiling is set to the cap of 35, where it stays. A half-folded family
+   would need a throwaway description and a throwaway trigger suite at each
+   step, and would read in two vocabularies, so the members go together.
+3. The rename of `parallax` to `structured-inquiry`: folder, adapters,
+   settings, and every live reader of the skill name. One rename, last. The
+   count does not change.
+
+**What a fold changes unless it is handled, and the bar for each.**
+
+| Risk | Bar |
+| --- | --- |
+| A procedure is lost or altered in the move | A script compares each original body with its stage file and every changed line is read: 52 of 906 lines differ, all of them link paths, stage names, "skill" to "stage", the skill-root line, or the audit procedure. Links and backticked paths resolve |
+| A request for one stage runs the whole lifecycle | The routing section says a request for one stage performs that stage alone. On 2026-12-03 three single-stage requests (audit, experiment design, framing), each in a fresh session, ran their stage alone with no charter, depth selection or other stage, so the body stays as it is. A behaviour case per stage records it at the rename; a case that runs orchestrator steps moves the orchestration procedure into its own stage file |
+| Audit independence weakens when the audit is no longer a separate skill | The audit stage keeps its rule that a same-context review is never independent assurance, and says how to run the stage in a separate context: what that context is given, what it is not, and which independence value to record |
+| Routing knowledge in eight descriptions is lost | Every use-when and not-when condition in a member's description appears in the routing section |
+| A machine-readable name points at a skill that no longer exists | No former skill name remains outside recorded results and dated reports. `manifest.json` maps each stage to its stage file, the two plan validators require the skill's name and the stage, the member entries leave `.claude/settings.json`, and the tests for `render_graph.py` and the two validators pass |
+| Other skills' trigger cases expect a member that no longer exists | Each such case names the single skill, and that skill's suite is run again. `specification`'s was, on 2026-12-03: loaded on 16 of 17, silent on 5 of 5, inside its earlier range |
+| A plan valid before the rename fails after it | The validators require the skill's name, so the rename's changelog says which field a stored plan changes. A stored artefact's producer is a record of what made it and is not rewritten |
+| The single description is chosen less often than the nine were | No member had a recorded trigger run, so the merged validation suite is run once against the single skill and once, on the same cases, against the nine separate skills as they were. The bar is the nine skills' pass count, less two cases. Run on 2026-12-03: 41 of 71 cases passed for the nine and 39 for the single skill. Of the 61 cases that should load it, the nine loaded on 32 and the single skill on 29; of the ten silence cases, the nine stayed unloaded on nine and the single skill on all ten. One run each cannot exclude a difference of about ten points. Most misses in both are sessions that ask for material the request refers to and a bare test session does not hold, so the suite understates both |
+
+**Cost.** The trigger runs are the only paid step. The two runs of 71
+cases on 2026-12-03 cost 8.16 and 8.13 US dollars on the platform runner,
+about 11 US cents a case, and the `specification` rerun cost 2.51. Further spend above 20 US dollars in total is put
+to the owner first.
+
+**After the lane.** The description-length check moves to its two bounds
+(250 and 400), with this skill's description as its hardest case.
+
 ## Why this shape (first principles, not cowpath)
 
 The estate ratified the machinery already: ADR-221 §6 (concepts as
