@@ -631,7 +631,7 @@ This discipline applies at three moments:
 1. **Session-handoff step 6a** (capture surprises): the closing
    agent asks both framing questions for each observation before
    recording.
-2. **Consolidate-docs step 7a/7b** (graduation scan): the
+2. **`graduate` step 7a/7b** (graduation scan): the
    consolidator re-asks the impact-backward framing for field notes
    from prior sessions that may have been captured
    session-forward only.

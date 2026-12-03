@@ -17,7 +17,8 @@ tag in both repositories; the other repository's slug is never written here
 - **What keeps the old name.** Dated entries in this changelog, dated amendment notes in
   PDR-026, the old command name PDR-029 gives as an example, the attribution of the quotation
   in PDR-042, and the wording PDR-104 reconciled, quoted as it stood. They record what was
-  true when written.
+  true when written. A search for the old name must ignore case: three references began
+  a sentence or a table cell with a capital letter.
 - **Section and step numbers are unchanged here.** Some records cite a numbered step or
   section of the skill. This change renames the skill and does not re-verify those numbers.
 - **What a receiving repository does:** if it has renamed its own graduation skill, nothing

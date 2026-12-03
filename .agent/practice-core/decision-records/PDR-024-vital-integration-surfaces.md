@@ -157,7 +157,7 @@ these, the Practice stagnates.
 |---|---|
 | **Capture surface** | Session-local observation storage (field notes or equivalent) — where surprises, corrections, and Practice/tooling feedback land at the moment they occur |
 | **Refinement surface** | Settled rules distilled from captures (distilled.md or equivalent) — read at session start |
-| **Graduation workflow** | Consolidate-docs or equivalent — the workflow that moves substance from ephemeral to permanent surfaces (PDRs, patterns, trinity amendments) |
+| **Graduation workflow** | `graduate` or equivalent — the workflow that moves substance from ephemeral to permanent surfaces (PDRs, patterns, trinity amendments) |
 | **Upstream Core review** | The `graduate` step that reads existing Core content against current practice and surfaces refinement candidates (contradictions, extensions, refinements, supersessions, drift) |
 | **Practice Box (inbound)** | The Core's `incoming/` directory — transient receiver for inbound Core packages from other repos in the network |
 | **Ephemeral exchange (outbound)** | The host's outbound ephemeral channel — sender→receiver notes (sharpened by PDR-007 to ephemeral-only) |
