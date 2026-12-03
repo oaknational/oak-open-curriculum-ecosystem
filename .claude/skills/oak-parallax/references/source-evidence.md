@@ -17,11 +17,10 @@ The procedure is the same for one seat working alone and for delegated researche
 
 ## Evidence Records
 
-Record each material finding as an Evidence Record (the artifact of that name in `references/family/artifact-protocol.md`), carrying the pass identity its envelope requires. Keep enough detail for a reader to recheck the claim without repeating the search.
+Record each material finding as an Evidence Record (the artifact of that name in `references/family/artifact-protocol.md`). The record carries the full common envelope that protocol defines, including `schema_version`, `artifact_type`, and its `identity` block with `basis_ids`, `scale_regions`, and `method_pass_ids`; mark scale or basis explicitly inapplicable where it is. The fields below are the record's own content, inside that envelope. Keep enough detail for a reader to recheck the claim without repeating the search.
 
 ```yaml
 evidence_id: ""
-method_pass_id: ""
 claim_ids: []
 finding: "" # what the source reports, with scope, units, and denominator or baseline
 finding_kind: observation | official-statement | estimate | forecast | opinion | inference
@@ -33,6 +32,8 @@ proximity: primary | derivative
 upstream_sources: [] # what this source itself relies on
 shared_dependencies: [] # data, instruments, or origins shared with other records
 method_limits: []
+quality: "" # how far the source can bear the claim: method, sample, and known weaknesses
+transformations: [] # each step between the source's figure and the recorded finding
 supersedes: []
 superseded_by: []
 contradicts: []
