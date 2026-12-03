@@ -11,7 +11,25 @@ merge_class: index-narrative-tables
 
 ## Where the current state is
 
-- Paused. The lane claim `327d2f89` was RETAINED at the 2026-08-03 wrap: the seat continues at
+- Active since 2026-12-01, at the owner's word; one seat, solo. Sequencing authority is the
+  controlling plan `.agent/plans/delivery/skills-estate-organisation.plan.md`; its section
+  "The Parallax family as one skill, `structured-inquiry`" is complete (plan 1177, fold 1178,
+  rename 1179, merged 2026-12-03).
+- Left for the lane, in the order the seat would take them: the description-length check gains
+  two bounds (250 and 400 characters); `docs/engineering/merge-bot.md` is corrected; the three
+  reference files `cloud-environment-routing.md`, `skill-composition.md` and
+  `operating-procedure-skills.md` move into `.agent/skills/references/`; `specification` gains
+  its behaviour cases; the cognition and collaboration skills are reworked; `under-the-hood`
+  gets a description to the standard.
+- Not run: the `structured-inquiry` trigger suite under its new name (its description gained
+  one word, "Parallax", at the rename), and its 43 behaviour cases on the paid runner. Paid
+  eval spend stands at 18.80 US dollars against the owner's mark of 20, so either run waits
+  for his word.
+- The owner's, not the lane's: the method's own text. Three single-stage trial runs on
+  2026-12-03 named gaps in it (the audit dispositions are listed and not defined; the audit
+  and frame templates lack slots their stage files require; nothing says which experiment
+  stage to enter when a request fits both). They were recorded and not changed.
+- The state before 2026-12-01 follows. The lane claim `327d2f89` was RETAINED at the 2026-08-03 wrap: the seat continues at
   the owner's word and re-grounds live state before acting. The standing lane the owner named
   (2026-08-02) is "agentic skills and related agentic mechanisms and levers"; the plan below is
   the first briefed work, not the lane's extent.
@@ -53,6 +71,15 @@ merge_class: index-narrative-tables
 - Governed-forgetting integration (task 15, 2026-08-02): reports and the null experiment read
   in full; the evals pilot inherits the P4 baseline discipline.
 
+- The December arc (2026-12-01 to 2026-12-03, pull requests 1126 to 1179; merges read from
+  GitHub on 2026-12-03, after the verification date in this section's heading): vendored and
+  superseded skills removed and unused ones moved to an assessment folder; the description
+  standard and its validator; a ceiling on the number of skills; merges into one skill each for
+  dependencies, the coordination branch, consolidation and specification; the renames to
+  `field-notes`, `checkpoint` and `graduate`; and the Parallax fold and rename
+  (`SHA:fe69e32f2`, `SHA:630111535`). The last four have rows in the review-cost ledger; the fifty before
+  them have none, because no reading was written when they merged.
+
 ## Open items the journal named, with no other home
 
 - WS6 landing legs beyond #731: the three cross-family routing edges (reason stop-gate
@@ -84,3 +111,4 @@ merge_class: index-narrative-tables
 | Agent | Platform | Model | Prefix | Role / outcome | First | Last |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
+| `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-03 |

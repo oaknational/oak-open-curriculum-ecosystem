@@ -179,15 +179,10 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   same-grader baseline; a trigger suite is the wrong test for an operating-procedure skill;
   `cd` and stdin-reading commands stay out of compound commands; staging is confirmed before
   a commit.
-- **Lane state at the compaction boundary.** Open: 1177 (plan) and 1178 (fold), both merge
-  doors stopped. Owed on 1178 before its door is re-armed: the five behaviour cases above
-  rewritten to expect the named stage; the counts restated in their units (description and
-  corpus changelog; the plan on 1177); "Still open, for the owner" removed, its left-out
-  trigger cases becoming stage-routing behaviour cases; and three single-stage behaviour
-  runs (audit, design-experiment, frame) before any change to the body. The plan section
-  gains who uses the skill and two acceptance observations: a one-stage request gets that
-  stage alone, and a plan valid before the rename is valid after it or the changelog says
-  what to change. Then the rename to `structured-inquiry`.
+- **Lane state after the rename (2026-12-03).** 1177 (plan), 1178 (fold) and 1179 (rename to
+  `structured-inquiry`) are merged. Everything the compaction boundary listed as owed on 1178
+  was done before its door was re-armed. What is left is in the thread record, which is back
+  in the active directory.
 - **Three single-stage runs did their stage alone** (2026-12-03, after the freeze lifted;
   fresh subagents given an audit, an experiment design and a framing request, about 115,000
   to 160,000 tokens each). Each read the body and its stage's files and ran no orchestrator
@@ -196,7 +191,21 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   not say they run from the skill root. They also named gaps in the method's own text
   (disposition values undefined, templates without slots the stages require, no rule for
   which experiment stage to enter), which are the owner's research and were not changed.
-- **Two continuity surfaces were stale and not cured at this checkpoint.** The row for
+- **The review-cost gate does not see a push no reviewer read.** The survey priced 49 of
+  this lane's 54 pull requests at one round and no settlement cost, though 43 of them took a
+  commit after their first review. A round is a reviewed head, and the reviewers read only
+  the opening push unless a round is asked of the tip. On 1178 the later commits were the
+  larger part of the change. "Within budget" there says the reviewers were not asked again;
+  it does not say the loop was cheap or that the tip was read.
+- **A rename by exact phrases missed what a reviewer caught.** The rename's first pass
+  replaced the forms a search had listed. It left the generator's test fixtures (found by a
+  second search that ignored case) and took the method's name out of the listing altogether,
+  which a reviewer found: after a rename, ask what cue each trigger case relied on.
+- **Two refusals with mechanical causes.** Running the skill's Python tests writes bytecode
+  caches that the adapter generator copies, and the pre-push check then refuses; run them
+  with `PYTHONDONTWRITEBYTECODE=1`. A longer name pushes test lines past the formatter's
+  width, so run the formatter after a rename and before the commit.
+- **Two continuity surfaces were stale at the checkpoint and cured after the rename.** The row for
   `skills-estate-organisation` in `repo-continuity.md` still said PAUSED 2026-09-06 and
   linked a thread record under `threads/paused/`, though the lane had landed pull requests
   since 2026-12-01 at the owner's word. Moving a thread out of `paused/` changes the thread
