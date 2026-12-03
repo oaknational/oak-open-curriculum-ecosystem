@@ -788,7 +788,7 @@ counts are observations from one machine, not rates.
 | Finding | Evidence |
 | --- | --- |
 | The owner asks for the thinking skills more often than the session reaches for them | `metacognition`: 42 asks by the owner, 17 calls on the session's own initiative. `reason`: 37 and 17. `concept-exploration`: 30 and 11. `free-play`: 21 and 10. `proportionality`: 15 and 8. `user-value`: 15 and 3 |
-| An ask is often not followed by a read | Asks with no read of the skill's files between the last compaction and the next prompt: `metacognition` 16 of 42, `reason` 13 of 37, `concept-exploration` 10 of 30, `proportionality` 10 of 15, `user-value` 9 of 15. An upper bound: a read through a shell variable or a glob is not seen |
+| An ask is often not followed by a read | Asks with no read of the skill's own files between the last compaction and the next prompt, and in brackets those with no read of any file the skill's text points to either: `metacognition` 16 of 42 (7), `reason` 13 of 37 (11), `concept-exploration` 10 of 30 (6), `proportionality` 10 of 15 (7), `user-value` 9 of 15 (9), `free-play` 7 of 21 (7). Across the six: 65 of 160, and 47 with neither. An upper bound: a read through a shell variable or a glob is not seen. The bracketed figure is the safer one: `metacognition` is a short pointer to a directive, and in 9 of its 16 the session opened the directive |
 | `start-right-team` is used most as the way back in after a compaction | Typed 52 times in 15 sessions: 7 as a session's first prompt, 32 as the first prompt after a compaction, 13 later |
 | Evals and sessions do not load a skill the same way | The eval runner builds each skill's `SKILL.md` from the canonical body; a session's adapter holds only the pointer line |
 | Sub-agents never invoke a skill | No `Skill` call in 1,909 sub-agent records; they read skill files by path |
@@ -798,8 +798,8 @@ The second and fourth findings point at one change outside this work:
 whether a Claude adapter should carry the skill's text. It is recorded here
 as the first candidate the loop produced, with its test: after such a
 change the second row reads zero, and what is left to measure is effect.
-It changes how every skill is delivered, so it goes to the owner as a
-question once the first pull request is open.
+Adapters are thin pointers by a Practice Core decision (PDR-009), so the
+change is the owner's and goes to him as a question.
 
 Two candidates for skills that do not exist, from the same pass. Each
 rests on one month on one machine, so each is an observation: a way back
@@ -821,7 +821,7 @@ skills.** A hook was the other candidate.
 | A read, by tool or by shell | Seen | Runs a process on every read and every command |
 | Sub-agent use | Seen | Documented in general |
 | The month already on disk | Read at the first run | Nothing before it is installed |
-| What it rests on | A record format that is observed, not documented, and kept for 30 days by default | A documented input, and a change to the shared settings, which is the owner's |
+| What it rests on | A record format that is observed, not documented; the oldest record on disk at the hand pass was 27 days old, and the platform's retention default was not read first-hand | A documented input, and a change to the shared settings, which is the owner's |
 
 The scan needs no settings change and reads history. Its two exposures are
 answered by running it at every `checkpoint` and by a count it prints: a
@@ -836,6 +836,20 @@ platform's retention window when it runs. The line is written at the
 harvest, not at the moment of use. A session in Codex, Cursor or Gemini
 leaves no line. Each limit has a named cure, a hook for the first and a
 reader for each other platform's records, and neither is built here.
+
+Measured on the owner's machine on 2026-12-03, sessions of the last 31
+days that worked in this repository: Claude Code 55, with 1,909 sub-agent
+records; Codex 13, all of that day, 7 of which opened a skill file; Cursor
+none; Gemini none. A Codex reader is in scope, by the plain reading of
+"every time". It is the third pull request, after the loop has run once on
+the records that hold most of the use.
+
+The owner's two cells map onto the lines this way. "Should have fired and
+did" is a use line, with a `changed` or `held` judgement where it mattered.
+"Should have fired but didn't" has no event to scan, so it is a `missed`
+judgement written at `checkpoint`; an owner's ask marked `later` is the
+scan's own candidate for one. A use that should not have fired is `harm`
+where it cost something and `none` where it did not.
 
 **The log.** `<skill folder>/logs/use.jsonl` in the primary checkout,
 because a worktree is removed with what it holds. Git ignores `logs/`
@@ -854,7 +868,9 @@ The tool refuses to write a path git does not ignore. One JSON line a use:
 
 A judgement is a line with `how: note`, a `reading` and one sentence:
 `changed`, `held` (a justified no-change), `none`, `harm`, `missed` (it
-applied and was not used), `unneeded` (it was used where it did not apply).
+applied and was not used). These five are the ones the hand-made table of
+this request's own skill use needed, or that the lane's record already
+holds an instance of; a sixth is added when a use turns up that none fits.
 A skill that does not exist yet has no folder; the idea goes to the field
 notes as a candidate.
 
@@ -913,13 +929,15 @@ mean it has become ceremony and is redesigned.
 | Pull request | Holds |
 | --- | --- |
 | First | This amendment; the tool with its tests; the walker rule; the eval hash exclusion; the ignore line |
-| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes |
+| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change, named before it opens: a first eval suite for one thinking skill that has none, its trigger cases rewritten from the owner's real mid-session asks |
+| Third | A reader for Codex session records, writing the same lines |
 
-Outside this work: a hook; records from Codex, Cursor or Gemini; the
-adapter change the hand pass points at; evals for the 26 skills that have
-none, beyond cases the first pass yields; any paid eval run, which goes to
-the owner as a question first; sub-agent definitions and rules, which can
-take the same loop later.
+Outside this work: a hook; records from Cursor or Gemini, which held no
+session in this repository in the month measured; the adapter change the
+hand pass points at; evals for the other skills that have none, beyond
+cases a pass yields; any paid eval run, which goes to the owner as a
+question first; sub-agent definitions and rules, which can take the same
+loop later.
 
 | Acceptance | Proof |
 | --- | --- |
