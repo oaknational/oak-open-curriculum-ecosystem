@@ -37,7 +37,7 @@ Each operating-procedure skill carries one line under its title:
 
 ```markdown
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 ```
 
 Three skills are in the register and carry no line. `under-the-hood` is

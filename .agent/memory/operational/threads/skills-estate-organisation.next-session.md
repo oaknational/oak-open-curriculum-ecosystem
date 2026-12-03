@@ -15,20 +15,58 @@ merge_class: index-narrative-tables
   controlling plan `.agent/plans/delivery/skills-estate-organisation.plan.md`; its section
   "The Parallax family as one skill, `structured-inquiry`" is complete (plan 1177, fold 1178,
   rename 1179, merged 2026-12-03).
-- Left for the lane, in the order the seat would take them: the description-length check gains
-  two bounds (250 and 400 characters); `docs/engineering/merge-bot.md` is corrected; the three
-  reference files `cloud-environment-routing.md`, `skill-composition.md` and
-  `operating-procedure-skills.md` move into `.agent/skills/references/`; `specification` gains
-  its behaviour cases; the cognition and collaboration skills are reworked; `under-the-hood`
-  gets a description to the standard.
-- Not run: the `structured-inquiry` trigger suite under its new name (its description gained
-  one word, "Parallax", at the rename), and its 43 behaviour cases on the paid runner. Paid
-  eval spend stands at 18.80 US dollars against the owner's mark of 20, so either run waits
-  for his word.
-- The owner's, not the lane's: the method's own text. Three single-stage trial runs on
-  2026-12-03 named gaps in it (the audit dispositions are listed and not defined; the audit
-  and frame templates lack slots their stage files require; nothing says which experiment
-  stage to enter when a request fits both). They were recorded and not changed.
+- Since the rename: the description check has its two bounds (1182, `e3ecc1a64`) and the three
+  reference pages `cloud-environment-routing.md`, `skill-composition.md` and
+  `operating-procedure-skills.md` are moved on pull request 1183, open, with one review finding
+  cured. Its merge door was stopped at the owner's stop word on 2026-12-03 and is re-armed by
+  the door command in `pr-lifecycle`. This checkpoint's records ride that pull request as their
+  own commit, because the Oak remote has no coordination branch and a records-only pull
+  request is banned (`session-handoff` step 2).
+- How the next work is chosen. The owner, twice on 2026-12-03: "we absolutely want to improve
+  the skills, we do not want to fall into the habit of machinery and ceremony over creating
+  value". The seat had been working down the list this record carried. The seat's reading of
+  what counts as improving a skill: a change after which a session that needs the skill is
+  offered it, takes it, can read what it needs, and does better work than before. Evidence
+  comes from a real run of the skill first, a trigger or behaviour suite second, and a form
+  check last (`reason`, the direct trial gate's evidence order).
+- Next, in the seat's order of value:
+  1. Three gaps in `structured-inquiry`, each found by a real single-stage run and confirmed
+     in the files. The audit stage lists five dispositions (`pass`, `qualified`, `reopen`,
+     `block`, `inconclusive`) and no file in the skill defines them. `assets/audit-report.yaml`
+     gives `findings: []` where the stage requires evidence, consequence, severity, confidence
+     and the cheapest resolving action for each finding. `assets/frame-set.yaml` has no key for
+     five things a Frame Card must state (the assumed causal or interpretive structure,
+     entities, time horizons, the claims made visible, risks and likely failure modes) and
+     gives bridge and crosswalk claims as empty lists, though the stage names their fields.
+     One pull request; then the same three single-stage tasks run again, to see whether the
+     outputs change. The definitions will be the seat's draft from the stage's own text, and
+     the pull request says so.
+  2. The trigger suite's stored result is not a reading of the description. It shows 29 of 61
+     should-load cases loading the skill. In at least 26 of the 32 misses the prompt names
+     material ("these seven reports", "this strategy") that the empty workspace does not hold,
+     and the session asked for it before loading anything. Six answered without the skill
+     (cases 26, 34, 43, 49, 50 and 53) and are the only candidates for a description miss.
+     The workspace is given that material before any further run. No run is owed until a
+     description change needs one.
+  3. `under-the-hood`'s description went from 905 to 242 characters with no trigger measure
+     before or after. A check of about ten newcomer phrasings costs about 1 US dollar.
+  4. `docs/engineering/merge-bot.md` is stale on which rulesets exempt the bot. Truing it
+     needs the rulesets read again, and adds no access detail the page does not already carry.
+- A fourth gap the runs named was not one. The stage list's `design-experiment` entry says a
+  routine product test enters `product-experiment`, and that a product test needing general
+  design depth composes both.
+- What the description bounds protect, grounded on 2026-12-03. Claude Code lists every skill's
+  name and drops descriptions to fit a budget. Its documentation, read through a lookup agent
+  and not first-hand, gives 1% of the context window by default with an 8,000-character
+  fallback, and says the least-invoked skills lose their descriptions first. The Oak
+  adapters' descriptions totalled 39,918 characters across 79 skills on 2026-11-30 and 7,549
+  across 31 on 2026-12-03. A session whose listing came from the earlier estate showed eight
+  Oak skills by name with no description. `claude --debug` reports an overflow. A trigger
+  suite runs the skill in a small plugin of its own and cannot see this.
+- Paid eval spend stands at 18.80 US dollars against the owner's mark of 20. A run that would
+  pass the mark goes to him as a question card at the moment it is the next action.
+- The seat's earlier line here, that the method's own text is the owner's and not the lane's
+  to change, was the seat's caution. No owner message says it.
 - The state before 2026-12-01 follows. The lane claim `327d2f89` was RETAINED at the 2026-08-03 wrap: the seat continues at
   the owner's word and re-grounds live state before acting. The standing lane the owner named
   (2026-08-02) is "agentic skills and related agentic mechanisms and levers"; the plan below is

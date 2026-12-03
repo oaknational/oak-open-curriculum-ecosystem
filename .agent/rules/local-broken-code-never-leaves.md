@@ -106,7 +106,7 @@ This is downstream execution evidence, not local proof and not hook
 equivalence. Report exactly which static checks ran and which CI check supplied
 the runtime verdict. The profile and its residual pre-transfer secret-scan
 trade-off are canonical in
-[`cloud-environment-routing.md`](../directives/cloud-environment-routing.md).
+[`cloud-environment-routing.md`](../skills/references/cloud-environment-routing.md).
 
 ## Composition with existing principles
 

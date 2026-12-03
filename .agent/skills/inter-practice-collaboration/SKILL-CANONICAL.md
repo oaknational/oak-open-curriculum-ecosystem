@@ -7,7 +7,7 @@ description: "Join another Practice estate and exchange with it safely: the join
 # Inter Practice Collaboration
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 

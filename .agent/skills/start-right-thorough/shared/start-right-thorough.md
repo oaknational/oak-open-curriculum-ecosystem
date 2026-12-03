@@ -13,7 +13,7 @@ Ground yourself rigorously before beginning significant work.
 ## Environment Classification
 
 Before any command in this workflow, use the tri-state classification in
-`.agent/directives/cloud-environment-routing.md`. When it selects ChatGPT Work,
+`.agent/skills/references/cloud-environment-routing.md`. When it selects ChatGPT Work,
 that non-execution profile governs every command-bearing step below: retain all
 reading and static inspection, but skip package, build, test, hook, identity and
 repo-owned collaboration-CLI execution. Platform-native coordination remains

@@ -7,7 +7,7 @@ description: "Ground a session thoroughly: foundation documents read, one gate a
 # Start Right Thorough
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 
