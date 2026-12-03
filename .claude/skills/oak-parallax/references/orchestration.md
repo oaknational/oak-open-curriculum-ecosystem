@@ -8,6 +8,7 @@ Use this reference when selecting a starting point, compiling a run, or reopenin
 |---|---|---|
 | Only a consequential or ambiguous request | `parallax` | Admit, select depth, create a provisional Charter |
 | Contested question or suspected wrong frame | `parallax-frame` | Produce alternative Frame Cards and scale map |
+| A source-based question needing a cited answer | `parallax` | Select depth, activate the Investigation profile, gather by `references/source-evidence.md`, synthesise, and deliver a verified reader-facing report |
 | A stable question needing an investigation plan | `parallax-design-inquiry` | Produce an Evidence and Method Plan |
 | Several existing evidence or method reports | `parallax-synthesise` | Produce conflicts, dependencies, defeaters, and an Epistemic Profile |
 | A decision is required from existing evidence | `parallax-decide` | Separate evidence from values; produce decision and world-return artifacts |

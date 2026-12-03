@@ -84,7 +84,7 @@ Artifact types with operational progression MAY add `lifecycle_state`. It is not
 | Inquiry Design | Question types, methods, evidence plan, sampling, analysis, ethics, validity and stopping | `parallax-design-inquiry` | External executors, synthesis, audit |
 | Experimental Design | Units, estimand, intervention, allocation, controls, power/precision, analysis, stopping, ethics | `parallax-design-experiment` | External executors, product experiment, audit |
 | Product Experiment Protocol Overlay | Typed additions to a referenced general design: telemetry, exposure, guardrails, rollout, interference and product decision contract | `parallax-product-experiment` | Engineering/product/analytics executors, audit |
-| Evidence Record | Claim-relevant observation with provenance, quality, transformations, dependence, scale and basis | External execution or design skills | Synthesis, audit |
+| Evidence Record | Claim-relevant observation with provenance, quality, transformations, dependence, scale and basis | External execution or design skills, or the orchestrating seat by `parallax`, `references/source-evidence.md` | Synthesis, audit |
 | Method Report | Procedure, outputs, diagnostics, assumptions, limitations, error probes, status | Any executing capability | Synthesis, audit |
 | Conflict/Dependence/Defeater Ledger | Disagreements, common dependencies, live threats, resolved and unresolved challenges | `parallax-synthesise` | Decide, audit, learn |
 | Epistemic Profile | Multidimensional strength, weakness, applicability, residual uncertainty and decision relevance | `parallax-synthesise` | Decide, audit |

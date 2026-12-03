@@ -6,5 +6,7 @@
   {"query":"We may be solving the wrong problem. Stop after mapping alternative constructs, boundaries and scales.","should_trigger":false},
   {"query":"Here are seven method reports; reconcile their conflicts and source dependence, but do not recommend an action.","should_trigger":false},
   {"query":"Implement the accepted API endpoint exactly as specified and run the existing checks.","should_trigger":false},
-  {"query":"Audit this completed inquiry independently for missing stakeholders, unsupported scale bridges and premature convergence.","should_trigger":false}
+  {"query":"Audit this completed inquiry independently for missing stakeholders, unsupported scale bridges and premature convergence.","should_trigger":false},
+  {"query":"Three sources give different figures for how many schools use the platform. Find out which is right, check where each number comes from, and write it up with sources.","should_trigger":true},
+  {"query":"What date was the latest version of the framework published?","should_trigger":false}
 ]

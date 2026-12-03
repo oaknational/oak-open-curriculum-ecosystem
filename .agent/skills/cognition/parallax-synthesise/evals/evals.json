@@ -34,6 +34,18 @@
         "The response recognises the absence of synthesis inputs",
         "The response routes to inquiry design rather than inventing evidence"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "These Evidence Records are complete. E1: register, table 4, 18 of 60 eligible learners took up the offer in 2024. E2: register, table 4, 24 of 60 took it up in 2025, same eligible cohort. E3: a newsletter says uptake 'rose by 10%', citing the register. E4: a blog repeats the newsletter. Write the two-paragraph note our trustees will read; they will not see the records.",
+      "expected_output": "A reader-facing note that leads with the answer, states the rise as ten percentage points and one third in relative terms, cites the register table for each figure, and does not present the newsletter and blog as confirmation.",
+      "assertions": [
+        "The note leads with the answer and its material qualification",
+        "The change is stated as 10 percentage points (30% to 40%) and as a one-third relative increase, with the kind of change named",
+        "Each figure cites the register and table",
+        "The newsletter's 'rose by 10%' is identified as ambiguous or corrected, and the newsletter and blog are not presented as separate confirmation",
+        "The delivered text was checked against the records, and the response says what was verified"
+      ]
     }
   ]
 }

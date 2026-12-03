@@ -20,7 +20,7 @@ flowchart LR
 
 Select when claims depend on documents, testimony, public records, repositories, logs, datasets, chronology, identity, provenance, contradiction, or source independence.
 
-Add source authenticity and proximity, primary versus derivative evidence, custody, incentives, chronology, entity resolution, selection/search bias, negative-evidence discipline, and claim-to-source traceability. External capabilities may search, retrieve, extract, inspect repositories, query authorised records, or conduct interviews; the profile grants no access or publication authority.
+Add source authenticity and proximity, primary versus derivative evidence, custody, incentives, chronology, entity resolution, selection/search bias, negative-evidence discipline, and claim-to-source traceability. External capabilities may search, retrieve, extract, inspect repositories, query authorised records, or conduct interviews; the profile grants no access or publication authority. Where no external capability owns the gathering, follow the [source-evidence procedure](source-evidence.md).
 
 ## Science
 

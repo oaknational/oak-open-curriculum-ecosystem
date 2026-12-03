@@ -20,7 +20,7 @@ flowchart TB
 
 Use for evidence assembled from documents, testimony, records, repositories, logs, media, datasets, chronology, or open sources.
 
-Plan authenticity, custody, date, proximity, competence, incentives, primary/derivative status, chronology and entity resolution, source dependence, claim traceability, search/selection bias, and negative-evidence handling. External executors search, retrieve, extract, query, inspect, or interview only with appropriate authority.
+Plan authenticity, custody, date, proximity, competence, incentives, primary/derivative status, chronology and entity resolution, source dependence, claim traceability, search/selection bias, and negative-evidence handling. External executors search, retrieve, extract, query, inspect, or interview only with appropriate authority. Plan a source-gathering pass against the procedure in `parallax`, `references/source-evidence.md`.
 
 ## Science profile
 

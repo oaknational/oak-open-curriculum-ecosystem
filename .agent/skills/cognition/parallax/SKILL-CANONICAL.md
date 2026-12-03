@@ -2,7 +2,7 @@
 name: parallax
 classification: active
 description: >-
-  Use this skill to orchestrate a proportionate, end-to-end inquiry when a consequential task is ambiguous, uncertain, contested, novel, spans multiple scales, or admits materially different frames or methods. It selects screening, core, standard, or deep operation; coordinates framing, inquiry design, protected investigation, synthesis, decision, audit, and world-return learning. Prefer a narrower Parallax sibling for an isolated framing, design, synthesis, decision, audit, or learning task. Do not use for simple factual retrieval, mechanical transformations, or settled low-risk implementation.
+  Use this skill to orchestrate a proportionate, end-to-end inquiry when a consequential task is ambiguous, uncertain, contested, novel, spans multiple scales, or admits materially different frames or methods, including source-based research where evidence must be found, weighed, and cited. It selects screening, core, standard, or deep operation; coordinates framing, inquiry design, protected investigation, synthesis, decision, audit, and world-return learning. Prefer a narrower Parallax sibling for an isolated framing, design, synthesis, decision, audit, or learning task. Do not use for simple factual retrieval, mechanical transformations, or settled low-risk implementation.
 metadata:
   owned: "true"
   version: "0.1.0"
@@ -13,7 +13,7 @@ metadata:
 
 Treat Parallax as an epistemic control plane, not as a universal ceremony. Preserve plural views long enough to expose meaningful disagreement, then return conclusions to action and observation.
 
-Read [references/orchestration.md](references/orchestration.md) when compiling a multi-branch run, resuming an inquiry, or choosing an entry point. Read [references/domain-profiles.md](references/domain-profiles.md) when selecting or composing investigation, science, software-engineering, or digital-product/service criteria. Copy and adapt [assets/inquiry-charter.yaml](assets/inquiry-charter.yaml) when a durable inquiry artifact is useful.
+Read [references/orchestration.md](references/orchestration.md) when compiling a multi-branch run, resuming an inquiry, or choosing an entry point. Read [references/domain-profiles.md](references/domain-profiles.md) when selecting or composing investigation, science, software-engineering, or digital-product/service criteria. Read [references/source-evidence.md](references/source-evidence.md) when a pass gathers evidence from documents, records, datasets, or search results and no execution skill owns that pass. Copy and adapt [assets/inquiry-charter.yaml](assets/inquiry-charter.yaml) when a durable inquiry artifact is useful.
 
 Populate the artifact envelope rather than leaving placeholders: identify the exact inquiry and artifact revisions, producing skill version, execution mode and independence, input revisions, permissions, identities, assumptions, uncertainty, provenance, validity domain, defeaters, and reopen conditions.
 
@@ -61,7 +61,7 @@ Compile the current revision into a run DAG from the reusable cyclic capability 
 
 1. Invoke `parallax-frame` when constructs, boundaries, alternatives, bases, or scales are unstable.
 2. Invoke `parallax-design-inquiry` to derive an evidence and method plan.
-3. Route specialised work to domain or execution skills. Keep their outputs as method reports with provenance and dependencies.
+3. Route specialised work to domain or execution skills. Where a pass gathers evidence from sources and no such skill owns it, perform it by the source-evidence procedure, alone or delegated. Keep the outputs as method reports and Evidence Records with provenance and dependencies.
 4. Invoke `parallax-synthesise` when more than one material claim, method, or evidence stream must be reconciled.
 5. Invoke `parallax-decide` only when an action choice is requested or authorised.
 6. Escalate to independent audit when stakes, irreversibility, unresolved conflicts, or source dependence justify it.
@@ -98,6 +98,7 @@ Produce or update:
 - the Inquiry Charter and material frame, evidence, synthesis, and decision artifacts;
 - a concise Epistemic Profile rather than a single confidence number where dimensions differ;
 - a World-Return Contract specifying intervention or observation, expected outcomes, indicators, time horizons, thresholds, ownership, monitoring scale, defeaters, and reopening rules;
+- a reader-facing report where the consumer will rely on the result without these artifacts, written and verified by `parallax-synthesise`, `references/reader-report.md`;
 - the next eligible capabilities and their required inputs.
 
 Do not perform an external action unless the user or embedding environment authorises it.

@@ -10,6 +10,7 @@
   {"query":"Synthesize these four completed evidence reports into a conflict ledger; no new investigation or decision is needed.","should_trigger":false},
   {"query":"Given this signed-off evidence profile and our stated risk limits, choose between the two reversible rollout options.","should_trigger":false},
   {"query":"Rename this TypeScript function and update its tests.","should_trigger":false},
-  {"query":"What is the boiling point of water at standard pressure?","should_trigger":false}
+  {"query":"What is the boiling point of water at standard pressure?","should_trigger":false},
+  {"query":"Research what the published evidence says about the effect of tutoring on attainment. The studies disagree; weigh them and give me a cited report I can put in front of governors.","should_trigger":true},
+  {"query":"Summarise the attached policy document in five bullet points.","should_trigger":false}
 ]
-
