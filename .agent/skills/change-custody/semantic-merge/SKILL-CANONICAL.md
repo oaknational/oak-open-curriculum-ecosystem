@@ -1,7 +1,7 @@
 ---
 name: semantic-merge
 classification: active
-description: "Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use whenever a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge)."
+description: "Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use when a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge)."
 ---
 
 # Semantic Merge
