@@ -23,6 +23,15 @@ Use this pass when the owner starts or resumes a persistent goal like:
 A goal put like this states the owner's measure of done, and that measure
 sets the scope of the pass (§Completion Contract).
 
+The launch line can be as short as `/goal ultrathink /oak-graduate until done`.
+Two terms hold for every dedicated pass, whether or not the launch line
+restates them:
+
+- **Counts first.** Every report opens with the count of pending graduations
+  and the count of entries left in each buffer in scope.
+- **Priority.** The pass takes priority over the daily fold of the
+  coordination branch.
+
 This is a strict superset of the steps in the `graduate` skill body
 (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). It is the
 strict, persistent version of `dedicated-knowledge-curation`: keep working

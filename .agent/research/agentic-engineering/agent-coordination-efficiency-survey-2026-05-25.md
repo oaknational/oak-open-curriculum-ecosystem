@@ -60,7 +60,7 @@ Two owner-intervention moments crystallised the pattern: *"owner action is not a
 - Keep evidence outputs readable — do not collapse independent validations behind `&&`.
 - Run formatting proof before the commit hook for new modules.
 
-**Held pending validation — Hypothesis-Layer Routing for Multi-Agent Cures** — multi-agent collaboration cures route through `prompts/agentic-engineering/collaboration/{hypothesis.md, falsification-criteria.md, experiments.md}` before graduating to doctrine. Substrate validated at N=2; not yet at N≥3.
+**Held pending validation — Hypothesis-Layer Routing for Multi-Agent Cures** — multi-agent collaboration cures route through `research/agentic-engineering/collaboration/{hypothesis.md, falsification-criteria.md, experiments.md}` before graduating to doctrine. Substrate validated at N=2; not yet at N≥3.
 
 ### Pending-graduations — the active shards
 

@@ -20,7 +20,7 @@
 - **2026-11-08T20:0xZ: the Attendant Workflow design brief is the next session's entry point**
   (Juniper seeks Pollen, 01Duoc, solo cloud session, the owner-interface directly). The owner's words
   of 2026-11-07 and 2026-11-08 are quoted and dated in
-  `.agent/prompts/agentic-engineering/idea-to-merge-process-design.prompt.md`; the design notes
+  `.agent/research/agentic-engineering/idea-to-merge-process-design.prompt.md`; the design notes
   beside it are input to assess critically. Pull request 390 carries both, and the owner merges it
   before the next session (the owner's word, 2026-11-08). The next session opens with a review of the
   brief, stating the desired impact and how the session delivers the value that creates it, then

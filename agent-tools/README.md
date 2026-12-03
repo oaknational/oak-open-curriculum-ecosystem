@@ -572,7 +572,7 @@ Examples:
 pnpm agent-tools:cursor-session-from-claude-session help
 pnpm agent-tools:cursor-session-from-claude-session find --last-hours 4 --file "apps/oak-search-cli/src/cli/admin/index.ts"
 pnpm agent-tools:cursor-session-from-claude-session inspect 143494d9
-pnpm agent-tools:cursor-session-from-claude-session takeover 143494d9 --output .agent/prompts/takeover.md
+pnpm agent-tools:cursor-session-from-claude-session takeover 143494d9 --output /tmp/takeover.md
 ```
 
 ## `codex-reviewer-resolve` quick reference

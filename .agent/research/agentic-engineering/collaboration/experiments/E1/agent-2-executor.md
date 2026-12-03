@@ -286,7 +286,7 @@ is in the index.
 ## E1 observation note (with refinements absorbed)
 
 You are participating in Experiment E1 (see
-.agent/prompts/agentic-engineering/collaboration/experiments/E1/brief.md).
+.agent/research/agentic-engineering/collaboration/experiments/E1/brief.md).
 The function of this session is the work above; E1 observations
 are a by-product. At session-close, append an [E1]-tagged entry
 to .agent/memory/active/field-notes.md per the structured surprise

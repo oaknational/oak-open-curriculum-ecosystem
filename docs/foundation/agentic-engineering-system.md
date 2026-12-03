@@ -177,7 +177,6 @@ Different mechanisms serve different time horizons:
 | --------------------------------------------------------- | --------------- | --------------------------------------------------- |
 | [Field notes](../../.agent/memory/active/field-notes.md)  | Current session | Raw capture of mistakes, discoveries, corrections   |
 | [Distilled](../../.agent/memory/active/distilled.md)      | Cross-session   | Refined lessons, read at session start              |
-| [Session prompts](../../.agent/prompts/)                  | Domain-scoped   | Reusable playbooks carrying operational context     |
 | [Execution plans](../../.agent/plans/)                    | Weeks to months | Phased work with acceptance criteria and evidence   |
 | [ADRs](../architecture/architectural-decisions/)          | Permanent       | Architectural decisions and their rationale         |
 | [Patterns](../../.agent/memory/active/patterns/README.md) | Permanent       | Reusable abstractions for recurring design problems |

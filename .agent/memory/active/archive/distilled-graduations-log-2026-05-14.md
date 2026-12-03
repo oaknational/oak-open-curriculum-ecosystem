@@ -546,9 +546,9 @@ during the owner-directed `oak-consolidate-docs` drain. Dispositions:
   § "Structural evidence is not operational evidence".
 - *Hypothesis-layer routing for multi-agent cures*
   → already homed in
-  [`hypothesis.md`](../../../prompts/agentic-engineering/collaboration/hypothesis.md),
-  [`falsification-criteria.md`](../../../prompts/agentic-engineering/collaboration/falsification-criteria.md),
-  and [`experiments/README.md`](../../../prompts/agentic-engineering/collaboration/experiments/README.md).
+  [`hypothesis.md`](../../../research/agentic-engineering/collaboration/hypothesis.md),
+  [`falsification-criteria.md`](../../../research/agentic-engineering/collaboration/falsification-criteria.md),
+  and [`experiments/README.md`](../../../research/agentic-engineering/collaboration/experiments/README.md).
 - The older standing source, role, and prior-graduation audit notes were
   already preserved in this archive log's 2026-05-22, 2026-05-24, and
   2026-05-25 sections, with the fitness-as-trim meta-observation covered by

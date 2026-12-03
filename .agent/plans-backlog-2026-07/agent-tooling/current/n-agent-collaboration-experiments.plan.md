@@ -3,7 +3,7 @@ name: "N-Agent Collaboration Experiments"
 overview: "Decision-complete plan to validate or refute the N-agent collaboration hypothesis primitives in parallel with real work on active threads. Experiments are observed during real work, never run as standalone exercises; the work itself remains the priority. Revisions are expected as evidence accumulates."
 todos:
   - id: e1-activate
-    content: "E1 — observe modes / claims / audience / ceremonies / self-correction during ARC A1 + ARC B0 work on observability-sentry-otel. Prompts authored at .agent/prompts/agentic-engineering/collaboration/experiments/E1/."
+    content: "E1 — observe modes / claims / audience / ceremonies / self-correction during ARC A1 + ARC B0 work on observability-sentry-otel. Prompts authored at .agent/research/agentic-engineering/collaboration/experiments/E1/."
     status: in_progress
   - id: e1-capture
     content: "Per-session capture: each agent appends [E1]-tagged napkin entry at session-close per the structured surprise format; classifies each observation per falsification-criteria.md; cross-references cures (i)-(x) in pending-graduations."
@@ -45,7 +45,7 @@ todos:
 collaboration hypothesis in parallel with real work on active threads.
 **Lifecycle**: `current/` — queued and ready. E1 closed
 2026-05-03 by owner direction; closure write-up at
-`.agent/prompts/agentic-engineering/collaboration/experiments/E1/closure.md`.
+`.agent/research/agentic-engineering/collaboration/experiments/E1/closure.md`.
 E6 (arc-level first-question application) is the next hypothesis;
 prompts and discipline updates not yet authored. E2-E5 remain queued
 opportunistic.
@@ -81,12 +81,12 @@ experiments; designs get specifications and defenders. Validated
 primitives graduate; falsified primitives are replaced or removed.
 
 The hypothesis is recorded at
-[`.agent/prompts/agentic-engineering/collaboration/hypothesis.md`](../../../prompts/agentic-engineering/collaboration/hypothesis.md)
+[`.agent/research/agentic-engineering/collaboration/hypothesis.md`](../../../research/agentic-engineering/collaboration/hypothesis.md)
 with 10 candidate primitives. Per-primitive falsification criteria
 are at
-[`falsification-criteria.md`](../../../prompts/agentic-engineering/collaboration/falsification-criteria.md).
+[`falsification-criteria.md`](../../../research/agentic-engineering/collaboration/falsification-criteria.md).
 Per-experiment briefs and prompts are under
-[`experiments/`](../../../prompts/agentic-engineering/collaboration/experiments/).
+[`experiments/`](../../../research/agentic-engineering/collaboration/experiments/).
 
 ## Domain boundaries
 
@@ -121,7 +121,7 @@ for the hypothesis. It does not govern:
 
 | Decision | Resolution |
 |---|---|
-| Activation order | E1 ran across multiple agent-pairings 2026-05-03 and closed by owner direction; closure write-up at `.agent/prompts/agentic-engineering/collaboration/experiments/E1/closure.md`. E6 (arc-level first-question application) is the next hypothesis. E2-E5 remain queued; activated only when work produces their target conditions. |
+| Activation order | E1 ran across multiple agent-pairings 2026-05-03 and closed by owner direction; closure write-up at `.agent/research/agentic-engineering/collaboration/experiments/E1/closure.md`. E6 (arc-level first-question application) is the next hypothesis. E2-E5 remain queued; activated only when work produces their target conditions. |
 | E1 scope | Observe P1 modes, P3 claims, P5 audience, P6 ceremonies, P10 self-correction during ARC A1 + ARC B0 work. |
 | Capture mechanism | `[E1]`-tagged napkin entries per session, structured surprise format, classified per falsification-criteria. |
 | Per-session analysis | At session-close, the agent classifies each observation as falsifying / weakening / strengthening which primitive. |
@@ -148,7 +148,7 @@ the structure stands.
 
 Per-experiment briefs:
 
-- [`experiments/E1/brief.md`](../../../prompts/agentic-engineering/collaboration/experiments/E1/brief.md)
+- [`experiments/E1/brief.md`](../../../research/agentic-engineering/collaboration/experiments/E1/brief.md)
 - E2-E5 briefs authored when they activate.
 
 ## Capture — per-session
@@ -164,7 +164,7 @@ At session-close, every agent participating in the active experiment:
    - **Generator** — what produced the surprise.
    - **Cure shape** — what would prevent recurrence.
 2. Classifies each observation per
-   [`falsification-criteria.md`](../../../prompts/agentic-engineering/collaboration/falsification-criteria.md):
+   [`falsification-criteria.md`](../../../research/agentic-engineering/collaboration/falsification-criteria.md):
    does it falsify, weaken, or strengthen which primitive?
 3. Cross-references cures (i)-(x) in
    [`pending-graduations.md`](../../../memory/operational/pending-graduations.md):
@@ -217,7 +217,7 @@ consolidation commit.
 ## Falsification handling
 
 If a primitive falsifies (per
-[`falsification-criteria.md § Falsification process`](../../../prompts/agentic-engineering/collaboration/falsification-criteria.md#falsification-process)):
+[`falsification-criteria.md § Falsification process`](../../../research/agentic-engineering/collaboration/falsification-criteria.md#falsification-process)):
 
 1. Stop relying on the primitive for the current session if doing
    so is unsafe.
@@ -334,7 +334,7 @@ through ARC A2 + ARC B1/WS2 work. Both arcs are parallelisable; the
 natural parallel-lane shape repeats the pattern that worked this
 session (Orchestrator on plan-body / coordination + Executor on
 implementation). The same E1 prompts at
-[`experiments/E1/`](../../../prompts/agentic-engineering/collaboration/experiments/E1/)
+[`experiments/E1/`](../../../research/agentic-engineering/collaboration/experiments/E1/)
 remain canonical with two minor refinements applied via
 `hypothesis.md` and `falsification-criteria.md` updates:
 

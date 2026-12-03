@@ -87,7 +87,6 @@ are in §This host.
 | Directory  | Purpose                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plans/`   | Plan nodes (`strategic/`, `delivery/`, `runbooks/`, `templates/`, `plan-node-schema.md`, `impact-areas.md`)                                     |
-| `prompts/` | Session continuation and handoff prompts                                                                                                        |
 | `skills/`  | Canonical skills — the user-and-model-invokable workflow surface. Each skill lives at `skills/<name>/SKILL-CANONICAL.md`; adapters are generated |
 
 ### Knowledge and learning

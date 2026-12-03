@@ -127,10 +127,10 @@ places — read both before dispatching the first task:
 1. Top entries of .agent/memory/active/field-notes.md — the 2026-05-03
    Woodland + Prismatic [E1] entry consolidates the parallel-
    execution observations including the cure pattern.
-2. .agent/prompts/agentic-engineering/collaboration/hypothesis.md
+2. .agent/research/agentic-engineering/collaboration/hypothesis.md
    §Primitives — eleven candidate primitives now (P11 housekeeping
    ownership added 2026-05-03), with full falsification criteria at
-   .agent/prompts/agentic-engineering/collaboration/falsification-criteria.md.
+   .agent/research/agentic-engineering/collaboration/falsification-criteria.md.
 
 **Bootstrap fast-path**: if active-claims.json is empty (no peer
 claim) AND the events directory has no peer events newer than the
@@ -221,7 +221,7 @@ thread before first edit. Open an active claim via the CLI
 ## E1 observation note (with refinements absorbed)
 
 You are participating in Experiment E1 (see
-.agent/prompts/agentic-engineering/collaboration/experiments/E1/brief.md).
+.agent/research/agentic-engineering/collaboration/experiments/E1/brief.md).
 The function of this session is the work above; E1 observations are
 a by-product. At session-close, append an [E1]-tagged entry to
 .agent/memory/active/field-notes.md per the structured surprise format

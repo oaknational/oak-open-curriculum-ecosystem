@@ -1201,11 +1201,11 @@ This appended block carries the bodies of `status: graduated` entries that lived
   **Status reframed 2026-05-03 (Misty session-handoff metacognition)**:
   these cures are now structured as candidate amendments to the N-agent
   collaboration hypothesis at
-  [`.agent/prompts/agentic-engineering/collaboration/hypothesis.md`](../../prompts/agentic-engineering/collaboration/hypothesis.md),
+  [`.agent/research/agentic-engineering/collaboration/hypothesis.md`](../../research/agentic-engineering/collaboration/hypothesis.md),
   with per-cure falsification criteria at
-  [`falsification-criteria.md`](../../prompts/agentic-engineering/collaboration/falsification-criteria.md)
+  [`falsification-criteria.md`](../../research/agentic-engineering/collaboration/falsification-criteria.md)
   and proposed validation experiments at
-  [`experiments.md`](../../prompts/agentic-engineering/collaboration/experiments.md).
+  [`experiments.md`](../../research/agentic-engineering/collaboration/experiments.md).
   Cures graduate to permanent doctrine **after** empirical validation
   at N≥3, not before. The CLI ergonomics plan remains the natural
   carrier for cure (v) tooling work, but the four protocol-amendment

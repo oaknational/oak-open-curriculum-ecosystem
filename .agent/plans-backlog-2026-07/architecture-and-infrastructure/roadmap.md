@@ -119,7 +119,7 @@ Phase 4: Quality/operations hardening                 📋 future
 - Active source:
   [active/sentry-otel-integration.execution.plan.md](active/sentry-otel-integration.execution.plan.md)
 - Companion prompt:
-  [../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md](../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md)
+  ../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md (`../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md`)
 - Immediate next lane (same branch):
   [`observability/active/sentry-observability-maximisation-mcp.plan.md`](../observability/active/sentry-observability-maximisation-mcp.plan.md)
   — closes every Sentry product loop for the MCP app before PR.

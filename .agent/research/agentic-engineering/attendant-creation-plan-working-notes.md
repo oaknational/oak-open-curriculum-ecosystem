@@ -3,7 +3,7 @@
 **Seat**: Limpet lifts Spray (claude-code, prefix `01Duoc`), thread `attendant-workflow`.
 **Started**: 2026-11-08. **Status**: working notes of the design session whose deliverable is the
 creation plan for the Attendant Workflow; research tier. The owner's words, quoted and dated in the
-brief ([`idea-to-merge-process-design.prompt.md`](../../prompts/agentic-engineering/idea-to-merge-process-design.prompt.md)),
+brief ([`idea-to-merge-process-design.prompt.md`](../../research/agentic-engineering/idea-to-merge-process-design.prompt.md)),
 are the authority. Everything here is this seat's reading, and is input in the same sense as the
 brief's own readings and the
 [design notes](idea-to-merge-process-design-notes-2026-11-07.md).

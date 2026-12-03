@@ -629,7 +629,7 @@
 **Claimed home(s)**: "hypothesis.md P11"; "PDR-018 or new dedicated PDR"
 
 **Verified**:
-- `hypothesis.md` (`.agent/prompts/agentic-engineering/collaboration/hypothesis.md`) — YES. Lines 102, 112: "session-close housekeeping is **agent-specific**… When no Orchestrator is assigned, the **last-to-leave** rule applies." P11 confirmed at line 226: "P11 — Housekeeping ownership at session-close" (from falsification-criteria.md output).
+- `hypothesis.md` (`.agent/research/agentic-engineering/collaboration/hypothesis.md`) — YES. Lines 102, 112: "session-close housekeeping is **agent-specific**… When no Orchestrator is assigned, the **last-to-leave** rule applies." P11 confirmed at line 226: "P11 — Housekeeping ownership at session-close" (from falsification-criteria.md output).
 - `PDR-018-planning-discipline.md` — not confirmed to contain session-close housekeeping content.
 
 **Portable home exists?**: Hypothesis.md is host-local; no portable PDR exists.

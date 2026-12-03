@@ -24,7 +24,7 @@ Decisions 1–3 are operational at acceptance time:
   operational through the canonical skill body (`§ Pressure-First
 Routing`, `§ Temporary Responsibilities With Expiry`). Live empirical
   validation runs through the _self-assigned roles_ experiment scoped
-  in [`.agent/prompts/agentic-engineering/collaboration/falsification-criteria.md` § Primitive 1 — Modes, not roles](../../../.agent/prompts/agentic-engineering/collaboration/falsification-criteria.md);
+  in [`.agent/research/agentic-engineering/collaboration/falsification-criteria.md` § Primitive 1 — Modes, not roles](../../../.agent/research/agentic-engineering/collaboration/falsification-criteria.md);
   see also the related coordinator-PDR deferral in
   [`.agent/memory/operational/pending-graduations.md` § coordinator-role-as-allocator-not-gatekeeper (PDR candidate)](../../../.agent/memory/operational/pending-graduations.md).
   The ADR's meta-shape (route by pressure; name boundary; expire on

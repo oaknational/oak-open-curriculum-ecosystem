@@ -578,7 +578,7 @@ work-first / experiment-by-product order absolute + decision-complete
 plan landed at
 [`.agent/plans/agent-tooling/current/n-agent-collaboration-experiments.plan.md`](../../plans/agent-tooling/current/n-agent-collaboration-experiments.plan.md)
 + artefact restructure under
-`.agent/prompts/agentic-engineering/collaboration/` with per-experiment
+`.agent/research/agentic-engineering/collaboration/` with per-experiment
 sub-folders: `experiments/E1/{brief.md, agent-1-orchestrator.md,
 agent-2-executor.md}` for the next session's two-prompt handoff;
 modes-taxonomy folded into `hypothesis.md § P1`; superseded

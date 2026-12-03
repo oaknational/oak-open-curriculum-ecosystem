@@ -18,7 +18,7 @@ last_updated: 2026-11-12
 # The Attendant Workflow
 
 The owner's words are quoted and dated in the
-[brief](../../prompts/agentic-engineering/idea-to-merge-process-design.prompt.md) and are the
+[brief](../../research/agentic-engineering/idea-to-merge-process-design.prompt.md) and are the
 authority; the evidence behind this node is in the
 [working notes](../../research/agentic-engineering/attendant-creation-plan-working-notes.md).
 The owner ratified this node on 2026-11-10 together with its two design choices: the placement

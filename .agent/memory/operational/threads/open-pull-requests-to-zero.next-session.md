@@ -3017,7 +3017,7 @@ deleted only after the owner names it abandoned, and how is settled with the own
 
 **Correction: the Attendant lane's step 2 does not have a ready entry point.** This seat
 said three times on 2026-11-24 that it did, having checked that the opener exists
-(`.agent/prompts/agentic-engineering/attendant-mechanism-step.prompt.md`, written
+(`.agent/research/agentic-engineering/attendant-mechanism-step.prompt.md`, written
 2026-11-12). Step 2 of the opener's numbered list predates the reunification of 2026-11-18
 and the push ruling of 2026-11-22. As written:
 

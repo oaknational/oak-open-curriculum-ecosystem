@@ -6,6 +6,21 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-03 — the artefact map drops the prompts directory
+
+- **One row removed.** `practice.md` §Artefact Map listed `.agent/prompts/` as a local
+  adaptation of this repository: domain-specific handover prompts. The owner, 2026-12-03:
+  "I would be entirely happy if after the next turn we did not have a prompts directory any
+  more". The directory is removed here and the row with it. Session entry is carried by
+  skills, plans and the continuity surfaces, which the map already lists.
+- **One pointer moved.** PDR-064 §Director-session closeout obligations named the host's
+  team-session-opener surface as the clause's operational home. Here that surface was a
+  prompt, now removed; the clause's operational home is the team-start skill's closeout
+  contract, and the record says so. The portable contract is unchanged.
+- **What a receiving repository does:** nothing. The row described a local adaptation and
+  was never a Practice requirement. A repository that keeps its own prompt directory keeps
+  its own row.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-02 — the knowledge loop, with the checkpoint in it
 
 - **One name.** At the owner's ruling of 2026-12-02: "we will use "knowledge loop"
