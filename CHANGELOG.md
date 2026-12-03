@@ -1,3 +1,15 @@
+# [1.202.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.201.1...v1.202.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **agent-tools:** keep the mode entry kind inside its module ([5b2d2b6](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/5b2d2b621a705534778fdb58cac7e55c02489e12))
+
+
+### Features
+
+* **agent-tools:** hold a skill description to 250 characters, or 400 ([120891b](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/120891bcaf922910f8f0d6caa3c73b60eb71bcba))
+
 ## [1.201.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.201.0...v1.201.1) (2026-12-03)
 
 # [1.201.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.200.0...v1.201.0) (2026-12-03)
