@@ -1,3 +1,17 @@
+# [1.200.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.199.1...v1.200.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **skills:** make the folded Parallax cases and counts true for one skill ([4cabc50](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/4cabc507204814be2531d8d5beafe4b37af09595))
+
+
+### Features
+
+* **skills:** finish the Parallax fold as one skill with stages ([9f08f36](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/9f08f3670efa3ab0e1526c95980a8a80fe0fdddd))
+* **skills:** fold the eight Parallax members into one skill ([9263d23](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/9263d233ff11e2343c4d41cfda8082d561ee4b7e))
+* **skills:** remove the remaining names of the nine-skill shape ([93eb2e2](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/93eb2e26fcaf914269585aaa6190b5b68297b109))
+
 ## [1.199.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.199.0...v1.199.1) (2026-12-03)
 
 # [1.199.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.198.0...v1.199.0) (2026-12-03)
