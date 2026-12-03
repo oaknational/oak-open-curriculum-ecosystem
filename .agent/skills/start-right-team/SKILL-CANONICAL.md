@@ -908,6 +908,14 @@ Only one agent owns the full session handoff unless the owner says otherwise.
 In team sessions this is normally the controller or the agent explicitly named
 as closeout owner.
 
+**Director closeout runs before the final coordination merge**
+([PDR-064](../../practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
+§Director-session closeout obligations; owner-standing, 2026-06-12). At every
+Director closeout the Director runs `checkpoint` with its full session handoff
+and `graduate`, and runs both before merging the final coordination-branch pull
+request, so their writes ride that pull request and do not force a further one.
+The Director session is not closed until that pull request is merged.
+
 Every participating agent must close their own team presence explicitly before
 leaving the session, even when they did not own the full handoff. At minimum,
 they tell the other agents that their session is complete, name whether any

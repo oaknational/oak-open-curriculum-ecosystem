@@ -43,9 +43,9 @@ decision-input computed.
 
 ## Acceptance criteria (each with a proof — required)
 
-- One canonical home for the session contract; the prompt file points
-  and carries no second copy — `repo-safe`: link validator plus a
-  grep-clean check for duplicated contract text.
+- One canonical home for the session contract, in the `graduate` skill,
+  and no second copy — `repo-safe`: link validator plus a grep-clean
+  check for duplicated contract text.
 - An agent can induct a dedicated consolidation session as a single
   dispatch whose brief needs no session-specific authoring —
   `owner-held`: the first induced session runs end-to-end and its

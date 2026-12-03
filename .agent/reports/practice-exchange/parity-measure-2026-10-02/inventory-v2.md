@@ -102,8 +102,8 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/prompts` | 0 | 1 | 2 | 1 | 4 |
 | `.agent/prompts/agentic-engineering` | 0 | 0 | 0 | 10 | 10 |
 | `.agent/prompts/agentic-engineering/collaboration` | 0 | 0 | 0 | 3 | 3 |
-| `.agent/research/agentic-engineering/collaboration/experiments` | 0 | 0 | 0 | 1 | 1 |
-| `.agent/research/agentic-engineering/collaboration/experiments/E1` | 0 | 0 | 0 | 4 | 4 |
+| `.agent/prompts/agentic-engineering/collaboration/experiments` | 0 | 0 | 0 | 1 | 1 |
+| `.agent/prompts/agentic-engineering/collaboration/experiments/E1` | 0 | 0 | 0 | 4 | 4 |
 | `.agent/prompts/architecture-and-infrastructure` | 0 | 0 | 0 | 1 | 1 |
 | `.agent/prompts/archive` | 0 | 0 | 0 | 30 | 30 |
 | `.agent/prompts/archive/cv` | 0 | 0 | 1 | 0 | 1 |
@@ -574,14 +574,14 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/practice-core/schemas/operator-profile.schema.json` | schema | Practice-wide | different bytes | `.agent/practice-core/schemas` |
 | `.agent/practice-index.md` | bridge index | Repo-local, authored | different bytes | `.agent` |
 | `.agent/prompts/README.md` | prompt | Practice-wide | different bytes | `.agent/prompts` |
-| `.agent/research/agentic-engineering/collaboration/README.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration` |
-| `.agent/research/agentic-engineering/collaboration/experiments/E1/agent-1-orchestrator.md` | prompt | Practice-wide | OCE only | `.agent/research/agentic-engineering/collaboration/experiments/E1` |
-| `.agent/research/agentic-engineering/collaboration/experiments/E1/agent-2-executor.md` | prompt | Practice-wide | OCE only | `.agent/research/agentic-engineering/collaboration/experiments/E1` |
-| `.agent/research/agentic-engineering/collaboration/experiments/E1/brief.md` | prompt | Practice-wide | OCE only | `.agent/research/agentic-engineering/collaboration/experiments/E1` |
-| `.agent/research/agentic-engineering/collaboration/experiments/E1/closure.md` | prompt | Practice-wide | OCE only | `.agent/research/agentic-engineering/collaboration/experiments/E1` |
-| `.agent/research/agentic-engineering/collaboration/experiments/README.md` | prompt | Practice-wide | OCE only | `.agent/research/agentic-engineering/collaboration/experiments` |
-| `.agent/research/agentic-engineering/collaboration/falsification-criteria.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration` |
-| `.agent/research/agentic-engineering/collaboration/hypothesis.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration` |
+| `.agent/prompts/agentic-engineering/collaboration/README.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration` |
+| `.agent/prompts/agentic-engineering/collaboration/experiments/E1/agent-1-orchestrator.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration/experiments/E1` |
+| `.agent/prompts/agentic-engineering/collaboration/experiments/E1/agent-2-executor.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration/experiments/E1` |
+| `.agent/prompts/agentic-engineering/collaboration/experiments/E1/brief.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration/experiments/E1` |
+| `.agent/prompts/agentic-engineering/collaboration/experiments/E1/closure.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration/experiments/E1` |
+| `.agent/prompts/agentic-engineering/collaboration/experiments/README.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration/experiments` |
+| `.agent/prompts/agentic-engineering/collaboration/falsification-criteria.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration` |
+| `.agent/prompts/agentic-engineering/collaboration/hypothesis.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering/collaboration` |
 | `.agent/prompts/agentic-engineering/comms-corpus-research-session.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering` |
 | `.agent/prompts/agentic-engineering/corpus-generalisation-review-session.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering` |
 | `.agent/prompts/agentic-engineering/dedicated-consolidation-session.md` | prompt | Practice-wide | OCE only | `.agent/prompts/agentic-engineering` |

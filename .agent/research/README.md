@@ -15,7 +15,6 @@
 | **Reports** | `.agent/reports/` | Promoted | Stable audits and formal syntheses once promoted |
 | **Reference** | `.agent/reference/` | Curated library | Owner-vetted, evergreen read-to-learn material — promotion-gated per [PDR-032](../practice-core/decision-records/PDR-032-reference-tier-as-curated-library.md) |
 | **Plans** | `.agent/plans/` | Ephemeral | Track work in progress, acceptance criteria |
-| **Prompts** | `.agent/prompts/` | Entry points | Start new sessions with context |
 | **Experience** | `.agent/experience/` | Reflections | Metacognitive learnings |
 
 **Key principle**: When a plan discovers something valuable, that discovery should be recorded in research. Plans can be archived; research persists.

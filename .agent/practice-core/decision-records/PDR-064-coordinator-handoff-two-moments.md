@@ -275,8 +275,8 @@ At every Director/coordinator session closeout, the closing holder runs
 the host's FULL lightweight-handoff workflow AND its deep-consolidation
 workflow BEFORE landing the final coordination change set; the session is
 not closed until that change set lands. (Owner-standing direction,
-2026-06-12; the host's team-session-opener surface is the operational
-home — this clause is the portable contract it realises.)
+2026-06-12; the host's team-start skill is the operational home, in its
+closeout contract — this clause is the portable contract it realises.)
 
 What a succession record transmits is where Director tenures fail. Five
 Directors in about fifty hours left five error signatures, each a failure

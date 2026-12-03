@@ -13,6 +13,10 @@ tag in both repositories; the other repository's slug is never written here
   "I would be entirely happy if after the next turn we did not have a prompts directory any
   more". The directory is removed here and the row with it. Session entry is carried by
   skills, plans and the continuity surfaces, which the map already lists.
+- **One pointer moved.** PDR-064 §Director-session closeout obligations named the host's
+  team-session-opener surface as the clause's operational home. Here that surface was a
+  prompt, now removed; the clause's operational home is the team-start skill's closeout
+  contract, and the record says so. The portable contract is unchanged.
 - **What a receiving repository does:** nothing. The row described a local adaptation and
   was never a Practice requirement. A repository that keeps its own prompt directory keeps
   its own row.
