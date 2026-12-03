@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "status": "evaluation-ready",
   "empirical_validation": "not-yet-validated",
-  "description": "A portable, multi-scale, plural, artifact-mediated collection of agent skills for inquiry, experimental design, synthesis, decision, assurance, and recursively governed learning.",
+  "description": "A portable, multi-scale, plural, artifact-mediated agent skill for inquiry, experimental design, synthesis, decision, assurance, and recursively governed learning.",
   "canonical_surface": ".agent",
   "vendor_adapters_included": false,
   "memory_owner": "embedding-practice",
@@ -74,36 +74,44 @@
   ],
   "stages": [
     {
-      "name": "parallax-frame",
-      "path": "../stages/framing.md"
+      "name": "parallax",
+      "stage": "frame",
+      "path": "../stages/frame.md"
     },
     {
-      "name": "parallax-design-inquiry",
-      "path": "../stages/inquiry-design.md"
+      "name": "parallax",
+      "stage": "design-inquiry",
+      "path": "../stages/design-inquiry.md"
     },
     {
-      "name": "parallax-design-experiment",
-      "path": "../stages/experimental-design.md"
+      "name": "parallax",
+      "stage": "design-experiment",
+      "path": "../stages/design-experiment.md"
     },
     {
-      "name": "parallax-product-experiment",
+      "name": "parallax",
+      "stage": "product-experiment",
       "path": "../stages/product-experiment.md"
     },
     {
-      "name": "parallax-synthesise",
-      "path": "../stages/synthesis.md"
+      "name": "parallax",
+      "stage": "synthesise",
+      "path": "../stages/synthesise.md"
     },
     {
-      "name": "parallax-decide",
-      "path": "../stages/decision.md"
+      "name": "parallax",
+      "stage": "decide",
+      "path": "../stages/decide.md"
     },
     {
-      "name": "parallax-audit",
+      "name": "parallax",
+      "stage": "audit",
       "path": "../stages/audit.md"
     },
     {
-      "name": "parallax-learn",
-      "path": "../stages/learning.md"
+      "name": "parallax",
+      "stage": "learn",
+      "path": "../stages/learn.md"
     }
   ]
 }

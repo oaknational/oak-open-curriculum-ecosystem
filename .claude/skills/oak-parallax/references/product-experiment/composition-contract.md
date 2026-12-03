@@ -1,6 +1,6 @@
 # Product experiment composition contract
 
-Use this contract whenever the Product Experiment Protocol composes with a general Experimental Design or is invoked without that sibling.
+Use this contract whenever the Product Experiment Protocol composes with a general Experimental Design or is run without the `design-experiment` stage.
 
 ## Authority
 
@@ -53,8 +53,8 @@ If a shared field must change, amend the general protocol, increment `protocol_r
 
 ## Template references
 
-`template_ref` identifies the local product template. `general_base_contract` is a logical contract identifier, not a dependency path. Both skills remain independently usable.
+`template_ref` identifies the local product template. `general_base_contract` is a logical contract identifier, not a dependency path. Both stages remain independently usable.
 
 ## Safe degradation
 
-If no general skill or base artifact is available, retain `standalone-product`. Complete the full minimum design, including any cluster contract or quasi-experimental identification contract. Mark work blocked or provisional when specialist depth is unavailable; never claim that the absent sibling reviewed it.
+If no general design or base artifact is available, retain `standalone-product`. Complete the full minimum design, including any cluster contract or quasi-experimental identification contract. Mark work blocked or provisional when specialist depth is unavailable; never claim that the `design-experiment` stage reviewed it.

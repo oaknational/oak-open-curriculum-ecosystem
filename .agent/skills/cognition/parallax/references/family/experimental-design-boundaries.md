@@ -12,12 +12,12 @@ licensing: host-repository-governs
 
 ## Decision
 
-Both general experimental design and digital product/service experimentation are first-class skills in the Parallax collection:
+Both general experimental design and digital product/service experimentation are first-class stages of the Parallax skill:
 
-- `parallax-design-experiment` is the domain-general experimental-design capability.
-- `parallax-product-experiment` specialises and overlays it for digital products and services, including but not limited to A/B testing.
+- The `design-experiment` stage is the domain-general experimental-design capability.
+- The `product-experiment` stage specialises and overlays it for digital products and services, including but not limited to A/B testing.
 
-They are also designed to compose with external specialist skills. Membership in the collection does not claim exhaustive expertise.
+They are also designed to compose with external specialist skills. Being a stage of the skill does not claim exhaustive expertise.
 
 ## Why general experimental design is internal
 
@@ -31,11 +31,11 @@ Experimentation operationalises several central Parallax commitments:
 - connecting conclusions to decisions and world-return outcomes;
 - learning whether method selection worked.
 
-If experimental design were only an external executor, the collection would hand off at precisely the boundary where estimands, validity, ethics, power/precision, analysis, and decision relevance must stay connected.
+If experimental design were only an external executor, the skill would hand off at precisely the boundary where estimands, validity, ethics, power/precision, analysis, and decision relevance must stay connected.
 
 ## General experimental-design scope
 
-`parallax-design-experiment` covers, proportionately:
+The `design-experiment` stage covers, proportionately:
 
 - decision, question, hypothesis, theory, mechanism, and alternative alignment;
 - target population, intervention/condition, outcome, contrast, time horizon, and intercurrent events;
@@ -63,7 +63,7 @@ Power answers a conditional question: given a design, model, effect, variance or
 - the experiment is ethical;
 - a thresholded significance result deserves action.
 
-The skill therefore considers power alongside precision, interval width, smallest effect of substantive interest, expected information, decision loss, feasibility, uncertainty in nuisance parameters, design effects, and simulation. Sensitivity curves are generally more informative than one optimistic sample-size number.
+The stage therefore considers power alongside precision, interval width, smallest effect of substantive interest, expected information, decision loss, feasibility, uncertainty in nuisance parameters, design effects, and simulation. Sensitivity curves are generally more informative than one optimistic sample-size number.
 
 ```mermaid
 flowchart LR
@@ -85,7 +85,7 @@ flowchart LR
 
 The diagram shows power as one coupled design component, not the centre or terminus of experimental reasoning.
 
-## Why product experimentation is a separate internal skill
+## Why product experimentation is a separate stage
 
 Digital product and service experiments have a recognisable direct invocation surface—A/B tests, feature flags, staged rollouts, funnel changes, messaging trials, online controlled experiments—and a recurring cluster of specialist hazards:
 
@@ -99,19 +99,19 @@ Digital product and service experiments have a recognisable direct invocation su
 - feature-flag rollout, rollback, experiment exposure, and long-term adoption are coupled engineering concerns;
 - experiments serve decisions and theories of change, not merely metric optimisation.
 
-Those concerns justify a separately discoverable skill rather than a long conditional appendix inside general experimental design.
+Those concerns justify a separately enterable stage rather than a long conditional appendix inside general experimental design.
 
-## Relationship between the two skills
+## Relationship between the two stages
 
 ```mermaid
 flowchart TB
-    F[parallax-frame]
-    I[parallax-design-inquiry]
-    E[parallax-design-experiment]
-    P[parallax-product-experiment]
+    F[frame]
+    I[design-inquiry]
+    E[design-experiment]
+    P[product-experiment]
     EXT[External analytics, engineering,<br/>statistics, accessibility and domain skills]
-    S[parallax-synthesise]
-    A[parallax-audit]
+    S[synthesise]
+    A[audit]
 
     F --> I
     I -->|intervention is justified| E
@@ -124,13 +124,13 @@ flowchart TB
     A -. challenges .-> P
 ```
 
-`parallax-product-experiment` can be invoked directly for routine digital experimentation. It SHOULD co-activate or hand off to `parallax-design-experiment` when general design depth is material: complex clustering, adaptive or sequential methods, weak identification, power/precision sensitivity, unusual interference, quasi-experimental inference, high stakes, or contested estimands.
+The `product-experiment` stage can be invoked directly for routine digital experimentation. It SHOULD co-activate or hand off to the `design-experiment` stage when general design depth is material: complex clustering, adaptive or sequential methods, weak identification, power/precision sensitivity, unusual interference, quasi-experimental inference, high stakes, or contested estimands.
 
-Conversely, the general skill SHOULD invoke or hand off to the product skill when a digital service requires exposure logic, product telemetry, guardrails, rollout, or product decision semantics.
+Conversely, the general stage SHOULD hand off to the product stage when a digital service requires exposure logic, product telemetry, guardrails, rollout, or product decision semantics.
 
 ### Typed overlay when composed
 
-When both skills are active, the Product Experiment Protocol is a typed overlay on a referenced general Experimental Design. It adds product-specific exposure, telemetry, feature-flag, guardrail, rollout, decision, and long-term monitoring fields; it does not copy or silently replace the base estimand, design assumptions, power/precision work, or analysis plan.
+When both stages are active, the Product Experiment Protocol is a typed overlay on a referenced general Experimental Design. It adds product-specific exposure, telemetry, feature-flag, guardrail, rollout, decision, and long-term monitoring fields; it does not copy or silently replace the base estimand, design assumptions, power/precision work, or analysis plan.
 
 The overlay MUST record:
 
@@ -143,11 +143,11 @@ The overlay MUST record:
 
 No semantically material field may have two unranked sources of truth. By default, the base design remains authoritative for estimand, design family, assignment, causal assumptions, power/precision, and general analysis; the overlay is authoritative for digital exposure, telemetry, feature flags, product guardrails, rollout/rollback, and product decision integration. A justified protocol may alter that division through an explicit versioned crosswalk.
 
-If the product skill enters directly, it may initialise a minimal embedded general design for a routine case or hand off to `parallax-design-experiment`. Once a separate base design exists, the overlay references it rather than creating competing sources of truth.
+If the product stage is entered directly, it may initialise a minimal embedded general design for a routine case or hand off to the `design-experiment` stage. Once a separate base design exists, the overlay references it rather than creating competing sources of truth.
 
 ## Product experimentation is broader than A/B testing
 
-The skill covers controlled and uncontrolled evidential strategies including:
+The stage covers controlled and uncontrolled evidential strategies including:
 
 - A/B/n and factorial experiments;
 - switchback, cluster, geographic, and stepped rollout designs;
@@ -165,7 +165,7 @@ Every protocol MUST discriminate its `design_family`, at least among `randomized
 
 ## Internal versus external boundary
 
-The Parallax skills own the **inquiry contract**. External skills may supply deeper technical execution.
+The two Parallax stages own the **inquiry contract**. External skills may supply deeper technical execution.
 
 | Internal responsibility | Complementary external responsibility |
 |---|---|
@@ -190,15 +190,15 @@ Designing or critiquing an experiment does not authorise:
 - recruiting participants;
 - overriding an ethics, legal, accessibility, security, or governance gate.
 
-The skill ends at an honest readiness state unless the user and environment separately authorise execution.
+The stage ends at an honest readiness state unless the user and environment separately authorise execution.
 
 ## Evaluation implications
 
-The two skills need both local and collection tests:
+The two stages need both their own cases and cross-stage tests:
 
 - general design should trigger for power, estimands, controls, quasi-experiments, and design critique;
 - product design should trigger for A/B, feature-flag, metric, exposure, rollout, and digital-service cases;
-- routine A/B prompts should select the product skill without unnecessarily loading the general skill;
+- routine A/B prompts should select the product stage without unnecessarily reading the general stage;
 - complex product experiments should co-activate both;
 - neither should trigger for a simple descriptive dashboard request;
 - both should reject “just calculate power” when essential assumptions or a meaningful estimand are absent;

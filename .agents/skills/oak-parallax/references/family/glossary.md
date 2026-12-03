@@ -26,7 +26,7 @@ A conceptual coordinate system: primitives, constructs, units, boundaries, relat
 A first-class claim connecting scale regions through an aggregation, disaggregation, transport, mechanism, or transformation rule with evidence, assumptions, uncertainty, validity, and defeaters.
 
 **Capability graph**  
-The enduring guarded, typed, cyclic network of skills and admissible relationships from which bounded runs are selected.
+The enduring guarded, typed, cyclic network of stages and admissible relationships from which bounded runs are selected.
 
 **Composite execution**  
 Methods intentionally integrated into one design, usually with declared sequencing or mutual constraint.
@@ -56,7 +56,7 @@ The precisely defined target quantity an experiment or causal analysis intends t
 A claim-relevant observation with provenance, transformation, scale, basis, relevance, quality, uncertainty, and dependence.
 
 **Guard**  
-An observable or assessable condition controlling whether a graph transition or skill hand-off is eligible.
+An observable or assessable condition controlling whether a graph transition or stage hand-off is eligible.
 
 **Inquiry Charter**  
 The inquiry's purpose, intended impact, questions, claim types, stakeholders, authority, constraints, scales, budget, alternatives, stopping, defeaters, and reopening conditions.
@@ -65,7 +65,7 @@ The inquiry's purpose, intended impact, questions, claim types, stakeholders, au
 An immutable version of the inquiry state. Reopening creates a new revision rather than overwriting causal history.
 
 **Invocation grammar**  
-The collection-wide routing surface formed by skill names, descriptions, admission criteria, exclusions, composition rules, and hand-offs.
+The routing surface formed by the skill's name and description, its routing section, each stage's admission criteria, exclusions, composition rules, and hand-offs.
 
 **Learning Signal**  
 A bounded, evidence-linked observation about an outcome, surprise, failure, success, routing choice, or method performance emitted for host Practice handling. It is not yet policy.

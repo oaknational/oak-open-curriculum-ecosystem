@@ -1,13 +1,13 @@
 # Parallax Audit
 
-Treat the directory containing this file as the skill root. Produce an audit; do not silently repair
+The skill root is two directories above this file. Produce an audit; do not silently repair
 the target unless the user separately authorises changes.
 
 ## Load conditionally
 
-- Read [references/audit-protocol.md](../audit/audit-protocol.md) for the complete audit matrix.
-- Read [references/parallax-contract.md](../audit/parallax-contract.md) when the target uses
-  Parallax artifacts, scale/basis terminology, or another Parallax skill.
+- Read [references/audit/audit-protocol.md](../audit/audit-protocol.md) for the complete audit matrix.
+- Read [references/audit/parallax-contract.md](../audit/parallax-contract.md) when the target uses
+  Parallax artifacts, scale/basis terminology, or another Parallax stage.
 - Use [assets/audit-report.yaml](../../assets/audit-report.yaml) when a durable report is appropriate.
 
 Populate the shared artifact envelope with exact audited artifact revisions, producing skill version,
@@ -20,8 +20,9 @@ provenance, validity domain, defeaters, and reopen conditions.
    available evidence, and what the audit cannot inspect. Decline ordinary editing requests.
 2. **Declare independence honestly.** Record whether the pass is independent, protected-but-
    correlated, or same-context self-review. Never infer independence from agent count alone. An
-   audit emulated by an orchestrator is always same-context self-review and cannot satisfy an
-   independent-assurance requirement.
+   audit run in the context that produced the work, or emulated by an orchestrator, is always
+   same-context self-review and cannot satisfy an independent-assurance requirement.
+   To give independent assurance, run this stage in a separate context: a subagent, a fresh session, or another reviewer. Give that context this stage file, the references under `references/audit/`, the audit-report template, and the artifacts under audit with the sources they cite. Do not give it the conversation that produced them, the authors' reasoning beyond what the artifacts record, or the conclusion the requester hopes for. Record `independent` only when the context shares none of these; when it shares the model, sources, or tools with the authors, record `protected-but-correlated` and name what is shared. When no separate context can be started, run the audit where you are, record `same-context-self-review`, and say that independent assurance is still owed.
 3. **Reconstruct missing context.** Identify the question, decision, claim set, frames, basis,
    multidimensional scales, method passes, revisions, and provenance. Mark missing inputs; do not
    invent them.

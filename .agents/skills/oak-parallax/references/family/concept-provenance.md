@@ -14,7 +14,7 @@ licensing: host-repository-governs
 
 Parallax is a synthesis and operational formulation, not a claim to have invented methodological pluralism, multi-scale analysis, triangulation, experimental design, systems thinking, reflective practice, or meta-learning. Its inherited components have long and diverse intellectual histories.
 
-The contribution developed in the originating conversation is the particular architecture that connects those components into an agent-usable, artifact-mediated, recursively evaluable collection. At v0.1.0 this is a design hypothesis: coherent and evaluation-ready, not empirically validated and not a claim of philosophical priority.
+The contribution developed in the originating conversation is the particular architecture that connects those components into an agent-usable, artifact-mediated, recursively evaluable skill. At v0.1.0 this is a design hypothesis: coherent and evaluation-ready, not empirically validated and not a claim of philosophical priority.
 
 ## Inherited foundations
 
@@ -65,7 +65,7 @@ Strict orthogonality rarely has a defensible metric in conceptual spaces. Parall
 - A **Bridge Claim** makes movement between scale regions a first-class evidential object.
 - A **Crosswalk Claim** makes translation between bases/decompositions a first-class, potentially partial, asymmetric, lossy, or impossible mapping.
 
-The underlying problems of aggregation, transport, construct mapping, and incommensurability are inherited; making these reusable artifact types across every agent skill is a Parallax operationalisation.
+The underlying problems of aggregation, transport, construct mapping, and incommensurability are inherited; making these reusable artifact types across every stage is a Parallax operationalisation.
 
 ### 5. Synthesis through an Epistemic Profile
 
@@ -77,7 +77,7 @@ Reflective and pragmatic traditions connect ideas to consequences. Parallax make
 
 ### 7. Cyclic capability network that generates run DAGs
 
-The reusable collection is a guarded cyclic network because evidence, audit, action, and outcomes can reopen earlier work. One inquiry revision materialises as a bounded DAG, and provenance is append-only. Thus:
+The reusable skill is a guarded cyclic network because evidence, audit, action, and outcomes can reopen earlier work. One inquiry revision materialises as a bounded DAG, and provenance is append-only. Thus:
 
 > Parallax is not a DAG; it generates DAGs.
 
@@ -85,11 +85,11 @@ This reconciles recursive epistemic semantics with reproducible execution and ca
 
 ### 8. Invocation grammar as part of epistemology
 
-Agent Skills descriptions jointly determine whether a method enters the agent's context. Parallax therefore treats skill invocation, co-activation, inhibition, depth selection, and missed activation as methodological choices subject to L1/L2 learning—not merely package metadata.
+A skill's description determines whether a method enters the agent's context. Parallax therefore treats skill and stage invocation, co-activation, inhibition, depth selection, and missed activation as methodological choices subject to L1/L2 learning—not merely package metadata.
 
-### 9. Artifact-mediated skill federation
+### 9. Artifact-mediated stage composition
 
-The combination of one orchestrating facade, independently discoverable sibling skills, typed artifacts, guarded hand-offs, direct entry, and Practice-owned memory is the proposed portable topology. It separates:
+The combination of one skill with an orchestrator, stages that can each be entered on their own, typed artifacts, guarded hand-offs, direct entry, and Practice-owned memory is the proposed portable topology. It separates:
 
 - flat standards-level discovery;
 - cyclic capability semantics;

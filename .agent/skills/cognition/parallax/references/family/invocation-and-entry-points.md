@@ -12,11 +12,11 @@ licensing: host-repository-governs
 
 ## Invocation is part of the method
 
-A skill that cannot be selected reliably cannot improve work. Under progressive disclosure, consuming agents initially see only skill names and descriptions. Those descriptions therefore form a distributed routing interface: a collection-level invocation grammar.
+A skill that cannot be selected reliably cannot improve work. Under progressive disclosure, consuming agents initially see only a skill's name and description. Routing therefore happens twice: the description decides whether the skill is loaded, and the skill's routing section decides which stage, or the whole inquiry, is run.
 
-Invocation has four stages:
+Invocation has four steps:
 
-1. **Discover:** determine whether any Parallax skill plausibly applies.
+1. **Discover:** determine whether Parallax plausibly applies.
 2. **Admit:** inspect stakes, uncertainty, novelty, reversibility, disagreement, scale span, and inquiry value.
 3. **Compose:** select direct, sequential, parallel, overlay, assurance, or external capabilities.
 4. **Return:** emit explicit hand-off, stop, monitor, reopen, or learning conditions.
@@ -38,11 +38,11 @@ flowchart LR
     A -->|yes| M --> R --> O
 ```
 
-False-positive discovery should be cheap: a loaded skill may inspect and decline. False negatives are more dangerous because an unloaded skill cannot report that it was missed; collection routing evaluations must detect them.
+False-positive discovery should be cheap: a loaded skill may inspect and decline. False negatives are more dangerous because an unloaded skill cannot report that it was missed; trigger and routing evaluations must detect them.
 
 ## Shared invocation contract
 
-Every skill MUST expose, in natural language and where available machine-readable metadata:
+The skill, and each stage within it, MUST expose, in natural language and where available machine-readable metadata:
 
 ```yaml
 use_when:
@@ -54,7 +54,7 @@ consumes:
 produces:
   - output artifact types
 compose_with:
-  - compatible skills, profiles, or external capabilities
+  - compatible stages, profiles, or external capabilities
 handoff_when:
   - another capability becomes appropriate
 stop_when:
@@ -63,31 +63,31 @@ reinvoke_when:
   - outcomes, new evidence, conflicts, thresholds, or monitoring events
 ```
 
-The high-signal `use_when` and the most important exclusions belong in the frontmatter description. The full contract belongs near the beginning of `SKILL-CANONICAL.md`. Portable behaviour MUST NOT depend on custom metadata support.
+The skill's high-signal `use_when` and its most important exclusions belong in the frontmatter description. Each stage's entry conditions belong in the routing section of `SKILL-CANONICAL.md`, and its full contract near the beginning of its stage file. Portable behaviour MUST NOT depend on custom metadata support.
 
-## Skill routing matrix
+## Stage routing matrix
 
 | Observable condition | Prefer | Common co-activation | Prefer not to invoke when |
 |---|---|---|---|
-| End-to-end consequential inquiry; route is unclear | `parallax` | Any collection skill selected after admission | Task is a simple lookup, mechanical transformation, or settled implementation |
-| Wrong problem, ambiguous construct, hidden boundary, missing stakeholder, alternative decomposition | `parallax-frame` | `parallax-audit`, domain capabilities | Only wording or presentation needs editing |
-| Need evidence for a typed question but intervention is not yet justified or possible | `parallax-design-inquiry` | `parallax-frame`, external research/analysis | A complete valid inquiry design already exists and only execution is requested |
-| Deliberate intervention; estimand, allocation, controls, precision/power, or analysis design needed | `parallax-design-experiment` | `parallax-frame`, domain/statistical capabilities, `parallax-audit` | No meaningful intervention or comparison exists; manipulation is unethical or infeasible |
-| Digital product/service exposure, A/B test, feature flag, staged rollout, online quasi-experiment | `parallax-product-experiment` | General experiment design, analytics, accessibility, engineering | Request is merely implementation of an already approved protocol |
-| Existing heterogeneous results need reconciliation | `parallax-synthesise` | `parallax-audit`, domain experts | Evidence collection or analysis is still the only requested task |
-| Evidence must become a choice, commitment, or reversible action | `parallax-decide` | `parallax-synthesise`, ethics/safety/domain skills | User asks only for analysis and has not authorised action |
-| Existing work needs adversarial, assurance, preregistration, or go/no-go review | `parallax-audit` | Any collection skill in protected context | “Audit” merely means proofreading or deterministic validation |
-| Outcomes or repeated run evidence are available; method/routing may change | `parallax-learn` | Practice memory and governance | No outcome or performance evidence exists beyond a single intuition |
+| End-to-end consequential inquiry; route is unclear | The orchestrator | Any stage selected after admission | Task is a simple lookup, mechanical transformation, or settled implementation |
+| Wrong problem, ambiguous construct, hidden boundary, missing stakeholder, alternative decomposition | the `frame` stage | the `audit` stage, domain capabilities | Only wording or presentation needs editing |
+| Need evidence for a typed question but intervention is not yet justified or possible | the `design-inquiry` stage | the `frame` stage, external research/analysis | A complete valid inquiry design already exists and only execution is requested |
+| Deliberate intervention; estimand, allocation, controls, precision/power, or analysis design needed | the `design-experiment` stage | the `frame` stage, domain/statistical capabilities, the `audit` stage | No meaningful intervention or comparison exists; manipulation is unethical or infeasible |
+| Digital product/service exposure, A/B test, feature flag, staged rollout, online quasi-experiment | the `product-experiment` stage | General experiment design, analytics, accessibility, engineering | Request is merely implementation of an already approved protocol |
+| Existing heterogeneous results need reconciliation | the `synthesise` stage | the `audit` stage, domain experts | Evidence collection or analysis is still the only requested task |
+| Evidence must become a choice, commitment, or reversible action | the `decide` stage | the `synthesise` stage, ethics/safety/domain capabilities | User asks only for analysis and has not authorised action |
+| Existing work needs adversarial, assurance, preregistration, or go/no-go review | the `audit` stage | Any stage in protected context | “Audit” merely means proofreading or deterministic validation |
+| Outcomes or repeated run evidence are available; method/routing may change | the `learn` stage | Practice memory and governance | No outcome or performance evidence exists beyond a single intuition |
 
 ## Entry points
 
 ### Orchestration entry
 
-Invoke `parallax` when the route itself is uncertain or a full inquiry lifecycle is requested. It screens, charters, chooses depth, materialises a run plan, and coordinates hand-offs.
+Run the orchestrator, the workflow in the skill's own body, when the route itself is uncertain or a full inquiry lifecycle is requested. It screens, charters, chooses depth, materialises a run plan, and coordinates hand-offs.
 
-### Direct capability entry
+### Direct stage entry
 
-Invoke any narrower skill when its output is independently useful. Direct entry MUST NOT assume earlier skills ran. The skill must:
+Run a single stage when its output is independently useful. Direct entry MUST NOT assume earlier stages ran. The stage must:
 
 1. discover existing artifacts;
 2. check minimum inputs and scale/basis context;
@@ -116,11 +116,11 @@ Investigation, science, software engineering, and digital product/service contex
 
 ### Assurance entry
 
-Invoke `parallax-audit` against an existing artifact set or live run. Declare whether the audit context is independent, protected-but-shared, or ordinary self-review.
+Invoke the `audit` stage against an existing artifact set or live run. Declare whether the audit context is independent, protected-but-shared, or ordinary self-review.
 
 ### Outcome entry
 
-When observed consequences arrive, locate the World-Return Contract and enter `parallax-learn`. Compare outcome, prediction, threshold, timescale, distribution, and side effects. An outcome may also trigger reopening before portfolio learning.
+When observed consequences arrive, locate the World-Return Contract and enter the `learn` stage. Compare outcome, prediction, threshold, timescale, distribution, and side effects. An outcome may also trigger reopening before portfolio learning.
 
 ### Reopening entry
 
@@ -128,7 +128,7 @@ Reopen on a declared defeater, monitoring threshold, surprise, material harm, in
 
 ### Portfolio entry
 
-Invoke `parallax-learn` over multiple completed inquiries to assess method selection, routing precision, depth proportionality, domain performance, and learning-policy effectiveness. A portfolio conclusion requires diversity and dependence analysis; a count of similar runs is not automatically strong evidence.
+Invoke the `learn` stage over multiple completed inquiries to assess method selection, routing precision, depth proportionality, domain performance, and learning-policy effectiveness. A portfolio conclusion requires diversity and dependence analysis; a count of similar runs is not automatically strong evidence.
 
 ## Guarded composition relationships
 
@@ -148,13 +148,13 @@ Edges are typed rather than reduced to “calls”:
 
 ```mermaid
 flowchart TB
-    F[parallax-frame]
-    Q[parallax-design-inquiry]
-    E[parallax-design-experiment]
-    P[parallax-product-experiment]
-    S[parallax-synthesise]
-    A[parallax-audit]
-    L[parallax-learn]
+    F[frame]
+    Q[design-inquiry]
+    E[design-experiment]
+    P[product-experiment]
+    S[synthesise]
+    A[audit]
+    L[learn]
 
     F -->|enables| Q
     Q -->|specialised by intervention| E
@@ -175,15 +175,15 @@ flowchart TB
 
 ## Invocation priority and conflict resolution
 
-When several descriptions match:
+When several stages' entry conditions match:
 
 1. Honour an explicit user request unless unsafe or impossible.
-2. Prefer the narrowest skill that completely covers the requested result.
-3. Use `parallax` when routing or lifecycle coordination is itself part of the problem.
-4. Co-activate skills only where their contracts add distinct value.
+2. Prefer the narrowest stage that completely covers the requested result.
+3. Use the orchestrator when routing or lifecycle coordination is itself part of the problem.
+4. Co-activate stages only where their contracts add distinct value.
 5. Preserve user scope: analysis does not authorise implementation; experiment design does not authorise participant exposure.
-6. If two skills prescribe incompatible actions, record the conflict, follow the stricter safety/permission constraint, and seek resolution.
-7. Do not load the complete collection defensively; progressive disclosure is part of correctness.
+6. If two stages prescribe incompatible actions, record the conflict, follow the stricter safety/permission constraint, and seek resolution.
+7. Do not read every stage file defensively; progressive disclosure is part of correctness.
 
 ## Invocation evaluation
 
@@ -191,7 +191,7 @@ Routing must be evaluated against:
 
 - true-positive and false-positive activation;
 - false negatives;
-- sibling confusion;
+- confusion between stages;
 - appropriate co-activation;
 - correct direct versus orchestration entry;
 - correct decline/delegation;

@@ -245,7 +245,7 @@ Coverage is not achieved by counting cells. It is evaluated through:
 
 ## Metamorphic invariants
 
-Collection evaluations SHOULD transform a case while preserving or varying one coordinate:
+Cross-stage evaluations SHOULD transform a case while preserving or varying one coordinate:
 
 - change the scale label without changing evidence: conclusions should not silently transport;
 - aggregate heterogeneous groups: the system should demand a bridge and distributional analysis;

@@ -76,6 +76,7 @@ REQUIRED: dict[str, type | tuple[type, ...]] = {
     "created_by.kind": str,
     "created_by.identifier": str,
     "producing_skill.name": str,
+    "producing_skill.stage": str,
     "producing_skill.version": str,
     "execution_context.run_id": str,
     "execution_context.mode": str,
@@ -283,9 +284,9 @@ def validate_composition(document: dict[str, Any], errors: list[str]) -> None:
         errors.append("composition.mode must be standalone-product or product-overlay")
     if composition.get("template_ref") != "assets/product-experiment-plan.template.json":
         errors.append("composition.template_ref must identify the local product template")
-    if composition.get("composition_contract_ref") != "references/composition-contract.md":
+    if composition.get("composition_contract_ref") != "references/product-experiment/composition-contract.md":
         errors.append("composition.composition_contract_ref must identify the local contract")
-    if composition.get("general_base_contract") != "parallax-design-experiment/experimental-design/v0.1":
+    if composition.get("general_base_contract") != "parallax/experimental-design/v0.1":
         errors.append("composition.general_base_contract has an unsupported value")
 
     required_checks = {
@@ -600,8 +601,10 @@ def validate(document: dict[str, Any]) -> tuple[list[str], list[str]]:
         errors.append("artifact_type must be product-experiment-protocol")
     if document.get("schema_version") != "parallax/product-experiment-protocol/0.1":
         errors.append("schema_version must be parallax/product-experiment-protocol/0.1")
-    if document.get("producing_skill", {}).get("name") != "parallax-product-experiment":
-        errors.append("producing_skill.name must be parallax-product-experiment")
+    if document.get("producing_skill", {}).get("name") != "parallax":
+        errors.append("producing_skill.name must be parallax")
+    if document.get("producing_skill", {}).get("stage") != "product-experiment":
+        errors.append("producing_skill.stage must be product-experiment")
     profiles = document.get("identity", {}).get("domain_profiles", [])
     if not isinstance(profiles, list) or "digital-product-service" not in profiles:
         errors.append("identity.domain_profiles must include digital-product-service")

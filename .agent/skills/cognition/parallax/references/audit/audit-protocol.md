@@ -52,8 +52,8 @@ flowchart TB
   record of what was searched; an unavailable source is not a negative result.
 - Where the target is a cited report, reopen the cited source for each claim that drives the conclusion and
   check that it supports the exact wording; check that no claim rests on a corrected or superseded source;
-  recompute each consequential derived figure from its cited inputs (`parallax-synthesise`,
-  `references/synthesis/reader-report.md` §Verify the finished report).
+  recompute each consequential derived figure from its cited inputs (the `synthesise` stage,
+  `references/synthesise/reader-report.md` §Verify the finished report).
 - Where intended reliance depends on a consequential transformation, reconstruct what the target
   asserts or guarantees, and what material inferences it reasonably supports. Compare these with the
   evidence, specification or state it derives from.
@@ -67,8 +67,8 @@ flowchart TB
 - Check whether uncertainty is multidimensional: support, sensitivity, transportability,
   measurement, model, ethical and operational uncertainty may differ.
 - Identify live alternatives, defeaters, and conditions under which the conclusion changes.
-- Apply the consequential-transformation procedure (`parallax-synthesise`,
-  `references/synthesis/synthesis-method.md` §Consequential transformations) adversarially: probe for lost distinctions, hidden dependence, changed conditions or unsupported
+- Apply the consequential-transformation procedure (the `synthesise` stage,
+  `references/synthesise/synthesis-method.md` §Consequential transformations) adversarially: probe for lost distinctions, hidden dependence, changed conditions or unsupported
   strengthening between inputs, intermediate results and the target actually relied on. Accept
   explicit, warranted reinterpretation; literal preservation is not the criterion. Select probes for
   the target's domain and use, without turning every audit into a document review.

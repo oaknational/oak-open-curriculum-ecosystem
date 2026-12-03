@@ -14,21 +14,21 @@ licensing: host-repository-governs
 
 Parallax is reflexive but stateless:
 
-> Skills encode how to observe, challenge, validate, and emit learning signals. The collection supplies cross-skill assurance and improvement procedures. The embedding Practice owns memory, continuity, consolidation, governance, and durable change.
+> Stages encode how to observe, challenge, validate, and emit learning signals. The skill supplies cross-stage assurance and improvement procedures. The embedding Practice owns memory, continuity, consolidation, governance, and durable change.
 
 This separation prevents session residue and one-off anecdotes from becoming hidden doctrine.
 
 | Layer | Responsibility | Must not do |
 |---|---|---|
-| Every skill | Local critique, validation, status, defeaters, reopen/hand-off, learning signal | Claim independent assurance; retain private memory; rewrite itself |
-| `parallax-audit` | Protected adversarial review and blocking findings | Pretend shared-context review is independent |
-| `parallax-learn` | Compare expected/observed, aggregate cases, analyse routing/method performance, propose evaluated changes | Treat one surprising run as a general rule; directly approve changes |
-| Collection evals | Detect false negatives, sibling confusion, interaction effects, regressions, cost | Prove real-world impact from synthetic prompts alone |
+| Every stage | Local critique, validation, status, defeaters, reopen/hand-off, learning signal | Claim independent assurance; retain private memory; rewrite itself |
+| The `audit` stage | Protected adversarial review and blocking findings | Pretend shared-context review is independent |
+| The `learn` stage | Compare expected/observed, aggregate cases, analyse routing/method performance, propose evaluated changes | Treat one surprising run as a general rule; directly approve changes |
+| Cross-stage evals | Detect false negatives, confusion between stages, interaction effects, regressions, cost | Prove real-world impact from synthetic prompts alone |
 | Embedding Practice | Durable memory, continuity, distillation, review, versioning, rollback, adapter generation | Silently import provisional findings into permanent policy |
 
-## Reflexive envelope in every skill
+## Reflexive envelope in every stage
 
-Each skill follows a proportionate envelope:
+Each stage follows a proportionate envelope:
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ flowchart LR
 
 The feedback arrow represents a new or amended artifact revision, not erased history.
 
-Every skill ends with one declared status: `validated`, `provisional`, `inconclusive`, `insufficient-evidence`, `declined`, `reopened`, or `superseded`. It explains what the status permits and forbids.
+Every stage ends with one declared status: `validated`, `provisional`, `inconclusive`, `insufficient-evidence`, `declined`, `reopened`, or `superseded`. It explains what the status permits and forbids.
 
 ## Local critique versus independent assurance
 
@@ -73,11 +73,11 @@ When the Oak Practice memory surfaces exist, learning substances route as follow
 | Portable Practice governance | PDR through the host consolidation process |
 | Stable behavioural improvement | Canonical skill, rule, or directive after evaluation and review |
 
-If a surface does not exist, a skill emits a portable memory-intent or Learning Signal. It MUST NOT invent an authoritative host path.
+If a surface does not exist, a stage emits a portable memory-intent or Learning Signal. It MUST NOT invent an authoritative host path.
 
 ## Learning pipeline
 
-The collection instantiates the Practice pattern `capture → distil → graduate → enforce`:
+The skill instantiates the Practice pattern `capture → distil → graduate → enforce`:
 
 ```mermaid
 flowchart LR
@@ -99,7 +99,7 @@ flowchart LR
     H -->|revise or reject| D
 ```
 
-The collection contains no vendor adapters; the diagram shows their place in the embedding repository's wider lifecycle.
+The skill carries no vendor adapter; the diagram shows its place in the embedding repository's wider lifecycle.
 
 ## Three learning levels
 
@@ -111,7 +111,7 @@ Compare claims and predicted consequences with observed outcomes. Update the cur
 
 Assess:
 
-- whether the right skills triggered;
+- whether the skill triggered and the right stages ran;
 - whether depth was proportionate;
 - whether protected passes added differentiated information;
 - whether method assumptions held;
@@ -167,7 +167,7 @@ Do not confuse:
 - **artifact failure:** correct the artifact or schema use;
 - **invocation failure:** propose description/routing change;
 - **method failure:** propose procedural or reference change;
-- **collection failure:** alter composition or graph policy;
+- **composition failure:** alter composition or graph policy;
 - **Practice failure:** alter capture, evaluation, approval, or memory policy.
 
 One event can implicate several levels, but attribution uncertainty must remain explicit.

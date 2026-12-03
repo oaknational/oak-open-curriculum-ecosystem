@@ -54,7 +54,7 @@ fact during a rewrite.
 
 Ask whether the problem is missing structure, missing evidence, a contested
 value, or an unsuitable response. A polished backlog cannot answer all
-four. Use `concept-exploration` for an unformed concept, the `parallax-frame` stage of
+four. Use `concept-exploration` for an unformed concept, the `frame` stage of
 `parallax` for materially contested boundaries or perspectives, and `metacognition` at a
 point where the inherited shape may be doing the thinking.
 
@@ -150,8 +150,8 @@ several stories can address one need. Traceability is neither a causal proof
 nor permission to read or change a linked record.
 
 Route to `parallax`, by stage: unresolved evidence-method design to
-`parallax-design-inquiry`, controlled experiments to its two experiment stages, and
-reconciliation of conflicting evidence to `parallax-synthesise`. Do not invent a sample size, success threshold
+the `design-inquiry` stage, controlled experiments to its two experiment stages, and
+reconciliation of conflicting evidence to the `synthesise` stage. Do not invent a sample size, success threshold
 or statistical design just to complete a story card.
 
 ## 7. Review and return
@@ -159,7 +159,7 @@ or statistical design just to complete a story card.
 Challenge the model from the person or consumer, provider and delivery
 perspectives with the review questions in
 [journeys and stories](references/journeys-and-stories.md), §Review questions
-that can change the result. Use the `parallax-audit` stage of `parallax` when consequential reliance
+that can change the result. Use the `audit` stage of `parallax` when consequential reliance
 warrants a separate challenge; label same-context review honestly.
 
 Stop when the requested scope has coherent definitions, material relationships,

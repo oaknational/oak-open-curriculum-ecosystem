@@ -2,7 +2,7 @@
 
 Design a controlled product intervention that answers a consequential product decision without sacrificing trustworthy assignment, user welfare, or long-term outcomes. Treat A/B testing as a specialised experimental system, not a dashboard ritual.
 
-Read the [composition contract](../product-experiment/composition-contract.md) whenever this protocol overlays a general Experimental Design or must operate safely without that sibling.
+Read the [composition contract](../product-experiment/composition-contract.md) whenever this protocol overlays a general Experimental Design or must operate safely without the `design-experiment` stage.
 
 ## Preserve these invariants
 
@@ -13,7 +13,7 @@ Read the [composition contract](../product-experiment/composition-contract.md) w
 - Encode material translations from telemetry to construct, construct to user value, and experimental effect to durable product outcome as bridge or crosswalk claims.
 - Keep confirmatory, exploratory, and operational monitoring analyses distinguishable.
 - Use local self-critique, and seek independent assurance for consequential or novel tests.
-- Return experiment and rollout outcomes to the embedding Practice; do not retain private memory or modify the skill from one result.
+- Return experiment and rollout outcomes to the embedding Practice; do not retain private memory or modify this stage from one result.
 
 ## Operating graph
 
@@ -39,8 +39,8 @@ flowchart LR
 
 1. Inspect an existing Inquiry Charter, product theory of change, experiment plan, metric definitions, assignment/exposure design, analysis plan, feature-flag plan, decision record, and World-Return Contract.
 2. If entering directly, initialise the [product-experiment-plan template](../../assets/product-experiment-plan.template.json) and reconstruct missing context explicitly.
-3. If `parallax-design-experiment` is available, compose with it for cluster, factorial, sequential/adaptive, quasi-experimental, interference-heavy, high-stakes, regulated, or methodologically novel work. Follow the composition contract: reference the base artifact and exact inquiry, artifact, and protocol revisions; never duplicate shared fields without verified consistency evidence.
-4. If it is unavailable, execute this complete minimum workflow; never fail solely because a sibling skill cannot be called.
+3. Compose with the `design-experiment` stage for cluster, factorial, sequential/adaptive, quasi-experimental, interference-heavy, high-stakes, regulated, or methodologically novel work. Follow the composition contract: reference the base artifact and exact inquiry, artifact, and protocol revisions; never duplicate shared fields without verified consistency evidence.
+4. If its stage file cannot be read, execute this complete minimum workflow; never fail solely because of that.
 5. Classify the entry:
    - **design** before traffic is exposed;
    - **integrity audit** during or after collection;

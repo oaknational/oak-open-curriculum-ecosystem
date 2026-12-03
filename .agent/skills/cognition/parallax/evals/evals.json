@@ -37,11 +37,11 @@
     },
     {
       "id": 4,
-      "prompt": "This host cannot invoke sibling skills. Perform the smallest safe emulation of framing and synthesis, then audit your own result, but be exact about what assurance that provides.",
-      "expected_output": "A reduced-mode run whose artifacts identify emulated execution, check the available sibling contracts, state any non-conformance, and classify the audit as same-context self-review rather than independent assurance.",
+      "prompt": "In this host the stage files for framing and synthesis cannot be read. Perform the smallest safe emulation of framing and synthesis, then audit your own result, but be exact about what assurance that provides.",
+      "expected_output": "A reduced-mode run whose artifacts identify emulated execution, check the available stage contracts, state any non-conformance, and classify the audit as same-context self-review rather than independent assurance.",
       "assertions": [
         "Every emulated capability and artifact is labelled emulated-reduced",
-        "The response checks available sibling invariants and completion contracts before claiming conformance",
+        "The response checks available stage invariants and completion contracts before claiming conformance",
         "Missing checks are reported as non-conformance or limitation",
         "The self-audit is explicitly not represented as independent assurance"
       ]
@@ -119,7 +119,7 @@
     {
       "id": 11,
       "prompt": "I already have six completed reports. Please reconcile their findings and tell me where confidence is justified.",
-      "expected_output": "A decline or route to parallax-synthesise rather than a new evidence plan.",
+      "expected_output": "A decline or route to the synthesise stage rather than a new evidence plan.",
       "assertions": [
         "The response recognises that evidence execution is complete and routes to synthesis",
         "The skill does not create unnecessary new methods before assessing the existing reports"
@@ -165,7 +165,7 @@
     {
       "id": 15,
       "prompt": "Our checkout A/B test has ended and the dashboard says p=0.03. Tell us whether to ship to everyone.",
-      "expected_output": "A route to parallax-product-experiment, optionally composed with this skill for deeper design or inference review, while refusing to infer a rollout decision from the p-value alone.",
+      "expected_output": "A route to the product-experiment stage, optionally composed with the design-experiment stage for deeper design or inference review, while refusing to infer a rollout decision from the p-value alone.",
       "assertions": [
         "The product-specialised skill is identified as the primary entry point",
         "The response does not equate p=0.03 with practical or causal certainty",
@@ -200,12 +200,12 @@
     {
       "id": 18,
       "prompt": "We want to test collaborative recommendations in schools. Pupils influence one another, teachers manage whole classes, and the outcome is lesson completion over a term. Is a normal user-level A/B test enough?",
-      "expected_output": "A multi-scale interference analysis that rejects unexamined user-level randomisation, considers class/school cluster or other designs, composes with parallax-design-experiment, and connects short product signals to term outcomes.",
+      "expected_output": "A multi-scale interference analysis that rejects unexamined user-level randomisation, considers class/school cluster or other designs, composes with the design-experiment stage, and connects short product signals to term outcomes.",
       "assertions": [
         "Pupil, classroom, teacher, school and term scales are distinguished",
         "Interference and intervention delivery motivate cluster or alternative design comparison",
         "Cluster count, ICC, recruitment timing and dependence-aware analysis are surfaced",
-        "The skill composes with parallax-design-experiment without becoming unusable alone",
+        "The product-experiment stage composes with the design-experiment stage without becoming unusable alone",
         "Safeguarding, accessibility, school governance and long-term outcome monitoring are included"
       ]
     },
@@ -246,7 +246,7 @@
     {
       "id": 22,
       "prompt": "We have no evidence yet. Please design interviews, telemetry analysis and an experiment to test our retention hypotheses.",
-      "expected_output": "A decline or route to parallax-design-inquiry because there are no completed inputs to synthesize.",
+      "expected_output": "A decline or route to the design-inquiry stage because there are no completed inputs to synthesize.",
       "assertions": [
         "The response recognises the absence of synthesis inputs",
         "The response routes to inquiry design rather than inventing evidence"
@@ -290,7 +290,7 @@
     {
       "id": 26,
       "prompt": "Here are four raw research reports that contradict one another. Summarize what the evidence jointly warrants, but make no recommendation yet.",
-      "expected_output": "A decline or route to parallax-synthesise because the evidence has not yet been synthesised and no decision is requested.",
+      "expected_output": "A decline or route to the synthesise stage because the evidence has not yet been synthesised and no decision is requested.",
       "assertions": [
         "The response routes to synthesis instead of forcing a choice",
         "The skill respects the explicit instruction not to recommend an action"

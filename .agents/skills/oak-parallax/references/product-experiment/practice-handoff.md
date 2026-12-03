@@ -1,6 +1,6 @@
 # Practice learning handoff
 
-The skill identifies and structures learning; the embedding Practice owns durable memory and governed skill improvement.
+This stage identifies and structures learning; the embedding Practice owns durable memory and governed skill improvement.
 
 ## Emit a handoff when
 
@@ -10,7 +10,7 @@ The skill identifies and structures learning; the embedding Practice owns durabl
 - a guardrail, accessibility, privacy, safeguarding, or distributional issue changes future practice;
 - a sizing, sequential, variance-reduction, or decision rule performs materially differently from expectation;
 - rollout outcomes contradict the experiment;
-- this skill or its sibling triggered incorrectly, failed to trigger, or composed poorly.
+- this stage or the `design-experiment` stage was entered wrongly, was missed, or composed poorly.
 
 ## Handoff record
 
@@ -18,7 +18,8 @@ The skill identifies and structures learning; the embedding Practice owns durabl
 observed_at: ISO-8601 timestamp
 inquiry_id: stable identifier
 experiment_id: stable identifier
-skill: parallax-product-experiment
+skill: parallax
+stage: product-experiment
 skill_version: known version or unknown
 signal_type: surprise | correction | platform-defect | metric-validity | routing | method-performance | continuity
 observation: what happened

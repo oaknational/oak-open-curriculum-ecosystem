@@ -14,7 +14,8 @@
     "identifier": "TODO: explicit identifier when available"
   },
   "producing_skill": {
-    "name": "parallax-product-experiment",
+    "name": "parallax",
+    "stage": "product-experiment",
     "version": "0.1.0"
   },
   "execution_context": {
@@ -73,8 +74,8 @@
   "composition": {
     "mode": "standalone-product",
     "template_ref": "assets/product-experiment-plan.template.json",
-    "composition_contract_ref": "references/composition-contract.md",
-    "general_base_contract": "parallax-design-experiment/experimental-design/v0.1",
+    "composition_contract_ref": "references/product-experiment/composition-contract.md",
+    "general_base_contract": "parallax/experimental-design/v0.1",
     "base_experiment_artifact_ref": null,
     "shared_field_authority": {
       "common-envelope": "this-artifact",

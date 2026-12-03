@@ -141,7 +141,7 @@ Every applicable Parallax run preserves these invariants, scaled to depth and re
 11. **Proportionate depth.** Balance expected value of further inquiry against cost, delay, opportunity, and decision reversibility.
 12. **Status honesty.** Use `validated`, `provisional`, `inconclusive`, `insufficient-evidence`, `declined`, `reopened`, or `superseded` deliberately.
 13. **World return.** Consequential conclusions produce predictions, monitoring, thresholds, and reopening conditions.
-14. **No private memory.** Skills emit artifacts and learning signals; the Practice owns persistence and governed change.
+14. **No private memory.** Stages emit artifacts and learning signals; the Practice owns persistence and governed change.
 15. **Audit is not self-endorsement.** Local critique is mandatory, but independent assurance requires a protected context or reviewer.
 
 ## Epistemic Profile
@@ -169,7 +169,7 @@ Scalar summaries MAY be supplied for a specific decision rule, but they MUST be 
 
 | Depth | Typical use | Minimum meaningful work |
 |---|---|---|
-| Screening | Routine or initially ambiguous requests | Classify, identify stakes/uncertainty, invoke a narrower skill or decline |
+| Screening | Routine or initially ambiguous requests | Classify, identify stakes/uncertainty, run a single stage or decline |
 | Core | Moderate uncertainty or consequence | Charter, one serious counterframe, alternatives, evidence/error probe, synthesis, world return |
 | Standard | Material decisions spanning methods or scales | Multiple protected methods or frames, scale bridges, structured synthesis, monitoring |
 | Deep | High stakes, irreversibility, conflict, novelty, or systemic consequence | Independent branches/audit, broader stakeholder and basis coverage, stronger preregistration/replication, explicit residual disagreements |

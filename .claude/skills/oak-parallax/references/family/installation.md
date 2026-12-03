@@ -1,5 +1,5 @@
 ---
-title: Install and integrate the Parallax canonical bundle
+title: Install and integrate the Parallax skill
 collection: parallax
 version: "0.1.0"
 status: evaluation-ready
@@ -8,16 +8,17 @@ last_updated: "2026-08-02"
 licensing: host-repository-governs
 ---
 
-# Install and integrate the Parallax canonical bundle
+# Install and integrate the Parallax skill
 
 ## Package contract
 
-The collection is one canonical package; in this repository it lands as flat namespaced members under the cognition concern:
+Parallax is one canonical skill, in one folder under the cognition concern, `.agent/skills/cognition/parallax/`:
 
-- `.agent/skills/cognition/parallax*` — the nine canonical, independently invocable but deliberately non-discoverable `SKILL-CANONICAL.md` member definitions with their references, assets, scripts, and authored local evals;
-- `.agent/skills/cognition/parallax/references/family/` — collection theory, architecture, protocols, manifests, diagrams, and sources (this corpus), homed under the root member;
-- `.agent/skills/cognition/parallax/evaluations/` — authored cross-skill integration suites;
-- `.agent/skills/cognition/parallax/scripts/` — the graph-to-Mermaid tool and its test.
+- `SKILL-CANONICAL.md` — the canonical, deliberately non-discoverable definition: the orchestrator and the routing section;
+- `references/stages/` — one file per stage, with each stage's focused references in `references/<stage>/`;
+- `references/family/` — theory, architecture, protocols, manifests, diagrams, and sources (this corpus);
+- `assets/`, `scripts/`, `evals/` — artifact templates, the two plan validators and the graph-to-Mermaid tool with their tests, and the skill's authored cases;
+- `evaluations/` — authored cross-stage integration suites.
 
 It contains no vendor-specific adapters, no generated evaluation results, and no Practice memory writes.
 
@@ -27,16 +28,13 @@ Do **not** replace the host repository's `.agent` root wholesale. It may contain
 
 1. Extract the ZIP into a temporary directory.
 2. Review collisions before copying.
-3. Merge only these subtrees into their corresponding host locations:
+3. Merge only this subtree into its corresponding host location:
 
    ```text
-   .agent/skills/cognition/parallax*
+   .agent/skills/cognition/parallax/
    ```
 
-   (The family's shared corpus, evaluations, and scripts travel inside
-   the root member `.agent/skills/cognition/parallax/`.)
-
-4. Preserve host files outside those targets.
+4. Preserve host files outside that target.
 5. If the host already contains a Parallax version, compare manifests and changelogs/Practice decisions; do not overwrite local changes blindly.
 6. Apply the host repository's normal review, ownership, and decision-record process.
 
@@ -44,7 +42,7 @@ Do **not** replace the host repository's `.agent` root wholesale. It may contain
 flowchart LR
     Z[Extracted ZIP in temporary directory]
     C{Review collisions and host policy}
-    M[Merge four Parallax subtrees]
+    M[Merge the Parallax skill folder]
     V[Validate canonical bundle]
     E[Run authored evals against baselines]
     G[Use host adapter generator]
@@ -78,32 +76,32 @@ The renderer writes Mermaid source to standard output. Rendering does not prove 
 
 The bundled `evals.json` and trigger sets are authored but not executed evidence. Use clean contexts and the host's evaluation harness to compare:
 
-- current skills versus no-skill baselines;
-- current skills versus the prior version after the first release;
+- the current skill versus a no-skill baseline;
+- the current skill versus the prior version after the first release;
 - different consuming agents/clients where relevant;
 - representative core, standard, and deep costs;
 - real or simulated world-return/reopening events.
 
-Store generated outputs, timing, grading, benchmarks, and reviewer feedback in a separate workspace, not in the installable skills or collection-evaluation directories.
+Store generated outputs, timing, grading, benchmarks, and reviewer feedback in a separate workspace, not in the installable skill, apart from a host's own recorded results folder.
 
 ## Generate vendor adapters
 
-After canonical validation and review, use the host repository's documented adapter generator. The generator should project each `.agent/skills/cognition/<name>/SKILL-CANONICAL.md` and its supporting directories into the host's discoverable vendor surfaces, preserve ownership metadata, and validate drift according to the Practice.
+After canonical validation and review, use the host repository's documented adapter generator. The generator should project `.agent/skills/cognition/parallax/SKILL-CANONICAL.md` and its supporting directories into the host's discoverable vendor surfaces, preserve ownership metadata, and validate drift according to the Practice.
 
 Do not hand-author vendor adapters inside this bundle and do not rename canonical files to `SKILL.md` under `.agent/skills/cognition/`; canonical non-discoverability is intentional.
 
-Where the host exposes the standards reference validator, validate each generated standards-compliant adapter as well. Adapter success does not replace behavioural invocation and output evaluation.
+Where the host exposes the standards reference validator, validate the generated standards-compliant adapter as well. Adapter success does not replace behavioural trigger and output evaluation.
 
 ## Practice memory binding
 
-Installation MUST NOT create or update `.agent/memory`. During use, skills emit Learning Signals or memory intents; the host Practice decides whether and where to capture, distil, graduate, or enforce them. Review [practice-memory-and-learning.md](practice-memory-and-learning.md) before integrating automated improvement workflows.
+Installation MUST NOT create or update `.agent/memory`. During use, stages emit Learning Signals or memory intents; the host Practice decides whether and where to capture, distil, graduate, or enforce them. Review [practice-memory-and-learning.md](practice-memory-and-learning.md) before integrating automated improvement workflows.
 
 ## Installation completion criteria
 
-- the four subtrees are merged without unrelated `.agent` replacement;
+- the skill folder is merged without unrelated `.agent` replacement;
 - canonical validation passes;
 - local modifications and host-specific decisions are reviewed;
 - authored evals have a recorded execution plan and are not described as passed until actually run;
-- the host adapter generator produces discoverable adapters without drift;
-- generated adapters pass format validation;
+- the host adapter generator produces the discoverable adapter without drift;
+- the generated adapter passes format validation;
 - no memory, external action, user exposure, or deployment occurred merely because the bundle was installed.

@@ -11,7 +11,8 @@ created_by:
   kind: "agent | human | mixed"
   identifier: ""
 producing_skill:
-  name: parallax-design-inquiry
+  name: parallax
+  stage: design-inquiry
   version: "0.1.0"
 execution_context:
   run_id: ""

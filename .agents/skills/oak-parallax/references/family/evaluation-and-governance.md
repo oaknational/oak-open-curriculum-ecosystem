@@ -12,15 +12,15 @@ licensing: host-repository-governs
 
 ## Status claim
 
-Parallax v0.1.0 is **evaluation-ready but not empirically validated**. Structural validation, plausible theory, and authored tests do not establish that the collection improves outcomes across agents, clients, domains, or real work.
+Parallax v0.1.0 is **evaluation-ready but not empirically validated**. Structural validation, plausible theory, and authored tests do not establish that the skill improves outcomes across agents, clients, domains, or real work.
 
 ## Evaluation layers
 
 ```mermaid
 flowchart TB
     L0[Structural validity<br/>frontmatter, JSON, links, manifests]
-    L1[Skill-local invocation and output]
-    L2[Collection routing and composition]
+    L1[Trigger, stage entry and output]
+    L2[Cross-stage routing and composition]
     L3[Cross-domain task performance]
     L4[World-return outcomes and calibration]
     L5[Learning-policy effectiveness]
@@ -44,22 +44,22 @@ Check:
 Structural checks are necessary but insufficient. Clean-context integration tests MUST follow meaning across the contract chain:
 
 ```text
-skill prose → template/artifact → validator → consumer/handoff → collection outcome
+skill prose → template/artifact → validator → consumer/handoff → inquiry outcome
 ```
 
 A conceptually correct instruction is non-working when its template cannot represent it, a validator accepts contradictory or placeholder state, or a consumer interprets the producer's field differently.
 
-### Skill-local evaluation
+### The skill's own cases
 
-Each skill owns `evals/evals.json` plus trigger training and held-out validation sets where supplied. Evaluate direct entry, missing inputs, positive and negative invocation, output artifacts, self-critique, scale preservation, and boundary behaviour.
+The skill owns `evals/evals.json`, which holds the behaviour cases of every stage, plus trigger training and held-out validation sets. Evaluate direct stage entry, missing inputs, positive and negative invocation, output artifacts, self-critique, scale preservation, and boundary behaviour.
 
-Generated outputs, timings, grading, and benchmarks belong in an evaluation workspace outside the installable skill.
+Generated outputs, timings, grading, and benchmarks belong in an evaluation workspace, or a host's own recorded results folder.
 
-### Collection evaluation
+### Cross-stage evaluation
 
 The suites in `.agent/skills/cognition/parallax/evaluations/` cover:
 
-- routing and sibling disambiguation;
+- routing and telling stages apart;
 - composition, protected parallelism, and hand-offs;
 - investigation/science/software/product combinations;
 - reopening and revision preservation;
@@ -78,10 +78,10 @@ Compare future performance before and after approved changes to routing, methods
 
 For every meaningful test, compare at least one baseline:
 
-- no Parallax skill;
-- a narrower skill versus full orchestration;
+- no Parallax;
+- a single stage versus full orchestration;
 - prior released version;
-- alternative skill composition;
+- alternative stage composition;
 - different depth; or
 - domain expert/human process where appropriate.
 
@@ -156,7 +156,7 @@ Metamorphic evaluation varies one property while holding others stable or predic
 
 Track a multidimensional benchmark rather than one aggregate score:
 
-- activation precision/recall and sibling confusion;
+- activation precision/recall and confusion between stages;
 - artifact validity and traceability;
 - correct separation of epistemic `status` from operational `lifecycle_state`;
 - alternative, stakeholder, and scale coverage;
@@ -199,7 +199,7 @@ Required release evidence for behavioural changes:
 2. minimal proposed change and causal rationale;
 3. baseline or prior-version comparison;
 4. held-out invocation tests if descriptions changed;
-5. skill-local and collection regressions;
+5. the skill's own and cross-stage regressions;
 6. relevant cross-domain and metamorphic tests;
 7. human review of representative outputs;
 8. cost and portability assessment;
@@ -220,7 +220,7 @@ Required release evidence for behavioural changes:
 
 ## Advancement beyond v0.1.0
 
-The collection should not be labelled empirically validated until it has:
+The skill should not be labelled empirically validated until it has:
 
 - passed structural and authored evals;
 - demonstrated activation reliability on held-out prompts across consuming agents;

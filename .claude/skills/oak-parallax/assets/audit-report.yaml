@@ -11,7 +11,8 @@ created_by:
   kind: "agent | human | mixed"
   identifier: ""
 producing_skill:
-  name: parallax-audit
+  name: parallax
+  stage: audit
   version: "0.1.0"
 execution_context:
   run_id: ""

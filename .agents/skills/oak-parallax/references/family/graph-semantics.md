@@ -16,11 +16,11 @@ Parallax has no single “the graph.” Different projections answer different q
 
 | Graph | Shape | Nodes | Edges | Primary question |
 |---|---|---|---|---|
-| Catalogue | Flat registry with informative links | Skills and external capability classes | membership, specialisation | What can be discovered? |
-| Invocation | Guarded typed multigraph | Skills | enables, complements, inhibits, audits, escalates, reopens | When and how may capabilities relate? |
-| Capability–artifact | Directed bipartite graph | Skills and artifact types | consumes, produces, validates | How does work compose portably? |
+| Catalogue | Flat registry with informative links | The skill, its stages and external capability classes | membership, specialisation | What can be discovered? |
+| Invocation | Guarded typed multigraph | Stages | enables, complements, inhibits, audits, escalates, reopens | When and how may capabilities relate? |
+| Capability–artifact | Directed bipartite graph | Stages and artifact types | consumes, produces, validates | How does work compose portably? |
 | Inquiry-state | Guarded cyclic state machine | Inquiry states | transition, stop, reopen | What states and revisitations are legitimate? |
-| Run | Bounded DAG | Skill invocations and joins for one revision | precedence and data dependency | What will execute now? |
+| Run | Bounded DAG | Stage runs and joins for one revision | precedence and data dependency | What will execute now? |
 | Provenance | Append-only DAG | Artifact revisions and events | derived-from, supersedes, responds-to | Why does this result exist? |
 | Scale/decomposition | Typed potentially cyclic multigraph | scale regions, bases, constructs, bridge claims | aggregates, decomposes, causes, constrains, maps | Across what scales and conceptual bases do claims travel? |
 | Learning | Feedback network realised as revision DAG | outcomes, learning signals, proposals, evaluations, skill versions | observes, proposes, tests, approves, updates | How does later evidence change future inquiry? |
@@ -50,20 +50,20 @@ Graphs may add metadata, node attributes, edge attributes, or hyperedges using `
 
 ## Catalogue graph
 
-The catalogue graph is deliberately shallow. Agent Skills discovery sees independently installable skills rather than a hierarchy of runtime dependencies.
+The catalogue graph is deliberately shallow. It lists the skill's stages as a flat set rather than a hierarchy of runtime dependencies.
 
 ```mermaid
 graph LR
-    C[Parallax collection]
+    C[Parallax skill]
     C --- P[parallax]
-    C --- F[parallax-frame]
-    C --- Q[parallax-design-inquiry]
-    C --- E[parallax-design-experiment]
-    C --- X[parallax-product-experiment]
-    C --- S[parallax-synthesise]
-    C --- D[parallax-decide]
-    C --- A[parallax-audit]
-    C --- L[parallax-learn]
+    C --- F[frame]
+    C --- Q[design-inquiry]
+    C --- E[design-experiment]
+    C --- X[product-experiment]
+    C --- S[synthesise]
+    C --- D[decide]
+    C --- A[audit]
+    C --- L[learn]
 ```
 
 This projection communicates membership, not invocation precedence.
@@ -109,7 +109,7 @@ This bipartite graph is the portable composition protocol. Capability-to-capabil
 
 ```mermaid
 flowchart LR
-    subgraph Skills
+    subgraph Stages
         F[Frame]
         Q[Design inquiry]
         E[Design experiment]

@@ -11,7 +11,8 @@ created_by:
   kind: "agent | human | mixed"
   identifier: ""
 producing_skill:
-  name: parallax-frame
+  name: parallax
+  stage: frame
   version: "0.1.0"
 execution_context:
   run_id: ""

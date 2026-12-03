@@ -72,7 +72,7 @@ Apply the same access boundary to anything passed to a researcher, tool, or exte
 
 ## Coverage check and stopping
 
-Check the returned records against the Evidence and Method Plan's questions. Do targeted follow-up where an unresolved issue could change the answer and a feasible check exists. Stop when the material questions have adequate support, when further searching yields little, or when access or budget is exhausted. State how each remaining material gap limits the conclusion, and hand the records, the coverage record, and the gaps to `parallax-synthesise` as a Method Report.
+Check the returned records against the Evidence and Method Plan's questions. Do targeted follow-up where an unresolved issue could change the answer and a feasible check exists. Stop when the material questions have adequate support, when further searching yields little, or when access or budget is exhausted. State how each remaining material gap limits the conclusion, and hand the records, the coverage record, and the gaps to the `synthesise` stage as a Method Report.
 
 ## An independent redo of earlier work
 

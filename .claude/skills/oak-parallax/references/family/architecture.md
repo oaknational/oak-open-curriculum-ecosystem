@@ -1,5 +1,5 @@
 ---
-title: Collection architecture and topology
+title: Architecture and topology
 collection: parallax
 version: "0.1.0"
 status: evaluation-ready
@@ -8,32 +8,32 @@ last_updated: "2026-08-02"
 licensing: host-repository-governs
 ---
 
-# Collection architecture and topology
+# Architecture and topology
 
 ## Architectural conclusion
 
 Parallax is best implemented as:
 
-> one recognisable family, multiple independently discoverable entrances, a shared artifact protocol, and a guarded cyclic capability network that materialises bounded run DAGs.
+> one skill with one discoverable entrance, stages that can each be entered on their own, a shared artifact protocol, and a guarded cyclic capability network that materialises bounded run DAGs.
 
-It is not one monolithic skill, a deep skill hierarchy, or a binary separation between “thinking” and “doing.”
+It is not a single undivided procedure, a deep hierarchy of stages, or a binary separation between “thinking” and “doing.”
 
 ## Why this topology
 
-The Agent Skills format supplies flat discovery through each skill's `name` and `description`, then progressive disclosure through `SKILL.md` and referenced resources. It does not standardise dependencies, child skills, automatic chaining, shared state, subagents, or workflow runtimes. The portable Parallax architecture therefore expresses composition through artifacts and guarded hand-offs. Hosts MAY automate those contracts, but minimum correct behaviour remains possible through ordinary agent reads and writes.
+The Agent Skills format supplies flat discovery through a skill's `name` and `description`, then progressive disclosure through `SKILL.md` and referenced resources. It does not standardise dependencies, child skills, automatic chaining, shared state, subagents, or workflow runtimes. Parallax therefore takes one place in discovery, discloses each stage as a referenced file read only when that stage is needed, and expresses composition between stages through artifacts and guarded hand-offs. Hosts MAY automate those contracts, but minimum correct behaviour remains possible through ordinary agent reads and writes.
 
-The collection distinguishes four concerns:
+The skill distinguishes four concerns:
 
 ```mermaid
 flowchart TB
     subgraph Discovery[Discovery plane]
-        C[Names and descriptions<br/>jointly form an invocation grammar]
+        C[One name and description,<br/>then the skill's routing section]
     end
     subgraph Control[Epistemic control plane]
         P[Admission, framing, depth, routing,<br/>independence, stopping, reopening]
     end
     subgraph Work[Inquiry and execution plane]
-        I[Parallax capability skills]
+        I[Parallax stages]
         E[External research, coding, analysis,<br/>user research, deployment, laboratory work]
     end
     subgraph Assurance[Assurance and learning plane]
@@ -56,49 +56,48 @@ flowchart TB
 
 ### Discovery plane
 
-Skill descriptions are the public routing interface. They MUST be designed and evaluated as a set. Overlapping descriptions create activation collisions; gaps create false negatives that no unloaded skill can detect.
+The skill's description is the public routing interface: it MUST cover every stage's entry conditions, because a request the description does not catch never reaches the skill, and an unloaded skill cannot detect that it was missed. Once the skill is loaded, its routing section chooses the stage. The description and the routing section MUST be designed and evaluated together, and the skill's description MUST be evaluated beside the other skills a host carries.
 
 ### Epistemic control plane
 
-`parallax` supplies admission, depth selection, invocation planning, shared invariants, and closure. Narrower skills can be invoked directly and MUST reconstruct or request their required context rather than assuming the orchestrator ran first.
+The skill's own body, the orchestrator, supplies admission, depth selection, run planning, shared invariants, and closure. A stage can be entered directly and MUST reconstruct or request its required context rather than assuming the orchestrator ran first.
 
 ### Inquiry and execution plane
 
-The collection designs and evaluates inquiry. It composes with external capabilities that search, code, deploy, recruit participants, run laboratory procedures, or operate domain systems. Parallax does not absorb all “doing” skills; it specifies when outputs can count as evidence and how they relate to claims, scales, and decisions.
+The skill designs and evaluates inquiry. It composes with external capabilities that search, code, deploy, recruit participants, run laboratory procedures, or operate domain systems. Parallax does not absorb all “doing” skills; it specifies when outputs can count as evidence and how they relate to claims, scales, and decisions.
 
 ### Assurance and learning plane
 
-Every skill critiques and validates its own output. `parallax-audit` adds protected challenge. `parallax-learn` turns outcomes and evaluation evidence into learning signals or governed improvement proposals; it does not directly mutate skills.
+Every stage critiques and validates its own output. The `audit` stage adds protected challenge. The `learn` stage turns outcomes and evaluation evidence into learning signals or governed improvement proposals; it does not directly change the skill.
 
 ### Host Practice
 
-Skills are stateless. The Practice supplies durable memory, inquiry continuity, proposal review, canonical updates, and vendor-adapter generation.
+The skill and its stages are stateless. The Practice supplies durable memory, inquiry continuity, proposal review, canonical updates, and vendor-adapter generation.
 
 ## Package boundary
 
 ```text
-.agent/skills/cognition/
-├── parallax/                      # Root member; also carries the shared surfaces
-│   ├── references/family/         # This collection-level corpus and graph manifests
-│   ├── evaluations/               # Cross-skill and system-level evals
-│   └── scripts/                   # Graph-to-Mermaid tool
-├── parallax-frame/
-├── parallax-design-inquiry/
-├── parallax-design-experiment/
-├── parallax-product-experiment/
-├── parallax-synthesise/
-├── parallax-decide/
-├── parallax-audit/
-└── parallax-learn/
+.agent/skills/cognition/parallax/
+├── SKILL-CANONICAL.md             # The orchestrator and the routing section
+├── references/
+│   ├── stages/                    # One file per stage: frame, design-inquiry, design-experiment,
+│   │                              # product-experiment, synthesise, decide, audit, learn
+│   ├── <stage>/                   # That stage's focused references
+│   ├── family/                    # This reference corpus and the graph manifests
+│   └── orchestration.md
+├── assets/                        # Artifact templates, shared across stages
+├── scripts/                       # The two plan validators and the graph-to-Mermaid tool
+├── evals/                         # The skill's behaviour and trigger cases; stage script tests
+└── evaluations/                   # Cross-stage and system-level suites
 ```
 
-Each skill owns its `SKILL-CANONICAL.md`, focused references/assets/scripts, and local `evals/evals.json`. Collection evaluations cover routing, co-activation, hand-offs, cross-domain composition, reopening, and recursive learning.
+Each stage owns its stage file and its focused references. Templates, scripts and cases sit together at the skill's root. The cross-stage evaluations cover routing, co-activation, hand-offs, cross-domain composition, reopening, and recursive learning.
 
-## Why nine skills
+## Why an orchestrator and eight stages
 
-The seams are based on independently recognisable invocation conditions and artifact contracts, not philosophical categories or arbitrary lifecycle phases.
+The seams are based on independently recognisable entry conditions and artifact contracts, not philosophical categories or arbitrary lifecycle phases. Each seam is a request a person makes on its own, which is why each stage can be entered directly. They are stages of one skill, not separate skills, because they share one method, one artifact protocol and one set of invariants, and because nine descriptions competing for selection cost more than one description and a routing section.
 
-| Seam | Why independently discoverable |
+| Seam | Why it can be entered on its own |
 |---|---|
 | Orchestration | A user or agent may ask for end-to-end disciplined inquiry without knowing the needed methods |
 | Framing | “We may be solving the wrong problem” is a common direct request with a useful independent output |
@@ -107,18 +106,18 @@ The seams are based on independently recognisable invocation conditions and arti
 | Digital product experimentation | Online systems add instrumentation, interference, novelty, guardrails, staged delivery, and organisational decision semantics |
 | Synthesis | Existing evidence can need reconciliation without reopening the whole lifecycle |
 | Decision | Knowledge-to-action under values, reversibility, and uncertainty is independently useful |
-| Audit | Assurance must be invocable independently and protected from the process it examines |
+| Audit | Assurance must be enterable independently and protected from the process it examines |
 | Learning | Outcome and portfolio entry happen later and often in a different session or context |
 
 ## Artifact-mediated composition
 
-Skills SHOULD NOT rely on hard-coded skill-to-skill calls. They consume explicit artifact types, produce new immutable revisions, and expose eligible transitions.
+Stages SHOULD NOT rely on hard-coded stage-to-stage calls. They consume explicit artifact types, produce new immutable revisions, and expose eligible transitions.
 
 ```mermaid
 flowchart LR
     A1[(Artifact revision n)]
     G{Guard satisfied?}
-    S[Applicable skill]
+    S[Applicable stage]
     V{Validate output}
     A2[(Artifact revision n+1)]
     H[Handoff, stop, escalate,<br/>or reopen]
@@ -171,11 +170,11 @@ No epistemic claim becomes stronger merely because a more capable execution prof
 
 ## Failure-containment principles
 
-- `parallax` MAY decline or delegate routine work instead of adding ceremony.
-- A direct-entry skill MUST declare missing inputs and may initialise, reduce scope, request information, hand off, or decline.
+- The orchestrator MAY decline or delegate routine work instead of adding ceremony.
+- A stage entered directly MUST declare missing inputs and may initialise, reduce scope, request information, hand off, or decline.
 - Parallel passes MUST record common dependencies and anchoring.
-- Domain profiles MAY modify evidence criteria but MUST NOT weaken collection invariants silently.
+- Domain profiles MAY modify evidence criteria but MUST NOT weaken the skill's invariants silently.
 - An audit that shares authoring context MUST be labelled self-review, not independent audit.
-- Skills MUST NOT write durable memory or rewrite themselves.
+- The skill and its stages MUST NOT write durable memory or rewrite themselves.
 - Experimental design MUST NOT imply that randomisation, significance, or power makes an invalid construct or estimand meaningful.
 - Product experiments MUST NOT turn user exposure into an ethical or accessibility exemption.

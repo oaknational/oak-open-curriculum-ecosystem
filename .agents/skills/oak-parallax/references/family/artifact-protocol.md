@@ -12,7 +12,7 @@ licensing: host-repository-governs
 
 ## Role
 
-Artifacts are the portable composition and provenance protocol. They allow independent skill invocation, serial or parallel execution, host-managed persistence, human inspection, and future workflow automation without requiring a standard skill-chaining mechanism.
+Artifacts are the portable composition and provenance protocol. They allow a stage to be run on its own, serial or parallel execution, host-managed persistence, human inspection, and future workflow automation without requiring a standard chaining mechanism.
 
 Artifacts are logical types. A host may represent them as Markdown with frontmatter, JSON, database records, issue objects, or another durable form, provided the required semantics remain explicit.
 
@@ -33,7 +33,8 @@ created_by:
   kind: agent-or-human
   identifier: explicit-if-available
 producing_skill:
-  name: parallax-frame
+  name: parallax
+  stage: frame
   version: "0.1.0"
 execution_context:
   run_id: run-unique-id
@@ -64,7 +65,7 @@ defeaters: []
 reopen_when: []
 ```
 
-Examples are illustrative; canonical schemas and templates supplied by skills control exact syntax.
+Examples are illustrative; canonical schemas and templates supplied by the stages control exact syntax.
 
 In v0.1.0 the common envelope is a semantic contract, not a claim that every nested value has one field-for-field representation. For example, specialised schemas may express `validity_domain` as a scoped statement or a structured mapping, and may encode permissions as allowed/excluded operations or named authority flags. Consumers MUST dispatch on `schema_version`, validate the producer's canonical schema, and perform an explicit, provenance-preserving migration before cross-type automation. Similar labels alone do not establish machine compatibility. Normalising a nested convention is a versioned schema change, not an incidental rewrite.
 
@@ -74,26 +75,26 @@ Artifact types with operational progression MAY add `lifecycle_state`. It is not
 
 | Artifact | Purpose | Typical producer | Typical consumer |
 |---|---|---|---|
-| Inquiry Charter | Purpose, impact, claims, stakeholders, constraints, stakes, depth, stop/reopen conditions | `parallax` | All skills |
-| Frame Card | One framing's constructs, units, boundaries, standpoint, assumptions, predictions, blind spots | `parallax-frame` | Design, synthesis, audit |
-| Frame Set | Alternative and related frames plus coverage/dependence assessment | `parallax-frame` | Design, synthesis |
-| Scale Map | Scale dimensions/regions, claim roles, and proposed bridges | `parallax-frame` | All downstream skills |
+| Inquiry Charter | Purpose, impact, claims, stakeholders, constraints, stakes, depth, stop/reopen conditions | The orchestrator | All stages |
+| Frame Card | One framing's constructs, units, boundaries, standpoint, assumptions, predictions, blind spots | the `frame` stage | Design, synthesis, audit |
+| Frame Set | Alternative and related frames plus coverage/dependence assessment | the `frame` stage | Design, synthesis |
+| Scale Map | Scale dimensions/regions, claim roles, and proposed bridges | the `frame` stage | All downstream stages |
 | Bridge Claim | Evidenced transformation or mechanism between scale regions | Frame/design/synthesis | Audit, synthesis, decide |
 | Crosswalk Claim | Partial mapping between conceptual bases | Frame/synthesis | Audit, decide |
 | Alternative Register | Explanations, hypotheses, designs, nulls, and retirement conditions | Frame/design | Experiment, synthesis |
-| Inquiry Design | Question types, methods, evidence plan, sampling, analysis, ethics, validity and stopping | `parallax-design-inquiry` | External executors, synthesis, audit |
-| Experimental Design | Units, estimand, intervention, allocation, controls, power/precision, analysis, stopping, ethics | `parallax-design-experiment` | External executors, product experiment, audit |
-| Product Experiment Protocol Overlay | Typed additions to a referenced general design: telemetry, exposure, guardrails, rollout, interference and product decision contract | `parallax-product-experiment` | Engineering/product/analytics executors, audit |
-| Evidence Record | Claim-relevant observation with provenance, quality, transformations, dependence, scale and basis | External execution or design skills, or the orchestrating seat by `parallax`, `references/source-evidence.md` | Synthesis, audit |
+| Inquiry Design | Question types, methods, evidence plan, sampling, analysis, ethics, validity and stopping | the `design-inquiry` stage | External executors, synthesis, audit |
+| Experimental Design | Units, estimand, intervention, allocation, controls, power/precision, analysis, stopping, ethics | the `design-experiment` stage | External executors, product experiment, audit |
+| Product Experiment Protocol Overlay | Typed additions to a referenced general design: telemetry, exposure, guardrails, rollout, interference and product decision contract | the `product-experiment` stage | Engineering/product/analytics executors, audit |
+| Evidence Record | Claim-relevant observation with provenance, quality, transformations, dependence, scale and basis | External execution, the design stages, or the orchestrating seat by `references/source-evidence.md` | Synthesis, audit |
 | Method Report | Procedure, outputs, diagnostics, assumptions, limitations, error probes, status | Any executing capability | Synthesis, audit |
-| Conflict/Dependence/Defeater Ledger | Disagreements, common dependencies, live threats, resolved and unresolved challenges | `parallax-synthesise` | Decide, audit, learn |
-| Epistemic Profile | Multidimensional strength, weakness, applicability, residual uncertainty and decision relevance | `parallax-synthesise` | Decide, audit |
-| Decision Record | Options, evidence, values, rights, distributions, risk, reversibility, rationale and authority | `parallax-decide` | Audit, monitoring, learn |
-| World-Return Contract | Predicted outcomes, metrics/observations, thresholds, timing, ownership, harms, stop/reopen actions | `parallax-decide` or experiment skills | Monitoring, learn |
-| Audit Report | Scope, independence, findings, severity, evidence, blockers and required reopen/escalation | `parallax-audit` | Any owner/governance process |
+| Conflict/Dependence/Defeater Ledger | Disagreements, common dependencies, live threats, resolved and unresolved challenges | the `synthesise` stage | Decide, audit, learn |
+| Epistemic Profile | Multidimensional strength, weakness, applicability, residual uncertainty and decision relevance | the `synthesise` stage | Decide, audit |
+| Decision Record | Options, evidence, values, rights, distributions, risk, reversibility, rationale and authority | the `decide` stage | Audit, monitoring, learn |
+| World-Return Contract | Predicted outcomes, metrics/observations, thresholds, timing, ownership, harms, stop/reopen actions | the `decide` stage or the experiment stages | Monitoring, learn |
+| Audit Report | Scope, independence, findings, severity, evidence, blockers and required reopen/escalation | the `audit` stage | Any owner/governance process |
 | Outcome Event | Timestamped observation relative to a World-Return Contract, including side effects and distribution | Host/external system/human | Learn, reopen, synthesis |
-| Learning Signal | Bounded observation about object, method, routing, cost, or learning policy | Any skill, consolidated by learn | Practice memory |
-| Improvement Proposal | Evidence-backed versioned change, expected benefit, risk, eval and rollback plan | `parallax-learn` | Practice governance |
+| Learning Signal | Bounded observation about object, method, routing, cost, or learning policy | Any stage, consolidated by learn | Practice memory |
+| Improvement Proposal | Evidence-backed versioned change, expected benefit, risk, eval and rollback plan | the `learn` stage | Practice governance |
 
 ## Epistemic status and operational lifecycle
 
@@ -205,4 +206,4 @@ Absence of monitoring data is itself an outcome-state and may invalidate closure
 
 ## Practice boundary
 
-Artifact production is not memory ownership. Skills may read and write task artifacts within authorised scope, but durable placement, retention, consolidation, and graduation are governed by the embedding Practice. A skill MUST NOT create an undisclosed private memory store, append permanent lessons automatically, or edit its own canonical instructions.
+Artifact production is not memory ownership. Stages may read and write task artifacts within authorised scope, but durable placement, retention, consolidation, and graduation are governed by the embedding Practice. A stage MUST NOT create an undisclosed private memory store, append permanent lessons automatically, or edit the skill's canonical instructions.

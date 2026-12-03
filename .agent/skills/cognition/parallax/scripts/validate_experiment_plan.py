@@ -50,6 +50,7 @@ REQUIRED: dict[str, type | tuple[type, ...]] = {
     "created_by.kind": str,
     "created_by.identifier": str,
     "producing_skill.name": str,
+    "producing_skill.stage": str,
     "producing_skill.version": str,
     "execution_context.run_id": str,
     "execution_context.mode": str,
@@ -235,7 +236,7 @@ def validate_composition(document: dict[str, Any], errors: list[str]) -> None:
         errors.append("composition.mode must be standalone-general or general-base-for-product")
     if composition.get("template_ref") != "assets/experiment-plan.template.json":
         errors.append("composition.template_ref must identify the local experiment-plan template")
-    if composition.get("composition_contract_ref") != "references/composition-contract.md":
+    if composition.get("composition_contract_ref") != "references/design-experiment/composition-contract.md":
         errors.append("composition.composition_contract_ref must identify the local contract")
     if composition.get("shared_field_authority") != "this-artifact":
         errors.append("the general experiment artifact must remain authoritative for shared fields")
@@ -435,8 +436,10 @@ def validate(document: dict[str, Any]) -> tuple[list[str], list[str]]:
         errors.append("artifact_type must be experimental-design")
     if document.get("schema_version") != "parallax/experimental-design/0.1":
         errors.append("schema_version must be parallax/experimental-design/0.1")
-    if document.get("producing_skill", {}).get("name") != "parallax-design-experiment":
-        errors.append("producing_skill.name must be parallax-design-experiment")
+    if document.get("producing_skill", {}).get("name") != "parallax":
+        errors.append("producing_skill.name must be parallax")
+    if document.get("producing_skill", {}).get("stage") != "design-experiment":
+        errors.append("producing_skill.stage must be design-experiment")
 
     validate_status_lifecycle(document, errors)
     validate_revisions(document, errors)

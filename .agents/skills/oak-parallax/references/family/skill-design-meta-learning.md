@@ -10,25 +10,25 @@ licensing: host-repository-governs
 
 # Meta-learning about agent skill design
 
-This document captures transferable lessons produced while translating the Parallax theory into a working Agent Skills collection. These are design hypotheses at v0.1.0; they require evaluation like the skills themselves.
+This document captures transferable lessons produced while translating the Parallax theory into a working agent skill. These are design hypotheses at v0.1.0; they require evaluation like the skill itself.
 
 ## 1. Invocation is an interface, not decoration
 
-Because consuming agents initially see names and descriptions, frontmatter descriptions jointly implement a routing surface. Skill quality includes whether it is invoked, rejected, combined, or deferred correctly—not merely what happens after loading.
+Because consuming agents initially see only a name and a description, the description is the first routing surface, and the skill's routing section is the second. Skill quality includes whether it is invoked, rejected, combined, or deferred correctly—not merely what happens after loading.
 
-**Design consequence:** author descriptions as a collection; evaluate false negatives, sibling collisions, and co-activation on held-out prompts.
+**Design consequence:** author the description to cover every stage's entry conditions, and the routing section with it; evaluate false negatives, confusion between stages, and co-activation on held-out prompts.
 
 ## 2. One doorway and many entrances can coexist
 
-A family benefits from one memorable orchestrating name, but requiring every task to enter through it adds ceremony and hides independently useful capabilities.
+A method benefits from one memorable name, but requiring every task to run the whole of it adds ceremony and hides independently useful capabilities.
 
-**Design consequence:** provide a broad facade plus direct-entry siblings. Every sibling reconstructs, requests, reduces, or declines missing state.
+**Design consequence:** provide one skill whose stages can each be entered directly. A request for one stage runs that stage alone, and every stage reconstructs, requests, reduces, or declines missing state.
 
-## 3. Standards-level packaging and runtime topology are different
+## 3. Packaging and runtime topology are different
 
-Agent Skills discovery is flat. A runtime may be cyclic, guarded, parallel, and recursive. Encoding a deep hierarchy into portable skill assumptions would make the collection client-dependent.
+Agent Skills discovery is flat. A runtime may be cyclic, guarded, parallel, and recursive. Encoding a deep hierarchy into portable assumptions would make the skill client-dependent. How many skills the method is packaged as is a separate question from how its stages relate at run time.
 
-**Design consequence:** package a flat federation; express composition through artifacts and guarded semantics; let capable hosts compile run DAGs.
+**Design consequence:** package one skill with a flat set of stages; express composition through artifacts and guarded semantics; let capable hosts compile run DAGs.
 
 ## 4. A capability network generates DAGs; it is not a DAG
 
@@ -38,25 +38,25 @@ Reusable inquiry legitimately cycles through reframing, redesign, audit, outcome
 
 ## 5. Divide by invocation and artifact contracts, not “thinking” and “doing”
 
-Doing contains epistemic judgement; thinking disconnected from intervention breaks world return. A cognitive-layer split creates generic ritual skills and leaky execution skills.
+Doing contains epistemic judgement; thinking disconnected from intervention breaks world return. A cognitive-layer split creates generic ritual stages and leaky execution stages.
 
-**Design consequence:** a viable skill has a recognisable trigger, coherent transformation, typed output, validation loop, and useful independent result.
+**Design consequence:** a viable stage has a recognisable trigger, coherent transformation, typed output, validation loop, and useful independent result.
 
 ## 6. Shared artifacts are a portable composition protocol
 
-Hard-coded skill calls assume orchestration features the standard does not define. Hidden prompt state undermines resumption and audit.
+Hard-coded calls between stages assume orchestration features the standard does not define. Hidden prompt state undermines resumption and audit.
 
-**Design consequence:** skills consume and produce versioned artifacts with provenance, scale, basis, dependence, status, and hand-off contracts.
+**Design consequence:** stages consume and produce versioned artifacts with provenance, scale, basis, dependence, status, and hand-off contracts.
 
 ## 7. Progressive disclosure is epistemic control
 
 Context is not free. Loading every tradition, domain, edge case, and procedure can reduce judgement and increase ritual compliance.
 
-**Design consequence:** keep each canonical skill operational and concise; load focused references when an observable condition applies. Move reusable deterministic work into scripts and templates.
+**Design consequence:** keep the skill's body and each stage file operational and concise; read a stage file only when that stage is run, and load focused references when an observable condition applies. Move reusable deterministic work into scripts and templates.
 
-## 8. Collection seams should be provisional and evidence-driven
+## 8. Seams should be provisional and evidence-driven
 
-One mega-skill triggers too broadly and overloads context; excessive micro-skills create activation storms and conflicting instructions. Abstract elegance cannot determine the optimum boundary.
+One undivided procedure overloads context; many small skills compete for selection and can give conflicting instructions. Abstract elegance cannot determine the optimum boundary. The first packaging was nine separate skills. Run once on the same 71 requests, the nine were loaded on 41 and the single skill on 39, so separate discovery bought no measurable gain in selection, and the seams are now stages of one skill: each still read only when needed, none competing for selection.
 
 **Design consequence:** begin with coherent hypothesised seams, then split or merge based on trigger confusion, repeated independent use, context cost, and output-quality evaluation.
 
@@ -64,7 +64,7 @@ One mega-skill triggers too broadly and overloads context; excessive micro-skill
 
 Self-critique is cheap and mandatory but shares blind spots with the work. Naming it “independent” creates false assurance.
 
-**Design consequence:** every skill contains a reflexive envelope; assurance is a separately invocable capability with explicit dependence labels.
+**Design consequence:** every stage contains a reflexive envelope; assurance is a stage that can be run in a separate context, with explicit dependence labels.
 
 ## 10. Parallel agents do not imply independent evidence
 
@@ -74,7 +74,7 @@ Multiple outputs may share model family, prompt, sources, tools, framing, and an
 
 ## 11. Multi-scale meaning must live in the data contract
 
-Putting “consider multiple scales” in a theoretical document is too weak. It is easy for downstream skills to erase.
+Putting “consider multiple scales” in a theoretical document is too weak. It is easy for downstream stages to erase.
 
 **Design consequence:** carry scale-region identifiers through artifacts; require Bridge Claims for material transport; add metamorphic scale tests.
 
@@ -82,19 +82,19 @@ Putting “consider multiple scales” in a theoretical document is too weak. It
 
 A digital product experiment may also be a scientific, software, organisational, and public-service inquiry. A tree forces false exclusivity.
 
-**Design consequence:** use stackable profiles and specialisation edges. The product experiment skill can co-activate with general experimental design and external domain skills.
+**Design consequence:** use stackable profiles and specialisation edges. The product experiment stage can co-activate with general experimental design and external domain capabilities.
 
-## 13. A collection should own central methodological seams, not all expertise
+## 13. A skill should own central methodological seams, not all expertise
 
 Experiment design is central to Parallax's world-return contract and has a stable trigger. Advanced statistics, regulated protocols, platform instrumentation, and domain theory remain deeper specialties.
 
-**Design consequence:** internal skills own alignment and inquiry contracts; explicitly hand off execution and specialist review without losing provenance.
+**Design consequence:** the stages own alignment and inquiry contracts; explicitly hand off execution and specialist review without losing provenance.
 
 ## 14. Memory is an embedding-environment concern
 
 Skills that retain private lessons become non-portable, unauditable, and prone to turning anecdotes into doctrine. Yet skills still need to improve.
 
-**Design consequence:** skills emit bounded Learning Signals; the Practice captures, distils, evaluates, approves, versions, and regenerates.
+**Design consequence:** stages emit bounded Learning Signals; the Practice captures, distils, evaluates, approves, versions, and regenerates.
 
 ## 15. Self-improvement must include the update policy
 
@@ -102,11 +102,11 @@ Changing a skill after a failure is L1 learning. Testing whether that change pro
 
 **Design consequence:** version improvement proposals, compare baselines, preserve regressions, and observe later world-return performance. Do not close the loop at “skill updated.”
 
-## 16. Evals belong at both skill and collection scales
+## 16. Evals belong at trigger, stage and cross-stage scales
 
-A skill-local eval cannot detect that it failed to activate. It also cannot fully test sibling disambiguation or multi-skill composition.
+A behaviour case cannot detect that the skill failed to load. A single stage's case cannot fully test telling stages apart or composing several.
 
-**Design consequence:** store local authored evals inside each skill; store routing, composition, cross-domain, reopening, and recursive-learning suites at collection level; store generated results outside the installable package.
+**Design consequence:** keep trigger cases for the skill's description, behaviour cases for each stage, and cross-stage suites for routing, composition, cross-domain work, reopening, and recursive learning; keep generated results apart from the authored cases.
 
 ## 17. Diagrams should project authoritative semantics
 
@@ -118,7 +118,7 @@ Hand-authored diagrams drift and may imply unsupported edges. Yet different grap
 
 A broadly useful reasoning skill can trigger on almost everything and make routine work expensive. False-positive loading need not become full execution.
 
-**Design consequence:** separate discovery from admission; let a loaded skill select screening, a narrower sibling, another capability, or decline.
+**Design consequence:** separate discovery from admission; let a loaded skill select screening, a single stage, another capability, or decline.
 
 ## 19. Depth is a metareasoning budget
 
@@ -152,15 +152,15 @@ A well-shaped template full of empty strings or `TODO` sentinels may pass superf
 
 ## 24. Specialised overlays require field authority
 
-General and product experiment skills can otherwise duplicate estimands, design families, power assumptions, and analysis rules with no way to know which controls.
+The general and product experiment stages can otherwise duplicate estimands, design families, power assumptions, and analysis rules with no way to know which controls.
 
 **Design consequence:** a typed overlay references a precise base revision and supplies a field-authority crosswalk for base-authoritative, overlay-authoritative, derived, and overridden fields. Overrides retain provenance and rationale.
 
-## 25. Collection contract evals catch defects local evals miss
+## 25. Cross-stage contract evals catch defects a stage's own cases miss
 
-Local skill cases can pass while producers and consumers disagree, two siblings duplicate authority, or plural domain/profile fields collapse at a hand-off.
+One stage's cases can pass while producers and consumers disagree, two stages duplicate authority, or plural domain/profile fields collapse at a hand-off.
 
-**Design consequence:** maintain collection-level contract-compatibility cases alongside routing and composition suites. Exercise real assets and validators in clean contexts before claiming integration works.
+**Design consequence:** maintain cross-stage contract-compatibility cases alongside routing and composition suites. Exercise real assets and validators in clean contexts before claiming integration works.
 
 ## 26. A shared semantic envelope is not automatically a shared wire schema
 
@@ -172,9 +172,9 @@ Artifacts can carry the same required concepts while nested representations diff
 
 ```mermaid
 flowchart LR
-    H[Skill-boundary and invocation hypothesis]
-    B[Canonical skill + local evals]
-    C[Collection composition + held-out evals]
+    H[Stage-boundary and invocation hypothesis]
+    B[Canonical skill and stages + their cases]
+    C[Cross-stage composition + held-out evals]
     R[Real tasks, costs, outcomes]
     S[Practice Learning Signals]
     P[Minimal improvement proposal]
@@ -189,8 +189,8 @@ The final arrow means the next design hypothesis is informed by evidence. Operat
 
 ## Questions deliberately left empirical
 
-- Should `parallax-design-inquiry` and general experiment design remain separate after real use?
-- Does routine product experimentation benefit from loading the general design sibling, and at what complexity threshold?
+- Should the `design-inquiry` stage and general experiment design remain separate after real use?
+- Does routine product experimentation benefit from reading the general design stage, and at what complexity threshold?
 - Which description wording generalises across agent families without excessive activation?
 - Which artifact fields are essential at core depth and which create ceremony?
 - How much protected parallelism produces genuinely differentiated information?
@@ -198,4 +198,4 @@ The final arrow means the next design hypothesis is informed by evidence. Operat
 - When does independent audit improve decisions enough to justify its cost?
 - Do L1/L2 improvements survive changes of model, host, domain, and team?
 
-These are not missing theory. They are explicit targets for the collection's own world-return process.
+These are not missing theory. They are explicit targets for the skill's own world-return process.

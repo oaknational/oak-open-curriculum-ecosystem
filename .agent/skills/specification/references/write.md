@@ -94,7 +94,7 @@ For each consequential claim choose the appropriate warrant from
 [assurance](assurance.md) and record the evidence plan or the evidence status: method,
 scope, result, limits and what is missing. Expected results have their own basis; the only oracle is
 never derived from the implementation it checks. Evidence design that is itself unresolved routes to
-the `parallax-design-inquiry` stage of `parallax`; a specialist verification stays with its method. This mode never
+the `design-inquiry` stage of `parallax`; a specialist verification stays with its method. This mode never
 manufactures value evidence.
 
 ## 8. Reconcile and return
