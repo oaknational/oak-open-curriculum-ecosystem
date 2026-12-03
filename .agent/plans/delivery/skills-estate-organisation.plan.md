@@ -17,7 +17,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 ---
 
 # Skills-estate organisation
@@ -687,6 +687,30 @@ to the owner first.
 **After the lane.** The description-length check moved to its two bounds
 (250 and 400). This skill declares its eight stage files as modes and its
 description has 395 characters.
+
+### Amendment 2026-12-03 (owner word, in session): skills learn from their own use
+
+#### The owner's words
+
+The owner, 2026-12-03, verbatim: "Please make a note that we need an
+additional knowledge loop skill, or possible a use case for a knowledge loop
+skill. All skills must have evals, that's already a rule. Every time a skill
+is used we must log it, briefly, in an untracked log in a subfolder in the
+skill folder. When we come to analyse the field notes and distilled, and
+Comms logs and other recordings of events, we must also analyse which skills
+were invoked and if they had any specific effect. We must also review each
+skill that should have fired and did, and should have fired but didn't. We
+imagine skills and classes of skills that would have been useful but which we
+have not created yet. We take all thst I formation and we use it to refine
+the skills and the evals and run the evals. Iterating the skills based on
+real experience becomes a key mechanism in the learning loop. It might be
+that the skills need a shared component to aid that observation,
+traceability and analysis."
+
+The commission, in the same message: "Use all of the cognitive skills to
+break down this request, take it apart, reflect on it, improve it, express
+it in your own concepts and words, and then plan the implementation then
+carry out the implementation."
 
 ## Why this shape (first principles, not cowpath)
 
