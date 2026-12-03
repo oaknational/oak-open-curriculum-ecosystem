@@ -152,7 +152,7 @@ duplicate substance.
 
 Material in `reference/` is reviewed **at least once per
 holistic-fitness-exploration pass** (PDR-026 §Per-session landing
-commitment + the consolidate-docs command rubric). The review asks:
+commitment + the `graduate` command rubric). The review asks:
 
 - Is this still evergreen, or has reality moved past it?
 - Is this still owner-vetted, or has the owner's stance shifted?

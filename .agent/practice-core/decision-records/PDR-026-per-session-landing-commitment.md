@@ -127,7 +127,7 @@ continuity unit).
     knowledge surface past its target/limit: (a) write in full and
     flag the file for attention, or (b) thoughtful holistic
     promotion of mature concepts to a permanent home via the
-    `consolidate-docs` §7 graduation scan. Naive cutting,
+    `graduate` §7 graduation scan. Naive cutting,
     compression, summarisation, or skipping the write are forbidden.
   - **Shared-state coordination surfaces are always writable and
     always commit-includable** regardless of any active claim
@@ -138,7 +138,7 @@ continuity unit).
   Surfaces operationalising this (host-local; bridged via the
   practice-index Memory and Patterns, Rules, and Commands and skills
   sections): the host's `field-notes` skill §Knowledge Preservation Is
-  Absolute; the host's `consolidate-docs` command §Learning
+  Absolute; the host's `graduate` command §Learning
   Preservation Overrides Fitness Pressure; the host's
   `respect-active-agent-claims` rule §Shared-state always writable
   and always commit-includable; and the host's distilled-memory file.
@@ -233,7 +233,7 @@ continuity unit).
   "next session", "ran out of time") fail one or more
   requirements. Operationalised by command-rubric additions in the
   host's `/session-handoff` command (step 1, the `<what prevented>`
-  field on unlanded cases) and the host's `/consolidate-docs` command
+  field on unlanded cases) and the host's `/graduate` command
   (cross-cutting top-of-Steps note covering all deferrals surfaced
   by the workflow). Both commands are host-local; bridged via the
   practice-index Commands and skills section. Routed under the new
@@ -446,7 +446,7 @@ Commands and skills section):
 
 - The host's `/session-handoff` command — step 1 `<what prevented>`
   field on unlanded cases must satisfy the three requirements above.
-- The host's `/consolidate-docs` command — cross-cutting
+- The host's `/graduate` command — cross-cutting
   top-of-Steps note covering deferrals surfaced anywhere in the
   workflow (Pending-band candidates kept rather than promoted,
   fitness items deferred, Practice Core refinement queued).

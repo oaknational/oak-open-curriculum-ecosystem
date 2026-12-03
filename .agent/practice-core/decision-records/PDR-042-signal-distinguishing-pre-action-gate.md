@@ -23,7 +23,7 @@ the host's three-zone-fitness-model ADR (see practice-index
 Concept ↔ ADR map) — defines the structural-health diagnostic class
 of signal this PDR's gate must distinguish from contract-violation
 signals;
-the host's `consolidate-docs` Learning-Preservation-Overrides-Fitness-Pressure
+the host's `graduate` Learning-Preservation-Overrides-Fitness-Pressure
 section (host-local command; bridged via the practice-index
 Commands and skills section) — the doctrine the gate enforces.
 
@@ -137,7 +137,7 @@ repo structure. There is no companion ADR.
   Prior occurrences were treated as one-off slips; this PDR makes
   the pattern visible.
 - Creates structural reinforcement of
-  `consolidate-docs § Learning Preservation` — the doctrine now has
+  `graduate § Learning Preservation` — the doctrine now has
   a graduation-edge counterpart with a teachable cue.
 - Provides a one-line check agents can apply at action-proposal time:
   "what kind of signal is this?"
@@ -179,7 +179,7 @@ make a failing signal pass:
   experience record (host-local; bridged via the practice-index
   Experience records section).
 - Triggering doctrine the gate enforces: the host's
-  `consolidate-docs` Learning-Preservation-Overrides-Fitness-Pressure
+  `graduate` Learning-Preservation-Overrides-Fitness-Pressure
   section (host-local; bridged via the practice-index Commands and
   skills section).
 - Triggering session: 2026-04-30 Briny Lapping Harbor on the

@@ -197,7 +197,7 @@ discipline binds to this PDR's tuple format).
   out of both `repo-continuity.md` thread indexes does not read as live to
   the next agent who opens it. The convention shape lives in
   `threads/README.md` §"Retirement-banner convention"; enforcement is the
-  `consolidate-docs` §7c check-7 (retired-record banner hygiene) operational
+  `graduate` §7c check-7 (retired-record banner hygiene) operational
   layer. No change to the §Decision body or the additive-identity rule — this
   is record-lifecycle hygiene, not an identity-schema change.
 

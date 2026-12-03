@@ -6,6 +6,26 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-03 — the graduation skill is named `graduate`
+
+- **One name.** The skill that graduates accumulated knowledge into durable homes was
+  `consolidate-docs`. It is `graduate`, at `.agent/skills/knowledge/graduate/`, by the owner's
+  rulings of 2026-12-02 on the knowledge-loop skill names, with "Core change now, per rename".
+  The Core's present-tense references now use the name: `practice.md`, `practice-bootstrap.md`
+  (its skill table also gives the new path), `practice-lineage.md`, `practice-verification.md`
+  and decision records 011, 014, 024, 026, 027, 032, 036, 038, 039, 042, 052, 099, 122 and 127.
+- **What keeps the old name.** Dated entries in this changelog, dated amendment notes in
+  PDR-026, the old command name PDR-029 gives as an example, the attribution of the quotation
+  in PDR-042, and the wording PDR-104 reconciled, quoted as it stood. They record what was
+  true when written. A search for the old name must ignore case: three references began
+  a sentence or a table cell with a capital letter.
+- **Section and step numbers are unchanged here.** Some records cite a numbered step or
+  section of the skill. This change renames the skill and does not re-verify those numbers.
+- **What a receiving repository does:** if it has renamed its own graduation skill, nothing
+  beyond taking the text. If its skill is still called `consolidate-docs`, it either renames the
+  skill or reads `graduate` in the Core as that skill; the contract the Core states is the
+  workflow, and the name is the host's.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-03 — the artefact map drops the prompts directory
 
 - **One row removed.** `practice.md` §Artefact Map listed `.agent/prompts/` as a local

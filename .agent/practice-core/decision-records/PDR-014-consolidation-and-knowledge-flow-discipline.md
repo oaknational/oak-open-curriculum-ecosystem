@@ -631,7 +631,7 @@ This discipline applies at three moments:
 1. **Session-handoff step 6a** (capture surprises): the closing
    agent asks both framing questions for each observation before
    recording.
-2. **Consolidate-docs step 7a/7b** (graduation scan): the
+2. **`graduate` step 7a/7b** (graduation scan): the
    consolidator re-asks the impact-backward framing for field notes
    from prior sessions that may have been captured
    session-forward only.
@@ -644,7 +644,7 @@ This discipline applies at three moments:
 **Scope**. Practice-governance amendment to the consolidation
 discipline. Applies to every Practice-bearing repo. No new
 artefact surface; the discipline operates at existing capture
-edges (field notes, pending-graduations, consolidate-docs §7).
+edges (field notes, pending-graduations, `graduate` §7).
 
 **Concrete near-term firing trigger**. The next consolidation pass
 that touches a session's field notes asks the impact-backward

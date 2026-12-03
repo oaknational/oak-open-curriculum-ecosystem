@@ -157,8 +157,8 @@ these, the Practice stagnates.
 |---|---|
 | **Capture surface** | Session-local observation storage (field notes or equivalent) — where surprises, corrections, and Practice/tooling feedback land at the moment they occur |
 | **Refinement surface** | Settled rules distilled from captures (distilled.md or equivalent) — read at session start |
-| **Graduation workflow** | Consolidate-docs or equivalent — the workflow that moves substance from ephemeral to permanent surfaces (PDRs, patterns, trinity amendments) |
-| **Upstream Core review** | The consolidate-docs step that reads existing Core content against current practice and surfaces refinement candidates (contradictions, extensions, refinements, supersessions, drift) |
+| **Graduation workflow** | `graduate` or equivalent — the workflow that moves substance from ephemeral to permanent surfaces (PDRs, patterns, trinity amendments) |
+| **Upstream Core review** | The `graduate` step that reads existing Core content against current practice and surfaces refinement candidates (contradictions, extensions, refinements, supersessions, drift) |
 | **Practice Box (inbound)** | The Core's `incoming/` directory — transient receiver for inbound Core packages from other repos in the network |
 | **Ephemeral exchange (outbound)** | The host's outbound ephemeral channel — sender→receiver notes (sharpened by PDR-007 to ephemeral-only) |
 
@@ -204,7 +204,7 @@ runs at three points:
 1. **Hydration close** — when a new Practice instance is created,
    the Bootstrap Checklist in `practice-verification.md` confirms
    every vital surface is present and operational.
-2. **Routine consolidation** — the `consolidate-docs` workflow's
+2. **Routine consolidation** — the `graduate` workflow's
    upstream-review flow re-verifies
    that each vital surface still exists and is connected; silent
    drift (a renamed entry-point, a broken practice-index link, a
@@ -302,7 +302,7 @@ Alternatives rejected:
 - The `practice-verification.md` Bootstrap Checklist enumerates
   every vital surface from Categories A, B, D, and E — no surface
   from this PDR's tables may be absent from the checklist.
-- The `consolidate-docs` upstream-review flow re-verifies
+- The `graduate` upstream-review flow re-verifies
   vital-surface integrity at every consolidation.
 - Hydration, plasmid integration, and transplantation each produce
   a result in which every vital surface is present; if any

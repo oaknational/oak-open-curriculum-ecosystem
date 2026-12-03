@@ -119,7 +119,7 @@ consolidation, and transplantation close.
   host-local implementations of Practice capabilities.
 - **Refinement surface**: settled-rules surface (distilled.md or
   equivalent) exists and is read at session start.
-- **Graduation workflow**: `consolidate-docs` (or equivalent)
+- **Graduation workflow**: `graduate` (or equivalent)
   workflow exists with steps covering pattern extraction, doctrine
   scan (ADR- and PDR-shaped), graduation to permanent homes, and
   upstream Core review.
@@ -156,7 +156,7 @@ consolidation, and transplantation close.
   equivalent) exists for design-space work between field notes and ADR.
 
 Any absence is surfaced at consolidation per the upstream-review
-step in `consolidate-docs`.
+step in `graduate`.
 
 ## Post-Installation Health Check
 

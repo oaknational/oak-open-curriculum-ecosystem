@@ -16,14 +16,14 @@ limit set incorrectly?" is the empirical-calibration question);
 [PDR-038](PDR-038-stated-principles-require-structural-enforcement.md)
 (stated principles require structural enforcement — the discipline this governor
 paces);
-the `consolidate-docs` SKILL (the repo-tier instance: its
+the `graduate` SKILL (the repo-tier instance: its
 `> N Core amendments → pause-and-stabilise` count).
 
 ## Context
 
 A self-modifying Practice needs a governor on the rate at which it changes its own
 core (PDRs, the trinity, always-applied rules). The repo's instance is
-`consolidate-docs`'s "`> 3` Core amendments in a pass → pause and stabilise" count.
+`graduate`'s "`> 3` Core amendments in a pass → pause and stabilise" count.
 Two distinct objects were conflated under that single number, and the conflation
 produced a failure mode (observed and owner-corrected during the 2026-06-15
 consolidation arc):
@@ -76,7 +76,7 @@ fixed ceiling.**
 the count prompts the reflection (it does not decide), and the absorbable rate
 scales with validation capacity. These follow from the definitions plus the
 already-ratified signal-prompts-reflection shape of the fitness-model decision,
-and the repo-tier reframe is already committed in the `consolidate-docs` SKILL.
+and the repo-tier reframe is already committed in the `graduate` SKILL.
 
 **Held as a falsifiable hypothesis, not a ratified finding**: item 3's specific
 causal claim that *observed stabilisation-vs-reversion tracks the change cadence*.

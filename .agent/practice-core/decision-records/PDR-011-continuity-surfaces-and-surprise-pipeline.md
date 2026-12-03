@@ -443,7 +443,7 @@ convergence too rare. The split-loop model:
 Session-handoff MUST NOT implicitly trigger full review,
 commit/push, or make deep convergence the default.
 
-**Consolidate-docs** (deep convergence, used only on trigger):
+**`graduate`** (deep convergence, used only on trigger):
 
 - Drives graduation (ephemeral to permanent).
 - Processes inter-repo practice-exchange material.
@@ -819,7 +819,7 @@ Alternatives rejected:
 - Every Practice-bearing repo names a single canonical location that
   hosts the **Live continuity contract** with the specified fields.
 - Every repo has a **session-handoff** workflow (lightweight) and a
-  **consolidate-docs** workflow (deep convergence), with an explicit
+  **graduate** workflow (deep convergence), with an explicit
   consolidation gate bridging them.
 - Every repo has an ephemeral memory surface (field notes or equivalent)
   used for surprise capture in a structured format.

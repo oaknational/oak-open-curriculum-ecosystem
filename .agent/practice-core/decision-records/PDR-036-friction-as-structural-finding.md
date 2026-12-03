@@ -73,7 +73,7 @@ The discipline has three concrete moves:
    axis/category in the same artefact; a new convention component
    in the host's templates surface; a new rule in the canonical
    rule surface; or a candidate PDR/ADR depending on scope. The "where" is
-   determined by the substance shape (per the consolidate-docs
+   determined by the substance shape (per the `graduate`
    §7a graduation flow); the "must" is determined by this PDR.
 
 ## Consequences

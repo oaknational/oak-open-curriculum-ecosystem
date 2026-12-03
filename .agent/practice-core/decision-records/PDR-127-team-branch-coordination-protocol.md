@@ -79,7 +79,7 @@ PDR-094 already establishes. What this clause adds is the *reason it
 is safe* under the team-branch model: because every seat resolves the comms
 directory via the coordination-home mechanism (a worktree-local decoy
 directory is the named threat to this invariant), regular and vital
-knowledge-curation sweeps (`consolidate-docs`, dedicated consolidation
+knowledge-curation sweeps (`graduate`, dedicated consolidation
 passes) can always find and absorb the live signal into version-controlled
 homes. Events are the live signal tier; the sweep is the mechanism that
 makes their substance durable. Never commit the events themselves; never

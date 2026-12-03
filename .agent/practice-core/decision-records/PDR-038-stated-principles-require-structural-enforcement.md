@@ -115,7 +115,7 @@ The discipline has three concrete moves:
 ## Implementation Notes
 
 The principle is recursive: this PDR is a stated principle. Its
-enforcement surface is the host's `consolidate-docs` graduation
+enforcement surface is the host's `graduate` graduation
 scan step (which already asks "is this PDR-shaped?") plus the
 Pending-Graduations Register's `surface:` field convention introduced
 above. A future amendment may add a validator that scans the host's

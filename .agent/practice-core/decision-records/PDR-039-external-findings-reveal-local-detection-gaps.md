@@ -102,7 +102,7 @@ Reviewer agents and pre-merge analysis should explicitly run the
 local-detection-gap question for each external-system finding. The
 host's pre-merge-analysis engineering document (or equivalent) is
 the natural enforcement surface for the response-time discipline,
-mirroring how the host's `consolidate-docs` graduation-scan step is
+mirroring how the host's `graduate` graduation-scan step is
 the surface for PDR-038's authoring-time discipline.
 
 The `effort/risk/ROI` columns for deferred candidates use the
