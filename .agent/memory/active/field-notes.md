@@ -135,7 +135,7 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   only single 7, neither 22. One run each, so a loss of about ten points is not excluded.
   What the fold created is routing inside the skill (which stage, and that stage alone), and
   no case measured it at this date. Both review threads open on 1178 were about it: the
-  stage files' root line (cured at 93eb2e26f), and merged behaviour cases that still accept
+  stage files' root line (cured at 9f08f3670), and merged behaviour cases that still accept
   a decline for work the skill now owns (11, 22 and 26, which the reviewer named; 8 and 19
   read the same way).
 - **A count was written in the wrong unit and an outside reader caught it.** The description
@@ -170,8 +170,8 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   name git (loops, command substitution, a heredoc beside git); plain separate commands or a
   script file passed. A clean `git status` hid stale tracked adapter files after a move;
   `git ls-files` showed them. A bulk rename script left "the the", wrong capitals and stale
-  clauses; every changed line was then read. After the compaction of 2026-12-03 no watcher,
-  heartbeat or merge-door process of this seat was alive.
+  clauses; every changed line was then read. Both merge-door monitors outlived the compaction
+  of 2026-12-03; the watcher and heartbeat were absent when read, their end time unknown.
 - **Lessons the seat recorded earlier in the session, as it recorded them** (instances in
   the two comms events): a search for an old name ignores case; a "covered by its successor"
   table is checked criterion by criterion; a fleet estimate uses measured per-leg figures;
@@ -188,6 +188,14 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   gains who uses the skill and two acceptance observations: a one-stage request gets that
   stage alone, and a plan valid before the rename is valid after it or the changelog says
   what to change. Then the rename to `structured-inquiry`.
+- **Three single-stage runs did their stage alone** (2026-12-03, after the freeze lifted;
+  fresh subagents given an audit, an experiment design and a framing request, about 115,000
+  to 160,000 tokens each). Each read the body and its stage's files and ran no orchestrator
+  step, so the body was left as it was. They found two leftovers of the fold that no link
+  check or test had: plan templates still wrote mode `direct`, and validator commands did
+  not say they run from the skill root. They also named gaps in the method's own text
+  (disposition values undefined, templates without slots the stages require, no rule for
+  which experiment stage to enter), which are the owner's research and were not changed.
 - **Two continuity surfaces were stale and not cured at this checkpoint.** The row for
   `skills-estate-organisation` in `repo-continuity.md` still said PAUSED 2026-09-06 and
   linked a thread record under `threads/paused/`, though the lane had landed pull requests
