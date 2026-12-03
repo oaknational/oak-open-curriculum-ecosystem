@@ -606,41 +606,53 @@ one part calls another changes.
 
 A member's other files keep their names: `references/*` goes to
 `references/<stage>/`, `assets/*` to `assets/`, `scripts/*` to `scripts/`,
-`evals/evals.json` and any test beside it to `evals/<stage>/`. The eight
-trigger suites merge into the skill's one suite. The orchestrator's own
-files stay where they are.
+and a test beside a member's cases to `evals/<stage>/`, with its path to
+the skill's root corrected so it still loads its script.
 
-**Slices.** Each is its own pull request and each lowers the skill-count
-ceiling by the members it folds, which the validator requires while the
-count is above 35.
+All nine suites merge, the orchestrator's with the members', because the
+eval runner and the skill-form check read only the skill's own
+`evals/evals.json` and trigger files. Behaviour cases join one file and are
+renumbered. In the trigger suites a member's "should not trigger" case that
+is another stage's work now expects the skill; one outside the method
+still expects silence; one that is ambiguous for a single skill is left out
+and named in the family changelog.
 
-1. This plan section.
-2. `frame` and `design-inquiry` fold into `parallax` (39 to 37).
-3. `design-experiment` and `product-experiment` (37 to 35).
-4. `synthesise` and `decide` (35 to 33).
-5. `audit` and `learn` (33 to 31).
-6. The rename of `parallax` to `structured-inquiry`: folder, adapters,
-   settings, and every live reader of the skill names. One rename, last.
+The orchestrator's own files stay where they are, and so does the family's
+reference corpus (`references/family/`, with its manifest and graph files)
+and the collection's evaluation suites (`evaluations/`). The earlier default
+in this plan, re-homing them to `.agent/reference/parallax/` and
+`.agent/evaluations/parallax/`, was written for a family of separate skills
+that needed a shared home. One skill is that home, so the default no longer
+applies.
 
-A slice may take more members if the first shows the per-member work is
-small.
+**Slices.** Each is its own pull request.
+
+1. This plan section. The count does not change.
+2. All eight members fold into `parallax`. The count goes from 39 to 31 and
+   the ceiling is set to the cap of 35, where it stays. With the member
+   names kept as stage identifiers the per-member work is mechanical, and a
+   half-folded family would need a throwaway description and a throwaway
+   trigger suite at each step, so the members go together.
+3. The rename of `parallax` to `structured-inquiry`: folder, adapters,
+   settings, and every live reader of the skill name. One rename, last. The
+   count does not change.
 
 **What a fold changes unless it is handled, and the bar for each.**
 
 | Risk | Bar |
 | --- | --- |
-| Member text is lost or altered in the move | A script compares each member body with its stage file; the only differences are the listed lines about calling another part |
+| Member text is lost or altered in the move | A script compares each member body with its stage file; the only differences are the link paths the move requires, and the rewritten links resolve |
 | A request for one stage runs the whole lifecycle | The routing section says a request for one stage performs that stage alone; a behaviour case per stage checks it at the rename |
 | Audit independence weakens when the audit is no longer a separate skill | The audit stage keeps its rule that a same-context review is never independent assurance, word for word; the wording about emulating a sibling becomes wording about running a stage in the same context |
 | Routing knowledge in eight descriptions is lost | Every use-when and not-when condition in a member's description appears in the routing section |
-| Machine-readable member names point at skills that no longer exist | The names stay as stage identifiers; `manifest.json` maps each to its stage file, wording that calls one a skill is corrected, and the test for `render_graph.py` passes |
+| Machine-readable member names point at skills that no longer exist | The names stay as stage identifiers and as contract identifiers: the two plan validators and the asset templates still require a member name as the producing skill of an artefact, and that requirement stays. `manifest.json` maps each name to its stage file, the member entries leave `.claude/settings.json`, and the tests for `render_graph.py` and the two validators pass |
 | Other skills' trigger cases expect a member that no longer exists | Each such case names the single skill, and that skill's suite is run again |
-| The single description is chosen less often than the nine were | The merged validation suite is run once on the final description; the bar is the members' combined recorded pass rate, less two cases |
+| The single description is chosen less often than the nine were | No member had a recorded trigger run, so the merged validation suite is run once against the single skill and once, on the same cases, against the nine separate skills as they were. The bar is the nine skills' pass count, less two cases. Run on 2026-12-03: the nine were loaded on 41 of 71 and the single skill on 39 of 71. Most misses in both are sessions that ask for material the request refers to and a bare test session does not hold, so the suite understates both |
 
-**Cost.** The merged trigger run is the only paid step: about 20 US cents a
-case on the platform runner at the rate measured on 2026-12-03, for the
-merged validation set. Its size is known when the suites are merged; a run
-above 20 US dollars is put to the owner first.
+**Cost.** The trigger runs are the only paid step. The two runs of 71
+cases on 2026-12-03 cost 8.16 and 8.13 US dollars on the platform runner,
+about 11 US cents a case. Further spend above 20 US dollars in total is put
+to the owner first.
 
 **After the lane.** The description-length check moves to its two bounds
 (250 and 400), with this skill's description as its hardest case.
