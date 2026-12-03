@@ -6,14 +6,14 @@ Use this reference when selecting a starting point, compiling a run, or reopenin
 
 | Available state | Enter through | Minimum safe behaviour |
 |---|---|---|
-| Only a consequential or ambiguous request | `parallax` | Admit, select depth, create a provisional Charter |
-| Contested question or suspected wrong frame | `parallax-frame` | Produce alternative Frame Cards and scale map |
-| A source-based question needing a cited answer | `parallax` | Select depth, activate the Investigation profile, gather by `references/source-evidence.md`, synthesise, and deliver a verified reader-facing report |
-| A stable question needing an investigation plan | `parallax-design-inquiry` | Produce an Evidence and Method Plan |
-| Several existing evidence or method reports | `parallax-synthesise` | Produce conflicts, dependencies, defeaters, and an Epistemic Profile |
-| A decision is required from existing evidence | `parallax-decide` | Separate evidence from values; produce decision and world-return artifacts |
-| A completed or proposed inquiry needs challenge | `parallax-audit` | Audit independently and identify reopening conditions |
-| Outcomes or repeated cases are available | `parallax-learn` | Analyse performance and propose governed improvements |
+| Only a consequential or ambiguous request | The orchestrator | Admit, select depth, create a provisional Charter |
+| Contested question or suspected wrong frame | the `frame` stage | Produce alternative Frame Cards and scale map |
+| A source-based question needing a cited answer | The orchestrator | Select depth, activate the Investigation profile, gather by `references/source-evidence.md`, synthesise, and deliver a verified reader-facing report |
+| A stable question needing an investigation plan | the `design-inquiry` stage | Produce an Evidence and Method Plan |
+| Several existing evidence or method reports | the `synthesise` stage | Produce conflicts, dependencies, defeaters, and an Epistemic Profile |
+| A decision is required from existing evidence | the `decide` stage | Separate evidence from values; produce decision and world-return artifacts |
+| A completed or proposed inquiry needs challenge | the `audit` stage | Audit independently and identify reopening conditions |
+| Outcomes or repeated cases are available | the `learn` stage | Analyse performance and propose governed improvements |
 
 No entry point may pretend its upstream artifacts exist. Initialise missing context, operate in a labelled reduced mode, or decline.
 
@@ -22,14 +22,14 @@ No entry point may pretend its upstream artifacts exist. Initialise missing cont
 ```mermaid
 flowchart TD
     Q[Task or existing artifact] --> A{Admission and depth}
-    A -->|narrow task| N[Direct sibling entry]
+    A -->|narrow task| N[Direct stage entry]
     A -->|screening| SC[Question and routing note]
     A -->|core / standard / deep| C[Inquiry Charter]
     C --> F[Frame set and scale graph]
     F --> D[Evidence and method plan]
     D --> P1[Protected pass A]
     D --> P2[Protected pass B]
-    D --> PX[Domain execution skills]
+    D --> PX[Domain execution capabilities]
     P1 --> S[Synthesis]
     P2 --> S
     PX --> S
@@ -70,6 +70,6 @@ Compile only the nodes needed to cover the declared critical functions. A functi
 
 ## Emulation fallback
 
-Native sibling invocation is preferred. If the host cannot invoke a sibling, mark the capability and its artifacts `emulated-reduced`, load the sibling instructions or contract when accessible, and validate required invariants, inputs, outputs, status, permissions, and handoff conditions. If that cannot be done, report non-conformance rather than presenting the emulation as the sibling's completed work.
+Running a stage from its stage file is preferred, and is a native run of that stage. If a stage file cannot be read, mark the capability and its artifacts `emulated-reduced`, and validate required invariants, inputs, outputs, status, permissions, and handoff conditions. If that cannot be done, report non-conformance rather than presenting the emulation as the stage's completed work.
 
-Emulation shares the orchestrator's context, anchors, sources, and competence limits. An emulated audit is therefore `same-context-self-review`; it never fulfils an independent-audit requirement.
+Emulation shares the orchestrator's context, anchors, sources, and competence limits, and so does any stage run in the orchestrating context. An audit run there, native or emulated, is therefore a same-context self-review, recorded `independence: shared-context`; it never fulfils an independent-audit requirement.

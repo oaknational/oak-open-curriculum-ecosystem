@@ -12,10 +12,11 @@ created_by:
   identifier: ""
 producing_skill:
   name: parallax
+  stage: orchestrator
   version: "0.1.0"
 execution_context:
   run_id: ""
-  mode: "native-skill | emulated-reduced | manual"
+  mode: "native | emulated-reduced | manual"
   independence: shared-context
   host: ""
 inputs: []

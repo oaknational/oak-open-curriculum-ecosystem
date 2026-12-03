@@ -8,7 +8,7 @@ description: "State, implement and assess what a service, product, API or compon
 
 ## Applicability
 
-Express, implement and assess the use value of a service, product, tool, API or component: who uses it, to accomplish what, under which conditions, with what evidence. Use when a backlog, user stories, journeys, acceptance criteria or user research leave the usefulness, or its contribution across levels, unclear. Good: connect a consumer's purpose to a bounded guarantee and appropriate evidence. Bad: rename features as needs, or treat local correctness as proven wider benefit. Not for implementing a settled contract (engineering methods), experiment design (parallax-design-experiment) or scheduling (plan).
+Express, implement and assess the use value of a service, product, tool, API or component: who uses it, to accomplish what, under which conditions, with what evidence. Use when a backlog, user stories, journeys, acceptance criteria or user research leave the usefulness, or its contribution across levels, unclear. Good: connect a consumer's purpose to a bounded guarantee and appropriate evidence. Bad: rename features as needs, or treat local correctness as proven wider benefit. Not for implementing a settled contract (engineering methods), experiment design (the experiment stages of parallax) or scheduling (plan).
 
 Use value is what a person or consuming system can use a provision (a service,
 product, tool, API or component) to accomplish, under stated conditions, costs
@@ -54,8 +54,8 @@ fact during a rewrite.
 
 Ask whether the problem is missing structure, missing evidence, a contested
 value, or an unsuitable response. A polished backlog cannot answer all
-four. Use `concept-exploration` for an unformed concept, `parallax-frame` for
-materially contested boundaries or perspectives, and `metacognition` at a
+four. Use `concept-exploration` for an unformed concept, the `frame` stage of
+`parallax` for materially contested boundaries or perspectives, and `metacognition` at a
 point where the inherited shape may be doing the thinking.
 
 ## 3. Define needs, offered value and commitments
@@ -149,9 +149,9 @@ a bare "supports" edge says nothing. Several needs can occur in one journey and
 several stories can address one need. Traceability is neither a causal proof
 nor permission to read or change a linked record.
 
-Route unresolved evidence-method design to `parallax-design-inquiry`, controlled
-experiments to their specialised skills, and reconciliation of conflicting
-evidence to `parallax-synthesise`. Do not invent a sample size, success threshold
+Route to `parallax`, by stage: unresolved evidence-method design to
+the `design-inquiry` stage, controlled experiments to its two experiment stages, and
+reconciliation of conflicting evidence to the `synthesise` stage. Do not invent a sample size, success threshold
 or statistical design just to complete a story card.
 
 ## 7. Review and return
@@ -159,7 +159,7 @@ or statistical design just to complete a story card.
 Challenge the model from the person or consumer, provider and delivery
 perspectives with the review questions in
 [journeys and stories](references/journeys-and-stories.md), §Review questions
-that can change the result. Use `parallax-audit` when consequential reliance
+that can change the result. Use the `audit` stage of `parallax` when consequential reliance
 warrants a separate challenge; label same-context review honestly.
 
 Stop when the requested scope has coherent definitions, material relationships,

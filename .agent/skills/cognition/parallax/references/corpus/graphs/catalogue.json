@@ -1,0 +1,35 @@
+{
+  "graph_id": "parallax-catalogue-v0.1",
+  "title": "Parallax stage catalogue",
+  "description": "Flat standards-level membership and adjacent external capability classes. Membership edges do not imply runtime order.",
+  "graph_type": "catalogue",
+  "version": "0.1.0",
+  "nodes": [
+    { "id": "skill", "label": "Parallax skill", "type": "skill" },
+    { "id": "orchestrator", "label": "orchestrator", "type": "orchestrator" },
+    { "id": "frame", "label": "frame", "type": "stage" },
+    { "id": "design-inquiry", "label": "design-inquiry", "type": "stage" },
+    { "id": "design-experiment", "label": "design-experiment", "type": "stage" },
+    { "id": "product-experiment", "label": "product-experiment", "type": "stage" },
+    { "id": "synthesise", "label": "synthesise", "type": "stage" },
+    { "id": "decide", "label": "decide", "type": "stage" },
+    { "id": "audit", "label": "audit", "type": "stage" },
+    { "id": "learn", "label": "learn", "type": "stage" },
+    { "id": "external-execution", "label": "External domain and execution capabilities", "type": "external-capability-class" },
+    { "id": "practice", "label": "Embedding Practice", "type": "host-capability" }
+  ],
+  "edges": [
+    { "from": "skill", "to": "orchestrator", "type": "contains" },
+    { "from": "skill", "to": "frame", "type": "contains" },
+    { "from": "skill", "to": "design-inquiry", "type": "contains" },
+    { "from": "skill", "to": "design-experiment", "type": "contains" },
+    { "from": "skill", "to": "product-experiment", "type": "contains" },
+    { "from": "skill", "to": "synthesise", "type": "contains" },
+    { "from": "skill", "to": "decide", "type": "contains" },
+    { "from": "skill", "to": "audit", "type": "contains" },
+    { "from": "skill", "to": "learn", "type": "contains" },
+    { "from": "skill", "to": "external-execution", "type": "composes-with" },
+    { "from": "skill", "to": "practice", "type": "embedded-in" }
+  ]
+}
+

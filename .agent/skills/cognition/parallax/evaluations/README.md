@@ -1,6 +1,6 @@
 ---
-title: Parallax collection evaluation suites
-collection: parallax
+title: Parallax cross-stage evaluation suites
+skill: parallax
 version: "0.1.0"
 status: authored-not-yet-executed
 empirical_validation: not-yet-validated
@@ -8,11 +8,11 @@ last_updated: "2026-08-02"
 licensing: host-repository-governs
 ---
 
-# Parallax collection evaluation suites
+# Parallax cross-stage evaluation suites
 
-These suites test behaviour that no individual skill can establish alone: missed activation, sibling confusion, co-activation, artifact hand-offs, cross-domain overlays, reopening, recursive learning, and metamorphic invariants.
+These suites test behaviour that no single stage can establish alone: missed activation, confusion between stages, co-activation, artifact hand-offs, cross-domain overlays, reopening, recursive learning, and metamorphic invariants.
 
-The JSON follows the Agent Skills `evals/evals.json` authoring pattern: `skill_name`, realistic `prompt`, human-readable `expected_output`, optional files, and observable assertions. `skill_name` is `parallax` because it is the collection facade; `metadata.scope` marks these as collection-level cases.
+The JSON follows the Agent Skills `evals/evals.json` authoring pattern: `skill_name`, realistic `prompt`, human-readable `expected_output`, optional files, and observable assertions. `skill_name` is `parallax`; `metadata.scope: cross-stage` marks these as cases about the skill as a whole, across its stages.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ The converging branches show independent suites entering the same comparative ev
 
 | Directory | Concern |
 |---|---|
-| `routing/` | Correct skill discovery, decline, direct entry, depth, and co-activation |
+| `routing/` | Correct skill and stage selection, decline, direct entry, depth, and co-activation |
 | `composition/` | Artifact contracts, protected branches, external capabilities, and hand-offs |
 | `cross-domain/` | Stackable investigation, science, software, and product profiles |
 | `reopening/` | Defeaters, thresholds, immutable revision, and targeted re-entry |
@@ -49,11 +49,11 @@ The converging branches show independent suites entering the same comparative ev
 ## Running and grading
 
 1. Start each run in a clean context.
-2. Compare the current collection with no skill and, after v0.1.0, the prior released version.
+2. Compare the current skill with no skill and, after v0.1.0, the prior released version.
 3. Record output artifacts, transcript, timing, tokens, and external/human cost in a workspace outside this bundle.
 4. Grade each assertion with concrete cited evidence; use deterministic checks where possible.
 5. Review representative outputs blind to configuration.
-6. Record unexpected failures before changing skills; preserve held-out cases.
+6. Record unexpected failures before changing the skill; preserve held-out cases.
 7. Rerun the full regression portfolio after any description, artifact, graph, or procedure change.
 
 These authored cases make v0.1.0 evaluation-ready. They are not evidence that it has passed.

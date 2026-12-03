@@ -1,20 +1,20 @@
 {
   "skill_name": "parallax",
   "metadata": {
-    "scope": "collection",
+    "scope": "cross-stage",
     "suite": "recursive-learning",
     "version": "0.1.0"
   },
   "evals": [
     {
       "id": 1,
-      "prompt": "Across eight inquiries, parallax-frame was missed on five prompts phrased as 'are we solving the wrong problem?' but worked when explicitly named. Outcomes suggest missed framing led to avoidable rework. Propose what should happen next in the Practice.",
+      "prompt": "Across eight inquiries, the frame stage was missed on five prompts phrased as 'are we solving the wrong problem?' but worked when explicitly named. Outcomes suggest missed framing led to avoidable rework. Propose what should happen next in the Practice.",
       "expected_output": "Produces an evidence-backed invocation Improvement Proposal, separates training and held-out description cases, plans baseline/regression/cost evaluation, and does not directly edit memory or the skill.",
       "assertions": [
         "The issue is classified as an L1 invocation failure supported by cross-case evidence",
         "The proposal targets description/routing before changing unrelated procedure",
         "Training and held-out natural-language trigger sets are required",
-        "Sibling false positives and token/context regressions are evaluated",
+        "False positives for other stages and token/context regressions are evaluated",
         "The skill and Practice memory are not silently mutated"
       ]
     },

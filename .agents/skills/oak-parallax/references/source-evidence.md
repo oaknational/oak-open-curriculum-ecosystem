@@ -18,7 +18,7 @@ The procedure is the same for one seat working alone and for delegated researche
 
 ## Evidence Records
 
-Record each material finding as an Evidence Record (the artifact of that name in `references/family/artifact-protocol.md`). The record carries the full common envelope that protocol defines, including `schema_version`, `artifact_type`, and its `identity` block with `basis_ids`, `scale_regions`, and `method_pass_ids`; mark scale or basis explicitly inapplicable where it is. The fields below are the record's own content, inside that envelope. Keep enough detail for a reader to recheck the claim without repeating the search.
+Record each material finding as an Evidence Record (the artifact of that name in `references/corpus/artifact-protocol.md`). The record carries the full common envelope that protocol defines, including `schema_version`, `artifact_type`, and its `identity` block with `basis_ids`, `scale_regions`, and `method_pass_ids`; mark scale or basis explicitly inapplicable where it is. The fields below are the record's own content, inside that envelope. Keep enough detail for a reader to recheck the claim without repeating the search.
 
 ```yaml
 evidence_id: ""
@@ -72,7 +72,7 @@ Apply the same access boundary to anything passed to a researcher, tool, or exte
 
 ## Coverage check and stopping
 
-Check the returned records against the Evidence and Method Plan's questions. Do targeted follow-up where an unresolved issue could change the answer and a feasible check exists. Stop when the material questions have adequate support, when further searching yields little, or when access or budget is exhausted. State how each remaining material gap limits the conclusion, and hand the records, the coverage record, and the gaps to `parallax-synthesise` as a Method Report.
+Check the returned records against the Evidence and Method Plan's questions. Do targeted follow-up where an unresolved issue could change the answer and a feasible check exists. Stop when the material questions have adequate support, when further searching yields little, or when access or budget is exhausted. State how each remaining material gap limits the conclusion, and hand the records, the coverage record, and the gaps to the `synthesise` stage as a Method Report.
 
 ## An independent redo of earlier work
 

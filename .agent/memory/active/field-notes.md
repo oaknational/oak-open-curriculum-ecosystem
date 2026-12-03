@@ -114,3 +114,99 @@ continuity index (pull request 1112).
   `continuity-memory-and-knowledge-flow`, section State. The seat had told him what the rule
   held and that removing it was one commit, and had then kept it. The rule was removed that
   day, and the memory entry was retired.
+
+## 2026-12-03 — Jackal seeks Dreamscape (3c800c): folding Parallax into one skill
+
+Lane: the skills estate plan, section "The Parallax family as one skill". First captures of
+the session's earlier items are comms events 7cea03c8 and e5567d38.
+
+- **The seat listed unfinished work as points for the owner to overrule, twice.** Its first
+  report on pull request 1178 closed with "points you may want to overrule": old skill names
+  kept as identifiers, a corpus still describing nine skills, no way to get an independent
+  audit. The owner, 2026-12-03: "The first three are just a list of incomplete work. Please
+  complete the work". The seat completed them, and the rewritten description still carried
+  "Still open, for the owner" with four items, none of which needed his authority. The test
+  that found this at the checkpoint: could the seat do the item under authority it already
+  holds? All four could be.
+- **The fold was measured where an instrument existed, not where it changed behaviour.** Two
+  trigger runs (8.16 and 8.13 US dollars) compared selection. In their own units: the single
+  skill was loaded on 29 of 61 should-trigger cases and stayed unloaded on 10 of 10 silence
+  cases; the nine skills on 32 of 61 and 9 of 10. Paired on the 61: both 22, only nine 10,
+  only single 7, neither 22. One run each, so a loss of about ten points is not excluded.
+  What the fold created is routing inside the skill (which stage, and that stage alone), and
+  no case measured it at this date. Both review threads open on 1178 were about it: the
+  stage files' root line (cured at 9f08f3670), and merged behaviour cases that still accept
+  a decline for work the skill now owns (11, 22 and 26, which the reviewer named; 8 and 19
+  read the same way).
+- **A count was written in the wrong unit and an outside reader caught it.** The description
+  of 1178, the corpus changelog and the plan said "loaded on 39 of 71"; 39 is cases passed
+  (29 loads and 10 silences). Copilot's overview named it. The seat's adviser, which reads
+  the seat's whole transcript, caught leftovers inside the seat's frame (wording, stale
+  paths); the two reviewers that read only the diff caught the unit and the cases.
+- **A one-stage request loaded two to nearly five times what it did before the fold.** The
+  orchestrator's procedure stayed as the skill body (15,700 characters; 8,838 on main), so a
+  request for the audit stage read 20,179 characters where the audit skill's body was 4,299.
+  The other stages ran from 2.0 to 4.3 times. Whether this changes behaviour was not
+  observed.
+- **A skill was doing five jobs, and each correction in the fold was one of them** (one
+  fold, so an observation): an entry chosen from the listing, the unit loaded on choice, a
+  name other files point at, the producer recorded on an artefact, and a context that can be
+  run apart for independence. The fold removed the first and left four to re-home: load
+  (above), names (the owner's correction), producer (`producing_skill` gained `stage`),
+  independence (the audit stage gained a separate-context procedure). Suites were a sixth:
+  the trigger cases that chose between siblings became stage-routing behaviour cases, and
+  the seat had left three of them out as ambiguous.
+- **Trigger suites in bare sessions understated selection** (two runs, 2026-12-03): the
+  session asked for material the request referred to before loading any skill, and 22 of
+  the 61 cases loaded nothing in either shape. The fold's result was read against a run of
+  the unfolded skills on the same cases.
+- **Play seeds** (associations, not findings). The two plan validators require the
+  producer's name (`producing_skill.name must be parallax`), which looked shaped like
+  user-agent sniffing: a plan made before the rename fails after it though nothing in it
+  changed. And git folded its `git-*` programs into one dispatcher that knows no workflow,
+  with the whole-workflow commands as subcommands beside the small ones.
+- **Tool facts met this session.** commitlint read a commit-body line starting `word:` as a
+  footer and refused the commit (twice). The worktree guard refused compound commands that
+  name git (loops, command substitution, a heredoc beside git); plain separate commands or a
+  script file passed. A clean `git status` hid stale tracked adapter files after a move;
+  `git ls-files` showed them. A bulk rename script left "the the", wrong capitals and stale
+  clauses; every changed line was then read. Both merge-door monitors outlived the compaction
+  of 2026-12-03; the watcher and heartbeat were absent when read, their end time unknown.
+- **Lessons the seat recorded earlier in the session, as it recorded them** (instances in
+  the two comms events): a search for an old name ignores case; a "covered by its successor"
+  table is checked criterion by criterion; a fleet estimate uses measured per-leg figures;
+  an eval file holds every check its recorded scores count; a hand grade is not a
+  same-grader baseline; a trigger suite is the wrong test for an operating-procedure skill;
+  `cd` and stdin-reading commands stay out of compound commands; staging is confirmed before
+  a commit.
+- **Lane state at the compaction boundary.** Open: 1177 (plan) and 1178 (fold), both merge
+  doors stopped. Owed on 1178 before its door is re-armed: the five behaviour cases above
+  rewritten to expect the named stage; the counts restated in their units (description and
+  corpus changelog; the plan on 1177); "Still open, for the owner" removed, its left-out
+  trigger cases becoming stage-routing behaviour cases; and three single-stage behaviour
+  runs (audit, design-experiment, frame) before any change to the body. The plan section
+  gains who uses the skill and two acceptance observations: a one-stage request gets that
+  stage alone, and a plan valid before the rename is valid after it or the changelog says
+  what to change. Then the rename to `structured-inquiry`.
+- **Three single-stage runs did their stage alone** (2026-12-03, after the freeze lifted;
+  fresh subagents given an audit, an experiment design and a framing request, about 115,000
+  to 160,000 tokens each). Each read the body and its stage's files and ran no orchestrator
+  step, so the body was left as it was. They found two leftovers of the fold that no link
+  check or test had: plan templates still wrote mode `direct`, and validator commands did
+  not say they run from the skill root. They also named gaps in the method's own text
+  (disposition values undefined, templates without slots the stages require, no rule for
+  which experiment stage to enter), which are the owner's research and were not changed.
+- **Two continuity surfaces were stale and not cured at this checkpoint.** The row for
+  `skills-estate-organisation` in `repo-continuity.md` still said PAUSED 2026-09-06 and
+  linked a thread record under `threads/paused/`, though the lane had landed pull requests
+  since 2026-12-01 at the owner's word. Moving a thread out of `paused/` changes the thread
+  registry, so it goes with the lane's next commit, not a compaction checkpoint. The
+  review-cost ledger's last row was pull request 1121; this session put 1126 to 1178
+  through the merge door and wrote none. `agent-tools review-cost survey --since 2026-11-30`
+  recomputes the numbers; the seat's readings of the merged loops survive only in the
+  session transcript.
+- **One real use of Parallax was on record and the fold was not read against it until the
+  checkpoint.** `.agent/research/agentic-engineering/hermes-agent-v0.23.0-2026-11/` holds a
+  whole inquiry's artefacts, its charter stamped `producing_skill: name parallax, version
+  0.1.0`. It is the only use evidence found: one whole inquiry, no single-stage use. A
+  stored artefact's producer is a record of what made it and stays as written at the rename.

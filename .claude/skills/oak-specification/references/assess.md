@@ -4,7 +4,7 @@ The assess mode of the `specification` skill: judge whether a specification and 
 evidence at an exact revision justify a named use. Read it in full once the skill
 body's admission has chosen this mode, and run it alone.
 
-Judge a specification at an exact revision for a named reliance: discussion, implementation, integration, operation or a stated claim. Use when asked whether this record and evidence justify this use, or whether a revision is ready. Takes the revision, the reliance scope and the evidence; returns findings by class (material omission, false assurance, misclassified claim, stale or missing evidence, unauthorised readiness, unresolved unknown) and one scoped disposition with its conditions, next action, acceptance authority and reassessment trigger. Good: criteria derived from the intended use, a small case passed without ceremony, a seeded defect and a stale result found and named. Bad: readiness awarded for a use not assessed, independence the assessor lacks, the target repaired during assessment, or a green check read as adequacy. Not for writing or revising the record (the write mode), analysing a seam (the connect mode), usefulness (user-value) or an evidence audit under Parallax's dispositions (parallax-audit).
+Judge a specification at an exact revision for a named reliance: discussion, implementation, integration, operation or a stated claim. Use when asked whether this record and evidence justify this use, or whether a revision is ready. Takes the revision, the reliance scope and the evidence; returns findings by class (material omission, false assurance, misclassified claim, stale or missing evidence, unauthorised readiness, unresolved unknown) and one scoped disposition with its conditions, next action, acceptance authority and reassessment trigger. Good: criteria derived from the intended use, a small case passed without ceremony, a seeded defect and a stale result found and named. Bad: readiness awarded for a use not assessed, independence the assessor lacks, the target repaired during assessment, or a green check read as adequacy. Not for writing or revising the record (the write mode), analysing a seam (the connect mode), usefulness (user-value) or an evidence audit under Parallax's dispositions (parallax's audit stage).
 
 An assessment is a bounded judgement: this revision, this evidence, this use. It derives its criteria
 from the intended use, inspects obligations, examples, seams, evidence and unknowns, classifies what
@@ -20,8 +20,8 @@ and [the specification record](specification-record.md), read and never copied.
 Admit when the question is "does this evidence justify this use of this specification?" or "is this
 revision ready for X?", with the record in hand. Route away when the record does not yet exist or
 must change (the write mode), when the question is a connection between two records
-(the connect mode), when the question is an evidence conflict or an inquiry design (`parallax-audit`,
-`parallax-synthesise`, `parallax-design-inquiry`), or when a settled small implementation's existing
+(the connect mode), when the question is an evidence conflict or an inquiry design (the `parallax` skill's
+the `audit` stage, the `synthesise` stage and the `design-inquiry` stage), or when a settled small implementation's existing
 comment and tests already answer it (no assessment pass). An assessment of revision N is not
 evidence about revision N+1.
 

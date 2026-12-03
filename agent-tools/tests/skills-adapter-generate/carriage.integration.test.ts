@@ -33,7 +33,7 @@ function seedSkill(root: string): void {
   const skillDir = '.agent/skills/cognition/parallax';
   writeRepoFile(root, `${skillDir}/SKILL-CANONICAL.md`, canonicalBody);
   writeRepoFile(root, `${skillDir}/references/orchestration.md`, '# Orchestration — nôn-ASCII\n');
-  writeRepoFile(root, `${skillDir}/references/family/graphs/catalogue.json`, '{"nodes":[]}\n');
+  writeRepoFile(root, `${skillDir}/references/corpus/graphs/catalogue.json`, '{"nodes":[]}\n');
   writeRepoFile(root, `${skillDir}/scripts/render_graph.py`, 'print("render")\n');
   writeRepoFile(root, `${skillDir}/assets/mark.png`, binaryAsset);
   writeRepoFile(root, `${skillDir}/evals/evals.json`, '{"cases":[]}\n');
@@ -60,7 +60,7 @@ describe('generateAdapters carriage over a real filesystem', () => {
       const skillDir = `${surface}/skills/oak-parallax`;
       expect(listRepoFiles(root, skillDir)).toEqual([
         'assets/mark.png',
-        'references/family/graphs/catalogue.json',
+        'references/corpus/graphs/catalogue.json',
         'references/orchestration.md',
         'scripts/render_graph.py',
         'SKILL.md',
