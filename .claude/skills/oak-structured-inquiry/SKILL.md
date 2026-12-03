@@ -1,6 +1,6 @@
 ---
 name: oak-structured-inquiry
-description: "Run a proportionate inquiry, whole or one stage: reframe a problem, plan evidence, an experiment or an A/B test, gather and weigh sources, reconcile conflicting evidence, decide under uncertainty, audit a conclusion before reliance, or learn from outcomes. Use when a consequential question is ambiguous, contested or novel. Not for simple lookups, mechanical changes or settled low-risk work."
+description: "Run a proportionate Parallax inquiry, whole or one stage: reframe a problem, plan evidence, an experiment or an A/B test, gather and weigh sources, reconcile conflicting evidence, decide under uncertainty, audit a conclusion before reliance, or learn from outcomes. Use when a consequential question is ambiguous, contested or novel. Not for lookups, mechanical changes or settled low-risk work."
 metadata:
   owned: "true"
   version: "0.1.0"
