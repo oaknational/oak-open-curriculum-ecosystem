@@ -1,3 +1,15 @@
+# [1.199.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.198.0...v1.199.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **skills:** let a report firm up a claim only by reopening the source ([f44e5d6](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/f44e5d6d92f56b4adfd4f25fbc349ee6c0615cfd))
+
+
+### Features
+
+* **skills:** carry six tested findings into Parallax's evidence and report references ([cafa824](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/cafa8243c71035936e97048846d408e600eb6261))
+
 # [1.198.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.16...v1.198.0) (2026-12-03)
 
 
