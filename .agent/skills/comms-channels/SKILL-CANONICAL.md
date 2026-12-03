@@ -7,7 +7,7 @@ description: "Choose the delivery lane for a live agent-to-agent message: direct
 # Comms Channels
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 

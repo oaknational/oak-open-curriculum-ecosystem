@@ -110,7 +110,7 @@ read it.
 
 A skill that a directive, a rule or a session workflow names carries the
 operating-procedure line between its title and this section; the line and
-the register are in `.agent/reference/operating-procedure-skills.md`.
+the register are in `.agent/skills/references/operating-procedure-skills.md`.
 
 When an existing description is shortened, its former text moves into
 this section word for word, so nothing it said is lost before the body is
@@ -142,7 +142,7 @@ kept as a placeholder.
 ### Layouts
 
 The three layouts are the three layers of
-`.agent/reference/skill-composition.md`.
+`.agent/skills/references/skill-composition.md`.
 
 | Layout | For | Components, in order |
 | --- | --- | --- |

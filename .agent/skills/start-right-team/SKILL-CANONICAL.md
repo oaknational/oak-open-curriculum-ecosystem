@@ -7,7 +7,7 @@ description: "Ground a session and run the team bootstrap: watcher, heartbeat, t
 # Start Right Team
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 
@@ -16,7 +16,7 @@ Apply the repository's grounding plus the team bootstrap for a coordinated multi
 ## Environment Classification
 
 Before Mode Selection or any team command, use the tri-state classification in
-`.agent/directives/cloud-environment-routing.md`. When it selects ChatGPT Work,
+`.agent/skills/references/cloud-environment-routing.md`. When it selects ChatGPT Work,
 the team route's visibility preconditions cannot be met from that host: the
 canonical watcher, the heartbeat, the claims registry and the commit queue are
 the estate's own built tooling, there is no way to run them without the package

@@ -79,23 +79,23 @@ canonical gates, this routing decision reopens.
 ## Other profiles
 
 - A Claude cloud session uses the separately provisioned, setup-capable route in
-  [the Claude cloud environment document](../claude-harness-integrations/cloud-environment.md).
+  [the Claude cloud environment document](../../claude-harness-integrations/cloud-environment.md).
 - Every other environment follows the normal worktree, identity, hook and local
   execution procedures. A not-Work result does not imply Claude or any other
   cloud profile.
 
 ## Related surfaces
 
-- [`AGENT.md`](./AGENT.md) — fires this classification before command guidance.
-- [`set-up-worktree-lane`](../skills/set-up-worktree-lane/SKILL-CANONICAL.md) —
+- [`AGENT.md`](../../directives/AGENT.md) — fires this classification before command guidance.
+- [`set-up-worktree-lane`](../set-up-worktree-lane/SKILL-CANONICAL.md) —
   applies the profile while creating a lane.
-- [`commit`](../skills/change-custody/commit/SKILL-CANONICAL.md) — owns the
+- [`commit`](../change-custody/commit/SKILL-CANONICAL.md) — owns the
   profile's commit path and manual message check.
-- [`no-verify-requires-fresh-authorisation`](../rules/no-verify-requires-fresh-authorisation.md)
+- [`no-verify-requires-fresh-authorisation`](../../rules/no-verify-requires-fresh-authorisation.md)
   — records the exact standing `HUSKY=0` scope.
-- [`bot-identity-on-third-party-systems`](../rules/bot-identity-on-third-party-systems.md)
+- [`bot-identity-on-third-party-systems`](../../rules/bot-identity-on-third-party-systems.md)
   — records the configured-default-credential route.
-- [`local-broken-code-never-leaves`](../rules/local-broken-code-never-leaves.md)
+- [`local-broken-code-never-leaves`](../../rules/local-broken-code-never-leaves.md)
   — defines the bounded downstream-proof path.
 - The shared and thorough start-right workflows — apply this route before
   any command-bearing grounding step.

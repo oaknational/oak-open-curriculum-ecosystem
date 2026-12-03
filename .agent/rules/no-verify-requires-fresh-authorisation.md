@@ -46,7 +46,7 @@ exit, a missing script or the wrong working directory is a detector error and a
 blocker, never a standard-profile result and never this authorisation. The
 host is non-execution infrastructure; the required substitute route is the
 one recorded in
-[`cloud-environment-routing.md`](../directives/cloud-environment-routing.md):
+[`cloud-environment-routing.md`](../skills/references/cloud-environment-routing.md):
 manual branch/message/outgoing-diff checks, an immediate draft PR, and a
 genuinely concluded GitHub `run-quality-gates` result before any green claim.
 Use the configured default credential only for the task-scoped story-branch

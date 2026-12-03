@@ -17,7 +17,7 @@ referenced homes.
 
 Before any setup or command in this entry point, use the tri-state host
 classification in
-[cloud-environment-routing.md](./cloud-environment-routing.md). A detected
+[cloud-environment-routing.md](../skills/references/cloud-environment-routing.md). A detected
 ChatGPT Work profile governs every execution-bearing step in start-right as
 well as later work; detector error is a stop, never a standard-profile result.
 

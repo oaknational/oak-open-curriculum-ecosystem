@@ -42,7 +42,7 @@ credential the action takes.
 ### ChatGPT Work cloud routing — evaluated first
 
 When the tri-state classifier in
-[`cloud-environment-routing.md`](../directives/cloud-environment-routing.md)
+[`cloud-environment-routing.md`](../skills/references/cloud-environment-routing.md)
 selects ChatGPT Work, task-scoped commits, non-force story-branch pushes and
 the draft-PR creation/edit/comment writes needed to deliver the task use the
 configured default credential — the host's own GitHub credential, which

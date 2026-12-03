@@ -230,7 +230,7 @@ skill metrics are misleading for the operating procedure skills, perhaps
 that indicates they should not be skills. For now, please make sure they are
 labelled as operating procedure, and that we have documentation on what they
 are, why they exist, and what we might do with them in future". The label
-and the documentation are `.agent/reference/operating-procedure-skills.md`
+and the documentation are `.agent/skills/references/operating-procedure-skills.md`
 and the line under each such skill's title. The same day the owner stated
 the direction for every skill: skill-specification compliant, with evals,
 complexity in `references/`, tools in `scripts/` and assets in `assets/`.
@@ -532,11 +532,12 @@ decision below and the owner overrides if they disagree.
   the close programme, and the bare word mid-session runs the light update.
   A Codex review is not requested by the bot: on pull request 1160 the tag
   drew no answer and held the merge until the request was withdrawn.
-- **Directive material for the shared references folder.** Owed, as the
-  agent's recommendation: move `cloud-environment-routing.md` (a procedure
-  read by five skills and the shared grounding) and the two pages about
-  skills in `.agent/reference/` (`skill-composition.md`,
-  `operating-procedure-skills.md`). `metacognition.md` moves into its
+- **Directive material for the shared references folder.** Done on
+  2026-12-03, as the agent's recommendation: `cloud-environment-routing.md`
+  (a procedure read by five skills and the shared grounding) and the two
+  pages about skills (`skill-composition.md`,
+  `operating-procedure-skills.md`) are in `.agent/skills/references/`.
+  Still owed: `metacognition.md` moves into its
   skill, and `grammar-of-thinking.md` into the shared folder, with the
   cognition overhaul. The other directives are stance, not procedure, and
   stay.
@@ -556,7 +557,7 @@ pull request.
 **Trigger suites for the knowledge-loop skills: not written (agent, 2026-12-03).**
 Suites were owed for `graduate`, `checkpoint` and `field-notes`. All three
 are operating procedure, and
-`.agent/reference/operating-procedure-skills.md` says of such a skill: "Its
+`.agent/skills/references/operating-procedure-skills.md` says of such a skill: "Its
 description is not what gets it used. The instruction is." A trigger suite
 measures whether a description gets a skill chosen from the listing, so for
 these three it would measure the wrong thing. What would test them is a
