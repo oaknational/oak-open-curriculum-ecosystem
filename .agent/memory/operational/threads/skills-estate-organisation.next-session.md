@@ -77,7 +77,8 @@ merge_class: index-narrative-tables
   standard and its validator; a ceiling on the number of skills; merges into one skill each for
   dependencies, the coordination branch, consolidation and specification; the renames to
   `field-notes`, `checkpoint` and `graduate`; and the Parallax fold and rename
-  (`SHA:fe69e32f2`, `SHA:630111535`). Each pull request has a row in the review-cost ledger.
+  (`SHA:fe69e32f2`, `SHA:630111535`). The last four have rows in the review-cost ledger; the fifty before
+  them have none, because no reading was written when they merged.
 
 ## Open items the journal named, with no other home
 
