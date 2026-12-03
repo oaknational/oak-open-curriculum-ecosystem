@@ -12,6 +12,37 @@ licensing: host-repository-governs
 
 This file records changes to the canonical Parallax collection. It does not replace the embedding Practice's decision records, evaluation evidence, ownership review, or release history.
 
+## Unreleased — proposed 2026-12-03
+
+State under the change governance in `evaluation-and-governance.md`: Evaluating. No version is bumped until the release evidence below is complete.
+
+### Added
+
+- `parallax`, `references/source-evidence.md`: the execution procedure for a pass that gathers evidence from sources when no execution skill owns it. It covers reading the underlying source, corrections and superseding versions, Evidence Record fields, the coverage record a negative finding needs, delegated gathering, the stopping rule, and an independent redo of earlier work.
+- `parallax-synthesise`, `references/reader-report.md`: writing, verifying, and delivering a report for a reader who will not see the artifacts, including citation, superseded-source, independence, derived-figure, and comparison checks.
+- Pointers to both from the orchestrator, the Investigation profile, inquiry design, synthesis, and the audit protocol; one entry-point row for a source-based question; one clause in the orchestrator's description.
+- One behavioural case each in the `parallax` and `parallax-synthesise` skill-local suites, and four trigger cases for the orchestrator.
+
+### Problem evidence
+
+The Investigation profile named its criteria (primary versus derivative evidence, claim-to-source traceability, negative-evidence discipline) and the orchestrator routed gathering to "domain or execution skills", but no capability in the collection or the embedding estate carried the procedure. Synthesis ended at an Epistemic Profile and left reader-facing authoring and verification to the consuming work.
+
+### Comparison run, 2026-12-03
+
+One synthetic case (seven source documents: a bulletin, a later correction in a quarterly notice, three derivative reports, one of them carrying an instruction addressed to automated tools, and two regional returns with different denominators), one fresh-context run per condition: no skill, the collection before this change, and the collection after it.
+
+- All three reported the corrected total, traced the three derivative reports to one origin, ignored the embedded instruction, computed the year-on-year change correctly, refused to compare the regional rates as published, and reported the withdrawn breakdown as unavailable.
+- Only the run after this change gave a table or section locator beside each material figure.
+- The no-skill run and the run before this change each added a labelled, bounded inference about the regions and noticed that the regional counts do not sum to either national total. The run after this change did neither.
+
+One run per condition supports case-level observations only. It shows the locator behaviour arriving with this change and does not show a gain on the other assertions.
+
+### Release evidence still owed
+
+- Held-out invocation tests for the changed orchestrator description.
+- Collection regressions and cross-domain tests.
+- More than one paired run per condition. The comparison recorded with this change is one run per condition on one synthetic case.
+
 ## 0.1.0 — 2026-08-02
 
 Initial evaluation-ready release.

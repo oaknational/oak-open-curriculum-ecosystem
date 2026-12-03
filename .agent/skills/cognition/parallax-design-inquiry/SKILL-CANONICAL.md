@@ -77,6 +77,7 @@ Specify, as applicable:
 - constructs, operationalisations, instruments, sampling and recruitment;
 - estimands or evaluation questions, comparison logic, baselines, and counterfactuals;
 - data provenance, quality checks, missingness, contamination, and source dependence;
+- for a pass that gathers evidence from sources: the Evidence Record fields, the coverage record that a negative finding needs, the delegation brief, and the stopping rule in `parallax`, `references/source-evidence.md`;
 - analysis approaches, uncertainty representation, multiplicity or researcher degrees of freedom;
 - preregistration, blinding, holdouts, replication, negative controls, or adversarial checks;
 - stakeholder participation, safeguards, distributional analysis, and stop conditions;

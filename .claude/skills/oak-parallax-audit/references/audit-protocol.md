@@ -48,7 +48,12 @@ flowchart TB
 - Check measurement validity, selection, missingness, confounding, multiplicity, researcher degrees
   of freedom, model sensitivity, and contradictory evidence where applicable.
 - Test whether the method could have detected the relevant error.
-- Distinguish absence of evidence from evidence of absence.
+- Distinguish absence of evidence from evidence of absence. A finding that a search found nothing needs a
+  record of what was searched; an unavailable source is not a negative result.
+- Where the target is a cited report, reopen the cited source for each claim that drives the conclusion and
+  check that it supports the exact wording; check that no claim rests on a corrected or superseded source;
+  recompute each consequential derived figure from its cited inputs (`parallax-synthesise`,
+  `references/reader-report.md` §Verify the finished report).
 - Where intended reliance depends on a consequential transformation, reconstruct what the target
   asserts or guarantees, and what material inferences it reasonably supports. Compare these with the
   evidence, specification or state it derives from.

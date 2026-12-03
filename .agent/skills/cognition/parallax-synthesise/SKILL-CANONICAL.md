@@ -13,7 +13,7 @@ metadata:
 
 Determine what the available material jointly warrants without treating report count, consensus, or numerical averaging as synthesis. Preserve scope, dependence, disagreement, and incomparability.
 
-Read [references/synthesis-method.md](references/synthesis-method.md) when transforming consequential inputs, building the claim-evidence graph, distinguishing conflict types, or constructing an Epistemic Profile. Copy and adapt [assets/synthesis-record.yaml](assets/synthesis-record.yaml) when a durable artifact is useful.
+Read [references/synthesis-method.md](references/synthesis-method.md) when transforming consequential inputs, building the claim-evidence graph, distinguishing conflict types, or constructing an Epistemic Profile. Read [references/reader-report.md](references/reader-report.md) when the result must be delivered as a brief, review, or comparison to a reader who will not see the artifacts. Copy and adapt [assets/synthesis-record.yaml](assets/synthesis-record.yaml) when a durable artifact is useful.
 
 Populate the shared artifact envelope and preserve each input's exact artifact revision, basis, scale, method-pass, domain profiles, assumptions, uncertainty, and provenance. Aggregate identity coverage is a derived view, not a substitute for per-input identity.
 
@@ -53,6 +53,8 @@ For each input, extract:
 - warrant offered, assumptions, limitations, uncertainty, and characteristic errors;
 - upstream data, instruments, sources, prompts, models, analysts, or institutions shared with other inputs;
 - explicit and implicit Bridge or Crosswalk Claims.
+
+Where an Evidence Record marks a source as corrected or superseded, carry the governing source forward and keep the superseded one only as history. Treat derivative records that share one upstream as one evidence stream.
 
 Normalise identifiers and structure, not meanings. Keep source wording or constructs available when translation would be lossy.
 
@@ -120,7 +122,8 @@ Produce:
 - scope-bounded synthesis statements;
 - multidimensional Epistemic Profile;
 - missing evidence and reopening conditions;
-- decision-relevant observations and monitoring implications.
+- decision-relevant observations and monitoring implications;
+- a reader-facing report where one is required, written and verified by the reader-report reference.
 
 When observation rather than action follows, make the return operational: record its owner, cadence, baseline, observation, consequence and monitoring scales, horizons, thresholds, and reopening conditions.
 
