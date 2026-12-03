@@ -621,8 +621,27 @@ eval runner and the skill-form check read only the skill's own
 `evals/evals.json` and trigger files. Behaviour cases join one file and are
 renumbered. In the trigger suites a member's "should not trigger" case that
 is another stage's work now expects the skill; one outside the method
-still expects silence; one that is ambiguous for a single skill is left out
-and named in the changelog.
+still expects silence. A case that asked which member should answer is a
+behaviour case, because for one skill the question is which stage runs. A
+behaviour case that accepted a decline for another member's work expects
+the named stage to run.
+
+**Who uses the skill, and what the fold must keep true for each.**
+
+| Who | To do what | Use on record |
+| --- | --- | --- |
+| Someone with a consequential, unsettled question | Run a whole inquiry to a decision record | One inquiry, 2026-11, under `.agent/research/agentic-engineering/` |
+| Someone who wants one stage | Get that stage's artefact alone, labelled with how independent it was | None; cases and three trial runs only |
+| Another skill (`user-value`, `specification`) | Hand work to a stage by name | Links resolve |
+| A reader of an artefact | See which stage made it | Templates and validators |
+| Whoever maintains the estate | One folder and one listing entry | The skill-form check |
+
+The fold's benefit goes to the listing and its maintainers. Its cost falls
+on the one-stage user, whose request now loads the orchestrator's body as
+well as the stage file: two to nearly five times the characters the member
+skill loaded. Passing validators, resolving links and trigger parity are
+conformance. That someone got the audit they asked for is a separate claim,
+and the one-stage bar below is its evidence.
 
 The orchestrator's own files stay where they are. The reference corpus,
 with its manifest and graph files, stays inside the skill as
@@ -649,16 +668,17 @@ applies.
 | Risk | Bar |
 | --- | --- |
 | A procedure is lost or altered in the move | A script compares each original body with its stage file and every changed line is read: 52 of 906 lines differ, all of them link paths, stage names, "skill" to "stage", the skill-root line, or the audit procedure. Links and backticked paths resolve |
-| A request for one stage runs the whole lifecycle | The routing section says a request for one stage performs that stage alone; a behaviour case per stage checks it at the rename |
+| A request for one stage runs the whole lifecycle | The routing section says a request for one stage performs that stage alone. On 2026-12-03 three single-stage requests (audit, experiment design, framing), each in a fresh session, ran their stage alone with no charter, depth selection or other stage, so the body stays as it is. A behaviour case per stage records it at the rename; a case that runs orchestrator steps moves the orchestration procedure into its own stage file |
 | Audit independence weakens when the audit is no longer a separate skill | The audit stage keeps its rule that a same-context review is never independent assurance, and says how to run the stage in a separate context: what that context is given, what it is not, and which independence value to record |
 | Routing knowledge in eight descriptions is lost | Every use-when and not-when condition in a member's description appears in the routing section |
 | A machine-readable name points at a skill that no longer exists | No former skill name remains outside recorded results and dated reports. `manifest.json` maps each stage to its stage file, the two plan validators require the skill's name and the stage, the member entries leave `.claude/settings.json`, and the tests for `render_graph.py` and the two validators pass |
-| Other skills' trigger cases expect a member that no longer exists | Each such case names the single skill, and that skill's suite is run again |
-| The single description is chosen less often than the nine were | No member had a recorded trigger run, so the merged validation suite is run once against the single skill and once, on the same cases, against the nine separate skills as they were. The bar is the nine skills' pass count, less two cases. Run on 2026-12-03: the nine were loaded on 41 of 71 and the single skill on 39 of 71. Most misses in both are sessions that ask for material the request refers to and a bare test session does not hold, so the suite understates both |
+| Other skills' trigger cases expect a member that no longer exists | Each such case names the single skill, and that skill's suite is run again. `specification`'s was, on 2026-12-03: loaded on 16 of 17, silent on 5 of 5, inside its earlier range |
+| A plan valid before the rename fails after it | The validators require the skill's name, so the rename's changelog says which field a stored plan changes. A stored artefact's producer is a record of what made it and is not rewritten |
+| The single description is chosen less often than the nine were | No member had a recorded trigger run, so the merged validation suite is run once against the single skill and once, on the same cases, against the nine separate skills as they were. The bar is the nine skills' pass count, less two cases. Run on 2026-12-03: 41 of 71 cases passed for the nine and 39 for the single skill. Of the 61 cases that should load it, the nine loaded on 32 and the single skill on 29; of the ten silence cases, the nine stayed unloaded on nine and the single skill on all ten. One run each cannot exclude a difference of about ten points. Most misses in both are sessions that ask for material the request refers to and a bare test session does not hold, so the suite understates both |
 
 **Cost.** The trigger runs are the only paid step. The two runs of 71
 cases on 2026-12-03 cost 8.16 and 8.13 US dollars on the platform runner,
-about 11 US cents a case. Further spend above 20 US dollars in total is put
+about 11 US cents a case, and the `specification` rerun cost 2.51. Further spend above 20 US dollars in total is put
 to the owner first.
 
 **After the lane.** The description-length check moves to its two bounds
