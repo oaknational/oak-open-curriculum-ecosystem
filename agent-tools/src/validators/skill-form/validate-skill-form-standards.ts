@@ -5,7 +5,8 @@
  * @remarks
  * The standards themselves live beside this module: the frontmatter `name`
  * (`validate-skill-form-name.ts`), the `description` and the `compatibility`
- * (`validate-skill-form-text-fields.ts`), and the entry named `evals`
+ * (`validate-skill-form-text-fields.ts`), the modes it declares
+ * (`validate-skill-form-modes.ts`), and the entry named `evals`
  * (`validate-skill-form-evals.ts`).
  *
  * The frontmatter arrives already read by the adapter generator's own reader
@@ -29,10 +30,16 @@ import type { FrontmatterRead } from '../../skills-adapter-generate/canonical-fr
 
 import { findEvalsFindings, type EvalsObservation } from './validate-skill-form-evals.js';
 import type { SkillFormFinding } from './validate-skill-form-finding.js';
+import {
+  findModesFindings,
+  hasSeveralModes,
+  type ModesObservation,
+} from './validate-skill-form-modes.js';
 import { findNameFindings } from './validate-skill-form-name.js';
 import {
   findCompatibilityFindings,
   findDescriptionFindings,
+  findSeveralModesDescriptionFindings,
 } from './validate-skill-form-text-fields.js';
 
 /** What was read about one skill. */
@@ -41,6 +48,8 @@ export interface SkillObservation {
   readonly canonicalPath: string;
   /** The adapter generator's own read of the canonical file's frontmatter. */
   readonly frontmatter: FrontmatterRead;
+  /** The modes the frontmatter declares, with what is at each path. */
+  readonly modes: ModesObservation;
   /** What the skill's directory holds under the name `evals`. */
   readonly evals: EvalsObservation;
 }
@@ -49,6 +58,7 @@ export interface SkillObservation {
 function frontmatterFindings(
   file: string,
   frontmatter: FrontmatterRead,
+  modes: ModesObservation,
   skillPrefix: string,
 ): SkillFormFinding[] {
   if (!frontmatter.ok) {
@@ -66,8 +76,11 @@ function frontmatterFindings(
   const { name, description, compatibility } = frontmatter.value;
   return [
     ...findNameFindings(file, name, skillPrefix),
-    ...findDescriptionFindings(file, description),
+    ...(hasSeveralModes(modes)
+      ? findSeveralModesDescriptionFindings(file, description)
+      : findDescriptionFindings(file, description)),
     ...findCompatibilityFindings(file, compatibility),
+    ...findModesFindings(file, modes),
   ];
 }
 
@@ -78,15 +91,20 @@ function frontmatterFindings(
  * @param skillPrefix - The estate's skill prefix, which every adapter's name
  * begins with.
  * @returns One finding per standard broken: the frontmatter's first (the
- * name's, then the description's, then the compatibility's), then the one on
- * the entry named `evals`. Empty when the skill meets every standard.
+ * name's, then the description's, then the compatibility's, then the declared
+ * modes'), then the one on the entry named `evals`. Empty when the skill meets every standard.
  */
 export function findSkillFormFindings(
   observation: SkillObservation,
   skillPrefix: string,
 ): SkillFormFinding[] {
   return [
-    ...frontmatterFindings(observation.canonicalPath, observation.frontmatter, skillPrefix),
+    ...frontmatterFindings(
+      observation.canonicalPath,
+      observation.frontmatter,
+      observation.modes,
+      skillPrefix,
+    ),
     ...findEvalsFindings(observation.canonicalPath, observation.evals),
   ];
 }

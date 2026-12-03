@@ -470,7 +470,9 @@ decision below and the owner overrides if they disagree.
   1,024. It replaces three descriptions that totalled about 750 characters.
   Settled (agent, 2026-12-02), on that evidence: a skill with several
   modes may run to 400 characters and every other skill to 250. The
-  validator is tightened to those two bounds; this is owed. The runs and
+  validator holds those two bounds: a skill declares its mode files as
+  `metadata.modes`, and the longer bound is given only where two or more
+  are declared and each is a file in its directory. The runs and
   their readings are under
   `.agent/skills/specification/evals/results/`.
 - **What a routine solo session now carries.** `start-right-team` asks every
@@ -682,8 +684,9 @@ cases on 2026-12-03 cost 8.16 and 8.13 US dollars on the platform runner,
 about 11 US cents a case, and the `specification` rerun cost 2.51. Further spend above 20 US dollars in total is put
 to the owner first.
 
-**After the lane.** The description-length check moves to its two bounds
-(250 and 400), with this skill's description as its hardest case.
+**After the lane.** The description-length check moved to its two bounds
+(250 and 400). This skill declares its eight stage files as modes and its
+description has 395 characters.
 
 ## Why this shape (first principles, not cowpath)
 

@@ -3,11 +3,13 @@
  * in, its findings come out.
  *
  * @remarks
- * Every limit is written here as the number in the Agent Skills
- * specification's own sentence (https://agentskills.io/specification: "Must be
- * 1-64 characters", "Must be 1-1024 characters", "Must be 1-500 characters if
- * provided"), so these tests hold the product to the specification and never
- * to its own constants. A finding is read by the standard it names and by the
+ * The limits on the name and the compatibility are written here as the
+ * numbers in the Agent Skills specification's own sentences
+ * (https://agentskills.io/specification: "Must be 1-64 characters", "Must be
+ * 1-500 characters if provided"). The limit on the description is the
+ * estate's rule (`.agent/rules/skill-naming-and-description-quality.md`: 250
+ * characters), which is inside the specification's 1024. So these tests hold
+ * the product to those sources and never to its own constants. A finding is read by the standard it names and by the
  * values it carries, never by its prose.
  */
 
@@ -108,6 +110,7 @@ function observe(input: SkillInput): SkillObservation {
   return {
     canonicalPath: `.agent/skills/a-concern/${input.directory}/SKILL-CANONICAL.md`,
     frontmatter: ok({ name: input.name, description: input.description }),
+    modes: { kind: 'none-declared' },
     evals: input.evals,
   };
 }
@@ -121,6 +124,7 @@ function observeDeclaring(compatibility: string): SkillObservation {
       description: CONFORMING.description,
       compatibility,
     }),
+    modes: { kind: 'none-declared' },
     evals: CONFORMING.evals,
   };
 }
@@ -147,7 +151,12 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
     const reason = 'name: Invalid input: expected string, received undefined';
 
     const findings = findSkillFormFindings(
-      { canonicalPath: CANONICAL_FILE, frontmatter: err(reason), evals: CONFORMING.evals },
+      {
+        canonicalPath: CANONICAL_FILE,
+        frontmatter: err(reason),
+        modes: { kind: 'none-declared' },
+        evals: CONFORMING.evals,
+      },
       PREFIX,
     );
 
@@ -163,6 +172,7 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
     const observation: SkillObservation = {
       canonicalPath: CANONICAL_FILE,
       frontmatter: err('no YAML frontmatter fence'),
+      modes: { kind: 'none-declared' },
       evals: { kind: 'evals-json-absent' },
     };
 
@@ -176,7 +186,7 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
     const observation = observe({
       directory: 'the-directory',
       name: 'Bad--Name',
-      description: 'a'.repeat(1025),
+      description: 'a'.repeat(251),
       evals: { kind: 'evals-json-absent' },
     });
 
@@ -193,9 +203,10 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
       canonicalPath: CANONICAL_FILE,
       frontmatter: ok({
         name: 'Bad--Name-'.repeat(6),
-        description: ' '.repeat(1025),
+        description: ' '.repeat(251),
         compatibility: ' '.repeat(501),
       }),
+      modes: { kind: 'none-declared' },
       evals: CONFORMING.evals,
     };
 
@@ -280,40 +291,40 @@ describe('findSkillFormFindings: the description', () => {
     ]);
   });
 
-  it('accepts a description of exactly 1024 characters', () => {
-    expect(standardsOf(observe({ ...CONFORMING, description: 'a'.repeat(1024) }))).toEqual([]);
+  it('accepts a description of exactly 250 characters', () => {
+    expect(standardsOf(observe({ ...CONFORMING, description: 'a'.repeat(250) }))).toEqual([]);
   });
 
-  it('reports a description of 1025 characters, with its length and the limit', () => {
+  it('reports a description of 251 characters, with its length and the limit', () => {
     const findings = findSkillFormFindings(
-      observe({ ...CONFORMING, description: 'a'.repeat(1025) }),
+      observe({ ...CONFORMING, description: 'a'.repeat(251) }),
       PREFIX,
     );
 
     expect(findings.map((finding) => finding.standard)).toEqual(['description-length']);
-    expect(findings[0]?.measured).toContain('1025');
-    expect(findings[0]?.limit).toContain('1024');
+    expect(findings[0]?.measured).toContain('251');
+    expect(findings[0]?.limit).toContain('250');
   });
 
   it('measures the description as the reader returned it, surrounding white space included', () => {
-    const description = `${'a'.repeat(1024)} `;
+    const description = `${'a'.repeat(250)} `;
 
     expect(standardsOf(observe({ ...CONFORMING, description }))).toEqual(['description-length']);
   });
 
   it('counts a character outside the Basic Multilingual Plane as one character', () => {
-    const description = '\u{1F600}'.repeat(1024);
+    const description = '\u{1F600}'.repeat(250);
 
     expect(standardsOf(observe({ ...CONFORMING, description }))).toEqual([]);
   });
 
-  it('counts code points, so 513 letters each with a combining mark are 1026 characters', () => {
-    const description = 'e\u0301'.repeat(513);
+  it('counts code points, so 126 letters each with a combining mark are 252 characters', () => {
+    const description = 'e\u0301'.repeat(126);
 
     const findings = findSkillFormFindings(observe({ ...CONFORMING, description }), PREFIX);
 
     expect(findings.map((finding) => finding.standard)).toEqual(['description-length']);
-    expect(findings[0]?.measured).toContain('1026');
+    expect(findings[0]?.measured).toContain('252');
   });
 });
 

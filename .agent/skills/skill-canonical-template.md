@@ -48,7 +48,10 @@ under "The body" below.
 
 The description is what a session reads when it decides whether to open
 the skill. It is at most 250 characters, each Unicode code point counted
-once, on one line.
+once, on one line. A skill with several modes, each answered by its own
+reference file, may run to 400: it lists those files as `metadata.modes`
+in its frontmatter, as
+`.agent/rules/skill-naming-and-description-quality.md` says.
 
 1. **First sentence: what the skill produces.** Start with the verb.
    Name the outcome, never the mechanism, and never "This skill".
