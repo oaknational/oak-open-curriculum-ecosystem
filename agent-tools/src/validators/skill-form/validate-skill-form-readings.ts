@@ -19,9 +19,12 @@
  * @packageDocumentation
  */
 
+import { posix } from 'node:path';
+
 import { err, ok, type Result } from '@oaknational/result';
 
 import { parseJsonTextResult } from '../../core/json.js';
+import type { FrontmatterRead } from '../../skills-adapter-generate/canonical-frontmatter.js';
 import type { FsRead } from '../../skills-adapter-generate/carriage-fs.js';
 import { parseFrontmatter } from '../../skills-adapter-generate/discovery.js';
 import {
@@ -37,6 +40,12 @@ import {
   triggersFileOf,
   type EvalsObservation,
 } from './validate-skill-form-evals.js';
+import {
+  declaredModePaths,
+  isModePath,
+  type DeclaredMode,
+  type ModesObservation,
+} from './validate-skill-form-modes.js';
 import type { SkillObservation } from './validate-skill-form-standards.js';
 
 /**
@@ -159,6 +168,36 @@ async function readOptionalTriggersText(
 }
 
 /**
+ * The modes a skill's frontmatter declares, each path probed inside the
+ * skill's directory, or why a probe failed. A path that is not a mode path
+ * is not probed. A frontmatter the reader refused declares nothing here: its
+ * refusal is already a finding.
+ */
+async function observeModes(
+  fs: SkillFormFs,
+  canonicalPath: string,
+  frontmatter: FrontmatterRead,
+): Promise<Result<ModesObservation, string>> {
+  const paths = frontmatter.ok ? declaredModePaths(frontmatter.value.metadata) : undefined;
+  if (paths === undefined) {
+    return ok({ kind: 'none-declared' });
+  }
+  const entries: DeclaredMode[] = [];
+  for (const path of paths) {
+    if (!isModePath(path)) {
+      entries.push({ path, found: 'not-a-mode-path' });
+      continue;
+    }
+    const entry = await fs.entryKind(posix.join(posix.dirname(canonicalPath), path));
+    if (entry.kind === 'failure') {
+      return err(entry.message);
+    }
+    entries.push({ path, found: entry.value });
+  }
+  return ok({ kind: 'declared', entries });
+}
+
+/**
  * What was read about one skill.
  *
  * @param fs - The file view to read the estate through.
@@ -179,9 +218,10 @@ export async function observeSkill(
   if (!evals.ok) {
     return evals;
   }
-  return ok({
-    canonicalPath,
-    frontmatter: parseFrontmatter(canonical.value),
-    evals: evals.value,
-  });
+  const frontmatter = parseFrontmatter(canonical.value);
+  const modes = await observeModes(fs, canonicalPath, frontmatter);
+  if (!modes.ok) {
+    return modes;
+  }
+  return ok({ canonicalPath, frontmatter, modes: modes.value, evals: evals.value });
 }

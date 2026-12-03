@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: Every skill needs a semantically useful name, a title that is its name, and a description of at most 250 characters built for discovery and applicability (use-when and not-for), with right and wrong examples in the body's Applicability section — apply when creating, renaming, or editing any skill, its title or its description.
+description: Every skill needs a semantically useful name, a title that is its name, and a description of at most 250 characters (400 with several declared modes) built for discovery and applicability (use-when and not-for), with right and wrong examples in the body's Applicability section — apply when creating, renaming, or editing any skill, its title or its description.
 trigger: ceremony:skill-authoring — Creating/renaming/editing any skill or its description; vendoring gate
 ---
 
@@ -57,6 +57,16 @@ a routing defect to record, not silently accept).
   drops descriptions when the listing is over it, so a description
   earns its place by routing and nothing else. The template and its
   guidance are `.agent/skills/skill-canonical-template.md`.
+- **A skill with several modes may run to 400 characters.** Such a
+  skill answers several distinct requests, each by its own reference
+  file, and one description has to route them all. It declares the
+  files in its frontmatter as `metadata.modes`: the path of each mode's
+  file, a Markdown file under the skill's `references/` folder, written
+  relative to the skill's directory and separated by spaces. The
+  skill-form validator gives the longer bound only where two or more
+  different files are declared and each one exists. Declare
+  modes only where the body sends a request to exactly one of those
+  files; reference files a skill reads together are not modes.
 
 ## Scope: all three lever corpora (owner rulings, 2026-08-02)
 
@@ -70,7 +80,7 @@ a subagent's description (the high-stakes case — proactive
 auto-dispatch clauses fire from it), are routing surfaces exactly as
 a skill description is. All carry the same three optimisation
 targets. A rule's and a sub-agent's description hold all three
-within the bounds their own standards set; the 250-character bound
+within the bounds their own standards set; the 250 and 400-character bounds
 and the Applicability section are a skill's. The corpus-wide rule-description backfill sequences AFTER
 the owner ratifies the core/situational reclassification sweep, so
 descriptions are written once against final classes; description

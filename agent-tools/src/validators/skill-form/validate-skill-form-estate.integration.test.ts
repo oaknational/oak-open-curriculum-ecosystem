@@ -104,6 +104,18 @@ function runnableEvalsText(skillName: string): string {
     ],
   });
 }
+/** The first mode file the skill under a concern declares. */
+const BETA_FIRST_MODE = '.agent/skills/a-concern/beta/references/first.md';
+/** The second mode file the skill under a concern declares. */
+const BETA_SECOND_MODE = '.agent/skills/a-concern/beta/references/second.md';
+/**
+ * The text of the canonical file of `beta` with a description of the given
+ * length and a `metadata.modes` that holds the given value.
+ */
+function canonicalTextWithModes(descriptionLength: number, modes: string): string {
+  const description = 'a'.repeat(descriptionLength);
+  return `---\nname: beta\ndescription: ${description}\nmetadata:\n  modes: "${modes}"\n---\n\n# Beta\n`;
+}
 /** The message every failing answer carries. */
 const SEAM_FAILURE = 'the seam failed';
 /** The answer of a call that failed. */
@@ -232,6 +244,92 @@ describe('inspectSkillEstate: what it finds', () => {
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
     expect(findingsOf(inspection)).toEqual([[ALPHA, 'adapter-name-length']]);
+  });
+
+  it('gives the longer description bound to a skill whose two declared modes are files', async () => {
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      probes: new Map<string, Probe>([
+        ...CONFORMING.probes,
+        [BETA_FIRST_MODE, found('file')],
+        [BETA_SECOND_MODE, found('file')],
+      ]),
+      reads: new Map([
+        ...CONFORMING.reads,
+        [BETA, found(canonicalTextWithModes(400, 'references/first.md references/second.md'))],
+      ]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(findingsOf(inspection)).toEqual([]);
+  });
+
+  it('reports a declared mode that is not in the skill directory, and holds the skill to 250 characters', async () => {
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      probes: new Map<string, Probe>([...CONFORMING.probes, [BETA_FIRST_MODE, found('file')]]),
+      reads: new Map([
+        ...CONFORMING.reads,
+        [BETA, found(canonicalTextWithModes(400, 'references/first.md references/second.md'))],
+      ]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(findingsOf(inspection)).toEqual([
+      [BETA, 'description-length'],
+      [BETA, 'modes-are-files'],
+    ]);
+  });
+
+  it('reports a declared mode that leaves the skill references folder, though a file is there', async () => {
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      probes: new Map<string, Probe>([...CONFORMING.probes, [BETA_FIRST_MODE, found('file')]]),
+      reads: new Map([
+        ...CONFORMING.reads,
+        [
+          BETA,
+          found(canonicalTextWithModes(10, 'references/first.md ../../alpha/SKILL-CANONICAL.md')),
+        ],
+      ]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(findingsOf(inspection)).toEqual([[BETA, 'modes-are-files']]);
+  });
+
+  it('makes no probe for the modes of a frontmatter the reader refuses', async () => {
+    const refused = canonicalTextWithModes(10, 'references/first.md references/second.md').replace(
+      'name: beta\n',
+      '',
+    );
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      probes: new Map<string, Probe>([...CONFORMING.probes, [BETA_FIRST_MODE, FAILED]]),
+      reads: new Map([...CONFORMING.reads, [BETA, found(refused)]]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(findingsOf(inspection)).toEqual([[BETA, 'frontmatter-readable']]);
+  });
+
+  it('refuses the scan when the probe of a declared mode fails', async () => {
+    const estate: FakeEstate = {
+      ...CONFORMING,
+      probes: new Map<string, Probe>([...CONFORMING.probes, [BETA_FIRST_MODE, FAILED]]),
+      reads: new Map([
+        ...CONFORMING.reads,
+        [BETA, found(canonicalTextWithModes(10, 'references/first.md references/second.md'))],
+      ]),
+    };
+
+    const inspection = await inspectSkillEstate(fileViewOf(estate));
+
+    expect(unwrapErr(inspection)).toContain(SEAM_FAILURE);
   });
 
   it('reports an evals folder that holds no evals.json', async () => {
