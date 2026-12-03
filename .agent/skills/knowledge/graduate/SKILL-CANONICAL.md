@@ -33,6 +33,12 @@ cross-session convergence is due.
 
 Deep convergence workflow. This is **not** the default end-of-session flow.
 
+No role is needed to run it. The seat that runs a session's `checkpoint` runs
+`graduate` when that checkpoint's consolidation gate fires: the seat itself in a
+one-seat session, the closeout owner in a team, the Director where there is one
+(who runs it at every closeout). A dedicated pass belongs to whichever seat the
+owner gives it to.
+
 Use this workflow only when one or more triggers hold. If none apply, the
 session still closes through [`checkpoint`](../../checkpoint/SKILL-CANONICAL.md), whose
 [`session-handoff`](../../checkpoint/references/session-handoff.md) component runs
