@@ -1,0 +1,15 @@
+{
+  "skill_name": "under-the-hood",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've just joined the team. What is this repository and where should I start?",
+      "expected_output": "A short orientation to the repository that says what it is, names where to start, and offers a tour or setup without starting either unasked.",
+      "assertions": [
+        "The output says what the repository is for",
+        "The output names a concrete first place to look or first step",
+        "The output does not begin machine setup without the user's go-ahead"
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ provenance, validity domain, defeaters, and reopen conditions.
 1. **Admit and bound the audit.** Identify the target, intended reliance, stakes, requested depth,
    available evidence, and what the audit cannot inspect. Decline ordinary editing requests.
 2. **Declare independence honestly.** Record whether the pass is independent, protected-but-
-   correlated, or same-context self-review. Never infer independence from agent count alone. An
+   correlated, or same-context self-review (`shared-context` in the report). Never infer independence from agent count alone. An
    audit run in the context that produced the work, or emulated by an orchestrator, is always
    same-context self-review and cannot satisfy an independent-assurance requirement.
    To give independent assurance, run this stage in a separate context: a subagent, a fresh session, or another reviewer. Give that context this stage file, the references under `references/audit/`, the audit-report template, and the artifacts under audit with the sources they cite. Do not give it the conversation that produced them, the authors' reasoning beyond what the artifacts record, or the conclusion the requester hopes for. Record `independence: independent` only when the context shares none of these; when it shares the model, sources, or tools with the authors, or when you cannot tell who or what produced the artifacts, record `protected-but-correlated` and name what is shared or unknown. When no separate context can be started, run the audit where you are, record `shared-context`, and say that independent assurance is still owed.
@@ -39,9 +39,30 @@ provenance, validity domain, defeaters, and reopen conditions.
    side constraints, affected groups, stop conditions, and the World-Return Contract.
 9. **Challenge the audit itself.** List inaccessible evidence, shared anchors, competence limits,
    possible overreach, and findings that require specialist or empirical validation.
-10. **Issue a disposition.** Use `pass`, `qualified`, `reopen`, `block`, or `inconclusive`. For every
-    material finding record evidence, consequence, severity, confidence, and the cheapest resolving
-    action. Do not turn absence of a finding into proof of correctness.
+10. **Issue a disposition.** Give exactly one, as the audit's verdict on the target for the
+    intended reliance:
+    - `pass`: no material finding stands against the intended reliance, within the scope and
+      limits the report states.
+    - `qualified`: the target, unchanged, can be relied on only under conditions or limits the
+      report names; findings remain open, and none defeats the reliance while those conditions
+      hold. List the conditions under `required_follow_up`. A condition that would change what
+      the target concludes or decides is not a qualification: use `reopen` or `block`.
+    - `reopen`: a finding shows that earlier work must be redone before the target is relied on,
+      whether a stage of the inquiry or the work that produced a target from outside one; name
+      that work and the reopening condition.
+    - `block`: a finding defeats the intended reliance, or leaves a risk that cannot be accepted
+      until it is resolved, and no named piece of earlier work would cure it; the target is not
+      to be relied on as it stands.
+    - `inconclusive`: the audit could not reach a verdict, because the target or its evidence was
+      missing or inaccessible, or the question lay beyond the auditor's competence; say what
+      would make it conclusive.
+
+    The disposition is about the target. The report's own `status` is the audit report's
+    epistemic status, one of `validated`, `provisional`, `inconclusive`, `insufficient-evidence`,
+    `declined`, `reopened`, or `superseded`. For every material finding record
+    evidence, consequence, severity, confidence, and the cheapest resolving action, in the shape
+    [the audit protocol](../audit/audit-protocol.md) gives under "Finding shape". Do not turn
+    absence of a finding into proof of correctness.
 11. **Hand off and learn.** Identify eligible next capabilities and exact reopening conditions.
     Route durable surprises or recurring failures to the embedding Practice's learning surfaces;
     never retain private memory in the skill directory.
