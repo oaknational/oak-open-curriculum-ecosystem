@@ -82,7 +82,9 @@ remains background.
   closeout. Run §"Non-Negotiable Foundation" and §"First Moves" in full,
   participate in §3 temporary-responsibility coordination, and close out
   per §Closeout Contract "Team member closeout" (the boundary-scoped
-  synthesis, not the full handoff workflow).
+  synthesis, not the full handoff workflow) while a named closeout owner is
+  live to read it. With no such owner, close your own boundary with
+  `checkpoint` (§Closeout Contract, the table).
 
 ### n=2 mode (overlay on team-member modes)
 
@@ -916,7 +918,7 @@ who runs the close depends on who is in the session:
 | One seat                          | The seat. It is its own closeout owner.                 | The seat, when the gate fires.                              |
 | Several seats, a Director         | The Director, as closeout owner.                        | The Director, at every closeout (below).                    |
 | Several seats, no Director        | The seat named closeout owner.                          | The closeout owner, when the gate fires.                    |
-| Several seats, no owner named     | Each seat, for its own work, as a one-seat session does. | Each seat, when its own checkpoint's gate fires.            |
+| Several seats, no owner named or live | Each seat, for its own boundary only; no seat writes the team's handoff. | Each seat, when its own checkpoint's gate fires. |
 | A dedicated pass at the owner's word | Not applicable.                                      | The seat the owner gave it to, whatever its role, until done. |
 
 Only one agent owns the full session handoff unless the owner says otherwise.

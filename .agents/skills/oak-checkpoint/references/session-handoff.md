@@ -113,6 +113,9 @@ checks or leave the resulting residue explicit in the handoff.
 
 ### Team Member, Not Closeout Owner
 
+This branch applies only while a named closeout owner is live to read your
+note. If you cannot name one, take the next branch.
+
 If you are a team member who is not the closeout owner, do **not** run the full
 handoff steps and do **not** update repo-wide continuity surfaces unless the
 team route explicitly delegated that boundary to you.
@@ -135,6 +138,19 @@ Then clean up any claims, queue entries, or comms obligations you own, except th
 claim of an open pull request, which `start-right-team` §Closeout Contract
 retains until the pull request merges. Stop there unless the owner or closeout
 owner gives a further assignment.
+
+### Team Member, No Live Closeout Owner
+
+If the session has several seats and no Director, no named closeout owner, or
+an owner who is no longer live, nobody will read a boundary note. Close your
+own boundary as a sole contributor does: run the normal steps below for the
+work you did, reach the consolidation gate, and run `graduate` if it fires.
+
+This makes you the closeout owner of your own boundary and nothing wider. You
+write your boundary's entries to the continuity surfaces; you do not
+synthesise the team's handoff or speak for another seat's work. Say in your
+closeout which boundary you covered and that no team-wide handoff was run, so
+the next session knows the other seats' closes are theirs to find.
 
 ## Mid-Session Light Update (distinct, lighter cadence)
 
