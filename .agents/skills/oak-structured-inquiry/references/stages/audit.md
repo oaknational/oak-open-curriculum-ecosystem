@@ -50,9 +50,10 @@ provenance, validity domain, defeaters, and reopen conditions.
     - `reopen`: a finding shows that earlier work must be redone before the target is relied on,
       whether a stage of the inquiry or the work that produced a target from outside one; name
       that work and the reopening condition.
-    - `block`: a finding defeats the intended reliance, or leaves a risk that cannot be accepted
-      until it is resolved, and no named piece of earlier work would cure it; the target is not
-      to be relied on as it stands.
+    - `block`: a finding defeats the intended reliance and no named piece of earlier work would
+      cure it; the target is not to be relied on as it stands until the finding is resolved or
+      an authorised decision-maker accepts the risk. Whether a risk is acceptable is that
+      person's call and never the auditor's.
     - `inconclusive`: the audit could not reach a verdict, because the target or its evidence was
       missing or inaccessible, or the question lay beyond the auditor's competence; say what
       would make it conclusive.
