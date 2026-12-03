@@ -1,3 +1,15 @@
+# [1.198.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.16...v1.198.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **skills:** make Evidence Records carry the envelope and tighten report checks ([101e2f1](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/101e2f1c89100475ee47d7695989be094f92ee82))
+
+
+### Features
+
+* **skills:** give Parallax a source-evidence procedure and a reader report ([fe6699c](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/fe6699cd906a830b426866a8243fb8615b707afa))
+
 ## [1.197.16](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.15...v1.197.16) (2026-12-03)
 
 ## [1.197.15](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.197.14...v1.197.15) (2026-12-03)
