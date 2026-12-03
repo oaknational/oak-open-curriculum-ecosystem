@@ -37,6 +37,19 @@ One synthetic case (seven source documents: a bulletin, a later correction in a 
 
 One run per condition supports case-level observations only. It shows the locator behaviour arriving with this change and does not show a gain on the other assertions.
 
+### Findings carried over, 2026-12-03
+
+Further runs were made the same day on a standalone research skill that shares this procedure: three runs per condition (with the skill, without any) on the synthetic case above, on an open-web question with a checkable answer, and on a delegated case where two researchers each read one long report and a writer saw only their notes. A separate grader marked each set blind. Six findings apply here and are now in `references/source-evidence.md` and in the synthesis member's `references/reader-report.md`:
+
+- A short report dropped the statement of what was consulted and what was read only in part. The report now carries it in a line whatever its length.
+- No run with the procedure told the reader about the instruction planted in a source, though every run ignored it. The record and the report now say so.
+- The collection's own comparison run withheld a sound, bounded inference. The report now gives one with its assumptions and keeps the headline at the strength the body supports.
+- The same run missed that the regional counts did not sum to either national total. Gathering and report verification now check parts against wholes.
+- Stating what would change the conclusion was the clearest gain of the procedure on the open-web case. The report now closes with it.
+- In delegation no researcher lost a detail; every loss was the writer's, including firming up what the notes had marked as inferred or not stated. A writer's report is now bound by the labels in the records it draws on.
+
+These runs tested the standalone skill, not this collection. They are evidence for the wording carried over, not release evidence for the collection.
+
 ### Release evidence still owed
 
 - Held-out invocation tests for the changed orchestrator description.
