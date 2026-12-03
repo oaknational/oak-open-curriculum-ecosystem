@@ -334,7 +334,12 @@ the same day, on the Parallax family: "Could we rework the parallax family
 as a single skill with specialist resources and assets?", then "Agreed on
 Parallax, and if some of the stages or jobs are much bigger than others we
 can revisit the conceptual boundaries we divide by", and "should we rename
-parallax -experiment to experimental-design?". On metacognition: "it's not a
+parallax -experiment to experimental-design?". On 2026-12-03 the owner
+settled the name: the reworked single skill is `structured-inquiry`
+("I am warming up to structured-inquiry", then "agreed" to taking it). The
+rename lands with the rework into one skill, so there is one rename and not
+nine; the members become reference files named for their content, which
+settles the experiment question. On metacognition: "it's not a
 list of constraints or guides, it's a practice that creates fundamental
 changes in the structure of thought in vector based minds (and biological
 ones)", and "metacognition need not stay as a directive, it can become a
