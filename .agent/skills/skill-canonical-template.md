@@ -82,7 +82,7 @@ Three that meet the bar:
 | Skill | Description | Characters |
 | --- | --- | --- |
 | `commit` | Create a conventional commit that meets this repository's commit checks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle). | 194 |
-| `parallax` | Orchestrate a proportionate end-to-end inquiry: frame, design, investigate, synthesise, decide, audit. Use when a consequential task is ambiguous, contested or novel. Not for one isolated stage (a parallax-\* sibling) or simple retrieval. | 237 |
+| `structured-inquiry` | Orchestrate a proportionate end-to-end inquiry: frame, design, investigate, synthesise, decide, audit. Use when a consequential task is ambiguous, contested or novel. Not for one isolated stage (a parallax-\* sibling) or simple retrieval. | 237 |
 | `pr-lifecycle` | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit). | 212 |
 
 Count a draft with `python3 -c 'print(len(input()))'`, pasting the

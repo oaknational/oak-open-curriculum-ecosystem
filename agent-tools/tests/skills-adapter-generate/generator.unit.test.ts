@@ -335,19 +335,20 @@ describe('discoverCanonicals', () => {
 
 describe('renderAdapter for concern-tier members', () => {
   const familyMember: ParsedCanonical = {
-    id: 'parallax-frame',
-    relativeDir: 'cognition/parallax-frame',
-    frontmatter: { name: 'parallax-frame', description: 'Frame an inquiry.' },
-    canonicalPath: '/repo/.agent/skills/parallax/skills/parallax-frame/SKILL-CANONICAL.md',
+    id: 'structured-inquiry-frame',
+    relativeDir: 'cognition/structured-inquiry-frame',
+    frontmatter: { name: 'structured-inquiry-frame', description: 'Frame an inquiry.' },
+    canonicalPath:
+      '/repo/.agent/skills/structured-inquiry/skills/structured-inquiry-frame/SKILL-CANONICAL.md',
     canonicalFilename: 'SKILL-CANONICAL.md',
   };
 
   it('links the concern-relative canonical path while naming by leaf id', () => {
     const content = renderAdapter(familyMember, 'oak-', 'claude');
 
-    expect(content).toContain('name: oak-parallax-frame');
+    expect(content).toContain('name: oak-structured-inquiry-frame');
     expect(content).toContain(
-      'Read and follow `.agent/skills/cognition/parallax-frame/SKILL-CANONICAL.md`.',
+      'Read and follow `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`.',
     );
   });
 });
@@ -503,10 +504,10 @@ describe('checkAdapters', () => {
 describe('checkAdapters carriage', () => {
   const repoRoot = '/repo';
   const prefix = 'oak-';
-  const canonicalDir = '/repo/.agent/skills/cognition/parallax';
+  const canonicalDir = '/repo/.agent/skills/cognition/structured-inquiry';
   const parsedParallax: ParsedCanonical = {
-    id: 'parallax',
-    relativeDir: 'cognition/parallax',
+    id: 'structured-inquiry',
+    relativeDir: 'cognition/structured-inquiry',
     frontmatter: { name: 'x', description: 'A canonical skill.' },
     canonicalPath: `${canonicalDir}/SKILL-CANONICAL.md`,
     canonicalFilename: 'SKILL-CANONICAL.md',
@@ -527,8 +528,8 @@ describe('checkAdapters carriage', () => {
     return makeTreeFs(new Map(), new Map([...adapterFixture(), ...extra]));
   }
 
-  const claudeDir = '/repo/.claude/skills/oak-parallax';
-  const agentsDir = '/repo/.agents/skills/oak-parallax';
+  const claudeDir = '/repo/.claude/skills/oak-structured-inquiry';
+  const agentsDir = '/repo/.agents/skills/oak-structured-inquiry';
 
   it('is green when every carried file is byte-identical on both surfaces, counting the canonical carried set', async () => {
     const fs = withCarried(

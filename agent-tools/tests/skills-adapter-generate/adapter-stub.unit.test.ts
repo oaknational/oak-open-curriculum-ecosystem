@@ -6,17 +6,18 @@ import {
   parseAdapterStubPointer,
 } from '../../src/skills-adapter-generate/adapter-stub';
 
-const FRONTMATTER = '---\nname: oak-parallax\ndescription: A skill.\n---\n\n';
+const FRONTMATTER = '---\nname: oak-structured-inquiry\ndescription: A skill.\n---\n\n';
 const TITLE = '# Parallax (Claude Code)\n\n';
 
 /** The one literal pin of the marker's on-disk form: if the builder's
  * output ever changes shape, this line breaks loudly here — every
  * consumer fixture elsewhere derives from the builder on purpose. */
-const LITERAL_MARKER = 'Read and follow `.agent/skills/cognition/parallax/SKILL-CANONICAL.md`.';
+const LITERAL_MARKER =
+  'Read and follow `.agent/skills/cognition/structured-inquiry/SKILL-CANONICAL.md`.';
 
 describe('adapterStubPointerLine ↔ parseAdapterStubPointer', () => {
   it('pins the literal marker form and round-trips it through a whole stub', () => {
-    const canonicalRef = 'cognition/parallax/SKILL-CANONICAL.md';
+    const canonicalRef = 'cognition/structured-inquiry/SKILL-CANONICAL.md';
 
     expect(adapterStubPointerLine(canonicalRef)).toBe(LITERAL_MARKER);
     expect(parseAdapterStubPointer(`${FRONTMATTER}${TITLE}${LITERAL_MARKER}\n`)).toBe(canonicalRef);
@@ -31,7 +32,11 @@ describe('adapterStubPointerLine ↔ parseAdapterStubPointer', () => {
   });
 
   it.each([
-    { ref: 'cognition/parallax/SKILL-CANONICAL.md', ok: true, why: 'a clean multi-segment ref' },
+    {
+      ref: 'cognition/structured-inquiry/SKILL-CANONICAL.md',
+      ok: true,
+      why: 'a clean multi-segment ref',
+    },
     { ref: 'commit/SKILL-CANONICAL.md', ok: true, why: 'a clean two-segment ref' },
     {
       ref: 'cognition/back`tick/SKILL-CANONICAL.md',
@@ -65,7 +70,7 @@ describe('adapterStubPointerLine ↔ parseAdapterStubPointer', () => {
 });
 
 describe('parseAdapterStubPointer — structural recognition', () => {
-  const pointer = adapterStubPointerLine('cognition/parallax/SKILL-CANONICAL.md');
+  const pointer = adapterStubPointerLine('cognition/structured-inquiry/SKILL-CANONICAL.md');
 
   it.each([
     {
@@ -107,6 +112,8 @@ describe('parseAdapterStubPointer — structural recognition', () => {
   it('recognises both surface labels the renderer emits', () => {
     const crossTool = `${FRONTMATTER}# Parallax (Cross-tool)\n\n${pointer}\n`;
 
-    expect(parseAdapterStubPointer(crossTool)).toBe('cognition/parallax/SKILL-CANONICAL.md');
+    expect(parseAdapterStubPointer(crossTool)).toBe(
+      'cognition/structured-inquiry/SKILL-CANONICAL.md',
+    );
   });
 });

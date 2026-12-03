@@ -69,7 +69,7 @@ body
 
   it('carries every spec-portable optional field a canonical declares', () => {
     const canonical = `---
-name: parallax-design-experiment
+name: worked-example
 classification: active
 description: Designs and critiques prospective experiments.
 license: MIT
@@ -86,7 +86,7 @@ body
     expect(parseFrontmatter(canonical)).toEqual({
       ok: true,
       value: {
-        name: 'parallax-design-experiment',
+        name: 'worked-example',
         description: 'Designs and critiques prospective experiments.',
         license: 'MIT',
         compatibility: 'Requires Python 3.10+ only for the optional structural validator.',
@@ -177,23 +177,23 @@ describe('buildAdapterFrontmatter', () => {
   it('passes every spec-portable optional field through, and rewrites only the name', () => {
     const result = buildAdapterFrontmatter(
       {
-        name: 'parallax',
+        name: 'structured-inquiry',
         description: 'Orchestrate an inquiry.',
         license: 'MIT',
         compatibility: 'Requires Python 3.10+.',
-        metadata: { owned: 'true', collection: 'parallax' },
+        metadata: { owned: 'true', collection: 'structured-inquiry' },
         'allowed-tools': 'Read Grep',
       },
       'oak-',
-      'parallax',
+      'structured-inquiry',
     );
 
     expect(result).toEqual({
-      name: 'oak-parallax',
+      name: 'oak-structured-inquiry',
       description: 'Orchestrate an inquiry.',
       license: 'MIT',
       compatibility: 'Requires Python 3.10+.',
-      metadata: { owned: 'true', collection: 'parallax' },
+      metadata: { owned: 'true', collection: 'structured-inquiry' },
       'allowed-tools': 'Read Grep',
     });
   });
@@ -205,17 +205,17 @@ const lineIndex = (content: string, key: string): number =>
 
 describe('renderAdapter spec-portable pass-through', () => {
   const carrier: ParsedCanonical = {
-    id: 'parallax-design-experiment',
-    relativeDir: 'cognition/parallax-design-experiment',
+    id: 'worked-example',
+    relativeDir: 'cognition/worked-example',
     frontmatter: {
-      name: 'parallax-design-experiment',
+      name: 'worked-example',
       description: 'Designs prospective experiments.',
       license: 'MIT',
       compatibility: 'Requires Python 3.10+ only for the optional structural validator.',
-      metadata: { owned: 'true', version: '0.1.0', collection: 'parallax' },
+      metadata: { owned: 'true', version: '0.1.0', collection: 'structured-inquiry' },
       'allowed-tools': 'Read Grep',
     },
-    canonicalPath: '/repo/.agent/skills/cognition/parallax-design-experiment/SKILL-CANONICAL.md',
+    canonicalPath: '/repo/.agent/skills/cognition/worked-example/SKILL-CANONICAL.md',
     canonicalFilename: 'SKILL-CANONICAL.md',
   };
 
@@ -231,7 +231,7 @@ describe('renderAdapter spec-portable pass-through', () => {
           description: 'Designs prospective experiments.',
           license: 'MIT',
           compatibility: 'Requires Python 3.10+ only for the optional structural validator.',
-          metadata: { owned: 'true', version: '0.1.0', collection: 'parallax' },
+          metadata: { owned: 'true', version: '0.1.0', collection: 'structured-inquiry' },
           'allowed-tools': 'Read Grep',
         },
       });
@@ -315,8 +315,6 @@ describe('renderAdapter spec-portable pass-through', () => {
   it('keeps the Practice-projection class marker recognisable — a wider frontmatter must not change the stub SHAPE', () => {
     const content = renderAdapter(carrier, 'oak-', 'claude');
 
-    expect(parseAdapterStubPointer(content)).toBe(
-      'cognition/parallax-design-experiment/SKILL-CANONICAL.md',
-    );
+    expect(parseAdapterStubPointer(content)).toBe('cognition/worked-example/SKILL-CANONICAL.md');
   });
 });
