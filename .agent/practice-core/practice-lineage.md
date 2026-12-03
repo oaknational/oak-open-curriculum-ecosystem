@@ -98,7 +98,7 @@ The Practice itself changes only when a learning is **structural**. The bar:
 3. **Stable?** If you expect it to change again soon, it's not ready. The Practice is a ratchet, not
    a pendulum.
 
-The `consolidate-docs` workflow includes a step to consider Practice evolution. That is the
+The `graduate` workflow includes a step to consider Practice evolution. That is the
 natural trigger point. The flow is **self-applicable**: the rules are subject to the same evolution
 process they govern, and a change to them must clear this same three-part bar.
 
@@ -173,7 +173,7 @@ Every repo with a Practice has a canonical location for incoming material:
 **`.agent/practice-core/incoming/`** (the Practice Box). This directory is normally empty (with a
 `.gitkeep`). When Practice Core files arrive from another repo, they are placed here, and checked at
 two points: **session start** (via `start-right-team`, alerting the user) and **consolidation**
-(via `consolidate-docs`, performing the full integration flow below).
+(via `graduate`, performing the full integration flow below).
 
 ### Integration Flow
 

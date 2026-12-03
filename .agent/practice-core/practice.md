@@ -380,7 +380,7 @@ graph LR
   shared communication log, active claims, advisory commit queue, closed claim
   history, decision threads, sidebars, joint decisions, and owner escalations.
   Start-right reads it before edits, a checkpoint closes the agent's own
-  lifecycle entries, and consolidate-docs audits stale or unresolved state.
+  lifecycle entries, and `graduate` audits stale or unresolved state.
   Timestamps in collaboration state are UTC ISO 8601 with trailing `Z`;
   owner-local time is prose context only.
   The shared-state contract: claims surface coordination, never refuse

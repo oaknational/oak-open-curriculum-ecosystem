@@ -421,10 +421,10 @@ that mapping in its host bridge; this portable contract stays flat.)
 | Skill            | Canonical body                                                | Core logic                                                                                                                                                                                                                             |
 | ---------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | start-right | `.agent/skills/start-right-team/SKILL-CANONICAL.md` | Read and follow the start-right-team skill at session open, solo or in a team. |
-| checkpoint | `.agent/skills/checkpoint/SKILL-CANONICAL.md` | Close every session: verify the work, refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, scan for what only the context holds, and escalate into the consolidate-docs skill only when due. |
+| checkpoint | `.agent/skills/checkpoint/SKILL-CANONICAL.md` | Close every session: verify the work, refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, scan for what only the context holds, and escalate into the `graduate` skill only when due. |
 | gates            | `.agent/skills/gates/SKILL-CANONICAL.md`                      | Run `type-check -> lint -> build -> test`. All blocking; restart after any fix.                                                                                                                                                        |
 | commit           | `.agent/skills/commit/SKILL-CANONICAL.md`                     | Check status, review diff, verify gates, stage selectively, and use a conventional commit. Never force push, amend pushed commits, or use `--no-verify`.                                                                                |
-| consolidate-docs | `.agent/skills/consolidate-docs/SKILL-CANONICAL.md`           | Verify docs current. Graduate settled content. Extract patterns. Rotate field notes. Manage fitness. Integrate incoming Practice Box. Broadcast outgoing context. See §Consolidation Workflow.                                              |
+| graduate | `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`           | Verify docs current. Graduate settled content. Extract patterns. Rotate field notes. Manage fitness. Integrate incoming Practice Box. Broadcast outgoing context. See §Consolidation Workflow.                                              |
 | plan             | `.agent/skills/plan/SKILL-CANONICAL.md`                       | Read directives. Create plan with outcome, impact, value mechanism, acceptance criteria, risks, and non-goals.                                                                                                                         |
 
 ## Skills (.agent/skills/)
@@ -499,7 +499,7 @@ Keep ordinary continuity and deep convergence separate:
 
 - `checkpoint` refreshes the continuity contract, syncs next-action
   surfaces, and captures surprises. It closes every session.
-- `consolidate-docs` owns graduation, pattern extraction, fitness management,
+- `graduate` owns graduation, pattern extraction, fitness management,
   and practice exchange. It runs only when its trigger checklist fires.
 
 Surprise follows an explicit pipeline: capture → distil → graduate → enforce.
@@ -542,7 +542,7 @@ returns a paginated object with `.items`" not "Made an error."
 Add `### Mistakes Made` or `### Corrections` subsections as needed.
 
 **Rotation**: When the field notes exceed ~500 lines, follow the distillation
-step in the consolidation workflow (`consolidate-docs`).
+step in the consolidation workflow (`graduate`).
 
 ### Distillation (consolidation step)
 

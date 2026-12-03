@@ -157,7 +157,7 @@ PDR explicitly applies to its own edits.
   directive-file step before a compaction. This is the rule operating
   correctly — the cost of a deferral is small compared to the cost of
   a corrupted directive.
-- Multi-step consolidation passes (e.g. consolidate-docs running all 10
+- Multi-step consolidation passes (e.g. `graduate` running all 10
   steps) need to budget context across earlier steps so that directive
   work at the end is reachable. Step-by-step accounting is a small
   discipline compared to single-session-everything ambition.

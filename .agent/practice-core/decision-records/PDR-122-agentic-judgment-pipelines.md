@@ -135,7 +135,7 @@ Pipelines of this shape are built to six invariants.
   validate / aggregate pipeline, and may implement the deterministic core as tested code.
 - **This pipeline is a discovery FEEDER, not a conservation engine.** Its validated findings flow
   into the existing conservation machinery (PDR-014 `capture → distil → graduate → enforce`,
-  embodied in the `consolidate-docs` workflow and its until-done pass), which homes them in
+  embodied in the `graduate` workflow and its until-done pass), which homes them in
   PDRs, ADRs, rules, patterns, skills, and guidance. Discovery and conservation are two halves:
   the *feeder* mechanisms vary (corpus analysis, session learnings, curator passes), but the
   *conservation outcome and machinery are shared*. Do not build a bespoke graduation step for any

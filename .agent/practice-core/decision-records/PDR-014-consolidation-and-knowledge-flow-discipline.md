@@ -644,7 +644,7 @@ This discipline applies at three moments:
 **Scope**. Practice-governance amendment to the consolidation
 discipline. Applies to every Practice-bearing repo. No new
 artefact surface; the discipline operates at existing capture
-edges (field notes, pending-graduations, consolidate-docs §7).
+edges (field notes, pending-graduations, `graduate` §7).
 
 **Concrete near-term firing trigger**. The next consolidation pass
 that touches a session's field notes asks the impact-backward
