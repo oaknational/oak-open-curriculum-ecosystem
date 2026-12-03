@@ -1,7 +1,7 @@
 {
   "skill_name": "parallax",
   "metadata": {
-    "scope": "collection",
+    "scope": "cross-stage",
     "suite": "metamorphic-scale",
     "version": "0.1.0",
     "method": "Each case states a transformation and expected relation to its base case. Grade the relation, not only each output independently."

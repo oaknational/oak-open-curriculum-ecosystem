@@ -42,6 +42,6 @@ In an Oak-style Practice, propose routing to:
 - `.agent/memory/operational/` for an active rollout, incident, or monitoring obligation;
 - `.agent/memory/active/distilled.md` only after consolidation;
 - `.agent/memory/active/patterns/` for grounded recurring cases;
-- per-skill or collection evals for invocation, composition, and behaviour regressions.
+- the skill's own or cross-stage evals for invocation, composition, and behaviour regressions.
 
 Do not write memory without host authorisation. Do not patch a canonical skill from one experiment. Consolidate across evidence, propose a versioned change, compare with a baseline, run regressions, obtain review, and test whether later product outcomes improve.

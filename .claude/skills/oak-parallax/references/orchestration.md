@@ -72,4 +72,4 @@ Compile only the nodes needed to cover the declared critical functions. A functi
 
 Running a stage from its stage file is preferred, and is a native run of that stage. If a stage file cannot be read, mark the capability and its artifacts `emulated-reduced`, and validate required invariants, inputs, outputs, status, permissions, and handoff conditions. If that cannot be done, report non-conformance rather than presenting the emulation as the stage's completed work.
 
-Emulation shares the orchestrator's context, anchors, sources, and competence limits, and so does any stage run in the orchestrating context. An audit run there, native or emulated, is therefore `same-context-self-review`; it never fulfils an independent-audit requirement.
+Emulation shares the orchestrator's context, anchors, sources, and competence limits, and so does any stage run in the orchestrating context. An audit run there, native or emulated, is therefore a same-context self-review, recorded `independence: shared-context`; it never fulfils an independent-audit requirement.

@@ -18,7 +18,7 @@ The procedure is the same for one seat working alone and for delegated researche
 
 ## Evidence Records
 
-Record each material finding as an Evidence Record (the artifact of that name in `references/family/artifact-protocol.md`). The record carries the full common envelope that protocol defines, including `schema_version`, `artifact_type`, and its `identity` block with `basis_ids`, `scale_regions`, and `method_pass_ids`; mark scale or basis explicitly inapplicable where it is. The fields below are the record's own content, inside that envelope. Keep enough detail for a reader to recheck the claim without repeating the search.
+Record each material finding as an Evidence Record (the artifact of that name in `references/corpus/artifact-protocol.md`). The record carries the full common envelope that protocol defines, including `schema_version`, `artifact_type`, and its `identity` block with `basis_ids`, `scale_regions`, and `method_pass_ids`; mark scale or basis explicitly inapplicable where it is. The fields below are the record's own content, inside that envelope. Keep enough detail for a reader to recheck the claim without repeating the search.
 
 ```yaml
 evidence_id: ""

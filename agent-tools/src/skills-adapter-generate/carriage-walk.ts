@@ -38,7 +38,7 @@ interface WalkAccumulator {
 
 /**
  * Enumerate the canonical skill's carried files as projection-relative
- * paths (e.g. `references/family/architecture.md`). Only trees under
+ * paths (e.g. `references/corpus/architecture.md`). Only trees under
  * {@link CARRIED_DIRECTORY_NAMES} qualify; nesting is unbounded below a
  * carried root. Non-regular entries land in `others` for the caller to
  * refuse; read failures land in `failures`.

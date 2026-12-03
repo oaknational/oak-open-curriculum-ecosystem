@@ -4,7 +4,6 @@ description: "Run a proportionate inquiry, whole or one stage: reframe a problem
 metadata:
   owned: "true"
   version: "0.1.0"
-  collection: "parallax"
 ---
 
 # Parallax (Cross-tool)

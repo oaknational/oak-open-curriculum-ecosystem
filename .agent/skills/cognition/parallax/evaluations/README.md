@@ -1,6 +1,6 @@
 ---
 title: Parallax cross-stage evaluation suites
-collection: parallax
+skill: parallax
 version: "0.1.0"
 status: authored-not-yet-executed
 empirical_validation: not-yet-validated
@@ -12,7 +12,7 @@ licensing: host-repository-governs
 
 These suites test behaviour that no single stage can establish alone: missed activation, confusion between stages, co-activation, artifact hand-offs, cross-domain overlays, reopening, recursive learning, and metamorphic invariants.
 
-The JSON follows the Agent Skills `evals/evals.json` authoring pattern: `skill_name`, realistic `prompt`, human-readable `expected_output`, optional files, and observable assertions. `skill_name` is `parallax`; `metadata.scope: collection` marks these as cases about the skill as a whole, across its stages.
+The JSON follows the Agent Skills `evals/evals.json` authoring pattern: `skill_name`, realistic `prompt`, human-readable `expected_output`, optional files, and observable assertions. `skill_name` is `parallax`; `metadata.scope: cross-stage` marks these as cases about the skill as a whole, across its stages.
 
 ```mermaid
 flowchart LR

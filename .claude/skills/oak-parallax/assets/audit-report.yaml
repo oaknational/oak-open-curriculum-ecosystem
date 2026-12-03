@@ -16,8 +16,8 @@ producing_skill:
   version: "0.1.0"
 execution_context:
   run_id: ""
-  mode: "native-skill | emulated-reduced | manual"
-  independence: same-context-self-review
+  mode: "native | emulated-reduced | manual"
+  independence: "independent | protected-but-correlated | shared-context"
   shared_anchors: []
   competence_limits: []
   host: ""
