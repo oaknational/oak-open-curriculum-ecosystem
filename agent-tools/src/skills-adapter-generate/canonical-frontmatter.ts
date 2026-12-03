@@ -26,8 +26,8 @@
  * rule) belong to an estate-wide contract check over every canonical
  * rather than to per-emission validation. That check is the skill-form
  * validator (`validators/skill-form/validate-skill-form.ts`), which judges
- * each canonical as this module's schema reads it; this module validates
- * shape only.
+ * each canonical as this module's schema reads it, and holds the description
+ * to the estate's own tighter bounds; this module validates shape only.
  */
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';

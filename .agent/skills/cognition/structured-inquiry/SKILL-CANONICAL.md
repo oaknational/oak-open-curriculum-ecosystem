@@ -6,6 +6,7 @@ description: >-
 metadata:
   owned: "true"
   version: "0.1.0"
+  modes: "references/stages/frame.md references/stages/design-inquiry.md references/stages/design-experiment.md references/stages/product-experiment.md references/stages/synthesise.md references/stages/decide.md references/stages/audit.md references/stages/learn.md"
 ---
 
 # Orchestrate a Parallax inquiry

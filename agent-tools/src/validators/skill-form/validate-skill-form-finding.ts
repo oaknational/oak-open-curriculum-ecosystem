@@ -19,6 +19,8 @@ type SkillFormStandard =
   | 'description-length'
   | 'compatibility-not-empty'
   | 'compatibility-length'
+  | 'modes-at-least-two'
+  | 'modes-are-files'
   | 'evals-is-folder'
   | 'evals-json-present'
   | 'evals-json-loads'
@@ -35,6 +37,8 @@ const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
   'description-length': 'description length',
   'compatibility-not-empty': 'compatibility not empty',
   'compatibility-length': 'compatibility length',
+  'modes-at-least-two': 'two or more modes declared',
+  'modes-are-files': 'declared modes being files',
   'evals-is-folder': 'evals being a folder',
   'evals-json-present': 'evals folder holding evals.json',
   'evals-json-loads': 'evals.json the eval runner reads',

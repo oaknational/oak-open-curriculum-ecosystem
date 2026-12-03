@@ -1,8 +1,9 @@
 /**
  * The standards on a skill's two free-text frontmatter fields, `description`
  * and `compatibility`: each holds something other than white space, and each
- * is within the Agent Skills specification's length limit
- * (https://agentskills.io/specification).
+ * is within its length limit. The limit on `compatibility` is the Agent Skills
+ * specification's (https://agentskills.io/specification). The limits on
+ * `description` are this estate's own and sit inside the specification's.
  *
  * @remarks
  * The adapter generator emits both fields as its reader returned them
@@ -29,12 +30,25 @@ import type { SkillFormFinding } from './validate-skill-form-finding.js';
  * The longest a skill's `description` may be, in characters.
  *
  * @remarks
- * Agent Skills specification, https://agentskills.io/specification, read on
- * 2026-11-30. Its frontmatter table gives `description` the constraints "Max
- * 1024 characters. Non-empty. Describes what the skill does and when to use
- * it." and its `description` field section says "Must be 1-1024 characters".
+ * The estate's rule, `.agent/rules/skill-naming-and-description-quality.md`:
+ * a session's listing has one budget for every skill it lists, so a
+ * description earns its place by routing. The Agent Skills specification
+ * (https://agentskills.io/specification, read on 2026-11-30) allows 1024
+ * characters ("Must be 1-1024 characters"); this bound is inside it.
  */
-const MAX_DESCRIPTION_CHARACTERS = 1024;
+const MAX_DESCRIPTION_CHARACTERS = 250;
+
+/**
+ * The longest the `description` of a skill with several modes may be, in
+ * characters.
+ *
+ * @remarks
+ * The same rule. One description that has to route several distinct requests
+ * lost trigger cases at 250 characters that it kept when it stated every
+ * mode. Which skills have several modes is decided by `hasSeveralModes` in
+ * `validate-skill-form-modes.ts`.
+ */
+const MAX_SEVERAL_MODES_DESCRIPTION_CHARACTERS = 400;
 
 /**
  * The longest a skill's `compatibility` may be, in characters, where the skill
@@ -77,6 +91,7 @@ function textFieldFindings(
   field: 'description' | 'compatibility',
   text: string,
   limit: number,
+  limitReason = '',
 ): SkillFormFinding[] {
   const findings: SkillFormFinding[] = [];
   const length = countCharacters(text);
@@ -93,21 +108,48 @@ function textFieldFindings(
       file,
       standard: `${field}-length`,
       measured: `${String(length)} characters`,
-      limit: `${String(limit)} characters`,
+      limit: `${String(limit)} characters${limitReason}`,
     });
   }
   return findings;
 }
 
 /**
- * The findings on a `description` the reader accepted.
+ * The findings on the `description` of a skill without several modes.
  *
  * @param file - The canonical file, relative to the repository root.
  * @param description - The description as the reader returned it.
  * @returns The findings, emptiness before length.
  */
 export function findDescriptionFindings(file: string, description: string): SkillFormFinding[] {
-  return textFieldFindings(file, 'description', description, MAX_DESCRIPTION_CHARACTERS);
+  return textFieldFindings(
+    file,
+    'description',
+    description,
+    MAX_DESCRIPTION_CHARACTERS,
+    "; 400 where `metadata.modes` names two or more of the skill's files",
+  );
+}
+
+/**
+ * The findings on the `description` of a skill with several modes, which has
+ * the longer bound.
+ *
+ * @param file - The canonical file, relative to the repository root.
+ * @param description - The description as the reader returned it.
+ * @returns The findings, emptiness before length.
+ */
+export function findSeveralModesDescriptionFindings(
+  file: string,
+  description: string,
+): SkillFormFinding[] {
+  return textFieldFindings(
+    file,
+    'description',
+    description,
+    MAX_SEVERAL_MODES_DESCRIPTION_CHARACTERS,
+    ', the bound of a skill whose `metadata.modes` names two or more files',
+  );
 }
 
 /**
