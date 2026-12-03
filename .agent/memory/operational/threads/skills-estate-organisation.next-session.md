@@ -71,7 +71,8 @@ merge_class: index-narrative-tables
 - Governed-forgetting integration (task 15, 2026-08-02): reports and the null experiment read
   in full; the evals pilot inherits the P4 baseline discipline.
 
-- The December arc (2026-12-01 to 2026-12-03, pull requests 1126 to 1179): vendored and
+- The December arc (2026-12-01 to 2026-12-03, pull requests 1126 to 1179; merges read from
+  GitHub on 2026-12-03, after the verification date in this section's heading): vendored and
   superseded skills removed and unused ones moved to an assessment folder; the description
   standard and its validator; a ceiling on the number of skills; merges into one skill each for
   dependencies, the coordination branch, consolidation and specification; the renames to
