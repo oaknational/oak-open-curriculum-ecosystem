@@ -17,7 +17,7 @@ commit residue exception" is the single-checkout precursor of this decision;
 [PDR-064](../../../.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
 — coordinator handoff two-moments shape; the Director role that owns the coordination home
 transfers by PDR-064, so the home outlives any individual holder;
-the [graph-implementation team opener](../../../.agent/prompts/connecting-oak-resources/graph-implementation-team.prompt.md)
+the graph-implementation team opener (`.agent/prompts/connecting-oak-resources/graph-implementation-team.prompt.md`)
 — the owner-ratified statement of the convention this ADR records, including the branching
 strategy that resolves its conflict semantics;
 validation evidence:

@@ -41,7 +41,7 @@ Archived:
 
 Prompt entry point:
 
-- [sentry-otel-foundation.prompt.md](../../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md)
+- sentry-otel-foundation.prompt.md (`../../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md`)
 
 Next queue: [current/README.md](../current/README.md)
 Strategic context: [../roadmap.md](../roadmap.md)

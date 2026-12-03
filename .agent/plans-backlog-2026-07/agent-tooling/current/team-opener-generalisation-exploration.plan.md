@@ -127,7 +127,7 @@ todos:
 ## Problem
 
 The team-opener prompt
-([`graph-implementation-team.prompt.md`](../../../prompts/connecting-oak-resources/graph-implementation-team.prompt.md))
+(`graph-implementation-team.prompt.md` (`../../../prompts/connecting-oak-resources/graph-implementation-team.prompt.md`))
 was **pasted into every session** of the 2026-06-10/11 graph marathon — a
 contiguous run of 38 agents across seven Directors. It was not documentation
 the agents read once; it was live, load-bearing infrastructure that carried the

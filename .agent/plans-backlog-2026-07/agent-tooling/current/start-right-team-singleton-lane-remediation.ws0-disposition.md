@@ -131,7 +131,7 @@ member.
 | `.agent/plans/.../current/...opener.md` | Session openers naming the substrate state at the time. **historical-evidence** once the session closed; **update** only if explicitly referenced as live guidance. |
 | `.agent/practice-core/decision-records/PDR-052-directive-file-context-budget.md` | PDR text references the substrate by name. **historical-evidence** unless content makes a stale claim. |
 | `.agent/research/agentic-engineering/.../historical-napkin-synthesis-*.md` | Research synthesis. **historical-evidence**. |
-| `.agent/prompts/agentic-engineering/collaboration/experiments/E1/*.md` | Experiment prompts. **historical-evidence**; if reused, **update** at re-use time only. |
+| `.agent/research/agentic-engineering/collaboration/experiments/E1/*.md` | Experiment prompts. **historical-evidence**; if reused, **update** at re-use time only. |
 
 ## Class G — Plan Files (mixed)
 

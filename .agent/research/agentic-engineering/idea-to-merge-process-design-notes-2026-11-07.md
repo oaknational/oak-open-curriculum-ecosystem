@@ -4,7 +4,7 @@
 **Revised** 2026-11-10 by the design seat (Limpet lifts Spray): facts corrected against Anthropic's
 documentation and the owner's words of that day; the design proposals stand as this seat's input.
 **Status**: design notes, input to the design session briefed in
-[`idea-to-merge-process-design.prompt.md`](../../prompts/agentic-engineering/idea-to-merge-process-design.prompt.md).
+[`idea-to-merge-process-design.prompt.md`](../../research/agentic-engineering/idea-to-merge-process-design.prompt.md).
 Every prior analysis these notes draw on, the two reports they compare included, is input
 to assess critically; the owner's words, quoted in the brief, are the authority. Terms as in
 the brief: *the creation plan* is the design session's deliverable, *the run plan* is what a
@@ -230,7 +230,7 @@ tests it against what each lever can do in a cloud session.
 ## 3. What the owner has set
 
 The owner's words are quoted once, with their dates, in the brief
-([`idea-to-merge-process-design.prompt.md`](../../prompts/agentic-engineering/idea-to-merge-process-design.prompt.md),
+([`idea-to-merge-process-design.prompt.md`](../../research/agentic-engineering/idea-to-merge-process-design.prompt.md),
 "The owner's words"); these notes point there and do not restate them. In short: the
 Attendant Workflow, the `attendant` skill with `attendant-*` sub-skills assembled from
 components; zero machinery as the base, with a high bar for any tooling; three fixed owner

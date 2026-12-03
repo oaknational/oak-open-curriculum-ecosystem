@@ -19,7 +19,7 @@ isProject: true
 The cohesion anchor for the next long-running team session. It fixes the team-level impact and
 outcomes and traces every lane to them; the per-lane work lives in the referenced execution plans
 (ADR-117 one-fact-one-home), and the operational HOW lives in the companion
-[team-session-opener](../../../prompts/agentic-engineering/team-session-opener.prompt.md) instance
+team-session-opener (`../../../prompts/agentic-engineering/team-session-opener.prompt.md`) instance
 (to be instantiated alongside this plan). The build list is the owner-decided
 [`cost-of-collaboration.plan.md` §Locked scope](cost-of-collaboration.plan.md).
 
@@ -165,7 +165,7 @@ companion opener instance — referenced, not duplicated here.
 - **Coordination branch**: `coordination/team-tooling-session-2026-06-28` (off `main`, created
   2026-06-28) — the Director-owned coordination home; implementer PRs are pure diffs.
 - **Operational setup**: instantiate the
-  [team-session-opener](../../../prompts/agentic-engineering/team-session-opener.prompt.md) for this
+  team-session-opener (`../../../prompts/agentic-engineering/team-session-opener.prompt.md`) for this
   session (entry ritual, worktrees + single coordination-home, branch classes, seat briefs, cadence,
   closeout).
 - **Director pre-session move-0 (BLOCKING)**: the Director authors the

@@ -26,7 +26,7 @@ See [active/README.md](active/README.md) for work in progress.
 
 Prompt entry:
 
-- [sentry-otel-foundation.prompt.md](../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md)
+- sentry-otel-foundation.prompt.md (`../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md`)
 
 ## Queued Work (Current)
 

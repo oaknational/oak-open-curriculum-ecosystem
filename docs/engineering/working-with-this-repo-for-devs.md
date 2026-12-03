@@ -92,9 +92,13 @@ acting and to hand off before stopping. Invoking the bookends `/oak-start-right-
 
 After a long session, or several smaller ones, you will need to run a dedicated
 consolidation session to make sure the lessons learned are captured and durable. Start a
-new session and paste the prompt from
-`.agent/prompts/agentic-engineering/dedicated-consolidation-session.md`. Then let it run
-to completion. All Practice documents have fitness functions based on length, character
+new session and give it one line:
+
+```text
+/goal ultrathink /oak-graduate until done
+```
+
+Then let it run to completion. All Practice documents have fitness functions based on length, character
 limits, and so on. These are not goals; they are signals that a dedicated consolidation
 session is needed. The agents will tell you if they need one.
 

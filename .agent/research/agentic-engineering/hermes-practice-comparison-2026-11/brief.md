@@ -215,7 +215,7 @@ unless that word comes.
 - **The form has two accepted precedents.** The comparisons of 2026-10-22 and 2026-11-06 (in the
   inputs table below) share a shape: method; the other system; the Practice; where they
   converge and diverge, and why; what each could take. The second fed a design session
-  directly: `.agent/prompts/agentic-engineering/idea-to-merge-process-design.prompt.md` cites it.
+  directly: `.agent/research/agentic-engineering/idea-to-merge-process-design.prompt.md` cites it.
 - **Research of this kind holds a protected floor** in the session priority order, as "the
   improve-how-we-improve loop" (owner standing guidance, 2026-07-25, in
   `.agent/skills/start-right-quick/shared/start-right.md`).

@@ -172,7 +172,7 @@ In scope:
   the live-vs-bulk distinction
 - `.agent/directives/agent-collaboration.md` if the behaviour belongs at
   directive level
-- `.agent/prompts/agentic-engineering/collaboration/**`
+- `.agent/research/agentic-engineering/collaboration/**`
 - `.agent/state/README.md`
 - `.agent/memory/executive/memory-state-substrate-contracts.md`
 - `.agent/memory/executive/memory-state-substrate-contracts.manifest.json`

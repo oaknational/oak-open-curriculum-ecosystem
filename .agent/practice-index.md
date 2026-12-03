@@ -400,7 +400,7 @@ example in this repo:
 | [`test-claim-assertion-parity.md`](memory/active/patterns/test-claim-assertion-parity.md) | PDR-021 (host adoption) | Test description and assertion must measure the same thing |
 | [`agent-experience-review-lens.md`](rules/agent-experience-review-lens.md) | PDR-111 (host adoption) | Weigh agent-experience impact when designing or reviewing agent-facing substrate (CLIs, watchers, comms/claims/state, gates, hooks); cures prefer structural class-retirement |
 
-### Skills and prompts
+### Skills
 
 The execution surface is intentionally split by role:
 
@@ -409,15 +409,12 @@ The execution surface is intentionally split by role:
   treat the directory as authoritative). Skills are the sole
   user-and-model-invokable workflow surface; custom command surfaces
   have been retired.
-- **Prompt library** in [`.agent/prompts/`](prompts/) with the active index at
-  [`.agent/prompts/README.md`](prompts/README.md)
 
 Representative execution surfaces:
 
 | Surface               | Canonical location                                      | Representative entries                                                                                                                                                                                                                                                                                                                                                                          | Purpose                                                       |
 | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Skills                | [`.agent/skills/`](skills/)                             | [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md), [`start-right-thorough`](skills/start-right-thorough/SKILL-CANONICAL.md), [`checkpoint`](skills/checkpoint/SKILL-CANONICAL.md), [`gates`](skills/change-custody/gates/SKILL-CANONICAL.md), [`plan`](skills/planning/plan/SKILL-CANONICAL.md), [`graduate`](skills/knowledge/graduate/SKILL-CANONICAL.md), [`metacognition`](skills/cognition/metacognition/SKILL-CANONICAL.md), [`field-notes`](skills/knowledge/field-notes/SKILL-CANONICAL.md), [`commit`](skills/change-custody/commit/SKILL-CANONICAL.md) | User-invoked workflows and on-demand expertise                |
-| Session prompts       | [`.agent/prompts/`](prompts/)                           | Domain-specific handover briefs only (e.g. `gt-review.md` (`./prompts/archive/gt-review.md`), `semantic-search/semantic-search.prompt.md` (`prompts/semantic-search/semantic-search.prompt.md`)). General session orientation is no longer prompt-hosted — see [`orientation.md`](directives/orientation.md) and [`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md).                                                     | Stateful session entry points tied to active plans or domains |
 
 ## Artefact Directories
 
@@ -430,7 +427,6 @@ Representative execution surfaces:
 | [`.agent/memory/`](memory/)                                                                   | Three-mode memory: [`active/`](memory/active/) (knowledge loop — field notes, distilled, patterns, archive), [`operational/`](memory/operational/) (continuity — repo-continuity, registers, threads), [`executive/`](memory/executive/) (contracts — artefact inventory, reviewer catalogue, platform-adapter matrix). See [`memory/README.md`](memory/README.md). |
 | [`.agent/state/`](state/)                                                                     | Live coordination state — shared communication log, active claims + the per-intent `commit-queue/` store, closed claims, decision threads, sidebars, joint decisions, and escalations |
 | [`.agent/experience/`](experience/)                                                           | Experiential records across sessions                                        |
-| [`.agent/prompts/`](prompts/)                                                                 | Domain-specific handover prompts — stateful session context                 |
 | [`.agent/sub-agents/`](sub-agents/)                                                           | Reviewer prompt architecture (components, templates)                        |
 | [`.agent/skills/`](skills/)                                                                   | Canonical skills (platform-agnostic)                                        |
 | [`.agent/research/`](research/)                                                               | Research documents and analysis                                             |

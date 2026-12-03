@@ -99,7 +99,7 @@ OpenTelemetry foundation. Implementation facts, contracts, acceptance criteria,
 execution order, and restart guidance belong here.
 
 The paired operational prompt is intentionally thin and only points back here:
-[sentry-otel-foundation.prompt.md](../../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md)
+sentry-otel-foundation.prompt.md (`../../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md`)
 
 ## Value Target
 
@@ -1294,7 +1294,7 @@ Sentry org/project access may lag the code work. If so:
 If session context compresses again, re-ground from these files in order:
 
 1. this active plan
-2. [sentry-otel-foundation.prompt.md](../../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md)
+2. sentry-otel-foundation.prompt.md (`../../../prompts/architecture-and-infrastructure/sentry-otel-foundation.prompt.md`)
 3. [sentry-otel-foundation.review-checkpoint-2026-03-27.md](../evidence/sentry-otel-foundation.review-checkpoint-2026-03-27.md)
 4. [observability-and-quality-metrics.plan.md](../future/observability-and-quality-metrics.plan.md)
 5. [ADR-143](../../../../docs/architecture/architectural-decisions/143-coherent-structured-fan-out-for-observability.md)

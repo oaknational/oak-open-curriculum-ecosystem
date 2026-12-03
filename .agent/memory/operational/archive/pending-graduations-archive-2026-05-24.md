@@ -562,7 +562,7 @@ evidence): the n-agent collaboration `hypothesis.md` § P1 — *Modes, not
 roles* — claims agents occupy *functions* for *units of work*, not
 territorial roles. P1 was confirmed across all three E1 pairings on
 2026-05-03 (Pelagic+Misty, Woodland+Prismatic, Salty+Tidal); see
-[`E1/closure.md`](../../prompts/agentic-engineering/collaboration/experiments/E1/closure.md).
+[`E1/closure.md`](../../research/agentic-engineering/collaboration/experiments/E1/closure.md).
 The current self-assigned-roles experiment runs P1 forward through
 [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md)
 ("pressure before role" / "boundary before identity") and the proposed
@@ -588,7 +588,7 @@ to the next Practice-bearing repo before validation).
 graduate a fixed role-label ontology until the start-right-team experiment
 has accumulated **N≥3 multi-agent sessions** across at least two
 thread/work-shape contexts, AND the
-[P1 falsification criteria](../../prompts/agentic-engineering/collaboration/falsification-criteria.md#p1--modes-not-roles)
+[P1 falsification criteria](../../research/agentic-engineering/collaboration/falsification-criteria.md#p1--modes-not-roles)
 show either (a) strengthening evidence that role labels remain bounded to
 live pressure (in which case the PDR can be reframed around the
 *pressure-to-role mapping protocol* rather than the role labels themselves),
@@ -598,7 +598,7 @@ exactly those persistent labels with their empirical justification). Owner
 direction also remains as a co-trigger.
 
 **Experimental notes capture surface**: per
-[`falsification-criteria.md § Falsification process`](../../prompts/agentic-engineering/collaboration/falsification-criteria.md#falsification-process),
+[`falsification-criteria.md § Falsification process`](../../research/agentic-engineering/collaboration/falsification-criteria.md#falsification-process),
 observations during start-right-team sessions land in `napkin.md` tagged with
 the experiment ID and the affected primitive. P1 falsification criteria
 amendment in this same closeout adds an explicit observation hook for

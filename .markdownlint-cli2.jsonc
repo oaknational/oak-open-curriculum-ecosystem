@@ -34,7 +34,6 @@
     ".agent/hooks/**",
     ".agent/milestones/**",
     ".agent/proposals/**",
-    ".agent/prompts/**",
     ".agent/reference/**",
     ".agent/reference-local/**",
     ".agent/reports/**",

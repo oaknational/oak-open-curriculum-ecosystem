@@ -25,7 +25,7 @@ ratified on 2026-11-12. Read both in full, with PDR-098 and the scenarios in
 .agent/research/agentic-engineering/attendant-step-back-scenarios.md.
 
 My words are quoted and dated in
-.agent/prompts/agentic-engineering/idea-to-merge-process-design.prompt.md and are the
+.agent/research/agentic-engineering/idea-to-merge-process-design.prompt.md and are the
 authority. Everything else there, the working notes and their section 7, and the
 findings' readings are previous seats' work: input to assess critically.
 

@@ -171,7 +171,7 @@ handoff, review, consolidation, and priority-setting.
 |---|---|---|
 | [.agent/research/](../research/) | Research proposals, reports, source analysis | Informs plans; not executable by itself |
 | [.agent/evaluations/](../evaluations/) | Experiment results and evaluation guidance | Validates or motivates plans |
-| [.agent/prompts/](../prompts/) | AI-session entry points | May implement or resume plans |
+| .agent/prompts/ (`../prompts/`) | AI-session entry points | May implement or resume plans |
 | [.agent/directives/](../directives/) | Canonical agent directives | Foundation rules for all work |
 | [docs/architecture/architectural-decisions/](../../docs/architecture/architectural-decisions/) | ADRs | Durable architecture decisions |
 
