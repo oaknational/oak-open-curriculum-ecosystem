@@ -17,7 +17,7 @@ import {
 } from './test-helpers/skills-repo-sandbox';
 
 const canonicalBody = `---
-name: parallax
+name: structured-inquiry
 description: A canonical skill with supporting directories.
 ---
 
@@ -30,7 +30,7 @@ Body.
 const binaryAsset = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff, 0xfe, 0x0d, 0x0a]);
 
 function seedSkill(root: string): void {
-  const skillDir = '.agent/skills/cognition/parallax';
+  const skillDir = '.agent/skills/cognition/structured-inquiry';
   writeRepoFile(root, `${skillDir}/SKILL-CANONICAL.md`, canonicalBody);
   writeRepoFile(root, `${skillDir}/references/orchestration.md`, '# Orchestration — nôn-ASCII\n');
   writeRepoFile(root, `${skillDir}/references/corpus/graphs/catalogue.json`, '{"nodes":[]}\n');
@@ -57,7 +57,7 @@ describe('generateAdapters carriage over a real filesystem', () => {
     expect(outcome.skipped).toEqual([]);
     expect(outcome.pruned).toEqual([]);
     for (const surface of ['.claude', '.agents']) {
-      const skillDir = `${surface}/skills/oak-parallax`;
+      const skillDir = `${surface}/skills/oak-structured-inquiry`;
       expect(listRepoFiles(root, skillDir)).toEqual([
         'assets/mark.png',
         'references/corpus/graphs/catalogue.json',
@@ -67,7 +67,10 @@ describe('generateAdapters carriage over a real filesystem', () => {
       ]);
       expect(readRepoBytes(root, `${skillDir}/assets/mark.png`)).toEqual(binaryAsset);
       expect(readRepoBytes(root, `${skillDir}/references/orchestration.md`)).toEqual(
-        readRepoBytes(root, '.agent/skills/cognition/parallax/references/orchestration.md'),
+        readRepoBytes(
+          root,
+          '.agent/skills/cognition/structured-inquiry/references/orchestration.md',
+        ),
       );
       expect(repoPathExists(root, `${skillDir}/evals`)).toBe(false);
       expect(repoPathExists(root, `${skillDir}/references/empty-dir`)).toBe(false);
@@ -93,12 +96,16 @@ describe('generateAdapters carriage over a real filesystem', () => {
     seedSkill(root);
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    writeRepoFile(root, '.claude/skills/oak-parallax/references/orchestration.md', 'mutated\n');
+    writeRepoFile(
+      root,
+      '.claude/skills/oak-structured-inquiry/references/orchestration.md',
+      'mutated\n',
+    );
 
     const result = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
 
     expect(result.drifted).toEqual([
-      join(root, '.claude/skills/oak-parallax/references/orchestration.md'),
+      join(root, '.claude/skills/oak-structured-inquiry/references/orchestration.md'),
     ]);
   });
 
@@ -108,12 +115,12 @@ describe('generateAdapters carriage over a real filesystem', () => {
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
     // Delete the canonical script; the projection copies become orphans.
-    removeRepoFile(root, '.agent/skills/cognition/parallax/scripts/render_graph.py');
+    removeRepoFile(root, '.agent/skills/cognition/structured-inquiry/scripts/render_graph.py');
 
     const flagged = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect([...flagged.orphaned].sort((a, b) => a.localeCompare(b, 'en'))).toEqual([
-      join(root, '.agents/skills/oak-parallax/scripts/render_graph.py'),
-      join(root, '.claude/skills/oak-parallax/scripts/render_graph.py'),
+      join(root, '.agents/skills/oak-structured-inquiry/scripts/render_graph.py'),
+      join(root, '.claude/skills/oak-structured-inquiry/scripts/render_graph.py'),
     ]);
 
     const regenerated = await generateAdapters({
@@ -121,11 +128,11 @@ describe('generateAdapters carriage over a real filesystem', () => {
       prefix: 'oak-',
     });
     expect([...regenerated.pruned].sort((a, b) => a.localeCompare(b, 'en'))).toEqual([
-      join(root, '.agents/skills/oak-parallax/scripts/render_graph.py'),
-      join(root, '.claude/skills/oak-parallax/scripts/render_graph.py'),
+      join(root, '.agents/skills/oak-structured-inquiry/scripts/render_graph.py'),
+      join(root, '.claude/skills/oak-structured-inquiry/scripts/render_graph.py'),
     ]);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/scripts')).toBe(false);
-    expect(repoPathExists(root, '.agents/skills/oak-parallax/scripts')).toBe(false);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry/scripts')).toBe(false);
+    expect(repoPathExists(root, '.agents/skills/oak-structured-inquiry/scripts')).toBe(false);
 
     const after = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(after.orphaned).toEqual([]);

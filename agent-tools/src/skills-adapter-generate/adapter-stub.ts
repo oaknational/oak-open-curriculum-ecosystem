@@ -45,7 +45,7 @@ import { CANONICAL_FILENAME } from './discovery.js';
  * Render the pointer line for an adapter stub body.
  *
  * @param canonicalRef - The canonical's path relative to
- *   `.agent/skills/` (e.g. `cognition/parallax/SKILL-CANONICAL.md`).
+ *   `.agent/skills/` (e.g. `cognition/structured-inquiry/SKILL-CANONICAL.md`).
  * @returns The marker line recording the stub's derivation.
  */
 export function adapterStubPointerLine(canonicalRef: string): string {

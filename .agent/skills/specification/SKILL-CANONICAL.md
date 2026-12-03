@@ -1,14 +1,14 @@
 ---
 name: specification
 classification: active
-description: "Write or revise a specification: a thing's obligations, what it must do, preserve or permit, or can promise. Test whether two specified things can be relied on together: do a provider's guarantees meet a consumer's assumptions? Judge whether a specification and its evidence justify a named use or are ready to rely on. Not for cross-scale or audit work (the frame and audit stages of parallax)."
+description: "Write or revise a specification: a thing's obligations, what it must do, preserve or permit, or can promise. Test whether two specified things can be relied on together: do a provider's guarantees meet a consumer's assumptions? Judge whether a specification and its evidence justify a named use or are ready to rely on. Not for cross-scale or audit work (the frame and audit stages of structured-inquiry)."
 ---
 
 # Specification
 
 ## Applicability
 
-One skill for the three questions that are asked of a specification, each answered by its own mode. Write: define, repair or revise a bounded specification of a named subject (a service, product, API, component, data set, agent behaviour or exploratory project), stating what it must do, preserve or permit, under which conditions, on whose authority, with what evidence. Connect: determine whether two individually specified things can be relied on together, whether the provider's guarantees meet the consumer's assumptions, and what the connection itself must guarantee. Assess: judge whether a specification and its evidence, at an exact revision, justify a named use, and issue one scoped disposition. Good: the mode chosen from the question asked, one mode run alone, and its return naming the next mode only where a new fact earns it. Bad: a specification written during an assessment, an endpoint's obligations rewritten while testing a connection, or readiness awarded for a use that was not assessed. Not for deciding whether something is useful (user-value), scheduling delivery (plan), implementing a settled contract (engineering methods), an inference between scales (the bridge claims of parallax's frame stage), or an evidence audit under Parallax's dispositions (parallax's audit stage).
+One skill for the three questions that are asked of a specification, each answered by its own mode. Write: define, repair or revise a bounded specification of a named subject (a service, product, API, component, data set, agent behaviour or exploratory project), stating what it must do, preserve or permit, under which conditions, on whose authority, with what evidence. Connect: determine whether two individually specified things can be relied on together, whether the provider's guarantees meet the consumer's assumptions, and what the connection itself must guarantee. Assess: judge whether a specification and its evidence, at an exact revision, justify a named use, and issue one scoped disposition. Good: the mode chosen from the question asked, one mode run alone, and its return naming the next mode only where a new fact earns it. Bad: a specification written during an assessment, an endpoint's obligations rewritten while testing a connection, or readiness awarded for a use that was not assessed. Not for deciding whether something is useful (user-value), scheduling delivery (plan), implementing a settled contract (engineering methods), an inference between scales (the bridge claims of structured-inquiry's frame stage), or an evidence audit under Parallax's dispositions (structured-inquiry's audit stage).
 
 A specification is an attributable, versioned account of what an intended subject must do, preserve
 or permit, and what stays free, under stated conditions. Conformance is not usefulness: `user-value`
@@ -54,7 +54,7 @@ too short.
 Route away from the skill when the question is who could use the thing and why (`user-value`), how
 to deliver a selected change (`plan`), an inference that crosses scales or conceptual bases
 (the `frame` stage), or an evidence conflict or an inquiry's design (the `audit` stage,
-the `synthesise` stage, the `design-inquiry` stage). Those four are stages of the `parallax` skill.
+the `synthesise` stage, the `design-inquiry` stage). Those four are stages of the `structured-inquiry` skill.
 
 ## The shared definitions
 

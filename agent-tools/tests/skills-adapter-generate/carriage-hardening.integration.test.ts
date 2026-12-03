@@ -24,7 +24,7 @@ import {
 } from './test-helpers/skills-repo-sandbox';
 
 const canonicalBody = `---
-name: parallax
+name: structured-inquiry
 description: A canonical skill with supporting directories.
 ---
 
@@ -33,7 +33,7 @@ description: A canonical skill with supporting directories.
 Body.
 `;
 
-const CANONICAL_DIR = '.agent/skills/cognition/parallax';
+const CANONICAL_DIR = '.agent/skills/cognition/structured-inquiry';
 
 function seedSkill(root: string): void {
   writeRepoFile(root, `${CANONICAL_DIR}/SKILL-CANONICAL.md`, canonicalBody);
@@ -53,7 +53,7 @@ describe('symlink safety over a real filesystem', () => {
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
     writeRepoFile(outside, 'victim.txt', 'external bytes stay\n');
-    const linkPath = '.claude/skills/oak-parallax/references/orchestration.md';
+    const linkPath = '.claude/skills/oak-structured-inquiry/references/orchestration.md';
     writeRepoFile(root, linkPath, ''); // ensure parent exists, then replace with a link
     removeRepoPath(root, `${linkPath}`);
     symlinkRepoPath(root, linkPath, `${outside}/victim.txt`, 'file');
@@ -73,7 +73,7 @@ describe('symlink safety over a real filesystem', () => {
     seedSkill(root);
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    const linkPath = '.claude/skills/oak-parallax/scripts/render_graph.py';
+    const linkPath = '.claude/skills/oak-structured-inquiry/scripts/render_graph.py';
     removeRepoPath(root, `${linkPath}`);
     symlinkRepoPath(root, linkPath, `${outside}/hooks/pre-commit`, 'file');
 
@@ -91,7 +91,7 @@ describe('symlink safety over a real filesystem', () => {
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
     writeRepoFile(outside, 'victim.txt', '# Orchestration\n'); // byte-identical: only link-awareness can catch it
-    const linkPath = '.claude/skills/oak-parallax/references/orchestration.md';
+    const linkPath = '.claude/skills/oak-structured-inquiry/references/orchestration.md';
     removeRepoPath(root, `${linkPath}`);
     symlinkRepoPath(root, linkPath, `${outside}/victim.txt`, 'file');
 
@@ -111,8 +111,8 @@ describe('symlink safety over a real filesystem', () => {
     // later symlinked carried-root inside it ours to prune as the link.
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
     writeRepoFile(outside, 'deep/existing.md', 'external tree stays\n');
-    removeRepoPath(root, '.claude/skills/oak-parallax/references');
-    symlinkRepoPath(root, '.claude/skills/oak-parallax/references', outside, 'dir');
+    removeRepoPath(root, '.claude/skills/oak-structured-inquiry/references');
+    symlinkRepoPath(root, '.claude/skills/oak-structured-inquiry/references', outside, 'dir');
 
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
@@ -120,10 +120,10 @@ describe('symlink safety over a real filesystem', () => {
       new TextEncoder().encode('external tree stays\n'),
     );
     expect(repoPathExists(outside, 'orchestration.md')).toBe(false);
-    expect(repoPathIsSymlink(root, '.claude/skills/oak-parallax/references')).toBe(false);
-    expect(readRepoBytes(root, '.claude/skills/oak-parallax/references/orchestration.md')).toEqual(
-      new TextEncoder().encode('# Orchestration\n'),
-    );
+    expect(repoPathIsSymlink(root, '.claude/skills/oak-structured-inquiry/references')).toBe(false);
+    expect(
+      readRepoBytes(root, '.claude/skills/oak-structured-inquiry/references/orchestration.md'),
+    ).toEqual(new TextEncoder().encode('# Orchestration\n'));
   });
 
   it('refuses a canonical carried ROOT that is itself a symlink: nothing external is smuggled and both surfaces report the refusal', async () => {
@@ -138,8 +138,10 @@ describe('symlink safety over a real filesystem', () => {
       prefix: 'oak-',
     });
     expect(generated.refused.some((message) => /symlink/.test(message))).toBe(true);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/references/secret.txt')).toBe(false);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/SKILL.md')).toBe(false);
+    expect(
+      repoPathExists(root, '.claude/skills/oak-structured-inquiry/references/secret.txt'),
+    ).toBe(false);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry/SKILL.md')).toBe(false);
 
     const checked = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(checked.refused.some((message) => /symlink/.test(message))).toBe(true);
@@ -191,8 +193,10 @@ describe('symlink safety over a real filesystem', () => {
       prefix: 'oak-',
     });
     expect(generated.refused.some((message) => /symlink/.test(message))).toBe(true);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/references/smuggled.md')).toBe(false);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/SKILL.md')).toBe(false);
+    expect(
+      repoPathExists(root, '.claude/skills/oak-structured-inquiry/references/smuggled.md'),
+    ).toBe(false);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry/SKILL.md')).toBe(false);
 
     const checked = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(checked.refused.some((message) => /symlink/.test(message))).toBe(true);
@@ -211,9 +215,9 @@ describe('shape transitions over a real filesystem', () => {
 
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    expect(readRepoBytes(root, '.claude/skills/oak-parallax/references/topic/deep.md')).toEqual(
-      new TextEncoder().encode('now a directory\n'),
-    );
+    expect(
+      readRepoBytes(root, '.claude/skills/oak-structured-inquiry/references/topic/deep.md'),
+    ).toEqual(new TextEncoder().encode('now a directory\n'));
   });
 
   it('cures a canonical directory-to-file transition instead of failing on the stale projected directory', async () => {
@@ -227,7 +231,7 @@ describe('shape transitions over a real filesystem', () => {
 
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    expect(readRepoBytes(root, '.claude/skills/oak-parallax/references/topic')).toEqual(
+    expect(readRepoBytes(root, '.claude/skills/oak-structured-inquiry/references/topic')).toEqual(
       new TextEncoder().encode('now a file\n'),
     );
   });
@@ -249,7 +253,7 @@ describe('executable-mode carriage over a real filesystem', () => {
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
     const canonicalScript = join(root, CANONICAL_DIR, 'scripts/render_graph.py');
-    const projected = '.claude/skills/oak-parallax/scripts/render_graph.py';
+    const projected = '.claude/skills/oak-structured-inquiry/scripts/render_graph.py';
     const fs: CheckerFs = {
       ...defaultCheckerFs,
       async isExecutableOrUndefined(path) {
@@ -273,7 +277,7 @@ describe('executable-mode carriage over a real filesystem', () => {
     chmodRepoFile(root, canonicalScript, 0o755);
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    const projected = '.claude/skills/oak-parallax/scripts/render_graph.py';
+    const projected = '.claude/skills/oak-structured-inquiry/scripts/render_graph.py';
     expect(repoFileIsExecutable(root, projected)).toBe(repoFileIsExecutable(root, canonicalScript));
 
     // A real divergence where bits exist; a no-op where they cannot — either
@@ -305,22 +309,22 @@ describe('projection-root reconciliation over a real filesystem', () => {
     seedSkill(root);
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    renameRepoPath(root, CANONICAL_DIR, '.agent/skills/cognition/parallax-two');
+    renameRepoPath(root, CANONICAL_DIR, '.agent/skills/cognition/structured-inquiry-two');
 
     const flagged = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(flagged.stale).toEqual([
-      join(root, '.agents/skills/oak-parallax'),
-      join(root, '.claude/skills/oak-parallax'),
+      join(root, '.agents/skills/oak-structured-inquiry'),
+      join(root, '.claude/skills/oak-structured-inquiry'),
     ]);
 
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    expect(repoPathExists(root, '.claude/skills/oak-parallax')).toBe(false);
-    expect(repoPathExists(root, '.agents/skills/oak-parallax')).toBe(false);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax-two/SKILL.md')).toBe(true);
-    expect(repoPathExists(root, '.agents/skills/oak-parallax-two/scripts/render_graph.py')).toBe(
-      true,
-    );
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry')).toBe(false);
+    expect(repoPathExists(root, '.agents/skills/oak-structured-inquiry')).toBe(false);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry-two/SKILL.md')).toBe(true);
+    expect(
+      repoPathExists(root, '.agents/skills/oak-structured-inquiry-two/scripts/render_graph.py'),
+    ).toBe(true);
 
     const after = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(after.stale).toEqual([]);
@@ -347,8 +351,10 @@ describe('projection-root reconciliation over a real filesystem', () => {
     });
 
     expect(outcome.skipped.length).toBeGreaterThan(0);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/SKILL.md')).toBe(true);
-    expect(repoPathExists(root, '.agents/skills/oak-parallax/scripts/render_graph.py')).toBe(true);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry/SKILL.md')).toBe(true);
+    expect(
+      repoPathExists(root, '.agents/skills/oak-structured-inquiry/scripts/render_graph.py'),
+    ).toBe(true);
   });
 
   it('reports no stale entries while discovery is incomplete — the checker never demands a sweep the generator refuses', async () => {
@@ -381,8 +387,8 @@ describe('projection-root reconciliation over a real filesystem', () => {
     });
 
     expect(outcome.written).toEqual([]);
-    expect(repoPathExists(root, '.claude/skills/oak-parallax/SKILL.md')).toBe(true);
-    expect(repoPathExists(root, '.agents/skills/oak-parallax/SKILL.md')).toBe(true);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry/SKILL.md')).toBe(true);
+    expect(repoPathExists(root, '.agents/skills/oak-structured-inquiry/SKILL.md')).toBe(true);
   });
 });
 
@@ -392,7 +398,7 @@ describe('same-length drift over a real filesystem', () => {
     seedSkill(root);
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    const projected = '.claude/skills/oak-parallax/references/orchestration.md';
+    const projected = '.claude/skills/oak-structured-inquiry/references/orchestration.md';
     writeRepoFile(root, projected, '# Orchestratioz\n'); // same byte length as '# Orchestration\n'
 
     const flagged = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
@@ -490,28 +496,30 @@ describe('validation jurisdiction: only recognised Practice projections are adju
 
     const flagged = await checkAdapters({ repoRoot: root, prefix: 'oak2-' });
     expect(flagged.stale).toEqual([
-      join(root, '.agents/skills/oak-parallax'),
-      join(root, '.claude/skills/oak-parallax'),
+      join(root, '.agents/skills/oak-structured-inquiry'),
+      join(root, '.claude/skills/oak-structured-inquiry'),
     ]);
 
     await generateAdapters({ repoRoot: root, prefix: 'oak2-' });
 
-    expect(repoPathExists(root, '.claude/skills/oak-parallax')).toBe(false);
-    expect(repoPathExists(root, '.claude/skills/oak2-parallax/SKILL.md')).toBe(true);
-    expect(repoPathExists(root, '.agents/skills/oak2-parallax/SKILL.md')).toBe(true);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry')).toBe(false);
+    expect(repoPathExists(root, '.claude/skills/oak2-structured-inquiry/SKILL.md')).toBe(true);
+    expect(repoPathExists(root, '.agents/skills/oak2-structured-inquiry/SKILL.md')).toBe(true);
   });
 
   it('leaves a foreign directory with no SKILL.md alone: what cannot be proven ours is never reported or removed', async () => {
     const root = sandboxRepo();
     seedSkill(root);
-    writeRepoFile(root, '.claude/skills/oak-parallax-residue/notes.md', 'just files\n');
+    writeRepoFile(root, '.claude/skills/oak-structured-inquiry-residue/notes.md', 'just files\n');
 
     const flagged = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(flagged.stale).toEqual([]);
 
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    expect(repoPathExists(root, '.claude/skills/oak-parallax-residue/notes.md')).toBe(true);
+    expect(repoPathExists(root, '.claude/skills/oak-structured-inquiry-residue/notes.md')).toBe(
+      true,
+    );
   });
 });
 
@@ -522,12 +530,12 @@ describe('emission-target jurisdiction: a name-addressed write never crosses int
     seedSkill(root);
     writeRepoFile(outside, 'vendor-real/SKILL.md', 'vendor content stays\n');
     writeRepoFile(outside, 'vendor-real/scripts/vendor.sh', 'echo vendor\n');
-    symlinkRepoPath(root, '.claude/skills/oak-parallax', `${outside}/vendor-real`, 'dir');
+    symlinkRepoPath(root, '.claude/skills/oak-structured-inquiry', `${outside}/vendor-real`, 'dir');
 
     const generated = await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
     expect(generated.refused.some((message) => /not recognisably ours/.test(message))).toBe(true);
-    expect(repoPathIsSymlink(root, '.claude/skills/oak-parallax')).toBe(true);
+    expect(repoPathIsSymlink(root, '.claude/skills/oak-structured-inquiry')).toBe(true);
     expect(readRepoBytes(outside, 'vendor-real/SKILL.md')).toEqual(
       new TextEncoder().encode('vendor content stays\n'),
     );
@@ -542,8 +550,12 @@ describe('emission-target jurisdiction: a name-addressed write never crosses int
   it('refuses a foreign real directory at the expected projection name: its content is never adjudicated or overwritten', async () => {
     const root = sandboxRepo();
     seedSkill(root);
-    writeRepoFile(root, '.agents/skills/oak-parallax/SKILL.md', 'vendor skill, colliding name\n');
-    writeRepoFile(root, '.agents/skills/oak-parallax/scripts/vendor.sh', 'echo vendor\n');
+    writeRepoFile(
+      root,
+      '.agents/skills/oak-structured-inquiry/SKILL.md',
+      'vendor skill, colliding name\n',
+    );
+    writeRepoFile(root, '.agents/skills/oak-structured-inquiry/scripts/vendor.sh', 'echo vendor\n');
 
     const checked = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(checked.refused.some((message) => /not recognisably ours/.test(message))).toBe(true);
@@ -551,10 +563,12 @@ describe('emission-target jurisdiction: a name-addressed write never crosses int
     const generated = await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
     expect(generated.refused.some((message) => /not recognisably ours/.test(message))).toBe(true);
-    expect(readRepoBytes(root, '.agents/skills/oak-parallax/SKILL.md')).toEqual(
+    expect(readRepoBytes(root, '.agents/skills/oak-structured-inquiry/SKILL.md')).toEqual(
       new TextEncoder().encode('vendor skill, colliding name\n'),
     );
-    expect(repoPathExists(root, '.agents/skills/oak-parallax/scripts/vendor.sh')).toBe(true);
+    expect(repoPathExists(root, '.agents/skills/oak-structured-inquiry/scripts/vendor.sh')).toBe(
+      true,
+    );
   });
 
   it('refuses a foreign directory whose SKILL.md is a symlink to a genuine stub: content is never borrowed through a link', async () => {
@@ -562,7 +576,12 @@ describe('emission-target jurisdiction: a name-addressed write never crosses int
     seedSkill(root);
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
     writeRepoFile(root, '.claude/skills/vendor-x/scripts/vendor.sh', 'echo vendor\n');
-    symlinkRepoPath(root, '.claude/skills/vendor-x/SKILL.md', '../oak-parallax/SKILL.md', 'file');
+    symlinkRepoPath(
+      root,
+      '.claude/skills/vendor-x/SKILL.md',
+      '../oak-structured-inquiry/SKILL.md',
+      'file',
+    );
 
     const flagged = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
     expect(flagged.stale).toEqual([]);

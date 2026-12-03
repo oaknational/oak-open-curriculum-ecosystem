@@ -59,7 +59,12 @@ describe('findStaleProjectionEntries — the cannot-classify arm', () => {
 
     const sweep = await findStaleProjectionEntries({
       repoRoot,
-      projections: [{ canonicalRef: 'parallax/SKILL-CANONICAL.md', expectedName: 'oak-parallax' }],
+      projections: [
+        {
+          canonicalRef: 'structured-inquiry/SKILL-CANONICAL.md',
+          expectedName: 'oak-structured-inquiry',
+        },
+      ],
       fs,
     });
 
@@ -69,15 +74,15 @@ describe('findStaleProjectionEntries — the cannot-classify arm', () => {
 
   it('composes into the checker as a refusal: the run cannot certify the surface it could not observe', async () => {
     const repoRoot = '/repo';
-    const canonicalPath = `${repoRoot}/.agent/skills/parallax/SKILL-CANONICAL.md`;
+    const canonicalPath = `${repoRoot}/.agent/skills/structured-inquiry/SKILL-CANONICAL.md`;
     const canonicalBody =
-      '---\nname: parallax\ndescription: A skill.\n---\n\n# Parallax\n\nBody.\n';
+      '---\nname: structured-inquiry\ndescription: A skill.\n---\n\n# Parallax\n\nBody.\n';
     const base = makeUnreadableStubFs(`${repoRoot}/.claude/skills/oak-broken/SKILL.md`);
     const fs: CheckerFs = {
       ...base,
       async listSubdirectoryNames(path) {
         if (posixPath(path).endsWith('/.agent/skills')) {
-          return ok(['parallax']);
+          return ok(['structured-inquiry']);
         }
         return base.listSubdirectoryNames(path);
       },

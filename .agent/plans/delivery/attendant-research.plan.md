@@ -90,7 +90,7 @@ the classes found so far.
    what the owner asked for, re-asked for and acted on, collected during question 1. Output: the
    contents of each screen, each item traced to an instance.
 3. **Why the step-back instruments only partly succeed.** Read each instrument's full text (the
-   `plan` skill's design gate, `metacognition`, `parallax` and its frame and audit siblings,
+   `plan` skill's design gate, `metacognition`, `structured-inquiry` and its frame and audit stages,
    `concept-exploration`, `proportionality`, `reason`, `cricket`, `retrospective`; the rules
    `scope-from-goal-before-approach`, `re-apply-first-question-at-elaboration-boundaries`,
    `design-from-impact-not-the-cowpath`) against output A. Output: for each, what it does well,

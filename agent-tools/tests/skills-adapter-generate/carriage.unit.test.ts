@@ -214,7 +214,7 @@ function makeWriteFs(
 }
 
 describe('collectCarriedFiles', () => {
-  const canonicalDir = '/repo/.agent/skills/cognition/parallax';
+  const canonicalDir = '/repo/.agent/skills/cognition/structured-inquiry';
 
   it('collects files under every carried directory, nested arbitrarily deep, sorted', async () => {
     const fs = makeReadFs(
@@ -276,8 +276,8 @@ describe('collectCarriedFiles', () => {
 });
 
 describe('checkCarriage', () => {
-  const canonicalDir = '/repo/.agent/skills/cognition/parallax';
-  const adapterDir = '/repo/.claude/skills/oak-parallax';
+  const canonicalDir = '/repo/.agent/skills/cognition/structured-inquiry';
+  const adapterDir = '/repo/.claude/skills/oak-structured-inquiry';
 
   it('is clean when every carried file exists byte-identically and nothing else is present', async () => {
     const fs = makeReadFs(
@@ -448,8 +448,8 @@ describe('checkCarriage', () => {
 });
 
 describe('syncCarriage', () => {
-  const canonicalDir = '/repo/.agent/skills/cognition/parallax';
-  const adapterDir = '/repo/.claude/skills/oak-parallax';
+  const canonicalDir = '/repo/.agent/skills/cognition/structured-inquiry';
+  const adapterDir = '/repo/.claude/skills/oak-structured-inquiry';
 
   it('copies every carried file into the projection byte-stably', async () => {
     const files = new Map([
