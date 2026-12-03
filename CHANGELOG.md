@@ -1,3 +1,12 @@
+## [1.202.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.0...v1.202.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **continuity:** date the December arc's verification ([0edb4f8](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/0edb4f803a081ab5c4473d6139613f53ff8b3ce9))
+* **continuity:** mark fifty ledger rows as not read ([ef53179](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ef531796b1c24829c3c083c6c0670a440eb484f0))
+* **continuity:** remove fifty ledger rows that carry no reading ([86a285a](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/86a285a5573480bb8a40d7a53553d3bfe9726b15))
+
 # [1.202.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.201.1...v1.202.0) (2026-12-03)
 
 
