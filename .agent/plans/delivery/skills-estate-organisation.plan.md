@@ -583,6 +583,13 @@ one part calls another changes.
   `references/stages/`. The routing section carries each member's
   use-when and not-when conditions, because a reference file is not in the
   skill listing.
+- The member names (`parallax-frame` and the rest) stay as the identifiers
+  of the stages. The family's reference corpus, its graph files, its
+  manifest and each member's body use them throughout, and they are part of
+  the content this lane conserves. They stop being skill names: the routing
+  section and the manifest map each identifier to its stage file. This keeps
+  every intermediate state coherent, since a half-folded family still reads
+  in one vocabulary.
 
 **Where each file goes.**
 
@@ -626,7 +633,7 @@ small.
 | A request for one stage runs the whole lifecycle | The routing section says a request for one stage performs that stage alone; a behaviour case per stage checks it at the rename |
 | Audit independence weakens when the audit is no longer a separate skill | The audit stage keeps its rule that a same-context review is never independent assurance, word for word; the wording about emulating a sibling becomes wording about running a stage in the same context |
 | Routing knowledge in eight descriptions is lost | Every use-when and not-when condition in a member's description appears in the routing section |
-| Machine-readable member names go stale | `manifest.json`, the graph files, `render_graph.py` and its test, and the routing, composition and contract-compatibility suites name stages, and the script's test passes |
+| Machine-readable member names point at skills that no longer exist | The names stay as stage identifiers; `manifest.json` maps each to its stage file, wording that calls one a skill is corrected, and the test for `render_graph.py` passes |
 | Other skills' trigger cases expect a member that no longer exists | Each such case names the single skill, and that skill's suite is run again |
 | The single description is chosen less often than the nine were | The merged validation suite is run once on the final description; the bar is the members' combined recorded pass rate, less two cases |
 
