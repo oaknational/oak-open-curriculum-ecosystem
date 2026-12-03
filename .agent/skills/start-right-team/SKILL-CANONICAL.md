@@ -904,7 +904,8 @@ needs it; otherwise choose the lowest-authority resolver that can decide.
 
 ## Closeout Contract
 
-The knowledge loop needs no Director. Every seat keeps `field-notes` from its
+The knowledge loop needs no Director, and the close is the same procedure for a
+seat working alone and for a team; only who runs it differs. Every seat keeps `field-notes` from its
 first action, in every session. Every session closes with `checkpoint`, and
 `graduate` runs when the checkpoint's consolidation gate fires or the owner sets
 a dedicated pass. A Director exists only in some sessions of two or more seats;
