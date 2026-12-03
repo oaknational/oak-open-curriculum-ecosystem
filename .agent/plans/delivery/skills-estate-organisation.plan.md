@@ -798,6 +798,15 @@ The second and fourth findings point at one change outside this work:
 whether a Claude adapter should carry the skill's text. It is recorded here
 as the first candidate the loop produced, with its test: after such a
 change the second row reads zero, and what is left to measure is effect.
+It changes how every skill is delivered, so it goes to the owner as a
+question once the first pull request is open.
+
+Two candidates for skills that do not exist, from the same pass. Each
+rests on one month on one machine, so each is an observation: a way back
+in after a compaction, which is what `start-right-team` is mostly typed
+for; and running one stage of a skill in a fresh context before changing
+it, which this lane did by hand three times. The second belongs to the
+class WS9 already names, skills about skills.
 
 #### Design (agent)
 
@@ -820,6 +829,13 @@ run that scans sessions and finds no skill event says so and exits
 non-zero. `agent-tools session-metadata` and `arc-metrics` already read
 these records. A hook can be added later as a second writer of the same
 lines; it is the owner's decision and nothing here waits on it.
+
+**What "every time" covers under this design.** Uses in Claude Code
+sessions, on a machine where the harvest runs, that are still inside the
+platform's retention window when it runs. The line is written at the
+harvest, not at the moment of use. A session in Codex, Cursor or Gemini
+leaves no line. Each limit has a named cure, a hook for the first and a
+reader for each other platform's records, and neither is built here.
 
 **The log.** `<skill folder>/logs/use.jsonl` in the primary checkout,
 because a worktree is removed with what it holds. Git ignores `logs/`
@@ -875,11 +891,17 @@ only select a folder that holds a skill, never build a path.
 - `checkpoint`: one step beside the review-loop pricing. Harvest, read this
   session's uses, and add a judgement where there is one to make.
 - `graduate`: the pass, as a step that points at the reference. For each
-  skill with new lines or judgements it reads them with the field notes
-  and the comms record, and ends in a change, a case or a stated
-  no-change. A change with consequences beyond one skill goes through the
-  `learn` stage of `structured-inquiry`, which already governs skill-change
-  proposals.
+  skill with new lines or judgements it reads them with the field notes,
+  `distilled.md`, the comms record and the other records of the period
+  (thread records, the review-cost ledger), and ends in a change, a case or
+  a stated no-change. A change with consequences beyond one skill goes
+  through the `learn` stage of `structured-inquiry`, which already governs
+  skill-change proposals.
+- The pass ends by asking what the period's work wanted and did not have:
+  a skill, or a class of skill. Each candidate is written to the field
+  notes with the observations behind it. One seen in a second pass, or
+  resting on two independent observations, goes to the owner as a proposal
+  through the capability-landing procedure.
 
 **The pass's success test.** It has paid its way when it changes a skill, a
 description or an eval suite, or proposes or retires a skill, from an
