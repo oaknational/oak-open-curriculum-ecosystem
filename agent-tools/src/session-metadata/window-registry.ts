@@ -39,6 +39,13 @@ const WINDOW_REGISTRY = new Map<string, number>([
   // bare `claude-opus-5-5`, whose default window was not observed, so it stays
   // absent.
   ['claude-opus-5-5[1m]', 1_000_000],
+  // Added 2026-12-03. The repository owner said the default window moved from
+  // one million tokens to 400,000, and one `claude-fable-5-2` session's own
+  // transcript agrees (session 3c800c49): until 2026-12-02 it compacted at
+  // about 627,000 tokens, and from late that day every automatic compaction,
+  // nine of them, fell between 355,000 and 368,000. The figure is the size in
+  // force from that date; `claude-fable-5-1` above is left as observed.
+  ['claude-fable-5-2', 400_000],
 ]);
 
 /**
