@@ -39,6 +39,10 @@ const WINDOW_REGISTRY = new Map<string, number>([
   // bare `claude-opus-5-5`, whose default window was not observed, so it stays
   // absent.
   ['claude-opus-5-5[1m]', 1_000_000],
+  // Added 2026-12-03 on the repository owner's word that the default window
+  // moved from one million tokens to 400,000. The figure is his statement, not
+  // a reading of a transcript; `claude-fable-5-1` above is left as observed.
+  ['claude-fable-5-2', 400_000],
 ]);
 
 /**

@@ -21,6 +21,10 @@ describe('resolveWindowTokens', () => {
     expect(resolveWindowTokens('claude-opus-5-5')).toBeUndefined();
   });
 
+  it('resolves Fable 5.2 to the 400k default window', () => {
+    expect(resolveWindowTokens('claude-fable-5-2')).toBe(400_000);
+  });
+
   it('returns undefined for an unknown model', () => {
     expect(resolveWindowTokens('some-future-model')).toBeUndefined();
   });
