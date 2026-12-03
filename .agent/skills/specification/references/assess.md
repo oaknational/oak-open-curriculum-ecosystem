@@ -20,8 +20,8 @@ and [the specification record](specification-record.md), read and never copied.
 Admit when the question is "does this evidence justify this use of this specification?" or "is this
 revision ready for X?", with the record in hand. Route away when the record does not yet exist or
 must change (the write mode), when the question is a connection between two records
-(the connect mode), when the question is an evidence conflict or an inquiry design (`parallax-audit`,
-`parallax-synthesise`, `parallax-design-inquiry`), or when a settled small implementation's existing
+(the connect mode), when the question is an evidence conflict or an inquiry design (the `parallax` skill's
+`parallax-audit`, `parallax-synthesise` and `parallax-design-inquiry` stages), or when a settled small implementation's existing
 comment and tests already answer it (no assessment pass). An assessment of revision N is not
 evidence about revision N+1.
 

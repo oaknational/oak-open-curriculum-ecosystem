@@ -14,39 +14,7 @@
   "skills": [
     {
       "name": "parallax",
-      "path": "../../../parallax"
-    },
-    {
-      "name": "parallax-frame",
-      "path": "../../../parallax-frame"
-    },
-    {
-      "name": "parallax-design-inquiry",
-      "path": "../../../parallax-design-inquiry"
-    },
-    {
-      "name": "parallax-design-experiment",
-      "path": "../../../parallax-design-experiment"
-    },
-    {
-      "name": "parallax-product-experiment",
-      "path": "../../../parallax-product-experiment"
-    },
-    {
-      "name": "parallax-synthesise",
-      "path": "../../../parallax-synthesise"
-    },
-    {
-      "name": "parallax-decide",
-      "path": "../../../parallax-decide"
-    },
-    {
-      "name": "parallax-audit",
-      "path": "../../../parallax-audit"
-    },
-    {
-      "name": "parallax-learn",
-      "path": "../../../parallax-learn"
+      "path": "../.."
     }
   ],
   "documentation": [
@@ -103,5 +71,39 @@
     "world-return-contract",
     "practice-owned-memory",
     "governed-skill-improvement"
+  ],
+  "stages": [
+    {
+      "name": "parallax-frame",
+      "path": "../stages/framing.md"
+    },
+    {
+      "name": "parallax-design-inquiry",
+      "path": "../stages/inquiry-design.md"
+    },
+    {
+      "name": "parallax-design-experiment",
+      "path": "../stages/experimental-design.md"
+    },
+    {
+      "name": "parallax-product-experiment",
+      "path": "../stages/product-experiment.md"
+    },
+    {
+      "name": "parallax-synthesise",
+      "path": "../stages/synthesis.md"
+    },
+    {
+      "name": "parallax-decide",
+      "path": "../stages/decision.md"
+    },
+    {
+      "name": "parallax-audit",
+      "path": "../stages/audit.md"
+    },
+    {
+      "name": "parallax-learn",
+      "path": "../stages/learning.md"
+    }
   ]
 }

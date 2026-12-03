@@ -84,7 +84,7 @@ Return:
 
 Stop when the intended reliance is either supported by the argument, blocked by a named finding,
 or bounded by a named unknown with its treatment. Hand the seam's readiness for a use to
-the assess mode; hand a scale-crossing inference to `parallax-frame`; hand a repaired endpoint
+the assess mode; hand a scale-crossing inference to the `parallax-frame` stage of `parallax`; hand a repaired endpoint
 obligation to the write mode.
 
 ## Boundaries and stop conditions

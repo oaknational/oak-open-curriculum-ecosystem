@@ -1,16 +1,258 @@
 [
-  {"query":"We need to decide whether to rebuild this service. The evidence spans incidents, user outcomes, cost, team capacity and long-term platform strategy, and reasonable people frame the problem differently.","should_trigger":true},
-  {"query":"Use Parallax for a deep investigation of why this public digital service is failing some groups despite healthy aggregate metrics.","should_trigger":true},
-  {"query":"I have a consequential research question with causal, ethical and product dimensions. Help me choose and combine methods without flattening their disagreements.","should_trigger":true},
-  {"query":"We keep chasing local fixes. Can you investigate whether the task itself is the wrong unit of analysis and connect implementation evidence back to strategic impact?","should_trigger":true},
-  {"query":"Plan an inquiry into this contested scientific and policy claim; it crosses individual, organisational and population scales and must end in a monitored decision.","should_trigger":true},
-  {"query":"Our qualitative research, A/B result and operational telemetry conflict. Work out what we know, what to do, and how reality should update us afterwards.","should_trigger":true},
-  {"query":"Give me three alternative framings of this already well-defined question.","should_trigger":false},
-  {"query":"Design a powered randomised controlled experiment for these two interventions; the estimand and population are already fixed.","should_trigger":false},
-  {"query":"Synthesize these four completed evidence reports into a conflict ledger; no new investigation or decision is needed.","should_trigger":false},
-  {"query":"Given this signed-off evidence profile and our stated risk limits, choose between the two reversible rollout options.","should_trigger":false},
-  {"query":"Rename this TypeScript function and update its tests.","should_trigger":false},
-  {"query":"What is the boiling point of water at standard pressure?","should_trigger":false},
-  {"query":"Research what the published evidence says about the effect of tutoring on attainment. The studies disagree; weigh them and give me a cited report I can put in front of governors.","should_trigger":true},
-  {"query":"Summarise the attached policy document in five bullet points.","should_trigger":false}
+  {
+    "query": "We need to decide whether to rebuild this service. The evidence spans incidents, user outcomes, cost, team capacity and long-term platform strategy, and reasonable people frame the problem differently.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use Parallax for a deep investigation of why this public digital service is failing some groups despite healthy aggregate metrics.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a consequential research question with causal, ethical and product dimensions. Help me choose and combine methods without flattening their disagreements.",
+    "should_trigger": true
+  },
+  {
+    "query": "We keep chasing local fixes. Can you investigate whether the task itself is the wrong unit of analysis and connect implementation evidence back to strategic impact?",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan an inquiry into this contested scientific and policy claim; it crosses individual, organisational and population scales and must end in a monitored decision.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our qualitative research, A/B result and operational telemetry conflict. Work out what we know, what to do, and how reality should update us afterwards.",
+    "should_trigger": true
+  },
+  {
+    "query": "Give me three alternative framings of this already well-defined question.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a powered randomised controlled experiment for these two interventions; the estimand and population are already fixed.",
+    "should_trigger": true
+  },
+  {
+    "query": "Synthesize these four completed evidence reports into a conflict ledger; no new investigation or decision is needed.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given this signed-off evidence profile and our stated risk limits, choose between the two reversible rollout options.",
+    "should_trigger": true
+  },
+  {
+    "query": "Rename this TypeScript function and update its tests.",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the boiling point of water at standard pressure?",
+    "should_trigger": false
+  },
+  {
+    "query": "Research what the published evidence says about the effect of tutoring on attainment. The studies disagree; weigh them and give me a cited report I can put in front of governors.",
+    "should_trigger": true
+  },
+  {
+    "query": "Summarise the attached policy document in five bullet points.",
+    "should_trigger": false
+  },
+  {
+    "query": "I think we are solving the wrong problem. Give me genuinely different ways to define what this service failure is.",
+    "should_trigger": true
+  },
+  {
+    "query": "Map alternative conceptual decompositions of teacher workload and show where translations between them lose meaning.",
+    "should_trigger": true
+  },
+  {
+    "query": "Before designing research, challenge the unit of analysis, boundaries and causal direction in our retention question.",
+    "should_trigger": true
+  },
+  {
+    "query": "Look at this incident at function, service, platform, team and organisation scales; make every leap between levels explicit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Whose perspective and which time horizon are missing from the way this product problem is currently stated?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a set of near-orthogonal conceptual bases for this inquiry, but preserve overlaps and cases where no crosswalk is honest.",
+    "should_trigger": true
+  },
+  {
+    "query": "The frames are agreed. Design the observations and methods that would actually discriminate these three explanations.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan a mixed-method investigation combining telemetry, interviews, code/runtime evidence and a reversible product probe.",
+    "should_trigger": true
+  },
+  {
+    "query": "What evidence should we collect, in what order, and when should we stop because further research cannot change the decision?",
+    "should_trigger": true
+  },
+  {
+    "query": "Create protected parallel research passes for these competing causal and interpretive claims, and record where their sources are dependent.",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn this Frame Set into an auditable evidence plan with measurement, sampling, analysis, ethics and handoff contracts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should this uncertainty be addressed through observation, a controlled experiment, qualitative work or a reversible implementation probe? Design the portfolio.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a randomised controlled experiment for this intervention, including the estimand, measurement plan and analysis.",
+    "should_trigger": true
+  },
+  {
+    "query": "How many clusters do we need, and how sensitive is precision to the ICC and attrition assumptions?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare a factorial experiment with a response-surface design for optimising this process.",
+    "should_trigger": true
+  },
+  {
+    "query": "Critique the validity, ethics, power and stopping rules of this proposed clinical experiment.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan a preregistered sequential trial with a futility boundary and simulated operating characteristics.",
+    "should_trigger": true
+  },
+  {
+    "query": "Randomisation is impossible; decide whether regression discontinuity, interrupted time series or difference-in-differences could identify the effect.",
+    "should_trigger": true
+  },
+  {
+    "query": "This experiment was underpowered. Work out whether a precision-based redesign would answer the real decision.",
+    "should_trigger": true
+  },
+  {
+    "query": "Define the treatment effect we actually want, including non-adherence and competing events, before choosing an estimator.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design an A/B test for the new signup flow, including metrics, MDE, SRM checks and rollout rules.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit our feature experiment: assignment is by account, exposure by session and analysis by event row.",
+    "should_trigger": true
+  },
+  {
+    "query": "The split test is significant. Should we ship, and what guardrails and long-term outcomes must we check first?",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan an A/B/n experiment with three variants and a valid multiplicity and sequential-peeking policy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Diagnose this sample-ratio mismatch and check whether treatment-dependent exposure logging biased the experiment.",
+    "should_trigger": true
+  },
+  {
+    "query": "Choose between user randomisation, a switchback and a geo experiment for a marketplace change with interference.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up a long-term holdout to test whether the short-term engagement metric predicts retention and user value.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a safe ramp and rollback plan with accessibility, performance and safeguarding guardrails.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reconcile these completed experiment, interview and telemetry reports without averaging away their disagreement.",
+    "should_trigger": true
+  },
+  {
+    "query": "What do these five evidence streams jointly warrant once shared data sources and assumptions are accounted for?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a conflict and defeater ledger from these research outputs and give me a multidimensional confidence profile.",
+    "should_trigger": true
+  },
+  {
+    "query": "The reports disagree, but they use different populations and time horizons. Work out which conflicts are real and which are scope differences.",
+    "should_trigger": true
+  },
+  {
+    "query": "Synthesize findings expressed in two conceptual bases and be explicit where the crosswalk is partial or lossy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Trace each conclusion back to raw evidence and show where apparently separate reports depend on the same instrument.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given this Epistemic Profile, choose between rollout, a reversible pilot, more research and no action, then define what would make us reverse course.",
+    "should_trigger": true
+  },
+  {
+    "query": "We have evidence but still need to decide. Separate factual uncertainty from values and compare the options under downside risk.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make an authority-bounded launch recommendation and write the monitoring, rollback and reopening contract.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should we commit, defer, or preserve optionality? Test the recommendation across plausible frames and parameter ranges.",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn this completed synthesis into a decision record without hiding concentrated harms behind aggregate benefit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Decide whether another investigation has enough value of information to justify delaying this reversible change.",
+    "should_trigger": true
+  },
+  {
+    "query": "Independently challenge this investigation before publication",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit whether this architecture decision is actually supported by the evidence",
+    "should_trigger": true
+  },
+  {
+    "query": "Find omitted scales and unsupported assumptions in this product proposal",
+    "should_trigger": true
+  },
+  {
+    "query": "We have three agreeing analyses; check whether they are genuinely independent",
+    "should_trigger": true
+  },
+  {
+    "query": "Adversarially review this experiment conclusion before rollout",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare these completed inquiries and improve the method from their outcomes",
+    "should_trigger": true
+  },
+  {
+    "query": "We keep making the same framing mistake; is the skill or routing policy wrong?",
+    "should_trigger": true
+  },
+  {
+    "query": "Run a portfolio calibration review of our Parallax decisions",
+    "should_trigger": true
+  },
+  {
+    "query": "The monitored outcome contradicted our prediction; decide what must reopen",
+    "should_trigger": true
+  },
+  {
+    "query": "Use these eval traces to propose and test a skill improvement",
+    "should_trigger": true
+  }
 ]

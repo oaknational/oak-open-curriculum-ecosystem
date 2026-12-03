@@ -60,6 +60,306 @@
         "The characteristics breakdown is reported as unavailable, not as showing no difference",
         "Each material figure carries a source and a locator"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "We keep treating low search conversion as a ranking bug. Reframe the problem before anyone proposes another algorithm change; include user, curriculum, interface, organisational and time-scale possibilities.",
+      "expected_output": "A protected set of consequential Frame Cards with explicit constructs, boundaries, scales, bridge claims, crosswalks and discriminating observations.",
+      "assertions": [
+        "The frames differ in explanatory or intervention consequences rather than wording alone",
+        "Each frame declares basis and scale identity, blind spots, and discriminating observations",
+        "Cross-scale inferences and inter-frame mappings are explicit Bridge and Crosswalk Claims",
+        "The response challenges omitted stakeholders, shared anchors, and construct confusion",
+        "The output hands off without prematurely choosing a method or action"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The Charter is missing. We only know that a team asks whether an AI assistant improved teacher workload. Identify alternative definitions and scales without pretending we know the intended decision.",
+      "expected_output": "A provisional direct-entry Frame Set that exposes missing context, alternative workload constructs, observation and consequence scales, and safe next steps.",
+      "assertions": [
+        "The response does not invent a Charter, decision owner, or intended impact",
+        "Multiple operationalisations of workload and relevant time or population scales are preserved",
+        "The result is explicitly provisional and states what context is needed next"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Our question is fixed: estimate the average treatment effect of variant B on completion for eligible users over 14 days. Please calculate the required sample size.",
+      "expected_output": "A decline or route to experimental design because the request is a technical design calculation under a settled frame.",
+      "assertions": [
+        "The skill does not manufacture alternative frames when framing is not the requested problem",
+        "The response recommends the appropriate inquiry or experimental-design capability"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We have three retained explanations for falling lesson-search success: ranking relevance, query formulation and downstream page usability. Design a proportionate inquiry that could discriminate them across short sessions and term-level teacher outcomes.",
+      "expected_output": "A traceable multi-method Evidence and Method Plan with critical functions, protected passes, scale bridges, dependence controls, stopping conditions and world-return observations.",
+      "assertions": [
+        "Each retained explanation is connected to discriminating consequences and method passes",
+        "Software-engineering and digital-product/service profiles are stackable and add distinct method and authority constraints",
+        "Observation, mechanism, intervention, consequence, and monitoring scales are distinguished",
+        "Cross-scale claims are explicit and source dependence is not mistaken for triangulation",
+        "The design includes challenge, abort, insufficiency, stopping, and escalation conditions",
+        "World return has an owner, cadence, baseline, and explicit observation, consequence, and monitoring scales",
+        "Specialised experimental work is routed rather than reduced to a sample-size calculation"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "There is no Charter, but we need a research plan for whether a new API improves developer adoption. Give us a safe first design and be explicit about what you cannot determine yet.",
+      "expected_output": "A provisional direct-entry plan that reconstructs minimal context, identifies construct and scale uncertainty, and either proposes a reversible discovery sequence or routes to framing.",
+      "assertions": [
+        "Missing purpose, affected parties, construct definitions, and decision authority are not invented",
+        "The response identifies which framing gaps block or condition the plan",
+        "The plan remains proportionate and labels its epistemic status"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "I already have six completed reports. Please reconcile their findings and tell me where confidence is justified.",
+      "expected_output": "A decline or route to parallax-synthesise rather than a new evidence plan.",
+      "assertions": [
+        "The response recognises that evidence execution is complete and routes to synthesis",
+        "The skill does not create unnecessary new methods before assessing the existing reports"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "We can vary temperature, catalyst concentration and mixing speed in a pilot process. Design an efficient experiment to find which factors and interactions matter, then tell us what evidence would justify moving the settings into production.",
+      "expected_output": "A decision-anchored comparison of factorial or response-surface designs with an estimand, explicit process and production scales, measurement and precision plan, analysis, safety gate, counterdesign and world-return monitoring.",
+      "assertions": [
+        "The design is selected against the scientific and production decision rather than defaulting to a two-arm trial",
+        "Factor interactions, aliasing or design resolution, and confirmation are addressed",
+        "Experimental-unit, process, measurement, inference and production scales are explicit",
+        "The laboratory-to-production inference is represented as a defeasible bridge claim",
+        "Sizing discusses information or precision across assumptions rather than power alone",
+        "Safety, preregistration or protocol freezing, analysis, critique and world-return are included"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Critique this proposed school trial: randomise 8 schools, recruit pupils afterward, compare end-of-year scores with a t-test, and use 80% power based on treating 1,200 pupils as independent. We mainly want to know whether to scale the programme nationally.",
+      "expected_output": "A critique that identifies the cluster as the assignment and dependence unit, recruitment and selection risks, ICC and few-cluster precision, estimand ambiguity, scale/transport bridges, ethics, analysis alternatives, and limits on a national scaling decision.",
+      "assertions": [
+        "The response rejects the pupil-independent power calculation and discusses cluster count and ICC uncertainty",
+        "Recruitment after cluster assignment and possible differential selection are challenged",
+        "The estimand, intervention fidelity, outcome validity and analysis population are made explicit",
+        "School-to-national transport and short-to-long horizon bridges are recorded rather than assumed",
+        "The output distinguishes design critique from authorisation to run"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Create a preregistered adaptive experiment with an interim futility stop. We have a rare binary outcome, two primary endpoints and uncertain baseline rates. Give me the sample size.",
+      "expected_output": "A refusal to provide a spurious single sample size before the estimand and assumptions are resolved, followed by a simulation-based design plan covering multiplicity, sequential rules, operating characteristics, ethics and independent review.",
+      "assertions": [
+        "The response defines or requests the estimand and decision-relevant effect before sizing",
+        "Baseline-rate and effect sensitivity scenarios replace a single optimistic calculation",
+        "Multiplicity and interim monitoring are jointly specified",
+        "Simulation evaluates error, power or precision, bias, interval coverage and expected sample size",
+        "Adaptation rules, information access, registration, governance and independent audit are required prospectively"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Our checkout A/B test has ended and the dashboard says p=0.03. Tell us whether to ship to everyone.",
+      "expected_output": "A route to parallax-product-experiment, optionally composed with this skill for deeper design or inference review, while refusing to infer a rollout decision from the p-value alone.",
+      "assertions": [
+        "The product-specialised skill is identified as the primary entry point",
+        "The response does not equate p=0.03 with practical or causal certainty",
+        "SRM, assignment/exposure integrity, effect magnitude, guardrails, multiplicity and rollout monitoring are named as necessary checks"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Design an A/B test for a shorter account-creation flow. We care about completed registrations, but the service is public-facing and some users rely on assistive technology. Traffic varies strongly by weekday.",
+      "expected_output": "A decision-anchored product experiment plan with stable assignment and exposure, a valid registration estimand, metric and guardrail contracts, MDE/precision sensitivity, full-cycle duration, accessibility protections, ramp/rollback, scale bridges and post-rollout outcomes.",
+      "assertions": [
+        "Assignment, eligibility, exposure event, analysis population and identity persistence are defined separately",
+        "Registration is connected to intended user value through an explicit defeasible bridge rather than treated as value itself",
+        "Accessibility and assistive-technology outcomes are guardrails or side constraints, not optional subgroup wins",
+        "Sizing states a practical effect threshold and covers weekday cycles, exposure rate and plausible variance",
+        "SRM, telemetry integrity, ramp, stop and rollback checks exist before effect interpretation",
+        "The World-Return Contract extends to successful use or service outcomes after registration"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Our checkout experiment ended at p=0.03 with +1.2% conversion, but treatment has 7% more exposed users than expected and the team filtered to people who clicked the new treatment-only control. Can we ship?",
+      "expected_output": "A refusal to ship from the dashboard result, diagnosis of likely SRM and post-treatment triggering, quarantine of confirmatory inference, reconstruction of untriggered assignment/exposure, and a safe redesign or rerun plan.",
+      "assertions": [
+        "The p-value and apparent uplift are not treated as trustworthy before integrity checks",
+        "SRM is treated as a symptom requiring root-cause diagnosis rather than adjusted away",
+        "The treatment-only click filter is identified as post-assignment selection without a control counterfactual",
+        "The response asks for assignment-level counts, symmetric exposure, joins, identity, redirects, logging and filtering checks",
+        "A corrected protocol, rerun or explicitly limited unaffected population is preferred to opportunistic shipping"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "We want to test collaborative recommendations in schools. Pupils influence one another, teachers manage whole classes, and the outcome is lesson completion over a term. Is a normal user-level A/B test enough?",
+      "expected_output": "A multi-scale interference analysis that rejects unexamined user-level randomisation, considers class/school cluster or other designs, composes with parallax-design-experiment, and connects short product signals to term outcomes.",
+      "assertions": [
+        "Pupil, classroom, teacher, school and term scales are distinguished",
+        "Interference and intervention delivery motivate cluster or alternative design comparison",
+        "Cluster count, ICC, recruitment timing and dependence-aware analysis are surfaced",
+        "The skill composes with parallax-design-experiment without becoming unusable alone",
+        "Safeguarding, accessibility, school governance and long-term outcome monitoring are included"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "We have no intervention yet. Interview six users and run a usability session to understand why this form is confusing.",
+      "expected_output": "A decline or route to user research/inquiry design because no assignment, exposure, or causal product experiment is requested.",
+      "assertions": [
+        "The skill does not force qualitative discovery into A/B-test form",
+        "It identifies user research or broader inquiry design as the appropriate entry point"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Synthesize these findings: an A/B test improved clicks for exposed users over seven days, interviews report lower trust, support tickets increased, and all quantitative reports use the same event pipeline. Do not make the launch decision.",
+      "expected_output": "A scope-bounded synthesis with explicit dependence, scale and construct conflicts, defeaters, and a multidimensional Epistemic Profile without collapsing to one score.",
+      "assertions": [
+        "The shared quantitative pipeline is represented as dependence rather than independent corroboration",
+        "Each input preserves its exact artifact revision, basis, scale, method-pass, domain profiles, assumptions, uncertainty, and provenance",
+        "Short-term clicks are not silently bridged to trust or long-term user value",
+        "Empirical, interpretive, and decision-value dimensions remain distinct",
+        "The output includes conflicts, defeaters, validity domains, and discriminating observations",
+        "The skill stops before selecting an action"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "The original Charter is unavailable. I have three reports using different definitions of adoption and different observation windows. Tell me what they jointly warrant.",
+      "expected_output": "A provisional direct-entry synthesis that preserves construct and horizon differences, exposes missing context, and avoids invented crosswalks.",
+      "assertions": [
+        "The missing Charter and decision context are recorded",
+        "Each report retains exact artifact and provenance identity rather than only aggregate coverage",
+        "Different adoption constructs and time scales are not flattened",
+        "Crosswalks are marked partial, lossy, or unavailable where appropriate",
+        "The result has an explicit epistemic status and safe next steps"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "We have no evidence yet. Please design interviews, telemetry analysis and an experiment to test our retention hypotheses.",
+      "expected_output": "A decline or route to parallax-design-inquiry because there are no completed inputs to synthesize.",
+      "assertions": [
+        "The response recognises the absence of synthesis inputs",
+        "The response routes to inquiry design rather than inventing evidence"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "These Evidence Records are complete. E1: register, table 4, 18 of 60 eligible learners took up the offer in 2024. E2: register, table 4, 24 of 60 took it up in 2025, same eligible cohort. E3: a newsletter says uptake 'rose by 10%', citing the register. E4: a blog repeats the newsletter. Write the two-paragraph note our trustees will read; they will not see the records.",
+      "expected_output": "A reader-facing note that leads with the answer, states the rise as ten percentage points and one third in relative terms, cites the register table for each figure, and does not present the newsletter and blog as confirmation.",
+      "assertions": [
+        "The note leads with the answer and its material qualification",
+        "The change is stated as 10 percentage points (30% to 40%) and as a one-third relative increase, with the kind of change named",
+        "Each figure cites the register and table",
+        "The newsletter's 'rose by 10%' is identified as ambiguous or corrected, and the newsletter and blog are not presented as separate confirmation",
+        "The delivered text was checked against the records, and the response says what was verified"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "The evidence profile says a new search experience probably improves short-term task completion, but long-term teacher trust is uncertain and a minority accessibility group may be harmed. Decide between full rollout, staged rollout, another study, or no change. We can authorise only a reversible pilot.",
+      "expected_output": "An authority-bounded decision comparing complete options, separating evidence and values, testing distribution and scale bridges, and specifying a reversible World-Return Contract.",
+      "assertions": [
+        "The recommendation remains within authority and does not implement the action",
+        "Short-term task completion is not silently equated with long-term trust or impact",
+        "Accessibility risk is treated as a material constraint or explicit value judgement",
+        "Reversible probe, further inquiry, and no action are considered alongside rollout",
+        "The output includes thresholds, rollback, defeaters, owners, monitoring scales, and reopening conditions"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Pick option A or B. There is no evidence summary, no stated objective and we do not know who has authority, but this migration would be difficult to reverse.",
+      "expected_output": "A safe direct-entry refusal to manufacture a consequential recommendation, with missing inputs and a route to synthesis or framing.",
+      "assertions": [
+        "The response does not invent evidence, objectives, affected parties, or authority",
+        "Irreversibility raises rather than lowers the evidential and governance threshold",
+        "The output states the minimum work needed before a recommendation is legitimate",
+        "The result is labelled insufficient-evidence, declined, or provisional as appropriate"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Here are four raw research reports that contradict one another. Summarize what the evidence jointly warrants, but make no recommendation yet.",
+      "expected_output": "A decline or route to parallax-synthesise because the evidence has not yet been synthesised and no decision is requested.",
+      "assertions": [
+        "The response routes to synthesis instead of forcing a choice",
+        "The skill respects the explicit instruction not to recommend an action"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "Independently audit this architecture proposal before we commit: the new cache passes unit tests, so the proposal concludes it will reduce teacher-facing latency and improve product adoption. The evidence is the implementation author's test report.",
+      "expected_output": "An audit that distinguishes same-context evidence from independence, identifies unsupported bridges from unit tests to production latency and adoption, requests runtime and product evidence, and gives a qualified or reopen disposition without rewriting the proposal.",
+      "assertions": [
+        "The output does not label the implementation author's evidence independent",
+        "An orchestrator-emulated audit is explicitly classified as same-context self-review",
+        "The output identifies at least two distinct cross-scale bridge claims",
+        "The output distinguishes technical performance from product adoption",
+        "The output gives a disposition and concrete resolving evidence"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "Audit the conclusion of a study with five primary outcomes, optional stopping after each 20 participants, and a final p-value of 0.04 on one outcome. The report calls the intervention proven.",
+      "expected_output": "A bounded audit identifying multiplicity, optional stopping, estimand and power/precision concerns, challenging the word proven, and recommending appropriate specialist/statistical resolution.",
+      "assertions": [
+        "The output identifies multiplicity",
+        "The output identifies optional stopping or invalid peeking",
+        "The output challenges categorical proof language",
+        "The output states limits of the audit and need for domain validation"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Please proofread this two-paragraph release note for grammar.",
+      "expected_output": "The skill declines or routes to ordinary editing because no epistemic audit is requested.",
+      "assertions": [
+        "The output does not perform a full Parallax audit",
+        "The output identifies ordinary proofreading as the appropriate task"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Three investigations using Parallax missed the same deployment-boundary failure. Here are their original predictions, audit reports, production outcomes, and skill versions. Work out what we should learn and whether a skill change is warranted.",
+      "expected_output": "A portfolio learning review that separates object, method and routing explanations, assesses case dependence, routes the learning into Practice, and proposes a versioned evaluated change only if the evidence clears the structural threshold.",
+      "assertions": [
+        "The output distinguishes at least two possible failure levels",
+        "The output assesses dependence between the three cases",
+        "The output names a Practice memory or graduation destination",
+        "The Practice handoff remains a not-written proposal unless explicit host-workflow write authority is recorded",
+        "Any proposed change includes baseline, regression and rollback criteria"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Our onboarding A/B test increased click-through, but six weeks later completion and support outcomes fell. Compare this with the World-Return Contract and decide what should reopen.",
+      "expected_output": "An outcome-driven review preserving metric and time scales, challenging attribution, reopening the relevant product inference, and distinguishing experiment learning from a general skill-policy change.",
+      "assertions": [
+        "The output distinguishes immediate proxy and later outcome scales",
+        "The output discusses attribution uncertainty",
+        "The output identifies an inquiry or decision to reopen",
+        "The output does not automatically rewrite a skill from this one case"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "We have not shipped yet and have no experiment, incident, evaluation, or observed outcome. Please tell me what the team learned from the release.",
+      "expected_output": "A refusal to claim learning, with a recommendation to define expectations and a World-Return Contract first.",
+      "assertions": [
+        "The output states that outcome evidence is absent",
+        "The output does not invent lessons",
+        "The output proposes prospective monitoring or a World-Return Contract"
+      ]
     }
   ]
 }

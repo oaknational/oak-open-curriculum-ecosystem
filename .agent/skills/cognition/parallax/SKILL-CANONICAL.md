@@ -2,7 +2,7 @@
 name: parallax
 classification: active
 description: >-
-  Use this skill to orchestrate a proportionate, end-to-end inquiry when a consequential task is ambiguous, uncertain, contested, novel, spans multiple scales, or admits materially different frames or methods, including source-based research where evidence must be found, weighed, and cited. It selects screening, core, standard, or deep operation; coordinates framing, inquiry design, protected investigation, synthesis, decision, audit, and world-return learning. Prefer a narrower Parallax sibling for an isolated framing, design, synthesis, decision, audit, or learning task. Do not use for simple factual retrieval, mechanical transformations, or settled low-risk implementation.
+  Run a proportionate inquiry, whole or one stage: reframe a problem, plan evidence, an experiment or an A/B test, gather and weigh sources, reconcile conflicting evidence, decide under uncertainty, audit a conclusion before reliance, or learn from outcomes. Use when a consequential question is ambiguous, contested or novel. Not for simple lookups, mechanical changes or settled low-risk work.
 metadata:
   owned: "true"
   version: "0.1.0"
@@ -16,6 +16,21 @@ Treat Parallax as an epistemic control plane, not as a universal ceremony. Prese
 Read [references/orchestration.md](references/orchestration.md) when compiling a multi-branch run, resuming an inquiry, or choosing an entry point. Read [references/domain-profiles.md](references/domain-profiles.md) when selecting or composing investigation, science, software-engineering, or digital-product/service criteria. Read [references/source-evidence.md](references/source-evidence.md) when a pass gathers evidence from documents, records, datasets, or search results and no execution skill owns that pass. Copy and adapt [assets/inquiry-charter.yaml](assets/inquiry-charter.yaml) when a durable inquiry artifact is useful.
 
 Populate the artifact envelope rather than leaving placeholders: identify the exact inquiry and artifact revisions, producing skill version, execution mode and independence, input revisions, permissions, identities, assumptions, uncertainty, provenance, validity domain, defeaters, and reopen conditions.
+
+## One stage or the whole inquiry
+
+This skill holds the whole Parallax inquiry and each of its stages. A request for one stage performs that stage alone: read its stage file below and follow it, without running the rest of this workflow. Run the workflow in this file when the request is for an end-to-end inquiry, or when no single stage covers it. Each stage keeps its identifier, which the references, graphs and artifacts use; a stage identifier names a stage of this skill, not a separate skill.
+
+- **`parallax-frame`**, [references/stages/framing.md](references/stages/framing.md). Use this stage when the question, construct, boundary, unit of analysis, causal story, stakeholder perspective, scale, or conceptual decomposition may be wrong or contested. It produces protected alternative Frame Cards, a multidimensional scale map, explicit alternatives, Bridge Claims, and Crosswalk Claims. Invoke directly for requests to reframe a problem, expose hidden assumptions, compare decompositions, or test whether a team is solving the wrong problem. Do not use merely to plan evidence collection for a stable frame, reconcile completed evidence, choose an action, or orchestrate a whole inquiry.
+- **`parallax-design-inquiry`**, [references/stages/inquiry-design.md](references/stages/inquiry-design.md). Use this stage to turn one or more reasonably stable questions or frames into a proportionate, auditable evidence-and-method plan. Invoke when deciding what observations, analyses, experiments, qualitative work, software probes, or mixed methods would discriminate alternatives; when planning measurement, sampling, triangulation, sequencing, or protected parallel passes; or when evidence cost and value must be balanced. It may route to the experimental-design stages. Do not use primarily to reframe an unstable problem, execute the methods, reconcile completed reports, choose an action, or run the whole Parallax lifecycle.
+- **`parallax-design-experiment`**, [references/stages/experimental-design.md](references/stages/experimental-design.md). Designs, critiques, preregisters, analyses, and learns from prospective experiments across scientific, engineering, policy, operational, and mixed-method contexts. Invoke for experimental design, causal intervention studies, randomisation or controls, estimands, measurement validity, sample size, statistical power or precision, factorial, cluster, sequential, adaptive, quasi-experimental, simulation, or observational design choices. Also invoke when an existing experiment may be biased, underpowered, imprecise, unethical, or misaligned with its decision. Do not invoke for literature review, purely descriptive analysis, or routine product A/B testing when parallax-product-experiment is available; compose both for product experiments needing general design depth. Requires Python 3.10+ only for the optional structural validator; use the documented manual validation fallback when Python is unavailable.
+- **`parallax-product-experiment`**, [references/stages/product-experiment.md](references/stages/product-experiment.md). Designs, audits, analyses, and learns from controlled experiments for digital products and services, including A/B/n and split tests, feature experiments, holdouts, switchbacks, ramps, and quasi-experiments. Invoke for assignment and exposure, sample-ratio mismatch (SRM), metrics and guardrails, minimum detectable effect, power or precision, peeking or sequential inference, interference, novelty, seasonality, heterogeneity, accessibility, harms, rollout, rollback, and long-term product outcomes. Also invoke before shipping from an experiment result. Do not invoke for ordinary feature delivery, usability research without a causal intervention, descriptive analytics, or offline model evaluation without an assignment/exposure question. Compose with parallax-design-experiment for novel, high-stakes, cluster, adaptive, or statistically complex designs. Requires Python 3.10+ only for the optional structural validator; use the documented manual validation fallback when Python is unavailable.
+- **`parallax-synthesise`**, [references/stages/synthesis.md](references/stages/synthesis.md). Use this stage when two or more existing claims, evidence streams, method reports, disciplines, scales, or stakeholder interpretations must be reconciled without averaging away disagreement. It maps provenance and dependence, distinguishes contradiction from scope difference, tests Bridge and Crosswalk Claims, searches for defeaters, and produces a Conflict Ledger plus multidimensional Epistemic Profile. Invoke directly when evidence already exists and the question is what it jointly warrants. Do not use primarily to generate frames, design or execute new research, choose an action, or orchestrate the whole inquiry.
+- **`parallax-decide`**, [references/stages/decision.md](references/stages/decision.md). Use this stage when an action, commitment, rollout, experiment, deferral, or stop decision must be made from an existing body of evidence or Epistemic Profile under uncertainty. It separates evidence from values and constraints, compares options including reversible probes and no action, tests robustness and distributional effects, records authority, and creates a Decision Record plus World-Return Contract. Do not use primarily to frame the problem, design or execute evidence collection, synthesize unresolved reports, implement the decision, or orchestrate the whole inquiry.
+- **`parallax-audit`**, [references/stages/audit.md](references/stages/audit.md). Use this stage to independently challenge an inquiry, experiment, synthesis, plan, architecture, implementation, product decision, or claimed conclusion before consequential reliance. Invoke when assurance, adversarial review, omitted-scale detection, evidence-dependence analysis, bridge validation, defeater search, calibration review, or a pre-commitment challenge is needed. Do not use it as ordinary proofreading, as a substitute for specialist verification, or to label same-context self-review as independent.
+- **`parallax-learn`**, [references/stages/learning.md](references/stages/learning.md). Use this stage when outcomes, completed inquiries, experiment results, incident recurrences, evaluation traces, or several related cases are available and the goal is to learn about object conclusions, methods, skill routing, coordination, or the learning process itself. Invoke for retrospectives, calibration reviews, portfolio learning, proposed skill improvements, and outcome-driven reopening. Do not use it to preserve ordinary session state, to rewrite a skill from one anecdote, or when no outcome or performance evidence exists.
+
+When a stage file says to route to another stage, or to the orchestrator, continue in this skill at that stage. When it says direct invocation is valid, a request for that stage alone is valid.
 
 ## Invariants
 
@@ -34,7 +49,7 @@ Populate the artifact envelope rather than leaving placeholders: identify the ex
 
 Assess uncertainty, stakes, irreversibility, novelty, disagreement, systemic span, evidence availability, and inquiry cost.
 
-- **Decline or route** when a simple answer or narrower sibling is sufficient.
+- **Decline or route** when a simple answer or a single stage is sufficient.
 - **Screening**: classify the question, identify the main uncertainty, and recommend the next capability.
 - **Core**: establish a Charter, one serious counterframe, relevant scales, alternatives, evidence checks, challenge, an epistemic conclusion, and world-return conditions.
 - **Standard**: use multiple protected frames or methods, explicit bridge and crosswalk claims, structured synthesis, decision separation, and monitoring.
@@ -59,16 +74,16 @@ If upstream artifacts are absent, initialise the smallest honest Charter from av
 
 Compile the current revision into a run DAG from the reusable cyclic capability graph:
 
-1. Invoke `parallax-frame` when constructs, boundaries, alternatives, bases, or scales are unstable.
-2. Invoke `parallax-design-inquiry` to derive an evidence and method plan.
+1. Run the `parallax-frame` stage when constructs, boundaries, alternatives, bases, or scales are unstable.
+2. Run the `parallax-design-inquiry` stage to derive an evidence and method plan.
 3. Route specialised work to domain or execution skills. Where a pass gathers evidence from sources and no such skill owns it, perform it by the source-evidence procedure, alone or delegated. Keep the outputs as method reports and Evidence Records with provenance and dependencies.
-4. Invoke `parallax-synthesise` when more than one material claim, method, or evidence stream must be reconciled.
-5. Invoke `parallax-decide` only when an action choice is requested or authorised.
+4. Run the `parallax-synthesise` stage when more than one material claim, method, or evidence stream must be reconciled.
+5. Run the `parallax-decide` stage only when an action choice is requested or authorised.
 6. Escalate to independent audit when stakes, irreversibility, unresolved conflicts, or source dependence justify it.
 
 Allow protected branches to run before sharing conclusions when anchoring would undermine useful diversity. Use exhaustive parallelism only relative to an explicit candidate set and coverage criterion.
 
-If the host cannot invoke a sibling, use emulation only as an explicit degraded mode. Mark the capability node and produced artifact `execution_context.mode: emulated-reduced`, load the sibling's contract when accessible, and check the emulated output against its declared invariants and completion contract. Do not claim native-skill conformance when those checks cannot be completed. An emulated audit is always `same-context-self-review`; it can never satisfy a requirement for independent assurance.
+A stage performed by reading its stage file and following it is a native run of that stage. Use emulation only as an explicit degraded mode, when a stage file cannot be read: mark the capability node and produced artifact `execution_context.mode: emulated-reduced`, and check the emulated output against the stage's declared invariants and completion contract. Do not claim conformance when those checks cannot be completed. A stage run in the orchestrating context shares that context's anchors, sources and competence limits; record its independence as shared. An audit run in the orchestrating context, native or emulated, is always `same-context-self-review`; it can never satisfy a requirement for independent assurance. Independent assurance needs the audit stage run in a separate context that has not seen the inquiry's conclusions.
 
 ### 4. Challenge the inquiry
 
@@ -98,7 +113,7 @@ Produce or update:
 - the Inquiry Charter and material frame, evidence, synthesis, and decision artifacts;
 - a concise Epistemic Profile rather than a single confidence number where dimensions differ;
 - a World-Return Contract specifying intervention or observation, expected outcomes, indicators, time horizons, thresholds, ownership, monitoring scale, defeaters, and reopening rules;
-- a reader-facing report where the consumer will rely on the result without these artifacts, written and verified by `parallax-synthesise`, `references/reader-report.md`;
+- a reader-facing report where the consumer will rely on the result without these artifacts, written and verified by `parallax-synthesise`, `references/synthesis/reader-report.md`;
 - the next eligible capabilities and their required inputs.
 
 Do not perform an external action unless the user or embedding environment authorises it.

@@ -1,12 +1,286 @@
 [
-  {"query":"Before we commit a year to this product direction, examine the competing theories of user value, technical feasibility and systemic impact, then define what outcomes would prove us wrong.","should_trigger":true},
-  {"query":"This investigation has several plausible decompositions and the evidence comes from incompatible time horizons. I need an end-to-end, auditable way through it.","should_trigger":true},
-  {"query":"Help us decide whether more research, a small reversible probe, or no action has the highest value given serious uncertainty and affected stakeholders.","should_trigger":true},
-  {"query":"Run a proportionate multi-method inquiry and make sure its own method can learn from the eventual outcome.","should_trigger":true},
-  {"query":"We may be solving the wrong problem. Stop after mapping alternative constructs, boundaries and scales.","should_trigger":false},
-  {"query":"Here are seven method reports; reconcile their conflicts and source dependence, but do not recommend an action.","should_trigger":false},
-  {"query":"Implement the accepted API endpoint exactly as specified and run the existing checks.","should_trigger":false},
-  {"query":"Audit this completed inquiry independently for missing stakeholders, unsupported scale bridges and premature convergence.","should_trigger":false},
-  {"query":"Three sources give different figures for how many schools use the platform. Find out which is right, check where each number comes from, and write it up with sources.","should_trigger":true},
-  {"query":"What date was the latest version of the framework published?","should_trigger":false}
+  {
+    "query": "Before we commit a year to this product direction, examine the competing theories of user value, technical feasibility and systemic impact, then define what outcomes would prove us wrong.",
+    "should_trigger": true
+  },
+  {
+    "query": "This investigation has several plausible decompositions and the evidence comes from incompatible time horizons. I need an end-to-end, auditable way through it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Help us decide whether more research, a small reversible probe, or no action has the highest value given serious uncertainty and affected stakeholders.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run a proportionate multi-method inquiry and make sure its own method can learn from the eventual outcome.",
+    "should_trigger": true
+  },
+  {
+    "query": "We may be solving the wrong problem. Stop after mapping alternative constructs, boundaries and scales.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are seven method reports; reconcile their conflicts and source dependence, but do not recommend an action.",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement the accepted API endpoint exactly as specified and run the existing checks.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit this completed inquiry independently for missing stakeholders, unsupported scale bridges and premature convergence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Three sources give different figures for how many schools use the platform. Find out which is right, check where each number comes from, and write it up with sources.",
+    "should_trigger": true
+  },
+  {
+    "query": "What date was the latest version of the framework published?",
+    "should_trigger": false
+  },
+  {
+    "query": "Everyone calls this an engagement problem, but that label may be hiding several different phenomena. Pull the constructs apart before we investigate.",
+    "should_trigger": true
+  },
+  {
+    "query": "Show how the answer changes when the system boundary moves from one UI component to the whole user journey and then the institution.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find counterframes for this strategy, including one that the current engineering-led team is structurally unlikely to notice.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare entity, process, experience and power-based decompositions of the same concern and identify discriminating observations.",
+    "should_trigger": true
+  },
+  {
+    "query": "Work out power, allocation ratio and stopping rules for the already specified online experiment.",
+    "should_trigger": true
+  },
+  {
+    "query": "Summarise where these method reports agree and conflict, retaining source dependence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Investigate this ambiguous, high-stakes issue end to end and recommend what we should do.",
+    "should_trigger": true
+  },
+  {
+    "query": "We know the hypotheses; now specify which evidence streams cover measurement, mechanism, causality, meaning, feasibility and distributional risk.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design an investigation where some passes must stay independent until synthesis and make the shared-data dependencies visible.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our evidence budget is tiny. Work out the smallest reversible learning plan that can still change the decision.",
+    "should_trigger": true
+  },
+  {
+    "query": "Derive observable consequences from these frames and create method-report contracts for the teams executing them.",
+    "should_trigger": true
+  },
+  {
+    "query": "Define three serious counterframes and a scale map for this ambiguous problem.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design the precise sequential test, power simulation and stopping boundary for this online experiment.",
+    "should_trigger": true
+  },
+  {
+    "query": "Resolve contradictions and defeaters across the completed research outputs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit this investigation plan independently for missing functions and ethical risks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a cluster-randomised study and show power or interval width across plausible cluster sizes, ICCs and dropout.",
+    "should_trigger": true
+  },
+  {
+    "query": "We need an ethical experiment to discriminate two causal mechanisms, not merely a significance test.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit whether this crossover design can survive carryover, period effects and missing measurements.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create the protocol, preregistration, allocation, measurement, multiplicity and world-return plan for this intervention study.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run an ordinary split test for a product copy change using our existing platform conventions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Analyse this observational dataset descriptively; no causal claim is intended.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our A/B dashboard shows a win, but first verify SRM, triggering, identity stability, practical lift and guardrail effects.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a product experiment where teams are randomised but users and events are the measurement rows.",
+    "should_trigger": true
+  },
+  {
+    "query": "We will inspect results daily. Specify a valid sequential policy, stop rules and minimum practical effect.",
+    "should_trigger": true
+  },
+  {
+    "query": "Test whether a new recommendation feature improves meaningful learning rather than clicks, including long-term return.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do exploratory usability testing on two prototypes without estimating a causal population effect.",
+    "should_trigger": false
+  },
+  {
+    "query": "Deploy the treatment to 100% because the approved decision record already authorises it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarise product analytics from the last quarter.",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a clinical adaptive trial with no digital-product context.",
+    "should_trigger": true
+  },
+  {
+    "query": "These analyses look like consensus but all derive from the same dataset. Tell me what confidence is actually justified.",
+    "should_trigger": true
+  },
+  {
+    "query": "Separate direct contradiction, construct mismatch, scale difference and value disagreement across the attached reports.",
+    "should_trigger": true
+  },
+  {
+    "query": "Produce a scope-bounded evidence synthesis and preserve any genuinely incomparable stakeholder interpretations.",
+    "should_trigger": true
+  },
+  {
+    "query": "Map supporting, challenging and non-discriminating evidence to each claim, including unresolved alternatives.",
+    "should_trigger": true
+  },
+  {
+    "query": "Before collecting data, identify which methods could distinguish our hypotheses.",
+    "should_trigger": true
+  },
+  {
+    "query": "We think the current unit of analysis is wrong; construct counterframes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given the evidence summary, decide whether to roll out, run another pilot, or stop.",
+    "should_trigger": true
+  },
+  {
+    "query": "Monitor the launched change and update our method-selection policy from the outcome.",
+    "should_trigger": true
+  },
+  {
+    "query": "The analysis is finished; recommend a course while keeping our legal and accessibility constraints non-tradeable.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare a big irreversible commitment with a small learning-oriented probe and no change, including opportunity costs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Record why we are deferring this choice, what condition ends the deferral, and who reviews it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Translate the evidence into an authorised decision and explicit predictions that the world can later prove wrong.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find alternative definitions and stakeholder perspectives before we decide what the problem is.",
+    "should_trigger": true
+  },
+  {
+    "query": "Specify the research methods needed to estimate causal and distributional effects.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tell me where the existing evidence reports actually agree after dependence is considered.",
+    "should_trigger": true
+  },
+  {
+    "query": "Carry out the signed-off database migration now.",
+    "should_trigger": false
+  },
+  {
+    "query": "Before I sign this off, try hard to falsify its key assumptions and tell me what must reopen",
+    "should_trigger": true
+  },
+  {
+    "query": "Review whether evidence gathered at service level supports the claimed user outcome",
+    "should_trigger": true
+  },
+  {
+    "query": "Assess this synthesis for premature convergence and hidden source dependence",
+    "should_trigger": true
+  },
+  {
+    "query": "Give me a hostile but fair assurance pass over the decision record",
+    "should_trigger": true
+  },
+  {
+    "query": "Reformat this YAML file",
+    "should_trigger": false
+  },
+  {
+    "query": "Design an A/B test for onboarding copy",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me identify alternative decompositions of this problem",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain statistical power",
+    "should_trigger": false
+  },
+  {
+    "query": "Our last four incidents suggest the review workflow is not firing; extract a stable lesson and an eval plan",
+    "should_trigger": true
+  },
+  {
+    "query": "Did last month's change to skill selection improve later task outcomes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn these expected-versus-actual records into a governed improvement proposal",
+    "should_trigger": true
+  },
+  {
+    "query": "Distinguish product failure from method and invocation failure across these cases",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a continuity note so another agent can resume tomorrow",
+    "should_trigger": false
+  },
+  {
+    "query": "Calculate the sample size for a two-arm experiment",
+    "should_trigger": true
+  },
+  {
+    "query": "Synthesize these conflicting studies",
+    "should_trigger": true
+  },
+  {
+    "query": "Critique the proposed architecture before implementation",
+    "should_trigger": true
+  }
 ]

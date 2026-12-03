@@ -54,7 +54,7 @@ too short.
 Route away from the skill when the question is who could use the thing and why (`user-value`), how
 to deliver a selected change (`plan`), an inference that crosses scales or conceptual bases
 (`parallax-frame`), or an evidence conflict or an inquiry's design (`parallax-audit`,
-`parallax-synthesise`, `parallax-design-inquiry`).
+`parallax-synthesise`, `parallax-design-inquiry`). Those four are stages of the `parallax` skill.
 
 ## The shared definitions
 

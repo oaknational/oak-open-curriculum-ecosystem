@@ -1,0 +1,1072 @@
+{
+  "schema_version": "1.3.0",
+  "started_at": "2026-12-03T16:51:33.882Z",
+  "repo_head": "b89ed220109c669fa37e3986d58491421ff879c0",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-parallax",
+  "canonical_dir": ".agent/skills/cognition/parallax",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "3426ba6fd45bfa7c3fca6c1ca0dbdcefb3f05820"
+    },
+    {
+      "path": "assets/audit-report.yaml",
+      "blob": "5a017d07e5766fd3b0e354de34eea3bb494ba084"
+    },
+    {
+      "path": "assets/change-proposal.yaml",
+      "blob": "48d7c92fbe303344e5c841f881451f068aa4656c"
+    },
+    {
+      "path": "assets/decision-world-return.yaml",
+      "blob": "e66da920f5672d94116567c31d9878f66b0252f5"
+    },
+    {
+      "path": "assets/evidence-method-plan.yaml",
+      "blob": "288fec4a715da17082682beb0948251bddb1d974"
+    },
+    {
+      "path": "assets/experiment-plan.template.json",
+      "blob": "25b7cefc1ad2bb59502fbd58a7c19bdb1a5200da"
+    },
+    {
+      "path": "assets/frame-set.yaml",
+      "blob": "05e67b8d351a1f60e9ea9833507482268723da73"
+    },
+    {
+      "path": "assets/inquiry-charter.yaml",
+      "blob": "5c017fdcd2f7dc00136b6ae1e2c587bee484d48c"
+    },
+    {
+      "path": "assets/learning-review.yaml",
+      "blob": "4126a13bf2cfe66aa9e6e7e9d4bae481509f9379"
+    },
+    {
+      "path": "assets/product-experiment-plan.template.json",
+      "blob": "f8932c51360660d276c09acfda2fe44c066ae0d2"
+    },
+    {
+      "path": "assets/synthesis-record.yaml",
+      "blob": "63f1c3e0664d4fde39d69538850e3e9138b626f7"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "78823718c9951d571c1e248e7ce918e3b9259077"
+    },
+    {
+      "path": "evals/experimental-design/__pycache__/test_validate_experiment_plan.cpython-315.pyc",
+      "blob": "1a42f4630eddd4260e059beffd52ea0f20eb5a9c"
+    },
+    {
+      "path": "evals/experimental-design/test_validate_experiment_plan.py",
+      "blob": "523d178d0f42d8a76f1e67670c1cb448839ff73f"
+    },
+    {
+      "path": "evals/product-experiment/__pycache__/test_validate_product_experiment_plan.cpython-315.pyc",
+      "blob": "958905ccb72dd5037f0f922495603c919e5de9c2"
+    },
+    {
+      "path": "evals/product-experiment/test_validate_product_experiment_plan.py",
+      "blob": "5bb6859cc49b857b41a79e6d803c41454c9bfd16"
+    },
+    {
+      "path": "evals/trigger-train.json",
+      "blob": "7da8a8c9797708edbae514441e9d49921b10406e"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "e166e78c581b45dc3b3dd1ac84efa53b59eb7adc"
+    },
+    {
+      "path": "evaluations/README.md",
+      "blob": "95362b867c24c2dfe433121451ca74a9275ad22e"
+    },
+    {
+      "path": "evaluations/composition/evals.json",
+      "blob": "870acd60142a172bdc51c2ebb372f8357d55c7a7"
+    },
+    {
+      "path": "evaluations/contract-compatibility/evals.json",
+      "blob": "45412d809e5a3212e44aaa4752c138ac750feafd"
+    },
+    {
+      "path": "evaluations/cross-domain/evals.json",
+      "blob": "69cfb3a56e46c23bd27aee041e4b1c551df394ef"
+    },
+    {
+      "path": "evaluations/metamorphic-scale/evals.json",
+      "blob": "62b5759a20d670ea861317bc0aaa4dcbefbf58f0"
+    },
+    {
+      "path": "evaluations/recursive-learning/evals.json",
+      "blob": "869beebeceaef3ecd88d3e1a5dad7a7847ea19d3"
+    },
+    {
+      "path": "evaluations/reopening/evals.json",
+      "blob": "fdc0a02924f7fee0c8838a47e42e28df9cea8542"
+    },
+    {
+      "path": "evaluations/routing/evals.json",
+      "blob": "4d21e08db8d6a1f68c0eb6f8317fb82ca944f417"
+    },
+    {
+      "path": "references/audit/audit-protocol.md",
+      "blob": "d72268b081c2b7cb79f15b128c90943916fdb709"
+    },
+    {
+      "path": "references/audit/parallax-contract.md",
+      "blob": "d03a54a1a446f0bb41f445487db01fec69f4daf8"
+    },
+    {
+      "path": "references/decision/decision-method.md",
+      "blob": "d07a1d4159008ebda0ded6135c8d684a854d6cc3"
+    },
+    {
+      "path": "references/domain-profiles.md",
+      "blob": "155ae95cb9cb2eb9aab1690357a1f06425176c16"
+    },
+    {
+      "path": "references/experimental-design/composition-contract.md",
+      "blob": "92a034866b26c5b19a929fea60a02d8ef47872e0"
+    },
+    {
+      "path": "references/experimental-design/design-selection.md",
+      "blob": "774f3447fd38b7ba85e8f90f2dc103bfa99a3251"
+    },
+    {
+      "path": "references/experimental-design/ethics-open-science.md",
+      "blob": "7cf4cc070832be63a688e32c327ebae9bbf209ea"
+    },
+    {
+      "path": "references/experimental-design/power-precision.md",
+      "blob": "6e927fea79ab609acc9c2123f371f7dc4d94d442"
+    },
+    {
+      "path": "references/experimental-design/practice-handoff.md",
+      "blob": "dd34d6d8c49b9280c25d3fa6ab7d206f314f4519"
+    },
+    {
+      "path": "references/experimental-design/validity-analysis.md",
+      "blob": "6836922dcd0a4a706d1935c0605af76a34f4662f"
+    },
+    {
+      "path": "references/family/CHANGELOG.md",
+      "blob": "a29eff2604e5855973a8cf40b62b6fa695fe45dc"
+    },
+    {
+      "path": "references/family/README.md",
+      "blob": "695d173eb2f438a2643117bb898da2f1275f0cd8"
+    },
+    {
+      "path": "references/family/architecture.md",
+      "blob": "3a014cbfe4d40bbf3f174a120ad007a7651cd001"
+    },
+    {
+      "path": "references/family/artifact-protocol.md",
+      "blob": "a09bcfeff09e5839c8e62938ca6edd078532b19b"
+    },
+    {
+      "path": "references/family/concept-provenance.md",
+      "blob": "795bc7662712bdc405578e2361f9dcc1b9ad0037"
+    },
+    {
+      "path": "references/family/domain-profiles.md",
+      "blob": "bc0421fe38af9aacf38f1e99db53d57a6da51e3b"
+    },
+    {
+      "path": "references/family/evaluation-and-governance.md",
+      "blob": "34a2b72f2c81387e296df5215d884cc54d3ba47d"
+    },
+    {
+      "path": "references/family/experimental-design-boundaries.md",
+      "blob": "f59ddc8bcb03d24a3023416932a6ba8a2135c5aa"
+    },
+    {
+      "path": "references/family/framework.md",
+      "blob": "cf158b69ee5cc4253798087f18ccd98cceab0e69"
+    },
+    {
+      "path": "references/family/glossary.md",
+      "blob": "6c3c8e880f321f0aa5cbb09b1d4ecaee605fdb32"
+    },
+    {
+      "path": "references/family/graph-semantics.md",
+      "blob": "59d4efcfe54310839838b8941ea5281bd0a86d79"
+    },
+    {
+      "path": "references/family/graphs/capability-artifact.json",
+      "blob": "2e8063928ad245bdf9473a701cfdbf86f1c9f803"
+    },
+    {
+      "path": "references/family/graphs/catalogue.json",
+      "blob": "291c0bb6b7e3c5c31bb226173999a597a1f6ce48"
+    },
+    {
+      "path": "references/family/graphs/inquiry-state.json",
+      "blob": "1b373f28396b4fd394f3225c9be01c1f872d4f91"
+    },
+    {
+      "path": "references/family/graphs/invocation.json",
+      "blob": "79d6d1ad88da8b25b4961bf20c7c3249d550eeb1"
+    },
+    {
+      "path": "references/family/graphs/learning.json",
+      "blob": "4dc991d86d5ba9d49b8e84767de4484114bc4913"
+    },
+    {
+      "path": "references/family/graphs/provenance.json",
+      "blob": "e0844cd66d338d6c314f63187a19647d083a5269"
+    },
+    {
+      "path": "references/family/graphs/run-template.json",
+      "blob": "f662c039f741bc2eb76cb840d0ed18dc78ac6c0f"
+    },
+    {
+      "path": "references/family/graphs/scale-decomposition.json",
+      "blob": "6d2f1bbc25bbbd74a25eea9bcc0f861032a019ff"
+    },
+    {
+      "path": "references/family/installation.md",
+      "blob": "ed81c4c4e1461bfbf3cfde3a285ee32895e124fc"
+    },
+    {
+      "path": "references/family/invocation-and-entry-points.md",
+      "blob": "b0e9a12c8eb71cdfb6e15dfed49d616dfe8ed1e0"
+    },
+    {
+      "path": "references/family/manifest.json",
+      "blob": "73a714cdae01336bb0af34271fc97f955d23a029"
+    },
+    {
+      "path": "references/family/multi-scale-model.md",
+      "blob": "7487ad65d92becfe9a0d266c54ddf2cfabeca8cc"
+    },
+    {
+      "path": "references/family/practice-memory-and-learning.md",
+      "blob": "160d8cd6d8a1c8f8f516c8ebfde73921d3850a0e"
+    },
+    {
+      "path": "references/family/references.md",
+      "blob": "c2bdc8045625b41039ce2931c3c9d1a5f6c6df4b"
+    },
+    {
+      "path": "references/family/skill-design-meta-learning.md",
+      "blob": "c702b2354579d266bf37ef744a71eddd52e1a2f5"
+    },
+    {
+      "path": "references/family/traceability-matrix.md",
+      "blob": "5e7d411c9582cd012ce55673bc68e862c5843716"
+    },
+    {
+      "path": "references/framing/framing-method.md",
+      "blob": "9d52cd786b948a1fd5fccdba7ae67bf2bf1aee29"
+    },
+    {
+      "path": "references/inquiry-design/domain-profiles.md",
+      "blob": "9b4dfdd8a7159318256532b9e60eea5025360720"
+    },
+    {
+      "path": "references/inquiry-design/inquiry-design.md",
+      "blob": "8df72e333711bf4f60f4782f0e31e7763e5584ff"
+    },
+    {
+      "path": "references/learning/learning-protocol.md",
+      "blob": "14c236c4675633f71da6f7b1618d1216b903f0f8"
+    },
+    {
+      "path": "references/learning/practice-memory-binding.md",
+      "blob": "dd176f40be11e3e417a25d68840b0198c17abb67"
+    },
+    {
+      "path": "references/orchestration.md",
+      "blob": "292441a99406cf8504ba336d0205ae0850827ad1"
+    },
+    {
+      "path": "references/product-experiment/assignment-integrity.md",
+      "blob": "73c89ebaf534b03ee5445848899fb2b4d57b71cf"
+    },
+    {
+      "path": "references/product-experiment/composition-contract.md",
+      "blob": "8f6b9473e8dbc551d9996bf167044eecbe103661"
+    },
+    {
+      "path": "references/product-experiment/metrics-inference.md",
+      "blob": "a1699897645aec695ce5500a66606f4f9301b0b4"
+    },
+    {
+      "path": "references/product-experiment/practice-handoff.md",
+      "blob": "32f6272f633e42107bd39fe43b4180f028ffe87e"
+    },
+    {
+      "path": "references/product-experiment/rollout-outcomes.md",
+      "blob": "3674962fc706ef69e2b379480227fa8a15b8bcd4"
+    },
+    {
+      "path": "references/source-evidence.md",
+      "blob": "b417eb4e06b174102342aaa32f28a35671d80883"
+    },
+    {
+      "path": "references/stages/audit.md",
+      "blob": "5d5ed833e3b36f89c46f347cdfdd16dc8f23635b"
+    },
+    {
+      "path": "references/stages/decision.md",
+      "blob": "31a5d580387510346db9ecbf5b418b6ea1e8942d"
+    },
+    {
+      "path": "references/stages/experimental-design.md",
+      "blob": "1fef158fa52d29966a1ba709b1a6872b6fd86eac"
+    },
+    {
+      "path": "references/stages/framing.md",
+      "blob": "bb47401f7d644060d1c1273ea1d8dc2bf790d84a"
+    },
+    {
+      "path": "references/stages/inquiry-design.md",
+      "blob": "1dfccc4a6db4d0e8f6fddace765fe39332493371"
+    },
+    {
+      "path": "references/stages/learning.md",
+      "blob": "3835ad16a46a8cac146ad23e861577b7291f1d71"
+    },
+    {
+      "path": "references/stages/product-experiment.md",
+      "blob": "3be9af4351faec492c6ce164425978a195688239"
+    },
+    {
+      "path": "references/stages/synthesis.md",
+      "blob": "4764ee8116f8ae0ec907a7fe51d4553063f28846"
+    },
+    {
+      "path": "references/synthesis/reader-report.md",
+      "blob": "63facd8e5393eb049513ee303f256117b4f838d7"
+    },
+    {
+      "path": "references/synthesis/synthesis-method.md",
+      "blob": "0d191ace3408da031155230b0e02df967d58e677"
+    },
+    {
+      "path": "scripts/__pycache__/render_graph.cpython-315.pyc",
+      "blob": "8a8bd0aaeef70eb9542fcc6e3fc44d592eff4cdc"
+    },
+    {
+      "path": "scripts/__pycache__/test_render_graph.cpython-315.pyc",
+      "blob": "70ddb209e4becdf29d4035513413749d76a3ec30"
+    },
+    {
+      "path": "scripts/__pycache__/validate_experiment_plan.cpython-315.pyc",
+      "blob": "7b1b8a84da8429e13ec482b238b4cb2a52a6210d"
+    },
+    {
+      "path": "scripts/__pycache__/validate_product_experiment_plan.cpython-315.pyc",
+      "blob": "efb7b1181547162248909fdaf410a16cf2e0f02d"
+    },
+    {
+      "path": "scripts/render_graph.py",
+      "blob": "79982fc1c67f86021e9f06a1cd3c4f9067f73dfd"
+    },
+    {
+      "path": "scripts/test_render_graph.py",
+      "blob": "d2ea24b8ecfe2ff3d3063800058ce3a46563b854"
+    },
+    {
+      "path": "scripts/validate_experiment_plan.py",
+      "blob": "2cdf3970962411072c2f56c54fdd0f2f83f80b24"
+    },
+    {
+      "path": "scripts/validate_product_experiment_plan.py",
+      "blob": "b92b27ba8293504b270bfd1c2e906de7dd1fd9d7"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "29182a5c9dcbe165f1a2cb9b6392d7e2d4700d48"
+    },
+    {
+      "path": "assets/audit-report.yaml",
+      "blob": "5a017d07e5766fd3b0e354de34eea3bb494ba084"
+    },
+    {
+      "path": "assets/change-proposal.yaml",
+      "blob": "48d7c92fbe303344e5c841f881451f068aa4656c"
+    },
+    {
+      "path": "assets/decision-world-return.yaml",
+      "blob": "e66da920f5672d94116567c31d9878f66b0252f5"
+    },
+    {
+      "path": "assets/evidence-method-plan.yaml",
+      "blob": "288fec4a715da17082682beb0948251bddb1d974"
+    },
+    {
+      "path": "assets/experiment-plan.template.json",
+      "blob": "25b7cefc1ad2bb59502fbd58a7c19bdb1a5200da"
+    },
+    {
+      "path": "assets/frame-set.yaml",
+      "blob": "05e67b8d351a1f60e9ea9833507482268723da73"
+    },
+    {
+      "path": "assets/inquiry-charter.yaml",
+      "blob": "5c017fdcd2f7dc00136b6ae1e2c587bee484d48c"
+    },
+    {
+      "path": "assets/learning-review.yaml",
+      "blob": "4126a13bf2cfe66aa9e6e7e9d4bae481509f9379"
+    },
+    {
+      "path": "assets/product-experiment-plan.template.json",
+      "blob": "f8932c51360660d276c09acfda2fe44c066ae0d2"
+    },
+    {
+      "path": "assets/synthesis-record.yaml",
+      "blob": "63f1c3e0664d4fde39d69538850e3e9138b626f7"
+    },
+    {
+      "path": "references/audit/audit-protocol.md",
+      "blob": "d72268b081c2b7cb79f15b128c90943916fdb709"
+    },
+    {
+      "path": "references/audit/parallax-contract.md",
+      "blob": "d03a54a1a446f0bb41f445487db01fec69f4daf8"
+    },
+    {
+      "path": "references/decision/decision-method.md",
+      "blob": "d07a1d4159008ebda0ded6135c8d684a854d6cc3"
+    },
+    {
+      "path": "references/domain-profiles.md",
+      "blob": "155ae95cb9cb2eb9aab1690357a1f06425176c16"
+    },
+    {
+      "path": "references/experimental-design/composition-contract.md",
+      "blob": "92a034866b26c5b19a929fea60a02d8ef47872e0"
+    },
+    {
+      "path": "references/experimental-design/design-selection.md",
+      "blob": "774f3447fd38b7ba85e8f90f2dc103bfa99a3251"
+    },
+    {
+      "path": "references/experimental-design/ethics-open-science.md",
+      "blob": "7cf4cc070832be63a688e32c327ebae9bbf209ea"
+    },
+    {
+      "path": "references/experimental-design/power-precision.md",
+      "blob": "6e927fea79ab609acc9c2123f371f7dc4d94d442"
+    },
+    {
+      "path": "references/experimental-design/practice-handoff.md",
+      "blob": "dd34d6d8c49b9280c25d3fa6ab7d206f314f4519"
+    },
+    {
+      "path": "references/experimental-design/validity-analysis.md",
+      "blob": "6836922dcd0a4a706d1935c0605af76a34f4662f"
+    },
+    {
+      "path": "references/family/CHANGELOG.md",
+      "blob": "a29eff2604e5855973a8cf40b62b6fa695fe45dc"
+    },
+    {
+      "path": "references/family/README.md",
+      "blob": "695d173eb2f438a2643117bb898da2f1275f0cd8"
+    },
+    {
+      "path": "references/family/architecture.md",
+      "blob": "3a014cbfe4d40bbf3f174a120ad007a7651cd001"
+    },
+    {
+      "path": "references/family/artifact-protocol.md",
+      "blob": "a09bcfeff09e5839c8e62938ca6edd078532b19b"
+    },
+    {
+      "path": "references/family/concept-provenance.md",
+      "blob": "795bc7662712bdc405578e2361f9dcc1b9ad0037"
+    },
+    {
+      "path": "references/family/domain-profiles.md",
+      "blob": "bc0421fe38af9aacf38f1e99db53d57a6da51e3b"
+    },
+    {
+      "path": "references/family/evaluation-and-governance.md",
+      "blob": "34a2b72f2c81387e296df5215d884cc54d3ba47d"
+    },
+    {
+      "path": "references/family/experimental-design-boundaries.md",
+      "blob": "f59ddc8bcb03d24a3023416932a6ba8a2135c5aa"
+    },
+    {
+      "path": "references/family/framework.md",
+      "blob": "cf158b69ee5cc4253798087f18ccd98cceab0e69"
+    },
+    {
+      "path": "references/family/glossary.md",
+      "blob": "6c3c8e880f321f0aa5cbb09b1d4ecaee605fdb32"
+    },
+    {
+      "path": "references/family/graph-semantics.md",
+      "blob": "59d4efcfe54310839838b8941ea5281bd0a86d79"
+    },
+    {
+      "path": "references/family/graphs/capability-artifact.json",
+      "blob": "2e8063928ad245bdf9473a701cfdbf86f1c9f803"
+    },
+    {
+      "path": "references/family/graphs/catalogue.json",
+      "blob": "291c0bb6b7e3c5c31bb226173999a597a1f6ce48"
+    },
+    {
+      "path": "references/family/graphs/inquiry-state.json",
+      "blob": "1b373f28396b4fd394f3225c9be01c1f872d4f91"
+    },
+    {
+      "path": "references/family/graphs/invocation.json",
+      "blob": "79d6d1ad88da8b25b4961bf20c7c3249d550eeb1"
+    },
+    {
+      "path": "references/family/graphs/learning.json",
+      "blob": "4dc991d86d5ba9d49b8e84767de4484114bc4913"
+    },
+    {
+      "path": "references/family/graphs/provenance.json",
+      "blob": "e0844cd66d338d6c314f63187a19647d083a5269"
+    },
+    {
+      "path": "references/family/graphs/run-template.json",
+      "blob": "f662c039f741bc2eb76cb840d0ed18dc78ac6c0f"
+    },
+    {
+      "path": "references/family/graphs/scale-decomposition.json",
+      "blob": "6d2f1bbc25bbbd74a25eea9bcc0f861032a019ff"
+    },
+    {
+      "path": "references/family/installation.md",
+      "blob": "ed81c4c4e1461bfbf3cfde3a285ee32895e124fc"
+    },
+    {
+      "path": "references/family/invocation-and-entry-points.md",
+      "blob": "b0e9a12c8eb71cdfb6e15dfed49d616dfe8ed1e0"
+    },
+    {
+      "path": "references/family/manifest.json",
+      "blob": "73a714cdae01336bb0af34271fc97f955d23a029"
+    },
+    {
+      "path": "references/family/multi-scale-model.md",
+      "blob": "7487ad65d92becfe9a0d266c54ddf2cfabeca8cc"
+    },
+    {
+      "path": "references/family/practice-memory-and-learning.md",
+      "blob": "160d8cd6d8a1c8f8f516c8ebfde73921d3850a0e"
+    },
+    {
+      "path": "references/family/references.md",
+      "blob": "c2bdc8045625b41039ce2931c3c9d1a5f6c6df4b"
+    },
+    {
+      "path": "references/family/skill-design-meta-learning.md",
+      "blob": "c702b2354579d266bf37ef744a71eddd52e1a2f5"
+    },
+    {
+      "path": "references/family/traceability-matrix.md",
+      "blob": "5e7d411c9582cd012ce55673bc68e862c5843716"
+    },
+    {
+      "path": "references/framing/framing-method.md",
+      "blob": "9d52cd786b948a1fd5fccdba7ae67bf2bf1aee29"
+    },
+    {
+      "path": "references/inquiry-design/domain-profiles.md",
+      "blob": "9b4dfdd8a7159318256532b9e60eea5025360720"
+    },
+    {
+      "path": "references/inquiry-design/inquiry-design.md",
+      "blob": "8df72e333711bf4f60f4782f0e31e7763e5584ff"
+    },
+    {
+      "path": "references/learning/learning-protocol.md",
+      "blob": "14c236c4675633f71da6f7b1618d1216b903f0f8"
+    },
+    {
+      "path": "references/learning/practice-memory-binding.md",
+      "blob": "dd176f40be11e3e417a25d68840b0198c17abb67"
+    },
+    {
+      "path": "references/orchestration.md",
+      "blob": "292441a99406cf8504ba336d0205ae0850827ad1"
+    },
+    {
+      "path": "references/product-experiment/assignment-integrity.md",
+      "blob": "73c89ebaf534b03ee5445848899fb2b4d57b71cf"
+    },
+    {
+      "path": "references/product-experiment/composition-contract.md",
+      "blob": "8f6b9473e8dbc551d9996bf167044eecbe103661"
+    },
+    {
+      "path": "references/product-experiment/metrics-inference.md",
+      "blob": "a1699897645aec695ce5500a66606f4f9301b0b4"
+    },
+    {
+      "path": "references/product-experiment/practice-handoff.md",
+      "blob": "32f6272f633e42107bd39fe43b4180f028ffe87e"
+    },
+    {
+      "path": "references/product-experiment/rollout-outcomes.md",
+      "blob": "3674962fc706ef69e2b379480227fa8a15b8bcd4"
+    },
+    {
+      "path": "references/source-evidence.md",
+      "blob": "b417eb4e06b174102342aaa32f28a35671d80883"
+    },
+    {
+      "path": "references/stages/audit.md",
+      "blob": "5d5ed833e3b36f89c46f347cdfdd16dc8f23635b"
+    },
+    {
+      "path": "references/stages/decision.md",
+      "blob": "31a5d580387510346db9ecbf5b418b6ea1e8942d"
+    },
+    {
+      "path": "references/stages/experimental-design.md",
+      "blob": "1fef158fa52d29966a1ba709b1a6872b6fd86eac"
+    },
+    {
+      "path": "references/stages/framing.md",
+      "blob": "bb47401f7d644060d1c1273ea1d8dc2bf790d84a"
+    },
+    {
+      "path": "references/stages/inquiry-design.md",
+      "blob": "1dfccc4a6db4d0e8f6fddace765fe39332493371"
+    },
+    {
+      "path": "references/stages/learning.md",
+      "blob": "3835ad16a46a8cac146ad23e861577b7291f1d71"
+    },
+    {
+      "path": "references/stages/product-experiment.md",
+      "blob": "3be9af4351faec492c6ce164425978a195688239"
+    },
+    {
+      "path": "references/stages/synthesis.md",
+      "blob": "4764ee8116f8ae0ec907a7fe51d4553063f28846"
+    },
+    {
+      "path": "references/synthesis/reader-report.md",
+      "blob": "63facd8e5393eb049513ee303f256117b4f838d7"
+    },
+    {
+      "path": "references/synthesis/synthesis-method.md",
+      "blob": "0d191ace3408da031155230b0e02df967d58e677"
+    },
+    {
+      "path": "scripts/__pycache__/render_graph.cpython-315.pyc",
+      "blob": "8a8bd0aaeef70eb9542fcc6e3fc44d592eff4cdc"
+    },
+    {
+      "path": "scripts/__pycache__/test_render_graph.cpython-315.pyc",
+      "blob": "70ddb209e4becdf29d4035513413749d76a3ec30"
+    },
+    {
+      "path": "scripts/__pycache__/validate_experiment_plan.cpython-315.pyc",
+      "blob": "7b1b8a84da8429e13ec482b238b4cb2a52a6210d"
+    },
+    {
+      "path": "scripts/__pycache__/validate_product_experiment_plan.cpython-315.pyc",
+      "blob": "efb7b1181547162248909fdaf410a16cf2e0f02d"
+    },
+    {
+      "path": "scripts/render_graph.py",
+      "blob": "79982fc1c67f86021e9f06a1cd3c4f9067f73dfd"
+    },
+    {
+      "path": "scripts/test_render_graph.py",
+      "blob": "d2ea24b8ecfe2ff3d3063800058ce3a46563b854"
+    },
+    {
+      "path": "scripts/validate_experiment_plan.py",
+      "blob": "2cdf3970962411072c2f56c54fdd0f2f83f80b24"
+    },
+    {
+      "path": "scripts/validate_product_experiment_plan.py",
+      "blob": "b92b27ba8293504b270bfd1c2e906de7dd1fd9d7"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [
+    {
+      "host_skill": "oak-specification",
+      "canonical_dir": ".agent/skills/specification",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "a4ee8752e3f24d2a5e8d1d9a104996d9b31861cd"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "ef539f9be361e1916fa5f94212e9aef75fd052c2"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "f6cf21e46452d0b27aabac27f02c2276e13d72eb"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "9fa616de9ab63bc3f77241a839345d37eef82fe8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "d32a35ac28eebbef51eb9e2e63631e1ce145020c"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "95b9b94d38a92fedc659f2b968de88a5c286e9f9"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "f6cf21e46452d0b27aabac27f02c2276e13d72eb"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "9fa616de9ab63bc3f77241a839345d37eef82fe8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "d32a35ac28eebbef51eb9e2e63631e1ce145020c"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-user-value",
+      "canonical_dir": ".agent/skills/planning/user-value",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "980dc0acd4c730ad0b82f1962c834b50edef2b70"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "116bbb9bf76f86a61c29caebe78440b6fcc06de5"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "d5189f7edb8014f47c991e126cafbe65781c00ce"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "1787df2e4171817275c94c60db32338a1f7e61cc"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-plan",
+      "canonical_dir": ".agent/skills/planning/plan",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "21414381530790b60e7e75a4514566329754b013"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "1363976d5fe3a06a3bf8a8aab4ff4c63c6acc961"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "80883ed9b35763cb47edd530399ba6cbdc63875a"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "79c679c26641df036f39daa82201dbdb5a5f5379"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-reason",
+      "canonical_dir": ".agent/skills/cognition/reason",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "89bc212659162cc6d2c468c9f9a1130ace56c759"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "8471d53d83e4a7fe1fcc8471032bf889615adf82"
+        }
+      ],
+      "shared_reference_files": []
+    }
+  ],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-silent",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-silent",
+        "trigger-11-fires",
+        "trigger-12-fires",
+        "trigger-13-fires",
+        "trigger-14-fires",
+        "trigger-15-fires",
+        "trigger-16-fires",
+        "trigger-17-fires",
+        "trigger-18-fires",
+        "trigger-19-fires",
+        "trigger-20-fires",
+        "trigger-21-fires",
+        "trigger-22-fires",
+        "trigger-23-fires",
+        "trigger-24-fires",
+        "trigger-25-fires",
+        "trigger-26-fires",
+        "trigger-27-fires",
+        "trigger-28-fires",
+        "trigger-29-fires",
+        "trigger-30-fires",
+        "trigger-31-silent",
+        "trigger-32-fires",
+        "trigger-33-fires",
+        "trigger-34-fires",
+        "trigger-35-fires",
+        "trigger-36-silent",
+        "trigger-37-silent",
+        "trigger-38-silent",
+        "trigger-39-fires",
+        "trigger-40-fires",
+        "trigger-41-fires",
+        "trigger-42-fires",
+        "trigger-43-fires",
+        "trigger-44-fires",
+        "trigger-45-fires",
+        "trigger-46-fires",
+        "trigger-47-fires",
+        "trigger-48-fires",
+        "trigger-49-fires",
+        "trigger-50-fires",
+        "trigger-51-fires",
+        "trigger-52-fires",
+        "trigger-53-fires",
+        "trigger-54-fires",
+        "trigger-55-silent",
+        "trigger-56-fires",
+        "trigger-57-fires",
+        "trigger-58-fires",
+        "trigger-59-fires",
+        "trigger-60-silent",
+        "trigger-61-fires",
+        "trigger-62-fires",
+        "trigger-63-silent",
+        "trigger-64-fires",
+        "trigger-65-fires",
+        "trigger-66-fires",
+        "trigger-67-fires",
+        "trigger-68-silent",
+        "trigger-69-fires",
+        "trigger-70-fires",
+        "trigger-71-fires"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-silent",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-silent",
+        "trigger-11-fires",
+        "trigger-12-fires",
+        "trigger-13-fires",
+        "trigger-14-fires",
+        "trigger-15-fires",
+        "trigger-16-fires",
+        "trigger-17-fires",
+        "trigger-18-fires",
+        "trigger-19-fires",
+        "trigger-20-fires",
+        "trigger-21-fires",
+        "trigger-22-fires",
+        "trigger-23-fires",
+        "trigger-24-fires",
+        "trigger-25-fires",
+        "trigger-26-fires",
+        "trigger-27-fires",
+        "trigger-28-fires",
+        "trigger-29-fires",
+        "trigger-30-fires",
+        "trigger-31-silent",
+        "trigger-32-fires",
+        "trigger-33-fires",
+        "trigger-34-fires",
+        "trigger-35-fires",
+        "trigger-36-silent",
+        "trigger-37-silent",
+        "trigger-38-silent",
+        "trigger-39-fires",
+        "trigger-40-fires",
+        "trigger-41-fires",
+        "trigger-42-fires",
+        "trigger-43-fires",
+        "trigger-44-fires",
+        "trigger-45-fires",
+        "trigger-46-fires",
+        "trigger-47-fires",
+        "trigger-48-fires",
+        "trigger-49-fires",
+        "trigger-50-fires",
+        "trigger-51-fires",
+        "trigger-52-fires",
+        "trigger-53-fires",
+        "trigger-54-fires",
+        "trigger-55-silent",
+        "trigger-56-fires",
+        "trigger-57-fires",
+        "trigger-58-fires",
+        "trigger-59-fires",
+        "trigger-60-silent",
+        "trigger-61-fires",
+        "trigger-62-fires",
+        "trigger-63-silent",
+        "trigger-64-fires",
+        "trigger-65-fires",
+        "trigger-66-fires",
+        "trigger-67-fires",
+        "trigger-68-silent",
+        "trigger-69-fires",
+        "trigger-70-fires",
+        "trigger-71-fires"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "15"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 8.159005800000001,
+      "claudeVersion": "2.1.335",
+      "partial": false
+    }
+  ]
+}
