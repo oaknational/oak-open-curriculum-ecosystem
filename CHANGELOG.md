@@ -1,3 +1,15 @@
+# [1.201.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.200.0...v1.201.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **skills:** keep the method's name in the listing and ground four cases ([995d3b4](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/995d3b449d70a03bf95cd204f3aa50d1fd2634f1))
+
+
+### Features
+
+* **skills:** rename the parallax skill to structured-inquiry ([dc7a594](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/dc7a5942c624f73bdc342d3c19b51a2a657051cf))
+
 # [1.200.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.199.1...v1.200.0) (2026-12-03)
 
 
