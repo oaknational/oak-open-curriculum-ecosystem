@@ -7,7 +7,7 @@ description: "Author and curate the ticket graph: one story per ticket, explicit
 # Ticket Management
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 

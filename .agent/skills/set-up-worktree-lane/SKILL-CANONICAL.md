@@ -7,7 +7,7 @@ description: "Create and verify a lane worktree: branch cut from origin, inherit
 # Set Up Worktree Lane
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 
@@ -39,7 +39,7 @@ Not for: switching branches in place; the session-level residency switch on its 
 ### 0. Classify the host before setup
 
 Use the tri-state classification in
-[`cloud-environment-routing.md`](../../directives/cloud-environment-routing.md).
+[`cloud-environment-routing.md`](../references/cloud-environment-routing.md).
 If it selects ChatGPT Work, keep that profile for the whole session. It replaces
 the identity and buildability work in steps 2 and 3: read the transport
 credential (`gh auth status`; the credential helper or SSH key for `git push`)

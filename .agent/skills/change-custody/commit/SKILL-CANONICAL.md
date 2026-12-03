@@ -7,7 +7,7 @@ description: "Create a conventional commit that meets this repository's commit c
 # Commit
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 
@@ -34,7 +34,7 @@ closes that exposure window.
 
 Before package-manager, queue, hook, identity or gate work, use the tri-state
 classification in
-[`cloud-environment-routing.md`](../../../directives/cloud-environment-routing.md).
+[`cloud-environment-routing.md`](../../references/cloud-environment-routing.md).
 When it selects ChatGPT Work, use this section instead of Tooling, the
 package-manager invocations in Before You Draft (its constraint enumeration
 still applies, as text), Commit Queue and Window Protocol, Process execution
@@ -154,7 +154,7 @@ review round is not a safety boundary; freezes and handoffs are never left
 unpushed. Under relocated gates the same ruling covers PUSHES: the minimum
 spacing is a genuine required-check conclusion on the previous head, and a
 rollup on a superseded head is never reported. See the
-[ChatGPT Work route](../../../directives/cloud-environment-routing.md#chatgpt-work-cloud-profile)
+[ChatGPT Work route](../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
 or the
 [Claude cloud route](../../../claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0),
 whichever the environment classification selected.

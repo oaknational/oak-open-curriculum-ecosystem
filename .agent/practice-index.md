@@ -30,7 +30,7 @@ lineage by transplant on 2026-09-12.
 | [orientation.md](directives/orientation.md)                                 | Grounding before acting                                      |
 | [agent-collaboration.md](directives/agent-collaboration.md)                 | Multi-seat collaboration doctrine                            |
 | [user-collaboration.md](directives/user-collaboration.md)                   | Working with the owner                                       |
-| [cloud-environment-routing.md](directives/cloud-environment-routing.md)     | Cloud-session routing                                        |
+| [cloud-environment-routing.md](./skills/references/cloud-environment-routing.md)     | Cloud-session routing                                        |
 | [schema-first-execution.md](directives/schema-first-execution.md)           | Types flow from the OpenAPI schema                           |
 | [editorial-tone.md](directives/editorial-tone.md)                           | The outward editorial voice and its scope                    |
 

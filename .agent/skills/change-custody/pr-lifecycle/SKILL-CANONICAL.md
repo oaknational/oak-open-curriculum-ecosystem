@@ -7,7 +7,7 @@ description: "Take a pull request from before opening to merged: description, re
 # PR Lifecycle
 
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
-> from the listing. See `.agent/reference/operating-procedure-skills.md`.
+> from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
 ## Applicability
 
@@ -174,7 +174,7 @@ into the permanent record):
    CI as the gate and names the in-session validation it keeps). The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
-   [`cloud-environment-routing.md`](../../../directives/cloud-environment-routing.md#chatgpt-work-cloud-profile)
+   [`cloud-environment-routing.md`](../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
    routes it (the configured credential, `HUSKY=0`, no pnpm and no bot
    minting). Every other push goes by the transport the estate's identity
    contract names (the same rule, §Action): where that is a bot,

@@ -126,7 +126,7 @@ ruling it commits and pushes without them, opens a draft pull request at
 once, and treats CI's gates on that pull request as the verdict. It checks
 the branch, the staged files and the commit message by hand before it
 commits, because CI checks none of those, and it does not merge
-([the cloud routing](../../.agent/directives/cloud-environment-routing.md)).
+([the cloud routing](../../.agent/skills/references/cloud-environment-routing.md)).
 
 **Review on the pull request.** This is separate from the specialist reviewers
 above, who read work during a session. A review on the pull request, by a
