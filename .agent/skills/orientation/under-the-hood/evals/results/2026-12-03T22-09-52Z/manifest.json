@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.3.0",
+  "started_at": "2026-12-03T22:09:52.611Z",
+  "repo_head": "2fe63079934509c8ae64537ee586ab1a6349917c",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-under-the-hood",
+  "canonical_dir": ".agent/skills/orientation/under-the-hood",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "3d2406d4bad1a1abd1c6010f86228492701dfe79"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "abfb38f74266a2c2a02a95acdeed8f330dd9c4a8"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "49ed1c04a6fcada98e2429d8d2d55580c11bfe6a"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "1842f78c1fd16eec66a205cc24c6c59f91045a40"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-fires",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-fires",
+        "trigger-11-silent",
+        "trigger-12-silent",
+        "trigger-13-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-fires",
+        "trigger-08-fires",
+        "trigger-09-fires"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "1.2"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 1.2370341999999999,
+      "claudeVersion": "2.1.336",
+      "partial": true
+    }
+  ]
+}

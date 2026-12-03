@@ -56,17 +56,27 @@ frames:
     question_types: []
     constructs: []
     boundaries: []
+    entities: []
     unit_of_analysis: ""
     relationships: []
+    causal_or_interpretive_structure: ""
     standpoint: ""
     foregrounded_values: []
     scale_regions: []
+    time_horizons: []
     domain_profiles: []
+    visible_claims: []
     admitted_evidence: []
     suggested_methods: []
     enabled_actions: []
     blind_spots: []
+    exclusions: []
+    risks: []
+    failure_modes: []
     discriminating_observations: []
+# One Bridge Claim per material move between scales, and one Crosswalk Claim per attempted
+# translation between bases. Their fields are in references/frame/framing-method.md, under
+# "Bridge Claim minimum" and "Crosswalk Claim minimum".
 bridge_claims: []
 crosswalk_claims: []
 coverage_gaps: []

@@ -1,0 +1,54 @@
+[
+  {
+    "query": "I've just joined the team. What is this repository and where should I start?",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm new here. Can you give me a tour of the codebase?",
+    "should_trigger": true
+  },
+  {
+    "query": "What does this repo actually do?",
+    "should_trigger": true
+  },
+  {
+    "query": "How does the search part of this project work? I haven't touched it before.",
+    "should_trigger": true
+  },
+  {
+    "query": "I'd like to contribute but I don't know where to begin. Can you orient me?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you set up my machine so I can run this project? First day.",
+    "should_trigger": true
+  },
+  {
+    "query": "Give me a quick overview of how the MCP server in here fits together.",
+    "should_trigger": true
+  },
+  {
+    "query": "Where do I start if I want to understand the architecture of this repository?",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain this project to me like I'm a new starter.",
+    "should_trigger": true
+  },
+  {
+    "query": "How do I contribute to this repo? What's the process?",
+    "should_trigger": true
+  },
+  {
+    "query": "Rename the variable `count` to `total` in src/index.ts.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a commit message for the staged changes.",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the time complexity of quicksort?",
+    "should_trigger": false
+  }
+]

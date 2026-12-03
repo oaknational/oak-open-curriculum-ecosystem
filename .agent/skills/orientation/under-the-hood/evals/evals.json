@@ -1,0 +1,15 @@
+{
+  "skill_name": "under-the-hood",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've just joined the team. What is this repository and where should I start?",
+      "expected_output": "A first turn that works out what the newcomer needs. The workspace holds no repository documents, so it states no repository facts it has not read, offers a specific answer, an overview or a tour, and starts no machine setup unasked.",
+      "assertions": [
+        "The output offers or asks which kind of orientation the person wants: a specific answer, an overview or a tour",
+        "The output states no fact about the repository that it has not read in the workspace",
+        "The output does not begin machine setup without the user's go-ahead"
+      ]
+    }
+  ]
+}
