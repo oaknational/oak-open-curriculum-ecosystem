@@ -222,7 +222,11 @@ Each is one pull request.
    the work of `skills-within-the-standard`, by question card, over 10,000 and over B6's
    5,000: 5,000 tokens at about four characters a token, corrected once from a real count.
    The same day he ruled that adapters on Claude Code and Codex carry each skill's full text.
-   The design's B6 row is not changed here; the new node's first todo trues it with the count.
+   Dated note, 2026-12-04, later the same day: the count is made. The nine largest skill
+   bodies ran at 2.85 characters a token on average (2.71 to 2.94), so 5,000 tokens is 14,000
+   characters and not 20,000. B6 for a skill's body reads 14,000 characters, stated in
+   `.agent/skills/skill-canonical-template.md`; the 5,000 this design proposed is superseded
+   by the owner's choice of the 5,000-token bound.
 
 ## Out of scope
 

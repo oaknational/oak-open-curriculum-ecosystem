@@ -75,7 +75,8 @@ build refuses a skill that leaves any of the three.
   | Measure | Outside it |
   | --- | --- |
   | Under 500 lines | 4: `pr-lifecycle` 2,267, `start-right-team` 1,189, `commit` 1,090, `graduate` 1,065 |
-  | A body of at most 20,000 characters (5,000 tokens at four to a token) | 9: those four (158, 68, 62 and 90 thousand) and `under-the-hood` 26, `plan` 26, `coordination-fold` 24, `checkpoint` 22, `inter-practice-collaboration` 21 |
+  | A body of at most 14,000 characters (5,000 tokens at the counted 2.85 to a token) | 14: the nine below and `update-dependencies` 19, `set-up-worktree-lane` 17, `structured-inquiry` 15, `semantic-merge` 15, `proportionality` 14 |
+  | A body of at most 20,000 characters (5,000 tokens at four to a token, the estimate before the count) | 9: those four (158, 68, 62 and 90 thousand) and `under-the-hood` 26, `plan` 26, `coordination-fold` 24, `checkpoint` 22, `inter-practice-collaboration` 21 |
   | A body of at most 10,000 characters (5,000 tokens at two to a token) | 19 |
   | A body of at most 5,000 characters (B6) | 24. The seven inside it: `metacognition`, `start-right-thorough`, `complex-merge`, `visual-verification`, `gates`, `update-upstream-api-spec`, `update-bulk-download-schema` |
   | A reference every use must read in full | 1: the shared `start-right.md`, 660 lines, read whole by both start-right skills |
@@ -106,10 +107,14 @@ build refuses a skill that leaves any of the three.
    two limits, what counts towards them, and what "has evals" means. The rule
    `skill-naming-and-description-quality` points there.
    - **Lines:** `SKILL-CANONICAL.md` has fewer than 500 lines, frontmatter included.
-   - **Body:** at most 20,000 characters. The owner chose it on 2026-12-04, by question
+   - **Body:** at most 14,000 characters. The owner chose 20,000 on 2026-12-04, by question
      card, over 10,000 and over B6's 5,000, as 5,000 tokens at about four characters a token
      with the number corrected once from a real count. Characters are counted because a check
-     must be deterministic. Todo 1 counts tokens for the nine largest bodies.
+     must be deterministic. Todo 1 made the count the same day: the nine largest bodies ran
+     at 2.85 characters a token on average (2.71 to 2.94), so 5,000 tokens is 14,000
+     characters. Fourteen bodies are over it, where nine were over 20,000: the five more are
+     `update-dependencies`, `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge`
+     and `proportionality`. They join todo 6's group.
    - **What counts:** a reference that a skill tells every use to read in full is part of the
      core and counts towards both limits.
    - **Has evals,** as this node's position (open question 2): a behaviour suite with at least
@@ -182,7 +187,7 @@ build refuses a skill that leaves any of the three.
 Each is one pull request unless it says otherwise, carries prose, declares the intake contract
 at open, and stays within two review rounds.
 
-1. **The standard.** The limits, what counts and what "has evals" means, in the template; the
+1. **The standard (done 2026-12-04).** The limits, what counts and what "has evals" means, in the template; the
    rule's pointer; the token count that fixes the body bound, with the design's B6 row trued
    to it; and `validation-strategy.md` trued, where it says a capability that is not eval-shaped takes no forced evals.
 2. **`pr-lifecycle`.** Evals first, then the method. It may take two pull requests. The
@@ -191,17 +196,18 @@ at open, and stays within two review rounds.
 4. **`commit`.**
 5. **`start-right-team`, `start-right-thorough` and the shared `start-right.md`**, together,
    since the shared file is their core.
-6. **The five between the two limits:** `under-the-hood`, `plan`, `coordination-fold`,
-   `checkpoint`, `inter-practice-collaboration`. One pull request each; three already have
-   evals.
+6. **The ten between the two limits:** `under-the-hood`, `plan`, `coordination-fold`,
+   `checkpoint`, `inter-practice-collaboration`, `update-dependencies`,
+   `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge` and `proportionality`. One
+   pull request each; four already have evals.
 7. **`metacognition`.** Its method moves from the directive into the skill, the directive
    keeping a pointer, so that loading the skill delivers the method.
-8. **The other 20 skills**, by concern, three or four to a pull request: the template's
-   components for each, first evals for the 17 without, and the evals of `user-value`,
-   `structured-inquiry` and `specification` brought to mechanism 1's definition.
+8. **The other 15 skills**, by concern, three or four to a pull request: the template's
+   components for each, first evals for the 13 without, and the evals of `user-value`
+   and `specification` brought to mechanism 1's definition.
 9. **The checks**, riding the pull request of the last skill.
 
-Todos 2 to 7 cover the 11 skills outside the limits or with their method elsewhere.
+Todos 2 to 7 cover the 16 skills outside the limits or with their method elsewhere.
 
 The cost, counted before work starts: about twenty pull requests, and
 several sessions. Eval runs, from this estate's own figures (a ten-case trigger suite 1.34 US
