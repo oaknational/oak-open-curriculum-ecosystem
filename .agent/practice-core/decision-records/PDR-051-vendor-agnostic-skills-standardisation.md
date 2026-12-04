@@ -99,7 +99,11 @@ Only two adapter surfaces are emitted, regardless of platform count:
 
 Adapter directories use the documented discovery filename (`SKILL.md`).
 Adapter frontmatter satisfies the spec's `name`-matches-directory rule
-locally. Adapter bodies contain only the canonical-read instruction.
+locally. Adapter bodies carry the canonical skill's body: the
+generator copies it, re-points its relative links from the adapter's
+directory and marks it as generated, and a check recomputes every
+copy (PDR-009, amendment of 2026-12-04, which replaced "Adapter bodies
+contain only the canonical-read instruction").
 
 Other vendor-specific skill paths (`.cursor/skills/`, `.gemini/skills/`,
 `.codex/skills/`, etc.) are **not** emitted. Their platforms read the

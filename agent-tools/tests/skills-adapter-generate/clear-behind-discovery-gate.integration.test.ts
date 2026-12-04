@@ -2,9 +2,9 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { adapterStubPointerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import { generateAdapters } from '../../src/skills-adapter-generate/generator';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import {
   cleanupSandboxes,
   makeRepoDir,
@@ -14,7 +14,7 @@ import {
 } from './test-helpers/skills-repo-sandbox';
 
 /** A structurally genuine Practice projection stub. */
-const PROJECTION_STUB = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (Claude Code)\n\n${adapterStubPointerLine('commit/SKILL-CANONICAL.md')}\n`;
+const PROJECTION_STUB = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (Claude Code)\n\n${earlierStubPointerLine('commit/SKILL-CANONICAL.md')}\n`;
 
 /** A valid canonical, so a run that includes one is discovery-complete. */
 const CANONICAL = `---\nname: commit\ndescription: Commit workflow.\n---\n\n# Commit\n\nBody.\n`;

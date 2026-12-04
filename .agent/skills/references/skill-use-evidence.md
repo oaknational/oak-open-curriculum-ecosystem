@@ -41,7 +41,7 @@ corrected by the next run.
 | `how` | `command` and `mention` (the owner named it), `call` (the agent invoked it), `read` (the agent opened its text with the read tool), `shell` (a shell command named its path) |
 | `when` | On an owner's ask: `first` prompt, first prompt `after-compaction`, or `later` |
 | `prompted` | On a call: the owner had named the skill in that turn |
-| `text_read` | On an ask or a call: the agent opened the skill's text in that stretch of the session, between two compactions. A shell command counts only when it prints the file (`cat`, `sed`, `head` and the like) |
+| `text_read` | On an ask or a call: the skill's text reached the agent in that stretch of the session, between two compactions, because the agent opened it or the platform delivered it (at load, or handed back after a compaction). A shell command counts only when it prints the file (`cat`, `sed`, `head` and the like), and an adapter that held only a pointer to the text never counts, delivered or read |
 | `authoring` | On a read: the session was also editing the skill |
 
 ## Reading a line

@@ -7,6 +7,10 @@
  * by a folder: below a skills root (`.agent/skills/`, `.agents/skills/` or
  * `.claude/skills/`) the first path segment that is a current skill's leaf id,
  * with or without the prefix, is that skill, whatever folders stand before it.
+ * A path below `.agent/skills/` is into the skill's canonical folder; one
+ * below the other two roots is into an adapter folder, whose file may hold
+ * the skill's text or only the old pointer to it, so a read of it shows the
+ * text only when what came back was the text (`text-held.ts`).
  * A skill keeps its leaf id when it moves between concerns, so a path written
  * before a move still names it; leaf ids are unique across the estate.
  *
@@ -75,7 +79,18 @@ export function skillNamed(population: SkillPopulation, name: string): NamedSkil
  * A skills root that starts a path segment, and the path below it: up to
  * white space, a quote or a shell operator.
  */
-const PATH_BELOW_SKILLS_ROOT = /(?<!\w)\.(?:agents|agent|claude)\/skills\/([^\s"'`|;&<>()]*)/gu;
+const PATH_BELOW_SKILLS_ROOT = /(?<!\w)\.(agents|agent|claude)\/skills\/([^\s"'`|;&<>()]*)/gu;
+
+/** The root the canonical skill folders stand below; the other roots hold adapters. */
+const CANONICAL_ROOT = 'agent';
+
+/** The skills a call showed files of, by where the files stand. */
+export interface SkillsShown {
+  /** The skills whose canonical folder a path points into. */
+  readonly fromCanonical: readonly string[];
+  /** The skills whose adapter folder a path points into, and no canonical path does. */
+  readonly fromAdapter: readonly string[];
+}
 
 /** The folders inside a skill's folder that record its evaluation and its use, and are no part of its text. */
 const NOT_SKILL_TEXT: ReadonlySet<string> = new Set(['evals', 'logs']);
@@ -89,14 +104,39 @@ const NOT_SKILL_TEXT: ReadonlySet<string> = new Set(['evals', 'logs']);
  *   `evals` or `logs` folder is not a path into the skill.
  */
 export function skillsInPaths(population: SkillPopulation, text: string): readonly string[] {
-  const found = new Set<string>();
+  return [...new Set(pathsIn(population, text).map((path) => path.id))];
+}
+
+/** Each path into a current skill's folder, in the order met: the skill, and whether the folder is the canonical one. */
+function pathsIn(
+  population: SkillPopulation,
+  text: string,
+): readonly { readonly id: string; readonly canonical: boolean }[] {
+  const paths: { readonly id: string; readonly canonical: boolean }[] = [];
   for (const match of text.matchAll(PATH_BELOW_SKILLS_ROOT)) {
-    const id = skillInSegments(population, (match[1] ?? '').split('/'));
+    const id = skillInSegments(population, (match[2] ?? '').split('/'));
     if (id !== undefined) {
-      found.add(id);
+      paths.push({ id, canonical: match[1] === CANONICAL_ROOT });
     }
   }
-  return [...found];
+  return paths;
+}
+
+/**
+ * The skills whose files the paths in a text point at, by where the files stand.
+ *
+ * @param population - The current skills.
+ * @param text - A file path, or the part of a shell command that prints files.
+ * @returns Each skill once: under its canonical folder when any path points
+ *   there, and otherwise under its adapter folder.
+ */
+export function skillsShownInPaths(population: SkillPopulation, text: string): SkillsShown {
+  const paths = pathsIn(population, text);
+  const fromCanonical = new Set(paths.filter((path) => path.canonical).map((path) => path.id));
+  const fromAdapter = new Set(
+    paths.filter((path) => !fromCanonical.has(path.id)).map((path) => path.id),
+  );
+  return { fromCanonical: [...fromCanonical], fromAdapter: [...fromAdapter] };
 }
 
 /**
@@ -129,18 +169,18 @@ const COMMAND_SEPARATOR = /\|\||&&|[|;&\n]/u;
  *
  * @param population - The current skills.
  * @param command - A shell command line.
- * @returns Each such skill's id once, in the order met.
+ * @returns Each such skill once, by where the printed files stand.
  */
-export function skillsPrintedBy(population: SkillPopulation, command: string): readonly string[] {
-  const found = new Set<string>();
+export function skillsPrintedBy(population: SkillPopulation, command: string): SkillsShown {
+  const printing: string[] = [];
   for (const simple of command.split(COMMAND_SEPARATOR)) {
     const words = simple.trim().split(/\s+/u);
     const program = words.find((word) => !/^\w+=/u.test(word)) ?? '';
     if (CONTENT_PRINTERS.has(program.slice(program.lastIndexOf('/') + 1))) {
-      skillsInPaths(population, simple).forEach((skill) => found.add(skill));
+      printing.push(simple);
     }
   }
-  return [...found];
+  return skillsShownInPaths(population, printing.join('\n'));
 }
 
 /** The skill the first naming segment names, unless the segment after it is not skill text. */

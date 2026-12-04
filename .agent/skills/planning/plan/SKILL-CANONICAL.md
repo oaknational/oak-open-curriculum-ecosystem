@@ -86,14 +86,14 @@ definition only at a consequential gap.
    ambiguity (2026-03-09).
 
 2. Read the directives:
-   - `../../../directives/principles.md`
-   - `../../../directives/testing-strategy.md`
-   - `../../../directives/validation-strategy.md`
+   - `.agent/directives/principles.md`
+   - `.agent/directives/testing-strategy.md`
+   - `.agent/directives/validation-strategy.md`
 
 3. Read the estate contract and templates:
-   - `../../../plans/plan-node-schema.md` (the contract)
-   - `../../../plans/templates/README.md` (one template per node type)
-   - `../../../plans/impact-areas.md` (the closed registry)
+   - `.agent/plans/plan-node-schema.md` (the contract)
+   - `.agent/plans/templates/README.md` (one template per node type)
+   - `.agent/plans/impact-areas.md` (the closed registry)
 
 4. Resolve discoverable unknowns before asking the owner. Search the
    repo, relevant plans, ADRs/PDRs, vendor docs or CLIs, and existing
@@ -127,7 +127,7 @@ A delivery node is one step of a lane, never the lane: a node reframed as
 them (2026-09-02).
 
 Copy the skeleton from the matching template in
-[`../../../plans/templates/README.md`](../../../plans/templates/README.md),
+[`.agent/plans/templates/README.md`](../../../plans/templates/README.md),
 fill it, delete the guidance text.
 
 ## Born-Sketch Ratification

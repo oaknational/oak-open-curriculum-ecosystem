@@ -2,6 +2,7 @@ import { sep } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { carriedBodyMarkerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import type { CarriageReadFs, FsRead } from '../../src/skills-adapter-generate/carriage-fs';
 import { checkAdapters, type CheckerFs } from '../../src/skills-adapter-generate/checker';
 import { findStaleProjectionEntries } from '../../src/skills-adapter-generate/projection-roots';
@@ -95,5 +96,49 @@ describe('findStaleProjectionEntries — the cannot-classify arm', () => {
 
     expect(result.stale).toEqual([]);
     expect(result.refused.some((message) => /EACCES/.test(message))).toBe(true);
+  });
+});
+
+/**
+ * Seam fake modelling one readable entry at the Claude projection root; every
+ * other read models an empty, healthy tree.
+ */
+function makeOneEntryFs(entryName: string, skillFileText: string): CarriageReadFs {
+  const skillFilePath = `/repo/.claude/skills/${entryName}/SKILL.md`;
+  return {
+    ...makeUnreadableStubFs(skillFilePath),
+    async listSubdirectoryNames(path) {
+      return ok(posixPath(path).endsWith('/.claude/skills') ? [entryName] : []);
+    },
+    async readFileBytesOrUndefined(path) {
+      return ok(
+        posixPath(path) === skillFilePath ? new TextEncoder().encode(skillFileText) : undefined,
+      );
+    },
+  };
+}
+
+describe('findStaleProjectionEntries — a Claude adapter that carries its skill’s body', () => {
+  const carried = `---\nname: oak-gone\ndescription: A skill.\n---\n\n${carriedBodyMarkerLine('gone/SKILL-CANONICAL.md')}\n\n# Gone\n\nThe whole method.\n`;
+
+  it('is stale once its canonical is gone: the marker keeps it in the sweep’s reach', async () => {
+    const sweep = await findStaleProjectionEntries({
+      repoRoot: '/repo',
+      projections: [{ canonicalRef: 'kept/SKILL-CANONICAL.md', expectedName: 'oak-kept' }],
+      fs: makeOneEntryFs('oak-gone', carried),
+    });
+
+    expect(sweep.failures).toEqual([]);
+    expect(sweep.stale.map(posixPath)).toEqual(['/repo/.claude/skills/oak-gone']);
+  });
+
+  it('is not stale while its canonical is still projected under that name', async () => {
+    const sweep = await findStaleProjectionEntries({
+      repoRoot: '/repo',
+      projections: [{ canonicalRef: 'gone/SKILL-CANONICAL.md', expectedName: 'oak-gone' }],
+      fs: makeOneEntryFs('oak-gone', carried),
+    });
+
+    expect(sweep.stale).toEqual([]);
   });
 });

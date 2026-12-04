@@ -6,10 +6,8 @@ import {
   renderAdapter,
 } from '../../src/skills-adapter-generate/adapter-render';
 import { parseAdapterStubPointer } from '../../src/skills-adapter-generate/adapter-stub';
-import {
-  parseFrontmatter,
-  type ParsedCanonical,
-} from '../../src/skills-adapter-generate/discovery';
+import { parseFrontmatter } from '../../src/skills-adapter-generate/canonical-document';
+import { type ParsedCanonical } from '../../src/skills-adapter-generate/discovery';
 
 const sampleCanonicalSkill = `---
 name: start-right-quick
@@ -217,6 +215,7 @@ describe('renderAdapter spec-portable pass-through', () => {
     },
     canonicalPath: '/repo/.agent/skills/cognition/worked-example/SKILL-CANONICAL.md',
     canonicalFilename: 'SKILL-CANONICAL.md',
+    body: '\n# Worked Example\n\nThe method.\n',
   };
 
   it.each(['claude', 'agents'] as const)(

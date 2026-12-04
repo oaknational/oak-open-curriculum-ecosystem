@@ -1,5 +1,6 @@
 import { posix } from 'node:path';
 
+import { INLINE_LINK, isRelativePath, splitFragment } from '../core/markdown-inline-links.js';
 import type { PluginSkill, ProjectedFile } from './project.js';
 
 /**
@@ -38,29 +39,8 @@ export interface SourcedFile {
   readonly sourcePath: string;
 }
 
-/** An inline markdown link's target: `](target)`, the target free of `)` and whitespace. */
-const INLINE_LINK = /\]\(([^)\s]+)\)/gu;
-
 /** A path inside a skill's references: the skill's canonical directory and the path below its first `references/`. */
 const REFERENCE_PATH = /^(?<skillDir>.+?)\/references\/(?<rest>.+)$/u;
-
-/** Whether a link target is a relative path this projector may rewrite: no scheme, not absolute, not a bare fragment, not angle-bracketed. */
-function isRelativePath(target: string): boolean {
-  return (
-    !target.startsWith('#') &&
-    !target.startsWith('/') &&
-    !target.startsWith('<') &&
-    !target.includes('://')
-  );
-}
-
-/** A link target split at its fragment, the `#` kept with the fragment. */
-function splitFragment(target: string): { readonly path: string; readonly fragment: string } {
-  const hash = target.indexOf('#');
-  return hash === -1
-    ? { path: target, fragment: '' }
-    : { path: target.slice(0, hash), fragment: target.slice(hash) };
-}
 
 /** The canonical directory and the path below its `references/` a resolved path names; nothing when it is no reference. */
 function referenceOf(

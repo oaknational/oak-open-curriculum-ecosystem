@@ -5,7 +5,9 @@
  * Lines in, use lines out. The scan reads a record once, front to back, and
  * yields a line for each use of a current skill: an owner's typed command or
  * mention, an agent's call, and a read or a shell command over a skill's
- * text. A name that carries the estate's prefix and is no skill now is
+ * text. Text the platform delivered for a loaded skill, and what a tool call
+ * returned, yield no line: they settle whether a skill's text was held. A
+ * name that carries the estate's prefix and is no skill now is
  * counted by name and yields no line. The steps and what they decide are in
  * `session-scan-state.ts`.
  *
@@ -17,6 +19,7 @@
  */
 
 import { compareText } from './compare-text.js';
+import { skillTextsDeliveredBy, toolResultsOf } from './delivered-text.js';
 import {
   isCompactionBoundary,
   ownerPromptText,
@@ -35,6 +38,7 @@ import {
   type ScanState,
 } from './session-scan-state.js';
 import { takeToolUse } from './session-scan-tools.js';
+import { takeDeliveredText, takeResult } from './text-held.js';
 
 export type { ScanContext } from './session-scan-state.js';
 
@@ -117,6 +121,12 @@ function takeEntry(state: ScanState, entry: Entry): void {
     takeCompaction(state);
     return;
   }
+  skillTextsDeliveredBy(entry).forEach((delivered) => {
+    takeDeliveredText(state.held, state.context.population, delivered);
+  });
+  toolResultsOf(entry).forEach((result) => {
+    takeResult(state.held, state.context.population, result);
+  });
   toolUsesOf(entry).forEach((use) => {
     takeToolUse(state, at, use, 'agent');
   });

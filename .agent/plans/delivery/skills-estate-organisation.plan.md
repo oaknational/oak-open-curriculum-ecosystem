@@ -17,7 +17,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-03
+last_updated: 2026-12-04
 ---
 
 # Skills-estate organisation
@@ -717,6 +717,7 @@ The owner's rulings on four questions put to him, 2026-12-04:
 | Question | Ruling |
 | --- | --- |
 | Should the generated Claude adapters carry each skill's full text, not a pointer? | "Yes, all skills" |
+| Which platforms, and what do their adapters carry? (owner, in session, the same day) | "We should reduce the target platforms to cover Claude and Codex, and in both cases we should use the full text not pointers" |
 | Should a hook also write a line at the moment of use? | "Scan only" |
 | Should a pass have a standing spend allowance for eval runs? | "Remove the price based constraint, I never asked for it, it was an invention of a session, later adopted as my requirement" |
 | Should a named composition be drafted for each recurring stack of skills? | "Write both as drafts, but in my experience the agent does not invoke the second layer of skills, so it becomes actively damaging. We will need evals, analysis, tuning and proof before accepting this" |
@@ -998,11 +999,12 @@ mean it has become ceremony and is redesigned.
 | First | This amendment; the tool with its tests; the walker rule; the eval hash exclusion; the ignore line |
 | Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change: the first eval suite for `checkpoint`, its trigger cases rewritten from the owner's real phrasings. The change named here before the asks were read in full was trigger cases for `user-value` and `free-play`; the owner's asks for those two turned out to be stacked step-back and compaction requests, not moments their descriptions should match, and they feed the fifth row instead |
 | Third | A reader for Codex session records, writing the same lines |
-| Fourth | The adapter change the owner ruled on: Claude adapters generated with the canonical body inside them, and the matching change to PDR-009 put to him for approval. Its test is the second row of the hand-pass table reading zero |
+| Fourth | The adapter change the owner ruled on: the adapters on both surfaces (`.claude/skills` for Claude Code, `.agents/skills` for Codex) generated with the canonical body inside them, and the matching changes to PDR-009 and PDR-051 put to him for approval. Its test is the second row of the hand-pass table reading zero for every skill whose method is in its own file; a skill whose method is in a file it links to still needs that read, which `skills-within-the-standard` cures. The earlier conservation clauses of this plan that hold adapters byte-identical speak of the pointer adapters of their date |
 | Fifth | Two compositions as drafts, not for acceptance: the step-back review and the preparation for compaction or handoff. Each is written so that it does not depend on the session invoking a second layer of skills, which the owner has seen fail, and each comes with evals that show whether every member's text was read. Acceptance waits on that proof |
 
 Outside this work: a hook, by the owner's ruling; records from Cursor or
-Gemini, which held no session in this repository in the month measured;
+Gemini, which held no session in this repository in the month measured
+and whose files the owner has approved removing, as its own pull request;
 evals for the other skills that have none, beyond cases a pass yields;
 sub-agent definitions and rules, which can take the same loop later.
 

@@ -493,7 +493,8 @@ this way produces cleaner boundaries and simpler classification.
   properly and use the pnpm workspace dependency graph. Any
   discovered symlinks must be removed immediately as highest
   priority. Platform adapters (`.claude/`, `.cursor/`, `.agents/`)
-  must be real files — thin pointers to canonical content — not
+  must be real files — thin pointers to canonical content, or
+  generated copies of it — not
   symlinks. pnpm's own `node_modules` symlinks are managed by
   pnpm and are not in scope.
 - **No shims, no hacks, no workarounds** — Do it properly or do

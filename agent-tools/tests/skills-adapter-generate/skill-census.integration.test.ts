@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { adapterStubPointerLine } from '../../src/skills-adapter-generate/adapter-stub';
+import { carriedBodyMarkerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import {
   practiceSkillPermissionIssues,
   type CensusFs,
 } from '../../src/validators/portability/skill-census';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import {
   cleanupSandboxes,
   removeRepoPath,
@@ -15,7 +16,7 @@ import {
 } from './test-helpers/skills-repo-sandbox';
 
 const stub = (title: string, pointer: string): string =>
-  `---\nname: x\ndescription: y\n---\n\n# ${title} (Claude Code)\n\n${adapterStubPointerLine(pointer)}\n`;
+  `---\nname: x\ndescription: y\n---\n\n# ${title} (Claude Code)\n\n${earlierStubPointerLine(pointer)}\n`;
 
 /** A real-path resolver that answers every path as itself, so the root guard passes. */
 const passesRootGuard = async (path: string) => ({ kind: 'ok', value: path }) as const;
@@ -33,6 +34,21 @@ describe('practiceSkillPermissionIssues over a real filesystem', () => {
       stub('Commit', 'commit/SKILL-CANONICAL.md'),
     );
     writeRepoFile(root, '.claude/skills/clerk/SKILL.md', '# Clerk\n\nVendor body, no marker.\n');
+
+    const issues = await practiceSkillPermissionIssues(root, []);
+
+    expect(issues).toStrictEqual([
+      '.claude/settings.json: Claude skill adapter "oak-commit" has no Skill(oak-commit) entry in permissions.allow',
+    ]);
+  });
+
+  it('censuses a Claude adapter that carries its skill’s body', async () => {
+    const root = sandboxRepo();
+    writeRepoFile(
+      root,
+      '.claude/skills/oak-commit/SKILL.md',
+      `---\nname: x\ndescription: y\n---\n\n${carriedBodyMarkerLine('commit/SKILL-CANONICAL.md')}\n\n# Commit\n\nThe whole method, with [a link](../../../.agent/rules/a-rule.md).\n`,
+    );
 
     const issues = await practiceSkillPermissionIssues(root, []);
 

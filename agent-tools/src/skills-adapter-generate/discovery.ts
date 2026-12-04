@@ -20,19 +20,17 @@
  *
  * The frontmatter CONTRACT — the Agent Skills schema, what it strips, and
  * the spec-portable slice both adapter surfaces carry — lives in
- * `canonical-frontmatter.ts`; this module owns the walk and the seam.
+ * `canonical-frontmatter.ts`, and where a canonical's frontmatter ends and
+ * its body begins in `canonical-document.ts`; this module owns the walk and
+ * the seam.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
-import { parse as parseYaml } from 'yaml';
 
-import {
-  validateAgentSkillsFrontmatter,
-  type CanonicalFrontmatter,
-  type FrontmatterRead,
-} from './canonical-frontmatter.js';
+import { canonicalBody, parseFrontmatter } from './canonical-document.js';
+import { type CanonicalFrontmatter } from './canonical-frontmatter.js';
 import {
   SHARED_REFERENCES_DIRECTORY,
   walkSkillTree,
@@ -50,6 +48,9 @@ export interface ParsedCanonical {
   readonly frontmatter: CanonicalFrontmatter;
   readonly canonicalPath: string;
   readonly canonicalFilename: string;
+  /** The text below the frontmatter block, as written: what each
+   * adapter carries (`adapter-render.ts`). */
+  readonly body: string;
 }
 
 /** Filesystem seam so unit tests can pass a deterministic in-memory map. */
@@ -202,6 +203,7 @@ async function parseCanonicalAt(
     frontmatter: read.value,
     canonicalPath,
     canonicalFilename: CANONICAL_FILENAME,
+    body: canonicalBody(text),
   });
 }
 
@@ -215,36 +217,4 @@ function duplicateLeafIds(canonicals: readonly ParsedCanonical[]): readonly stri
     seen.add(canonical.id);
   }
   return duplicates;
-}
-
-/**
- * Extract the leading YAML frontmatter block from a markdown file body and
- * validate it against the Agent Skills frontmatter schema
- * (`canonical-frontmatter.ts`, which owns the contract and documents what
- * it admits, strips, and refuses).
- *
- * Every refusal carries a REASON — no frontmatter fence, unreadable YAML,
- * or a field the specification does not admit — because the operator-facing
- * end of this path is a CLI line naming what to fix. The generator and the
- * drift checker both fail loudly on a refused canonical rather than
- * emitting a projection that disagrees with its source.
- */
-export function parseFrontmatter(text: string): FrontmatterRead {
-  const fenceMatch = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(text);
-  if (fenceMatch === null) {
-    return err('no YAML frontmatter fence');
-  }
-  const yamlBody = fenceMatch[1] ?? '';
-  let parsed: unknown;
-  try {
-    parsed = parseYaml(yamlBody);
-  } catch (error) {
-    // A malformed YAML block is a refusal like any other, never a crash
-    // through the CLI's top-level catch: the operator needs the skill named
-    // alongside the parse error, not a bare YAMLParseError.
-    return err(
-      `unreadable YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`,
-    );
-  }
-  return validateAgentSkillsFrontmatter(parsed);
 }

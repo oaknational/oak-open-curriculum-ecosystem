@@ -1,23 +1,35 @@
 /**
- * Adapter-stub rendering: the byte-exact content and target path of a
- * Practice projection. Split from `generator.ts` (orchestration) so the
- * one place that WRITES the class-recognisable stub shape sits beside
- * nothing else — the shape itself is single-sourced in `adapter-stub.ts`
- * and pinned by `adapter-stub.unit.test.ts`.
+ * Adapter rendering: the byte-exact content and target path of a Practice
+ * projection. Split from `generator.ts` (orchestration) so the one place
+ * that WRITES the class-recognisable adapter shapes sits beside nothing
+ * else — the two marker forms are single-sourced in `adapter-stub.ts` and
+ * pinned by `adapter-stub.unit.test.ts`.
+ *
+ * Both surfaces carry the same thing: the adapter's frontmatter, then the
+ * canonical's whole body under the carried-body marker, its relative links
+ * re-pointed at the canonical tree (`carried-body-links.ts`), so a session
+ * that loads the skill on either surface has its text without a second
+ * read. The canonical is the single source: the carried body is a
+ * generated copy the drift checker compares byte for byte, never a second
+ * place to edit.
  */
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 
 import { Document, isMap, isScalar, Scalar } from 'yaml';
 
-import { adapterStubPointerLine } from './adapter-stub.js';
+import { carriedBodyMarkerLine } from './adapter-stub.js';
 import {
   specPortableFrontmatter,
   type CanonicalFrontmatter,
   type SpecPortableFrontmatter,
 } from './canonical-frontmatter.js';
+import { repointCarriedBodyLinks } from './carried-body-links.js';
 import type { ParsedCanonical } from './discovery.js';
 
 const ADAPTER_FILENAME = 'SKILL.md';
+
+/** Each surface's root directory, relative to the repository root. */
+const SURFACE_ROOTS = { claude: '.claude', agents: '.agents' } as const;
 
 export type AdapterSurface = 'claude' | 'agents';
 
@@ -96,23 +108,27 @@ function quoteStringScalar(node: unknown): void {
   }
 }
 
+/**
+ * The whole adapter file for one canonical on one surface: the adapter's
+ * frontmatter, then the canonical's body as that surface's directory
+ * must link it.
+ *
+ * @param parsed - The canonical, body included.
+ * @param prefix - The owned-skill prefix the projection name carries.
+ * @param surface - Which surface the adapter is for.
+ * @returns The file's exact text.
+ */
 export function renderAdapter(
   parsed: ParsedCanonical,
   prefix: string,
   surface: AdapterSurface,
 ): string {
   const frontmatter = buildAdapterFrontmatter(parsed.frontmatter, prefix, parsed.id);
-  const surfaceLabel = surface === 'claude' ? 'Claude Code' : 'Cross-tool';
-  const body = renderAdapterBody(
-    parsed.id,
-    parsed.relativeDir,
-    surfaceLabel,
-    parsed.canonicalFilename,
-  );
+  const body = renderCarriedBody(parsed, prefix, surface);
   const doc = new Document(frontmatter);
   quoteEmittedStrings(doc);
   const yamlBlock = doc.toString(YAML_EMIT_OPTIONS).trimEnd();
-  return `---\n${yamlBlock}\n---\n\n${body.trimStart()}`;
+  return `---\n${yamlBlock}\n---\n\n${body}`;
 }
 
 export function adapterTargetPath(
@@ -121,8 +137,13 @@ export function adapterTargetPath(
   canonicalId: string,
   surface: AdapterSurface,
 ): string {
-  const surfaceRoot = surface === 'claude' ? '.claude' : '.agents';
-  return join(repoRoot, surfaceRoot, 'skills', `${prefix}${canonicalId}`, ADAPTER_FILENAME);
+  return join(
+    repoRoot,
+    SURFACE_ROOTS[surface],
+    'skills',
+    `${prefix}${canonicalId}`,
+    ADAPTER_FILENAME,
+  );
 }
 
 /**
@@ -157,29 +178,24 @@ export function buildAdapterFrontmatter(
 }
 
 /**
- * The stub body's pointer line is the Practice-projection CLASS MARKER:
- * the sweep, the clear pass, the emission-target guard, and the
- * permission census recognise our projections by parsing it back — built
- * via the one shared definition in `adapter-stub.ts`.
+ * An adapter's body: the carried-body marker as the first line — the
+ * Practice-projection CLASS MARKER the sweep, the clear pass, the
+ * emission-target guard, and the permission census parse back — then the
+ * canonical's body as written, less its leading blank lines, with each
+ * relative link re-pointed from the adapter's directory on this surface at
+ * the file it named from the canonical's. A canonical with no body carries
+ * the marker alone.
  */
-function renderAdapterBody(
-  canonicalId: string,
-  relativeDir: string,
-  surfaceLabel: string,
-  canonicalFilename: string,
+function renderCarriedBody(
+  parsed: ParsedCanonical,
+  prefix: string,
+  surface: AdapterSurface,
 ): string {
-  const title = toTitleCase(canonicalId);
-  return [
-    `# ${title} (${surfaceLabel})`,
-    '',
-    adapterStubPointerLine(`${relativeDir}/${canonicalFilename}`),
-    '',
-  ].join('\n');
-}
-
-function toTitleCase(id: string): string {
-  return id
-    .split('-')
-    .map((part) => (part.length === 0 ? part : `${part[0]?.toUpperCase() ?? ''}${part.slice(1)}`))
-    .join(' ');
+  const marker = carriedBodyMarkerLine(`${parsed.relativeDir}/${parsed.canonicalFilename}`);
+  const body = repointCarriedBodyLinks({
+    body: parsed.body.replace(/^(?:[ \t]*\r?\n)+/u, ''),
+    canonicalDir: posix.join('.agent', 'skills', parsed.relativeDir),
+    adapterDir: posix.join(SURFACE_ROOTS[surface], 'skills', `${prefix}${parsed.id}`),
+  });
+  return body === '' ? `${marker}\n` : `${marker}\n\n${body}`;
 }

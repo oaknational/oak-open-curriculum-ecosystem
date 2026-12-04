@@ -39,6 +39,8 @@ const entrySchema = z.object({
       /** How a queued command was entered: `prompt`, `task-notification`, and others. */
       commandMode: z.string().optional(),
       prompt: z.unknown().optional(),
+      /** On an `invoked_skills` attachment: the loaded skills handed back after a compaction. */
+      skills: z.unknown().optional(),
       origin: z.object({ kind: z.string().optional() }).optional(),
     })
     .optional(),

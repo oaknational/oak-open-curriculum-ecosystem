@@ -26,7 +26,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { parseJsonTextResult } from '../../core/json.js';
 import type { FrontmatterRead } from '../../skills-adapter-generate/canonical-frontmatter.js';
 import type { FsRead } from '../../skills-adapter-generate/carriage-fs.js';
-import { parseFrontmatter } from '../../skills-adapter-generate/discovery.js';
+import { parseFrontmatter } from '../../skills-adapter-generate/canonical-document.js';
 import {
   compileFamilySchemas,
   FAMILY_CONFORMANCE_SCHEMA_REL_PATH,

@@ -6,10 +6,14 @@
  * emits two adapter surfaces per skill:
  *
  *   - `.claude/skills/<prefix><id>/SKILL.md`  — Claude Code adapter
- *   - `.agents/skills/<prefix><id>/SKILL.md`  — cross-tool stub (Codex, Cursor, Gemini)
+ *   - `.agents/skills/<prefix><id>/SKILL.md`  — cross-tool adapter (Codex, Cursor, Gemini)
  *
- * Adapters are stub pointers: their body links back to the canonical, which
- * remains the single source of truth for workflow content. Supporting
+ * Each adapter carries the canonical's whole body below a marker line
+ * naming the canonical, its relative links re-pointed at the canonical tree
+ * from the adapter's own directory. The canonical remains the single source
+ * of truth for workflow content on both surfaces: the carried body is a
+ * generated copy, compared byte for byte by the drift checker and replaced
+ * by the next run. Supporting
  * directories (`scripts/`, `references/`, `assets/` — never `evals/`) are
  * carried beside each adapter as byte-stable copies, and carried copies
  * whose canonical source is gone are pruned — see `carriage.ts`.

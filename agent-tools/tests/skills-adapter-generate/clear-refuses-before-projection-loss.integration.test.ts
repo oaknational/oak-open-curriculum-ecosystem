@@ -2,9 +2,9 @@ import { join, sep } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { adapterStubPointerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import { generateAdapters } from '../../src/skills-adapter-generate/generator';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import {
   cleanupSandboxes,
   repoPathExists,
@@ -22,7 +22,7 @@ const DEPLOY_CANONICAL = `---\nname: deploy\ndescription: Deploy workflow.\n---\
  * (frontmatter + a parenthetical title line + the pointer line), whatever its
  * directory name. */
 const projectionStub = (canonicalRef: string): string =>
-  `---\nname: stub\ndescription: A projection.\n---\n\n# Stub (Claude Code)\n\n${adapterStubPointerLine(canonicalRef)}\n`;
+  `---\nname: stub\ndescription: A projection.\n---\n\n# Stub (Claude Code)\n\n${earlierStubPointerLine(canonicalRef)}\n`;
 
 afterEach(() => {
   cleanupSandboxes();

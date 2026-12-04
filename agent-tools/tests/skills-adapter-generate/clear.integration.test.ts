@@ -2,9 +2,10 @@ import { join, sep } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { adapterStubPointerLine } from '../../src/skills-adapter-generate/adapter-stub';
+import { carriedBodyMarkerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import { clearGeneratedAdapters, type ClearFs } from '../../src/skills-adapter-generate/clear';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import {
   cleanupSandboxes,
   readRepoBytes,
@@ -17,7 +18,10 @@ import {
 
 /** A structurally genuine Practice stub: recognition requires the whole
  * shape (frontmatter, title line, pointer line), not just the marker. */
-const OURS = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (Claude Code)\n\n${adapterStubPointerLine('commit/SKILL-CANONICAL.md')}\n`;
+const OURS = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (Claude Code)\n\n${earlierStubPointerLine('commit/SKILL-CANONICAL.md')}\n`;
+/** A Claude adapter that carries its skill's body: recognised by the marker
+ * on its first body line, whatever the body holds. */
+const OURS_WITH_BODY = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n${carriedBodyMarkerLine('commit/SKILL-CANONICAL.md')}\n\n# Commit\n\nThe whole method.\n`;
 const FOREIGN = '# Clerk\n\nVendor skill body — no derivation marker.\n';
 
 // The product joins with the HOST separator (correct for real fs access);
@@ -83,6 +87,21 @@ describe('clearGeneratedAdapters (in-memory seam)', () => {
       new Set(['/repo/.claude/skills/oak-commit', '/repo/.agents/skills/oak-commit']),
     );
     expect(new Set(removed)).toEqual(reported);
+  });
+
+  it('removes a Claude adapter that carries its skill’s body', async () => {
+    const { fs, removed } = makeClearFs({
+      subdirectories: new Map([['/repo/.claude/skills', ['oak-commit', 'skill-creator']]]),
+      stubs: new Map([
+        ['/repo/.claude/skills/oak-commit/SKILL.md', OURS_WITH_BODY],
+        ['/repo/.claude/skills/skill-creator/SKILL.md', FOREIGN],
+      ]),
+    });
+
+    const result = await clearGeneratedAdapters(repoRoot, fs);
+
+    expect(result.removed?.map(posixPath)).toEqual(['/repo/.claude/skills/oak-commit']);
+    expect(removed).toEqual(['/repo/.claude/skills/oak-commit']);
   });
 
   it('collects a projection generated under a previous prefix: the marker recognises it whatever the directory is called', async () => {
