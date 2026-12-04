@@ -44,7 +44,6 @@ const SCANNED_ROOTS: readonly string[] = [
   '.agents',
   '.claude',
   '.codex',
-  '.cursor',
   '.github',
   'agent-tools/docs',
   'docs',
@@ -92,7 +91,6 @@ const HOST_EXCLUDED_ROOTS: readonly string[] = [
   '.agent/analysis/',
   '.agent/plans-backlog-2026-07/',
   '.agent/plans-v0-sketch-2026-07-21/',
-  '.cursor/plans/',
   'docs/architecture/architectural-decisions/',
   // A generated review surface quoting code verbatim, the same class as the reports.
   'docs/governance/model-behaviour-content/',

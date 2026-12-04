@@ -28,9 +28,9 @@ const supportedHookPolicy = {
 
 const documentedSurfaceMatrix = `# Cross-Platform Agent Surface Matrix
 
-| Surface | Cursor | Claude Code | Gemini CLI | GitHub Copilot | Codex | \`.agents/\` |
-| ------- | ------ | ----------- | ---------- | -------------- | ----- | ---------- |
-| **Hooks** | unsupported | \`.claude/settings.json\` (tracked project \`PreToolUse\`) | unsupported | unsupported | unsupported | unsupported |
+| Surface | Claude Code | GitHub Copilot | Codex | \`.agents/\` |
+| ------- | ----------- | -------------- | ----- | ---------- |
+| **Hooks** | \`.claude/settings.json\` (tracked project \`PreToolUse\`) | unsupported | unsupported | unsupported |
 
 Claude Code currently has native \`PreToolUse\` activation for Bash
 commands via the tracked project \`.claude/settings.json\`,

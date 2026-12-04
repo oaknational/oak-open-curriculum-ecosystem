@@ -46,7 +46,7 @@
         "platform": {
           "type": "string",
           "minLength": 1,
-          "description": "Platform identifier: claude-code, cursor, codex, gemini, etc."
+          "description": "Platform identifier: claude-code, codex, or another harness's label."
         },
         "model": {
           "type": "string",

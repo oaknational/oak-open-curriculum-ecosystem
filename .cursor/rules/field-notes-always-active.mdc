@@ -1,6 +1,0 @@
----
-description: Read the distilled notes and the field notes every session and keep the field notes current
-alwaysApply: true
----
-
-Read and follow `.agent/rules/field-notes-always-active.md`.

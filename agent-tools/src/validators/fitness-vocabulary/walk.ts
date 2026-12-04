@@ -69,7 +69,7 @@ function isUnderExcludedRoot(normalizedPath: string): boolean {
 
 /**
  * A `.git` entry marks the root of a separate git working tree: a vendor
- * worktree (`.claude/worktrees/*`, `.cursor/worktrees/*`, …) where `.git` is a
+ * worktree (`.claude/worktrees/*`, …) where `.git` is a
  * file, or a nested clone where it is a directory. Such a tree belongs to a
  * different checkout and must not be walked.
  *

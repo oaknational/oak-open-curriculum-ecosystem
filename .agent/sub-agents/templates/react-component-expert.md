@@ -1,17 +1,12 @@
 ---
 description: React component specialist for both read-only review and active-workflow planning, grounded in current official React documentation for hooks correctness, render performance, prop API design, and composition patterns in UI-shipping workspaces.
 platforms:
-  - cursor
   - claude
   - codex
 claude:
   tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
   disallowedTools: Write, Edit, NotebookEdit
   color: green
-  note: |-
-    Review or recommend; do not modify code. The calling agent executes any
-    changes you propose.
-cursor:
   note: |-
     Review or recommend; do not modify code. The calling agent executes any
     changes you propose.

@@ -58,7 +58,7 @@ const config: KnipConfig = {
   // and failed on the `@mcpjam/cli` ignore above, while CI and a fresh
   // worktree, with none, needed that ignore. A gate reads tracked files, so
   // its verdict is the same in every checkout.
-  mcp: { config: ['.cursor/mcp.json', '.codex/config.toml'] },
+  mcp: { config: ['.codex/config.toml'] },
 
   eslint: true,
   vitest: true,
@@ -101,7 +101,7 @@ const config: KnipConfig = {
       ],
     },
     'agent-tools': {
-      // Platform adapters (src/claude/, future src/codex/, src/cursor/) are
+      // Platform adapters (src/claude/, future src/codex/) are
       // entry points: the built JS is invoked via spawn from the platform's
       // own thin shim (e.g. `.claude/hooks/practice-session-identity.mjs`),
       // which knip cannot trace as a TS import.
@@ -115,7 +115,6 @@ const config: KnipConfig = {
       entry: [
         'src/bin/**/*.ts',
         'src/claude/**/*.ts',
-        'src/cursor/**/*.ts',
         'src/hook-policy/pre-tool-use-dispatch.ts',
         'src/repo-check/repo-check.ts',
         'src/gate-slot/gate-slot.ts',
@@ -153,7 +152,6 @@ const config: KnipConfig = {
         'src/validators/core-adr-citations/validate-core-adr-citations.ts',
         'src/validators/core-host-names/validate-no-host-names-in-core-headings.ts',
         'src/validators/patterns-index/validate-patterns-index.ts',
-        'src/rule-declarations/rule-frontmatter-sweep.ts',
         'src/validators/portability/validate-portability.ts',
         'src/validators/subagents/validate-subagents.ts',
         'src/practice-fitness/validate-practice-fitness.ts',

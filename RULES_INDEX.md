@@ -8,8 +8,8 @@ Before substantive work, read and apply every _relevant_ canonical rule below:
 every `core` row (always loaded; its trigger cell is an em dash) plus every
 `situational` row whose trigger matches the session's work — a situational rule
 loads at its trigger's moment. A trigger is `surface:<name or glob>` (a file
-surface; the rule's own frontmatter `globs` name the patterns, and the Cursor
-adapter attaches by them), `tool:<name>` (a tool call or command class),
+surface; the rule's own frontmatter `globs` name the patterns, and the Claude
+adapter scopes by them), `tool:<name>` (a tool call or command class),
 `session:<shape>` (a session shape known at bootstrap) or `ceremony:<step>` (a
 named workflow step), with an optional gloss after ` — `. Treat the rules as
 behavioural modifiers for the session; follow any pointer a rule makes before
@@ -127,7 +127,7 @@ it by hand.
 | `.agent/rules/source-is-typescript-esm-only.md` | situational | `surface:source-authoring` |
 | `.agent/rules/stage-by-explicit-pathspec.md` | situational | `ceremony:commit` |
 | `.agent/rules/strict-validation-at-boundary.md` | situational | `surface:boundary-data — TypeScript and authored content where external data enters` |
-| `.agent/rules/subagent-practice-core-protection.md` | situational | `surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.claude/rules/**/*,.cursor/rules/**/*` |
+| `.agent/rules/subagent-practice-core-protection.md` | situational | `surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.claude/rules/**/*` |
 | `.agent/rules/tdd-for-refactoring.md` | core | — |
 | `.agent/rules/test-immediate-fails.md` | situational | `surface:test-authoring` |
 | `.agent/rules/third-party-skills-require-security-review.md` | situational | `ceremony:skill-vendoring` |

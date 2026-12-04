@@ -10,13 +10,6 @@ const voterWithTurns = (maxTurns: number) =>
     claude: { tools: 'none', maxTurns, body: 'system-prompt' },
   });
 
-/** The alpha role declaring the given Gemini description. */
-const alphaWithGeminiDescription = (description: string) =>
-  parseSubagentDeclaration('alpha', {
-    description: 'Alpha reviews a.',
-    gemini: { description },
-  });
-
 /** The refusal the voter role gets for the given Claude block. */
 const voterRefusalFor = (claude: Record<string, unknown>) =>
   unwrapErr(parseSubagentDeclaration('voter', { description: 'Voter.', claude }));
@@ -33,13 +26,12 @@ describe('parseSubagentDeclaration', () => {
     });
   });
 
-  it('reads a role with platform deviations and a Gemini block of only declared fields', () => {
+  it('reads a role with platform deviations', () => {
     const value = {
       description: 'Alpha reviews a.',
-      platforms: ['cursor', 'claude', 'codex', 'gemini'],
+      platforms: ['claude', 'codex'],
       claude: { tools: 'inherit', color: 'purple', note: 'Review only.' },
       codex: { effort: 'low', pointerTail: ',\nthen stop.' },
-      gemini: { kind: 'local', tools: ['read_file'], temperature: 0.2, max_turns: 5 },
     };
     expect(parseSubagentDeclaration('alpha', value)).toStrictEqual({
       ok: true,
@@ -50,10 +42,10 @@ describe('parseSubagentDeclaration', () => {
   it('reads a list of variants as a fan-out, each variant whole', () => {
     const variant = {
       name: 'cricket-high',
-      platforms: ['cursor', 'claude'],
+      platforms: ['claude', 'codex'],
       description: 'High.',
       title: 'Cricket — High',
-      cursor: { description: 'Cursor high.', note: 'Cursor prose.' },
+      codex: { description: 'Codex high.', note: 'Codex prose.' },
       claude: { tools: 'Read', model: 'sonnet', effort: 'high', note: 'Claude prose.' },
     };
     expect(parseSubagentDeclaration('cricket', { variants: [variant] })).toStrictEqual({
@@ -103,7 +95,7 @@ describe('parseSubagentDeclaration', () => {
     expect(
       parseSubagentDeclaration('alpha', {
         description: 'Alpha.',
-        platforms: ['cursor'],
+        platforms: ['codex'],
         claude: { color: 'red' },
       }),
     ).toStrictEqual({ ok: false, error: 'alpha: claude: a block for a platform not in platforms' });
@@ -134,27 +126,20 @@ describe('parseSubagentDeclaration', () => {
     );
   });
 
-  it('refuses a remote Gemini kind: the estate renders local agents only', () => {
+  it('refuses a platform the estate renders no adapter for, naming the entry', () => {
     expect(
-      parseSubagentDeclaration('alpha', {
-        description: 'Alpha reviews a.',
-        gemini: { kind: 'remote' },
-      }),
-    ).toStrictEqual({ ok: false, error: 'alpha: gemini.kind: Invalid input: expected "local"' });
-  });
-
-  it('accepts an explicit empty Gemini tools list, the no-tool configuration (the Gemini CLI inherits every tool when the key is absent)', () => {
+      unwrapErr(
+        parseSubagentDeclaration('alpha', {
+          description: 'Alpha.',
+          platforms: ['claude', 'other'],
+        }),
+      ),
+    ).toMatch(/^alpha: platforms\.1: /u);
     expect(
-      parseSubagentDeclaration('alpha', { description: 'Alpha reviews a.', gemini: { tools: [] } }),
-    ).toStrictEqual({
-      ok: true,
-      value: {
-        kind: 'role',
-        name: 'alpha',
-        description: 'Alpha reviews a.',
-        gemini: { tools: [] },
-      },
-    });
+      unwrapErr(
+        parseSubagentDeclaration('alpha', { description: 'Alpha.', other: { note: 'Prose.' } }),
+      ),
+    ).toMatch(/^alpha: /u);
   });
 
   it('reads a Claude turn bound as a positive whole number, refusing zero and a fraction', () => {
@@ -171,16 +156,6 @@ describe('parseSubagentDeclaration', () => {
         codex: { description: 'Alpha on Codex.' },
       }),
     ).toMatchObject({ ok: true, value: { codex: { description: 'Alpha on Codex.' } } });
-  });
-
-  it('reads a Gemini description, the sentence the Gemini adapter carries in place of the role description, refusing one that is not a single line', () => {
-    expect(alphaWithGeminiDescription('Alpha on Gemini.')).toMatchObject({
-      ok: true,
-      value: { gemini: { description: 'Alpha on Gemini.' } },
-    });
-    expect(unwrapErr(alphaWithGeminiDescription('Alpha\non Gemini.'))).toMatch(
-      /^alpha: gemini\.description: /u,
-    );
   });
 
   it('refuses a zero-tool Claude block that names a tool, pads the word, keeps a deny list, or keeps the pointer body a no-tools agent cannot follow, naming the field that breaks it', () => {
@@ -236,11 +211,8 @@ describe('parseSubagentDeclaration', () => {
     });
   });
 
-  it('refuses a multi-line description, a Gemini temperature out of range and a bad variant name', () => {
+  it('refuses a multi-line description and a bad variant name', () => {
     expect(parseSubagentDeclaration('alpha', { description: 'one\ntwo' }).ok).toBe(false);
-    expect(
-      parseSubagentDeclaration('alpha', { description: 'Alpha.', gemini: { temperature: 3 } }).ok,
-    ).toBe(false);
     expect(
       parseSubagentDeclaration('cricket', {
         variants: [{ name: 'Cricket High', platforms: ['claude'], description: 'High.' }],

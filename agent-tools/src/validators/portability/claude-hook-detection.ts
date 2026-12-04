@@ -101,8 +101,8 @@ export function isClaudeHookWiredInText(
  * describes the native Claude Code hook activation.
  *
  * The check requires:
- * - A Hooks table row that mentions `unsupported`, `.claude/settings.json`,
- *   `tracked`, and `PreToolUse`.
+ * - A Hooks table row that mentions `.claude/settings.json`, `tracked`, and
+ *   `PreToolUse`.
  * - The canonical `.agent/hooks/policy.json` path.
  * - The artefact path {@link CLAUDE_HOOK_ARTEFACT}.
  * - The "Policy Spine" section header.
@@ -113,7 +113,7 @@ export function isClaudeHookWiredInText(
  */
 export function surfaceMatrixDescribesClaudeHook(surfaceMatrix: string): boolean {
   const hookRowMatches =
-    /\|\s*\*\*Hooks\*\*\s*\|[^\n]*unsupported[^\n]*\.claude\/settings\.json[^\n]*tracked[^\n]*PreToolUse/iu.test(
+    /\|\s*\*\*Hooks\*\*\s*\|[^\n]*\.claude\/settings\.json[^\n]*tracked[^\n]*PreToolUse/iu.test(
       surfaceMatrix,
     );
   const policySpineSemanticsMatch = /\boverride\b[\s\S]*\bprune\b[\s\S]*\bblock\b/u.test(

@@ -4,8 +4,7 @@
  * A rule under `.agent/rules/` declares how it is loaded — always (`core`), or on a named
  * trigger (`situational`), optionally scoped to file globs — and one sentence of what it is
  * for. The declaration is the one source for every projection of the rule: the row in
- * `RULES_INDEX.md`, the Cursor trigger under `.cursor/rules/`, the Claude and `.agents`
- * adapters. `render-rule-projections.ts` derives them, `pnpm portability:fix` writes them and
+ * `RULES_INDEX.md` and the Claude and `.agents` adapters. `render-rule-projections.ts` derives them, `pnpm portability:fix` writes them and
  * `pnpm portability:check` recomputes them; none is ever edited by hand (`compute-dont-hope`).
  *
  * The shape is closed: a core rule has no trigger and no globs (it is always loaded, so a
@@ -33,7 +32,7 @@ export function isRuleClassification(value: string): value is RuleClassification
 }
 
 /** A rule loaded into every session. */
-export interface CoreRuleDeclaration {
+interface CoreRuleDeclaration {
   /** The rule's basename without `.md`. */
   readonly name: string;
   readonly classification: 'core';
@@ -42,7 +41,7 @@ export interface CoreRuleDeclaration {
 }
 
 /** A rule loaded on its named trigger, optionally scoped to file globs. */
-export interface SituationalRuleDeclaration {
+interface SituationalRuleDeclaration {
   /** The rule's basename without `.md`. */
   readonly name: string;
   readonly classification: 'situational';

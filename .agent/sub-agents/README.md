@@ -6,7 +6,7 @@ This directory uses a three-layer structure to keep prompts simple, DRY, and mai
 
 1. `components/` - small, reusable prompt building blocks.
 2. `templates/` - assembled workflows composed from components.
-3. Consumer prompt files (for example `.cursor/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Cursor, Claude, Codex and Gemini, as each template's declaration admits; §Declarations below). An inline-prompt role (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
+3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt role (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
 
 ### Components Structure
 
@@ -23,34 +23,29 @@ A sub-agent is one authored file: the template, opening with a frontmatter decla
 refuses a hand edit ("drifted from the template's declaration") or a missing declaration.
 
 Every template carries a frontmatter declaration: the one source for its adapters on every
-platform. A role declares its `description` and, per platform (`cursor`, `claude`, `codex`,
-`gemini`), only what deviates from the standard adapter body: a Claude `tools` list off the
+platform. A role declares its `description` and, per platform (`claude`, `codex`), only what
+deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
-`model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a Cursor, Codex or Gemini
-`description` where the role's own states what only another platform enforces (the Codex one
+`model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a Codex
+`description` where the role's own states what only Claude enforces (it
 also heads the role's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
 (verbatim, as `cricket-procedure-xhigh` carries ", then execute its procedure exactly."). A
 standard role declares its `description`, its `platforms` and, per platform, only what
 deviates. `platforms` is the set of surfaces the adapters render on: an omitted `platforms`
-renders on every surface, Gemini included, and the set a host renders is its own (in OCE a
-standard role names `cursor`, `claude` and `codex`, a variant names its own set, and no
-`.gemini/agents/` surface exists). A fan-out (the cricket templates, and `architecture-expert`, whose four lenses are
+renders on both surfaces, a standard role names `claude` and `codex`, and a variant names its
+own set. A fan-out (the cricket templates, and `architecture-expert`, whose four lenses are
 its variants) declares `variants`, each an adapter in
-its own name with every field, its `title`, its Cursor or Codex `description` where it differs,
-and every `note`, because the variants differ by design and are never flattened. The Gemini
-block carries only the fields the Gemini CLI subagents reference names; a role that declares no
-Gemini `tools` renders the read-only set (the Gemini renderer's one default), a variant renders
-what it declares. `code-expert`'s declaration is the whole standard shape, a Claude `color` and
-a Cursor and a Codex `description` of their own (OCE's adds its three-item `platforms` list):
+its own name with every field, its `title`, its Codex `description` where it differs,
+and every `note`, because the variants differ by design and are never flattened; a variant
+renders what it declares. `code-expert`'s declaration is the whole standard shape, a Claude
+`color` and a Codex `description` of its own (with its two-item `platforms` list):
 
 ```yaml
 ---
 description: Gateway code review specialist for quality, correctness, and maintainability. Invoke immediately after any code is written or modified — features, bug fixes, refactors, and performance changes. Also responsible for identifying which specialist reviewers (security-expert, type-expert, test-expert, architecture reviewers) are needed.
 claude:
   color: orange
-cursor:
-  description: Expert code review specialist for quality, security, and maintainability. Use proactively and immediately after writing or modifying code, completing features, fixing bugs, or refactoring. Invoke when you need comprehensive feedback on code changes, design patterns, or implementation quality.
 codex:
   description: Gateway reviewer for non-trivial changes.
 ---
@@ -69,17 +64,15 @@ not the reviewer pointer, so no default is filled: it declares its whole capabil
 adapter, rendered as the null-value `tools:` field (the one Claude spelling that grants no
 tools; `tools: []` and an absent field grant every tool); it stands alone, carries no
 `disallowedTools`, and requires the System prompt body, since a zero-tool agent cannot read
-the template a pointer names. Its Cursor and Codex adapters keep the pointer, and declare
-their own `description` where the role's names the Claude envelope (a read-only workflow
-role's Gemini adapter does the same); its Gemini
-adapter has no inlined-body form, so a zero-tool role leaves `gemini` out of its platforms.
+the template a pointer names. Its Codex adapter keeps the pointer, and declares
+its own `description` where the role's names the Claude envelope.
 A fan-out variant is never zero-tool: its body is the pointer to its shared template. The
 schema refuses each broken combination by name.
 
 The shape is `agent-tools/src/subagent-declarations/subagent-declaration.ts`. The
 declaration is written by hand at the head of the template; the adapters under
-`.cursor/agents/`, `.claude/agents/`, `.codex/agents/` (with the registry tail of
-`.codex/config.toml`) and `.gemini/agents/` are generated outputs, never hand-authored:
+`.claude/agents/` and `.codex/agents/` (with the registry tail of
+`.codex/config.toml`) are generated outputs, never hand-authored:
 `pnpm portability:fix` renders them and `pnpm portability:check` recomputes them byte for
 byte, refusing on a template without a declaration. A host arriving with hand-kept
 adapters writes each template's declaration from what its adapters say, then lets the

@@ -3,7 +3,7 @@
 A canonical sub-agent template under `.agent/sub-agents/templates/` declares what its adapters
 carry in its frontmatter: its `description`, the platforms that carry an adapter, and per
 platform only what deviates from the estate's standard adapter body (`.agent/sub-agents/README.md`
-§Declarations). The declaration is the one source for the Cursor, Claude and Codex adapters
+§Declarations). The declaration is the one source for the Claude and Codex adapters
 and the `[agents."<name>"]` tail of `.codex/config.toml` (`compute-dont-hope`): `pnpm
 portability:fix` renders them from it and `pnpm portability:check` recomputes them byte for
 byte, so none is ever edited by hand. This module owns the declaration shape, its reader and
@@ -31,11 +31,10 @@ defaults.
   [`adapter-spec.ts`](adapter-spec.ts) writes the pointer sentence and reduces a role or a
   variant to what one adapter renders
   from and names the surfaces.
-- [`render-subagent-adapters.ts`](render-subagent-adapters.ts) — the Cursor and Claude
+- [`render-subagent-adapters.ts`](render-subagent-adapters.ts) — the Claude
   adapters as pure functions of the declarations, composing
   [`render-codex-adapter.ts`](render-codex-adapter.ts) (the TOML form and the values it cannot
-  carry verbatim) and [`render-gemini-adapter.ts`](render-gemini-adapter.ts) (rendered only
-  where a declaration names `gemini`; none does on this estate);
+  carry verbatim);
   [`render-codex-registry.ts`](render-codex-registry.ts) renders the registry's blocks after
   its hand-kept head and refuses a foreign line in the tail; [`yaml-scalar.ts`](yaml-scalar.ts)
   writes each scalar in the form the estate's formatter keeps.

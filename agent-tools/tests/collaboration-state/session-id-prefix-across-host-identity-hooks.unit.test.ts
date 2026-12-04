@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { planClaudeSessionIdentityHook } from '../../src/claude/session-identity-hook';
 import { planCodexSessionIdentityHook } from '../../src/codex/session-identity-hook';
 import { sessionIdPrefix } from '../../src/collaboration-state/identity';
-import { planCursorSessionIdentityHook } from '../../src/cursor/oak-session-identity-hook';
 
 // Literal expectations, never derived: the prefix is the PDR-125 cross-estate
 // join key, so a derivation change (width, casing, normalisation) must turn
@@ -44,21 +43,4 @@ describe('the PDR-027 session_id_prefix every host hook renders', () => {
     const lines = (plan.hookOutput.hookSpecificOutput?.additionalContext ?? '').split('\n');
     expect(lines).toContain(`session_id_prefix: ${prefix}`);
   });
-
-  it.each(seedVectors)(
-    'the cursor hook renders and mirrors $prefix for $seed',
-    ({ seed, prefix }) => {
-      const plan = planCursorSessionIdentityHook({
-        stdinText: JSON.stringify({ session_id: seed }),
-        environment: { CURSOR_PROJECT_DIR: '/repo' },
-        fallbackProjectDir: '/repo',
-        nowIso: '2026-07-31T00:00:00.000Z',
-      });
-
-      expect(plan.output.additional_context.split('\n')).toContain(
-        `PDR-027 session_id_prefix (first 6 of the PDR-027 seed): ${prefix}`,
-      );
-      expect(plan.mirror?.payload.sessionIdPrefix).toBe(prefix);
-    },
-  );
 });

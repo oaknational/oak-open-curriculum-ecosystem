@@ -1,13 +1,10 @@
 ---
 description: TypeScript type system specialist focused on compilation-time type embedding and schema-driven type flow. Invoke proactively when type assertions appear (as SomeType, !, any, @ts-expect-error), generics grow complex, type errors resist clean resolution, generated code output changes, or external data enters without schema-driven validation. Also invoke when code-expert flags assertion pressure or type widening.
 platforms:
-  - cursor
   - claude
   - codex
 claude:
   color: cyan
-cursor:
-  description: TypeScript type system specialist for complex type challenges and type safety. Use proactively when type errors appear unsolvable, generics become complex, assertions seem necessary, external data requires validation, or type narrowing is non-trivial. Invoke immediately when facing compilation-time type embedding decisions.
 codex:
   description: TypeScript type-safety reviewer.
 ---

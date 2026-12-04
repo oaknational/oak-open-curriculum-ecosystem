@@ -33,8 +33,8 @@ const documentedSurfaceMatrix = [
 ].join('\n');
 
 const declared = [
-  { name: 'code-expert', platforms: ['cursor', 'claude', 'codex', 'gemini'] },
-  { name: 'cricket-judgement-high', platforms: ['cursor', 'claude'] },
+  { name: 'code-expert', platforms: ['claude', 'codex'] },
+  { name: 'cricket-judgement-high', platforms: ['claude'] },
 ] as const;
 const everywhere = ['code-expert', 'cricket-judgement-high'];
 
@@ -43,10 +43,8 @@ describe('reviewer adapter parity health', () => {
     const result = evaluateReviewerAdapterParityFromInputs({
       declared,
       present: {
-        cursor: everywhere,
         claude: everywhere,
         codex: ['code-expert'],
-        gemini: ['code-expert'],
       },
     });
 
@@ -60,18 +58,16 @@ describe('reviewer adapter parity health', () => {
     const result = evaluateReviewerAdapterParityFromInputs({
       declared,
       present: {
-        cursor: everywhere,
-        claude: everywhere,
+        claude: [...everywhere, 'hand-authored'],
         codex: ['code-expert', 'cricket-judgement-high'],
-        gemini: ['code-expert', 'hand-authored'],
       },
     });
 
     expect(result).toMatchObject({
       status: 'fail',
       details: [
+        'Claude Code has unsupported reviewer adapter hand-authored.',
         'Codex has unsupported reviewer adapter cricket-judgement-high.',
-        'Gemini has unsupported reviewer adapter hand-authored.',
       ],
     });
   });
@@ -80,10 +76,8 @@ describe('reviewer adapter parity health', () => {
     const result = evaluateReviewerAdapterParityFromInputs({
       declared,
       present: {
-        cursor: everywhere,
         claude: ['code-expert'],
-        codex: ['code-expert'],
-        gemini: [],
+        codex: [],
       },
     });
 
@@ -91,7 +85,7 @@ describe('reviewer adapter parity health', () => {
       status: 'fail',
       details: [
         'Claude Code is missing reviewer adapter cricket-judgement-high.',
-        'Gemini is missing reviewer adapter code-expert.',
+        'Codex is missing reviewer adapter code-expert.',
       ],
     });
   });

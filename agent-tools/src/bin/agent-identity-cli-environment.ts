@@ -14,14 +14,6 @@ export function agentIdentityCliEnvironmentFromProcessEnv(
     ...optionalEnvironmentValue('CLAUDE_CODE_REMOTE_SESSION_ID', env.CLAUDE_CODE_REMOTE_SESSION_ID),
     ...optionalEnvironmentValue('CLAUDE_CODE_SESSION_ID', env.CLAUDE_CODE_SESSION_ID),
     ...optionalEnvironmentValue(
-      'PRACTICE_AGENT_SESSION_ID_CURSOR',
-      env.PRACTICE_AGENT_SESSION_ID_CURSOR,
-    ),
-    ...optionalEnvironmentValue(
-      'PRACTICE_AGENT_SESSION_ID_GEMINI',
-      env.PRACTICE_AGENT_SESSION_ID_GEMINI,
-    ),
-    ...optionalEnvironmentValue(
       'PRACTICE_AGENT_SESSION_ID_CODEX',
       env.PRACTICE_AGENT_SESSION_ID_CODEX,
     ),

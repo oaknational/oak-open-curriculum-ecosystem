@@ -1,6 +1,0 @@
----
-description: Every skill needs a semantically useful name, a title that is its name, and a description of at most 250 characters (400 with several declared modes) built for discovery and applicability (use-when and not-for), with right and wrong examples in the body's Applicability section — apply when creating, renaming, or editing any skill, its title or its description.
-alwaysApply: false
----
-
-Read and follow `.agent/rules/skill-naming-and-description-quality.md`.

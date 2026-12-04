@@ -9,9 +9,7 @@ globs:
   - .agent/skills/**
   - .agent/directives/**
   - .claude/**
-  - .cursor/**
   - .agents/**
-  - .gemini/**
 ---
 
 # Record Generalisation Moves

@@ -65,7 +65,6 @@ const SOURCE_IGNORE_GLOBS = [
   '**/archive/**',
   '.agents/**',
   '.claude/**',
-  '.cursor/**',
   '.agent/state/collaboration/shared-comms-log.md',
   '.agent/state/collaboration/cross-worktree-work-state.md',
   // Handoff and succession records are frozen point-in-time captures that

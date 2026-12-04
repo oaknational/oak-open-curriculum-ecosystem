@@ -6,7 +6,7 @@
  * emits two adapter surfaces per skill:
  *
  *   - `.claude/skills/<prefix><id>/SKILL.md`  — Claude Code adapter
- *   - `.agents/skills/<prefix><id>/SKILL.md`  — cross-tool adapter (Codex, Cursor, Gemini)
+ *   - `.agents/skills/<prefix><id>/SKILL.md`  — cross-tool adapter (Codex and other standards-compliant harnesses)
  *
  * Each adapter carries the canonical's whole body below a marker line
  * naming the canonical, its relative links re-pointed at the canonical tree
