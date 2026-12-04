@@ -66,6 +66,8 @@ export interface Harness {
   readonly files: Map<string, string>;
   /** The files whose lines fail to read, each with an error that names its path. */
   readonly unreadable: Set<string>;
+  /** The files whose read fails part-way, as a truncated file's does, by how many lines are read first. */
+  readonly damaged: Map<string, number>;
   /** Every write the sink was asked for, in order. */
   readonly writes: { path: string; text: string }[];
   /** Every log the sink was asked to hold private, in order. */
@@ -80,7 +82,16 @@ async function* streamLines(harness: Harness, path: string): AsyncIterable<strin
   if (harness.unreadable.has(path)) {
     throw Object.assign(new Error(`EIO: i/o error, read '${path}'`), { code: 'EIO' });
   }
-  yield* (harness.files.get(path) ?? '').split('\n');
+  const lines = (harness.files.get(path) ?? '').split('\n');
+  const readFirst = harness.damaged.get(path);
+  if (readFirst === undefined) {
+    yield* lines;
+    return;
+  }
+  yield* lines.slice(0, readFirst);
+  throw Object.assign(new Error(`Z_BUF_ERROR: unexpected end of file, read '${path}'`), {
+    code: 'Z_BUF_ERROR',
+  });
 }
 
 /** The names found below a directory: the first segment of each file path under it, with whether more follows. */
@@ -104,6 +115,7 @@ export function harness(seed: readonly [string, string][], behaviour: SinkBehavi
   const made: Harness = {
     files,
     unreadable: new Set(),
+    damaged: new Map(),
     writes: [],
     held: [],
     fs: {

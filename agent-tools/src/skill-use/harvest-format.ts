@@ -36,6 +36,7 @@ export function formatHarvestText(summary: HarvestSummary): string {
       'Codex compressed records NOT READ, this Node runtime has no zstd',
       summary.compressedRecordsNotRead,
     ),
+    ...optional('Codex records NOT READ, their read failed', summary.recordsNotRead),
     `owner prompts seen: ${String(summary.ownerPrompts)} (${counted(summary.ownerLines, 'typed line')})`,
     `compaction boundaries: ${String(summary.compactions)}`,
     `events found: ${String(summary.events)}`,

@@ -17,8 +17,11 @@
  *   reviewer of the agent's actions, not a sub-agent the session ran, and is
  *   left out, as Claude Code's compaction helper is;
  * - `session_id` is the id of the session a thread belongs to (its root
- *   thread's id), so a sub-agent's uses are its parent session's. A meta with
- *   none is its own session.
+ *   thread's id), so a sub-agent's uses are its parent session's. An older
+ *   Codex wrote a sub-agent's `session_id` as its own id, or wrote none, and
+ *   named the thread that spawned it as `parent_thread_id`, in its `source`
+ *   or beside its id: that parent's id is then the session's. A meta that
+ *   names neither is its own session.
  *
  * A prompt is the owner's only where the record says a person typed it: the
  * completed `UserMessage` item of a thread started at the terminal or in the
@@ -80,6 +83,12 @@ const metaSchema = z.object({
   cwd: z.string().optional(),
   source: z.unknown().optional(),
   thread_source: z.string().optional(),
+  parent_thread_id: z.string().optional(),
+});
+
+/** The source of a thread an agent spawned, as far as it names the thread that spawned it. */
+const spawnedSourceSchema = z.object({
+  subagent: z.object({ thread_spawn: z.object({ parent_thread_id: z.string() }) }),
 });
 
 /** What a record is: a session's own thread, a sub-agent's, or the platform's reviewer's. */
@@ -117,7 +126,7 @@ export function threadOf(line: CodexLine): CodexThread | undefined {
   }
   const kind = kindOf(meta.source, meta.thread_source);
   return {
-    sessionId: meta.session_id ?? meta.id,
+    sessionId: sessionIdOf(meta),
     cwd: meta.cwd,
     kind,
     ownerTyped:
@@ -126,6 +135,15 @@ export function threadOf(line: CodexLine): CodexThread | undefined {
       TYPED_SOURCES.has(meta.source) &&
       (meta.thread_source ?? USER_THREAD) === USER_THREAD,
   };
+}
+
+/** The session a meta belongs to: the one it names, else its parent thread's, else its own. */
+function sessionIdOf(meta: z.infer<typeof metaSchema>): string {
+  if (meta.session_id !== undefined && meta.session_id !== meta.id) {
+    return meta.session_id;
+  }
+  const inSource = spawnedSourceSchema.safeParse(meta.source).data;
+  return inSource?.subagent.thread_spawn.parent_thread_id ?? meta.parent_thread_id ?? meta.id;
 }
 
 function kindOf(source: unknown, threadSource: string | undefined): ThreadKind {
@@ -179,14 +197,6 @@ export function userMessageOf(line: CodexLine): CodexUserMessage | undefined {
   return { id: item.id, text: texts.join('\n') };
 }
 
-/**
- * Whether a line marks a compaction: after it the agent holds a summary of
- * the thread so far, and no longer the text it had read. The record's
- * replacement history carries no skill text back.
- *
- * @param line - A record line.
- * @returns `true` for the `compacted` line Codex writes at a compaction.
- */
 const SESSION_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{4}([0-9a-f]{8})$/u;
 
 /**
@@ -205,6 +215,14 @@ export function codexSessionKeyOf(sessionId: string): string | undefined {
   return SESSION_ID.exec(sessionId)?.[1];
 }
 
+/**
+ * Whether a line marks a compaction: after it the agent holds a summary of
+ * the thread so far, and no longer the text it had read. The record's
+ * replacement history carries no skill text back.
+ *
+ * @param line - A record line.
+ * @returns `true` for the `compacted` line Codex writes at a compaction.
+ */
 export function isCodexCompaction(line: CodexLine): boolean {
   return line.type === 'compacted';
 }

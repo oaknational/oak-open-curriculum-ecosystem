@@ -15,15 +15,17 @@
  *
  * A platform whose records directory does not exist has no session: that is
  * an answer, and only the absence of every platform's directory leaves a
- * scan with nothing to say. Any failed read rejects. The caller writes
- * nothing then: a harvest replaces the lines of every session it scanned, so
- * half a scan would erase the rest.
+ * scan with nothing to say. A failed read of a Claude Code record rejects,
+ * and the caller writes nothing then. A Codex record that cannot be read is
+ * left out and counted, and the sessions it leaves unread in part are kept
+ * out of {@link RecordsScan.scanned}: a harvest replaces the lines of every
+ * session scanned, so a session read in part must not be among them.
  *
  * @packageDocumentation
  */
 
 import { scanClaudeRecords } from './claude-records.js';
-import { scanCodexRecords } from './codex-records.js';
+import { scanCodexRecords, type CodexRecords } from './codex-records.js';
 import { identityOf, withAuthoring, type Platform, type UseLine } from './log-line.js';
 import type { ScannedSessions } from './log-merge.js';
 import type { PlatformRecords, ReaderInput, ScannedRecord } from './platform-records.js';
@@ -64,6 +66,8 @@ export interface RecordsScan {
   readonly linesNotRead: number;
   /** Compressed Codex records left out because this runtime cannot decompress them. */
   readonly compressedNotRead: number;
+  /** Codex records left out because their read failed. */
+  readonly recordsNotRead: number;
   readonly ownerPrompts: number;
   readonly ownerLines: number;
   /** Compactions of the main records. */
@@ -77,7 +81,7 @@ export interface RecordsScan {
    * log's identity, and the first found is the one kept.
    */
   readonly lines: readonly UseLine[];
-  /** The sessions scanned, as a log names them, by which of their records were scanned. */
+  /** The sessions read whole, as a log names them, by which of their records were scanned. */
   readonly scanned: ScannedSessions;
   /**
    * The names met that carry the prefix and are no skill now: how many
@@ -113,13 +117,22 @@ export async function scanRecords(input: RecordsScanInput): Promise<RecordsScan 
     helperRecords: codex.helperRecords,
     linesNotRead: codex.linesNotRead,
     compressedNotRead: codex.compressedNotRead,
-    ...summaryOf([...claude.records, ...codex.records]),
+    recordsNotRead: codex.recordsNotRead,
+    ...summaryOf([...claude.records, ...codex.records], codex.sessionsNotWhole),
   };
 }
 
 /** What a platform with no records directory found. */
 const NOTHING_FOUND: PlatformRecords = { records: [], elsewhere: 0, passedOver: 0 };
-const NO_CODEX = { ...NOTHING_FOUND, helperRecords: 0, linesNotRead: 0, compressedNotRead: 0 };
+const NO_SESSION: ReadonlySet<string> = new Set();
+const NO_CODEX: CodexRecords = {
+  ...NOTHING_FOUND,
+  helperRecords: 0,
+  linesNotRead: 0,
+  compressedNotRead: 0,
+  recordsNotRead: 0,
+  sessionsNotWhole: NO_SESSION,
+};
 
 type Summary = Omit<
   RecordsScan,
@@ -129,9 +142,13 @@ type Summary = Omit<
   | 'helperRecords'
   | 'linesNotRead'
   | 'compressedNotRead'
+  | 'recordsNotRead'
 >;
 
-function summaryOf(records: readonly ScannedRecord[]): Summary {
+function summaryOf(
+  records: readonly ScannedRecord[],
+  codexNotWhole: CodexRecords['sessionsNotWhole'],
+): Summary {
   const mainRecords = records.filter((record) => !record.subagentRecord);
   const mains = mainRecords.map((record) => record.scan);
   const found = linesBySession(records);
@@ -146,7 +163,10 @@ function summaryOf(records: readonly ScannedRecord[]): Summary {
     compactions: sum(mains.map((scan) => scan.compactions)),
     events: found.length,
     lines: oncePerIdentity(found),
-    scanned: { claude: scannedOn(records, 'claude'), codex: scannedOn(records, 'codex') },
+    scanned: {
+      claude: scannedOn(records, 'claude', NO_SESSION),
+      codex: scannedOn(records, 'codex', codexNotWhole),
+    },
     notSkillsNow: { names: names.size, occurrences: sum([...names.values()]) },
   };
 }
@@ -157,11 +177,16 @@ function countOf(records: readonly ScannedRecord[], platform: Platform): Platfor
   return { sessions, subagentRecords: own.length - sessions };
 }
 
+/** A platform's sessions read whole: none where a record not read may be any session's. */
 function scannedOn(
   records: readonly ScannedRecord[],
   platform: Platform,
+  notWhole: CodexRecords['sessionsNotWhole'],
 ): ScannedSessions[Platform] {
-  const own = records.filter((record) => record.platform === platform);
+  const own =
+    notWhole === 'unknown'
+      ? []
+      : records.filter((r) => r.platform === platform && !notWhole.has(r.sessionKey));
   return {
     main: new Set(own.filter((record) => !record.subagentRecord).map((r) => r.sessionKey)),
     subagent: new Set(own.filter((record) => record.subagentRecord).map((r) => r.sessionKey)),

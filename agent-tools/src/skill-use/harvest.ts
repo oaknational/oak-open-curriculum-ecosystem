@@ -10,7 +10,9 @@
  *
  * It is all or nothing up to the first write. Everything is read and every
  * log's new text is decided first; then git is asked about every log that
- * would change; only then is anything written. A failed read, an estate that
+ * would change; only then is anything written. A Codex record that cannot
+ * be read is left out and counted, and no earlier line of a session it
+ * leaves unread in part is removed. Any other failed read, an estate that
  * cannot be read, a run that found no session or no use at all, and a log git
  * does not ignore each end the run with nothing written. A run that found
  * nothing is a failure and says so: an empty result must not read as success.
@@ -44,6 +46,7 @@ import {
 import type { LogMerge } from './log-merge.js';
 import type { LogSink } from './log-sink.js';
 import { scanRecords, type RecordsScan } from './records-scan.js';
+import { emptinessOf } from './scan-emptiness.js';
 import { countUse } from './use-counts.js';
 import { readSkillEstate } from './skill-estate.js';
 import { skillPopulation } from './skill-population.js';
@@ -74,7 +77,8 @@ export interface HarvestSeams {
  * @param request - The checkout, the records and whether to stop before writing.
  * @param seams - The read and write seams.
  * @returns What the run read and did, or why it ended without finishing. A
- *   failed read rejects, and nothing has been written when it does.
+ *   failed read other than a Codex record's rejects, and nothing has been
+ *   written when it does.
  */
 export async function harvest(
   request: HarvestRequest,
@@ -122,20 +126,6 @@ export async function harvest(
     }
   }
   return ok(summaryOf(request.dryRun, scan, planned, pruned));
-}
-
-/** Why a scan gives a harvest nothing to do, if it does. */
-function emptinessOf(scan: RecordsScan): string | undefined {
-  const records = scan.sessions + scan.subagentRecords;
-  if (records === 0) {
-    return 'no session record of this repository was found in the session-records directories';
-  }
-  if (scan.lines.length > 0) {
-    return undefined;
-  }
-  return records === 1
-    ? '1 session record was scanned and no use of any skill was found'
-    : `${String(records)} session records were scanned and no use of any skill was found`;
 }
 
 /** Why the logs that would change may not be written, if they may not: git must ignore every one. */
@@ -244,6 +234,7 @@ function summaryOf(
     helperRecords: scan.helperRecords,
     recordLinesNotRead: scan.linesNotRead,
     compressedRecordsNotRead: scan.compressedNotRead,
+    recordsNotRead: scan.recordsNotRead,
     notSkillsNow: scan.notSkillsNow,
   };
 }

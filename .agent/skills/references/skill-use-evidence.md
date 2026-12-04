@@ -153,6 +153,17 @@ that end in a table and no change mean the pass has become ceremony: stop and re
   `prompted`; opening a skill's text is a `shell` line. The owner's `$<name>` is a
   `command`. A `codex exec` or MCP session has no owner line. Shell counts can over-read:
   each string in an agent's script counts.
+- About 6% of Codex command outputs are recorded as still running, with the rest of the
+  output under another call id. A skill's text printed that way is not seen, so `text_read`
+  can be missed.
+- A few Codex main records hold the owner's messages with no user-message item. Their owner
+  asks count as zero.
+- An older Codex sub-agent record (CLI 0.136 and earlier) names its parent thread, and its
+  lines are its parent's session's. One that names no parent is counted as its own session.
+- A Codex record whose read fails (a compressed record cut off part-way, or an empty one) is
+  left out and counted, as a compressed record is where Node has no zstd. No earlier line of
+  its session is removed; where the record cannot be placed in a session, no Codex line is
+  removed in that run.
 - A line is written when `harvest` runs, not at the moment of use. Records the platform has
   already deleted cannot be harvested.
 - A judgement is a self-report.

@@ -405,17 +405,6 @@ describe('skill-use harvest: where the Codex records are', () => {
     expect(result.stderr).toContain('no session-records directory exists');
     expect(result.stderr).toContain('--codex-dir');
   });
-
-  it('fails without writing when a Codex record cannot be read', async () => {
-    const made = harness([...standardFiles(), ...codexFiles()]);
-    made.unreadable.add(rollout(DAY, SUBAGENT));
-
-    const result = await run(made, ['harvest']);
-
-    expect(result.exitCode).toBe(1);
-    expect(made.writes).toEqual([]);
-    expect(outputOf(result)).not.toContain(HOME);
-  });
 });
 
 describe('skill-use: what a Codex record never reaches', () => {

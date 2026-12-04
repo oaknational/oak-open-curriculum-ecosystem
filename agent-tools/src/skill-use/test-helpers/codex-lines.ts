@@ -35,6 +35,36 @@ export const thread = (id: string, options: ThreadOptions = {}): unknown => {
   };
 };
 
+/** Where an older sub-agent's record names the thread that spawned it, when it names it at all. */
+type ParentPlace = 'in-source' | 'top-level' | 'nowhere';
+
+/**
+ * The line a sub-agent's record opens with as an older Codex wrote it: its
+ * `session_id` is its own id, or is not there, and the thread that spawned it
+ * is named only as its parent.
+ */
+export const olderSubagentThread = (
+  id: string,
+  parent: { readonly id: string; readonly named: ParentPlace; readonly ownSessionId: boolean },
+): unknown => ({
+  timestamp: at(0),
+  type: 'session_meta',
+  payload: {
+    id,
+    ...(parent.ownSessionId ? { session_id: id } : {}),
+    ...(parent.named === 'top-level' ? { parent_thread_id: parent.id } : {}),
+    cwd: CHECKOUT,
+    source: {
+      subagent: {
+        thread_spawn: {
+          ...(parent.named === 'in-source' ? { parent_thread_id: parent.id } : {}),
+          depth: 1,
+        },
+      },
+    },
+  },
+});
+
 /** A message the thread was sent as its user's, completed. */
 export const userMessage = (n: number, text: string, id = `item-${String(n)}`): unknown => ({
   timestamp: at(n),
