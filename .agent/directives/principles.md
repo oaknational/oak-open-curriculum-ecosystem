@@ -492,7 +492,7 @@ this way produces cleaner boundaries and simpler classification.
 - **No symlinks** — Symlinks are forbidden. Structure workspaces
   properly and use the pnpm workspace dependency graph. Any
   discovered symlinks must be removed immediately as highest
-  priority. Platform adapters (`.claude/`, `.cursor/`, `.agents/`)
+  priority. Platform adapters (`.claude/`, `.codex/`, `.agents/`)
   must be real files — thin pointers to canonical content, or
   generated copies of it — not
   symlinks. pnpm's own `node_modules` symlinks are managed by

@@ -478,7 +478,7 @@ authentication in a particular contributor environment.
 
 Present:
 
-- the Cursor plugin setting enables `linear` in [`.cursor/settings.json`](../../.cursor/settings.json);
+- the Cursor plugin setting enables `linear` in `.cursor/settings.json`;
 - [`.claude/settings.json`](../../.claude/settings.json) enables
   `linear@claude-plugins-official`, and the contributor README documents its installation and
   authentication boundary;
@@ -1297,5 +1297,5 @@ planning ceremony.
 
 - [`graph-core`](../../packages/core/graph-core/README.md)
 - [`graph-ingest`](../../packages/libs/graph-ingest/README.md)
-- [Cursor settings](../../.cursor/settings.json)
+- Cursor settings (`.cursor/settings.json`)
 - [Claude settings](../../.claude/settings.json)

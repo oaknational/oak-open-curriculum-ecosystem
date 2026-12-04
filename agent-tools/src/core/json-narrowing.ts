@@ -14,8 +14,7 @@
  * ```
  *
  * The wrap is sound because every field is optional `unknown`: any non-null,
- * non-array object satisfies the shape. This is the pattern already used by
- * `core/json-parsing.ts`.
+ * non-array object satisfies the shape.
  *
  * @packageDocumentation
  */

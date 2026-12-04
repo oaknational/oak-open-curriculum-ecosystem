@@ -75,13 +75,13 @@ describe('writeProjection', () => {
 
   it('creates an absent surface directory and writes into it', async () => {
     const surfaceFs = tree(SURFACES);
-    expect(await writeProjection(ROOT, '.cursor/rules/a.mdc', 'a\n', surfaceFs)).toStrictEqual({
+    expect(await writeProjection(ROOT, '.codex/agents/a.toml', 'a\n', surfaceFs)).toStrictEqual({
       ok: true,
       value: undefined,
     });
     expect(surfaceFs.acted).toStrictEqual([
-      'mkdir /repo/.cursor/rules',
-      'write /repo/.cursor/rules/a.mdc a\n',
+      'mkdir /repo/.codex/agents',
+      'write /repo/.codex/agents/a.toml a\n',
     ]);
   });
 
@@ -158,9 +158,9 @@ describe('removeProjection', () => {
       error: '.agents/rules: not a directory at the moment of the removal; refusing to remove it',
     });
     const vanished = tree(SURFACES);
-    expect(await removeProjection(ROOT, '.cursor/rules/a.mdc', vanished)).toStrictEqual({
+    expect(await removeProjection(ROOT, '.codex/agents/a.toml', vanished)).toStrictEqual({
       ok: false,
-      error: '.cursor/rules: vanished; refusing to remove it',
+      error: '.codex/agents: vanished; refusing to remove it',
     });
     expect(vanished.acted).toStrictEqual([]);
   });

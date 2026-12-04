@@ -33,8 +33,7 @@ Our reference documents provide:
 ├── clerk-*.md                         # Clerk OAuth/auth integration docs
 ├── zod-3-to-4-migration-docs.md       # Zod migration guide
 ├── cloudflare-runtimes-docs.md        # Cloudflare runtime reference
-├── nextjs-environment-variables.md    # Next.js env var patterns
-└── cursor_agents.md                   # Cursor agent configuration
+└── nextjs-environment-variables.md    # Next.js env var patterns
 ```
 
 ## How to Use These References

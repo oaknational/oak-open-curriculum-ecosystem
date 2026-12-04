@@ -23,9 +23,9 @@ Three classes of surface accumulate content that does not belong there:
    memory) — staging surfaces for capture and refinement. Settled content
    belongs in permanent docs (ADRs, governance, READMEs, TSDoc) or in
    `.agent/practice-core/` if it is portable Practice substance.
-3. **Platform-specific entry points** (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`,
-   `skills.md`, plus any analogous `.codex/AGENTS.md`, `.cursor/`-rooted
-   entry, or future-platform equivalent) — these MUST contain ONLY a pointer
+3. **Platform-specific entry points** (`CLAUDE.md`, `AGENTS.md`,
+   `skills.md`, plus any analogous `.codex/AGENTS.md` or future-platform
+   equivalent) — these MUST contain ONLY a pointer
    to the canonical agent directive at `.agent/directives/AGENT.md` (or the
    host's canonical equivalent), plus any named extension licensed by the
    session-handoff entry-point contract (step 6d). Any other content is
@@ -61,7 +61,7 @@ of these:
 | **Proposal / feasibility finding** (a design awaiting owner GO) | `.agent/reports/` or `.agent/research/`, promoted to a `plans/` entry on owner GO |
 | **Tooling / ergonomics gap** | the frictions register (`.agent/memory/operational/frictions-register.md`)     |
 | Repo-wide canonical rules / principles                         | `.agent/directives/principles.md` or rule files at `.agent/rules/`              |
-| Always-applied agent operational rules                         | `.agent/rules/*.md` with platform adapters at `.cursor/rules/`, `.claude/rules/` |
+| Always-applied agent operational rules                         | `.agent/rules/*.md` with platform adapters at `.claude/rules/`, `.agents/rules/` |
 | Subjective experience (texture, what work was like)            | `.agent/experience/<date>-<slug>.md`                                            |
 | Patterns/gotchas not yet stable enough to graduate             | `.agent/memory/active/distilled.md` (short-term staging only)                   |
 | Inbound Practice exchange (incoming sender→this-repo)          | `.agent/practice-core/incoming/` (transient; integrate per PDR-007 / PDR-024 then clear) |
@@ -113,7 +113,7 @@ For each piece of drift content identified by the calling workflow:
 
 ## Special category: platform-specific entry points
 
-When sweeping `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `skills.md`, or any
+When sweeping `CLAUDE.md`, `AGENTS.md`, `skills.md`, or any
 analogous platform entry point:
 
 - **Expected shape**: heading + one line referencing

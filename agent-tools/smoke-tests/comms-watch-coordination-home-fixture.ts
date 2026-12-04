@@ -109,8 +109,6 @@ export async function makeFixture(): Promise<Fixture> {
 export function agentEnvironment(): NodeJS.ProcessEnv {
   const env = { ...process.env };
   delete env.PRACTICE_AGENT_SESSION_ID_CLAUDE;
-  delete env.PRACTICE_AGENT_SESSION_ID_CURSOR;
-  delete env.PRACTICE_AGENT_SESSION_ID_GEMINI;
   delete env.CODEX_THREAD_ID;
   delete env.conversationId;
   delete env.ANTIGRAVITY_SOURCE_METADATA;

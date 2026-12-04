@@ -5,8 +5,8 @@ import { fakeProjectionRepo } from './test-helpers/fake-projection-repo.js';
 
 /**
  * The sub-agent adapter leg of the portability validator (closure item 6, 2b-ii, slices A1
- * A2 and B): every template's declaration renders its adapters on the four adapter surfaces
- * and the Codex registry's blocks after its hand-kept head, the five are compared
+ * A2 and B): every template's declaration renders its adapters on the two adapter surfaces
+ * and the Codex registry's blocks after its hand-kept head, the three are compared
  * byte for byte, `--fix` writes what is missing or drifted and removes what no declaration
  * renders, and the leg refuses, touching nothing, whenever it cannot vouch for its input.
  * Injected in-memory port, no real file system.
@@ -22,7 +22,6 @@ const CRICKET = [
   'variants:',
   '  - name: cricket-judgement-high',
   '    platforms:',
-  '      - cursor',
   '      - claude',
   '    description: Fast high-effort check.',
   '    title: Cricket — High Effort',
@@ -33,11 +32,8 @@ const CRICKET = [
 ].join('\n');
 
 const EXPECTED_PATHS = [
-  '.cursor/agents/alpha.md',
   '.claude/agents/alpha.md',
   '.codex/agents/alpha.toml',
-  '.gemini/agents/alpha.md',
-  '.cursor/agents/cricket-judgement-high.md',
   '.claude/agents/cricket-judgement-high.md',
 ];
 
@@ -74,7 +70,7 @@ describe('validateSubagentProjections', () => {
     expect(repo.files.get('.claude/agents/alpha.md')).toContain(
       "description: 'Alpha reviews a.'\ntools: Read, Grep, Glob, Bash\n",
     );
-    expect(repo.files.get('.cursor/agents/cricket-judgement-high.md')).toContain(
+    expect(repo.files.get('.claude/agents/cricket-judgement-high.md')).toContain(
       '# Cricket — High Effort',
     );
 
@@ -95,19 +91,19 @@ describe('validateSubagentProjections', () => {
     expect(repo.files.get('.codex/agents/alpha.toml')).toContain('name = "alpha"');
   });
 
-  it('reports an adapter with no template behind it as stale and removes it in fix mode, on the Gemini surface too', async () => {
+  it('reports an adapter with no template behind it as stale and removes it in fix mode, on every surface', async () => {
     const repo = bareRepo();
     await validateSubagentProjections(true, repo);
     repo.files.set('.claude/agents/gone.md', 'hand-kept\n');
-    repo.files.set('.gemini/agents/gone.md', 'hand-kept\n');
+    repo.files.set('.codex/agents/gone.toml', 'hand-kept\n');
     const check = await validateSubagentProjections(false, repo);
     expect(check.issues).toEqual([
       `.claude/agents/gone.md: no template renders it (${FIX} to remove it)`,
-      `.gemini/agents/gone.md: no template renders it (${FIX} to remove it)`,
+      `.codex/agents/gone.toml: no template renders it (${FIX} to remove it)`,
     ]);
     const fix = await validateSubagentProjections(true, repo);
-    expect(fix.removed).toEqual(['.claude/agents/gone.md', '.gemini/agents/gone.md']);
-    expect(repo.files.has('.gemini/agents/gone.md')).toBe(false);
+    expect(fix.removed).toEqual(['.claude/agents/gone.md', '.codex/agents/gone.toml']);
+    expect(repo.files.has('.codex/agents/gone.toml')).toBe(false);
   });
 
   it('refuses to render anything while one template carries no declaration, naming it, and writes nothing', async () => {
@@ -118,7 +114,7 @@ describe('validateSubagentProjections', () => {
       `${TEMPLATES}/gamma.md: no declaration in its frontmatter (write the block in the shape .agent/sub-agents/README.md §Declarations gives); ${REFUSING}`,
     ]);
     expect(fix.written).toEqual([]);
-    expect(repo.files.has('.cursor/agents/alpha.md')).toBe(false);
+    expect(repo.files.has('.claude/agents/alpha.md')).toBe(false);
   });
 
   it('refuses a template whose declaration does not parse, or whose name a path cannot carry, naming each', async () => {
@@ -179,11 +175,11 @@ describe('validateSubagentProjections', () => {
     const brokenAdapter = fakeProjectionRepo(
       generated.files,
       new Map(),
-      new Map([['.cursor/agents/alpha.md', { kind: 'foreign' }]]),
+      new Map([['.claude/agents/alpha.md', { kind: 'foreign' }]]),
     );
     const check = await validateSubagentProjections(true, brokenAdapter);
     expect(check.issues).toEqual([
-      '.cursor/agents/alpha.md: not a regular file; the sub-agent surfaces admit regular files only',
+      '.claude/agents/alpha.md: not a regular file; the sub-agent surfaces admit regular files only',
     ]);
     expect(check.written).toEqual([]);
   });
@@ -265,21 +261,8 @@ describe('validateSubagentProjections', () => {
       expect(fix.issues).toEqual([]);
       return fix.written.filter((written) => written.includes('/beta.'));
     };
-    expect(await declaring('  - gemini\n')).toEqual(['.gemini/agents/beta.md']);
+    expect(await declaring('  - codex\n')).toEqual(['.codex/agents/beta.toml']);
     expect(await declaring('  - claude\n')).toEqual(['.claude/agents/beta.md']);
-    // The bare repository's fan-out variant, cricket-judgement-high on Cursor and Claude,
-    // renders on those two; declared on Cursor alone it renders on Cursor alone and no
-    // gate expects it elsewhere.
-    const narrowed = bareRepo();
-    narrowed.files.set(
-      `${TEMPLATES}/cricket-judgement.md`,
-      CRICKET.replace('      - claude\n', ''),
-    );
-    const fix = await validateSubagentProjections(true, narrowed);
-    expect(fix.issues).toEqual([]);
-    expect(fix.written.filter((written) => written.includes('cricket-judgement-high'))).toEqual([
-      '.cursor/agents/cricket-judgement-high.md',
-    ]);
   });
 
   it('ends a fix run at a refused mutation, reporting it with what was written before it', async () => {
@@ -293,6 +276,6 @@ describe('validateSubagentProjections', () => {
     expect(fix.issues).toEqual([
       '.codex/agents/alpha.toml: not a regular file at the moment of the write; refusing the projection write',
     ]);
-    expect(fix.written).toEqual(['.cursor/agents/alpha.md', '.claude/agents/alpha.md']);
+    expect(fix.written).toEqual(['.claude/agents/alpha.md']);
   });
 });

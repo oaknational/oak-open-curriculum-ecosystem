@@ -11,14 +11,14 @@ const role = (name: string, platforms?: string): string => {
 describe('declaredAdaptersFrom', () => {
   it('reduces a role to every surface and a declared subset to that subset, in template order', () => {
     const declared = declaredAdaptersFrom([
-      { name: 'beta', text: role('beta', '  - gemini\n') },
+      { name: 'beta', text: role('beta', '  - codex\n') },
       { name: 'alpha', text: role('alpha') },
     ]);
     expect(declared).toStrictEqual({
       ok: true,
       value: [
-        { name: 'beta', platforms: ['gemini'] },
-        { name: 'alpha', platforms: ['cursor', 'claude', 'codex', 'gemini'] },
+        { name: 'beta', platforms: ['codex'] },
+        { name: 'alpha', platforms: ['claude', 'codex'] },
       ],
     });
   });
@@ -29,7 +29,6 @@ describe('declaredAdaptersFrom', () => {
       'variants:',
       '  - name: cricket-high',
       '    platforms:',
-      '      - cursor',
       '      - claude',
       '    description: High.',
       '  - name: cricket-low',
@@ -44,7 +43,7 @@ describe('declaredAdaptersFrom', () => {
     expect(declaredAdaptersFrom([{ name: 'cricket', text: fanOut }])).toStrictEqual({
       ok: true,
       value: [
-        { name: 'cricket-high', platforms: ['cursor', 'claude'] },
+        { name: 'cricket-high', platforms: ['claude'] },
         { name: 'cricket-low', platforms: ['codex'] },
       ],
     });
@@ -63,7 +62,7 @@ describe('declaredAdaptersFrom', () => {
       'variants:',
       '  - name: alpha-high',
       '    platforms:',
-      '      - cursor',
+      '      - claude',
       '    description: High.',
       '---',
       '',

@@ -160,8 +160,8 @@ The rule tier, core and situational, lives in [`.agent/rules/`](../rules/). Rule
 operationalise principles, ADRs, and PDRs; each declares how it loads and what
 it is for in its frontmatter, from which [`RULES_INDEX.md`](../../RULES_INDEX.md)
 at the repo root and the host's platform adapters (P1) are rendered
-(`pnpm portability:fix`), never edited by hand. Claude and Cursor load their
-adapter tiers automatically; Codex, Gemini, and any other non-loader platform
+(`pnpm portability:fix`), never edited by hand. Claude Code loads its
+adapter tier automatically; Codex and any other non-loader platform
 MUST read every canonical `.agent/rules/*.md` file listed there at session open.
 
 ## Reviewers And Tools

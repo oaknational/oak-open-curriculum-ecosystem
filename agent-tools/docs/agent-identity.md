@@ -23,10 +23,8 @@ node agent-tools/dist/src/bin/agent-identity.js --seed example-session-id-001 --
 ```
 
 If `--seed` is omitted, `--platform <label>` is required (`claude-code`,
-`cursor`, `codex` or `gemini`) and the CLI reads (in order)
+`codex` or another harness's label) and the CLI reads (in order)
 `PRACTICE_AGENT_SESSION_ID_CLAUDE`,
-`PRACTICE_AGENT_SESSION_ID_CURSOR`,
-`PRACTICE_AGENT_SESSION_ID_GEMINI`,
 `PRACTICE_AGENT_SESSION_ID_CODEX`,
 then `CLAUDE_CODE_REMOTE_SESSION_ID` (cloud seats, type tag stripped), then
 `CLAUDE_CODE_SESSION_ID` (Claude Code CLI shells), then the harness-native
@@ -34,7 +32,7 @@ then `CLAUDE_CODE_REMOTE_SESSION_ID` (cloud seats, type tag stripped), then
 (`conversationId` or `ANTIGRAVITY_SOURCE_METADATA.conversationId`). The three
 Claude seeds count only on a Claude platform: Claude Code exports its session
 id into every Bash shell and its `SessionStart` hook appends the Practice seed
-to the env file every later shell reads, so a Codex or Cursor seat opened from
+to the env file every later shell reads, so a Codex seat opened from
 a Claude shell would otherwise take the Claude seat's identity. On another
 platform the missing-seed error names any Claude seed that was set but did
 not count. If no seed resolves, the CLI exits with code `2`. There is no
@@ -55,7 +53,7 @@ Three human-visible surfaces deliberately remain separate:
 1. **Derived identity** — `agent-identity` maps a stable session seed to a
    deterministic display name. This name is the source for PDR-027
    `agent_name` when the owner has not assigned one.
-2. **Statusline rendering** — Claude Code and Cursor CLI statuslines can render
+2. **Statusline rendering** — the Claude Code statusline renders
    the derived name as a prompt/status segment. This is a display surface only:
    it does not rename the session title and it is not the shared-state
    correctness surface.
@@ -199,66 +197,11 @@ word slots. The override alone does not satisfy the seed requirement.
 
 ## Platform Wrapper Status
 
-| Platform                 | Status                                                   | Wiring / next action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code              | Wired (statusline + SessionStart)                        | Two hooks. (1) **Statusline**: `.claude/settings.json` runs `node .claude/scripts/statusline-identity.mjs` → `agent-tools/dist/src/claude/statusline-identity.js`; the adapter resolves the seed (untagged `CLAUDE_CODE_REMOTE_SESSION_ID` payload on cloud seats; stdin JSON `session_id` otherwise) and prints the display name. (2) **`SessionStart` hook**: `.claude/hooks/practice-session-identity.mjs` → `agent-tools/dist/src/bin/claude-session-identity-hook.js`; the adapter appends `PRACTICE_AGENT_SESSION_ID_CLAUDE` (the untagged `CLAUDE_CODE_REMOTE_SESSION_ID` payload on cloud seats; stdin `session_id` otherwise) to `$CLAUDE_ENV_FILE` (per the [Claude Code hooks docs](https://code.claude.com/docs/en/hooks)) and emits `additionalContext` carrying the identity row plus a non-binding `/rename <name> - <intent>` suggestion. Title-setting is **not** automated — `SessionStart` cannot set the title, and we deliberately do not run a `UserPromptSubmit` hook for a one-shot effect. |
-| Cursor                   | Wired (sessionStart + statusline; global CLI activation) | Project `sessionStart` hook `.cursor/hooks/oak-session-identity.mjs` sets `env.PRACTICE_AGENT_SESSION_ID_CURSOR` from the composer `session_id` (seed only — no name cache), then injects derived display name + PDR-027 `session_id_prefix` via `additional_context` (requires `agent-tools` build for the name line). The repo-owned status-line shim `.cursor/scripts/statusline-identity.mjs` delegates to `agent-tools/dist/src/claude/statusline-identity.js` (same pipeline as Claude Code: identity, git branch, dirty/worktree, context %, model). Activate with `pnpm agent-tools:install-cursor-statusline` (writes `statusLine` into `~/.cursor/cli-config.json`) or merge `.cursor/statusline.cli.fragment.json` manually. Terminal may not inherit hook `env`; use injected context for registration when needed.                                                                                                                                                                                     |
-| Gemini / Antigravity CLI | Seed supported; hook injection not wired                 | `agent-identity` and `collaboration-state identity preflight` now accept `PRACTICE_AGENT_SESSION_ID_GEMINI`, or Antigravity's stable `conversationId` fallback when no Practice variable is present. The current repo does not wire a project-local Antigravity hook to set `PRACTICE_AGENT_SESSION_ID_GEMINI`; that belongs to hooks portability work after fresh verification. Do not use `ANTIGRAVITY_TRAJECTORY_ID` as a seed because it is run-volatile.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Codex                    | Wired (SessionStart context + thread id fallback)        | Project `SessionStart` hook `.codex/hooks/practice-session-identity.mjs` delegates to `agent-tools/dist/src/bin/codex-session-identity-hook.js`. The adapter parses Codex stdin `session_id` and emits `hookSpecificOutput.additionalContext` with the PDR-027 identity block plus the canonical preflight command. Codex shell commands also receive `CODEX_THREAD_ID`; `agent-identity` consumes it as a fallback when no `PRACTICE_AGENT_SESSION_ID_*` is set. Title/statusline text remains optional display convenience, not identity correctness.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-
-### Cursor `sessionStart` wiring
-
-Authoritative behaviour and JSON shapes are defined in Cursor’s **[Hooks](https://cursor.com/docs/hooks)** documentation (`sessionStart`: stdin fields include `session_id`; stdout may include `env` and `additional_context`; session-scoped `env` is documented as available to later hook executions in the same session). Project registration: `.cursor/hooks.json` runs `node .cursor/hooks/oak-session-identity.mjs`. The hook uses `CURSOR_PROJECT_DIR` from [Hook environment variables](https://cursor.com/docs/hooks#environment-variables) to resolve `agent-tools/dist/...`. Injected `additional_context` includes the derived display name (when the CLI is built) and **PDR-027 `session_id_prefix`** (first six characters of `session_id`); it does not echo the full `session_id`.
-
-#### Stable id, derived name, and Composer tab title (human-visible)
-
-- **Stable session id:** the composer `session_id` on `sessionStart` stdin (same as conversation id per the [sessionStart reference](https://cursor.com/docs/hooks)). This is the seed for derivation and `PRACTICE_AGENT_SESSION_ID_CURSOR`.
-- **Derived name:** `agent-identity` display format from that seed (same word list as other platforms).
-- **Identity surfaces:** hook `env` (`PRACTICE_AGENT_SESSION_ID_CURSOR` plus
-  seed only),
-  `additional_context` (agent/system context), PDR-027 registration via
-  [register-identity-on-thread-join](../../.agent/rules/register-identity-on-thread-join.md),
-  and the optional **`user_message`** field (schema allows it; Cursor may
-  surface it to the user — behaviour is not guaranteed).
-- **Composer tab title:** the official `sessionStart` output schema documents **`env`** and **`additional_context`** only for machine-driven behaviour; there is **no documented `conversation_title` / tab-rename field**. So the repo cannot set the tab label purely from hooks today. Mitigations implemented in-tree:
-  1. **`user_message`** — one-line hint with the suggested title `Oak · {displayName}` (best-effort).
-  2. **`.cursor/oak-composer-session.local.json`** — gitignored mirror with `suggestedComposerTabTitle`, `displayName`, `composerSessionId`, and `sessionIdPrefix` for copy/paste rename or tooling. Written when the derived name is available; set `OAK_SKIP_COMPOSER_SESSION_MIRROR=1` to skip (e.g. tests).
-
-For OS-level or editor-level title surfaces, parity with Codex’s `terminal_title` / `status_line` in `~/.codex/config.toml` is a **different product** integration; Cursor would need a future hook field or API for true automatic tab rename.
-
-### Cursor CLI status-line wiring
-
-Cursor documents `statusLine` as a **global** CLI setting (`~/.cursor/cli-config.json`);
-project `.cursor/cli.json` holds permissions only. The repo owns the command and
-an install helper so activation stays reproducible across checkouts.
-
-**One-time activation (from repo root, after `pnpm agent-tools:build`):**
-
-```bash
-pnpm agent-tools:install-cursor-statusline
-```
-
-That runs `node .cursor/scripts/install-statusline-cli-config.mjs`, which merges
-`statusLine` into `~/.cursor/cli-config.json` with an absolute path to the shim.
-Alternatively, copy the `statusLine` block from `.cursor/statusline.cli.fragment.json`
-and replace the command path with your checkout root.
-
-The wiring after activation is:
-
-1. `~/.cursor/cli-config.json` points `statusLine.command` at the repo shim.
-2. `.cursor/scripts/statusline-identity.mjs` resolves the built adapter under
-   `agent-tools/dist/src/claude/`. If the build artefact is missing it exits 0
-   silently rather than disrupting the session.
-3. `agent-tools/dist/src/claude/statusline-identity.js` (built from
-   `agent-tools/src/claude/statusline-identity.ts`) parses the stdin JSON
-   (`session_id`, `cwd` / `workspace.current_dir`, `model`, `context_window`, …),
-   derives the PDR-027 display name, gathers git state from the working directory,
-   and prints the multi-row statusline via `renderStatusline` (same shape as Claude Code).
-4. Cursor CLI renders those rows in the status bar.
-
-The adapter is a soft surface: missing input, missing build artefact,
-unparseable JSON, or any spawn failure exits 0 with empty stdout. The
-`PRACTICE_AGENT_IDENTITY_OVERRIDE` env var still bypasses derivation when present.
+| Platform    | Status                                            | Wiring / next action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code | Wired (statusline + SessionStart)                 | Two hooks. (1) **Statusline**: `.claude/settings.json` runs `node .claude/scripts/statusline-identity.mjs` → `agent-tools/dist/src/claude/statusline-identity.js`; the adapter resolves the seed (untagged `CLAUDE_CODE_REMOTE_SESSION_ID` payload on cloud seats; stdin JSON `session_id` otherwise) and prints the display name. (2) **`SessionStart` hook**: `.claude/hooks/practice-session-identity.mjs` → `agent-tools/dist/src/bin/claude-session-identity-hook.js`; the adapter appends `PRACTICE_AGENT_SESSION_ID_CLAUDE` (the untagged `CLAUDE_CODE_REMOTE_SESSION_ID` payload on cloud seats; stdin `session_id` otherwise) to `$CLAUDE_ENV_FILE` (per the [Claude Code hooks docs](https://code.claude.com/docs/en/hooks)) and emits `additionalContext` carrying the identity row plus a non-binding `/rename <name> - <intent>` suggestion. Title-setting is **not** automated — `SessionStart` cannot set the title, and we deliberately do not run a `UserPromptSubmit` hook for a one-shot effect. |
+| Antigravity | Seed fallback; no hook wired                      | `agent-identity` and `collaboration-state identity preflight` accept Antigravity's stable `conversationId` when no Practice variable is present; no project-local hook is wired. Do not use `ANTIGRAVITY_TRAJECTORY_ID` as a seed because it is run-volatile.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Codex       | Wired (SessionStart context + thread id fallback) | Project `SessionStart` hook `.codex/hooks/practice-session-identity.mjs` delegates to `agent-tools/dist/src/bin/codex-session-identity-hook.js`. The adapter parses Codex stdin `session_id` and emits `hookSpecificOutput.additionalContext` with the PDR-027 identity block plus the canonical preflight command. Codex shell commands also receive `CODEX_THREAD_ID`; `agent-identity` consumes it as a fallback when no `PRACTICE_AGENT_SESSION_ID_*` is set. Title/statusline text remains optional display convenience, not identity correctness.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ### Claude Code statusline wiring
 
@@ -362,8 +305,7 @@ node agent-tools/dist/src/bin/agent-identity.js --platform codex --format displa
 ```
 
 The current seed precedence keeps explicit and platform-specific sources
-predictable: `--seed`, then `PRACTICE_AGENT_SESSION_ID_CLAUDE`, then
-`PRACTICE_AGENT_SESSION_ID_CURSOR`, then `PRACTICE_AGENT_SESSION_ID_GEMINI`,
+predictable: `--seed`, then `PRACTICE_AGENT_SESSION_ID_CLAUDE`,
 then `PRACTICE_AGENT_SESSION_ID_CODEX`, then `CLAUDE_CODE_REMOTE_SESSION_ID`,
 then `CLAUDE_CODE_SESSION_ID`, then the harness-native `CODEX_THREAD_ID`, then
 Antigravity's stable `conversationId` surfaces; the three Claude seeds count

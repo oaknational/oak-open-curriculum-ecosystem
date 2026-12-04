@@ -2,6 +2,12 @@
 
 **Status**: Accepted
 **Date**: 2026-03-04
+**Amended**: 2026-12-04 — the Practice supports Claude Code and Codex explicitly, and
+other standards-compliant agent harnesses through `.agents/skills/`. The adapter surfaces
+are `.claude/`, `.codex/` and `.agents/`; the entry points are `CLAUDE.md`, `AGENTS.md`,
+`.github/copilot-instructions.md` and `skills.md`. Owner-directed; see the 2026-12-04
+amendment below.
+
 **Amended**: 2026-09-29 — the sub-agent adapters under `.cursor/agents/`,
 `.claude/agents/` and `.codex/agents/`, with the `[agents."<name>"]` tail of
 `.codex/config.toml`, are projections of each template's frontmatter declaration
@@ -72,7 +78,7 @@ However, three other artefact types — skills, commands, and rules — remained
 
 ## Decision
 
-Extend the three-layer model from ADR-114 to all agent artefact types: skills, commands, rules, and sub-agents — with consistent naming and full coverage across Cursor, Claude Code, Gemini CLI, and Codex.
+Extend the three-layer model from ADR-114 to all agent artefact types: skills, commands, rules, and sub-agents — with consistent naming and full coverage across Claude Code and Codex explicitly, and other standards-compliant agent harnesses through `.agents/skills/`.
 
 ### Layer 1: Canonical Content (platform-agnostic)
 
@@ -96,12 +102,12 @@ Each platform has thin wrappers that reference canonical content. Skill adapters
 
 #### Cross-tool skill alias (`.agents/`)
 
-| Location                                        | Format                                                                                                                                                                                                                                                                         | Read by                                     |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
-| `.agents/skills/*/SKILL.md`                     | Generated copy of the canonical body with spec-portable frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) -> the skill's canonical body under `.agent/skills/` (any of the three ratified depths: flat, concern, or concern/domain) | Cursor, Copilot CLI, Codex, Gemini CLI, Amp |
-| `.agents/skills/*/{references,scripts,assets}/` | Bytewise copies of canonical supporting files                                                                                                                                                                                                                                  | Same                                        |
-| `.agents/rules/*.md`                            | Generated thin wrapper -> `.agent/rules/`                                                                                                                                                                                                                                      | Portable rule surface                       |
-| `.agents/agents/README.md`                      | Documents intentional absence of `.agents/` sub-agent wrappers                                                                                                                                                                                                                 | —                                           |
+| Location                                        | Format                                                                                                                                                                                                                                                                         | Read by                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `.agents/skills/*/SKILL.md`                     | Generated copy of the canonical body with spec-portable frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) -> the skill's canonical body under `.agent/skills/` (any of the three ratified depths: flat, concern, or concern/domain) | Codex, Copilot CLI, other harnesses |
+| `.agents/skills/*/{references,scripts,assets}/` | Bytewise copies of canonical supporting files                                                                                                                                                                                                                                  | Same                                |
+| `.agents/rules/*.md`                            | Generated thin wrapper -> `.agent/rules/`                                                                                                                                                                                                                                      | Portable rule surface               |
+| `.agents/agents/README.md`                      | Documents intentional absence of `.agents/` sub-agent wrappers                                                                                                                                                                                                                 | —                                   |
 
 #### Claude Code (`.claude/`)
 
@@ -112,34 +118,6 @@ Each platform has thin wrappers that reference canonical content. Skill adapters
 | `.claude/rules/*.md`                            | Generated thin wrappers (`paths`-scoped when the rule declares globs) -> `.agent/rules/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Claude Code        |
 | `.claude/agents/*.md`                           | Markdown with YAML frontmatter rendered from the template's declaration (`agent-tools/src/subagent-declarations/subagent-declaration.ts`, `claude-fields.ts`: `name`, `description`, then `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, `maxTurns` where declared or defaulted); `agent-tools/src/validators/subagents/frontmatter-schema.ts` is the `pnpm subagents:check` gate over the rendered output. **`model` is optional** — omitted by default so the invoking agent's model is inherited (owner-directed inherit policy, 2026-06-28; the per-platform subagent frontmatter schema `agent-tools/src/validators/subagents/frontmatter-schema.ts` is the SSOT). | Claude Code        |
 | `.agent/sub-agents/archive/*.md`                | Archived sub-agent adapters — superseded or retired, kept for reference outside every rendered surface (moved from `.claude/agents/archive/` on 2026-09-29: a rendered surface holds only rendered files). Not validated.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | —                  |
-
-#### Cursor (`.cursor/`) — sub-agents and rules only
-
-| Location              | Format                                                                                                                                                                                                                                                                                      | Count |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| `.cursor/rules/*.mdc` | Generated; `alwaysApply`/`globs`/`description` frontmatter rendered from the rule's declaration                                                                                                                                                                                             | live  |
-| `.cursor/agents/*.md` | Markdown with `name`/`description`/`readonly`, rendered from the template's declaration (the Cursor block admits a `description` and prose only); the `tools` frontmatter field is non-functional and dropped (Cursor sub-agent tools are not frontmatter-configurable per the schema SSOT) | live  |
-
-Cursor reads skills from `.agents/skills/` per its current docs. The
-previously-emitted `.cursor/skills/` adapters are retired per the 2026-05-09
-amendment; `.cursor/commands/` is retired in full per the 2026-05-10
-amendment.
-
-#### Gemini / Antigravity CLI (`.gemini/` and `.agents/`)
-
-Gemini / Antigravity CLI reads repo skills from `.agents/skills/`.
-General custom-command adapters are retired per the 2026-05-10 amendment.
-`review-*.toml` files in `.gemini/commands/` remain as transitional
-reviewer invocation adapters that point at canonical templates, not a
-user workflow command surface.
-
-Antigravity CLI now documents native plugin bundles that may contain
-skills, agents, rules, MCP definitions, and hooks. That upstream capability
-does not imply every surface is wired in this repo: `.agents/rules/` is
-documented here as a portable wrapper layer, while Antigravity rule
-activation currently comes through the entrypoint chain; native agents,
-`.agents/hooks.json`, and `.agents/mcp_config.json` remain unwired until a
-fresh verification and adapter design lands.
 
 #### Codex (`.codex/`)
 
@@ -237,7 +215,6 @@ Entry-point files direct each platform to the canonical practice:
 | --------------------------------- | ---------------------- |
 | `CLAUDE.md`                       | Claude Code            |
 | `AGENTS.md`                       | Codex                  |
-| `GEMINI.md`                       | Gemini CLI             |
 | `.github/copilot-instructions.md` | GitHub Copilot CLI     |
 | `skills.md`                       | Linear coding sessions |
 
@@ -253,11 +230,11 @@ divergences.
 
 A thin wrapper contains ONLY:
 
-- Platform-specific activation metadata (e.g., Cursor `.mdc` frontmatter with `globs`/`alwaysApply`, Claude YAML frontmatter with `allowed-tools`/`permissionMode`, Gemini TOML `description`)
+- Platform-specific activation metadata (e.g., Claude YAML frontmatter with `paths`, `allowed-tools` or `permissionMode`, Codex TOML `sandbox_mode`)
 - A short description
 - Portable specification frontmatter carried through unchanged in value from the canonical, where the canonical declares it — for skills, the Layer 2 adapter table's spec-portable set (`license`, `compatibility`, `metadata`, `allowed-tools`); see the 2026-09-09 amendment
 - A pointer to the canonical content path, or, for a skill, the canonical body as a generated copy (below)
-- Platform-specific invocation syntax where the canonical form cannot express it (e.g., Cursor `@` mentions, Claude `$ARGUMENTS`, Gemini `{{args}}`/`!{...}`/`@{...}`, Cursor Task tool `subagent_type`)
+- Platform-specific invocation syntax where the canonical form cannot express it (e.g., Claude `$ARGUMENTS`)
 
 A thin wrapper MUST NOT contain substantive instructions, workflow steps, or logic that does not exist in the canonical source. The canonical content describes **what** to do; the wrapper describes **how** to invoke it on a specific platform.
 
@@ -281,26 +258,22 @@ class boundary (membership is recognised by the class marker, see
 §Skill classes and validation jurisdiction). The prefix is applied only at
 adapter emission; canonical identity is unprefixed.
 
-| Platform                 | Invocation                   | Source                             |
-| ------------------------ | ---------------------------- | ---------------------------------- |
-| Claude Code              | `/oak-plan`                  | `.claude/skills/oak-plan/SKILL.md` |
-| Cursor                   | `/oak-plan`                  | `.agents/skills/oak-plan/SKILL.md` |
-| Codex                    | `$oak-plan`                  | `.agents/skills/oak-plan/SKILL.md` |
-| Gemini / Antigravity CLI | `activate_skill` / `/skills` | `.agents/skills/oak-plan/SKILL.md` |
-| GitHub Copilot CLI       | skill discovery/invocation   | `.agents/skills/oak-plan/SKILL.md` |
-| Amp                      | palette                      | `.agents/skills/oak-plan/SKILL.md` |
+| Platform                | Invocation                  | Source                             |
+| ----------------------- | --------------------------- | ---------------------------------- |
+| Claude Code             | `/oak-plan`                 | `.claude/skills/oak-plan/SKILL.md` |
+| Codex                   | `$oak-plan`                 | `.agents/skills/oak-plan/SKILL.md` |
+| GitHub Copilot CLI      | skill discovery/invocation  | `.agents/skills/oak-plan/SKILL.md` |
+| Other compliant harness | the harness's own mechanism | `.agents/skills/oak-plan/SKILL.md` |
 
 ### Sub-agent Adapter Formats
 
 Each platform uses its native mechanism for sub-agent-equivalent functionality:
 
-| Platform                 | Mechanism                                                  | Key fields                                                                                                                                             |
-| ------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Cursor                   | `.cursor/agents/*.md`                                      | `name`, `description`, `readonly` (rendered from the template's declaration)                                                                           |
-| Claude Code              | `.claude/agents/*.md`                                      | `name`, `description`, `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, `maxTurns` (rendered from the template's declaration) |
-| Gemini / Antigravity CLI | `.gemini/commands/review-*.toml`; native `/agents` unwired | Transitional reviewer invocation adapter plus native platform capability                                                                               |
-| Codex                    | `.codex/agents/*.toml`                                     | TOML roster and developer instructions loaded from canonical templates                                                                                 |
-| GitHub Copilot CLI       | `.github/agents/*.agent.md` (ratified target)              | Generated cloud-safe metadata, tool aliases, MCP selection, inherited model, and explicit auto-selection disposition                                   |
+| Platform           | Mechanism                                     | Key fields                                                                                                                                             |
+| ------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Claude Code        | `.claude/agents/*.md`                         | `name`, `description`, `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, `maxTurns` (rendered from the template's declaration) |
+| Codex              | `.codex/agents/*.toml`                        | TOML roster and developer instructions loaded from canonical templates                                                                                 |
+| GitHub Copilot CLI | `.github/agents/*.agent.md` (ratified target) | Generated cloud-safe metadata, tool aliases, MCP selection, inherited model, and explicit auto-selection disposition                                   |
 
 Read-only reviewers on Claude Code use `permissionMode: plan` and `disallowedTools: Write, Edit` to enforce read-only behaviour at the platform level, not just via instructions.
 
@@ -310,9 +283,9 @@ Rules have two conceptually distinct layers:
 
 1. **Authoritative policies** (`.agent/directives/principles.md`) — the canonical rules document defining what must be followed: TDD, no type shortcuts, fail fast, code quality standards, architectural model. This is substantive content. It is the single source of truth for the rules themselves.
 
-2. **Activation triggers** (`.cursor/rules/*.mdc`, entry-point chains) — platform-specific mechanisms that determine _when_ and _how_ policies surface during a session. These are not thin wrappers for `principles.md` in the way command wrappers point at commands. They are a separate artefact type: a trigger mechanism that activates specific policies, directives, or skills at the right moment.
+2. **Activation triggers** (`.claude/rules/*.md`, `RULES_INDEX.md`, entry-point chains) — platform-specific mechanisms that determine _when_ and _how_ policies surface during a session. These are not thin wrappers for `principles.md` in the way command wrappers point at commands. They are a separate artefact type: a trigger mechanism that activates specific policies, directives, or skills at the right moment.
 
-Some triggers activate policies from `principles.md` via a canonical rule (e.g., `apply-architectural-principles.mdc` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., `invoke-code-experts.mdc` → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., `field-notes-always-active.mdc` → `.agent/rules/field-notes-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
+Some triggers activate policies from `principles.md` via a canonical rule (e.g., `.claude/rules/apply-architectural-principles.md` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., `.claude/rules/invoke-code-experts.md` → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., `.claude/rules/field-notes-always-active.md` → `.agent/rules/field-notes-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
 
 #### Many-to-One Consolidation Pattern
 
@@ -327,11 +300,10 @@ The consolidation works as follows:
    `.agent/rules/apply-architectural-principles.md`) replaces many
    individual rules that were thin pointers to `principles.md`.
 2. **One consolidated trigger per platform** (e.g.,
-   `apply-architectural-principles.mdc`,
    `.claude/rules/apply-architectural-principles.md`) replaces the
    individual triggers.
 3. **Specialised rules retained** when they have unique activation
-   metadata (e.g., `use-result-pattern.mdc` with
+   metadata (e.g., `use-result-pattern` with
    `globs: '**/*.{ts,tsx,mts}'`) that cannot be expressed by the
    consolidated trigger.
 
@@ -339,20 +311,12 @@ The three-layer model is preserved: trigger → canonical rule →
 authoritative source. The consolidation reduces the number of
 canonical rules and triggers, not the number of layers.
 
-**Cursor** has granular activation via `.cursor/rules/*.mdc` frontmatter:
-
-| Activation     | Mechanism                    | Example                                                    |
-| -------------- | ---------------------------- | ---------------------------------------------------------- |
-| Always-on      | `alwaysApply: true`          | `apply-architectural-principles.mdc` (consolidated)        |
-| File-scoped    | `globs: "**/*.test.ts"`      | `no-conditional-tests.mdc`, `no-global-state-in-tests.mdc` |
-| File-scoped    | `globs: '**/*.{ts,tsx,mts}'` | `use-result-pattern.mdc`, `generator-first-mindset.mdc`    |
-| Agent-selected | `description: "..."`         | Agent decides based on relevance                           |
-
 **Claude Code** has two activation mechanisms: always-on policies via the entry-point chain (`CLAUDE.md` → `AGENT.md` → `principles.md`), and the rule adapters under `.claude/rules/*.md`. Every canonical rule has a Claude adapter: a plain pointer, carrying a `paths` list when the rule declares globs, so a scoped rule loads only when a matching file is touched.
 
-**Gemini CLI and Codex** receive policies via the entry-point chain:
-`GEMINI.md` / `AGENTS.md` -> `.agent/directives/AGENT.md` ->
-`.agent/directives/principles.md`. **Copilot CLI's ratified target** reaches
+**Codex** receives policies via the entry-point chain:
+`AGENTS.md` -> `.agent/directives/AGENT.md` ->
+`.agent/directives/principles.md`, with `RULES_INDEX.md` as its rule discovery
+surface. **Copilot CLI's ratified target** reaches
 the same full canonical chain through `.github/copilot-instructions.md`, with
 supplemental file-scoped context under `.github/instructions/`. The modular
 disposition manifest governs whether an additional path-scoped copy is useful,
@@ -372,12 +336,12 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 
 #### Trigger Content Contract
 
-A trigger file (`.cursor/rules/*.mdc`) is rendered from its rule's frontmatter declaration
-(`classification`, `description`, `trigger`, `globs`) by `pnpm portability:fix` and recomputed
-byte for byte by `pnpm portability:check`: `description`, `globs` where declared, an explicit
-`alwaysApply`, and the one-line pointer to `.agent/rules/<name>.md`, nothing else. A hand edit
-reads as drift. Platform-specific guidance a trigger once carried beside its pointer lives in
-the canonical rule or the surface it points at.
+A trigger file (`.claude/rules/*.md`, `.agents/rules/*.md`) is rendered from its rule's
+frontmatter declaration (`classification`, `description`, `trigger`, `globs`) by
+`pnpm portability:fix` and recomputed byte for byte by `pnpm portability:check`: a `paths`
+list on the Claude adapter where the rule declares globs, and the one-line pointer to
+`.agent/rules/<name>.md`, nothing else. A hand edit reads as drift. Platform-specific
+guidance lives in the canonical rule or the surface it points at.
 
 ### Skills Structure Contract (per PDR-051)
 
@@ -386,7 +350,7 @@ the canonical rule or the surface it points at.
 3. **Stable naming**: sibling modes use explicit IDs (`start-right-team`, `start-right-thorough`).
 4. **Supporting files**: optional `references/`, `scripts/`, `assets/` directories under canonical, copied bytewise into both adapter trees by the generator.
 5. **Practice vs Vendor**: every canonical skill under `.agent/skills/` is Oak-authored and Practice-governed. Third-party skills never become canonicals — they are Vendor-class, managed by the external skills machinery, and invisible to our projection tooling and permission census (see §Skill classes and validation jurisdiction).
-6. **Adapter surfaces**: exactly two — `.agents/skills/` (cross-tool alias, read by Cursor/Copilot CLI/Codex/Gemini/Amp) and `.claude/skills/` (Claude Code only). No other skill adapter surfaces are emitted.
+6. **Adapter surfaces**: exactly two — `.agents/skills/` (cross-tool alias, read by Codex, Copilot CLI and other standards-compliant agent harnesses) and `.claude/skills/` (Claude Code only). No other skill adapter surfaces are emitted.
 7. **Generator-mandatory**: adapters are emitted by `pnpm skills:generate`. Manual edits forbidden by header comment in every emitted file; drift gate fails CI on divergence.
 8. **No compatibility aliases**: canonical IDs are stable; only the configurable owned-skill prefix is applied at adapter emission.
 9. **Classification**: every canonical `SKILL-CANONICAL.md` MUST include a `classification` field in its YAML frontmatter: `active` (invoked via slash) or `passive` (guidance consumed by workflows or linked from other artefacts).
@@ -406,8 +370,6 @@ and overrides.
 | ------------------------- | ------------------------------- | ------------------------------------- |
 | Claude Code               | `.claude/settings.json`         | `.claude/settings.local.json`         |
 | GitHub Copilot CLI target | `.github/copilot/settings.json` | `.github/copilot/settings.local.json` |
-| Cursor                    | `.cursor/settings.json`         | `.cursor/settings.local.json`         |
-| Gemini CLI                | `.gemini/settings.json`         | `.gemini/settings.local.json`         |
 | Codex                     | `.codex/config.toml`            | (no local equivalent documented)      |
 
 **Depending on the platform, project settings may contain:**
@@ -460,8 +422,9 @@ ADR-114's three-layer model is proven and working for sub-agents. The same force
 
 ### Why not keep platform-specific content
 
-Cursor, Claude Code, Gemini CLI, and Codex are active, and local Copilot CLI is
-the ratified next adapter family. Maintaining independent copies of each skill,
+Claude Code and Codex are active, other standards-compliant agent harnesses
+read `.agents/skills/`, and local Copilot CLI is the ratified next adapter
+family. Maintaining independent copies of each skill,
 rule, and specialist definition is unsustainable. The
 canonical-plus-adapter model scales linearly: one canonical source plus the
 thin projections each host actually supports.
@@ -483,7 +446,7 @@ easier to document and discover.
 
 ### Why principles.md is separate from activation triggers
 
-`principles.md` is the authoritative policy document — substantive content that defines what must be done. The `.mdc` trigger files are a platform-specific activation mechanism — metadata that controls when and how policies surface. These are different artefact types serving different purposes. A trigger may activate a rule from `principles.md`, a standalone directive, or a skill. Conflating them would either force all rules into individual files (losing the coherent policy document) or force all triggers into one file (losing granular activation control). Keeping them distinct preserves both values.
+`principles.md` is the authoritative policy document — substantive content that defines what must be done. The generated trigger files are a platform-specific activation mechanism — metadata that controls when and how policies surface. These are different artefact types serving different purposes. A trigger may activate a rule from `principles.md`, a standalone directive, or a skill. Conflating them would either force all rules into individual files (losing the coherent policy document) or force all triggers into one file (losing granular activation control). Keeping them distinct preserves both values.
 
 ### Why `permissionMode: plan` for Claude Code reviewers
 
@@ -511,12 +474,11 @@ Claude Code natively supports read-only permission modes. Using `permissionMode:
 
 - Each supported host adds adapter files, though each projection remains thin
   or generated.
-- Platform-specific capabilities (Cursor `globs`, Claude `permissionMode`, Gemini `{{args}}`) require wrapper maintenance.
+- Platform-specific capabilities (Claude `paths` and `permissionMode`, Codex `sandbox_mode`) require wrapper maintenance.
 - `.agents/skills/` and `.agents/rules/` are portable adapter layers, while canonical content remains in `.agent/`. Thin wrappers bridge those surfaces consistently with the pattern used for all other platforms.
-- Cursor and the ratified Copilot CLI target have host-specific path-scoped
+- Claude Code and the ratified Copilot CLI target have host-specific path-scoped
   instruction mechanisms with different contracts; other entry-point chains
   remain broad.
-- Gemini CLI lacks native sub-agent spawning; review commands serve as the user-invoked equivalent but lack automatic delegation.
 
 ## Known Limitations
 
@@ -524,8 +486,7 @@ Claude Code natively supports read-only permission modes. Using `permissionMode:
 
 Agents may not follow "Read and follow X" instructions in thin wrappers, skipping the canonical content entirely. Mitigations vary by platform:
 
-- **Cursor**: `@` file injection forces content loading — the most reliable mechanism.
-- **Claude Code / Gemini CLI / Codex**: canonical content should
+- **Claude Code / Codex**: canonical content should
   include guards ("If you have not read X, stop and read it now"). Minimal
   fallback context in wrappers helps when the agent skips the read.
 
@@ -952,13 +913,24 @@ Two limits are part of the decision:
   inspected, as at any fourth level of the tree. The portability and skill-form
   validators do not read such a file and leave the refusal to the generator.
 
+### 2026-12-04 — Practice platforms: Claude Code and Codex, and other standards-compliant harnesses
+
+The owner narrowed the Practice's target platforms: "We should reduce the target platforms to cover Claude and Codex, and in both cases we should use the full text not pointers." "I am happy with the removal of cursor and Gemini files, if they follow the standards it will all still work." "most agents will pick up the .agents/skills or the .claude/skills versions, so we change the wording to something like Claude Code and Codex explicitly, and other standards compliant agent harnesses." The
+Practice now supports Claude Code and Codex explicitly, and other
+standards-compliant agent harnesses through `.agents/skills/`. The Cursor and
+Gemini adapter directories, the `GEMINI.md` entry point, and the `agent-tools`
+code that rendered and checked them are removed from this repository; the
+sections above state the surfaces as they now are, and the amendments before
+this one keep the paths they were written with. The decision covers the
+Practice only: the MCP server's support for every major client is unchanged.
+
 ## References
 
 - `.agent/skills/` — canonical skills (`SKILL-CANONICAL.md` per skill, plus supporting files)
 - `.agent/rules/` and `.agent/directives/` — canonical rules and directives
 - `.agent/sub-agents/` — canonical sub-agent prompts (ADR-114), personas, and components
 - `.agents/skills/`, `.claude/skills/` — generated skill adapter surfaces (only two)
-- `.cursor/`, `.claude/`, `.github/`, `.gemini/`, `.codex/` — platform
+- `.claude/`, `.codex/`, `.agents/`, `.github/` — platform
   adapters for the surfaces each host supports (no additional canonical
   content homes)
 - [First-class Copilot CLI Practice support report](../../../.agent/reports/agentic-engineering/first-class-copilot-cli-practice-support-2026-07-24.md)

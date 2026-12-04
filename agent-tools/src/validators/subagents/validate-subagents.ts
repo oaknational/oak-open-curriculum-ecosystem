@@ -19,12 +19,10 @@ import {
 const repoRoot = resolveRepoRoot(import.meta.url);
 
 const CLAUDE_WRAPPER_DIR = '.claude/agents';
-const CURSOR_WRAPPER_DIR = '.cursor/agents';
 const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
 const IDENTITY_COMPONENT_PATH = '.agent/sub-agents/components/behaviours/subagent-identity.md';
 
-const TEMPLATE_LOAD_REGEX = /Your first action MUST be to read and internalise `([^`]+)`\./;
 const REQUIRED_IDENTITY_LINE = `Read and apply \`${IDENTITY_COMPONENT_PATH}\`.`;
 
 /** Read a file relative to the repo root as a UTF-8 string. */
@@ -50,11 +48,7 @@ function extractFrontmatter(content: string): string | null {
 }
 
 /** Validate one Markdown wrapper's frontmatter (schema + name-matches-filename). */
-function collectWrapperIssues(
-  platform: 'claude' | 'cursor',
-  wrapperFile: string,
-  content: string,
-): string[] {
+function collectWrapperIssues(wrapperFile: string, content: string): string[] {
   const block = extractFrontmatter(content);
   if (block === null) {
     return [`${wrapperFile}: missing YAML frontmatter block`];
@@ -65,7 +59,7 @@ function collectWrapperIssues(
   } catch {
     return [`${wrapperFile}: unparsable YAML frontmatter block`];
   }
-  const issues = validateFrontmatter(platform, wrapperFile, frontmatter);
+  const issues = validateFrontmatter(wrapperFile, frontmatter);
   const declaredName = frontmatterName(frontmatter);
   const wrapperBasename = path.basename(wrapperFile, '.md');
   if (declaredName !== null && declaredName !== wrapperBasename) {
@@ -102,44 +96,14 @@ if (!(await exists(IDENTITY_COMPONENT_PATH))) {
 }
 
 const claudeWrapperFiles = await listMarkdownFiles(CLAUDE_WRAPPER_DIR);
-const wrapperFiles = await listMarkdownFiles(CURSOR_WRAPPER_DIR);
 const codexAdapterFiles = await listFiles(CODEX_ADAPTER_DIR, '.toml');
 const templateFiles = await listMarkdownFiles(TEMPLATE_DIR);
 const codexRegistrationsByName = new Map<string, CodexRegistration>();
 
 for (const wrapperFile of claudeWrapperFiles) {
   const content = await readText(wrapperFile);
-  for (const issue of collectWrapperIssues('claude', wrapperFile, content)) {
+  for (const issue of collectWrapperIssues(wrapperFile, content)) {
     addIssue(issue);
-  }
-}
-
-for (const wrapperFile of wrapperFiles) {
-  const content = await readText(wrapperFile);
-
-  for (const issue of collectWrapperIssues('cursor', wrapperFile, content)) {
-    addIssue(issue);
-  }
-
-  const templateLoadMatch = TEMPLATE_LOAD_REGEX.exec(content);
-  if (!templateLoadMatch?.[1]) {
-    addIssue(
-      `${wrapperFile}: missing required template loading line ("Your first action MUST be to read and internalise ...")`,
-    );
-    continue;
-  }
-
-  const templatePath = templateLoadMatch[1];
-
-  if (!templatePath.startsWith(`${TEMPLATE_DIR}/`)) {
-    addIssue(
-      `${wrapperFile}: template path must be inside ${TEMPLATE_DIR} (found: ${templatePath})`,
-    );
-    continue;
-  }
-
-  if (!(await exists(templatePath))) {
-    addIssue(`${wrapperFile}: referenced template does not exist (${templatePath})`);
   }
 }
 
@@ -210,5 +174,5 @@ if (issues.length > 0) {
 }
 
 process.stdout.write(
-  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${wrapperFiles.length} Cursor wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant.\n`,
+  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant.\n`,
 );

@@ -394,7 +394,6 @@ export default {
         '\\.next/',
         '\\.turbo',
         'src/types/generated/',
-        '\\.cursor/',
         '\\.claude/',
         // TypeDoc-generated JS assets (not source code)
         'docs/api/assets/',

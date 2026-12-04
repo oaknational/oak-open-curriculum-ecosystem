@@ -1,7 +1,7 @@
 ---
 classification: situational
 description: Keep foundational Practice surfaces owner-edited
-trigger: surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.claude/rules/**/*,.cursor/rules/**/*
+trigger: surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.claude/rules/**/*
 globs:
   - AGENTS.md
   - CLAUDE.md
@@ -9,7 +9,6 @@ globs:
   - .agent/directives/**/*
   - .agent/rules/**/*
   - .claude/rules/**/*
-  - .cursor/rules/**/*
 ---
 
 # Subagents Must Not Modify the Practice Core
@@ -28,7 +27,6 @@ delete, or rename any file in:
 - `.agent/directives/` — foundation documents (principles, testing strategy, schema-first execution, AGENT.md)
 - `.agent/rules/` — canonical rules
 - `.claude/rules/` — Claude platform adapters
-- `.cursor/rules/` — Cursor platform adapters
 - the platform entry points at the repo root (`CLAUDE.md`, `AGENTS.md`) and the owner-edited continuity documents this repo names
 
 These paths constitute the **foundational Practice document set** — the

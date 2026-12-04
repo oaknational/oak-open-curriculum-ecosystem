@@ -9,7 +9,7 @@ import {
   reviewerAdapterParityOf,
 } from './health-probe-parity.js';
 
-const nowhere = { cursor: [], claude: [], codex: [], gemini: [] } as const;
+const nowhere = { claude: [], codex: [] } as const;
 
 describe('reviewer adapter parity over the declarations as read', () => {
   it('fails outright, naming the refusal, when the declarations could not be read', () => {

@@ -39,10 +39,8 @@ interface ReviewerRegistrationParityInputs {
 }
 
 const PLATFORM_LABEL: Readonly<Record<SubagentPlatform, string>> = {
-  cursor: 'Cursor',
   claude: 'Claude Code',
   codex: 'Codex',
-  gemini: 'Gemini',
 };
 
 export function evaluateParityChecks(repoRoot: string): readonly HealthCheckResult[] {
@@ -51,10 +49,8 @@ export function evaluateParityChecks(repoRoot: string): readonly HealthCheckResu
 
 /** No surface listed: the declaration read refused, so the comparison never runs. */
 const UNLISTED_SURFACES: ReviewerAdapterParityInputs['present'] = {
-  cursor: [],
   claude: [],
   codex: [],
-  gemini: [],
 };
 
 /** The adapter basenames present on one platform's surface. */
@@ -76,10 +72,8 @@ function evaluateReviewerAdapterParity(repoRoot: string): HealthCheckResult {
     return reviewerAdapterParityOf(declared, UNLISTED_SURFACES);
   }
   return reviewerAdapterParityOf(declared, {
-    cursor: surfaceBasenames(repoRoot, 'cursor'),
     claude: surfaceBasenames(repoRoot, 'claude'),
     codex: surfaceBasenames(repoRoot, 'codex'),
-    gemini: surfaceBasenames(repoRoot, 'gemini'),
   });
 }
 

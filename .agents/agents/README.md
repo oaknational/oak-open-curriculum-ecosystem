@@ -6,7 +6,6 @@ Canonical sub-agent prompts live in `.agent/sub-agents/templates/`.
 Platform adapters live where each platform has a native sub-agent
 surface:
 
-- Cursor: `.cursor/agents/`
 - Claude Code: `.claude/agents/`
 - Codex project agents: `.codex/agents/`
 

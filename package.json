@@ -39,8 +39,6 @@
     "agent-tools:collaboration-state": "pnpm --filter @oaknational/agent-tools collaboration-state",
     "agent-tools:claude-agent-ops": "pnpm --filter @oaknational/agent-tools claude-agent-ops",
     "agent-tools:commit-queue": "pnpm --filter @oaknational/agent-tools commit-queue",
-    "agent-tools:cursor-session-from-claude-session": "pnpm --filter @oaknational/agent-tools cursor-session-from-claude-session",
-    "agent-tools:install-cursor-statusline": "node .cursor/scripts/install-statusline-cli-config.mjs",
     "agent-tools:codex-reviewer-resolve": "pnpm --filter @oaknational/agent-tools codex-reviewer-resolve",
     "codex-team-alert-bootstrap:generate": "pnpm --filter @oaknational/agent-tools codex-team-alert-bootstrap-generate",
     "agent-tools:branch-touched-files": "pnpm --filter @oaknational/agent-tools branch-touched-files",

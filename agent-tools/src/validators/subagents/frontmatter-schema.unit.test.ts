@@ -14,11 +14,11 @@ describe('validateFrontmatter — Claude wrappers', () => {
   };
 
   it('passes a valid Claude wrapper frontmatter', () => {
-    expect(validateFrontmatter('claude', '.claude/agents/x.md', validClaude)).toStrictEqual([]);
+    expect(validateFrontmatter('.claude/agents/x.md', validClaude)).toStrictEqual([]);
   });
 
   it('rejects an invalid colour (amber)', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       color: 'amber',
     });
@@ -27,7 +27,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 
   it('rejects an unknown frontmatter field (closed schema catches typos)', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       bogusField: true,
     });
@@ -35,7 +35,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 
   it('rejects an invalid model value', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       model: 'gpt-5',
     });
@@ -43,7 +43,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 
   it('rejects an invalid permissionMode value', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       permissionMode: 'yolo',
     });
@@ -59,17 +59,17 @@ describe('validateFrontmatter — Claude wrappers', () => {
       color: 'orange',
       permissionMode: 'plan',
     };
-    expect(validateFrontmatter('claude', '.claude/agents/x.md', noModel)).toStrictEqual([]);
+    expect(validateFrontmatter('.claude/agents/x.md', noModel)).toStrictEqual([]);
   });
 
   it('rejects a wrapper missing the required name field', () => {
     const noName = { description: 'Meta-level plan specialist.', model: 'opus' };
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', noName);
+    const issues = validateFrontmatter('.claude/agents/x.md', noName);
     expect(issues.join('\n')).toContain('name');
   });
 
   it('accepts the current optional fields the old template omitted', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       skills: ['code-review'],
       isolation: 'worktree',
@@ -83,7 +83,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
 
   it('accepts a full Claude model id', () => {
     expect(
-      validateFrontmatter('claude', '.claude/agents/x.md', {
+      validateFrontmatter('.claude/agents/x.md', {
         ...validClaude,
         model: 'claude-opus-4-8',
       }),
@@ -92,7 +92,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
 
   it('accepts a null tools value (the probe-verified zero-tools shape)', () => {
     expect(
-      validateFrontmatter('claude', '.claude/agents/x.md', {
+      validateFrontmatter('.claude/agents/x.md', {
         name: 'corpus-voter',
         description: 'Single-turn no-tools adversary voter.',
         tools: null,
@@ -102,7 +102,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 
   it('rejects an empty tools array (it falls back to inherit-all, not zero tools)', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       tools: [],
     });
@@ -111,7 +111,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 
   it('rejects an empty disallowedTools array (a meaningless deny list)', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       disallowedTools: [],
     });
@@ -120,7 +120,7 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 
   it('rejects a null disallowedTools value (null is a tools-only spelling)', () => {
-    const issues = validateFrontmatter('claude', '.claude/agents/x.md', {
+    const issues = validateFrontmatter('.claude/agents/x.md', {
       ...validClaude,
       disallowedTools: null,
     });
@@ -129,57 +129,9 @@ describe('validateFrontmatter — Claude wrappers', () => {
   });
 });
 
-describe('validateFrontmatter — Cursor wrappers', () => {
-  const validCursor = {
-    name: 'assumptions-expert',
-    description: 'Meta-level plan specialist.',
-    readonly: true,
-  };
-
-  it('passes a valid Cursor wrapper with no model (inherit)', () => {
-    expect(validateFrontmatter('cursor', '.cursor/agents/x.md', validCursor)).toStrictEqual([]);
-  });
-
-  it('rejects a tools field (Cursor subagents have no tools field)', () => {
-    const issues = validateFrontmatter('cursor', '.cursor/agents/x.md', {
-      ...validCursor,
-      tools: 'Read, Grep',
-    });
-    expect(issues.join('\n')).toContain('tools');
-  });
-
-  it('rejects a color field (not a Cursor frontmatter field)', () => {
-    const issues = validateFrontmatter('cursor', '.cursor/agents/x.md', {
-      ...validCursor,
-      color: 'orange',
-    });
-    expect(issues.join('\n')).toContain('color');
-  });
-
-  it('rejects model: auto (not a valid Cursor model value)', () => {
-    const issues = validateFrontmatter('cursor', '.cursor/agents/x.md', {
-      ...validCursor,
-      model: 'auto',
-    });
-    expect(issues.length).toBeGreaterThan(0);
-  });
-
-  it('accepts an explicit specific model id and is_background', () => {
-    expect(
-      validateFrontmatter('cursor', '.cursor/agents/x.md', {
-        ...validCursor,
-        model: 'composer-2',
-        is_background: true,
-      }),
-    ).toStrictEqual([]);
-  });
-});
-
 describe('FRONTMATTER_SOURCES — reconcile anchor', () => {
-  it('records an official-doc URL and a last-verified date for each platform', () => {
-    for (const platform of ['claude', 'cursor'] as const) {
-      expect(FRONTMATTER_SOURCES[platform].url).toMatch(/^https:\/\//);
-      expect(FRONTMATTER_SOURCES[platform].lastVerified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }
+  it('records an official-doc URL and a last-verified date for the Claude schema', () => {
+    expect(FRONTMATTER_SOURCES.claude.url).toMatch(/^https:\/\//);
+    expect(FRONTMATTER_SOURCES.claude.lastVerified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

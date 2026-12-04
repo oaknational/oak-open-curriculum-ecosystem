@@ -1,6 +1,0 @@
----
-description: Read AGENT.md and principles.md at session start.
-alwaysApply: true
----
-
-Read and follow `.agent/rules/read-agent-md.md`.

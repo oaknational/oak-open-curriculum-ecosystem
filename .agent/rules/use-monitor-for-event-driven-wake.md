@@ -295,7 +295,7 @@ omits.
 
 ```bash
 pnpm agent-tools:collaboration-state -- comms watch \
-  --platform <claude|codex|cursor> --model <model-id> --supervisor-pid "$PPID" \
+  --platform <claude|codex> --model <model-id> --supervisor-pid "$PPID" \
   --step-timeout-ms 120000 \
   --max-events-per-drain 100 2>&1
 ```

@@ -31,7 +31,7 @@ When no owner-assigned `agent_name` is already available, derive a
 descriptive default with the portable agent-tools CLI:
 
 ```bash
-pnpm agent-tools:agent-identity --platform <claude-code|cursor|codex|gemini> --format display
+pnpm agent-tools:agent-identity --platform <claude-code|codex> --format display
 ```
 
 For Codex thread registration and collaboration-state writes, prefer the
@@ -47,23 +47,12 @@ When `CODEX_THREAD_ID` is present, new Codex shared-state writes must not use
 `agent_name` and six-character `session_id_prefix`.
 
 Use the platform-provided seed when available
-(`PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CURSOR`,
-`PRACTICE_AGENT_SESSION_ID_CODEX`, or `CODEX_THREAD_ID`). **Cursor
-(Composer)** sets `PRACTICE_AGENT_SESSION_ID_CURSOR` from the
-composer `session_id` via the project `sessionStart` hook
-(`.cursor/hooks/practice-session-identity.mjs`; see
-[`agent-tools/docs/agent-identity.md`](../../agent-tools/docs/agent-identity.md)
-and [Cursor Hooks](https://cursor.com/docs/hooks)). The same hook injects the
-derived display name and `session_id_prefix` (first six characters of
-`session_id`) into `additional_context` for thread registration when the
-integrated terminal does not see the Practice variable. A gitignored
-`.cursor/practice-composer-session.local.json` mirror (when agent-tools is built)
-carries the same derived name and a suggested Composer tab title for
-copy/paste — Cursor hooks cannot set the tab label programmatically per
-[Hooks](https://cursor.com/docs/hooks). If the hook is disabled or
-the name line is missing, run `pnpm agent-tools:agent-identity --platform <label>
---format display` with a Practice session variable, or with `--seed`, or ask the
-owner for an override.
+(`PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CODEX`,
+or `CODEX_THREAD_ID`; see
+[`agent-tools/docs/agent-identity.md`](../../agent-tools/docs/agent-identity.md)).
+If the session-start hook is disabled or its name line is missing, run
+`pnpm agent-tools:agent-identity --platform <label> --format display` with a
+Practice session variable, or with `--seed`, or ask the owner for an override.
 If the platform does not expose a stable session seed and no hook context is
 present, pass `--seed` explicitly or ask the owner for an override. Do **not**
 fall back to `git config user.email`; personal-email fallback is intentionally
@@ -143,7 +132,7 @@ Per PDR-027 and
 | Field | Meaning |
 | --- | --- |
 | `agent_name` | Persistent descriptive name for this agent on this thread (owner-assigned or descriptive default). Carries across sessions. |
-| `platform` | `claude-code`, `cursor`, `codex`, `gemini`, etc. |
+| `platform` | `claude-code`, `codex`, or another harness's label. |
 | `model` | Canonical model id (e.g. `claude-opus-4-7-1m`). |
 | `session_id_prefix` | First 6 characters of the PDR-027 seed (the untagged platform session id on cloud seats; the harness session ID otherwise — 2026-08-24 amendment); `unknown` if not exposed. Authored cells carry this bare wire value, never the rendered visual-disambiguator token (`<prefix>-<last 3 of id>`) — a pasted token silently mis-binds the field (PDR-027, 2026-08-01 amendment). |
 | `role` | Free-form short label (`drafter`, `executor`, `reviewer`, `initiator`, …). |

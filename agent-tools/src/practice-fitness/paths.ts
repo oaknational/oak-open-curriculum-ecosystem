@@ -13,7 +13,7 @@ const EXCLUDED_PATH_SEGMENTS = ['/archive/'];
  * reference dump. Matched at a path boundary (exact dir or its subtree) so the
  * `tmp` root never greedily swallows `template.md` or `tmp-notes/`.
  *
- * Vendor worktrees (`.claude/worktrees/*`, `.cursor/worktrees/*`, …) are
+ * Vendor worktrees (`.claude/worktrees/*`, …) are
  * excluded structurally instead — see {@link isForeignWorkingTreeRoot} — so
  * every vendor's worktrees are skipped without enumerating vendor names, while
  * other vendor content (e.g. generated skill adapters) is still inspected.

@@ -57,7 +57,6 @@ const SCANNED_ROOTS: readonly string[] = ['.agent/directives', '.agent/rules', '
 const SCANNED_ROOT_FILES: readonly string[] = [
   'AGENTS.md',
   'CLAUDE.md',
-  'GEMINI.md',
   '.github/copilot-instructions.md',
   'CONTRIBUTING.md',
   'README.md',
@@ -84,7 +83,6 @@ const HOST_EXCLUDED_ROOTS: readonly string[] = [
   '.agent/analysis/',
   '.agent/plans-backlog-2026-07/',
   '.agent/plans-v0-sketch-2026-07-21/',
-  '.cursor/plans/',
   'docs/architecture/architectural-decisions/',
 ];
 

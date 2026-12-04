@@ -1,6 +1,0 @@
----
-description: On a ticket or board owned by someone else, only links to our own tickets and status updates are permitted; the description, comments, and priority stay theirs. Check the field before the write call. Where the surface has its own owner-set write rule, that rule takes precedence over this one.
-alwaysApply: true
----
-
-Read and follow `.agent/rules/foreign-board-write-discipline.md`.

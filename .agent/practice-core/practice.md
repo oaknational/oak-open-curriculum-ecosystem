@@ -73,8 +73,8 @@ graph TB
 
     subgraph Tooling ["Tooling — how it is used"]
         CANON["Canonical content<br/>.agent/skills · .agent/sub-agents"]
-        ADAPT["Platform adapters<br/>.cursor · .claude · .gemini · .agents · .codex"]
-        ENTRY["Entry points<br/>AGENT.md · CLAUDE.md · AGENTS.md · GEMINI.md · skills.md"]
+        ADAPT["Platform adapters<br/>.claude · .codex · .agents"]
+        ENTRY["Entry points<br/>AGENT.md · CLAUDE.md · AGENTS.md · skills.md"]
     end
 
     Philosophy --> Structure --> Tooling
@@ -161,7 +161,7 @@ substantive content lives in `.agent/`; thin adapters and tracked platform
 config activate the canonical Practice for each supported runtime.
 Entry-point files direct each platform to the canonical Practice — they are
 deliberately host-specific: each names the exact vendor surface it funnels
-(`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), so every agent, regardless of vendor
+(`CLAUDE.md`, `AGENTS.md`), so every agent, regardless of vendor
 association, lands on the same portable, shared infrastructure (owner ruling,
 2026-07-14). Rules and
 hooks use the same split: canonical policy in `.agent/`, thin native
@@ -319,7 +319,7 @@ then choose the home.
   — portable governance decisions about the Practice itself, including
   universal patterns recorded as PDRs with `pdr_kind: pattern`; travel with the Core
 - **Rules** — `.agent/directives/principles.md` (authoritative policies) + platform trigger
-  adapters (e.g. `.cursor/rules/*.mdc`, `.claude/rules/*.md`)
+  adapters (e.g. `.claude/rules/*.md`, `.agents/rules/*.md`)
 - **Experience** — `.agent/experience/` — qualitative records of shifts in understanding
 - **Explorations** — host exploration tier (see the practice-index bridge) — durable design-space
   documents; cited by ADRs and plans
@@ -366,8 +366,8 @@ graph LR
 
 - **Skills** (`.agent/skills/`) — canonical skill definitions providing session workflows
   (start-right-team, start-right-thorough, go) and passive capabilities (field notes,
-  patterns, etc.). Platform adapters in `.cursor/skills/`,
-  `.agents/skills/`, etc. are generated copies of the canonical skills
+  patterns, etc.). Platform adapters in `.claude/skills/`
+  and `.agents/skills/` are generated copies of the canonical skills
 - **Continuity host** — one explicit surface must carry the live continuity
   contract. If any workflow references a continuity surface, that surface must
   exist on a fresh checkout — this is a verification target, not just a
@@ -432,7 +432,7 @@ graph LR
 | `.agent/research/`                                                         | Research documents and analysis. May contain a transient `notes/` holding bay (see the host repo's `research/` README via the practice-index)                   |
 | Host exploration tier (see practice-index bridge)                           | Design-space explorations — option-weighing documents that inform ADRs and plans                                                                                |
 | `.agent/reference/` (or equivalent)                                        | Curated library tier — owner-vetted, evergreen, deliberately-promoted read-to-learn material. Promotion-gated per [PDR-032](decision-records/PDR-032-reference-tier-as-curated-library.md) (substantiate / justify / owner-vet). |
-| `.cursor/`, `.claude/`, `.gemini/`, `.github/`, `.agents/`, `.codex/`      | Platform adapters: thin wrappers and project config referencing canonical content                                                                                |
+| `.claude/`, `.codex/`, `.agents/`, `.github/`                              | Platform adapters: thin wrappers and project config referencing canonical content                                                                                |
 | Repo's ADR directory                                                       | Permanent architectural decision records (path varies by repo; see `practice-index`)                                                    |
 
 ### Minimum Operational Estate

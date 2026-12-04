@@ -88,7 +88,7 @@ for (const skillPath of discoveredCanonicalPaths) {
   await validateCanonicalFrontmatter(skillPath);
 }
 
-// The rule projections — RULES_INDEX.md and the Cursor, Claude and `.agents` rule
+// The rule projections — RULES_INDEX.md and the Claude and `.agents` rule
 // adapters — are rendered from each rule's frontmatter declaration and compared byte
 // for byte; `--fix` regenerates them. Nothing on those surfaces is hand-kept.
 const projectionFs = realRuleProjectionFs(repoRoot);
@@ -96,7 +96,7 @@ const ruleProjections = await validateRuleProjections(fixMode, projectionFs);
 issues.push(...ruleProjections.issues);
 writtenPaths.push(...ruleProjections.written);
 
-// The sub-agent adapters — the Cursor, Claude, Codex and Gemini files under each
+// The sub-agent adapters — the Claude and Codex files under each
 // platform's agents directory, and the `[agents."<name>"]` blocks of the Codex registry after its
 // hand-kept head — are rendered from each template's frontmatter declaration and
 // compared byte for byte; `--fix` regenerates them. The adapter files and the registry tail
@@ -150,11 +150,11 @@ if (await exists(repoRoot, CLAUDE_SETTINGS_PATH)) {
 
 const ruleStats =
   ruleProjections.issues.length === 0
-    ? `${ruleProjections.canonicalRuleCount} canonical rules with their index and three adapter projections recomputed`
+    ? `${ruleProjections.canonicalRuleCount} canonical rules with their index and two adapter projections recomputed`
     : `${ruleProjections.canonicalRuleCount} canonical rules (projection leg refused)`;
 const subagentStats =
   subagentProjections.issues.length === 0
-    ? `${subagentProjections.templateCount} sub-agent templates with their four adapter surfaces and the Codex registry's blocks recomputed`
+    ? `${subagentProjections.templateCount} sub-agent templates with their two adapter surfaces and the Codex registry's blocks recomputed`
     : `${subagentProjections.templateCount} sub-agent templates (adapter leg refused)`;
 const removedStats =
   removedProjections.length > 0

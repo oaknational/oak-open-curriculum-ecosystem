@@ -17,8 +17,6 @@ export interface CollaborationStateEnvironment {
   readonly CLAUDE_CODE_REMOTE_SESSION_ID?: string;
   /** Claude Code CLI session id, exported into every Bash tool shell; equals the SessionStart seed. */
   readonly CLAUDE_CODE_SESSION_ID?: string;
-  readonly PRACTICE_AGENT_SESSION_ID_CURSOR?: string;
-  readonly PRACTICE_AGENT_SESSION_ID_GEMINI?: string;
   readonly PRACTICE_AGENT_SESSION_ID_CODEX?: string;
   readonly CODEX_THREAD_ID?: string;
   readonly conversationId?: string;

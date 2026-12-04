@@ -18,7 +18,7 @@ quality gates).
 
 A mature Practice-bearing repo typically supports more than one agent
 platform. Currently exercised platforms in the author's network
-include Cursor, Claude Code, Codex, and Gemini CLI; the platform set
+include Claude Code and Codex; the platform set
 is not closed — new platforms emerge, retire, and are adopted on
 different timelines across the network.
 
@@ -35,8 +35,7 @@ supported platform:
 - **Sub-agents / reviewers** — specialist prompts invoked as
   independent reviewers or delegates.
 - **Entry points** — the per-platform files that direct each platform
-  to the canonical Practice material (e.g. `CLAUDE.md`, `AGENTS.md`,
-  `GEMINI.md`).
+  to the canonical Practice material (e.g. `CLAUDE.md`, `AGENTS.md`).
 
 Without a portability architecture, each platform holds its own copy of
 every artefact. The cost compounds quickly:
@@ -112,8 +111,8 @@ happens in exactly one location.
 
 ### Layer 2: Platform Adapters
 
-Each supported platform has an adapter directory (e.g. `.cursor/`,
-`.claude/`, `.agents/`, `.gemini/`, `.codex/` at time of authoring)
+Each supported platform has an adapter directory (e.g. `.claude/`,
+`.codex/`, `.agents/` at time of authoring)
 containing thin wrappers. A thin wrapper contains ONLY:
 
 - **Platform-specific activation metadata** — frontmatter or config
@@ -452,6 +451,18 @@ hydrations, the graduation would mark this PDR as `Superseded by
 <Core section>` and retain it as provenance.
 
 ## Amendment Log
+
+### 2026-12-04 — The exercised platforms are Claude Code and Codex
+
+The owner narrowed the platforms this estate renders adapters for:
+"We should reduce the target platforms to cover Claude and Codex, and in both cases we should use the full text not pointers."
+"I am happy with the removal of cursor and Gemini files, if they follow the standards it will all still work."
+"most agents will pick up the .agents/skills or the .claude/skills versions, so we change the wording to something like Claude Code and Codex explicitly, and other standards compliant agent harnesses."
+The examples in Context and Layer 2 now name Claude Code and Codex and
+their directories. A harness that follows the open skills standard
+reads the cross-tool alias (PDR-051) and needs no adapter directory of
+its own. The architecture is unchanged: the platform set was never
+closed, and a platform leaves the same way it joins, by its adapters.
 
 ### 2026-12-04 — A skill adapter carries its canonical body
 

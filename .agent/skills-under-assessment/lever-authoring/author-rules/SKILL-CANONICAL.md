@@ -113,8 +113,8 @@ chain, and names it.
 
 1. Write or edit `.agent/rules/<name>.md` to the standard above.
 2. Run `pnpm portability:fix`. It renders the rule's row in `RULES_INDEX.md` and its
-   adapters under `.cursor/rules/`, `.claude/rules/` and `.agents/rules/`. The row and
-   the three adapters are never edited by hand.
+   adapters under `.claude/rules/` and `.agents/rules/`. The row and
+   the two adapters are never edited by hand.
 3. Read the rule from the top as a seat that has read nothing else. Then read it against
    every rule it cites, and correct any passage that contradicts a contract the rule or a
    cited rule already states.

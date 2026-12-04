@@ -444,28 +444,6 @@
       },
       "review_by": "2026-09-02"
     },
-    "cursor": {
-      "status": "identity-only",
-      "native_surface": ".cursor/hooks.json sessionStart",
-      "notes": "Tracked soft sessionStart identity adapter only; the canonical command/content policy is not activated for Cursor. Cursor's broader upstream hook surface was not reassessed in the 2026-07-25 Codex research pass.",
-      "grounded_at": "2026-07-25",
-      "pin": {
-        "kind": "not-tracked",
-        "reason": "No Cursor CLI version was observed during the 2026-07-25 grounding pass."
-      },
-      "review_by": "2026-08-24"
-    },
-    "gemini_cli": {
-      "status": "not-activated",
-      "native_surface": null,
-      "notes": "Gemini / Antigravity CLI documents native hooks (workspace .agents/hooks.json), but this repository wires no project-local activation (recorded 2026-07-25).",
-      "grounded_at": "2026-07-25",
-      "pin": {
-        "kind": "not-tracked",
-        "reason": "No Gemini or Antigravity CLI version was observed during the 2026-07-25 grounding pass."
-      },
-      "review_by": "2026-08-24"
-    },
     "github_copilot": {
       "status": "inherited",
       "native_surface": null,

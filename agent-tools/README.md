@@ -34,7 +34,6 @@ domain-specific flows:
 - `arc-metrics`: measure an arc from the vendor's session transcripts — active hours against a named gap threshold, model calls and tokens counted once per API message id, median context per call (per session only), compactions, usage-limit stalls, and owner messages read from the transcript's own attribution (the owner's turns, and the messages a running turn absorbed) with the excluded count reported beside them. It measures the main sessions' transcripts; the sub-agent transcripts the vendor nests under each session are not counted.
 - `skill-use`: keep each skill's use log from the session records of Claude Code and of Codex; a session on any other platform leaves no line. `harvest` reads the record of every session launched in one of the repository's checkouts (the primary checkout and every worktree git lists, inside it or beside it, with the sessions' sub-agent records; a session launched anywhere else is passed over and counted) and brings `.agent/skills/<skill>/logs/use.jsonl` in the primary checkout up to date: one line per use (the owner typing or mentioning the command, the agent calling the skill, an agent reading its text or running a shell command over it), holding times, session keys, the platform and skill names, never prompt text. A session's key is the first 8 characters of its id: a log knows a session by that prefix alone. The logs are machine-local and git ignores them; `harvest` refuses to write one git does not ignore. Whether an ask's text was read is decided over that stretch of the session (from its start, or the compaction before the ask, to the next compaction or the end of the record; a read anywhere in it counts, before the ask or after it, and a sub-agent's does not), by one rule: the Read tool over the skill's text always counts, and a shell command counts only when it runs a program that prints the text over the path (`cat`, `head`, `tail`, `sed`, `awk`, `less`, `more`, `bat` or `nl`); a command that only names the path is a `shell` line and no read. Codex records are read from the Codex home (`$CODEX_HOME`, by default `.codex` under the home directory; `--codex-dir` names another), compressed rollouts included, and a machine with no Codex has no Codex session, which is no failure. Codex records no call of a skill and has no read tool, so a Codex line is never a `call` or a `read` and never carries `prompted`: an agent's opening of a skill's text is a `shell` line, the owner's `$<name>` is a `command` and `/<name>` a `mention`, and the text was read when a command printed the skill's file or the platform delivered it. Only a Codex session started at the terminal or in the editor has owner lines: the record of one run by `codex exec` or over MCP does not say who wrote its prompts. The platform's own reviewer's records are left out and counted. Codex ids begin with the time they were made, so two Codex sessions started within about a minute of each other share a session key. `report` counts what the logs hold, skill by skill, and says how many sessions of each platform have a line in scope.
 - `claude-agent-ops`: monitor background agents, inspect logs, diff worktrees, run preflight checks, and run a summary-first health probe for agent infrastructure drift.
-- `cursor-session-from-claude-session`: find/inspect Claude sessions and generate Cursor takeover bundles with an explicit reintegration contract.
 - `codex-reviewer-resolve`: resolve a repo-local Codex reviewer adapter to the exact `.codex` and canonical `.agent` files that should ground a review.
 - `protocol-conformance`: recompute the estate's collaboration-protocol tier from artefacts and gates and compare it against the declared floor.
 - `mcp-conformance`: run MCPJam conformance suites (lockfile-installed `@mcpjam/cli`) against a deployed MCP surface — verdicts BY NAME against committed baselines (default), capture observation seeds for authoring baselines via `--seed`, or drive every advertised tool once with its advertised example inputs and render the reviewer walkthrough pack via `--drive` (root alias `pnpm -s mcp:conformance` — the `-s` keeps stdout pure JSON on failing runs).
@@ -69,7 +68,6 @@ pnpm agent-tools merge-bot pull-request comment --pr 42 --body-file /tmp/reply.m
 pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow upstream-carrier.yml
 pnpm agent-tools:claude-agent-ops status
 pnpm agent-tools:claude-agent-ops health
-pnpm agent-tools:cursor-session-from-claude-session find --last-hours 2
 pnpm agent-tools:codex-reviewer-resolve code-expert
 ```
 
@@ -260,13 +258,11 @@ cd agent-tools && node --import tsx smoke-tests/collaboration-tui-start.smoke.ts
 
 - `--seed <seed>` — explicit stable seed. If omitted, `--platform <label>` is
   required and the CLI reads `PRACTICE_AGENT_SESSION_ID_CLAUDE`, then
-  `PRACTICE_AGENT_SESSION_ID_CURSOR`, then
-  `PRACTICE_AGENT_SESSION_ID_GEMINI`, then
   `PRACTICE_AGENT_SESSION_ID_CODEX`, then `CLAUDE_CODE_REMOTE_SESSION_ID`,
   then `CLAUDE_CODE_SESSION_ID`, then `CODEX_THREAD_ID`, then Antigravity's
   stable `conversationId` surfaces.
-- `--platform <label>` — the seat's platform (`claude-code`, `cursor`, `codex`
-  or `gemini`). The three Claude seeds count only on a Claude platform, so a
+- `--platform <label>` — the seat's platform (`claude-code`, `codex` or another
+  harness's label). The three Claude seeds count only on a Claude platform, so a
   seat opened from a Claude shell keeps its own identity.
 - `--format kebab|display|json` — output slug, display name, or full result.
 - `PRACTICE_AGENT_IDENTITY_OVERRIDE` — bypasses wordlist derivation with a
@@ -385,7 +381,7 @@ CODEX_THREAD_ID=019dd34d-cb6a-74e0-a29d-6cb8a65ea14b \
     --model GPT-5 \
     --active .agent/state/collaboration/active-claims.json
 pnpm agent-tools collaboration-state claims list --active .agent/state/collaboration/active-claims.json
-pnpm agent-tools collaboration-state claims mine --active .agent/state/collaboration/active-claims.json --platform cursor --model GPT-5.5
+pnpm agent-tools collaboration-state claims mine --active .agent/state/collaboration/active-claims.json --platform codex --model GPT-5.5
 pnpm agent-tools collaboration-state claims active-agents \
   --active .agent/state/collaboration/active-claims.json \
   --closed .agent/state/collaboration/closed-claims.archive.json
@@ -396,7 +392,7 @@ pnpm agent-tools collaboration-state claims open \
   --file agent-tools/src/collaboration-state/cli.ts \
   --intent "Implement collaboration-state CLI ergonomics." \
   --now 2026-05-10T12:15:00Z \
-  --platform cursor \
+  --platform codex \
   --model GPT-5.5
 pnpm agent-tools collaboration-state claims open \
   --active .agent/state/collaboration/active-claims.json \
@@ -406,9 +402,9 @@ pnpm agent-tools collaboration-state claims open \
   --area-pattern "agent-tools/tests/collaboration-state/*.test.ts" \
   --intent "Inspect collaboration-state CLI surfaces." \
   --now 2026-05-10T12:15:00Z \
-  --platform cursor \
+  --platform codex \
   --model GPT-5.5
-pnpm agent-tools collaboration-state comms send --title "Heads-up" --body "Rendered via immutable event." --platform cursor --model GPT-5.5
+pnpm agent-tools collaboration-state comms send --title "Heads-up" --body "Rendered via immutable event." --platform codex --model GPT-5.5
 pnpm agent-tools collaboration-state comms direct \
   --active .agent/state/collaboration/active-claims.json \
   --comms-dir .agent/state/collaboration/comms \
@@ -420,7 +416,7 @@ pnpm agent-tools collaboration-state comms direct \
   --kind coordination-request \
   --subject "Please check this" \
   --body "Short directed message body." \
-  --platform cursor \
+  --platform codex \
   --model GPT-5.5
 pnpm agent-tools collaboration-state comms reply \
   --active .agent/state/collaboration/active-claims.json \
@@ -561,21 +557,6 @@ pnpm agent-tools:claude-agent-ops help
 pnpm agent-tools:claude-agent-ops status --watch
 pnpm agent-tools:claude-agent-ops health
 pnpm agent-tools:claude-agent-ops diff 143494d9
-```
-
-## `cursor-session-from-claude-session` quick reference
-
-- `find` — list recent sessions, optionally ranked by `--file` relevance
-- `inspect <session-id>` — show details for one session prefix
-- `takeover <session-id> --output <file>` — write a takeover bundle with a reintegration contract for the parent lane
-
-Examples:
-
-```bash
-pnpm agent-tools:cursor-session-from-claude-session help
-pnpm agent-tools:cursor-session-from-claude-session find --last-hours 4 --file "apps/oak-search-cli/src/cli/admin/index.ts"
-pnpm agent-tools:cursor-session-from-claude-session inspect 143494d9
-pnpm agent-tools:cursor-session-from-claude-session takeover 143494d9 --output /tmp/takeover.md
 ```
 
 ## `codex-reviewer-resolve` quick reference

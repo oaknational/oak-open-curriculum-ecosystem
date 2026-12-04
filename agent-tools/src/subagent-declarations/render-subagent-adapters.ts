@@ -1,19 +1,17 @@
 /**
  * The sub-agent adapter generator (closure item 6, 2b-ii): every template's declaration
- * renders its Cursor, Claude, Codex and Gemini adapters, byte for byte, in the estate's one adapter
+ * renders its Claude and Codex adapters, byte for byte, in the estate's one adapter
  * shape (`standard-adapter-body.ts`): the frontmatter or the TOML head, the title, the
- * platform's pre-pointer line, the pointer sentence, and the closing prose. A ROLE renders
+ * Claude pre-pointer line, the pointer sentence, and the closing prose. A ROLE renders
  * from the defaults it does not deviate from (`adapter-defaults.ts`); a VARIANT
  * renders exactly what it declares, no default filled. The adapters are outputs: the
  * portability validator compares the surfaces with what this renders and `--fix` writes it
  * (`validators/portability/subagent-projection-validation.ts`), so nothing on them is
  * hand-kept.
  *
- * Serialisation is one form per platform, measured on the estate's 86 adapters on
+ * Serialisation is one form per platform, measured on the estate's adapters on
  * 2026-09-14: a Markdown description is a quoted YAML scalar on one line in the quote style
- * the estate's formatter keeps (`yaml-scalar.ts` states it; four hand-kept Cursor files
- * carried a folded form and three the other quote style, and normalise on the first
- * regeneration); every other field value is plain where YAML reads it plain and quoted by
+ * the estate's formatter keeps (`yaml-scalar.ts` states it); every other field value is plain where YAML reads it plain and quoted by
  * the same rule otherwise; the Claude field order is the one that reproduces
  * every file, `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, then
  * `maxTurns` written as its number; the Codex form and what it refuses are
@@ -22,7 +20,7 @@
  * One Claude shape departs from the pointer skeleton (`claude-fields.ts`): a role whose
  * Claude body is its template's System prompt block renders exactly the fields it declares,
  * `tools: none` as the null-value `tools:` field, and the block verbatim as its body, then
- * the provenance comment (`standard-adapter-body.ts`); its other platforms keep the pointer.
+ * the provenance comment (`standard-adapter-body.ts`); its Codex adapter keeps the pointer.
  *
  * @packageDocumentation
  */
@@ -30,7 +28,6 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import {
-  platformDescription,
   pointerLine,
   specsOf,
   SUBAGENT_SURFACES,
@@ -42,13 +39,12 @@ import { CLAUDE_DEFAULTS } from './adapter-defaults.js';
 import { ZERO_TOOLS, type ClaudeFields } from './claude-fields.js';
 import type { SubagentPlatform } from './declaration-scalars.js';
 import { renderCodexAdapter } from './render-codex-adapter.js';
-import { renderGeminiAdapter } from './render-gemini-adapter.js';
 import {
+  CLAUDE_PRE_POINTER,
   STANDARD_CLOSINGS,
-  STANDARD_PRE_POINTER,
   systemPromptClosing,
 } from './standard-adapter-body.js';
-import type { MarkdownPlatform, SubagentDeclaration } from './subagent-declaration.js';
+import type { SubagentDeclaration } from './subagent-declaration.js';
 import { yamlQuoted, yamlScalar } from './yaml-scalar.js';
 
 /** One rendered adapter: its repo-relative path and its full text. */
@@ -68,19 +64,9 @@ const CLAUDE_KEY_ORDER = [
   'maxTurns',
 ] as const;
 
-function markdownBody(
-  platform: MarkdownPlatform,
-  spec: AdapterSpec,
-  prose: { readonly pointerTail?: string; readonly note?: string } | undefined,
-): string {
-  const closing = prose?.note ?? STANDARD_CLOSINGS[platform];
-  return `\n# ${spec.title}\n\n${STANDARD_PRE_POINTER[platform]}\n\n${pointerLine(platform, spec, prose?.pointerTail)}\n\n${closing}\n`;
-}
-
-function renderCursor(spec: AdapterSpec): string {
-  const description = platformDescription('cursor', spec);
-  const head = `---\nname: ${spec.name}\ndescription: ${yamlQuoted(description)}\nreadonly: true\n---\n`;
-  return `${head}${markdownBody('cursor', spec, spec.cursor)}`;
+function pointerBody(spec: AdapterSpec): string {
+  const closing = spec.claude?.note ?? STANDARD_CLOSINGS.claude;
+  return `\n# ${spec.title}\n\n${CLAUDE_PRE_POINTER}\n\n${pointerLine('claude', spec, spec.claude?.pointerTail)}\n\n${closing}\n`;
 }
 
 /**
@@ -117,7 +103,7 @@ function claudeFieldLine(key: (typeof CLAUDE_KEY_ORDER)[number], fields: ClaudeF
  */
 function claudeBody(path: string, spec: AdapterSpec): Result<string, string> {
   if (spec.claude?.body === undefined) {
-    return ok(markdownBody('claude', spec, spec.claude));
+    return ok(pointerBody(spec));
   }
   if (spec.systemPrompt === undefined) {
     return err(
@@ -148,17 +134,14 @@ function renderClaude(path: string, spec: AdapterSpec): Result<string, string> {
 const RENDERERS: Readonly<
   Record<SubagentPlatform, (path: string, spec: AdapterSpec) => Result<string, string>>
 > = {
-  cursor: (_path, spec) => ok(renderCursor(spec)),
   claude: renderClaude,
   codex: renderCodexAdapter,
-  gemini: renderGeminiAdapter,
 };
 
 function renderOn(surface: SubagentSurface, spec: AdapterSpec): Result<SubagentProjection, string> {
   const { platform } = surface;
   const path = `${surface.dir}/${spec.name}${surface.extension}`;
-  // A Gemini adapter carries no prose of its own (the schema's Gemini fields are the CLI's).
-  const tail = platform === 'gemini' ? undefined : pointerTailIssue(path, spec[platform]);
+  const tail = pointerTailIssue(path, spec[platform]);
   if (tail !== undefined) {
     return err(tail);
   }
@@ -194,7 +177,7 @@ function duplicateName(specs: readonly AdapterSpec[]): string | undefined {
 }
 
 /**
- * Render every adapter the declarations project onto the four generated surfaces: templates
+ * Render every adapter the declarations project onto the two generated surfaces: templates
  * in name order, a fan-out's variants in their declared order, then surface order.
  *
  * @param declarations - The templates' declarations, in any order.

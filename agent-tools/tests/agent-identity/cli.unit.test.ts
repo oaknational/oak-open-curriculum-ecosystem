@@ -21,7 +21,7 @@ describe('agent identity CLI planning', () => {
       argv: ['--seed', 'explicit-seed', '--format', 'json'],
       env: {
         PRACTICE_AGENT_SESSION_ID_CLAUDE: 'claude-seed',
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-seed',
+        PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-practice-seed',
       },
     });
 
@@ -65,7 +65,6 @@ describe('agent identity CLI planning', () => {
       argv: ['--platform', 'claude-code', '--format', 'json'],
       env: {
         PRACTICE_AGENT_SESSION_ID_CLAUDE: 'claude-seed',
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-seed',
         PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-practice-seed',
         CODEX_THREAD_ID: 'codex-thread-seed',
       },
@@ -74,38 +73,6 @@ describe('agent identity CLI planning', () => {
     expect(result.exitCode).toBe(0);
     expect(JSON.parse(result.stdout)).toMatchObject({
       seedDigest: createHash('sha256').update('claude-seed').digest('hex'),
-    });
-  });
-
-  it('falls back to PRACTICE_AGENT_SESSION_ID_CURSOR when CLAUDE is unset', () => {
-    const result = runAgentIdentityCli({
-      argv: ['--platform', 'cursor', '--format', 'json'],
-      env: {
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-seed',
-        PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-practice-seed',
-        CODEX_THREAD_ID: 'codex-thread-seed',
-      },
-    });
-
-    expect(result.exitCode).toBe(0);
-    expect(JSON.parse(result.stdout)).toMatchObject({
-      seedDigest: createHash('sha256').update('cursor-seed').digest('hex'),
-    });
-  });
-
-  it('falls back to PRACTICE_AGENT_SESSION_ID_GEMINI before Codex seeds', () => {
-    const result = runAgentIdentityCli({
-      argv: ['--platform', 'gemini', '--format', 'json'],
-      env: {
-        PRACTICE_AGENT_SESSION_ID_GEMINI: 'gemini-practice-seed',
-        PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-practice-seed',
-        CODEX_THREAD_ID: 'codex-thread-seed',
-      },
-    });
-
-    expect(result.exitCode).toBe(0);
-    expect(JSON.parse(result.stdout)).toMatchObject({
-      seedDigest: createHash('sha256').update('gemini-practice-seed').digest('hex'),
     });
   });
 
@@ -140,7 +107,7 @@ describe('agent identity CLI planning', () => {
 
   it('falls back to Antigravity conversationId when no Practice var is set', () => {
     const result = runAgentIdentityCli({
-      argv: ['--platform', 'gemini', '--format', 'json'],
+      argv: ['--platform', 'antigravity', '--format', 'json'],
       env: {
         conversationId: 'antigravity-conversation-seed',
       },
@@ -154,7 +121,7 @@ describe('agent identity CLI planning', () => {
 
   it('falls back to Antigravity source metadata conversationId', () => {
     const result = runAgentIdentityCli({
-      argv: ['--platform', 'gemini', '--format', 'json'],
+      argv: ['--platform', 'antigravity', '--format', 'json'],
       env: {
         ANTIGRAVITY_SOURCE_METADATA: JSON.stringify({
           conversationId: 'antigravity-source-metadata-seed',
@@ -171,7 +138,7 @@ describe('agent identity CLI planning', () => {
 
   it('does not use Antigravity run-volatile trajectory ids as seeds', () => {
     const result = runAgentIdentityCli({
-      argv: ['--platform', 'gemini'],
+      argv: ['--platform', 'antigravity'],
       env: {
         ANTIGRAVITY_SOURCE_METADATA: JSON.stringify({
           ANTIGRAVITY_TRAJECTORY_ID: 'volatile-run-id',
@@ -183,7 +150,7 @@ describe('agent identity CLI planning', () => {
       exitCode: 2,
       stdout: '',
       stderr:
-        'Error: missing seed; pass --seed or set PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CURSOR, PRACTICE_AGENT_SESSION_ID_GEMINI, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId\n',
+        'Error: missing seed; pass --seed or set PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId\n',
     });
   });
 
@@ -218,11 +185,11 @@ describe('agent identity CLI planning', () => {
   });
 
   it('reports missing seed naming the Practice vars and harness fallback', () => {
-    expect(runAgentIdentityCli({ argv: ['--platform', 'gemini'], env: {} })).toEqual({
+    expect(runAgentIdentityCli({ argv: ['--platform', 'antigravity'], env: {} })).toEqual({
       exitCode: 2,
       stdout: '',
       stderr:
-        'Error: missing seed; pass --seed or set PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CURSOR, PRACTICE_AGENT_SESSION_ID_GEMINI, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId\n',
+        'Error: missing seed; pass --seed or set PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId\n',
     });
   });
 
@@ -255,9 +222,9 @@ describe('agent identity CLI planning', () => {
 
   it('uses a Practice session seed with the session-level resolved-name cache', () => {
     const result = runAgentIdentityCli({
-      argv: ['--platform', 'claude-code', '--format', 'json'],
+      argv: ['--platform', 'codex', '--format', 'json'],
       env: {
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-session-seed',
+        PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-session-seed',
         PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Cached Session Name',
       },
     });
@@ -267,7 +234,7 @@ describe('agent identity CLI planning', () => {
       namingSchemaVersion: 'override',
       displayName: 'Cached Session Name',
       slug: 'cached-session-name',
-      seedDigest: createHash('sha256').update('cursor-session-seed').digest('hex'),
+      seedDigest: createHash('sha256').update('codex-session-seed').digest('hex'),
       override: 'Cached Session Name',
     });
   });
@@ -275,14 +242,12 @@ describe('agent identity CLI planning', () => {
   it('maps the executable process environment into CLI input', () => {
     expect(
       agentIdentityCliEnvironmentFromProcessEnv({
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-session-seed',
-        PRACTICE_AGENT_SESSION_ID_GEMINI: 'gemini-session-seed',
+        PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-session-seed',
         CLAUDE_CODE_SESSION_ID: 'claude-cli-session-seed',
         PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Cached Session Name',
       }),
     ).toStrictEqual({
-      PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-session-seed',
-      PRACTICE_AGENT_SESSION_ID_GEMINI: 'gemini-session-seed',
+      PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-session-seed',
       CLAUDE_CODE_SESSION_ID: 'claude-cli-session-seed',
       PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Cached Session Name',
     });

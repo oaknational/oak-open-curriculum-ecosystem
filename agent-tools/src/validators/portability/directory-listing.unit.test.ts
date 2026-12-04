@@ -35,10 +35,10 @@ describe('classifyDirectoryEntries', () => {
   it('a symlink or special entry is foreign, named first in name order, before any file is listed', () => {
     expect(
       classifyDirectoryEntries(
-        '.cursor/rules',
-        [other('zeta.mdc'), file('a.mdc'), other('beta')],
-        '.mdc',
+        '.codex/agents',
+        [other('zeta.toml'), file('a.toml'), other('beta')],
+        '.toml',
       ),
-    ).toStrictEqual({ kind: 'foreign', entry: '.cursor/rules/beta' });
+    ).toStrictEqual({ kind: 'foreign', entry: '.codex/agents/beta' });
   });
 });

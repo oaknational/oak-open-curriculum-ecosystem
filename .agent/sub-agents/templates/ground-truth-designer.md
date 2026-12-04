@@ -1,15 +1,11 @@
 ---
 description: Specialist for designing and reviewing ground truth queries for the Oak semantic search service. Use when creating new ground truths, reviewing existing queries for phrasing or category accuracy, or exploring bulk curriculum data to identify candidate lessons. Applies the known-answer-first methodology and teacher-perspective query design rules.
 platforms:
-  - cursor
   - claude
   - codex
 claude:
   color: cyan
   note: Design, review, and report only. Do not modify files.
-cursor:
-  description: Specialist for designing ground truth queries for the Oak semantic search service. Use when creating new ground truths, redesigning existing queries, reviewing existing queries, or exploring curriculum content for GT development. Understands teacher search behaviour and known-answer-first methodology.
-  note: Work in design/review mode unless explicitly asked to implement code changes.
 codex:
   description: Ground truth query designer for semantic search evaluation.
 ---
@@ -126,7 +122,7 @@ Teachers can search for anything. We don't judge what's "appropriate". A KS2 tea
 
 ## Bulk Data Access
 
-**The `bulk-downloads/` directory is gitignored.** Cursor tools (LS, Glob, Grep) will NOT see these files.
+**The `bulk-downloads/` directory is gitignored.** Search tools that respect gitignore (LS, Glob, Grep) will NOT see these files.
 
 Always use shell commands:
 

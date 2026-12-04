@@ -22,11 +22,11 @@ describe('deriveCollaborationIdentity', () => {
         env: {},
       }),
     ).toThrow(
-      'missing collaboration identity seed; set one of PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CURSOR, PRACTICE_AGENT_SESSION_ID_GEMINI, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId. For codex, the primary Practice seed is PRACTICE_AGENT_SESSION_ID_CODEX or CODEX_THREAD_ID.',
+      'missing collaboration identity seed; set one of PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId. For codex, the primary Practice seed is PRACTICE_AGENT_SESSION_ID_CODEX or CODEX_THREAD_ID.',
     );
   });
 
-  it('names the Antigravity/Gemini seed surfaces for Antigravity preflight', () => {
+  it('names the Antigravity seed surface for Antigravity preflight', () => {
     expect(() =>
       deriveCollaborationIdentity({
         platform: 'antigravity',
@@ -34,7 +34,7 @@ describe('deriveCollaborationIdentity', () => {
         env: {},
       }),
     ).toThrow(
-      'missing collaboration identity seed; set one of PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CURSOR, PRACTICE_AGENT_SESSION_ID_GEMINI, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId. For antigravity, the primary Practice seed is PRACTICE_AGENT_SESSION_ID_GEMINI or Antigravity conversationId.',
+      'missing collaboration identity seed; set one of PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId. For antigravity, the primary Practice seed is Antigravity conversationId.',
     );
   });
 
@@ -67,19 +67,6 @@ describe('deriveCollaborationIdentity', () => {
     });
 
     expect(a.agentId.id).not.toBe(b.agentId.id);
-  });
-
-  it('derives Antigravity identity from the Practice Gemini seed', () => {
-    const result = deriveCollaborationIdentity({
-      platform: 'antigravity',
-      model: 'Claude Opus 4.6 (Thinking)',
-      env: { PRACTICE_AGENT_SESSION_ID_GEMINI: 'antigravity-conversation-seed' },
-    });
-
-    expect(result.seed_source).toBe('PRACTICE_AGENT_SESSION_ID_GEMINI');
-    expect(result.agentId.platform).toBe('antigravity');
-    expect(result.agentId.session_id_prefix).toBe('antigr');
-    expect(result.agentId.id).toMatch(uuidV5Pattern);
   });
 
   it('derives Antigravity identity from source metadata conversationId fallback', () => {
@@ -150,17 +137,17 @@ describe('deriveCollaborationIdentity', () => {
     ).toThrow('For claude-code, the primary Practice seed is PRACTICE_AGENT_SESSION_ID_CLAUDE');
   });
 
-  it('keeps the Cursor Practice seed for a Cursor seat opened from a Claude shell', () => {
+  it('keeps the Codex Practice seed for a Codex seat opened from a Claude shell', () => {
     const result = deriveCollaborationIdentity({
-      platform: 'cursor',
+      platform: 'codex',
       model: 'GPT-5',
       env: {
         PRACTICE_AGENT_SESSION_ID_CLAUDE: 'claude-seed',
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-seed',
+        PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-seed',
       },
     });
 
-    expect(result.seed_source).toBe('PRACTICE_AGENT_SESSION_ID_CURSOR');
+    expect(result.seed_source).toBe('PRACTICE_AGENT_SESSION_ID_CODEX');
   });
 
   it('returns CollaborationAgentIdWrite (compile-time enforced via assignment)', () => {
@@ -332,19 +319,18 @@ describe('cloud platform session id seed (PDR-027 cloud-seat clause)', () => {
 });
 
 describe('every explicit Practice seed outranks the ambient platform session id', () => {
-  it.each([
-    ['PRACTICE_AGENT_SESSION_ID_CURSOR', { PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-seed' }],
-    ['PRACTICE_AGENT_SESSION_ID_GEMINI', { PRACTICE_AGENT_SESSION_ID_GEMINI: 'gemini-seed' }],
-    ['PRACTICE_AGENT_SESSION_ID_CODEX', { PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-seed' }],
-  ])('%s beats CLAUDE_CODE_REMOTE_SESSION_ID', (source, env) => {
-    const identity = deriveCollaborationIdentity({
-      platform: 'claude-code',
-      model: 'claude',
-      env: { ...env, CLAUDE_CODE_REMOTE_SESSION_ID: 'cse_01FV6rZz5BjSkApAUL6FAj72' },
-    });
+  it.each([['PRACTICE_AGENT_SESSION_ID_CODEX', { PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-seed' }]])(
+    '%s beats CLAUDE_CODE_REMOTE_SESSION_ID',
+    (source, env) => {
+      const identity = deriveCollaborationIdentity({
+        platform: 'claude-code',
+        model: 'claude',
+        env: { ...env, CLAUDE_CODE_REMOTE_SESSION_ID: 'cse_01FV6rZz5BjSkApAUL6FAj72' },
+      });
 
-    expect(identity.seed_source).toBe(source);
-  });
+      expect(identity.seed_source).toBe(source);
+    },
+  );
 
   it('the ambient platform id still outranks harness-native fallbacks', () => {
     const identity = deriveCollaborationIdentity({
@@ -391,8 +377,6 @@ describe('Claude Code CLI session id seed (PDR-027, 2026-09-24)', () => {
 
   it.each([
     ['PRACTICE_AGENT_SESSION_ID_CLAUDE', { PRACTICE_AGENT_SESSION_ID_CLAUDE: 'claude-seed' }],
-    ['PRACTICE_AGENT_SESSION_ID_CURSOR', { PRACTICE_AGENT_SESSION_ID_CURSOR: 'cursor-seed' }],
-    ['PRACTICE_AGENT_SESSION_ID_GEMINI', { PRACTICE_AGENT_SESSION_ID_GEMINI: 'gemini-seed' }],
     ['PRACTICE_AGENT_SESSION_ID_CODEX', { PRACTICE_AGENT_SESSION_ID_CODEX: 'codex-seed' }],
     [
       'CLAUDE_CODE_REMOTE_SESSION_ID',

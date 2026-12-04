@@ -2,14 +2,12 @@
  * The declaration a sub-agent template carries in its frontmatter.
  *
  * A template under `.agent/sub-agents/templates/` is the canonical role; its adapters on
- * each platform (`.cursor/agents/<name>.md`, `.claude/agents/<name>.md`,
- * `.codex/agents/<name>.toml` with its `.codex/config.toml` registration, and the Gemini
- * row `.gemini/agents/<name>.md`, the Gemini CLI subagents surface, the Director's ruling
- * item 70 of 2026-09-14) are thin pointers back to it that carry the description and each
- * platform's fields, save a Claude adapter whose body is the template's own System prompt
- * block (`claude-fields.ts`). The declaration is the one source for every adapter: the
- * generator (closure item 6, 2b-ii; `render-subagent-adapters.ts`) renders the Cursor,
- * Claude, Codex and Gemini adapters under `pnpm portability:fix` and `pnpm portability:check`
+ * each platform (`.claude/agents/<name>.md` and `.codex/agents/<name>.toml` with its
+ * `.codex/config.toml` registration) are thin pointers back to it that carry the description
+ * and each platform's fields, save a Claude adapter whose body is the template's own System
+ * prompt block (`claude-fields.ts`). The declaration is the one source for every adapter: the
+ * generator (closure item 6, 2b-ii; `render-subagent-adapters.ts`) renders the Claude and
+ * Codex adapters under `pnpm portability:fix` and `pnpm portability:check`
  * recomputes them, the Codex registry's blocks too (`render-codex-registry.ts`), so none is
  * edited by hand (`compute-dont-hope`).
  *
@@ -35,9 +33,6 @@ import {
   type SubagentPlatform,
 } from './declaration-scalars.js';
 
-/** The two Markdown adapter surfaces (Codex renders TOML; Gemini has its own renderer). */
-export type MarkdownPlatform = Exclude<SubagentPlatform, 'codex' | 'gemini'>;
-
 /**
  * Codex adapter fields; absent means the estate's default. A description here replaces the
  * declaration's on the Codex adapter and its registry block, for a role whose description
@@ -52,43 +47,6 @@ const codexFields = z
   })
   .strict();
 
-/** Cursor adapter fields; a variant may carry its own description. */
-const cursorFields = z
-  .object({
-    description: line.optional(),
-    ...prose,
-  })
-  .strict();
-
-/**
- * Gemini adapter fields: exactly the optional frontmatter fields the Gemini CLI subagents
- * reference names (https://geminicli.com/docs/core/subagents/, read 2026-09-14), each emitted
- * only when declared and never defaulted here (the CLI's own defaults apply: `kind` local,
- * `model` inherit, `temperature` 1, `max_turns` 30, `timeout_mins` 10; an absent `tools`
- * inherits every tool of the parent session, and the reference says nothing of an explicit
- * empty list, which the schema admits as the declaration's own no-tool configuration; the
- * Gemini renderer refuses to render it while the Gemini adapter body is the pointer to the
- * template, which a no-tools agent cannot read, so a no-tools role leaves gemini out of
- * its platforms; the inlined-body form is the Claude adapter's alone, `claude-fields.ts`).
- * `kind` is `local` only: the remote kind routes to Agent-to-Agent delegation, which the
- * estate's body-is-the-pointer shape does not carry. `name` comes from the declaration
- * itself, and so does `description` unless the block declares its own, as a Codex block
- * may, for a role whose description states what only another platform enforces;
- * `mcpServers` (inline MCP servers scoped to one agent) is host configuration, not a
- * role's declaration, and is not carried.
- */
-const geminiFields = z
-  .object({
-    description: line.optional(),
-    kind: z.literal('local').optional(),
-    tools: z.array(line).optional(),
-    model: line.optional(),
-    temperature: z.number().min(0).max(2).optional(),
-    max_turns: z.number().int().positive().optional(),
-    timeout_mins: z.number().int().positive().optional(),
-  })
-  .strict();
-
 /** The adapter-name shape a variant declares, shared with the derivation that mints one. */
 export const ADAPTER_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
@@ -99,10 +57,8 @@ const variantSchema = z
     description: line,
     /** The adapter heading where it is not the name in title case. */
     title: line.optional(),
-    cursor: cursorFields.optional(),
     claude: variantClaudeFields.optional(),
     codex: codexFields.optional(),
-    gemini: geminiFields.optional(),
   })
   .strict();
 
@@ -110,10 +66,8 @@ const roleSchema = z
   .object({
     description: line,
     platforms: z.array(platform).min(1).optional(),
-    cursor: cursorFields.optional(),
     claude: roleClaudeFields.optional(),
     codex: codexFields.optional(),
-    gemini: geminiFields.optional(),
   })
   .strict();
 
@@ -147,8 +101,6 @@ function variantIssue(name: string, variant: z.infer<typeof variantSchema>): str
 }
 
 export type CodexFields = z.infer<typeof codexFields>;
-export type CursorFields = z.infer<typeof cursorFields>;
-export type GeminiFields = z.infer<typeof geminiFields>;
 export type SubagentVariant = z.infer<typeof variantSchema>;
 
 /** A role: one adapter per platform under the template's own name. */
@@ -158,10 +110,8 @@ export interface RoleDeclaration {
   readonly description: string;
   /** The platforms carrying an adapter; every platform when absent. */
   readonly platforms?: readonly SubagentPlatform[];
-  readonly cursor?: CursorFields;
   readonly claude?: ClaudeFields;
   readonly codex?: CodexFields;
-  readonly gemini?: GeminiFields;
   /**
    * The template's System prompt block, verbatim: the Claude adapter's body in place of the
    * pointer. Never written in the frontmatter; the reader (`read-subagent-declaration.ts`)

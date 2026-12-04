@@ -101,7 +101,7 @@ Core packages live in `packages/core/` and provide foundational abstractions.
 
 Rules, skills, commands, and sub-agents follow the three-layer artefact model
 (canonical content in `.agent/`, thin platform adapters in
-`.cursor/`/`.claude/`/`.agents/`/`.gemini/`). The canonical how-to lives in
+`.claude/`/`.codex/`/`.agents/`). The canonical how-to lives in
 [`.agent/memory/executive/artefact-inventory.md`](../../.agent/memory/executive/artefact-inventory.md#how-to-create-new-artefacts)
 — step-by-step recipes for each artefact type, plus the platform-adapter
 parity required to keep `pnpm portability:check` green.
@@ -122,9 +122,9 @@ source decision). A new rule is one authored file: the canonical
 `trigger` and, where the trigger is a file-surface match, its `globs` (the
 closed shape is `agent-tools/src/rule-declarations/rule-declaration.ts`).
 `pnpm portability:fix` renders its `RULES_INDEX.md` row and its
-`.cursor/rules/<name>.mdc`, `.claude/rules/<name>.md` and
+`.claude/rules/<name>.md` and
 `.agents/rules/<name>.md` adapters from the declaration, and
-`pnpm portability:check` recomputes them byte for byte: none of the four is
+`pnpm portability:check` recomputes them byte for byte: none of the three is
 edited by hand, and a hand edit reads as drift (2026-09-09: one push refused for
 the two adapter pieces the seat had not authored; the generator retires that
 class).

@@ -1,7 +1,7 @@
 /**
  * The YAML scalar forms every Markdown adapter surface writes, measured against the
- * estate's formatter on 2026-09-14 (prettier, single quotes preferred, on `.claude/agents`;
- * `.cursor/` is outside its reach and `.gemini/` inside it): a quoted scalar for a
+ * estate's formatter on 2026-09-14 (prettier, single quotes preferred, on
+ * `.claude/agents`): a quoted scalar for a
  * description, and a field value written plain only where the yaml library itself would
  * emit the bare text as that string, else quoted by the same rule, so a value carrying a
  * comment marker, a mapping separator, a leading indicator, a wildcard or a YAML keyword is

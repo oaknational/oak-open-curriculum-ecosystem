@@ -23,7 +23,7 @@
  * `CLAUDE_CODE_REMOTE_SESSION_ID`, `CLAUDE_CODE_SESSION_ID`) count only when
  * the seat's platform is a Claude platform. Claude Code exports its session
  * id into every Bash shell and its SessionStart hook appends the Practice
- * seed to the env file every later shell reads, so a Codex or Cursor seat
+ * seed to the env file every later shell reads, so a Codex seat
  * opened from a Claude shell sees all three and, ungated, would take the
  * Claude seat's identity.
  *
@@ -66,8 +66,6 @@ export function resolveCollaborationSeed(
       source: 'PRACTICE_AGENT_SESSION_ID_CLAUDE',
       value: claudeSeeds ? env.PRACTICE_AGENT_SESSION_ID_CLAUDE : undefined,
     },
-    { source: 'PRACTICE_AGENT_SESSION_ID_CURSOR', value: env.PRACTICE_AGENT_SESSION_ID_CURSOR },
-    { source: 'PRACTICE_AGENT_SESSION_ID_GEMINI', value: env.PRACTICE_AGENT_SESSION_ID_GEMINI },
     { source: 'PRACTICE_AGENT_SESSION_ID_CODEX', value: env.PRACTICE_AGENT_SESSION_ID_CODEX },
     // Cloud-seat ambient platform session id (PDR-027, 2026-08-24 cloud-seat
     // clause): the untagged payload joins registry rows with Claude-Session
@@ -123,8 +121,7 @@ export function missingCollaborationIdentitySeedMessage(
 
   return (
     'missing collaboration identity seed; set one of ' +
-    'PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CURSOR, ' +
-    'PRACTICE_AGENT_SESSION_ID_GEMINI, PRACTICE_AGENT_SESSION_ID_CODEX, ' +
+    'PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CODEX, ' +
     'CODEX_THREAD_ID, or Antigravity conversationId.' +
     platformHint +
     gatedSeedsSentence(gated, platform)
@@ -140,11 +137,8 @@ function practiceSessionVarForPlatform(platform: string): string | undefined {
     return 'PRACTICE_AGENT_SESSION_ID_CLAUDE';
   }
   switch (platform.trim().toLowerCase()) {
-    case 'cursor':
-      return 'PRACTICE_AGENT_SESSION_ID_CURSOR';
-    case 'gemini':
     case 'antigravity':
-      return 'PRACTICE_AGENT_SESSION_ID_GEMINI or Antigravity conversationId';
+      return 'Antigravity conversationId';
     case 'codex':
       return 'PRACTICE_AGENT_SESSION_ID_CODEX or CODEX_THREAD_ID';
     default:

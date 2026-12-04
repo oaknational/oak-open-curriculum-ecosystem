@@ -21,8 +21,7 @@ export type { AgentIdentityFormat } from './agent-identity-cli-parser.js';
  *
  * @remarks
  * `PRACTICE_AGENT_SESSION_ID_*` are the Practice-namespaced surface set by
- * platform hooks (Claude `SessionStart` writes `_CLAUDE`; Cursor `sessionStart`
- * writes `_CURSOR`; Antigravity/Gemini writes `_GEMINI`; Codex writes `_CODEX`).
+ * platform hooks (Claude `SessionStart` writes `_CLAUDE`; Codex writes `_CODEX`).
  * `CODEX_THREAD_ID` is the Codex harness-native variable kept as a fallback
  * for environments without a Practice Codex wrapper.
  */
@@ -33,10 +32,6 @@ export interface AgentIdentityCliEnvironment {
   readonly CLAUDE_CODE_REMOTE_SESSION_ID?: string;
   /** Claude Code CLI session id, exported into every Bash tool shell; equals the SessionStart seed. */
   readonly CLAUDE_CODE_SESSION_ID?: string;
-  /** Cursor composer session id, written by the Practice Cursor `sessionStart` hook. */
-  readonly PRACTICE_AGENT_SESSION_ID_CURSOR?: string;
-  /** Antigravity/Gemini conversation id surfaced through the Practice seed convention. */
-  readonly PRACTICE_AGENT_SESSION_ID_GEMINI?: string;
   /** Codex thread id surfaced via the Practice naming convention. */
   readonly PRACTICE_AGENT_SESSION_ID_CODEX?: string;
   /** Codex harness-native thread id; fallback when no Practice var is set. */
@@ -78,14 +73,12 @@ export const HELP_TEXT = `Usage: agent-identity [--seed <seed>] [--platform <lab
 
   --seed <seed>       Stable seed. If omitted, uses (in order)
                       $PRACTICE_AGENT_SESSION_ID_CLAUDE,
-                      $PRACTICE_AGENT_SESSION_ID_CURSOR,
-                      $PRACTICE_AGENT_SESSION_ID_GEMINI,
                       $PRACTICE_AGENT_SESSION_ID_CODEX,
                       $CLAUDE_CODE_REMOTE_SESSION_ID (cloud seats; type tag stripped),
                       $CLAUDE_CODE_SESSION_ID (Claude Code CLI shells),
                       then platform-native stable fallbacks:
                       $CODEX_THREAD_ID (Codex) and Antigravity conversationId.
-  --platform <label>  Seat platform (claude-code, cursor, codex, gemini). Required
+  --platform <label>  Seat platform (claude-code or codex, or another harness's label). Required
                       unless --seed is given: the three Claude seeds
                       ($PRACTICE_AGENT_SESSION_ID_CLAUDE, $CLAUDE_CODE_REMOTE_SESSION_ID,
                       $CLAUDE_CODE_SESSION_ID) count only on a Claude platform.
@@ -98,7 +91,7 @@ Override: $PRACTICE_AGENT_IDENTITY_OVERRIDE bypasses wordlist derivation.`;
  * The bad-usage message when neither `--seed` nor `--platform` is given.
  */
 export const MISSING_PLATFORM_MESSAGE =
-  "missing --platform; without --seed the CLI must know the seat's platform (claude-code, cursor, codex or gemini), since the three Claude seeds count only on a Claude platform: pass --platform <label> or --seed <seed>";
+  "missing --platform; without --seed the CLI must know the seat's platform (claude-code, codex or another harness's label), since the three Claude seeds count only on a Claude platform: pass --platform <label> or --seed <seed>";
 
 /**
  * Execute the CLI as a pure function.
@@ -169,7 +162,7 @@ function resolveSeed(
 
 function missingSeedMessage(env: AgentIdentityCliEnvironment, platform: string): string {
   return (
-    'missing seed; pass --seed or set PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CURSOR, PRACTICE_AGENT_SESSION_ID_GEMINI, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId' +
+    'missing seed; pass --seed or set PRACTICE_AGENT_SESSION_ID_CLAUDE, PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, or Antigravity conversationId' +
     gatedSeedsSentence(gatedClaudeSeedsPresent(env, platform), platform)
   );
 }

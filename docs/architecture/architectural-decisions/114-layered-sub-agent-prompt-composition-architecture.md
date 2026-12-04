@@ -94,4 +94,4 @@ This creates a simple, acyclic relationship tree and makes prompt reuse explicit
 - `.agent/sub-agents/components/principles/subagent-principles.md`
 - `.agent/sub-agents/components/architecture/reviewer-team.md`
 - `.agent/sub-agents/templates/`
-- `.cursor/agents/`, `.claude/agents/`, `.codex/agents/`, `.gemini/commands/`
+- `.claude/agents/`, `.codex/agents/`

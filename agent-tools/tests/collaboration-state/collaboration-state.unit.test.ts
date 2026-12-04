@@ -231,13 +231,13 @@ describe('runCollaborationStateCli', () => {
         '--now',
         nowIso,
         '--platform',
-        'cursor',
+        'codex',
         '--model',
         'GPT-5.5',
       ],
       env: {
         PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Moonlit Transiting Prism',
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'e86710',
+        PRACTICE_AGENT_SESSION_ID_CODEX: 'e86710',
       },
     });
 
@@ -319,13 +319,13 @@ describe('runCollaborationStateCli', () => {
         '--now',
         nowIso,
         '--platform',
-        'cursor',
+        'codex',
         '--model',
         'GPT-5.5',
       ],
       env: {
         PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Moonlit Transiting Prism',
-        PRACTICE_AGENT_SESSION_ID_CURSOR: 'e86710',
+        PRACTICE_AGENT_SESSION_ID_CODEX: 'e86710',
       },
     });
 
@@ -343,7 +343,7 @@ describe('runCollaborationStateCli', () => {
     });
 
     expect(result.exitCode).toBe(0);
-    expect(result.stdout).toContain('PRACTICE_AGENT_SESSION_ID_CURSOR');
+    expect(result.stdout).toContain('PRACTICE_AGENT_SESSION_ID_CODEX');
     expect(result.stdout).toContain('PRACTICE_AGENT_IDENTITY_OVERRIDE');
   });
 
@@ -434,7 +434,7 @@ describe('runCollaborationStateCli', () => {
 
     expect(result.exitCode).toBe(2);
     expect(result.stderr).toContain('comms send --title <title>');
-    expect(result.stderr).toContain('PRACTICE_AGENT_SESSION_ID_CURSOR');
+    expect(result.stderr).toContain('PRACTICE_AGENT_SESSION_ID_CODEX');
     expect(result.stderr).toContain('Error: unknown option for comms send: --agent-name');
   });
 });

@@ -31,6 +31,17 @@ discipline binds to this PDR's tuple format).
 
 ## Amendment Log
 
+- **2026-12-04 — the Cursor and Gemini seed variables retired.**
+  The owner narrowed the platforms this estate renders adapters for:
+  "We should reduce the target platforms to cover Claude and Codex, and in both
+  cases we should use the full text not pointers."
+  `PRACTICE_AGENT_SESSION_ID_CURSOR` and `PRACTICE_AGENT_SESSION_ID_GEMINI`
+  left the seed precedence with the hooks that set them. The explicit
+  Practice seeds are `PRACTICE_AGENT_SESSION_ID_CLAUDE` and
+  `PRACTICE_AGENT_SESSION_ID_CODEX`; the ambient seeds and their order are
+  unchanged. `platform` stays a free classification label. Earlier entries
+  keep the names they were written with.
+
 - **2026-09-12 — the Claude Code CLI session id accepted as a seed source.**
   Claude Code exports the harness session id into every Bash tool shell as
   `CLAUDE_CODE_SESSION_ID`. The seed CLIs read it after the explicit
@@ -418,7 +429,7 @@ an identity row:
 | --- | --- | --- |
 | `agent_name` | Primary human-readable identifier; deterministic-from-seed or owner-assigned | `Samwise`, `Frodo`, `Open Streaming Updraft` |
 | `id` | Canonical disambiguator — full UUID assigned at session-identity-derivation time (per 2026-05-26 amendment) | `<UUID v5 derived from session seed>` |
-| `platform` | Agent harness / host (classification context, not routing key) | `claude-code`, `cursor`, `codex`, `gemini` |
+| `platform` | Agent harness / host (classification context, not routing key) | `claude-code`, `codex` |
 | `model` | Canonical model identifier (classification context, not routing key) | `claude-opus-4-7-1m`, `gpt-5-codex`, `gemini-2.5-pro` |
 | `session_id_prefix` | Chat-readable short form: the first 6 characters of the PDR-027 seed (the untagged platform session id on cloud seats; the harness session id otherwise — 2026-08-24 amendment), or `unknown`; no longer the canonical disambiguator (per 2026-05-26 amendment) | `f9d5b0`, `unknown` |
 | `role` | Free-form short label describing the agent's role on this thread | `drafter`, `executor`, `reviewer`, `initiator` |
@@ -482,8 +493,7 @@ pnpm agent-tools:agent-identity --seed "<stable-session-seed>" --format display
 ```
 
 Seed precedence is explicit `--seed`, then the explicit Practice seeds in
-order (`PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CURSOR`,
-`PRACTICE_AGENT_SESSION_ID_GEMINI`, `PRACTICE_AGENT_SESSION_ID_CODEX`), then
+order (`PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CODEX`), then
 `CLAUDE_CODE_REMOTE_SESSION_ID` (cloud seats — type tag stripped; every
 explicit Practice seed outranks this ambient id, per the 2026-08-24
 amendment), then `CLAUDE_CODE_SESSION_ID` (Claude Code CLI shells, per the
@@ -697,8 +707,8 @@ Three independent reasons converge:
 
 Each component carries distinct continuity information:
 
-- **`platform`**: different platforms (Claude, Cursor, Codex,
-  Gemini) have different capabilities, different tool surfaces,
+- **`platform`**: different platforms (Claude Code, Codex and
+  others) have different capabilities, different tool surfaces,
   different session-state stores. A session on a different
   platform is a meaningfully different identity even if the same
   owner, same task, same model family.
