@@ -123,7 +123,8 @@ remain paused, plan 11, plan 12, 13 remains paused, 14 remains paused."
     not check. Paused.
 
 Items 1, 2, 3, 4, 6, 10 and 12 are the delivery node `consolidation-findings-made-true`.
-Item 11 is the sketch `skill-standard-remaining-checks`, which starts nothing.
+Item 11 is the sketch `skills-within-the-standard`, which starts nothing (it replaced
+`skill-standard-remaining-checks` on 2026-12-04).
 
 **The two questions the seat put to him that day, by question dialog, and his answers.**
 
