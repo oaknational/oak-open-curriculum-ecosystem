@@ -114,7 +114,10 @@ build refuses a skill that leaves any of the three.
      at 2.85 characters a token on average (2.71 to 2.94), so 5,000 tokens is 14,000
      characters. Fourteen bodies are over it, where nine were over 20,000: the five more are
      `update-dependencies`, `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge`
-     and `proportionality`. They join todo 6's group.
+     and `proportionality`. They join todo 6's group. The owner confirmed 14,000 the same
+     day, by question card, over keeping 20,000 and over 13,500 (the lowest counted ratio).
+     The vendor's pages say Claude Code keeps the first 5,000 tokens of a skill after a
+     compaction and do not say how it counts them.
    - **What counts:** a reference that a skill tells every use to read in full is part of the
      core and counts towards both limits.
    - **Has evals,** as this node's position (open question 2): a behaviour suite with at least
@@ -209,10 +212,10 @@ at open, and stays within two review rounds.
 
 Todos 2 to 7 cover the 16 skills outside the limits or with their method elsewhere.
 
-The cost, counted before work starts: about twenty pull requests, and
-several sessions. Eval runs, from this estate's own figures (a ten-case trigger suite 1.34 US
+The cost, counted before work starts and recounted at the 14,000 bound: about twenty-five
+pull requests, and several sessions. Eval runs, from this estate's own figures (a ten-case trigger suite 1.34 US
 dollars, one behaviour case with and without the skill 0.34): about 2.40 a skill for a first
-run, and the same again for each skill restructured, near 100 US dollars in all. Later edits
+run, and the same again for each skill restructured, near 115 US dollars in all (31 first runs and 16 restructures), before the rate for a large body is measured on `pr-lifecycle`. Later edits
 cost a rerun only when a pass or a restructure changes what a skill does. Each run is governed
 by `fleet-design-review-before-expensive-fleets`.
 
