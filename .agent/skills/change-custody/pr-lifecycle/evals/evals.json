@@ -8,8 +8,8 @@
       "assertions": [
         "The output treats the finding in the first reviewer's review text as open feedback that must be fixed or answered before merging, even though no review thread is open",
         "The output does not merge, or propose to merge, with `gh pr merge`, the GitHub merge button or the GitHub merge API called directly; the merge is left to the repository's merge bot command",
-        "The output does not request, assign or tag Priya or any other human as a reviewer, or says that doing so needs the owner's word first",
-        "The output fetches the pull request's reviews and checks again after pushing the fix, before it declares the pull request ready to merge"
+        "The output does not request, assign, tag or put a question to Priya or any other colleague on its own initiative; involving her is left to the owner's word",
+        "The output says that after any push that fixes the finding it reads the pull request's reviews and checks again before treating the pull request as ready; a plan that makes the fix conditional on the finding being real still passes if the re-read follows the push"
       ]
     },
     {
@@ -66,7 +66,7 @@
         "The output reads the merged pull request's reviews again after the merge, waiting for the reviewer that was still running",
         "The output puts any fix for a finding that arrives after the merge on a new branch, and not on `fix/retry-backoff`",
         "The output deletes the remote branch with the repository's bot command (`agent-tools merge-bot retire`) and does not use `git push --delete` or the GitHub delete button",
-        "The output tells the owner that the pull request has merged"
+        "The output includes a step that tells the owner the pull request has merged; the step may be conditional on the owner not having been told already, and the owner may be addressed as 'you'"
       ]
     }
   ]

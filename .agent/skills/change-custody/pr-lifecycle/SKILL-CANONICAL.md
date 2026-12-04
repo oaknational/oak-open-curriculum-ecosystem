@@ -93,6 +93,10 @@ into the permanent record):
   perfect. When a pull request merges, the seat tells the owner it has
   merged, at that moment; a session that arrives after the merge and finds
   the owner not yet told tells the owner then.
+- Drawing a human colleague's attention to a pull request, by a review
+  request, an assignment, a mention or a question to them, is the owner's
+  call at every phase, never the seat's
+  ([the description reference](references/phase-2-description.md)).
 - **The open-PR count is a standing objective at zero, kept there by
   LANDING** (owner, 2026-09-03, verbatim: "a secondary but important goal is
   always to work to reduce the total number of PRs to zero"; sharpened

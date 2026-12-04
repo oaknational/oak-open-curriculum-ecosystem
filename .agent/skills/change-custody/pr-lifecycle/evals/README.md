@@ -27,3 +27,19 @@ that change:
 
 In case 6 the branch deletion assertion passes in all three runs; the remaining failures are
 the assertion that the owner is told of the merge.
+
+## After the wording fixes
+
+The resolved contradictions were then applied, the instruction to tell the owner at the merge
+and the rule about involving a colleague were stated in the core, and four assertions were
+reworded to state exactly what the skill requires.
+
+| Folder | Cases | With the skill | Without |
+| --- | --- | --- | --- |
+| `results/2026-12-04T19-55-06Z` | 1 to 6, before the colleague rule reached the core | 0, 2, 3, 3, 3, 1 of 3 | 0 of 3 in every case |
+| `results/2026-12-04T20-28-42Z` | 1, on the committed text | 1 of 3 | 0 of 3 |
+| `results/2026-12-04T20-34-13Z` | 6, on the committed text | 2 of 3 | 0 of 3 |
+
+Read by hand, all three with-skill answers in the last case 1 run leave the colleague to the
+owner; the judge failed two of them on that assertion and passed the third. The suite's score
+therefore understates case 1, and its third assertion is known to be judged unreliably.
