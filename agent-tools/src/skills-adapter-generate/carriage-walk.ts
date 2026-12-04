@@ -13,9 +13,10 @@ import type { CarriageReadFs } from './carriage-fs.js';
  * The carried supporting-directory names (spec §optional-directories).
  * `evals/` is excluded by decision, not omission — see `carriage.ts`.
  */
-const CARRIED_DIRECTORY_NAMES = ['assets', 'references', 'scripts'] as const;
+export const CARRIED_DIRECTORY_NAMES = ['assets', 'references', 'scripts'] as const;
 
-const ADAPTER_ENTRY_FILENAME = 'SKILL.md';
+/** The skill file a generated adapter directory holds. */
+export const ADAPTER_ENTRY_FILENAME = 'SKILL.md';
 
 /** Deterministic, locale-pinned path ordering for emission and reporting. */
 export const byPath = (a: string, b: string): number => a.localeCompare(b, 'en');

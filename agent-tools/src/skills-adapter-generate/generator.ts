@@ -15,14 +15,17 @@
  * generated copy, compared byte for byte by the drift checker and replaced
  * by the next run. Supporting
  * directories (`scripts/`, `references/`, `assets/` — never `evals/`) are
- * carried beside each adapter as byte-stable copies, and carried copies
- * whose canonical source is gone are pruned — see `carriage.ts`.
+ * carried beside each adapter: a markdown file with its relative links
+ * re-pointed for the adapter's directory (`carried-file-links.ts`), every
+ * other file as a byte-stable copy. Carried copies whose canonical source
+ * is gone are pruned — see `carriage.ts`.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 import { isRoundTrippableCanonicalRef } from './adapter-stub.js';
 import { realCarriageWriteFs, syncCarriage } from './carriage.js';
+import { carriedContentFor } from './carried-file-links.js';
 import { clearGeneratedAdapters, type ClearResult } from './clear.js';
 import { emissionRefusalsBeforeClear, nonRoundTrippableRefusal } from './emission-refusals.js';
 import { classifyEmissionTarget, foreignTargetRefusal } from './emission-target.js';
@@ -203,6 +206,7 @@ async function emitAdapter(
     dirname(parsed.canonicalPath),
     dirname(target),
     realCarriageWriteFs,
+    carriedContentFor(parsed, options.prefix, surface),
   );
   if (carriage.refused.length > 0) {
     return { written: [], pruned: [], refused: carriage.refused };

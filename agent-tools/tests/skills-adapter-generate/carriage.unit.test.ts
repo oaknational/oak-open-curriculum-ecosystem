@@ -6,6 +6,7 @@ import {
   checkCarriage,
   collectCarriedFiles,
   syncCarriage,
+  type CarriedContent,
   type CarriageReadFs,
   type CarriageWriteFs,
   type FsRead,
@@ -189,6 +190,11 @@ function makeWriteFs(
       // A missing source is a fixture defect; plant a loud sentinel so the
       // test's byte assertions fail visibly rather than throwing here.
       files.set(target, files.get(source) ?? bytes(`FIXTURE-MISSING:${source}`));
+    },
+    async writeFileWithParents(_sourcePath, targetPath, content) {
+      const target = posixPath(targetPath);
+      log?.push(`write:${target}`);
+      files.set(target, content);
     },
     async removeFile(path) {
       const posix = posixPath(path);
@@ -586,6 +592,90 @@ describe('syncCarriage', () => {
 
     expect(outcome.refused.some((message) => message.includes('EIO'))).toBe(true);
     expect(outcome.pruned).toEqual([]);
+    expect(operationLog).toEqual([]);
+  });
+});
+
+/** Stands for link re-pointing: one named file's bytes change, every other file's are returned as given. */
+const rewritesA: CarriedContent = (relativePath, canonical) =>
+  relativePath === 'references/a.md' ? bytes('alpha, as the adapter reads it') : canonical;
+
+describe('carriage with content that differs from the canonical', () => {
+  const canonicalDir = '/repo/.agent/skills/cognition/structured-inquiry';
+  const adapterDir = '/repo/.claude/skills/oak-structured-inquiry';
+
+  const canonicalFiles = (): Map<string, Uint8Array> =>
+    new Map([
+      [`${canonicalDir}/references/a.md`, bytes('alpha')],
+      [`${canonicalDir}/scripts/tool.py`, bytes('print("hi")\n')],
+      [`${adapterDir}/SKILL.md`, bytes('adapter')],
+    ]);
+
+  it('writes the content the projection must hold, and copies a file whose bytes are unchanged', async () => {
+    const files = canonicalFiles();
+    const operationLog: string[] = [];
+
+    const outcome = posixSync(
+      await syncCarriage(canonicalDir, adapterDir, makeWriteFs(files, { operationLog }), rewritesA),
+    );
+
+    expect(outcome.carried).toEqual([
+      `${adapterDir}/references/a.md`,
+      `${adapterDir}/scripts/tool.py`,
+    ]);
+    expect(files.get(`${adapterDir}/references/a.md`)).toEqual(
+      bytes('alpha, as the adapter reads it'),
+    );
+    expect(files.get(`${adapterDir}/scripts/tool.py`)).toEqual(bytes('print("hi")\n'));
+    expect(operationLog).toEqual([
+      `write:${adapterDir}/references/a.md`,
+      `copy:${adapterDir}/scripts/tool.py`,
+    ]);
+  });
+
+  it('is clean under the check that is given the same content', async () => {
+    const files = canonicalFiles();
+    await syncCarriage(canonicalDir, adapterDir, makeWriteFs(files), rewritesA);
+
+    const result = posixCheck(
+      await checkCarriage(canonicalDir, adapterDir, makeReadFs(files), rewritesA),
+    );
+
+    expect([result.missing, result.drifted, result.orphaned, result.refused]).toEqual([
+      [],
+      [],
+      [],
+      [],
+    ]);
+  });
+
+  it('reports a copy that still holds the canonical bytes as drifted', async () => {
+    const files = canonicalFiles();
+    files.set(`${adapterDir}/references/a.md`, bytes('alpha'));
+    files.set(`${adapterDir}/scripts/tool.py`, bytes('print("hi")\n'));
+
+    const result = posixCheck(
+      await checkCarriage(canonicalDir, adapterDir, makeReadFs(files), rewritesA),
+    );
+
+    expect(result.drifted).toEqual([`${adapterDir}/references/a.md`]);
+  });
+
+  it('refuses the whole sync before any destructive work when a carried file cannot be read', async () => {
+    const files = canonicalFiles();
+    files.set(`${adapterDir}/references/stale-would-be-pruned.md`, bytes('stale'));
+    const operationLog: string[] = [];
+    const fs: CarriageWriteFs = {
+      ...makeWriteFs(files, { operationLog }),
+      async readFileBytesOrUndefined(path) {
+        return { kind: 'failure', message: `EIO: i/o error reading ${posixPath(path)}` };
+      },
+    };
+
+    const outcome = posixSync(await syncCarriage(canonicalDir, adapterDir, fs, rewritesA));
+
+    expect(outcome.refused.some((message) => message.includes('EIO'))).toBe(true);
+    expect(outcome.carried).toEqual([]);
     expect(operationLog).toEqual([]);
   });
 });

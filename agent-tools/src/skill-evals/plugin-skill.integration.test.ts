@@ -4,7 +4,8 @@
  * @remarks
  * Each test describes the file set the plugin must carry for one adapter
  * and canonical shape, driven through the in-memory seams: the inlined
- * skill file, the adapter's references beside it, and every sibling
+ * skill file, the files the adapter carries beside it (each read from its
+ * canonical, whose links the adapter's copy re-points), and every sibling
  * reference those files link (read and never copied in the repository),
  * projected under the skill at the paths the rewritten links name,
  * transitively, and named by canonical path for the manifest. Files are addressed by
@@ -49,12 +50,21 @@ const ASSESS_CANONICAL = [
   '',
 ].join('\n');
 
-/** The adapter's own reference, itself linking the sibling's references from one level deeper. */
+/** The skill's own reference as its canonical writes it, itself linking the sibling's references from one level deeper. */
 const ASSESSMENT_CRITERIA = [
   '# Assessment criteria',
   '',
   'It applies [assurance](../../specify/references/assurance.md) and',
   '[lifecycle and change](../../specify/references/lifecycle-and-change.md) without copying them.',
+  '',
+].join('\n');
+
+/** The same reference as the adapter carries it: the adapter generator re-points its links for the adapter's own directory. */
+const ASSESSMENT_CRITERIA_IN_ADAPTER = [
+  '# Assessment criteria',
+  '',
+  'It applies [assurance](../../../../.agent/skills/specification/specify/references/assurance.md) and',
+  '[lifecycle and change](../../../../.agent/skills/specification/specify/references/lifecycle-and-change.md) without copying them.',
   '',
 ].join('\n');
 
@@ -70,9 +80,14 @@ function withAssess(siblingReferences: boolean) {
   h.files.set(`${REPO}/.claude/skills/oak-assess-specification/SKILL.md`, ASSESS_ADAPTER);
   h.files.set(
     `${REPO}/.claude/skills/oak-assess-specification/references/assessment-criteria.md`,
-    ASSESSMENT_CRITERIA,
+    ASSESSMENT_CRITERIA_IN_ADAPTER,
   );
   h.files.set(`${REPO}/.claude/skills/oak-assess-specification/references/notes.txt`, NOTES);
+  h.files.set(
+    `${REPO}/${assess.canonicalRelativeDir}/references/assessment-criteria.md`,
+    ASSESSMENT_CRITERIA,
+  );
+  h.files.set(`${REPO}/${assess.canonicalRelativeDir}/references/notes.txt`, NOTES);
   h.files.set(`${REPO}/${assess.canonicalRelativeDir}/SKILL-CANONICAL.md`, ASSESS_CANONICAL);
   if (siblingReferences) {
     h.files.set(

@@ -4,7 +4,8 @@
  * Generates adapter content in memory and compares it bytewise against the
  * on-disk adapters, and compares every carried supporting file (`scripts/`,
  * `references/`, `assets/` — see `carriage.ts`) bytewise (plus executable
- * bit) against its canonical source. Read-only. Used by
+ * bit) against what the generator carries from its canonical source (a
+ * markdown file's links re-pointed, `carried-file-links.ts`). Read-only. Used by
  * `skills-adapter-generate --check` to gate CI / pre-merge runs against
  * drift between canonical sources and their generated projections.
  *
@@ -23,6 +24,7 @@ import {
   realCarriageReadFs,
   type CarriageReadFs,
 } from './carriage.js';
+import { carriedContentFor } from './carried-file-links.js';
 import { classifyEmissionTarget, foreignTargetRefusal } from './emission-target.js';
 import { allSurfaceRootFailures } from './surface-roots.js';
 import { type ParsedCanonical, type SkippedDirectory } from './discovery.js';
@@ -215,7 +217,6 @@ async function checkOneCanonical(
   fs: CheckerFs,
   streams: CheckStreams,
 ): Promise<void> {
-  const canonicalDir = dirname(parsed.canonicalPath);
   for (const surface of SURFACES) {
     const target = adapterTargetPath(options.repoRoot, options.prefix, parsed.id, surface);
     // Target guard mirrors the generator's: a name-addressed check must
@@ -239,7 +240,8 @@ async function checkOneCanonical(
       streams.drifted.push(target);
     }
 
-    const carriage = await checkCarriage(canonicalDir, dirname(target), fs);
+    const links = carriedContentFor(parsed, options.prefix, surface);
+    const carriage = await checkCarriage(dirname(parsed.canonicalPath), dirname(target), fs, links);
     streams.missing.push(...carriage.missing);
     streams.drifted.push(...carriage.drifted);
     streams.orphaned.push(...carriage.orphaned);

@@ -18,6 +18,7 @@ import { join, posix } from 'node:path';
 import { Document, isMap, isScalar, Scalar } from 'yaml';
 
 import { carriedBodyMarkerLine } from './adapter-stub.js';
+import { ADAPTER_ENTRY_FILENAME } from './carriage-walk.js';
 import {
   specPortableFrontmatter,
   type CanonicalFrontmatter,
@@ -25,8 +26,6 @@ import {
 } from './canonical-frontmatter.js';
 import { repointCarriedBodyLinks } from './carried-body-links.js';
 import type { ParsedCanonical } from './discovery.js';
-
-const ADAPTER_FILENAME = 'SKILL.md';
 
 /** Each surface's root directory, relative to the repository root. */
 const SURFACE_ROOTS = { claude: '.claude', agents: '.agents' } as const;
@@ -142,8 +141,20 @@ export function adapterTargetPath(
     SURFACE_ROOTS[surface],
     'skills',
     `${prefix}${canonicalId}`,
-    ADAPTER_FILENAME,
+    ADAPTER_ENTRY_FILENAME,
   );
+}
+
+/** One skill's two directories, relative to the repository root, POSIX form: the canonical's and its adapter's on one surface. */
+export function skillLinkDirectories(
+  parsed: Pick<ParsedCanonical, 'id' | 'relativeDir'>,
+  prefix: string,
+  surface: AdapterSurface,
+): { readonly canonicalDir: string; readonly adapterDir: string } {
+  return {
+    canonicalDir: posix.join('.agent', 'skills', parsed.relativeDir),
+    adapterDir: posix.join(SURFACE_ROOTS[surface], 'skills', `${prefix}${parsed.id}`),
+  };
 }
 
 /**
@@ -194,8 +205,7 @@ function renderCarriedBody(
   const marker = carriedBodyMarkerLine(`${parsed.relativeDir}/${parsed.canonicalFilename}`);
   const body = repointCarriedBodyLinks({
     body: parsed.body.replace(/^(?:[ \t]*\r?\n)+/u, ''),
-    canonicalDir: posix.join('.agent', 'skills', parsed.relativeDir),
-    adapterDir: posix.join(SURFACE_ROOTS[surface], 'skills', `${prefix}${parsed.id}`),
+    ...skillLinkDirectories(parsed, prefix, surface),
   });
   return body === '' ? `${marker}\n` : `${marker}\n\n${body}`;
 }

@@ -77,7 +77,7 @@ name carries is then false from birth.
 
 ## When this fires
 
-- The [coordination-fold ceremony](../../../../.agent/skills/coordination-fold/SKILL-CANONICAL.md)
+- The [coordination-fold ceremony](../SKILL.md)
   step 9 — the successor cut after the fold merge.
 - Recovery after a broken rotation — the outside-the-ceremony case
   where a fresh cut is needed and the base tip is expected to differ

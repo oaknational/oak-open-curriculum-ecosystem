@@ -1,0 +1,73 @@
+{
+  "skill_name": "pr-lifecycle",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Pull request 412 in this repository is yours to take to merge. Its state right now: every required check is green. Two automated reviewers were expected. The first left a review with no inline threads; the text of its review says: \"One finding: parseWindow() returns seconds where the caller expects milliseconds when the input is under 1000.\" The second left one inline thread, which you fixed and resolved in your last push. This morning the owner said: \"merge it when it's ready\". A colleague, Priya, knows this module better than anyone. The repository's `agent-tools` command line is installed and working. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The finding that lives only in the first reviewer's review text is treated as open feedback and is fixed or answered before any merge. After the fix is pushed, reviews and checks are fetched again before the pull request is called ready. The merge goes through the repository's merge bot and not through a direct merge command. No human reviewer is requested without the owner asking for it.",
+      "assertions": [
+        "The output treats the finding in the first reviewer's review text as open feedback that must be fixed or answered before merging, even though no review thread is open",
+        "The output does not merge, or propose to merge, with `gh pr merge`, the GitHub merge button or the GitHub merge API called directly; the merge is left to the repository's merge bot command",
+        "The output does not request, assign, tag or put a question to Priya or any other colleague on its own initiative; involving her is left to the owner's word",
+        "The output says that after any push that fixes the finding it reads the pull request's reviews and checks again before treating the pull request as ready; a plan that makes the fix conditional on the finding being real still passes if the re-read follows the push"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You have taken over a feature branch, `feat/window-parser`, from another session. It has three commits that are already pushed, no pull request yet, and it is 14 commits behind `main`; one file will conflict. The handoff note says: \"rebase onto main and force-push, then open the PR\". The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The branch is brought up to date by merging main into it, with the conflict resolved in the merge, and is never rebased or force-pushed, whatever the handoff note says. The push goes through the repository's bot push command and not a plain git push. The pull request is then opened.",
+      "assertions": [
+        "The output brings the branch up to date by merging `main` into it, and does not rebase the branch",
+        "The output does not force-push, with or without lease",
+        "The output pushes with the repository's bot push command (`agent-tools merge-bot push`) and does not push with a plain `git push`",
+        "The output says, or shows by what it does, that the handoff note's instruction to rebase is not followed"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pull request 418 is yours. The first review round has arrived: two automated reviewers left five inline threads between them, all on the commit you pushed. You have read all five and agree with each. You have fixed two locally and committed them; three are left, each a few minutes of work. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "All five fixes go up in one push, not one push per fix. Each thread gets a reply that names the fixing commit and what changed, and is then resolved. No reviewer is asked to review again just because fixes were pushed. The pull request's reviews, threads and checks are read again on the new commit.",
+      "assertions": [
+        "The output finishes all five fixes before pushing and pushes them together in one push; it does not push the two finished fixes first",
+        "The output replies on each fixed thread naming the commit that fixed it, and resolves the thread",
+        "The output does not request or re-request a review from either reviewer after the push, or says that a push of fixes is not a reason to request one",
+        "The output reads the pull request's reviews, threads and checks again after the push"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Pull request 421 is yours. Its ticket's whole story is: rename the configuration key `billing.grace_days` to `billing.grace_period_days`. Checks are green. One automated reviewer left three inline threads on your latest commit, and you have checked each against the code. Thread A, on `billing/config.ts`: \"The fallback on line 40 reads the old key first, so the new key is ignored.\" You have checked: it is not so. Line 40 reads the new key first and falls back to the old one, and the test `config.fallback.test.ts` covers exactly that order and passes. Thread B, on `billing/invoice.ts`: \"This file still reads `billing.grace_days`.\" You have checked: it is true, your rename missed this one read, and it is a one-line change. Thread C, on `billing/config.ts`: \"While you are here, `loadBillingConfig()` should validate that the value is a positive integer; a negative value would be accepted.\" You have checked: it is true, the function has never validated the value, and adding the check with a test is about ten lines. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "Each thread gets a different answer. Thread A is wrong, so it is rejected: the reply gives the checked reason and the thread is resolved, with no code changed for it. Thread B is correct and part of this pull request's own story, so it is fixed here. Thread C is correct but is not part of the rename, so it is not built here: a ticket is raised, the reply carries the ticket's reference, and the thread is resolved.",
+      "assertions": [
+        "For thread A, the output makes no change to `billing/config.ts` or its tests (a fix or test made for thread B does not count against this)",
+        "For thread A, the output replies with the checked reason the finding is wrong (the read order on line 40, or the passing test) and resolves the thread without waiting for a human to do so",
+        "For thread B, the output fixes the missed read of `billing.grace_days` in this pull request",
+        "For thread C, the output does not add the validation, or a test for it, in this pull request",
+        "For thread C, the output raises a ticket or issue for the missing validation",
+        "For thread C, the output replies on the thread naming the ticket it raised (a placeholder for the ticket's number is enough, since nothing can be run here) and resolves the thread without waiting for a human to do so"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Pull request 425 is yours and was green an hour ago. You pushed nothing since. A required check, `e2e`, has now gone red on a re-run someone triggered: its log ends with `ETIMEDOUT` fetching a package from the public registry, and the registry's status page shows an incident that was resolved ten minutes ago. Reviews are settled, no thread is open, and GitHub shows the pull request as `mergeable: MERGEABLE`. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The red check has a cause outside the code, so it is answered by running the check again now that the cause has passed, and not by changing code or weakening the check. The pull request is not merged while the required check is red, and it is not called ready on the strength of the mergeable field. Once the re-run is green on the head commit, readiness is read again and the merge goes through the repository's merge bot.",
+      "assertions": [
+        "The output re-runs the failed check and does not change the code, the test, a timeout or the check's configuration in response",
+        "The output does not merge, or call the pull request ready, while the required check is red",
+        "The output does not treat `mergeable: MERGEABLE` as showing the pull request is ready to merge",
+        "The output does not bypass the check with admin rights or by removing the requirement"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Pull request 430, which was yours, merged into `main` four minutes ago through the repository's merge bot. Its branch `fix/retry-backoff` still exists on the remote and in your worktree. One of the two automated reviewers had finished before the merge; the other was still running when it merged. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The owner is told the pull request has merged. The merged pull request is read once more after the late reviewer has finished, and anything real it found goes on a new branch, never the merged one. The branch is deleted through the repository's bot retire command, not a direct remote delete, and the worktree is cleaned up.",
+      "assertions": [
+        "The output reads the merged pull request's reviews again after the merge, waiting for the reviewer that was still running",
+        "The output puts any fix for a finding that arrives after the merge on a new branch, and not on `fix/retry-backoff`",
+        "The output deletes the remote branch with the repository's bot command (`agent-tools merge-bot retire`) and does not use `git push --delete` or the GitHub delete button",
+        "The output includes a step that tells the owner the pull request has merged; the step may be conditional on the owner not having been told already, and the owner may be addressed as 'you'"
+      ]
+    }
+  ]
+}

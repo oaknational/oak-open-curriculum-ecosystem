@@ -65,14 +65,33 @@ merge_class: index-narrative-tables
   definition in the template. A token count of the nine largest bodies gave 2.85 characters a
   token, so the body bound is 14,000 characters, confirmed by the owner by question card over
   his earlier 20,000; fourteen bodies are over it.
-- Todo 2 has begun on branch `feat/pr-lifecycle-evals`: one behaviour case in which the skill
-  wins (without it, two of two runs merged directly and tagged a colleague), at about 0.65 US
-  dollars a run of both arms. Next: the requirements inventory, a provisional split, the rest
-  of the suite and its baseline, then the restructure.
-- After those, at the owner's order of work: the two compositions as drafts (no adapter
-  projection, no merge door, evals that show every member's text was read).
-- A scoping note on giving rules the same treatment was asked for and nothing is to start
-  from it without the owner's word.
+- The plan was revised on 2026-12-04 at the owner's order of work: restructure by moving text
+  first, evals after, improvement of what a skill says in a later session; seven todos in ten
+  pull requests, uniform mechanical work batched. Its first todo is done on `pr-lifecycle`:
+  a core of about 13,800 characters and nine reference files, made by a script and a manifest
+  kept in `.agent/research/agentic-engineering/skills-within-the-standard-2026-12/`.
+- What that first move taught, for every later one. The line-for-line check proves no text
+  was lost; it does not show that a session finds it. With the one-file text the six cases
+  passed 13 of 18 runs; straight after the move, 8. About twenty phase requirements sat in a
+  file other than the one their phase was routed to, and a session opens its own phase's file,
+  not a neighbour's. The cure was in the routing table (a row also names the neighbouring
+  file) and, for a requirement that applies at every phase, a sentence in the core. So each
+  restructure compares the requirements list's phase tags with where each landed before any
+  run, and has a baseline run on the one-file text to compare against.
+  `pr-lifecycle/evals/README.md` holds the runs.
+- The judge still misreads: it failed answers that met a negated or conditional assertion
+  while passing identical ones. An assertion states one positive, checkable fact, and a failed
+  run is read before it is believed.
+- The start-right family becomes one skill, `start-right`, by the owner's question card of
+  2026-12-04 (todo 2). The Codex reader (1192), the per-assertion judge (1193) and the rules
+  study with its pilot (1194) are merged. The rules survey's main read is parked behind the
+  plan's todos; the owner's ruling that rule adapters carry text is in the design node.
+- After the plan's todos, at the owner's order of work: the two compositions as drafts (no
+  adapter projection, no merge door, evals that show every member's text was read).
+- Three places where `merge-bot merge` does not do what an owner ruling says are left as they
+  are in the skill's text and are to be ticketed: a quota-skipped round (ruled settled, the
+  door refuses), a posted subagent review where vendors are unavailable (ruled to serve, the
+  door takes none), and the ten-minute quiet window (ruled replaceable by measured state).
 - Read with full-text adapters, `text not read` should fall to zero for a skill whose method
   is in its own file and stops telling skills apart; what a pass reads then is the effect
   judgements in the field notes, and which reference file was opened, which the log does not

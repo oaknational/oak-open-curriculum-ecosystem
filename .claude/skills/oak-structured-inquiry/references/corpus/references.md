@@ -87,8 +87,8 @@ This is a representative foundation, not a claim that Parallax is derivable from
 ## Embedding Practice and memory
 
 - This Practice, the `.agent` Practice root: `.agent/README.md` (repository-relative paths
-  here, never relative links: this file is copied byte for byte into every generated skill
-  adapter, where a relative link that leaves the skill directory resolves nowhere)
+  here, never relative links: a path from the repository root reads the same in this file
+  and in the copy carried beside every generated skill adapter)
 - This Practice, the Practice memory model: `.agent/memory/README.md`
 - This Practice, the Continuity Practice: `.agent/directives/continuity-practice.md`
 - This Practice, PDR-051, vendor-agnostic skills standardisation:

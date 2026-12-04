@@ -208,12 +208,13 @@ describe('runSkillEvals', () => {
     const canonicalPaths = manifestFilesSchema
       .parse(getJsonValue(manifest, 'canonical_files'))
       .map((file) => file.path);
-    expect(canonicalPaths).toHaveLength(3);
+    expect(canonicalPaths).toHaveLength(4);
     expect(canonicalPaths).toEqual(
       expect.arrayContaining([
         'SKILL-CANONICAL.md',
         'evals/evals.json',
         'evals/trigger-validation.json',
+        'references/value-model.md',
       ]),
     );
     expect(canonicalPaths).not.toContain('evals/results/old/manifest.json');

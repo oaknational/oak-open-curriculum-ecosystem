@@ -80,6 +80,8 @@ const EXCLUDED_PATH_FRAGMENTS: readonly string[] = [
   '.agent/state/',
   '.agent/collaboration/rapid-comms/',
   'docs/explorations/',
+  // Retained eval answers and traces are captures of what a model wrote.
+  '/evals/results/',
 ];
 
 /**
