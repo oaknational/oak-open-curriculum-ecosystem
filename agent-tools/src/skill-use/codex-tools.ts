@@ -62,7 +62,7 @@ export function codexToolUsesOf(line: CodexLine): readonly ToolUse[] {
 }
 
 /** An item's type that is a tool call's: `function_call`, `custom_tool_call` and whatever else ends so. */
-const CALL_TYPE = /_call$/u;
+const CALL_SUFFIX = '_call';
 
 /**
  * Whether a line is a tool call of a form the scan does not read.
@@ -74,7 +74,7 @@ const CALL_TYPE = /_call$/u;
  */
 export function codexCallNotRead(line: CodexLine): boolean {
   const item = responseItemOf(line);
-  return item !== undefined && CALL_TYPE.test(item.type) && readCall(item) === undefined;
+  return item !== undefined && item.type.endsWith(CALL_SUFFIX) && readCall(item) === undefined;
 }
 
 /** What a call did, or `undefined` where its form is not one the reader reads. */
