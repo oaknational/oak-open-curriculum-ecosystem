@@ -1,3 +1,19 @@
+# [1.204.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.203.2...v1.204.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** judge each printed adapter file on its own ([238ba61](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/238ba6144a3c1154052fefd95d5ad43c510c3505))
+* **agent-tools:** re-point titled, angle and reference links ([b78d18b](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/b78d18b8c348ca7865c608159a4f54b4d92cd91b))
+* **skills:** name backticked files from the repository root ([7e06aba](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/7e06abae7114e2a72a453b9bbb37912e5c09f20f))
+
+
+### Features
+
+* **agent-tools:** carry each skill's text in its claude adapter ([ae1fc48](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ae1fc48dea1d1e2b8d65bbcd4797c37fdb6b4d19))
+* **agent-tools:** carry each skill's text on both adapter surfaces ([8263918](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/8263918530def516d3766d56763c54ace42a7320))
+* **agent-tools:** count delivered skill text as text read ([0f7f19c](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/0f7f19c19f9a566116ed950f066ef7f1aa6db2a9))
+
 ## [1.203.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.203.1...v1.203.2) (2026-12-04)
 
 ## [1.203.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.203.0...v1.203.1) (2026-12-04)
