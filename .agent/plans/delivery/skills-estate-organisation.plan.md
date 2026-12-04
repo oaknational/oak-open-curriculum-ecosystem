@@ -785,10 +785,17 @@ owner's machine: 55 sessions, 2026-11-06 to 2026-12-03, 17 of them with
 prompts from a person (605 prompts), and 1,909 sub-agent records. The
 counts are observations from one machine, not rates.
 
+Corrected 2026-12-04 against the tool's dry run. The first hand count read
+one typed line with several commands stacked at its start as several asks
+(9 of the 605 prompt records repeat the record before them); the tool
+counts a typed line once. A second hand count on that rule matches the
+tool on every figure in the first two rows below, which now carry the
+corrected figures.
+
 | Finding | Evidence |
 | --- | --- |
-| The owner asks for the thinking skills more often than the session reaches for them | `metacognition`: 42 asks by the owner, 17 calls on the session's own initiative. `reason`: 37 and 17. `concept-exploration`: 30 and 11. `free-play`: 21 and 10. `proportionality`: 15 and 8. `user-value`: 15 and 3 |
-| An ask is often not followed by a read | Asks with no read of the skill's own files between the last compaction and the next prompt, and in brackets those with no read of any file the skill's text points to either: `metacognition` 16 of 42 (7), `reason` 13 of 37 (11), `concept-exploration` 10 of 30 (6), `proportionality` 10 of 15 (7), `user-value` 9 of 15 (9), `free-play` 7 of 21 (7). Across the six: 65 of 160, and 47 with neither. An upper bound: a read through a shell variable or a glob is not seen. The bracketed figure is the safer one: `metacognition` is a short pointer to a directive, and in 9 of its 16 the session opened the directive |
+| The owner asks for the thinking skills more often than the session reaches for them | `metacognition`: 40 asks by the owner, 17 calls on the session's own initiative. `reason`: 35 and 17. `concept-exploration`: 30 and 11. `free-play`: 21 and 10. `proportionality`: 11 and 8. `user-value`: 11 and 3 |
+| An ask is often not followed by a read | Asks with no read of the skill's own files between the last compaction and the next prompt, and in brackets those with no read of any file the skill's text points to either: `metacognition` 13 of 40 (4), `reason` 11 of 35 (9), `concept-exploration` 10 of 30 (6), `proportionality` 5 of 11 (2), `user-value` 4 of 11 (4), `free-play` 7 of 21 (7). Across the six: 50 of 148, and 32 with neither. An upper bound: a read through a shell variable or a glob is not seen. The bracketed figure is the safer one: `metacognition` is a short pointer to a directive, and in 9 of its 13 the session opened the directive |
 | `start-right-team` is used most as the way back in after a compaction | Typed 52 times in 15 sessions: 7 as a session's first prompt, 32 as the first prompt after a compaction, 13 later |
 | Evals and sessions do not load a skill the same way | The eval runner builds each skill's `SKILL.md` from the canonical body; a session's adapter holds only the pointer line |
 | Sub-agents never invoke a skill | No `Skill` call in 1,909 sub-agent records; they read skill files by path |
@@ -801,12 +808,35 @@ change the second row reads zero, and what is left to measure is effect.
 Adapters are thin pointers by a Practice Core decision (PDR-009), so the
 change is the owner's and goes to him as a question.
 
-Two candidates for skills that do not exist, from the same pass. Each
-rests on one month on one machine, so each is an observation: a way back
-in after a compaction, which is what `start-right-team` is mostly typed
-for; and running one stage of a skill in a fresh context before changing
-it, which this lane did by hand three times. The second belongs to the
-class WS9 already names, skills about skills.
+A second look at the owner's own asks, for three thinking skills
+(`proportionality`, `user-value`, `free-play`), found what the counts hid.
+Of 26 distinct messages that named one of them, 25 named three or more
+skills together, on twelve different days. The owner types a stack, and
+two intents recur across sessions: step back and say whether the work is
+worth doing (five times, on three days), and prepare for a compaction or a
+handoff (seven times, on six days). So an ask in mid-session is less often
+a session failing to reach for one skill than the owner asking for a kind
+of thinking at a boundary, by hand, one name at a time.
+
+Candidates for skills that do not exist, from the same pass:
+
+- A named composition for each recurring stack, so one name stands for the
+  set, and the composition makes the session read each member's text
+  before it writes. `.agent/skills/references/skill-composition.md` already
+  holds the idea of composition. This rests on many messages across many
+  sessions, so it goes to the owner as a proposal.
+- A way back in after a compaction, which is what `start-right-team` is
+  mostly typed for. One month on one machine: an observation.
+- Running one stage of a skill in a fresh context before changing it,
+  which this lane did by hand three times. It belongs to the class WS9
+  already names, skills about skills. An observation.
+
+The kinds of skill matter to the reading. `proportionality`, `reason`,
+`concept-exploration` and `metacognition` are in the register of
+operating-procedure skills: an instruction is what sends a session to
+them, so a miss there is a fault in the instruction or in following it,
+and trigger cases do not test it. `user-value` and `free-play` are on
+demand, and for them a real ask is a trigger case.
 
 #### Design (agent)
 
@@ -831,8 +861,9 @@ these records. A hook can be added later as a second writer of the same
 lines; it is the owner's decision and nothing here waits on it.
 
 **What "every time" covers under this design.** Uses in Claude Code
-sessions, on a machine where the harvest runs, that are still inside the
-platform's retention window when it runs. The line is written at the
+sessions launched in this repository's directories (the platform files its
+records by launch directory), on a machine where the harvest runs, that
+are still inside the platform's retention window when it runs. The line is written at the
 harvest, not at the moment of use. A session in Codex, Cursor or Gemini
 leaves no line. Each limit has a named cure, a hook for the first and a
 reader for each other platform's records, and neither is built here.
@@ -860,19 +891,21 @@ The tool refuses to write a path git does not ignore. One JSON line a use:
 | --- | --- |
 | `at`, `session` | The record's time; the first eight characters of the session id |
 | `by` | `owner`, `agent`, `subagent` |
-| `how` | `command` (typed and expanded), `mention` (named in a prompt), `call` (the `Skill` tool), `read` (a file in the skill's folder, by the read tool), `shell` (such a path named in a command: weaker) |
+| `how` | `command` (typed and expanded), `mention` (its slash-prefixed name in a prompt, never the bare word), `call` (the `Skill` tool), `read` (a file in the skill's folder, by the read tool), `shell` (such a path named in a command: weaker) |
 | `when` | On an owner's ask: `first`, `after-compaction`, `later` |
 | `prompted` | On a call: the owner named the skill in the same turn |
 | `text_read` | On an ask or a call: the skill's files were read between the last compaction and the next prompt |
 | `authoring` | The session also edited the skill |
 
-A judgement is a line with `how: note`, a `reading` and one sentence:
-`changed`, `held` (a justified no-change), `none`, `harm`, `missed` (it
-applied and was not used). These five are the ones the hand-made table of
-this request's own skill use needed, or that the lane's record already
-holds an instance of; a sixth is added when a use turns up that none fits.
-A skill that does not exist yet has no folder; the idea goes to the field
-notes as a candidate.
+A judgement of effect is not a log line. It is the one thing here that
+cannot be rebuilt from session records, so it goes to the tracked field
+notes, tagged with the skill, a reading and one sentence: `changed`, `held`
+(a justified no-change), `none`, `harm`, `missed` (it applied and was not
+used). These five are the ones the hand-made table of this request's own
+skill use needed, or that the lane's record already holds an instance of; a
+sixth is added when a use turns up that none fits. The log holds only what
+the scan can rebuild. A skill that does not exist yet has no folder; the
+idea goes to the field notes as a candidate.
 
 A line says that a skill was asked for or that its file was opened. It does
 not say the skill was followed.
@@ -881,12 +914,17 @@ not say the skill was followed.
 
 | Command | Does |
 | --- | --- |
-| `harvest` | Scans every session record for this repository, appends the lines not yet logged, and prints what it scanned, what it added and the names it met that are not skills now |
+| `harvest` | Scans every session record for this repository, replaces the lines of each session it scanned with fresh ones, keeps the lines of sessions whose records are gone, and prints what it scanned, added and corrected and the names it met that are not skills now |
 | `report` | Reads the logs: by skill, for one session or since a date, as a table or JSON |
-| `note` | Appends one judgement |
 
-The population comes from `discoverCanonicals`, so a name in a record can
-only select a folder that holds a skill, never build a path.
+A harvest replaces a scanned session's lines because two fields describe a
+window that can still be open when it runs in a live session; a line only
+ever appended would stay wrong. The next harvest corrects it.
+
+The primary checkout is found from git, not from the coordination home,
+which can name another repository. The population and every write path
+come from that one tree through `discoverCanonicals`, so a name in a record
+can only select a folder that holds a skill there, never build a path.
 
 **Room for the log.** Two existing paths walk a skill folder:
 
@@ -898,14 +936,21 @@ only select a folder that holds a skill, never build a path.
 - `skill-evals` hashes every file under the canonical folder but
   `evals/results/`. `logs/` joins that exclusion.
 
+These two changes, and the handling of a log a renamed skill leaves
+behind, are the price of keeping the log inside the skill folder. A single
+log folder outside the skill tree would need none of them. The placement
+is the owner's word and stays.
+
 **The prose.**
 
 - `.agent/skills/references/skill-use-evidence.md`: what is recorded and
   what a line proves; how to read the three kinds of skill (operating
-  procedure, on demand, and `metacognition` as a practice); the six
+  procedure, on demand, and `metacognition` as a practice); the five
   readings; the pass.
 - `checkpoint`: one step beside the review-loop pricing. Harvest, read this
-  session's uses, and add a judgement where there is one to make.
+  session's uses, and write a judgement to the field notes where there is
+  one to make. The session's own use of `checkpoint` must show in the
+  report; if it does not, the harvest is broken and the step says so.
 - `graduate`: the pass, as a step that points at the reference. For each
   skill with new lines or judgements it reads them with the field notes,
   `distilled.md`, the comms record and the other records of the period
@@ -929,7 +974,7 @@ mean it has become ceremony and is redesigned.
 | Pull request | Holds |
 | --- | --- |
 | First | This amendment; the tool with its tests; the walker rule; the eval hash exclusion; the ignore line |
-| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change, named before it opens: a first eval suite for one thinking skill that has none, its trigger cases rewritten from the owner's real mid-session asks |
+| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change, named before it opens: trigger cases rewritten from the owner's real asks, added to `user-value`'s suite and starting one for `free-play`, the two on-demand thinking skills |
 | Third | A reader for Codex session records, writing the same lines |
 
 Outside this work: a hook; records from Cursor or Gemini, which held no
@@ -939,13 +984,19 @@ cases a pass yields; any paid eval run, which goes to the owner as a
 question first; sub-agent definitions and rules, which can take the same
 loop later.
 
+The Test part costs money on every pass, because an eval run is a paid
+run. Without a standing allowance from the owner a pass ends with its new
+cases written, committed and marked as not yet run, and a later pass that
+has an allowance runs them. The allowance is asked of the owner once.
+
 | Acceptance | Proof |
 | --- | --- |
-| A harvest over recorded sessions writes lines that match a count made by another method | `repo-safe`: the tool's tests over fixture records; and the first real harvest against the hand pass above, recorded in the second pull request |
+| A harvest over recorded sessions writes lines that match a count made by another method | `repo-safe`: the tool's tests over fixture records; and a dry run compared with the hand pass above on the same day, recorded in the first pull request. The two share an author and a reading of the record format, so agreement shows the port is faithful, not that the reading is right |
 | Running the harvest twice adds nothing the second time | `repo-safe`: test |
 | A log in a skill folder, or left by a renamed skill, breaks no existing check | `repo-safe`: walker and eval-hash tests; `skills:check` run with a sample log in place |
 | No log line reaches a tracked file or an adapter | `repo-safe`: the ignore check in the tool's tests; the generator's allowlist |
-| A session can follow the `checkpoint` step and the `graduate` pass from the files alone | One fresh-context trial run of each, reported in the second pull request |
+| A session can follow the `checkpoint` step and the `graduate` pass from the files alone | One fresh-context trial run of each by a sub-agent, inside the session's allowance and not a paid eval run, reported in the second pull request |
+| The loop changes something | The first pass ends in a change or an eval case that names the log line or field note it came from, in the second pull request |
 
 ## Why this shape (first principles, not cowpath)
 
