@@ -1,3 +1,12 @@
+## [1.206.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.206.0...v1.206.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** leave retained eval results out of the cited-scripts check ([d1dd3c9](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/d1dd3c9063ce474c39380effd7c6e1cca8d51582))
+* **agent-tools:** re-point links in the reference files an adapter carries ([56c2504](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/56c2504766e89934dfb9161385236743e6ca723f))
+* **skills:** route pr-lifecycle readers to the neighbouring reference ([a8784a1](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/a8784a18780bad9e4c10a015d721cbcd0cb5a2c0))
+
 # [1.206.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.205.0...v1.206.0) (2026-12-04)
 
 
