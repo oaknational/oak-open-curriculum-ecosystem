@@ -98,8 +98,12 @@ const PLAN_CANONICAL = '---\nname: plan\n---\n\n# Plan\n\nThe planning method.\n
 const CASE_GRADERS = ['assertion-01', 'expected-outcome', 'skill-files-readable'];
 const TRIGGER_GRADERS = ['skill-files-readable', 'skill-fired'];
 
-/** The runner's result for one invocation: the case named after the glob it was asked for, each grader passing unless named in `failed`. */
-function runnerResultFor(caseGlob: string, failed: readonly string[]): string {
+/** The runner's result for one invocation: the case named after the glob it was asked for, each grader passing unless named in `failed`, the run carrying `error`. */
+function runnerResultFor(
+  caseGlob: string,
+  failed: readonly string[],
+  error: string | null,
+): string {
   const isCase = caseGlob.startsWith('case-');
   const graders = (isCase ? CASE_GRADERS : TRIGGER_GRADERS).map((name) => ({
     name,
@@ -118,7 +122,7 @@ function runnerResultFor(caseGlob: string, failed: readonly string[]): string {
     cases: [
       {
         name: isCase ? 'case-01' : 'trigger-01-fires',
-        arms: { with: [{ passed, score, error: null, tracePath, graders }] },
+        arms: { with: [{ passed, score, error, tracePath, graders }] },
       },
     ],
   });
@@ -144,23 +148,28 @@ function seedFiles(): Map<string, string> {
   ]);
 }
 
-/** A harness whose runner exits with `runnerExit` on every invocation and fails the graders named in `failedGraders`. */
-export function harness(runnerExit = 0, failedGraders: readonly string[] = []): Harness {
+/** The files under `dir`, as paths relative to it, in path order. */
+function filesUnder(files: ReadonlyMap<string, string>, dir: string): readonly string[] {
+  return [...files.keys()]
+    .filter((path) => path.startsWith(`${dir}/`))
+    .map((path) => path.slice(dir.length + 1))
+    .toSorted((a, b) => a.localeCompare(b, 'en'));
+}
+
+/** A harness whose runner exits with `runnerExit` on every invocation, fails the graders named in `failedGraders` and records `runError` on every run. */
+export function harness(
+  runnerExit = 0,
+  failedGraders: readonly string[] = [],
+  runError: string | null = null,
+): Harness {
   const files = seedFiles();
   const modes = new Map<string, boolean>();
   const runs: RecordedRun[] = [];
   const removed: string[] = [];
   const dirs = new Set<string>();
-  const listFiles = (dir: string): Result<readonly string[], Error> =>
-    ok(
-      [...files.keys()]
-        .filter((path) => path.startsWith(`${dir}/`))
-        .map((path) => path.slice(dir.length + 1))
-        .toSorted((a, b) => a.localeCompare(b, 'en')),
-    );
   const seams: SkillEvalsSeams = {
     readText: (path) => ok(files.get(path)),
-    listFiles,
+    listFiles: (dir) => ok(filesUnder(files, dir)),
     writeText: (path, content, executable) => {
       files.set(path, content);
       modes.set(path, executable);
@@ -182,7 +191,7 @@ export function harness(runnerExit = 0, failedGraders: readonly string[] = []): 
       runs.push({ command, args, cwd });
       files.set(
         args[args.indexOf('--json') + 1] ?? '',
-        runnerResultFor(args[args.indexOf('--case') + 1] ?? '', failedGraders),
+        runnerResultFor(args[args.indexOf('--case') + 1] ?? '', failedGraders, runError),
       );
       return ok({ exitCode: runnerExit });
     },

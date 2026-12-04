@@ -6,7 +6,7 @@ import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js
 import { parseSkillEvalsArgs, USAGE, type SkillEvalsArgs } from './args.js';
 import { projectSkillEvals, runSkillEvals, type ProjectOptions, type RunSummary } from './run.js';
 import type { SkillEvalsSeams } from './seams.js';
-import { describeFailure } from './verdicts.js';
+import { describeFailure, describeNote } from './verdicts.js';
 
 /**
  * `skill-evals` — run a canonical skill's declared evals through the host
@@ -63,6 +63,9 @@ function report(summary: RunSummary, json: boolean, stdout: Writer): number {
     );
     for (const failure of suite.failures) {
       stdout.write(`  FAIL ${describeFailure(failure)}\n`);
+    }
+    for (const note of suite.notes) {
+      stdout.write(`  NOTE ${describeNote(note)}\n`);
     }
   }
   stdout.write(`evidence: ${summary.outDir}\n`);

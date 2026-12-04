@@ -15,7 +15,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { RunFailure } from './verdicts.js';
+import type { RunFailure, RunNote } from './verdicts.js';
 
 /** A git object id: forty hex characters, or sixty-four in a SHA-256 repository. */
 const OBJECT_ID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u;
@@ -75,6 +75,8 @@ export interface SuiteRecord {
   readonly partial: boolean;
   /** Every run that did not pass, each failed assertion by number, read from the result's graders. */
   readonly failures: readonly RunFailure[];
+  /** Every run that passed though the runner recorded an error for it. */
+  readonly notes: readonly RunNote[];
 }
 
 /** The inputs a manifest is composed from. */

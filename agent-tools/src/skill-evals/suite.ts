@@ -14,7 +14,7 @@ import {
 } from './evidence.js';
 import type { SuiteRecord } from './manifest.js';
 import type { SkillEvalsSeams } from './seams.js';
-import { runFailures } from './verdicts.js';
+import { runFailures, runNotes } from './verdicts.js';
 
 /**
  * One suite invocation of the runner and the evidence it leaves.
@@ -235,5 +235,6 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
     claudeVersion: result.value.parsed.claudeVersion,
     partial: result.value.parsed.partial === true || exitCode.value === 2,
     failures: runFailures(result.value.parsed),
+    notes: runNotes(result.value.parsed),
   });
 }

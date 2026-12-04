@@ -626,10 +626,19 @@ cases: 3 cases, ablation with-without, USD 1.20, failed runs 2
   FAIL case-01 without run 1: assertion 3
 ```
 
-A run the runner cut at the cost ceiling reads `judges not run (cost ceiling)`, and a run whose recorded pass differs
-from what its graders show says so. A result retained before each assertion had its own judge carries one grader named
-`assertions`; it is read the same way and reported as `assertions (one combined grader, the assertion is not
-recorded)`.
+The verdict is the scored graders' alone, as the runner's is. A run that reached its turn limit after every scored
+grader passed carries an error and is still a pass: it is listed under `suites[].notes` and printed as
+`NOTE trigger-04-fires with run 1: passed, with error: …`, never as a failure. A judge with no verdict is told apart
+from one that failed and still stops the run passing: the judges the runner skipped at the cost ceiling, and any
+grader whose pass is recorded as null, read `not judged (cost ceiling): assertions 1, 2, expected-outcome` or
+`not judged: assertion 2`; a run with no judge, such as a trigger example, is decided by its scored graders whatever
+the ceiling skipped. A run whose recorded pass differs from what its graders show says so.
+
+The expected outcome is judged on its own for every case, including a case whose expected outcome is that the method
+is correctly not applied, which the one combined judge was told to decide by the assertions alone. Pass rates and
+scores are therefore not like-for-like with results retained under a manifest `schema_version` before 1.4.0. Such a
+result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
+grader, the assertion is not recorded)`.
 
 Examples:
 

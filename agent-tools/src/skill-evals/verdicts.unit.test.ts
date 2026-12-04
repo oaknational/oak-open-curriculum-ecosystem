@@ -12,11 +12,17 @@ import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { parseRunnerResult } from './evidence.js';
-import { describeFailure, runFailures, type RunFailure } from './verdicts.js';
+import {
+  describeFailure,
+  describeNote,
+  runFailures,
+  runNotes,
+  type RunFailure,
+} from './verdicts.js';
 
 interface GraderFixture {
   readonly name: string;
-  readonly passed: boolean;
+  readonly passed: boolean | null;
   readonly withOnly?: boolean;
   readonly scored?: boolean;
 }
@@ -35,10 +41,47 @@ function told(...runs: readonly object[]): readonly string[] {
   return failuresIn({ with: runs }).map(describeFailure);
 }
 
+/** What a reader is told about the with-arm's runs that passed with something to note. */
+function noted(...runs: readonly object[]): readonly string[] {
+  const text = JSON.stringify({ costUsd: 0.1, cases: [{ name: 'case-01', arms: { with: runs } }] });
+  return runNotes(unwrapOrThrow(parseRunnerResult(text))).map(describeNote);
+}
+
+/**
+ * A trigger run as a retained result records it: the turn limit reached
+ * after the skill fired, so the runner recorded an error beside a score of 1
+ * and a pass.
+ */
+const ERRORED_AFTER_PASSING = {
+  score: 1,
+  passed: true,
+  turns: 5,
+  error: 'exit 1: Reached maximum number of turns (4)',
+  skippedPaidGraders: false,
+  graders: [
+    {
+      name: 'skill-files-readable',
+      passed: true,
+      weight: 1,
+      explanation: 'pattern absent as expected',
+      withOnly: false,
+      scored: true,
+    },
+    {
+      name: 'skill-fired',
+      passed: true,
+      weight: 1,
+      explanation: 'Skill called 1x (expected 1..∞)',
+      withOnly: false,
+      scored: true,
+    },
+  ],
+};
+
 /** One run as the runner records it: its graders, each of weight 1, and the pass the runner derives. */
 function run(graders: readonly GraderFixture[], extra: object = {}): object {
   const scored = graders.filter((grader) => grader.scored !== false && grader.withOnly !== true);
-  const passed = scored.length > 0 && scored.every((grader) => grader.passed);
+  const passed = scored.length > 0 && scored.every((grader) => grader.passed === true);
   return {
     passed,
     score: passed ? 1 : 0.5,
@@ -73,8 +116,10 @@ describe('runFailures', () => {
         run: 2,
         assertions: [2],
         graders: [],
+        unjudgedAssertions: [],
+        unjudgedGraders: [],
+        costCeiling: false,
         scored: 5,
-        judged: true,
         error: null,
         runnerPassed: false,
       },
@@ -124,10 +169,53 @@ describe('runFailures', () => {
     ]);
   });
 
-  it('calls judges skipped at the cost ceiling not run, and still names a failed free grader', () => {
-    const graders = [fail('assertion-01'), fail('expected-outcome'), fail('skill-files-readable')];
+  it('passes a run whose every scored grader passed though the runner recorded an error, as the runner does, and notes the error', () => {
+    expect(told(ERRORED_AFTER_PASSING)).toEqual([]);
+    expect(noted(ERRORED_AFTER_PASSING, run(allPass))).toEqual([
+      'case-01 with run 1: passed, with error: exit 1: Reached maximum number of turns (4)',
+    ]);
+  });
+
+  it('notes nothing for a failed run: its error is told with the failure', () => {
+    const errored = run(secondFails, { error: 'timed out' });
+    expect(noted(errored)).toEqual([]);
+    expect(told(errored)).toEqual(['case-01 with run 1: error: timed out; assertion 2']);
+  });
+
+  it('calls judges skipped at the cost ceiling not judged, each assertion by number, and still names a failed free grader', () => {
+    const graders = [
+      fail('assertion-02'),
+      fail('assertion-01'),
+      fail('expected-outcome'),
+      fail('skill-files-readable'),
+    ];
     expect(told(run(graders, { skippedPaidGraders: true }))).toEqual([
-      'case-01 with run 1: judges not run (cost ceiling); skill-files-readable',
+      'case-01 with run 1: skill-files-readable; not judged (cost ceiling): assertions 1, 2, expected-outcome',
+    ]);
+  });
+
+  it('decides a run with no judge from its scored graders, whatever the cost ceiling skipped', () => {
+    const ceiling = { skippedPaidGraders: true };
+    const fired = [pass('skill-files-readable'), pass('skill-fired')];
+    expect(told(run(fired, ceiling))).toEqual([]);
+    expect(told(run([pass('skill-files-readable'), fail('skill-fired')], ceiling))).toEqual([
+      'case-01 with run 1: skill-fired',
+    ]);
+  });
+
+  it('reports a judge that returned no verdict as not judged, by assertion number, and does not pass the run', () => {
+    const graders = [
+      pass('assertion-01'),
+      { name: 'assertion-02', passed: null },
+      fail('assertion-03'),
+      pass('expected-outcome'),
+    ];
+    expect(told(run(graders))).toEqual([
+      'case-01 with run 1: assertion 3; not judged: assertion 2',
+    ]);
+    const failures = failuresIn({ with: [run(graders)] });
+    expect(failures.map((failure) => [failure.assertions, failure.unjudgedAssertions])).toEqual([
+      [[3], [2]],
     ]);
   });
 

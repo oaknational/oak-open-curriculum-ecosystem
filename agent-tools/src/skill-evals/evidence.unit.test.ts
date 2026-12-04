@@ -190,6 +190,7 @@ describe('manifestText', () => {
           claudeVersion: '2.1.283',
           partial: false,
           failures: [],
+          notes: [],
         },
       ],
     });

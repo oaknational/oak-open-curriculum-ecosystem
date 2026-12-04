@@ -89,6 +89,23 @@ describe('runSkillEvalsCli', () => {
     ]);
   });
 
+  it('notes a run that passed with an error under its suite, and counts no failed run', () => {
+    const h = harness(0, [], 'exit 1: Reached maximum number of turns (4)');
+    const stdout = capture();
+    const code = runSkillEvalsCli({
+      args: [...RUN, '--suite', 'triggers'],
+      repoRoot: REPO,
+      stdout,
+      stderr: capture(),
+      seams: h.seams,
+    });
+    expect(code).toBe(0);
+    expect(stdout.text().split('\n').slice(0, 2)).toEqual([
+      'triggers: 1 cases, ablation none, USD 0.50',
+      '  NOTE trigger-01-fires with run 1: passed, with error: exit 1: Reached maximum number of turns (4)',
+    ]);
+  });
+
   it('with --json, writes the run summary as JSON on stdout', () => {
     const h = harness();
     const stdout = capture();
