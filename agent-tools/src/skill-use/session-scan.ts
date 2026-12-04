@@ -27,7 +27,7 @@ import {
 import { isLogTime, type UseLine } from './log-line.js';
 import { readOwnerPrompt } from './owner-prompt.js';
 import {
-  closeTurn,
+  closeStretch,
   newScanState,
   takeCompaction,
   takeOwnerPrompt,
@@ -78,7 +78,7 @@ export async function scanSessionRecord(
       takeEntry(state, entry);
     }
   }
-  closeTurn(state);
+  closeStretch(state);
   return {
     events: [...state.events].sort((left, right) => compareText(left.at, right.at)),
     authored: state.authored,

@@ -57,8 +57,8 @@ export interface HarvestRequest {
   readonly repoRoot: string;
   /** Absolute path of the vendor's session-records directory. */
   readonly projectsDir: string;
-  /** The name of the project folder for the primary checkout. */
-  readonly projectKey: string;
+  /** Absolute path of every checkout of the repository, the primary one among them. */
+  readonly roots: readonly string[];
   /** Whether to stop before writing. */
   readonly dryRun: boolean;
 }
@@ -87,8 +87,7 @@ export async function harvest(
   }
   const scan = await scanRecords({
     projectsDir: request.projectsDir,
-    projectKey: request.projectKey,
-    repoRoot: request.repoRoot,
+    roots: request.roots,
     population: skillPopulation(estate.value.prefix, estate.value.skills),
     fs: seams.fs,
   });

@@ -11,8 +11,9 @@
  * - `prompted` — on an agent's call: whether the owner had named the skill in
  *   the turn the call was made in;
  * - `text_read` — on an owner ask and an agent's call: whether the main agent
- *   read the skill's text between the compaction before it (or the session's
- *   start) and the owner's next prompt (or the session's end);
+ *   read the skill's text in that stretch of the session, from the compaction
+ *   before it (or the session's start) to the next compaction (or the
+ *   session's end), before the ask or after it;
  * - `authoring` — on a read and a shell line: whether the session also edited
  *   a file of that skill, which marks the read as work on the skill and not
  *   use of it.

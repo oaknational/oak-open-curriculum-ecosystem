@@ -154,6 +154,24 @@ describe('skill-use report', () => {
     expect(result.stdout).toContain('skill-use report: 2 skills, 2 with a line in scope');
   });
 
+  it('counts, for a moved skill, the lines its old log still holds, with --skill too', async () => {
+    const unscanned =
+      '{"at":"2026-11-01T09:00:00.000Z","session":"99999999","by":"agent","how":"read","skill":"reason","authoring":false}\n';
+    const made = await harvested();
+    made.files.set(logFileOf('cognition/reason'), unscanned);
+    made.files.delete(`${REPO}/.agent/skills/cognition/reason/SKILL-CANONICAL.md`);
+    made.files.set(`${REPO}/.agent/skills/thinking/reason/SKILL-CANONICAL.md`, CANONICAL_TEXT);
+    await run(made, ['harvest']);
+
+    const all = await run(made, ['report']);
+    const one = await run(made, ['report', '--skill', 'reason']);
+
+    const row = ['reason', '1', '0', '0', '0', '1', '2', '0', '1'];
+    expect(cellsOf(all.stdout)).toContainEqual(row);
+    expect(cellsOf(one.stdout)).toContainEqual(row);
+    expect(all.stdout).not.toContain('logs with no skill');
+  });
+
   it("counts a moved skill's use once, after the harvest that follows the move", async () => {
     const made = await harvested();
     made.files.delete(`${REPO}/.agent/skills/cognition/reason/SKILL-CANONICAL.md`);
@@ -184,7 +202,7 @@ describe('skill-use: usage', () => {
     [['harvest', '--help'], 'skill-use harvest [--dry-run]'],
     [['report', '-h'], 'skill-use report [--session <id>]'],
   ])('prints help for %j without asking git for the primary checkout', async (argv, usage) => {
-    const result = await run(harness([]), argv, { resolvePrimaryCheckout: neverResolved });
+    const result = await run(harness([]), argv, { resolveCheckouts: neverResolved });
 
     expect(result.exitCode).toBe(0);
     expect(result.stdout).toContain(usage);
@@ -201,7 +219,7 @@ describe('skill-use: usage', () => {
   ])('refuses %j as a usage error', async (argv, message) => {
     const made = harness(standardFiles());
 
-    const result = await run(made, argv, { resolvePrimaryCheckout: neverResolved });
+    const result = await run(made, argv, { resolveCheckouts: neverResolved });
 
     expect(result.exitCode).toBe(2);
     expect(result.stderr).toContain(message);

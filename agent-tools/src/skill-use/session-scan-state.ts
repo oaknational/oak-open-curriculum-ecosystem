@@ -8,12 +8,13 @@
  * decided over the whole line, so a skill typed as a command and also named
  * in the arguments is one command.
  *
- * Whether the text of a skill was read is decided when the turn closes, at
- * the first of the owner's next line, a compaction and the record's end, from
- * the reads the main agent has made since the compaction before. A compaction
- * empties that set: after it the agent holds a summary, and no longer the
- * text. What the owner named in the turn outlives a compaction and ends only
- * with the owner's next line.
+ * Whether a skill's text was read is decided per stretch of the session:
+ * from its start, or the compaction before, to the next compaction or the
+ * record's end. An ask or a call has its text read when the main agent read
+ * it anywhere in the same stretch, before or after, whatever prompts lie
+ * between: an owner who types again mid-turn has not stopped the agent
+ * reading, and a compaction has taken the text away. What the owner named
+ * in the turn outlives a compaction and ends only with the owner's next line.
  *
  * A sub-agent's entries move none of this. Its tool calls are read as its
  * own, with nothing derived.
@@ -62,6 +63,8 @@ export interface ScanState {
   readonly seenToolUses: Set<string>;
   /** The skills whose text the main agent has read since the last compaction. */
   readonly readSinceCompaction: Set<string>;
+  /** Where in `events` the open stretch's asks and calls lie. */
+  readonly undecided: number[];
   /** The skills the owner named in the turn that is open. */
   readonly namedInTurn: Set<string>;
   readonly pendingCalls: PendingCall[];
@@ -73,10 +76,8 @@ export interface ScanState {
 }
 
 /**
- * The state a scan starts from.
- *
  * @param context - What the scan is told about its record.
- * @returns An empty state.
+ * @returns The empty state a scan starts from.
  */
 export function newScanState(context: ScanContext): ScanState {
   return {
@@ -86,6 +87,7 @@ export function newScanState(context: ScanContext): ScanState {
     notSkillsNow: new Map(),
     seenToolUses: new Set(),
     readSinceCompaction: new Set(),
+    undecided: [],
     namedInTurn: new Set(),
     pendingCalls: [],
     line: undefined,
@@ -97,34 +99,44 @@ export function newScanState(context: ScanContext): ScanState {
 }
 
 /**
- * Close the open turn: decide what its owner line asked for and whether the
- * text of each skill asked for or called was read.
+ * Close the open stretch, at a compaction or the record's end: the open turn
+ * closes, and each ask and call learns whether its skill's text was read.
  *
  * @param state - The scan's state.
  */
-export function closeTurn(state: ScanState): void {
+export function closeStretch(state: ScanState): void {
+  closeTurn(state);
+  for (const index of state.undecided.splice(0)) {
+    const event = state.events[index];
+    if (event !== undefined) {
+      state.events[index] = { ...event, text_read: state.readSinceCompaction.has(event.skill) };
+    }
+  }
+}
+
+/** Add an ask or a call whose `text_read` is set when the stretch closes. */
+function pushUndecided(state: ScanState, event: UseLine): void {
+  state.undecided.push(state.events.length);
+  state.events.push(event);
+}
+
+/** Close the open turn: decide what its owner line asked for, and release its calls. */
+function closeTurn(state: ScanState): void {
   const line = state.line;
   if (line !== undefined) {
     state.line = undefined;
     for (const [skill, at] of line.commands) {
-      state.events.push(ownerAsk(state, line.when, 'command', { skill, at }));
+      pushUndecided(state, ownerAsk(state, line.when, 'command', { skill, at }));
     }
     for (const [skill, at] of line.mentions) {
       if (!line.commands.has(skill)) {
-        state.events.push(ownerAsk(state, line.when, 'mention', { skill, at }));
+        pushUndecided(state, ownerAsk(state, line.when, 'mention', { skill, at }));
       }
     }
   }
   for (const call of state.pendingCalls.splice(0)) {
-    state.events.push({
-      at: call.at,
-      session: state.context.session,
-      by: 'agent',
-      how: 'call',
-      skill: call.skill,
-      prompted: call.prompted,
-      text_read: state.readSinceCompaction.has(call.skill),
-    });
+    const session = state.context.session;
+    pushUndecided(state, { ...call, session, by: 'agent', how: 'call', text_read: false });
   }
 }
 
@@ -141,17 +153,17 @@ function ownerAsk(
     how,
     skill: named.skill,
     when,
-    text_read: state.readSinceCompaction.has(named.skill),
+    text_read: false,
   };
 }
 
 /**
- * Take a compaction: the open turn closes, and the text read so far is gone.
+ * Take a compaction: the open stretch closes, and the text read so far is gone.
  *
  * @param state - The scan's state.
  */
 export function takeCompaction(state: ScanState): void {
-  closeTurn(state);
+  closeStretch(state);
   state.readSinceCompaction.clear();
   state.compactedSinceOwnerLine = true;
   state.compactions += 1;

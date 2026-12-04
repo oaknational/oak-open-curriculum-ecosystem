@@ -1,11 +1,11 @@
 /**
- * Which checkout git names as the repository's primary one. Each test hands
- * the resolver a literal answer from git and proves the path it returns, or
- * that it refuses.
+ * Which checkouts git lists for the repository. Each test hands the resolver
+ * a literal answer from git and proves the paths it returns, or that it
+ * refuses.
  */
 import { describe, expect, it } from 'vitest';
 
-import { primaryCheckoutFromGit } from './primary-checkout.js';
+import { checkoutsFromGit } from './primary-checkout.js';
 
 const PORCELAIN = [
   'worktree /work/primary',
@@ -18,22 +18,20 @@ const PORCELAIN = [
   '',
 ].join('\n');
 
-describe('primaryCheckoutFromGit', () => {
-  it('is the first worktree git lists', () => {
-    const primary = primaryCheckoutFromGit('/work/primary/.claude/worktrees/lane', () => PORCELAIN);
+describe('checkoutsFromGit', () => {
+  it('is every worktree git lists, the primary checkout first', () => {
+    const checkouts = checkoutsFromGit('/work/primary/.claude/worktrees/lane', () => PORCELAIN);
 
-    expect(primary).toBe('/work/primary');
+    expect(checkouts).toEqual(['/work/primary', '/work/primary/.claude/worktrees/lane']);
   });
 
   it('refuses when git lists no worktree', () => {
-    expect(() => primaryCheckoutFromGit('/work/primary', () => '')).toThrow(
-      'git listed no worktree',
-    );
+    expect(() => checkoutsFromGit('/work/primary', () => '')).toThrow('git listed no worktree');
   });
 
   it("passes on git's own failure", () => {
     expect(() =>
-      primaryCheckoutFromGit('/tmp/elsewhere', () => {
+      checkoutsFromGit('/tmp/elsewhere', () => {
         throw new Error('not a git repository');
       }),
     ).toThrow('not a git repository');

@@ -11,8 +11,14 @@
  * checkout's, whichever worktree the command runs in: a log kept per worktree
  * would be lost with the worktree. Git names the primary checkout (the first
  * entry of its worktree list), through the injected resolver; `--repo-root`
- * names another root and git is then not asked. A declared coordination home
- * is not consulted, since it can name a different repository.
+ * names another root. A declared coordination home is not consulted, since
+ * it can name a different repository.
+ *
+ * A harvest reads the sessions launched in any of the repository's
+ * checkouts: every entry of git's worktree list, which covers a lane
+ * worktree beside the primary checkout as well as one inside it. Where
+ * `--repo-root` names a root that is not the primary checkout git lists, or
+ * git cannot say, the named root stands alone.
  *
  * The session records lie under the home directory, in a folder named for
  * the checkout's path, so neither a record's path nor a project folder's name
@@ -25,7 +31,6 @@
 import { resolve } from 'node:path';
 
 import { errorCodeOf } from '../core/error-code.js';
-import { projectDirectoryFor } from '../session-metadata/transcript-locator.js';
 
 import { parseArgs, type HarvestOptions, type ReportOptions } from './cli-options.js';
 import type { SkillUseFileSystem } from './file-system.js';
@@ -43,11 +48,11 @@ export interface SkillUseCliInput {
   readonly cwd: string;
   readonly env: { readonly HOME?: string };
   /**
-   * Names the repository's primary checkout, from git. Called only when a
-   * command runs without `--repo-root`; it may throw, and a throw is a
-   * failed run.
+   * Lists the repository's checkouts, from git: the primary one first. Never
+   * called for help or a usage error. It may throw; a throw is a failed run
+   * unless `--repo-root` names the checkout.
    */
-  readonly resolvePrimaryCheckout: () => string;
+  readonly resolveCheckouts: () => readonly string[];
   readonly fs?: SkillUseFileSystem;
   readonly sink?: LogSink;
   /**
@@ -108,12 +113,12 @@ async function runHarvest(
       'no session-records directory: pass --projects-dir <dir>, or run with HOME set',
     );
   }
-  const repoRoot = primaryCheckoutOf(input, options.repoRoot);
-  if (repoRoot === undefined) {
+  const checkouts = checkoutsOf(input, options.repoRoot);
+  if (checkouts === undefined) {
     return UNRESOLVED_CHECKOUT;
   }
   const outcome = await harvest(
-    { repoRoot, projectsDir, projectKey: projectKeyOf(repoRoot), dryRun: options.dryRun },
+    { ...checkouts, projectsDir, dryRun: options.dryRun },
     { fs: input.fs ?? nodeSkillUseFileSystem, sink: input.sink ?? nodeLogSink },
   );
   if (!outcome.ok) {
@@ -127,10 +132,11 @@ async function runReport(
   input: SkillUseCliInput,
   options: ReportOptions,
 ): Promise<SkillUseCliResult> {
-  const repoRoot = primaryCheckoutOf(input, options.repoRoot);
-  if (repoRoot === undefined) {
+  const checkouts = checkoutsOf(input, options.repoRoot);
+  if (checkouts === undefined) {
     return UNRESOLVED_CHECKOUT;
   }
+  const { repoRoot } = checkouts;
   const { session, since, skill } = options;
   const outcome = await readUseReport(
     { repoRoot, session, since, skill },
@@ -148,13 +154,30 @@ const UNRESOLVED_CHECKOUT: SkillUseCliResult = failure(
   'cannot resolve the primary checkout from git: run inside the repository, or pass --repo-root <dir>',
 );
 
-/** The checkout to use: the one named, or the one git names; `undefined` when git cannot say. */
-function primaryCheckoutOf(input: SkillUseCliInput, named: string | undefined): string | undefined {
-  if (named !== undefined) {
-    return (input.resolvePath ?? resolve)(input.cwd, named);
+/** The repository's checkouts: the one that holds the skills and the logs, and every one a session may be launched in. */
+interface Checkouts {
+  readonly repoRoot: string;
+  readonly roots: readonly string[];
+}
+
+/**
+ * The repository's checkouts: git's list, or the root named, alone unless it
+ * is the primary checkout git lists; `undefined` when no root is named and
+ * git cannot say.
+ */
+function checkoutsOf(input: SkillUseCliInput, named: string | undefined): Checkouts | undefined {
+  const listed = listedCheckouts(input);
+  const repoRoot =
+    named === undefined ? listed?.[0] : (input.resolvePath ?? resolve)(input.cwd, named);
+  if (repoRoot === undefined) {
+    return undefined;
   }
+  return { repoRoot, roots: listed?.[0] === repoRoot ? listed : [repoRoot] };
+}
+
+function listedCheckouts(input: SkillUseCliInput): readonly string[] | undefined {
   try {
-    return input.resolvePrimaryCheckout();
+    return input.resolveCheckouts();
   } catch {
     return undefined;
   }
@@ -167,12 +190,6 @@ function projectsDirOf(input: SkillUseCliInput, named: string | undefined): stri
   }
   const home = input.env.HOME;
   return home === undefined || home.length === 0 ? undefined : `${home}/.claude/projects`;
-}
-
-/** The name of the vendor's project folder for a working directory. */
-function projectKeyOf(directory: string): string {
-  const folder = projectDirectoryFor({ home: '', cwd: directory });
-  return folder.slice(folder.lastIndexOf('/') + 1);
 }
 
 /** A caught failure's error code: its message can name a path, so only a code is shown. */
