@@ -712,6 +712,15 @@ break down this request, take it apart, reflect on it, improve it, express
 it in your own concepts and words, and then plan the implementation then
 carry out the implementation."
 
+The owner's rulings on four questions put to him, 2026-12-04:
+
+| Question | Ruling |
+| --- | --- |
+| Should the generated Claude adapters carry each skill's full text, not a pointer? | "Yes, all skills" |
+| Should a hook also write a line at the moment of use? | "Scan only" |
+| Should a pass have a standing spend allowance for eval runs? | "Remove the price based constraint, I never asked for it, it was an invention of a session, later adopted as my requirement" |
+| Should a named composition be drafted for each recurring stack of skills? | "Write both as drafts, but in my experience the agent does not invoke the second layer of skills, so it becomes actively damaging. We will need evals, analysis, tuning and proof before accepting this" |
+
 #### Agent's reading (Jackal seeks Dreamscape, 3c800c; not a ruling)
 
 A skill is a claim that certain text helps at a certain moment. The estate
@@ -976,18 +985,19 @@ mean it has become ceremony and is redesigned.
 | First | This amendment; the tool with its tests; the walker rule; the eval hash exclusion; the ignore line |
 | Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change, named before it opens: trigger cases rewritten from the owner's real asks, added to `user-value`'s suite and starting one for `free-play`, the two on-demand thinking skills |
 | Third | A reader for Codex session records, writing the same lines |
+| Fourth | The adapter change the owner ruled on: Claude adapters generated with the canonical body inside them, and the matching change to PDR-009 put to him for approval. Its test is the second row of the hand-pass table reading zero |
+| Fifth | Two compositions as drafts, not for acceptance: the step-back review and the preparation for compaction or handoff. Each is written so that it does not depend on the session invoking a second layer of skills, which the owner has seen fail, and each comes with evals that show whether every member's text was read. Acceptance waits on that proof |
 
-Outside this work: a hook; records from Cursor or Gemini, which held no
-session in this repository in the month measured; the adapter change the
-hand pass points at; evals for the other skills that have none, beyond
-cases a pass yields; any paid eval run, which goes to the owner as a
-question first; sub-agent definitions and rules, which can take the same
-loop later.
+Outside this work: a hook, by the owner's ruling; records from Cursor or
+Gemini, which held no session in this repository in the month measured;
+evals for the other skills that have none, beyond cases a pass yields;
+sub-agent definitions and rules, which can take the same loop later.
 
-The Test part costs money on every pass, because an eval run is a paid
-run. Without a standing allowance from the owner a pass ends with its new
-cases written, committed and marked as not yet run, and a later pass that
-has an allowance runs them. The allowance is asked of the owner once.
+A pass runs the evals of each skill it changed. No spend mark stands
+between a pass and its eval runs: the mark of 20 US dollars this lane
+worked to was a session's invention, and the owner has removed it. What
+governs a run is the fleet rule: a warrant, a measured estimate, tiers,
+and a design review where the run is large.
 
 | Acceptance | Proof |
 | --- | --- |
@@ -995,7 +1005,7 @@ has an allowance runs them. The allowance is asked of the owner once.
 | Running the harvest twice adds nothing the second time | `repo-safe`: test |
 | A log in a skill folder, or left by a renamed skill, breaks no existing check | `repo-safe`: walker and eval-hash tests; `skills:check` run with a sample log in place |
 | No log line reaches a tracked file or an adapter | `repo-safe`: the ignore check in the tool's tests; the generator's allowlist |
-| A session can follow the `checkpoint` step and the `graduate` pass from the files alone | One fresh-context trial run of each by a sub-agent, inside the session's allowance and not a paid eval run, reported in the second pull request |
+| A session can follow the `checkpoint` step and the `graduate` pass from the files alone | One fresh-context trial run of each by a sub-agent, reported in the second pull request |
 | The loop changes something | The first pass ends in a change or an eval case that names the log line or field note it came from, in the second pull request |
 
 ## Why this shape (first principles, not cowpath)
