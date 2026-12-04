@@ -170,6 +170,12 @@ function parseReport(argv: readonly string[]): ParseResult {
       error: `--since expects a day as YYYY-MM-DD (got ${state.since})\n\n${REPORT_HELP_TEXT}`,
     };
   }
+  if (state.session?.trim().length === 0) {
+    return {
+      ok: false,
+      error: `--session expects a session id, and was given an empty value\n\n${REPORT_HELP_TEXT}`,
+    };
+  }
   const { json, repoRoot, session, since, skill } = state;
   return {
     ok: true,

@@ -25,8 +25,10 @@ pnpm --silent agent-tools skill-use report --session <id>   # one session's use,
 pnpm --silent agent-tools skill-use report --since <date>   # a period's use, by skill
 ```
 
-A session's id is in `$PRACTICE_AGENT_SESSION_ID_CLAUDE`; the six-character prefix from the
-session's identity line is enough. `report --help` says what each column of the table counts.
+A session's id is the one that names its record file: `$CLAUDE_CODE_SESSION_ID` in Claude Code.
+The Practice identity seed is a different value on some hosts and finds nothing. A host with no
+such id has no report for the session; the tool refuses an empty `--session`.
+`report --help` says what each column of the table counts.
 
 `harvest` reads the platform's own session records, so a use is recorded whether or not the agent
 opened the skill's text, and at no cost to the session that used it. It recomputes the lines of
