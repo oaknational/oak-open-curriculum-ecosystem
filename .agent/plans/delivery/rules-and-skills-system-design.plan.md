@@ -227,6 +227,27 @@ Each is one pull request.
    characters and not 20,000. B6 for a skill's body reads 14,000 characters, stated in
    `.agent/skills/skill-canonical-template.md`; the 5,000 this design proposed is superseded
    by the owner's choice of the 5,000-token bound.
+   Dated note, 2026-12-04, scoping only: the owner asked what giving rules the treatment
+   skills have had would take, and for a note with no work started. Measured on main that
+   day: 126 rules, 18,689 lines, 1,078,595 characters; 69 over 100 lines, 4 over 500, 16 with
+   a body over 14,000 characters. A Claude Code session starts with 6,905 characters of
+   pointers for 105 rules and none of their text; no file delivers rule text to Codex. The
+   75 core descriptions total 17,731 characters against B2's 12,000 bytes.
+   - Transfers as it is: generation compared byte for byte (built), the two platforms, this
+     design.
+   - Transfers with a change: a rule template and a form check (the standard, `author-rules`,
+     sits among the skills under assessment, so no session loads it); size, where the binding
+     limit is the total every session carries and not a file's length; the use record, which
+     can show a rule file opened and cannot show a rule followed.
+   - Does not transfer: adapters carrying the whole text (972,585 characters at every start);
+     an eval suite per rule (a rule has no trigger; one that must hold gets a paired check).
+   - Cheapest first step: point the `skill-use` harvest at `.agent/rules/` and read which
+     rules past sessions opened. If core rules are mostly never opened, pointers are not
+     delivering them and this design's trial run and parts 4 to 7 are worth doing.
+   - The owner's to answer before any plan: whether "full text not pointers" reaches rules in
+     this design's sense (a short instruction text in the adapter); whether the trial run is
+     wanted; whether B2 moves or the number of always-present rules does; whether rules take
+     evals; whether `author-rules` returns to the active skills.
 
 ## Out of scope
 
