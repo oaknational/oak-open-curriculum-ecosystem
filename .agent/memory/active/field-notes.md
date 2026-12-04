@@ -344,3 +344,49 @@ skills, not from their text.
   draft, with evals and proof before acceptance.
 - `skill-candidate:` prepare for compaction or handoff. Asked for seven times on six
   days in near-identical words. Same ruling.
+
+## 2026-12-04 — Jackal seeks Dreamscape (3c800c): adapters carry the text; platforms narrowed
+
+- **The change a session ships is not the change that session runs.** Pull request 1189 made
+  skill adapters carry the full text, and this session went on receiving pointers to its end:
+  Claude Code loads skills from the primary checkout, which stood on an older main. Shipping
+  the change and observing it are two acts; the second was not done before the checkpoint.
+- **A headline from one platform is a third of the picture.** The figure given to the owner
+  for a month of use (223 asks, 84 with the text unopened) came from 55 Claude Code sessions.
+  The Codex reader found 125 more sessions on the same machine. The figure was true of what
+  it read and was not labelled as one platform's.
+- **Read the node a plan depends on before setting a number in it.** The size plan's first
+  draft set a body bound of 20,000 with no word on the design's accepted budget of 5,000
+  characters. The advisor found it in the sketch the plan replaced; the owner then chose
+  20,000 by question card. The same read found PDR-051, which also said adapters are pointers.
+- **A replaced sketch is archived in the same change, and the owner is told.** He asked for
+  an "additional" plan; an unratified sketch already held part of it. One plan with the
+  other archived was the right shape, and it needed saying aloud.
+- **An independent read finds what the builder's checks cannot.** On 1189 a code-expert found
+  a pointer stub counted as read when other output was printed with it; on 1190 it found a
+  machine-local Cursor file about to become visible to git. Both builders had every check
+  green.
+- **A monitor's expiry stops the merge door it wraps.** The door for 1190 died with its
+  30-minute watch and the pull request sat green and blocked until re-armed.
+- **Tool feedback.** `review-cost survey --since` takes a date only; a timestamp prints the
+  usage text and exits 2.
+
+### Skill use
+
+- `skill:checkpoint` changed: step 6a's report showed eight skills asked for with their text
+  unopened in this session, which produced the first note above.
+- `skill:reason` changed: the direct trial gate put "observe one delivered adapter" ahead of
+  drafting the compositions.
+- `skill:plan` changed: its body requirements shaped the size plan, and its "search by the
+  object before claiming new ground" was the step skipped (the replaced sketch was found
+  late).
+- `skill:proportionality` held: the owner's "it's not as big as it sounds" sized the platform
+  removal as one pull request where the seat had proposed three.
+- `skill:concept-exploration` changed: asking what "used" means once text is delivered
+  showed `text not read` stops discriminating, recorded in the thread record.
+- `skill:free-play` none beyond the Codex share of sessions; one seed discarded as forced
+  (a monitor's expiry likened to a compaction).
+- `skill:user-value` held: the claim boundary on 1189 is "delivered", not "better work".
+- `skill:pr-lifecycle` missed: three pull requests were merged on a tip no reviewer had read
+  after cure commits; the door allows it, and the skill's text on a fresh round was not
+  opened.
