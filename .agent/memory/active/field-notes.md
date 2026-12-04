@@ -295,7 +295,13 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   the session records read one typed line with several stacked commands as several asks
   (9 of 605 records). The tool, written to a stated rule, counted a typed line once and
   came out lower on four skills. The figure given to the owner (47 of 160 asks with
-  nothing read) became 32 of 148. Next time: state the counting rule first, count twice.
+  nothing read) became 32 of 148. Then the pull request's reviewers found that both
+  counts missed prompts typed while a turn was running (171 of them) and counted any
+  shell command naming a skill's path as a read; on the cured rules the tool reports 84
+  of 223 asks with the skill's own text not opened in that stretch. Three figures in one
+  day, each given to the owner as settled. Next time: state the counting rule first,
+  count by two methods, and say that a figure is provisional until a reviewer who did
+  not write the counter has read it.
 - **A limit in a summary is not the owner's until it traces to his words.** The mark of
   20 US dollars on eval spend was set by a session and carried through compactions as
   his requirement. Asked for an allowance, he removed it: "I never asked for it".
@@ -313,6 +319,12 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   once every folder holds `logs/`; a sibling checkout harvested as this repository.
 
 ### Skill use
+
+The report for this session shows asks after which the skill's text was not opened in
+that stretch: `proportionality` 2 of 4, `reason` 2 of 7, `user-value` 2 of 5,
+`checkpoint`, `concept-exploration`, `free-play` and `plan` 1 each. The stacked asks
+after a compaction are where they fall: the names were answered from memory of the
+skills, not from their text.
 
 - `skill:reason` changed: ran the analysis by hand over a month of session records before
   designing the log; the scan-not-hook design and the unread-ask finding came from it.
