@@ -208,6 +208,15 @@ Fit is judged by one question the repository's own landing procedure asks: can s
 - Conflicts and duplicates were noticed while reading, not searched for. There are likely more.
 - Incident logs record failures. Their number says nothing about the rate of compliance.
 
+## Corrections, 2026-12-04
+
+Found by the survey plan's reader, who checked each owner ruling in section 6 against its file:
+
+- **The pointer ruling.** "The pointer system is to be shown not to work before it is dropped" was relaxed the day it was given. The live condition is that nothing is loaded twice. The owner's word of 2026-12-04, that rule adapters carry full text, settles the rest.
+- **The trial run.** Section 6 calls "the design's trial run happens only at the owner's word" a ruling. The design plan lists it as a question for the owner, not yet answered.
+
+`survey-plan.md` section 3 quotes each ruling with its file.
+
 ## 9. Recommended repository path
 
 `.agent/research/agentic-engineering/steering-intent-and-impact-2026-12/reflection.md`.
