@@ -44,6 +44,33 @@ merge_class: index-narrative-tables
   review, the preparation for compaction), each with evals that show every member's text was
   read, since the owner has seen a second layer of skills go uninvoked. The use logs are
   untracked and sit in the primary checkout's skill folders; `skill-use report` reads them.
+- State at the checkpoint of 2026-12-04 (the seat stays live; the owner asked for it before a
+  compaction). Merged that day: the tool (1186), the pass and reference (1187), the plan
+  `skills-within-the-standard` (1188, ratified by the owner the same day, body bound 20,000
+  characters by his question card), the adapters that carry each skill's full text on
+  `.claude/skills` and `.agents/skills` with PDR-009 and PDR-051 amended at his approval
+  (1189), and the Practice narrowed to Claude Code and Codex with every Cursor and Gemini
+  Practice file removed (1190; product code untouched, at his word).
+- In flight at that checkpoint: the Codex session reader, branch
+  `feat/skill-use-codex-reader`, unpushed, in a builder's worktree. Its first dry run read 180
+  sessions (55 Claude, 125 Codex) and 5,254 events. Sent back for three cures: a session key
+  taken from the random part of a Codex id (125 sessions shared 87 keys), an in-memory test of
+  the zstd path, and a merge of main. Then: one code-expert read, push, pull request, door.
+  This checkpoint's records sit on branch `chore/skills-lane-records-2026-12-04`, pushed with
+  no pull request, and are merged into the reader's branch so they ride its pull request.
+- First act after the reader lands, before the compositions: observe one real session in which
+  a full-text adapter is delivered. The session that built 1189 never received one: Claude
+  Code loads skills from the primary checkout, which stood on a main older than 1189, so
+  every skill it invoked that day arrived as a pointer (its report shows `text not read` on
+  eight skills). Until the primary checkout is on a main that holds 1189, no session gets
+  the text, and whether the platform delivers 90,000 characters of `graduate` whole is
+  unobserved. The check is one invocation and one `skill-use report`.
+- Then: the two compositions as drafts (no adapter projection, no merge door, evals that show
+  every member's text was read), and todo 1 of `skills-within-the-standard`.
+- Read with full-text adapters, `text not read` should fall to zero for a skill whose method
+  is in its own file and stops telling skills apart; what a pass reads then is the effect
+  judgements in the field notes, and which reference file was opened, which the log does not
+  yet name.
 - Next, in the seat's order of value, none started:
   1. The artefact envelope every `structured-inquiry` stage shares. Two fresh-context runs
      (audit, frame) on the edited files reported the same friction: `mode`, `host`, `run_id`
