@@ -36,10 +36,10 @@ corrected by the next run.
 | Field | Meaning |
 | --- | --- |
 | `by` | `owner`, `agent` or `subagent` |
-| `how` | `command` and `mention` (the owner named it), `call` (the agent invoked it), `read` and `shell` (the agent opened its files) |
+| `how` | `command` and `mention` (the owner named it), `call` (the agent invoked it), `read` (the agent opened its text with the read tool), `shell` (a shell command named its path) |
 | `when` | On an owner's ask: `first` prompt, first prompt `after-compaction`, or `later` |
 | `prompted` | On a call: the owner had named the skill in that turn |
-| `text_read` | On an ask or a call: the agent opened the skill's text in that stretch of the session |
+| `text_read` | On an ask or a call: the agent opened the skill's text in that stretch of the session, between two compactions. A shell command counts only when it prints the file (`cat`, `sed`, `head` and the like) |
 | `authoring` | On a read: the session was also editing the skill |
 
 ## Reading a line
@@ -52,7 +52,8 @@ corrected by the next run.
   skills is read as a stack, below.
 - **A prompted call is the owner's choice,** not the agent's judgement that the skill applied.
 - **An authoring read is work on the skill,** not use of it. Leave it out of every reading of value.
-- **A line proves the text was opened.** It does not prove the text was followed.
+- **A `read` line proves the text was opened.** It does not prove the text was followed. A `shell`
+  line proves only that a command named the path.
 - **A skill whose text sends the reader on** to a directive or a shared reference can show
   `text_read: false` when the agent opened that file directly. Check before reading it as nothing
   read.
@@ -65,7 +66,7 @@ are in [`operating-procedure-skills.md`](operating-procedure-skills.md).
 
 | Kind | Reached by | A miss means |
 | --- | --- | --- |
-| Operating procedure | A directive, a rule or a session workflow | The instruction did not send the session there, or the session did not follow it. The cure is in the instruction, and a trigger case does not test it |
+| Operating procedure | A directive, a rule or a session workflow | The instruction did not send the session there, or the session did not follow it. The cure is in the instruction. A trigger case tests it only for the owner's own words that ask for the procedure without naming it ("prepare for compaction"), which do go through the description |
 | On demand | Its description, or the owner's ask | The description did not match the moment. A real ask is a trigger case |
 | `metacognition`, a practice | Instruction; it is entered, not executed | A count misdescribes it. Judge by whether the thinking changed |
 
@@ -143,7 +144,7 @@ that end in a table and no change mean the pass has become ceremony: stop and re
 ## Limits
 
 - The record covers sessions whose platform keeps records the tool can read, launched in this
-  repository's directories. A platform without a reader leaves no line; the tool's help names the
+  repository's checkout or one of its worktrees. A platform without a reader leaves no line; the tool's help names the
   platforms it reads.
 - A line is written when `harvest` runs, not at the moment of use. Records the platform has
   already deleted cannot be harvested.
