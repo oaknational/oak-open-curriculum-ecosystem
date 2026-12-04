@@ -149,10 +149,10 @@ that end in a table and no change mean the pass has become ceremony: stop and re
 
 - The record covers Claude Code and Codex sessions launched in one of this repository's
   checkouts. No other platform leaves a line.
-- Codex records no skill call and has no read tool: its lines are never `call` or `read`, never
-  `prompted`, and opening a skill's text is a `shell` line. The owner's `$<name>` is a `command`.
-  A `codex exec` or MCP session has no owner line. Codex sessions started within a minute can
-  share a key.
+- Codex records no skill call and has no read tool: its lines are never `call`, `read` or
+  `prompted`; opening a skill's text is a `shell` line. The owner's `$<name>` is a
+  `command`. A `codex exec` or MCP session has no owner line. Shell counts can over-read:
+  each string in an agent's script counts.
 - A line is written when `harvest` runs, not at the moment of use. Records the platform has
   already deleted cannot be harvested.
 - A judgement is a self-report.

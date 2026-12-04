@@ -57,6 +57,8 @@ export function estateFiles(): [string, string][] {
 export interface SinkBehaviour {
   readonly notIgnored?: readonly string[] | 'every';
   readonly writeFailure?: string;
+  /** The read seam cannot read a compressed file, as on a runtime with no zstd. */
+  readonly noZstd?: boolean;
 }
 
 /** The seams of one test, the tree they share, and what the sink was asked to do. */
@@ -105,6 +107,7 @@ export function harness(seed: readonly [string, string][], behaviour: SinkBehavi
     writes: [],
     held: [],
     fs: {
+      readsCompressed: behaviour.noZstd !== true,
       listDirectories: async (directory) => {
         const entries = entriesBelow(files, directory);
         const names = entries.filter(([, nested]) => nested).map(([name]) => name);

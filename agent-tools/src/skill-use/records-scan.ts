@@ -62,6 +62,8 @@ export interface RecordsScan {
   readonly helperRecords: number;
   /** Lines of the Codex records scanned that are not a record line: text that is not JSON, or JSON of another shape. */
   readonly linesNotRead: number;
+  /** Compressed Codex records left out because this runtime cannot decompress them. */
+  readonly compressedNotRead: number;
   readonly ownerPrompts: number;
   readonly ownerLines: number;
   /** Compactions of the main records. */
@@ -103,23 +105,30 @@ export async function scanRecords(input: RecordsScanInput): Promise<RecordsScan 
     return undefined;
   }
   const claude = claudeFound ?? { ...NOTHING_FOUND, projectFolders: 0 };
-  const codex = codexFound ?? { ...NOTHING_FOUND, helperRecords: 0, linesNotRead: 0 };
+  const codex = codexFound ?? NO_CODEX;
   return {
     projectFolders: claude.projectFolders,
     sessionsElsewhere: claude.elsewhere + codex.elsewhere,
     sessionsPassedOver: claude.passedOver + codex.passedOver,
     helperRecords: codex.helperRecords,
     linesNotRead: codex.linesNotRead,
+    compressedNotRead: codex.compressedNotRead,
     ...summaryOf([...claude.records, ...codex.records]),
   };
 }
 
 /** What a platform with no records directory found. */
 const NOTHING_FOUND: PlatformRecords = { records: [], elsewhere: 0, passedOver: 0 };
+const NO_CODEX = { ...NOTHING_FOUND, helperRecords: 0, linesNotRead: 0, compressedNotRead: 0 };
 
 type Summary = Omit<
   RecordsScan,
-  'projectFolders' | 'sessionsElsewhere' | 'sessionsPassedOver' | 'helperRecords' | 'linesNotRead'
+  | 'projectFolders'
+  | 'sessionsElsewhere'
+  | 'sessionsPassedOver'
+  | 'helperRecords'
+  | 'linesNotRead'
+  | 'compressedNotRead'
 >;
 
 function summaryOf(records: readonly ScannedRecord[]): Summary {

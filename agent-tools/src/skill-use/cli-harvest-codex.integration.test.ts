@@ -24,7 +24,7 @@ const REASON_LOG = logFileOf('cognition/reason');
 const PLAN_LOG = logFileOf('planning/plan');
 
 /** A Codex session started in the checkout, and its sub-agent's thread. */
-const SESSION = 'c0de0001-1111-7111-8111-111111111111';
+const SESSION = 'c0de0001-1111-7111-8111-1111c0de0001';
 const SUBAGENT = 'c0de0002-2222-7222-8222-222222222222';
 /** A Codex session started in another repository. */
 const ELSEWHERE = 'c0de0003-3333-7333-8333-333333333333';
@@ -146,7 +146,7 @@ describe('skill-use harvest: Codex sessions', () => {
   });
 
   it("does not replace a Claude Code session's lines when a Codex session has the same key", async () => {
-    const sameKey = 'aaaaaaaa-9999-7999-8999-999999999999';
+    const sameKey = '01939999-9999-7999-8999-9999aaaaaaaa';
     const made = harness([
       ...standardFiles(),
       [
@@ -255,6 +255,103 @@ describe('skill-use harvest: Codex sessions', () => {
     expect(result.stdout).toContain(
       'sessions passed over, naming no working directory or no session id: 1\n',
     );
+  });
+});
+
+/** The session key of each line of a log, in order. */
+const sessionsIn = (log: string | undefined): readonly unknown[] =>
+  (log ?? '')
+    .split('\n')
+    .filter((line) => line.length > 0)
+    .map((line) => /"session":"([^"]*)"/u.exec(line)?.[1]);
+
+/** One record to read as it is, and two compressed: a sub-agent's and another repository's. */
+const partlyCompressed = (): [string, string][] => [
+  ...estateFiles(),
+  [rollout(DAY, SESSION), recordOf(thread(SESSION), userMessage(1, '$ex-reason'))],
+  [rollout(DAY, SUBAGENT, '.zst'), recordOf(thread(SUBAGENT), userMessage(2, '$ex-plan'))],
+  [rollout(DAY, ELSEWHERE, '.zst'), recordOf(thread(ELSEWHERE), userMessage(3, '$ex-plan'))],
+];
+
+describe('skill-use harvest: two Codex sessions started in the same minute', () => {
+  /** Two ids that open with the same time and close differently. */
+  const EARLIER = '0193a1b2-c3d4-7000-8000-0000aaaa0001';
+  const LATER = '0193a1b2-c3d5-7000-8000-0000bbbb0002';
+  const records = (): [string, string][] => [
+    [rollout(DAY, EARLIER), recordOf(thread(EARLIER), userMessage(1, '$ex-reason'))],
+    [rollout(DAY, LATER), recordOf(thread(LATER), userMessage(2, '$ex-reason'))],
+  ];
+  it('names each by its own key', async () => {
+    const made = harness([...estateFiles(), ...records()]);
+
+    await run(made, ['harvest']);
+
+    expect(sessionsIn(made.files.get(REASON_LOG))).toEqual(['aaaa0001', 'bbbb0002']);
+  });
+
+  it('counts both in the report', async () => {
+    const made = harness([...estateFiles(), ...records()]);
+    await run(made, ['harvest']);
+
+    const result = await run(made, ['report']);
+
+    expect(result.stdout).toContain('sessions with a line in scope: claude 0, codex 2\n');
+  });
+
+  it('keeps a report to one of them, named by its whole id', async () => {
+    const made = harness([...estateFiles(), ...records()]);
+    await run(made, ['harvest']);
+
+    const result = await run(made, ['report', '--session', LATER]);
+
+    expect(result.stdout).toContain('sessions with a line in scope: claude 0, codex 1\n');
+  });
+
+  it("removes only one session's lines when its record no longer holds the use", async () => {
+    const made = harness([...estateFiles(), ...records()]);
+    await run(made, ['harvest']);
+
+    made.files.set(rollout(DAY, EARLIER), recordOf(thread(EARLIER), userMessage(1, 'no skill')));
+    await run(made, ['harvest']);
+
+    expect(sessionsIn(made.files.get(REASON_LOG))).toEqual(['bbbb0002']);
+  });
+
+  it("keeps a session's lines when its record is gone and the other is scanned again", async () => {
+    const made = harness([...estateFiles(), ...records()]);
+    await run(made, ['harvest']);
+
+    made.files.delete(rollout(DAY, EARLIER));
+    await run(made, ['harvest']);
+
+    expect(sessionsIn(made.files.get(REASON_LOG))).toEqual(['aaaa0001', 'bbbb0002']);
+  });
+});
+
+describe('skill-use harvest: a runtime that cannot decompress', () => {
+  it('says so in one line that counts the records left out, and reads the rest', async () => {
+    const made = harness(partlyCompressed(), { noZstd: true });
+
+    const result = await run(made, ['harvest']);
+
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain(
+      'Codex compressed records NOT READ, this Node runtime has no zstd: 2\n',
+    );
+    expect(made.writes.map((write) => write.path)).toEqual([REASON_LOG]);
+  });
+
+  it('gives the count as JSON', async () => {
+    const result = await run(harness(partlyCompressed(), { noZstd: true }), ['harvest', '--json']);
+
+    const summary: unknown = JSON.parse(result.stdout);
+    expect(summary).toMatchObject({ compressedRecordsNotRead: 2 });
+  });
+
+  it('prints no such line where every record was read', async () => {
+    const result = await run(harness(partlyCompressed()), ['harvest']);
+
+    expect(result.stdout).not.toContain('NOT READ');
   });
 });
 

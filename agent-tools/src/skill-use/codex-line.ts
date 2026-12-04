@@ -187,6 +187,24 @@ export function userMessageOf(line: CodexLine): CodexUserMessage | undefined {
  * @param line - A record line.
  * @returns `true` for the `compacted` line Codex writes at a compaction.
  */
+const SESSION_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{4}([0-9a-f]{8})$/u;
+
+/**
+ * The key a log names a Codex session by.
+ *
+ * @remarks
+ * A Codex id opens with the time it was made, so the opening characters of
+ * two sessions started close together are the same. Its closing characters
+ * are random, and the key is the last eight of them.
+ *
+ * @param sessionId - A session's id.
+ * @returns The last eight hexadecimal characters of an id of the platform's
+ *   shape; otherwise `undefined`.
+ */
+export function codexSessionKeyOf(sessionId: string): string | undefined {
+  return SESSION_ID.exec(sessionId)?.[1];
+}
+
 export function isCodexCompaction(line: CodexLine): boolean {
   return line.type === 'compacted';
 }

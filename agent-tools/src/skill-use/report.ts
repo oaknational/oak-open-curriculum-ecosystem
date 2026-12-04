@@ -35,8 +35,10 @@ export interface UseRow {
 
 /** The lines a report keeps to. */
 interface ReportScope {
-  /** A session id or the start of one; compared over the eight characters a log keeps. */
+  /** A session id, the start of one, or a key as a log holds it; compared over the eight characters a log keeps. */
   readonly session?: string;
+  /** The key of the Codex session a whole id names: its last eight characters. */
+  readonly codexSession?: string;
   /** A day as `YYYY-MM-DD`: lines of that day (UTC) and later. */
   readonly since?: string;
 }
@@ -106,7 +108,8 @@ function readLog(text: string): LogRead {
 function inScope(line: UseLine, scope: ReportScope): boolean {
   if (
     scope.session !== undefined &&
-    !line.session.startsWith(scope.session.slice(0, SESSION_LENGTH))
+    !line.session.startsWith(scope.session.slice(0, SESSION_LENGTH)) &&
+    !(platformOf(line) === 'codex' && line.session === scope.codexSession)
   ) {
     return false;
   }

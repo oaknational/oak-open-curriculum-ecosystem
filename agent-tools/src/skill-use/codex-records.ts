@@ -18,10 +18,12 @@
  * is passed over and counted, and none of its records is read further. The
  * working directory is compared and never returned.
  *
- * A session's key is the first eight characters of its id, as on every
- * platform. Codex ids begin with the time they were made, so two sessions
- * started within about a minute of each other share a key: their lines stay
- * apart by their times, and a report kept to that key holds both.
+ * A session's key is the last eight characters of its id
+ * (`codexSessionKeyOf`): a Codex id begins with the time it was made, so the
+ * first eight do not tell two sessions apart.
+ *
+ * Where the read seam cannot decompress, the compressed records are left out
+ * and counted, and the run says so.
  *
  * Records are listed in name order, which is time order, and sessions are
  * taken in the order of their first record.
@@ -29,11 +31,10 @@
  * @packageDocumentation
  */
 
-import { readCodexLine, threadOf, type CodexThread } from './codex-line.js';
+import { codexSessionKeyOf, readCodexLine, threadOf, type CodexThread } from './codex-line.js';
 import { scanCodexRecord } from './codex-scan.js';
 import { compareText } from './compare-text.js';
 import type { SkillUseFileSystem } from './file-system.js';
-import { sessionKeyOf } from './log-line.js';
 import {
   isInside,
   type PlatformRecords,
@@ -53,6 +54,8 @@ export interface CodexRecords extends PlatformRecords {
   readonly helperRecords: number;
   /** Lines of the records scanned that are no record line. */
   readonly linesNotRead: number;
+  /** Compressed records left out because the read seam cannot decompress them. */
+  readonly compressedNotRead: number;
 }
 
 const SESSIONS_DIRECTORY = 'sessions';
@@ -93,9 +96,17 @@ export async function scanCodexRecords(
   if (paths === undefined) {
     return undefined;
   }
-  const { sessions, unread } = await sessionsOf(input.fs, withoutCompressedCopies(paths));
+  const wanted = withoutCompressedCopies(paths);
+  const readable = input.fs.readsCompressed ? wanted : wanted.filter((path) => !isCompressed(path));
+  const { sessions, unread } = await sessionsOf(input.fs, readable);
   const records: ScannedRecord[] = [];
-  const counts = { elsewhere: 0, passedOver: unread, helperRecords: 0, linesNotRead: 0 };
+  const counts = {
+    elsewhere: 0,
+    passedOver: unread,
+    helperRecords: 0,
+    linesNotRead: 0,
+    compressedNotRead: wanted.length - readable.length,
+  };
   for (const [sessionId, threads] of sessions) {
     const outcome = await scanSession(input, sessionId, threads);
     if (outcome.kind === 'scanned') {
@@ -154,10 +165,11 @@ async function recordPaths(
 function withoutCompressedCopies(paths: readonly string[]): readonly string[] {
   const all = new Set(paths);
   return paths.filter(
-    (path) =>
-      !path.endsWith(COMPRESSED_SUFFIX) || !all.has(path.slice(0, -COMPRESSED_SUFFIX.length)),
+    (path) => !isCompressed(path) || !all.has(path.slice(0, -COMPRESSED_SUFFIX.length)),
   );
 }
+
+const isCompressed = (path: string): boolean => path.endsWith(COMPRESSED_SUFFIX);
 
 /** The thread a record's first line describes: nothing after that line is read. */
 async function threadAt(fs: SkillUseFileSystem, path: string): Promise<CodexThread | undefined> {
@@ -179,7 +191,7 @@ async function scanSession(
   sessionId: string,
   threads: readonly ThreadRecord[],
 ): Promise<SessionOutcome> {
-  const sessionKey = sessionKeyOf(sessionId);
+  const sessionKey = codexSessionKeyOf(sessionId);
   const used = threads.filter(({ thread }) => thread.kind !== 'helper');
   const launch = (used.find(({ thread }) => thread.kind === 'main') ?? threads[0])?.thread;
   if (sessionKey === undefined || launch?.cwd === undefined) {

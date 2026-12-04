@@ -85,9 +85,7 @@ export async function harvest(
     return err(`${estate.error}; nothing was written`);
   }
   const scan = await scanRecords({
-    projectsDir: request.projectsDir,
-    codexDir: request.codexDir,
-    roots: request.roots,
+    ...request,
     population: skillPopulation(estate.value.prefix, estate.value.skills),
     fs: seams.fs,
   });
@@ -245,6 +243,7 @@ function summaryOf(
     sessionsPassedOver: scan.sessionsPassedOver,
     helperRecords: scan.helperRecords,
     recordLinesNotRead: scan.linesNotRead,
+    compressedRecordsNotRead: scan.compressedNotRead,
     notSkillsNow: scan.notSkillsNow,
   };
 }

@@ -12,6 +12,8 @@ import { formatUseTable } from './use-table.js';
 export interface PrintedScope {
   /** The session, as a log names it. */
   readonly session?: string;
+  /** The key of the Codex session a whole id names. */
+  readonly codexSession?: string;
   readonly since?: string;
   readonly skill?: string;
 }
@@ -54,6 +56,7 @@ export function formatReportText(view: ReportView): string {
 function scopeLines(scope: PrintedScope): readonly string[] {
   const parts = [
     ...(scope.session === undefined ? [] : [`session ${scope.session}`]),
+    ...(scope.codexSession === undefined ? [] : [`or Codex session ${scope.codexSession}`]),
     ...(scope.since === undefined ? [] : [`since ${scope.since}`]),
     ...(scope.skill === undefined ? [] : [`skill ${scope.skill}`]),
   ];

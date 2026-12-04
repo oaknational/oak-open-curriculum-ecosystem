@@ -63,6 +63,8 @@ export interface HarvestSummary {
   readonly helperRecords: number;
   /** Lines of the Codex records scanned that are no record line. */
   readonly recordLinesNotRead: number;
+  /** Compressed Codex records left out because this runtime cannot decompress them. */
+  readonly compressedRecordsNotRead: number;
   /**
    * The names met that carry the prefix and are no skill now: how many
    * distinct names, and how often one was met. Never the names: a name is

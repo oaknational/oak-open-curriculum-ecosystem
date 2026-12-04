@@ -32,6 +32,10 @@ export function formatHarvestText(summary: HarvestSummary): string {
     `sub-agent records scanned: ${String(summary.subagentRecords)} (claude ${String(summary.platforms.claude.subagentRecords)}, codex ${String(summary.platforms.codex.subagentRecords)})`,
     ...optional("Codex records left out, the platform's own reviewer's", summary.helperRecords),
     ...optional('Codex record lines not read', summary.recordLinesNotRead),
+    ...optional(
+      'Codex compressed records NOT READ, this Node runtime has no zstd',
+      summary.compressedRecordsNotRead,
+    ),
     `owner prompts seen: ${String(summary.ownerPrompts)} (${counted(summary.ownerLines, 'typed line')})`,
     `compaction boundaries: ${String(summary.compactions)}`,
     `events found: ${String(summary.events)}`,

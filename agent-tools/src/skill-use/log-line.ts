@@ -34,7 +34,7 @@ import { parseJsonLine } from '../core/parse-json-line.js';
 const useLineSchema = z.object({
   /** The time of the session-record entry the use was read from. */
   at: z.iso.datetime(),
-  /** The first eight characters of the session's id, which are hexadecimal; a sub-agent's use carries its parent session's. */
+  /** The session's key, eight hexadecimal characters of its id: the first eight of a Claude Code id, the last eight of a Codex id. A sub-agent's use carries its parent session's. */
   session: z.string().regex(/^[0-9a-f]{8}$/u),
   /**
    * The platform whose session record the use was read from. A line written
