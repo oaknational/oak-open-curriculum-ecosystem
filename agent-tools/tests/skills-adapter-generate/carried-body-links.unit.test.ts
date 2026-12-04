@@ -8,7 +8,11 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { repointCarriedBodyLinks } from '../../src/skills-adapter-generate/carried-body-links';
+import {
+  relativeLinkTargets,
+  repointCarriedBodyLinks,
+} from '../../src/skills-adapter-generate/carried-body-links';
+import { linesOutsideCodeFences } from '../../src/skills-adapter-generate/code-fences';
 
 const flat = { canonicalDir: '.agent/skills/x', adapterDir: '.claude/skills/oak-x' };
 const concernTier = { canonicalDir: '.agent/skills/c/x', adapterDir: '.claude/skills/oak-x' };
@@ -65,6 +69,31 @@ describe('repointCarriedBodyLinks', () => {
     );
   });
 
+  it.each([
+    {
+      form: 'an angle-bracket link, whose target may hold a space',
+      body: '[spaced](<references/a file.md>)\n',
+      carried: '[spaced](<../../../.agent/skills/x/references/a file.md>)\n',
+    },
+    {
+      form: 'a link with a title',
+      body: '[rule](../../rules/a-rule.md "The rule") and on\n',
+      carried: '[rule](../../../.agent/rules/a-rule.md "The rule") and on\n',
+    },
+    {
+      form: 'a reference definition',
+      body: 'See [the rule][rule].\n\n[rule]: ../../rules/a-rule.md#why\n',
+      carried: 'See [the rule][rule].\n\n[rule]: ../../../.agent/rules/a-rule.md#why\n',
+    },
+    {
+      form: 'a reference definition with a title and Windows line endings',
+      body: "[rule]: <../../rules/a rule.md> 'The rule'\r\n",
+      carried: "[rule]: <../../../.agent/rules/a rule.md> 'The rule'\r\n",
+    },
+  ])('re-points $form', ({ body, carried }) => {
+    expect(repointCarriedBodyLinks({ body, ...flat })).toBe(carried);
+  });
+
   it('re-points every link on a line', () => {
     expect(repointCarriedBodyLinks({ body: '[a](a.md) and [b](../y/b.md)\n', ...flat })).toBe(
       '[a](../../../.agent/skills/x/a.md) and [b](../../../.agent/skills/y/b.md)\n',
@@ -76,7 +105,10 @@ describe('repointCarriedBodyLinks', () => {
     { why: 'a mail link', body: '[write](mailto:someone@example.org)\n' },
     { why: 'a pure fragment', body: '[below](#applicability)\n' },
     { why: 'an absolute path', body: '[root](/docs/a.md)\n' },
-    { why: 'an angle-bracket link', body: '[spaced](<references/a file.md>)\n' },
+    { why: 'an angle-bracket link with a scheme', body: '[site](<https://example.org/a b>)\n' },
+    { why: 'a reference definition with a scheme', body: '[site]: https://example.org/a.md\n' },
+    { why: 'a footnote', body: '[^1]: see a.md for more\n' },
+    { why: 'a reference definition inside a fence', body: '```md\n[rule]: a.md\n```\n' },
     {
       why: 'a link that climbs above the repository',
       body: '[outside](../../../../elsewhere/a.md)\n',
@@ -132,5 +164,41 @@ describe('repointCarriedBodyLinks', () => {
     expect(repointCarriedBodyLinks({ body: '[a](a.md)\r\nnext\r\n', ...flat })).toBe(
       '[a](../../../.agent/skills/x/a.md)\r\nnext\r\n',
     );
+  });
+});
+
+const EVERY_FORM = [
+  '[inline](a.md#part) and [titled](b.md "B") and [angle](<c d.md>)',
+  '[site](https://example.org) and [below](#here) and `[code](e.md)`',
+  '[ref]: ../y/f.md',
+  '````md',
+  '```',
+  '[fenced](g.md)',
+  '```',
+  '[still fenced](h.md)',
+  '````',
+  '[after](i.md)',
+].join('\n');
+
+describe('relativeLinkTargets', () => {
+  it('lists every relative link target outside code, in each form the generator re-points', () => {
+    expect(relativeLinkTargets(EVERY_FORM)).toEqual([
+      'a.md#part',
+      'b.md',
+      'c d.md',
+      '../y/f.md',
+      'i.md',
+    ]);
+  });
+});
+
+describe('linesOutsideCodeFences', () => {
+  it('reads a fence as closed only by a bare fence line at least as long', () => {
+    expect(linesOutsideCodeFences(EVERY_FORM)).toEqual([
+      '[inline](a.md#part) and [titled](b.md "B") and [angle](<c d.md>)',
+      '[site](https://example.org) and [below](#here) and `[code](e.md)`',
+      '[ref]: ../y/f.md',
+      '[after](i.md)',
+    ]);
   });
 });

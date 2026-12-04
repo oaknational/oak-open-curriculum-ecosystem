@@ -16,7 +16,9 @@
 /**
  * An inline markdown link's target: `](target)`, the target free of `)`
  * and whitespace. Reference-style definitions, titled links and links with
- * spaces in their target do not match.
+ * spaces in their target do not match. The eval projector reads links by
+ * this pattern alone; the adapter generator reads those other forms too,
+ * by its own patterns.
  *
  * @remarks
  * The pattern carries the global flag, so it holds a cursor: use it only
