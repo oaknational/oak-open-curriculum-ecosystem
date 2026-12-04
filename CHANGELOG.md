@@ -1,3 +1,10 @@
+## [1.204.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.204.0...v1.204.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **practice:** ignore local editor state and keep the hook-to-CLI test ([5557310](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/5557310b413238c7d79edeffb5d62fa06a26ea2b))
+
 # [1.204.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.203.2...v1.204.0) (2026-12-04)
 
 
