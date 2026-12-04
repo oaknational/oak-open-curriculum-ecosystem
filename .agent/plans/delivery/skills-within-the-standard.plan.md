@@ -13,7 +13,7 @@ impact_areas:
 tickets: []
 depends_on:
   - plan: skills-estate-organisation
-    kind: beneficial
+    kind: blocking
   - plan: rules-and-skills-system-design
     kind: beneficial
 last_updated: 2026-12-04
@@ -36,8 +36,9 @@ first-principles check are carried here.
 Two other nodes hold parts of this. `skills-estate-organisation` holds the owner's word of
 2026-08-17 that every Practice skill has evals (its workstream 8) and the adapters that carry a
 skill's body; this node is where that evals work is now sequenced. `rules-and-skills-system-design`
-holds the design's budget for a body, B6. Without either, this node's minimum shape is the same
-work against the specification's limits alone.
+holds the design's budget for a body, B6. The first is a blocking dependency: criterion 7 needs
+the adapters that carry the body, which that node builds. The second is beneficial, and without
+it this node's minimum shape is the same work against the bound the owner set here.
 
 ## Goal
 
@@ -48,7 +49,8 @@ build refuses a skill that leaves any of the three.
 
 ## The problem
 
-- **The limits.** The Agent Skills specification, which both platforms follow: "Keep your main
+- **The limits.** The Agent Skills specification
+  (<https://agentskills.io/specification>), which both platforms follow: "Keep your main
   `SKILL.md` under 500 lines", instructions "< 5000 tokens recommended", detail in
   `references/`, and "Keep file references one level deep". Claude Code, after a compaction,
   re-attaches each invoked skill and keeps its first 5,000 tokens, with 25,000 shared across
@@ -74,7 +76,7 @@ build refuses a skill that leaves any of the three.
   | A body of at most 10,000 characters (5,000 tokens at two to a token) | 19 |
   | A body of at most 5,000 characters (B6) | 24. The seven inside it: `metacognition`, `start-right-thorough`, `complex-merge`, `visual-verification`, `gates`, `update-upstream-api-spec`, `update-bulk-download-schema` |
   | A reference every use must read in full | 1: the shared `start-right.md`, 660 lines, read whole by both start-right skills |
-  | Evals | 25 have none. Six have them: `plan`, `under-the-hood`, `user-value`, `structured-inquiry`, `specification`, and `checkpoint`, whose one-case suite arrives with the pull request that adds the use pass to it |
+  | Evals | 25 have none. Six have them: `plan`, `under-the-hood`, `user-value`, `structured-inquiry`, `specification`, and `checkpoint`, whose suite has one case |
   | The template's components | None has `## Done When`; 3 have `## Related`; 3 do not open with `## Applicability` (`metacognition`, `structured-inquiry`, `under-the-hood`) |
   | A method that lives outside the skill | `metacognition`, 32 lines, points at a directive |
 
@@ -108,10 +110,14 @@ build refuses a skill that leaves any of the three.
    - **What counts:** a reference that a skill tells every use to read in full is part of the
      core and counts towards both limits.
    - **Has evals,** as this node's position (open question 2): a behaviour suite with at least
-     one case in which the skill does better than no skill, and a retained result of it run on
-     the skill's present text. A skill reached by its description also has a trigger suite. A
+     one case in which the skill does better than no skill, and a retained result of it. The
+     build checks that the suite and a result exist. It does not check that the result is of
+     the present text: that would make every wording fix wait on a paid run, about 2.40 US
+     dollars a skill. A result of the present text is required before and after a restructure
+     (mechanism 3), and the pass in `graduate` reruns the evals of a skill it changes. A skill reached by its description also has a trigger suite. A
      skill reached by a directive, a rule or a workflow has one only for the owner's own words
-     that ask for it without naming it, as `skill-use-evidence.md` says.
+     that ask for it without naming it, as
+     `.agent/skills/references/skill-use-evidence.md` says.
 2. **Evals come before any restructure.** For a skill with none, its first suites are written
    from its recorded use where it has any (`skill-use report`, and the field notes'
    `skill:` lines), and run. That result is the baseline. A baseline in which the skill does no
@@ -152,8 +158,8 @@ build refuses a skill that leaves any of the three.
 1. No `SKILL-CANONICAL.md` has 500 lines or more, or a body over the bound, and the build
    refuses one that has. `repo-safe`: unit tests of the validator at each edge, and
    `pnpm repo-validators:check` over the estate.
-2. Every skill has evals as mechanism 1 defines them, and the build refuses a skill
-   without. `repo-safe`: the validator's test, and the estate check.
+2. Every skill has a suite and a retained result as mechanism 1 defines them, and the build
+   refuses a skill without. `repo-safe`: the validator's test, and the estate check.
 3. Every skill's body holds its layout's components in order, and the build refuses one that
    does not. `repo-safe`: the validator's test, and the estate check.
 4. For each restructured skill, every requirement listed before the change is in the core or
@@ -197,8 +203,9 @@ Todos 2 to 7 cover the 11 skills outside the limits or with their method elsewhe
 The cost, counted before work starts: about twenty pull requests, and
 several sessions. Eval runs, from this estate's own figures (a ten-case trigger suite 1.34 US
 dollars, one behaviour case with and without the skill 0.34): about 2.40 a skill for a first
-run, and the same again for each skill restructured, near 100 US dollars in all. Each run is
-governed by `fleet-design-review-before-expensive-fleets`.
+run, and the same again for each skill restructured, near 100 US dollars in all. Later edits
+cost a rerun only when a pass or a restructure changes what a skill does. Each run is governed
+by `fleet-design-review-before-expensive-fleets`.
 
 ## Out of scope
 
