@@ -288,3 +288,47 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
     records about its own work and its claims about what a file lacks.
   - A third pass would only re-find the transcript bound and the unobserved listing. The
     recursion closes here.
+
+## 2026-12-04 — Jackal seeks Dreamscape (3c800c): skills learn from their own use
+
+- **A hand count needs a second method before it is quoted.** The first hand pass over
+  the session records read one typed line with several stacked commands as several asks
+  (9 of 605 records). The tool, written to a stated rule, counted a typed line once and
+  came out lower on four skills. The figure given to the owner (47 of 160 asks with
+  nothing read) became 32 of 148. Next time: state the counting rule first, count twice.
+- **A limit in a summary is not the owner's until it traces to his words.** The mark of
+  20 US dollars on eval spend was set by a session and carried through compactions as
+  his requirement. Asked for an allowance, he removed it: "I never asked for it".
+- **The builder's local checks were narrower than the push gate.** The unused-code check
+  and the code analyser were not run before the push; both refused (nine unused exports;
+  two functions named `use…` read as React hooks). Brief a builder with the gate's full
+  list, or name the two that focused tests do not cover.
+- **Real asks changed the first pass's own change.** The plan named trigger cases for
+  `user-value` and `free-play`. Read in full, the owner's asks for those two were stacked
+  step-back and compaction requests, not moments their descriptions should match. The
+  clean real phrasing belonged to `checkpoint` ("prepare for compaction"), which had no
+  evals; its first suite came from that.
+- **Three reviewers found what the builder and I did not:** record text printed in the
+  "names that are not skills now" list; a live skill with a missing canonical going silent
+  once every folder holds `logs/`; a sibling checkout harvested as this repository.
+
+### Skill use
+
+- `skill:reason` changed: ran the analysis by hand over a month of session records before
+  designing the log; the scan-not-hook design and the unread-ask finding came from it.
+- `skill:proportionality` changed: stopped the owed list of file moves and validator work;
+  it also over-corrected, calling the description work ceremony until the listing-budget
+  evidence reversed that.
+- `skill:cricket` changed: eight legs narrowed the frame; the limits of "every time" and
+  an unverified retention claim were corrected before the design was built on.
+- `skill:start-right-team` none: asked for at session start, and its 660-line shared
+  grounding was not read in full until the owner's later ask.
+- `skill:plan` held: the amendment form matched the node's earlier amendments.
+- `skill:gates` missed: two push refusals were read from the log by hand; the skill that
+  says how to read a gate refusal was not opened.
+- `skill-candidate:` step-back review. One name for the stack the owner types to ask
+  whether the work is worth doing (25 of 26 messages naming `proportionality`,
+  `user-value` or `free-play` named three or more skills). The owner has ruled it a
+  draft, with evals and proof before acceptance.
+- `skill-candidate:` prepare for compaction or handoff. Asked for seven times on six
+  days in near-identical words. Same ruling.
