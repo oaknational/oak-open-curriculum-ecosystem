@@ -6,7 +6,8 @@
  * @packageDocumentation
  */
 
-import type { UseCounts, UseRow } from './report.js';
+import type { UseRow } from './report.js';
+import type { UseCounts } from './use-counts.js';
 
 /** The count columns, in print order, each with its heading. */
 const COLUMNS: readonly { readonly heading: string; readonly count: keyof UseCounts }[] = [

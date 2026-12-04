@@ -10,12 +10,17 @@
  *   records were). A line's derived keys are facts about a
  *   window that may still be open when a harvest runs, so a later harvest
  *   must be able to correct them, and an append-only log could not;
- * - every line of a session not scanned (its record is gone, or lies outside
- *   the folders read) is kept exactly as it stands;
+ * - every line of a session not scanned (its record is gone, lies outside
+ *   the folders read, or was read only in part) is kept exactly as it
+ *   stands, whatever the run found for the same record: a part read can
+ *   derive a value wrongly, so of such a session's lines the run adds only
+ *   those no log holds yet. A session read in part is in neither set of
+ *   {@link ScannedSessions};
  * - a line this version cannot read, or does not recognise, is kept exactly
  *   as it stands, first in the file, and counted. Nothing unread is dropped.
  *
- * The lines read are ordered by time, then session, user and way of use. The
+ * The lines read are ordered by time, then session, platform, user and way
+ * of use. The
  * outcome says whether the text changed, so the caller writes only then: a
  * second harvest straight after the first changes nothing.
  *
@@ -25,31 +30,8 @@
  */
 
 import { compareText } from './compare-text.js';
-import { identityOf, readLogLine, writeLogLine, type UseLine } from './log-line.js';
-
-/**
- * The sessions a run scanned, as a log names them, by which of their records
- * it scanned. A session's `owner` and `agent` lines come from its main
- * record and its `subagent` lines from its sub-agents' records, so each kind
- * is replaced only when the records it comes from were read.
- */
-export interface ScannedSessions {
-  /** The sessions whose main record was scanned. */
-  readonly main: ReadonlySet<string>;
-  /** The sessions with a sub-agent record scanned. */
-  readonly subagent: ReadonlySet<string>;
-}
-
-/**
- * Whether a run's scan stands in for a line already in a log.
- *
- * @param line - A line read from a log.
- * @param scanned - The sessions the run scanned.
- * @returns `true` when the records the line came from were scanned.
- */
-function isRescanned(line: UseLine, scanned: ScannedSessions): boolean {
-  return (line.by === 'subagent' ? scanned.subagent : scanned.main).has(line.session);
-}
+import { identityOf, platformOf, readLogLine, writeLogLine, type UseLine } from './log-line.js';
+import { isReadWhole, isRescanned, type ScannedSessions } from './scanned-sessions.js';
 
 /** What a merge is given. */
 export interface MergeInput {
@@ -58,6 +40,8 @@ export interface MergeInput {
   readonly scanned: ScannedSessions;
   /** The lines this run's scan yields for the skill, each record once, in any order. */
   readonly fresh: readonly UseLine[];
+  /** The records another log holds for sessions not read whole ({@link savedLinesOf}); none when omitted. */
+  readonly savedElsewhere?: ReadonlySet<string>;
 }
 
 /** What a merge did. */
@@ -66,7 +50,7 @@ export interface LogMerge {
   readonly text: string;
   /** Whether that text differs from the text as it stood. */
   readonly changed: boolean;
-  /** Fresh lines whose record was not in the log before. */
+  /** Fresh lines whose record no log held before. */
   readonly added: number;
   /** Fresh lines whose record was in the log and whose text differs. */
   readonly corrected: number;
@@ -97,15 +81,25 @@ interface ExistingLog {
  *
  * @param input - The log as it stands, the sessions scanned and the fresh lines.
  * @returns The log's text after the merge, and what changed. No record is
- *   written twice: a fresh line stands in for a kept line of the same record.
+ *   written twice: a fresh line stands in for a kept line of the same record
+ *   where the session was read whole, and is left out where it was not.
  */
 export function mergeLog(input: MergeInput): LogMerge {
-  const fresh = new Map(
-    input.fresh.map((line) => [identityOf(line), { line, text: writeLogLine(line) }]),
-  );
+  const found = new Set(input.fresh.map(identityOf));
   const existing = readExisting(
     input.existing,
-    (line) => isRescanned(line, input.scanned) || fresh.has(identityOf(line)),
+    (line) =>
+      isRescanned(line, input.scanned) ||
+      (isReadWhole(line, input.scanned) && found.has(identityOf(line))),
+  );
+  const saved = new Set([
+    ...existing.kept.map((written) => identityOf(written.line)),
+    ...(input.savedElsewhere ?? []),
+  ]);
+  const fresh = new Map(
+    input.fresh
+      .filter((line) => !saved.has(identityOf(line)))
+      .map((line) => [identityOf(line), { line, text: writeLogLine(line) }]),
   );
   const lines = [...existing.kept, ...fresh.values()].sort(inLogOrder);
   const text = textOf(existing.unread, lines);
@@ -120,6 +114,18 @@ export function mergeLog(input: MergeInput): LogMerge {
     removed: [...existing.replaced.keys()].filter((identity) => !fresh.has(identity)).length,
     keptUnread: existing.unread.length,
   };
+}
+
+/**
+ * The records a log holds for the sessions a run did not read whole.
+ *
+ * @param existing - A log's text.
+ * @param scanned - The sessions the run scanned.
+ * @returns The identity of each line read whose session was not read whole.
+ */
+export function savedLinesOf(existing: string, scanned: ScannedSessions): ReadonlySet<string> {
+  const { kept } = readExisting(existing, (line) => isReadWhole(line, scanned));
+  return new Set(kept.map((written) => identityOf(written.line)));
 }
 
 /** What a pruning is given. */
@@ -196,11 +202,12 @@ function readExisting(text: string, standsIn: (line: UseLine) => boolean): Exist
   return { unread, kept, replaced };
 }
 
-/** Time, then session, then user, then way of use. */
+/** Time, then session, then platform, then user, then way of use. */
 function inLogOrder(left: Written, right: Written): number {
   return (
     compareText(left.line.at, right.line.at) ||
     compareText(left.line.session, right.line.session) ||
+    compareText(platformOf(left.line), platformOf(right.line)) ||
     compareText(left.line.by, right.line.by) ||
     compareText(left.line.how, right.line.how)
   );

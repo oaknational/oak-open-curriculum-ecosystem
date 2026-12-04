@@ -10,6 +10,7 @@
  */
 
 import type { SkillUseFileSystem } from './file-system.js';
+import { codexSessionKeyOf } from './codex-line.js';
 import { SESSION_LENGTH } from './log-line.js';
 import type { PrintedScope, ReportView } from './report-format.js';
 import { buildUseReport } from './report.js';
@@ -72,8 +73,7 @@ export async function readUseReport(
     view: {
       scope,
       skills: skills.length,
-      // A report kept to one skill lists no log with no skill.
-      report: request.skill === undefined ? report : { ...report, logsWithNoSkill: [] },
+      report,
     },
   };
 }
@@ -88,8 +88,10 @@ function readLog(
 
 /** The scope as printed and as applied: a session is named by the characters a log keeps of it. */
 function scopeOf(request: ReportRequest): PrintedScope {
+  const codexKey = codexSessionKeyOf(request.session ?? '');
   return {
     ...(request.session === undefined ? {} : { session: request.session.slice(0, SESSION_LENGTH) }),
+    ...(codexKey === undefined ? {} : { codexSession: codexKey }),
     ...(request.since === undefined ? {} : { since: request.since }),
     ...(request.skill === undefined ? {} : { skill: request.skill }),
   };

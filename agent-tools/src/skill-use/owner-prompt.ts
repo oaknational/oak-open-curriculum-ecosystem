@@ -71,7 +71,13 @@ function argumentsOf(commandText: string): string {
     : commandText.slice(open + COMMAND_ARGS_OPEN.length, close);
 }
 
-function mentionsIn(text: string): readonly string[] {
+/**
+ * The commands a text names in passing.
+ *
+ * @param text - Text the owner typed.
+ * @returns Each name once, without its slash, in the order met.
+ */
+export function mentionsIn(text: string): readonly string[] {
   const names = new Set<string>();
   for (const match of text.matchAll(MENTION)) {
     const end = match.index + match[0].length;

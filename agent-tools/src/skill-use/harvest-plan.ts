@@ -11,7 +11,7 @@
 
 import type { SkillUseFileSystem } from './file-system.js';
 import type { UseLine } from './log-line.js';
-import { mergeLog, pruneLog, type LogMerge } from './log-merge.js';
+import { mergeLog, pruneLog, savedLinesOf, type LogMerge } from './log-merge.js';
 import type { RecordsScan } from './records-scan.js';
 import { findStrayLogs, logPathOfUse } from './skill-estate.js';
 import type { SkillRef } from './skill-population.js';
@@ -44,7 +44,9 @@ export interface PrunedLogs {
  * @param skills - The current skills, in name order.
  * @param scan - What the records say.
  * @param fs - The read seam.
- * @returns Each skill's log, merged, in the skills' order.
+ * @returns Each skill's log, merged, in the skills' order. A line that a log
+ *   with no skill now still holds, for a session the scan did not read
+ *   whole, is added to no log: it is saved already.
  */
 export async function planLogs(
   repoRoot: string,
@@ -53,11 +55,15 @@ export async function planLogs(
   fs: SkillUseFileSystem,
 ): Promise<readonly PlannedLog[]> {
   const planned: PlannedLog[] = [];
+  const strays = await findStrayLogs(repoRoot, skills, fs);
+  const savedElsewhere = new Set(
+    strays.flatMap((stray) => [...savedLinesOf(stray.text, scan.scanned)]),
+  );
   for (const skill of skills) {
     const relativePath = logPathOfUse(skill.relativeDir);
     const fresh = scan.lines.filter((line) => line.skill === skill.id);
     const existing = (await fs.readText(`${repoRoot}/${relativePath}`)) ?? '';
-    const merge = mergeLog({ existing, scanned: scan.scanned, fresh });
+    const merge = mergeLog({ existing, scanned: scan.scanned, fresh, savedElsewhere });
     planned.push({ skill: skill.id, relativePath, fresh, merge });
   }
   return planned;

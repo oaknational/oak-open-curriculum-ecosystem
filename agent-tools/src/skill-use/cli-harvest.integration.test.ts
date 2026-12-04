@@ -52,6 +52,7 @@ const logOf = (...lines: readonly UseLine[]): string =>
 const reasonAsk: UseLine = {
   at: at(1),
   session: 'aaaaaaaa',
+  platform: 'claude',
   by: 'owner',
   how: 'command',
   skill: 'reason',
@@ -64,27 +65,53 @@ const EXPECTED_REASON_LOG = logOf(
   {
     at: at(2),
     session: 'aaaaaaaa',
+    platform: 'claude',
     by: 'agent',
     how: 'call',
     skill: 'reason',
     prompted: true,
     text_read: true,
   },
-  { at: at(3), session: 'aaaaaaaa', by: 'agent', how: 'read', skill: 'reason', authoring: true },
-  { at: at(4), session: 'aaaaaaaa', by: 'subagent', how: 'read', skill: 'reason', authoring: true },
+  {
+    at: at(3),
+    session: 'aaaaaaaa',
+    platform: 'claude',
+    by: 'agent',
+    how: 'read',
+    skill: 'reason',
+    authoring: true,
+  },
+  {
+    at: at(4),
+    session: 'aaaaaaaa',
+    platform: 'claude',
+    by: 'subagent',
+    how: 'read',
+    skill: 'reason',
+    authoring: true,
+  },
 );
 
 const EXPECTED_PLAN_LOG = logOf(
   {
     at: at(1),
     session: 'aaaaaaaa',
+    platform: 'claude',
     by: 'owner',
     how: 'mention',
     skill: 'plan',
     when: 'first',
     text_read: false,
   },
-  { at: at(6), session: 'bbbbbbbb', by: 'agent', how: 'shell', skill: 'plan', authoring: false },
+  {
+    at: at(6),
+    session: 'bbbbbbbb',
+    platform: 'claude',
+    by: 'agent',
+    how: 'shell',
+    skill: 'plan',
+    authoring: false,
+  },
 );
 
 describe('skill-use harvest: what it writes', () => {
@@ -106,9 +133,9 @@ describe('skill-use harvest: what it writes', () => {
     expect(result.stdout.split('\n')).toEqual([
       'skill-use harvest',
       'project folders read: 2',
-      'sessions scanned: 2 (2 with an owner prompt)',
+      'sessions scanned: 2 (claude 2, codex 0; 2 with an owner prompt)',
       'sessions passed over, launched outside the primary checkout: 1',
-      'sub-agent records scanned: 1',
+      'sub-agent records scanned: 1 (claude 1, codex 0)',
       'owner prompts seen: 2 (2 typed lines)',
       'compaction boundaries: 0',
       'events found: 6',
@@ -188,6 +215,7 @@ describe('skill-use harvest: what it writes', () => {
       logOf(reasonAsk, {
         at: at(2),
         session: 'aaaaaaaa',
+        platform: 'claude',
         by: 'agent',
         how: 'read',
         skill: 'reason',
@@ -295,6 +323,7 @@ describe('skill-use harvest: what a later run replaces', () => {
         {
           at: at(2),
           session: 'aaaaaaaa',
+          platform: 'claude',
           by: 'agent',
           how: 'call',
           skill: 'reason',
@@ -304,6 +333,7 @@ describe('skill-use harvest: what a later run replaces', () => {
         {
           at: at(3),
           session: 'aaaaaaaa',
+          platform: 'claude',
           by: 'agent',
           how: 'read',
           skill: 'reason',
@@ -312,6 +342,7 @@ describe('skill-use harvest: what a later run replaces', () => {
         {
           at: at(9),
           session: 'aaaaaaaa',
+          platform: 'claude',
           by: 'subagent',
           how: 'read',
           skill: 'reason',
@@ -437,7 +468,7 @@ describe('skill-use harvest: what it refuses', () => {
     const result = await run(harness(estateFiles()), ['harvest']);
 
     expect(result.exitCode).toBe(1);
-    expect(result.stderr).toContain('session-records directory does not exist');
+    expect(result.stderr).toContain('no session-records directory exists');
     expect(outputOf(result)).not.toContain(HOME);
   });
 

@@ -1,9 +1,10 @@
-import type { Dirent } from 'node:fs';
+import { createReadStream, type Dirent } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 
 import { nodeArcMetricsFileSystem } from '../arc-metrics/file-system-node.js';
 
 import type { SkillUseFileSystem } from './file-system.js';
+import { nodeZstdDecompressor, zstdLines, type MakeDecompressor } from './zstd-text.js';
 
 /**
  * Production read seam for the `skill-use` topic: the only file in the topic
@@ -13,15 +14,29 @@ import type { SkillUseFileSystem } from './file-system.js';
  * Lines are streamed by the `arc-metrics` adapter, which reads the same
  * vendor records and splits on the newline alone (`node:readline` also splits
  * on two characters JSON leaves unescaped, and so tears the entries that hold
- * them). A directory or file that is not there answers `undefined`, per the
- * seam's contract; any other failure propagates.
+ * them). A file named `.zst` is decompressed as it is read, and split the
+ * same way (`zstd-text.ts`): Codex compresses its older records in place. On
+ * a runtime with no zstd the seam says it reads no compressed file, and a
+ * reader leaves those out and counts them. A directory or file that is not
+ * there answers `undefined`, per the seam's contract; any other failure
+ * propagates.
  */
-export const nodeSkillUseFileSystem: SkillUseFileSystem = {
-  listDirectories: (directory) => namesIn(directory, (entry) => entry.isDirectory()),
-  listFiles: (directory) => namesIn(directory, (entry) => entry.isFile()),
-  readLines: (absolutePath) => nodeArcMetricsFileSystem.readLines(absolutePath),
-  readText: (absolutePath) => readFile(absolutePath, 'utf8').catch(undefinedWhenAbsent),
-};
+export const nodeSkillUseFileSystem: SkillUseFileSystem = fileSystemOver(nodeZstdDecompressor);
+
+function fileSystemOver(decompressor: MakeDecompressor | undefined): SkillUseFileSystem {
+  return {
+    readsCompressed: decompressor !== undefined,
+    listDirectories: (directory) => namesIn(directory, (entry) => entry.isDirectory()),
+    listFiles: (directory) => namesIn(directory, (entry) => entry.isFile()),
+    readLines: (absolutePath) =>
+      decompressor !== undefined && absolutePath.endsWith(COMPRESSED_SUFFIX)
+        ? zstdLines(createReadStream(absolutePath), decompressor)
+        : nodeArcMetricsFileSystem.readLines(absolutePath),
+    readText: (absolutePath) => readFile(absolutePath, 'utf8').catch(undefinedWhenAbsent),
+  };
+}
+
+const COMPRESSED_SUFFIX = '.zst';
 
 async function namesIn(
   directory: string,

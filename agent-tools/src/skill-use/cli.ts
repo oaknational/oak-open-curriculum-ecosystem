@@ -2,9 +2,9 @@
  * Composition root for the `skill-use` topic.
  *
  * @remarks
- * The vendor's session records in, each skill's use log out (`harvest`); the
- * logs in, counts out (`report`). Parses argv, resolves the checkout and the
- * session-records directory, runs the command over the seams, and translates
+ * The platforms' session records in (Claude Code's and Codex's), each
+ * skill's use log out (`harvest`); the logs in, counts out (`report`).
+ * Parses argv, resolves the checkout and the session-records directories, runs the command over the seams, and translates
  * every outcome into an exit code. No throw escapes (ADR-088).
  *
  * The skills read and the logs written are always the repository's primary
@@ -20,9 +20,10 @@
  * `--repo-root` names a root that is not the primary checkout git lists, or
  * git cannot say, the named root stands alone.
  *
- * The session records lie under the home directory, in a folder named for
- * the checkout's path, so neither a record's path nor a project folder's name
- * is ever printed: both name the account. What is printed is counts, skill
+ * The session records lie under the home directory (Claude Code's in a
+ * folder named for the checkout's path, Codex's in its home), so neither a
+ * record's path nor a project folder's name is ever printed: both name the
+ * account. What is printed is counts, skill
  * names, repository-relative paths and error codes.
  *
  * @packageDocumentation
@@ -46,7 +47,7 @@ import { readUseReport } from './report-read.js';
 export interface SkillUseCliInput {
   readonly argv: readonly string[];
   readonly cwd: string;
-  readonly env: { readonly HOME?: string };
+  readonly env: { readonly HOME?: string; readonly CODEX_HOME?: string };
   /**
    * Lists the repository's checkouts, from git: the primary one first. Never
    * called for help or a usage error. It may throw; a throw is a failed run
@@ -118,7 +119,12 @@ async function runHarvest(
     return UNRESOLVED_CHECKOUT;
   }
   const outcome = await harvest(
-    { ...checkouts, projectsDir, dryRun: options.dryRun },
+    {
+      ...checkouts,
+      projectsDir,
+      codexDir: codexDirOf(input, options.codexDir),
+      dryRun: options.dryRun,
+    },
     { fs: input.fs ?? nodeSkillUseFileSystem, sink: input.sink ?? nodeLogSink },
   );
   if (!outcome.ok) {
@@ -183,13 +189,29 @@ function listedCheckouts(input: SkillUseCliInput): readonly string[] | undefined
   }
 }
 
-/** The session-records directory: the one named, or the vendor's under the home directory. */
+/** Claude Code's session-records directory: the one named, or the vendor's under the home directory. */
 function projectsDirOf(input: SkillUseCliInput, named: string | undefined): string | undefined {
   if (named !== undefined) {
     return (input.resolvePath ?? resolve)(input.cwd, named);
   }
   const home = input.env.HOME;
   return home === undefined || home.length === 0 ? undefined : `${home}/.claude/projects`;
+}
+
+/**
+ * The Codex home: the one named, or `$CODEX_HOME`, or the vendor's under the
+ * home directory; `undefined` when none of those says where it is, which
+ * leaves the run with no Codex session.
+ */
+function codexDirOf(input: SkillUseCliInput, named: string | undefined): string | undefined {
+  if (named !== undefined) {
+    return (input.resolvePath ?? resolve)(input.cwd, named);
+  }
+  const { HOME: home, CODEX_HOME: codexHome } = input.env;
+  if (codexHome !== undefined && codexHome.length > 0) {
+    return codexHome;
+  }
+  return home === undefined || home.length === 0 ? undefined : `${home}/.codex`;
 }
 
 /** A caught failure's error code: its message can name a path, so only a code is shown. */
