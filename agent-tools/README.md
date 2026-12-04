@@ -607,9 +607,38 @@ form of this tool did). A `tool_used` grader counts the call, not its outcome, s
 with a trace check that no read under the plugin's `skills/` was refused. Its `input_match` is a regular expression
 over the serialised input, and the Skill tool names a plugin skill `<plugin>:<skill>`, so the indicator is anchored
 with a negative lookahead: `oak-specify` never counts `oak-specify-connection`. And the judge reads only the rubric,
-which carries the expected outcome and the numbered assertions and says when the method's absence is correct. The
-runner's default score threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` and reads pass,
-fail and score from the result, which is the evidence.
+so the rubric for the expected outcome says when the method's absence is correct. The runner's default score
+threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` and reads pass, fail and score from the
+result, which is the evidence.
+
+Each case is judged by one `llm` grader per assertion (`graders/assertion-01.md`, `assertion-02.md`, …, numbered in the
+fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). A judge's result is a majority of
+pass or fail votes with no reason, so one judge over every assertion could not say which assertion failed. Every
+grader carries weight 1: the runner scores a run as the weight of its passed scored graders over the weight of all of
+them and passes it only at a score of 1 (read from the binary of runner 2.1.336), so a run passes only when every
+assertion, the expected outcome and the readable check hold. The tool reads the same verdict from the graders, lists
+every run that did not pass in the manifest (`suites[].failures`) and prints one line for each under its suite, the
+arm named so a baseline failure reads as one:
+
+```text
+cases: 3 cases, ablation with-without, USD 1.20, failed runs 2
+  FAIL case-01 with run 2: assertions 2, 4; expected-outcome
+  FAIL case-01 without run 1: assertion 3
+```
+
+The verdict is the scored graders' alone, as the runner's is. A run that reached its turn limit after every scored
+grader passed carries an error and is still a pass: it is listed under `suites[].notes` and printed as
+`NOTE trigger-04-fires with run 1: passed, with error: …`, never as a failure. A judge with no verdict is told apart
+from one that failed and still stops the run passing: the judges the runner skipped at the cost ceiling, and any
+grader whose pass is recorded as null, read `not judged (cost ceiling): assertions 1, 2, expected-outcome` or
+`not judged: assertion 2`; a run with no judge, such as a trigger example, is decided by its scored graders whatever
+the ceiling skipped. A run whose recorded pass differs from what its graders show says so.
+
+The expected outcome is judged on its own for every case, including a case whose expected outcome is that the method
+is correctly not applied, which the one combined judge was told to decide by the assertions alone. Pass rates and
+scores are therefore not like-for-like with results retained under a manifest `schema_version` before 1.4.0. Such a
+result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
+grader, the assertion is not recorded)`.
 
 Examples:
 

@@ -65,6 +65,8 @@ const manifestSuitesSchema = z.array(
     cases: z.array(z.string()),
     ran: z.array(z.string()),
     command: z.array(z.string()),
+    failures: z.array(z.unknown()),
+    notes: z.array(z.unknown()),
   }),
 );
 
@@ -224,6 +226,74 @@ describe('runSkillEvals', () => {
     expect(suites[1]?.command).toContain('none');
     expect(suites.every((suite) => suite.command.every((arg) => !arg.includes(PLUGIN)))).toBe(true);
     expect(h.removed).toEqual([SCAFFOLD, SCAFFOLD, PLUGIN]);
+  });
+
+  describe('the verdicts it reads from the result', () => {
+    it('records each failed run in the manifest beside its suite, the failed assertion by number', () => {
+      const h = harness(0, ['assertion-01', 'expected-outcome']);
+      const summary = unwrapOrThrow(runSkillEvals(options, h.seams));
+      const failure = {
+        caseName: 'case-01',
+        arm: 'with',
+        run: 1,
+        assertions: [1],
+        graders: ['expected-outcome'],
+        unjudgedAssertions: [],
+        unjudgedGraders: [],
+        costCeiling: false,
+        scored: 3,
+        error: null,
+        runnerPassed: false,
+      };
+      expect(summary.suites.map((suite) => suite.failures)).toEqual([[failure], []]);
+      const manifest = manifestOf(h.files);
+      const suites = manifestSuitesSchema.parse(getJsonValue(manifest, 'suites'));
+      expect(suites.map((suite) => suite.failures)).toEqual([[failure], []]);
+      expect(getJsonValue(manifest, 'schema_version')).toBe('1.4.0');
+    });
+
+    it('records a run that passed with an error as a note beside its suite, never as a failure', () => {
+      const h = harness(0, [], 'exit 1: Reached maximum number of turns (4)');
+      unwrapOrThrow(runSkillEvals({ ...options, suite: 'triggers' }, h.seams));
+      const suites = manifestSuitesSchema.parse(getJsonValue(manifestOf(h.files), 'suites'));
+      expect(suites.map((suite) => [suite.failures, suite.notes])).toEqual([
+        [
+          [],
+          [
+            {
+              caseName: 'trigger-01-fires',
+              arm: 'with',
+              run: 1,
+              error: 'exit 1: Reached maximum number of turns (4)',
+            },
+          ],
+        ],
+      ]);
+    });
+
+    it('scrubs machine-local paths from the error of a failed run and of a noted run before the manifest carries it', () => {
+      // A fixture home directory, composed as the evidence tests compose theirs, so no literal is carried.
+      const fixtureHome = ['', 'fixture', 'home', 'x'].join('/');
+      const error = `launch failed in ${PLUGIN}/evals and ${SCAFFOLD}/out; see ${fixtureHome}/log`;
+      const h = harness(0, ['assertion-01'], error);
+      unwrapOrThrow(runSkillEvals(options, h.seams));
+      const scrubbed = `launch failed in <plugin>/evals and <scaffold>/out; see ${['', 'fixture', 'home', '<user>', 'log'].join('/')}`;
+      const errorsSchema = z.array(z.object({ error: z.string() }));
+      const suites = manifestSuitesSchema.parse(getJsonValue(manifestOf(h.files), 'suites'));
+      expect(
+        suites.map((suite) => [
+          errorsSchema.parse(suite.failures).map((failure) => failure.error),
+          errorsSchema.parse(suite.notes).map((note) => note.error),
+        ]),
+      ).toEqual([
+        [[scrubbed], []],
+        [[], [scrubbed]],
+      ]);
+      const manifestText = h.files.get(`${OUT}/manifest.json`) ?? '';
+      expect(manifestText).not.toContain(PLUGIN);
+      expect(manifestText).not.toContain(SCAFFOLD);
+      expect(manifestText).not.toContain(fixtureHome);
+    });
   });
 
   it('accepts the skill directory with a leading ./ or a trailing slash, and records it normalised', () => {

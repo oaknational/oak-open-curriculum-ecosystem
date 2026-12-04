@@ -28,7 +28,12 @@ import { parseWithSchema } from '../core/schema-parse.js';
  * @packageDocumentation
  */
 
-const graderSchema = z.looseObject({ name: z.string(), passed: z.boolean().nullable().optional() });
+const graderSchema = z.looseObject({
+  name: z.string(),
+  passed: z.boolean().nullable().optional(),
+  withOnly: z.boolean().optional(),
+  scored: z.boolean().optional(),
+});
 
 const runSchema = z.looseObject({
   passed: z.boolean().nullable().optional(),
@@ -37,8 +42,12 @@ const runSchema = z.looseObject({
   costUsd: z.number().optional(),
   error: z.string().nullable().optional(),
   tracePath: z.string().optional(),
+  skippedPaidGraders: z.boolean().optional(),
   graders: z.array(graderSchema).optional(),
 });
+
+/** One run of one arm of a case, as the runner's result records it. */
+export type RunnerRun = z.infer<typeof runSchema>;
 
 const caseSchema = z.looseObject({
   name: z.string(),
