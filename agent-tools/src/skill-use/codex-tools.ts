@@ -164,7 +164,7 @@ function textsOf(content: unknown): readonly string[] {
 
 /** The line after which a call's output is the command's own. */
 const OUTPUT_OPENING = '\nOutput:\n';
-const SCRIPT_FAILED = /^Script failed/u;
+const SCRIPT_FAILED = 'Script failed';
 const PROCESS_FAILED = /Process exited with code (?!0\b)-?\d+/u;
 
 /**
@@ -195,7 +195,7 @@ function commandOutputIn(returned: string): string | undefined {
     return returned;
   }
   const head = returned.slice(0, opening);
-  return SCRIPT_FAILED.test(head) || PROCESS_FAILED.test(head)
+  return head.startsWith(SCRIPT_FAILED) || PROCESS_FAILED.test(head)
     ? undefined
     : returned.slice(opening + OUTPUT_OPENING.length);
 }
