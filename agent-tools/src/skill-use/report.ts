@@ -55,6 +55,12 @@ interface ReportScope {
 export interface ReportInput {
   /** Each current skill with its log's text; `undefined` where it has no log. */
   readonly logs: readonly { readonly skill: string; readonly text: string | undefined }[];
+  /**
+   * The leaf ids of every current skill; the skills of `logs` when omitted.
+   * A report kept to one skill names the rest here, so a line for another
+   * current skill in an old log is not taken for a line with no skill.
+   */
+  readonly currentSkills?: readonly string[];
   /** Each log whose folder holds no skill now, by that folder below the skills root. */
   readonly retiredLogs: readonly { readonly relativeDir: string; readonly text: string }[];
   readonly scope: ReportScope;
@@ -66,7 +72,7 @@ export interface UseReport {
   readonly rows: readonly UseRow[];
   /** The skills with no line in scope, in name order. */
   readonly skillsWithNoLine: readonly string[];
-  /** The logs whose folder holds no skill now, in folder order. */
+  /** The logs whose folder holds no skill now and that hold a line naming no current skill, in folder order, counted over those lines. */
   readonly logsWithNoSkill: readonly UseRow[];
   /** JSON records that are no line this version knows, across every log read. */
   readonly unrecognised: number;
@@ -166,51 +172,73 @@ function inScope(line: UseLine, scope: ReportScope): boolean {
   return scope.since === undefined || line.at.slice(0, scope.since.length) >= scope.since;
 }
 
-/** A log's reading without the records a current skill's log also holds: a use is counted once. */
-function withoutLines(read: LogRead, identities: ReadonlySet<string>): LogRead {
-  return { ...read, lines: read.lines.filter((line) => !identities.has(identityOf(line))) };
+/** A log read, with the name it is reported under. */
+interface NamedLog {
+  readonly name: string;
+  readonly read: LogRead;
+}
+
+/** The lines, each record once: the first of a record is the one kept. */
+function oncePerRecord(lines: readonly UseLine[]): readonly UseLine[] {
+  return [...new Map([...lines].reverse().map((line) => [identityOf(line), line])).values()];
+}
+
+function rowOf(name: string, lines: readonly UseLine[], scope: ReportScope): UseRow | undefined {
+  const inside = lines.filter((line) => inScope(line, scope));
+  return inside.length === 0 ? undefined : { name, counts: countUse(inside) };
+}
+
+function isRow(row: UseRow | undefined): row is UseRow {
+  return row !== undefined;
 }
 
 /**
  * Build the report.
  *
- * @param input - The logs' texts and the scope.
+ * @remarks
+ * A skill's row counts the lines of its own log and the lines naming it in
+ * any log that is no current skill's: a skill that moved leaves lines in the
+ * log at its old folder, and they are its use. Each record is counted once.
+ * A log with no skill is listed for the lines that name no current skill.
+ *
+ * @param input - The logs' texts, the current skills and the scope.
  * @returns The rows, the skills with no line in scope, the logs with no
  *   skill, and how many lines were not read.
  */
 export function buildUseReport(input: ReportInput): UseReport {
-  const currentLogs = input.logs.map((log) => ({
-    name: log.skill,
-    retired: false,
-    read: readLog(log.text ?? ''),
-  }));
-  const inCurrentLogs = new Set(
-    currentLogs.flatMap((log) => log.read.lines.map((line) => identityOf(line))),
+  const byName = (left: NamedLog, right: NamedLog): number => compareText(left.name, right.name);
+  const current: readonly NamedLog[] = input.logs
+    .map((log) => ({ name: log.skill, read: readLog(log.text ?? '') }))
+    .sort(byName);
+  const old: readonly NamedLog[] = input.retiredLogs
+    .map((log) => ({ name: log.relativeDir, read: readLog(log.text) }))
+    .sort(byName);
+  const currentSkills = new Set(input.currentSkills ?? current.map((log) => log.name));
+  const leftBehind = old.flatMap((log) => log.read.lines);
+  const rows = current.map((log) =>
+    rowOf(
+      log.name,
+      oncePerRecord([...log.read.lines, ...leftBehind.filter((line) => line.skill === log.name)]),
+      input.scope,
+    ),
   );
-  const named = [
-    ...currentLogs,
-    ...input.retiredLogs.map((log) => ({
-      name: log.relativeDir,
-      retired: true,
-      read: withoutLines(readLog(log.text), inCurrentLogs),
-    })),
-  ]
+  const orphaned = old
     .map((log) => ({
-      ...log,
-      inScope: log.read.lines.filter((line) => inScope(line, input.scope)),
+      name: log.name,
+      lines: log.read.lines.filter((line) => !currentSkills.has(line.skill)),
     }))
-    .sort((left, right) => compareText(left.name, right.name));
-  const current = named.filter((log) => !log.retired);
+    .filter((log) => log.lines.length > 0);
   return {
-    rows: current
-      .filter((log) => log.inScope.length > 0)
-      .map((log) => ({ name: log.name, counts: countUse(log.inScope) })),
-    skillsWithNoLine: current.filter((log) => log.inScope.length === 0).map((log) => log.name),
-    logsWithNoSkill: named
-      .filter((log) => log.retired)
-      .map((log) => ({ name: log.name, counts: countUse(log.inScope) })),
-    unrecognised: sum(named.map((log) => log.read.unrecognised)),
-    unreadable: sum(named.map((log) => log.read.unreadable)),
+    rows: rows.filter(isRow),
+    skillsWithNoLine: current
+      .filter((_, index) => rows[index] === undefined)
+      .map((log) => log.name),
+    logsWithNoSkill: orphaned.map((log) => ({
+      name: log.name,
+      counts: countUse(log.lines.filter((line) => inScope(line, input.scope))),
+    })),
+    unrecognised: sum([...current, ...old].map((log) => log.read.unrecognised)),
+    unreadable: sum([...current, ...old].map((log) => log.read.unreadable)),
   };
 }
 

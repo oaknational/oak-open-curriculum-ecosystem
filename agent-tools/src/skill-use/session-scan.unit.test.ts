@@ -159,6 +159,61 @@ describe('scanSessionRecord: what the owner asked for', () => {
     ]);
   });
 
+  it('reads a prompt sent with an image, whose content is blocks, by its text blocks', async () => {
+    const { events, ownerPrompts } = await scan([
+      {
+        type: 'user',
+        timestamp: at(1),
+        origin: { kind: 'human' },
+        message: {
+          content: [
+            { type: 'image', source: { type: 'base64', data: 'AAAA' } },
+            { type: 'text', text: 'what does this show?' },
+            { type: 'text', text: 'apply /ex-reason to it' },
+          ],
+        },
+      },
+    ]);
+
+    expect(events.map((event) => [event.by, event.how, event.skill])).toEqual([
+      ['owner', 'mention', 'reason'],
+    ]);
+    expect(ownerPrompts).toBe(1);
+  });
+
+  it('reads a prompt the owner sent while a turn ran, kept as a queued command, as an owner prompt', async () => {
+    const queued = (n: number, commandMode: string, kind: string): unknown => ({
+      type: 'attachment',
+      timestamp: at(n),
+      attachment: {
+        type: 'queued_command',
+        commandMode,
+        origin: { kind },
+        prompt: 'and use /ex-plan',
+      },
+    });
+
+    const { events, ownerPrompts, ownerLines } = await scan([
+      owner(1, 'start', 'p-1'),
+      queued(2, 'prompt', 'human'),
+      queued(3, 'task-notification', 'human'),
+      queued(4, 'prompt', 'task-notification'),
+    ]);
+
+    expect(events).toEqual([
+      {
+        at: at(2),
+        session: SESSION,
+        by: 'owner',
+        how: 'mention',
+        skill: 'plan',
+        when: 'later',
+        text_read: false,
+      },
+    ]);
+    expect([ownerPrompts, ownerLines]).toEqual([2, 2]);
+  });
+
   it('passes over a prompt the owner did not type', async () => {
     const { events, ownerPrompts } = await scan([
       {
@@ -323,6 +378,36 @@ describe('scanSessionRecord: what the agent did', () => {
 });
 
 describe('scanSessionRecord: whether the text was read', () => {
+  it.each([
+    ['counts its lines', `wc -l ${REASON_TEXT}`, false],
+    ['lists it', `ls -la ${REASON_TEXT}`, false],
+    [
+      'searches it and prints the head of the matches',
+      `grep -n Use ${REASON_TEXT} | head -5`,
+      false,
+    ],
+    ['prints it', `cat ${REASON_TEXT}`, true],
+    [
+      'prints part of it after another command',
+      `cd /work/primary && sed -n 1,40p ${REASON_TEXT}`,
+      true,
+    ],
+    ['prints it through a program named by its path', `/usr/bin/head -20 ${REASON_TEXT}`, true],
+  ])(
+    'a shell command that %s is a shell line, and a read of the text only when it prints it',
+    async (_what, command, read) => {
+      const scanned = await scan([
+        owner(1, typedCommand('ex-reason')),
+        assistant(2, shell('t1', command)),
+      ]);
+
+      expect(scanned.events.map((event) => [event.how, event.text_read])).toEqual([
+        ['command', read],
+        ['shell', undefined],
+      ]);
+    },
+  );
+
   it('holds for an ask and a call when the agent reads the text later in the turn', async () => {
     const scanned = await scan([
       owner(1, typedCommand('ex-reason')),
@@ -360,11 +445,36 @@ describe('scanSessionRecord: whether the text was read', () => {
     ]);
   });
 
-  it("does not hold for a read made after the owner's next prompt", async () => {
+  it("holds for a read made after the owner's next prompt, in the same stretch of the session", async () => {
+    const scanned = await scan([
+      owner(1, typedCommand('ex-reason'), 'p-1'),
+      assistant(2, call('t0', 'ex-reason')),
+      {
+        type: 'attachment',
+        timestamp: at(3),
+        attachment: {
+          type: 'queued_command',
+          commandMode: 'prompt',
+          origin: { kind: 'human' },
+          prompt: 'one more thing',
+        },
+      },
+      owner(4, 'something else', 'p-2'),
+      assistant(5, read('t1', REASON_TEXT)),
+    ]);
+
+    expect(textRead(scanned)).toEqual([
+      [at(1), 'owner', true],
+      [at(2), 'agent', true],
+    ]);
+  });
+
+  it('does not hold when a compaction lies between the ask and the read, whatever prompts lie between', async () => {
     const scanned = await scan([
       owner(1, typedCommand('ex-reason'), 'p-1'),
       owner(2, 'something else', 'p-2'),
-      assistant(3, read('t1', REASON_TEXT)),
+      compaction(3),
+      assistant(4, read('t1', REASON_TEXT)),
     ]);
 
     expect(textRead(scanned)).toEqual([[at(1), 'owner', false]]);

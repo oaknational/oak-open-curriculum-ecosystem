@@ -20,7 +20,9 @@
  * it still walks into none of them. The name is therefore reserved under the
  * skills root: a concern whose only member was a skill called `logs` would
  * be read as a retired log. Git ignores `logs/` throughout this repository,
- * so such a skill could not be tracked here in any case.
+ * so such a skill could not be tracked here in any case. For the same
+ * reason a `logs` directory beside other child directories is passed over:
+ * it is the log a flat skill kept when it became a concern.
  *
  * One root entry is not a skill and not a concern: the shared references
  * folder (`references/`), which holds documents that several skills read.
@@ -119,7 +121,11 @@ async function walkNode(
     return;
   }
   for (const child of children) {
-    await walkNode(probe, handlers, `${relativeDir}/${child}`, tier + 1);
+    // A former flat skill that became a concern keeps its use log; the
+    // reserved name beside other children is that log, never a member.
+    if (child !== SKILL_LOGS_DIRECTORY) {
+      await walkNode(probe, handlers, `${relativeDir}/${child}`, tier + 1);
+    }
   }
 }
 

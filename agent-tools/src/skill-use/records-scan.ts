@@ -5,17 +5,18 @@
  * The vendor keeps a project folder per working directory, named for it: a
  * session's record is `<project folder>/<session id>.jsonl`, and its
  * sub-agents' records are `<project folder>/<session id>/subagents/*.jsonl`.
- * A repository's sessions therefore lie in the folder named for its primary
- * checkout and in every folder named for a directory below it (a worktree):
- * the folders whose name is the primary checkout's key, or starts with that
- * key and a hyphen.
+ * A repository's checkouts are its primary checkout and its other worktrees,
+ * inside the primary checkout or beside it. Its sessions therefore lie, for
+ * each checkout, in the folder named for it and in every folder named for a
+ * directory below it: the folders whose name is a checkout's key, or starts
+ * with that key and a hyphen.
  *
  * A folder's name does not settle it: a sibling directory whose name starts
- * with the checkout's (`<checkout>-fork`, `<checkout>.bak`) has a folder name
- * of the same form. So a session is kept only when it was launched in the
- * primary checkout or below it: the first working directory its main record
- * names (or, where a session has no main record, its first sub-agent
- * record's) is the checkout or inside it. A session launched there that
+ * with a checkout's (`<checkout>-fork`, `<checkout>.bak`) has a folder name
+ * of the same form. So a session is kept only when it was launched in a
+ * checkout or below one: the first working directory its main record names
+ * (or, where a session has no main record, its first sub-agent record's) is
+ * a checkout or inside one. A session launched there that
  * later worked elsewhere is kept whole. A session launched elsewhere, one
  * whose record names no working directory, and one whose name is no session
  * id are passed over and counted. The working directory is compared and
@@ -44,10 +45,8 @@ import type { SkillPopulation } from './skill-population.js';
 export interface RecordsScanInput {
   /** Absolute path of the vendor's session-records directory. */
   readonly projectsDir: string;
-  /** The name of the project folder for the primary checkout. */
-  readonly projectKey: string;
-  /** Absolute path of the primary checkout, as a session record names a working directory. */
-  readonly repoRoot: string;
+  /** Absolute path of every checkout of the repository, as a session record names a working directory. */
+  readonly roots: readonly string[];
   readonly population: SkillPopulation;
   readonly fs: SkillUseFileSystem;
 }
@@ -111,7 +110,7 @@ type SessionOutcome =
  *   directory does not exist.
  */
 export async function scanRecords(input: RecordsScanInput): Promise<RecordsScan | undefined> {
-  const folders = await projectFolders(input.fs, input.projectsDir, input.projectKey);
+  const folders = await projectFolders(input.fs, input.projectsDir, input.roots);
   if (folders === undefined) {
     return undefined;
   }
@@ -185,7 +184,7 @@ async function scanSession(
       { population: input.population, session: sessionKey, subagentRecord: file.subagentRecord },
       input.fs.readLines(file.path),
     );
-    if (records.length === 0 && !isInside(input.repoRoot, scan.cwd)) {
+    if (records.length === 0 && !isInside(input.roots, scan.cwd)) {
       return { kind: scan.cwd === undefined ? 'passed-over' : 'elsewhere' };
     }
     records.push({ sessionId: session.sessionId, sessionKey, scan, ...file });
@@ -193,9 +192,9 @@ async function scanSession(
   return { kind: 'scanned', records };
 }
 
-/** Whether a working directory is the checkout or lies inside it. */
-function isInside(repoRoot: string, cwd: string | undefined): boolean {
-  return cwd !== undefined && (cwd === repoRoot || cwd.startsWith(`${repoRoot}/`));
+/** Whether a working directory is one of the checkouts or lies inside one. */
+function isInside(roots: readonly string[], cwd: string | undefined): boolean {
+  return cwd !== undefined && roots.some((root) => cwd === root || cwd.startsWith(`${root}/`));
 }
 
 /** Every session's lines, each session's read and shell lines marked by what that session edited. */

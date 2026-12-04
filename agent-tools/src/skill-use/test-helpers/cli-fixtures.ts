@@ -89,20 +89,21 @@ export function standardFiles(): [string, string][] {
   ];
 }
 
-/** A resolver that fails the test's run if the CLI asks git for the primary checkout. */
-export const neverResolved = (): string => {
-  throw new Error(`git was asked for the primary checkout of ${WORKTREE}`);
+/** A resolver that fails as git does outside a repository, naming a path the run must not print. */
+export const neverResolved = (): readonly string[] => {
+  throw new Error(`git was asked for the checkouts of ${WORKTREE}`);
 };
 
 /** What a test may change about a run. */
 export interface RunOverrides {
   readonly env?: { readonly HOME?: string };
-  readonly resolvePrimaryCheckout?: () => string;
+  /** The repository's checkouts as git lists them: the primary one first. */
+  readonly resolveCheckouts?: () => readonly string[];
 }
 
 /**
  * Run the CLI from the worktree, over a harness, with git answering that the
- * primary checkout is the tests' repository.
+ * tests' repository is the primary checkout and the only one listed.
  *
  * @param made - The harness whose seams the run uses.
  * @param argv - The topic's arguments.
@@ -118,7 +119,7 @@ export function run(
     argv,
     cwd: WORKTREE,
     env: overrides.env ?? { HOME },
-    resolvePrimaryCheckout: overrides.resolvePrimaryCheckout ?? (() => REPO),
+    resolveCheckouts: overrides.resolveCheckouts ?? (() => [REPO]),
     resolvePath: (from, to) => (to.startsWith('/') ? to : `${from}/${to}`),
     fs: made.fs,
     sink: made.sink,

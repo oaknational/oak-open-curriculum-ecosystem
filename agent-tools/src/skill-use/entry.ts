@@ -32,6 +32,16 @@ const entrySchema = z.object({
   /** Who the record says sent a prompt: `human`, `peer`, `task-notification`, and others. */
   origin: z.object({ kind: z.string().optional() }).optional(),
   message: z.object({ content: z.unknown().optional() }).optional(),
+  /** On an attachment entry: what is attached. A `queued_command` is a message a running turn absorbed. */
+  attachment: z
+    .object({
+      type: z.string().optional(),
+      /** How a queued command was entered: `prompt`, `task-notification`, and others. */
+      commandMode: z.string().optional(),
+      prompt: z.unknown().optional(),
+      origin: z.object({ kind: z.string().optional() }).optional(),
+    })
+    .optional(),
 });
 
 /** One session-record entry, narrowed to the fields the scan reads. */
@@ -62,18 +72,59 @@ export function parseEntry(line: string): Entry | undefined {
  *
  * @param entry - A parsed entry.
  * @returns The prompt's text when the entry is a user entry of human origin
- *   with text content that is neither a meta entry, a compaction summary nor a
- *   sub-agent's; otherwise `undefined`.
+ *   whose content is text or holds text blocks, or a prompt-mode queued
+ *   command of human origin, and is neither a meta entry, a compaction
+ *   summary nor a sub-agent's; otherwise `undefined`.
  */
 export function ownerPromptText(entry: Entry): string | undefined {
-  if (entry.type !== 'user' || entry.origin?.kind !== 'human') {
-    return undefined;
-  }
   if (isSetAside(entry)) {
     return undefined;
   }
-  const content = entry.message?.content;
-  return typeof content === 'string' ? content : undefined;
+  if (entry.type === 'user' && entry.origin?.kind === OWNER_ORIGIN) {
+    return textOf(entry.message?.content);
+  }
+  return queuedOwnerPrompt(entry);
+}
+
+const OWNER_ORIGIN = 'human';
+
+/**
+ * The text of a prompt the owner sent while a turn was running. The vendor
+ * records it as a `queued_command` attachment and never as a user entry; it
+ * is the owner's when it was entered as a prompt and is attributed to them.
+ * The same reading as `arc-metrics/owner-messages.ts` makes of these
+ * attachments, whose predicate is private to that module.
+ */
+function queuedOwnerPrompt(entry: Entry): string | undefined {
+  const attachment = entry.attachment;
+  if (attachment?.type !== 'queued_command' || attachment.commandMode !== 'prompt') {
+    return undefined;
+  }
+  return attachment.origin?.kind === OWNER_ORIGIN ? textOf(attachment.prompt) : undefined;
+}
+
+const textBlockSchema = z.object({ type: z.literal('text'), text: z.string() });
+
+/**
+ * The text of a message's content: the content when it is text, and the text
+ * blocks joined, a line each, when it is blocks (a prompt sent with an image
+ * is one). Blocks with no text among them, a tool's results say, are no text.
+ */
+function textOf(content: unknown): string | undefined {
+  if (typeof content === 'string') {
+    return content;
+  }
+  if (!Array.isArray(content)) {
+    return undefined;
+  }
+  const texts: string[] = [];
+  for (const block of content) {
+    const parsed = textBlockSchema.safeParse(block);
+    if (parsed.success) {
+      texts.push(parsed.data.text);
+    }
+  }
+  return texts.length === 0 ? undefined : texts.join('\n');
 }
 
 /** Whether a user entry is one the owner did not type: a meta entry, a compaction summary or a sub-agent's. */

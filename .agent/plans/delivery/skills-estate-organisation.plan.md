@@ -801,6 +801,19 @@ counts a typed line once. A second hand count on that rule matches the
 tool on every figure in the first two rows below, which now carry the
 corrected figures.
 
+Corrected again the same day, after the first pull request's review. The
+hand count and the tool both missed prompts the owner typed while a turn
+was running, which the platform records as queued attachments and not as
+user entries: 171 more prompts. Both also counted any shell command that
+named a skill's path as a read of its text. With queued prompts counted,
+with a shell command counting as a read only when it prints the file, and
+with the read looked for across the whole stretch between compactions,
+the tool's figures for the six are: asks 58, 53, 46, 37, 15 and 14 (223),
+and asks with the skill's own text not opened in that stretch 21, 18, 15,
+12, 9 and 9 (84). The bracketed figures in the table were not recounted
+on these rules. The figures in the table are kept as the first pass made
+them; the tool's report is the figure to quote.
+
 | Finding | Evidence |
 | --- | --- |
 | The owner asks for the thinking skills more often than the session reaches for them | `metacognition`: 40 asks by the owner, 17 calls on the session's own initiative. `reason`: 35 and 17. `concept-exploration`: 30 and 11. `free-play`: 21 and 10. `proportionality`: 11 and 8. `user-value`: 11 and 3 |

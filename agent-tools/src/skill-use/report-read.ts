@@ -59,17 +59,21 @@ export async function readUseReport(
   for (const skill of skills) {
     logs.push({ skill: skill.id, text: await readLog(request.repoRoot, skill.relativeDir, fs) });
   }
-  const retiredLogs =
-    request.skill === undefined
-      ? await findStrayLogs(request.repoRoot, estate.value.skills, fs)
-      : [];
+  const retiredLogs = await findStrayLogs(request.repoRoot, estate.value.skills, fs);
   const scope = scopeOf(request);
+  const report = buildUseReport({
+    logs,
+    currentSkills: estate.value.skills.map((skill) => skill.id),
+    retiredLogs,
+    scope,
+  });
   return {
     ok: true,
     view: {
       scope,
       skills: skills.length,
-      report: buildUseReport({ logs, retiredLogs, scope }),
+      // A report kept to one skill lists no log with no skill.
+      report: request.skill === undefined ? report : { ...report, logsWithNoSkill: [] },
     },
   };
 }

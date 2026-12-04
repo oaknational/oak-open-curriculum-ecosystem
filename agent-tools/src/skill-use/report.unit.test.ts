@@ -144,7 +144,7 @@ describe('buildUseReport', () => {
     ]);
   });
 
-  it('lists a log whose folder holds no skill now apart, by its folder', () => {
+  it('lists a log whose folder holds no skill now apart, by its folder, when it holds a line', () => {
     const report = buildUseReport({
       logs: [],
       retiredLogs: [
@@ -155,25 +155,44 @@ describe('buildUseReport', () => {
     });
 
     expect(report.logsWithNoSkill).toEqual([
-      { name: 'emptied', counts: NOTHING },
       { name: 'thinking/renamed-away', counts: { ...NOTHING, ownerAsks: 1 } },
     ]);
     expect(report.rows).toEqual([]);
   });
 
-  it('counts a use once when the log a skill left behind still holds the record', () => {
+  it("counts the lines a moved skill left in its old log in the skill's own row, each record once", () => {
     const moved = ask();
     const onlyThere = ask({ session: 'bbbbbbbb' });
+    const gone = ask({ skill: 'retired' });
 
     const report = buildUseReport({
-      logs: [{ skill: 'reason', text: logOf(moved) }],
-      retiredLogs: [{ relativeDir: 'cognition/reason', text: logOf(moved, onlyThere) }],
+      logs: [
+        { skill: 'reason', text: logOf(moved) },
+        { skill: 'plan', text: undefined },
+      ],
+      currentSkills: ['plan', 'reason'],
+      retiredLogs: [{ relativeDir: 'cognition/reason', text: logOf(moved, onlyThere, gone) }],
       scope: {},
     });
 
-    expect(report.rows).toEqual([{ name: 'reason', counts: { ...NOTHING, ownerAsks: 1 } }]);
+    expect(report.rows).toEqual([{ name: 'reason', counts: { ...NOTHING, ownerAsks: 2 } }]);
     expect(report.logsWithNoSkill).toEqual([
       { name: 'cognition/reason', counts: { ...NOTHING, ownerAsks: 1 } },
+    ]);
+  });
+
+  it("keeps an old log's lines for a current skill the report was not asked about out of every row", () => {
+    const report = buildUseReport({
+      logs: [{ skill: 'plan', text: undefined }],
+      currentSkills: ['plan', 'reason'],
+      retiredLogs: [{ relativeDir: 'cognition/reason', text: logOf(ask()) }],
+      scope: {},
+    });
+
+    expect([report.rows, report.logsWithNoSkill, report.skillsWithNoLine]).toEqual([
+      [],
+      [],
+      ['plan'],
     ]);
   });
 

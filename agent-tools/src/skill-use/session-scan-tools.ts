@@ -4,8 +4,10 @@
  *
  * @remarks
  * The main agent's call waits for its turn to close, when whether the skill's
- * text was read is decided (see `session-scan-state.ts`); its reads count
- * towards that. A sub-agent's calls and reads are lines at once, with nothing
+ * text was read is decided (see `session-scan-state.ts`). Its reads count
+ * towards that, and so does a shell command that prints the text (`cat`,
+ * `head` and the like); a shell command that only names the path is a
+ * `shell` line and no read. A sub-agent's calls and reads are lines at once, with nothing
  * derived, and its reads serve no one's ask. An edit is no line: it marks the
  * skill as one the record worked on.
  *
@@ -15,7 +17,7 @@
 import type { ToolUse } from './entry.js';
 import type { UseHow } from './log-line.js';
 import { countNotSkillNow, type ScanState } from './session-scan-state.js';
-import { skillNamed, skillsInPaths } from './skill-population.js';
+import { skillNamed, skillsInPaths, skillsPrintedBy } from './skill-population.js';
 
 /**
  * Take one tool call, unless the record has already shown it.
@@ -43,7 +45,9 @@ export function takeToolUse(
     skills.forEach((skill) => state.authored.add(skill));
     return;
   }
-  takeTextUse(state, { at, by, how: use.kind }, skills);
+  // The Read tool always shows the text; a shell command only when it prints it.
+  const shown = use.kind === 'read' ? skills : skillsPrintedBy(state.context.population, use.text);
+  takeTextUse(state, { at, by, how: use.kind }, skills, new Set(shown));
 }
 
 function alreadySeen(state: ScanState, id: string | undefined): boolean {
@@ -76,6 +80,7 @@ function takeTextUse(
   state: ScanState,
   use: { readonly at: string; readonly by: 'agent' | 'subagent'; readonly how: UseHow },
   skills: readonly string[],
+  shown: ReadonlySet<string>,
 ): void {
   for (const skill of skills) {
     state.events.push({
@@ -85,7 +90,7 @@ function takeTextUse(
       how: use.how,
       skill,
     });
-    if (use.by === 'agent') {
+    if (use.by === 'agent' && shown.has(skill)) {
       state.readSinceCompaction.add(skill);
     }
   }

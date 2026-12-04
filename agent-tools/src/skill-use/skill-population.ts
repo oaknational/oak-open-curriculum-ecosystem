@@ -99,6 +99,50 @@ export function skillsInPaths(population: SkillPopulation, text: string): readon
   return [...found];
 }
 
+/**
+ * The programs that print a file's content: a shell command that runs one
+ * over a skill's text put that text in front of the agent.
+ */
+const CONTENT_PRINTERS: ReadonlySet<string> = new Set([
+  'cat',
+  'head',
+  'tail',
+  'sed',
+  'awk',
+  'less',
+  'more',
+  'bat',
+  'nl',
+]);
+
+/** What separates the simple commands of a shell command line. */
+const COMMAND_SEPARATOR = /\|\||&&|[|;&\n]/u;
+
+/**
+ * The skills whose text a shell command prints.
+ *
+ * @remarks
+ * A command that only names a skill's path (`wc -l`, `ls`, `grep`) does not
+ * show the agent the text. One of its simple commands must run a
+ * content-printing program (`cat`, `head`, `tail`, `sed`, `awk`, `less`,
+ * `more`, `bat`, `nl`) and name the path itself.
+ *
+ * @param population - The current skills.
+ * @param command - A shell command line.
+ * @returns Each such skill's id once, in the order met.
+ */
+export function skillsPrintedBy(population: SkillPopulation, command: string): readonly string[] {
+  const found = new Set<string>();
+  for (const simple of command.split(COMMAND_SEPARATOR)) {
+    const words = simple.trim().split(/\s+/u);
+    const program = words.find((word) => !/^\w+=/u.test(word)) ?? '';
+    if (CONTENT_PRINTERS.has(program.slice(program.lastIndexOf('/') + 1))) {
+      skillsInPaths(population, simple).forEach((skill) => found.add(skill));
+    }
+  }
+  return [...found];
+}
+
 /** The skill the first naming segment names, unless the segment after it is not skill text. */
 function skillInSegments(
   population: SkillPopulation,

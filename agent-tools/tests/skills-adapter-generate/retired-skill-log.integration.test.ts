@@ -137,7 +137,7 @@ describe('walkSkillTree over a retired skill log', () => {
     });
   });
 
-  it('walks a folder that holds the log beside a skill as the concern it is', async () => {
+  it('walks a former flat skill that became a concern, passing over the log it kept', async () => {
     const probe = fakeProbe(
       new Map([
         ['', ['fam']],
@@ -150,7 +150,7 @@ describe('walkSkillTree over a retired skill log', () => {
 
     expect(report).toEqual({
       canonicals: ['fam/member'],
-      deadEnds: [`fam/${SKILL_LOGS_DIRECTORY}`],
+      deadEnds: [],
       retiredLogs: [],
     });
   });

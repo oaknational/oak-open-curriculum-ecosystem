@@ -1,5 +1,5 @@
 import { runSkillUseCli } from '../skill-use/cli.js';
-import { primaryCheckoutFromGit } from '../skill-use/primary-checkout.js';
+import { checkoutsFromGit } from '../skill-use/primary-checkout.js';
 import { OutputBuffer } from './agent-tools-cli-topics.js';
 import type { AgentToolsCliInput, AgentToolsCliResult } from './agent-tools-cli-types.js';
 
@@ -23,7 +23,7 @@ export async function runSkillUseTopic(
     argv: args,
     cwd: input.cwd,
     env: input.env,
-    resolvePrimaryCheckout: () => primaryCheckoutFromGit(input.cwd),
+    resolveCheckouts: () => checkoutsFromGit(input.cwd),
     stdout,
     stderr,
   });
