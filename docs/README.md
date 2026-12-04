@@ -33,7 +33,7 @@ last_reviewed: 2026-08-30
 - **Working with AI?** → Start with the canonical
   [shared start-right grounding](../.agent/skills/references/start-right.md),
   or invoke the `oak-start-right-team` platform adapter (`/oak-start-right-team`
-  in Claude Code, Cursor, and Gemini; `$oak-start-right-team` in Codex). Then
+  in Claude Code; `$oak-start-right-team` in Codex). Then
   read [AGENT.md](../.agent/directives/AGENT.md).
 - **Need an optional map of the wider agentic corpus?** → [Agentic Engineering Research Lanes & Hub](../.agent/research/agentic-engineering/README.md) — concept-and-deep-dive hub linking canon, deep dives, research, evidence, reports, and docs surfaces
 - **Architecture source of truth?** → [ADR index](architecture/architectural-decisions/) — Architectural Decision Records define how the system should work

@@ -53,7 +53,6 @@ export const commsSendHelp =
   "the caller's own active claim row named by --claim-id is REQUIRED and supplies the thread " +
   '(PDR-078 §4 / F-73); --in-response-to is rejected) ' +
   '(identity seed: PRACTICE_AGENT_SESSION_ID_CLAUDE, ' +
-  'PRACTICE_AGENT_SESSION_ID_CURSOR, PRACTICE_AGENT_SESSION_ID_GEMINI, ' +
   'PRACTICE_AGENT_SESSION_ID_CODEX, CODEX_THREAD_ID, Antigravity conversationId, ' +
   'or PRACTICE_AGENT_IDENTITY_OVERRIDE)';
 

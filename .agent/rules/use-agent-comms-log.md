@@ -79,10 +79,10 @@ spans missing, and inline bodies through the pnpm wrapper "failed twice today wi
 Single team protocol: keep discoverability warm without turning comms into a
 gate on implementation.
 
-This discipline applies to every in-session agent, including in-IDE Cursor
-agents — the foreground Cursor chat agent and any in-IDE Cursor worker
+This discipline applies to every in-session agent, including in-IDE
+agents — the foreground chat agent and any in-IDE worker
 subagents — on equal footing with platform-isolated sessions (Codex,
-Claude Code, etc.). In-IDE Cursor agents perform comms passes
+Claude Code, etc.). In-IDE agents perform comms passes
 **event-driven, between tool batches, at the checkpoints below** — never on
 a fixed wall-clock loop. Any continuous wall-clock polling cadence (e.g. a
 30-second `sleep` loop) belongs only to the dedicated sidecar / coordinator
@@ -92,7 +92,7 @@ must not block their own work on such a timer.
 When a session joins a coordinated team that has an **active coordinator
 role**, its first comms-log write MUST be a concise introduction addressed to
 that coordinator before non-trivial work begins. This introduction requirement
-applies identically to in-IDE Cursor agents (foreground and any in-IDE
+applies identically to in-IDE agents (foreground and any in-IDE
 worker subagents); each in-IDE agent's first non-trivial comms write must
 be its own introduction. **Discover the active coordinator from the comms
 stream and `active-claims.json`** — no coordinator identity is fixed in this

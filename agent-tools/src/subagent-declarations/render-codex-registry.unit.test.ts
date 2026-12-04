@@ -33,13 +33,13 @@ const CRICKET: FanOutDeclaration = {
   variants: [
     {
       name: 'cricket-low',
-      platforms: ['cursor', 'codex'],
+      platforms: ['claude', 'codex'],
       description: 'Fast low-effort check.',
       codex: { model: 'gpt-x', effort: 'low' },
     },
     {
       name: 'cricket-high',
-      platforms: ['cursor', 'claude'],
+      platforms: ['claude'],
       description: 'Fast high-effort check.',
     },
   ],

@@ -1,6 +1,0 @@
----
-description: Consolidate duplicated shapes when the second consumer appears.
-alwaysApply: true
----
-
-Read and follow `.agent/rules/consolidate-at-second-consumer.md`.

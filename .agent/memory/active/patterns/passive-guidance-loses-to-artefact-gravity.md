@@ -199,7 +199,7 @@ Convert to a tripwire by choosing at least one layer with a
 concrete firing cadence:
 
 - **Always-applied rule** (`.agent/rules/*.md` + platform
-  adapters in `.cursor/`, `.claude/`, `.codex/`) — loaded on
+  adapters in `.claude/`, `.agents/`, `.codex/`) — loaded on
   every session, checks on action entry.
 - **Pre-commit hook / CI gate** — fires on commit or push, cannot
   be bypassed without explicit authorisation.

@@ -71,7 +71,7 @@ The hook layer follows a small Policy Spine. The layers are not peers.
    Tracked project config may activate only supported canonical policy. It
    does not redefine the policy. Hooks that activate no policy are
    registered here without a policy key: the `SessionStart` identity
-   adapters (Claude Code, Codex and Cursor), which add session context; the Read and `UserPromptSubmit`
+   adapters (Claude Code and Codex), which add session context; the Read and `UserPromptSubmit`
    secrets scans, which block a read or a prompt that holds a secret; and
    the `PreCompact` observer, which observes and never decides.
 3. **Workspace-owned runtime** — the single prebuilt
@@ -429,15 +429,13 @@ decides. It records the harness's compaction contract (what Claude Code sends a
 | --- | --- | --- |
 | Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
 | Codex CLI | Stable lifecycle hooks | Soft `SessionStart` identity context in tracked `.codex/config.toml` |
-| Cursor | Not reassessed in this Codex research pass as of 2026-07-25 | Soft `sessionStart` identity context in tracked `.cursor/hooks.json`; no canonical policy activation |
-| Gemini / Antigravity CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No canonical policy activation |
 | GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`) |
 
 See `.agent/memory/executive/cross-platform-agent-surface-matrix.md` for the
 full local support status. The version-pinned catalogue records the official
 evidence and explicit evidence ceiling behind the Codex row.
 
-Cursor and Gemini CLI have no canonical policy activation. GitHub Copilot has
+GitHub Copilot has
 no Copilot-native activation wired, but Copilot CLI inherits the Claude
 `PreToolUse` activation and is enforced through the dispatcher's
 `copilot-compat-string` route; the live observation and current pin are recorded

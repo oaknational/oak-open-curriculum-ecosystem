@@ -5,7 +5,7 @@
  * @remarks
  * Claude Code exports its session id into every Bash tool shell and its
  * `SessionStart` hook appends the Practice seed to the env file every later
- * shell reads, so a Codex or Cursor seat opened from a Claude shell sees all
+ * shell reads, so a Codex seat opened from a Claude shell sees all
  * three Claude seeds and, ungated, would take the Claude seat's identity. Both
  * seed resolvers read this module. Pure: no IO.
  *

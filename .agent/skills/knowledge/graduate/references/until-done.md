@@ -299,8 +299,8 @@ in the current session, over that scope:
    because it is called a shard, split, window, archive candidate, backlog, or
    carry-forward surface.
 4. Additional capture/source buffers named by `graduate` are accounted
-   for when they are in scope: the minimum platform-memory set (Claude, Codex,
-   Cursor, Gemini), non-repo plans, entry-point drift, any explicitly named
+   for when they are in scope: the minimum platform-memory set (Claude, Codex),
+   non-repo plans, entry-point drift, any explicitly named
    comms-event evidence, and any **discovery-run rescue set** named as intake
    for the pass (a plan-carried work-list per `graduate`
    §Discovery-Run Rescue Sets — every entry dispositioned, the owning plan's
@@ -406,7 +406,7 @@ the seat worked in. Then repeat this loop until the pass has ended:
    inventory that includes all live drainable buffers and their split or child
    files. Include pending-graduations directories, active/recent memory
    buffers, open-questions, relevant practice boxes, the minimum platform-memory
-   set named by `graduate` (Claude, Codex, Cursor, Gemini), non-repo
+   set named by `graduate` (Claude, Codex), non-repo
    plans, entry-point drift, any discovery-run rescue set named as intake for
    the pass (`graduate` §Discovery-Run Rescue Sets), and collaboration
    comms only when those surfaces are in scope. For platform-owned files, inventory the learning items and

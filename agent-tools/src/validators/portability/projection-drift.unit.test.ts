@@ -4,7 +4,7 @@ import { diffProjections } from './projection-drift.js';
 
 const expected = [
   { path: 'RULES_INDEX.md', text: 'index\n' },
-  { path: '.cursor/rules/a.mdc', text: 'a-cursor\n' },
+  { path: '.codex/agents/a.toml', text: 'a-codex\n' },
   { path: '.claude/rules/a.md', text: 'a-claude\n' },
   { path: '.agents/rules/a.md', text: 'a-agents\n' },
 ];
@@ -24,17 +24,17 @@ describe('diffProjections', () => {
 
   it('reports a projection whose bytes differ as drifted', () => {
     const actual = new Map(expected.map((projection) => [projection.path, projection.text]));
-    actual.set('.cursor/rules/a.mdc', 'a-cursor edited by hand\n');
-    expect(diffProjections(expected, actual).drifted).toEqual(['.cursor/rules/a.mdc']);
+    actual.set('.codex/agents/a.toml', 'a-codex edited by hand\n');
+    expect(diffProjections(expected, actual).drifted).toEqual(['.codex/agents/a.toml']);
   });
 
   it('reports a file on a projection surface with no declaration behind it as stale', () => {
     const actual = new Map(expected.map((projection) => [projection.path, projection.text]));
-    actual.set('.cursor/rules/gone.mdc', 'orphan\n');
+    actual.set('.codex/agents/gone.toml', 'orphan\n');
     actual.set('.claude/rules/gone.md', 'orphan\n');
     expect(diffProjections(expected, actual).stale).toEqual([
       '.claude/rules/gone.md',
-      '.cursor/rules/gone.mdc',
+      '.codex/agents/gone.toml',
     ]);
   });
 });

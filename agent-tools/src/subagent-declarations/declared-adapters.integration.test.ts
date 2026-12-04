@@ -39,14 +39,14 @@ const ROOT = '/repo';
 describe('readDeclaredAdapters', () => {
   it('reads every template in name order to its declared adapters', () => {
     const reads = readsOf(ok(['beta.md', 'alpha.md']), {
-      'alpha.md': ok(role('alpha', '  - cursor\n  - claude\n')),
-      'beta.md': ok(role('beta', '  - gemini\n')),
+      'alpha.md': ok(role('alpha', '  - claude\n  - codex\n')),
+      'beta.md': ok(role('beta', '  - codex\n')),
     });
     expect(readDeclaredAdapters(ROOT, reads)).toStrictEqual({
       ok: true,
       value: [
-        { name: 'alpha', platforms: ['cursor', 'claude'] },
-        { name: 'beta', platforms: ['gemini'] },
+        { name: 'alpha', platforms: ['claude', 'codex'] },
+        { name: 'beta', platforms: ['codex'] },
       ],
     });
   });

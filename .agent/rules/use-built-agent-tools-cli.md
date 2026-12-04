@@ -27,7 +27,7 @@ agents that are *using* it concurrently.
   After editing `agent-tools` source, run `pnpm agent-tools:build` once
   before the next invocation.
 - The session-open hook persists only the seed (`PRACTICE_AGENT_SESSION_ID_*`)
-  through the `$CLAUDE_ENV_FILE` / `$CURSOR_ENV_FILE` mechanism; every
+  through the `$CLAUDE_ENV_FILE` mechanism; every
   invocation re-derives `agent_name` and `session_id_prefix` from the live
   seed, never from a cached name (PDR-027, 2026-08-24). On a Claude Code CLI
   seat the shell also carries the harness-native `CLAUDE_CODE_SESSION_ID`,

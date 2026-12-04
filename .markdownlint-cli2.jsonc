@@ -8,7 +8,7 @@
 // Moving a folder in or out of this list is a deliberate governance act.
 //
 // Footprint model: cli2's `**/*.md` DOES traverse dot-directories (verified —
-// it lints `.cursor/`, `.claude/`, etc. without a `--dot` flag). So non-canon
+// it lints `.claude/`, `.agents/`, etc. without a `--dot` flag). So non-canon
 // dot-dirs must be excluded EXPLICITLY in `ignores`, exactly as the old
 // `.markdownlintignore` did. The `.agent/**/*.md` glob is retained for clarity
 // even though `**/*.md` already covers it.
@@ -39,7 +39,6 @@
     ".agent/reports/**",
     ".agent/research/**",
     ".agent/roles/**",
-    ".cursor/**",
     ".claude/**",
     ".agents/**",
     "tmp/**",

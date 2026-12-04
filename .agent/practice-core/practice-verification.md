@@ -86,7 +86,7 @@ consolidation, and transplantation close.
 ### Category A — Core → Repo (orientation)
 
 - **Entry-point chain**: each supported agent platform has a root
-  entry-point file (e.g. `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`)
+  entry-point file (e.g. `CLAUDE.md`, `AGENTS.md`)
   pointing at the canonical Practice directives (typically
   `.agent/directives/AGENT.md`).
 - **Practice-index bridge**: `.agent/practice-index.md` exists and

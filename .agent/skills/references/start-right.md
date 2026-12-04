@@ -86,7 +86,7 @@ is the plan-body first-principles-check rule).**
 5. @.agent/directives/testing-strategy.md — test-type taxonomy and shape rules
 6. @.agent/directives/orientation.md — layering contract and authority order
 
-For Codex, Gemini, or any other platform that does not auto-load canonical
+For Codex or any other platform that does not auto-load canonical
 rules, read every canonical `.agent/rules/*.md` file listed in
 `RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
 inventory rather than copying the rule list here.
@@ -108,7 +108,6 @@ rendered surface.
 - Your own platform's per-user memory and session logs. Scan the
   surface for the platform you are running on:
   - Claude Code: `~/.claude/projects/<project>/memory/`
-  - Cursor: `~/.cursor/chats/`, `~/.cursor/prompt_history.json`; Composer may inject deterministic identity from `.cursor/hooks/practice-session-identity.mjs` (`sessionStart`; see `agent-tools/docs/agent-identity.md` and [Cursor Hooks](https://cursor.com/docs/hooks))
   - Codex: `~/.codex/memories/`, `~/.codex/history.jsonl`
 
   Read only the surface that matches your current platform at
@@ -232,9 +231,8 @@ joint decision, open or close an escalation, or ask the owner.
 When registering your PDR-027 identity row, use an existing owner-assigned
 `agent_name` if one matches. Otherwise derive a session display name with
 `pnpm agent-tools:agent-identity --platform <label> --format display`, the label
-your platform (`claude-code`, `cursor`, `codex` or `gemini`). The CLI reads (in
-order) `PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CURSOR`,
-`PRACTICE_AGENT_SESSION_ID_GEMINI`, `PRACTICE_AGENT_SESSION_ID_CODEX`, the
+your platform (`claude-code`, `codex`, or another harness's label). The CLI reads (in
+order) `PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CODEX`, the
 cloud seat's `CLAUDE_CODE_REMOTE_SESSION_ID`, then the harness-native
 `CLAUDE_CODE_SESSION_ID` (present in every Claude Code Bash tool shell) and
 `CODEX_THREAD_ID`; the Claude seeds count only on a Claude platform, so a seat
@@ -242,9 +240,7 @@ opened from a Claude shell keeps its own identity. Platform hooks set the platfo
 variable: the Claude Code `SessionStart` hook
 (`.claude/hooks/practice-session-identity.mjs`) appends
 `PRACTICE_AGENT_SESSION_ID_CLAUDE` to `$CLAUDE_ENV_FILE` for shells created
-after the write, and the Cursor `sessionStart` hook
-(`.cursor/hooks/practice-session-identity.mjs`) injects
-`PRACTICE_AGENT_SESSION_ID_CURSOR`. If none of these is set in your shell
+after the write. If none of these is set in your shell
 (e.g. the hook artefact has not been built yet), pass
 `--seed "<stable-session-seed>"` explicitly. Do not use personal-email
 fallback.

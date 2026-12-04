@@ -76,7 +76,7 @@ name is a deliberately lossy label. The full binding is the per-platform mapping
 base template + model + effort. The mapping is the authority for interpreting any recorded
 run (owner ruling 2026-08-01: while the experiment is measuring and reflecting, clarity
 beats an evocative name); verify it against the platform adapter files (`.claude/agents/`,
-`.codex/agents/`, `.cursor/agents/`) when amending either side. The judgement roles execute
+`.codex/agents/`) when amending either side. The judgement roles execute
 the same canonical judgement template; the smallest model executes the compiled procedure.
 Base templates live in `.agent/sub-agents/templates/`.
 
@@ -99,18 +99,6 @@ Codex bindings:
 
 Codex deliberately has no `cricket-judgement-high` role. Do not create a placeholder fourth
 seat or substitute another model.
-
-Cursor bindings:
-
-| Role | Base template | Model | Effort |
-| --- | --- | --- | --- |
-| `cricket-judgement-low` | `cricket-judgement.md` | unpinned | unpinned |
-| `cricket-judgement-medium` | `cricket-judgement.md` | unpinned | unpinned |
-| `cricket-judgement-high` | `cricket-judgement.md` | unpinned | unpinned |
-| `cricket-procedure-xhigh` | `cricket-procedure.md` | unpinned | unpinned |
-
-Cursor preserves the templates and stable role names but pins neither model nor effort;
-record Cursor runs as template-adapter evidence, not model-plus-effort experiment data.
 
 ## Build one identical frame
 
@@ -189,23 +177,6 @@ high-effort seat to label.
 After role definitions change, a fresh trusted-project Codex session is the reload boundary.
 If Luna/xhigh is rejected despite the refreshed role appearing in the spawn schema, record a
 shared-runtime admission failure. Never silently replace it with Sol, Terra, or the parent model.
-
-## Cursor dispatch
-
-On Cursor, run the four stable template adapters as a panel:
-
-1. Start the four adapters concurrently where the seat permits it, with the identical frame and
-   `STANCE: normal`. If a concurrency cap requires waves, preserve the frame and stable role
-   order.
-2. Collect all four normal returns.
-3. Start the same four adapters with the identical frame and only `STANCE: adversarial` changed,
-   using the same concurrency pattern.
-4. Collect all eight returns. Mark a missing return `UNDELIVERED`; do not substitute a generic
-   agent.
-
-Cursor adapters preserve the methods and stable role names, but Cursor does not pin their model
-or effort. Record Cursor results as template-adapter evidence, not model-plus-effort experiment
-data, and label them by stable role with power and effort marked `unpinned`.
 
 ## Adjudicate the panel
 

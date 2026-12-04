@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Platform-specific per-user memory (Claude Code, Cursor, Codex per-user stores) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
+description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
 ---
 
 # Platform-Specific Per-User Memory Is a Buffer
@@ -10,8 +10,8 @@ Operationalises
 in the index-line retirement step of §Per-User Memory Lifecycle.
 
 Vendor-managed per-user memory surfaces — Claude Code
-`~/.claude/projects/<project>/memory/`, Cursor `~/.cursor/chats/`
-plus `prompt_history.json`, Codex `~/.codex/memories/` — are
+`~/.claude/projects/<project>/memory/`, Codex `~/.codex/memories/`,
+and any other harness's equivalent store — are
 **platform-specific buffers** with a drainage contract into the
 in-repo canonical surfaces. They are not personal accumulators and
 not a substitute for `field-notes.md` / `distilled.md` / rules / PDRs.

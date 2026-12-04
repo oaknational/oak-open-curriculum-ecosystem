@@ -40,7 +40,7 @@ Read and internalise these documents:
 A compaction keeps none of them: a thorough start invoked after one reads them again, and a
 summary of a directive is never read in its place.
 
-For Codex, Gemini, or any other platform that does not auto-load canonical
+For Codex or any other platform that does not auto-load canonical
 rules, read every canonical `.agent/rules/*.md` file listed in
 `RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
 inventory rather than copying the rule list here.
@@ -112,7 +112,6 @@ Before engaging with the work, scan the active-memory capture surfaces:
 - Your own platform's per-user memory and session logs. Scan the
   surface for the platform you are running on:
   - Claude Code: `~/.claude/projects/<project>/memory/`
-  - Cursor: `~/.cursor/chats/`, `~/.cursor/prompt_history.json`
   - Codex: `~/.codex/memories/`, `~/.codex/history.jsonl`
 
   Read only the surface that matches your current platform at

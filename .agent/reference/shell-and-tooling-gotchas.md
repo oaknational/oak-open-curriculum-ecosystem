@@ -664,9 +664,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   that does not exist. A mid-turn harness injection showing a file's own text neither proves
   nor disproves expansion at launch; state such a claim as a prediction (vendor docs read
   2026-09-13).
-- **Rule front matter differs by host**: Claude Code's `.claude/rules` `paths` is a YAML
-  list with brace expansion (1000 patterns and 4 MiB per rule); Cursor's `.mdc` takes
-  `globs` as one comma-joined string and an explicit `alwaysApply` (vendor shapes read
+- **Rule front matter is the host's own shape**: Claude Code's `.claude/rules` `paths` is
+  a YAML list with brace expansion (1000 patterns and 4 MiB per rule; vendor shape read
   2026-09-13).
 - **A guard's fail-closed claim never leans on husky's `sh -e`**: the guard refuses by its
   own exit, and its smoke resolves the shell through a trusted resolver, never a literal

@@ -838,7 +838,7 @@ strengthens it says so; "verbatim" is written only when every restored line is u
 
 ## Stream truncation at the depcruise → turbo handover — workaround
 
-**Scope**: Cursor Shell tool sessions only, since 2026-07-03. The
+**Scope**: a harness shell tool that streams `git commit` output live, since 2026-07-03. The
 `commit-queue -- commit` workflow's spawned git-commit case in Claude Code
 (observed 2026-06-17) was FIXED at `b2ae96898` per F-112: the mechanism was
 a Node child-stdio socketpair on the spawned git's stderr poisoning the hook
@@ -905,8 +905,8 @@ SHA=$(git log -1 --format=%h)
 ```
 
 **Falsifiability**: keep the file-output workaround only while the
-streamed `git commit` path is genuinely unreliable in Cursor Shell
-tool sessions. If streamed commits start landing cleanly again, retire
+streamed `git commit` path is genuinely unreliable in the harness's
+shell tool. If streamed commits start landing cleanly again, retire
 the file-output variant and return to the plain HEREDOC.
 
 **Anti-workaround**: do NOT pre-prime the turbo cache by running
@@ -1073,8 +1073,8 @@ Adapters are generated skill-form thin pointers. PDR-051 is authoritative for
 the current adapter topology; do not hand-maintain a platform inventory here.
 For this owned skill the generated adapters currently live at:
 
-- `.agents/skills/<prefix>-commit/SKILL.md` — cross-tool alias used by Codex,
-  Cursor, Gemini, and other `.agents/` consumers.
+- `.agents/skills/<prefix>-commit/SKILL.md` — cross-tool alias used by Codex
+  and other standards-compliant `.agents/` consumers.
 - `.claude/skills/<prefix>-commit/SKILL.md` — Claude Code adapter (the host's
   skill prefix).
 

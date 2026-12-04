@@ -2,18 +2,10 @@
 variants:
   - name: cricket-procedure-xhigh
     platforms:
-      - cursor
       - claude
       - codex
     description: Fast xhigh-effort conscience check using a compiled decision procedure with quote-anchored evidence and a mechanical verdict table. Call directly for a reproducible second opinion when priority, proportion, or a wait/gate may be drifting; returns a work verdict (ON-TRACK, DRIFTING or WRONG-PRIORITY) and a mechanically derived frame verdict (SOUND, NARROWED or CONTRADICTED), with one redirection.
     title: Cricket Procedure — Xhigh Effort
-    cursor:
-      description: Cursor adapter for the xhigh compiled-procedure role; Cursor does not pin reasoning effort. Call directly for a reproducible second opinion when priority, proportion, or a wait/gate may be drifting; returns a work verdict (ON-TRACK, DRIFTING or WRONG-PRIORITY) and a mechanically derived frame verdict (SOUND, NARROWED or CONTRADICTED), with one redirection.
-      note: |-
-        That template is the canonical role definition. This adapter preserves the
-        xhigh-effort procedure role's semantics, but the suffix does not claim a Cursor
-        reasoning-effort pin. Execute the compiled procedure exactly from the supplied context
-        in a single fast pass and report only. Never explore the repository.
     claude:
       tools: Read
       disallowedTools: Write, Edit, Bash, Grep, Glob

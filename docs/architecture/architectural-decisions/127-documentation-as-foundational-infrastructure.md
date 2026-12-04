@@ -10,11 +10,11 @@ This repository's documentation system is not supplementary text — it is the i
 
 A concrete naming collision exposed this dependency. Three layers all used "rules":
 
-| Layer                | Path                                        | Purpose                              |
-| -------------------- | ------------------------------------------- | ------------------------------------ |
-| Foundation directive | `.agent/directives/principles.md`           | Comprehensive engineering principles |
-| Canonical rule files | `.agent/rules/*.md` (18 files)              | Individual enforceable extractions   |
-| Platform adapters    | `.claude/rules/*.md`, `.cursor/rules/*.mdc` | Thin wrappers for IDE activation     |
+| Layer                | Path                                       | Purpose                              |
+| -------------------- | ------------------------------------------ | ------------------------------------ |
+| Foundation directive | `.agent/directives/principles.md`          | Comprehensive engineering principles |
+| Canonical rule files | `.agent/rules/*.md` (18 files)             | Individual enforceable extractions   |
+| Platform adapters    | `.claude/rules/*.md`, `.agents/rules/*.md` | Thin wrappers for IDE activation     |
 
 When a canonical rule said `See .agent/directives/principles.md`, an agent could confuse it with `.agent/rules/` entries. When an instruction said "read the rules", three valid interpretations existed — the foundation document, the individual rule cards, or the platform adapters. This is not ambiguity; it is a routing defect in foundational infrastructure.
 
@@ -33,11 +33,11 @@ Documentation in this repository encompasses complex, interacting systems of age
 
 Adopt distinct names at each layer to make the hierarchy self-documenting:
 
-| Layer          | Name        | Location                                    | Function                                                          |
-| -------------- | ----------- | ------------------------------------------- | ----------------------------------------------------------------- |
-| **Principles** | Foundation  | `.agent/directives/principles.md`           | The _why_ — authoritative engineering principles                  |
-| **Rules**      | Enforcement | `.agent/rules/*.md`                         | The _what_ — individual enforceable items derived from principles |
-| **Adapters**   | Activation  | `.claude/rules/*.md`, `.cursor/rules/*.mdc` | The _where_ — platform-specific thin wrappers                     |
+| Layer          | Name        | Location                                   | Function                                                          |
+| -------------- | ----------- | ------------------------------------------ | ----------------------------------------------------------------- |
+| **Principles** | Foundation  | `.agent/directives/principles.md`          | The _why_ — authoritative engineering principles                  |
+| **Rules**      | Enforcement | `.agent/rules/*.md`                        | The _what_ — individual enforceable items derived from principles |
+| **Adapters**   | Activation  | `.claude/rules/*.md`, `.agents/rules/*.md` | The _where_ — platform-specific thin wrappers                     |
 
 ### 3. Rename `.agent/directives/principles.md` → `.agent/directives/principles.md`
 
@@ -96,5 +96,5 @@ The rename itself is mechanical. The conceptual shift is not. Establishing docum
 ### Neutral
 
 - **File content unchanged**: The principles document retains all its content — only the filename, heading, and first sentence change
-- **Platform adapter directories unaffected**: `.claude/rules/` and `.cursor/rules/` are platform conventions; they retain the name "rules" because they contain individual enforceable items, which is semantically correct
+- **Platform adapter directories unaffected**: `.claude/rules/` and `.agents/rules/` are platform conventions; they retain the name "rules" because they contain individual enforceable items, which is semantically correct
 - **No runtime impact**: This is a documentation-only change with no effect on TypeScript, tests, or build artifacts

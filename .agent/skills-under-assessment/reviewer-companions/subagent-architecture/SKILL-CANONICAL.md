@@ -15,8 +15,8 @@ estate-shape review.
 
 1. `.agent/sub-agents/templates/subagent-architect.md`
 2. The `subagent-architect` row of `.agent/rules/invoke-code-experts.md` (the roster)
-3. The relevant changed surfaces under `.agent/`, `.cursor/`, `.claude/`,
-   `.codex/`, `.gemini/`, `.github/`, and `.agents/`
+3. The relevant changed surfaces under `.agent/`, `.claude/`,
+   `.codex/`, `.github/`, and `.agents/`
 4. `.codex/README.md` when Codex reviewer wiring is involved
 
 ## How to use it
@@ -25,7 +25,7 @@ estate-shape review.
    declaration, the skill, or the rule. Their adapters are generated
    (`.agent/memory/executive/artefact-inventory.md` §How to Create New
    Artefacts): `pnpm portability:fix` renders the rule projections and the
-   Cursor, Claude, Codex and Gemini sub-agent adapters, and
+   Claude and Codex sub-agent adapters, and
    `pnpm skills:generate` renders the skill adapters. The Copilot instructions
    file `.github/copilot-instructions.md` is kept by hand.
 2. Treat reviewer, skill, and situational rule as one coordinated unit. If one

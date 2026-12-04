@@ -5,11 +5,10 @@ import { renderSubagentAdapters } from './render-subagent-adapters.js';
 import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.js';
 
 /**
- * The adapter generator (closure item 6, 2b-ii): every declaration renders its Cursor,
- * Claude, Codex and Gemini adapters byte for byte in the estate's one shape
- * (`standard-adapter-body.ts`), a role from the defaults it does not deviate from, a variant
- * exactly as declared. The shapes here are synthetic; the estate's own files are the live
- * proof (75 of 86 unchanged, the eleven normalised ones on record).
+ * The adapter generator (closure item 6, 2b-ii): every declaration renders its Claude and
+ * Codex adapters byte for byte in the estate's one shape (`standard-adapter-body.ts`), a
+ * role from the defaults it does not deviate from, a variant exactly as declared. The shapes
+ * here are synthetic; the estate's own files are the live proof.
  */
 
 const ALPHA: RoleDeclaration = {
@@ -17,26 +16,6 @@ const ALPHA: RoleDeclaration = {
   name: 'alpha',
   description: "Alpha reviews a: it's thorough.",
 };
-
-const CURSOR_ALPHA = [
-  '---',
-  'name: alpha',
-  'description: "Alpha reviews a: it\'s thorough."',
-  'readonly: true',
-  '---',
-  '',
-  '# Alpha',
-  '',
-  '**All file paths in this document are relative to the repository root.**',
-  '',
-  'Your first action MUST be to read and internalise `.agent/sub-agents/templates/alpha.md`.',
-  '',
-  'This file is a thin Cursor adapter. The canonical reviewer instructions live in the',
-  'template referenced above.',
-  '',
-  'Mode: Observe, analyse and report. Do not modify code.',
-  '',
-].join('\n');
 
 const CLAUDE_ALPHA = [
   '---',
@@ -78,7 +57,7 @@ const CODEX_ALPHA = [
   '',
 ].join('\n');
 
-/** A role deviating on two of its three platforms. */
+/** A role deviating on both of its platforms. */
 const PROSE: RoleDeclaration = {
   kind: 'role',
   name: 'prose',
@@ -133,43 +112,15 @@ const CODEX_PROSE = [
   '',
 ].join('\n');
 
-const GEMINI_ALPHA = [
-  '---',
-  'name: alpha',
-  'description: "Alpha reviews a: it\'s thorough."',
-  'tools:',
-  '  - read_file',
-  '  - list_directory',
-  '  - glob',
-  '  - grep_search',
-  '---',
-  '',
-  '# Alpha',
-  '',
-  'All file paths are relative to the repository root.',
-  '',
-  'Your first action MUST be to read and internalise `.agent/sub-agents/templates/alpha.md`.',
-  '',
-  'This file is a thin Gemini CLI adapter. The canonical reviewer instructions live in the',
-  'template referenced above.',
-  '',
-  'Mode: Observe, analyse and report. Do not modify code.',
-  '',
-].join('\n');
-
 const CRICKET: FanOutDeclaration = {
   kind: 'fan-out',
   name: 'cricket',
   variants: [
     {
       name: 'cricket-high',
-      platforms: ['cursor', 'claude'],
+      platforms: ['claude'],
       description: 'Fast high-effort check.',
       title: 'Cricket — High Effort',
-      cursor: {
-        description: 'Cursor adapter for the high-effort role.',
-        note: 'That template is the canonical role definition.\nNever explore the repository.',
-      },
       claude: {
         tools: 'Read',
         disallowedTools: 'Write, Edit, Bash, Grep, Glob',
@@ -181,24 +132,6 @@ const CRICKET: FanOutDeclaration = {
     },
   ],
 };
-
-const CURSOR_CRICKET_HIGH = [
-  '---',
-  'name: cricket-high',
-  "description: 'Cursor adapter for the high-effort role.'",
-  'readonly: true',
-  '---',
-  '',
-  '# Cricket — High Effort',
-  '',
-  '**All file paths in this document are relative to the repository root.**',
-  '',
-  'Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket.md`.',
-  '',
-  'That template is the canonical role definition.',
-  'Never explore the repository.',
-  '',
-].join('\n');
 
 const CLAUDE_CRICKET_HIGH = [
   '---',
@@ -228,7 +161,7 @@ const VOTER_UNREAD: RoleDeclaration = {
   kind: 'role',
   name: 'voter',
   description: 'Voter judges one candidate.',
-  platforms: ['cursor', 'claude'],
+  platforms: ['claude', 'codex'],
   claude: { tools: 'none', maxTurns: 4, body: 'system-prompt' },
 };
 
@@ -241,10 +174,10 @@ function textsOf(declarations: readonly (RoleDeclaration | FanOutDeclaration)[])
   return new Map(rendered.ok ? rendered.value.map((entry) => [entry.path, entry.text]) : []);
 }
 
-/** The description line of alpha's Cursor adapter rendered with the given description. */
-const cursorDescriptionLine = (description: string): string | undefined =>
-  textsOf([{ ...ALPHA, platforms: ['cursor'], description }])
-    .get('.cursor/agents/alpha.md')
+/** The description line of alpha's Claude adapter rendered with the given description. */
+const claudeDescriptionLine = (description: string): string | undefined =>
+  textsOf([{ ...ALPHA, platforms: ['claude'], description }])
+    .get('.claude/agents/alpha.md')
     ?.split('\n')[2];
 
 /** The front matter of alpha's Claude adapter rendered with the given Claude fields. */
@@ -254,16 +187,12 @@ const claudeFrontMatter = (claude: RoleDeclaration['claude']): string | undefine
     ?.split('\n---\n')[0];
 
 describe('renderSubagentAdapters', () => {
-  it('renders a standard role on the four surfaces from the defaults, an apostrophe putting the description in double quotes as the formatter keeps it', () => {
+  it('renders a standard role on both surfaces from the defaults, an apostrophe putting the description in double quotes as the formatter keeps it', () => {
     const texts = textsOf([ALPHA]);
     expect([...texts.keys()]).toStrictEqual([
-      '.cursor/agents/alpha.md',
       '.claude/agents/alpha.md',
       '.codex/agents/alpha.toml',
-      '.gemini/agents/alpha.md',
     ]);
-    expect(texts.get('.gemini/agents/alpha.md')).toBe(GEMINI_ALPHA);
-    expect(texts.get('.cursor/agents/alpha.md')).toBe(CURSOR_ALPHA);
     expect(texts.get('.claude/agents/alpha.md')).toBe(CLAUDE_ALPHA);
     expect(texts.get('.codex/agents/alpha.toml')).toBe(CODEX_ALPHA);
   });
@@ -271,42 +200,36 @@ describe('renderSubagentAdapters', () => {
   it('renders a role with its deviations: inherited tools omitted, a colour before the permission mode, a Codex model, a pointer tail and a note in place of the closing', () => {
     const texts = textsOf([PROSE]);
     expect([...texts.keys()]).toStrictEqual([
-      '.cursor/agents/prose.md',
       '.claude/agents/prose.md',
       '.codex/agents/prose.toml',
-      '.gemini/agents/prose.md',
     ]);
     expect(texts.get('.claude/agents/prose.md')).toBe(CLAUDE_PROSE);
     expect(texts.get('.codex/agents/prose.toml')).toBe(CODEX_PROSE);
   });
 
-  it('renders a fan-out as its variants, each exactly as declared: its own title, description per platform, fields in the measured order, no defaults filled', () => {
+  it('renders a fan-out as its variants, each exactly as declared: its own title, its fields in the measured order, no defaults filled', () => {
     const texts = textsOf([CRICKET]);
-    expect([...texts.keys()]).toStrictEqual([
-      '.cursor/agents/cricket-high.md',
-      '.claude/agents/cricket-high.md',
-    ]);
-    expect(texts.get('.cursor/agents/cricket-high.md')).toBe(CURSOR_CRICKET_HIGH);
+    expect([...texts.keys()]).toStrictEqual(['.claude/agents/cricket-high.md']);
     expect(texts.get('.claude/agents/cricket-high.md')).toBe(CLAUDE_CRICKET_HIGH);
   });
 
   it('quotes a description as the formatter keeps it: single quotes with the apostrophe doubled when a double quote is present, else double quotes for an apostrophe, else single', () => {
-    expect(cursorDescriptionLine('Plain.')).toBe("description: 'Plain.'");
-    expect(cursorDescriptionLine('Says "hi".')).toBe(`description: 'Says "hi".'`);
-    expect(cursorDescriptionLine(`It's`)).toBe(`description: "It's"`);
-    expect(cursorDescriptionLine(`It's "so".`)).toBe(`description: 'It''s "so".'`);
-    expect(cursorDescriptionLine(`It's 'so' "x".`)).toBe(`description: 'It''s ''so'' "x".'`);
-    expect(cursorDescriptionLine(String.raw`C:\it's`)).toBe(String.raw`description: "C:\\it's"`);
+    expect(claudeDescriptionLine('Plain.')).toBe("description: 'Plain.'");
+    expect(claudeDescriptionLine('Says "hi".')).toBe(`description: 'Says "hi".'`);
+    expect(claudeDescriptionLine(`It's`)).toBe(`description: "It's"`);
+    expect(claudeDescriptionLine(`It's "so".`)).toBe(`description: 'It''s "so".'`);
+    expect(claudeDescriptionLine(`It's 'so' "x".`)).toBe(`description: 'It''s ''so'' "x".'`);
+    expect(claudeDescriptionLine(String.raw`C:\it's`)).toBe(String.raw`description: "C:\\it's"`);
   });
 
-  it("renders a zero-tool role's Claude adapter with the null-value tools field, the turn bound, and the System prompt block inline in place of the pointer, no default filled; its Cursor adapter still points to the template", () => {
+  it("renders a zero-tool role's Claude adapter with the null-value tools field, the turn bound, and the System prompt block inline in place of the pointer, no default filled; its Codex adapter still points to the template", () => {
     const texts = textsOf([VOTER]);
     const claude = texts.get('.claude/agents/voter.md');
     expect(claude).toContain(`tools:\nmaxTurns: 4\n---\n\n${VOTER_PROMPT}\n`);
     expect(claude).toContain('templates/voter.md');
-    const cursor = texts.get('.cursor/agents/voter.md');
-    expect(cursor).toContain('templates/voter.md');
-    expect(cursor).not.toContain(VOTER_PROMPT);
+    const codex = texts.get('.codex/agents/voter.toml');
+    expect(codex).toContain('templates/voter.md');
+    expect(codex).not.toContain(VOTER_PROMPT);
   });
 
   it('refuses a Claude body naming the System prompt block when the declaration carries no System prompt text', () => {
@@ -320,23 +243,9 @@ describe('renderSubagentAdapters', () => {
     const codex = texts.get('.codex/agents/alpha.toml');
     expect(codex).toContain('Alpha on Codex.');
     expect(codex).not.toContain(ALPHA.description);
-    expect(texts.get('.cursor/agents/alpha.md')).toContain(ALPHA.description);
+    expect(texts.get('.claude/agents/alpha.md')).toContain(ALPHA.description);
     const unsafe: RoleDeclaration = { ...ALPHA, codex: { description: 'Says "hi".' } };
     expect(unwrapErr(renderSubagentAdapters([unsafe]))).toMatch(/^\.codex\/agents\/alpha\.toml: /u);
-  });
-
-  it('renders a Gemini description on the Gemini adapter and nowhere else', () => {
-    const texts = textsOf([{ ...ALPHA, gemini: { description: 'Alpha on Gemini.' } }]);
-    const gemini = texts.get('.gemini/agents/alpha.md');
-    expect(gemini).toContain('Alpha on Gemini.');
-    expect(gemini).not.toContain(ALPHA.description);
-    for (const path of [
-      '.cursor/agents/alpha.md',
-      '.claude/agents/alpha.md',
-      '.codex/agents/alpha.toml',
-    ]) {
-      expect(texts.get(path)).toContain(ALPHA.description);
-    }
   });
 
   it('renders a System prompt body with a declared tool list exactly as declared: its tools, its deny list and its turn bound, no permission mode filled', () => {
@@ -415,63 +324,14 @@ describe('renderSubagentAdapters', () => {
     });
   });
 
-  it("renders the declared Gemini fields in the reference's order (kind, tools as a block list, model, temperature, max_turns, timeout_mins), a role without a tools list filling the read-only default, and no Gemini adapter for a role whose platforms leave it out", () => {
-    const declared: RoleDeclaration = {
-      ...ALPHA,
-      description: 'Alpha reviews a.',
-      gemini: {
-        kind: 'local',
-        tools: ['read_file', 'grep_search'],
-        model: 'gemini-3-flash-preview',
-        temperature: 0.2,
-        max_turns: 10,
-        timeout_mins: 5,
-      },
-    };
-    expect(textsOf([declared]).get('.gemini/agents/alpha.md')?.split('\n---\n')[0]).toBe(
-      [
-        '---',
-        'name: alpha',
-        "description: 'Alpha reviews a.'",
-        'kind: local',
-        'tools:',
-        '  - read_file',
-        '  - grep_search',
-        'model: gemini-3-flash-preview',
-        'temperature: 0.2',
-        'max_turns: 10',
-        'timeout_mins: 5',
-      ].join('\n'),
-    );
-    // A wildcard or a model YAML would not read plain goes through the scalar rule.
-    const wild: RoleDeclaration = {
-      ...ALPHA,
-      description: 'Alpha.',
-      gemini: { tools: ['*', 'mcp_*'], model: 'a: b' },
-    };
-    expect(textsOf([wild]).get('.gemini/agents/alpha.md')).toContain(
-      "tools:\n  - '*'\n  - mcp_*\nmodel: 'a: b'\n---",
-    );
-    const without: RoleDeclaration = { ...ALPHA, platforms: ['cursor', 'claude', 'codex'] };
-    expect([...textsOf([without]).keys()]).toStrictEqual([
-      '.cursor/agents/alpha.md',
-      '.claude/agents/alpha.md',
-      '.codex/agents/alpha.toml',
-    ]);
-  });
-
-  it("refuses a Gemini adapter whose declared tools are the empty list, naming why: this estate's adapter body is the pointer to the template, which a no-tools agent cannot read", () => {
-    const noTools: RoleDeclaration = { ...ALPHA, gemini: { tools: [] } };
-    expect(renderSubagentAdapters([noTools])).toStrictEqual({
-      ok: false,
-      error:
-        ".gemini/agents/alpha.md: the declaration's Gemini tools are the empty list, and this estate's adapter body is the pointer to the template, which a no-tools agent cannot read; leave gemini out of the role's platforms, or wait for the inlined-body form; refusing to render it",
-    });
+  it('renders a role only on the platforms it names', () => {
+    const claudeOnly: RoleDeclaration = { ...ALPHA, platforms: ['claude'] };
+    expect([...textsOf([claudeOnly]).keys()]).toStrictEqual(['.claude/agents/alpha.md']);
   });
 
   it('renders declarations in name order whatever order they arrive in', () => {
     const texts = textsOf([PROSE, ALPHA]);
-    expect([...texts.keys()][0]).toBe('.cursor/agents/alpha.md');
+    expect([...texts.keys()][0]).toBe('.claude/agents/alpha.md');
   });
 
   it('refuses a Codex description a TOML basic string cannot carry verbatim, naming the adapter, and renders nothing', () => {

@@ -25,7 +25,7 @@ Receiving agents cannot read the sending agent's transcript. This applies to:
 
 - **Peer-to-peer handoffs** within the same platform (each Claude Code session is sandboxed; Mistbound's transcript is invisible to Stormbound).
 - **Compaction-boundary self-handoffs** (your future self after compaction cannot reliably read your current transcript — only the summary survives).
-- **Cross-platform handoffs** (Claude → Codex, Codex → Cursor, etc.).
+- **Cross-platform handoffs** (Claude → Codex, Codex → another harness, etc.).
 - **Rotating-cast pickups** (the agent picking up an open claim has no session-history with the agent who opened it).
 
 Without an explicit rule, agents default to abbreviated handoff messages assuming shared context that does not exist. The receiver then either acts on incomplete information or interrupts the sender for clarification — both failure modes.

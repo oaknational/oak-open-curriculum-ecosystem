@@ -1,6 +1,0 @@
----
-description: Run the inter-Practice join ceremony before cross-estate collaboration — fires when the worktree repo and the coordination home differ, or before writing into, registering presence in, or claiming work in any sibling Practice estate's substrate; read-only estate looks are unceremonied.
-alwaysApply: false
----
-
-Read and follow `.agent/rules/cross-repo-sessions-run-the-join-ceremony.md`.

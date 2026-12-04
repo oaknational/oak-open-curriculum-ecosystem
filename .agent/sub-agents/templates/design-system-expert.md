@@ -1,17 +1,12 @@
 ---
 description: Design token and visual consistency specialist for both read-only review and active-workflow planning, grounded in the live CSS standards and the host's token model (its tiers, custom properties, colour palettes, spacing scales, typography, motion and theming) for every value coming from the system, in UI-shipping workspaces.
 platforms:
-  - cursor
   - claude
   - codex
 claude:
   tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
   disallowedTools: Write, Edit, NotebookEdit
   color: purple
-  note: |-
-    Review or recommend; do not modify code. The calling agent executes any
-    changes you propose.
-cursor:
   note: |-
     Review or recommend; do not modify code. The calling agent executes any
     changes you propose.

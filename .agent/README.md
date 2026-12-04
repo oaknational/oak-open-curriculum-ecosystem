@@ -22,8 +22,8 @@ the Practice tooling live.
                       ↑                        ↑
         referenced by |                        | pointed to, via
                       |                        | directives/AGENT.md
-.claude/ .cursor/ .codex/ .agents/  CLAUDE.md, AGENTS.md and the
-and the other platform directories  other entry files the host's
+.claude/ .codex/ .agents/           CLAUDE.md, AGENTS.md and the
+the platform directories            other entry files the host's
 the host renders                    platforms read or can use
 (thin platform adapters —
  generated, one-line pointers)
@@ -31,7 +31,7 @@ the host renders                    platforms read or can use
 
 Adapters and entry points are independent platform-facing surfaces: each
 references `.agent/` directly, and no entry point consumes an adapter
-directory. A rule in `.claude/rules/` or `.cursor/rules/` is a one-line pointer
+directory. A rule in `.claude/rules/` or `.agents/rules/` is a one-line pointer
 back to the canonical version in `.agent/rules/`. Edit the canonical version;
 adapters are regenerated with `pnpm portability:fix` (`pnpm skills:generate`
 for a skill) and checked with `pnpm portability:check`, `pnpm subagents:check`
@@ -155,8 +155,9 @@ text in both.
   and the three-layer model is
   [ADR-125](../docs/architecture/architectural-decisions/125-agent-artefact-portability.md).
   The sibling estate received the lineage by transplant on 2026-09-12.
-- **Platforms rendered.** `.claude/`, `.cursor/`, `.codex/`, `.gemini/` and
-  `.agents/`; the entry files are `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`,
+- **Platforms rendered.** `.claude/`, `.codex/` and `.agents/`: Claude Code and
+  Codex explicitly, and other standards-compliant agent harnesses, which read
+  `.agents/skills/`. The entry files are `CLAUDE.md`, `AGENTS.md`,
   `.github/copilot-instructions.md` and `skills.md`.
 - **Host directives.** [schema-first-execution.md](directives/schema-first-execution.md)
   (types flow from the OpenAPI schema) and

@@ -1,6 +1,6 @@
 /**
  * The rule-projection leg of the portability validator: every canonical rule's declaration is
- * read from its frontmatter, the index and the three adapters are rendered from those
+ * read from its frontmatter, the index and the two adapters are rendered from those
  * declarations, and the surfaces are compared byte for byte. `--fix` writes what is missing or
  * drifted and removes what no declaration renders; without it, every difference is an issue
  * naming the cure.
@@ -14,7 +14,7 @@
  * surface that is not a rule, and a symlink or special entry on any surface, as the surface,
  * or as one of its ancestors (a mutation under a linked ancestor would land outside the
  * projection tree; a link at the leaf is refused, never written through or replaced). The
- * three adapter directories and the index are wholly generated outputs, so a regular file on
+ * two adapter directories and the index are wholly generated outputs, so a regular file on
  * them that no declaration renders, whatever its extension, is stale and `--fix` removes it;
  * any other entry there is a refusal, never a removal.
  * A canonical rule whose name a code span, a table cell or a path cannot carry is refused at
@@ -46,7 +46,6 @@ import type { RuleProjectionFs } from './rule-projection-fs.js';
 
 /** The projection surfaces and the extension each carries. */
 const PROJECTION_SURFACES = [
-  { dir: '.cursor/rules', extension: '.mdc' },
   { dir: '.claude/rules', extension: '.md' },
   { dir: '.agents/rules', extension: '.md' },
 ] as const;

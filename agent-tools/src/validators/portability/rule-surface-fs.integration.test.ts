@@ -92,7 +92,7 @@ describe('listDirectory', () => {
       files: ['.claude/rules/a.md'],
       stray: ['.claude/rules/notes.txt'],
     });
-    expect(await listDirectory(ROOT, '.cursor/rules', '.mdc', surfaceFs)).toStrictEqual({
+    expect(await listDirectory(ROOT, '.codex/agents', '.toml', surfaceFs)).toStrictEqual({
       kind: 'absent',
     });
     expect(surfaceFs.acted).toStrictEqual(['readdir /repo/.claude/rules']);

@@ -1,6 +1,0 @@
----
-description: Canonical documentation hygiene (misleading-doc detection, attribution on adoption, TSDoc presence).
-alwaysApply: true
----
-
-Read and follow `.agent/rules/documentation-hygiene.md`.

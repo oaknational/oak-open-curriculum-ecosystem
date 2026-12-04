@@ -38,19 +38,21 @@ host-local.
 
 ## Platform Entrypoints
 
-| Location                                              | Purpose                                                    |
-| ----------------------------------------------------- | ---------------------------------------------------------- |
-| `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` / `skills.md` | Thin platform entrypoints that point agents into `.agent/` |
+| Location                                | Purpose                                                    |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `AGENTS.md` / `CLAUDE.md` / `skills.md` | Thin platform entrypoints that point agents into `.agent/` |
 
 ## Platform Adapters (Layer 2)
 
-| Surface    | Cursor                  | Claude Code                          | Codex CLI                                         | Gemini / Antigravity CLI                |
-| ---------- | ----------------------- | ------------------------------------ | ------------------------------------------------- | --------------------------------------- |
-| Skills     | reads `.agents/skills/` | `.claude/skills/<prefix>*/SKILL.md`  | `.agents/skills/<prefix>*/SKILL.md`               | reads `.agents/skills/`                 |
-| Rules      | `.cursor/rules/*.mdc`   | `.claude/rules/*.md`                 | entry-point chain; the host's exec-policy rules where wired | entry-point chain only         |
-| Sub-agents | `.cursor/agents/*.md`   | `.claude/agents/*.md`                | `.codex/agents/*.toml`                            | `.gemini/agents/*.md` where the host renders Gemini |
-| Hooks      | no policy activation    | `.claude/settings.json` `PreToolUse` | `.codex/config.toml` identity-only `SessionStart` | upstream support; no project hook wired |
-| MCP        | user-local              | user-local                           | `.codex/config.toml` `[mcp_servers]` where the host tracks servers | upstream support; no project MCP wired |
+| Surface    | Claude Code                          | Codex CLI                                         |
+| ---------- | ------------------------------------ | ------------------------------------------------- |
+| Skills     | `.claude/skills/<prefix>*/SKILL.md`  | `.agents/skills/<prefix>*/SKILL.md`               |
+| Rules      | `.claude/rules/*.md`                 | entry-point chain; the host's exec-policy rules where wired |
+| Sub-agents | `.claude/agents/*.md`                | `.codex/agents/*.toml`                            |
+| Hooks      | `.claude/settings.json` `PreToolUse` | `.codex/config.toml` identity-only `SessionStart` |
+| MCP        | user-local                           | `.codex/config.toml` `[mcp_servers]` where the host tracks servers |
+
+Other standards-compliant agent harnesses read `.agents/skills/<prefix>*/SKILL.md`.
 
 `<prefix>` is the host's skill adapter prefix (`jc-` here, `oak-` in OCE); the
 platforms a host renders are its templates' `platforms` declarations, and the
@@ -60,10 +62,8 @@ Platform adapters are thin pointers to canonical content under `.agent/`;
 they preserve platform activation semantics without copying substance.
 Claude Code keeps tracked system policy in `.claude/settings.json`;
 `.claude/settings.local.json` is gitignored user-local override state.
-Gemini / Antigravity CLI has native plugin surfaces for skills, agents, rules,
-MCP definitions, and hooks; the repo wires the entrypoint chain (`GEMINI.md`)
-and the portable skills, and a host whose declarations render Gemini also
-generates the sub-agents under `.gemini/agents/`.
+Other standards-compliant agent harnesses read the portable skills under
+`.agents/skills/`.
 
 ## How to Create New Artefacts
 
@@ -104,9 +104,9 @@ command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
    `trigger` and optionally `globs` (a YAML list). The trigger vocabulary is the
    declaration's own (`surface:`, `ceremony:`, and kin, as the existing rules use it).
 2. **Projections (generated)**: run `pnpm portability:fix`. It renders the rule's row in
-   `RULES_INDEX.md`, `.cursor/rules/<name>.mdc`, `.claude/rules/<name>.md` and
+   `RULES_INDEX.md`, `.claude/rules/<name>.md` and
    `.agents/rules/<name>.md` from the declaration; `pnpm portability:check` recomputes them
-   byte for byte. Those four surfaces are wholly generated: a hand edit fails the check, a
+   byte for byte. Those three surfaces are wholly generated: a hand edit fails the check, a
    regular file there that no rule renders is removed by `--fix`, and a link, directory or
    special entry there makes the check refuse before it writes or removes anything. The
    shapes live in `agent-tools/src/rule-declarations/render-rule-projections.ts`.
@@ -116,11 +116,9 @@ command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
 1. **Canonical**: `.agent/sub-agents/templates/<name>.md`, with a frontmatter declaration
    (a description and, per platform, only what deviates from the standard adapter body;
    `.agent/sub-agents/README.md` §Declarations)
-2. **The adapters**: `pnpm portability:fix` renders `.cursor/agents/<name>.md`,
-   `.claude/agents/<name>.md` and `.codex/agents/<name>.toml` with its `.codex/config.toml`
-   block from the declaration, and `.gemini/agents/<name>.md` where the declaration's
-   platform set renders Gemini; `pnpm portability:check` recomputes them, so none is
-   written by hand.
+2. **The adapters**: `pnpm portability:fix` renders `.claude/agents/<name>.md` and
+   `.codex/agents/<name>.toml` with its `.codex/config.toml` block from the declaration;
+   `pnpm portability:check` recomputes them, so none is written by hand.
 
 Each pointer adapter reads the canonical template as its first action; an inline-prompt
 role's Claude adapter (PDR-009) carries the template's System prompt block instead.

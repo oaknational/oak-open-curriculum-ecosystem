@@ -33,10 +33,8 @@ describe('validateRuleProjections', () => {
     expect(check.issues).toStrictEqual(
       [
         'RULES_INDEX.md',
-        '.cursor/rules/alpha.mdc',
         '.claude/rules/alpha.md',
         '.agents/rules/alpha.md',
-        '.cursor/rules/beta.mdc',
         '.claude/rules/beta.md',
         '.agents/rules/beta.md',
       ].map((file) => `${file}: missing rule projection (run \`pnpm portability:fix\`)`),
@@ -44,7 +42,7 @@ describe('validateRuleProjections', () => {
 
     const fix = await validateRuleProjections(true, repo);
     expect(fix.issues).toEqual([]);
-    expect(fix.written).toHaveLength(7);
+    expect(fix.written).toHaveLength(5);
     expect(repo.files.get('.claude/rules/beta.md')).toBe(
       '---\npaths:\n  - "**/*.test.*"\n---\n\nRead and follow `.agent/rules/beta.md`.\n',
     );
@@ -57,14 +55,16 @@ describe('validateRuleProjections', () => {
   it('reports a hand-edited projection as drifted and restores it in fix mode', async () => {
     const repo = bareRepo();
     await validateRuleProjections(true, repo);
-    repo.files.set('.cursor/rules/alpha.mdc', 'edited by hand\n');
+    repo.files.set('.claude/rules/alpha.md', 'edited by hand\n');
     const check = await validateRuleProjections(false, repo);
     expect(check.issues).toEqual([
-      ".cursor/rules/alpha.mdc: drifted from the rule's declaration; projections are never hand-edited (run `pnpm portability:fix`)",
+      ".claude/rules/alpha.md: drifted from the rule's declaration; projections are never hand-edited (run `pnpm portability:fix`)",
     ]);
     const fix = await validateRuleProjections(true, repo);
-    expect(fix.written).toEqual(['.cursor/rules/alpha.mdc']);
-    expect(repo.files.get('.cursor/rules/alpha.mdc')).toContain('description: Alpha does a.');
+    expect(fix.written).toEqual(['.claude/rules/alpha.md']);
+    expect(repo.files.get('.claude/rules/alpha.md')).toBe(
+      'Read and follow `.agent/rules/alpha.md`.\n',
+    );
   });
 
   it('reports a projection with no rule behind it as stale and removes it in fix mode', async () => {
@@ -139,14 +139,14 @@ describe('validateRuleProjections', () => {
     const repo = bareRepo();
     await validateRuleProjections(true, repo);
     repo.files.set('.claude/rules/README.txt', 'hand-authored\n');
-    repo.files.set('.cursor/rules/alpha.mdc.bak', 'a backup\n');
+    repo.files.set('.agents/rules/alpha.md.bak', 'a backup\n');
     const check = await validateRuleProjections(false, repo);
     expect(check.issues).toStrictEqual([
+      '.agents/rules/alpha.md.bak: no canonical rule renders it (run `pnpm portability:fix` to remove it)',
       '.claude/rules/README.txt: no canonical rule renders it (run `pnpm portability:fix` to remove it)',
-      '.cursor/rules/alpha.mdc.bak: no canonical rule renders it (run `pnpm portability:fix` to remove it)',
     ]);
     const fix = await validateRuleProjections(true, repo);
-    expect(fix.removed).toStrictEqual(['.claude/rules/README.txt', '.cursor/rules/alpha.mdc.bak']);
+    expect(fix.removed).toStrictEqual(['.agents/rules/alpha.md.bak', '.claude/rules/README.txt']);
     expect(repo.files.has('.claude/rules/README.txt')).toBe(false);
   });
 
@@ -254,7 +254,7 @@ describe('validateRuleProjections', () => {
     expect(fix.issues).toStrictEqual([
       '.claude/rules/alpha.md: not a regular file at the moment of the write; refusing the projection write',
     ]);
-    expect(fix.written).toStrictEqual(['RULES_INDEX.md', '.cursor/rules/alpha.mdc']);
+    expect(fix.written).toStrictEqual(['RULES_INDEX.md']);
     expect(repo.files.has('.agents/rules/alpha.md')).toBe(false);
   });
 
