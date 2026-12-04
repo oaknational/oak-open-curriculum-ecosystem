@@ -218,6 +218,11 @@ Each is one pull request.
    `skill-naming-and-description-quality` states the bound, the template with its guidance is
    `.agent/skills/skill-canonical-template.md`,
    and the design's B4 row reads 250 where it read 256.
+   Dated note, 2026-12-04: the owner set the bound on a skill's body at 20,000 characters for
+   the work of `skills-within-the-standard`, by question card, over 10,000 and over B6's
+   5,000: 5,000 tokens at about four characters a token, corrected once from a real count.
+   The same day he ruled that adapters on Claude Code and Codex carry each skill's full text.
+   The design's B6 row is not changed here; the new node's first todo trues it with the count.
 
 ## Out of scope
 

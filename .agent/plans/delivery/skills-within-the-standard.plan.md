@@ -56,8 +56,8 @@ build refuses a skill that leaves any of the three.
   and the implementer reads it first-hand at pickup).
 - **A tighter budget is already accepted.** The design's B6 sets one body at 5,000
   characters, for the projection in which the adapter carries the body. The owner accepted the
-  budgets on 2026-11-13. B6 took 5,000 tokens as about 10,000 characters and halved it. Open
-  question 1 is which bound this node works to.
+  budgets on 2026-11-13. B6 took 5,000 tokens as about 10,000 characters and halved it. The
+  owner set it aside for this work on 2026-12-04 (mechanism 1).
 - **The limits now bind.** Adapters on both platforms are to carry each skill's full text
   (`skills-estate-organisation`, amendment of 2026-12-03, fourth piece). From then the
   canonical's size is what a session is handed, and what survives a compaction is its head.
@@ -101,12 +101,13 @@ build refuses a skill that leaves any of the three.
    two limits, what counts towards them, and what "has evals" means. The rule
    `skill-naming-and-description-quality` points there.
    - **Lines:** `SKILL-CANONICAL.md` has fewer than 500 lines, frontmatter included.
-   - **Body:** at most 20,000 characters, as this node's position (open question 1).
-     Characters are counted because a check must be deterministic. Todo 1 counts tokens for
-     the nine largest bodies, and the number is corrected there, once.
+   - **Body:** at most 20,000 characters. The owner chose it on 2026-12-04, by question
+     card, over 10,000 and over B6's 5,000, as 5,000 tokens at about four characters a token
+     with the number corrected once from a real count. Characters are counted because a check
+     must be deterministic. Todo 1 counts tokens for the nine largest bodies.
    - **What counts:** a reference that a skill tells every use to read in full is part of the
      core and counts towards both limits.
-   - **Has evals,** as this node's position (open question 3): a behaviour suite with at least
+   - **Has evals,** as this node's position (open question 2): a behaviour suite with at least
      one case in which the skill does better than no skill, and a retained result of it run on
      the skill's present text. A skill reached by its description also has a trigger suite. A
      skill reached by a directive, a rule or a workflow has one only for the owner's own words
@@ -173,8 +174,8 @@ Each is one pull request unless it says otherwise, carries prose, declares the i
 at open, and stays within two review rounds.
 
 1. **The standard.** The limits, what counts and what "has evals" means, in the template; the
-   rule's pointer; the token count that fixes the body bound; and `validation-strategy.md`
-   trued, where it says a capability that is not eval-shaped takes no forced evals.
+   rule's pointer; the token count that fixes the body bound, with the design's B6 row trued
+   to it; and `validation-strategy.md` trued, where it says a capability that is not eval-shaped takes no forced evals.
 2. **`pr-lifecycle`.** Evals first, then the method. It may take two pull requests. The
    estimate for the rest is re-made after it.
 3. **`graduate`.**
@@ -191,10 +192,9 @@ at open, and stays within two review rounds.
    `structured-inquiry` and `specification` brought to mechanism 1's definition.
 9. **The checks**, riding the pull request of the last skill.
 
-Todos 2 to 7 cover the 11 skills outside the position's limits or with their method elsewhere.
-At a bound of 10,000 characters, 10 of todo 8's 20 also need a split; at 5,000, 14 do.
+Todos 2 to 7 cover the 11 skills outside the limits or with their method elsewhere.
 
-The cost, counted before work starts, at the position's bound: about twenty pull requests, and
+The cost, counted before work starts: about twenty pull requests, and
 several sessions. Eval runs, from this estate's own figures (a ten-case trigger suite 1.34 US
 dollars, one behaviour case with and without the skill 0.34): about 2.40 a skill for a first
 run, and the same again for each skill restructured, near 100 US dollars in all. Each run is
@@ -214,22 +214,15 @@ governed by `fleet-design-review-before-expensive-fleets`.
 
 Each has the position this node takes; the owner can change any when he ratifies.
 
-1. **Which bound on a body?** Three are on record: 5,000 characters (the design's B6, which
-   the owner accepted on 2026-11-13); 10,000 (5,000 tokens at the design's two characters a
-   token); 20,000 (at four). They leave 24, 19 or 9 skills to split. Position: 20,000, because
-   the owner's word of 2026-12-04 is "the new limits", said of the specification's 500 lines
-   and 5,000 tokens, and because a core cut to a sixth of what a platform keeps moves
-   requirements that apply at every use into references a session may not open (question 2).
-   Todo 1 measures the tokens. Setting B6 aside is the owner's to confirm.
-2. **Does a session open a reference?** Earlier trials found a pointer mostly not opened, and
+1. **Does a session open a reference?** Earlier trials found a pointer mostly not opened, and
    the use log found a skill's own text often not opened. Position: a named reference at its
    step is what the standard says and is better than an unread tail. The use log records that
    a skill's files were read and not which file, so it cannot yet answer this; naming the file
    is a change to that tool, taken in todo 2 if the first split needs it.
-3. **What does "has evals" assert?** The owner's word is "All of our skills MUST have evals",
+2. **What does "has evals" assert?** The owner's word is "All of our skills MUST have evals",
    so in this estate every skill is eval-shaped. How many cases, and which skills take a
    trigger suite, are this node's numbers and not his: mechanism 1 states them as a position.
-4. **`metacognition` as a skill that holds its method.** Position: todo 7. The directive is
+3. **`metacognition` as a skill that holds its method.** Position: todo 7. The directive is
    read by other entry points too, so the method's one home is decided there, and that is the
    owner's to confirm.
 
