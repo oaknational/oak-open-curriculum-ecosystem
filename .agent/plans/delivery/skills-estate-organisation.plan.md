@@ -996,7 +996,7 @@ mean it has become ceremony and is redesigned.
 | Pull request | Holds |
 | --- | --- |
 | First | This amendment; the tool with its tests; the walker rule; the eval hash exclusion; the ignore line |
-| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change, named before it opens: trigger cases rewritten from the owner's real asks, added to `user-value`'s suite and starting one for `free-play`, the two on-demand thinking skills |
+| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change: the first eval suite for `checkpoint`, its trigger cases rewritten from the owner's real phrasings. The change named here before the asks were read in full was trigger cases for `user-value` and `free-play`; the owner's asks for those two turned out to be stacked step-back and compaction requests, not moments their descriptions should match, and they feed the fifth row instead |
 | Third | A reader for Codex session records, writing the same lines |
 | Fourth | The adapter change the owner ruled on: Claude adapters generated with the canonical body inside them, and the matching change to PDR-009 put to him for approval. Its test is the second row of the hand-pass table reading zero |
 | Fifth | Two compositions as drafts, not for acceptance: the step-back review and the preparation for compaction or handoff. Each is written so that it does not depend on the session invoking a second layer of skills, which the owner has seen fail, and each comes with evals that show whether every member's text was read. Acceptance waits on that proof |

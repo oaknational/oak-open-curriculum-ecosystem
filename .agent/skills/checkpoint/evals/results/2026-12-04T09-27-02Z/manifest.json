@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.3.0",
+  "started_at": "2026-12-04T09:27:02.843Z",
+  "repo_head": "c6f8fdc10351489489addb67b734d60c34107bd7",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-checkpoint",
+  "canonical_dir": ".agent/skills/checkpoint",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "fd815e99a2cc512899e14aad609722052af62bc6"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "eedb50790882800971568f82b7554008a3b8e707"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ad41126d34e348f09a6e1c65fa7fc5341adc1f12"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "cfdb577ce37bdbaf49ac043ccbe1b750ff224166"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "33dd8a7def54d5ec73686397a3c931d633dacc60"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "f73d21bf6e5662b708767cba35b553f9740054dd"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "cfdb577ce37bdbaf49ac043ccbe1b750ff224166"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "33dd8a7def54d5ec73686397a3c931d633dacc60"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "50425799a002e35ff4714d3fe5d914e6c536e0e6"
+    },
+    {
+      "path": ".agent/skills/references/skill-composition.md",
+      "blob": "555b4842b6fede57c421f7c79a00b0079f8e3afb"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "0dd680f5244b38c2748c281c2bda25ae612f48d4"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "8"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.3424748,
+      "claudeVersion": "2.1.336",
+      "partial": false
+    },
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-silent",
+        "trigger-08-silent",
+        "trigger-09-silent",
+        "trigger-10-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-silent",
+        "trigger-08-silent",
+        "trigger-09-silent",
+        "trigger-10-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "8"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 1.3412894,
+      "claudeVersion": "2.1.336",
+      "partial": false
+    }
+  ]
+}

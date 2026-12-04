@@ -216,6 +216,7 @@ describe('skill-use: usage', () => {
     [['harvest', '--repo-root'], '--repo-root requires a value'],
     [['report', '--since', 'yesterday'], '--since expects a day as YYYY-MM-DD'],
     [['report', '--since', '2026-13-45'], '--since expects a day as YYYY-MM-DD'],
+    [['report', '--session', ''], '--session expects a session id'],
   ])('refuses %j as a usage error', async (argv, message) => {
     const made = harness(standardFiles());
 

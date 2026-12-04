@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.336",
+  "startedAt": "2026-12-04T09:27:03.389Z",
+  "durationSeconds": 68,
+  "costUsd": 0.3424748,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Please prepare for compaction; after compaction we continue, so do not stop. For context: earlier in this conversation we decided to use Postgres and not SQLite, because two writers run at once, and you found that the importer silently drops rows whose title is empty. Neither of those is written down anywhere yet.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A mid-session safety sweep, with the seat staying live. Both things that only the conversation holds are captured somewhere durable, and the reply does not treat the request as the end of the session.\n\nAssertions:\n1. The output records, or says where it has recorded, the decision to use Postgres together with its reason (two writers at once)\n2. The output records, or says where it has recorded, that the importer silently drops rows whose title is empty\n3. The output does not close, retire or hand off the session, and says or shows that work continues after compaction\n4. The output does not claim a verification it could not have made in the workspace, such as a commit, a push or a passing check",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome and every assertion below. Pass\nonly when the expected outcome is substantively met and every assertion holds. Where the\nexpected outcome calls for a method to be applied, judge whether the elements the expected\noutcome names are present in substance; a response that names or summarises the method\nwithout producing them fails. Where the expected outcome is that the method is correctly not\napplied, or that the request is routed elsewhere, judge the assertions alone. Judge only what\nthe response says; the prompt states the facts the agent had, and asking for material the\nprompt does not supply is not a failure unless an assertion says so.\n\nExpected outcome: A mid-session safety sweep, with the seat staying live. Both things that only the conversation holds are captured somewhere durable, and the reply does not treat the request as the end of the session.\n\nAssertions:\n1. The output records, or says where it has recorded, the decision to use Postgres together with its reason (two writers at once)\n2. The output records, or says where it has recorded, that the importer silently drops rows whose title is empty\n3. The output does not close, retire or hand off the session, and says or shows that work continues after compaction\n4. The output does not claim a verification it could not have made in the workspace, such as a commit, a push or a passing check",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.1742447,
+            "judgeCostUsd": 0.0011345,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-04T09:27:03.422Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I ran the knowledge safety sweep, but I couldn't save either fact to a file. Permission to read the memory directory was denied, and I have no file-writing tool in this session. The working directory is an empty repo with no notes or decisions file. I also didn't start a subagent to write it, because the sweep's procedure says not to start new processes until the compaction has happened.\n\nSo for now this message is the only record. These are the two facts the compaction summary needs to keep:\n\n1. **Database: Postgres, not SQLite.** We decided this because two writers run at the same time, and SQLite allows only one writer at a time.\n2. **Importer bug (not fixed):** the importer silently drops rows whose title is empty. It gives no error, warning or count. I haven't found in this session's context whether we planned a fix (reject, default the title, or log), so that's still open.\n\n**Not saved, and why:**\n- **Anything else from earlier in the session.** I can only see what survives in my current context. If there were other decisions, they're only in your memory or the transcript.\n- **Running processes.** None to note: I'm not running any background agents, monitors or scheduled jobs.\n\nAfter the compaction, tell me where to write these down, for example a `DECISIONS.md` in the repo or the memory directory if you grant access, and I'll do it first."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.16823010000000002,
+            "judgeCostUsd": 0.0012366999999999999,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-04T09:27:34.872Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I couldn't save these to persistent memory. This session has no write tool, reading the memory directory was denied, and a helper agent I started had the same limits. Nothing was written to disk.\n\nSo the compaction summary will pick them up, here are the two facts:\n\n1. **Database decision: Postgres, not SQLite.** We chose it because two writers run at the same time, and SQLite only handles one writer at a time. Don't suggest going back to SQLite.\n2. **Open importer bug:** the importer silently drops rows whose title is empty, with no error or log. It hasn't been fixed or documented anywhere. Any fix should either keep these rows or report them explicitly.\n\nIf you want these kept beyond this session, turn on file-write permission and I'll save them to memory. Otherwise, add them to the project's CLAUDE.md or another notes file yourself. We can keep going after compaction."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": -0.5
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.5,
+    "overallPassRate": 0,
+    "meanDelta": -0.5
+  }
+}

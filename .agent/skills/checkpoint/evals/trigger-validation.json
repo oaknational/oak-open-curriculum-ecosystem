@@ -1,0 +1,12 @@
+[
+  { "query": "Please prepare for compaction; after compaction we continue.", "should_trigger": true },
+  { "query": "Great. Prepare for compaction, but do not stop after preparing: keep going and let compaction arrive naturally.", "should_trigger": true },
+  { "query": "Please prepare for a full handoff to a fresh session. Once that is done, stop all processes.", "should_trigger": true },
+  { "query": "Let's wrap up this session. Another session will pick up the research from here.", "should_trigger": true },
+  { "query": "Make the session safe, then stop.", "should_trigger": true },
+  { "query": "Before you run the migration that rewrites every thread record, make sure nothing we have learned so far can be lost.", "should_trigger": true },
+  { "query": "Commit the change to the README with a conventional message.", "should_trigger": false },
+  { "query": "The push was refused by the lint gate. Fix what it names and push again.", "should_trigger": false },
+  { "query": "Move the patterns that have built up over the last ten sessions into their permanent homes.", "should_trigger": false },
+  { "query": "Please continue with the next item on the list.", "should_trigger": false }
+]
