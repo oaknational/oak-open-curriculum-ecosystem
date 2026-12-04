@@ -297,3 +297,20 @@ Rewording any rule. Deciding any rule's home or fate. Changing how rules are del
 1. **The price of the main run.** Part A is estimated at about 4.7 million tokens, above the fleet rule's line. Recommended: the pilot and the enforcement table (about 0.5 million) proceed on the word already given; phases 3 and 4 wait for the owner's price, given with the pilot's measurement and the design review's verdicts. Phase 4 (1.0 million) can be priced apart from phase 3.
 2. **The reach of "single agent only".** The 2026-10-11 words are wider than the runbook step they sit in. Recommended reading: extraction by several readers is allowed by the 2026-12-04 word; the findings and every later rework are one agent's own reading. The owner confirms or narrows.
 3. **Part B's tool change.** It is code with its own pull request, and it serves D6 and D7 only if started before delivery changes. Recommended: start it now, alongside the pilot, opens first and refusals second.
+
+## 14. Dated notes
+
+**2026-12-04, pilot.** The first two readers met the bar on splitting (82 %) and missed it on kind (77 %, bar 80 %) and marker (63 %, bar 75 %). Two definitions were repaired and two fresh readers re-read the same ten rules: split 74 %, kind 82 %, marker 75 %, enforcement 96 %. All four meet section 5.7. The repairs, which replace the wording in sections 5.4 and 5.6:
+
+- **`prohibition` and `habit` are told apart by the breach.** A prohibition's breach is doing something (a command run, a change made, a phrase written). A habit's breach is leaving something undone. Whether a check or a reviewer could see the breach belongs to `marker`, not to the kind.
+- **`marker` has an order.** Take the first that fits: `command`, `path`, `content`, `document`, `state`, `session`, `none`. A command that applies only in some repository state is still `command`, with the state in `marker_detail`. A `definition` row is always `none`.
+
+What the pilot showed besides:
+
+- **Rows per rule:** 11 to 15 on average, against a hand estimate of about 6. The main read will give about 1,400 to 1,900 rows, not 500 to 800.
+- **Readers differ in how finely they split** (113 rows against 148 on the same ten rules). Matched rows agree; the unmatched ones are one reader's finer splits. The join works on matched line ranges, so the count of instructions is a range, not a figure.
+- **`enforcement_claim` is `-` in 95 % of rows** for both readers, because most instructions say nothing about their own enforcement. Pilot criterion 4 counts that as a catch-all; the key is kept, since the 5 % are the rows it exists for.
+- **Remaining kind confusion** is `manual` against `habit` (5 of 111 matched rows), in the one rule that is a tool manual.
+- **Cost per reader** is about 200,000 tokens for 80,000 characters of rules, close to the estimate, so the main read stands at about 2.9 million tokens for 13 readers.
+
+The pilot's rows are in `pilot/`. The design review of section 8 is next; the main read follows it.
