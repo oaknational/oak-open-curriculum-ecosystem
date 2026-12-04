@@ -233,6 +233,7 @@ function summaryOf(
     sessionsPassedOver: scan.sessionsPassedOver,
     helperRecords: scan.helperRecords,
     recordLinesNotRead: scan.linesNotRead,
+    toolCallsNotRead: scan.callsNotRead,
     compressedRecordsNotRead: scan.compressedNotRead,
     recordsNotRead: scan.recordsNotRead,
     notSkillsNow: scan.notSkillsNow,

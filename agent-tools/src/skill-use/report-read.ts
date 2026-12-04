@@ -73,8 +73,7 @@ export async function readUseReport(
     view: {
       scope,
       skills: skills.length,
-      // A report kept to one skill lists no log with no skill.
-      report: request.skill === undefined ? report : { ...report, logsWithNoSkill: [] },
+      report,
     },
   };
 }

@@ -17,9 +17,10 @@
  * an answer, and only the absence of every platform's directory leaves a
  * scan with nothing to say. A failed read of a Claude Code record rejects,
  * and the caller writes nothing then. A Codex record that cannot be read is
- * left out and counted, and the sessions it leaves unread in part are kept
- * out of {@link RecordsScan.scanned}: a harvest replaces the lines of every
- * session scanned, so a session read in part must not be among them.
+ * left out and counted, as a line of one that is no record line is, and the
+ * sessions so left unread in part are kept out of {@link RecordsScan.scanned}:
+ * a harvest replaces the lines of every session scanned, so a session read
+ * in part must not be among them.
  *
  * @packageDocumentation
  */
@@ -64,6 +65,8 @@ export interface RecordsScan {
   readonly helperRecords: number;
   /** Lines of the Codex records scanned that are not a record line: text that is not JSON, or JSON of another shape. */
   readonly linesNotRead: number;
+  /** Tool calls of the Codex records scanned that are of a form the reader does not read: counted, and no use is read from one. */
+  readonly callsNotRead: number;
   /** Compressed Codex records left out because this runtime cannot decompress them. */
   readonly compressedNotRead: number;
   /** Codex records left out because their read failed. */
@@ -116,6 +119,7 @@ export async function scanRecords(input: RecordsScanInput): Promise<RecordsScan 
     sessionsPassedOver: claude.passedOver + codex.passedOver,
     helperRecords: codex.helperRecords,
     linesNotRead: codex.linesNotRead,
+    callsNotRead: codex.callsNotRead,
     compressedNotRead: codex.compressedNotRead,
     recordsNotRead: codex.recordsNotRead,
     ...summaryOf([...claude.records, ...codex.records], codex.sessionsNotWhole),
@@ -129,6 +133,7 @@ const NO_CODEX: CodexRecords = {
   ...NOTHING_FOUND,
   helperRecords: 0,
   linesNotRead: 0,
+  callsNotRead: 0,
   compressedNotRead: 0,
   recordsNotRead: 0,
   sessionsNotWhole: NO_SESSION,
@@ -141,6 +146,7 @@ type Summary = Omit<
   | 'sessionsPassedOver'
   | 'helperRecords'
   | 'linesNotRead'
+  | 'callsNotRead'
   | 'compressedNotRead'
   | 'recordsNotRead'
 >;

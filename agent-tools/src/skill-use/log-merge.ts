@@ -10,8 +10,11 @@
  *   records were). A line's derived keys are facts about a
  *   window that may still be open when a harvest runs, so a later harvest
  *   must be able to correct them, and an append-only log could not;
- * - every line of a session not scanned (its record is gone, or lies outside
- *   the folders read) is kept exactly as it stands;
+ * - every line of a session not scanned (its record is gone, lies outside
+ *   the folders read, or was read only in part) is kept exactly as it
+ *   stands, whatever the run found for the same record: a part read can
+ *   derive a value wrongly, so of such a session's lines the run adds only
+ *   those no log holds yet;
  * - a line this version cannot read, or does not recognise, is kept exactly
  *   as it stands, first in the file, and counted. Nothing unread is dropped.
  *
@@ -73,6 +76,8 @@ export interface MergeInput {
   readonly scanned: ScannedSessions;
   /** The lines this run's scan yields for the skill, each record once, in any order. */
   readonly fresh: readonly UseLine[];
+  /** The records another log holds that the run does not stand in for ({@link savedLinesOf}); none when omitted. */
+  readonly savedElsewhere?: ReadonlySet<string>;
 }
 
 /** What a merge did. */
@@ -81,7 +86,7 @@ export interface LogMerge {
   readonly text: string;
   /** Whether that text differs from the text as it stood. */
   readonly changed: boolean;
-  /** Fresh lines whose record was not in the log before. */
+  /** Fresh lines whose record no log held before. */
   readonly added: number;
   /** Fresh lines whose record was in the log and whose text differs. */
   readonly corrected: number;
@@ -112,15 +117,18 @@ interface ExistingLog {
  *
  * @param input - The log as it stands, the sessions scanned and the fresh lines.
  * @returns The log's text after the merge, and what changed. No record is
- *   written twice: a fresh line stands in for a kept line of the same record.
+ *   written twice: a fresh line of a record a kept line holds is left out.
  */
 export function mergeLog(input: MergeInput): LogMerge {
+  const existing = readExisting(input.existing, (line) => isRescanned(line, input.scanned));
+  const saved = new Set([
+    ...existing.kept.map((written) => identityOf(written.line)),
+    ...(input.savedElsewhere ?? []),
+  ]);
   const fresh = new Map(
-    input.fresh.map((line) => [identityOf(line), { line, text: writeLogLine(line) }]),
-  );
-  const existing = readExisting(
-    input.existing,
-    (line) => isRescanned(line, input.scanned) || fresh.has(identityOf(line)),
+    input.fresh
+      .filter((line) => !saved.has(identityOf(line)))
+      .map((line) => [identityOf(line), { line, text: writeLogLine(line) }]),
   );
   const lines = [...existing.kept, ...fresh.values()].sort(inLogOrder);
   const text = textOf(existing.unread, lines);
@@ -135,6 +143,18 @@ export function mergeLog(input: MergeInput): LogMerge {
     removed: [...existing.replaced.keys()].filter((identity) => !fresh.has(identity)).length,
     keptUnread: existing.unread.length,
   };
+}
+
+/**
+ * The records a log holds that a run does not stand in for.
+ *
+ * @param existing - A log's text.
+ * @param scanned - The sessions the run scanned.
+ * @returns The identity of each line read whose session was not scanned.
+ */
+export function savedLinesOf(existing: string, scanned: ScannedSessions): ReadonlySet<string> {
+  const { kept } = readExisting(existing, (line) => isRescanned(line, scanned));
+  return new Set(kept.map((written) => identityOf(written.line)));
 }
 
 /** What a pruning is given. */

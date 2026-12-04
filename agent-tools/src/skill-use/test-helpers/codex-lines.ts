@@ -90,6 +90,29 @@ export const execCommand = (n: number, callId: string, cmd: string): unknown =>
     arguments: JSON.stringify({ cmd, workdir: CHECKOUT, yield_time_ms: 1000 }),
   });
 
+/** A function call of any name, its arguments as the platform writes them: JSON text. */
+export const functionCall = (n: number, name: string, callId: string, args: unknown): unknown =>
+  responseItem(n, {
+    type: 'function_call',
+    name,
+    call_id: callId,
+    arguments: typeof args === 'string' ? args : JSON.stringify(args),
+  });
+
+/** The fields a test gives a call item. */
+interface CallFields {
+  readonly name?: string;
+  readonly call_id?: string;
+  readonly input?: string;
+  readonly output?: string;
+  readonly status?: string;
+  readonly action?: { readonly command: readonly string[] };
+}
+
+/** A call item of another type, with the fields it carries. */
+export const callItem = (n: number, type: string, fields: CallFields = {}): unknown =>
+  responseItem(n, { type, ...fields });
+
 /** What an `exec_command` call returned, as the platform writes it. */
 export const execCommandOutput = (
   n: number,

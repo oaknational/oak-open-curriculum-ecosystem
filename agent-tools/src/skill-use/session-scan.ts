@@ -114,7 +114,9 @@ function takeEntry(state: ScanState, entry: Entry): void {
   }
   const prompt = ownerPromptText(entry);
   if (prompt !== undefined) {
-    takeOwnerPrompt(state, { promptId: entry.promptId, at }, readOwnerPrompt(prompt));
+    const { command, mentions } = readOwnerPrompt(prompt);
+    const commands = command === undefined ? [] : [command];
+    takeOwnerPrompt(state, { promptId: entry.promptId, at }, { commands, mentions });
     return;
   }
   if (isCompactionBoundary(entry)) {

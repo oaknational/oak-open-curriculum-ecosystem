@@ -36,15 +36,15 @@ opened the skill's text, and at no cost to the session that used it. It recomput
 every session whose record it can still read, so a line written while a session was live is
 corrected by the next run.
 
-| Field | Meaning |
-| --- | --- |
-| `platform` | `claude` or `codex`: whose record it is from |
-| `by` | `owner`, `agent` or `subagent` |
-| `how` | `command` and `mention` (the owner named it), `call` (the agent invoked it), `read` (the agent opened its text with the read tool), `shell` (a shell command named its path) |
-| `when` | On an owner's ask: `first` prompt, first prompt `after-compaction`, or `later` |
-| `prompted` | On a call: the owner had named the skill in that turn |
+| Field       | Meaning                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `platform`  | `claude` or `codex`: whose record it is from                                                                                                                                                                                                                                                                                                                                                         |
+| `by`        | `owner`, `agent` or `subagent`                                                                                                                                                                                                                                                                                                                                                                       |
+| `how`       | `command` and `mention` (the owner named it), `call` (the agent invoked it), `read` (the agent opened its text with the read tool), `shell` (a shell command named its path)                                                                                                                                                                                                                         |
+| `when`      | On an owner's ask: `first` prompt, first prompt `after-compaction`, or `later`                                                                                                                                                                                                                                                                                                                       |
+| `prompted`  | On a call: the owner had named the skill in that turn                                                                                                                                                                                                                                                                                                                                                |
 | `text_read` | On an ask or a call: the skill's text reached the agent in that stretch of the session, between two compactions, because the agent opened it or the platform delivered it (at load, or handed back after a compaction). A shell command counts only when it prints the file (`cat`, `sed`, `head` and the like), and an adapter that held only a pointer to the text never counts, delivered or read |
-| `authoring` | On a read: the session was also editing the skill |
+| `authoring` | On a read: the session was also editing the skill                                                                                                                                                                                                                                                                                                                                                    |
 
 ## Reading a line
 
@@ -68,11 +68,11 @@ corrected by the next run.
 The kind of skill decides what a line means. The kinds, and the register of which skill is which,
 are in [`operating-procedure-skills.md`](operating-procedure-skills.md).
 
-| Kind | Reached by | A miss means |
-| --- | --- | --- |
-| Operating procedure | A directive, a rule or a session workflow | The instruction did not send the session there, or the session did not follow it. The cure is in the instruction. A trigger case tests it only for the owner's own words that ask for the procedure without naming it ("prepare for compaction"), which do go through the description |
-| On demand | Its description, or the owner's ask | The description did not match the moment. A real ask is a trigger case |
-| `metacognition`, a practice | Instruction; it is entered, not executed | A count misdescribes it. Judge by whether the thinking changed |
+| Kind                        | Reached by                                | A miss means                                                                                                                                                                                                                                                                          |
+| --------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Operating procedure         | A directive, a rule or a session workflow | The instruction did not send the session there, or the session did not follow it. The cure is in the instruction. A trigger case tests it only for the owner's own words that ask for the procedure without naming it ("prepare for compaction"), which do go through the description |
+| On demand                   | Its description, or the owner's ask       | The description did not match the moment. A real ask is a trigger case                                                                                                                                                                                                                |
+| `metacognition`, a practice | Instruction; it is entered, not executed  | A count misdescribes it. Judge by whether the thinking changed                                                                                                                                                                                                                        |
 
 An owner's message that names several skills at once is one ask for a kind of thinking, not several
 misses. A stack that recurs is a candidate for a named composition.
@@ -95,13 +95,13 @@ one line each:
 - `skill:proportionality` missed: three review rounds passed before the scope was sized.
 ```
 
-| Reading | The sentence says |
-| --- | --- |
-| `changed` | What the seat did differently because of the skill |
-| `held` | What course the skill confirmed |
-| `none` | That it was read and nothing followed from it |
-| `harm` | What it cost or misdirected, a use the moment did not call for included |
-| `missed` | The moment it should have been used, and what happened without it |
+| Reading   | The sentence says                                                       |
+| --------- | ----------------------------------------------------------------------- |
+| `changed` | What the seat did differently because of the skill                      |
+| `held`    | What course the skill confirmed                                         |
+| `none`    | That it was read and nothing followed from it                           |
+| `harm`    | What it cost or misdirected, a use the moment did not call for included |
+| `missed`  | The moment it should have been used, and what happened without it       |
 
 Judge against the skill's own success test where it states one. A judgement is the seat's report
 on itself; the owner's correction outranks it, and the pass reads both.
@@ -160,10 +160,18 @@ that end in a table and no change mean the pass has become ceremony: stop and re
   asks count as zero.
 - An older Codex sub-agent record (CLI 0.136 and earlier) names its parent thread, and its
   lines are its parent's session's. One that names no parent is counted as its own session.
+- A Codex agent's commands are read from `exec_command`, `shell` and `shell_command` calls,
+  `exec` scripts and `apply_patch` patches. Every other tool call is counted in the harvest
+  summary and not read. Most of those run no command (waiting, messaging, planning), so the
+  count is large and is no sign of a fault; a command typed into a running shell, or run by
+  a tool the reader does not know, is among them and leaves no line.
 - A Codex record whose read fails (a compressed record cut off part-way, or an empty one) is
-  left out and counted, as a compressed record is where Node has no zstd. No earlier line of
-  its session is removed; where the record cannot be placed in a session, no Codex line is
-  removed in that run.
+  left out and counted, as a compressed record is where Node has no zstd; a line that is no
+  record line (a record cut off inside one) is counted and the rest of its record is read.
+  No earlier line of such a session is removed or changed, and only lines not yet saved are
+  added, until the session is read whole. Where a record cannot be placed in a session (its
+  read fails before its first line, or it opens with no thread), no Codex line is removed or
+  changed in that run.
 - A line is written when `harvest` runs, not at the moment of use. Records the platform has
   already deleted cannot be harvested.
 - A judgement is a self-report.

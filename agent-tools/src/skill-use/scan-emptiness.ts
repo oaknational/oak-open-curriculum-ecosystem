@@ -3,8 +3,10 @@
  *
  * @remarks
  * A run that found nothing is a failure and says so. Where records were left
- * out unread, the reason counts them: a run that read none of a platform's
- * records must not read as a repository with no session. Counts only.
+ * out unread, or tool calls were of a form the reader does not read, the
+ * reason counts them: a run that read none of a platform's records, or none
+ * of a session's commands, must not read as a repository with no use.
+ * Counts only.
  *
  * @packageDocumentation
  */
@@ -40,6 +42,7 @@ function leftOut(scan: RecordsScan): string {
       scan.compressedNotRead,
     ),
     ...counted('Codex records not read, their read failed', scan.recordsNotRead),
+    ...counted('Codex tool calls not read as a command or a patch', scan.callsNotRead),
   ];
   return counts.length === 0 ? '' : ` (${counts.join('; ')})`;
 }

@@ -11,7 +11,8 @@
  *
  * - the owner names a skill in a prompt. `$<name>` is the platform's own way
  *   to invoke a skill and is a `command`; `/<name>`, which Codex gives no
- *   meaning, is a `mention`. One message's names are one typed line;
+ *   meaning, is a `mention`. One message is one owner prompt and its names
+ *   are one typed line;
  * - an agent opens a skill's file with a shell command: a `shell` line.
  *   Codex records no call of a skill and has no read tool, so no line is a
  *   `call` or a `read`, and none carries `prompted`;
@@ -34,7 +35,8 @@ import {
   userMessageOf,
   type CodexLine,
 } from './codex-line.js';
-import { codexSkillFilesDeliveredBy, codexToolResultOf, codexToolUsesOf } from './codex-tools.js';
+import { codexSkillFilesDeliveredBy } from './codex-delivered.js';
+import { codexCallNotRead, codexToolResultOf, codexToolUsesOf } from './codex-tools.js';
 import { isLogTime } from './log-line.js';
 import { mentionsIn } from './owner-prompt.js';
 import {
@@ -47,6 +49,7 @@ import {
 } from './session-scan-state.js';
 import { takeToolUse } from './session-scan-tools.js';
 import type { SessionScan } from './session-scan.js';
+import { skillNamed } from './skill-population.js';
 import { takeDeliveredFile, takeResult } from './text-held.js';
 
 /** What a scan of a Codex record is told about it. */
@@ -59,6 +62,8 @@ export interface CodexScanContext extends ScanContext {
 export interface CodexRecordScan extends SessionScan {
   /** The lines that are no record line: text that is not JSON, or JSON of another shape. */
   readonly linesNotRead: number;
+  /** The tool calls of a form the reader does not read: no use is read from one. */
+  readonly callsNotRead: number;
 }
 
 /**
@@ -77,10 +82,12 @@ export async function scanCodexRecord(
   const state = newScanState(context);
   let cwd: string | undefined;
   let linesNotRead = 0;
+  let callsNotRead = 0;
   for await (const text of lines) {
     const reading = readCodexLine(text);
     if (reading.kind === 'line') {
       cwd ??= threadOf(reading.line)?.cwd;
+      callsNotRead += codexCallNotRead(reading.line) ? 1 : 0;
       takeLine(state, context.ownerTyped, reading.line);
     } else if (reading.kind === 'not-read') {
       linesNotRead += 1;
@@ -96,6 +103,7 @@ export async function scanCodexRecord(
     compactions: state.compactions,
     cwd,
     linesNotRead,
+    callsNotRead,
   };
 }
 
@@ -139,19 +147,20 @@ function takeAgentLine(state: ScanState, line: CodexLine): void {
 const INVOCATION = /(?<![\w$])\$([a-z0-9]+(?:-[a-z0-9]+)*)/gu;
 
 /**
- * Take one message the owner typed: each skill it invokes is a command of
- * the one typed line, and each it names with a slash a mention.
+ * Take one message the owner typed: one owner prompt, whatever it names.
+ * Each skill it invokes is a command of the one typed line, and each it
+ * names with a slash a mention. A dollar token invokes a skill only when its
+ * name carries the estate's prefix: a shell variable or a price is neither a
+ * skill nor a name that is no skill now.
  */
 function takeOwnerMessage(
   state: ScanState,
   source: { readonly promptId: string; readonly at: string },
   text: string,
 ): void {
-  const commands = [...new Set([...text.matchAll(INVOCATION)].map((match) => match[1] ?? ''))];
-  const mentions = mentionsIn(text);
-  const [first, ...rest] = commands;
-  takeOwnerPrompt(state, source, { command: first, mentions });
-  rest.forEach((command) => {
-    takeOwnerPrompt(state, source, { command, mentions: [] });
-  });
+  const invoked = new Set([...text.matchAll(INVOCATION)].map((match) => match[1] ?? ''));
+  const commands = [...invoked].filter(
+    (name) => skillNamed(state.context.population, name).kind !== 'other',
+  );
+  takeOwnerPrompt(state, source, { commands, mentions: mentionsIn(text) });
 }

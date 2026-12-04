@@ -197,6 +197,46 @@ describe('buildUseReport', () => {
     ]);
   });
 
+  it('counts the sessions of the lines its rows and its listed logs count, and of no other', () => {
+    const retiredLogs = [
+      {
+        relativeDir: 'cognition/reason',
+        text: logOf(
+          ask({ session: 'bbbbbbbb' }),
+          ask({ session: 'cccccccc', skill: 'plan' }),
+          ask({ session: 'dddddddd', skill: 'retired', platform: 'codex' }),
+        ),
+      },
+    ];
+    const reason = { skill: 'reason', text: logOf(ask()) };
+    const plan = { skill: 'plan', text: undefined };
+    const currentSkills = ['plan', 'reason'];
+
+    const whole = buildUseReport({ logs: [plan, reason], currentSkills, retiredLogs, scope: {} });
+    const oneSkill = buildUseReport({
+      logs: [reason],
+      currentSkills,
+      retiredLogs,
+      scope: { skill: 'reason' },
+    });
+
+    expect(whole.sessions).toEqual({ claude: 3, codex: 1 });
+    expect(oneSkill.sessions).toEqual({ claude: 2, codex: 0 });
+    expect(oneSkill.rows).toEqual([{ name: 'reason', counts: { ...NOTHING, ownerAsks: 2 } }]);
+    expect(oneSkill.logsWithNoSkill).toEqual([]);
+  });
+
+  it('counts no session for a skill with no line, whatever an old log holds for another', () => {
+    const report = buildUseReport({
+      logs: [{ skill: 'plan', text: undefined }],
+      currentSkills: ['plan', 'reason'],
+      retiredLogs: [{ relativeDir: 'cognition/reason', text: logOf(ask()) }],
+      scope: { skill: 'plan' },
+    });
+
+    expect(report.sessions).toEqual({ claude: 0, codex: 0 });
+  });
+
   it('counts the lines it does not recognise and the lines it cannot read, and reads on', () => {
     const text = [
       JSON.stringify(ask()),

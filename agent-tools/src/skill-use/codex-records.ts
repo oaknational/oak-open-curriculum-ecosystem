@@ -21,11 +21,14 @@
  * A record that cannot be read whole does not end the run. Its read may fail
  * (a compressed record cut off part-way, or one that holds no byte), or the
  * read seam may be unable to decompress it. Such a record is left out and
- * counted, none of the lines read before a failure is kept, and the reader
+ * counted, and none of the lines read before a failure is kept. A record may
+ * also hold a line that is no record line, as one cut off inside a line
+ * does: its other lines are scanned and that line is counted. The reader
  * says which sessions it therefore did not read whole
- * ({@link CodexRecords.sessionsNotWhole}), so that a harvest removes no
- * earlier line of theirs. The failure itself is never passed on: its text
- * names the record's path.
+ * ({@link CodexRecords.sessionsNotWhole}), so that a harvest removes and
+ * changes no earlier line of theirs. A record that names no thread may be
+ * any session's, as one whose read failed before its first line may. The
+ * failure itself is never passed on: its text names the record's path.
  *
  * Records are listed in name order, which is time order, and sessions are
  * taken in the order of their first record.
@@ -57,14 +60,16 @@ export interface CodexRecords extends PlatformRecords {
   readonly helperRecords: number;
   /** Lines of the records scanned that are no record line. */
   readonly linesNotRead: number;
+  /** Tool calls of the records scanned that are of a form the reader does not read. */
+  readonly callsNotRead: number;
   /** Compressed records left out because the read seam cannot decompress them. */
   readonly compressedNotRead: number;
   /** Records left out because their read failed. */
   readonly recordsNotRead: number;
   /**
-   * The keys of the sessions with a record that was not read; `'unknown'`
-   * when a record was not read as far as the line that names its session,
-   * so that it may be any session's.
+   * The keys of the sessions with a record or a line that was not read;
+   * `'unknown'` when a record names no session, or was not read as far as
+   * the line that names it, so that it may be any session's.
    */
   readonly sessionsNotWhole: ReadonlySet<string> | 'unknown';
 }
@@ -82,6 +87,7 @@ type SessionOutcome =
       readonly sessionKey: string;
       readonly records: readonly ScannedRecord[];
       readonly linesNotRead: number;
+      readonly callsNotRead: number;
       readonly helperRecords: number;
       readonly recordsNotRead: number;
     }
@@ -113,6 +119,7 @@ export async function scanCodexRecords(
     passedOver: unread,
     helperRecords: 0,
     linesNotRead: 0,
+    callsNotRead: 0,
     recordsNotRead: failed,
   };
   for (const [sessionId, threads] of sessions) {
@@ -123,9 +130,10 @@ export async function scanCodexRecords(
     }
     records.push(...outcome.records);
     counts.linesNotRead += outcome.linesNotRead;
+    counts.callsNotRead += outcome.callsNotRead;
     counts.helperRecords += outcome.helperRecords;
     counts.recordsNotRead += outcome.recordsNotRead;
-    if (outcome.recordsNotRead > 0) {
+    if (outcome.recordsNotRead + outcome.linesNotRead > 0) {
       notWhole.add(outcome.sessionKey);
     }
   }
@@ -133,7 +141,7 @@ export async function scanCodexRecords(
     records,
     ...counts,
     compressedNotRead: paths.compressedNotRead,
-    sessionsNotWhole: failed + paths.compressedNotRead > 0 ? 'unknown' : notWhole,
+    sessionsNotWhole: failed + unread + paths.compressedNotRead > 0 ? 'unknown' : notWhole,
   };
 }
 
@@ -191,14 +199,13 @@ async function scanSession(
   if (!isInside(input.roots, launch.cwd)) {
     return { kind: 'elsewhere' };
   }
-  const { records, linesNotRead } = await scanThreads(input, { sessionId, sessionKey }, used);
+  const scanned = await scanThreads(input, { sessionId, sessionKey }, used);
   return {
     kind: 'scanned',
     sessionKey,
-    records,
-    linesNotRead,
+    ...scanned,
     helperRecords: threads.length - used.length,
-    recordsNotRead: used.length - records.length,
+    recordsNotRead: used.length - scanned.records.length,
   };
 }
 
@@ -207,9 +214,14 @@ async function scanThreads(
   input: CodexRecordsInput,
   session: { readonly sessionId: string; readonly sessionKey: string },
   threads: readonly ThreadRecord[],
-): Promise<{ readonly records: readonly ScannedRecord[]; readonly linesNotRead: number }> {
+): Promise<{
+  readonly records: readonly ScannedRecord[];
+  readonly linesNotRead: number;
+  readonly callsNotRead: number;
+}> {
   const records: ScannedRecord[] = [];
   let linesNotRead = 0;
+  let callsNotRead = 0;
   for (const { path, thread } of threads) {
     const subagentRecord = thread.kind === 'subagent';
     const context = {
@@ -221,8 +233,9 @@ async function scanThreads(
     const reading = await readRecord(input.fs, path, (lines) => scanCodexRecord(context, lines));
     if (reading.ok) {
       linesNotRead += reading.value.linesNotRead;
+      callsNotRead += reading.value.callsNotRead;
       records.push({ platform: 'codex', ...session, subagentRecord, scan: reading.value });
     }
   }
-  return { records, linesNotRead };
+  return { records, linesNotRead, callsNotRead };
 }

@@ -197,7 +197,8 @@ export function userMessageOf(line: CodexLine): CodexUserMessage | undefined {
   return { id: item.id, text: texts.join('\n') };
 }
 
-const SESSION_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{4}([0-9a-f]{8})$/u;
+/** A Codex id: a UUID of version 7, whose third group opens with that version. */
+const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[0-9a-f]{4}-[0-9a-f]{4}([0-9a-f]{8})$/u;
 
 /**
  * The key a log names a Codex session by.
@@ -205,7 +206,9 @@ const SESSION_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{4}([0-9a-f]{8})$/u;
  * @remarks
  * A Codex id opens with the time it was made, so the opening characters of
  * two sessions started close together are the same. Its closing characters
- * are random, and the key is the last eight of them.
+ * are random, and the key is the last eight of them. The id is a UUID of
+ * version 7, which tells it from a Claude Code session's id: a report asked
+ * for one of those must not widen to a Codex session.
  *
  * @param sessionId - A session's id.
  * @returns The last eight hexadecimal characters of an id of the platform's

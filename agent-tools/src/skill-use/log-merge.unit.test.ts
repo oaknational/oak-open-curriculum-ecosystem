@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { UseLine } from './log-line.js';
-import { mergeLog, pruneLog, type ScannedSessions } from './log-merge.js';
+import { mergeLog, pruneLog, savedLinesOf, type ScannedSessions } from './log-merge.js';
 
 const at = (n: number): string => `2026-11-20T10:00:${String(n).padStart(2, '0')}.000Z`;
 
@@ -197,18 +197,50 @@ describe('mergeLog', () => {
     expect([merged.corrected, merged.removed]).toEqual([1, 0]);
   });
 
-  it('writes a record once when a fresh line is the same record as a line it keeps, the fresh one', () => {
-    const kept: UseLine = { ...read(3, 'aaaaaaaa'), by: 'subagent', authoring: false };
-    const fresh: UseLine = { ...kept, authoring: true };
+  it('keeps a saved line of a session not read whole as it stands, whatever the same record says now', () => {
+    const saved: UseLine = { ...read(3, 'aaaaaaaa'), authoring: true };
+    const now: UseLine = { ...saved, authoring: false };
 
     const merged = mergeLog({
-      existing: logOf(kept),
-      scanned: scannedOnClaude(['aaaaaaaa'], []),
-      fresh: [fresh],
+      existing: logOf(saved),
+      scanned: scanned(),
+      fresh: [now],
     });
 
-    expect(merged.text).toBe(logOf(fresh));
-    expect([merged.added, merged.corrected, merged.removed]).toEqual([0, 1, 0]);
+    expect(merged.text).toBe(logOf(saved));
+    expect([merged.changed, merged.added, merged.corrected, merged.removed]).toEqual([
+      false,
+      0,
+      0,
+      0,
+    ]);
+  });
+
+  it('adds the lines of a session not read whole that the log did not hold', () => {
+    const saved: UseLine = { ...read(3, 'aaaaaaaa'), authoring: true };
+    const isNew = read(5, 'aaaaaaaa');
+
+    const merged = mergeLog({
+      existing: logOf(saved),
+      scanned: scanned(),
+      fresh: [{ ...saved, authoring: false }, isNew],
+    });
+
+    expect(merged.text).toBe(logOf(saved, isNew));
+    expect([merged.added, merged.corrected, merged.removed]).toEqual([1, 0, 0]);
+  });
+
+  it('adds no line that a log with no skill now still holds for a session not read whole', () => {
+    const saved: UseLine = { ...read(3, 'aaaaaaaa'), authoring: true };
+
+    const merged = mergeLog({
+      existing: '',
+      scanned: scanned(),
+      fresh: [{ ...saved, authoring: false }],
+      savedElsewhere: savedLinesOf(logOf(saved), scanned()),
+    });
+
+    expect([merged.text, merged.added]).toEqual(['', 0]);
   });
 
   it('ends a log that lacked its last line break with one', () => {

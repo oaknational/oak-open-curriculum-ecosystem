@@ -63,6 +63,12 @@ export interface HarvestSummary {
   readonly helperRecords: number;
   /** Lines of the Codex records scanned that are no record line. */
   readonly recordLinesNotRead: number;
+  /**
+   * Tool calls of the Codex records scanned that are of a form the reader
+   * does not read as a command or a patch. Most run no command; one that
+   * did, in a form the reader does not know, is among them.
+   */
+  readonly toolCallsNotRead: number;
   /** Compressed Codex records left out because this runtime cannot decompress them. */
   readonly compressedRecordsNotRead: number;
   /** Codex records left out because their read failed: cut off part-way, empty, or not readable. */

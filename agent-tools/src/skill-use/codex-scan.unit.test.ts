@@ -102,12 +102,28 @@ describe('scanCodexRecord: what the owner asked for', () => {
   });
 
   it('reads no skill from a name without the prefix, a shell variable or a price', async () => {
-    const { events } = await scan([
+    const scanned = await scan([
       thread(THREAD),
       userMessage(1, 'set $HOME, $reason, pay $5 and US$ex-plan'),
     ]);
 
-    expect(events).toEqual([]);
+    expect(scanned.events).toEqual([]);
+    expect([...scanned.notSkillsNow]).toEqual([]);
+  });
+
+  it('counts one message as one owner prompt, whatever dollar tokens and however many skills it holds', async () => {
+    const scanned = await scan([
+      thread(THREAD),
+      userMessage(1, 'set $HOME, $reason, pay $5'),
+      userMessage(2, 'run $ex-reason, then $ex-plan, then $ex-gone'),
+    ]);
+
+    expect([scanned.ownerPrompts, scanned.ownerLines]).toEqual([2, 2]);
+    expect(scanned.events.map((event) => [event.how, event.skill])).toEqual([
+      ['command', 'reason'],
+      ['command', 'plan'],
+    ]);
+    expect([...scanned.notSkillsNow]).toEqual([['ex-gone', 1]]);
   });
 
   it('counts a name that carries the prefix and is no skill now, and writes no line for it', async () => {
