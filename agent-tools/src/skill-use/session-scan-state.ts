@@ -23,7 +23,6 @@
  */
 
 import type { OwnerWhen, UseLine } from './log-line.js';
-import type { OwnerPrompt } from './owner-prompt.js';
 import { skillNamed, type SkillPopulation } from './skill-population.js';
 import { forgetText, newTextHeld, type TextHeld } from './text-held.js';
 
@@ -176,17 +175,17 @@ export function takeCompaction(state: ScanState): void {
  *
  * @param state - The scan's state.
  * @param source - The prompt id and time of the entry that carried the prompt.
- * @param prompt - What the prompt's text says about commands.
+ * @param prompt - The names the prompt types as commands, and those it mentions.
  */
 export function takeOwnerPrompt(
   state: ScanState,
   source: { readonly promptId: string | undefined; readonly at: string },
-  prompt: OwnerPrompt,
+  prompt: { readonly commands: readonly string[]; readonly mentions: readonly string[] },
 ): void {
   state.ownerPrompts += 1;
   const line = ownerLineFor(state, source.promptId);
-  if (prompt.command !== undefined) {
-    nameInLine(state, line, line.commands, { name: prompt.command, at: source.at });
+  for (const name of prompt.commands) {
+    nameInLine(state, line, line.commands, { name, at: source.at });
   }
   for (const name of prompt.mentions) {
     nameInLine(state, line, line.mentions, { name, at: source.at });

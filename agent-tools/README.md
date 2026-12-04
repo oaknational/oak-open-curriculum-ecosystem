@@ -32,7 +32,7 @@ domain-specific flows:
 - `branch-touched-files`: report the files touched by a branch against a base ref.
 - `context-cost`: estimate chars/4 token cost for an arbitrary fileset from repeatable glob inputs.
 - `arc-metrics`: measure an arc from the vendor's session transcripts — active hours against a named gap threshold, model calls and tokens counted once per API message id, median context per call (per session only), compactions, usage-limit stalls, and owner messages read from the transcript's own attribution (the owner's turns, and the messages a running turn absorbed) with the excluded count reported beside them. It measures the main sessions' transcripts; the sub-agent transcripts the vendor nests under each session are not counted.
-- `skill-use`: keep each skill's use log from the vendor's session records. `harvest` reads the record of every session launched in one of the repository's checkouts (the primary checkout and every worktree git lists, inside it or beside it, with the sessions' sub-agent records; a session launched anywhere else is passed over and counted) and brings `.agent/skills/<skill>/logs/use.jsonl` in the primary checkout up to date: one line per use (the owner typing or mentioning the command, the agent calling the skill, an agent reading its text or running a shell command over it), holding times, session keys and skill names, never prompt text. A session's key is the first 8 characters of its id: a log knows a session by that prefix alone. The logs are machine-local and git ignores them; `harvest` refuses to write one git does not ignore. Whether an ask's text was read is decided over that stretch of the session (from its start, or the compaction before the ask, to the next compaction or the end of the record; a read anywhere in it counts, before the ask or after it, and a sub-agent's does not), by one rule: the Read tool over the skill's text always counts, and a shell command counts only when it runs a program that prints the text over the path (`cat`, `head`, `tail`, `sed`, `awk`, `less`, `more`, `bat` or `nl`); a command that only names the path is a `shell` line and no read. `report` counts what the logs hold, skill by skill.
+- `skill-use`: keep each skill's use log from the session records of Claude Code and of Codex; a session on any other platform leaves no line. `harvest` reads the record of every session launched in one of the repository's checkouts (the primary checkout and every worktree git lists, inside it or beside it, with the sessions' sub-agent records; a session launched anywhere else is passed over and counted) and brings `.agent/skills/<skill>/logs/use.jsonl` in the primary checkout up to date: one line per use (the owner typing or mentioning the command, the agent calling the skill, an agent reading its text or running a shell command over it), holding times, session keys, the platform and skill names, never prompt text. A session's key is the first 8 characters of its id: a log knows a session by that prefix alone. The logs are machine-local and git ignores them; `harvest` refuses to write one git does not ignore. Whether an ask's text was read is decided over that stretch of the session (from its start, or the compaction before the ask, to the next compaction or the end of the record; a read anywhere in it counts, before the ask or after it, and a sub-agent's does not), by one rule: the Read tool over the skill's text always counts, and a shell command counts only when it runs a program that prints the text over the path (`cat`, `head`, `tail`, `sed`, `awk`, `less`, `more`, `bat` or `nl`); a command that only names the path is a `shell` line and no read. Codex records are read from the Codex home (`$CODEX_HOME`, by default `.codex` under the home directory; `--codex-dir` names another), compressed rollouts included, and a machine with no Codex has no Codex session, which is no failure. Codex records no call of a skill and has no read tool, so a Codex line is never a `call` or a `read` and never carries `prompted`: an agent's opening of a skill's text is a `shell` line, the owner's `$<name>` is a `command` and `/<name>` a `mention`, and the text was read when a command printed the skill's file or the platform delivered it. Only a Codex session started at the terminal or in the editor has owner lines: the record of one run by `codex exec` or over MCP does not say who wrote its prompts. The platform's own reviewer's records are left out and counted. A Codex id begins with the time it was made, so a Codex session's key is the last eight characters of its id, which are random. In a script a Codex agent ran, every string is read as a command, so shell counts can over-read. A Codex agent's commands are read from `exec_command`, `shell` and `shell_command` calls, `exec` scripts and `apply_patch` patches; every other tool call is counted and not read, and most of those run no command. A Codex session with a record or a line that was not read keeps its saved lines as they stand, and gains only the lines not yet saved, until it is read whole. On a Node with no zstd the compressed rollouts are left out, and the run says how many. `report` counts what the logs hold, skill by skill, and says how many sessions of each platform have a line in scope.
 - `claude-agent-ops`: monitor background agents, inspect logs, diff worktrees, run preflight checks, and run a summary-first health probe for agent infrastructure drift.
 - `codex-reviewer-resolve`: resolve a repo-local Codex reviewer adapter to the exact `.codex` and canonical `.agent` files that should ground a review.
 - `protocol-conformance`: recompute the estate's collaboration-protocol tier from artefacts and gates and compare it against the declared floor.
@@ -607,9 +607,38 @@ form of this tool did). A `tool_used` grader counts the call, not its outcome, s
 with a trace check that no read under the plugin's `skills/` was refused. Its `input_match` is a regular expression
 over the serialised input, and the Skill tool names a plugin skill `<plugin>:<skill>`, so the indicator is anchored
 with a negative lookahead: `oak-specify` never counts `oak-specify-connection`. And the judge reads only the rubric,
-which carries the expected outcome and the numbered assertions and says when the method's absence is correct. The
-runner's default score threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` and reads pass,
-fail and score from the result, which is the evidence.
+so the rubric for the expected outcome says when the method's absence is correct. The runner's default score
+threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` and reads pass, fail and score from the
+result, which is the evidence.
+
+Each case is judged by one `llm` grader per assertion (`graders/assertion-01.md`, `assertion-02.md`, …, numbered in the
+fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). A judge's result is a majority of
+pass or fail votes with no reason, so one judge over every assertion could not say which assertion failed. Every
+grader carries weight 1: the runner scores a run as the weight of its passed scored graders over the weight of all of
+them and passes it only at a score of 1 (read from the binary of runner 2.1.336), so a run passes only when every
+assertion, the expected outcome and the readable check hold. The tool reads the same verdict from the graders, lists
+every run that did not pass in the manifest (`suites[].failures`) and prints one line for each under its suite, the
+arm named so a baseline failure reads as one:
+
+```text
+cases: 3 cases, ablation with-without, USD 1.20, failed runs 2
+  FAIL case-01 with run 2: assertions 2, 4; expected-outcome
+  FAIL case-01 without run 1: assertion 3
+```
+
+The verdict is the scored graders' alone, as the runner's is. A run that reached its turn limit after every scored
+grader passed carries an error and is still a pass: it is listed under `suites[].notes` and printed as
+`NOTE trigger-04-fires with run 1: passed, with error: …`, never as a failure. A judge with no verdict is told apart
+from one that failed and still stops the run passing: the judges the runner skipped at the cost ceiling, and any
+grader whose pass is recorded as null, read `not judged (cost ceiling): assertions 1, 2, expected-outcome` or
+`not judged: assertion 2`; a run with no judge, such as a trigger example, is decided by its scored graders whatever
+the ceiling skipped. A run whose recorded pass differs from what its graders show says so.
+
+The expected outcome is judged on its own for every case, including a case whose expected outcome is that the method
+is correctly not applied, which the one combined judge was told to decide by the assertions alone. Pass rates and
+scores are therefore not like-for-like with results retained under a manifest `schema_version` before 1.4.0. Such a
+result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
+grader, the assertion is not recorded)`.
 
 Examples:
 

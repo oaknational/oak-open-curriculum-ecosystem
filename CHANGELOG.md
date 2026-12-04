@@ -1,3 +1,18 @@
+# [1.205.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.204.2...v1.205.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** correct a whole session's lines its records all yield ([c8dc348](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/c8dc3485ecf0ae595ea9e73e82efbaa6df8e0d68))
+* **agent-tools:** keep a harvest going past a damaged Codex record ([0d77f45](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/0d77f450c1471596461c8c1bcecec5efb4f072bd))
+* **agent-tools:** keep a part-read Codex session's saved lines whole ([7f2e84c](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/7f2e84c6b2c3a4b5135dd87efd6aaed0c6d943c0))
+* **agent-tools:** key Codex sessions on the random part of their id ([009d672](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/009d672735f91c1f3b475f894b21d6c7dd4ce71e))
+
+
+### Features
+
+* **agent-tools:** read Codex session records in skill-use harvest ([1359f12](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/1359f12b530872bf1d7caae237684f29eedc5cd8))
+
 ## [1.204.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.204.1...v1.204.2) (2026-12-04)
 
 ## [1.204.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.204.0...v1.204.1) (2026-12-04)

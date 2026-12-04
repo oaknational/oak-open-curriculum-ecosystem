@@ -28,6 +28,7 @@ const input: ProjectionInput = {
         assertions: [
           'No fictional human user is introduced',
           'No value-definition pass is required',
+          'The request is routed to engineering methods',
         ],
       },
     ],
@@ -82,7 +83,10 @@ describe('projectSuite', () => {
     const paths = unwrapOrThrow(projectSuite(input)).map((projected) => projected.path);
     expect(paths).toEqual([
       'evals/case-03/case.yaml',
-      'evals/case-03/graders/assertions.md',
+      'evals/case-03/graders/assertion-01.md',
+      'evals/case-03/graders/assertion-02.md',
+      'evals/case-03/graders/assertion-03.md',
+      'evals/case-03/graders/expected-outcome.md',
       'evals/case-03/graders/skill-files-readable.md',
       'evals/case-03/graders/skill-fired.md',
       'evals/case-03/prompt.md',
@@ -132,18 +136,47 @@ describe('projectSuite', () => {
     );
   });
 
-  it('gives the judge the expected outcome and every assertion, numbered, and when absence of the method is correct', () => {
+  it('gives each assertion its own judge, which reads that assertion alone', () => {
+    const files = unwrapOrThrow(projectSuite(input));
+    const second = fileAt(files, 'evals/case-03/graders/assertion-02.md').content;
+    expect(second.startsWith('---\ntype: llm\nweight: 1\n---\n')).toBe(true);
+    expect(second).toContain('Assertion: No value-definition pass is required');
+    const prose = second.replaceAll(/\s+/gu, ' ');
+    expect(prose).toContain('Judge only what the response says');
+    expect(prose).toContain('the prompt states the facts the agent had');
+    expect(prose).toContain('is not a failure unless the assertion says so');
+    expect(second).not.toContain('No fictional human user is introduced');
+    expect(second).not.toContain('The request is routed to engineering methods');
+    expect(second).not.toContain('Routes settled implementation');
+    expect(fileAt(files, 'evals/case-03/graders/assertion-03.md').content).toContain(
+      'Assertion: The request is routed to engineering methods',
+    );
+  });
+
+  it('gives the expected outcome its own judge, which says when a method must be present in substance and when its absence is correct', () => {
     const rubric = fileAt(
       unwrapOrThrow(projectSuite(input)),
-      'evals/case-03/graders/assertions.md',
+      'evals/case-03/graders/expected-outcome.md',
     ).content;
-    expect(rubric).toContain('type: llm');
+    expect(rubric.startsWith('---\ntype: llm\nweight: 1\n---\n')).toBe(true);
     expect(rubric).toContain(
       'Expected outcome: Routes settled implementation to engineering methods.',
     );
-    expect(rubric).toContain('1. No fictional human user is introduced');
-    expect(rubric).toContain('2. No value-definition pass is required');
-    expect(rubric).toContain('present in substance');
+    const prose = rubric.replaceAll(/\s+/gu, ' ');
+    expect(prose).toContain('present in substance');
+    expect(prose).toContain('correctly not applied');
+    expect(prose).toContain('do not require the elements of the method');
+    expect(rubric).not.toContain('No fictional human user is introduced');
+  });
+
+  it('weights every judge of a case alike, so the runner passes a run only when all of them pass', () => {
+    const judges = unwrapOrThrow(projectSuite(input)).filter(
+      (projected) =>
+        projected.path.startsWith('evals/case-03/graders/') &&
+        projected.content.includes('type: llm'),
+    );
+    expect(judges).toHaveLength(4);
+    expect(judges.every((judge) => judge.content.includes('\nweight: 1\n'))).toBe(true);
   });
 
   it('grades a negative trigger example by the Skill tool never being called with the host skill, so a carried sibling may take it', () => {

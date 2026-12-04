@@ -189,6 +189,8 @@ describe('manifestText', () => {
           costUsd: 0.2,
           claudeVersion: '2.1.283',
           partial: false,
+          failures: [],
+          notes: [],
         },
       ],
     });

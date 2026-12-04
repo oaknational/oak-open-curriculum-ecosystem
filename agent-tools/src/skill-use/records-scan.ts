@@ -1,69 +1,76 @@
 /**
- * Scan every session record of one repository.
+ * Scan every session record of one repository, on every platform the tool
+ * reads.
  *
  * @remarks
- * The vendor keeps a project folder per working directory, named for it: a
- * session's record is `<project folder>/<session id>.jsonl`, and its
- * sub-agents' records are `<project folder>/<session id>/subagents/*.jsonl`.
- * A repository's checkouts are its primary checkout and its other worktrees,
- * inside the primary checkout or beside it. Its sessions therefore lie, for
- * each checkout, in the folder named for it and in every folder named for a
- * directory below it: the folders whose name is a checkout's key, or starts
- * with that key and a hyphen.
+ * Each platform has a reader that finds the repository's sessions among its
+ * records and scans them (`claude-records.ts`, `codex-records.ts`); what a
+ * reader hands back is the same for both (`platform-records.ts`). This module
+ * runs the readers and makes one result of what they found.
  *
- * A folder's name does not settle it: a sibling directory whose name starts
- * with a checkout's (`<checkout>-fork`, `<checkout>.bak`) has a folder name
- * of the same form. So a session is kept only when it was launched in a
- * checkout or below one: the first working directory its main record names
- * (or, where a session has no main record, its first sub-agent record's) is
- * a checkout or inside one. A session launched there that
- * later worked elsewhere is kept whole. A session launched elsewhere, one
- * whose record names no working directory, and one whose name is no session
- * id are passed over and counted. The working directory is compared and
- * never returned.
+ * A session's lines are the lines of its own record and of its sub-agents'
+ * records together, and `authoring` is set over that whole: a skill edited by
+ * a sub-agent marks the main agent's reads of it too. Every line carries the
+ * platform its record is from.
  *
- * Records are listed in name order and scanned one at a time, so a run reads
- * the same records in the same order whenever it is run. A session's lines
- * are the lines of its own record and of its sub-agents' records together,
- * and `authoring` is set over that whole: a skill edited by a sub-agent marks
- * the main agent's reads of it too.
- *
- * Any failed read rejects. The caller writes nothing then: a harvest replaces
- * the lines of every session it scanned, so half a scan would erase the rest.
+ * A platform whose records directory does not exist has no session: that is
+ * an answer, and only the absence of every platform's directory leaves a
+ * scan with nothing to say. A failed read of a Claude Code record rejects,
+ * and the caller writes nothing then. A Codex record that cannot be read is
+ * left out and counted, as a line of one that is no record line is, and the
+ * sessions so left unread in part are kept out of {@link RecordsScan.scanned}:
+ * a harvest replaces the lines of every session scanned, so a session read
+ * in part must not be among them.
  *
  * @packageDocumentation
  */
 
-import type { SkillUseFileSystem } from './file-system.js';
-import { identityOf, sessionKeyOf, withAuthoring, type UseLine } from './log-line.js';
-import type { ScannedSessions } from './log-merge.js';
-import { projectFolders, sessionsOf, type SessionRecords } from './session-records.js';
-import { scanSessionRecord, type SessionScan } from './session-scan.js';
-import type { SkillPopulation } from './skill-population.js';
+import { scanClaudeRecords } from './claude-records.js';
+import { scanCodexRecords, type CodexRecords } from './codex-records.js';
+import { identityOf, withAuthoring, type Platform, type UseLine } from './log-line.js';
+import type { ScannedSessions } from './scanned-sessions.js';
+import type { PlatformRecords, ReaderInput, ScannedRecord } from './platform-records.js';
 
 /** What a scan of a repository's records is given. */
-export interface RecordsScanInput {
-  /** Absolute path of the vendor's session-records directory. */
+export interface RecordsScanInput extends ReaderInput {
+  /** Absolute path of Claude Code's session-records directory. */
   readonly projectsDir: string;
-  /** Absolute path of every checkout of the repository, as a session record names a working directory. */
-  readonly roots: readonly string[];
-  readonly population: SkillPopulation;
-  readonly fs: SkillUseFileSystem;
+  /** Absolute path of the Codex home, which holds `sessions/`; `undefined` when none can be named. */
+  readonly codexDir: string | undefined;
+}
+
+/** How many of one platform's records were scanned. */
+export interface PlatformCount {
+  /** Main session records scanned. */
+  readonly sessions: number;
+  readonly subagentRecords: number;
 }
 
 /** What a repository's records say. */
 export interface RecordsScan {
-  /** Project folders that hold a session of the repository. */
+  /** Claude Code project folders that hold a session of the repository. */
   readonly projectFolders: number;
-  /** Main session records scanned. */
+  /** Main session records scanned, on every platform. */
   readonly sessions: number;
   /** Main session records that hold a prompt the owner typed. */
   readonly sessionsWithOwnerPrompt: number;
   readonly subagentRecords: number;
-  /** Sessions passed over because they were launched outside the primary checkout. */
+  /** The records scanned, platform by platform. */
+  readonly platforms: Readonly<Record<Platform, PlatformCount>>;
+  /** Sessions passed over because they were launched outside the repository's checkouts. */
   readonly sessionsElsewhere: number;
   /** Sessions passed over because their record names no working directory, or their name is no session id. */
   readonly sessionsPassedOver: number;
+  /** Codex records left out because they are the platform's own reviewer's. */
+  readonly helperRecords: number;
+  /** Lines of the Codex records scanned that are not a record line: text that is not JSON, or JSON of another shape. */
+  readonly linesNotRead: number;
+  /** Tool calls of the Codex records scanned that are of a form the reader does not read: counted, and no use is read from one. */
+  readonly callsNotRead: number;
+  /** Compressed Codex records left out because this runtime cannot decompress them. */
+  readonly compressedNotRead: number;
+  /** Codex records left out because their read failed. */
+  readonly recordsNotRead: number;
   readonly ownerPrompts: number;
   readonly ownerLines: number;
   /** Compactions of the main records. */
@@ -72,12 +79,12 @@ export interface RecordsScan {
   readonly events: number;
   /**
    * The lines found, `authoring` set, in no particular order. Two uses that
-   * share a time, a session, a user, a kind and a skill (two calls of one
-   * message over the same skill's text) are one line by the log's identity,
-   * and the first found is the one kept.
+   * share a time, a session, a platform, a user, a kind and a skill (two
+   * calls of one message over the same skill's text) are one line by the
+   * log's identity, and the first found is the one kept.
    */
   readonly lines: readonly UseLine[];
-  /** The sessions scanned, as a log names them, by which of their records were scanned. */
+  /** The sessions read whole, as a log names them, by which of their records were scanned. */
   readonly scanned: ScannedSessions;
   /**
    * The names met that carry the prefix and are no skill now: how many
@@ -87,123 +94,119 @@ export interface RecordsScan {
   readonly notSkillsNow: { readonly names: number; readonly occurrences: number };
 }
 
-/** One record, scanned. */
-interface ScannedRecord {
-  readonly sessionId: string;
-  readonly sessionKey: string;
-  readonly subagentRecord: boolean;
-  readonly scan: SessionScan;
-}
-
-/** What became of one session: scanned, or passed over and why. */
-type SessionOutcome =
-  | { readonly kind: 'scanned'; readonly records: readonly ScannedRecord[] }
-  | { readonly kind: 'elsewhere' }
-  | { readonly kind: 'passed-over' };
-
 /**
  * Scan the records of every session of one repository.
  *
- * @param input - Where the records are, which folders may be the
- *   repository's, the checkout, the current skills and the read seam.
- * @returns What the records say, or `undefined` when the session-records
- *   directory does not exist.
+ * @param input - Where each platform's records are, the checkouts, the
+ *   current skills and the read seam.
+ * @returns What the records say, or `undefined` when no platform's records
+ *   directory exists.
  */
 export async function scanRecords(input: RecordsScanInput): Promise<RecordsScan | undefined> {
-  const folders = await projectFolders(input.fs, input.projectsDir, input.roots);
-  if (folders === undefined) {
+  const claudeFound = await scanClaudeRecords(input);
+  const codexFound =
+    input.codexDir === undefined
+      ? undefined
+      : await scanCodexRecords({ ...input, codexDir: input.codexDir });
+  if (claudeFound === undefined && codexFound === undefined) {
     return undefined;
   }
-  const scans: ScannedRecord[] = [];
-  const passed = { elsewhere: 0, 'passed-over': 0 };
-  let foldersRead = 0;
-  for (const folder of folders) {
-    const before = scans.length;
-    for (const session of await sessionsOf(input.fs, `${input.projectsDir}/${folder}`)) {
-      const outcome = await scanSession(input, session);
-      if (outcome.kind === 'scanned') {
-        scans.push(...outcome.records);
-      } else {
-        passed[outcome.kind] += 1;
-      }
-    }
-    foldersRead += scans.length > before ? 1 : 0;
-  }
+  const claude = claudeFound ?? { ...NOTHING_FOUND, projectFolders: 0 };
+  const codex = codexFound ?? NO_CODEX;
   return {
-    projectFolders: foldersRead,
-    sessionsElsewhere: passed.elsewhere,
-    sessionsPassedOver: passed['passed-over'],
-    ...summaryOf(scans),
+    projectFolders: claude.projectFolders,
+    sessionsElsewhere: claude.elsewhere + codex.elsewhere,
+    sessionsPassedOver: claude.passedOver + codex.passedOver,
+    helperRecords: codex.helperRecords,
+    linesNotRead: codex.linesNotRead,
+    callsNotRead: codex.callsNotRead,
+    compressedNotRead: codex.compressedNotRead,
+    recordsNotRead: codex.recordsNotRead,
+    ...summaryOf([...claude.records, ...codex.records], codex.sessionsNotWhole),
   };
 }
 
+/** What a platform with no records directory found. */
+const NOTHING_FOUND: PlatformRecords = { records: [], elsewhere: 0, passedOver: 0 };
+const NO_SESSION: ReadonlySet<string> = new Set();
+const NO_CODEX: CodexRecords = {
+  ...NOTHING_FOUND,
+  helperRecords: 0,
+  linesNotRead: 0,
+  callsNotRead: 0,
+  compressedNotRead: 0,
+  recordsNotRead: 0,
+  sessionsNotWhole: NO_SESSION,
+};
+
+type Summary = Omit<
+  RecordsScan,
+  | 'projectFolders'
+  | 'sessionsElsewhere'
+  | 'sessionsPassedOver'
+  | 'helperRecords'
+  | 'linesNotRead'
+  | 'callsNotRead'
+  | 'compressedNotRead'
+  | 'recordsNotRead'
+>;
+
 function summaryOf(
-  scans: readonly ScannedRecord[],
-): Omit<RecordsScan, 'projectFolders' | 'sessionsElsewhere' | 'sessionsPassedOver'> {
-  const mainRecords = scans.filter((record) => !record.subagentRecord);
-  const subagentRecords = scans.filter((record) => record.subagentRecord);
+  records: readonly ScannedRecord[],
+  codexNotWhole: CodexRecords['sessionsNotWhole'],
+): Summary {
+  const mainRecords = records.filter((record) => !record.subagentRecord);
   const mains = mainRecords.map((record) => record.scan);
-  const found = linesBySession(scans);
-  const names = countsTogether(scans.map(({ scan }) => scan.notSkillsNow));
+  const found = linesBySession(records);
+  const names = countsTogether(records.map(({ scan }) => scan.notSkillsNow));
   return {
     sessions: mains.length,
     sessionsWithOwnerPrompt: mains.filter((scan) => scan.ownerPrompts > 0).length,
-    subagentRecords: subagentRecords.length,
+    subagentRecords: records.length - mainRecords.length,
+    platforms: { claude: countOf(records, 'claude'), codex: countOf(records, 'codex') },
     ownerPrompts: sum(mains.map((scan) => scan.ownerPrompts)),
     ownerLines: sum(mains.map((scan) => scan.ownerLines)),
     compactions: sum(mains.map((scan) => scan.compactions)),
     events: found.length,
     lines: oncePerIdentity(found),
     scanned: {
-      main: new Set(mainRecords.map((record) => record.sessionKey)),
-      subagent: new Set(subagentRecords.map((record) => record.sessionKey)),
+      claude: scannedOn(records, 'claude', NO_SESSION),
+      codex: scannedOn(records, 'codex', codexNotWhole),
     },
     notSkillsNow: { names: names.size, occurrences: sum([...names.values()]) },
   };
 }
 
-/**
- * Scan one session: its first record settles where it was launched, and the
- * rest are read only when that is the primary checkout or inside it.
- */
-async function scanSession(
-  input: RecordsScanInput,
-  session: SessionRecords,
-): Promise<SessionOutcome> {
-  const sessionKey = sessionKeyOf(session.sessionId);
-  if (sessionKey === undefined) {
-    return { kind: 'passed-over' };
-  }
-  const files = [
-    ...(session.main === undefined ? [] : [{ path: session.main, subagentRecord: false }]),
-    ...session.subagents.map((path) => ({ path, subagentRecord: true })),
-  ];
-  const records: ScannedRecord[] = [];
-  for (const file of files) {
-    const scan = await scanSessionRecord(
-      { population: input.population, session: sessionKey, subagentRecord: file.subagentRecord },
-      input.fs.readLines(file.path),
-    );
-    if (records.length === 0 && !isInside(input.roots, scan.cwd)) {
-      return { kind: scan.cwd === undefined ? 'passed-over' : 'elsewhere' };
-    }
-    records.push({ sessionId: session.sessionId, sessionKey, scan, ...file });
-  }
-  return { kind: 'scanned', records };
+function countOf(records: readonly ScannedRecord[], platform: Platform): PlatformCount {
+  const own = records.filter((record) => record.platform === platform);
+  const sessions = own.filter((record) => !record.subagentRecord).length;
+  return { sessions, subagentRecords: own.length - sessions };
 }
 
-/** Whether a working directory is one of the checkouts or lies inside one. */
-function isInside(roots: readonly string[], cwd: string | undefined): boolean {
-  return cwd !== undefined && roots.some((root) => cwd === root || cwd.startsWith(`${root}/`));
+/** A platform's sessions read whole: none where a record not read may be any session's. */
+function scannedOn(
+  records: readonly ScannedRecord[],
+  platform: Platform,
+  notWhole: CodexRecords['sessionsNotWhole'],
+): ScannedSessions[Platform] {
+  const own =
+    notWhole === 'unknown'
+      ? []
+      : records.filter((r) => r.platform === platform && !notWhole.has(r.sessionKey));
+  return {
+    main: new Set(own.filter((record) => !record.subagentRecord).map((r) => r.sessionKey)),
+    subagent: new Set(own.filter((record) => record.subagentRecord).map((r) => r.sessionKey)),
+  };
 }
 
-/** Every session's lines, each session's read and shell lines marked by what that session edited. */
-function linesBySession(scans: readonly ScannedRecord[]): readonly UseLine[] {
+/** Every session's lines, each carrying its platform, its read and shell lines marked by what that session edited. */
+function linesBySession(records: readonly ScannedRecord[]): readonly UseLine[] {
   const sessions = new Map<string, { events: UseLine[]; authored: Set<string> }>();
-  for (const { sessionId, scan } of scans) {
-    const session = sessions.get(sessionId) ?? { events: [], authored: new Set() };
-    sessions.set(sessionId, session);
-    session.events.push(...scan.events);
+  for (const { platform, sessionId, scan } of records) {
+    const key = `${platform} ${sessionId}`;
+    const session = sessions.get(key) ?? { events: [], authored: new Set() };
+    sessions.set(key, session);
+    session.events.push(...scan.events.map((event) => ({ ...event, platform })));
     scan.authored.forEach((skill) => session.authored.add(skill));
   }
   return [...sessions.values()].flatMap((session) =>

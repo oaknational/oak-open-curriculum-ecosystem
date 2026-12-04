@@ -4,7 +4,10 @@ import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { ARC_METRICS_HELP_TEXT } from '../src/arc-metrics/cli-options';
-import { runAgentToolsCli } from '../src/bin/agent-tools-cli';
+import {
+  agentToolsCliEnvironmentFromProcessEnv,
+  runAgentToolsCli,
+} from '../src/bin/agent-tools-cli';
 import { SKILL_USE_HELP_TEXT } from '../src/skill-use/cli-help';
 
 describe('agent-tools unified CLI', () => {
@@ -223,5 +226,27 @@ describe('agent-tools unified CLI', () => {
     expect(result.stderr).toContain('"surface":"agent-tools"');
     expect(result.stderr).toContain('"topic":"agent-identity"');
     expect(result.stderr).toContain('"event":"complete"');
+  });
+});
+
+describe('the environment the executables hand the CLI', () => {
+  it('carries the Codex home the process names, beside the home directory', () => {
+    const env = agentToolsCliEnvironmentFromProcessEnv({
+      HOME: '/fixture/home-directory',
+      CODEX_HOME: '/elsewhere/codex-home',
+      UNRELATED: 'left behind',
+    });
+
+    expect(env).toMatchObject({
+      HOME: '/fixture/home-directory',
+      CODEX_HOME: '/elsewhere/codex-home',
+    });
+    expect(env).not.toHaveProperty('UNRELATED');
+  });
+
+  it('names no Codex home where the process names none', () => {
+    const env = agentToolsCliEnvironmentFromProcessEnv({ HOME: '/fixture/home-directory' });
+
+    expect(env).not.toHaveProperty('CODEX_HOME');
   });
 });

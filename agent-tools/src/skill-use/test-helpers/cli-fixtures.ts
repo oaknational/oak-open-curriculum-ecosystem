@@ -96,7 +96,7 @@ export const neverResolved = (): readonly string[] => {
 
 /** What a test may change about a run. */
 export interface RunOverrides {
-  readonly env?: { readonly HOME?: string };
+  readonly env?: { readonly HOME?: string; readonly CODEX_HOME?: string };
   /** The repository's checkouts as git lists them: the primary one first. */
   readonly resolveCheckouts?: () => readonly string[];
 }

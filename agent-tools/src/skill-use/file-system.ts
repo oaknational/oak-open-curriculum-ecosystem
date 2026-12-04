@@ -36,6 +36,12 @@ export interface SkillUseFileSystem {
   readonly listFiles: (directory: string) => Promise<readonly string[] | undefined>;
 
   /**
+   * Whether the line port can read a file compressed with zstd (one named
+   * `.zst`). Where it cannot, a reader leaves such files out and counts them.
+   */
+  readonly readsCompressed: boolean;
+
+  /**
    * Stream one file's lines.
    *
    * @param absolutePath - Absolute path of a file.

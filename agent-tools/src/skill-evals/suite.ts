@@ -14,6 +14,7 @@ import {
 } from './evidence.js';
 import type { SuiteRecord } from './manifest.js';
 import type { SkillEvalsSeams } from './seams.js';
+import { runFailures, runNotes } from './verdicts.js';
 
 /**
  * One suite invocation of the runner and the evidence it leaves.
@@ -222,6 +223,7 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
   if (!retained.ok) {
     return retained;
   }
+  const scrub = (text: string): string => scrubMachinePaths(text, input.replacements);
   return ok({
     suite: input.suite,
     ablation: ablationFor(input.options, input.suite),
@@ -233,5 +235,7 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
     costUsd: result.value.parsed.costUsd,
     claudeVersion: result.value.parsed.claudeVersion,
     partial: result.value.parsed.partial === true || exitCode.value === 2,
+    failures: runFailures(result.value.parsed, scrub),
+    notes: runNotes(result.value.parsed, scrub),
   });
 }

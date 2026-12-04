@@ -2,7 +2,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { EvalCase, SkillEvalsFixture, TriggerExample } from './fixture.js';
 import {
-  assertionsGrader,
+  judgeGraders,
   skillFilesReadableGrader,
   skillFiredGrader,
   skillSilentGrader,
@@ -141,9 +141,8 @@ function projectCase(input: ProjectionInput, evalCase: EvalCase): readonly Proje
     ...commonFiles(dir, name, input),
     file(`${dir}/graders/skill-fired.md`, skillFiredGrader(input.skill.hostSkill)),
     ...expectedSkillGraders(dir, input, evalCase),
-    file(
-      `${dir}/graders/assertions.md`,
-      assertionsGrader(evalCase.expected_output, evalCase.assertions),
+    ...judgeGraders(evalCase.expected_output, evalCase.assertions).map((judge) =>
+      file(`${dir}/graders/${judge.name}.md`, judge.content),
     ),
   ];
 }

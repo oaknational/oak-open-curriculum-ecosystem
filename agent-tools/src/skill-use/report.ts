@@ -5,7 +5,10 @@
  * Pure: log texts in, counts out. A row counts the lines of one log that fall
  * in scope. The counts are the ones a reader acts on: how often the owner
  * asked for the skill and how often its text then went unread, how often the
- * agent reached for it unasked, and how often its text was read at all.
+ * agent reached for it unasked, and how often its text was read at all
+ * (`use-counts.ts`). Above the rows, the report says how many sessions the
+ * lines it counts are of, on each platform: the lines of its rows and of the
+ * logs with no skill that it lists, and no other.
  *
  * A line this version does not recognise (another version's line) or cannot
  * read is counted and passed over, whatever the scope; it never fails a
@@ -15,27 +18,15 @@
  */
 
 import { compareText } from './compare-text.js';
-import { identityOf, readLogLine, SESSION_LENGTH, type UseLine } from './log-line.js';
-
-/** The counts of one row. */
-export interface UseCounts {
-  /** Owner asks: typed commands and mentions. */
-  readonly ownerAsks: number;
-  /** Of the owner asks, those after which the main agent did not read the skill's text. */
-  readonly ownerAsksTextNotRead: number;
-  /** Of the owner asks, those made mid-session: neither the first of the session nor the first after a compaction. */
-  readonly ownerAsksLater: number;
-  /** The main agent's calls in a turn where the owner had not named the skill. */
-  readonly callsUnprompted: number;
-  /** The main agent's calls in a turn where the owner had named the skill. */
-  readonly callsPrompted: number;
-  /** The main agent's reads of the skill's text. */
-  readonly agentReads: number;
-  /** The main agent's shell commands over the skill's text. */
-  readonly agentShell: number;
-  /** Every line of a sub-agent: its calls, reads and shell commands. */
-  readonly subagentLines: number;
-}
+import {
+  identityOf,
+  platformOf,
+  readLogLine,
+  SESSION_LENGTH,
+  type Platform,
+  type UseLine,
+} from './log-line.js';
+import { countUse, type UseCounts } from './use-counts.js';
 
 /** One row: a skill, or the folder of a log that holds no skill now, with its counts. */
 export interface UseRow {
@@ -45,10 +36,14 @@ export interface UseRow {
 
 /** The lines a report keeps to. */
 interface ReportScope {
-  /** A session id or the start of one; compared over the eight characters a log keeps. */
+  /** A session id, the start of one, or a key as a log holds it; compared over the eight characters a log keeps. */
   readonly session?: string;
+  /** The key of the Codex session a whole id names: its last eight characters. */
+  readonly codexSession?: string;
   /** A day as `YYYY-MM-DD`: lines of that day (UTC) and later. */
   readonly since?: string;
+  /** The one skill the report is kept to: no log with no skill is listed then. */
+  readonly skill?: string;
 }
 
 /** What a report is built from. */
@@ -68,71 +63,22 @@ export interface ReportInput {
 
 /** The report. */
 export interface UseReport {
+  /**
+   * The sessions with a line in scope, platform by platform: the distinct
+   * session keys of the lines the rows and the logs with no skill count. A
+   * line that names no platform is Claude Code's.
+   */
+  readonly sessions: Readonly<Record<Platform, number>>;
   /** The skills with a line in scope, in name order. */
   readonly rows: readonly UseRow[];
   /** The skills with no line in scope, in name order. */
   readonly skillsWithNoLine: readonly string[];
-  /** The logs whose folder holds no skill now and that hold a line naming no current skill, in folder order, counted over those lines. */
+  /** The logs whose folder holds no skill now and that hold a line naming no current skill, in folder order, counted over those lines; none in a report kept to one skill. */
   readonly logsWithNoSkill: readonly UseRow[];
   /** JSON records that are no line this version knows, across every log read. */
   readonly unrecognised: number;
   /** Lines that are not a JSON record, across every log read. */
   readonly unreadable: number;
-}
-
-type Tally = { -readonly [Count in keyof UseCounts]: UseCounts[Count] };
-
-function emptyTally(): Tally {
-  return {
-    ownerAsks: 0,
-    ownerAsksTextNotRead: 0,
-    ownerAsksLater: 0,
-    callsUnprompted: 0,
-    callsPrompted: 0,
-    agentReads: 0,
-    agentShell: 0,
-    subagentLines: 0,
-  };
-}
-
-/**
- * Count the use a set of lines records.
- *
- * @param lines - Log lines, of one skill or of several.
- * @returns The counts.
- */
-export function countUse(lines: readonly UseLine[]): UseCounts {
-  const tally = emptyTally();
-  for (const line of lines) {
-    if (line.by === 'subagent') {
-      tally.subagentLines += 1;
-    } else if (line.by === 'owner') {
-      tallyAsk(tally, line);
-    } else {
-      tallyAgent(tally, line);
-    }
-  }
-  return tally;
-}
-
-function tallyAsk(tally: Tally, line: UseLine): void {
-  tally.ownerAsks += 1;
-  if (line.text_read === false) {
-    tally.ownerAsksTextNotRead += 1;
-  }
-  if (line.when === 'later') {
-    tally.ownerAsksLater += 1;
-  }
-}
-
-function tallyAgent(tally: Tally, line: UseLine): void {
-  if (line.how === 'read') {
-    tally.agentReads += 1;
-  } else if (line.how === 'shell') {
-    tally.agentShell += 1;
-  } else if (line.how === 'call') {
-    tally[line.prompted === true ? 'callsPrompted' : 'callsUnprompted'] += 1;
-  }
 }
 
 /** One log, read: its recognised lines and how many lines were not read. */
@@ -165,7 +111,8 @@ function readLog(text: string): LogRead {
 function inScope(line: UseLine, scope: ReportScope): boolean {
   if (
     scope.session !== undefined &&
-    !line.session.startsWith(scope.session.slice(0, SESSION_LENGTH))
+    !line.session.startsWith(scope.session.slice(0, SESSION_LENGTH)) &&
+    !(platformOf(line) === 'codex' && line.session === scope.codexSession)
   ) {
     return false;
   }
@@ -183,13 +130,14 @@ function oncePerRecord(lines: readonly UseLine[]): readonly UseLine[] {
   return [...new Map([...lines].reverse().map((line) => [identityOf(line), line])).values()];
 }
 
-function rowOf(name: string, lines: readonly UseLine[], scope: ReportScope): UseRow | undefined {
-  const inside = lines.filter((line) => inScope(line, scope));
-  return inside.length === 0 ? undefined : { name, counts: countUse(inside) };
+/** A log's lines in scope, under the name they are reported by. */
+interface Counted {
+  readonly name: string;
+  readonly lines: readonly UseLine[];
 }
 
-function isRow(row: UseRow | undefined): row is UseRow {
-  return row !== undefined;
+function rowOf(counted: Counted): UseRow {
+  return { name: counted.name, counts: countUse(counted.lines) };
 }
 
 /**
@@ -199,7 +147,9 @@ function isRow(row: UseRow | undefined): row is UseRow {
  * A skill's row counts the lines of its own log and the lines naming it in
  * any log that is no current skill's: a skill that moved leaves lines in the
  * log at its old folder, and they are its use. Each record is counted once.
- * A log with no skill is listed for the lines that name no current skill.
+ * A log with no skill is listed for the lines that name no current skill,
+ * unless the report is kept to one skill. The sessions are counted over the
+ * same lines as the rows and the logs listed.
  *
  * @param input - The logs' texts, the current skills and the scope.
  * @returns The rows, the skills with no line in scope, the logs with no
@@ -215,31 +165,40 @@ export function buildUseReport(input: ReportInput): UseReport {
     .sort(byName);
   const currentSkills = new Set(input.currentSkills ?? current.map((log) => log.name));
   const leftBehind = old.flatMap((log) => log.read.lines);
-  const rows = current.map((log) =>
-    rowOf(
-      log.name,
+  const inside = (lines: readonly UseLine[]): readonly UseLine[] =>
+    lines.filter((line) => inScope(line, input.scope));
+  const skills: readonly Counted[] = current.map((log) => ({
+    name: log.name,
+    lines: inside(
       oncePerRecord([...log.read.lines, ...leftBehind.filter((line) => line.skill === log.name)]),
-      input.scope,
     ),
-  );
-  const orphaned = old
-    .map((log) => ({
-      name: log.name,
-      lines: log.read.lines.filter((line) => !currentSkills.has(line.skill)),
-    }))
-    .filter((log) => log.lines.length > 0);
+  }));
+  const orphaned: readonly Counted[] =
+    input.scope.skill === undefined
+      ? old
+          .map((log) => ({
+            name: log.name,
+            lines: log.read.lines.filter((line) => !currentSkills.has(line.skill)),
+          }))
+          .filter((log) => log.lines.length > 0)
+          .map((log) => ({ name: log.name, lines: inside(log.lines) }))
+      : [];
+  const withLine = skills.filter((skill) => skill.lines.length > 0);
   return {
-    rows: rows.filter(isRow),
-    skillsWithNoLine: current
-      .filter((_, index) => rows[index] === undefined)
-      .map((log) => log.name),
-    logsWithNoSkill: orphaned.map((log) => ({
-      name: log.name,
-      counts: countUse(log.lines.filter((line) => inScope(line, input.scope))),
-    })),
+    sessions: sessionsOf([...withLine, ...orphaned].flatMap((counted) => counted.lines)),
+    rows: withLine.map(rowOf),
+    skillsWithNoLine: skills.filter((skill) => skill.lines.length === 0).map((skill) => skill.name),
+    logsWithNoSkill: orphaned.map(rowOf),
     unrecognised: sum([...current, ...old].map((log) => log.read.unrecognised)),
     unreadable: sum([...current, ...old].map((log) => log.read.unreadable)),
   };
+}
+
+/** How many sessions the lines are of, on each platform. */
+function sessionsOf(lines: readonly UseLine[]): Readonly<Record<Platform, number>> {
+  const of = (platform: Platform): number =>
+    new Set(lines.filter((line) => platformOf(line) === platform).map((line) => line.session)).size;
+  return { claude: of('claude'), codex: of('codex') };
 }
 
 function sum(values: readonly number[]): number {

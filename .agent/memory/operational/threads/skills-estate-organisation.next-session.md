@@ -44,6 +44,39 @@ merge_class: index-narrative-tables
   review, the preparation for compaction), each with evals that show every member's text was
   read, since the owner has seen a second layer of skills go uninvoked. The use logs are
   untracked and sit in the primary checkout's skill folders; `skill-use report` reads them.
+- State at the checkpoint of 2026-12-04 (the seat stays live; the owner asked for it before a
+  compaction). Merged that day: the tool (1186), the pass and reference (1187), the plan
+  `skills-within-the-standard` (1188, ratified by the owner the same day, body bound 20,000
+  characters by his question card), the adapters that carry each skill's full text on
+  `.claude/skills` and `.agents/skills` with PDR-009 and PDR-051 amended at his approval
+  (1189), and the Practice narrowed to Claude Code and Codex with every Cursor and Gemini
+  Practice file removed (1190; product code untouched, at his word).
+- After that checkpoint, the same day: the Codex session reader (branch
+  `feat/skill-use-codex-reader`) had one code-expert read, which found that one damaged
+  compressed record stopped every harvest and that older sub-agent records were keyed as their
+  own session; both are cured, with the reader's limits stated in `skill-use-evidence.md`.
+  This record rides its pull request.
+- The owner asked that the primary checkout be kept on main and current. It was 70 commits
+  behind and is fast-forwarded. The next skill invoked in the session then arrived as full
+  text (`reason`, about 11,700 characters): one observation that a full-text adapter is
+  delivered on Claude Code. Whether a body many times the bound arrives whole is still
+  unobserved.
+- `skills-within-the-standard` todo 1 is pull request 1191: the limits and the evals
+  definition in the template. A token count of the nine largest bodies gave 2.85 characters a
+  token, so the body bound is 14,000 characters, confirmed by the owner by question card over
+  his earlier 20,000; fourteen bodies are over it.
+- Todo 2 has begun on branch `feat/pr-lifecycle-evals`: one behaviour case in which the skill
+  wins (without it, two of two runs merged directly and tagged a colleague), at about 0.65 US
+  dollars a run of both arms. Next: the requirements inventory, a provisional split, the rest
+  of the suite and its baseline, then the restructure.
+- After those, at the owner's order of work: the two compositions as drafts (no adapter
+  projection, no merge door, evals that show every member's text was read).
+- A scoping note on giving rules the same treatment was asked for and nothing is to start
+  from it without the owner's word.
+- Read with full-text adapters, `text not read` should fall to zero for a skill whose method
+  is in its own file and stops telling skills apart; what a pass reads then is the effect
+  judgements in the field notes, and which reference file was opened, which the log does not
+  yet name.
 - Next, in the seat's order of value, none started:
   1. The artefact envelope every `structured-inquiry` stage shares. Two fresh-context runs
      (audit, frame) on the edited files reported the same friction: `mode`, `host`, `run_id`

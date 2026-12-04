@@ -10,8 +10,9 @@
  * - it read the canonical file, or a file beside it in the skill's folder,
  *   with the read tool or a shell command that prints;
  * - the platform delivered the skill's text, when the skill loaded or when
- *   loaded skills were handed back after a compaction, and what it delivered
- *   was the text and not the old pointer to it;
+ *   loaded skills were handed back after a compaction, as its text or as its
+ *   adapter file, and what it delivered was the text and not the old pointer
+ *   to it;
  * - it read or printed a file in the skill's adapter folder, and what came
  *   back was the skill's text and not the old pointer.
  *
@@ -27,7 +28,7 @@
  */
 
 import type { DeliveredSkillText } from './delivered-text.js';
-import { skillNamed, type SkillPopulation } from './skill-population.js';
+import { skillNamed, skillsInPaths, type SkillPopulation } from './skill-population.js';
 import { adapterFilesShownIn, deliveryCarriesSkillText } from './skill-text.js';
 
 /** What the main agent holds in the open stretch. */
@@ -58,6 +59,26 @@ export function takeDeliveredText(
   const skill = skillNamed(population, delivered.name);
   if (skill.kind === 'skill' && deliveryCarriesSkillText(delivered.text)) {
     held.skills.add(skill.id);
+  }
+}
+
+/**
+ * Take the platform's delivery of a skill's file, named by its path: the
+ * skill holds its text when the file carries the text and not the old
+ * pointer to it.
+ *
+ * @param held - What the agent holds.
+ * @param population - The current skills.
+ * @param delivered - The file's path and its text.
+ */
+export function takeDeliveredFile(
+  held: TextHeld,
+  population: SkillPopulation,
+  delivered: { readonly path: string; readonly text: string },
+): void {
+  const shown = adapterFilesShownIn(delivered.text);
+  if (shown.kind === 'files' ? shown.withText.size > 0 : shown.isText) {
+    skillsInPaths(population, delivered.path).forEach((skill) => held.skills.add(skill));
   }
 }
 

@@ -1,0 +1,138 @@
+check_id	type	name	refuses	fires_at	platforms	cites	source
+HC-01	hook-command	git push --force	Refuses shell commands matching `git push --force` (match: invocation) (history-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-02	hook-command	git push -f	Refuses shell commands matching `git push -f` (match: invocation) (history-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-03	hook-command	git rebase -i	Refuses shell commands matching `git rebase -i` (history-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-04	hook-command	git --no-verify	Refuses shell commands matching `git --no-verify` (gate-bypass).	tool-call	claude	.agent/rules/no-verify-requires-fresh-authorisation.md	.agent/hooks/policy.json
+HC-05	hook-command	git --no-gpg-sign	Refuses shell commands matching `git --no-gpg-sign` (gate-bypass).	tool-call	claude	.agent/rules/no-verify-requires-fresh-authorisation.md	.agent/hooks/policy.json
+HC-06	hook-command	git reset --hard	Refuses shell commands matching `git reset --hard` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-07	hook-command	git clean -fd	Refuses shell commands matching `git clean -fd` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-08	hook-command	git checkout --	Refuses shell commands matching `git checkout --` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-09	hook-command	git checkout HEAD	Refuses shell commands matching `git checkout HEAD` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-10	hook-command	git checkout -- .	Refuses shell commands matching `git checkout -- .` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-11	hook-command	git restore	Refuses shell commands matching `git restore` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-12	hook-command	git restore --worktree	Refuses shell commands matching `git restore --worktree` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-13	hook-command	git restore --staged	Refuses shell commands matching `git restore --staged` (worktree-destruction).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-14	hook-command	git stash drop	Refuses shell commands matching `git stash drop` (stash-discard).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-15	hook-command	git stash clear	Refuses shell commands matching `git stash clear` (stash-discard).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-16	hook-command	(?:^|[;&|\n`]|\$\()\s*git\s+(?:-C\s+\S+\s+)*stash\b(?!\s+(?:pop|apply|list|show|branch|drop|clear)\b)	Refuses stash-park commands: a stash invocation not followed by pop, apply, list, show, branch, drop or clear (stash-park).	tool-call	claude	.agent/rules/never-use-git-to-remove-work.md	.agent/hooks/policy.json
+HC-17	hook-command	git add -A	Refuses shell commands matching `git add -A` (match: invocation) (wildcard-staging).	tool-call	claude	.agent/rules/stage-by-explicit-pathspec.md	.agent/hooks/policy.json
+HC-18	hook-command	git add --all	Refuses shell commands matching `git add --all` (match: invocation) (wildcard-staging).	tool-call	claude	.agent/rules/stage-by-explicit-pathspec.md	.agent/hooks/policy.json
+HC-19	hook-command	git add .	Refuses shell commands matching `git add .` (match: invocation) (wildcard-staging).	tool-call	claude	.agent/rules/stage-by-explicit-pathspec.md	.agent/hooks/policy.json
+HC-20	hook-command	rm -rf	Refuses shell commands matching `rm -rf` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-21	hook-command	rm -fr	Refuses shell commands matching `rm -fr` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-22	hook-command	rm -Rf	Refuses shell commands matching `rm -Rf` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-23	hook-command	rm -fR	Refuses shell commands matching `rm -fR` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-24	hook-command	rm -r -f	Refuses shell commands matching `rm -r -f` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-25	hook-command	rm -f -r	Refuses shell commands matching `rm -f -r` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-26	hook-command	rm --recursive --force	Refuses shell commands matching `rm --recursive --force` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-27	hook-command	rm --force --recursive	Refuses shell commands matching `rm --force --recursive` (filesystem-destruction).	tool-call	claude	.agent/rules/unattended-seats-never-prompt.md	.agent/hooks/policy.json
+HC-28	hook-command	git worktree remove --force	Refuses shell commands matching `git worktree remove --force` (worktree-destruction).	tool-call	claude	.agent/rules/worktree-hygiene.md	.agent/hooks/policy.json
+HC-29	hook-command	git worktree remove -f	Refuses shell commands matching `git worktree remove -f` (worktree-destruction).	tool-call	claude	.agent/rules/worktree-hygiene.md	.agent/hooks/policy.json
+HC-30	hook-command	for(;;)	Refuses shell commands matching `for(;;)` (match: substring) (host-dos-unbounded-load).	tool-call	claude	.agent/rules/no-unbounded-host-load.md	.agent/hooks/policy.json
+HC-31	hook-command	while(1)	Refuses shell commands matching `while(1)` (match: substring) (host-dos-unbounded-load).	tool-call	claude	.agent/rules/no-unbounded-host-load.md	.agent/hooks/policy.json
+HC-32	hook-command	:(){ :|:&	Refuses shell commands matching `:(){ :|:&` (match: substring) (host-dos-forkbomb).	tool-call	claude	.agent/rules/no-unbounded-host-load.md	.agent/hooks/policy.json
+HC-33	hook-command	stress-ng	Refuses shell commands matching `stress-ng` (match: substring) (host-dos-unbounded-load).	tool-call	claude	.agent/rules/no-unbounded-host-load.md	.agent/hooks/policy.json
+HC-34	hook-command	(?:^|[^\w-])rg\s+(?:-\S+\s+)*-r	Refuses ripgrep invocations with a -r flag, which is replace rather than recursive (silent-output-mangling).	tool-call	claude	docs/operations/troubleshooting.md §Static-analyser gotchas (ripgrep -r is --replace, not recursive)	.agent/hooks/policy.json
+HT-01	hook-content	owner-approval marker	Refuses Edit/Write content containing the owner-approval markers `-- jc:` or `-- JC:` on any path; only the project owner may author them.	tool-call	claude	-	.agent/hooks/policy.json
+HT-02	hook-content	expediency-hedging	Refuses 13 literal expediency-hedging phrases (e.g. 'carve out', 'carve-out', 'carve around') on the listed doctrine or record paths.	tool-call	claude	PDR-044; principles.md §Architectural Excellence Over Expediency	.agent/hooks/policy.json
+HT-03	hook-content	acceptance-euphemism	Refuses 4 literal acceptance-euphemism phrases (e.g. 'standing cure', 'standing workaround', 'honest bypass') on the listed doctrine or record paths.	tool-call	claude	no-hedging-vocabulary.md §Trip-List (acceptance-shaped euphemisms, owner-graduated); principles.md §Architectural Excellence Over Expediency	.agent/hooks/policy.json
+HT-04	hook-content	sha-in-permanent-doc	Refuses 7-40 character hex tokens containing a-f on portable permanent-doc paths; fenced code, inline code and historical-reference lines excluded.	tool-call	claude	Moving targets do not belong in permanent docs (PDR-079 portable surfaces only — ADRs are repo-bound and out of scope)	.agent/hooks/policy.json
+HT-05	hook-content	indefinite-deferral	Refuses deferral vocabulary (parked, shelved, mothballed, back-burner, on hold, icebox and similar) on doctrine and operational-record paths.	tool-call	claude	no-hedging-vocabulary.md §Indefinite-deferral vocabulary; principles.md §Strict and Complete	.agent/hooks/policy.json
+HT-06	hook-content	menu-framing	Refuses owner-decision menu phrasings ('for owner verdict', 'for owner decision', 'for owner ratification') on architectural and plan paths.	tool-call	claude	re-apply-first-question-at-elaboration-boundaries.md; principles.md §Architectural Excellence Over Expediency	.agent/hooks/policy.json
+HT-07	hook-content	machine-local-path	Refuses user-home and machine-temp absolute paths (macOS, Linux, Windows user homes, temp and var-folder paths) in Edit/Write content on any path.	tool-call	claude	principles.md §No machine-local paths; docs/governance/safety-and-security.md §Machine-local paths; org policy — no PII (a user-home absolute path leaks a username)	.agent/hooks/policy.json
+GH-01	git-hook	applypatch-msg	Refuses a mailbox apply (am) on a default branch before the patch touches the tree; sources refuse-commit-on-main.sh.	commit	all	-	.husky/applypatch-msg
+GH-02	git-hook	commit-msg	Refuses a major-version bump (prevent-accidental-major-version) and a non-conventional commit message (commitlint --strict).	commit	all	-	.husky/commit-msg
+GH-03	git-hook	pre-commit	Refuses plain and amend commits on a default branch, and staged files failing prettier, markdownlint or lint-changed.	commit	all	-	.husky/pre-commit
+GH-04	git-hook	pre-merge-commit	Refuses merge commits on a default branch; sources refuse-commit-on-main.sh.	commit	all	-	.husky/pre-merge-commit
+GH-05	git-hook	pre-push	Refuses a push whose secret scan, review-cost gate or pnpm check fails; a deletions-only push skips the gates.	push	all	-	.husky/pre-push
+GH-06	git-hook	pre-rebase	Refuses a rebase of a default branch, or a rebase where a local default branch points into the rewritten range.	commit	all	-	.husky/pre-rebase
+GH-07	git-hook	prepare-commit-msg	Refuses sequencer commits (cherry-pick, revert) on a default branch; sources refuse-commit-on-main.sh.	commit	all	-	.husky/prepare-commit-msg
+GH-08	git-hook	refuse-commit-on-main.sh	Shared guard sourced by commit-path hooks and pre-rebase: refuses commits, merges and rebases on main, master or origin's default branch.	commit	all	-	.husky/refuse-commit-on-main.sh
+GH-09	git-hook	turbo-remote-cache-notice.sh	Refuses nothing; prints a one-line notice when TURBO_TOKEN or TURBO_TEAM is unset. Sourced by pre-commit and pre-push.	commit+push	all	-	.husky/turbo-remote-cache-notice.sh
+CX-01	codex-rule	pnpm agent-tools merge-bot push	Allows (refuses none) pnpm agent-tools merge-bot push; the bot itself refuses force, the hooks-skip option, unknown flags, full refs and default branches.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-02	codex-rule	git add	Allows (refuses none) git add, for staging writes to the index.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-03	codex-rule	git add [-A, --all, .]	Refuses the wildcard add forms -A, --all and the dot pathspec (stage by explicit pathspec, never the whole tree).	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-04	codex-rule	git commit	Allows (refuses none) git commit, which runs the repository hooks.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-05	codex-rule	git commit [--amend, --no-verify, -n]	Refuses git commit with --amend, the hooks-skip option, or -n (never skip hooks, never rewrite a commit).	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-06	codex-rule	git fetch origin	Allows (refuses none) git fetch origin; fetches from other URLs match no allow rule.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-07	codex-rule	git merge --no-edit refs/remotes/origin/HEAD	Allows (refuses none) a merge of origin's default-branch full ref; merges of origin/HEAD or other branches match no allow rule.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-08	codex-rule	git merge --abort	Allows (refuses none) git merge --abort, backing out a conflicted sync.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-09	codex-rule	git worktree add	Allows (refuses none) git worktree add for a fresh implementation worktree.	tool-call	codex	-	.codex/rules/seat-landing.rules
+CX-10	codex-rule	git push	Refuses bare git push (push through pnpm agent-tools merge-bot push instead).	tool-call	codex	-	.codex/rules/seat-landing.rules
+LN-01	lint	boundary	Import-zone configs (import-x/no-restricted-paths): refuses core importing from libs, apps, sdks or agent-tools; header also states lib and app tiers.	commit+push+ci	all	-	packages/core/oak-eslint/src/rules/boundary.ts
+LN-02	lint	no-agent-substrate-access	Refuses application code reading the .agent/ knowledge substrate by path or URL.	commit+push+ci	all	.agent/directives/testing-strategy.md; .agent/rules/index.md; .agent/rules/never-disable-checks.md	packages/core/oak-eslint/src/rules/no-agent-substrate-access.ts
+LN-03	lint	no-conditional-tests	Refuses Vitest skipIf and runIf on it, test, describe and suite, however spelled.	commit+push+ci	all	.agent/rules/no-conditional-tests.md	packages/core/oak-eslint/src/rules/no-conditional-tests.ts
+LN-04	lint	no-dynamic-import	Refuses dynamic import(...) expressions.	commit+push+ci	all	-	packages/core/oak-eslint/src/rules/no-dynamic-import.ts
+LN-05	lint	no-eslint-disable	Refuses eslint-disable comments without the owner approval marker; refuses @ts-ignore and @ts-nocheck unconditionally.	commit+push+ci	all	PDR-044	packages/core/oak-eslint/src/rules/no-eslint-disable.ts
+LN-06	lint	no-export-trivial-type-aliases	Refuses exported type aliases that merely forward another type.	commit+push+ci	all	-	packages/core/oak-eslint/src/rules/no-export-trivial-type-aliases.ts
+LN-07	lint	no-posthog-vendor-imports	Refuses PostHog vendor SDK imports outside packages/libs/posthog-node.	commit+push+ci	all	-	packages/core/oak-eslint/src/rules/no-posthog-vendor-imports.ts
+LN-08	lint	no-real-io-in-tests	Refuses real IO in unit test files: fs, child_process, worker_threads, network, process.env, process.cwd, non-localhost fetch.	commit+push+ci	all	.agent/directives/testing-strategy.md; .agent/rules/no-global-state-in-tests.md; .agent/rules/test-immediate-fails.md	packages/core/oak-eslint/src/rules/no-real-io-in-tests.ts
+LN-09	lint	no-shell-form-process-launch	Refuses shell-form process launches: child_process exec, execSync, or any shell option.	commit+push+ci	all	-	packages/core/oak-eslint/src/rules/no-shell-form-process-launch.ts
+LN-10	lint	no-throw-statement	Refuses throw statements; errors must flow through the Result pattern.	commit+push+ci	all	.agent/rules/use-result-pattern.md	packages/core/oak-eslint/src/rules/no-throw-statement.ts
+LN-11	lint	no-vercel-functions-imports	Refuses @vercel/functions imports outside the product-analytics compose module.	commit+push+ci	all	-	packages/core/oak-eslint/src/rules/no-vercel-functions-imports.ts
+LN-12	lint	require-observability-emission	Refuses newly exported async functions under apps and packages/sdks with no logger or Sentry emission, unless exempt by sentinel comment.	commit+push+ci	all	ADR-162 (docs/architecture/architectural-decisions/162-observability-first.md)	packages/core/oak-eslint/src/rules/require-observability-emission.ts
+VA-01	validator	secrets:scan	Refuses secret-like values in git history: gitleaks detect over all branches and tags.	commit+push+ci	all	-	package.json
+VA-02	validator	format-check:root	Refuses tracked files failing Prettier (command: agent-tools repo-check prettier-tracked).	commit+push+ci	all	-	package.json
+VA-03	validator	markdownlint-check:root	Refuses tracked Markdown failing markdownlint (command: agent-tools repo-check markdownlint-tracked).	commit+push+ci	all	-	package.json
+VA-04	validator	lint:shell	Refuses tracked shell scripts failing shellcheck (command: agent-tools repo-check shellcheck-tracked).	commit+push+ci	all	-	package.json
+VA-05	validator	lint:runtime-only	Refuses runtime-only .mjs scripts with any ESLint finding (--max-warnings 0).	commit+push+ci	all	-	package.json
+VA-06	validator	sdk-codegen	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-07	validator	build	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-08	validator	type-check	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-09	validator	lint	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-10	validator	test	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-11	validator	test:e2e	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-12	validator	test:ui	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-13	validator	test:widget	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-14	validator	test:a11y	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-15	validator	test:widget:ui	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-16	validator	test:widget:a11y	from name only (a turbo task; its body is not in the PIN)	commit+push+ci	all	-	package.json
+VA-17	validator	knip:gate	Refuses what the knip-gate repo-check flags (unused code or dependencies); check body not in the PIN.	commit+push+ci	all	-	package.json
+VA-18	validator	depcruise	Refuses dependency-graph rule violations per depcruise-gate; check body not in the PIN.	commit+push+ci	all	-	package.json
+VA-19	validator	portability:check	from name only (validate-portability)	commit+push+ci	all	-	package.json
+VA-20	validator	subagents:check	from name only (validate-subagents)	commit+push+ci	all	-	package.json
+VA-21	validator	skills:check	Refuses skill adapter output out of date with the generator (skills-adapter-generate --check, prefix oak-).	commit+push+ci	all	-	package.json
+VA-22	validator	encoding:check	Refuses files with critical encoding findings (check-encoding --fail-on critical).	commit+push+ci	all	-	package.json
+VA-23	validator	repo-validators:check	Runs the repo-validator chain listed in package.json (each validator is its own row).	commit+push+ci	all	-	package.json
+VA-24	validator	docs-validators:check	Runs the docs-validator chain listed in package.json (each validator is its own row).	commit+push+ci	all	-	package.json
+VA-25	validator	agent-tools validate-check-ci-parity	from name only	commit+push+ci	all	-	package.json
+VA-26	validator	agent-tools validate-claim-freshness	from name only	commit+push+ci	all	-	package.json
+VA-27	validator	agent-tools validate-pretooluse-guard-routing	from name only	commit+push+ci	all	-	package.json
+VA-28	validator	agent-tools validate-policy-reappraisal	Refuses policy.json object entries lacking a reappraisal (per the policy file's own description); from name otherwise.	commit+push+ci	all	-	package.json
+VA-29	validator	agent-tools validate-lifecycle-scripts	from name only	commit+push+ci	all	-	package.json
+VA-30	validator	agent-tools validate-no-stale-script-invocations	from name only	commit+push+ci	all	-	package.json
+VA-31	validator	agent-tools validate-collaboration-state	from name only	commit+push+ci	all	-	package.json
+VA-32	validator	agent-tools validate-identity-naming	from name only	commit+push+ci	all	-	package.json
+VA-33	validator	agent-tools validate-workspace-config-isolation	from name only	commit+push+ci	all	-	package.json
+VA-34	validator	agent-tools validate-plan-corpus	from name only	commit+push+ci	all	-	package.json
+VA-35	validator	agent-tools validate-protocol-wire-contract	from name only	commit+push+ci	all	-	package.json
+VA-36	validator	agent-tools validate-family-conformance	from name only	commit+push+ci	all	-	package.json
+VA-37	validator	practice:substrate:check	Runs the agent-tools practice-substrate check (command only; body not in the PIN).	commit+push+ci	all	-	package.json
+VA-38	validator	agent-tools validate-skill-form	from name only	commit+push+ci	all	-	package.json
+VA-39	validator	eslint-plugin-standards validate-boundaries	Refuses declared-vs-live workspace inventory drift and identity-pack tier violations (pure checks in boundary-inventory.ts; script name otherwise).	commit+push+ci	all	-	package.json
+VA-40	validator	oak-design-tokens validate-design-system-consistency	from name only	commit+push+ci	all	-	package.json
+VA-41	validator	agent-tools validate-codex-team-alert-bootstrap	from name only	commit+push+ci	all	-	package.json
+VA-42	validator	agent-tools validate-notion-fence	from name only	commit+push+ci	all	-	package.json
+VA-43	validator	agent-tools validate-mcp-content-current-source	from name only	commit+push+ci	all	-	package.json
+VA-44	validator	agent-tools validate-mcp-content-workspace	from name only	commit+push+ci	all	-	package.json
+VA-45	validator	oak-curriculum-mcp-streamable-http validate-served-tool-table	from name only	commit+push+ci	all	-	package.json
+VA-46	validator	agent-tools validate-under-the-hood-content	from name only	commit+push+ci	all	-	package.json
+VA-47	validator	oak-design-showcase validate-authored-css	from name only	commit+push+ci	all	-	package.json
+VA-48	validator	oak-design-showcase validate-kit-assets	from name only	commit+push+ci	all	-	package.json
+VA-49	validator	agent-tools validate-no-code-owner-names	from name only	commit+push+ci	all	-	package.json
+VA-50	validator	agent-tools validate-reference-direction	from name only	commit+push+ci	all	-	package.json
+VA-51	validator	agent-tools validate-no-machine-local-paths	Refuses machine-local absolute paths in all tracked files (per the policy file's own description, which single-sources its patterns from it).	commit+push+ci	all	-	package.json
+VA-52	validator	agent-tools validate-no-lineage-names	from name only	commit+push+ci	all	-	package.json
+VA-53	validator	agent-tools validate-core-adr-citations	from name only	commit+push+ci	all	-	package.json
+VA-54	validator	agent-tools validate-no-host-names-in-core-headings	from name only	commit+push+ci	all	-	package.json
+VA-55	validator	agent-tools validate-markdown-links	from name only	commit+push+ci	all	-	package.json
+VA-56	validator	agent-tools validate-cited-scripts	from name only	commit+push+ci	all	-	package.json
+VA-57	validator	agent-tools validate-cited-paths	from name only	commit+push+ci	all	-	package.json
+VA-58	validator	agent-tools validate-patterns-index	from name only	commit+push+ci	all	-	package.json
+ST-01	settings-hook	.claude/hooks/practice-session-identity.mjs	Refuses nothing by name; runs at session start to set session identity (from name only).	tool-call	claude	-	.claude/settings.json
+ST-02	settings-hook	run-pretooluse-guard.mjs agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js (matcher Bash)	Dispatches the pre-tool-use policy on Bash calls; the policy content is in .agent/hooks/policy.json (from name only).	tool-call	claude	-	.claude/settings.json
+ST-03	settings-hook	run-pretooluse-guard.mjs agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js (matcher Edit)	Dispatches the pre-tool-use policy on Edit calls; the policy content is in .agent/hooks/policy.json (from name only).	tool-call	claude	-	.claude/settings.json
+ST-04	settings-hook	run-pretooluse-guard.mjs agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js (matcher Write)	Dispatches the pre-tool-use policy on Write calls; the policy content is in .agent/hooks/policy.json (from name only).	tool-call	claude	-	.claude/settings.json
+ST-05	settings-hook	.claude/hooks/sonar-secrets/build-scripts/pretool-secrets.sh (matcher Read)	from name only: a secrets check on Read calls.	tool-call	claude	-	.claude/settings.json
+ST-06	settings-hook	.claude/hooks/sonar-secrets/build-scripts/prompt-secrets.sh	from name only: a secrets check on user prompts.	tool-call	claude	-	.claude/settings.json
+ST-07	settings-hook	agent-tools/dist/src/bin/claude-pre-compact-observe-hook.js	Refuses nothing by name; observes at pre-compaction (from name only).	tool-call	claude	-	.claude/settings.json
