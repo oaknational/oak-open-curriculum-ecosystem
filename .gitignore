@@ -40,6 +40,9 @@ ONBOARDING.md
 # Merge-bot identity is per-checkout (each clone names its own GitHub App) and
 # never tracked; the tracked template is .github/merge-bot.json.example.
 .github/merge-bot.json
+# Local editor state the Practice does not track.
+/.cursor/
+/.gemini/
 # SonarQube for IDE binding is per-checkout (each clone names its own
 # SonarQube organisation and project) and never tracked. Bind a checkout
 # from the extension's Connected Mode view; do not commit the
