@@ -107,8 +107,8 @@ build refuses a skill that leaves any of the three.
    two limits, what counts towards them, and what "has evals" means. The rule
    `skill-naming-and-description-quality` points there.
    - **Lines:** `SKILL-CANONICAL.md` has fewer than 500 lines, frontmatter included.
-   - **Body:** at most 14,000 characters. The owner chose 20,000 on 2026-12-04, by question
-     card, over 10,000 and over B6's 5,000, as 5,000 tokens at about four characters a token
+   - **Body:** at most 14,000 characters, the owner's ruling. His first choice, 20,000, is
+     superseded: he chose it on 2026-12-04, by question card, over 10,000 and over B6's 5,000, as 5,000 tokens at about four characters a token
      with the number corrected once from a real count. Characters are counted because a check
      must be deterministic. Todo 1 made the count the same day: the nine largest bodies ran
      at 2.85 characters a token on average (2.71 to 2.94), so 5,000 tokens is 14,000
