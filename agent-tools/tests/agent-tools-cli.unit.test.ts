@@ -232,17 +232,20 @@ describe('agent-tools unified CLI', () => {
 describe('the environment the executables hand the CLI', () => {
   it('carries the Codex home the process names, beside the home directory', () => {
     const env = agentToolsCliEnvironmentFromProcessEnv({
-      HOME: '/home/someone',
+      HOME: '/fixture/home-directory',
       CODEX_HOME: '/elsewhere/codex-home',
       UNRELATED: 'left behind',
     });
 
-    expect(env).toMatchObject({ HOME: '/home/someone', CODEX_HOME: '/elsewhere/codex-home' });
+    expect(env).toMatchObject({
+      HOME: '/fixture/home-directory',
+      CODEX_HOME: '/elsewhere/codex-home',
+    });
     expect(env).not.toHaveProperty('UNRELATED');
   });
 
   it('names no Codex home where the process names none', () => {
-    const env = agentToolsCliEnvironmentFromProcessEnv({ HOME: '/home/someone' });
+    const env = agentToolsCliEnvironmentFromProcessEnv({ HOME: '/fixture/home-directory' });
 
     expect(env).not.toHaveProperty('CODEX_HOME');
   });
