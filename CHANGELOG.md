@@ -1,3 +1,16 @@
+# [1.206.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.205.0...v1.206.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** follow the runner's verdict for a run that errored after passing ([ecc07cd](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ecc07cdde81545351791344453dff82ae8bc176b))
+* **agent-tools:** scrub machine paths from a run's error in the manifest ([498d0cd](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/498d0cd5f821157bc1b581b6af4521fe93ac8aec))
+
+
+### Features
+
+* **agent-tools:** judge each eval assertion on its own ([f09e0ad](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/f09e0ad77e019fab503ea1c72b48e9b0fbfb6888))
+
 # [1.205.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.204.2...v1.205.0) (2026-12-04)
 
 
