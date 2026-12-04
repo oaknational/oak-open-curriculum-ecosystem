@@ -171,11 +171,11 @@ record) rather than minting per-platform behaviours.
 
 ## Related surfaces
 
-- [`../../rules/comms-all-channels-watcher.md`](../../rules/comms-all-channels-watcher.md)
+- [`.agent/rules/comms-all-channels-watcher.md`](../../rules/comms-all-channels-watcher.md)
   — the receiving side: the all-channels watcher every team seat runs.
-- [`../../rules/use-agent-comms-log.md`](../../rules/use-agent-comms-log.md)
+- [`.agent/rules/use-agent-comms-log.md`](../../rules/use-agent-comms-log.md)
   — the stream's operational discipline.
-- [`../../rules/handoff-messages-self-contained.md`](../../rules/handoff-messages-self-contained.md)
+- [`.agent/rules/handoff-messages-self-contained.md`](../../rules/handoff-messages-self-contained.md)
   — composition discipline for anything decision-bearing.
 - [`references/comms-landscape.md`](references/comms-landscape.md) —
   the full lane-by-lane comparison, what the channels learn from each
