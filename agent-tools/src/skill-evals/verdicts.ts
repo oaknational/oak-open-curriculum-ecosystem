@@ -89,9 +89,19 @@ function scoredGraders(run: RunnerRun): readonly Grader[] {
   return (run.graders ?? []).filter((grader) => grader.scored ?? grader.withOnly !== true);
 }
 
-/** The error the runner recorded for a run, or null when it recorded none. */
-function errorOf(run: RunnerRun): string | null {
-  return run.error === undefined || run.error === '' ? null : run.error;
+/**
+ * What makes a runner's text fit to publish. The runner's error can name
+ * the temporary plugin directory or a home directory, and a verdict is
+ * written to the manifest, so every error a verdict carries passes through
+ * this first.
+ */
+type Scrub = (text: string) => string;
+
+/** The error the runner recorded for a run, scrubbed, or null when it recorded none. */
+function errorOf(run: RunnerRun, scrub: Scrub): string | null {
+  return run.error === undefined || run.error === null || run.error === ''
+    ? null
+    : scrub(run.error);
 }
 
 /** The assertion numbers among grader names, ascending, and the other names in name order. */
@@ -112,7 +122,7 @@ function split(names: readonly string[]): {
 type Reasons = Omit<RunFailure, 'caseName' | 'arm' | 'run'>;
 
 /** Why a run did not pass, or undefined when it passed by its scored graders and by the runner's record. */
-function reasonsOf(run: RunnerRun): Reasons | undefined {
+function reasonsOf(run: RunnerRun, scrub: Scrub): Reasons | undefined {
   const scored = scoredGraders(run);
   const short = scored.filter((grader) => grader.passed !== true);
   const costCeiling =
@@ -132,7 +142,7 @@ function reasonsOf(run: RunnerRun): Reasons | undefined {
     unjudgedGraders: unjudged.others,
     costCeiling,
     scored: scored.length,
-    error: errorOf(run),
+    error: errorOf(run, scrub),
     runnerPassed,
   };
 }
@@ -156,16 +166,16 @@ function perRun<T>(
   );
 }
 
-/** Every run that did not pass, in case, arm and run order. */
-export function runFailures(result: RunnerResult): readonly RunFailure[] {
-  return perRun(result, reasonsOf);
+/** Every run that did not pass, in case, arm and run order, each error scrubbed. */
+export function runFailures(result: RunnerResult, scrub: Scrub): readonly RunFailure[] {
+  return perRun(result, (run) => reasonsOf(run, scrub));
 }
 
-/** Every run that passed though the runner recorded an error for it, in case, arm and run order. */
-export function runNotes(result: RunnerResult): readonly RunNote[] {
+/** Every run that passed though the runner recorded an error for it, in case, arm and run order, each error scrubbed. */
+export function runNotes(result: RunnerResult, scrub: Scrub): readonly RunNote[] {
   return perRun(result, (run) => {
-    const error = errorOf(run);
-    return error === null || reasonsOf(run) !== undefined ? undefined : { error };
+    const error = errorOf(run, scrub);
+    return error === null || reasonsOf(run, scrub) !== undefined ? undefined : { error };
   });
 }
 

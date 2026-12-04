@@ -30,10 +30,13 @@ interface GraderFixture {
 const pass = (name: string): GraderFixture => ({ name, passed: true });
 const fail = (name: string): GraderFixture => ({ name, passed: false });
 
+/** A scrub that marks what it was given, so a test can tell an error passed through it. */
+const scrub = (text: string): string => text.replaceAll('/plugin-dir', '<plugin>');
+
 /** The failures of a runner result whose one case holds the given arms. */
 function failuresIn(arms: Readonly<Record<string, readonly object[]>>): readonly RunFailure[] {
   const text = JSON.stringify({ costUsd: 0.1, cases: [{ name: 'case-01', arms }] });
-  return runFailures(unwrapOrThrow(parseRunnerResult(text)));
+  return runFailures(unwrapOrThrow(parseRunnerResult(text)), scrub);
 }
 
 /** What a reader is told about the with-arm's runs. */
@@ -44,7 +47,7 @@ function told(...runs: readonly object[]): readonly string[] {
 /** What a reader is told about the with-arm's runs that passed with something to note. */
 function noted(...runs: readonly object[]): readonly string[] {
   const text = JSON.stringify({ costUsd: 0.1, cases: [{ name: 'case-01', arms: { with: runs } }] });
-  return runNotes(unwrapOrThrow(parseRunnerResult(text))).map(describeNote);
+  return runNotes(unwrapOrThrow(parseRunnerResult(text)), scrub).map(describeNote);
 }
 
 /**
@@ -180,6 +183,16 @@ describe('runFailures', () => {
     const errored = run(secondFails, { error: 'timed out' });
     expect(noted(errored)).toEqual([]);
     expect(told(errored)).toEqual(['case-01 with run 1: error: timed out; assertion 2']);
+  });
+
+  it('passes every error it carries through the scrub, for a failed run and for a noted one', () => {
+    const error = 'cannot read /plugin-dir/evals';
+    expect(told(run(secondFails, { error }))).toEqual([
+      'case-01 with run 1: error: cannot read <plugin>/evals; assertion 2',
+    ]);
+    expect(noted(run(allPass, { error }))).toEqual([
+      'case-01 with run 1: passed, with error: cannot read <plugin>/evals',
+    ]);
   });
 
   it('calls judges skipped at the cost ceiling not judged, each assertion by number, and still names a failed free grader', () => {

@@ -270,6 +270,30 @@ describe('runSkillEvals', () => {
         ],
       ]);
     });
+
+    it('scrubs machine-local paths from the error of a failed run and of a noted run before the manifest carries it', () => {
+      // A fixture home directory, composed as the evidence tests compose theirs, so no literal is carried.
+      const fixtureHome = ['', 'fixture', 'home', 'x'].join('/');
+      const error = `launch failed in ${PLUGIN}/evals and ${SCAFFOLD}/out; see ${fixtureHome}/log`;
+      const h = harness(0, ['assertion-01'], error);
+      unwrapOrThrow(runSkillEvals(options, h.seams));
+      const scrubbed = `launch failed in <plugin>/evals and <scaffold>/out; see ${['', 'fixture', 'home', '<user>', 'log'].join('/')}`;
+      const errorsSchema = z.array(z.object({ error: z.string() }));
+      const suites = manifestSuitesSchema.parse(getJsonValue(manifestOf(h.files), 'suites'));
+      expect(
+        suites.map((suite) => [
+          errorsSchema.parse(suite.failures).map((failure) => failure.error),
+          errorsSchema.parse(suite.notes).map((note) => note.error),
+        ]),
+      ).toEqual([
+        [[scrubbed], []],
+        [[], [scrubbed]],
+      ]);
+      const manifestText = h.files.get(`${OUT}/manifest.json`) ?? '';
+      expect(manifestText).not.toContain(PLUGIN);
+      expect(manifestText).not.toContain(SCAFFOLD);
+      expect(manifestText).not.toContain(fixtureHome);
+    });
   });
 
   it('accepts the skill directory with a leading ./ or a trailing slash, and records it normalised', () => {
