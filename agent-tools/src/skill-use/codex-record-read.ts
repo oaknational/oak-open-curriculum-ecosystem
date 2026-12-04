@@ -12,10 +12,12 @@
  * @packageDocumentation
  */
 
+import { err, ok, type Result } from '@oaknational/result';
+
 import type { SkillUseFileSystem } from './file-system.js';
 
-/** What reading one record gave: what was made of its lines, or nothing because the read failed. */
-export type Reading<T> = { readonly read: true; readonly value: T } | { readonly read: false };
+/** Why a record gave nothing: its read failed. Nothing more is said, since the failure names the path. */
+export type RecordNotRead = 'read-failed';
 
 /**
  * Read one record through the read seam.
@@ -31,7 +33,7 @@ export async function readRecord<T>(
   fs: SkillUseFileSystem,
   path: string,
   take: (lines: AsyncIterable<string>) => Promise<T>,
-): Promise<Reading<T>> {
+): Promise<Result<T, RecordNotRead>> {
   const outcome = { failed: false };
   async function* lines(): AsyncIterable<string> {
     try {
@@ -41,5 +43,5 @@ export async function readRecord<T>(
     }
   }
   const value = await take(lines());
-  return outcome.failed ? { read: false } : { read: true, value };
+  return outcome.failed ? err('read-failed') : ok(value);
 }

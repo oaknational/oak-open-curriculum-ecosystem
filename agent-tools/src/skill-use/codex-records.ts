@@ -151,10 +151,10 @@ async function sessionsOf(
   let failed = 0;
   for (const path of paths) {
     const reading = await readRecord(fs, path, firstThread);
-    const thread = reading.read ? reading.value : undefined;
+    const thread = reading.ok ? reading.value : undefined;
     if (thread === undefined) {
-      unread += reading.read ? 1 : 0;
-      failed += reading.read ? 0 : 1;
+      unread += reading.ok ? 1 : 0;
+      failed += reading.ok ? 0 : 1;
     } else {
       sessions.set(thread.sessionId, [...(sessions.get(thread.sessionId) ?? []), { path, thread }]);
     }
@@ -219,7 +219,7 @@ async function scanThreads(
       ownerTyped: thread.ownerTyped,
     };
     const reading = await readRecord(input.fs, path, (lines) => scanCodexRecord(context, lines));
-    if (reading.read) {
+    if (reading.ok) {
       linesNotRead += reading.value.linesNotRead;
       records.push({ platform: 'codex', ...session, subagentRecord, scan: reading.value });
     }
