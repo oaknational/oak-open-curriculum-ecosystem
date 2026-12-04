@@ -1,3 +1,15 @@
+# [1.203.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.3...v1.203.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** count queued prompts and real reads in skill-use ([d4b159d](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/d4b159d89f81cb9d68d1ac0f5caced58b37c78ac))
+
+
+### Features
+
+* **agent-tools:** record skill use from session records ([ebc8a05](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ebc8a05abdb9cedffecbde63419536706c9a4bd5))
+
 ## [1.202.3](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.2...v1.202.3) (2026-12-03)
 
 
