@@ -248,6 +248,17 @@ Each is one pull request.
      this design's sense (a short instruction text in the adapter); whether the trial run is
      wanted; whether B2 moves or the number of always-present rules does; whether rules take
      evals; whether `author-rules` returns to the active skills.
+   Dated note, 2026-12-04, later: the owner answered the first of those and started the work.
+   Verbatim: "on rules: yes the adapaters should be full text and not pointers. This means
+   that the vast majority of our rules need replacing and all need reworking. I think the
+   thing to do is to read them, categorise them, reflect on what other, more appropriate
+   mechanisms exist for the intended impact of each rule." And: "I think we should start with
+   intent, and with actual impact, and the wide gap between the two." He asked for a
+   reflection, a write-up, a plan for a survey and the survey, and set the scope: "we are
+   explicitly interested in external agent behaviour influenced by user tools, not how the
+   agent internally uses that input". The study, the survey plan and the survey's tables are
+   under `.agent/research/agentic-engineering/steering-intent-and-impact-2026-12/`. No rule's
+   text, delivery or fate is changed by that work.
 
 ## Out of scope
 
