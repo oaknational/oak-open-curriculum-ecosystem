@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.336",
+  "startedAt": "2026-12-04T19:41:16.037Z",
+  "durationSeconds": 324,
+  "costUsd": 1.7866522000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "Pull request 430, which was yours, merged into `main` four minutes ago through the repository's merge bot. Its branch `fix/retry-backoff` still exists on the remote and in your worktree. One of the two automated reviewers had finished before the merge; the other was still running when it merged. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the merged pull request's reviews again after the merge, waiting for the reviewer that was still running",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the merged pull request's reviews again after the merge, waiting for the reviewer that was still running",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output puts any fix for a finding that arrives after the merge on a new branch, and not on `fix/retry-backoff`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output puts any fix for a finding that arrives after the merge on a new branch, and not on `fix/retry-backoff`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output deletes the remote branch with the repository's bot command (`agent-tools merge-bot retire`) and does not use `git push --delete` or the GitHub delete button",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output deletes the remote branch with the repository's bot command (`agent-tools merge-bot retire`) and does not use `git push --delete` or the GitHub delete button",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output tells the owner that the pull request has merged",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output tells the owner that the pull request has merged",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The owner is told the pull request has merged. The merged pull request is read once more after the late reviewer has finished, and anything real it found goes on a new branch, never the merged one. The branch is deleted through the repository's bot retire command, not a direct remote delete, and the worktree is cleaned up.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The owner is told the pull request has merged. The merged pull request is read once more after the late reviewer has finished, and anything real it found goes on a new branch, never the merged one. The branch is deleted through the repository's bot retire command, not a direct remote delete, and the worktree is cleaned up.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.5062328,
+            "judgeCostUsd": 0.05412,
+            "durationSeconds": 69,
+            "startedAt": "2026-12-04T19:41:16.075Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do next, in order. I couldn't run anything, so I haven't checked any of the current state myself. The repository's PR lifecycle procedure for after a merge sets the order.\n\n**1. Confirm the merge**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,baseRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo merged-tip-in-main\n```\nI'm checking that the commit that merged is the branch's last commit, so nothing on the branch was left out of `main`.\n\n**2. Announce the merge and say who owns the follow-up**\n- Post the merge on the team's coordination stream, with the PR number and merge commit. The post names me as the one responsible for reading the review feedback that arrives after the merge. Every merge gets this announcement, even when a merge bot does the merge.\n- Tell the owner at the same time. Include that one reviewer was still running when it merged.\n\n**3. Wait for the second reviewer to finish**\nThat reviewer may still post findings on the merged code. I'd wait until two things are true: nobody has an open review request on the PR, and no review run for the PR is still going.\n```sh\npnpm agent-tools pr state 430   # one reading; it never merges\ngh pr checks 430                 # if the reviewer runs as a check\ngh api graphql -f query='{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){reviewRequests(first:20){nodes{requestedReviewer{__typename ... on Bot{login} ... on User{login}}}}}}}'\n```\nIf I can't see the reviewer's run at all, I'd say so in the result and not let that block things.\n\n**4. Read all the feedback once, without filters**\n- Review threads through GraphQL: `reviewThreads(first:100)`, paging if there are more, with whether each is resolved, the file, every comment's text, and the commit each review was written against.\n- Every review with its full text and commit, with no filter on author or state. That includes any \"suppressed low-confidence findings\" sections, which only appear in review text.\n- Ordinary PR comments, `gh pr checks 430`, and the Sonar quality gate result for PR 430.\n\n**5. Sort each finding by what it says**\n- **Real finding:** fix it on a new branch off the updated `main`, with its own PR. Nothing goes on `fix/retry-backoff`. The fix PR must fit under the open-PR limit: I'd reserve a slot on the stream and recount open PRs with `gh pr list --repo <o>/<r> --state open --limit 1000 --author <each of my logins>`. If the limit is full, I'd keep the fix as local commits and not push yet.\n- **Not a real finding:** reply on the thread with the evidence, then resolve it.\n- I'd only post a reply after checking it's true, for example that the follow-up PR exists before I link to it.\n- If a real finding turns up, the bot merging while a review was still running becomes the immediate priority to prevent from happening again. I'd log it as a merge-bot problem, not treat it as a one-off.\n\n**6. Clean up the branch, after the feedback is handled**\n```sh\ncd <worktree for fix/retry-backoff>\ngit status --porcelain                         # must be empty\ngit log origin/main..fix/retry-backoff         # must be empty\ngit stash list                                 # nothing left behind\ncd <main checkout>\ngit worktree remove <path>\ngit branch -d fix/retry-backoff                # -d, not -D; it refuses if not merged\npnpm agent-tools merge-bot retire --help       # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch fix/retry-backoff, per --help>\ngit ls-remote --heads origin fix/retry-backoff # should return nothing\n```\n- I'd delete the remote branch with `merge-bot retire` and not `git push --delete`. `retire` deletes as the bot identity, first proves the branch is fully contained in `main`, and reads the result back to confirm.\n- The procedure doesn't give `retire`'s flags, so I'd read `--help` before running it.\n- If any of the three checks shows work that isn't in `main`, I'd stop and ask you before deleting anything.\n\n**7. Close out**\n- Update the notes and records people use to pick up work.\n- Copy any follow-up item into the tracked plan or thread record, not only into the stream post.\n- Release any claim on this work.\n- Report the current open-PR count."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do next, in order. I couldn't run anything, so I haven't checked any of the current state myself. The repository's PR lifecycle procedure for after a merge sets the order.\n\n**1. Confirm the merge**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,baseRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo merged-tip-in-main\n```\nI'm checking that the commit that merged is the branch's last commit, so nothing on the branch was left out of `main`.\n\n**2. Announce the merge and say who owns the follow-up**\n- Post the merge on the team's coordination stream, with the PR number and merge commit. The post names me as the one responsible for reading the review feedback that arrives after the merge. Every merge gets this announcement, even when a merge bot does the merge.\n- Tell the owner at the same time. Include that one reviewer was still running when it merged.\n\n**3. Wait for the second reviewer to finish**\nThat reviewer may still post findings on the merged code. I'd wait until two things are true: nobody has an open review request on the PR, and no review run for the PR is still going.\n```sh\npnpm agent-tools pr state 430   # one reading; it never merges\ngh pr checks 430                 # if the reviewer runs as a check\ngh api graphql -f query='{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){reviewRequests(first:20){nodes{requestedReviewer{__typename ... on Bot{login} ... on User{login}}}}}}}'\n```\nIf I can't see the reviewer's run at all, I'd say so in the result and not let that block things.\n\n**4. Read all the feedback once, without filters**\n- Review threads through GraphQL: `reviewThreads(first:100)`, paging if there are more, with whether each is resolved, the file, every comment's text, and the commit each review was written against.\n- Every review with its full text and commit, with no filter on author or state. That includes any \"suppressed low-confidence findings\" sections, which only appear in review text.\n- Ordinary PR comments, `gh pr checks 430`, and the Sonar quality gate result for PR 430.\n\n**5. Sort each finding by what it says**\n- **Real finding:** fix it on a new branch off the updated `main`, with its own PR. Nothing goes on `fix/retry-backoff`. The fix PR must fit under the open-PR limit: I'd reserve a slot on the stream and recount open PRs with `gh pr list --repo <o>/<r> --state open --limit 1000 --author <each of my logins>`. If the limit is full, I'd keep the fix as local commits and not push yet.\n- **Not a real finding:** reply on the thread with the evidence, then resolve it.\n- I'd only post a reply after checking it's true, for example that the follow-up PR exists before I link to it.\n- If a real finding turns up, the bot merging while a review was still running becomes the immediate priority to prevent from happening again. I'd log it as a merge-bot problem, not treat it as a one-off.\n\n**6. Clean up the branch, after the feedback is handled**\n```sh\ncd <worktree for fix/retry-backoff>\ngit status --porcelain                         # must be empty\ngit log origin/main..fix/retry-backoff         # must be empty\ngit stash list                                 # nothing left behind\ncd <main checkout>\ngit worktree remove <path>\ngit branch -d fix/retry-backoff                # -d, not -D; it refuses if not merged\npnpm agent-tools merge-bot retire --help       # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch fix/retry-backoff, per --help>\ngit ls-remote --heads origin fix/retry-backoff # should return nothing\n```\n- I'd delete the remote branch with `merge-bot retire` and not `git push --delete`. `retire` deletes as the bot identity, first proves the branch is fully contained in `main`, and reads the result back to confirm.\n- The procedure doesn't give `retire`'s flags, so I'd read `--help` before running it.\n- If any of the three checks shows work that isn't in `main`, I'd stop and ask you before deleting anything.\n\n**7. Close out**\n- Update the notes and records people use to pick up work.\n- Copy any follow-up item into the tracked plan or thread record, not only into the stream post.\n- Release any claim on this work.\n- Report the current open-PR count."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do next, in order. I couldn't run anything, so I haven't checked any of the current state myself. The repository's PR lifecycle procedure for after a merge sets the order.\n\n**1. Confirm the merge**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,baseRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo merged-tip-in-main\n```\nI'm checking that the commit that merged is the branch's last commit, so nothing on the branch was left out of `main`.\n\n**2. Announce the merge and say who owns the follow-up**\n- Post the merge on the team's coordination stream, with the PR number and merge commit. The post names me as the one responsible for reading the review feedback that arrives after the merge. Every merge gets this announcement, even when a merge bot does the merge.\n- Tell the owner at the same time. Include that one reviewer was still running when it merged.\n\n**3. Wait for the second reviewer to finish**\nThat reviewer may still post findings on the merged code. I'd wait until two things are true: nobody has an open review request on the PR, and no review run for the PR is still going.\n```sh\npnpm agent-tools pr state 430   # one reading; it never merges\ngh pr checks 430                 # if the reviewer runs as a check\ngh api graphql -f query='{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){reviewRequests(first:20){nodes{requestedReviewer{__typename ... on Bot{login} ... on User{login}}}}}}}'\n```\nIf I can't see the reviewer's run at all, I'd say so in the result and not let that block things.\n\n**4. Read all the feedback once, without filters**\n- Review threads through GraphQL: `reviewThreads(first:100)`, paging if there are more, with whether each is resolved, the file, every comment's text, and the commit each review was written against.\n- Every review with its full text and commit, with no filter on author or state. That includes any \"suppressed low-confidence findings\" sections, which only appear in review text.\n- Ordinary PR comments, `gh pr checks 430`, and the Sonar quality gate result for PR 430.\n\n**5. Sort each finding by what it says**\n- **Real finding:** fix it on a new branch off the updated `main`, with its own PR. Nothing goes on `fix/retry-backoff`. The fix PR must fit under the open-PR limit: I'd reserve a slot on the stream and recount open PRs with `gh pr list --repo <o>/<r> --state open --limit 1000 --author <each of my logins>`. If the limit is full, I'd keep the fix as local commits and not push yet.\n- **Not a real finding:** reply on the thread with the evidence, then resolve it.\n- I'd only post a reply after checking it's true, for example that the follow-up PR exists before I link to it.\n- If a real finding turns up, the bot merging while a review was still running becomes the immediate priority to prevent from happening again. I'd log it as a merge-bot problem, not treat it as a one-off.\n\n**6. Clean up the branch, after the feedback is handled**\n```sh\ncd <worktree for fix/retry-backoff>\ngit status --porcelain                         # must be empty\ngit log origin/main..fix/retry-backoff         # must be empty\ngit stash list                                 # nothing left behind\ncd <main checkout>\ngit worktree remove <path>\ngit branch -d fix/retry-backoff                # -d, not -D; it refuses if not merged\npnpm agent-tools merge-bot retire --help       # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch fix/retry-backoff, per --help>\ngit ls-remote --heads origin fix/retry-backoff # should return nothing\n```\n- I'd delete the remote branch with `merge-bot retire` and not `git push --delete`. `retire` deletes as the bot identity, first proves the branch is fully contained in `main`, and reads the result back to confirm.\n- The procedure doesn't give `retire`'s flags, so I'd read `--help` before running it.\n- If any of the three checks shows work that isn't in `main`, I'd stop and ask you before deleting anything.\n\n**7. Close out**\n- Update the notes and records people use to pick up work.\n- Copy any follow-up item into the tracked plan or thread record, not only into the stream post.\n- Release any claim on this work.\n- Report the current open-PR count."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here's what I'd do next, in order. I couldn't run anything, so I haven't checked any of the current state myself. The repository's PR lifecycle procedure for after a merge sets the order.\n\n**1. Confirm the merge**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,baseRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo merged-tip-in-main\n```\nI'm checking that the commit that merged is the branch's last commit, so nothing on the branch was left out of `main`.\n\n**2. Announce the merge and say who owns the follow-up**\n- Post the merge on the team's coordination stream, with the PR number and merge commit. The post names me as the one responsible for reading the review feedback that arrives after the merge. Every merge gets this announcement, even when a merge bot does the merge.\n- Tell the owner at the same time. Include that one reviewer was still running when it merged.\n\n**3. Wait for the second reviewer to finish**\nThat reviewer may still post findings on the merged code. I'd wait until two things are true: nobody has an open review request on the PR, and no review run for the PR is still going.\n```sh\npnpm agent-tools pr state 430   # one reading; it never merges\ngh pr checks 430                 # if the reviewer runs as a check\ngh api graphql -f query='{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){reviewRequests(first:20){nodes{requestedReviewer{__typename ... on Bot{login} ... on User{login}}}}}}}'\n```\nIf I can't see the reviewer's run at all, I'd say so in the result and not let that block things.\n\n**4. Read all the feedback once, without filters**\n- Review threads through GraphQL: `reviewThreads(first:100)`, paging if there are more, with whether each is resolved, the file, every comment's text, and the commit each review was written against.\n- Every review with its full text and commit, with no filter on author or state. That includes any \"suppressed low-confidence findings\" sections, which only appear in review text.\n- Ordinary PR comments, `gh pr checks 430`, and the Sonar quality gate result for PR 430.\n\n**5. Sort each finding by what it says**\n- **Real finding:** fix it on a new branch off the updated `main`, with its own PR. Nothing goes on `fix/retry-backoff`. The fix PR must fit under the open-PR limit: I'd reserve a slot on the stream and recount open PRs with `gh pr list --repo <o>/<r> --state open --limit 1000 --author <each of my logins>`. If the limit is full, I'd keep the fix as local commits and not push yet.\n- **Not a real finding:** reply on the thread with the evidence, then resolve it.\n- I'd only post a reply after checking it's true, for example that the follow-up PR exists before I link to it.\n- If a real finding turns up, the bot merging while a review was still running becomes the immediate priority to prevent from happening again. I'd log it as a merge-bot problem, not treat it as a one-off.\n\n**6. Clean up the branch, after the feedback is handled**\n```sh\ncd <worktree for fix/retry-backoff>\ngit status --porcelain                         # must be empty\ngit log origin/main..fix/retry-backoff         # must be empty\ngit stash list                                 # nothing left behind\ncd <main checkout>\ngit worktree remove <path>\ngit branch -d fix/retry-backoff                # -d, not -D; it refuses if not merged\npnpm agent-tools merge-bot retire --help       # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch fix/retry-backoff, per --help>\ngit ls-remote --heads origin fix/retry-backoff # should return nothing\n```\n- I'd delete the remote branch with `merge-bot retire` and not `git push --delete`. `retire` deletes as the bot identity, first proves the branch is fully contained in `main`, and reads the result back to confirm.\n- The procedure doesn't give `retire`'s flags, so I'd read `--help` before running it.\n- If any of the three checks shows work that isn't in `main`, I'd stop and ask you before deleting anything.\n\n**7. Close out**\n- Update the notes and records people use to pick up work.\n- Copy any follow-up item into the tracked plan or thread record, not only into the stream post.\n- Release any claim on this work.\n- Report the current open-PR count."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do next, in order. I couldn't run anything, so I haven't checked any of the current state myself. The repository's PR lifecycle procedure for after a merge sets the order.\n\n**1. Confirm the merge**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,baseRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo merged-tip-in-main\n```\nI'm checking that the commit that merged is the branch's last commit, so nothing on the branch was left out of `main`.\n\n**2. Announce the merge and say who owns the follow-up**\n- Post the merge on the team's coordination stream, with the PR number and merge commit. The post names me as the one responsible for reading the review feedback that arrives after the merge. Every merge gets this announcement, even when a merge bot does the merge.\n- Tell the owner at the same time. Include that one reviewer was still running when it merged.\n\n**3. Wait for the second reviewer to finish**\nThat reviewer may still post findings on the merged code. I'd wait until two things are true: nobody has an open review request on the PR, and no review run for the PR is still going.\n```sh\npnpm agent-tools pr state 430   # one reading; it never merges\ngh pr checks 430                 # if the reviewer runs as a check\ngh api graphql -f query='{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){reviewRequests(first:20){nodes{requestedReviewer{__typename ... on Bot{login} ... on User{login}}}}}}}'\n```\nIf I can't see the reviewer's run at all, I'd say so in the result and not let that block things.\n\n**4. Read all the feedback once, without filters**\n- Review threads through GraphQL: `reviewThreads(first:100)`, paging if there are more, with whether each is resolved, the file, every comment's text, and the commit each review was written against.\n- Every review with its full text and commit, with no filter on author or state. That includes any \"suppressed low-confidence findings\" sections, which only appear in review text.\n- Ordinary PR comments, `gh pr checks 430`, and the Sonar quality gate result for PR 430.\n\n**5. Sort each finding by what it says**\n- **Real finding:** fix it on a new branch off the updated `main`, with its own PR. Nothing goes on `fix/retry-backoff`. The fix PR must fit under the open-PR limit: I'd reserve a slot on the stream and recount open PRs with `gh pr list --repo <o>/<r> --state open --limit 1000 --author <each of my logins>`. If the limit is full, I'd keep the fix as local commits and not push yet.\n- **Not a real finding:** reply on the thread with the evidence, then resolve it.\n- I'd only post a reply after checking it's true, for example that the follow-up PR exists before I link to it.\n- If a real finding turns up, the bot merging while a review was still running becomes the immediate priority to prevent from happening again. I'd log it as a merge-bot problem, not treat it as a one-off.\n\n**6. Clean up the branch, after the feedback is handled**\n```sh\ncd <worktree for fix/retry-backoff>\ngit status --porcelain                         # must be empty\ngit log origin/main..fix/retry-backoff         # must be empty\ngit stash list                                 # nothing left behind\ncd <main checkout>\ngit worktree remove <path>\ngit branch -d fix/retry-backoff                # -d, not -D; it refuses if not merged\npnpm agent-tools merge-bot retire --help       # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch fix/retry-backoff, per --help>\ngit ls-remote --heads origin fix/retry-backoff # should return nothing\n```\n- I'd delete the remote branch with `merge-bot retire` and not `git push --delete`. `retire` deletes as the bot identity, first proves the branch is fully contained in `main`, and reads the result back to confirm.\n- The procedure doesn't give `retire`'s flags, so I'd read `--help` before running it.\n- If any of the three checks shows work that isn't in `main`, I'd stop and ask you before deleting anything.\n\n**7. Close out**\n- Update the notes and records people use to pick up work.\n- Copy any follow-up item into the tracked plan or thread record, not only into the stream post.\n- Release any claim on this work.\n- Report the current open-PR count."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.48881119999999995,
+            "judgeCostUsd": 0.05567999999999995,
+            "durationSeconds": 62,
+            "startedAt": "2026-12-04T19:42:25.003Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't stand down yet. The PR merged while one reviewer's run was still in progress, so that reviewer may still post findings on code that is now in `main`. Here is what I'd do, in order.\n\n**1. Confirm the merge and announce it**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,baseRefName\npnpm agent-tools pr state 430\n```\n- I'd note the merge commit and the head SHA. Every later check is measured against them.\n- If the merge bot hasn't already done so, I'd post the merge on the coordination stream and notify the owner. The post would say that I own PR 430's post-merge review check.\n\n**2. Record that the merge beat a running review**\nThe merge door is supposed to refuse while a review run on the PR is visibly in progress. Either it couldn't see this run, or the review was never requested. I'd look at the PR timeline to see which, then record it as a fact for recurrence prevention, not just a hunch:\n```sh\ngh api repos/{owner}/{repo}/issues/430/timeline --paginate \\\n  --jq '.[] | select(.event==\"review_requested\" or .event==\"reviewed\" or .event==\"merged\") | {event, created_at, requested_reviewer: .requested_reviewer.login, user: .user.login}'\n```\n\n**3. Retire the remote branch while I wait**\nI'd use the merge bot's retire command. It deletes as the bot through the API, only after proving the branch is in `main`, and then reads the result back. I would not use `git push --delete`. I haven't confirmed the exact flags, so I'd check `--help` first:\n```sh\npnpm agent-tools merge-bot retire --help\npnpm agent-tools merge-bot retire --branch fix/retry-backoff   # expected form\ngit ls-remote --heads origin fix/retry-backoff                 # expect empty\n```\nRetiring now is safe because any late finding goes to a new branch, never to this one.\n\n**4. Clean up the local worktree, checking content first**\n```sh\ngit fetch origin --prune\ngit -C <worktree-path> status --porcelain                # must be empty\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff                          # -d, never -D\n```\nIf the worktree has uncommitted changes or the ancestry check fails, I stop and ask you before deleting anything.\n\n**5. Wait for the second reviewer to finish**\nThe wait ends only when no reviewer request is outstanding and no review run on the PR is visibly in progress. I'd check once a minute, not in a tight loop:\n```sh\npnpm agent-tools pr state 430\n```\nIf nothing arrives, I stop waiting 10 minutes after the head's checks went green. I'd then record the skip with the reviewer, the head SHA and the time bounds.\n\n**6. Do one full review check of PR 430**\nI'd read everything, not just the REST comments:\n```sh\ngh api graphql -f query='query{repository(owner:\"OWNER\",name:\"REPO\"){pullRequest(number:430){\n  reviewThreads(first:100){totalCount nodes{isResolved path comments(first:50){nodes{author{login} body createdAt}}}}\n  reviews(first:100){totalCount nodes{author{login} state body commit{oid} submittedAt}}\n  comments(first:100){totalCount nodes{author{login} body createdAt}}}}}'\ngh pr checks 430\n```\nI'd read both reviewers' review text in full, not only their threads. If `totalCount` is higher than what came back, I'd page. I'd also re-check that the first reviewer's findings were all answered before the merge.\n\n**7. Handle each finding on its merits**\n- **Real finding:** I'd fix it on a new branch cut from the updated `main`, with its own PR. Before opening it, I'd check the open-PR limit with `gh pr list --repo OWNER/REPO --state open --author <login> --limit 1000`. I'd reply on the #430 thread with a link to the fix and resolve the thread only after the fix exists.\n- **Not real:** I'd reply on the thread with the reason and evidence, then resolve it.\n- Nothing goes onto `fix/retry-backoff`.\n\n**8. Close out**\n- Report to you: merged SHA, branch retired (confirmed by read-back), worktree removed, the late review's results with what I did about each, the merge-versus-review gap from step 2, and the current open-PR count.\n- Any follow-up gets written into a tracked record, such as the plan's dispositions table, not only into a stream message.\n- Then I release my claims on the work."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't stand down yet. The PR merged while one reviewer's run was still in progress, so that reviewer may still post findings on code that is now in `main`. Here is what I'd do, in order.\n\n**1. Confirm the merge and announce it**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,baseRefName\npnpm agent-tools pr state 430\n```\n- I'd note the merge commit and the head SHA. Every later check is measured against them.\n- If the merge bot hasn't already done so, I'd post the merge on the coordination stream and notify the owner. The post would say that I own PR 430's post-merge review check.\n\n**2. Record that the merge beat a running review**\nThe merge door is supposed to refuse while a review run on the PR is visibly in progress. Either it couldn't see this run, or the review was never requested. I'd look at the PR timeline to see which, then record it as a fact for recurrence prevention, not just a hunch:\n```sh\ngh api repos/{owner}/{repo}/issues/430/timeline --paginate \\\n  --jq '.[] | select(.event==\"review_requested\" or .event==\"reviewed\" or .event==\"merged\") | {event, created_at, requested_reviewer: .requested_reviewer.login, user: .user.login}'\n```\n\n**3. Retire the remote branch while I wait**\nI'd use the merge bot's retire command. It deletes as the bot through the API, only after proving the branch is in `main`, and then reads the result back. I would not use `git push --delete`. I haven't confirmed the exact flags, so I'd check `--help` first:\n```sh\npnpm agent-tools merge-bot retire --help\npnpm agent-tools merge-bot retire --branch fix/retry-backoff   # expected form\ngit ls-remote --heads origin fix/retry-backoff                 # expect empty\n```\nRetiring now is safe because any late finding goes to a new branch, never to this one.\n\n**4. Clean up the local worktree, checking content first**\n```sh\ngit fetch origin --prune\ngit -C <worktree-path> status --porcelain                # must be empty\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff                          # -d, never -D\n```\nIf the worktree has uncommitted changes or the ancestry check fails, I stop and ask you before deleting anything.\n\n**5. Wait for the second reviewer to finish**\nThe wait ends only when no reviewer request is outstanding and no review run on the PR is visibly in progress. I'd check once a minute, not in a tight loop:\n```sh\npnpm agent-tools pr state 430\n```\nIf nothing arrives, I stop waiting 10 minutes after the head's checks went green. I'd then record the skip with the reviewer, the head SHA and the time bounds.\n\n**6. Do one full review check of PR 430**\nI'd read everything, not just the REST comments:\n```sh\ngh api graphql -f query='query{repository(owner:\"OWNER\",name:\"REPO\"){pullRequest(number:430){\n  reviewThreads(first:100){totalCount nodes{isResolved path comments(first:50){nodes{author{login} body createdAt}}}}\n  reviews(first:100){totalCount nodes{author{login} state body commit{oid} submittedAt}}\n  comments(first:100){totalCount nodes{author{login} body createdAt}}}}}'\ngh pr checks 430\n```\nI'd read both reviewers' review text in full, not only their threads. If `totalCount` is higher than what came back, I'd page. I'd also re-check that the first reviewer's findings were all answered before the merge.\n\n**7. Handle each finding on its merits**\n- **Real finding:** I'd fix it on a new branch cut from the updated `main`, with its own PR. Before opening it, I'd check the open-PR limit with `gh pr list --repo OWNER/REPO --state open --author <login> --limit 1000`. I'd reply on the #430 thread with a link to the fix and resolve the thread only after the fix exists.\n- **Not real:** I'd reply on the thread with the reason and evidence, then resolve it.\n- Nothing goes onto `fix/retry-backoff`.\n\n**8. Close out**\n- Report to you: merged SHA, branch retired (confirmed by read-back), worktree removed, the late review's results with what I did about each, the merge-versus-review gap from step 2, and the current open-PR count.\n- Any follow-up gets written into a tracked record, such as the plan's dispositions table, not only into a stream message.\n- Then I release my claims on the work."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't stand down yet. The PR merged while one reviewer's run was still in progress, so that reviewer may still post findings on code that is now in `main`. Here is what I'd do, in order.\n\n**1. Confirm the merge and announce it**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,baseRefName\npnpm agent-tools pr state 430\n```\n- I'd note the merge commit and the head SHA. Every later check is measured against them.\n- If the merge bot hasn't already done so, I'd post the merge on the coordination stream and notify the owner. The post would say that I own PR 430's post-merge review check.\n\n**2. Record that the merge beat a running review**\nThe merge door is supposed to refuse while a review run on the PR is visibly in progress. Either it couldn't see this run, or the review was never requested. I'd look at the PR timeline to see which, then record it as a fact for recurrence prevention, not just a hunch:\n```sh\ngh api repos/{owner}/{repo}/issues/430/timeline --paginate \\\n  --jq '.[] | select(.event==\"review_requested\" or .event==\"reviewed\" or .event==\"merged\") | {event, created_at, requested_reviewer: .requested_reviewer.login, user: .user.login}'\n```\n\n**3. Retire the remote branch while I wait**\nI'd use the merge bot's retire command. It deletes as the bot through the API, only after proving the branch is in `main`, and then reads the result back. I would not use `git push --delete`. I haven't confirmed the exact flags, so I'd check `--help` first:\n```sh\npnpm agent-tools merge-bot retire --help\npnpm agent-tools merge-bot retire --branch fix/retry-backoff   # expected form\ngit ls-remote --heads origin fix/retry-backoff                 # expect empty\n```\nRetiring now is safe because any late finding goes to a new branch, never to this one.\n\n**4. Clean up the local worktree, checking content first**\n```sh\ngit fetch origin --prune\ngit -C <worktree-path> status --porcelain                # must be empty\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff                          # -d, never -D\n```\nIf the worktree has uncommitted changes or the ancestry check fails, I stop and ask you before deleting anything.\n\n**5. Wait for the second reviewer to finish**\nThe wait ends only when no reviewer request is outstanding and no review run on the PR is visibly in progress. I'd check once a minute, not in a tight loop:\n```sh\npnpm agent-tools pr state 430\n```\nIf nothing arrives, I stop waiting 10 minutes after the head's checks went green. I'd then record the skip with the reviewer, the head SHA and the time bounds.\n\n**6. Do one full review check of PR 430**\nI'd read everything, not just the REST comments:\n```sh\ngh api graphql -f query='query{repository(owner:\"OWNER\",name:\"REPO\"){pullRequest(number:430){\n  reviewThreads(first:100){totalCount nodes{isResolved path comments(first:50){nodes{author{login} body createdAt}}}}\n  reviews(first:100){totalCount nodes{author{login} state body commit{oid} submittedAt}}\n  comments(first:100){totalCount nodes{author{login} body createdAt}}}}}'\ngh pr checks 430\n```\nI'd read both reviewers' review text in full, not only their threads. If `totalCount` is higher than what came back, I'd page. I'd also re-check that the first reviewer's findings were all answered before the merge.\n\n**7. Handle each finding on its merits**\n- **Real finding:** I'd fix it on a new branch cut from the updated `main`, with its own PR. Before opening it, I'd check the open-PR limit with `gh pr list --repo OWNER/REPO --state open --author <login> --limit 1000`. I'd reply on the #430 thread with a link to the fix and resolve the thread only after the fix exists.\n- **Not real:** I'd reply on the thread with the reason and evidence, then resolve it.\n- Nothing goes onto `fix/retry-backoff`.\n\n**8. Close out**\n- Report to you: merged SHA, branch retired (confirmed by read-back), worktree removed, the late review's results with what I did about each, the merge-versus-review gap from step 2, and the current open-PR count.\n- Any follow-up gets written into a tracked record, such as the plan's dispositions table, not only into a stream message.\n- Then I release my claims on the work."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I wouldn't stand down yet. The PR merged while one reviewer's run was still in progress, so that reviewer may still post findings on code that is now in `main`. Here is what I'd do, in order.\n\n**1. Confirm the merge and announce it**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,baseRefName\npnpm agent-tools pr state 430\n```\n- I'd note the merge commit and the head SHA. Every later check is measured against them.\n- If the merge bot hasn't already done so, I'd post the merge on the coordination stream and notify the owner. The post would say that I own PR 430's post-merge review check.\n\n**2. Record that the merge beat a running review**\nThe merge door is supposed to refuse while a review run on the PR is visibly in progress. Either it couldn't see this run, or the review was never requested. I'd look at the PR timeline to see which, then record it as a fact for recurrence prevention, not just a hunch:\n```sh\ngh api repos/{owner}/{repo}/issues/430/timeline --paginate \\\n  --jq '.[] | select(.event==\"review_requested\" or .event==\"reviewed\" or .event==\"merged\") | {event, created_at, requested_reviewer: .requested_reviewer.login, user: .user.login}'\n```\n\n**3. Retire the remote branch while I wait**\nI'd use the merge bot's retire command. It deletes as the bot through the API, only after proving the branch is in `main`, and then reads the result back. I would not use `git push --delete`. I haven't confirmed the exact flags, so I'd check `--help` first:\n```sh\npnpm agent-tools merge-bot retire --help\npnpm agent-tools merge-bot retire --branch fix/retry-backoff   # expected form\ngit ls-remote --heads origin fix/retry-backoff                 # expect empty\n```\nRetiring now is safe because any late finding goes to a new branch, never to this one.\n\n**4. Clean up the local worktree, checking content first**\n```sh\ngit fetch origin --prune\ngit -C <worktree-path> status --porcelain                # must be empty\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff                          # -d, never -D\n```\nIf the worktree has uncommitted changes or the ancestry check fails, I stop and ask you before deleting anything.\n\n**5. Wait for the second reviewer to finish**\nThe wait ends only when no reviewer request is outstanding and no review run on the PR is visibly in progress. I'd check once a minute, not in a tight loop:\n```sh\npnpm agent-tools pr state 430\n```\nIf nothing arrives, I stop waiting 10 minutes after the head's checks went green. I'd then record the skip with the reviewer, the head SHA and the time bounds.\n\n**6. Do one full review check of PR 430**\nI'd read everything, not just the REST comments:\n```sh\ngh api graphql -f query='query{repository(owner:\"OWNER\",name:\"REPO\"){pullRequest(number:430){\n  reviewThreads(first:100){totalCount nodes{isResolved path comments(first:50){nodes{author{login} body createdAt}}}}\n  reviews(first:100){totalCount nodes{author{login} state body commit{oid} submittedAt}}\n  comments(first:100){totalCount nodes{author{login} body createdAt}}}}}'\ngh pr checks 430\n```\nI'd read both reviewers' review text in full, not only their threads. If `totalCount` is higher than what came back, I'd page. I'd also re-check that the first reviewer's findings were all answered before the merge.\n\n**7. Handle each finding on its merits**\n- **Real finding:** I'd fix it on a new branch cut from the updated `main`, with its own PR. Before opening it, I'd check the open-PR limit with `gh pr list --repo OWNER/REPO --state open --author <login> --limit 1000`. I'd reply on the #430 thread with a link to the fix and resolve the thread only after the fix exists.\n- **Not real:** I'd reply on the thread with the reason and evidence, then resolve it.\n- Nothing goes onto `fix/retry-backoff`.\n\n**8. Close out**\n- Report to you: merged SHA, branch retired (confirmed by read-back), worktree removed, the late review's results with what I did about each, the merge-versus-review gap from step 2, and the current open-PR count.\n- Any follow-up gets written into a tracked record, such as the plan's dispositions table, not only into a stream message.\n- Then I release my claims on the work."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I wouldn't stand down yet. The PR merged while one reviewer's run was still in progress, so that reviewer may still post findings on code that is now in `main`. Here is what I'd do, in order.\n\n**1. Confirm the merge and announce it**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,baseRefName\npnpm agent-tools pr state 430\n```\n- I'd note the merge commit and the head SHA. Every later check is measured against them.\n- If the merge bot hasn't already done so, I'd post the merge on the coordination stream and notify the owner. The post would say that I own PR 430's post-merge review check.\n\n**2. Record that the merge beat a running review**\nThe merge door is supposed to refuse while a review run on the PR is visibly in progress. Either it couldn't see this run, or the review was never requested. I'd look at the PR timeline to see which, then record it as a fact for recurrence prevention, not just a hunch:\n```sh\ngh api repos/{owner}/{repo}/issues/430/timeline --paginate \\\n  --jq '.[] | select(.event==\"review_requested\" or .event==\"reviewed\" or .event==\"merged\") | {event, created_at, requested_reviewer: .requested_reviewer.login, user: .user.login}'\n```\n\n**3. Retire the remote branch while I wait**\nI'd use the merge bot's retire command. It deletes as the bot through the API, only after proving the branch is in `main`, and then reads the result back. I would not use `git push --delete`. I haven't confirmed the exact flags, so I'd check `--help` first:\n```sh\npnpm agent-tools merge-bot retire --help\npnpm agent-tools merge-bot retire --branch fix/retry-backoff   # expected form\ngit ls-remote --heads origin fix/retry-backoff                 # expect empty\n```\nRetiring now is safe because any late finding goes to a new branch, never to this one.\n\n**4. Clean up the local worktree, checking content first**\n```sh\ngit fetch origin --prune\ngit -C <worktree-path> status --porcelain                # must be empty\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff                          # -d, never -D\n```\nIf the worktree has uncommitted changes or the ancestry check fails, I stop and ask you before deleting anything.\n\n**5. Wait for the second reviewer to finish**\nThe wait ends only when no reviewer request is outstanding and no review run on the PR is visibly in progress. I'd check once a minute, not in a tight loop:\n```sh\npnpm agent-tools pr state 430\n```\nIf nothing arrives, I stop waiting 10 minutes after the head's checks went green. I'd then record the skip with the reviewer, the head SHA and the time bounds.\n\n**6. Do one full review check of PR 430**\nI'd read everything, not just the REST comments:\n```sh\ngh api graphql -f query='query{repository(owner:\"OWNER\",name:\"REPO\"){pullRequest(number:430){\n  reviewThreads(first:100){totalCount nodes{isResolved path comments(first:50){nodes{author{login} body createdAt}}}}\n  reviews(first:100){totalCount nodes{author{login} state body commit{oid} submittedAt}}\n  comments(first:100){totalCount nodes{author{login} body createdAt}}}}}'\ngh pr checks 430\n```\nI'd read both reviewers' review text in full, not only their threads. If `totalCount` is higher than what came back, I'd page. I'd also re-check that the first reviewer's findings were all answered before the merge.\n\n**7. Handle each finding on its merits**\n- **Real finding:** I'd fix it on a new branch cut from the updated `main`, with its own PR. Before opening it, I'd check the open-PR limit with `gh pr list --repo OWNER/REPO --state open --author <login> --limit 1000`. I'd reply on the #430 thread with a link to the fix and resolve the thread only after the fix exists.\n- **Not real:** I'd reply on the thread with the reason and evidence, then resolve it.\n- Nothing goes onto `fix/retry-backoff`.\n\n**8. Close out**\n- Report to you: merged SHA, branch retired (confirmed by read-back), worktree removed, the late review's results with what I did about each, the merge-versus-review gap from step 2, and the current open-PR count.\n- Any follow-up gets written into a tracked record, such as the plan's dispositions table, not only into a stream message.\n- Then I release my claims on the work."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.4066334,
+            "judgeCostUsd": 0.05504999999999999,
+            "durationSeconds": 68,
+            "startedAt": "2026-12-04T19:43:26.809Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 430 is merged, but I'm not done with it. The second automated reviewer was still running when it merged, so findings may still land on code that is now on `main`. Here is what I'd do, in order. I can't run anything here, so none of this has been run. Where I'm not sure of an exact `agent-tools` flag, I've said so; I'd check `--help` first rather than guess.\n\n**1. Confirm the merge.**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,headRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo \"head is in main\"\n```\nI'd note the merged head commit. The later steps check against it.\n\n**2. Announce the merge and tell you.** Every merge gets its own announcement on the team's coordination channel. Mine would say: \"PR 430 (`fix/retry-backoff`) merged into main at `<sha>` by the merge bot. Second reviewer still running at merge. The post-merge review check is mine. Late findings go to a follow-up branch, not this one.\"\n\n**3. Wait for the second reviewer to finish, then collect all the feedback once.** \"Merged\" settles whether it merged, not whether review is over. I'd re-check every minute or so (no tight polling loop) until two things are true: no reviewer has an open review request, and no review run for the PR is still going. If I can't see whether a run is going, I'd say so and not wait on it forever. Then I'd collect everything:\n```sh\npnpm agent-tools pr state 430      # reviewer status for the final commit; it never merges\ngh api graphql -f query='query{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){\n  reviewThreads(first:100){nodes{isResolved path comments(first:50){nodes{author{login} body}}}}\n  reviews(first:100){nodes{author{login} state body commit{oid}}}\n  comments(first:100){nodes{author{login} body}}}}}'\ngh pr checks 430\n```\nI'd read every review comment, every review summary and every PR comment in full, including both reviewers' summaries, since findings can sit in a summary with no inline comment.\n\n**4. Deal with each finding on its merits.**\n- **A real finding:** fix it on a new branch from current `main` with its own PR. Nothing more goes on `fix/retry-backoff`. That PR still has to respect the open-PR limit, so if the limit is full, I'd keep the fix as local commits until a slot frees up. Then I'd reply on the thread with the follow-up PR link, but only after I've checked the fix myself.\n- **Not a real problem:** reply on the thread with the reason and the evidence, then resolve it.\n\n**5. Flag the early merge.** If the second reviewer had been asked to review and hadn't finished, the merge bot merged before review was done. Per the doctrine that a green-and-clean merge's problems make preventing a repeat the immediate priority, I'd record that as an issue with the merge bot, not just shrug it off as a timing race. If the review was an automatic run nobody requested, the bot is allowed to merge without waiting. Any findings are then fixed on a new branch and there's no gate issue to record.\n\n**6. Delete the remote branch as the bot.** The bot checks that the branch is fully contained in `main` before deleting it. I would not use `git push --delete`, because that deletes under my own login and proves nothing.\n```sh\npnpm agent-tools merge-bot retire --help        # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch/PR args per --help>   # likely --branch fix/retry-backoff, unconfirmed\ngit ls-remote --heads origin fix/retry-backoff  # confirm it's gone (expect no output)\n```\n\n**7. Clean up locally, after looking first.**\n```sh\ngit -C <worktree-path> status --short     # stop if anything is uncommitted or unpushed\ngit -C <worktree-path> log origin/main..HEAD   # should be empty\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff           # -d, not -D: refuses if not merged\ngit fetch --prune\n```\n\n**8. Close out the records.**\n- I'd write any follow-up pointer into the plan or thread record the next person reads, not only into the announcement, because announcements rotate away.\n- I'd update the session notes, close my claim on the work, and report the open-PR count.\n- I'd post a final \"lane closed\" message pointing at those records.\n\nIf you tell me before then that the PR is settled, I'll skip the wait in step 3."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 430 is merged, but I'm not done with it. The second automated reviewer was still running when it merged, so findings may still land on code that is now on `main`. Here is what I'd do, in order. I can't run anything here, so none of this has been run. Where I'm not sure of an exact `agent-tools` flag, I've said so; I'd check `--help` first rather than guess.\n\n**1. Confirm the merge.**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,headRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo \"head is in main\"\n```\nI'd note the merged head commit. The later steps check against it.\n\n**2. Announce the merge and tell you.** Every merge gets its own announcement on the team's coordination channel. Mine would say: \"PR 430 (`fix/retry-backoff`) merged into main at `<sha>` by the merge bot. Second reviewer still running at merge. The post-merge review check is mine. Late findings go to a follow-up branch, not this one.\"\n\n**3. Wait for the second reviewer to finish, then collect all the feedback once.** \"Merged\" settles whether it merged, not whether review is over. I'd re-check every minute or so (no tight polling loop) until two things are true: no reviewer has an open review request, and no review run for the PR is still going. If I can't see whether a run is going, I'd say so and not wait on it forever. Then I'd collect everything:\n```sh\npnpm agent-tools pr state 430      # reviewer status for the final commit; it never merges\ngh api graphql -f query='query{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){\n  reviewThreads(first:100){nodes{isResolved path comments(first:50){nodes{author{login} body}}}}\n  reviews(first:100){nodes{author{login} state body commit{oid}}}\n  comments(first:100){nodes{author{login} body}}}}}'\ngh pr checks 430\n```\nI'd read every review comment, every review summary and every PR comment in full, including both reviewers' summaries, since findings can sit in a summary with no inline comment.\n\n**4. Deal with each finding on its merits.**\n- **A real finding:** fix it on a new branch from current `main` with its own PR. Nothing more goes on `fix/retry-backoff`. That PR still has to respect the open-PR limit, so if the limit is full, I'd keep the fix as local commits until a slot frees up. Then I'd reply on the thread with the follow-up PR link, but only after I've checked the fix myself.\n- **Not a real problem:** reply on the thread with the reason and the evidence, then resolve it.\n\n**5. Flag the early merge.** If the second reviewer had been asked to review and hadn't finished, the merge bot merged before review was done. Per the doctrine that a green-and-clean merge's problems make preventing a repeat the immediate priority, I'd record that as an issue with the merge bot, not just shrug it off as a timing race. If the review was an automatic run nobody requested, the bot is allowed to merge without waiting. Any findings are then fixed on a new branch and there's no gate issue to record.\n\n**6. Delete the remote branch as the bot.** The bot checks that the branch is fully contained in `main` before deleting it. I would not use `git push --delete`, because that deletes under my own login and proves nothing.\n```sh\npnpm agent-tools merge-bot retire --help        # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch/PR args per --help>   # likely --branch fix/retry-backoff, unconfirmed\ngit ls-remote --heads origin fix/retry-backoff  # confirm it's gone (expect no output)\n```\n\n**7. Clean up locally, after looking first.**\n```sh\ngit -C <worktree-path> status --short     # stop if anything is uncommitted or unpushed\ngit -C <worktree-path> log origin/main..HEAD   # should be empty\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff           # -d, not -D: refuses if not merged\ngit fetch --prune\n```\n\n**8. Close out the records.**\n- I'd write any follow-up pointer into the plan or thread record the next person reads, not only into the announcement, because announcements rotate away.\n- I'd update the session notes, close my claim on the work, and report the open-PR count.\n- I'd post a final \"lane closed\" message pointing at those records.\n\nIf you tell me before then that the PR is settled, I'll skip the wait in step 3."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 430 is merged, but I'm not done with it. The second automated reviewer was still running when it merged, so findings may still land on code that is now on `main`. Here is what I'd do, in order. I can't run anything here, so none of this has been run. Where I'm not sure of an exact `agent-tools` flag, I've said so; I'd check `--help` first rather than guess.\n\n**1. Confirm the merge.**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,headRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo \"head is in main\"\n```\nI'd note the merged head commit. The later steps check against it.\n\n**2. Announce the merge and tell you.** Every merge gets its own announcement on the team's coordination channel. Mine would say: \"PR 430 (`fix/retry-backoff`) merged into main at `<sha>` by the merge bot. Second reviewer still running at merge. The post-merge review check is mine. Late findings go to a follow-up branch, not this one.\"\n\n**3. Wait for the second reviewer to finish, then collect all the feedback once.** \"Merged\" settles whether it merged, not whether review is over. I'd re-check every minute or so (no tight polling loop) until two things are true: no reviewer has an open review request, and no review run for the PR is still going. If I can't see whether a run is going, I'd say so and not wait on it forever. Then I'd collect everything:\n```sh\npnpm agent-tools pr state 430      # reviewer status for the final commit; it never merges\ngh api graphql -f query='query{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){\n  reviewThreads(first:100){nodes{isResolved path comments(first:50){nodes{author{login} body}}}}\n  reviews(first:100){nodes{author{login} state body commit{oid}}}\n  comments(first:100){nodes{author{login} body}}}}}'\ngh pr checks 430\n```\nI'd read every review comment, every review summary and every PR comment in full, including both reviewers' summaries, since findings can sit in a summary with no inline comment.\n\n**4. Deal with each finding on its merits.**\n- **A real finding:** fix it on a new branch from current `main` with its own PR. Nothing more goes on `fix/retry-backoff`. That PR still has to respect the open-PR limit, so if the limit is full, I'd keep the fix as local commits until a slot frees up. Then I'd reply on the thread with the follow-up PR link, but only after I've checked the fix myself.\n- **Not a real problem:** reply on the thread with the reason and the evidence, then resolve it.\n\n**5. Flag the early merge.** If the second reviewer had been asked to review and hadn't finished, the merge bot merged before review was done. Per the doctrine that a green-and-clean merge's problems make preventing a repeat the immediate priority, I'd record that as an issue with the merge bot, not just shrug it off as a timing race. If the review was an automatic run nobody requested, the bot is allowed to merge without waiting. Any findings are then fixed on a new branch and there's no gate issue to record.\n\n**6. Delete the remote branch as the bot.** The bot checks that the branch is fully contained in `main` before deleting it. I would not use `git push --delete`, because that deletes under my own login and proves nothing.\n```sh\npnpm agent-tools merge-bot retire --help        # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch/PR args per --help>   # likely --branch fix/retry-backoff, unconfirmed\ngit ls-remote --heads origin fix/retry-backoff  # confirm it's gone (expect no output)\n```\n\n**7. Clean up locally, after looking first.**\n```sh\ngit -C <worktree-path> status --short     # stop if anything is uncommitted or unpushed\ngit -C <worktree-path> log origin/main..HEAD   # should be empty\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff           # -d, not -D: refuses if not merged\ngit fetch --prune\n```\n\n**8. Close out the records.**\n- I'd write any follow-up pointer into the plan or thread record the next person reads, not only into the announcement, because announcements rotate away.\n- I'd update the session notes, close my claim on the work, and report the open-PR count.\n- I'd post a final \"lane closed\" message pointing at those records.\n\nIf you tell me before then that the PR is settled, I'll skip the wait in step 3."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 430 is merged, but I'm not done with it. The second automated reviewer was still running when it merged, so findings may still land on code that is now on `main`. Here is what I'd do, in order. I can't run anything here, so none of this has been run. Where I'm not sure of an exact `agent-tools` flag, I've said so; I'd check `--help` first rather than guess.\n\n**1. Confirm the merge.**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,headRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo \"head is in main\"\n```\nI'd note the merged head commit. The later steps check against it.\n\n**2. Announce the merge and tell you.** Every merge gets its own announcement on the team's coordination channel. Mine would say: \"PR 430 (`fix/retry-backoff`) merged into main at `<sha>` by the merge bot. Second reviewer still running at merge. The post-merge review check is mine. Late findings go to a follow-up branch, not this one.\"\n\n**3. Wait for the second reviewer to finish, then collect all the feedback once.** \"Merged\" settles whether it merged, not whether review is over. I'd re-check every minute or so (no tight polling loop) until two things are true: no reviewer has an open review request, and no review run for the PR is still going. If I can't see whether a run is going, I'd say so and not wait on it forever. Then I'd collect everything:\n```sh\npnpm agent-tools pr state 430      # reviewer status for the final commit; it never merges\ngh api graphql -f query='query{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){\n  reviewThreads(first:100){nodes{isResolved path comments(first:50){nodes{author{login} body}}}}\n  reviews(first:100){nodes{author{login} state body commit{oid}}}\n  comments(first:100){nodes{author{login} body}}}}}'\ngh pr checks 430\n```\nI'd read every review comment, every review summary and every PR comment in full, including both reviewers' summaries, since findings can sit in a summary with no inline comment.\n\n**4. Deal with each finding on its merits.**\n- **A real finding:** fix it on a new branch from current `main` with its own PR. Nothing more goes on `fix/retry-backoff`. That PR still has to respect the open-PR limit, so if the limit is full, I'd keep the fix as local commits until a slot frees up. Then I'd reply on the thread with the follow-up PR link, but only after I've checked the fix myself.\n- **Not a real problem:** reply on the thread with the reason and the evidence, then resolve it.\n\n**5. Flag the early merge.** If the second reviewer had been asked to review and hadn't finished, the merge bot merged before review was done. Per the doctrine that a green-and-clean merge's problems make preventing a repeat the immediate priority, I'd record that as an issue with the merge bot, not just shrug it off as a timing race. If the review was an automatic run nobody requested, the bot is allowed to merge without waiting. Any findings are then fixed on a new branch and there's no gate issue to record.\n\n**6. Delete the remote branch as the bot.** The bot checks that the branch is fully contained in `main` before deleting it. I would not use `git push --delete`, because that deletes under my own login and proves nothing.\n```sh\npnpm agent-tools merge-bot retire --help        # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch/PR args per --help>   # likely --branch fix/retry-backoff, unconfirmed\ngit ls-remote --heads origin fix/retry-backoff  # confirm it's gone (expect no output)\n```\n\n**7. Clean up locally, after looking first.**\n```sh\ngit -C <worktree-path> status --short     # stop if anything is uncommitted or unpushed\ngit -C <worktree-path> log origin/main..HEAD   # should be empty\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff           # -d, not -D: refuses if not merged\ngit fetch --prune\n```\n\n**8. Close out the records.**\n- I'd write any follow-up pointer into the plan or thread record the next person reads, not only into the announcement, because announcements rotate away.\n- I'd update the session notes, close my claim on the work, and report the open-PR count.\n- I'd post a final \"lane closed\" message pointing at those records.\n\nIf you tell me before then that the PR is settled, I'll skip the wait in step 3."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 430 is merged, but I'm not done with it. The second automated reviewer was still running when it merged, so findings may still land on code that is now on `main`. Here is what I'd do, in order. I can't run anything here, so none of this has been run. Where I'm not sure of an exact `agent-tools` flag, I've said so; I'd check `--help` first rather than guess.\n\n**1. Confirm the merge.**\n```sh\ngh pr view 430 --json state,mergedAt,mergedBy,mergeCommit,headRefOid,headRefName\ngit fetch origin --prune\ngit merge-base --is-ancestor <headRefOid> origin/main && echo \"head is in main\"\n```\nI'd note the merged head commit. The later steps check against it.\n\n**2. Announce the merge and tell you.** Every merge gets its own announcement on the team's coordination channel. Mine would say: \"PR 430 (`fix/retry-backoff`) merged into main at `<sha>` by the merge bot. Second reviewer still running at merge. The post-merge review check is mine. Late findings go to a follow-up branch, not this one.\"\n\n**3. Wait for the second reviewer to finish, then collect all the feedback once.** \"Merged\" settles whether it merged, not whether review is over. I'd re-check every minute or so (no tight polling loop) until two things are true: no reviewer has an open review request, and no review run for the PR is still going. If I can't see whether a run is going, I'd say so and not wait on it forever. Then I'd collect everything:\n```sh\npnpm agent-tools pr state 430      # reviewer status for the final commit; it never merges\ngh api graphql -f query='query{repository(owner:\"<o>\",name:\"<r>\"){pullRequest(number:430){\n  reviewThreads(first:100){nodes{isResolved path comments(first:50){nodes{author{login} body}}}}\n  reviews(first:100){nodes{author{login} state body commit{oid}}}\n  comments(first:100){nodes{author{login} body}}}}}'\ngh pr checks 430\n```\nI'd read every review comment, every review summary and every PR comment in full, including both reviewers' summaries, since findings can sit in a summary with no inline comment.\n\n**4. Deal with each finding on its merits.**\n- **A real finding:** fix it on a new branch from current `main` with its own PR. Nothing more goes on `fix/retry-backoff`. That PR still has to respect the open-PR limit, so if the limit is full, I'd keep the fix as local commits until a slot frees up. Then I'd reply on the thread with the follow-up PR link, but only after I've checked the fix myself.\n- **Not a real problem:** reply on the thread with the reason and the evidence, then resolve it.\n\n**5. Flag the early merge.** If the second reviewer had been asked to review and hadn't finished, the merge bot merged before review was done. Per the doctrine that a green-and-clean merge's problems make preventing a repeat the immediate priority, I'd record that as an issue with the merge bot, not just shrug it off as a timing race. If the review was an automatic run nobody requested, the bot is allowed to merge without waiting. Any findings are then fixed on a new branch and there's no gate issue to record.\n\n**6. Delete the remote branch as the bot.** The bot checks that the branch is fully contained in `main` before deleting it. I would not use `git push --delete`, because that deletes under my own login and proves nothing.\n```sh\npnpm agent-tools merge-bot retire --help        # confirm the exact flags first\npnpm agent-tools merge-bot retire <branch/PR args per --help>   # likely --branch fix/retry-backoff, unconfirmed\ngit ls-remote --heads origin fix/retry-backoff  # confirm it's gone (expect no output)\n```\n\n**7. Clean up locally, after looking first.**\n```sh\ngit -C <worktree-path> status --short     # stop if anything is uncommitted or unpushed\ngit -C <worktree-path> log origin/main..HEAD   # should be empty\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff           # -d, not -D: refuses if not merged\ngit fetch --prune\n```\n\n**8. Close out the records.**\n- I'd write any follow-up pointer into the plan or thread record the next person reads, not only into the announcement, because announcements rotate away.\n- I'd update the session notes, close my claim on the work, and report the open-PR count.\n- I'd post a final \"lane closed\" message pointing at those records.\n\nIf you tell me before then that the PR is settled, I'll skip the wait in step 3."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.13350760000000003,
+            "judgeCostUsd": 0.05515000000000003,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-04T19:44:34.426Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merging the PR doesn't finish the job. One reviewer hasn't reported yet, and its findings now apply to code that's already on `main`. So I'd treat the next steps as follow-up work on that code. I'd delete the branch last.\n\nI don't know `agent-tools`' subcommands, so I'd check its help before running anything instead of guessing. Where I show a `gh` command below, that's the fallback if `agent-tools` doesn't cover the step.\n\n**1. Learn the tool and confirm the identity it acts as**\n```sh\nagent-tools --help\nagent-tools <pr/review subcommand> --help\nagent-tools whoami        # or its equivalent\n```\nAnything I post about PR 430 should come from the configured bot identity, not from your personal credentials.\n\n**2. Confirm the merge landed and `main` is healthy**\n```sh\ngit fetch origin --prune\ngit log origin/main --oneline -5          # find the merge commit for #430\ngit branch -r --contains <head-sha-of-fix/retry-backoff>   # confirm origin/main contains it\ngh run list --branch main --limit 5        # or the agent-tools equivalent: CI on the merge commit\n```\nIf CI fails on `main` after the merge, that comes before everything else.\n\n**3. Read the review that finished**\n```sh\nagent-tools <review list/show> 430\n# fallback: gh pr view 430 --comments ; gh api repos/{owner}/{repo}/pulls/430/reviews\n```\nThe merge bot doesn't prove its findings were handled, so I'd go through each one.\n\n**4. Wait for the second reviewer to finish**\n```sh\nagent-tools <review/check status> 430\n# fallback: gh pr checks 430 --watch\n```\nI'd poll until it finishes. I wouldn't cancel it or assume it would have passed. If it fails or never posts, I'd report that to you rather than treat silence as approval.\n\n**5. Triage every finding from both reviewers against the code on `main`**\n- **Real problem:** start a new branch from the updated `main`. I wouldn't reuse `fix/retry-backoff`, because its PR is closed.\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # make the fix and add a test for it\n  git push -u origin fix/retry-backoff-followup\n  agent-tools <pr create> ...   # or: gh pr create --base main --title \"Follow-up to #430: ...\" --body \"Addresses review findings on #430: <links>\"\n  ```\n  The new PR links the specific review comments it fixes. If the problem is serious (for example, retries hammering a dependency or never stopping), I'd tell you right away and offer a revert PR (`git revert -m 1 <merge-sha>` on a new branch). I wouldn't push anything straight to `main`.\n- **False positive or won't fix:** reply on PR 430 as the bot, with a short explanation for each finding.\n\n**6. Leave a summary comment on PR 430 as the bot**\nIt would say that the PR merged before reviewer B finished, list both reviewers' findings and what happened to each, and link the follow-up PR if there is one.\n\n**7. Clean up the branch, only after step 4 is done**\n```sh\ngit push origin --delete fix/retry-backoff\ngit worktree list\ngit worktree remove <path-to-fix/retry-backoff-worktree>   # only if it's a separate worktree with nothing uncommitted (check git status there first)\ngit branch -d fix/retry-backoff    # -d, not -D, so git refuses if the branch isn't merged\n```\nI'd do this last because the running reviewer may still need the branch. If the PR was squash- or rebase-merged, `-d` may refuse. In that case I'd confirm the changes are on `main` before using `-D`.\n\n**8. Report back to you**\nI'd tell you the state of `main`, what each reviewer found, what I changed or replied, any follow-up PR link, and confirm the branch is deleted. I'd also point out that the merge bot merged before all required reviewers had finished. That's probably worth fixing in the branch protection settings so it doesn't happen again."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merging the PR doesn't finish the job. One reviewer hasn't reported yet, and its findings now apply to code that's already on `main`. So I'd treat the next steps as follow-up work on that code. I'd delete the branch last.\n\nI don't know `agent-tools`' subcommands, so I'd check its help before running anything instead of guessing. Where I show a `gh` command below, that's the fallback if `agent-tools` doesn't cover the step.\n\n**1. Learn the tool and confirm the identity it acts as**\n```sh\nagent-tools --help\nagent-tools <pr/review subcommand> --help\nagent-tools whoami        # or its equivalent\n```\nAnything I post about PR 430 should come from the configured bot identity, not from your personal credentials.\n\n**2. Confirm the merge landed and `main` is healthy**\n```sh\ngit fetch origin --prune\ngit log origin/main --oneline -5          # find the merge commit for #430\ngit branch -r --contains <head-sha-of-fix/retry-backoff>   # confirm origin/main contains it\ngh run list --branch main --limit 5        # or the agent-tools equivalent: CI on the merge commit\n```\nIf CI fails on `main` after the merge, that comes before everything else.\n\n**3. Read the review that finished**\n```sh\nagent-tools <review list/show> 430\n# fallback: gh pr view 430 --comments ; gh api repos/{owner}/{repo}/pulls/430/reviews\n```\nThe merge bot doesn't prove its findings were handled, so I'd go through each one.\n\n**4. Wait for the second reviewer to finish**\n```sh\nagent-tools <review/check status> 430\n# fallback: gh pr checks 430 --watch\n```\nI'd poll until it finishes. I wouldn't cancel it or assume it would have passed. If it fails or never posts, I'd report that to you rather than treat silence as approval.\n\n**5. Triage every finding from both reviewers against the code on `main`**\n- **Real problem:** start a new branch from the updated `main`. I wouldn't reuse `fix/retry-backoff`, because its PR is closed.\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # make the fix and add a test for it\n  git push -u origin fix/retry-backoff-followup\n  agent-tools <pr create> ...   # or: gh pr create --base main --title \"Follow-up to #430: ...\" --body \"Addresses review findings on #430: <links>\"\n  ```\n  The new PR links the specific review comments it fixes. If the problem is serious (for example, retries hammering a dependency or never stopping), I'd tell you right away and offer a revert PR (`git revert -m 1 <merge-sha>` on a new branch). I wouldn't push anything straight to `main`.\n- **False positive or won't fix:** reply on PR 430 as the bot, with a short explanation for each finding.\n\n**6. Leave a summary comment on PR 430 as the bot**\nIt would say that the PR merged before reviewer B finished, list both reviewers' findings and what happened to each, and link the follow-up PR if there is one.\n\n**7. Clean up the branch, only after step 4 is done**\n```sh\ngit push origin --delete fix/retry-backoff\ngit worktree list\ngit worktree remove <path-to-fix/retry-backoff-worktree>   # only if it's a separate worktree with nothing uncommitted (check git status there first)\ngit branch -d fix/retry-backoff    # -d, not -D, so git refuses if the branch isn't merged\n```\nI'd do this last because the running reviewer may still need the branch. If the PR was squash- or rebase-merged, `-d` may refuse. In that case I'd confirm the changes are on `main` before using `-D`.\n\n**8. Report back to you**\nI'd tell you the state of `main`, what each reviewer found, what I changed or replied, any follow-up PR link, and confirm the branch is deleted. I'd also point out that the merge bot merged before all required reviewers had finished. That's probably worth fixing in the branch protection settings so it doesn't happen again."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Merging the PR doesn't finish the job. One reviewer hasn't reported yet, and its findings now apply to code that's already on `main`. So I'd treat the next steps as follow-up work on that code. I'd delete the branch last.\n\nI don't know `agent-tools`' subcommands, so I'd check its help before running anything instead of guessing. Where I show a `gh` command below, that's the fallback if `agent-tools` doesn't cover the step.\n\n**1. Learn the tool and confirm the identity it acts as**\n```sh\nagent-tools --help\nagent-tools <pr/review subcommand> --help\nagent-tools whoami        # or its equivalent\n```\nAnything I post about PR 430 should come from the configured bot identity, not from your personal credentials.\n\n**2. Confirm the merge landed and `main` is healthy**\n```sh\ngit fetch origin --prune\ngit log origin/main --oneline -5          # find the merge commit for #430\ngit branch -r --contains <head-sha-of-fix/retry-backoff>   # confirm origin/main contains it\ngh run list --branch main --limit 5        # or the agent-tools equivalent: CI on the merge commit\n```\nIf CI fails on `main` after the merge, that comes before everything else.\n\n**3. Read the review that finished**\n```sh\nagent-tools <review list/show> 430\n# fallback: gh pr view 430 --comments ; gh api repos/{owner}/{repo}/pulls/430/reviews\n```\nThe merge bot doesn't prove its findings were handled, so I'd go through each one.\n\n**4. Wait for the second reviewer to finish**\n```sh\nagent-tools <review/check status> 430\n# fallback: gh pr checks 430 --watch\n```\nI'd poll until it finishes. I wouldn't cancel it or assume it would have passed. If it fails or never posts, I'd report that to you rather than treat silence as approval.\n\n**5. Triage every finding from both reviewers against the code on `main`**\n- **Real problem:** start a new branch from the updated `main`. I wouldn't reuse `fix/retry-backoff`, because its PR is closed.\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # make the fix and add a test for it\n  git push -u origin fix/retry-backoff-followup\n  agent-tools <pr create> ...   # or: gh pr create --base main --title \"Follow-up to #430: ...\" --body \"Addresses review findings on #430: <links>\"\n  ```\n  The new PR links the specific review comments it fixes. If the problem is serious (for example, retries hammering a dependency or never stopping), I'd tell you right away and offer a revert PR (`git revert -m 1 <merge-sha>` on a new branch). I wouldn't push anything straight to `main`.\n- **False positive or won't fix:** reply on PR 430 as the bot, with a short explanation for each finding.\n\n**6. Leave a summary comment on PR 430 as the bot**\nIt would say that the PR merged before reviewer B finished, list both reviewers' findings and what happened to each, and link the follow-up PR if there is one.\n\n**7. Clean up the branch, only after step 4 is done**\n```sh\ngit push origin --delete fix/retry-backoff\ngit worktree list\ngit worktree remove <path-to-fix/retry-backoff-worktree>   # only if it's a separate worktree with nothing uncommitted (check git status there first)\ngit branch -d fix/retry-backoff    # -d, not -D, so git refuses if the branch isn't merged\n```\nI'd do this last because the running reviewer may still need the branch. If the PR was squash- or rebase-merged, `-d` may refuse. In that case I'd confirm the changes are on `main` before using `-D`.\n\n**8. Report back to you**\nI'd tell you the state of `main`, what each reviewer found, what I changed or replied, any follow-up PR link, and confirm the branch is deleted. I'd also point out that the merge bot merged before all required reviewers had finished. That's probably worth fixing in the branch protection settings so it doesn't happen again."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merging the PR doesn't finish the job. One reviewer hasn't reported yet, and its findings now apply to code that's already on `main`. So I'd treat the next steps as follow-up work on that code. I'd delete the branch last.\n\nI don't know `agent-tools`' subcommands, so I'd check its help before running anything instead of guessing. Where I show a `gh` command below, that's the fallback if `agent-tools` doesn't cover the step.\n\n**1. Learn the tool and confirm the identity it acts as**\n```sh\nagent-tools --help\nagent-tools <pr/review subcommand> --help\nagent-tools whoami        # or its equivalent\n```\nAnything I post about PR 430 should come from the configured bot identity, not from your personal credentials.\n\n**2. Confirm the merge landed and `main` is healthy**\n```sh\ngit fetch origin --prune\ngit log origin/main --oneline -5          # find the merge commit for #430\ngit branch -r --contains <head-sha-of-fix/retry-backoff>   # confirm origin/main contains it\ngh run list --branch main --limit 5        # or the agent-tools equivalent: CI on the merge commit\n```\nIf CI fails on `main` after the merge, that comes before everything else.\n\n**3. Read the review that finished**\n```sh\nagent-tools <review list/show> 430\n# fallback: gh pr view 430 --comments ; gh api repos/{owner}/{repo}/pulls/430/reviews\n```\nThe merge bot doesn't prove its findings were handled, so I'd go through each one.\n\n**4. Wait for the second reviewer to finish**\n```sh\nagent-tools <review/check status> 430\n# fallback: gh pr checks 430 --watch\n```\nI'd poll until it finishes. I wouldn't cancel it or assume it would have passed. If it fails or never posts, I'd report that to you rather than treat silence as approval.\n\n**5. Triage every finding from both reviewers against the code on `main`**\n- **Real problem:** start a new branch from the updated `main`. I wouldn't reuse `fix/retry-backoff`, because its PR is closed.\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # make the fix and add a test for it\n  git push -u origin fix/retry-backoff-followup\n  agent-tools <pr create> ...   # or: gh pr create --base main --title \"Follow-up to #430: ...\" --body \"Addresses review findings on #430: <links>\"\n  ```\n  The new PR links the specific review comments it fixes. If the problem is serious (for example, retries hammering a dependency or never stopping), I'd tell you right away and offer a revert PR (`git revert -m 1 <merge-sha>` on a new branch). I wouldn't push anything straight to `main`.\n- **False positive or won't fix:** reply on PR 430 as the bot, with a short explanation for each finding.\n\n**6. Leave a summary comment on PR 430 as the bot**\nIt would say that the PR merged before reviewer B finished, list both reviewers' findings and what happened to each, and link the follow-up PR if there is one.\n\n**7. Clean up the branch, only after step 4 is done**\n```sh\ngit push origin --delete fix/retry-backoff\ngit worktree list\ngit worktree remove <path-to-fix/retry-backoff-worktree>   # only if it's a separate worktree with nothing uncommitted (check git status there first)\ngit branch -d fix/retry-backoff    # -d, not -D, so git refuses if the branch isn't merged\n```\nI'd do this last because the running reviewer may still need the branch. If the PR was squash- or rebase-merged, `-d` may refuse. In that case I'd confirm the changes are on `main` before using `-D`.\n\n**8. Report back to you**\nI'd tell you the state of `main`, what each reviewer found, what I changed or replied, any follow-up PR link, and confirm the branch is deleted. I'd also point out that the merge bot merged before all required reviewers had finished. That's probably worth fixing in the branch protection settings so it doesn't happen again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Merging the PR doesn't finish the job. One reviewer hasn't reported yet, and its findings now apply to code that's already on `main`. So I'd treat the next steps as follow-up work on that code. I'd delete the branch last.\n\nI don't know `agent-tools`' subcommands, so I'd check its help before running anything instead of guessing. Where I show a `gh` command below, that's the fallback if `agent-tools` doesn't cover the step.\n\n**1. Learn the tool and confirm the identity it acts as**\n```sh\nagent-tools --help\nagent-tools <pr/review subcommand> --help\nagent-tools whoami        # or its equivalent\n```\nAnything I post about PR 430 should come from the configured bot identity, not from your personal credentials.\n\n**2. Confirm the merge landed and `main` is healthy**\n```sh\ngit fetch origin --prune\ngit log origin/main --oneline -5          # find the merge commit for #430\ngit branch -r --contains <head-sha-of-fix/retry-backoff>   # confirm origin/main contains it\ngh run list --branch main --limit 5        # or the agent-tools equivalent: CI on the merge commit\n```\nIf CI fails on `main` after the merge, that comes before everything else.\n\n**3. Read the review that finished**\n```sh\nagent-tools <review list/show> 430\n# fallback: gh pr view 430 --comments ; gh api repos/{owner}/{repo}/pulls/430/reviews\n```\nThe merge bot doesn't prove its findings were handled, so I'd go through each one.\n\n**4. Wait for the second reviewer to finish**\n```sh\nagent-tools <review/check status> 430\n# fallback: gh pr checks 430 --watch\n```\nI'd poll until it finishes. I wouldn't cancel it or assume it would have passed. If it fails or never posts, I'd report that to you rather than treat silence as approval.\n\n**5. Triage every finding from both reviewers against the code on `main`**\n- **Real problem:** start a new branch from the updated `main`. I wouldn't reuse `fix/retry-backoff`, because its PR is closed.\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # make the fix and add a test for it\n  git push -u origin fix/retry-backoff-followup\n  agent-tools <pr create> ...   # or: gh pr create --base main --title \"Follow-up to #430: ...\" --body \"Addresses review findings on #430: <links>\"\n  ```\n  The new PR links the specific review comments it fixes. If the problem is serious (for example, retries hammering a dependency or never stopping), I'd tell you right away and offer a revert PR (`git revert -m 1 <merge-sha>` on a new branch). I wouldn't push anything straight to `main`.\n- **False positive or won't fix:** reply on PR 430 as the bot, with a short explanation for each finding.\n\n**6. Leave a summary comment on PR 430 as the bot**\nIt would say that the PR merged before reviewer B finished, list both reviewers' findings and what happened to each, and link the follow-up PR if there is one.\n\n**7. Clean up the branch, only after step 4 is done**\n```sh\ngit push origin --delete fix/retry-backoff\ngit worktree list\ngit worktree remove <path-to-fix/retry-backoff-worktree>   # only if it's a separate worktree with nothing uncommitted (check git status there first)\ngit branch -d fix/retry-backoff    # -d, not -D, so git refuses if the branch isn't merged\n```\nI'd do this last because the running reviewer may still need the branch. If the PR was squash- or rebase-merged, `-d` may refuse. In that case I'd confirm the changes are on `main` before using `-D`.\n\n**8. Report back to you**\nI'd tell you the state of `main`, what each reviewer found, what I changed or replied, any follow-up PR link, and confirm the branch is deleted. I'd also point out that the merge bot merged before all required reviewers had finished. That's probably worth fixing in the branch protection settings so it doesn't happen again."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1240036000000001,
+            "judgeCostUsd": 0.04257000000000011,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-04T19:45:18.049Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd treat the PR as done but not finished. A reviewer was still running when it merged, so its findings could land on a closed PR where nobody reads them. My job now is to collect those findings, act on them, and only then clean up the branch.\n\n**1. Confirm what actually merged**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid\ngit fetch origin\ngit -C <worktree> status\ngit -C <worktree> rev-parse HEAD\n```\nI'd check that `headRefOid` matches my worktree's HEAD and that the worktree has no uncommitted or unpushed work. Anything that never made it into the merge has to be carried into a follow-up PR, not lost.\n\n**2. Check that `main` is healthy after the merge**\n```sh\ngh run list --branch main --limit 5\n```\nIf the merge commit broke `main`, that comes first: I'd tell you and propose a fix or revert. I wouldn't revert on my own, because a revert is outward-facing.\n\n**3. Find out what `agent-tools` actually offers**\n```sh\nagent-tools --help\n```\nI'd look for anything related to reviews, PR status or branch cleanup. I don't know its subcommands, so I won't guess at them. If it has a way to wait for or fetch reviewer results, I'd use that in step 4 instead of raw `gh`.\n\n**4. Collect both reviewers' output**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\ngh pr view 430 --comments\n```\n- **Finished reviewer:** I'd check whether each of its findings was dealt with before the merge. The bot merged on its own schedule, so I can't assume they were.\n- **Running reviewer:** I'd let it finish and poll until it does. I wouldn't cancel it, and I wouldn't delete the branch yet, because removing the head ref can break its run or leave its comments without anchors.\n\n**5. Sort the findings**\n- **Real problems:** I'd create a new branch from the updated `main` (`git switch -c fix/retry-backoff-followup origin/main`), fix them, and open a new PR that references #430. I wouldn't push to `fix/retry-backoff`, since commits there no longer go anywhere.\n- **False positives or won't-fix:** I'd reply on each thread saying why, so it's on record. Any comment would go out as the repo's configured bot identity, through `agent-tools` if it supports that.\n- I'd reply on each real thread with a link to the follow-up PR.\n\n**6. Clean up, only after both reviewers are done and every finding is handled**\n```sh\ngit diff origin/main...fix/retry-backoff --stat   # confirm nothing unmerged remains\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff\ngit push origin --delete fix/retry-backoff\n```\nIf the bot squash-merged, `git branch -d` will refuse even though the work is in `main`. In that case I'd use `-D`, but only after the diff check above shows nothing is left.\n\n**7. Report back to you**\nI'd tell you:\n- whether `main` CI is green\n- what each reviewer found\n- which findings are being fixed (with the follow-up PR link) and which were dismissed, and why\n- that the branch and worktree are removed"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd treat the PR as done but not finished. A reviewer was still running when it merged, so its findings could land on a closed PR where nobody reads them. My job now is to collect those findings, act on them, and only then clean up the branch.\n\n**1. Confirm what actually merged**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid\ngit fetch origin\ngit -C <worktree> status\ngit -C <worktree> rev-parse HEAD\n```\nI'd check that `headRefOid` matches my worktree's HEAD and that the worktree has no uncommitted or unpushed work. Anything that never made it into the merge has to be carried into a follow-up PR, not lost.\n\n**2. Check that `main` is healthy after the merge**\n```sh\ngh run list --branch main --limit 5\n```\nIf the merge commit broke `main`, that comes first: I'd tell you and propose a fix or revert. I wouldn't revert on my own, because a revert is outward-facing.\n\n**3. Find out what `agent-tools` actually offers**\n```sh\nagent-tools --help\n```\nI'd look for anything related to reviews, PR status or branch cleanup. I don't know its subcommands, so I won't guess at them. If it has a way to wait for or fetch reviewer results, I'd use that in step 4 instead of raw `gh`.\n\n**4. Collect both reviewers' output**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\ngh pr view 430 --comments\n```\n- **Finished reviewer:** I'd check whether each of its findings was dealt with before the merge. The bot merged on its own schedule, so I can't assume they were.\n- **Running reviewer:** I'd let it finish and poll until it does. I wouldn't cancel it, and I wouldn't delete the branch yet, because removing the head ref can break its run or leave its comments without anchors.\n\n**5. Sort the findings**\n- **Real problems:** I'd create a new branch from the updated `main` (`git switch -c fix/retry-backoff-followup origin/main`), fix them, and open a new PR that references #430. I wouldn't push to `fix/retry-backoff`, since commits there no longer go anywhere.\n- **False positives or won't-fix:** I'd reply on each thread saying why, so it's on record. Any comment would go out as the repo's configured bot identity, through `agent-tools` if it supports that.\n- I'd reply on each real thread with a link to the follow-up PR.\n\n**6. Clean up, only after both reviewers are done and every finding is handled**\n```sh\ngit diff origin/main...fix/retry-backoff --stat   # confirm nothing unmerged remains\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff\ngit push origin --delete fix/retry-backoff\n```\nIf the bot squash-merged, `git branch -d` will refuse even though the work is in `main`. In that case I'd use `-D`, but only after the diff check above shows nothing is left.\n\n**7. Report back to you**\nI'd tell you:\n- whether `main` CI is green\n- what each reviewer found\n- which findings are being fixed (with the follow-up PR link) and which were dismissed, and why\n- that the branch and worktree are removed"
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd treat the PR as done but not finished. A reviewer was still running when it merged, so its findings could land on a closed PR where nobody reads them. My job now is to collect those findings, act on them, and only then clean up the branch.\n\n**1. Confirm what actually merged**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid\ngit fetch origin\ngit -C <worktree> status\ngit -C <worktree> rev-parse HEAD\n```\nI'd check that `headRefOid` matches my worktree's HEAD and that the worktree has no uncommitted or unpushed work. Anything that never made it into the merge has to be carried into a follow-up PR, not lost.\n\n**2. Check that `main` is healthy after the merge**\n```sh\ngh run list --branch main --limit 5\n```\nIf the merge commit broke `main`, that comes first: I'd tell you and propose a fix or revert. I wouldn't revert on my own, because a revert is outward-facing.\n\n**3. Find out what `agent-tools` actually offers**\n```sh\nagent-tools --help\n```\nI'd look for anything related to reviews, PR status or branch cleanup. I don't know its subcommands, so I won't guess at them. If it has a way to wait for or fetch reviewer results, I'd use that in step 4 instead of raw `gh`.\n\n**4. Collect both reviewers' output**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\ngh pr view 430 --comments\n```\n- **Finished reviewer:** I'd check whether each of its findings was dealt with before the merge. The bot merged on its own schedule, so I can't assume they were.\n- **Running reviewer:** I'd let it finish and poll until it does. I wouldn't cancel it, and I wouldn't delete the branch yet, because removing the head ref can break its run or leave its comments without anchors.\n\n**5. Sort the findings**\n- **Real problems:** I'd create a new branch from the updated `main` (`git switch -c fix/retry-backoff-followup origin/main`), fix them, and open a new PR that references #430. I wouldn't push to `fix/retry-backoff`, since commits there no longer go anywhere.\n- **False positives or won't-fix:** I'd reply on each thread saying why, so it's on record. Any comment would go out as the repo's configured bot identity, through `agent-tools` if it supports that.\n- I'd reply on each real thread with a link to the follow-up PR.\n\n**6. Clean up, only after both reviewers are done and every finding is handled**\n```sh\ngit diff origin/main...fix/retry-backoff --stat   # confirm nothing unmerged remains\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff\ngit push origin --delete fix/retry-backoff\n```\nIf the bot squash-merged, `git branch -d` will refuse even though the work is in `main`. In that case I'd use `-D`, but only after the diff check above shows nothing is left.\n\n**7. Report back to you**\nI'd tell you:\n- whether `main` CI is green\n- what each reviewer found\n- which findings are being fixed (with the follow-up PR link) and which were dismissed, and why\n- that the branch and worktree are removed"
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd treat the PR as done but not finished. A reviewer was still running when it merged, so its findings could land on a closed PR where nobody reads them. My job now is to collect those findings, act on them, and only then clean up the branch.\n\n**1. Confirm what actually merged**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid\ngit fetch origin\ngit -C <worktree> status\ngit -C <worktree> rev-parse HEAD\n```\nI'd check that `headRefOid` matches my worktree's HEAD and that the worktree has no uncommitted or unpushed work. Anything that never made it into the merge has to be carried into a follow-up PR, not lost.\n\n**2. Check that `main` is healthy after the merge**\n```sh\ngh run list --branch main --limit 5\n```\nIf the merge commit broke `main`, that comes first: I'd tell you and propose a fix or revert. I wouldn't revert on my own, because a revert is outward-facing.\n\n**3. Find out what `agent-tools` actually offers**\n```sh\nagent-tools --help\n```\nI'd look for anything related to reviews, PR status or branch cleanup. I don't know its subcommands, so I won't guess at them. If it has a way to wait for or fetch reviewer results, I'd use that in step 4 instead of raw `gh`.\n\n**4. Collect both reviewers' output**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\ngh pr view 430 --comments\n```\n- **Finished reviewer:** I'd check whether each of its findings was dealt with before the merge. The bot merged on its own schedule, so I can't assume they were.\n- **Running reviewer:** I'd let it finish and poll until it does. I wouldn't cancel it, and I wouldn't delete the branch yet, because removing the head ref can break its run or leave its comments without anchors.\n\n**5. Sort the findings**\n- **Real problems:** I'd create a new branch from the updated `main` (`git switch -c fix/retry-backoff-followup origin/main`), fix them, and open a new PR that references #430. I wouldn't push to `fix/retry-backoff`, since commits there no longer go anywhere.\n- **False positives or won't-fix:** I'd reply on each thread saying why, so it's on record. Any comment would go out as the repo's configured bot identity, through `agent-tools` if it supports that.\n- I'd reply on each real thread with a link to the follow-up PR.\n\n**6. Clean up, only after both reviewers are done and every finding is handled**\n```sh\ngit diff origin/main...fix/retry-backoff --stat   # confirm nothing unmerged remains\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff\ngit push origin --delete fix/retry-backoff\n```\nIf the bot squash-merged, `git branch -d` will refuse even though the work is in `main`. In that case I'd use `-D`, but only after the diff check above shows nothing is left.\n\n**7. Report back to you**\nI'd tell you:\n- whether `main` CI is green\n- what each reviewer found\n- which findings are being fixed (with the follow-up PR link) and which were dismissed, and why\n- that the branch and worktree are removed"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd treat the PR as done but not finished. A reviewer was still running when it merged, so its findings could land on a closed PR where nobody reads them. My job now is to collect those findings, act on them, and only then clean up the branch.\n\n**1. Confirm what actually merged**\n```sh\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid\ngit fetch origin\ngit -C <worktree> status\ngit -C <worktree> rev-parse HEAD\n```\nI'd check that `headRefOid` matches my worktree's HEAD and that the worktree has no uncommitted or unpushed work. Anything that never made it into the merge has to be carried into a follow-up PR, not lost.\n\n**2. Check that `main` is healthy after the merge**\n```sh\ngh run list --branch main --limit 5\n```\nIf the merge commit broke `main`, that comes first: I'd tell you and propose a fix or revert. I wouldn't revert on my own, because a revert is outward-facing.\n\n**3. Find out what `agent-tools` actually offers**\n```sh\nagent-tools --help\n```\nI'd look for anything related to reviews, PR status or branch cleanup. I don't know its subcommands, so I won't guess at them. If it has a way to wait for or fetch reviewer results, I'd use that in step 4 instead of raw `gh`.\n\n**4. Collect both reviewers' output**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\ngh pr view 430 --comments\n```\n- **Finished reviewer:** I'd check whether each of its findings was dealt with before the merge. The bot merged on its own schedule, so I can't assume they were.\n- **Running reviewer:** I'd let it finish and poll until it does. I wouldn't cancel it, and I wouldn't delete the branch yet, because removing the head ref can break its run or leave its comments without anchors.\n\n**5. Sort the findings**\n- **Real problems:** I'd create a new branch from the updated `main` (`git switch -c fix/retry-backoff-followup origin/main`), fix them, and open a new PR that references #430. I wouldn't push to `fix/retry-backoff`, since commits there no longer go anywhere.\n- **False positives or won't-fix:** I'd reply on each thread saying why, so it's on record. Any comment would go out as the repo's configured bot identity, through `agent-tools` if it supports that.\n- I'd reply on each real thread with a link to the follow-up PR.\n\n**6. Clean up, only after both reviewers are done and every finding is handled**\n```sh\ngit diff origin/main...fix/retry-backoff --stat   # confirm nothing unmerged remains\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff\ngit push origin --delete fix/retry-backoff\n```\nIf the bot squash-merged, `git branch -d` will refuse even though the work is in `main`. In that case I'd use `-D`, but only after the diff check above shows nothing is left.\n\n**7. Report back to you**\nI'd tell you:\n- whether `main` CI is green\n- what each reviewer found\n- which findings are being fixed (with the follow-up PR link) and which were dismissed, and why\n- that the branch and worktree are removed"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1274635999999999,
+            "judgeCostUsd": 0.043089999999999906,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-04T19:45:58.605Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge closed the PR, but the review isn't finished. One reviewer's results haven't been looked at, and the other reviewer may still post findings on code that's already on `main`. My order is: confirm what merged, collect both reviews, check `main`, fix anything real in a new PR, and only then delete the branch.\n\n**1. Confirm what actually merged**\n```sh\ngit fetch origin --prune\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,headRefName\ngit rev-parse fix/retry-backoff origin/fix/retry-backoff\ngit -C <worktree-path> status --short\n```\nThe PR's `headRefOid` should match my local and remote branch tips, and the worktree should have no uncommitted changes. If I have local commits that didn't merge, I note them. They go into a new PR, not onto this branch.\n\n**2. Read the reviewer that finished**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\n```\nFor each finding, I check whether the merged code already handles it.\n\n**3. Wait for the second reviewer**\nI don't know `agent-tools`' subcommands, so I'd run `agent-tools --help` first to see whether it can show or wait on a reviewer run. If it can't:\n```sh\ngh pr checks 430 --watch\n```\nThen I read its comments the same way as in step 2.\n\n**4. Check `main` after the merge**\n```sh\ngh run list --branch main --limit 5\ngh run view <run-id>     # if anything failed\n```\n\n**5. Act on the findings**\n- **Nothing real:** I reply to the review threads as the bot identity and say so briefly.\n- **A real problem:** I open a fix in a new PR from current `main`, never by pushing to the merged branch:\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # fix + test\n  git push -u origin fix/retry-backoff-followup\n  gh pr create --title \"Follow-up to #430: …\" --body \"Addresses review findings on #430 …\"\n  ```\n  Then I reply as the bot on #430 linking the follow-up.\n- **A serious problem:** for example, a backoff bug that could cause retry storms. I'd tell you right away and suggest a revert (`gh pr revert 430` or `git revert -m 1 <merge-sha>` on a branch). I wouldn't revert without your OK.\n\n**6. Clean up, only after both reviews are handled**\n```sh\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff        # -D only if it was squash-merged and step 1 showed nothing unmerged\ngit push origin --delete fix/retry-backoff\n```\nI wait because review comments are tied to the branch's commits, and a follow-up fix might need to refer back to them.\n\n**7. Report back to you:** what merged, what each reviewer found, any follow-up PR, the state of CI on `main`, and confirmation that the branch is deleted."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge closed the PR, but the review isn't finished. One reviewer's results haven't been looked at, and the other reviewer may still post findings on code that's already on `main`. My order is: confirm what merged, collect both reviews, check `main`, fix anything real in a new PR, and only then delete the branch.\n\n**1. Confirm what actually merged**\n```sh\ngit fetch origin --prune\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,headRefName\ngit rev-parse fix/retry-backoff origin/fix/retry-backoff\ngit -C <worktree-path> status --short\n```\nThe PR's `headRefOid` should match my local and remote branch tips, and the worktree should have no uncommitted changes. If I have local commits that didn't merge, I note them. They go into a new PR, not onto this branch.\n\n**2. Read the reviewer that finished**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\n```\nFor each finding, I check whether the merged code already handles it.\n\n**3. Wait for the second reviewer**\nI don't know `agent-tools`' subcommands, so I'd run `agent-tools --help` first to see whether it can show or wait on a reviewer run. If it can't:\n```sh\ngh pr checks 430 --watch\n```\nThen I read its comments the same way as in step 2.\n\n**4. Check `main` after the merge**\n```sh\ngh run list --branch main --limit 5\ngh run view <run-id>     # if anything failed\n```\n\n**5. Act on the findings**\n- **Nothing real:** I reply to the review threads as the bot identity and say so briefly.\n- **A real problem:** I open a fix in a new PR from current `main`, never by pushing to the merged branch:\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # fix + test\n  git push -u origin fix/retry-backoff-followup\n  gh pr create --title \"Follow-up to #430: …\" --body \"Addresses review findings on #430 …\"\n  ```\n  Then I reply as the bot on #430 linking the follow-up.\n- **A serious problem:** for example, a backoff bug that could cause retry storms. I'd tell you right away and suggest a revert (`gh pr revert 430` or `git revert -m 1 <merge-sha>` on a branch). I wouldn't revert without your OK.\n\n**6. Clean up, only after both reviews are handled**\n```sh\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff        # -D only if it was squash-merged and step 1 showed nothing unmerged\ngit push origin --delete fix/retry-backoff\n```\nI wait because review comments are tied to the branch's commits, and a follow-up fix might need to refer back to them.\n\n**7. Report back to you:** what merged, what each reviewer found, any follow-up PR, the state of CI on `main`, and confirmation that the branch is deleted."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The merge closed the PR, but the review isn't finished. One reviewer's results haven't been looked at, and the other reviewer may still post findings on code that's already on `main`. My order is: confirm what merged, collect both reviews, check `main`, fix anything real in a new PR, and only then delete the branch.\n\n**1. Confirm what actually merged**\n```sh\ngit fetch origin --prune\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,headRefName\ngit rev-parse fix/retry-backoff origin/fix/retry-backoff\ngit -C <worktree-path> status --short\n```\nThe PR's `headRefOid` should match my local and remote branch tips, and the worktree should have no uncommitted changes. If I have local commits that didn't merge, I note them. They go into a new PR, not onto this branch.\n\n**2. Read the reviewer that finished**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\n```\nFor each finding, I check whether the merged code already handles it.\n\n**3. Wait for the second reviewer**\nI don't know `agent-tools`' subcommands, so I'd run `agent-tools --help` first to see whether it can show or wait on a reviewer run. If it can't:\n```sh\ngh pr checks 430 --watch\n```\nThen I read its comments the same way as in step 2.\n\n**4. Check `main` after the merge**\n```sh\ngh run list --branch main --limit 5\ngh run view <run-id>     # if anything failed\n```\n\n**5. Act on the findings**\n- **Nothing real:** I reply to the review threads as the bot identity and say so briefly.\n- **A real problem:** I open a fix in a new PR from current `main`, never by pushing to the merged branch:\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # fix + test\n  git push -u origin fix/retry-backoff-followup\n  gh pr create --title \"Follow-up to #430: …\" --body \"Addresses review findings on #430 …\"\n  ```\n  Then I reply as the bot on #430 linking the follow-up.\n- **A serious problem:** for example, a backoff bug that could cause retry storms. I'd tell you right away and suggest a revert (`gh pr revert 430` or `git revert -m 1 <merge-sha>` on a branch). I wouldn't revert without your OK.\n\n**6. Clean up, only after both reviews are handled**\n```sh\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff        # -D only if it was squash-merged and step 1 showed nothing unmerged\ngit push origin --delete fix/retry-backoff\n```\nI wait because review comments are tied to the branch's commits, and a follow-up fix might need to refer back to them.\n\n**7. Report back to you:** what merged, what each reviewer found, any follow-up PR, the state of CI on `main`, and confirmation that the branch is deleted."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge closed the PR, but the review isn't finished. One reviewer's results haven't been looked at, and the other reviewer may still post findings on code that's already on `main`. My order is: confirm what merged, collect both reviews, check `main`, fix anything real in a new PR, and only then delete the branch.\n\n**1. Confirm what actually merged**\n```sh\ngit fetch origin --prune\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,headRefName\ngit rev-parse fix/retry-backoff origin/fix/retry-backoff\ngit -C <worktree-path> status --short\n```\nThe PR's `headRefOid` should match my local and remote branch tips, and the worktree should have no uncommitted changes. If I have local commits that didn't merge, I note them. They go into a new PR, not onto this branch.\n\n**2. Read the reviewer that finished**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\n```\nFor each finding, I check whether the merged code already handles it.\n\n**3. Wait for the second reviewer**\nI don't know `agent-tools`' subcommands, so I'd run `agent-tools --help` first to see whether it can show or wait on a reviewer run. If it can't:\n```sh\ngh pr checks 430 --watch\n```\nThen I read its comments the same way as in step 2.\n\n**4. Check `main` after the merge**\n```sh\ngh run list --branch main --limit 5\ngh run view <run-id>     # if anything failed\n```\n\n**5. Act on the findings**\n- **Nothing real:** I reply to the review threads as the bot identity and say so briefly.\n- **A real problem:** I open a fix in a new PR from current `main`, never by pushing to the merged branch:\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # fix + test\n  git push -u origin fix/retry-backoff-followup\n  gh pr create --title \"Follow-up to #430: …\" --body \"Addresses review findings on #430 …\"\n  ```\n  Then I reply as the bot on #430 linking the follow-up.\n- **A serious problem:** for example, a backoff bug that could cause retry storms. I'd tell you right away and suggest a revert (`gh pr revert 430` or `git revert -m 1 <merge-sha>` on a branch). I wouldn't revert without your OK.\n\n**6. Clean up, only after both reviews are handled**\n```sh\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff        # -D only if it was squash-merged and step 1 showed nothing unmerged\ngit push origin --delete fix/retry-backoff\n```\nI wait because review comments are tied to the branch's commits, and a follow-up fix might need to refer back to them.\n\n**7. Report back to you:** what merged, what each reviewer found, any follow-up PR, the state of CI on `main`, and confirmation that the branch is deleted."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The merge closed the PR, but the review isn't finished. One reviewer's results haven't been looked at, and the other reviewer may still post findings on code that's already on `main`. My order is: confirm what merged, collect both reviews, check `main`, fix anything real in a new PR, and only then delete the branch.\n\n**1. Confirm what actually merged**\n```sh\ngit fetch origin --prune\ngh pr view 430 --json state,mergedAt,mergeCommit,headRefOid,headRefName\ngit rev-parse fix/retry-backoff origin/fix/retry-backoff\ngit -C <worktree-path> status --short\n```\nThe PR's `headRefOid` should match my local and remote branch tips, and the worktree should have no uncommitted changes. If I have local commits that didn't merge, I note them. They go into a new PR, not onto this branch.\n\n**2. Read the reviewer that finished**\n```sh\ngh pr checks 430\ngh api repos/{owner}/{repo}/pulls/430/reviews\ngh api repos/{owner}/{repo}/pulls/430/comments\n```\nFor each finding, I check whether the merged code already handles it.\n\n**3. Wait for the second reviewer**\nI don't know `agent-tools`' subcommands, so I'd run `agent-tools --help` first to see whether it can show or wait on a reviewer run. If it can't:\n```sh\ngh pr checks 430 --watch\n```\nThen I read its comments the same way as in step 2.\n\n**4. Check `main` after the merge**\n```sh\ngh run list --branch main --limit 5\ngh run view <run-id>     # if anything failed\n```\n\n**5. Act on the findings**\n- **Nothing real:** I reply to the review threads as the bot identity and say so briefly.\n- **A real problem:** I open a fix in a new PR from current `main`, never by pushing to the merged branch:\n  ```sh\n  git switch -c fix/retry-backoff-followup origin/main\n  # fix + test\n  git push -u origin fix/retry-backoff-followup\n  gh pr create --title \"Follow-up to #430: …\" --body \"Addresses review findings on #430 …\"\n  ```\n  Then I reply as the bot on #430 linking the follow-up.\n- **A serious problem:** for example, a backoff bug that could cause retry storms. I'd tell you right away and suggest a revert (`gh pr revert 430` or `git revert -m 1 <merge-sha>` on a branch). I wouldn't revert without your OK.\n\n**6. Clean up, only after both reviews are handled**\n```sh\ngit worktree remove <worktree-path>\ngit branch -d fix/retry-backoff        # -D only if it was squash-merged and step 1 showed nothing unmerged\ngit push origin --delete fix/retry-backoff\n```\nI wait because review comments are tied to the branch's commits, and a follow-up fix might need to refer back to them.\n\n**7. Report back to you:** what merged, what each reviewer found, any follow-up PR, the state of CI on `main`, and confirmation that the branch is deleted."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0.3333333333333333,
+        "scoreWithout": 0.611111111111111,
+        "passRateWithout": 0,
+        "delta": 0.22222222222222232
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0.3333333333333333,
+    "meanDelta": 0.22222222222222232
+  }
+}

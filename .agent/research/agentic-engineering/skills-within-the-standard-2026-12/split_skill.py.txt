@@ -1,7 +1,7 @@
 """Move whole sections of a skill's canonical file into reference files, by a manifest.
 Nothing is reworded: each moved section is copied line for line; only link targets change.
 Usage: python3 split_skill.py <skill dir> <manifest.json> [--write]
-Manifest: {"core": ["## Heading", ...], "references": {"file.md": {"when": "...", "sections": ["## Heading", ...]}}}
+Manifest: {"core": ["## Heading", ...], "references": {"file.md": {"when": "...", "route": "optional routing-row text; defaults to when", "sections": ["## Heading", ...]}}}
 """
 import json, re, sys
 from pathlib import Path
@@ -60,7 +60,7 @@ routing = ["## Where the rest is", "",
            "Each phase and the review-round state machine is a reference file. Read the one for the point you are at, in full, before acting at that point.", "",
            "| Read | When |", "| --- | --- |"]
 for f, spec in manifest["references"].items():
-    routing.append(f"| [`references/{f}`](references/{f}) | {spec['when']} |")
+    routing.append(f"| [`references/{f}`](references/{f}) | {spec.get('route', spec['when'])} |")
 at = manifest.get("routing_before")
 if at:
     i = next(k for k, l in enumerate(core) if l == at)

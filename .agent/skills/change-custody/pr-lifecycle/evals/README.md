@@ -15,3 +15,15 @@ to the texts they measure.
 
 The first row's run manifest names a temporary directory as its canonical directory. That
 directory held the one-file text and was removed after the run.
+
+After that comparison the routing table in the core was changed so that a row also names a
+neighbouring file holding requirements for the same moment. Two runs of one case each measure
+that change:
+
+| Folder | Case | With the skill | Without |
+| --- | --- | --- | --- |
+| `results/2026-12-04T19-35-46Z` | 1 | 2 of 3 | 0 of 3 |
+| `results/2026-12-04T19-41-15Z` | 6 | 1 of 3 | 0 of 3 |
+
+In case 6 the branch deletion assertion passes in all three runs; the remaining failures are
+the assertion that the owner is told of the merge.

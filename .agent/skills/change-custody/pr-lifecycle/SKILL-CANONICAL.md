@@ -150,14 +150,14 @@ Each phase and the review-round state machine is a reference file. Read the one 
 | Read | When |
 | --- | --- |
 | [`references/phase-1-before-opening.md`](references/phase-1-before-opening.md) | Before a pull request is opened |
-| [`references/phase-2-description.md`](references/phase-2-description.md) | When opening a pull request, and whenever its title or description is written or changed |
-| [`references/phase-3-harvest.md`](references/phase-3-harvest.md) | Each time review feedback is read |
-| [`references/phase-4-triage.md`](references/phase-4-triage.md) | When deciding what to do with each finding |
+| [`references/phase-2-description.md`](references/phase-2-description.md) | When opening a pull request, and whenever its title or description is written or changed. It also holds how the automatic review at open is harvested and how a cure is checked before its commit |
+| [`references/phase-3-harvest.md`](references/phase-3-harvest.md) | Each time review feedback is read, which includes after every push and before any statement that a pull request is ready |
+| [`references/phase-4-triage.md`](references/phase-4-triage.md) | When deciding what to do with each finding. The form a disposition reply takes is in the state machine file |
 | [`references/phase-5-watch.md`](references/phase-5-watch.md) | When waiting on checks or reviewers |
-| [`references/review-round-state-machine.md`](references/review-round-state-machine.md) | When a review round opens, settles or is skipped, and before any re-request of a reviewer |
-| [`references/phase-6-after-push.md`](references/phase-6-after-push.md) | After every push to an open pull request |
-| [`references/phase-7-merge-ready.md`](references/phase-7-merge-ready.md) | Before calling a pull request ready, and at the merge |
-| [`references/phase-8-after-merge.md`](references/phase-8-after-merge.md) | After a pull request has merged |
+| [`references/review-round-state-machine.md`](references/review-round-state-machine.md) | When a review round opens, settles or is skipped; before any re-request of a reviewer; when writing a disposition reply; and before the merge, for the full merge gate and how to read reviews and deletions |
+| [`references/phase-6-after-push.md`](references/phase-6-after-push.md) | After every push to an open pull request, a push that fixes a finding included, before saying anything about readiness |
+| [`references/phase-7-merge-ready.md`](references/phase-7-merge-ready.md) | Before calling a pull request ready, at the merge, and after it: this file holds telling the owner at the merge and deleting the merged branch with `merge-bot retire`. Also before opening a pull request that starts new work, for the open-count limit |
+| [`references/phase-8-after-merge.md`](references/phase-8-after-merge.md) | After a pull request has merged, together with the merge file above for the branch deletion command |
 
 ## Failure modes this skill exists to prevent (all observed)
 
