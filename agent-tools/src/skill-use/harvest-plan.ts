@@ -13,7 +13,7 @@ import type { SkillUseFileSystem } from './file-system.js';
 import type { UseLine } from './log-line.js';
 import { mergeLog, pruneLog, type LogMerge } from './log-merge.js';
 import type { RecordsScan } from './records-scan.js';
-import { findStrayLogs, useLogPathOf } from './skill-estate.js';
+import { findStrayLogs, logPathOfUse } from './skill-estate.js';
 import type { SkillRef } from './skill-population.js';
 
 /** One skill's log, merged and not yet written. */
@@ -54,7 +54,7 @@ export async function planLogs(
 ): Promise<readonly PlannedLog[]> {
   const planned: PlannedLog[] = [];
   for (const skill of skills) {
-    const relativePath = useLogPathOf(skill.relativeDir);
+    const relativePath = logPathOfUse(skill.relativeDir);
     const fresh = scan.lines.filter((line) => line.skill === skill.id);
     const existing = (await fs.readText(`${repoRoot}/${relativePath}`)) ?? '';
     const merge = mergeLog({ existing, scanned: scan.scanned, fresh });
@@ -86,7 +86,7 @@ export async function pruneStrayLogs(
     const pruned = pruneLog({ existing: stray.text, scanned: scan.scanned, currentSkills });
     removed += pruned.removed;
     if (pruned.changed) {
-      changes.push({ relativePath: useLogPathOf(stray.relativeDir), text: pruned.text });
+      changes.push({ relativePath: logPathOfUse(stray.relativeDir), text: pruned.text });
     }
   }
   return { changes, removed };

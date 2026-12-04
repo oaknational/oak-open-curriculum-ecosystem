@@ -46,7 +46,7 @@ export interface SkillEstate {
  * @param relativeDir - A skill's folder, or a retired skill's, below the skills root.
  * @returns The log file's repository-relative path.
  */
-export function useLogPathOf(relativeDir: string): string {
+export function logPathOfUse(relativeDir: string): string {
   return `${SKILLS_ROOT}/${relativeDir}/${SKILL_LOGS_DIRECTORY}/${USE_LOG_FILENAME}`;
 }
 
@@ -124,7 +124,7 @@ export async function findStrayLogs(
     if (current.has(relativeDir)) {
       return;
     }
-    const text = await fs.readText(`${repoRoot}/${useLogPathOf(relativeDir)}`);
+    const text = await fs.readText(`${repoRoot}/${logPathOfUse(relativeDir)}`);
     if (text !== undefined && text.trim().length > 0) {
       found.push({ relativeDir, text });
     }

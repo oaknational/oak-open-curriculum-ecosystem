@@ -13,7 +13,7 @@ import type { SkillUseFileSystem } from './file-system.js';
 import { SESSION_LENGTH } from './log-line.js';
 import type { PrintedScope, ReportView } from './report-format.js';
 import { buildUseReport } from './report.js';
-import { findStrayLogs, readSkillEstate, useLogPathOf } from './skill-estate.js';
+import { findStrayLogs, readSkillEstate, logPathOfUse } from './skill-estate.js';
 
 /** What a report is asked for. */
 export interface ReportRequest {
@@ -79,7 +79,7 @@ function readLog(
   relativeDir: string,
   fs: SkillUseFileSystem,
 ): Promise<string | undefined> {
-  return fs.readText(`${repoRoot}/${useLogPathOf(relativeDir)}`);
+  return fs.readText(`${repoRoot}/${logPathOfUse(relativeDir)}`);
 }
 
 /** The scope as printed and as applied: a session is named by the characters a log keeps of it. */

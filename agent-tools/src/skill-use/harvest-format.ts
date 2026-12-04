@@ -51,7 +51,7 @@ export function formatHarvestText(summary: HarvestSummary): string {
           `  ${skill.skill}: ${String(skill.added)} added, ${String(skill.corrected)} corrected, ${String(skill.removed)} removed`,
       ),
     `names met that are not skills now: ${String(summary.notSkillsNow.names)} (${counted(summary.notSkillsNow.occurrences, 'occurrence')})`,
-    ...(summary.dryRun ? useFoundLines(summary) : []),
+    ...(summary.dryRun ? foundUseLines(summary) : []),
   ];
   return lines.map((line) => `${line}\n`).join('');
 }
@@ -62,7 +62,7 @@ function optional(label: string, count: number): readonly string[] {
 }
 
 /** A dry run's table: the use found, as the report counts it. */
-function useFoundLines(summary: HarvestSummary): readonly string[] {
+function foundUseLines(summary: HarvestSummary): readonly string[] {
   const found = summary.skills.filter((skill) => skill.found > 0);
   return [
     '',
