@@ -99,7 +99,7 @@ The evidence ladder used: exists; delivered at start; file opened; followed; out
 | Decision records | Linked from rules and directives; PDR-098 is cited by rules as the account of text not holding | Exists; cited | Opened in real work |
 | Per-user memory | Field notes record an entry written to contradict a standing rule, and a limit invented by a session then carried through compactions as the owner's | Delivered; acted on wrongly twice | Routine effect |
 
-The "highest rung" column is this reader's inference from the observed column. Plainly: for no rule without a paired check is there file evidence that it changes what agents do. The files hold evidence of rules present and broken, and of checks refusing. They hold almost nothing about rules quietly followed, because nobody records that.
+The "highest rung" column is this reader's inference from the observed column. Plainly: outside one short trial, for no rule without a paired check is there file evidence that it changes what agents do. The trial is the row "Rules as text in context": 28 habit descriptions delivered as text changed the form of two answers and no conclusion. The files hold evidence of rules present and broken, and of checks refusing. They hold almost nothing about rules quietly followed, because nobody records that.
 
 ## 5. The gap between intent and impact
 
@@ -216,6 +216,8 @@ Found by the survey plan's reader, who checked each owner ruling in section 6 ag
 - **The trial run.** Section 6 calls "the design's trial run happens only at the owner's word" a ruling. The design plan lists it as a question for the owner, not yet answered.
 
 `survey-plan.md` section 3 quotes each ruling with its file.
+
+- **The size of the rules.** This study gives 1,078,595 characters for the 126 rule files and the survey plan gives 1,078,811. Each was counted at the commit of `main` its reader had; a rule changed by 216 characters between them. The plan's figure is the later one.
 
 ## 9. Recommended repository path
 

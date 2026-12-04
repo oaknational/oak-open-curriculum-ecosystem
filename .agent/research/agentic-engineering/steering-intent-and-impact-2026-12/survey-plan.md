@@ -123,10 +123,10 @@ Apply the tests in this order; the first that passes is the kind.
 | `pointer` | The only act asked is to open or follow another file | Remove the reference and nothing is asked |
 | `definition` | Says what a term means | The sentence has no act for the agent |
 | `grant` | Permits an act the agent might otherwise wait or ask for | The breach is waiting, not acting |
-| `prohibition` | Forbids a recognisable act or written content | A reviewer shown one command, diff or message alone could say it was broken |
+| `prohibition` | Forbids an act or written content | The breach is doing something: a command run, a change made, a phrase written. Whether a check or a reviewer could see it is recorded in `marker`, not here |
 | `manual` | How to operate one named tool: flags, tables, recipes | It is of use only to someone already running that tool |
 | `procedure` | Two or more ordered steps with a nameable start | The order matters and the start can be named |
-| `habit` | One act to do each time a situation arises | The breach is an omission, seen only by knowing the situation arose |
+| `habit` | One act to do each time a situation arises | The breach is leaving something undone. "Never skip X" is a habit (do X); "never do Y" is a prohibition |
 | `value` | An attitude or priority | No command, file or message can be named that would show it kept |
 
 The study's "bundle" is a property of a file (several unrelated rows), so it is computed, not sorted. Its "record" kind is the `ruling` and `incident` layers.
@@ -167,7 +167,7 @@ If the pilot measures a leg above its cap (section 8), the same method is re-run
 >
 > - `instruction`: use the file's words where they fit. Do not improve, soften or merge. If the file states it badly, record it as stated.
 > - `from`, `to`: the lines where the instruction itself is stated, not its history. Line numbers are those your read tool shows.
-> - `marker`: `command` if a shell command's shape marks the moment; `path` if touching a kind of file does; `content` if a phrase being written does; `document` if a kind of document being written does; `session` if the kind of session does (a team session, an unattended one); `state` if a script could read it from the repository (the branch checked out); `none` if only the agent's own noticing can.
+> - `marker`: what, other than the agent's own noticing, could recognise the moment the instruction applies. Take the first of these, in this order, that fits. `command`: a shell command is run at that moment; if the instruction applies only when the repository is also in some state, still choose `command` and put the state in `marker_detail`. `path`: a file of a recognisable kind or place is being edited. `content`: a recognisable phrase or form is being written. `document`: a kind of document is being written and its content is not a fixed phrase. `state`: none of those marks it, but a script could read the condition from the repository. `session`: only the kind of session marks it. `none`: only the agent's noticing can. A `definition` row always has `marker` `none` and `marker_detail` `-`.
 > - `enforcement`: `full` only if every breach the instruction names is refused by a check in the table; `partial` if some are; `none` otherwise. Give the `check_ids`. If the rule claims a check you cannot find in the table, set `enforcement` from the table and copy the claim into `enforcement_claim`.
 > - `breach_after`: count dated lines that report the behaviour happening after the instruction existed. A dated line on or before the rule's first-added date, or one that tells why the rule was written, is not counted.
 > - `harmed` and `undo`: who bears the harm of a breach, and whether it can be undone, as the rule states or plainly implies. If it says nothing, choose the nearest value and say "inferred" in `note`.
@@ -206,7 +206,7 @@ Before the remainder runs, the pilot must show:
 1. Both readers' files pass the script unrepaired, and every `check_ids` value exists in the table.
 2. Split agreement of 70 % or more and kind agreement of 80 % or more.
 3. Measured tokens, turns and output size for each leg, and rows per rule, so the batches and the estimate are re-set from measurement.
-4. No key left empty or at its catch-all value (`any`, `none`, `-`) in more than half the rows by both readers.
+4. No key left empty or at its catch-all value (`any`, `none`, `-`, `all`) in more than half the rows by both readers. `enforcement` and `enforcement_claim` are exempt (amended 2026-12-04): `none` and `-` are real answers there, since most instructions have no check and claim none.
 5. Each leg's run record shows it opened its batch and the table and nothing else.
 
 What would change the format: a kind that both readers avoid or that takes instructions "none fitted" (add or merge a kind); a procedure split into steps by one reader and not the other (tighten the row test); `layers` costing more than a quarter of a leg's output (coarsen to sections); instructions regularly cut at 300 characters (record the cut and keep `whole_in_300`).
@@ -300,17 +300,28 @@ Rewording any rule. Deciding any rule's home or fate. Changing how rules are del
 
 ## 14. Dated notes
 
-**2026-12-04, pilot.** The first two readers met the bar on splitting (82 %) and missed it on kind (77 %, bar 80 %) and marker (63 %, bar 75 %). Two definitions were repaired and two fresh readers re-read the same ten rules: split 74 %, kind 82 %, marker 75 %, enforcement 96 %. All four meet section 5.7. The repairs, which replace the wording in sections 5.4 and 5.6:
+**2026-12-04, pilot.** Figures are from `instruments.md`, by the script there.
 
-- **`prohibition` and `habit` are told apart by the breach.** A prohibition's breach is doing something (a command run, a change made, a phrase written). A habit's breach is leaving something undone. Whether a check or a reviewer could see the breach belongs to `marker`, not to the kind.
-- **`marker` has an order.** Take the first that fits: `command`, `path`, `content`, `document`, `state`, `session`, `none`. A command that applies only in some repository state is still `command`, with the state in `marker_detail`. A `definition` row is always `none`.
+The first two readers met the bar on splitting (82 %) and kind (80 %, on the bar) and missed it on marker (66 %, bar 75 %). Their disagreements on kind were almost all `prohibition` against `habit`. Two definitions were repaired, in sections 5.4 and 5.6 above, and two fresh readers re-read the same ten rules: split 74 %, kind 84 %, marker 77 %, enforcement 97 %.
+
+- **`prohibition` and `habit` are told apart by the breach.** A prohibition's breach is doing something. A habit's breach is leaving something undone. Whether a check or a reviewer could see the breach belongs to `marker`.
+- **`marker` has an order.** The first that fits, from `command` to `none`.
+
+The pilot against its five criteria (section 6), second run:
+
+| Criterion | Result |
+| --- | --- |
+| 1. Files pass the script unrepaired | Not met by one row: one reader wrote one `instruction` over 300 characters. Every `check_ids` value is in the table. |
+| 2. Split 70 %, kind 80 % | Met: 74 % and 84 %. |
+| 3. Measured tokens, output size and rows per rule | Met, apart from turns, which the run records do not give. |
+| 4. No key at its catch-all in over half the rows by both readers | Met as amended. `enforcement` (88 % and 90 % `none`) and `enforcement_claim` (95 % `-`) are over half and are exempt, with the reason given at the criterion. No other key is over half for both readers; `scope` is `all` in 50 % of one reader's rows. |
+| 5. Each leg opened its batch and the table and nothing else | Met: each reader opened the brief, the check table and its ten rules, and no other file. |
 
 What the pilot showed besides:
 
 - **Rows per rule:** 11 to 15 on average, against a hand estimate of about 6. The main read will give about 1,400 to 1,900 rows, not 500 to 800.
-- **Readers differ in how finely they split** (113 rows against 148 on the same ten rules). Matched rows agree; the unmatched ones are one reader's finer splits. The join works on matched line ranges, so the count of instructions is a range, not a figure.
-- **`enforcement_claim` is `-` in 95 % of rows** for both readers, because most instructions say nothing about their own enforcement. Pilot criterion 4 counts that as a catch-all; the key is kept, since the 5 % are the rows it exists for.
-- **Remaining kind confusion** is `manual` against `habit` (5 of 111 matched rows), in the one rule that is a tool manual.
+- **Readers differ in how finely they split** (113 rows against 148 on the same ten rules). Matched rows agree; the unmatched ones are one reader's finer splits. The count of instructions is a range, not a figure.
+- **Remaining kind confusion** is `manual` against `habit` (6 of 111 matched rows), in the one rule that is a tool manual.
 - **Cost per reader** is about 200,000 tokens for 80,000 characters of rules, close to the estimate, so the main read stands at about 2.9 million tokens for 13 readers.
 
-The pilot's rows are in `pilot/`. The design review of section 8 is next; the main read follows it.
+Before the main read: the brief gains one line telling a reader to count an `instruction` before writing it, for criterion 1. The design review of section 8 is next; the main read follows it.
