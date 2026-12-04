@@ -1,0 +1,13 @@
+{"core": ["## Applicability", "## What a PR is (the intent under every phase below)", "## Failure modes this skill exists to prevent (all observed)"],
+ "routing_before": "## Failure modes this skill exists to prevent (all observed)",
+ "references": {
+  "phase-1-before-opening.md": {"title": "before opening", "when": "Before a pull request is opened", "sections": ["## Phase 1 — Before opening"]},
+  "phase-2-description.md": {"title": "the description", "when": "When opening a pull request, and whenever its title or description is written or changed", "sections": ["## Phase 2 — Open with a reviewer-facing description"]},
+  "phase-3-harvest.md": {"title": "harvesting feedback", "when": "Each time review feedback is read", "sections": ["## Phase 3 — Harvest EVERY feedback surface (the step most often botched)"]},
+  "phase-4-triage.md": {"title": "triage", "when": "When deciding what to do with each finding", "sections": ["## Phase 4 — TRIAGE every comment; fix at source"]},
+  "phase-5-watch.md": {"title": "the watch", "when": "When waiting on checks or reviewers", "sections": ["## Phase 5 — Wait without burning budget: the SUPERVISED terminal-condition watch"]},
+  "review-round-state-machine.md": {"title": "the review-round state machine", "when": "When a review round opens, settles or is skipped, and before any re-request of a reviewer", "sections": ["## The review-round state machine (single definition)"]},
+  "phase-6-after-push.md": {"title": "after every push", "when": "After every push to an open pull request", "sections": ["## Phase 6 — After EVERY push, re-fetch; resolve only what is settled"]},
+  "phase-7-merge-ready.md": {"title": "merge-ready and the merge", "when": "Before calling a pull request ready, and at the merge", "sections": ["## Phase 7 — Merge-ready is a declaration with a gate"]},
+  "phase-8-after-merge.md": {"title": "after the merge", "when": "After a pull request has merged", "sections": ["## Phase 8 — After merge"]}
+ }}

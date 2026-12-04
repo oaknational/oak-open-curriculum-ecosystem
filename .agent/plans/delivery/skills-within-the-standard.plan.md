@@ -2,7 +2,7 @@
 id: skills-within-the-standard
 node_type: delivery
 name: "Every skill inside the standard's limits, on the template, with evals"
-overview: "Each of the 31 Practice skills gets evals first, is then brought inside the size limits by moving detail into its own references folder or a shared reference, and is set on the canonical template; a build check then holds all three."
+overview: "Each Practice skill over the size limits is brought inside them by moving its text, unreworded, into its own references folder; every skill then gets a first eval suite; build checks hold both. Improving what any skill says is later work."
 status: ratified
 ratified_by: "Jim Cresswell"
 ratified_date: 2026-12-04
@@ -97,7 +97,7 @@ build refuses a skill that leaves any of the three.
 - **A session writing or changing a skill** is told by the build when a file leaves a limit,
   the template or its evals.
 - **The owner** gets skills whose value is measured: each has a with-and-without result, and
-  each restructure has a before and an after. Claim boundary: size and form are measured;
+  each restructure is shown by a script to have kept every line. Claim boundary: size and form are measured;
   better work from a shorter core is what the evals and the use log are there to show, and
   is not assumed.
 
@@ -110,11 +110,11 @@ build refuses a skill that leaves any of the three.
    - **Body:** at most 14,000 characters, the owner's ruling. His first choice, 20,000, is
      superseded: he chose it on 2026-12-04, by question card, over 10,000 and over B6's 5,000, as 5,000 tokens at about four characters a token
      with the number corrected once from a real count. Characters are counted because a check
-     must be deterministic. Todo 1 made the count the same day: the nine largest bodies ran
+     must be deterministic. The count was made the same day: the nine largest bodies ran
      at 2.85 characters a token on average (2.71 to 2.94), so 5,000 tokens is 14,000
      characters. Fourteen bodies are over it, where nine were over 20,000: the five more are
      `update-dependencies`, `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge`
-     and `proportionality`. They join todo 6's group. The owner confirmed 14,000 the same
+     and `proportionality`. They join the group of ten in todo 4. The owner confirmed 14,000 the same
      day, by question card, over keeping 20,000 and over 13,500 (the lowest counted ratio).
      The vendor's pages say Claude Code keeps the first 5,000 tokens of a skill after a
      compaction and do not say how it counts them.
@@ -124,40 +124,42 @@ build refuses a skill that leaves any of the three.
      one case in which the skill does better than no skill, and a retained result of it. The
      build checks that the suite and a result exist. It does not check that the result is of
      the present text: that would make every wording fix wait on a paid run, about 2.40 US
-     dollars a skill. A result of the present text is required before and after a restructure
-     (mechanism 3), and the pass in `graduate` reruns the evals of a skill it changes. A skill reached by its description also has a trigger suite. A
+     dollars a skill. A result of the present text is required before and after the move of
+     the four largest skills (mechanism 2), and the pass in `graduate` reruns the evals of a skill it changes. A skill reached by its description also has a trigger suite. A
      skill reached by a directive, a rule or a workflow has one only for the owner's own words
      that ask for it without naming it, as
      `.agent/skills/references/skill-use-evidence.md` says.
-2. **Evals come before any restructure.** For a skill with none, its first suites are written
-   from its recorded use where it has any (`skill-use report`, and the field notes'
-   `skill:` lines), and run. That result is the baseline. A baseline in which the skill does no
-   better than no skill proves nothing about a split: `checkpoint`'s one case passed three of
-   three with the skill and three of three without. So before a restructure the suite holds at
-   least one case the skill wins, and at least one aimed at a requirement that is to move to a
-   reference. This answers the question the earlier sketch left open, of what proves a split
-   skill still works.
-3. **The method for one skill**, proved on `pr-lifecycle` first.
-   1. List the skill's requirements before any change: each thing a session does or must not
-      do.
-   2. History leaves the file: a dated incident, a ruling, how a requirement arrived. Each
-      passage goes to the decision record that owns its requirement, or to a pattern file on
-      its subject. A passage its home already holds is removed.
-   3. Split by responsibility. The core keeps the order of the work, every gate and every
-      requirement that applies at every use. Detail of one responsibility goes to a file in
-      the skill's own `references/`, named at the step that needs it. Detail two or more
-      skills need goes to one shared file under `.agent/skills/references/`. Tools go to
-      `scripts/`, and templates the output uses to `assets/`. Every reference is one link
-      from the core.
-   4. Set the body on the template: the components of its layout, in order, by their exact
-      names.
-   5. Find each listed requirement in the core or a named reference, in the same words where
-      it can be. The list is in the pull request.
-   6. Run the evals again and put both results in the pull request. A case that passed before
-      and fails after stops the pull request.
-   7. No requirement is added, changed or dropped, the skill is still one summons, and
-      nothing is compressed to fit. A requirement the sort finds dead or contradicted, or a
-      skill that cannot be brought inside the limits as one skill, goes to the owner.
+2. **Restructure first, by moving text and never rewording it.** The owner, 2026-12-04:
+   "Prioritise the restructures and the machinery for evals, the actual interactive
+   improvement of the skills can be a later session, currently most have no evals so better
+   structure and the machinery of iteration is a huge improvement." A restructure that
+   rewords nothing needs no eval to show that nothing was lost: a script can show it. So the
+   order of the first ratified text, evals before any restructure, is replaced. Evals for
+   the four largest skills still run before and after, because they move the most text and
+   the open risk is a session not opening a reference it needs (open question 1).
+3. **The method for one skill**, proved on `pr-lifecycle` on 2026-12-04.
+   1. A manifest names, for each block of the canonical file, where it goes: the core, or a
+      named file in the skill's own `references/`. A block is a section, a subsection or a
+      run of whole paragraphs.
+   2. A script applies the manifest. Each block is copied line for line; only link targets
+      change, to stay valid from the new directory. The script then checks that every line
+      of the old file is in the core or a reference, and prints the core's size. The script
+      and the first manifest are in
+      `.agent/research/agentic-engineering/skills-within-the-standard-2026-12/`.
+   3. The only new text is a table in the core that names each reference and when to read
+      it, and a heading on each reference that names the skill and that same moment.
+   4. The core keeps what applies at every use. History, worked instances and the detail of
+      one phase or one situation go to references. History is moved, not rehomed to a
+      decision record: that needs judgement about each passage, and is later work.
+   5. Where what applies at every use is itself over the bound, the skill is not reworded to
+      fit. It is listed for the owner with its measured size.
+   6. On `pr-lifecycle` this gave a core of 192 lines and 12,560 characters with nine
+      references, 2,200 of 2,200 lines kept, 31 new lines, and no broken link.
+   7. **`pr-lifecycle` alone also takes its worked-out fixes.** The owner, 2026-12-04:
+      "please keep those improvements". The 17 contradictions already resolved against the
+      tool's code, the owning record or the text are applied as a second commit after the
+      move, and the requirement to tell the owner at the merge moves into the core, since
+      the evals showed it missed at every run. No other skill's text is changed.
 4. **The checks land last**, in `validate-skill-form`, in the pull request that brings the
    last skill inside: the two limits, the evals, and the template's components for the
    skill's layout.
@@ -173,54 +175,90 @@ build refuses a skill that leaves any of the three.
    refuses a skill without. `repo-safe`: the validator's test, and the estate check.
 3. Every skill's body holds its layout's components in order, and the build refuses one that
    does not. `repo-safe`: the validator's test, and the estate check.
-4. For each restructured skill, every requirement listed before the change is in the core or
-   a named reference. `owner-held`, because a read is not a test: a reader who wrote none of
-   it checks the list against both versions and records the result on the pull request.
-5. For each restructured skill, no eval case that passed before fails after, the baseline
-   holds a case the skill wins, and a case aimed at a moved requirement passes after.
-   `repo-safe`: the two retained results under the skill's `evals/results/`.
-6. No passage removed as history is lost. `owner-held`: the pull request's table of passages
-   and homes, read by the documentation reviewer and recorded there.
+4. For each restructured skill, every line of the canonical file before the change is in
+   the core or a named reference after it, apart from link targets. `repo-safe`: the
+   script's conservation check, its output in the pull request.
+5. For each of the four largest skills, no eval case that passed before the move fails
+   after it. `repo-safe`: the two retained results under the skill's `evals/results/`.
+6. Every reference is one link from the core, and the core says when to read it.
+   `repo-safe`: the script writes the table from the manifest, and the link check passes.
 7. Each skill, loaded through its adapter on Claude Code and on Codex, is delivered whole.
    `owner-held`, because it is the behaviour of a running harness: a seat loads each and
    records what arrived, dated, on the last pull request.
 
 ## Todos
 
-Each is one pull request unless it says otherwise, carries prose, declares the intake contract
-at open, and stays within two review rounds.
+Pull requests take a long time in this repository, so uniform mechanical work is batched: a
+reviewer reads the method once and each instance after it. The owner, 2026-12-04: "strike a
+balance between smallness or PR (smaller is good) and number of PRs (fewer is good)". Each
+pull request holds one kind of change, declares the intake contract at open, and stays
+within two review rounds.
 
-1. **The standard (done 2026-12-04).** The limits, what counts and what "has evals" means, in the template; the
-   rule's pointer; the token count that fixes the body bound, with the design's B6 row trued
-   to it; and `validation-strategy.md` trued, where it says a capability that is not eval-shaped takes no forced evals.
-2. **`pr-lifecycle`.** Evals first, then the method. It may take two pull requests. The
-   estimate for the rest is re-made after it.
-3. **`graduate`.**
-4. **`commit`.**
-5. **`start-right-team`, `start-right-thorough` and the shared `start-right.md`**, together,
-   since the shared file is their core.
-6. **The ten between the two limits:** `under-the-hood`, `plan`, `coordination-fold`,
+Done: the standard (pull request 1191), and the eval runner's judge for each assertion
+(pull request 1193), which lets a failed case name the assertion that failed.
+
+1. **The method, on `pr-lifecycle`.** The move as one commit; the 17 fixes and the lifted
+   requirement as a second; its six eval cases and a retained result of each state; the
+   script, the manifest, the requirements list and the table of resolved contradictions.
+2. **The start-right family becomes one skill, `start-right`.** The owner's ruling,
+   2026-12-04, by question card: "One skill, cases in references". He had said the same
+   day that `start-right-team` "cannot be restructed or improved in isolation, the other
+   start right skills need to be worked in at the same time". The skill has a short core
+   (the grounding every session needs) and reference files read by case: the team
+   bootstrap, a solo session, a thorough start, and re-grounding after a compaction. The
+   names `start-right-team` and `start-right-thorough` are retired, and the shared
+   `start-right.md` becomes the skill's own text. Text is moved, not reworded, apart from
+   what joining three files requires. Counted on 2026-12-04: 47 live files (rules,
+   directives, skills, entry points and tool source) name one of the two skills and are
+   updated; the dated records that name them, about 270 files, stay as written.
+3. **`graduate` and `commit`.** `graduate`'s steps are one section of 62,000 characters, so
+   its manifest works by step.
+4. **The ten between the two limits:** `under-the-hood`, `plan`, `coordination-fold`,
    `checkpoint`, `inter-practice-collaboration`, `update-dependencies`,
-   `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge` and `proportionality`. One
-   pull request each; four already have evals.
-7. **`metacognition`.** Its method moves from the directive into the skill, the directive
-   keeping a pointer, so that loading the skill delivers the method.
-8. **The other 15 skills**, by concern, three or four to a pull request: the template's
-   components for each, first evals for the 13 without, and the evals of `user-value`
-   and `specification` brought to mechanism 1's definition.
-9. **The checks**, riding the pull request of the last skill.
+   `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge` and `proportionality`, in
+   one pull request. Measured on 2026-12-04: for six a whole section moves and the core is
+   inside the bound. For `checkpoint`, `coordination-fold`, `inter-practice-collaboration`
+   and `set-up-worktree-lane` the procedure itself is 11,000 to 13,000 characters, so the
+   manifest works by paragraph inside it, and mechanism 3.5 applies if that is not enough.
+5. **The size check** fails the build on a breach of either limit.
+6. **First evals for the 24 skills with none**, about six to a pull request, by family:
+   three or more cases and one retained run with and without the skill. One round of
+   revising a suite's cases is allowed. A skill for which no case shows it doing better
+   than no skill after that is recorded as such for the owner, and the suite lands as it
+   is.
+7. **The evals check** fails the build for a skill with no suite or no retained result.
 
-Todos 2 to 7 cover the 16 skills outside the limits or with their method elsewhere.
+That is ten pull requests more: one each for todos 1 to 5 and 7, and four for todo 6.
 
-The cost, counted before work starts and recounted at the 14,000 bound: about twenty-five
-pull requests, and several sessions. Eval runs, from this estate's own figures (a ten-case trigger suite 1.34 US
-dollars, one behaviour case with and without the skill 0.34): about 2.40 a skill for a first
-run, and the same again for each skill restructured, near 115 US dollars in all (31 first runs and 16 restructures), before the rate for a large body is measured on `pr-lifecycle`. Later edits
-cost a rerun only when a pass or a restructure changes what a skill does. Each run is governed
-by `fleet-design-review-before-expensive-fleets`.
+The cost, re-made on 2026-12-04 from `pr-lifecycle`:
+
+- **A move** takes minutes once the manifest is written. Writing a manifest by section took
+  under an hour for the largest skill; by paragraph it needs a reader of the skill.
+- **An eval run of six cases, three times, with and without a large skill** cost 12 US
+  dollars. Todo 1 takes two more; todos 2 and 3 take two each for three skills, near 100 in
+  all.
+- **A first suite for a small skill** is about 0.35 US dollars a case and run, 3 to 5 a
+  skill, 100 to 130 for the 24.
+- **Seat time:** about 30 hours of work over five sessions, summed by todo (3, 5, 3, 5, 1,
+  12 and 1), apart from the time pull requests wait at their merge doors. The estimate is
+  re-made after todo 2, the one todo that is not a pure move.
+
+Each run is governed by `fleet-design-review-before-expensive-fleets`.
 
 ## Out of scope
 
+- Improving what any skill says: resolving a contradiction, sharpening a requirement,
+  shortening a passage. `pr-lifecycle`'s 17 worked-out fixes are the one exception
+  (mechanism 3.7). The owner, 2026-12-04, placed this after the restructures and the eval
+  machinery.
+- Moving history out of a skill to a decision record or a pattern file. It moves to a
+  reference inside the skill.
+- Setting each body on the template's component names where that needs more than moving a
+  section; `validate-skill-form` holds what it holds today.
+- Moving `metacognition`'s method from the directive into the skill. The skill is inside
+  both limits; the move is improvement.
+- Splitting a reference that is itself large, such as `pr-lifecycle`'s state machine at
+  55,000 characters.
 - Removing the Cursor and Gemini files, which the owner has approved and which is its own
   pull request.
 - The adapters that carry the body, and the PDR-009 change: `skills-estate-organisation`.
@@ -238,11 +276,11 @@ standing, so each is the working answer until evidence or his word changes it.
    the use log found a skill's own text often not opened. Position: a named reference at its
    step is what the standard says and is better than an unread tail. The use log records that
    a skill's files were read and not which file, so it cannot yet answer this; naming the file
-   is a change to that tool, taken in todo 2 if the first split needs it.
+   is a change to that tool, taken with todo 1 if the first split needs it.
 2. **What does "has evals" assert?** The owner's word is "All of our skills MUST have evals",
    so in this estate every skill is eval-shaped. How many cases, and which skills take a
    trigger suite, are this node's numbers and not his: mechanism 1 states them as a position.
-3. **`metacognition` as a skill that holds its method.** Position: todo 7. The directive is
+3. **`metacognition` as a skill that holds its method.** Position: later work, out of this node's scope since 2026-12-04. The directive is
    read by other entry points too, so the method's one home is decided there, and that is the
    owner's to confirm.
 

@@ -1,0 +1,92 @@
+"""Move whole sections of a skill's canonical file into reference files, by a manifest.
+Nothing is reworded: each moved section is copied line for line; only link targets change.
+Usage: python3 split_skill.py <skill dir> <manifest.json> [--write]
+Manifest: {"core": ["## Heading", ...], "references": {"file.md": {"when": "...", "sections": ["## Heading", ...]}}}
+"""
+import json, re, sys
+from pathlib import Path
+
+skill = Path(sys.argv[1]); manifest = json.loads(Path(sys.argv[2]).read_text()); write = "--write" in sys.argv
+src = (skill / "SKILL-CANONICAL.md").read_text().split("\n")
+
+def slug(h):
+    t = re.sub(r"^#+\s*", "", h).lower()
+    t = re.sub(r"[^\w\- ]", "", t)
+    return t.replace(" ", "-")
+
+# top-level sections: frontmatter+title preamble, then each "## " outside code fences
+bounds, fence = [], False
+for i, l in enumerate(src):
+    if l.startswith("```"): fence = not fence
+    if not fence and l.startswith("## "): bounds.append(i)
+pre = src[:bounds[0]]
+sections = {src[b]: src[b:e] for b, e in zip(bounds, bounds[1:] + [len(src)])}
+assert len(sections) == len(bounds), "duplicate section heading"
+
+placed = {}
+for h in manifest["core"]: placed[h] = None
+for f, spec in manifest["references"].items():
+    for h in spec["sections"]: placed[h] = f
+missing = [h for h in sections if h not in placed]; extra = [h for h in placed if h not in sections]
+assert not missing and not extra, (missing, extra)
+
+# every heading's anchor -> the file it now lives in
+anchor_home, fence = {}, False
+for h, body in sections.items():
+    for l in body:
+        if l.startswith("```"): fence = not fence
+        if not fence and re.match(r"#{2,6} ", l): anchor_home[slug(l)] = placed[h]
+
+def relink(line, here):
+    """here: None for the core, else the reference file name."""
+    def anchor(m):
+        home = anchor_home.get(m.group(1))
+        if m.group(1) not in anchor_home or home == here: return m.group(0)
+        target = ("references/" + home) if here is None else ("../SKILL-CANONICAL.md" if home is None else home)
+        return f"]({target}#{m.group(1)})"
+    line = re.sub(r"\]\(#([^)]+)\)", anchor, line)
+    if here is not None:
+        line = re.sub(r"\]\((\.\./)", r"](../\1", line)            # one directory deeper
+        line = re.sub(r"\]\((?!https?:|#|\.\./|/|mailto:|[a-z-]+\.md#)([^)]+)\)",  # sibling of the canonical file
+                      lambda m: "](../" + m.group(1) + ")", line)
+    return line
+
+title = re.sub(r"^# ", "", next(l for l in pre if l.startswith("# ")))
+out = {}
+core = list(pre)
+for h in manifest["core"]:
+    core += [relink(l, None) for l in sections[h]]
+routing = ["## Where the rest is", "",
+           "Each phase and the review-round state machine is a reference file. Read the one for the point you are at, in full, before acting at that point.", "",
+           "| Read | When |", "| --- | --- |"]
+for f, spec in manifest["references"].items():
+    routing.append(f"| [`references/{f}`](references/{f}) | {spec['when']} |")
+at = manifest.get("routing_before")
+if at:
+    i = next(k for k, l in enumerate(core) if l == at)
+    core = core[:i] + routing + [""] + core[i:]
+else:
+    core += [""] + routing
+out["SKILL-CANONICAL.md"] = core
+for f, spec in manifest["references"].items():
+    body = [f"# {title}: {spec['title']}", "",
+            f"Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this {spec['when'][0].lower() + spec['when'][1:]}.", ""]
+    for h in spec["sections"]:
+        body += [relink(l, f) for l in sections[h]]
+    while body and body[-1] == "": body.pop()
+    out["references/" + f] = body + [""]
+
+def strip_links(l): return re.sub(r"\]\([^)]*\)", "]()", l)
+before = sorted(strip_links(l) for l in src if l.strip())
+after_all = [strip_links(l) for name, ls in out.items() for l in ls if l.strip()]
+new = set(strip_links(l) for l in routing if l.strip()) | {strip_links(l) for f, ls in out.items() if f != "SKILL-CANONICAL.md" for l in ls[:3] if l.strip()}
+after = sorted(l for l in after_all if l not in new)
+print("conserved:", before == after, "| lines before", len(before), "after", len(after), "| new lines", len(after_all) - len(after))
+fm_end = [i for i, l in enumerate(core) if l == "---"][1]
+body_chars = len("\n".join(core[fm_end + 1:]))
+print("core: lines", len(core), "body characters", body_chars)
+for name, ls in out.items():
+    if name != "SKILL-CANONICAL.md": print(f"  {name:45s} {len(ls):5d} lines {len(chr(10).join(ls)):6d} characters")
+if write:
+    for name, ls in out.items():
+        p = skill / name; p.parent.mkdir(exist_ok=True); p.write_text("\n".join(ls))
