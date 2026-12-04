@@ -43,7 +43,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    batch a branch's cures into one push rather than paying the ~3-minute
    suite once per cure.
 3. **Worktree PRs**: a worktree's branch should have carried a draft PR from
-   its first commit (`worktree-hygiene` §1); this skill takes it to ready.
+   its first push that carries a commit (`worktree-hygiene` §1); this skill takes it to ready.
 4. **Scope the PR for review, not for tidiness**: an artefact that invites
    deep review in its own right (a forward-design plan, a doctrine rewrite)
    bundled into a closeout PR multiplies asynchronous bot-review rounds
@@ -86,6 +86,6 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
 **No draft waits for a ratification.** Work whose premise awaits the owner's word waits on
 its ticket with no commit on a worktree branch; the branch, its first commit and its draft
 open together at the moment of ratification (`worktree-hygiene` §1 fires at the first
-commit, so a plan with no commit holds no draft and the two rules govern different moments).
+push that carries a commit, so a plan with no commit holds no draft and the two rules govern different moments).
 A draft that cannot move holds a slot and ages its base (the owner retired a waiting draft;
 from a handoff record).

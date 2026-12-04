@@ -40,10 +40,12 @@ sufficient by design (PDR-140 clause 8): needing an out-of-band
 cognitive-skill invocation to correct a running loop is a defect
 against this skill — file it as one. Two mechanics of the gate that
 prices this block (measured 2026-09-27): it reads the FIRST `budget — N`
-match in the pull request body, the intake line, so a rebudget edits that
-line and never appends a second; and it trips a round late, because GitHub
-moves a comment's `commit_id` to the head, so rounds are attributed by
-comment time, never by commit id.
+match in the pull request body, the intake line, and a rebudget is the
+seat's line in `.agent/state/collaboration/review-rebudgets.md`, never an
+edit of that number; and GitHub
+moves a comment's `commit_id` to the head, so a finding belongs to the
+round of the commit its originating review names, never to arrival order,
+comment time or the comment's own `commit_id`.
 
 **Disposition format — the recorded fields the tally reads (the
 `pr-tally` node's todo 3, 2026-09-12).** Every reply or comment that
@@ -293,11 +295,12 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    PR #139 (2026-09-12). The budget is enforced at the push: the review
    cost gate (`agent-tools review-cost gate`, in the pre-push hook) prices
    every reviewed round and prints `warn` at half the declared budget and
-   refuses the push past it (BUDGET-EXHAUSTED). `warn` is this machine's
+   holds the push past it (BUDGET-EXHAUSTED) until the seat writes one line
+   per push in `.agent/state/collaboration/review-rebudgets.md`. `warn` is this machine's
    re-pricing checkpoint, answered once in the round's disposition
    comment with one of three moves — stop and reject the rest, split
-   along the finding classes, or ask the owner for a rebudget recorded on
-   the description; pushing anyway is not a move. The tip of the LAST budgeted settlement push — the
+   along the finding classes, or rebudget by the seat's own decision,
+   recorded as that line, never the owner's; pushing anyway is not a move. The tip of the LAST budgeted settlement push — the
    declared budget (two by default, PDR-140 clause 4) plus any rebudget
    recorded when exhaustion left a mandatory cure pending — is the FINAL
    HEAD, named on the PR when that push lands. Read with the owner's ruling of
@@ -388,7 +391,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    a review-request or ready-for-review event, or an `@codex review`
    comment (GitHub's pending requests never list a bot, so `pr state` reads
    the rounds from the pull request's history). The leg waits for that
-   round. The door does not wait for an unrequested run, such as Codex's
+   round. The door does not wait for a run nothing on the pull request shows, such as Codex's
    own review of a push: a result it lands after the merge is a post-merge
    finding, fixed forward. The limit is a decision: a base change outside
    the patch that alters what the pull request's code does still binds,
@@ -403,11 +406,11 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    dropped silently: a predicate over a filtered set says how many items
    it filtered and why, or an empty result set reads the same as a
    satisfied one. The leg's SATISFIED reads the LATEST LANDED review
-   binding the current tip (exactly or by content) whose body is non-empty and unsigned — a skip
-   marker still counts, because a vendor posting one is reviewer
-   activity — never the author's globally latest review and never an
+   binding the current tip (exactly or by content) whose body is non-empty, unsigned and not a skip
+   marker (a skip marker is no reviewer
+   activity) — never the author's globally latest review and never an
    empty-bodied one: the leg measures REVIEWER activity, not the seat's own
-   dispositioning (2026-09-15, #147: the quiet-window proxy then in use
+   dispositioning (2026-09-15, #147: the quiet window
    anchored on the seat's own reply, seven minutes after the round's last
    real review; the signed-self-reply exclusion did not catch it, because an
    empty body carries no signature to detect). A reviewer's reported result has TWO
@@ -451,8 +454,9 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    scope-declared marker (scope: quota restored) and NEVER counts as a
    zero-finding review — reading a bounce as settlement is the silent-wait
    class at the reviewer leg (worked instance 2026-07-21: quota bounces
-   estate-wide were ruled SKIPPED by the owner and settled PRs merged on
-   green checks + zero threads + dispositioned findings). A vendor ERROR
+   estate-wide were ruled SKIPPED by the owner). The door reads a quota
+   skip as `QUOTA-SKIPPED` and a timeout skip as `SETTLED-NO-REVIEW`, and
+   refuses both; the one action is a fresh round asked and answered. A vendor ERROR
    review (a body recorded in `pr-watch/vendor-error-reviews.ts`, such as
    Copilot's "encountered an error and was unable to review") is neither a
    review nor a marker: whatever its state it satisfies no leg, the leg's
@@ -468,8 +472,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    retains each author's latest body, so an unscoped early marker would
    otherwise satisfy SKIPPED for every later tip forever). The TIMEOUT leg:
    no review bound to the tip after the checks-green timeout
-   (>10 min from the tip's checks reaching green, the one clock in the
-   state machine; a request still outstanding past it on an OWED leg is the
+   (>10 min from the tip's checks reaching green; a request still outstanding past it on an OWED leg is the
    leg nobody served, and the timeout ends the watch; a re-request on a leg
    already SATISFIED by a tip-bound review is item 4's round in flight,
    never a skip); record the skip with its
@@ -517,7 +520,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    has no credit it posts "Codex usage limits have been reached for code reviews" on
    the pull request instead of a review (first on #116, four seconds after
    its creation on 2026-09-10 06:53Z; on #117 at ready-for-review) — the
-   owner named the outage at 08:3xZ (out of credit until about
+   owner named the outage at 08:3xZ (that outage ran to about
    2026-09-16). A reviewer's reported result has two transports, and the
    leg reads both: the review object, and a completion comment on the
    conversation. The Codex connector's completion comment for a
@@ -569,8 +572,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    that you can always have a subagent perform any kind of review,
    including adversarial, and post findings both back to the calling agent
    and to the PR." A bot asked for a round that never reviewed settles by
-   timeout to SETTLED-NO-REVIEW, which the tool refuses by name, and item
-   5 below names that verdict's two exits. The expected set's SOURCE is the
+   timeout to SETTLED-NO-REVIEW, which the tool refuses by name; that
+   verdict has one exit, a round asked again and answered. The expected set's SOURCE is the
    pull request itself (`expected-reviewers.ts`): the bots a round is asked
    of, a review connector that has commented, and the authors of real
    reviews other than the pull request's own author. It is read from the
@@ -579,7 +582,9 @@ create` on such a branch exits non-zero with "a pull request for branch …
    set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
    seat's stated reason for no review (`--no-review-reason-file`).
 4. **Round settled; merge-ready.** A round is SETTLED when every expected
-   reviewer leg reads SATISFIED or SKIPPED for the current tip AND the
+   reviewer leg reads SATISFIED, UNOWED or SKIPPED for the current tip (a
+   SKIPPED leg ends the round and lets a watch stop, and the door refuses
+   it: the door merges only where every leg reads SATISFIED or UNOWED) AND the
    round's boundary reads closed from MEASURED state: no expected reviewer
    has an outstanding review request, and no live review run mapped to the
    PR is observed. The run leg's contract, exactly: an OBSERVED live run
@@ -597,12 +602,14 @@ create` on such a branch exits non-zero with "a pull request for branch …
    the round reads closed, by intent. A pure sync opens no round: the tally
    (item 2), the round budget and both step-back arms bucket a review by the
    commit it names, never by content binding, so its findings count once,
-   in their own round. Until 2026-09-13 the boundary was a PROXY, a quiet
-   window of more than ten minutes since the latest tip-bound review,
-   because agents could not see a review round start or finish; the owner,
-   who could, superseded it from that direct visibility (owner word
+   in their own round. The door also holds a QUIET WINDOW: a round whose
+   legs are settled reads `SETTLING-QUIET-WINDOW` until more than ten
+   minutes have passed since the latest tip-bound review (or since checks
+   went green where no review binds the tip), and the door polls through
+   it; the owner, who can see a review round start or finish, acts from
+   that direct visibility (owner word
    2026-07-25; #518 and #534 were owner-merged inside the window,
-   correctly). The proxy went on the owner's word ("nothing is happening on
+   correctly). The measured state read beside the window (owner word, "nothing is happening on
    the PR ... the 'quiet window' could be replaced with measured state",
    2026-09-13, on #56): the platform clears the request when the review
    lands, the compound read brackets its thread read with a review harvest
@@ -610,13 +617,13 @@ create` on such a branch exits non-zero with "a pull request for branch …
    landed has its threads on the read, and one not yet landed shows as its
    request; a round opening after the bracket is the next poll's, or the
    post-merge harvest's), an OWED leg nobody serves is ended by item 3's
-   timeout, the one clock that remains, and a re-request on a satisfied tip
-   is bounded by the watcher's poll budget. MERGE-READY is a settled round with zero
-   UNDISPOSITIONED findings and a cure-worthy count of zero (item 2's
+   timeout, and a re-request on a satisfied tip
+   is bounded by the watcher's poll budget. MERGE-READY is a settled round that passes
+   item 5's recomputed full gate (item 2's
    semantics under PDR-140: a round whose raised findings are all
    validly dispositioned-with-resolution is merge-ready without another
    push — the pre-triage "zero new findings" reading recreated the
-   cycle PDR-140 retires), plus every Phase 7 gate leg.
+   cycle PDR-140 retires).
 5. **The merge boundary.** Merging takes exactly three sanctioned shapes,
    all issued at a freshly RECOMPUTED full gate. For BOT merges the front
    door is `pnpm agent-tools merge-bot merge --pr <n>`
@@ -628,8 +635,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    MERGING SEAT'S own recomputation at the boundary: the seat reads each
    review body's findings, suppressed ones among them, each rejection's
    rationale, the cure SHA's presence on the branch, any thread resolved
-   without a disposition, and prose findings a summary carries — including SETTLED-NO-REVIEW, the timeout-settled round
-   this SKILL's item 4 anchor describes, which is watch-endable but NEVER
+   without a disposition, and prose findings a summary carries. SETTLED-NO-REVIEW, the timeout-settled round
+   item 3 describes, is watch-endable but NEVER
    merge-eligible, on any pull request. The Copilot leg, when a review of the tip is wanted for a
    stated reason (Phase 2's review request policy; never by default), is
    obtained by a review request on the tip,
@@ -656,7 +663,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    rules at run time; zero unresolved threads; one review of any commit;
    the quiet window elapsed. The two
    non-bot shapes remain: the explicit
-   `gh pr merge --merge` command, or ARMING auto-merge — permitted
+   `gh pr merge --merge` command, open only to a credential that cannot
+   bypass the ruleset, or ARMING auto-merge — permitted
    exactly and only **at settled-READY under a Director grant**
    (PDR-131, 2026-07-20; arming before settlement remains forbidden —
    the old flat prohibition was born when arming happened at PR-open,
@@ -692,8 +700,7 @@ create` on such a branch exits non-zero with "a pull request for branch …
    state; cure — an empty-commit push fires `synchronize` and creates the
    missing run, and the 405 text itself names the missing check: read it);
    every Phase 7 gate leg green INCLUDING
-   checks GitHub does not enforce; the Sonar gate passing. The command
-   inherits Phase 7's merge boundary unchanged: at settled-READY the seat
+   checks GitHub does not enforce; the Sonar gate passing. At settled-READY the seat
    merges as the bot and notifies the owner at the action moment; it never
    waits on the owner unless the owner has explicitly said to wait (owner
    ruling 2026-09-03, quoted in Phase 7).
@@ -706,11 +713,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    gate green, every Phase-8 clean — is the measured evidence; under a
    strict-currency ruleset the Phase 7 landing slot orders the syncs that
    policy forces, and the grant is still eligibility, never position) — only
-   on the item-4 settled verdict — zero threads AND zero
-   undispositioned body-tally findings on the tip with a cure-worthy
-   count of zero (item 2's PDR-140 semantics), every expected reviewer
-   leg SATISFIED/SKIPPED,
-   no expected reviewer requested, no review run live, checks green —
+   on the item-4 settled verdict and the recomputed full gate above, every
+   expected reviewer leg SATISFIED or UNOWED —
    because a grant is read downstream as authorisation-to-act-now, and
    "the executing seat will recompute" is hope, not a gate, under grant
    momentum. The executing seat STILL recomputes at the boundary

@@ -35,8 +35,8 @@ gate, never a handoff of ownership.
 Standing merge doctrine (owner verbatim, 2026-07-26/29): **a green and clean
 PR — CI passing, no unresolved comments — merges without owner approval**,
 and any resulting problem makes recurrence-prevention the immediate
-priority. At genuinely-settled (all required checks green by name across
-both check-runs AND commit statuses, zero unresolved threads), the seat
+priority. At genuinely-settled (the full merge gate, item 5 of the state machine
+reference), the seat
 executes the merge itself under bot identity (REST merge-commit method,
 never squash). Freeze-bound surfaces and anything a rule explicitly
 reserves to the owner remain outside this grant. The dual discipline: a
@@ -91,14 +91,14 @@ into the permanent record):
   coherent for a reader who was not there. Report in those terms.
 - **The PR exists to structure shared attention** so nobody has to chase state;
   making the owner chase threads defeats the artefact even when the diff is
-  perfect.
+  perfect. When a pull request merges, the seat tells the owner it has
+  merged, at that moment; a session that arrives after the merge and finds
+  the owner not yet told tells the owner then.
 - **The open-PR count is a standing objective at zero, kept there by
   LANDING** (owner, 2026-09-03, verbatim: "a secondary but important goal is
   always to work to reduce the total number of PRs to zero"; sharpened
-  2026-09-06: "this never prevents PRs from being created, but it does mean
-  that landing work that is in a non-draft PR is a priority"; the first
-  clause of the 2026-09-06 words is superseded by the work-in-progress
-  limit, owner 2026-09-26: no PR other than a repository's coordination PR
+  2026-09-06: "landing work that is in a non-draft PR is a priority"; under
+  the work-in-progress limit, owner 2026-09-26, no PR other than a repository's coordination PR
   opens while the count is at the limit, by Phase 7's work-in-progress
   bullet; restated 2026-09-25, relayed verbatim by the Director: "shoot for
   zero open PRs for both repos via the proper quality and merge processes,

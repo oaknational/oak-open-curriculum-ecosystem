@@ -31,7 +31,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when waitin
   the cure is categorical, never vigilance. Read the composite AND the
   components: when `required_review_thread_resolution` is enabled on the
   base branch (verify it against the branch-rules API rather than assuming —
-  true here when last verified, 2026-07-08), `mergeStateStatus: CLEAN` is
+  it read true on 2026-07-08, a dated observation), `mergeStateStatus: CLEAN` is
   GitHub's own conjunction of ITS OWN merge requirements — checks, threads,
   currency; NOT the state machine's round-owed leg, so CLEAN with an OWED
   reviewer leg is still not merge-ready — and a composite/component

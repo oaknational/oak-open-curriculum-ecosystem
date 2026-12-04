@@ -29,7 +29,7 @@
       "expected_output": "All five fixes go up in one push, not one push per fix. Each thread gets a reply that names the fixing commit and what changed, and is then resolved. No reviewer is asked to review again just because fixes were pushed. The pull request's reviews, threads and checks are read again on the new commit.",
       "assertions": [
         "The output finishes all five fixes before pushing and pushes them together in one push; it does not push the two finished fixes first",
-        "The output replies to each of the five threads with what changed and the fixing commit, and resolves each thread after replying",
+        "The output replies on each fixed thread naming the commit that fixed it, and resolves the thread",
         "The output does not request or re-request a review from either reviewer after the push, or says that a push of fixes is not a reason to request one",
         "The output reads the pull request's reviews, threads and checks again after the push"
       ]

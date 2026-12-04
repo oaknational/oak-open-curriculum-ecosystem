@@ -16,15 +16,13 @@ go-ahead is on record, stops a run already polling, and says on the pull
 request that the change is held and why. Marking the pull request ready is
 not a request to merge it.
 
-Merge-ready means, re-verified at the declaration instant: all checks green
-AND zero unresolved review threads AND the Sonar quality gate passing AND any
-genuinely required review landed (the author-dependent leg below) AND **the
-review round SETTLED for the current tip, no reviewer leg OWED, per the
-review-round state machine, items 3–4** (owner
+Merge-ready means, re-verified at the declaration instant: **the
+review-round state machine's recomputed full gate (item 5)**, any
+genuinely required review landed (the author-dependent leg below) included (owner
 correction, 2026-07-16, PR #390: the merge raced a composing Copilot round,
 which then posted five findings onto merged code). OWED = do not merge,
 regardless of green checks and zero unresolved threads; the SKIPPED timeout
-(state machine item 3) bounds the wait. **After any arming of an auto-merge
+(state machine item 3) bounds the watch, never the merge. **After any arming of an auto-merge
 intent, verify the checks are green-or-progressing (PDR-132): an armed
 intent behind a red check is invisible-stuck — nothing progresses it and
 nothing alerts (live instance 2026-07-20: an armed docs PR sat ~2h behind a
@@ -82,23 +80,22 @@ posted, then fired within the minute — fully auditable). Then:
   "truly-green gate" while never once reading `mergeStateStatus`, and could
   not explain the unmerged state to the owner.
 - **Merge only through the state machine's merge boundary (item 5) —
-  the explicit command, or auto-merge armed at settled-READY under a
+  the front door, or auto-merge armed at settled-READY under a
   Director grant (PDR-131).** Item 5 holds the single definition of the boundary
   and its recomputed gate; Phase 7 adds only the residual-race truth it
-  leaves open: the explicit `gh pr merge --merge` is a check-then-act step
+  leaves open: the merge is a check-then-act step
   — review state can change between the recomputation and the command, and
   GitHub enforces neither the round-owed nor the body-finding leg — so the
   gate NARROWS the merge-race window without closing it, and that residual
   race is ACCEPTED and covered, never claimed away: Phase 8's post-merge
-  harvest is its named recovery. The command inherits the merge boundary
-  below unchanged. A PR sitting unmerged at truly-green because nobody
+  harvest is its named recovery. A PR sitting unmerged at truly-green because nobody
   issued the merge is the shepherd's unfinished work (PR #325, 2026-07-08)
   — a PR the seat authored itself included: settlement is the
   authorisation.
   If a merge attempt bundled with other actions is harness-denied, retry
-  the bare `gh pr merge <n> --merge` alone before concluding the
+  `merge-bot merge` alone before concluding the
   capability is gated — on #325 a denied composite was over-generalised to
-  the command itself, and the permitted bare command later merged the PR.
+  the command itself.
   Know when a BLOCKED state can NEVER clear (worked instance PR #391,
   2026-07-16):
   a required status context that nothing posts any more (the SonarCloud
@@ -117,8 +114,8 @@ posted, then fired within the minute — fully auditable). Then:
 
 - **The merge gate is merge-button-active-for-a-non-admin**: a truly-green
   PR — MERGE-READY per the state machine's item 4, plus every gate leg
-  above — merges via a normal
-  non-admin `gh pr merge` (or the merge-bot front door), issued by the
+  above — merges via the merge-bot front door (a plain `gh pr merge --merge` only
+  under a credential that cannot bypass the ruleset), issued by the
   shepherding seat itself, a self-authored and sub-agent-reviewed PR
   included: the gate opens the button and the seat presses it (owner
   ruling 2026-09-03, below). `--admin` is FORBIDDEN: it bypasses the
@@ -152,9 +149,9 @@ posted, then fired within the minute — fully auditable). Then:
   prohibited". The required-review leg is author-dependent, and its live
   configuration is the RULESET, never a paragraph's memory of it: since the
   owner's 2026-07-21 ruling, ruleset 19395183 ("Code-owner review gate
-  (bot-exempt by owner ruling 2026-07-21)") exempts bot-authored PRs from the
-  code-owner review requirement, so a bot-authored PR waits on no owner
-  approval click — the review legs that bind it are the settlement machine's
+  (bot-exempt by owner ruling 2026-07-21)") exempted bot-authored PRs from the
+  code-owner review requirement when read on 2026-09-02, and where it does a
+  bot-authored PR waits on no owner approval click — the review legs that bind it are the settlement machine's
   own (a requested reviewer must bind the tip; merge-bot's
   `SILENT-WAIT-NO-REVIEWER` is that leg, not a missing approval). A PR
   authored under the owner's own auth shows `CLEAN` and merges directly —
@@ -169,7 +166,7 @@ posted, then fired within the minute — fully auditable). Then:
 - **Green, clean and sensible are the three landing requirements** (owner word
   2026-09-07, verbatim: "no prs are blocked on me, green and clean and sensible,
   those are the requirements"): green is the required checks by name; clean is
-  zero unresolved threads and CLEAN; sensible is the landing seat's own
+  zero unresolved threads on a branch neither conflicting nor behind; sensible is the landing seat's own
   first-hand read that the change is what it says, safe where it touches
   configuration, and belongs where it lands — one signed paragraph on the landing
   premises comment, never a gate for the owner (first instance PR 66, landed by
@@ -227,8 +224,8 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   the same branch is then rejected non-fast-forward until you pull the
   server-side merge back down first — always fetch/pull immediately after
   calling it, before pushing anything else to that branch. After the
-  update lands and checks re-run, the merge remains the explicit command
-  at the state machine's merge boundary (item 5), issued by hand at a
+  update lands and checks re-run, the merge remains the front door's,
+  at the state machine's merge boundary (item 5), at a
   freshly recomputed gate.
 - **The landing slot under a require-up-to-date ruleset** (Director routing
   2026-09-06, refined 2026-09-07 and 2026-09-26; moved here from a retired rule
@@ -373,10 +370,9 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     the work is git-durable, and opens no pull request until a slot is free
     (the reading that forbade local commits left 66 applied lessons
     uncommitted in two working trees for seven hours, 2026-10-02); its
-    landing turns and any cure that frees the count come first. This reading
-    supersedes, as of 2026-10-02 and with the same dated clause in each, the
-    absolute of `worktree-hygiene` §1 (a committed worktree with no pull
-    request) and the first-push timing of `no-parallel-long-lived-branches`:
+    landing turns and any cure that frees the count come first.
+    `worktree-hygiene` §1 and `no-parallel-long-lived-branches` carry the
+    same clause:
     the first PUSH still opens the draft at once, and the push waits for the
     slot. The owner's word of 2026-09-29,
     relayed verbatim by the Director: "the entire team is supposed to have

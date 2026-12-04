@@ -48,8 +48,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every
   back on the `reviewRequests` surface: a request not yet registered reads as
   nothing asked, and the leg reads UNOWED in that minute. The request is
   CONDITIONAL on the tip the front door will verdict: Copilot reviews
-  the first push and any tip it is requested on, so request it only
-  when that tip's Copilot leg reads OWED — a request on an intermediate
+  the first push and any tip it is requested on, so a request made for a stated
+  reason is made on that tip — a request on an intermediate
   head that a held cure, or a sync that changes the pull request's own
   diff, will supersede is spent for nothing
   (first-hand 2026-09-10 on #108, #114 and #116). The same sweep names a
@@ -70,7 +70,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every
   never inferred from it (it never carried a review run), so an
   unavailable or truncated surface is named on the settled verdict and
   does not block. A request never served is ended by the checks-green
-  timeout arm (item 3): a wait on a review nobody requested is the
+  timeout arm (item 3): a wait on a review nothing on the pull request shows is the
   silent-wait class, not patience.
 - **Own the convergence loop — never hand it to the owner** (owner
   corrections, 2026-07-07 #317 and 2026-07-08 #324 — two seats re-derived

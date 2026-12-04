@@ -5,7 +5,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when openin
 ## Phase 2 — Open with a reviewer-facing description
 
 Where the repository's PR label ledger defines no fleet-authorship label, this
-step has nothing to apply (this repository, 2026-09-24). Otherwise every PR
+step has nothing to apply. Otherwise every PR
 created under the owner's identity or the fleet bot carries the
 repository's fleet-authorship label at creation (`--label` on the create
 call, or the API equivalent; the label and its meaning are in the PR label

@@ -119,7 +119,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when decidi
     shape, stop curing instances and close the family in one move — a single
     exact-set assertion ended a presence-only family that had recurred for three
     consecutive rounds.
-  - **Tally-then-step-back at ~4 settled rounds**, with the materiality line
+  - **Tally-then-step-back when the state machine's step-back trigger fires
+    (item 2)**, with the materiality line
     stated: cure correctness-class findings, disposition polish with a verified
     failure scenario, make every item visibly adjudicated on the PR, and give any
     routed residue a named carrier. Convergence then means _the loop closed
