@@ -6,6 +6,17 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-04 — a carried markdown file's links are re-pointed
+
+- **The change.** PDR-051 said a skill's supporting files are copied bytewise into each
+  adapter. A markdown file's relative links are now re-pointed so each resolves from the
+  adapter's directory; every other byte, and every non-markdown file, is copied as it is.
+- **Why.** A carried reference sits at a different depth from its canonical, so a relative
+  link written for the canonical resolved nowhere in the copy a session reads. The owner
+  approved the wording on 2026-12-04.
+- **What a receiving repository does:** a generator that carries supporting files re-points
+  their links, and its check recomputes the same content.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-04 — the exercised platforms are Claude Code and Codex
 
 - **The change.** The Core's present-tense examples of adapter directories and entry-point

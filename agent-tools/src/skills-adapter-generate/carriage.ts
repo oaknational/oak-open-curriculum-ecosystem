@@ -3,9 +3,14 @@
  *
  * A canonical skill may carry supporting directories per the agent-skills
  * spec's optional-directory set — `scripts/`, `references/`, `assets/` —
- * and the projection surfaces must serve them byte-stably beside each
- * generated `SKILL.md`, or the projected skill silently loses the substance
- * its entry file points at. `evals/` is deliberately NOT carried: evals are
+ * and the projection surfaces must serve them beside each generated
+ * `SKILL.md`, or the projected skill silently loses the substance its
+ * entry file points at. A carried file is its canonical byte for byte,
+ * with one exception the caller supplies as a {@link CarriedContent}: a
+ * markdown file's relative links are re-pointed for the adapter's
+ * directory (`carried-file-links.ts`), since the copy sits at another
+ * depth than its canonical. Generate and check are given the same content,
+ * so one writes what the other expects. `evals/` is deliberately NOT carried: evals are
  * development/QA artifacts, not runtime skill content (skill-standard-pilot
  * plan, carriage decision). Empty directories are omitted, never
  * scaffolded — carriage moves files, and a directory exists in a projection
@@ -31,7 +36,7 @@
 import { join } from 'node:path';
 
 import type { CarriageReadFs, CarriageWriteFs } from './carriage-fs.js';
-import { compareCarriedFile } from './carriage-compare.js';
+import { compareCarriedFile, rewrittenFiles, type CarriedContent } from './carriage-compare.js';
 import {
   byPath,
   collectCarriedFiles,
@@ -39,6 +44,7 @@ import {
   type WalkOutcome,
 } from './carriage-walk.js';
 
+export type { CarriedContent } from './carriage-compare.js';
 export {
   realCarriageReadFs,
   realCarriageWriteFs,
@@ -67,12 +73,14 @@ export interface CarriageCheck {
 /**
  * Compare one skill's carried set against one projection surface, bytewise
  * plus executable bit, and detect orphans. Read-only — the generator's
- * {@link syncCarriage} is the curing counterpart.
+ * {@link syncCarriage} is the curing counterpart. With `content`, a
+ * carried file is compared against the bytes it gives for the canonical's.
  */
 export async function checkCarriage(
   canonicalDir: string,
   adapterDir: string,
   fs: CarriageReadFs,
+  content?: CarriedContent,
 ): Promise<CarriageCheck> {
   const carried = await collectCarriedFiles(canonicalDir, fs);
   const projection = await walkProjectionDir(adapterDir, fs);
@@ -85,7 +93,7 @@ export async function checkCarriage(
     if (otherSet.has(relativePath)) {
       continue; // already failing below as an orphaned non-regular entry
     }
-    const verdict = await compareCarriedFile(canonicalDir, adapterDir, relativePath, fs);
+    const verdict = await compareCarriedFile(canonicalDir, adapterDir, relativePath, fs, content);
     if (verdict.kind === 'refused') {
       refused.push(verdict.message);
     } else if (verdict.kind === 'missing') {
@@ -129,16 +137,20 @@ export interface SyncCarriageOutcome {
  * FIRST, sweep the directories the pruning emptied, and only then copy —
  * so a canonical file↔directory shape change never collides with its
  * stale counterpart, and no copy can ever write through a projected
- * symlink.
+ * symlink. With `content`, every carried file is read BEFORE the pruning
+ * (a file that cannot be read refuses the sync like any other read
+ * failure), and a file whose bytes it changes is written, not copied.
  */
 export async function syncCarriage(
   canonicalDir: string,
   adapterDir: string,
   fs: CarriageWriteFs,
+  content?: CarriedContent,
 ): Promise<SyncCarriageOutcome> {
   const carried = await collectCarriedFiles(canonicalDir, fs);
   const projection = await walkProjectionDir(adapterDir, fs);
-  const refused = [...carried.refused, ...projection.failures].sort(byPath);
+  const rewritten = await rewrittenFiles(canonicalDir, carried.files, fs, content);
+  const refused = [...carried.refused, ...projection.failures, ...rewritten.refused].sort(byPath);
   if (refused.length > 0) {
     return { carried: [], pruned: [], refused };
   }
@@ -149,7 +161,11 @@ export async function syncCarriage(
   const copied: string[] = [];
   for (const relativePath of carried.files) {
     const targetPath = join(adapterDir, relativePath);
-    await fs.copyFileWithParents(join(canonicalDir, relativePath), targetPath);
+    const sourcePath = join(canonicalDir, relativePath);
+    const bytes = rewritten.files.get(relativePath);
+    await (bytes === undefined
+      ? fs.copyFileWithParents(sourcePath, targetPath)
+      : fs.writeFileWithParents(sourcePath, targetPath, bytes));
     copied.push(targetPath);
   }
 

@@ -1,6 +1,6 @@
 # PR Lifecycle: triage
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when deciding what to do with each finding.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to do with each finding.
 
 ## Phase 4 — TRIAGE every comment; fix at source
 

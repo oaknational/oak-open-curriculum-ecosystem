@@ -3,7 +3,10 @@
  * (`carriage.ts` owns the carriage logic; this module owns its I/O edge).
  * Carried content is handled as raw bytes end-to-end — assets are not
  * guaranteed to be UTF-8 text, and a decode/re-encode round trip is exactly
- * the byte instability carriage exists to prevent.
+ * the byte instability carriage exists to prevent. The one file kind whose
+ * bytes change on the way is a markdown file with relative links to
+ * re-point; `carried-file-links.ts` decides that and hands this seam the
+ * finished bytes.
  *
  * Two error postures are load-bearing (review round 3, 2026-08-11):
  * absence means ENOENT and nothing else — any other filesystem failure
@@ -26,6 +29,7 @@ import {
   rm,
   rmdir,
   stat,
+  writeFile,
 } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 
@@ -76,6 +80,13 @@ export interface CarriageWriteFs extends CarriageReadFs {
    * carrying the source's mode so executable scripts stay executable.
    */
   copyFileWithParents(sourcePath: string, targetPath: string): Promise<void>;
+  /**
+   * Write the given content as the carried copy of a source whose bytes it
+   * replaces (a markdown file with its links re-pointed), on the same terms
+   * as the copy: parents created, a symlink at the target replaced, the
+   * source's mode carried.
+   */
+  writeFileWithParents(sourcePath: string, targetPath: string, content: Uint8Array): Promise<void>;
   /** Remove a file or symlink (the link itself, never its target). */
   removeFile(path: string): Promise<void>;
   /** Remove a directory only if it is empty; a non-empty directory is left. */
@@ -167,6 +178,13 @@ export const realCarriageWriteFs: CarriageWriteFs = {
     await mkdir(dirname(targetPath), { recursive: true });
     await removeSymlinkIfPresent(targetPath);
     await copyFile(sourcePath, targetPath);
+    const sourceStat = await stat(sourcePath);
+    await chmod(targetPath, sourceStat.mode & 0o777);
+  },
+  async writeFileWithParents(sourcePath, targetPath, content) {
+    await mkdir(dirname(targetPath), { recursive: true });
+    await removeSymlinkIfPresent(targetPath);
+    await writeFile(targetPath, content);
     const sourceStat = await stat(sourcePath);
     await chmod(targetPath, sourceStat.mode & 0o777);
   },

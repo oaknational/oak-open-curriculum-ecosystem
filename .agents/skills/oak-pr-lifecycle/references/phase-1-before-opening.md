@@ -1,6 +1,6 @@
 # PR Lifecycle: before opening
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request is opened.
 
 ## Phase 1 — Before opening
 
@@ -33,7 +33,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    CI as the gate and names the in-session validation it keeps). The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
-   [`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
+   [`cloud-environment-routing.md`](../../../../.agent/skills/references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
    routes it (the configured credential, `HUSKY=0`, no pnpm and no bot
    minting). Every other push goes by the transport the estate's identity
    contract names (the same rule, §Action): where that is a bot,
@@ -62,7 +62,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    changeset crossing the PDR's warning thresholds is re-examined for
    hidden second stories NOW — at open, splitting is cheap; over budget,
    it is expensive. The general form of this check is the
-   [`proportionality`](../../../cognition/proportionality/SKILL-CANONICAL.md) gate's SCOPE
+   [`proportionality`](../../../../.agent/skills/cognition/proportionality/SKILL-CANONICAL.md) gate's SCOPE
    axis; run it here when the changeset's size is genuinely in question,
    and note that its LEVEL axis also applies at open — a question standing
    owner word already answers is not an escalation.

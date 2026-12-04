@@ -1,6 +1,6 @@
 # PR Lifecycle: the review-round state machine
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when a review round opens, settles or is skipped, and before any re-request of a reviewer.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when a review round opens, settles or is skipped, and before any re-request of a reviewer.
 
 ## The review-round state machine (single definition)
 
@@ -9,7 +9,7 @@ here, once; the phases reference it. Amendments land in this section, never
 as phase-local restatements.
 
 **Response pricing — the intake contract
-([PDR-140](../../../../practice-core/decision-records/PDR-140-review-response-pricing.md),
+([PDR-140](../../../../.agent/practice-core/decision-records/PDR-140-review-response-pricing.md),
 owner-ratified 2026-08-31; prose-class changesets).** Before the first
 review wave, the pull request description's §Scope — the shepherd's
 opening working notes in PDR-140 clause 3's sense, and the one surface
@@ -17,7 +17,7 @@ every reviewer reads — declares the intake contract:
 artefact class, next verification point, the worthiness-bar reading
 that follows from those two, and the settlement-push budget. Thereafter
 triage per PDR-140 and
-[`review-feedback-defaults-to-triage`](../../../../rules/review-feedback-defaults-to-triage.md)
+[`review-feedback-defaults-to-triage`](../../../../.agent/rules/review-feedback-defaults-to-triage.md)
 (on mixed changesets, the prose findings take this contract; code
 findings keep the machine's existing behaviour):
 disposition-and-route (with the durable ledger write) or

@@ -115,7 +115,7 @@ root from recursive commands — where it is missing, add
 
 The tier sets the **proof**. A second classification, made in the same step,
 sets the **sign-off**: the four classes of
-[`production-change-sign-off`](../../../rules/production-change-sign-off.md), by
+[`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md), by
 what the bump does to the user-facing apps. The two are independent. A
 type-neutral lint tool is class A and merges by the ordinary path. A
 product-runtime patch is class B and names its proof in the pull request. A
@@ -154,7 +154,7 @@ keyed on it. For a build-tool bump the proof is the task input sets from
 change what every task hashes while the build stays green.
 
 A change to what a production SDK collects or sends is classified under
-[`production-change-sign-off`](../../../rules/production-change-sign-off.md)
+[`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md)
 before its pull request is marked ready, however small the version step. A
 privacy or redaction claim about such a change is tested on the emitted
 payload with a real value in it; resolved options do not show what is sent.

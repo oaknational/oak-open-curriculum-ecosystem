@@ -1,6 +1,6 @@
 # PR Lifecycle: the watch
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when waiting on checks or reviewers.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when waiting on checks or reviewers.
 
 ## Phase 5 — Wait without burning budget: the SUPERVISED terminal-condition watch
 

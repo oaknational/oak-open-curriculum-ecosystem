@@ -1,6 +1,6 @@
 # PR Lifecycle: after every push
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every push to an open pull request.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after every push to an open pull request.
 
 ## Phase 6 — After EVERY push, re-fetch; resolve only what is settled
 
@@ -93,7 +93,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every
   trigger fires: **STOP
   fix-pushing.** Step back and run concept exploration over the FULL finding
   corpus for the shared generator, paired with the
-  [`proportionality`](../../../cognition/proportionality/SKILL-CANONICAL.md) gate over the PR
+  [`proportionality`](../../../../.agent/skills/cognition/proportionality/SKILL-CANONICAL.md) gate over the PR
   itself — the exploration finds the generator, the gate asks whether the
   changeset, the review instrument, or the seat answering is the wrong size,
   which is the question a corpus read alone does not pose. Fix the CLASS in

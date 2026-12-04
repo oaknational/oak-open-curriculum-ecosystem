@@ -142,6 +142,7 @@ function seedFiles(): Map<string, string> {
     [`${REPO}/.agent/skills/planning/user-value/logs/use.jsonl`, '{"how":"call"}\n'],
     [`${REPO}/.claude/skills/oak-user-value/SKILL.md`, ADAPTER],
     [`${REPO}/.claude/skills/oak-user-value/references/value-model.md`, '# Value model\n'],
+    [`${REPO}/.agent/skills/planning/user-value/references/value-model.md`, '# Value model\n'],
     [`${REPO}/.agent/skills/planning/plan/SKILL-CANONICAL.md`, PLAN_CANONICAL],
     [`${REPO}/.claude/skills/oak-plan/SKILL.md`, PLAN_ADAPTER],
     [`${SCAFFOLD}/out/trace.jsonl`, TRACE],

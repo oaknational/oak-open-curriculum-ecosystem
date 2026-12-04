@@ -1,12 +1,12 @@
 # PR Lifecycle: merge-ready and the merge
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before calling a pull request ready, and at the merge.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before calling a pull request ready, and at the merge.
 
 ## Phase 7 — Merge-ready is a declaration with a gate
 
 **The sign-off class comes first.** Everything below is the ordinary merge
 path, and it is sufficient for class A and class B changes only
-([`production-change-sign-off`](../../../../rules/production-change-sign-off.md)).
+([`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md)).
 A class C change (a trust, privacy or request-path boundary) also needs a
 specialist review and the owner's explicit go-ahead for that pull request,
 asked by question prompt and recorded on the pull request. The merge tool

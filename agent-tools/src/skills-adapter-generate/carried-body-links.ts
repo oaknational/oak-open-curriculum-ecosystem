@@ -31,6 +31,11 @@
  * text for the same reason. Both are named bounds, not silent ones: the
  * re-pointed link still names the file the canonical named.
  *
+ * A supporting file carried beside the adapter has its links re-pointed by
+ * the same reading (`carried-file-links.ts`), through
+ * {@link repointRelativeLinks}: it gives its own two directories and says
+ * where each linked file sits for the adapter's reader.
+ *
  * Pure: both directories are repository-relative POSIX paths, and nothing
  * here reads the filesystem. Whether a target exists is not this module's
  * question. A test that asks it reads the same links through
@@ -52,7 +57,25 @@ export interface CarriedBody {
   readonly adapterDir: string;
 }
 
-type LinkDirectories = Pick<CarriedBody, 'canonicalDir' | 'adapterDir'>;
+/**
+ * Where the file a link names sits for the adapter's reader.
+ *
+ * @param resolved - The file the link names where it was written, relative to the repository root, POSIX form, no trailing slash.
+ * @returns The repository path the link must name; nothing when the link stays as written.
+ */
+export type LinkPlacement = (resolved: string) => string | undefined;
+
+/** A markdown text, the directory its links were written from, and the one they are written again for. */
+export interface RelocatedText {
+  readonly text: string;
+  /** The directory the text's links were written from, relative to the repository root, POSIX form. */
+  readonly fromDir: string;
+  /** The directory the text now sits in, relative to the repository root, POSIX form. */
+  readonly toDir: string;
+  readonly placeOf: LinkPlacement;
+}
+
+type LinkDirectories = Omit<RelocatedText, 'text'>;
 
 /** A URI scheme at the start of a link target (`mailto:`, `https:`), which the shared relative-path test only sees when `//` follows. */
 const SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*:/u;
@@ -103,11 +126,15 @@ function mapDestination(destination: string, map: TargetMap): string | undefined
 /** One relative link target as the adapter must write it, or nothing when it is left as written. */
 function repointedTarget(target: string, directories: LinkDirectories): string | undefined {
   const { path, fragment } = splitFragment(target);
-  const resolved = posix.normalize(posix.join(directories.canonicalDir, path));
+  const resolved = posix.normalize(posix.join(directories.fromDir, path));
   if (resolved === '..' || resolved.startsWith('../')) {
     return undefined;
   }
-  const fromAdapter = posix.relative(directories.adapterDir, resolved);
+  const placed = directories.placeOf(resolved.replace(/\/$/u, ''));
+  if (placed === undefined) {
+    return undefined;
+  }
+  const fromAdapter = posix.relative(directories.toDir, placed);
   const directoryMark = path.endsWith('/') ? '/' : '';
   return `${fromAdapter === '' ? '.' : fromAdapter}${directoryMark}${fragment}`;
 }
@@ -176,6 +203,23 @@ export function relativeLinkTargets(text: string): readonly string[] {
  * ```
  */
 export function repointCarriedBodyLinks(carried: CarriedBody): string {
-  const repoint: TargetMap = (target) => repointedTarget(target, carried);
-  return mapLinesOutsideFences(carried.body, (line) => mapLine(line, repoint)).join('\n');
+  return repointRelativeLinks({
+    text: carried.body,
+    fromDir: carried.canonicalDir,
+    toDir: carried.adapterDir,
+    placeOf: (resolved) => resolved,
+  });
+}
+
+/**
+ * Re-point a relocated markdown text's relative links: each is resolved
+ * from the directory it was written in, placed, and written again as the
+ * path from the directory the text now sits in.
+ *
+ * @param relocated - The text, its two directories, and where each linked file sits for the reader.
+ * @returns The text with its relative links re-pointed; every other byte as written.
+ */
+export function repointRelativeLinks(relocated: RelocatedText): string {
+  const repoint: TargetMap = (target) => repointedTarget(target, relocated);
+  return mapLinesOutsideFences(relocated.text, (line) => mapLine(line, repoint)).join('\n');
 }

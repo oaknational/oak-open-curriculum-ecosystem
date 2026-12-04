@@ -1,6 +1,6 @@
 # PR Lifecycle: after the merge
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after a pull request has merged.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after a pull request has merged.
 
 ## Phase 8 — After merge
 

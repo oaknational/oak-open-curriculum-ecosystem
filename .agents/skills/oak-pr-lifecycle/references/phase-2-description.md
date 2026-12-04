@@ -1,6 +1,6 @@
 # PR Lifecycle: the description
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when opening a pull request, and whenever its title or description is written or changed.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when opening a pull request, and whenever its title or description is written or changed.
 
 ## Phase 2 — Open with a reviewer-facing description
 
@@ -23,7 +23,7 @@ PR; a clone whose config states none adds none, and there the step is by hand.
 
 The description states the change's sign-off class, with its reason in one
 sentence, per
-[`production-change-sign-off`](../../../../rules/production-change-sign-off.md):
+[`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md):
 A (no production effect), B (a production code path with no intended change
 in behaviour, its proof named), C (a trust, privacy or request-path boundary)
 or D (a major version or rewrite on a production path, which is a ticket and
@@ -192,7 +192,7 @@ actually present**:
   one decision, each cure drawing the next.
   A changeset that lands a corrected direction (an owner ruling that renames a category,
   withdraws a shape or reverses a reading) opens its pass with the two-list sweep of
-  [`no-tombstones-for-removed-ideas`](../../../../rules/no-tombstones-for-removed-ideas.md)
+  [`no-tombstones-for-removed-ideas`](../../../../.agent/rules/no-tombstones-for-removed-ideas.md)
   §Corrected Directions, run estate-wide by the OLD name before any verifier reads: every hit
   is residue to re-true or a fact to harvest, and the sweep's range is the whole estate.
   Worked instance, 2026-09-20: the no-IO test invariant's landing searched

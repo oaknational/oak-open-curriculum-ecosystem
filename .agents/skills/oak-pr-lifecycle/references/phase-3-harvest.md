@@ -1,6 +1,6 @@
 # PR Lifecycle: harvesting feedback
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this each time review feedback is read.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this each time review feedback is read.
 
 ## Phase 3 — Harvest EVERY feedback surface (the step most often botched)
 

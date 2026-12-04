@@ -331,10 +331,15 @@ prefix without re-authoring canonical content.
 
 Some platforms add the activated-skill directory to their access-grant
 set on activation. Canonical supporting files reach adapter copies via
-the bytewise copy, so activation always sees the supporting files in
-the activated directory. Edits to supporting files happen at canonical
+the generator's copy (bytewise, except that a markdown file's relative
+links are re-pointed to resolve from the adapter's directory), so
+activation always sees the supporting files in the activated directory.
+Edits to supporting files happen at canonical
 and propagate via the generator; the same file's adapter copy is
-re-emitted bytewise on the next generator run. Validators detect and
+re-emitted the same way on the next generator run. (The exception for a
+markdown file's relative links is an amendment of 2026-12-04, approved by
+the owner the same day: a carried reference sits at a different depth from
+its canonical, so its links as written resolved nowhere.) Validators detect and
 fail on drift between canonical and adapters.
 
 ## Notes
