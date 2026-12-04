@@ -79,7 +79,7 @@ The practice-index carries navigable links to the local repo's:
 - **Directives** — `AGENT.md`, `principles.md`, etc.
 - **Architectural decisions** — ADRs referenced by `practice.md`
 - **Tools and workflows** — commands, skills, rules
-- **Artefact directories** — `.agent/`, `.cursor/`, `docs/`
+- **Artefact directories** — `.agent/`, `.claude/`, `docs/`
 - **Live coordination state** — collaboration-state directories such as
   shared logs, active claims, advisory commit queue, closed claim history,
   decision threads, sidebars, joint decisions, and escalations

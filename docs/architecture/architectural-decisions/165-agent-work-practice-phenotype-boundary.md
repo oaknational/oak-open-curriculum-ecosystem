@@ -45,7 +45,7 @@ implementation surfaces relate to the portable memotype.
 | `.agent/state/collaboration/`                                                 | Local operational state instance for Practice collaboration protocols.          |
 | `.agent/memory/operational/` and `.agent/memory/executive/`                   | Local continuity, routing, and evidence surfaces.                               |
 | `agent-tools/`                                                                | Optional TypeScript implementation of Practice-operational tooling.             |
-| `.cursor/`, `.claude/`, `.gemini/`, `.agents/`, `.codex/`                     | Platform adapters, activation metadata, hooks, and local project configuration. |
+| `.claude/`, `.agents/`, `.codex/`                                             | Platform adapters, activation metadata, hooks, and local project configuration. |
 | `.agent/plans/`                                                               | Execution tracking and plan state, not permanent doctrine.                      |
 
 When an agent-work behaviour changes, route the change by substance:
