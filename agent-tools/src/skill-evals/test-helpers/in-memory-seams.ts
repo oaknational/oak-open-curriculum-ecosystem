@@ -112,7 +112,7 @@ function runnerResultFor(caseGlob: string): string {
   });
 }
 
-/** The seed files: a skill with one case and one trigger example, its adapter, a second skill, an old result, a trace. */
+/** The seed files: a skill with one case and one trigger example, its adapter, a second skill, an old result, a use log, a trace. */
 function seedFiles(): Map<string, string> {
   return new Map<string, string>([
     [
@@ -123,6 +123,7 @@ function seedFiles(): Map<string, string> {
     [`${REPO}/.agent/skills/planning/user-value/evals/trigger-validation.json`, triggers],
     [`${REPO}/.agent/skills/planning/user-value/SKILL-CANONICAL.md`, CANONICAL],
     [`${REPO}/.agent/skills/planning/user-value/evals/results/old/manifest.json`, '{}'],
+    [`${REPO}/.agent/skills/planning/user-value/logs/use.jsonl`, '{"how":"call"}\n'],
     [`${REPO}/.claude/skills/oak-user-value/SKILL.md`, ADAPTER],
     [`${REPO}/.claude/skills/oak-user-value/references/value-model.md`, '# Value model\n'],
     [`${REPO}/.agent/skills/planning/plan/SKILL-CANONICAL.md`, PLAN_CANONICAL],

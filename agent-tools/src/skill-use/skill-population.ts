@@ -1,0 +1,123 @@
+/**
+ * The skills that exist now, and how a session record refers to one.
+ *
+ * @remarks
+ * A record names a skill in two ways. A name the owner typed or the agent
+ * called carries the estate's adapter prefix (`<prefix><id>`). A path names it
+ * by a folder: below a skills root (`.agent/skills/`, `.agents/skills/` or
+ * `.claude/skills/`) the first path segment that is a current skill's leaf id,
+ * with or without the prefix, is that skill, whatever folders stand before it.
+ * A skill keeps its leaf id when it moves between concerns, so a path written
+ * before a move still names it; leaf ids are unique across the estate.
+ *
+ * Paths are matched by their segments in the text. Nothing here builds a
+ * filesystem path from what a record says.
+ *
+ * @packageDocumentation
+ */
+
+/** One current skill: its leaf id and its folder below the skills root. */
+export interface SkillRef {
+  readonly id: string;
+  readonly relativeDir: string;
+}
+
+/** The current skills and the prefix their adapters carry. */
+export interface SkillPopulation {
+  readonly prefix: string;
+  /** The current leaf ids. */
+  readonly ids: ReadonlySet<string>;
+}
+
+/** What a typed or called name refers to. */
+export type NamedSkill =
+  | { readonly kind: 'skill'; readonly id: string }
+  /** A name that carries the prefix and names no current skill: one renamed or removed, or a mistyping. */
+  | { readonly kind: 'not-a-skill-now'; readonly name: string }
+  /** A name without the prefix, or a plugin's (`<plugin>:<skill>`): another estate's skill, or a built-in command. */
+  | { readonly kind: 'other' };
+
+/** What stands between a plugin's name and its skill's in a plugin skill's name. */
+const PLUGIN_SEPARATOR = ':';
+
+/**
+ * The population a scan reads names and paths against.
+ *
+ * @param prefix - The prefix the estate's adapters carry, such as `oak-`.
+ * @param skills - The current skills.
+ * @returns The population.
+ */
+export function skillPopulation(prefix: string, skills: readonly SkillRef[]): SkillPopulation {
+  return { prefix, ids: new Set(skills.map((skill) => skill.id)) };
+}
+
+/**
+ * What a typed or called name refers to.
+ *
+ * @param population - The current skills.
+ * @param name - A command name without its slash, or a called skill's name.
+ * @returns The skill, the name when it carries the prefix and is no skill
+ *   now, or `other` for a name without the prefix and for a plugin's skill,
+ *   whose plugin may itself be named with the prefix.
+ */
+export function skillNamed(population: SkillPopulation, name: string): NamedSkill {
+  if (population.prefix.length === 0 || !name.startsWith(population.prefix)) {
+    return { kind: 'other' };
+  }
+  if (name.includes(PLUGIN_SEPARATOR)) {
+    return { kind: 'other' };
+  }
+  const id = name.slice(population.prefix.length);
+  return population.ids.has(id) ? { kind: 'skill', id } : { kind: 'not-a-skill-now', name };
+}
+
+/**
+ * A skills root that starts a path segment, and the path below it: up to
+ * white space, a quote or a shell operator.
+ */
+const PATH_BELOW_SKILLS_ROOT = /(?<!\w)\.(?:agents|agent|claude)\/skills\/([^\s"'`|;&<>()]*)/gu;
+
+/** The folders inside a skill's folder that record its evaluation and its use, and are no part of its text. */
+const NOT_SKILL_TEXT: ReadonlySet<string> = new Set(['evals', 'logs']);
+
+/**
+ * The skills whose folders the paths in a text point into.
+ *
+ * @param population - The current skills.
+ * @param text - A file path, or a shell command that may hold several.
+ * @returns Each skill's id once, in the order met. A path into a skill's
+ *   `evals` or `logs` folder is not a path into the skill.
+ */
+export function skillsInPaths(population: SkillPopulation, text: string): readonly string[] {
+  const found = new Set<string>();
+  for (const match of text.matchAll(PATH_BELOW_SKILLS_ROOT)) {
+    const id = skillInSegments(population, (match[1] ?? '').split('/'));
+    if (id !== undefined) {
+      found.add(id);
+    }
+  }
+  return [...found];
+}
+
+/** The skill the first naming segment names, unless the segment after it is not skill text. */
+function skillInSegments(
+  population: SkillPopulation,
+  segments: readonly string[],
+): string | undefined {
+  for (const [index, segment] of segments.entries()) {
+    const id = skillOfSegment(population, segment);
+    if (id !== undefined) {
+      return NOT_SKILL_TEXT.has(segments[index + 1] ?? '') ? undefined : id;
+    }
+  }
+  return undefined;
+}
+
+/** The skill a whole path segment names: its leaf id, bare or carrying the prefix. */
+function skillOfSegment(population: SkillPopulation, segment: string): string | undefined {
+  if (population.ids.has(segment)) {
+    return segment;
+  }
+  const named = skillNamed(population, segment);
+  return named.kind === 'skill' ? named.id : undefined;
+}

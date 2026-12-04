@@ -14,6 +14,9 @@
  * folder is the one exception: it holds documents several skills share, so
  * its files are neither discovered nor skipped, and a canonical placed
  * inside it (the folder itself or up to two levels below) is skipped loudly.
+ * A folder that holds only a retired skill's use log (`logs/`, which git
+ * ignores) is neither discovered nor skipped either: it holds nothing a
+ * harness could summon and nothing an author needs to fix.
  *
  * The frontmatter CONTRACT — the Agent Skills schema, what it strips, and
  * the spec-portable slice both adapter surfaces carry — lives in
@@ -30,7 +33,11 @@ import {
   type CanonicalFrontmatter,
   type FrontmatterRead,
 } from './canonical-frontmatter.js';
-import { SHARED_REFERENCES_DIRECTORY, walkSkillTree } from './skill-tree-walk.js';
+import {
+  SHARED_REFERENCES_DIRECTORY,
+  walkSkillTree,
+  type SkillTreeProbe,
+} from './skill-tree-walk.js';
 
 export const CANONICAL_FILENAME = 'SKILL-CANONICAL.md';
 
@@ -49,6 +56,10 @@ export interface ParsedCanonical {
 export interface DiscoveryFs {
   readFileOrUndefined(path: string): Promise<string | undefined>;
   listSubdirectoryNames(path: string): Promise<readonly string[]>;
+  /** Whether the directory directly holds any entry that is not a directory;
+   * `true` when it cannot be listed, so an unreadable directory is never
+   * taken for a retired skill's log. */
+  holdsAnyFile(path: string): Promise<boolean>;
 }
 
 /**
@@ -90,6 +101,14 @@ const realDiscoveryFs: DiscoveryFs = {
     }
     return dirents.filter((dirent) => dirent.isDirectory()).map((dirent) => dirent.name);
   },
+  async holdsAnyFile(path) {
+    try {
+      const dirents = await readdir(path, { withFileTypes: true });
+      return dirents.some((dirent) => !dirent.isDirectory());
+    } catch {
+      return true;
+    }
+  },
 };
 
 /**
@@ -108,43 +127,48 @@ export async function discoverCanonicals(
   // three-tier shape); this consumer parses frontmatter and reports skips.
   // A directory whose canonical file exists but fails parsing reaches
   // onCanonical and is skipped there — the walker only probes presence.
-  await walkSkillTree(
-    {
-      listChildDirectories: (relativeDir) =>
-        fs.listSubdirectoryNames(join(canonicalsRoot, relativeDir)),
-      hasCanonical: async (relativeDir) =>
-        (await fs.readFileOrUndefined(join(canonicalsRoot, relativeDir, CANONICAL_FILENAME))) !==
-        undefined,
+  await walkSkillTree(probeOver(canonicalsRoot, fs), {
+    async onCanonical(relativeDir) {
+      const parsed = await parseCanonicalAt(canonicalsRoot, relativeDir, fs);
+      if (parsed.ok) {
+        canonicals.push(parsed.value);
+      } else {
+        // The reason rides the skipped entry so the CLI names the field
+        // that refused, not merely the directory: for a conforming file
+        // with one mistyped value, "no readable canonical" is false.
+        skipped.push({ relativeDir, reason: parsed.error });
+      }
     },
-    {
-      async onCanonical(relativeDir) {
-        const parsed = await parseCanonicalAt(canonicalsRoot, relativeDir, fs);
-        if (parsed.ok) {
-          canonicals.push(parsed.value);
-        } else {
-          // The reason rides the skipped entry so the CLI names the field
-          // that refused, not merely the directory: for a conforming file
-          // with one mistyped value, "no readable canonical" is false.
-          skipped.push({ relativeDir, reason: parsed.error });
-        }
-      },
-      onDeadEnd(relativeDir) {
-        // "no READABLE canonical", not "no canonical": `hasCanonical` reads
-        // through `readFileOrUndefined`, which collapses every error —
-        // EACCES included — to `undefined`, so a present-but-unreadable
-        // file lands here too and asserting absence would be false.
-        skipped.push({
-          relativeDir,
-          reason: `no readable ${CANONICAL_FILENAME} at any ratified tier`,
-        });
-      },
-      onMisplacedCanonical(relativeDir) {
-        skipped.push(misplacedInSharedReferences(relativeDir));
-      },
+    onDeadEnd(relativeDir) {
+      // "no READABLE canonical", not "no canonical": `hasCanonical` reads
+      // through `readFileOrUndefined`, which collapses every error —
+      // EACCES included — to `undefined`, so a present-but-unreadable
+      // file lands here too and asserting absence would be false.
+      skipped.push({
+        relativeDir,
+        reason: `no readable ${CANONICAL_FILENAME} at any ratified tier`,
+      });
     },
-  );
+    // A retired skill's use log: no skill, and nothing to report (git ignores it).
+    onRetiredLog: () => undefined,
+    onMisplacedCanonical(relativeDir) {
+      skipped.push(misplacedInSharedReferences(relativeDir));
+    },
+  });
 
   return { canonicals, skipped, duplicates: duplicateLeafIds(canonicals) };
+}
+
+/** The walker's probe over the discovery seam, rooted at the skills root. */
+function probeOver(canonicalsRoot: string, fs: DiscoveryFs): SkillTreeProbe {
+  return {
+    listChildDirectories: (relativeDir) =>
+      fs.listSubdirectoryNames(join(canonicalsRoot, relativeDir)),
+    hasCanonical: async (relativeDir) =>
+      (await fs.readFileOrUndefined(join(canonicalsRoot, relativeDir, CANONICAL_FILENAME))) !==
+      undefined,
+    holdsAnyFile: (relativeDir) => fs.holdsAnyFile(join(canonicalsRoot, relativeDir)),
+  };
 }
 
 /** The skip for a canonical found inside the shared references folder. */

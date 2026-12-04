@@ -18,11 +18,13 @@ import {
   runSkillEvalsTopic,
 } from './agent-tools-cli-topics.js';
 import { runArcMetricsTopic } from './arc-metrics-topic.js';
+import { runSkillUseTopic } from './skill-use-topic.js';
 import type {
   AgentToolsCliInput,
   AgentToolsCliResult,
   AgentToolsEnvironment,
 } from './agent-tools-cli-types.js';
+import { usage } from './agent-tools-cli-usage.js';
 import { runCollaborationStateCli } from '../collaboration-state/cli.js';
 import { productionCollaborationStateRuntime } from '../collaboration-state/cli-runtime.js';
 
@@ -138,6 +140,7 @@ const UNIFORM_TOPIC_HANDLERS: Readonly<Record<string, UniformTopicHandler>> = {
   'pr-watch': runPrWatchTopic,
   'review-cost': runReviewCostTopic,
   'skill-evals': runSkillEvalsTopic,
+  'skill-use': runSkillUseTopic,
   spawn: runSpawnTopic,
 };
 
@@ -222,27 +225,4 @@ function logLifecycle(
       ...(exitCode === undefined ? {} : { exit_code: exitCode }),
     })}\n`,
   );
-}
-
-function usage(): string {
-  return [
-    'Usage: agent-tools <topic> [action] [options]',
-    '',
-    'Topics:',
-    '  agent-identity',
-    '  arc-metrics',
-    '  collaboration-state',
-    '  commit-queue',
-    '  branch-touched-files',
-    '  context-cost',
-    '  coordination',
-    '  session-metadata',
-    '  codex-exec',
-    '  merge-bot',
-    '  pr',
-    '  pr-watch',
-    '  review-cost',
-    '  skill-evals',
-    '  spawn',
-  ].join('\n');
 }

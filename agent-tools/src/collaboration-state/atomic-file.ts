@@ -3,7 +3,8 @@ import { link, open, rename, rm } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 export interface AtomicFileSystem {
-  readonly writeSyncedFile: (filePath: string, text: string) => Promise<void>;
+  /** `mode`, when given, is the mode the file is created with; otherwise the platform's default applies. */
+  readonly writeSyncedFile: (filePath: string, text: string, mode?: number) => Promise<void>;
   readonly link: (existingPath: string, newPath: string) => Promise<void>;
   readonly rename: (oldPath: string, newPath: string) => Promise<void>;
   readonly remove: (path: string) => Promise<void>;
@@ -46,10 +47,16 @@ function nodeAtomicFileSystem(): AtomicFileSystem {
   };
 }
 
+interface AtomicWriteOptions {
+  readonly exclusiveCreate?: boolean;
+  /** The mode the file is created with, so its text is never readable under a wider one; omitted, the platform's default applies. */
+  readonly mode?: number;
+}
+
 type AtomicTextWriter = (
   filePath: string,
   text: string,
-  options?: { readonly exclusiveCreate?: boolean },
+  options?: AtomicWriteOptions,
 ) => Promise<void>;
 
 export const writeTextAtomically: AtomicTextWriter = atomicTextWriter(nodeAtomicFileSystem());
@@ -58,11 +65,13 @@ export function atomicTextWriter(fileSystem: AtomicFileSystem): AtomicTextWriter
   return async (
     filePath: string,
     text: string,
-    options: { readonly exclusiveCreate?: boolean } = {},
+    options: AtomicWriteOptions = {},
   ): Promise<void> => {
     const tmpPath = `${filePath}.tmp-${randomUUID()}`;
     try {
-      await fileSystem.writeSyncedFile(tmpPath, text);
+      await (options.mode === undefined
+        ? fileSystem.writeSyncedFile(tmpPath, text)
+        : fileSystem.writeSyncedFile(tmpPath, text, options.mode));
       if (options.exclusiveCreate === true) {
         await fileSystem.link(tmpPath, filePath);
         await fileSystem.remove(tmpPath).catch(() => undefined);
@@ -77,8 +86,8 @@ export function atomicTextWriter(fileSystem: AtomicFileSystem): AtomicTextWriter
   };
 }
 
-async function writeSyncedFile(filePath: string, text: string): Promise<void> {
-  const file = await open(filePath, 'wx');
+async function writeSyncedFile(filePath: string, text: string, mode?: number): Promise<void> {
+  const file = await open(filePath, 'wx', mode);
   try {
     await file.writeFile(text);
     await file.sync();

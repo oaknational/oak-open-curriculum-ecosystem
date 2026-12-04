@@ -2,6 +2,8 @@ import { posix } from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { SKILL_LOGS_DIRECTORY } from '../skills-adapter-generate/skill-tree-walk.js';
+
 import type { SkillSelection } from './args.js';
 import { parseSkillEvalsFixture, parseTriggerValidation } from './fixture.js';
 import type { ManifestFile } from './manifest.js';
@@ -41,6 +43,13 @@ export interface LoadedSuite {
 
 /** Previous runs' evidence under the canonical directory, left out of the version hashes. */
 export const RESULTS_PREFIX = 'evals/results/';
+
+/**
+ * The machine-local log of the skill's use under the canonical directory,
+ * left out of the version hashes: it records what happened to the skill and
+ * is no part of it, and git ignores it.
+ */
+export const USE_LOG_PREFIX = `${SKILL_LOGS_DIRECTORY}/`;
 
 /** The skill directory as a normalised POSIX path relative to the repository root: no `./`, no trailing `/` (normalize leaves at most one). */
 function normalisedSkillDir(skill: string): string {
@@ -176,11 +185,11 @@ export function hashPaths(
       );
 }
 
-/** Every regular file below `dir` with the blob id git gives it, paths under `exclude` left out. */
+/** Every regular file below `dir` with the blob id git gives it, paths under any of the `excluded` prefixes left out. */
 export function hashDirectory(
   dir: string,
   seams: SkillEvalsSeams,
-  exclude: string,
+  excluded: readonly string[],
 ): Result<readonly ManifestFile[], Error> {
   const listed = seams.listFiles(dir);
   if (!listed.ok) {
@@ -188,7 +197,7 @@ export function hashDirectory(
   }
   return hashPaths(
     dir,
-    listed.value.filter((path) => !path.startsWith(exclude)),
+    listed.value.filter((path) => !excluded.some((prefix) => path.startsWith(prefix))),
     seams,
   );
 }

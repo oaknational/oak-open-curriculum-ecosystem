@@ -32,6 +32,7 @@ domain-specific flows:
 - `branch-touched-files`: report the files touched by a branch against a base ref.
 - `context-cost`: estimate chars/4 token cost for an arbitrary fileset from repeatable glob inputs.
 - `arc-metrics`: measure an arc from the vendor's session transcripts — active hours against a named gap threshold, model calls and tokens counted once per API message id, median context per call (per session only), compactions, usage-limit stalls, and owner messages read from the transcript's own attribution (the owner's turns, and the messages a running turn absorbed) with the excluded count reported beside them. It measures the main sessions' transcripts; the sub-agent transcripts the vendor nests under each session are not counted.
+- `skill-use`: keep each skill's use log from the vendor's session records. `harvest` reads the record of every session launched inside the primary checkout (in it or in a worktree below it, with the sessions' sub-agent records; a session launched anywhere else is passed over and counted) and brings `.agent/skills/<skill>/logs/use.jsonl` in the primary checkout up to date: one line per use (the owner typing or mentioning the command, the agent calling the skill, an agent reading its text or running a shell command over it), holding times, session keys and skill names, never prompt text. A session's key is the first 8 characters of its id: a log knows a session by that prefix alone. The logs are machine-local and git ignores them; `harvest` refuses to write one git does not ignore. `report` counts what the logs hold, skill by skill.
 - `claude-agent-ops`: monitor background agents, inspect logs, diff worktrees, run preflight checks, and run a summary-first health probe for agent infrastructure drift.
 - `cursor-session-from-claude-session`: find/inspect Claude sessions and generate Cursor takeover bundles with an explicit reintegration contract.
 - `codex-reviewer-resolve`: resolve a repo-local Codex reviewer adapter to the exact `.codex` and canonical `.agent` files that should ground a review.
@@ -62,6 +63,8 @@ pnpm agent-tools agent-identity --seed example-session-id-001 --format display
 pnpm agent-tools collaboration-state identity preflight --platform codex --model GPT-5
 pnpm agent-tools context-cost --glob '.agent/rules/*.md'
 pnpm agent-tools arc-metrics --vendor claude --json
+pnpm agent-tools skill-use harvest --dry-run
+pnpm agent-tools skill-use report --since 2026-11-01
 pnpm agent-tools merge-bot pull-request comment --pr 42 --body-file /tmp/reply.md
 pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow upstream-carrier.yml
 pnpm agent-tools:claude-agent-ops status

@@ -4,7 +4,23 @@
  * second consumer, 2026-08-10): flat (`<id>/`), concern member
  * (`<concern>/<id>/`), and domain member (`<concern>/<domain>/<id>/`,
  * owner-ruled 2026-08-10). The tree closes at three tiers — a directory
- * with no canonical at the third tier is a dead end whatever it contains.
+ * with no canonical at the third tier is a dead end whatever it contains,
+ * with the one exception below.
+ *
+ * A directory that holds nothing but the use log's directory (`logs/`) — no
+ * canonical, no other child directory and no file of any kind — is a retired
+ * skill's log: the skill was renamed or removed and the machine-local record
+ * of its use stayed behind. It is reported through `onRetiredLog` and is not
+ * a dead end, at any tier, the third included. Any file beside the log makes
+ * the directory itself a dead end, and the walk does not go on into the log:
+ * every live skill's folder holds a log, so a skill whose canonical is
+ * deleted, misnamed or unreadable still holds its other files and must fail
+ * as loudly as it did before logs existed. To
+ * tell, the walk reads the child directory names of a third-tier directory;
+ * it still walks into none of them. The name is therefore reserved under the
+ * skills root: a concern whose only member was a skill called `logs` would
+ * be read as a retired log. Git ignores `logs/` throughout this repository,
+ * so such a skill could not be tracked here in any case.
  *
  * One root entry is not a skill and not a concern: the shared references
  * folder (`references/`), which holds documents that several skills read.
@@ -28,6 +44,13 @@ export interface SkillTreeProbe {
   listChildDirectories(relativeDir: string): Promise<readonly string[]>;
   /** Whether `<skills-root>/<relativeDir>/SKILL-CANONICAL.md` is present. */
   hasCanonical(relativeDir: string): Promise<boolean>;
+  /**
+   * Whether `<skills-root>/<relativeDir>` directly holds any entry that is
+   * not a directory: a regular file, a link, anything. Asked only of a
+   * directory with no canonical whose one child directory is the use log. A
+   * probe that cannot tell answers `true`, which keeps the dead end.
+   */
+  holdsAnyFile(relativeDir: string): Promise<boolean>;
 }
 
 export interface SkillTreeHandlers {
@@ -35,8 +58,12 @@ export interface SkillTreeHandlers {
    * that judgment is the consumer's). */
   onCanonical(relativeDir: string): Promise<void> | void;
   /** A directory with no canonical and nowhere left to walk: empty, or at
-   * the closed third tier (a deeper level is never inspected). */
+   * the closed third tier (a deeper level is never walked). */
   onDeadEnd?(relativeDir: string): Promise<void> | void;
+  /** A directory that holds nothing but the use log's directory: what a
+   * renamed or removed skill leaves behind. A consumer that omits this
+   * handler ignores it. */
+  onRetiredLog?(relativeDir: string): Promise<void> | void;
   /** A directory inside the shared references folder (the folder itself,
    * or up to two levels below it) that carries a canonical file: a skill
    * no harness will load. A consumer that omits this handler ignores it. */
@@ -45,6 +72,9 @@ export interface SkillTreeHandlers {
 
 /** The root entry under the skills root that holds shared documents, not skills. */
 export const SHARED_REFERENCES_DIRECTORY = 'references';
+
+/** The directory inside a skill's folder that holds the machine-local log of its use. */
+export const SKILL_LOGS_DIRECTORY = 'logs';
 
 const MAX_TIER = 3;
 
@@ -79,16 +109,38 @@ async function walkNode(
     await handlers.onCanonical(relativeDir);
     return;
   }
-  if (tier >= MAX_TIER) {
-    await handlers.onDeadEnd?.(relativeDir);
+  const children = await probe.listChildDirectories(relativeDir);
+  if (holdsOnlyTheUseLog(children)) {
+    await endAtUseLog(probe, handlers, relativeDir);
     return;
   }
-  const children = await probe.listChildDirectories(relativeDir);
-  if (children.length === 0) {
+  if (tier >= MAX_TIER || children.length === 0) {
     await handlers.onDeadEnd?.(relativeDir);
     return;
   }
   for (const child of children) {
     await walkNode(probe, handlers, `${relativeDir}/${child}`, tier + 1);
   }
+}
+
+/**
+ * End the walk at a directory whose one child directory is the use log. With
+ * nothing else in it, it is a retired skill's log. With a file beside the
+ * log it is a skill with no readable canonical: a dead end, which the walk
+ * goes no further into.
+ */
+async function endAtUseLog(
+  probe: SkillTreeProbe,
+  handlers: SkillTreeHandlers,
+  relativeDir: string,
+): Promise<void> {
+  const handler = (await probe.holdsAnyFile(relativeDir))
+    ? handlers.onDeadEnd
+    : handlers.onRetiredLog;
+  await handler?.(relativeDir);
+}
+
+/** Whether a directory's child directories are exactly the use log. */
+function holdsOnlyTheUseLog(children: readonly string[]): boolean {
+  return children.length === 1 && children[0] === SKILL_LOGS_DIRECTORY;
 }

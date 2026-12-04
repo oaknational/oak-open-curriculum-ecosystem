@@ -27,6 +27,10 @@ function asDiscovery(fs: CheckerFs): DiscoveryFs {
       const listed = await fs.listSubdirectoryNames(path);
       return listed.kind === 'ok' ? [...listed.value] : [];
     },
+    async holdsAnyFile(path) {
+      const files = await fs.listFileNames(path);
+      return files.kind !== 'ok' || files.value.length > 0;
+    },
   };
 }
 
