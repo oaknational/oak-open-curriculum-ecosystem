@@ -6,6 +6,18 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-04 — a skill adapter carries its canonical body
+
+- **The change.** A skill's platform adapter is a generated copy of the canonical skill's
+  body, compared with it by a check, where it was a one-line pointer. PDR-009 states it in
+  Layer 2 and its amendment log; PDR-051's clause on adapter bodies is amended with it.
+  `practice.md`, `practice-bootstrap.md` and `practice-verification.md` say the same.
+- **Why.** A session asked for a skill often did not open the pointed-to text, and a
+  compaction put back only the pointer. The owner's ruling of 2026-12-04 is quoted in the
+  amendment.
+- **What stays.** The canonical file is the skill's one home, and an edit happens there.
+  Rules, commands and sub-agent adapters are unchanged.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-03 — the graduation skill is named `graduate`
 
 - **One name.** The skill that graduates accumulated knowledge into durable homes was

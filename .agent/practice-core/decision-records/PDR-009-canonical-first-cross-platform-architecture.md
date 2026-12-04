@@ -131,7 +131,8 @@ containing thin wrappers. A thin wrapper contains ONLY:
 
 A thin wrapper MUST NOT add substantive instructions, workflow steps,
 or logic of its own: whatever substance it carries is the canonical
-source's text, as an inline-prompt role's compared copy (below) is.
+source's text, as an inline-prompt role's compared copy and a skill
+adapter's generated copy (both below) are.
 The canonical content describes **what** to do; the wrapper describes
 **how** to invoke it on a specific platform.
 
@@ -147,6 +148,18 @@ check compares every copy with its template; a generator that writes
 the copy from the template is that check. The ~10-line red flag below
 measures what an adapter adds, so it does not count the copied block.
 
+A skill adapter carries the canonical skill's body. A platform that
+loads a skill hands the session the text of the skill's adapter, and
+puts that text back after a compaction. A pointer there hands the
+session an instruction to open another file, which it may not follow,
+and after a compaction only the pointer comes back. So the generator
+copies the body from the canonical file into the adapter, re-points
+its relative links from the adapter's directory, and marks the copy as
+generated; a check recomputes every copy byte for byte. The skill's
+one home stays the canonical file, an edit happens there, and nothing
+in the adapter is the adapter's own. The ~10-line red flag does not
+count the copied body.
+
 Concretely: a wrapper file longer than ~10 content lines (excluding
 frontmatter) is a red flag that substance has leaked into the wrapper.
 
@@ -159,8 +172,8 @@ copy with a thin wrapper.
 
 Validation must be bidirectional: every canonical artefact has the
 required adapters, and every platform adapter points back to an
-existing canonical artefact or, for an inline-prompt role, is compared
-with it. It must also validate wrapper form, not
+existing canonical artefact or, for an inline-prompt role or a skill,
+is compared with it. It must also validate wrapper form, not
 only presence. Existence-only checks allow full-content drift to hide
 inside platform directories.
 
@@ -297,7 +310,8 @@ material.
 
 **Option D (adopted) — Canonical content + thin adapters + entry
 points.** The canonical substance is the source of truth; adapters
-are pointers with activation metadata; entry points direct each
+are pointers with activation metadata, or generated copies compared
+with their source; entry points direct each
 platform to canonical material. Scales linearly in platforms; edits
 happen once; platform-specific differences (granular activation
 vs. always-on inheritance) are preserved in adapters without entangling
@@ -336,9 +350,10 @@ Layer-2 artefact types.
   artefact has the required adapters; (b) every adapter is thin
   (content-line count under the threshold; no substantive prose), or,
   for an inline-prompt role, carries exactly its template's System
-  prompt block and is compared with it; (c) every platform adapter
-  points back to an existing canonical artefact or, for an
-  inline-prompt role, is compared with it; (d) every platform's tracked
+  prompt block and is compared with it, or, for a skill, carries
+  exactly its canonical body and is compared with it; (c) every
+  platform adapter points back to an existing canonical artefact or,
+  for an inline-prompt role or a skill, is compared with it; (d) every platform's tracked
   configuration grants the permissions wrappers need to activate.
 - Cross-platform probes use platform-neutral inputs by default, or
   explicitly provide parity across the platforms they claim to verify.
@@ -359,8 +374,9 @@ Layer-2 artefact types.
 - Substantive content that is an adapter's own, in platform adapter
   directories. Policy prose, workflow steps, or decision logic that
   a wrapper adds is a contract violation; an inline-prompt role's
-  System prompt block is its template's text, copied verbatim and
-  compared with it.
+  System prompt block is its template's text, and a skill adapter's
+  body is its canonical file's text, each copied and compared with
+  its source.
 - Canonical rules that duplicate authoritative-source content rather
   than pointing at it. A canonical rule is itself a pointer layer in
   the three-layer model; its own substance should be minimal.
@@ -401,8 +417,8 @@ wrappers; they treat the wrapper as sufficient. Mitigations vary:
   load-bearing substance in the wrapper — helps when the agent
   ignores both mechanisms.
 
-The mitigations do not make wrappers thick; they remain fundamentally
-pointers with optional fallback.
+The mitigations do not make wrappers thick; a rule's or a command's
+wrapper remains fundamentally a pointer with optional fallback.
 
 ## Notes
 
@@ -436,6 +452,19 @@ hydrations, the graduation would mark this PDR as `Superseded by
 <Core section>` and retain it as provenance.
 
 ## Amendment Log
+
+### 2026-12-04 — A skill adapter carries its canonical body
+
+A scan of one estate's session records found that an owner's ask for
+a skill often left the skill's text unopened in that stretch of the
+session: the adapter was a pointer, and the session carried on without
+following it. After a compaction the platform put back the pointer and
+nothing else. The owner ruled the same day that the adapters carry
+each skill's full text ("Yes, all skills"; and, of the two supported
+platforms, "in both cases we should use the full text not pointers").
+The canonical-first decision stands: the canonical file is the skill's
+one home, the adapter is a generated copy, and a check recomputes it.
+PDR-051's clause on adapter bodies is amended with this one.
 
 ### 2026-09-29 — The inline-prompt copy is generated on this estate
 

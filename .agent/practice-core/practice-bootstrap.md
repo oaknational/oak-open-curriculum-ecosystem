@@ -53,7 +53,8 @@ Four artefact types follow the canonical-first model. Canonical content in
 activation metadata and a pointer to the canonical source. An inline-prompt
 role's adapter (PDR-009: the role cannot read files, or its bounded turns belong
 to its task) carries its template's System prompt block verbatim in place of the
-pointer.
+pointer, and a skill's adapter carries its canonical body, generated and compared
+with it (PDR-009).
 
 | Type                    | Canonical                          | Adapter contract                                                                                                                                                         |
 | ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
