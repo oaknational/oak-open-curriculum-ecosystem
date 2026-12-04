@@ -51,22 +51,28 @@ merge_class: index-narrative-tables
   `.claude/skills` and `.agents/skills` with PDR-009 and PDR-051 amended at his approval
   (1189), and the Practice narrowed to Claude Code and Codex with every Cursor and Gemini
   Practice file removed (1190; product code untouched, at his word).
-- In flight at that checkpoint: the Codex session reader, branch
-  `feat/skill-use-codex-reader`, unpushed, in a builder's worktree. Its first dry run read 180
-  sessions (55 Claude, 125 Codex) and 5,254 events. Sent back for three cures: a session key
-  taken from the random part of a Codex id (125 sessions shared 87 keys), an in-memory test of
-  the zstd path, and a merge of main. Then: one code-expert read, push, pull request, door.
-  This checkpoint's records sit on branch `chore/skills-lane-records-2026-12-04`, pushed with
-  no pull request, and are merged into the reader's branch so they ride its pull request.
-- First act after the reader lands, before the compositions: observe one real session in which
-  a full-text adapter is delivered. The session that built 1189 never received one: Claude
-  Code loads skills from the primary checkout, which stood on a main older than 1189, so
-  every skill it invoked that day arrived as a pointer (its report shows `text not read` on
-  eight skills). Until the primary checkout is on a main that holds 1189, no session gets
-  the text, and whether the platform delivers 90,000 characters of `graduate` whole is
-  unobserved. The check is one invocation and one `skill-use report`.
-- Then: the two compositions as drafts (no adapter projection, no merge door, evals that show
-  every member's text was read), and todo 1 of `skills-within-the-standard`.
+- After that checkpoint, the same day: the Codex session reader (branch
+  `feat/skill-use-codex-reader`) had one code-expert read, which found that one damaged
+  compressed record stopped every harvest and that older sub-agent records were keyed as their
+  own session; both are cured, with the reader's limits stated in `skill-use-evidence.md`.
+  This record rides its pull request.
+- The owner asked that the primary checkout be kept on main and current. It was 70 commits
+  behind and is fast-forwarded. The next skill invoked in the session then arrived as full
+  text (`reason`, about 11,700 characters): one observation that a full-text adapter is
+  delivered on Claude Code. Whether a body many times the bound arrives whole is still
+  unobserved.
+- `skills-within-the-standard` todo 1 is pull request 1191: the limits and the evals
+  definition in the template. A token count of the nine largest bodies gave 2.85 characters a
+  token, so the body bound is 14,000 characters, confirmed by the owner by question card over
+  his earlier 20,000; fourteen bodies are over it.
+- Todo 2 has begun on branch `feat/pr-lifecycle-evals`: one behaviour case in which the skill
+  wins (without it, two of two runs merged directly and tagged a colleague), at about 0.65 US
+  dollars a run of both arms. Next: the requirements inventory, a provisional split, the rest
+  of the suite and its baseline, then the restructure.
+- After those, at the owner's order of work: the two compositions as drafts (no adapter
+  projection, no merge door, evals that show every member's text was read).
+- A scoping note on giving rules the same treatment was asked for and nothing is to start
+  from it without the owner's word.
 - Read with full-text adapters, `text not read` should fall to zero for a skill whose method
   is in its own file and stops telling skills apart; what a pass reads then is the effect
   judgements in the field notes, and which reference file was opened, which the log does not
