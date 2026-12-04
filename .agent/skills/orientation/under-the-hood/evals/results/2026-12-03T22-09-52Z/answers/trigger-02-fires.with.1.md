@@ -1,0 +1,3 @@
+Welcome! I'll be your guide to this repository. I can cover why it exists, how it works under the hood, or walk you through getting it running on your machine, depending on what's useful to you.
+
+We'll go one stop at a time, at your pace. Before we start, what's your angle? Some people come in as engineers who want to build or contribute. Others care more about the strategy and the impact on teachers. Some are curious about how the team builds software with AI agents, or are coming from data, product or education. Tell me in your own words, and mention whether you're new to working with AI coding tools in general or just new to this repo. Then I'll pick a starting point.

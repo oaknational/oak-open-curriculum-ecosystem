@@ -52,6 +52,7 @@ reopen_when: []
 
 audit_id: ""
 target:
+  description: ""
   intended_reliance: ""
   stakes: ""
 scope:
@@ -60,7 +61,18 @@ scope:
   scales: []
   bases: []
   methods: []
-findings: []
+# One entry per material finding; leave the list empty when there is none.
+findings:
+  - finding_id: ""
+    claim: ""
+    evidence: ""
+    consequence: ""
+    severity: "low | medium | high | critical"
+    confidence: "low | medium | high"
+    cheapest_resolving_action: ""
+    affected_scales: []
+    affected_bases: []
+    status: "open | accepted-risk | resolved | disputed"
 unresolved_uncertainty: []
 inaccessible_evidence: []
 disposition: "pass | qualified | reopen | block | inconclusive"
