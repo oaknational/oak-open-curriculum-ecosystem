@@ -25,7 +25,8 @@ pnpm --silent agent-tools skill-use report --session <id>   # one session's use,
 pnpm --silent agent-tools skill-use report --since <date>   # a period's use, by skill
 ```
 
-A session's id is the one that names its record file: `$CLAUDE_CODE_SESSION_ID` in Claude Code.
+A session's id is the one that names its record file: `$CLAUDE_CODE_SESSION_ID` in Claude Code,
+the id in a Codex rollout file's name.
 The Practice identity seed is a different value on some hosts and finds nothing. A host with no
 such id has no report for the session; the tool refuses an empty `--session`.
 `report --help` says what each column of the table counts.
@@ -37,6 +38,7 @@ corrected by the next run.
 
 | Field | Meaning |
 | --- | --- |
+| `platform` | `claude` or `codex`: whose record it is from |
 | `by` | `owner`, `agent` or `subagent` |
 | `how` | `command` and `mention` (the owner named it), `call` (the agent invoked it), `read` (the agent opened its text with the read tool), `shell` (a shell command named its path) |
 | `when` | On an owner's ask: `first` prompt, first prompt `after-compaction`, or `later` |
@@ -145,9 +147,12 @@ that end in a table and no change mean the pass has become ceremony: stop and re
 
 ## Limits
 
-- The record covers sessions whose platform keeps records the tool can read, launched in this
-  repository's checkout or one of its worktrees. A platform without a reader leaves no line; the tool's help names the
-  platforms it reads.
+- The record covers Claude Code and Codex sessions launched in one of this repository's
+  checkouts. No other platform leaves a line.
+- Codex records no skill call and has no read tool: its lines are never `call` or `read`, never
+  `prompted`, and opening a skill's text is a `shell` line. The owner's `$<name>` is a `command`.
+  A `codex exec` or MCP session has no owner line. Codex sessions started within a minute can
+  share a key.
 - A line is written when `harvest` runs, not at the moment of use. Records the platform has
   already deleted cannot be harvested.
 - A judgement is a self-report.

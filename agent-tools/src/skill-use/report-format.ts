@@ -35,6 +35,7 @@ export function formatReportText(view: ReportView): string {
   const lines = [
     `skill-use report: ${counted(view.skills, 'skill')}, ${String(report.rows.length)} with a line in scope`,
     ...scopeLines(view.scope),
+    `sessions with a line in scope: claude ${String(report.sessions.claude)}, codex ${String(report.sessions.codex)}`,
     '',
     report.rows.length === 0
       ? 'no use log holds a line in scope; `agent-tools skill-use harvest` fills the logs'

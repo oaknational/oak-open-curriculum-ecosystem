@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  identityOf,
   isLogTime,
   readLogLine,
   sessionKeyOf,
@@ -132,4 +133,27 @@ describe('isLogTime', () => {
       expect(isLogTime(text)).toBe(false);
     },
   );
+});
+
+describe('a line and its platform', () => {
+  it('writes the platform after the session', () => {
+    expect(writeLogLine({ ...ask, platform: 'codex' })).toContain(
+      '"session":"abcdef12","platform":"codex","by":',
+    );
+  });
+
+  it('reads a line that names no platform, as one written before a second platform was read', () => {
+    expect(readLogLine(writeLogLine(ask))).toEqual({ kind: 'recognised', line: ask });
+  });
+
+  it('does not recognise a line that names a platform the tool does not read', () => {
+    const text = JSON.stringify({ ...ask, platform: 'another' });
+
+    expect(readLogLine(text)).toEqual({ kind: 'unrecognised' });
+  });
+
+  it("holds two lines apart that differ only in platform, and a line with none as Claude Code's", () => {
+    expect(identityOf({ ...ask, platform: 'codex' })).not.toBe(identityOf(ask));
+    expect(identityOf({ ...ask, platform: 'claude' })).toBe(identityOf(ask));
+  });
 });

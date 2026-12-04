@@ -35,9 +35,16 @@ const textOf = (line: UseLine): string => JSON.stringify(line);
 const logOf = (...lines: readonly UseLine[]): string => fileOf(...lines.map(textOf));
 
 /** Sessions whose main record and sub-agent records were both scanned. */
-const scanned = (...sessions: readonly string[]): ScannedSessions => ({
-  main: new Set(sessions),
-  subagent: new Set(sessions),
+const scanned = (...sessions: readonly string[]): ScannedSessions =>
+  scannedOnClaude(sessions, sessions);
+
+/** Claude Code sessions scanned, by which of their records were; no Codex session. */
+const scannedOnClaude = (
+  main: readonly string[],
+  subagent: readonly string[],
+): ScannedSessions => ({
+  claude: { main: new Set(main), subagent: new Set(subagent) },
+  codex: { main: new Set(), subagent: new Set() },
 });
 
 describe('mergeLog', () => {
@@ -168,7 +175,7 @@ describe('mergeLog', () => {
 
     const merged = mergeLog({
       existing,
-      scanned: { main: new Set(), subagent: new Set(['aaaaaaaa']) },
+      scanned: scannedOnClaude([], ['aaaaaaaa']),
       fresh: [],
     });
 
@@ -182,7 +189,7 @@ describe('mergeLog', () => {
 
     const merged = mergeLog({
       existing,
-      scanned: { main: new Set(['aaaaaaaa']), subagent: new Set() },
+      scanned: scannedOnClaude(['aaaaaaaa'], []),
       fresh: [ask(1, 'aaaaaaaa', true)],
     });
 
@@ -196,7 +203,7 @@ describe('mergeLog', () => {
 
     const merged = mergeLog({
       existing: logOf(kept),
-      scanned: { main: new Set(['aaaaaaaa']), subagent: new Set() },
+      scanned: scannedOnClaude(['aaaaaaaa'], []),
       fresh: [fresh],
     });
 

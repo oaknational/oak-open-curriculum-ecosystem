@@ -20,7 +20,7 @@ export function formatHarvestText(summary: HarvestSummary): string {
   const lines = [
     summary.dryRun ? 'skill-use harvest (dry run: nothing written)' : 'skill-use harvest',
     `project folders read: ${String(summary.projectFolders)}`,
-    `sessions scanned: ${String(summary.sessions)} (${String(summary.sessionsWithOwnerPrompt)} with an owner prompt)`,
+    `sessions scanned: ${String(summary.sessions)} (claude ${String(summary.platforms.claude.sessions)}, codex ${String(summary.platforms.codex.sessions)}; ${String(summary.sessionsWithOwnerPrompt)} with an owner prompt)`,
     ...optional(
       'sessions passed over, launched outside the primary checkout',
       summary.sessionsElsewhere,
@@ -29,7 +29,9 @@ export function formatHarvestText(summary: HarvestSummary): string {
       'sessions passed over, naming no working directory or no session id',
       summary.sessionsPassedOver,
     ),
-    `sub-agent records scanned: ${String(summary.subagentRecords)}`,
+    `sub-agent records scanned: ${String(summary.subagentRecords)} (claude ${String(summary.platforms.claude.subagentRecords)}, codex ${String(summary.platforms.codex.subagentRecords)})`,
+    ...optional("Codex records left out, the platform's own reviewer's", summary.helperRecords),
+    ...optional('Codex record lines not read', summary.recordLinesNotRead),
     `owner prompts seen: ${String(summary.ownerPrompts)} (${counted(summary.ownerLines, 'typed line')})`,
     `compaction boundaries: ${String(summary.compactions)}`,
     `events found: ${String(summary.events)}`,

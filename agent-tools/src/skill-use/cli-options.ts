@@ -25,6 +25,7 @@ export interface HarvestOptions {
   readonly json: boolean;
   readonly repoRoot: string | undefined;
   readonly projectsDir: string | undefined;
+  readonly codexDir: string | undefined;
 }
 
 /** Parsed `skill-use report` options. */
@@ -53,6 +54,7 @@ interface MutableHarvest {
   help: boolean;
   repoRoot: string | undefined;
   projectsDir: string | undefined;
+  codexDir: string | undefined;
 }
 
 interface MutableReport {
@@ -77,6 +79,9 @@ const HARVEST_VALUES = {
   },
   '--projects-dir': (state, value) => {
     state.projectsDir = value;
+  },
+  '--codex-dir': (state, value) => {
+    state.codexDir = value;
   },
 } satisfies Record<string, ValueHandler<MutableHarvest>>;
 
@@ -125,6 +130,7 @@ function parseHarvest(argv: readonly string[]): ParseResult {
     help: false,
     repoRoot: undefined,
     projectsDir: undefined,
+    codexDir: undefined,
   };
   const scan = scanArgs(argv, state, {
     flags: HARVEST_FLAGS,
@@ -137,10 +143,10 @@ function parseHarvest(argv: readonly string[]): ParseResult {
   if (state.help) {
     return { ok: true, command: { kind: 'help', text: HARVEST_HELP_TEXT } };
   }
-  const { dryRun, json, repoRoot, projectsDir } = state;
+  const { dryRun, json, repoRoot, projectsDir, codexDir } = state;
   return {
     ok: true,
-    command: { kind: 'harvest', options: { dryRun, json, repoRoot, projectsDir } },
+    command: { kind: 'harvest', options: { dryRun, json, repoRoot, projectsDir, codexDir } },
   };
 }
 

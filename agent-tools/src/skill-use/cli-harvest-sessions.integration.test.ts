@@ -36,6 +36,7 @@ const logOf = (...lines: readonly UseLine[]): string =>
 const planAsk = (session: string): UseLine => ({
   at: at(1),
   session,
+  platform: 'claude',
   by: 'owner',
   how: 'command',
   skill: 'plan',
@@ -124,7 +125,7 @@ describe('skill-use harvest: which sessions it reads', () => {
     const result = await run(made, ['harvest']);
 
     expect(made.writes).toEqual([{ path: PLAN_LOG, text: logOf(planAsk('aaaaaaaa')) }]);
-    expect(result.stdout).toContain('sub-agent records scanned: 0\n');
+    expect(result.stdout).toContain('sub-agent records scanned: 0 (claude 0, codex 0)\n');
   });
 
   it('keeps, whole, a session launched in the checkout that later worked elsewhere', async () => {
@@ -177,6 +178,7 @@ describe('skill-use harvest: which sessions it reads', () => {
         text: logOf({
           at: at(2),
           session: 'aaaaaaaa',
+          platform: 'claude',
           by: 'subagent',
           how: 'read',
           skill: 'reason',

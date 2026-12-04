@@ -15,7 +15,8 @@
  * - a line this version cannot read, or does not recognise, is kept exactly
  *   as it stands, first in the file, and counted. Nothing unread is dropped.
  *
- * The lines read are ordered by time, then session, user and way of use. The
+ * The lines read are ordered by time, then session, platform, user and way
+ * of use. The
  * outcome says whether the text changed, so the caller writes only then: a
  * second harvest straight after the first changes nothing.
  *
@@ -25,15 +26,28 @@
  */
 
 import { compareText } from './compare-text.js';
-import { identityOf, readLogLine, writeLogLine, type UseLine } from './log-line.js';
+import {
+  identityOf,
+  platformOf,
+  readLogLine,
+  writeLogLine,
+  type Platform,
+  type UseLine,
+} from './log-line.js';
 
 /**
  * The sessions a run scanned, as a log names them, by which of their records
  * it scanned. A session's `owner` and `agent` lines come from its main
  * record and its `subagent` lines from its sub-agents' records, so each kind
- * is replaced only when the records it comes from were read.
+ * is replaced only when the records it comes from were read. They are kept
+ * platform by platform: a session key is the start of an id, two platforms'
+ * ids are unrelated, and one platform's scan must not replace the other's
+ * lines.
  */
-export interface ScannedSessions {
+export type ScannedSessions = Readonly<Record<Platform, ScannedOnPlatform>>;
+
+/** One platform's sessions scanned, by the keys a log names them by. */
+interface ScannedOnPlatform {
   /** The sessions whose main record was scanned. */
   readonly main: ReadonlySet<string>;
   /** The sessions with a sub-agent record scanned. */
@@ -48,7 +62,8 @@ export interface ScannedSessions {
  * @returns `true` when the records the line came from were scanned.
  */
 function isRescanned(line: UseLine, scanned: ScannedSessions): boolean {
-  return (line.by === 'subagent' ? scanned.subagent : scanned.main).has(line.session);
+  const onPlatform = scanned[platformOf(line)];
+  return (line.by === 'subagent' ? onPlatform.subagent : onPlatform.main).has(line.session);
 }
 
 /** What a merge is given. */
@@ -196,11 +211,12 @@ function readExisting(text: string, standsIn: (line: UseLine) => boolean): Exist
   return { unread, kept, replaced };
 }
 
-/** Time, then session, then user, then way of use. */
+/** Time, then session, then platform, then user, then way of use. */
 function inLogOrder(left: Written, right: Written): number {
   return (
     compareText(left.line.at, right.line.at) ||
     compareText(left.line.session, right.line.session) ||
+    compareText(platformOf(left.line), platformOf(right.line)) ||
     compareText(left.line.by, right.line.by) ||
     compareText(left.line.how, right.line.how)
   );

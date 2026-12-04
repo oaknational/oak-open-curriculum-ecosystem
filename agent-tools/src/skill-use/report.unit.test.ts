@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { UseLine } from './log-line.js';
-import { buildUseReport, countUse, type UseCounts } from './report.js';
+import { buildUseReport } from './report.js';
+import { countUse, type UseCounts } from './use-counts.js';
 
 const at = (day: number, n = 0): string =>
   `2026-11-${String(day).padStart(2, '0')}T10:00:${String(n).padStart(2, '0')}.000Z`;

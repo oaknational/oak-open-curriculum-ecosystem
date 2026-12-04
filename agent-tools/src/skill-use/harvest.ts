@@ -2,11 +2,11 @@
  * `skill-use harvest`: session records in, use logs out.
  *
  * @remarks
- * A harvest scans every session record of the repository, and for each
- * current skill merges what it found into that skill's log in the primary
- * checkout (`.agent/skills/<relativeDir>/logs/use.jsonl`). The lines of the
- * sessions scanned are replaced and every other line is kept; see
- * `log-merge.ts`.
+ * A harvest scans every Claude Code and Codex session record of the
+ * repository, and for each current skill merges what it found into that
+ * skill's log in the primary checkout
+ * (`.agent/skills/<relativeDir>/logs/use.jsonl`). The lines of the sessions
+ * scanned are replaced and every other line is kept; see `log-merge.ts`.
  *
  * It is all or nothing up to the first write. Everything is read and every
  * log's new text is decided first; then git is asked about every log that
@@ -22,13 +22,10 @@
  * also takes those lines out of every log that is no current skill's (the
  * log the move left behind), by the same check and the same write, so no use
  * is recorded twice. Lines of sessions not scanned stay where they are.
- *
  * Failures are text that names repository-relative paths and error codes
- * only. Session records lie under the home directory, whose path names the
- * account.
- *
- * A log the run leaves unchanged is still held private to the invoking user,
- * so a log whose mode was widened is tightened by the next run.
+ * only: session records lie under the home directory, whose path names the
+ * account. A log the run leaves unchanged is still held private to the
+ * invoking user, so a log whose mode was widened is tightened by the next run.
  *
  * @packageDocumentation
  */
@@ -47,7 +44,7 @@ import {
 import type { LogMerge } from './log-merge.js';
 import type { LogSink } from './log-sink.js';
 import { scanRecords, type RecordsScan } from './records-scan.js';
-import { countUse } from './report.js';
+import { countUse } from './use-counts.js';
 import { readSkillEstate } from './skill-estate.js';
 import { skillPopulation } from './skill-population.js';
 
@@ -55,8 +52,10 @@ import { skillPopulation } from './skill-population.js';
 export interface HarvestRequest {
   /** Absolute path of the repository's primary checkout. */
   readonly repoRoot: string;
-  /** Absolute path of the vendor's session-records directory. */
+  /** Absolute path of Claude Code's session-records directory. */
   readonly projectsDir: string;
+  /** Absolute path of the Codex home, which holds `sessions/`; `undefined` when none can be named. */
+  readonly codexDir: string | undefined;
   /** Absolute path of every checkout of the repository, the primary one among them. */
   readonly roots: readonly string[];
   /** Whether to stop before writing. */
@@ -87,13 +86,14 @@ export async function harvest(
   }
   const scan = await scanRecords({
     projectsDir: request.projectsDir,
+    codexDir: request.codexDir,
     roots: request.roots,
     population: skillPopulation(estate.value.prefix, estate.value.skills),
     fs: seams.fs,
   });
   if (scan === undefined) {
     return err(
-      'the session-records directory does not exist (the vendor keeps it under the home directory; --projects-dir names another); nothing was written',
+      "no session-records directory exists (Claude Code keeps its own under the home directory, and --projects-dir names another; Codex keeps its records in its home's sessions folder, and --codex-dir names another home); nothing was written",
     );
   }
   const empty = emptinessOf(scan);
@@ -130,7 +130,7 @@ export async function harvest(
 function emptinessOf(scan: RecordsScan): string | undefined {
   const records = scan.sessions + scan.subagentRecords;
   if (records === 0) {
-    return 'no session record of this repository was found in the session-records directory';
+    return 'no session record of this repository was found in the session-records directories';
   }
   if (scan.lines.length > 0) {
     return undefined;
@@ -219,6 +219,7 @@ function summaryOf(
     sessions: scan.sessions,
     sessionsWithOwnerPrompt: scan.sessionsWithOwnerPrompt,
     subagentRecords: scan.subagentRecords,
+    platforms: scan.platforms,
     ownerPrompts: scan.ownerPrompts,
     ownerLines: scan.ownerLines,
     compactions: scan.compactions,
@@ -242,6 +243,8 @@ function summaryOf(
       })),
     sessionsElsewhere: scan.sessionsElsewhere,
     sessionsPassedOver: scan.sessionsPassedOver,
+    helperRecords: scan.helperRecords,
+    recordLinesNotRead: scan.linesNotRead,
     notSkillsNow: scan.notSkillsNow,
   };
 }

@@ -3,7 +3,7 @@
  *
  * @remarks
  * A line records one use of one skill, as a session record shows it: who used
- * it, how, and when. The keys after `skill` are derived from the rest of the
+ * it, how, and when, and on which platform. The keys after `skill` are derived from the rest of the
  * session and are written only where they apply:
  *
  * - `when` — on an owner ask: whether it opened the session (`first`), was
@@ -18,7 +18,9 @@
  *   a file of that skill, which marks the read as work on the skill and not
  *   use of it.
  *
- * A line's identity is its time, session, user, way of use and skill. The
+ * A line's identity is its time, session, platform, user, way of use and
+ * skill: two platforms' session ids are unrelated, so the same key on both
+ * is two sessions. The
  * derived keys are no part of it: they can change while a session is open,
  * and a later harvest corrects them.
  *
@@ -34,6 +36,11 @@ const useLineSchema = z.object({
   at: z.iso.datetime(),
   /** The first eight characters of the session's id, which are hexadecimal; a sub-agent's use carries its parent session's. */
   session: z.string().regex(/^[0-9a-f]{8}$/u),
+  /**
+   * The platform whose session record the use was read from. A line written
+   * before the tool read a second platform carries none, and is Claude Code's.
+   */
+  platform: z.enum(['claude', 'codex']).optional(),
   by: z.enum(['owner', 'agent', 'subagent']),
   how: z.enum(['command', 'mention', 'call', 'read', 'shell']),
   /** The skill's leaf id. */
@@ -46,6 +53,20 @@ const useLineSchema = z.object({
 
 /** One line of a skill's use log. */
 export type UseLine = Readonly<z.infer<typeof useLineSchema>>;
+
+/** A platform whose session records the tool reads. */
+export type Platform = NonNullable<UseLine['platform']>;
+
+/**
+ * The platform a line's use happened on.
+ *
+ * @param line - A log line.
+ * @returns The platform the line names; Claude Code for a line that names
+ *   none, which was written when the tool read no other platform.
+ */
+export function platformOf(line: UseLine): Platform {
+  return line.platform ?? 'claude';
+}
 
 /** How the skill was used. */
 export type UseHow = UseLine['how'];
@@ -99,6 +120,7 @@ export function writeLogLine(line: UseLine): string {
   return JSON.stringify({
     at: line.at,
     session: line.session,
+    platform: line.platform,
     by: line.by,
     how: line.how,
     skill: line.skill,
@@ -126,14 +148,14 @@ export function readLogLine(text: string): LogLineReading {
 }
 
 /**
- * What makes two lines the same record: time, session, user, way of use and
- * skill.
+ * What makes two lines the same record: time, session, platform, user, way
+ * of use and skill.
  *
  * @param line - A log line.
  * @returns A key equal for two lines exactly when they are the same record.
  */
 export function identityOf(line: UseLine): string {
-  return JSON.stringify([line.at, line.session, line.by, line.how, line.skill]);
+  return JSON.stringify([line.at, line.session, platformOf(line), line.by, line.how, line.skill]);
 }
 
 /**

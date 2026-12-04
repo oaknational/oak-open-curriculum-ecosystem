@@ -5,7 +5,9 @@
  * Pure: log texts in, counts out. A row counts the lines of one log that fall
  * in scope. The counts are the ones a reader acts on: how often the owner
  * asked for the skill and how often its text then went unread, how often the
- * agent reached for it unasked, and how often its text was read at all.
+ * agent reached for it unasked, and how often its text was read at all
+ * (`use-counts.ts`). Above the rows, the report says how many sessions the
+ * lines in scope are of, on each platform.
  *
  * A line this version does not recognise (another version's line) or cannot
  * read is counted and passed over, whatever the scope; it never fails a
@@ -15,27 +17,15 @@
  */
 
 import { compareText } from './compare-text.js';
-import { identityOf, readLogLine, SESSION_LENGTH, type UseLine } from './log-line.js';
-
-/** The counts of one row. */
-export interface UseCounts {
-  /** Owner asks: typed commands and mentions. */
-  readonly ownerAsks: number;
-  /** Of the owner asks, those after which the main agent did not read the skill's text. */
-  readonly ownerAsksTextNotRead: number;
-  /** Of the owner asks, those made mid-session: neither the first of the session nor the first after a compaction. */
-  readonly ownerAsksLater: number;
-  /** The main agent's calls in a turn where the owner had not named the skill. */
-  readonly callsUnprompted: number;
-  /** The main agent's calls in a turn where the owner had named the skill. */
-  readonly callsPrompted: number;
-  /** The main agent's reads of the skill's text. */
-  readonly agentReads: number;
-  /** The main agent's shell commands over the skill's text. */
-  readonly agentShell: number;
-  /** Every line of a sub-agent: its calls, reads and shell commands. */
-  readonly subagentLines: number;
-}
+import {
+  identityOf,
+  platformOf,
+  readLogLine,
+  SESSION_LENGTH,
+  type Platform,
+  type UseLine,
+} from './log-line.js';
+import { countUse, type UseCounts } from './use-counts.js';
 
 /** One row: a skill, or the folder of a log that holds no skill now, with its counts. */
 export interface UseRow {
@@ -68,6 +58,12 @@ export interface ReportInput {
 
 /** The report. */
 export interface UseReport {
+  /**
+   * The sessions with a line in scope, platform by platform: the distinct
+   * session keys of the lines in scope, in every log read. A line that names
+   * no platform is Claude Code's.
+   */
+  readonly sessions: Readonly<Record<Platform, number>>;
   /** The skills with a line in scope, in name order. */
   readonly rows: readonly UseRow[];
   /** The skills with no line in scope, in name order. */
@@ -78,61 +74,6 @@ export interface UseReport {
   readonly unrecognised: number;
   /** Lines that are not a JSON record, across every log read. */
   readonly unreadable: number;
-}
-
-type Tally = { -readonly [Count in keyof UseCounts]: UseCounts[Count] };
-
-function emptyTally(): Tally {
-  return {
-    ownerAsks: 0,
-    ownerAsksTextNotRead: 0,
-    ownerAsksLater: 0,
-    callsUnprompted: 0,
-    callsPrompted: 0,
-    agentReads: 0,
-    agentShell: 0,
-    subagentLines: 0,
-  };
-}
-
-/**
- * Count the use a set of lines records.
- *
- * @param lines - Log lines, of one skill or of several.
- * @returns The counts.
- */
-export function countUse(lines: readonly UseLine[]): UseCounts {
-  const tally = emptyTally();
-  for (const line of lines) {
-    if (line.by === 'subagent') {
-      tally.subagentLines += 1;
-    } else if (line.by === 'owner') {
-      tallyAsk(tally, line);
-    } else {
-      tallyAgent(tally, line);
-    }
-  }
-  return tally;
-}
-
-function tallyAsk(tally: Tally, line: UseLine): void {
-  tally.ownerAsks += 1;
-  if (line.text_read === false) {
-    tally.ownerAsksTextNotRead += 1;
-  }
-  if (line.when === 'later') {
-    tally.ownerAsksLater += 1;
-  }
-}
-
-function tallyAgent(tally: Tally, line: UseLine): void {
-  if (line.how === 'read') {
-    tally.agentReads += 1;
-  } else if (line.how === 'shell') {
-    tally.agentShell += 1;
-  } else if (line.how === 'call') {
-    tally[line.prompted === true ? 'callsPrompted' : 'callsUnprompted'] += 1;
-  }
 }
 
 /** One log, read: its recognised lines and how many lines were not read. */
@@ -228,7 +169,9 @@ export function buildUseReport(input: ReportInput): UseReport {
       lines: log.read.lines.filter((line) => !currentSkills.has(line.skill)),
     }))
     .filter((log) => log.lines.length > 0);
+  const all = [...current, ...old].flatMap((log) => log.read.lines);
   return {
+    sessions: sessionsOf(all.filter((line) => inScope(line, input.scope))),
     rows: rows.filter(isRow),
     skillsWithNoLine: current
       .filter((_, index) => rows[index] === undefined)
@@ -240,6 +183,13 @@ export function buildUseReport(input: ReportInput): UseReport {
     unrecognised: sum([...current, ...old].map((log) => log.read.unrecognised)),
     unreadable: sum([...current, ...old].map((log) => log.read.unreadable)),
   };
+}
+
+/** How many sessions the lines are of, on each platform. */
+function sessionsOf(lines: readonly UseLine[]): Readonly<Record<Platform, number>> {
+  const of = (platform: Platform): number =>
+    new Set(lines.filter((line) => platformOf(line) === platform).map((line) => line.session)).size;
+  return { claude: of('claude'), codex: of('codex') };
 }
 
 function sum(values: readonly number[]): number {

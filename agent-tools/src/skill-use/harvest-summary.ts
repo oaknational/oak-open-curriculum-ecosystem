@@ -9,7 +9,9 @@
  * @packageDocumentation
  */
 
-import type { UseCounts } from './report.js';
+import type { Platform } from './log-line.js';
+import type { PlatformCount } from './records-scan.js';
+import type { UseCounts } from './use-counts.js';
 
 /** What a harvest found and did for one skill. */
 interface SkillHarvest {
@@ -30,6 +32,8 @@ export interface HarvestSummary {
   readonly sessions: number;
   readonly sessionsWithOwnerPrompt: number;
   readonly subagentRecords: number;
+  /** The records scanned, platform by platform. */
+  readonly platforms: Readonly<Record<Platform, PlatformCount>>;
   /** Entries that are a prompt the owner typed; stacked commands are one each. */
   readonly ownerPrompts: number;
   /** Lines the owner typed; stacked commands are one line. */
@@ -55,6 +59,10 @@ export interface HarvestSummary {
   readonly sessionsElsewhere: number;
   /** Sessions passed over because their records name no working directory, or their name is no session id. */
   readonly sessionsPassedOver: number;
+  /** Codex records left out because they are the platform's own reviewer's. */
+  readonly helperRecords: number;
+  /** Lines of the Codex records scanned that are no record line. */
+  readonly recordLinesNotRead: number;
   /**
    * The names met that carry the prefix and are no skill now: how many
    * distinct names, and how often one was met. Never the names: a name is
