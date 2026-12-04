@@ -332,10 +332,11 @@ the branch it starts from. The draft opens at the first records commit, as step 
 words of 2026-12-01: "The next session will look at feature work, I have not decided what yet"),
 and the STATE block of 2026-10-19 below holds his ordering for it.
 
-Two sketch plan nodes of 2026-11-30 start nothing until the owner ratifies them:
-`statusline-saves-account-allowance` (each session's status line saves its allowance figures where
-its seat can read them) and `skill-standard-remaining-checks` (the six skill files of 500 lines or
-more, and a home for the checks on evals and on the design's budgets).
+Two sketch plan nodes start nothing until the owner ratifies them:
+`statusline-saves-account-allowance` (2026-11-30: each session's status line saves its allowance
+figures where its seat can read them) and `skills-within-the-standard` (2026-12-04: every skill
+inside the Agent Skills limits, on the template, with evals; it replaces the archived sketch
+`skill-standard-remaining-checks`).
 
 The state blocks of 2026-11-22 to 2026-11-28 and of 2026-10-13 to 2026-10-16 that stood here are
 archived byte-identical in `archive/repo-continuity-2026-11-29.md`. The state and fold blocks of

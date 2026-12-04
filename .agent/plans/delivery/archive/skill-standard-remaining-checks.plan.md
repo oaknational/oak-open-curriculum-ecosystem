@@ -3,7 +3,7 @@ id: skill-standard-remaining-checks
 node_type: delivery
 name: "The three checks the skill standard lacks: file length built here, the other two placed"
 overview: "The six skill files of 500 lines or more are brought under that by splitting each into an operational core and named references, a build check then holds the limit, and for the checks on evals and on the design's budgets the node writes down what each waits on and who holds it."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -14,10 +14,14 @@ tickets: []
 depends_on:
   - plan: rules-and-skills-system-design
     kind: beneficial
-last_updated: 2026-11-30
+last_updated: 2026-12-04
 ---
 
 # The three checks the skill standard lacks
+
+Archived 2026-12-04 as a sketch that was never ratified: the owner's word of that day widened the
+work to every skill, both limits, the template and evals, and `skills-within-the-standard` carries
+it, with this node's method for splitting one file.
 
 The owner, 2026-11-30, to the seat that wrote this node: "plan 11, identify open questions,
 the plan must be cogent and self-consistent, but we do not need to resolve all questions yet,
