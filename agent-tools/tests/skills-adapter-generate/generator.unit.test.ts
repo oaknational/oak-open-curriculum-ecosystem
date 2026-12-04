@@ -10,6 +10,7 @@ import {
   type AdapterSurface,
 } from '../../src/skills-adapter-generate/generator';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import { asDiscovery, makeFs, makeTreeFs, posixPath } from './test-helpers/in-memory-checker-fs';
 
 const canonicalBody = '---\nname: x\ndescription: A canonical skill.\n---\n\nbody\n';
@@ -262,6 +263,10 @@ describe('checkAdapters over a concern tier', () => {
   });
 });
 
+/** The two-line stub an earlier run wrote for the sample skill. */
+const earlierStub = (surfaceLabel: string): string =>
+  `---\nname: oak-sample\ndescription: A sample canonical skill.\n---\n\n# Sample (${surfaceLabel})\n\n${earlierStubPointerLine('sample/SKILL-CANONICAL.md')}\n`;
+
 describe('checkAdapters', () => {
   const repoRoot = '/repo';
   const prefix = 'oak-';
@@ -352,34 +357,35 @@ describe('checkAdapters', () => {
     expect(result.missing).toEqual([]);
   });
 
-  it('reports content appended to a Claude adapter as drift: the marker still proves it ours, and a run replaces it', async () => {
+  it('reports content appended to an adapter as drift on either surface: the marker still proves it ours, and a run replaces it', async () => {
     const claude = expectedAdapter('claude');
     const agents = expectedAdapter('agents');
     const fs = makeFs(
       new Map([
         [sampleCanonical.canonicalPath, sampleCanonicalText],
         [claude.path, `${claude.content}\n<!-- drift -->\n`],
-        [agents.path, agents.content],
+        [agents.path, `${agents.content}\nA line added by hand.\n`],
       ]),
     );
 
     const result = await checkAdapters({ repoRoot, prefix }, fs);
 
-    expect(result.drifted).toEqual([claude.path]);
+    expect(result.drifted).toEqual([claude.path, agents.path]);
     expect(result.refused).toEqual([]);
   });
 
-  it('refuses a cross-tool stub mangled beyond recognition: an unprovable occupant is never adjudicated as drift', async () => {
+  it('refuses an earlier stub mangled beyond recognition: an unprovable occupant is never adjudicated as drift', async () => {
     const claude = expectedAdapter('claude');
     const agents = expectedAdapter('agents');
     const fs = makeFs(
       new Map([
         [sampleCanonical.canonicalPath, sampleCanonicalText],
         [claude.path, claude.content],
-        // Appended content breaks the structural stub shape — the entry
-        // can no longer be proven ours; the checker refuses instead of
-        // inviting a regeneration over unproven territory.
-        [agents.path, `${agents.content}\n<!-- drift -->\n`],
+        // Content appended to a two-line stub breaks its structural shape
+        // and no marker line stands above it — the entry can no longer be
+        // proven ours; the checker refuses instead of inviting a
+        // regeneration over unproven territory.
+        [agents.path, `${earlierStub('Cross-tool')}\n<!-- drift -->\n`],
       ]),
     );
 
@@ -389,7 +395,7 @@ describe('checkAdapters', () => {
     expect(result.refused.some((message) => /not recognisably ours/.test(message))).toBe(true);
   });
 
-  it('reports an edited canonical body as drift on the Claude adapter and leaves the cross-tool stub clean', async () => {
+  it('reports an edited canonical body as drift on both surfaces', async () => {
     const claude = expectedAdapter('claude');
     const agents = expectedAdapter('agents');
     const fs = makeFs(
@@ -402,25 +408,25 @@ describe('checkAdapters', () => {
 
     const result = await checkAdapters({ repoRoot, prefix }, fs);
 
-    expect(result.drifted).toEqual([claude.path]);
+    expect(result.drifted).toEqual([claude.path, agents.path]);
     expect(result.missing).toEqual([]);
     expect(result.refused).toEqual([]);
   });
 
-  it('reports the two-line Claude stub an earlier run wrote as drift, never as a foreign occupant', async () => {
-    const agents = expectedAdapter('agents');
+  it('reports the two-line stub an earlier run wrote as drift on either surface, never as a foreign occupant', async () => {
     const claudePath = expectedAdapter('claude').path;
+    const agentsPath = expectedAdapter('agents').path;
     const fs = makeFs(
       new Map([
         [sampleCanonical.canonicalPath, sampleCanonicalText],
-        [claudePath, agents.content.replace('(Cross-tool)', '(Claude Code)')],
-        [agents.path, agents.content],
+        [claudePath, earlierStub('Claude Code')],
+        [agentsPath, earlierStub('Cross-tool')],
       ]),
     );
 
     const result = await checkAdapters({ repoRoot, prefix }, fs);
 
-    expect(result.drifted).toEqual([claudePath]);
+    expect(result.drifted).toEqual([claudePath, agentsPath]);
     expect(result.refused).toEqual([]);
   });
 

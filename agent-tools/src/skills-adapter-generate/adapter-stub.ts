@@ -10,24 +10,26 @@
  * external machinery installs, but only our own emission writes a file
  * whose shape matches.
  *
- * The marker has TWO forms, one per kind of adapter:
+ * The marker is read in TWO forms, of which this pipeline now writes one:
  *
- * - the STUB, a two-line pointer: frontmatter, one title line, and the
- *   pointer line built by {@link adapterStubPointerLine} as the only other
- *   body content. The cross-tool surface (`.agents/skills/`) is written in
- *   this form, and so was the Claude surface before its adapters carried
- *   their skill's text;
- * - the CARRIED BODY: frontmatter, then the comment line built by
+ * - the CARRIED BODY, written on both surfaces (`.claude/skills/` and
+ *   `.agents/skills/`): frontmatter, then the comment line built by
  *   {@link carriedBodyMarkerLine} as the FIRST body line, then the
- *   canonical's body. The Claude surface (`.claude/skills/`) is written in
- *   this form. What follows the marker is not part of recognition: the
- *   body is the canonical's to change, and a hand edit below the marker is
- *   drift the checker reports and a run replaces, never a reason to call
- *   the file foreign.
+ *   canonical's body. What follows the marker is not part of recognition:
+ *   the body is the canonical's to change, and a hand edit below the
+ *   marker is drift the checker reports and a run replaces, never a reason
+ *   to call the file foreign;
+ * - the STUB, a two-line pointer earlier runs wrote on both surfaces:
+ *   frontmatter, one title line, and a line reading "Read and follow"
+ *   then the canonical's `.agent/skills/` path in backticks and a full
+ *   stop, as the only other body content. Nothing writes it any more. It is still READ, on purpose: a
+ *   checkout, a branch or a sibling estate that last generated before the
+ *   adapters carried their text holds stubs, and reading them as ours is
+ *   what lets the next run replace them where it would otherwise refuse
+ *   every one as a foreign occupant of its own name.
  *
  * {@link parseAdapterStubPointer} reads either form back, on either
- * surface, so a two-line stub an earlier run left on the Claude surface is
- * still ours and the next run replaces it.
+ * surface.
  *
  * Recognition is STRUCTURAL, not line-scanning: a document merely quoting
  * a marker line (a fenced example in a foreign SKILL.md, a mention in
@@ -44,7 +46,7 @@
  *
  * The reconciliation sweep, the clear pass, the emission-target guard,
  * and the portability permission census all recognise class membership by
- * parsing this marker back. Builders and parser live together here so the
+ * parsing this marker back. Builder and parser live together here so the
  * marker's shape has exactly one home: a change to either line's form is a
  * change to class recognition across every consumer — the round-trips and
  * the literal forms are pinned in `adapter-stub.unit.test.ts`. Two
@@ -58,17 +60,6 @@
  * both the round-trip and the refusal.
  */
 import { CANONICAL_FILENAME } from './discovery.js';
-
-/**
- * Render the pointer line for an adapter stub body.
- *
- * @param canonicalRef - The canonical's path relative to
- *   `.agent/skills/` (e.g. `cognition/structured-inquiry/SKILL-CANONICAL.md`).
- * @returns The marker line recording the stub's derivation.
- */
-export function adapterStubPointerLine(canonicalRef: string): string {
-  return `Read and follow \`.agent/skills/${canonicalRef}\`.`;
-}
 
 /**
  * Render the first body line of an adapter that carries its canonical's
@@ -175,9 +166,9 @@ function targetsGeneratedCanonical(canonicalRef: string): boolean {
 
 /**
  * Whether a canonical ref can round-trip through the class marker — the
- * builders must be able to write it AND {@link parseAdapterStubPointer} read
- * it back to the same value. A backtick or newline breaks both marker-line
- * patterns (the built line stops parsing); the clean-ref rules (≥2 segments;
+ * builder must be able to write it AND {@link parseAdapterStubPointer} read
+ * it back to the same value. A backtick or newline breaks the marker-line
+ * pattern (the built line stops parsing); the clean-ref rules (≥2 segments;
  * no empty, dot, dot-dot, or backslash segment) are the parser's own
  * acceptance test. Emission checks this before writing so a non-round-trippable
  * canonical (a pathological directory name) is REFUSED, never written as an

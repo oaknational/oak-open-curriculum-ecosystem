@@ -15,7 +15,7 @@
  * real directory whose regular-file `SKILL.md` carries our class marker
  * in either form `adapter-stub.ts` defines, the two-line stub or the
  * marker line above a carried body — ours to overwrite, a two-line stub
- * an earlier run left on the Claude surface included), `foreign`
+ * an earlier run left on either surface included), `foreign`
  * (anything else: a symlink or special entry at the name, a directory
  * without a recognisable marker, or a symlinked `SKILL.md` — never
  * written, never adjudicated; the caller refuses the skill loudly). A classification read failure is a

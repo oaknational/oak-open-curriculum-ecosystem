@@ -5,20 +5,19 @@
  * else — the two marker forms are single-sourced in `adapter-stub.ts` and
  * pinned by `adapter-stub.unit.test.ts`.
  *
- * The two surfaces carry the same frontmatter and different bodies. The
- * Claude surface carries the canonical's whole body under the carried-body
- * marker, its relative links re-pointed at the canonical tree
- * (`carried-body-links.ts`), so a session that loads the skill has its
- * text without a second read. The cross-tool surface is the two-line stub
- * that points at the canonical. Either way the canonical is the single
- * source: the Claude body is a generated copy the drift checker compares
- * byte for byte, never a second place to edit.
+ * Both surfaces carry the same thing: the adapter's frontmatter, then the
+ * canonical's whole body under the carried-body marker, its relative links
+ * re-pointed at the canonical tree (`carried-body-links.ts`), so a session
+ * that loads the skill on either surface has its text without a second
+ * read. The canonical is the single source: the carried body is a
+ * generated copy the drift checker compares byte for byte, never a second
+ * place to edit.
  */
 import { join, posix } from 'node:path';
 
 import { Document, isMap, isScalar, Scalar } from 'yaml';
 
-import { adapterStubPointerLine, carriedBodyMarkerLine } from './adapter-stub.js';
+import { carriedBodyMarkerLine } from './adapter-stub.js';
 import {
   specPortableFrontmatter,
   type CanonicalFrontmatter,
@@ -28,6 +27,9 @@ import { repointCarriedBodyLinks } from './carried-body-links.js';
 import type { ParsedCanonical } from './discovery.js';
 
 const ADAPTER_FILENAME = 'SKILL.md';
+
+/** Each surface's root directory, relative to the repository root. */
+const SURFACE_ROOTS = { claude: '.claude', agents: '.agents' } as const;
 
 export type AdapterSurface = 'claude' | 'agents';
 
@@ -107,8 +109,9 @@ function quoteStringScalar(node: unknown): void {
 }
 
 /**
- * The whole adapter file for one canonical on one surface: the shared
- * frontmatter, then the surface's body.
+ * The whole adapter file for one canonical on one surface: the adapter's
+ * frontmatter, then the canonical's body as that surface's directory
+ * must link it.
  *
  * @param parsed - The canonical, body included.
  * @param prefix - The owned-skill prefix the projection name carries.
@@ -121,8 +124,7 @@ export function renderAdapter(
   surface: AdapterSurface,
 ): string {
   const frontmatter = buildAdapterFrontmatter(parsed.frontmatter, prefix, parsed.id);
-  const body =
-    surface === 'claude' ? renderCarriedBody(parsed, prefix) : renderCrossToolStubBody(parsed);
+  const body = renderCarriedBody(parsed, prefix, surface);
   const doc = new Document(frontmatter);
   quoteEmittedStrings(doc);
   const yamlBlock = doc.toString(YAML_EMIT_OPTIONS).trimEnd();
@@ -135,8 +137,13 @@ export function adapterTargetPath(
   canonicalId: string,
   surface: AdapterSurface,
 ): string {
-  const surfaceRoot = surface === 'claude' ? '.claude' : '.agents';
-  return join(repoRoot, surfaceRoot, 'skills', `${prefix}${canonicalId}`, ADAPTER_FILENAME);
+  return join(
+    repoRoot,
+    SURFACE_ROOTS[surface],
+    'skills',
+    `${prefix}${canonicalId}`,
+    ADAPTER_FILENAME,
+  );
 }
 
 /**
@@ -171,41 +178,24 @@ export function buildAdapterFrontmatter(
 }
 
 /**
- * The Claude adapter's body: the carried-body marker as the first line —
- * the Practice-projection CLASS MARKER the sweep, the clear pass, the
+ * An adapter's body: the carried-body marker as the first line — the
+ * Practice-projection CLASS MARKER the sweep, the clear pass, the
  * emission-target guard, and the permission census parse back — then the
  * canonical's body as written, less its leading blank lines, with each
- * relative link re-pointed from the adapter's directory at the file it
- * named from the canonical's. A canonical with no body carries the marker
- * alone.
+ * relative link re-pointed from the adapter's directory on this surface at
+ * the file it named from the canonical's. A canonical with no body carries
+ * the marker alone.
  */
-function renderCarriedBody(parsed: ParsedCanonical, prefix: string): string {
+function renderCarriedBody(
+  parsed: ParsedCanonical,
+  prefix: string,
+  surface: AdapterSurface,
+): string {
   const marker = carriedBodyMarkerLine(`${parsed.relativeDir}/${parsed.canonicalFilename}`);
   const body = repointCarriedBodyLinks({
     body: parsed.body.replace(/^(?:[ \t]*\r?\n)+/u, ''),
     canonicalDir: posix.join('.agent', 'skills', parsed.relativeDir),
-    adapterDir: posix.join('.claude', 'skills', `${prefix}${parsed.id}`),
+    adapterDir: posix.join(SURFACE_ROOTS[surface], 'skills', `${prefix}${parsed.id}`),
   });
   return body === '' ? `${marker}\n` : `${marker}\n\n${body}`;
-}
-
-/**
- * The cross-tool stub's body: a title line and the pointer line, the
- * class marker's stub form, built via the one shared definition in
- * `adapter-stub.ts`.
- */
-function renderCrossToolStubBody(parsed: ParsedCanonical): string {
-  return [
-    `# ${toTitleCase(parsed.id)} (Cross-tool)`,
-    '',
-    adapterStubPointerLine(`${parsed.relativeDir}/${parsed.canonicalFilename}`),
-    '',
-  ].join('\n');
-}
-
-function toTitleCase(id: string): string {
-  return id
-    .split('-')
-    .map((part) => (part.length === 0 ? part : `${part[0]?.toUpperCase() ?? ''}${part.slice(1)}`))
-    .join(' ');
 }

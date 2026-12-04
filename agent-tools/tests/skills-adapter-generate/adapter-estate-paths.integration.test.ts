@@ -1,9 +1,9 @@
 /**
- * The real estate's Claude adapters point only at files that exist.
+ * The real estate's adapters point only at files that exist.
  *
- * A Claude adapter carries its skill's body in another directory than the
+ * An adapter, on either surface, carries its skill's body in another directory than the
  * canonical's, so every path the body gives a reader must still work from
- * there. This suite renders the Claude adapter for every canonical in THIS
+ * there. This suite renders both adapters for every canonical in THIS
  * repository's tree (read by reference, as the release-config and
  * dependency-cruiser suites read the real root configs) and holds two
  * things: every relative markdown link resolves to an existing file, and no
@@ -21,6 +21,8 @@ import { discoverCanonicals, renderAdapter } from '../../src/skills-adapter-gene
 import { repoPathExists } from './test-helpers/skills-repo-sandbox';
 
 const PREFIX = 'oak-';
+const SURFACE_ROOTS = { claude: '.claude', agents: '.agents' } as const;
+const SURFACES = ['claude', 'agents'] as const;
 const repoRoot = resolveRepoRoot(import.meta.url, { projectDir: undefined });
 
 /** The lines of an adapter that sit outside fenced code, a fence being any line that starts with three backticks or tildes. */
@@ -46,15 +48,18 @@ interface RenderedAdapter {
   readonly lines: readonly string[];
 }
 
-async function renderedClaudeAdapters(): Promise<readonly RenderedAdapter[]> {
+/** Every canonical's adapter on every surface, as the generator would write it. */
+async function renderedAdapters(): Promise<readonly RenderedAdapter[]> {
   const discovery = await discoverCanonicals(repoRoot);
-  return discovery.canonicals.map((parsed) => ({
-    dir: posix.join('.claude', 'skills', `${PREFIX}${parsed.id}`),
-    lines: linesOutsideFences(renderAdapter(parsed, PREFIX, 'claude')),
-  }));
+  return discovery.canonicals.flatMap((parsed) =>
+    SURFACES.map((surface) => ({
+      dir: posix.join(SURFACE_ROOTS[surface], 'skills', `${PREFIX}${parsed.id}`),
+      lines: linesOutsideFences(renderAdapter(parsed, PREFIX, surface)),
+    })),
+  );
 }
 
-describe('the Claude adapters of this repository’s skills', () => {
+describe('the adapters of this repository’s skills, on both surfaces', () => {
   it('are rendered from a complete, non-empty estate', async () => {
     const discovery = await discoverCanonicals(repoRoot);
 
@@ -63,7 +68,7 @@ describe('the Claude adapters of this repository’s skills', () => {
   });
 
   it('link only to files that exist', async () => {
-    const adapters = await renderedClaudeAdapters();
+    const adapters = await renderedAdapters();
 
     const broken = adapters.flatMap((adapter) =>
       adapter.lines
@@ -76,7 +81,7 @@ describe('the Claude adapters of this repository’s skills', () => {
   });
 
   it('carry no backticked path that climbs with ../ outside fenced code', async () => {
-    const adapters = await renderedClaudeAdapters();
+    const adapters = await renderedAdapters();
 
     const climbing = adapters.flatMap((adapter) =>
       adapter.lines

@@ -20,51 +20,41 @@ describe('renderAdapter for concern-tier members', () => {
     ].join('\n'),
   };
 
-  it('carries the canonical body on the Claude surface under the marker, links re-pointed at the canonical tree', () => {
-    expect(renderAdapter(familyMember, 'oak-', 'claude')).toBe(
-      [
-        '---',
-        'name: oak-structured-inquiry-frame',
-        'description: Frame an inquiry.',
-        '---',
-        '',
-        '<!-- Generated from `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->',
-        '',
-        '# Frame',
-        '',
-        'Read [the method](../../../.agent/skills/cognition/structured-inquiry-frame/references/method.md), then hand to [plan](../../../.agent/skills/cognition/plan/SKILL-CANONICAL.md#when).',
-        '',
-      ].join('\n'),
-    );
-  });
+  it.each(['claude', 'agents'] as const)(
+    'carries the canonical body on the %s surface under the marker, links re-pointed at the canonical tree',
+    (surface) => {
+      expect(renderAdapter(familyMember, 'oak-', surface)).toBe(
+        [
+          '---',
+          'name: oak-structured-inquiry-frame',
+          'description: Frame an inquiry.',
+          '---',
+          '',
+          '<!-- Generated from `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->',
+          '',
+          '# Frame',
+          '',
+          'Read [the method](../../../.agent/skills/cognition/structured-inquiry-frame/references/method.md), then hand to [plan](../../../.agent/skills/cognition/plan/SKILL-CANONICAL.md#when).',
+          '',
+        ].join('\n'),
+      );
+    },
+  );
 
-  it('keeps the cross-tool surface the two-line pointer it has always been, byte for byte', () => {
-    expect(renderAdapter(familyMember, 'oak-', 'agents')).toBe(
-      [
-        '---',
-        'name: oak-structured-inquiry-frame',
-        'description: Frame an inquiry.',
-        '---',
-        '',
-        '# Structured Inquiry Frame (Cross-tool)',
-        '',
-        'Read and follow `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`.',
-        '',
-      ].join('\n'),
-    );
-  });
-
-  it('carries a canonical with no body as the marker alone', () => {
-    expect(renderAdapter({ ...familyMember, body: '' }, 'oak-', 'claude')).toBe(
-      [
-        '---',
-        'name: oak-structured-inquiry-frame',
-        'description: Frame an inquiry.',
-        '---',
-        '',
-        '<!-- Generated from `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->',
-        '',
-      ].join('\n'),
-    );
-  });
+  it.each(['claude', 'agents'] as const)(
+    'carries a canonical with no body as the marker alone on the %s surface',
+    (surface) => {
+      expect(renderAdapter({ ...familyMember, body: '' }, 'oak-', surface)).toBe(
+        [
+          '---',
+          'name: oak-structured-inquiry-frame',
+          'description: Frame an inquiry.',
+          '---',
+          '',
+          '<!-- Generated from `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->',
+          '',
+        ].join('\n'),
+      );
+    },
+  );
 });

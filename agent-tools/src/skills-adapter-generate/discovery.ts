@@ -48,7 +48,7 @@ export interface ParsedCanonical {
   readonly frontmatter: CanonicalFrontmatter;
   readonly canonicalPath: string;
   readonly canonicalFilename: string;
-  /** The text below the frontmatter block, as written: what the Claude
+  /** The text below the frontmatter block, as written: what each
    * adapter carries (`adapter-render.ts`). */
   readonly body: string;
 }

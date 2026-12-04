@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { adapterStubPointerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import { checkAdapters } from '../../src/skills-adapter-generate/checker';
 import { generateAdapters } from '../../src/skills-adapter-generate/generator';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import {
   cleanupSandboxes,
   readRepoBytes,
@@ -25,7 +25,7 @@ const CANONICAL = [
 
 /** The two-line stub every earlier run wrote, on either surface. */
 const stub = (surfaceLabel: string): string =>
-  `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (${surfaceLabel})\n\n${adapterStubPointerLine('change-custody/commit/SKILL-CANONICAL.md')}\n`;
+  `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (${surfaceLabel})\n\n${earlierStubPointerLine('change-custody/commit/SKILL-CANONICAL.md')}\n`;
 
 const CLAUDE_ADAPTER = '.claude/skills/oak-commit/SKILL.md';
 const AGENTS_ADAPTER = '.agents/skills/oak-commit/SKILL.md';
@@ -48,47 +48,42 @@ afterEach(() => {
 });
 
 describe('a generate run over the two-line stubs an earlier run wrote', () => {
-  it('replaces the Claude stub with the canonical body under the marker, refusing nothing', async () => {
-    const root = repoWithEarlierStubs();
+  it.each([CLAUDE_ADAPTER, AGENTS_ADAPTER])(
+    'replaces the stub at %s with the canonical body under the marker, refusing nothing',
+    async (adapterPath) => {
+      const root = repoWithEarlierStubs();
 
-    const outcome = await generateAdapters({ repoRoot: root, prefix: 'oak-' });
+      const outcome = await generateAdapters({ repoRoot: root, prefix: 'oak-' });
 
-    expect(outcome.refused).toEqual([]);
-    expect(text(root, CLAUDE_ADAPTER)).toBe(
-      [
-        '---',
-        'name: oak-commit',
-        'description: Commit workflow.',
-        '---',
-        '',
-        '<!-- Generated from `.agent/skills/change-custody/commit/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->',
-        '',
-        '# Commit',
-        '',
-        'Read [the method](../../../.agent/skills/change-custody/commit/references/method.md) and [the rule](../../../.agent/rules/a-rule.md).',
-        '',
-      ].join('\n'),
-    );
-  });
-
-  it('leaves the cross-tool stub byte-identical', async () => {
-    const root = repoWithEarlierStubs();
-
-    await generateAdapters({ repoRoot: root, prefix: 'oak-' });
-
-    expect(text(root, AGENTS_ADAPTER)).toBe(stub('Cross-tool'));
-  });
+      expect(outcome.refused).toEqual([]);
+      expect(text(root, adapterPath)).toBe(
+        [
+          '---',
+          'name: oak-commit',
+          'description: Commit workflow.',
+          '---',
+          '',
+          '<!-- Generated from `.agent/skills/change-custody/commit/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->',
+          '',
+          '# Commit',
+          '',
+          'Read [the method](../../../.agent/skills/change-custody/commit/references/method.md) and [the rule](../../../.agent/rules/a-rule.md).',
+          '',
+        ].join('\n'),
+      );
+    },
+  );
 
   it('leaves both surfaces clean under the checker, and a second run changes nothing', async () => {
     const root = repoWithEarlierStubs();
     await generateAdapters({ repoRoot: root, prefix: 'oak-' });
-    const afterFirstRun = text(root, CLAUDE_ADAPTER);
+    const afterFirstRun = [text(root, CLAUDE_ADAPTER), text(root, AGENTS_ADAPTER)];
 
     const outcome = await generateAdapters({ repoRoot: root, prefix: 'oak-' });
     const check = await checkAdapters({ repoRoot: root, prefix: 'oak-' });
 
     expect(outcome.refused).toEqual([]);
-    expect(text(root, CLAUDE_ADAPTER)).toBe(afterFirstRun);
+    expect([text(root, CLAUDE_ADAPTER), text(root, AGENTS_ADAPTER)]).toEqual(afterFirstRun);
     expect([check.drifted, check.missing, check.refused, check.stale]).toEqual([[], [], [], []]);
   });
 });

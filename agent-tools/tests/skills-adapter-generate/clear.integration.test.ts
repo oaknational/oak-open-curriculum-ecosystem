@@ -2,12 +2,10 @@ import { join, sep } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import {
-  adapterStubPointerLine,
-  carriedBodyMarkerLine,
-} from '../../src/skills-adapter-generate/adapter-stub';
+import { carriedBodyMarkerLine } from '../../src/skills-adapter-generate/adapter-stub';
 import { clearGeneratedAdapters, type ClearFs } from '../../src/skills-adapter-generate/clear';
 
+import { earlierStubPointerLine } from './test-helpers/earlier-stub';
 import {
   cleanupSandboxes,
   readRepoBytes,
@@ -20,7 +18,7 @@ import {
 
 /** A structurally genuine Practice stub: recognition requires the whole
  * shape (frontmatter, title line, pointer line), not just the marker. */
-const OURS = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (Claude Code)\n\n${adapterStubPointerLine('commit/SKILL-CANONICAL.md')}\n`;
+const OURS = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n# Commit (Claude Code)\n\n${earlierStubPointerLine('commit/SKILL-CANONICAL.md')}\n`;
 /** A Claude adapter that carries its skill's body: recognised by the marker
  * on its first body line, whatever the body holds. */
 const OURS_WITH_BODY = `---\nname: oak-commit\ndescription: Commit workflow.\n---\n\n${carriedBodyMarkerLine('commit/SKILL-CANONICAL.md')}\n\n# Commit\n\nThe whole method.\n`;

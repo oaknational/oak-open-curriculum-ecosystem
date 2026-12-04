@@ -2,7 +2,7 @@
  * Unit tests for re-pointing a carried canonical body's relative links.
  *
  * Each test describes what a link written in a canonical must read as once
- * the body sits in a Claude adapter's directory: the same target file in
+ * the body sits in an adapter's directory: the same target file in
  * the canonical tree, reached from the adapter. Pure inputs, no fakes, no
  * IO.
  */

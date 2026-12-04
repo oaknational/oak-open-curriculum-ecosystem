@@ -1,9 +1,9 @@
 /**
- * Relative links in a canonical body carried into a Claude adapter.
+ * Relative links in a canonical body carried into an adapter.
  *
  * A canonical writes its links from its own directory under
- * `.agent/skills/`. The Claude adapter that carries the body sits
- * elsewhere (`.claude/skills/<prefix><id>/`), where the same relative path
+ * `.agent/skills/`. An adapter that carries the body sits elsewhere
+ * (`.claude/skills/<prefix><id>/` or `.agents/skills/<prefix><id>/`), where the same relative path
  * names a different file or none. Every relative inline link is therefore
  * resolved against the canonical's directory and written again as the path
  * from the adapter's directory to the SAME file. That holds for links into
