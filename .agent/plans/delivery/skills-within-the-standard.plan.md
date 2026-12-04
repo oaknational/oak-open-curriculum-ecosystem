@@ -3,10 +3,13 @@ id: skills-within-the-standard
 node_type: delivery
 name: "Every skill inside the standard's limits, on the template, with evals"
 overview: "Each of the 31 Practice skills gets evals first, is then brought inside the size limits by moving detail into its own references folder or a shared reference, and is set on the canonical template; a build check then holds all three."
-status: sketch
-ratified_by: null
-ratified_date: null
-ratified_where: null
+status: ratified
+ratified_by: "Jim Cresswell"
+ratified_date: 2026-12-04
+ratified_where: >-
+  In session with the seat that wrote the node (Jackal seeks Dreamscape,
+  3c800c), 2026-12-04, after reading it on main: "good, the plan is
+  ratified". The bound on a body was his the same day, by question card.
 serves: planning-and-intent-estate
 impact_areas:
   - practice-and-estate
@@ -219,7 +222,8 @@ by `fleet-design-review-before-expensive-fleets`.
 
 ## Open questions
 
-Each has the position this node takes; the owner can change any when he ratifies.
+Each has the position this node takes. The owner ratified the node with these positions
+standing, so each is the working answer until evidence or his word changes it.
 
 1. **Does a session open a reference?** Earlier trials found a pointer mostly not opened, and
    the use log found a skill's own text often not opened. Position: a named reference at its
