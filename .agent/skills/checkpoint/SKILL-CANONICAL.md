@@ -193,6 +193,18 @@ and Forge herds Vapor, event 5c30f92a of 2026-09-24).
    constant right answer, it's a try and see situation — keep notes, give it a go,
    and make sure that we regularly review"). A host without the gate records the
    seat's reading of each loop's stopping round in the checkpoint report instead.
+6a. **Record the session's skill use.** Run `pnpm --silent agent-tools skill-use harvest`,
+   then `pnpm --silent agent-tools skill-use report --session "$CLAUDE_CODE_SESSION_ID"`, and
+   read the table. The id must be the one that names the session's record file; on a host that
+   gives none, skip the report, say so in the checkpoint report, and still write the
+   judgements from memory. The `checkpoint` row must show a use by this session; if it shows none, the harvest
+   is broken: say so in the checkpoint report. Then judge the uses that mattered and the moments that wanted a
+   skill and had none, one line each in the field notes, as
+   [`skill-use-evidence.md`](../references/skill-use-evidence.md) §Judging effect sets out.
+   A row with a count under `text not read` is a finding about this session: say so in the
+   checkpoint report, after checking whether the session opened what the skill points to. A skill the work wanted and the estate does not have goes to the
+   field notes as a candidate. The judgements are the seat's report on itself; the owner's
+   correction outranks them.
 7. **Run the metaloss recursion (owned here).** The loss scan is itself an
    artefact that can lose information. Scan the scan, and repeat until the
    fixed point (the bounded discipline is this estate's

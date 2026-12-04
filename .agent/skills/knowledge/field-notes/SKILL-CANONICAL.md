@@ -146,6 +146,12 @@ next session:
 - **Preferences**: how the user likes things done.
 - **What worked**: approaches that succeeded, especially
   non-obvious ones.
+- **Skill effect**: where a skill changed what you did, confirmed your
+  course, did nothing, did harm, or was missing when the moment wanted
+  it. One line, `skill:<id>`, the reading and one sentence, under
+  `### Skill use`
+  ([`skill-use-evidence.md`](../../references/skill-use-evidence.md)
+  §Judging effect).
 - **Loss-scan and metaloss findings** (owner standing rule, 2026-07-07):
   written HERE, never chat-only, preferably at occurrence — the full
   doctrine lives in `session-handoff` §6e.2.

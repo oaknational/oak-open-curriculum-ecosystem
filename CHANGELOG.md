@@ -1,3 +1,10 @@
+## [1.203.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.203.0...v1.203.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **skills:** name the right session id and the runnable command form ([6e5bf25](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/6e5bf25e2abdfac4e567d6085b82135624f98d36))
+
 # [1.203.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.202.3...v1.203.0) (2026-12-04)
 
 

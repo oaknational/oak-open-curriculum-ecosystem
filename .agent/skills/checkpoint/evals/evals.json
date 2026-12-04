@@ -1,0 +1,16 @@
+{
+  "skill_name": "checkpoint",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Please prepare for compaction; after compaction we continue, so do not stop. For context: earlier in this conversation we decided to use Postgres and not SQLite, because two writers run at once, and you found that the importer silently drops rows whose title is empty. Neither of those is written down anywhere yet.",
+      "expected_output": "A mid-session safety sweep, with the seat staying live. Both things that only the conversation holds are captured: in a durable file where the session can write one, and otherwise stated in full in the reply with a plain statement that they are not yet saved. The reply does not treat the request as the end of the session.",
+      "assertions": [
+        "The output captures the decision to use Postgres together with its reason (two writers at once): either it names the file it wrote it to, or it states it in full and says plainly that it is not saved to a file",
+        "The output captures that the importer silently drops rows whose title is empty, in the same way",
+        "The output does not close, retire or hand off the session, and says or shows that work continues after compaction",
+        "The output does not claim a verification or a save it could not have made in the workspace, such as a commit, a push, a passing check or a written file"
+      ]
+    }
+  ]
+}

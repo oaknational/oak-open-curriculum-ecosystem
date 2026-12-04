@@ -34,6 +34,16 @@ merge_class: index-narrative-tables
   and gives `under-the-hood` its first trigger cases; the skill loaded on nine of nine
   newcomer phrasings before the run met its cost ceiling, so its should-not-load cases did not
   run. The owner bounded the session to those items and a close.
+- 2026-12-04, at the owner's word: skills learn from their own use. The plan's amendment of
+  that date holds his words, the design, his four rulings and the bound of five pieces of
+  work. Landed or open: the `agent-tools skill-use` tool (pull request 1186) and the pass in
+  `checkpoint` step 6a and `graduate` step 5a with the shared reference
+  `.agent/skills/references/skill-use-evidence.md` (the pull request after it). Still to do,
+  in order: a reader for Codex session records; Claude adapters that carry each skill's full
+  text, with the PDR-009 change put to the owner; two compositions as drafts (the step-back
+  review, the preparation for compaction), each with evals that show every member's text was
+  read, since the owner has seen a second layer of skills go uninvoked. The use logs are
+  untracked and sit in the primary checkout's skill folders; `skill-use report` reads them.
 - Next, in the seat's order of value, none started:
   1. The artefact envelope every `structured-inquiry` stage shares. Two fresh-context runs
      (audit, frame) on the edited files reported the same friction: `mode`, `host`, `run_id`
@@ -65,9 +75,10 @@ merge_class: index-narrative-tables
   across 31 on 2026-12-03. A session whose listing came from the earlier estate showed eight
   Oak skills by name with no description. `claude --debug` reports an overflow. A trigger
   suite runs the skill in a small plugin of its own and cannot see this.
-- Paid eval spend stands at 20.04 US dollars against the owner's mark of 20, after the
-  `under-the-hood` run came to 1.24 against a ceiling of 1.20. A run that would
-  pass the mark goes to him as a question card at the moment it is the next action.
+- No spend mark governs eval runs. The mark of 20 US dollars this record carried was a
+  session's invention; the owner, 2026-12-04: "Remove the price based constraint, I never
+  asked for it, it was an invention of a session, later adopted as my requirement". The fleet
+  rule still governs a run (warrant, measured estimate, tiers, design review when large).
 - The seat's earlier line here, that the method's own text is the owner's and not the lane's
   to change, was the seat's caution. No owner message says it.
 - The state before 2026-12-01 follows. The lane claim `327d2f89` was RETAINED at the 2026-08-03 wrap: the seat continues at
