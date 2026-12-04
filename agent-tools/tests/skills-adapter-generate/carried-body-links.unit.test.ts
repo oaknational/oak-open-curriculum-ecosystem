@@ -72,25 +72,31 @@ describe('repointCarriedBodyLinks', () => {
   });
 
   it.each([
-    ['a link with a scheme', '[site](https://example.org/a.md)\n'],
-    ['a mail link', '[write](mailto:someone@example.org)\n'],
-    ['a pure fragment', '[below](#applicability)\n'],
-    ['an absolute path', '[root](/docs/a.md)\n'],
-    ['an angle-bracket link', '[spaced](<references/a file.md>)\n'],
-    ['a link that climbs above the repository', '[outside](../../../../elsewhere/a.md)\n'],
-    ['a link inside inline code', 'Write `[label](references/method.md)` for a link.\n'],
-    [
-      'a link inside a double-backtick code span',
-      'Write ``[label](references/a`b.md)`` for a link.\n',
-    ],
-    ['a link inside a backtick fence', '```md\n[label](references/method.md)\n```\n'],
-    ['a link inside a tilde fence', '~~~\n[label](references/method.md)\n~~~\n'],
-    [
-      'a link inside a fence that holds a shorter fence line',
-      '````md\n```\n[label](references/method.md)\n```\n````\n',
-    ],
-    ['a link inside an indented fence', '- item\n\n  ```md\n  [label](a.md)\n  ```\n'],
-  ])('leaves %s as written', (_why, body) => {
+    { why: 'a link with a scheme', body: '[site](https://example.org/a.md)\n' },
+    { why: 'a mail link', body: '[write](mailto:someone@example.org)\n' },
+    { why: 'a pure fragment', body: '[below](#applicability)\n' },
+    { why: 'an absolute path', body: '[root](/docs/a.md)\n' },
+    { why: 'an angle-bracket link', body: '[spaced](<references/a file.md>)\n' },
+    {
+      why: 'a link that climbs above the repository',
+      body: '[outside](../../../../elsewhere/a.md)\n',
+    },
+    {
+      why: 'a link inside inline code',
+      body: 'Write `[label](references/method.md)` for a link.\n',
+    },
+    {
+      why: 'a link inside a double-backtick code span',
+      body: 'Write ``[label](references/a`b.md)`` for a link.\n',
+    },
+    { why: 'a link inside a backtick fence', body: '```md\n[label](references/method.md)\n```\n' },
+    { why: 'a link inside a tilde fence', body: '~~~\n[label](references/method.md)\n~~~\n' },
+    {
+      why: 'a link inside a fence that holds a shorter fence line',
+      body: '````md\n```\n[label](references/method.md)\n```\n````\n',
+    },
+    { why: 'a link inside an indented fence', body: '- item\n\n  ```md\n  [label](a.md)\n  ```\n' },
+  ])('leaves $why as written', ({ body }) => {
     expect(repointCarriedBodyLinks({ body, ...flat })).toBe(body);
   });
 
