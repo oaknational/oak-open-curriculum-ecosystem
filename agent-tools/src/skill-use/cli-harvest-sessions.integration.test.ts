@@ -17,6 +17,7 @@ import {
 } from './test-helpers/in-memory-seams.js';
 import {
   at,
+  edit,
   launchedIn,
   owner,
   read,
@@ -186,5 +187,25 @@ describe('skill-use harvest: which sessions it reads', () => {
         }),
       },
     ]);
+  });
+});
+
+describe('skill-use harvest: a sub-agent whose entries lie in the main record', () => {
+  it('corrects its saved line when the session later edits the skill', async () => {
+    const reads = sidechain(2, read('s1', REASON_TEXT));
+    const made = harness([...estateFiles(), [RECORD_A, recordOf(owner(1, 'no skill'), reads)]]);
+    await run(made, ['harvest']);
+    const before = made.files.get(REASON_LOG);
+
+    made.files.set(
+      RECORD_A,
+      recordOf(owner(1, 'no skill'), reads, sidechain(3, edit('s2', REASON_TEXT))),
+    );
+    const result = await run(made, ['harvest']);
+
+    expect(before).toContain('"by":"subagent"');
+    expect(before).toContain('"authoring":false');
+    expect(made.files.get(REASON_LOG)).toContain('"authoring":true');
+    expect(result.stdout).toContain('lines added: 0, corrected: 1, removed: 0\n');
   });
 });

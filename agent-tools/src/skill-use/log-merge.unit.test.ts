@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { UseLine } from './log-line.js';
-import { mergeLog, pruneLog, savedLinesOf, type ScannedSessions } from './log-merge.js';
+import { mergeLog, pruneLog, savedLinesOf } from './log-merge.js';
+import type { ScannedSessions } from './scanned-sessions.js';
 
 const at = (n: number): string => `2026-11-20T10:00:${String(n).padStart(2, '0')}.000Z`;
 
@@ -195,6 +196,20 @@ describe('mergeLog', () => {
 
     expect(merged.text).toBe(logOf(ask(1, 'aaaaaaaa', true), subagentRead));
     expect([merged.corrected, merged.removed]).toEqual([1, 0]);
+  });
+
+  it('corrects a line whose records were not all scanned when the session was read whole and yields it again', () => {
+    const kept: UseLine = { ...read(3, 'aaaaaaaa'), by: 'subagent', authoring: false };
+    const fresh: UseLine = { ...kept, authoring: true };
+
+    const merged = mergeLog({
+      existing: logOf(kept),
+      scanned: scannedOnClaude(['aaaaaaaa'], []),
+      fresh: [fresh],
+    });
+
+    expect(merged.text).toBe(logOf(fresh));
+    expect([merged.added, merged.corrected, merged.removed]).toEqual([0, 1, 0]);
   });
 
   it('keeps a saved line of a session not read whole as it stands, whatever the same record says now', () => {

@@ -14,7 +14,8 @@
  *   the folders read, or was read only in part) is kept exactly as it
  *   stands, whatever the run found for the same record: a part read can
  *   derive a value wrongly, so of such a session's lines the run adds only
- *   those no log holds yet;
+ *   those no log holds yet. A session read in part is in neither set of
+ *   {@link ScannedSessions};
  * - a line this version cannot read, or does not recognise, is kept exactly
  *   as it stands, first in the file, and counted. Nothing unread is dropped.
  *
@@ -29,45 +30,8 @@
  */
 
 import { compareText } from './compare-text.js';
-import {
-  identityOf,
-  platformOf,
-  readLogLine,
-  writeLogLine,
-  type Platform,
-  type UseLine,
-} from './log-line.js';
-
-/**
- * The sessions a run scanned, as a log names them, by which of their records
- * it scanned. A session's `owner` and `agent` lines come from its main
- * record and its `subagent` lines from its sub-agents' records, so each kind
- * is replaced only when the records it comes from were read. They are kept
- * platform by platform: a session key is the start of an id, two platforms'
- * ids are unrelated, and one platform's scan must not replace the other's
- * lines.
- */
-export type ScannedSessions = Readonly<Record<Platform, ScannedOnPlatform>>;
-
-/** One platform's sessions scanned, by the keys a log names them by. */
-interface ScannedOnPlatform {
-  /** The sessions whose main record was scanned. */
-  readonly main: ReadonlySet<string>;
-  /** The sessions with a sub-agent record scanned. */
-  readonly subagent: ReadonlySet<string>;
-}
-
-/**
- * Whether a run's scan stands in for a line already in a log.
- *
- * @param line - A line read from a log.
- * @param scanned - The sessions the run scanned.
- * @returns `true` when the records the line came from were scanned.
- */
-function isRescanned(line: UseLine, scanned: ScannedSessions): boolean {
-  const onPlatform = scanned[platformOf(line)];
-  return (line.by === 'subagent' ? onPlatform.subagent : onPlatform.main).has(line.session);
-}
+import { identityOf, platformOf, readLogLine, writeLogLine, type UseLine } from './log-line.js';
+import { isReadWhole, isRescanned, type ScannedSessions } from './scanned-sessions.js';
 
 /** What a merge is given. */
 export interface MergeInput {
@@ -76,7 +40,7 @@ export interface MergeInput {
   readonly scanned: ScannedSessions;
   /** The lines this run's scan yields for the skill, each record once, in any order. */
   readonly fresh: readonly UseLine[];
-  /** The records another log holds that the run does not stand in for ({@link savedLinesOf}); none when omitted. */
+  /** The records another log holds for sessions not read whole ({@link savedLinesOf}); none when omitted. */
   readonly savedElsewhere?: ReadonlySet<string>;
 }
 
@@ -117,10 +81,17 @@ interface ExistingLog {
  *
  * @param input - The log as it stands, the sessions scanned and the fresh lines.
  * @returns The log's text after the merge, and what changed. No record is
- *   written twice: a fresh line of a record a kept line holds is left out.
+ *   written twice: a fresh line stands in for a kept line of the same record
+ *   where the session was read whole, and is left out where it was not.
  */
 export function mergeLog(input: MergeInput): LogMerge {
-  const existing = readExisting(input.existing, (line) => isRescanned(line, input.scanned));
+  const found = new Set(input.fresh.map(identityOf));
+  const existing = readExisting(
+    input.existing,
+    (line) =>
+      isRescanned(line, input.scanned) ||
+      (isReadWhole(line, input.scanned) && found.has(identityOf(line))),
+  );
   const saved = new Set([
     ...existing.kept.map((written) => identityOf(written.line)),
     ...(input.savedElsewhere ?? []),
@@ -146,14 +117,14 @@ export function mergeLog(input: MergeInput): LogMerge {
 }
 
 /**
- * The records a log holds that a run does not stand in for.
+ * The records a log holds for the sessions a run did not read whole.
  *
  * @param existing - A log's text.
  * @param scanned - The sessions the run scanned.
- * @returns The identity of each line read whose session was not scanned.
+ * @returns The identity of each line read whose session was not read whole.
  */
 export function savedLinesOf(existing: string, scanned: ScannedSessions): ReadonlySet<string> {
-  const { kept } = readExisting(existing, (line) => isRescanned(line, scanned));
+  const { kept } = readExisting(existing, (line) => isReadWhole(line, scanned));
   return new Set(kept.map((written) => identityOf(written.line)));
 }
 

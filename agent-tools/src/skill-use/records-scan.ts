@@ -28,7 +28,7 @@
 import { scanClaudeRecords } from './claude-records.js';
 import { scanCodexRecords, type CodexRecords } from './codex-records.js';
 import { identityOf, withAuthoring, type Platform, type UseLine } from './log-line.js';
-import type { ScannedSessions } from './log-merge.js';
+import type { ScannedSessions } from './scanned-sessions.js';
 import type { PlatformRecords, ReaderInput, ScannedRecord } from './platform-records.js';
 
 /** What a scan of a repository's records is given. */
