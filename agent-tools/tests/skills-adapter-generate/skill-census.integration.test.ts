@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { adapterStubPointerLine } from '../../src/skills-adapter-generate/adapter-stub';
+import {
+  adapterStubPointerLine,
+  carriedBodyMarkerLine,
+} from '../../src/skills-adapter-generate/adapter-stub';
 import {
   practiceSkillPermissionIssues,
   type CensusFs,
@@ -33,6 +36,21 @@ describe('practiceSkillPermissionIssues over a real filesystem', () => {
       stub('Commit', 'commit/SKILL-CANONICAL.md'),
     );
     writeRepoFile(root, '.claude/skills/clerk/SKILL.md', '# Clerk\n\nVendor body, no marker.\n');
+
+    const issues = await practiceSkillPermissionIssues(root, []);
+
+    expect(issues).toStrictEqual([
+      '.claude/settings.json: Claude skill adapter "oak-commit" has no Skill(oak-commit) entry in permissions.allow',
+    ]);
+  });
+
+  it('censuses a Claude adapter that carries its skill’s body', async () => {
+    const root = sandboxRepo();
+    writeRepoFile(
+      root,
+      '.claude/skills/oak-commit/SKILL.md',
+      `---\nname: x\ndescription: y\n---\n\n${carriedBodyMarkerLine('commit/SKILL-CANONICAL.md')}\n\n# Commit\n\nThe whole method, with [a link](../../../.agent/rules/a-rule.md).\n`,
+    );
 
     const issues = await practiceSkillPermissionIssues(root, []);
 

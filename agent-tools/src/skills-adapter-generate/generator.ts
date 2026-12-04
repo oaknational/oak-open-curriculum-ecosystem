@@ -8,8 +8,12 @@
  *   - `.claude/skills/<prefix><id>/SKILL.md`  — Claude Code adapter
  *   - `.agents/skills/<prefix><id>/SKILL.md`  — cross-tool stub (Codex, Cursor, Gemini)
  *
- * Adapters are stub pointers: their body links back to the canonical, which
- * remains the single source of truth for workflow content. Supporting
+ * The Claude adapter carries the canonical's whole body below a marker line
+ * naming the canonical, its relative links re-pointed at the canonical tree;
+ * the cross-tool adapter is a two-line stub that points at the canonical.
+ * The canonical remains the single source of truth for workflow content on
+ * both: the carried body is a generated copy, compared byte for byte by the
+ * drift checker and replaced by the next run. Supporting
  * directories (`scripts/`, `references/`, `assets/` — never `evals/`) are
  * carried beside each adapter as byte-stable copies, and carried copies
  * whose canonical source is gone are pruned — see `carriage.ts`.

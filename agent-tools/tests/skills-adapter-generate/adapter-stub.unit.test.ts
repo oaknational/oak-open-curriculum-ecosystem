@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   adapterStubPointerLine,
+  carriedBodyMarkerLine,
   isRoundTrippableCanonicalRef,
   parseAdapterStubPointer,
 } from '../../src/skills-adapter-generate/adapter-stub';
@@ -109,11 +110,88 @@ describe('parseAdapterStubPointer — structural recognition', () => {
     expect(parseAdapterStubPointer(content)).toBeUndefined();
   });
 
-  it('recognises both surface labels the renderer emits', () => {
+  it('recognises the cross-tool stub the renderer emits', () => {
     const crossTool = `${FRONTMATTER}# Parallax (Cross-tool)\n\n${pointer}\n`;
 
     expect(parseAdapterStubPointer(crossTool)).toBe(
       'cognition/structured-inquiry/SKILL-CANONICAL.md',
     );
+  });
+
+  it('still recognises the two-line Claude stub earlier runs wrote, so a run can replace it', () => {
+    expect(parseAdapterStubPointer(`${FRONTMATTER}${TITLE}${pointer}\n`)).toBe(
+      'cognition/structured-inquiry/SKILL-CANONICAL.md',
+    );
+  });
+});
+
+/** The one literal pin of the body-carrying marker's on-disk form. */
+const LITERAL_CARRIED_MARKER =
+  '<!-- Generated from `.agent/skills/cognition/structured-inquiry/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->';
+
+describe('carriedBodyMarkerLine ↔ parseAdapterStubPointer', () => {
+  const canonicalRef = 'cognition/structured-inquiry/SKILL-CANONICAL.md';
+  const marker = carriedBodyMarkerLine(canonicalRef);
+
+  it('pins the literal marker form and round-trips it through an adapter that carries a body', () => {
+    expect(marker).toBe(LITERAL_CARRIED_MARKER);
+    expect(
+      parseAdapterStubPointer(
+        `${FRONTMATTER}${LITERAL_CARRIED_MARKER}\n\n# Parallax\n\nAny body at all.\n`,
+      ),
+    ).toBe(canonicalRef);
+  });
+
+  it('recognises the marker whatever follows it, a hand edit and a quoted stub pointer included', () => {
+    const pointer = adapterStubPointerLine('vendor/other/SKILL-CANONICAL.md');
+
+    expect(
+      parseAdapterStubPointer(`${FRONTMATTER}${marker}\n\n# Title\n\n${pointer}\n\nEdited.\n`),
+    ).toBe(canonicalRef);
+  });
+
+  it('recognises the marker when nothing follows it', () => {
+    expect(parseAdapterStubPointer(`${FRONTMATTER}${marker}\n`)).toBe(canonicalRef);
+  });
+
+  it.each([
+    {
+      why: 'a marker that is not the first body line is NOT membership',
+      content: `${FRONTMATTER}# Vendor Skill\n\n${marker}\n`,
+    },
+    {
+      why: 'a marker quoted inside a fence is NOT membership',
+      content: `${FRONTMATTER}\`\`\`md\n${marker}\n\`\`\`\n`,
+    },
+    {
+      why: 'a marker with text after it on the line is NOT membership',
+      content: `${FRONTMATTER}${marker} and more\n\nBody.\n`,
+    },
+    {
+      why: 'an indented marker is NOT membership',
+      content: `${FRONTMATTER}  ${marker}\n\nBody.\n`,
+    },
+    {
+      why: 'a marker without frontmatter above it is NOT membership',
+      content: `${marker}\n\nBody.\n`,
+    },
+    {
+      why: 'a marker naming a file other than the generated canonical is NOT ours',
+      content: `${FRONTMATTER}${carriedBodyMarkerLine('vendor/README.md')}\n\nBody.\n`,
+    },
+    {
+      why: 'a traversal marker is rejected',
+      content: `${FRONTMATTER}${carriedBodyMarkerLine('../../etc/SKILL-CANONICAL.md')}\n\nBody.\n`,
+    },
+    {
+      why: 'a single-segment marker is rejected',
+      content: `${FRONTMATTER}${carriedBodyMarkerLine('SKILL-CANONICAL.md')}\n\nBody.\n`,
+    },
+    {
+      why: 'a ref carrying a backtick cannot round-trip',
+      content: `${FRONTMATTER}${carriedBodyMarkerLine('cognition/back`tick/SKILL-CANONICAL.md')}\n`,
+    },
+  ])('$why', ({ content }) => {
+    expect(parseAdapterStubPointer(content)).toBeUndefined();
   });
 });

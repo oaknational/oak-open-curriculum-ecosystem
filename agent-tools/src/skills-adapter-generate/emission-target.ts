@@ -12,11 +12,13 @@
  * may proceed only when the target is provably OURS to occupy.
  *
  * States: `absent` (nothing at the name — free to create), `ours` (a
- * real directory whose regular-file `SKILL.md` parses as our stub —
- * ours to overwrite), `foreign` (anything else: a symlink or special
- * entry at the name, a directory without a recognisable stub, or a
- * symlinked `SKILL.md` — never written, never adjudicated; the caller
- * refuses the skill loudly). A classification read failure is a
+ * real directory whose regular-file `SKILL.md` carries our class marker
+ * in either form `adapter-stub.ts` defines, the two-line stub or the
+ * marker line above a carried body — ours to overwrite, a two-line stub
+ * an earlier run left on the Claude surface included), `foreign`
+ * (anything else: a symlink or special entry at the name, a directory
+ * without a recognisable marker, or a symlinked `SKILL.md` — never
+ * written, never adjudicated; the caller refuses the skill loudly). A classification read failure is a
  * failure, never a guess.
  */
 import { join } from 'node:path';
@@ -49,8 +51,8 @@ export async function classifyEmissionTarget(
 }
 
 /** Classify a real directory's occupancy by its stub: ours iff the
- * regular-file `SKILL.md` parses as our stub — never read through a
- * symlinked stub. */
+ * regular-file `SKILL.md` carries our class marker — never read through a
+ * symlinked `SKILL.md`. */
 async function classifyOccupantStub(
   stubPath: string,
   fs: CarriageReadFs,

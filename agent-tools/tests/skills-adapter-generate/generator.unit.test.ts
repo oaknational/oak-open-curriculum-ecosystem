@@ -1,9 +1,6 @@
-import { sep } from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import { checkAdapters, type CheckerFs } from '../../src/skills-adapter-generate/checker';
-import type { FsRead } from '../../src/skills-adapter-generate/carriage';
 import { type ParsedCanonical } from '../../src/skills-adapter-generate/discovery';
 import {
   adapterTargetPath,
@@ -11,117 +8,9 @@ import {
   generateExitCode,
   renderAdapter,
   type AdapterSurface,
-  type DiscoveryFs,
 } from '../../src/skills-adapter-generate/generator';
 
-const encoder = new TextEncoder();
-
-const ok = <T>(value: T): FsRead<T> => ({ kind: 'ok', value });
-
-/** Discovery keeps its own plain-list seam (collapse-to-empty is its
- * documented error semantic); bridge the union-typed checker fs onto it. */
-function asDiscovery(fs: CheckerFs): DiscoveryFs {
-  return {
-    readFileOrUndefined: (path) => fs.readFileOrUndefined(path),
-    async listSubdirectoryNames(path) {
-      const listed = await fs.listSubdirectoryNames(path);
-      return listed.kind === 'ok' ? [...listed.value] : [];
-    },
-    async holdsAnyFile(path) {
-      const files = await fs.listFileNames(path);
-      return files.kind !== 'ok' || files.value.length > 0;
-    },
-  };
-}
-
-// The product joins with the HOST separator (correct for real fs access);
-// these fakes are keyed in POSIX form for readability, so lookups normalise
-// the incoming path first — the fixture then recognises the same paths on
-// every platform.
-const posixPath = (hostPath: string): string => hostPath.split(sep).join('/');
-
-/** Re-key a fixture map into POSIX form so host-joined and literal keys meet. */
-const posixKeyed = <V>(entries: ReadonlyMap<string, V>): ReadonlyMap<string, V> =>
-  new Map([...entries].map(([key, value]) => [posixPath(key), value]));
-
-/**
- * In-memory checker fs. Directory listings are the union of the explicit
- * `directories` map (which can express canonically-empty directories) and
- * listings derived from the `files` keys (so carried-file fixtures stay
- * consistent with the directories that hold them by construction).
- */
-function makeTreeFs(
-  directories: ReadonlyMap<string, readonly string[]>,
-  files: ReadonlyMap<string, string>,
-): CheckerFs {
-  const dirsByPath = posixKeyed(directories);
-  const filesByPath = posixKeyed(files);
-  return {
-    async readFileOrUndefined(path) {
-      return filesByPath.get(posixPath(path));
-    },
-    async readFileBytesOrUndefined(path) {
-      const text = filesByPath.get(posixPath(path));
-      return ok(text === undefined ? undefined : encoder.encode(text));
-    },
-    async listSubdirectoryNames(path) {
-      const posix = posixPath(path);
-      const names = new Set<string>(dirsByPath.get(posix) ?? []);
-      const prefix = `${posix}/`;
-      for (const filePath of filesByPath.keys()) {
-        if (!filePath.startsWith(prefix)) {
-          continue;
-        }
-        const remainder = filePath.slice(prefix.length);
-        const separatorIndex = remainder.indexOf('/');
-        if (separatorIndex > 0) {
-          names.add(remainder.slice(0, separatorIndex));
-        }
-      }
-      return ok([...names]);
-    },
-    async listFileNames(path) {
-      const names: string[] = [];
-      const prefix = `${posixPath(path)}/`;
-      for (const filePath of filesByPath.keys()) {
-        if (filePath.startsWith(prefix) && !filePath.slice(prefix.length).includes('/')) {
-          names.push(filePath.slice(prefix.length));
-        }
-      }
-      return ok(names);
-    },
-    async listOtherEntryNames() {
-      // A text-map fixture holds regular files only; non-regular-entry
-      // behaviour is proven in the carriage unit and integration suites.
-      return ok([]);
-    },
-    async entryKind(path) {
-      // Text-map semantics: a key is a regular file; a directory exists
-      // when listed explicitly or implied by any file beneath it; the
-      // fixture cannot express symlinks (integration suites own those).
-      const posix = posixPath(path);
-      if (filesByPath.has(posix)) {
-        return ok('file' as const);
-      }
-      const prefix = `${posix}/`;
-      const isDirectory =
-        dirsByPath.has(posix) ||
-        [...dirsByPath.keys()].some((dir) => dir.startsWith(prefix) || dir === posix) ||
-        [...filesByPath.keys()].some((filePath) => filePath.startsWith(prefix));
-      return ok(isDirectory ? ('directory' as const) : ('absent' as const));
-    },
-    async isExecutableOrUndefined(path) {
-      return ok(filesByPath.has(posixPath(path)) ? false : undefined);
-    },
-    async resolveRealPath(path) {
-      return ok(path); // the text-map fixture holds no symlinked ancestors
-    },
-  };
-}
-
-function makeFs(files: ReadonlyMap<string, string>): CheckerFs {
-  return makeTreeFs(new Map(), files);
-}
+import { asDiscovery, makeFs, makeTreeFs, posixPath } from './test-helpers/in-memory-checker-fs';
 
 const canonicalBody = '---\nname: x\ndescription: A canonical skill.\n---\n\nbody\n';
 
@@ -149,6 +38,23 @@ describe('discoverCanonicals', () => {
       ['flat-one', 'flat-one'],
       ['member-a', 'fam/member-a'],
       ['member-b', 'fam/member-b'],
+    ]);
+  });
+
+  it('holds each canonical’s body: the text below its frontmatter, as written', async () => {
+    const fs = makeFs(
+      new Map([
+        [
+          '/repo/.agent/skills/flat-one/SKILL-CANONICAL.md',
+          '---\nname: x\ndescription: A canonical skill.\n---\n\n# Flat One\n\n---\n\nAfter a rule.\n',
+        ],
+      ]),
+    );
+
+    const outcome = await discoverCanonicals(repoRoot, asDiscovery(fs));
+
+    expect(outcome.canonicals.map((c) => c.body)).toEqual([
+      '\n# Flat One\n\n---\n\nAfter a rule.\n',
     ]);
   });
 
@@ -337,26 +243,6 @@ describe('discoverCanonicals', () => {
   });
 });
 
-describe('renderAdapter for concern-tier members', () => {
-  const familyMember: ParsedCanonical = {
-    id: 'structured-inquiry-frame',
-    relativeDir: 'cognition/structured-inquiry-frame',
-    frontmatter: { name: 'structured-inquiry-frame', description: 'Frame an inquiry.' },
-    canonicalPath:
-      '/repo/.agent/skills/structured-inquiry/skills/structured-inquiry-frame/SKILL-CANONICAL.md',
-    canonicalFilename: 'SKILL-CANONICAL.md',
-  };
-
-  it('links the concern-relative canonical path while naming by leaf id', () => {
-    const content = renderAdapter(familyMember, 'oak-', 'claude');
-
-    expect(content).toContain('name: oak-structured-inquiry-frame');
-    expect(content).toContain(
-      'Read and follow `.agent/skills/cognition/structured-inquiry-frame/SKILL-CANONICAL.md`.',
-    );
-  });
-});
-
 describe('checkAdapters over a concern tier', () => {
   it('reports concern member adapters missing at their flat target paths', async () => {
     const fs = makeTreeFs(
@@ -385,7 +271,11 @@ describe('checkAdapters', () => {
     frontmatter: { name: 'sample', description: 'A sample canonical skill.' },
     canonicalPath: '/repo/.agent/skills/sample/SKILL-CANONICAL.md',
     canonicalFilename: 'SKILL-CANONICAL.md',
+    body: '\nbody\n',
   };
+
+  const sampleCanonicalText =
+    '---\nname: sample\ndescription: A sample canonical skill.\n---\n\nbody\n';
 
   function expectedAdapter(surface: AdapterSurface): { path: string; content: string } {
     return {
@@ -462,18 +352,12 @@ describe('checkAdapters', () => {
     expect(result.missing).toEqual([]);
   });
 
-  it('refuses an adapter mangled beyond recognition: an unprovable occupant is never adjudicated as drift', async () => {
+  it('reports content appended to a Claude adapter as drift: the marker still proves it ours, and a run replaces it', async () => {
     const claude = expectedAdapter('claude');
     const agents = expectedAdapter('agents');
     const fs = makeFs(
       new Map([
-        [
-          sampleCanonical.canonicalPath,
-          '---\nname: sample\ndescription: A sample canonical skill.\n---\n\nbody\n',
-        ],
-        // Appended content breaks the structural stub shape — the entry
-        // can no longer be proven ours; the checker refuses instead of
-        // inviting a regeneration over unproven territory.
+        [sampleCanonical.canonicalPath, sampleCanonicalText],
         [claude.path, `${claude.content}\n<!-- drift -->\n`],
         [agents.path, agents.content],
       ]),
@@ -481,8 +365,63 @@ describe('checkAdapters', () => {
 
     const result = await checkAdapters({ repoRoot, prefix }, fs);
 
+    expect(result.drifted).toEqual([claude.path]);
+    expect(result.refused).toEqual([]);
+  });
+
+  it('refuses a cross-tool stub mangled beyond recognition: an unprovable occupant is never adjudicated as drift', async () => {
+    const claude = expectedAdapter('claude');
+    const agents = expectedAdapter('agents');
+    const fs = makeFs(
+      new Map([
+        [sampleCanonical.canonicalPath, sampleCanonicalText],
+        [claude.path, claude.content],
+        // Appended content breaks the structural stub shape — the entry
+        // can no longer be proven ours; the checker refuses instead of
+        // inviting a regeneration over unproven territory.
+        [agents.path, `${agents.content}\n<!-- drift -->\n`],
+      ]),
+    );
+
+    const result = await checkAdapters({ repoRoot, prefix }, fs);
+
     expect(result.drifted).toEqual([]);
     expect(result.refused.some((message) => /not recognisably ours/.test(message))).toBe(true);
+  });
+
+  it('reports an edited canonical body as drift on the Claude adapter and leaves the cross-tool stub clean', async () => {
+    const claude = expectedAdapter('claude');
+    const agents = expectedAdapter('agents');
+    const fs = makeFs(
+      new Map([
+        [sampleCanonical.canonicalPath, sampleCanonicalText.replace('body', 'an edited body')],
+        [claude.path, claude.content],
+        [agents.path, agents.content],
+      ]),
+    );
+
+    const result = await checkAdapters({ repoRoot, prefix }, fs);
+
+    expect(result.drifted).toEqual([claude.path]);
+    expect(result.missing).toEqual([]);
+    expect(result.refused).toEqual([]);
+  });
+
+  it('reports the two-line Claude stub an earlier run wrote as drift, never as a foreign occupant', async () => {
+    const agents = expectedAdapter('agents');
+    const claudePath = expectedAdapter('claude').path;
+    const fs = makeFs(
+      new Map([
+        [sampleCanonical.canonicalPath, sampleCanonicalText],
+        [claudePath, agents.content.replace('(Cross-tool)', '(Claude Code)')],
+        [agents.path, agents.content],
+      ]),
+    );
+
+    const result = await checkAdapters({ repoRoot, prefix }, fs);
+
+    expect(result.drifted).toEqual([claudePath]);
+    expect(result.refused).toEqual([]);
   });
 
   it('detects missing adapters', async () => {
@@ -515,6 +454,7 @@ describe('checkAdapters carriage', () => {
     frontmatter: { name: 'x', description: 'A canonical skill.' },
     canonicalPath: `${canonicalDir}/SKILL-CANONICAL.md`,
     canonicalFilename: 'SKILL-CANONICAL.md',
+    body: '\nbody\n',
   };
 
   function adapterFixture(): ReadonlyMap<string, string> {

@@ -10,8 +10,8 @@
  * (`validate-skill-form-evals.ts`).
  *
  * The frontmatter arrives already read by the adapter generator's own reader
- * (`parseFrontmatter` in `skills-adapter-generate/discovery.ts`), so each field
- * is judged as the generator reads it. A frontmatter that reader refuses is
+ * (`parseFrontmatter` in `skills-adapter-generate/canonical-document.ts`), so each
+ * field is judged as the generator reads it. A frontmatter that reader refuses is
  * itself a finding: nothing in it can be measured, and no adapter is generated
  * from it. The reader's schema (`skills-adapter-generate/canonical-frontmatter.ts`)
  * is the Agent Skills specification's field table. Its refusal of an empty
