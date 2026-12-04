@@ -18,16 +18,17 @@
  * The last is decided when the call's result arrives, so the call waits by
  * its id. A call that carries no id, a call that failed, and a call whose
  * result the record never holds show no text. One command that prints
- * several adapter files returns them as one text, so they are judged
- * together. A compaction takes everything held away, the waiting calls
- * included.
+ * several adapter files returns them as one text: each file in it is judged
+ * on its own and serves the skill its frontmatter names, and a result that
+ * cannot be told apart never makes a pointer the text (`skill-text.ts`). A
+ * compaction takes everything held away, the waiting calls included.
  *
  * @packageDocumentation
  */
 
 import type { DeliveredSkillText } from './delivered-text.js';
 import { skillNamed, type SkillPopulation } from './skill-population.js';
-import { carriesSkillText } from './skill-text.js';
+import { adapterFilesShownIn, deliveryCarriesSkillText } from './skill-text.js';
 
 /** What the main agent holds in the open stretch. */
 export interface TextHeld {
@@ -55,7 +56,7 @@ export function takeDeliveredText(
   delivered: DeliveredSkillText,
 ): void {
   const skill = skillNamed(population, delivered.name);
-  if (skill.kind === 'skill' && carriesSkillText(delivered.text)) {
+  if (skill.kind === 'skill' && deliveryCarriesSkillText(delivered.text)) {
     held.skills.add(skill.id);
   }
 }
@@ -84,15 +85,40 @@ export function takeShown(
  * whether it showed the skill's text.
  *
  * @param held - What the agent holds.
- * @param id - The id of the call the result answers.
- * @param text - What the call returned; `undefined` when it failed.
+ * @param population - The current skills.
+ * @param result - The id of the call the result answers, and what the
+ *   call returned; `undefined` when it failed.
  */
-export function takeResult(held: TextHeld, id: string, text: string | undefined): void {
-  const skills = held.awaited.get(id);
-  held.awaited.delete(id);
-  if (skills !== undefined && text !== undefined && carriesSkillText(text)) {
-    skills.forEach((skill) => held.skills.add(skill));
+export function takeResult(
+  held: TextHeld,
+  population: SkillPopulation,
+  result: { readonly id: string; readonly text: string | undefined },
+): void {
+  const awaited = held.awaited.get(result.id);
+  held.awaited.delete(result.id);
+  if (awaited !== undefined && result.text !== undefined) {
+    skillsShownBy(population, awaited, result.text).forEach((skill) => held.skills.add(skill));
   }
+}
+
+/** The awaited skills whose text a result showed. */
+function skillsShownBy(
+  population: SkillPopulation,
+  awaited: readonly string[],
+  text: string,
+): readonly string[] {
+  const shown = adapterFilesShownIn(text);
+  if (shown.kind === 'unsplit') {
+    return shown.isText ? awaited : [];
+  }
+  const withText = new Set<string>();
+  for (const name of shown.withText) {
+    const skill = skillNamed(population, name);
+    if (skill.kind === 'skill') {
+      withText.add(skill.id);
+    }
+  }
+  return awaited.filter((skill) => withText.has(skill));
 }
 
 /**

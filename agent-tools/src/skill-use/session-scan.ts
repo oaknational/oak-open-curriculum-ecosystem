@@ -125,7 +125,7 @@ function takeEntry(state: ScanState, entry: Entry): void {
     takeDeliveredText(state.held, state.context.population, delivered);
   });
   toolResultsOf(entry).forEach((result) => {
-    takeResult(state.held, result.id, result.text);
+    takeResult(state.held, state.context.population, result);
   });
   toolUsesOf(entry).forEach((use) => {
     takeToolUse(state, at, use, 'agent');
