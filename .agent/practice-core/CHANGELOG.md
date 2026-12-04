@@ -10,7 +10,9 @@ tag in both repositories; the other repository's slug is never written here
 
 - **The change.** The Core's present-tense examples of adapter directories and entry-point
   files name Claude Code and Codex: `practice.md`, `practice-verification.md` and PDR-009's
-  Context and Layer 2, with an entry in its amendment log.
+  Context and Layer 2, with an entry in its amendment log. PDR-027's seed precedence names
+  the Claude and Codex seed variables only, and PDR-029's platform parity no longer asks
+  for a Cursor adapter; each carries a dated amendment.
 - **Why.** The owner's ruling of 2026-12-04:
   "We should reduce the target platforms to cover Claude and Codex, and in both cases we should use the full text not pointers."
   "I am happy with the removal of cursor and Gemini files, if they follow the standards it will all still work."

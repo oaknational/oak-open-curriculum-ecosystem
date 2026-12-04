@@ -504,9 +504,8 @@ decision below and the owner overrides if they disagree.
   carry; the contract identifier `memory-active-napkin` in the
   memory-state manifest; the corpus-analysis tooling and its report
   file names (`historical-napkin-synthesis-<date>.md`), which name the
-  historical corpus they read; backlog plans, which keep their words; and
-  the old Cursor plan files under `.cursor/plans/`, dated records that
-  still cite the old path. A citation of one dated entry or rotation
+  historical corpus they read; and backlog plans, which keep their words.
+  A citation of one dated entry or rotation
   written before the rename keeps the word "napkin", because the archive
   it points at is named `napkin-<date>.md`.
 - **Practice Core's skill names follow each rename.** The owner ruled

@@ -38,6 +38,16 @@ accumulation signal).
 
 ## Amendment Log
 
+- **2026-12-04 — platform parity trued to Claude Code and Codex.** The
+  owner narrowed the platforms this estate renders adapters for:
+  "We should reduce the target platforms to cover Claude and Codex, and in both
+  cases we should use the full text not pointers."
+  A Family A rule lands with its canonical file, its Claude adapter and
+  the entry-point citation that non-loader platforms read; the Cursor
+  adapter requirement is retired with the Cursor and Gemini surfaces.
+  Earlier entries and the rationale's observations keep the platform
+  names they were written with.
+
 - **2026-08-01 — Class A.2 Layer-3 audit-source vocabulary trued to the
   shipped instrument (Moss calls Loam / claude / claude-fable-5;
   identity-lane doctrine slice).** The 2026-04-28 v4 entry below names
@@ -609,10 +619,9 @@ expiry never blocks another agent by itself.
 
 - A **canonical** file at the host's canonical rule path.
 - A **Claude adapter** (platform-loader path).
-- A **Cursor adapter** with `alwaysApply: true` frontmatter.
 - An **explicit citation** from the host's primary agent entry
   point (e.g. `AGENT.md § **RULES**` or equivalent) so
-  non-loader platforms (Codex, Gemini, and any platform whose
+  non-loader platforms (Codex and any platform whose
   host does not auto-load a rule tier) see the rule at session
   open.
 
@@ -905,7 +914,7 @@ Practice.
   code form is reserved for layers an agent cannot reasonably
   perform by reading markdown.
 - **Every Family A rule** carries canonical + Claude adapter +
-  Cursor adapter + explicit agent-entry-point citation.
+  explicit agent-entry-point citation.
 - **Every Family A probe / scanner / gate** uses
   platform-neutral inputs or provides explicit cross-platform
   parity.

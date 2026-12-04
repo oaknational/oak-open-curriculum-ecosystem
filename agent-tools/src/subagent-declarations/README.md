@@ -9,11 +9,6 @@ portability:fix` renders them from it and `pnpm portability:check` recomputes th
 byte, so none is ever edited by hand. This module owns the declaration shape, its reader and
 the renderers; the validator leg and its drift check live in `validators/portability/`.
 
-The module is carried as the same bytes on both estates that run it (the exchange's N1 row),
-save the result package's import line (`@oaknational/result` here): a change here is made once
-and lands on both; an estate's own facts live in its declarations, never in the generator's
-defaults.
-
 - [`subagent-declaration.ts`](subagent-declaration.ts) — the closed declaration shape: a
   ROLE (one description, per-platform deviations) or a FAN-OUT (`variants`, each an adapter
   in its own name written out in full); [`claude-fields.ts`](claude-fields.ts) the Claude
