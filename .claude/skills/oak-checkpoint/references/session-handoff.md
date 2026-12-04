@@ -372,11 +372,9 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    - Codex: `~/.codex/memories/` (curated memory files),
      `~/.codex/history.jsonl` (rolling session history),
      `~/.codex/archived_sessions/` (older session archives)
-   - Cursor: `~/.cursor/chats/` (per-session transcripts),
-     `~/.cursor/prompt_history.json` (accumulated prompts)
-   - Gemini CLI: `~/.gemini/` memory, history, or session surfaces when
-     present; if Gemini exposes no separate memory surface on the current
-     machine, record `not present` rather than inventing a path.
+   - Another harness: its own memory, history or session surfaces when
+     present; if it exposes none on the current machine, record
+     `not present` rather than inventing a path.
 
    Mirror any entry that would change next-session behaviour into `field-notes.md`
    using the structured surprise format. These are vendor-managed file
@@ -484,7 +482,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
 
    **6d. Sweep platform-specific entry points for drift.** Open
    each of the platform-specific entry-point files at the repo root
-   — `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `skills.md`, and any
+   — `CLAUDE.md`, `AGENTS.md`, `skills.md`, and any
    analogous platform entry point present in the repo — plus any
    host-specific adapter entry-point (`.codex/AGENTS.md`, etc.).
 
