@@ -12,7 +12,7 @@
 import type { UseCounts } from './report.js';
 
 /** What a harvest found and did for one skill. */
-export interface SkillHarvest {
+interface SkillHarvest {
   readonly skill: string;
   /** The lines the run found for the skill. */
   readonly found: number;

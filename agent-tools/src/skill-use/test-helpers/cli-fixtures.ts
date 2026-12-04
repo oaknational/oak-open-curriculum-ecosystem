@@ -32,7 +32,7 @@ import {
 /** The session started in the primary checkout. */
 export const SESSION_A = 'aaaaaaaa-1111-4111-8111-111111111111';
 /** The session started in a worktree. */
-export const SESSION_B = 'bbbbbbbb-2222-4222-8222-222222222222';
+const SESSION_B = 'bbbbbbbb-2222-4222-8222-222222222222';
 /** The record of the session started in the primary checkout. */
 export const RECORD_A = `${PRIMARY_PROJECT}/${SESSION_A}.jsonl`;
 /** The record of the session started in a worktree. */
@@ -42,7 +42,7 @@ export const RECORD_B = `${WORKTREE_PROJECT}/${SESSION_B}.jsonl`;
 export const REASON_TEXT = `${REPO}/.agent/skills/cognition/reason/SKILL-CANONICAL.md`;
 
 /** The directory the tests run the CLI from: a worktree, never the primary checkout. */
-export const WORKTREE = `${REPO}/.claude/worktrees/lane`;
+const WORKTREE = `${REPO}/.claude/worktrees/lane`;
 
 /** The estate and the records of the two sessions, with the two that must not be read. */
 export function standardFiles(): [string, string][] {

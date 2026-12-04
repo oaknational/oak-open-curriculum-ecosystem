@@ -96,7 +96,7 @@ export function isCompactionBoundary(entry: Entry): boolean {
  * What a tool call did, as the scan reads it: called a skill, read a file,
  * ran a shell command, or edited a file.
  */
-export type ToolUseKind = 'call' | 'read' | 'shell' | 'edit';
+type ToolUseKind = 'call' | 'read' | 'shell' | 'edit';
 
 /** One tool call the scan reads. */
 export interface ToolUse {

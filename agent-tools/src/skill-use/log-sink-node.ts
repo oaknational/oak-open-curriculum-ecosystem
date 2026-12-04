@@ -45,7 +45,7 @@ const FILE_MODE = 0o600;
 const NOT_A_REGULAR_FILE = 'NOT_A_REGULAR_FILE';
 
 /** What lies at a path, looked at without following a link. */
-export type EntryKind = 'file' | 'directory' | 'other' | 'absent';
+type EntryKind = 'file' | 'directory' | 'other' | 'absent';
 
 /** The operations the write seam is built over. */
 export interface LogSinkOps {

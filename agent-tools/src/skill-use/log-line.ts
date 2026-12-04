@@ -46,9 +46,6 @@ const useLineSchema = z.object({
 /** One line of a skill's use log. */
 export type UseLine = Readonly<z.infer<typeof useLineSchema>>;
 
-/** Who used the skill. */
-export type UseBy = UseLine['by'];
-
 /** How the skill was used. */
 export type UseHow = UseLine['how'];
 

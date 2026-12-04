@@ -44,7 +44,7 @@ export interface UseRow {
 }
 
 /** The lines a report keeps to. */
-export interface ReportScope {
+interface ReportScope {
   /** A session id or the start of one; compared over the eight characters a log keeps. */
   readonly session?: string;
   /** A day as `YYYY-MM-DD`: lines of that day (UTC) and later. */

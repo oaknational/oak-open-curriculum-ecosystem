@@ -37,7 +37,7 @@ export interface ReportOptions {
 }
 
 /** What the arguments ask for. */
-export type SkillUseCommand =
+type SkillUseCommand =
   | { readonly kind: 'help'; readonly text: string }
   | { readonly kind: 'harvest'; readonly options: HarvestOptions }
   | { readonly kind: 'report'; readonly options: ReportOptions };

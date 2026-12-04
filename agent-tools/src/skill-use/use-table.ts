@@ -30,7 +30,7 @@ const COLUMN_GAP = '  ';
  * @returns One line of text per line of cells, names to the left and counts
  *   to the right under their headings, without a final line break.
  */
-export function formatTable(cells: readonly (readonly string[])[]): string {
+function formatTable(cells: readonly (readonly string[])[]): string {
   const widths = cells[0]?.map((_, index) =>
     Math.max(...cells.map((line) => line[index]?.length ?? 0)),
   );
