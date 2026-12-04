@@ -1,0 +1,106 @@
+/**
+ * The skills whose text the main agent holds in the open stretch of a
+ * session, and the ways a skill's text comes to be held.
+ *
+ * @remarks
+ * A stretch runs from the session's start, or the compaction before, to the
+ * next compaction or the record's end. Within it the agent holds a skill's
+ * text once any of these has happened:
+ *
+ * - it read the canonical file, or a file beside it in the skill's folder,
+ *   with the read tool or a shell command that prints;
+ * - the platform delivered the skill's text, when the skill loaded or when
+ *   loaded skills were handed back after a compaction, and what it delivered
+ *   was the text and not the old pointer to it;
+ * - it read or printed a file in the skill's adapter folder, and what came
+ *   back was the skill's text and not the old pointer.
+ *
+ * The last is decided when the call's result arrives, so the call waits by
+ * its id. A call that carries no id, a call that failed, and a call whose
+ * result the record never holds show no text. One command that prints
+ * several adapter files returns them as one text, so they are judged
+ * together. A compaction takes everything held away, the waiting calls
+ * included.
+ *
+ * @packageDocumentation
+ */
+
+import type { DeliveredSkillText } from './delivered-text.js';
+import { skillNamed, type SkillPopulation } from './skill-population.js';
+import { carriesSkillText } from './skill-text.js';
+
+/** What the main agent holds in the open stretch. */
+export interface TextHeld {
+  /** The skills whose text the agent holds. */
+  readonly skills: Set<string>;
+  /** The calls over adapter files whose results have not arrived: each call's id, and the skills it named. */
+  readonly awaited: Map<string, readonly string[]>;
+}
+
+/** @returns Nothing held: what a stretch opens with. */
+export function newTextHeld(): TextHeld {
+  return { skills: new Set(), awaited: new Map() };
+}
+
+/**
+ * Take the platform's delivery of a loaded skill's text.
+ *
+ * @param held - What the agent holds.
+ * @param population - The current skills.
+ * @param delivered - The adapter's name and the text delivered.
+ */
+export function takeDeliveredText(
+  held: TextHeld,
+  population: SkillPopulation,
+  delivered: DeliveredSkillText,
+): void {
+  const skill = skillNamed(population, delivered.name);
+  if (skill.kind === 'skill' && carriesSkillText(delivered.text)) {
+    held.skills.add(skill.id);
+  }
+}
+
+/**
+ * Take the main agent's read, or printing shell command, over skill files.
+ *
+ * @param held - What the agent holds.
+ * @param id - The call's id, when the record gives one.
+ * @param shown - The skills whose canonical folder the call showed, and the
+ *   skills whose adapter folder it showed.
+ */
+export function takeShown(
+  held: TextHeld,
+  id: string | undefined,
+  shown: { readonly fromCanonical: readonly string[]; readonly fromAdapter: readonly string[] },
+): void {
+  shown.fromCanonical.forEach((skill) => held.skills.add(skill));
+  if (id !== undefined && shown.fromAdapter.length > 0) {
+    held.awaited.set(id, shown.fromAdapter);
+  }
+}
+
+/**
+ * Take what a tool call returned: a waiting call over adapter files learns
+ * whether it showed the skill's text.
+ *
+ * @param held - What the agent holds.
+ * @param id - The id of the call the result answers.
+ * @param text - What the call returned; `undefined` when it failed.
+ */
+export function takeResult(held: TextHeld, id: string, text: string | undefined): void {
+  const skills = held.awaited.get(id);
+  held.awaited.delete(id);
+  if (skills !== undefined && text !== undefined && carriesSkillText(text)) {
+    skills.forEach((skill) => held.skills.add(skill));
+  }
+}
+
+/**
+ * Take a compaction: nothing is held after it.
+ *
+ * @param held - What the agent holds.
+ */
+export function forgetText(held: TextHeld): void {
+  held.skills.clear();
+  held.awaited.clear();
+}

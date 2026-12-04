@@ -92,6 +92,56 @@ export const shell = (id: string, command: string): unknown => tool(id, 'Bash', 
 /** A file edit. */
 export const edit = (id: string, path: string): unknown => tool(id, 'Edit', { file_path: path });
 
+/** The text the platform hands the agent when it loads a skill: where the skill sits, then the adapter's body, then any arguments. */
+export const loadedSkillText = (adapterName: string, body: string, args?: string): string =>
+  [
+    `Base directory for this skill: ${CHECKOUT}/.claude/skills/${adapterName}`,
+    '',
+    body,
+    ...(args === undefined ? [] : ['', `ARGUMENTS: ${args}`]),
+  ].join('\n');
+
+/** The entry by which the platform delivers a loaded skill's text, to the main agent or to a sub-agent. */
+export const skillDelivered = (n: number, text: string, to?: 'subagent'): unknown => ({
+  type: 'user',
+  timestamp: at(n),
+  cwd: CHECKOUT,
+  isMeta: true,
+  ...(to === undefined ? {} : { isSidechain: true }),
+  message: { content: [{ type: 'text', text }] },
+});
+
+/** The entry by which the platform hands loaded skills back to the agent after a compaction. */
+export const skillsReattached = (
+  n: number,
+  ...skills: readonly { readonly name: string; readonly content: string }[]
+): unknown => ({
+  type: 'attachment',
+  timestamp: at(n),
+  cwd: CHECKOUT,
+  attachment: {
+    type: 'invoked_skills',
+    skills: skills.map((skill) => ({ ...skill, path: `projectSettings:${skill.name}` })),
+  },
+});
+
+/** The entry that carries what a tool call returned. */
+export const toolResult = (n: number, id: string, content: string, failed?: 'failed'): unknown => ({
+  type: 'user',
+  timestamp: at(n),
+  cwd: CHECKOUT,
+  message: {
+    content: [
+      {
+        type: 'tool_result',
+        tool_use_id: id,
+        content,
+        ...(failed === undefined ? {} : { is_error: true }),
+      },
+    ],
+  },
+});
+
 /** A record's text: one line per entry. */
 export const recordOf = (...entries: readonly unknown[]): string =>
   entries.map((entry) => `${JSON.stringify(entry)}\n`).join('');

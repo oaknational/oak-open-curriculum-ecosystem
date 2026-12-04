@@ -10,8 +10,8 @@
  *
  * Whether a skill's text was read is decided per stretch of the session:
  * from its start, or the compaction before, to the next compaction or the
- * record's end. An ask or a call has its text read when the main agent read
- * it anywhere in the same stretch, before or after, whatever prompts lie
+ * record's end. An ask or a call has its text read when the main agent held
+ * it anywhere in the same stretch (`text-held.ts` says how), whatever prompts lie
  * between: an owner who types again mid-turn has not stopped the agent
  * reading, and a compaction has taken the text away. What the owner named
  * in the turn outlives a compaction and ends only with the owner's next line.
@@ -25,6 +25,7 @@
 import type { OwnerWhen, UseLine } from './log-line.js';
 import type { OwnerPrompt } from './owner-prompt.js';
 import { skillNamed, type SkillPopulation } from './skill-population.js';
+import { forgetText, newTextHeld, type TextHeld } from './text-held.js';
 
 /** What a scan is told about the record it reads. */
 export interface ScanContext {
@@ -61,8 +62,8 @@ export interface ScanState {
   readonly authored: Set<string>;
   readonly notSkillsNow: Map<string, number>;
   readonly seenToolUses: Set<string>;
-  /** The skills whose text the main agent has read since the last compaction. */
-  readonly readSinceCompaction: Set<string>;
+  /** The skill text the main agent holds since the last compaction. */
+  readonly held: TextHeld;
   /** Where in `events` the open stretch's asks and calls lie. */
   readonly undecided: number[];
   /** The skills the owner named in the turn that is open. */
@@ -86,7 +87,7 @@ export function newScanState(context: ScanContext): ScanState {
     authored: new Set(),
     notSkillsNow: new Map(),
     seenToolUses: new Set(),
-    readSinceCompaction: new Set(),
+    held: newTextHeld(),
     undecided: [],
     namedInTurn: new Set(),
     pendingCalls: [],
@@ -109,7 +110,7 @@ export function closeStretch(state: ScanState): void {
   for (const index of state.undecided.splice(0)) {
     const event = state.events[index];
     if (event !== undefined) {
-      state.events[index] = { ...event, text_read: state.readSinceCompaction.has(event.skill) };
+      state.events[index] = { ...event, text_read: state.held.skills.has(event.skill) };
     }
   }
 }
@@ -164,7 +165,7 @@ function ownerAsk(
  */
 export function takeCompaction(state: ScanState): void {
   closeStretch(state);
-  state.readSinceCompaction.clear();
+  forgetText(state.held);
   state.compactedSinceOwnerLine = true;
   state.compactions += 1;
 }
