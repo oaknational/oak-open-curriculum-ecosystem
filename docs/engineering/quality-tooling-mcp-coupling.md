@@ -1,6 +1,6 @@
 # Quality tooling: SonarCloud, CodeQL, and Sentry — coupled-MCP playbook
 
-**Audience**: working agents (Claude Code, Codex, Cursor) and human reviewers driving quality remediation across this monorepo.
+**Audience**: working agents (Claude Code, Codex) and human reviewers driving quality remediation across this monorepo.
 
 **Status**: living knowledge document. Last updated 2026-07-30 by Glowworm
 spins Pewter during the MCP-411 rate-limiter removal.

@@ -4,6 +4,9 @@ Operational truth for supported and unsupported agent platform mappings
 in this repository. When the Practice Core or local docs reference
 platform support, this file is the authoritative local source.
 
+The Practice supports Claude Code and Codex explicitly, and other
+standards-compliant agent harnesses, which read `.agents/skills/`.
+
 For what each platform itself supports, the platform's **official
 documentation is the only source of truth** — feature support varies by
 platform and changes rapidly, and in-repo adapter shapes (including this
@@ -61,14 +64,14 @@ details; the sibling estate carries the target in this matrix alone.
 
 ## Adapter Families
 
-| Surface        | Cursor              | Claude Code                                            | Gemini / Antigravity CLI                          | GitHub Copilot CLI                                   | Codex                                                    | `.agents/`             |
-| -------------- | ------------------- | ------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------- | ---------------------- |
-| **Skills**     | `.agents/skills/`   | `.claude/skills/`                                      | `.agents/skills/`                                 | `.agents/skills/` exists; acceptance target above    | `.agents/skills/oak-*/` loaded as native Codex skills    | `.agents/skills/`      |
-| **Commands**   | retired; workflows use `.agents/skills/` | retired; workflows use `.claude/skills/` | `review-*.toml` transitional reviewer adapters only; workflows use `.agents/skills/` | no separate command projection | built-in slash commands; repo workflows use skills | repo workflows use `.agents/skills/oak-*/` |
-| **Rules**      | `.cursor/rules/`    | `.claude/rules/`                                       | entry-point chain only                            | full canonical rule chain via `AGENT.md`; supplemental modular projection target | entry-point chain; project exec-policy rules in `.codex/rules/` allow the landing commands | `.agents/rules/`       |
-| **Sub-agents** | `.cursor/agents/`   | `.claude/agents/`                                      | native `/agents` upstream; no repo wrappers wired | native custom agents documented; repo target unwired | `.codex/config.toml` → `.codex/agents/*.toml`             | unsupported            |
-| **Hooks**      | canonical policy guard unsupported; `.cursor/hooks.json` has tracked soft `sessionStart` identity | `.claude/settings.json` (tracked soft `SessionStart` identity, `PreToolUse` guards, and a never-blocking `PreCompact` observer) | supported upstream; no project-local hook wired | native hooks documented; Copilot-only adapters target unwired; content policy uses inherited activation | tracked project `SessionStart`; no `PreToolUse` guard | unsupported |
-| **MCP**        | user-local          | user-local / MCP config                                | supported upstream; no `.agents/mcp_config.json` wired | repository config documented; tracked projection target | two tracked project servers in `.codex/config.toml`       | `.agents/mcp_config.json` target |
+| Surface        | Claude Code                                            | GitHub Copilot CLI                                   | Codex                                                    | `.agents/`             |
+| -------------- | ------------------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------------- | ---------------------- |
+| **Skills**     | `.claude/skills/`                                      | `.agents/skills/` exists; acceptance target above    | `.agents/skills/oak-*/` loaded as native Codex skills    | `.agents/skills/`      |
+| **Commands**   | retired; workflows use `.claude/skills/` | no separate command projection | built-in slash commands; repo workflows use skills | repo workflows use `.agents/skills/oak-*/` |
+| **Rules**      | `.claude/rules/`                                       | full canonical rule chain via `AGENT.md`; supplemental modular projection target | entry-point chain; project exec-policy rules in `.codex/rules/` allow the landing commands | `.agents/rules/`       |
+| **Sub-agents** | `.claude/agents/`                                      | native custom agents documented; repo target unwired | `.codex/config.toml` → `.codex/agents/*.toml`             | unsupported            |
+| **Hooks**      | `.claude/settings.json` (tracked soft `SessionStart` identity, `PreToolUse` guards, and a never-blocking `PreCompact` observer) | native hooks documented; Copilot-only adapters target unwired; content policy uses inherited activation | tracked project `SessionStart`; no `PreToolUse` guard | unsupported |
+| **MCP**        | user-local / MCP config                                | repository config documented; tracked projection target | two tracked project servers in `.codex/config.toml`       | `.agents/mcp_config.json` target |
 
 ## Hook Support
 
@@ -117,14 +120,6 @@ Status by platform:
   `SessionStart` identity adapter and `PreToolUse` command/content guards for
   Bash, Edit, and Write through the single dispatcher artefact, plus the
   never-blocking `PreCompact` observer described above.
-- **Cursor**: tracked project `.cursor/hooks.json` activates a soft
-  `sessionStart` identity adapter. The canonical command/content policy is not
-  activated for Cursor, and this Codex-focused research pass did not reassess
-  Cursor's broader current upstream event set.
-- **Gemini / Antigravity CLI**: native hooks are documented through
-  `hooks.json` under the workspace `.agents/` directory or global config, with
-  `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, and `Stop`
-  events. This repository has no project-local `.agents/hooks.json` wired.
 - **GitHub Copilot CLI**: native hooks are documented, including
   `sessionStart`, `preToolUse`, `notification`, `agentStop`, and `sessionEnd`.
   This repository has no native `.github/hooks` activation wired. For MCP-150
@@ -265,8 +260,7 @@ declaration set yet. Dated observations already on record:
   backfill: the MCP-393 slice-B observation pass (ticket MCP-393), which
   exercises the seen-set, sidecar, and heartbeat surfaces these rows
   need.
-- **Codex's other liveness classes, Cursor, and Gemini/Antigravity —
-  declaration rows owed.** The certified rows above cover the named
+- **Codex's other liveness classes — declaration rows owed.** The certified rows above cover the named
   classes on the named paths only.
 
 ## Policy Spine
@@ -276,8 +270,8 @@ This repo's hook and adapter surfaces follow a small Policy Spine:
 | Layer | Role | Can It Override Higher Layers? |
 | --- | --- | --- |
 | Canonical policy (`.agent/`) | Declares intended behaviour and support | No |
-| Native activation (tracked `.claude/settings.json`, `.cursor/hooks.json`, and `.codex/config.toml`) | Activates the supported platform-specific policy or context path in the repo baseline | No |
-| Workspace runtime (`agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` through the Claude shim, shared by the Bash, Edit, and Write matchers; agent-tools identity adapters through the Cursor and Codex shims) | Enforces the Claude guards and supplies soft Cursor/Codex identity context without duplicating canonical substance | No |
+| Native activation (tracked `.claude/settings.json` and `.codex/config.toml`) | Activates the supported platform-specific policy or context path in the repo baseline | No |
+| Workspace runtime (`agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` through the Claude shim, shared by the Bash, Edit, and Write matchers; the agent-tools identity adapter through the Codex shim) | Enforces the Claude guards and supplies soft Codex identity context without duplicating canonical substance | No |
 | Explanatory mirrors (this matrix, hook README) | Describe the live state and support contract | No |
 
 Failure semantics:
@@ -294,7 +288,6 @@ Failure semantics:
 | Claude Code            | `CLAUDE.md` → `AGENT.md`                       |
 | GitHub Copilot CLI     | `.github/copilot-instructions.md` → `AGENT.md`; modular instructions supplement path context |
 | Codex host             | `AGENTS.md` → `AGENT.md`                       |
-| Gemini CLI             | `GEMINI.md` → `AGENT.md`                       |
 | Linear coding sessions | `skills.md` → `AGENT.md`                       |
 
 ## Codex CLI: observed behaviour (from the records, 2026-07-31 to 2026-09-27)
@@ -347,33 +340,8 @@ contract: re-read it against the running CLI before a design rests on it.
 - `.agents/skills/` and `.agents/rules/` are portable skill/command and
   rule-adapter layers, not evidence for blanket `.agents/` parity with
   every platform-native surface.
-- Gemini / Antigravity CLI loads the repo's portable skills from
+- Other standards-compliant harnesses load the repo's portable skills from
   `.agents/skills/`. The files under `.agents/rules/` are rule wrappers, not
   skills, and are not treated as a native auto-scan surface here unless a
   future verification proves that behaviour. Directory contents and
   `pnpm portability:check`, rather than frozen counts here, are authoritative.
-- Antigravity plugins can bundle skills, agents, rules, MCP definitions, and
-  hooks, but plugin bundle support is not the same as repo-local wiring.
-- User-facing plugin packages (Claude Code, and ChatGPT/Codex) are product
-  deliverables, not adapter families, built in oaknational/oak-ai-plugins;
-  ADR-125 §Skill classes and validation jurisdiction governs them
-  (2026-10-21).
-- Tracked project platform config is part of the agentic system contract;
-  local overrides are additive where the platform supports them.
-- Unsupported states are written down explicitly rather than inferred
-  from missing files.
-- A rule adapter's `@` import path is written as the vendor documents it, relative to the
-  importing file. Whether the platform expands it at launch stays a prediction until a fresh
-  session has been seen to do so; record that observation with its date.
-- Linear coding sessions run through Claude Code or Codex and inherit
-  those entry-point chains; the root `skills.md` is supplementary
-  guidance Linear Agent can use during a delegated session (per
-  [Linear's coding-sessions docs](https://linear.app/docs/coding-sessions),
-  verified 2026-07-13). Linear has no adapter-family or hook surface
-  in this repo.
-- Portable does not mean symmetrical: each platform has different native
-  capabilities and the matrix records what is actually wired.
-- Copilot CLI target surfaces are governed by
-  PDR-009
-  and the linked plan estate; the target table above must not be collapsed into
-  an unsupported/supported binary before live acceptance.

@@ -6,6 +6,21 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-04 — the exercised platforms are Claude Code and Codex
+
+- **The change.** The Core's present-tense examples of adapter directories and entry-point
+  files name Claude Code and Codex: `practice.md`, `practice-verification.md` and PDR-009's
+  Context and Layer 2, with an entry in its amendment log.
+- **Why.** The owner's ruling of 2026-12-04:
+  "We should reduce the target platforms to cover Claude and Codex, and in both cases we should use the full text not pointers."
+  "I am happy with the removal of cursor and Gemini files, if they follow the standards it will all still work."
+  "most agents will pick up the .agents/skills or the .claude/skills versions, so we change the wording to something like Claude Code and Codex explicitly, and other standards compliant agent harnesses."
+- **What stays.** The canonical-first architecture, and the cross-tool skill alias that a
+  standards-compliant harness reads (PDR-051). Dated entries and amendment notes keep the
+  platform names they were written with.
+- **What a receiving repository does:** nothing beyond taking the text. Its own platform set
+  is its own decision.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-04 — a skill adapter carries its canonical body
 
 - **The change.** A skill's platform adapter is a generated copy of the canonical skill's

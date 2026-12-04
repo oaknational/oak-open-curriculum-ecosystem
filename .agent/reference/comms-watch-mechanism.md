@@ -286,7 +286,7 @@ The host-integration question to validate per agent host:
   drive the check at the requested cadence without disrupting the
   agent's reasoning context? Observe over a real session of 30+
   minutes; record outcome.
-- **Codex / Cursor / other hosts**: does an equivalent scheduling
+- **Codex / other hosts**: does an equivalent scheduling
   primitive exist? If not, the check-only mode on those hosts
   may need a different driver (a sidecar process, a shell
   `while sleep` loop, a cron entry).

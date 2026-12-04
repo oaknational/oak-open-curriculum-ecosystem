@@ -1004,7 +1004,8 @@ mean it has become ceremony and is redesigned.
 
 Outside this work: a hook, by the owner's ruling; records from Cursor or
 Gemini, which held no session in this repository in the month measured
-and whose files the owner has approved removing, as its own pull request;
+and whose files were removed by the change that narrowed the Practice to
+Claude Code and Codex;
 evals for the other skills that have none, beyond cases a pass yields;
 sub-agent definitions and rules, which can take the same loop later.
 

@@ -201,9 +201,9 @@ Platform-specific shapes:
   per claim-id per tick — the command updates only the named claim, so
   a singular-claim loop leaves every sibling claim silently stale (the
   same F-92 shape one registry-surface deeper).
-- **Cursor**: the equivalent watch / background-task primitive per
-  platform docs.
 - **Codex**: the equivalent background-task mechanism.
+- **Another harness**: the equivalent watch / background-task primitive
+  per its platform docs.
 
 macOS host note (owner-ruled 2026-07-31): fleet/workflow windows run under
 `caffeinate -dims`, scoped to the window (started and stopped with it) —

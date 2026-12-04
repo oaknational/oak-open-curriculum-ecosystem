@@ -21,8 +21,8 @@ Fires at every third-party adoption moment, in any session:
   machinery (`pnpx skills add`, or any equivalent installer);
 - vendoring content into an adapter tier (`.agents/skills/`,
   `.claude/skills/`, or any successor surface);
-- installing a pack as a harness plugin (Claude Code, Codex, Cursor, or
-  any other), including installs the owner invokes mid-session;
+- installing a pack as a harness plugin (Claude Code, Codex, or any
+  other), including installs the owner invokes mid-session;
 - bumping the pin of an already-vendored source (a whole-repo pin means
   the re-review scopes to the changed executables in the diff).
 

@@ -40,10 +40,8 @@ how-do-I-direct-the-work guide is
 ## Statuslines
 
 Statusline support varies widely by platform, and not every platform
-renders one of its own: Claude Code runs the full adapter below, Cursor
-reuses that same Claude adapter, Codex receives its identity as
-SessionStart context rather than a live statusline, and
-Gemini/Antigravity hook injection is not wired. The estate's identity
+renders one of its own: Claude Code runs the full adapter below, and Codex receives its
+identity as SessionStart context rather than a live statusline. The estate's identity
 derivation (PDR-027 display names) is platform-shared — the same
 session seed derives the same name everywhere — but what each platform
 can _display_ ranges from a bare session title to the full Claude Code
@@ -145,10 +143,7 @@ Quick reference (same controls, terser):
 
 ### Other platforms
 
-Cursor sessions derive the same identity through their platform hook
-and can render the full Claude adapter — the same live glance rows —
-after a one-time global activation
-(`pnpm agent-tools:install-cursor-statusline`). Codex sessions receive
+Codex sessions receive
 the derived identity as injected context through their SessionStart
 hook; the Codex session title and statusline are user-owned host
 surfaces the repository tooling does not populate (a user can apply

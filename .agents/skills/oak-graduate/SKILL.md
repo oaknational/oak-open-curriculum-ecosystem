@@ -167,7 +167,7 @@ deferral-honesty discipline that this workflow's homing actions all
 defer to. The session-scoped counterpart is
 [`session-handoff` step 6d](../../../.agent/skills/checkpoint/references/session-handoff.md),
 which sweeps platform-specific entry points (`CLAUDE.md`, `AGENTS.md`,
-`GEMINI.md`, `skills.md`, etc.) at every session close.
+`skills.md`, etc.) at every session close.
 
 **A completed plan MUST be safe to delete at any point.** Plans are
 execution instructions — they describe what to do and track progress.
@@ -451,7 +451,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
    simulation scores stay a live direction-of-travel signal. Neither check
    publishes anything by itself; both convert staleness from silent decay
    into a named consolidation output.
-2. Make sure all plans are fully up to date (status lines, completion markers, cross-references). After archive/delete moves, explicitly sweep for the two most common stale-link classes: `active/` or `current/` plan paths that should now point at `archive/completed/`, and deleted platform-plan paths such as `.cursor/plans/*.plan.md` that should now point at the canonical repo artefact they delivered. Sweep both reference **modes**, not just links: plans reference a surface in *navigation* mode (a pointer to read) and in *prescription* mode (an edit instruction targeting the file) — a link-only sweep after a deletion silently leaves prescriptive references instructing "do impossible thing" against the deleted surface (worked instance 2026-04-21).
+2. Make sure all plans are fully up to date (status lines, completion markers, cross-references). After archive/delete moves, explicitly sweep for the two most common stale-link classes: `active/` or `current/` plan paths that should now point at `archive/completed/`, and deleted platform-plan paths that should now point at the canonical repo artefact they delivered. Sweep both reference **modes**, not just links: plans reference a surface in *navigation* mode (a pointer to read) and in *prescription* mode (an edit instruction targeting the file) — a link-only sweep after a deletion silently leaves prescriptive references instructing "do impossible thing" against the deleted surface (worked instance 2026-04-21).
 3. **Sweep ephemeral surfaces and home settled content.** Identify
    any content in ephemeral locations that now functions as settled
    documentation, and home it per the
@@ -489,8 +489,8 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
      rather than what to do next.
    - **Platform-specific per-user memory**: session logs and
      curated memory outside the repo, one location per platform
-     per user. Every consolidation run checks at least Claude, Codex,
-     Cursor, and Gemini. If a surface is absent or inaccessible on the
+     per user. Every consolidation run checks at least Claude and
+     Codex. If a surface is absent or inaccessible on the
      current machine, record that fact in the disposition evidence instead
      of silently skipping it. Named instances:
      - Claude Code: `~/.claude/projects/<project>/memory/`
@@ -498,14 +498,12 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
      - Codex: `~/.codex/memories/` (curated memory files),
        `~/.codex/history.jsonl` (rolling session history),
        `~/.codex/archived_sessions/` (older session archives)
-     - Cursor: `~/.cursor/chats/` (per-session transcripts),
-       `~/.cursor/prompt_history.json` (accumulated prompts)
-     - Gemini CLI: `~/.gemini/` memory, history, or session surfaces
-       when present; if Gemini exposes no separate memory surface on the
-       current machine, record `not present` rather than inventing a path.
+     - Another harness: its own memory, history or session surfaces
+       when present; if it exposes none on the current machine, record
+       `not present` rather than inventing a path.
 
      These are platform-specific field-notes analogues. Agents
-     running on any platform scan the minimum four-platform set above
+     running on any platform scan the minimum platform set above
      when accessible; at consolidation, insights with cross-platform value
      flow into the canonical field notes or `distilled.md`, or directly to
      permanent homes if stable. Do not assume every platform's memory is
@@ -513,7 +511,7 @@ Rule; the standalone crosswalk plan was archived in the same pass.)
      dispositions, not silent skips. Cross-platform ingestion is a
      consolidation-time activity, not a session-open activity.
    - **Platform-specific entry points**: `CLAUDE.md`, `AGENTS.md`,
-     `GEMINI.md`, `skills.md`, and analogous host adapters.
+     `skills.md`, and analogous host adapters.
      Session-handoff should already have caught these; re-sweep at
      thread-scoped depth as a backstop and to catch any drift the
      session-scoped pass missed.

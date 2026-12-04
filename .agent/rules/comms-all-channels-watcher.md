@@ -120,7 +120,7 @@ peer retirement and out of contract.
 # --max-events flag live in the CLI help).
 cd <repo-root> || exit 1
 set -- pnpm agent-tools:collaboration-state -- comms watch \
-  --platform <claude|codex|cursor> \
+  --platform <claude|codex> \
   --model <model-id> \
   --supervisor-pid "$PPID" \
   --step-timeout-ms 120000 \
@@ -188,7 +188,7 @@ own — only a fatal step, a step deadline, or an external kill ends it.
 The CLI emits every relevant event with self-exclusion (plus any
 sanctioned `--exclude-tag` narrowing per §"Sanctioned tag exclusion")
 against the identity tuple it derives from the platform-specific session-id env var
-(`PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CURSOR`,
+(`PRACTICE_AGENT_SESSION_ID_CLAUDE`,
 `PRACTICE_AGENT_SESSION_ID_CODEX`, or `CODEX_THREAD_ID`) — one of these
 MUST be set in the shell, or the CLI exits with `missing collaboration
 identity seed`. Each event is tagged `[BROADCAST]` / `[GROUP]` /
@@ -198,8 +198,8 @@ of cross-traffic, not a new work contract (event shape:
 [`agent-tools/src/collaboration-state/schemas/comms-event.schema.json`](../../agent-tools/src/collaboration-state/schemas/comms-event.schema.json)).
 
 Run the command via the platform's persistent background-task mechanism:
-Claude Code uses the `Monitor` tool with `persistent: true`; Cursor and
-Codex use their equivalent notification paths. Codex keeps this canonical
+Claude Code uses the `Monitor` tool with `persistent: true`; Codex and
+other harnesses use their equivalent notification paths. Codex keeps this canonical
 root-identity watcher for its F-95 heartbeat and adds the distinct
 relay-identity notification watcher described by the relay-child procedure in
 [`use-monitor-for-event-driven-wake`](use-monitor-for-event-driven-wake.md#codex-notify-session-relay).

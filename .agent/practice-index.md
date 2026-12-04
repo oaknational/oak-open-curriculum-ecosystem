@@ -134,8 +134,8 @@ evidence.
 
 Practice-Core PDRs cite host-local rule files as proven enforcement
 surfaces of portable doctrine. The canonical rule files live at
-[`.agent/rules/`](rules/) and adapters at `.cursor/rules/`,
-`.claude/rules/`, and `.agents/rules/`.
+[`.agent/rules/`](rules/) and adapters at `.claude/rules/`
+and `.agents/rules/`.
 
 | Rule (canonical) | Cited by Core | Concept enforced |
 | --- | --- | --- |
@@ -434,9 +434,7 @@ Representative execution surfaces:
 | [`.agent/reports/`](reports/)                                                                 | Promoted formal audits and syntheses                                        |
 | [`.agent/reference/`](reference/)                                                             | The Practice's reference documents                                          |
 | [`.agent/collaboration/`](collaboration/)                                                     | Rapid-comms channels                                                        |
-| [`.cursor/`](../.cursor/)                                                                     | Cursor platform adapters (thin wrappers)                                    |
 | [`.claude/`](../.claude/)                                                                     | Claude Code platform adapters (thin wrappers)                               |
-| [`.gemini/`](../.gemini/)                                                                     | Gemini CLI platform adapters (thin wrappers)                                |
 | [`.agents/`](../.agents/)                                                                     | Portable skill and rule adapters (thin wrappers)                            |
 | [`.codex/`](../.codex/)                                                                       | Codex project-agent configuration (reviewer sub-agents)                     |
 | [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms, commit queue  |
