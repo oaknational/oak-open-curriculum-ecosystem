@@ -607,9 +607,29 @@ form of this tool did). A `tool_used` grader counts the call, not its outcome, s
 with a trace check that no read under the plugin's `skills/` was refused. Its `input_match` is a regular expression
 over the serialised input, and the Skill tool names a plugin skill `<plugin>:<skill>`, so the indicator is anchored
 with a negative lookahead: `oak-specify` never counts `oak-specify-connection`. And the judge reads only the rubric,
-which carries the expected outcome and the numbered assertions and says when the method's absence is correct. The
-runner's default score threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` and reads pass,
-fail and score from the result, which is the evidence.
+so the rubric for the expected outcome says when the method's absence is correct. The runner's default score
+threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` and reads pass, fail and score from the
+result, which is the evidence.
+
+Each case is judged by one `llm` grader per assertion (`graders/assertion-01.md`, `assertion-02.md`, …, numbered in the
+fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). A judge's result is a majority of
+pass or fail votes with no reason, so one judge over every assertion could not say which assertion failed. Every
+grader carries weight 1: the runner scores a run as the weight of its passed scored graders over the weight of all of
+them and passes it only at a score of 1 (read from the binary of runner 2.1.336), so a run passes only when every
+assertion, the expected outcome and the readable check hold. The tool reads the same verdict from the graders, lists
+every run that did not pass in the manifest (`suites[].failures`) and prints one line for each under its suite, the
+arm named so a baseline failure reads as one:
+
+```text
+cases: 3 cases, ablation with-without, USD 1.20, failed runs 2
+  FAIL case-01 with run 2: assertions 2, 4; expected-outcome
+  FAIL case-01 without run 1: assertion 3
+```
+
+A run the runner cut at the cost ceiling reads `judges not run (cost ceiling)`, and a run whose recorded pass differs
+from what its graders show says so. A result retained before each assertion had its own judge carries one grader named
+`assertions`; it is read the same way and reported as `assertions (one combined grader, the assertion is not
+recorded)`.
 
 Examples:
 

@@ -94,19 +94,31 @@ const CANONICAL = [
 const PLAN_ADAPTER = '---\nname: oak-plan\ndescription: "Plan."\n---\n\nPointer.\n';
 const PLAN_CANONICAL = '---\nname: plan\n---\n\n# Plan\n\nThe planning method.\n';
 
-/** The runner's result for one invocation: the case named after the glob it was asked for. */
-function runnerResultFor(caseGlob: string): string {
-  const name = caseGlob.startsWith('case-') ? 'case-01' : 'trigger-01-fires';
+/** The graders the fake runner scores for a case, and for a trigger example. */
+const CASE_GRADERS = ['assertion-01', 'expected-outcome', 'skill-files-readable'];
+const TRIGGER_GRADERS = ['skill-files-readable', 'skill-fired'];
+
+/** The runner's result for one invocation: the case named after the glob it was asked for, each grader passing unless named in `failed`. */
+function runnerResultFor(caseGlob: string, failed: readonly string[]): string {
+  const isCase = caseGlob.startsWith('case-');
+  const graders = (isCase ? CASE_GRADERS : TRIGGER_GRADERS).map((name) => ({
+    name,
+    passed: !failed.includes(name),
+    weight: 1,
+    withOnly: false,
+    scored: true,
+  }));
+  const passed = graders.every((grader) => grader.passed);
+  const score = graders.filter((grader) => grader.passed).length / graders.length;
+  const tracePath = `${SCAFFOLD}/out/trace.jsonl`;
   return JSON.stringify({
     claudeVersion: '2.1.283',
     costUsd: 0.5,
     partial: false,
     cases: [
       {
-        name,
-        arms: {
-          with: [{ passed: true, score: 1, tracePath: `${SCAFFOLD}/out/trace.jsonl`, graders: [] }],
-        },
+        name: isCase ? 'case-01' : 'trigger-01-fires',
+        arms: { with: [{ passed, score, error: null, tracePath, graders }] },
       },
     ],
   });
@@ -132,8 +144,8 @@ function seedFiles(): Map<string, string> {
   ]);
 }
 
-/** A harness whose runner exits with `runnerExit` on every invocation. */
-export function harness(runnerExit = 0): Harness {
+/** A harness whose runner exits with `runnerExit` on every invocation and fails the graders named in `failedGraders`. */
+export function harness(runnerExit = 0, failedGraders: readonly string[] = []): Harness {
   const files = seedFiles();
   const modes = new Map<string, boolean>();
   const runs: RecordedRun[] = [];
@@ -170,7 +182,7 @@ export function harness(runnerExit = 0): Harness {
       runs.push({ command, args, cwd });
       files.set(
         args[args.indexOf('--json') + 1] ?? '',
-        runnerResultFor(args[args.indexOf('--case') + 1] ?? ''),
+        runnerResultFor(args[args.indexOf('--case') + 1] ?? '', failedGraders),
       );
       return ok({ exitCode: runnerExit });
     },

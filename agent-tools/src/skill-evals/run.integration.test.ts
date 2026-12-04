@@ -65,6 +65,7 @@ const manifestSuitesSchema = z.array(
     cases: z.array(z.string()),
     ran: z.array(z.string()),
     command: z.array(z.string()),
+    failures: z.array(z.unknown()),
   }),
 );
 
@@ -224,6 +225,27 @@ describe('runSkillEvals', () => {
     expect(suites[1]?.command).toContain('none');
     expect(suites.every((suite) => suite.command.every((arg) => !arg.includes(PLUGIN)))).toBe(true);
     expect(h.removed).toEqual([SCAFFOLD, SCAFFOLD, PLUGIN]);
+  });
+
+  it('records each failed run in the manifest beside its suite, the failed assertion by number', () => {
+    const h = harness(0, ['assertion-01', 'expected-outcome']);
+    const summary = unwrapOrThrow(runSkillEvals(options, h.seams));
+    const failure = {
+      caseName: 'case-01',
+      arm: 'with',
+      run: 1,
+      assertions: [1],
+      graders: ['expected-outcome'],
+      scored: 3,
+      judged: true,
+      error: null,
+      runnerPassed: false,
+    };
+    expect(summary.suites.map((suite) => suite.failures)).toEqual([[failure], []]);
+    const manifest = manifestOf(h.files);
+    const suites = manifestSuitesSchema.parse(getJsonValue(manifest, 'suites'));
+    expect(suites.map((suite) => suite.failures)).toEqual([[failure], []]);
+    expect(getJsonValue(manifest, 'schema_version')).toBe('1.4.0');
   });
 
   it('accepts the skill directory with a leading ./ or a trailing slash, and records it normalised', () => {

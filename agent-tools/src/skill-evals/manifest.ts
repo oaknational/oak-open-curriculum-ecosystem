@@ -15,6 +15,8 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import type { RunFailure } from './verdicts.js';
+
 /** A git object id: forty hex characters, or sixty-four in a SHA-256 repository. */
 const OBJECT_ID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u;
 
@@ -71,6 +73,8 @@ export interface SuiteRecord {
   readonly costUsd: number;
   readonly claudeVersion: string | undefined;
   readonly partial: boolean;
+  /** Every run that did not pass, each failed assertion by number, read from the result's graders. */
+  readonly failures: readonly RunFailure[];
 }
 
 /** The inputs a manifest is composed from. */
@@ -110,7 +114,7 @@ function skillRecord(skill: ManifestSkill) {
 /** The manifest text, keys in a fixed order, one trailing newline. */
 export function manifestText(input: ManifestInput): string {
   const manifest = {
-    schema_version: '1.3.0',
+    schema_version: '1.4.0',
     started_at: input.startedAt,
     repo_head: input.repoHead,
     worktree_clean: input.worktreeClean,

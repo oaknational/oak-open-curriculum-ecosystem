@@ -70,6 +70,25 @@ describe('runSkillEvalsCli', () => {
     );
   });
 
+  it('names each failed run under its suite, the failed assertion by number', () => {
+    const h = harness(0, ['assertion-01']);
+    const stdout = capture();
+    const code = runSkillEvalsCli({
+      args: RUN,
+      repoRoot: REPO,
+      stdout,
+      stderr: capture(),
+      seams: h.seams,
+    });
+    expect(code).toBe(0);
+    expect(stdout.text().split('\n').slice(0, 4)).toEqual([
+      'cases: 1 cases, ablation with-without, USD 0.50, failed runs 1',
+      '  FAIL case-01 with run 1: assertion 1',
+      'triggers: 1 cases, ablation none, USD 0.50',
+      `evidence: ${REPO}/.agent/skills/planning/user-value/evals/results/2026-09-27T11-05-00Z`,
+    ]);
+  });
+
   it('with --json, writes the run summary as JSON on stdout', () => {
     const h = harness();
     const stdout = capture();

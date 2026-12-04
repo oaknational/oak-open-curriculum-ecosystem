@@ -6,10 +6,13 @@ import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js
 import { parseSkillEvalsArgs, USAGE, type SkillEvalsArgs } from './args.js';
 import { projectSkillEvals, runSkillEvals, type ProjectOptions, type RunSummary } from './run.js';
 import type { SkillEvalsSeams } from './seams.js';
+import { describeFailure } from './verdicts.js';
 
 /**
  * `skill-evals` — run a canonical skill's declared evals through the host
  * runner and retain the evidence, or write the projection for inspection.
+ * A run that did not pass is named under its suite, each failed assertion
+ * by number; it is evidence, not a refusal, and the exit code is unchanged.
  * Exit 0 done; exit 1 a named operational refusal; exit 2 usage. The seams
  * are bound by the composition root (the CLI topic), never here.
  *
@@ -53,9 +56,14 @@ function report(summary: RunSummary, json: boolean, stdout: Writer): number {
   }
   for (const suite of summary.suites) {
     const partial = suite.partial ? ', PARTIAL' : '';
+    const count = suite.failures.length;
+    const failed = count === 0 ? '' : `, failed runs ${count}`;
     stdout.write(
-      `${suite.suite}: ${suite.cases.length} cases, ablation ${suite.ablation}, USD ${suite.costUsd.toFixed(2)}${partial}\n`,
+      `${suite.suite}: ${suite.cases.length} cases, ablation ${suite.ablation}, USD ${suite.costUsd.toFixed(2)}${partial}${failed}\n`,
     );
+    for (const failure of suite.failures) {
+      stdout.write(`  FAIL ${describeFailure(failure)}\n`);
+    }
   }
   stdout.write(`evidence: ${summary.outDir}\n`);
   return 0;
