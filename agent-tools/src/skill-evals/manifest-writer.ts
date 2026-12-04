@@ -8,7 +8,7 @@ import {
   type ManifestSkill,
   type SuiteRecord,
 } from './manifest.js';
-import { hashDirectory, hashPaths, RESULTS_PREFIX } from './plugin.js';
+import { hashDirectory, hashPaths, RESULTS_PREFIX, USE_LOG_PREFIX } from './plugin.js';
 import { adapterDir } from './plugin-skill.js';
 import type { PluginSkill } from './project.js';
 import type { GitState, SkillEvalsSeams } from './seams.js';
@@ -44,7 +44,7 @@ export interface ManifestContext {
   readonly suites: readonly SuiteRecord[];
 }
 
-/** One carried skill's canonical and adapter files by blob id, earlier runs' evidence left out, and the sibling references projected under it. */
+/** One carried skill's canonical and adapter files by blob id, earlier runs' evidence and the canonical folder's use log left out, and the sibling references projected under it. */
 function hashSkill(
   repoRoot: string,
   skill: PluginSkill,
@@ -52,15 +52,13 @@ function hashSkill(
   seams: SkillEvalsSeams,
 ): Result<ManifestSkill, Error> {
   const canonicalDir = posix.join(repoRoot, skill.canonicalRelativeDir);
-  const canonicalFiles = hashDirectory(canonicalDir, seams, RESULTS_PREFIX);
+  const canonicalFiles = hashDirectory(canonicalDir, seams, [RESULTS_PREFIX, USE_LOG_PREFIX]);
   if (!canonicalFiles.ok) {
     return canonicalFiles;
   }
-  const adapterFiles = hashDirectory(
-    posix.join(repoRoot, adapterDir(skill.hostSkill)),
-    seams,
+  const adapterFiles = hashDirectory(posix.join(repoRoot, adapterDir(skill.hostSkill)), seams, [
     RESULTS_PREFIX,
-  );
+  ]);
   if (!adapterFiles.ok) {
     return adapterFiles;
   }

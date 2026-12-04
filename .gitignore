@@ -61,6 +61,12 @@ ONBOARDING.md
 # Claude hook error log (machine-local; created on demand by .claude/hooks/_lib/log-hook-errors.sh)
 .claude/logs/
 
+# Skill-use logs (machine-local; one per skill folder in the primary checkout,
+# written by `agent-tools skill-use harvest`, which refuses a path git does
+# not ignore). The general `logs/` line below already covers them; this line
+# records the intent.
+.agent/skills/**/logs/
+
 # Claude scheduled-tasks lock (machine-local; session/PID-bound; managed by the harness)
 .claude/scheduled_tasks.lock
 

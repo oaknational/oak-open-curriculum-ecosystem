@@ -17,7 +17,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 ---
 
 # Skills-estate organisation
@@ -687,6 +687,339 @@ to the owner first.
 **After the lane.** The description-length check moved to its two bounds
 (250 and 400). This skill declares its eight stage files as modes and its
 description has 395 characters.
+
+### Amendment 2026-12-03 (owner word, in session): skills learn from their own use
+
+#### The owner's words
+
+The owner, 2026-12-03, verbatim: "Please make a note that we need an
+additional knowledge loop skill, or possible a use case for a knowledge loop
+skill. All skills must have evals, that's already a rule. Every time a skill
+is used we must log it, briefly, in an untracked log in a subfolder in the
+skill folder. When we come to analyse the field notes and distilled, and
+Comms logs and other recordings of events, we must also analyse which skills
+were invoked and if they had any specific effect. We must also review each
+skill that should have fired and did, and should have fired but didn't. We
+imagine skills and classes of skills that would have been useful but which we
+have not created yet. We take all thst I formation and we use it to refine
+the skills and the evals and run the evals. Iterating the skills based on
+real experience becomes a key mechanism in the learning loop. It might be
+that the skills need a shared component to aid that observation,
+traceability and analysis."
+
+The commission, in the same message: "Use all of the cognitive skills to
+break down this request, take it apart, reflect on it, improve it, express
+it in your own concepts and words, and then plan the implementation then
+carry out the implementation."
+
+The owner's rulings on four questions put to him, 2026-12-04:
+
+| Question | Ruling |
+| --- | --- |
+| Should the generated Claude adapters carry each skill's full text, not a pointer? | "Yes, all skills" |
+| Should a hook also write a line at the moment of use? | "Scan only" |
+| Should a pass have a standing spend allowance for eval runs? | "Remove the price based constraint, I never asked for it, it was an invention of a session, later adopted as my requirement" |
+| Should a named composition be drafted for each recurring stack of skills? | "Write both as drafts, but in my experience the agent does not invoke the second layer of skills, so it becomes actively damaging. We will need evals, analysis, tuning and proof before accepting this" |
+
+#### Agent's reading (Jackal seeks Dreamscape, 3c800c; not a ruling)
+
+A skill is a claim that certain text helps at a certain moment. The estate
+tests that claim on form, on invented prompts and by an occasional trial
+run. It does not test it against what happens when the skill meets real
+work. The request closes that gap with one loop of five parts.
+
+| Part | What happens | When | Who |
+| --- | --- | --- | --- |
+| Record | Each use of a skill leaves one line in that skill's folder | Without the session doing anything | A tool |
+| Judge | The session says what a use changed, and where a skill was needed and absent | At `checkpoint`, while the context is live | The seat |
+| Analyse | Uses, judgements, field notes and the comms record are read together, skill by skill | In `graduate` | The seat |
+| Change | A skill's text, its description or its evals change, or a skill is proposed or retired | In the same pass | The seat; the owner where the change is his |
+| Test | Each change is run against cases taken from the field | After the change | The eval runner |
+
+**A use case, not a new skill.** The owner left this open. The request is
+one more input to the knowledge loop and one more discipline on its output;
+it is not a fourth stage. Three reasons:
+
+- The capability-landing procedure admits a triggered landing only where a
+  loader recognises the moment. `checkpoint` and `graduate` are run at
+  every session close and every consolidation. A separate skill would wait
+  for a session to notice that it was time.
+- The owner's account of `graduate` (2026-12-01b) already names skills
+  among the things raw understanding is refined into.
+- A new skill adds a description to a listing that is held to a budget; a
+  pass inside `graduate` adds none.
+
+The pass can still be run alone at the owner's word, as one stage of
+`structured-inquiry` can.
+
+**What the reading adds to the request.**
+
+- **A read is a use.** Most of the estate is reached by instruction and
+  never invoked, so a record of invocations alone would read it as unused.
+  Option 1 of the 2026-12-01 amendment waits on exactly this measure.
+- **Asked for is not the same as read.** A skill's adapter is one line that
+  points at the canonical file. The record says, for each time a skill was
+  asked for, whether its text was then read.
+- **Three classes, not two.** Needed and used; needed and not used; used
+  where it did not apply. The third costs context and attention and has
+  should-not cases in the trigger suites.
+- **A miss has two cures.** Make the skill load, or narrow what it claims
+  to cover. A cure by wording stays inside the description bounds.
+- **Effect is judged against the skill's own success test.** `reason`,
+  `proportionality`, `metacognition`, `concept-exploration`, `free-play`
+  and `retrospective` each state one, and several state the condition
+  under which the skill should be retired. Nothing counts toward those
+  conditions today.
+- **A seat's judgement of its own use is a self-report.** It is recorded as
+  one, and an owner correction outranks it.
+- **Frequency is never a value verdict.** The owner's rule for the
+  2026-09-03 census holds here: read the table "like a risk assessment, but
+  for value".
+- **Authoring and testing are not use.** A session that edits a skill reads
+  it, and a trial agent reads it. Both are marked.
+- **A field case is rewritten before it becomes an eval.** The repository
+  is public and the eval runner's workspace is empty, so a case keeps what
+  made the moment a trigger and drops private words and any material the
+  runner lacks.
+
+**Evals.** "Every Practice skill is to have evals" is stated in
+`validation-strategy.md`; 5 of the 31 skills have them and no check requires
+them. This loop is one way the other 26 get their first cases: from their
+own uses and misses.
+
+#### One pass over real sessions, by hand (agent, 2026-12-03)
+
+Done before any design, on the session records Claude Code keeps on the
+owner's machine: 55 sessions, 2026-11-06 to 2026-12-03, 17 of them with
+prompts from a person (605 prompts), and 1,909 sub-agent records. The
+counts are observations from one machine, not rates.
+
+Corrected 2026-12-04 against the tool's dry run. The first hand count read
+one typed line with several commands stacked at its start as several asks
+(9 of the 605 prompt records repeat the record before them); the tool
+counts a typed line once. A second hand count on that rule matches the
+tool on every figure in the first two rows below, which now carry the
+corrected figures.
+
+Corrected again the same day, after the first pull request's review. The
+hand count and the tool both missed prompts the owner typed while a turn
+was running, which the platform records as queued attachments and not as
+user entries: 171 more prompts. Both also counted any shell command that
+named a skill's path as a read of its text. With queued prompts counted,
+with a shell command counting as a read only when it prints the file, and
+with the read looked for across the whole stretch between compactions,
+the tool's figures for the six are: asks 58, 53, 46, 37, 15 and 14 (223),
+and asks with the skill's own text not opened in that stretch 21, 18, 15,
+12, 9 and 9 (84). The bracketed figures in the table were not recounted
+on these rules. The figures in the table are kept as the first pass made
+them; the tool's report is the figure to quote.
+
+| Finding | Evidence |
+| --- | --- |
+| The owner asks for the thinking skills more often than the session reaches for them | `metacognition`: 40 asks by the owner, 17 calls on the session's own initiative. `reason`: 35 and 17. `concept-exploration`: 30 and 11. `free-play`: 21 and 10. `proportionality`: 11 and 8. `user-value`: 11 and 3 |
+| An ask is often not followed by a read | Asks with no read of the skill's own files between the last compaction and the next prompt, and in brackets those with no read of any file the skill's text points to either: `metacognition` 13 of 40 (4), `reason` 11 of 35 (9), `concept-exploration` 10 of 30 (6), `proportionality` 5 of 11 (2), `user-value` 4 of 11 (4), `free-play` 7 of 21 (7). Across the six: 50 of 148, and 32 with neither. An upper bound: a read through a shell variable or a glob is not seen. The bracketed figure is the safer one: `metacognition` is a short pointer to a directive, and in 9 of its 13 the session opened the directive |
+| `start-right-team` is used most as the way back in after a compaction | Typed 52 times in 15 sessions: 7 as a session's first prompt, 32 as the first prompt after a compaction, 13 later |
+| Evals and sessions do not load a skill the same way | The eval runner builds each skill's `SKILL.md` from the canonical body; a session's adapter holds only the pointer line |
+| Sub-agents never invoke a skill | No `Skill` call in 1,909 sub-agent records; they read skill files by path |
+| Most of a month's history sits under names that no longer exist | `wrap` 44 invocations, `parallax` 34; reads of `consolidate-until-done` 100, `consolidate-docs` 86, `session-handoff` 60 |
+
+The second and fourth findings point at one change outside this work:
+whether a Claude adapter should carry the skill's text. It is recorded here
+as the first candidate the loop produced, with its test: after such a
+change the second row reads zero, and what is left to measure is effect.
+Adapters are thin pointers by a Practice Core decision (PDR-009), so the
+change is the owner's and goes to him as a question.
+
+A second look at the owner's own asks, for three thinking skills
+(`proportionality`, `user-value`, `free-play`), found what the counts hid.
+Of 26 distinct messages that named one of them, 25 named three or more
+skills together, on twelve different days. The owner types a stack, and
+two intents recur across sessions: step back and say whether the work is
+worth doing (five times, on three days), and prepare for a compaction or a
+handoff (seven times, on six days). So an ask in mid-session is less often
+a session failing to reach for one skill than the owner asking for a kind
+of thinking at a boundary, by hand, one name at a time.
+
+Candidates for skills that do not exist, from the same pass:
+
+- A named composition for each recurring stack, so one name stands for the
+  set, and the composition makes the session read each member's text
+  before it writes. `.agent/skills/references/skill-composition.md` already
+  holds the idea of composition. This rests on many messages across many
+  sessions, so it goes to the owner as a proposal.
+- A way back in after a compaction, which is what `start-right-team` is
+  mostly typed for. One month on one machine: an observation.
+- Running one stage of a skill in a fresh context before changing it,
+  which this lane did by hand three times. It belongs to the class WS9
+  already names, skills about skills. An observation.
+
+The kinds of skill matter to the reading. `proportionality`, `reason`,
+`concept-exploration` and `metacognition` are in the register of
+operating-procedure skills: an instruction is what sends a session to
+them, so a miss there is a fault in the instruction or in following it,
+and trigger cases do not test it. `user-value` and `free-play` are on
+demand, and for them a real ask is a trigger case.
+
+#### Design (agent)
+
+**The recorder is a scan of session records, run by the knowledge-loop
+skills.** A hook was the other candidate.
+
+| What must be seen | Scan of session records | Hook |
+| --- | --- | --- |
+| A typed command | Seen | Its own event, `UserPromptExpansion` |
+| Skills named after the first in one message | Seen in the prompt text | Whether the event fires for each is undocumented |
+| A `Skill` call | Seen | A `PreToolUse` matcher; the input's shape is undocumented |
+| A read, by tool or by shell | Seen | Runs a process on every read and every command |
+| Sub-agent use | Seen | Documented in general |
+| The month already on disk | Read at the first run | Nothing before it is installed |
+| What it rests on | A record format that is observed, not documented; the oldest record on disk at the hand pass was 27 days old, and the platform's retention default was not read first-hand | A documented input, and a change to the shared settings, which is the owner's |
+
+The scan needs no settings change and reads history. Its two exposures are
+answered by running it at every `checkpoint` and by a count it prints: a
+run that scans sessions and finds no skill event says so and exits
+non-zero. `agent-tools session-metadata` and `arc-metrics` already read
+these records. A hook can be added later as a second writer of the same
+lines; it is the owner's decision and nothing here waits on it.
+
+**What "every time" covers under this design.** Uses in Claude Code
+sessions launched in this repository's directories (the platform files its
+records by launch directory), on a machine where the harvest runs, that
+are still inside the platform's retention window when it runs. The line is written at the
+harvest, not at the moment of use. A session in Codex, Cursor or Gemini
+leaves no line. Each limit has a named cure, a hook for the first and a
+reader for each other platform's records, and neither is built here.
+
+Measured on the owner's machine on 2026-12-03, sessions of the last 31
+days that worked in this repository: Claude Code 55, with 1,909 sub-agent
+records; Codex 13, all of that day, 7 of which opened a skill file; Cursor
+none; Gemini none. A Codex reader is in scope, by the plain reading of
+"every time". It is the third pull request, after the loop has run once on
+the records that hold most of the use.
+
+The owner's two cells map onto the lines this way. "Should have fired and
+did" is a use line, with a `changed` or `held` judgement where it mattered.
+"Should have fired but didn't" has no event to scan, so it is a `missed`
+judgement written at `checkpoint`; an owner's ask marked `later` is the
+scan's own candidate for one. A use that should not have fired is `harm`
+where it cost something and `none` where it did not.
+
+**The log.** `<skill folder>/logs/use.jsonl` in the primary checkout,
+because a worktree is removed with what it holds. Git ignores `logs/`
+already; an explicit line for `.agent/skills/**/logs/` records the intent.
+The tool refuses to write a path git does not ignore. One JSON line a use:
+
+| Field | Values |
+| --- | --- |
+| `at`, `session` | The record's time; the first eight characters of the session id |
+| `by` | `owner`, `agent`, `subagent` |
+| `how` | `command` (typed and expanded), `mention` (its slash-prefixed name in a prompt, never the bare word), `call` (the `Skill` tool), `read` (a file in the skill's folder, by the read tool), `shell` (such a path named in a command: weaker) |
+| `when` | On an owner's ask: `first`, `after-compaction`, `later` |
+| `prompted` | On a call: the owner named the skill in the same turn |
+| `text_read` | On an ask or a call: the skill's files were read between the last compaction and the next prompt |
+| `authoring` | The session also edited the skill |
+
+A judgement of effect is not a log line. It is the one thing here that
+cannot be rebuilt from session records, so it goes to the tracked field
+notes, tagged with the skill, a reading and one sentence: `changed`, `held`
+(a justified no-change), `none`, `harm`, `missed` (it applied and was not
+used). These five are the ones the hand-made table of this request's own
+skill use needed, or that the lane's record already holds an instance of; a
+sixth is added when a use turns up that none fits. The log holds only what
+the scan can rebuild. A skill that does not exist yet has no folder; the
+idea goes to the field notes as a candidate.
+
+A line says that a skill was asked for or that its file was opened. It does
+not say the skill was followed.
+
+**The tool: `agent-tools skill-use`.**
+
+| Command | Does |
+| --- | --- |
+| `harvest` | Scans every session record for this repository, replaces the lines of each session it scanned with fresh ones, keeps the lines of sessions whose records are gone, and prints what it scanned, added and corrected and the names it met that are not skills now |
+| `report` | Reads the logs: by skill, for one session or since a date, as a table or JSON |
+
+A harvest replaces a scanned session's lines because two fields describe a
+window that can still be open when it runs in a live session; a line only
+ever appended would stay wrong. The next harvest corrects it.
+
+The primary checkout is found from git, not from the coordination home,
+which can name another repository. The population and every write path
+come from that one tree through `discoverCanonicals`, so a name in a record
+can only select a folder that holds a skill there, never build a path.
+
+**Room for the log.** Two existing paths walk a skill folder:
+
+- `skill-tree-walk.ts` reports a folder with no canonical as a dead end,
+  and `skills:generate` then refuses. A skill that is renamed leaves its
+  log behind in the primary checkout. A folder whose only child is `logs`
+  is reported through its own handler and is not a dead end; `report`
+  lists such logs.
+- `skill-evals` hashes every file under the canonical folder but
+  `evals/results/`. `logs/` joins that exclusion.
+
+These two changes, and the handling of a log a renamed skill leaves
+behind, are the price of keeping the log inside the skill folder. A single
+log folder outside the skill tree would need none of them. The placement
+is the owner's word and stays.
+
+**The prose.**
+
+- `.agent/skills/references/skill-use-evidence.md`: what is recorded and
+  what a line proves; how to read the three kinds of skill (operating
+  procedure, on demand, and `metacognition` as a practice); the five
+  readings; the pass.
+- `checkpoint`: one step beside the review-loop pricing. Harvest, read this
+  session's uses, and write a judgement to the field notes where there is
+  one to make. The session's own use of `checkpoint` must show in the
+  report; if it does not, the harvest is broken and the step says so.
+- `graduate`: the pass, as a step that points at the reference. For each
+  skill with new lines or judgements it reads them with the field notes,
+  `distilled.md`, the comms record and the other records of the period
+  (thread records, the review-cost ledger), and ends in a change, a case or
+  a stated no-change. A change with consequences beyond one skill goes
+  through the `learn` stage of `structured-inquiry`, which already governs
+  skill-change proposals.
+- The pass ends by asking what the period's work wanted and did not have:
+  a skill, or a class of skill. Each candidate is written to the field
+  notes with the observations behind it. One seen in a second pass, or
+  resting on two independent observations, goes to the owner as a proposal
+  through the capability-landing procedure.
+
+**The pass's success test.** It has paid its way when it changes a skill, a
+description or an eval suite, or proposes or retires a skill, from an
+observation it can point to. Three passes that end in a table and no change
+mean it has become ceremony and is redesigned.
+
+#### Bound and order (agent)
+
+| Pull request | Holds |
+| --- | --- |
+| First | This amendment; the tool with its tests; the walker rule; the eval hash exclusion; the ignore line |
+| Second | The reference; the `checkpoint` step; the `graduate` pass; the first harvest's readings in the field notes; and the first pass's own change, named before it opens: trigger cases rewritten from the owner's real asks, added to `user-value`'s suite and starting one for `free-play`, the two on-demand thinking skills |
+| Third | A reader for Codex session records, writing the same lines |
+| Fourth | The adapter change the owner ruled on: Claude adapters generated with the canonical body inside them, and the matching change to PDR-009 put to him for approval. Its test is the second row of the hand-pass table reading zero |
+| Fifth | Two compositions as drafts, not for acceptance: the step-back review and the preparation for compaction or handoff. Each is written so that it does not depend on the session invoking a second layer of skills, which the owner has seen fail, and each comes with evals that show whether every member's text was read. Acceptance waits on that proof |
+
+Outside this work: a hook, by the owner's ruling; records from Cursor or
+Gemini, which held no session in this repository in the month measured;
+evals for the other skills that have none, beyond cases a pass yields;
+sub-agent definitions and rules, which can take the same loop later.
+
+A pass runs the evals of each skill it changed. No spend mark stands
+between a pass and its eval runs: the mark of 20 US dollars this lane
+worked to was a session's invention, and the owner has removed it. What
+governs a run is the fleet rule: a warrant, a measured estimate, tiers,
+and a design review where the run is large.
+
+| Acceptance | Proof |
+| --- | --- |
+| A harvest over recorded sessions writes lines that match a count made by another method | `repo-safe`: the tool's tests over fixture records; and a dry run compared with the hand pass above on the same day, recorded in the first pull request. The two share an author and a reading of the record format, so agreement shows the port is faithful, not that the reading is right |
+| Running the harvest twice adds nothing the second time | `repo-safe`: test |
+| A log in a skill folder, or left by a renamed skill, breaks no existing check | `repo-safe`: walker and eval-hash tests; `skills:check` run with a sample log in place |
+| No log line reaches a tracked file or an adapter | `repo-safe`: the ignore check in the tool's tests; the generator's allowlist |
+| A session can follow the `checkpoint` step and the `graduate` pass from the files alone | One fresh-context trial run of each by a sub-agent, reported in the second pull request |
+| The loop changes something | The first pass ends in a change or an eval case that names the log line or field note it came from, in the second pull request |
 
 ## Why this shape (first principles, not cowpath)
 

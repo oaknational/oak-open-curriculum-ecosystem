@@ -65,9 +65,12 @@ export interface SkillFormFs {
   readRegularFileText(relativePath: string): Promise<FsRead<string | undefined>>;
 }
 
+/** The one read the skill prefix needs of the file view: a regular file's text. */
+type RegularFileReader = Pick<SkillFormFs, 'readRegularFileText'>;
+
 /** The text of a file the scan cannot be made without, or why it was not read. */
 async function readRequiredText(
-  fs: SkillFormFs,
+  fs: RegularFileReader,
   relativePath: string,
 ): Promise<Result<string, string>> {
   const read = await fs.readRegularFileText(relativePath);
@@ -82,7 +85,7 @@ async function readRequiredText(
 
 /** A JSON document the scan cannot be made without, or why it was not read. */
 async function readRequiredJson(
-  fs: SkillFormFs,
+  fs: RegularFileReader,
   relativePath: string,
 ): Promise<Result<unknown, string>> {
   const text = await readRequiredText(fs, relativePath);
@@ -96,12 +99,14 @@ async function readRequiredJson(
 /**
  * The estate's skill prefix, as `.agent/family/host.json` declares it.
  *
- * @param fs - The file view to read the estate through.
+ * @param fs - The file view to read the estate through. Only the text of a
+ * regular file is read, so a caller that holds no more than that (the
+ * `skill-use` topic, which reads the same prefix) can pass it.
  * @returns The prefix, or why it could not be read: a file that failed to
  * read or is not there, text that is not JSON, a schema document that does
  * not compile, or host values the family's guard refuses.
  */
-export async function readSkillPrefix(fs: SkillFormFs): Promise<Result<string, string>> {
+export async function readSkillPrefix(fs: RegularFileReader): Promise<Result<string, string>> {
   const schemaDocument = await readRequiredJson(fs, FAMILY_CONFORMANCE_SCHEMA_REL_PATH);
   if (!schemaDocument.ok) {
     return schemaDocument;

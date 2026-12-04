@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { ARC_METRICS_HELP_TEXT } from '../src/arc-metrics/cli-options';
 import { runAgentToolsCli } from '../src/bin/agent-tools-cli';
+import { SKILL_USE_HELP_TEXT } from '../src/skill-use/cli-help';
 
 describe('agent-tools unified CLI', () => {
   it('dispatches agent-identity through the single entrypoint', async () => {
@@ -117,6 +118,16 @@ describe('agent-tools unified CLI', () => {
     expect(result).toEqual({ exitCode: 0, stdout: `${ARC_METRICS_HELP_TEXT}\n`, stderr: '' });
   });
 
+  it('dispatches skill-use through the single entrypoint to its own help', async () => {
+    const result = await runAgentToolsCli({
+      argv: ['skill-use', '--help'],
+      env: {},
+      cwd: '/repo',
+    });
+
+    expect(result).toEqual({ exitCode: 0, stdout: `${SKILL_USE_HELP_TEXT}\n`, stderr: '' });
+  });
+
   it('uses one error shape for unknown topics', async () => {
     const result = await runAgentToolsCli({
       argv: ['unknown-topic'],
@@ -145,6 +156,7 @@ describe('agent-tools unified CLI', () => {
         '  pr-watch',
         '  review-cost',
         '  skill-evals',
+        '  skill-use',
         '  spawn',
         '',
         'Error: unknown topic: unknown-topic',
@@ -183,6 +195,7 @@ describe('agent-tools unified CLI', () => {
           '  pr-watch',
           '  review-cost',
           '  skill-evals',
+          '  skill-use',
           '  spawn',
           '',
           `Error: unknown topic: ${protoKey}`,

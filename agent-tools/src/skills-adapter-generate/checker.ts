@@ -106,6 +106,13 @@ function asDiscoveryFs(fs: CheckerFs): DiscoveryFs {
       const listed = await fs.listSubdirectoryNames(path);
       return listed.kind === 'ok' ? listed.value : [];
     },
+    async holdsAnyFile(path) {
+      const files = await fs.listFileNames(path);
+      const others = await fs.listOtherEntryNames(path);
+      return (
+        files.kind !== 'ok' || others.kind !== 'ok' || files.value.length + others.value.length > 0
+      );
+    },
   };
 }
 

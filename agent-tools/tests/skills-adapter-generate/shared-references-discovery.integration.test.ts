@@ -29,6 +29,9 @@ const fakeDiscoveryFs = (
   async readFileOrUndefined(path) {
     return canonicals.has(posixPath(path)) ? canonicalBody : undefined;
   },
+  async holdsAnyFile() {
+    return true;
+  },
 });
 
 describe('discoverCanonicals with a shared references folder', () => {
