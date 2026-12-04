@@ -168,6 +168,45 @@ operational core, and everything else has a folder:
 | `references/` | Detail, variants and complexity, each file linked from the step that needs it |
 | `scripts/` | Tools the skill runs |
 | `assets/` | Templates and files the skill's output uses |
-| `evals/` | The skill's evaluations (`evals.json`) |
+| `evals/` | The skill's evaluations (`evals.json`) and their retained results (`results/`) |
 
 A folder is present only when it holds something the skill uses.
+
+## The limits
+
+A platform hands a session the whole of a skill's text when the skill is
+loaded, and after a compaction keeps only the head of it. So the core is
+short, and the detail sits in a file named at the step that needs it.
+
+| Limit | Bound | Counted on |
+| --- | --- | --- |
+| Lines | Fewer than 500 | `SKILL-CANONICAL.md`, frontmatter included |
+| Body | At most 14,000 characters | `SKILL-CANONICAL.md` after its frontmatter, each Unicode code point once |
+
+- **The body bound is 5,000 tokens,** the Agent Skills specification's
+  recommendation, stated in characters so that a check gives the same
+  answer every time. The nine largest bodies, counted on 2026-12-04, ran
+  from 2.71 to 2.94 characters a token, 2.85 on average.
+- **A reference every use must read counts.** A file the skill tells
+  every use to read in full is part of the core: its lines and characters
+  are added to the canonical's for both limits. A reference opened at one
+  step has no limit here.
+- **Nothing is compressed to fit.** A skill over a limit moves detail to
+  `references/`, history to the record that owns it, tools to `scripts/`
+  and templates to `assets/`. Every reference is one link from the core.
+
+## Evals
+
+Every skill has evals. That means:
+
+- **A behaviour suite** in `evals/evals.json`, with at least one case in
+  which a session with the skill does better than a session without it.
+- **A retained result** of that suite under `evals/results/`.
+- **A trigger suite** where the skill is reached by its description. A
+  skill reached by a directive, a rule or a workflow has one only for an
+  owner's words that ask for it without naming it
+  (`.agent/skills/references/skill-use-evidence.md`).
+
+A result of the present text is required before and after a restructure,
+and the pass in `graduate` reruns the evals of a skill it changes. A
+wording fix does not wait on a run.

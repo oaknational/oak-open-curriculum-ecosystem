@@ -57,6 +57,10 @@ a routing defect to record, not silently accept).
   drops descriptions when the listing is over it, so a description
   earns its place by routing and nothing else. The template and its
   guidance are `.agent/skills/skill-canonical-template.md`.
+- **A skill's canonical file has fewer than 500 lines and a body of at
+  most 14,000 characters, and every skill has evals.** The template
+  states both limits, what counts towards them and what "has evals"
+  means.
 - **A skill with several modes may run to 400 characters.** Such a
   skill answers several distinct requests, each by its own reference
   file, and one description has to route them all. It declares the
