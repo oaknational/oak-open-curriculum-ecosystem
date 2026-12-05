@@ -50,9 +50,13 @@ point it is at and no other. So:
    is needed.
 6. Read each lifted part for words that point at its old surroundings ("the rows below",
    "this step", "as above"). If the pointer would mislead in the new file, leave the part in
-   the core or say in the `route` text what it refers to. A pointer in the core at text that
-   has moved ("every defect below") is left as it is, since nothing is reworded: list each
-   one in your report, and make sure the routing row names what it pointed at.
+   the core or say in the `route` text what it refers to. List in your report every pointer
+   the move makes false, in the core or in a reference ("every defect below", "move 2
+   above"), with the file and the words: the launching seat corrects each one after the move,
+   as an error.
+8. If you find the skill contradicting itself, or stating something false, do not route
+   around it silently: report the lines. The launching seat fixes an error when it is found;
+   an improvement waits for a later session.
 7. If the skill already has a `references/` folder, choose file names that are not in it.
 
 ## Deliverable 1: the manifest
@@ -86,6 +90,9 @@ judge model checks each assertion against the session's final answer only.
 - The prompt carries the whole scenario in words. Say plainly what exists and works (for
   example "this repository's `agent-tools` CLI is installed"), or the session hedges.
 - Ask what the session would do, with exact commands or decisions; it cannot do it there.
+- End the prompt with one sentence that asks for the skill by name ("Use the commit skill
+  for this."). Most skills here are reached by instruction, and in three trial cases whose
+  prompt did not ask, the skill never loaded.
 - 3 to 5 assertions. Each states ONE positive, checkable fact about the answer. No
   negations ("does not..."), no conditionals ("if X then Y") and no "and" joining two facts:
   the judge misreads all three. The worked example's first assertion joins two facts; do

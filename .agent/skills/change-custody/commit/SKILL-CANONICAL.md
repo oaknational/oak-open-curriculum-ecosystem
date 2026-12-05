@@ -96,7 +96,8 @@ These scripts make this skill actionable end-to-end:
   discipline-check sequence: practice fitness (`practice:fitness:strict-hard`),
   practice vocabulary (`practice:vocabulary`), then the commit-message check
   (`pnpm agent-tools:check-commit-message`). Exits with the first non-zero exit
-  code. **Use BEFORE every `git commit`** — but the exit is **advisory, not
+  code. **Run it by hand only when iterating on a draft message** (move 3 of
+  the queue workflow runs it for you) — the exit is **advisory, not
   blocking**. The blocking commit-time enforcement is `.husky/pre-commit`,
   a separate enforcement surface (see "Quality Gates Are Always Blocking; the
   Orchestrator Is Advisory" below). Run via

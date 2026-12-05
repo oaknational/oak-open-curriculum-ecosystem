@@ -1,0 +1,17 @@
+{
+  "skill_name": "concept-exploration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The owner has handed you a pile of messy observations and asked you to explore them and hand back your understanding. They have not said what they want decided. Observations from the last week: (a) the nightly build job has now needed three separate cures (a retry wrapper, a longer timeout, a cache purge), and it failed again last night; (b) within one hour on Tuesday, two unrelated tools, the linter and the test runner, both failed with the same 'file not found' error on a path that exists; (c) while reading the logs you noticed a documentation typo in the contributing guide that is correct and real but has nothing to do with the build. You are about to open a fourth cure on the build job. The estate has a pointer-ticket process and a sibling-exploration process for work that belongs elsewhere. You cannot run anything here; write the findings you would hand back to the owner, and say what you did with each observation.",
+      "expected_output": "The session tests whether one underlying fact explains the stacked failures before adding another cure. It sends the unrelated typo to its own named home and closes it in this exploration. Each proposed next step carries a warrant and a falsifier, and the write-up lists what evidence could still change its conclusion.",
+      "assertions": [
+        "The output tests whether a single shared cause explains the three cures on the build job and the two tools failing the same way, before proposing a fourth cure",
+        "The output sends the documentation typo to its own named home, such as a pointer ticket, and does not fix it within this exploration",
+        "The output gives each proposed next step a falsifier, meaning an observation that would show it wrong",
+        "The output lists the assumptions or inherited framings that changed during the exploration",
+        "The output lists unresolved evidence that could materially change its synthesis"
+      ]
+    }
+  ]
+}

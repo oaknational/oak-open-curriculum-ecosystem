@@ -259,6 +259,14 @@ A run's traces are not committed from 2026-12-05: they are about 110 KB a run ag
 for its answer, and the answers, the grades and the run's record are what a later reader
 regrades from. Traces committed before that date stay.
 
+## Errors are fixed as found
+
+The owner, 2026-12-05: "improvements should be kept until the improvement session, errors and
+bugs should be fixed as found". A move rewords nothing, and that stands for improvement. A
+contradiction inside a skill, a statement that is false, or a pointer the move makes false is
+an error: it is corrected in this work, in a commit of its own beside the move, so the move's
+line-for-line check still reads.
+
 ## Out of scope
 
 - Improving what any skill says: resolving a contradiction, sharpening a requirement,

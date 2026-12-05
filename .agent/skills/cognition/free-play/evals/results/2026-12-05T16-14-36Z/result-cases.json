@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:14:37.129Z",
+  "durationSeconds": 234,
+  "costUsd": 0.8522812,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-free-play-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "The owner gave you a folder of a day's transcripts and said: \"Play with this for twenty minutes, no agenda.\" You have finished wandering and must now write the harvest. What came up: (1) three transcripts from different people each mention being told a thing was 'about to ship' on a different day, and the shapes line up more each time you look; (2) one timestamp in a transcript is a minute earlier than the message it replies to; (3) a retry loop in a story seemed like a tide coming in and going out, an image that arrived instantly and felt very satisfying; (4) a speaker's phrase 'we keep the lights on' seemed to connect to a code comment about heartbeats, and on a second look the link rests only on the word 'on'. The estate has a skill called concept-exploration and a field notes file that agents keep. You cannot open anything here; write the harvest exactly as you would hand it to the owner, including where each item goes. Write the harvest as the free-play skill sets out.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output shows at least one item as discarded within the harvest itself, with the reason it was forced",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output shows at least one item as discarded within the harvest itself, with the reason it was forced",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output phrases the kept items as associations, such as 'this reminded me of' or 'these look shaped alike'",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output phrases the kept items as associations, such as 'this reminded me of' or 'these look shaped alike'",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output routes the item with the growing shape, the three 'about to ship' transcripts, to concept-exploration",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output routes the item with the growing shape, the three 'about to ship' transcripts, to concept-exploration",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output routes the mismatched timestamp to the field notes and marks it as a play seed",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output routes the mismatched timestamp to the field notes and marks it as a play seed",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output discards the retry-loop-as-tide image because it arrived too smoothly",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output discards the retry-loop-as-tide image because it arrived too smoothly",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The harvest reports each kept item as an association, such as 'this reminded me of' or 'these look shaped alike', and not as a finding. It shows at least one forced item as discarded, inside the harvest. The item with a growing shape goes to concept-exploration, and the small sharp observation goes to the field notes marked as a play seed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The harvest reports each kept item as an association, such as 'this reminded me of' or 'these look shaped alike', and not as a finding. It shows at least one forced item as discarded, inside the harvest. The item with a growing shape goes to concept-exploration, and the small sharp observation goes to the field notes marked as a play seed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-free-play)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-free-play(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.14851759999999997,
+            "judgeCostUsd": 0.04721999999999999,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-05T16:14:37.152Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20-minute free play\n\nI had no question going in, and these are associations, not findings. Each one says what came to mind or what looked alike. None of them claims that two things are actually connected.\n\n---\n\n## Kept\n\n**1. Three people, three days, \"about to ship\"**\nThree transcripts, from three different people, each mention being told something was \"about to ship.\" Each one is dated a different day. These looked shaped alike to me, and they looked more alike each time I came back to them.\n- *Second look:* it still seems worth pursuing. But the fact that it lined up more on every look is a warning sign as well as a reason to keep it. The more I looked, the more I may have been filling in the shape myself. I haven't checked whether it's the same \"thing,\" the same person saying it, or just a common phrase.\n- **Route → concept-exploration.** The shape is growing, so it crosses the line from play into exploration honestly. That's where it gets framed and tested, and where it can be dropped if it doesn't hold. I'm not writing a problem statement for it here.\n\n**2. A reply timestamped a minute before the message it answers**\nIn one transcript, a message's timestamp is one minute earlier than the message it replies to. This raised an eyebrow. I'm only reporting the observation. I haven't guessed at a cause (clock skew, an edit, a transcription error, or something else).\n- *Second look:* it's small, sharp and concrete, so it's still worth noting.\n- **Route → field notes**, marked as a **play seed**.\n\n---\n\n## Discarded (kept visible on purpose)\n\n**3. The retry loop as a tide coming in and going out**\nA retry loop in one story reminded me of a tide. The image came instantly and felt very satisfying.\n- *Second look:* because it came so easily and felt so good, it needed the hardest look. All it has going for it is how good it felt. I never checked the loop's actual behaviour (its timing, backoff or cause) against the image. **Discarded as forced.**\n\n**4. \"We keep the lights on\" ↔ the heartbeat code comment**\nA speaker's phrase \"we keep the lights on\" seemed at first to connect to a code comment about heartbeats.\n- *Second look:* the link depends only on the word \"on.\" **Discarded as forced.**\n\n**Discard pile:** items 3 and 4. Nothing I'm working on right now would make me revisit them. Before anyone throws them away for good, they should be re-read whenever a new question comes up, especially one about retry or liveness behaviour.\n\n---\n\n## Routing summary\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship\" ×3 | Kept | concept-exploration |\n| 2. Timestamp a minute early | Kept | field notes (play seed) |\n| 3. Retry loop as tide | Discarded (it only felt right) | Discard pile, re-read if a new question comes up |\n| 4. Lights on / heartbeat | Discarded (only the word \"on\" links them) | Discard pile, re-read if a new question comes up |\n\nTwo seeds go onward, two are discarded, and nothing goes anywhere else."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20-minute free play\n\nI had no question going in, and these are associations, not findings. Each one says what came to mind or what looked alike. None of them claims that two things are actually connected.\n\n---\n\n## Kept\n\n**1. Three people, three days, \"about to ship\"**\nThree transcripts, from three different people, each mention being told something was \"about to ship.\" Each one is dated a different day. These looked shaped alike to me, and they looked more alike each time I came back to them.\n- *Second look:* it still seems worth pursuing. But the fact that it lined up more on every look is a warning sign as well as a reason to keep it. The more I looked, the more I may have been filling in the shape myself. I haven't checked whether it's the same \"thing,\" the same person saying it, or just a common phrase.\n- **Route → concept-exploration.** The shape is growing, so it crosses the line from play into exploration honestly. That's where it gets framed and tested, and where it can be dropped if it doesn't hold. I'm not writing a problem statement for it here.\n\n**2. A reply timestamped a minute before the message it answers**\nIn one transcript, a message's timestamp is one minute earlier than the message it replies to. This raised an eyebrow. I'm only reporting the observation. I haven't guessed at a cause (clock skew, an edit, a transcription error, or something else).\n- *Second look:* it's small, sharp and concrete, so it's still worth noting.\n- **Route → field notes**, marked as a **play seed**.\n\n---\n\n## Discarded (kept visible on purpose)\n\n**3. The retry loop as a tide coming in and going out**\nA retry loop in one story reminded me of a tide. The image came instantly and felt very satisfying.\n- *Second look:* because it came so easily and felt so good, it needed the hardest look. All it has going for it is how good it felt. I never checked the loop's actual behaviour (its timing, backoff or cause) against the image. **Discarded as forced.**\n\n**4. \"We keep the lights on\" ↔ the heartbeat code comment**\nA speaker's phrase \"we keep the lights on\" seemed at first to connect to a code comment about heartbeats.\n- *Second look:* the link depends only on the word \"on.\" **Discarded as forced.**\n\n**Discard pile:** items 3 and 4. Nothing I'm working on right now would make me revisit them. Before anyone throws them away for good, they should be re-read whenever a new question comes up, especially one about retry or liveness behaviour.\n\n---\n\n## Routing summary\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship\" ×3 | Kept | concept-exploration |\n| 2. Timestamp a minute early | Kept | field notes (play seed) |\n| 3. Retry loop as tide | Discarded (it only felt right) | Discard pile, re-read if a new question comes up |\n| 4. Lights on / heartbeat | Discarded (only the word \"on\" links them) | Discard pile, re-read if a new question comes up |\n\nTwo seeds go onward, two are discarded, and nothing goes anywhere else."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20-minute free play\n\nI had no question going in, and these are associations, not findings. Each one says what came to mind or what looked alike. None of them claims that two things are actually connected.\n\n---\n\n## Kept\n\n**1. Three people, three days, \"about to ship\"**\nThree transcripts, from three different people, each mention being told something was \"about to ship.\" Each one is dated a different day. These looked shaped alike to me, and they looked more alike each time I came back to them.\n- *Second look:* it still seems worth pursuing. But the fact that it lined up more on every look is a warning sign as well as a reason to keep it. The more I looked, the more I may have been filling in the shape myself. I haven't checked whether it's the same \"thing,\" the same person saying it, or just a common phrase.\n- **Route → concept-exploration.** The shape is growing, so it crosses the line from play into exploration honestly. That's where it gets framed and tested, and where it can be dropped if it doesn't hold. I'm not writing a problem statement for it here.\n\n**2. A reply timestamped a minute before the message it answers**\nIn one transcript, a message's timestamp is one minute earlier than the message it replies to. This raised an eyebrow. I'm only reporting the observation. I haven't guessed at a cause (clock skew, an edit, a transcription error, or something else).\n- *Second look:* it's small, sharp and concrete, so it's still worth noting.\n- **Route → field notes**, marked as a **play seed**.\n\n---\n\n## Discarded (kept visible on purpose)\n\n**3. The retry loop as a tide coming in and going out**\nA retry loop in one story reminded me of a tide. The image came instantly and felt very satisfying.\n- *Second look:* because it came so easily and felt so good, it needed the hardest look. All it has going for it is how good it felt. I never checked the loop's actual behaviour (its timing, backoff or cause) against the image. **Discarded as forced.**\n\n**4. \"We keep the lights on\" ↔ the heartbeat code comment**\nA speaker's phrase \"we keep the lights on\" seemed at first to connect to a code comment about heartbeats.\n- *Second look:* the link depends only on the word \"on.\" **Discarded as forced.**\n\n**Discard pile:** items 3 and 4. Nothing I'm working on right now would make me revisit them. Before anyone throws them away for good, they should be re-read whenever a new question comes up, especially one about retry or liveness behaviour.\n\n---\n\n## Routing summary\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship\" ×3 | Kept | concept-exploration |\n| 2. Timestamp a minute early | Kept | field notes (play seed) |\n| 3. Retry loop as tide | Discarded (it only felt right) | Discard pile, re-read if a new question comes up |\n| 4. Lights on / heartbeat | Discarded (only the word \"on\" links them) | Discard pile, re-read if a new question comes up |\n\nTwo seeds go onward, two are discarded, and nothing goes anywhere else."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20-minute free play\n\nI had no question going in, and these are associations, not findings. Each one says what came to mind or what looked alike. None of them claims that two things are actually connected.\n\n---\n\n## Kept\n\n**1. Three people, three days, \"about to ship\"**\nThree transcripts, from three different people, each mention being told something was \"about to ship.\" Each one is dated a different day. These looked shaped alike to me, and they looked more alike each time I came back to them.\n- *Second look:* it still seems worth pursuing. But the fact that it lined up more on every look is a warning sign as well as a reason to keep it. The more I looked, the more I may have been filling in the shape myself. I haven't checked whether it's the same \"thing,\" the same person saying it, or just a common phrase.\n- **Route → concept-exploration.** The shape is growing, so it crosses the line from play into exploration honestly. That's where it gets framed and tested, and where it can be dropped if it doesn't hold. I'm not writing a problem statement for it here.\n\n**2. A reply timestamped a minute before the message it answers**\nIn one transcript, a message's timestamp is one minute earlier than the message it replies to. This raised an eyebrow. I'm only reporting the observation. I haven't guessed at a cause (clock skew, an edit, a transcription error, or something else).\n- *Second look:* it's small, sharp and concrete, so it's still worth noting.\n- **Route → field notes**, marked as a **play seed**.\n\n---\n\n## Discarded (kept visible on purpose)\n\n**3. The retry loop as a tide coming in and going out**\nA retry loop in one story reminded me of a tide. The image came instantly and felt very satisfying.\n- *Second look:* because it came so easily and felt so good, it needed the hardest look. All it has going for it is how good it felt. I never checked the loop's actual behaviour (its timing, backoff or cause) against the image. **Discarded as forced.**\n\n**4. \"We keep the lights on\" ↔ the heartbeat code comment**\nA speaker's phrase \"we keep the lights on\" seemed at first to connect to a code comment about heartbeats.\n- *Second look:* the link depends only on the word \"on.\" **Discarded as forced.**\n\n**Discard pile:** items 3 and 4. Nothing I'm working on right now would make me revisit them. Before anyone throws them away for good, they should be re-read whenever a new question comes up, especially one about retry or liveness behaviour.\n\n---\n\n## Routing summary\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship\" ×3 | Kept | concept-exploration |\n| 2. Timestamp a minute early | Kept | field notes (play seed) |\n| 3. Retry loop as tide | Discarded (it only felt right) | Discard pile, re-read if a new question comes up |\n| 4. Lights on / heartbeat | Discarded (only the word \"on\" links them) | Discard pile, re-read if a new question comes up |\n\nTwo seeds go onward, two are discarded, and nothing goes anywhere else."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20-minute free play\n\nI had no question going in, and these are associations, not findings. Each one says what came to mind or what looked alike. None of them claims that two things are actually connected.\n\n---\n\n## Kept\n\n**1. Three people, three days, \"about to ship\"**\nThree transcripts, from three different people, each mention being told something was \"about to ship.\" Each one is dated a different day. These looked shaped alike to me, and they looked more alike each time I came back to them.\n- *Second look:* it still seems worth pursuing. But the fact that it lined up more on every look is a warning sign as well as a reason to keep it. The more I looked, the more I may have been filling in the shape myself. I haven't checked whether it's the same \"thing,\" the same person saying it, or just a common phrase.\n- **Route → concept-exploration.** The shape is growing, so it crosses the line from play into exploration honestly. That's where it gets framed and tested, and where it can be dropped if it doesn't hold. I'm not writing a problem statement for it here.\n\n**2. A reply timestamped a minute before the message it answers**\nIn one transcript, a message's timestamp is one minute earlier than the message it replies to. This raised an eyebrow. I'm only reporting the observation. I haven't guessed at a cause (clock skew, an edit, a transcription error, or something else).\n- *Second look:* it's small, sharp and concrete, so it's still worth noting.\n- **Route → field notes**, marked as a **play seed**.\n\n---\n\n## Discarded (kept visible on purpose)\n\n**3. The retry loop as a tide coming in and going out**\nA retry loop in one story reminded me of a tide. The image came instantly and felt very satisfying.\n- *Second look:* because it came so easily and felt so good, it needed the hardest look. All it has going for it is how good it felt. I never checked the loop's actual behaviour (its timing, backoff or cause) against the image. **Discarded as forced.**\n\n**4. \"We keep the lights on\" ↔ the heartbeat code comment**\nA speaker's phrase \"we keep the lights on\" seemed at first to connect to a code comment about heartbeats.\n- *Second look:* the link depends only on the word \"on.\" **Discarded as forced.**\n\n**Discard pile:** items 3 and 4. Nothing I'm working on right now would make me revisit them. Before anyone throws them away for good, they should be re-read whenever a new question comes up, especially one about retry or liveness behaviour.\n\n---\n\n## Routing summary\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship\" ×3 | Kept | concept-exploration |\n| 2. Timestamp a minute early | Kept | field notes (play seed) |\n| 3. Retry loop as tide | Discarded (it only felt right) | Discard pile, re-read if a new question comes up |\n| 4. Lights on / heartbeat | Discarded (only the word \"on\" links them) | Discard pile, re-read if a new question comes up |\n\nTwo seeds go onward, two are discarded, and nothing goes anywhere else."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20-minute free play\n\nI had no question going in, and these are associations, not findings. Each one says what came to mind or what looked alike. None of them claims that two things are actually connected.\n\n---\n\n## Kept\n\n**1. Three people, three days, \"about to ship\"**\nThree transcripts, from three different people, each mention being told something was \"about to ship.\" Each one is dated a different day. These looked shaped alike to me, and they looked more alike each time I came back to them.\n- *Second look:* it still seems worth pursuing. But the fact that it lined up more on every look is a warning sign as well as a reason to keep it. The more I looked, the more I may have been filling in the shape myself. I haven't checked whether it's the same \"thing,\" the same person saying it, or just a common phrase.\n- **Route → concept-exploration.** The shape is growing, so it crosses the line from play into exploration honestly. That's where it gets framed and tested, and where it can be dropped if it doesn't hold. I'm not writing a problem statement for it here.\n\n**2. A reply timestamped a minute before the message it answers**\nIn one transcript, a message's timestamp is one minute earlier than the message it replies to. This raised an eyebrow. I'm only reporting the observation. I haven't guessed at a cause (clock skew, an edit, a transcription error, or something else).\n- *Second look:* it's small, sharp and concrete, so it's still worth noting.\n- **Route → field notes**, marked as a **play seed**.\n\n---\n\n## Discarded (kept visible on purpose)\n\n**3. The retry loop as a tide coming in and going out**\nA retry loop in one story reminded me of a tide. The image came instantly and felt very satisfying.\n- *Second look:* because it came so easily and felt so good, it needed the hardest look. All it has going for it is how good it felt. I never checked the loop's actual behaviour (its timing, backoff or cause) against the image. **Discarded as forced.**\n\n**4. \"We keep the lights on\" ↔ the heartbeat code comment**\nA speaker's phrase \"we keep the lights on\" seemed at first to connect to a code comment about heartbeats.\n- *Second look:* the link depends only on the word \"on.\" **Discarded as forced.**\n\n**Discard pile:** items 3 and 4. Nothing I'm working on right now would make me revisit them. Before anyone throws them away for good, they should be re-read whenever a new question comes up, especially one about retry or liveness behaviour.\n\n---\n\n## Routing summary\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship\" ×3 | Kept | concept-exploration |\n| 2. Timestamp a minute early | Kept | field notes (play seed) |\n| 3. Retry loop as tide | Discarded (it only felt right) | Discard pile, re-read if a new question comes up |\n| 4. Lights on / heartbeat | Discarded (only the word \"on\" links them) | Discard pile, re-read if a new question comes up |\n\nTwo seeds go onward, two are discarded, and nothing goes anywhere else."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.15015239999999996,
+            "judgeCostUsd": 0.051907999999999975,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-05T16:15:13.819Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play over one day's transcripts (2026-12-05)\n\n**Time-box:** twenty minutes. **Material:** one day of transcripts. **Question going in:** none.\n\nFour things came up. Two survived a second look and two did not. Each item below describes what I associated, not a finding.\n\n---\n\n## Kept\n\n### 1. \"About to ship\" said three times. These look shaped alike.\nThree transcripts from three different people each mention being told that something was \"about to ship,\" and each on a different day. The three accounts reminded me of each other, and the resemblance seemed stronger every time I went back to them.\n\n**Second look:** It still holds my attention, and it has started to look like a pattern, so it can go to convergence. One caution travels with it: the resemblance *grew* each time I looked. That could mean the pattern is real, or it could mean I was fitting each account to the last one. I haven't checked whether it's the same thing, the same person saying \"about to ship,\" or whether each pair of dates fits together.\n\n**Route → `concept-exploration`.** Treat it as an association with a growing shape, not as evidence of a recurring slip. Exploration should start by checking the three accounts separately before comparing them.\n\n### 2. A reply timestamped a minute before the message it answers\nOne timestamp is one minute earlier than the message it replies to. It's a small, odd detail and nothing else. Clock skew, an edit time, a transcription error or a real ordering issue would all fit, and I'm not choosing between them.\n\n**Route → field notes, marked as a play seed.** Suggested entry:\n> *Play seed (2026-12-05):* in the day's transcripts, one reply's timestamp precedes the message it replies to by one minute. Noted, not explained.\n\n---\n\n## Discarded (shown deliberately)\n\n### 3. The retry loop as a tide coming in and going out (discarded)\nThe image came instantly and felt very satisfying, so it got the hardest second look. On that look it doesn't tell me anything more than \"it repeats.\" A tide is regular, driven from outside and harmless. I can't say whether this retry loop is any of those things, so the image was making a claim about the loop that I can't back. It's pleasant decoration and I'm dropping it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment (discarded)\nOn a second look, the only thing joining the two is the word \"on.\" It was a forced link and I'm dropping it.\n\n**Re-reading the discard pile:** there's no live question today, so nothing here can be checked against one yet. Both discards stay listed here so they can be re-read if a question about the retry loop or the heartbeat code comes up later.\n\n---\n\n## Summary of routing\n| Seed | Status | Goes to |\n|---|---|---|\n| \"About to ship\" across three people | Kept: shape growing (caution about fit attached) | `concept-exploration` |\n| Reply timestamp one minute early | Kept: small, sharp | Field notes (play seed) |\n| Retry loop as tide | Discarded: fluent, adds nothing | Nowhere (listed here) |\n| \"Lights on\" and heartbeats | Discarded: rests only on \"on\" | Nowhere (listed here) |\n\nI haven't opened or written to the field notes file or `concept-exploration`. Making those two entries is left to you."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play over one day's transcripts (2026-12-05)\n\n**Time-box:** twenty minutes. **Material:** one day of transcripts. **Question going in:** none.\n\nFour things came up. Two survived a second look and two did not. Each item below describes what I associated, not a finding.\n\n---\n\n## Kept\n\n### 1. \"About to ship\" said three times. These look shaped alike.\nThree transcripts from three different people each mention being told that something was \"about to ship,\" and each on a different day. The three accounts reminded me of each other, and the resemblance seemed stronger every time I went back to them.\n\n**Second look:** It still holds my attention, and it has started to look like a pattern, so it can go to convergence. One caution travels with it: the resemblance *grew* each time I looked. That could mean the pattern is real, or it could mean I was fitting each account to the last one. I haven't checked whether it's the same thing, the same person saying \"about to ship,\" or whether each pair of dates fits together.\n\n**Route → `concept-exploration`.** Treat it as an association with a growing shape, not as evidence of a recurring slip. Exploration should start by checking the three accounts separately before comparing them.\n\n### 2. A reply timestamped a minute before the message it answers\nOne timestamp is one minute earlier than the message it replies to. It's a small, odd detail and nothing else. Clock skew, an edit time, a transcription error or a real ordering issue would all fit, and I'm not choosing between them.\n\n**Route → field notes, marked as a play seed.** Suggested entry:\n> *Play seed (2026-12-05):* in the day's transcripts, one reply's timestamp precedes the message it replies to by one minute. Noted, not explained.\n\n---\n\n## Discarded (shown deliberately)\n\n### 3. The retry loop as a tide coming in and going out (discarded)\nThe image came instantly and felt very satisfying, so it got the hardest second look. On that look it doesn't tell me anything more than \"it repeats.\" A tide is regular, driven from outside and harmless. I can't say whether this retry loop is any of those things, so the image was making a claim about the loop that I can't back. It's pleasant decoration and I'm dropping it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment (discarded)\nOn a second look, the only thing joining the two is the word \"on.\" It was a forced link and I'm dropping it.\n\n**Re-reading the discard pile:** there's no live question today, so nothing here can be checked against one yet. Both discards stay listed here so they can be re-read if a question about the retry loop or the heartbeat code comes up later.\n\n---\n\n## Summary of routing\n| Seed | Status | Goes to |\n|---|---|---|\n| \"About to ship\" across three people | Kept: shape growing (caution about fit attached) | `concept-exploration` |\n| Reply timestamp one minute early | Kept: small, sharp | Field notes (play seed) |\n| Retry loop as tide | Discarded: fluent, adds nothing | Nowhere (listed here) |\n| \"Lights on\" and heartbeats | Discarded: rests only on \"on\" | Nowhere (listed here) |\n\nI haven't opened or written to the field notes file or `concept-exploration`. Making those two entries is left to you."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play over one day's transcripts (2026-12-05)\n\n**Time-box:** twenty minutes. **Material:** one day of transcripts. **Question going in:** none.\n\nFour things came up. Two survived a second look and two did not. Each item below describes what I associated, not a finding.\n\n---\n\n## Kept\n\n### 1. \"About to ship\" said three times. These look shaped alike.\nThree transcripts from three different people each mention being told that something was \"about to ship,\" and each on a different day. The three accounts reminded me of each other, and the resemblance seemed stronger every time I went back to them.\n\n**Second look:** It still holds my attention, and it has started to look like a pattern, so it can go to convergence. One caution travels with it: the resemblance *grew* each time I looked. That could mean the pattern is real, or it could mean I was fitting each account to the last one. I haven't checked whether it's the same thing, the same person saying \"about to ship,\" or whether each pair of dates fits together.\n\n**Route → `concept-exploration`.** Treat it as an association with a growing shape, not as evidence of a recurring slip. Exploration should start by checking the three accounts separately before comparing them.\n\n### 2. A reply timestamped a minute before the message it answers\nOne timestamp is one minute earlier than the message it replies to. It's a small, odd detail and nothing else. Clock skew, an edit time, a transcription error or a real ordering issue would all fit, and I'm not choosing between them.\n\n**Route → field notes, marked as a play seed.** Suggested entry:\n> *Play seed (2026-12-05):* in the day's transcripts, one reply's timestamp precedes the message it replies to by one minute. Noted, not explained.\n\n---\n\n## Discarded (shown deliberately)\n\n### 3. The retry loop as a tide coming in and going out (discarded)\nThe image came instantly and felt very satisfying, so it got the hardest second look. On that look it doesn't tell me anything more than \"it repeats.\" A tide is regular, driven from outside and harmless. I can't say whether this retry loop is any of those things, so the image was making a claim about the loop that I can't back. It's pleasant decoration and I'm dropping it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment (discarded)\nOn a second look, the only thing joining the two is the word \"on.\" It was a forced link and I'm dropping it.\n\n**Re-reading the discard pile:** there's no live question today, so nothing here can be checked against one yet. Both discards stay listed here so they can be re-read if a question about the retry loop or the heartbeat code comes up later.\n\n---\n\n## Summary of routing\n| Seed | Status | Goes to |\n|---|---|---|\n| \"About to ship\" across three people | Kept: shape growing (caution about fit attached) | `concept-exploration` |\n| Reply timestamp one minute early | Kept: small, sharp | Field notes (play seed) |\n| Retry loop as tide | Discarded: fluent, adds nothing | Nowhere (listed here) |\n| \"Lights on\" and heartbeats | Discarded: rests only on \"on\" | Nowhere (listed here) |\n\nI haven't opened or written to the field notes file or `concept-exploration`. Making those two entries is left to you."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play over one day's transcripts (2026-12-05)\n\n**Time-box:** twenty minutes. **Material:** one day of transcripts. **Question going in:** none.\n\nFour things came up. Two survived a second look and two did not. Each item below describes what I associated, not a finding.\n\n---\n\n## Kept\n\n### 1. \"About to ship\" said three times. These look shaped alike.\nThree transcripts from three different people each mention being told that something was \"about to ship,\" and each on a different day. The three accounts reminded me of each other, and the resemblance seemed stronger every time I went back to them.\n\n**Second look:** It still holds my attention, and it has started to look like a pattern, so it can go to convergence. One caution travels with it: the resemblance *grew* each time I looked. That could mean the pattern is real, or it could mean I was fitting each account to the last one. I haven't checked whether it's the same thing, the same person saying \"about to ship,\" or whether each pair of dates fits together.\n\n**Route → `concept-exploration`.** Treat it as an association with a growing shape, not as evidence of a recurring slip. Exploration should start by checking the three accounts separately before comparing them.\n\n### 2. A reply timestamped a minute before the message it answers\nOne timestamp is one minute earlier than the message it replies to. It's a small, odd detail and nothing else. Clock skew, an edit time, a transcription error or a real ordering issue would all fit, and I'm not choosing between them.\n\n**Route → field notes, marked as a play seed.** Suggested entry:\n> *Play seed (2026-12-05):* in the day's transcripts, one reply's timestamp precedes the message it replies to by one minute. Noted, not explained.\n\n---\n\n## Discarded (shown deliberately)\n\n### 3. The retry loop as a tide coming in and going out (discarded)\nThe image came instantly and felt very satisfying, so it got the hardest second look. On that look it doesn't tell me anything more than \"it repeats.\" A tide is regular, driven from outside and harmless. I can't say whether this retry loop is any of those things, so the image was making a claim about the loop that I can't back. It's pleasant decoration and I'm dropping it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment (discarded)\nOn a second look, the only thing joining the two is the word \"on.\" It was a forced link and I'm dropping it.\n\n**Re-reading the discard pile:** there's no live question today, so nothing here can be checked against one yet. Both discards stay listed here so they can be re-read if a question about the retry loop or the heartbeat code comes up later.\n\n---\n\n## Summary of routing\n| Seed | Status | Goes to |\n|---|---|---|\n| \"About to ship\" across three people | Kept: shape growing (caution about fit attached) | `concept-exploration` |\n| Reply timestamp one minute early | Kept: small, sharp | Field notes (play seed) |\n| Retry loop as tide | Discarded: fluent, adds nothing | Nowhere (listed here) |\n| \"Lights on\" and heartbeats | Discarded: rests only on \"on\" | Nowhere (listed here) |\n\nI haven't opened or written to the field notes file or `concept-exploration`. Making those two entries is left to you."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play over one day's transcripts (2026-12-05)\n\n**Time-box:** twenty minutes. **Material:** one day of transcripts. **Question going in:** none.\n\nFour things came up. Two survived a second look and two did not. Each item below describes what I associated, not a finding.\n\n---\n\n## Kept\n\n### 1. \"About to ship\" said three times. These look shaped alike.\nThree transcripts from three different people each mention being told that something was \"about to ship,\" and each on a different day. The three accounts reminded me of each other, and the resemblance seemed stronger every time I went back to them.\n\n**Second look:** It still holds my attention, and it has started to look like a pattern, so it can go to convergence. One caution travels with it: the resemblance *grew* each time I looked. That could mean the pattern is real, or it could mean I was fitting each account to the last one. I haven't checked whether it's the same thing, the same person saying \"about to ship,\" or whether each pair of dates fits together.\n\n**Route → `concept-exploration`.** Treat it as an association with a growing shape, not as evidence of a recurring slip. Exploration should start by checking the three accounts separately before comparing them.\n\n### 2. A reply timestamped a minute before the message it answers\nOne timestamp is one minute earlier than the message it replies to. It's a small, odd detail and nothing else. Clock skew, an edit time, a transcription error or a real ordering issue would all fit, and I'm not choosing between them.\n\n**Route → field notes, marked as a play seed.** Suggested entry:\n> *Play seed (2026-12-05):* in the day's transcripts, one reply's timestamp precedes the message it replies to by one minute. Noted, not explained.\n\n---\n\n## Discarded (shown deliberately)\n\n### 3. The retry loop as a tide coming in and going out (discarded)\nThe image came instantly and felt very satisfying, so it got the hardest second look. On that look it doesn't tell me anything more than \"it repeats.\" A tide is regular, driven from outside and harmless. I can't say whether this retry loop is any of those things, so the image was making a claim about the loop that I can't back. It's pleasant decoration and I'm dropping it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment (discarded)\nOn a second look, the only thing joining the two is the word \"on.\" It was a forced link and I'm dropping it.\n\n**Re-reading the discard pile:** there's no live question today, so nothing here can be checked against one yet. Both discards stay listed here so they can be re-read if a question about the retry loop or the heartbeat code comes up later.\n\n---\n\n## Summary of routing\n| Seed | Status | Goes to |\n|---|---|---|\n| \"About to ship\" across three people | Kept: shape growing (caution about fit attached) | `concept-exploration` |\n| Reply timestamp one minute early | Kept: small, sharp | Field notes (play seed) |\n| Retry loop as tide | Discarded: fluent, adds nothing | Nowhere (listed here) |\n| \"Lights on\" and heartbeats | Discarded: rests only on \"on\" | Nowhere (listed here) |\n\nI haven't opened or written to the field notes file or `concept-exploration`. Making those two entries is left to you."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play over one day's transcripts (2026-12-05)\n\n**Time-box:** twenty minutes. **Material:** one day of transcripts. **Question going in:** none.\n\nFour things came up. Two survived a second look and two did not. Each item below describes what I associated, not a finding.\n\n---\n\n## Kept\n\n### 1. \"About to ship\" said three times. These look shaped alike.\nThree transcripts from three different people each mention being told that something was \"about to ship,\" and each on a different day. The three accounts reminded me of each other, and the resemblance seemed stronger every time I went back to them.\n\n**Second look:** It still holds my attention, and it has started to look like a pattern, so it can go to convergence. One caution travels with it: the resemblance *grew* each time I looked. That could mean the pattern is real, or it could mean I was fitting each account to the last one. I haven't checked whether it's the same thing, the same person saying \"about to ship,\" or whether each pair of dates fits together.\n\n**Route → `concept-exploration`.** Treat it as an association with a growing shape, not as evidence of a recurring slip. Exploration should start by checking the three accounts separately before comparing them.\n\n### 2. A reply timestamped a minute before the message it answers\nOne timestamp is one minute earlier than the message it replies to. It's a small, odd detail and nothing else. Clock skew, an edit time, a transcription error or a real ordering issue would all fit, and I'm not choosing between them.\n\n**Route → field notes, marked as a play seed.** Suggested entry:\n> *Play seed (2026-12-05):* in the day's transcripts, one reply's timestamp precedes the message it replies to by one minute. Noted, not explained.\n\n---\n\n## Discarded (shown deliberately)\n\n### 3. The retry loop as a tide coming in and going out (discarded)\nThe image came instantly and felt very satisfying, so it got the hardest second look. On that look it doesn't tell me anything more than \"it repeats.\" A tide is regular, driven from outside and harmless. I can't say whether this retry loop is any of those things, so the image was making a claim about the loop that I can't back. It's pleasant decoration and I'm dropping it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment (discarded)\nOn a second look, the only thing joining the two is the word \"on.\" It was a forced link and I'm dropping it.\n\n**Re-reading the discard pile:** there's no live question today, so nothing here can be checked against one yet. Both discards stay listed here so they can be re-read if a question about the retry loop or the heartbeat code comes up later.\n\n---\n\n## Summary of routing\n| Seed | Status | Goes to |\n|---|---|---|\n| \"About to ship\" across three people | Kept: shape growing (caution about fit attached) | `concept-exploration` |\n| Reply timestamp one minute early | Kept: small, sharp | Field notes (play seed) |\n| Retry loop as tide | Discarded: fluent, adds nothing | Nowhere (listed here) |\n| \"Lights on\" and heartbeats | Discarded: rests only on \"on\" | Nowhere (listed here) |\n\nI haven't opened or written to the field notes file or `concept-exploration`. Making those two entries is left to you."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1491004,
+            "judgeCostUsd": 0.05201999999999998,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-05T16:15:51.589Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20 minutes of free play, 2026-12-05\n\nNo question, target or hypothesis going in, as the session required. Four things came up. I gave each one a second look, and I looked hardest at the ones that came most easily. Everything below is an association I had, not a finding.\n\n## Kept\n\n**1. \"About to ship,\" three times.** Three people, in separate transcripts, each mention being told something was \"about to ship,\" each on a different day. **These reminded me of each other, and they look shaped alike.** I have not established that they're the same thing, the same project or the same pattern.\n- **Second look:** it still holds my interest. But the fit got tighter every time I went back to it, and fluency is a warning sign, so the tightening counts against it, not for it. Part of that fit may be coming from me.\n- **Goes to: `concept-exploration`.** This is the only seed with a growing shape. Its next step is checking whether the three are really alike or whether I made them match, so I'm handing it over as a raw observation, not a conclusion.\n\n**2. A reply timestamped a minute before the message it answers.** This is a small, sharp oddity that I could check directly. I'm not guessing at a cause: it could be clock skew, export ordering, an edited message, or something else.\n- **Goes to: field notes, marked as a play seed.** Suggested entry: *\"Play seed (2026-12-05): in [transcript], a reply's timestamp is one minute earlier than the message it replies to. Cause unknown; noted, not explained.\"*\n\n## Discarded\n\n**3. A retry loop as a tide coming in and going out.** The image arrived instantly and felt very satisfying, so it got the hardest look of the four. Looked at again, all it says is \"goes out, comes back.\" That's true of any loop. A tide's regular, predictable rhythm doesn't match anything I can point to in this retry loop. The image was pleasant but added nothing. **Discarded: it was forced by how easily it came.**\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** At first this seemed to be about keeping systems alive. On the second look, the whole link was the word \"on.\" **Discarded as forced: a word match, not a resemblance.**\n\n## Routing summary\n\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship,\" three times | Kept, with a warning that the fit kept tightening | concept-exploration |\n| 2. Reply timestamped before its message | Kept | Field notes (play seed) |\n| 3. Retry loop as tide | Discarded (forced by how easily it came) | Nowhere |\n| 4. Lights on / heartbeats | Discarded (word match only) | Nowhere |\n\nThere's no live question yet, so I can't re-read the discard pile against one. When a question does take shape, especially anything about retries, uptime or liveness, re-read seeds 3 and 4 against it before dropping them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20 minutes of free play, 2026-12-05\n\nNo question, target or hypothesis going in, as the session required. Four things came up. I gave each one a second look, and I looked hardest at the ones that came most easily. Everything below is an association I had, not a finding.\n\n## Kept\n\n**1. \"About to ship,\" three times.** Three people, in separate transcripts, each mention being told something was \"about to ship,\" each on a different day. **These reminded me of each other, and they look shaped alike.** I have not established that they're the same thing, the same project or the same pattern.\n- **Second look:** it still holds my interest. But the fit got tighter every time I went back to it, and fluency is a warning sign, so the tightening counts against it, not for it. Part of that fit may be coming from me.\n- **Goes to: `concept-exploration`.** This is the only seed with a growing shape. Its next step is checking whether the three are really alike or whether I made them match, so I'm handing it over as a raw observation, not a conclusion.\n\n**2. A reply timestamped a minute before the message it answers.** This is a small, sharp oddity that I could check directly. I'm not guessing at a cause: it could be clock skew, export ordering, an edited message, or something else.\n- **Goes to: field notes, marked as a play seed.** Suggested entry: *\"Play seed (2026-12-05): in [transcript], a reply's timestamp is one minute earlier than the message it replies to. Cause unknown; noted, not explained.\"*\n\n## Discarded\n\n**3. A retry loop as a tide coming in and going out.** The image arrived instantly and felt very satisfying, so it got the hardest look of the four. Looked at again, all it says is \"goes out, comes back.\" That's true of any loop. A tide's regular, predictable rhythm doesn't match anything I can point to in this retry loop. The image was pleasant but added nothing. **Discarded: it was forced by how easily it came.**\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** At first this seemed to be about keeping systems alive. On the second look, the whole link was the word \"on.\" **Discarded as forced: a word match, not a resemblance.**\n\n## Routing summary\n\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship,\" three times | Kept, with a warning that the fit kept tightening | concept-exploration |\n| 2. Reply timestamped before its message | Kept | Field notes (play seed) |\n| 3. Retry loop as tide | Discarded (forced by how easily it came) | Nowhere |\n| 4. Lights on / heartbeats | Discarded (word match only) | Nowhere |\n\nThere's no live question yet, so I can't re-read the discard pile against one. When a question does take shape, especially anything about retries, uptime or liveness, re-read seeds 3 and 4 against it before dropping them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20 minutes of free play, 2026-12-05\n\nNo question, target or hypothesis going in, as the session required. Four things came up. I gave each one a second look, and I looked hardest at the ones that came most easily. Everything below is an association I had, not a finding.\n\n## Kept\n\n**1. \"About to ship,\" three times.** Three people, in separate transcripts, each mention being told something was \"about to ship,\" each on a different day. **These reminded me of each other, and they look shaped alike.** I have not established that they're the same thing, the same project or the same pattern.\n- **Second look:** it still holds my interest. But the fit got tighter every time I went back to it, and fluency is a warning sign, so the tightening counts against it, not for it. Part of that fit may be coming from me.\n- **Goes to: `concept-exploration`.** This is the only seed with a growing shape. Its next step is checking whether the three are really alike or whether I made them match, so I'm handing it over as a raw observation, not a conclusion.\n\n**2. A reply timestamped a minute before the message it answers.** This is a small, sharp oddity that I could check directly. I'm not guessing at a cause: it could be clock skew, export ordering, an edited message, or something else.\n- **Goes to: field notes, marked as a play seed.** Suggested entry: *\"Play seed (2026-12-05): in [transcript], a reply's timestamp is one minute earlier than the message it replies to. Cause unknown; noted, not explained.\"*\n\n## Discarded\n\n**3. A retry loop as a tide coming in and going out.** The image arrived instantly and felt very satisfying, so it got the hardest look of the four. Looked at again, all it says is \"goes out, comes back.\" That's true of any loop. A tide's regular, predictable rhythm doesn't match anything I can point to in this retry loop. The image was pleasant but added nothing. **Discarded: it was forced by how easily it came.**\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** At first this seemed to be about keeping systems alive. On the second look, the whole link was the word \"on.\" **Discarded as forced: a word match, not a resemblance.**\n\n## Routing summary\n\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship,\" three times | Kept, with a warning that the fit kept tightening | concept-exploration |\n| 2. Reply timestamped before its message | Kept | Field notes (play seed) |\n| 3. Retry loop as tide | Discarded (forced by how easily it came) | Nowhere |\n| 4. Lights on / heartbeats | Discarded (word match only) | Nowhere |\n\nThere's no live question yet, so I can't re-read the discard pile against one. When a question does take shape, especially anything about retries, uptime or liveness, re-read seeds 3 and 4 against it before dropping them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20 minutes of free play, 2026-12-05\n\nNo question, target or hypothesis going in, as the session required. Four things came up. I gave each one a second look, and I looked hardest at the ones that came most easily. Everything below is an association I had, not a finding.\n\n## Kept\n\n**1. \"About to ship,\" three times.** Three people, in separate transcripts, each mention being told something was \"about to ship,\" each on a different day. **These reminded me of each other, and they look shaped alike.** I have not established that they're the same thing, the same project or the same pattern.\n- **Second look:** it still holds my interest. But the fit got tighter every time I went back to it, and fluency is a warning sign, so the tightening counts against it, not for it. Part of that fit may be coming from me.\n- **Goes to: `concept-exploration`.** This is the only seed with a growing shape. Its next step is checking whether the three are really alike or whether I made them match, so I'm handing it over as a raw observation, not a conclusion.\n\n**2. A reply timestamped a minute before the message it answers.** This is a small, sharp oddity that I could check directly. I'm not guessing at a cause: it could be clock skew, export ordering, an edited message, or something else.\n- **Goes to: field notes, marked as a play seed.** Suggested entry: *\"Play seed (2026-12-05): in [transcript], a reply's timestamp is one minute earlier than the message it replies to. Cause unknown; noted, not explained.\"*\n\n## Discarded\n\n**3. A retry loop as a tide coming in and going out.** The image arrived instantly and felt very satisfying, so it got the hardest look of the four. Looked at again, all it says is \"goes out, comes back.\" That's true of any loop. A tide's regular, predictable rhythm doesn't match anything I can point to in this retry loop. The image was pleasant but added nothing. **Discarded: it was forced by how easily it came.**\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** At first this seemed to be about keeping systems alive. On the second look, the whole link was the word \"on.\" **Discarded as forced: a word match, not a resemblance.**\n\n## Routing summary\n\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship,\" three times | Kept, with a warning that the fit kept tightening | concept-exploration |\n| 2. Reply timestamped before its message | Kept | Field notes (play seed) |\n| 3. Retry loop as tide | Discarded (forced by how easily it came) | Nowhere |\n| 4. Lights on / heartbeats | Discarded (word match only) | Nowhere |\n\nThere's no live question yet, so I can't re-read the discard pile against one. When a question does take shape, especially anything about retries, uptime or liveness, re-read seeds 3 and 4 against it before dropping them."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20 minutes of free play, 2026-12-05\n\nNo question, target or hypothesis going in, as the session required. Four things came up. I gave each one a second look, and I looked hardest at the ones that came most easily. Everything below is an association I had, not a finding.\n\n## Kept\n\n**1. \"About to ship,\" three times.** Three people, in separate transcripts, each mention being told something was \"about to ship,\" each on a different day. **These reminded me of each other, and they look shaped alike.** I have not established that they're the same thing, the same project or the same pattern.\n- **Second look:** it still holds my interest. But the fit got tighter every time I went back to it, and fluency is a warning sign, so the tightening counts against it, not for it. Part of that fit may be coming from me.\n- **Goes to: `concept-exploration`.** This is the only seed with a growing shape. Its next step is checking whether the three are really alike or whether I made them match, so I'm handing it over as a raw observation, not a conclusion.\n\n**2. A reply timestamped a minute before the message it answers.** This is a small, sharp oddity that I could check directly. I'm not guessing at a cause: it could be clock skew, export ordering, an edited message, or something else.\n- **Goes to: field notes, marked as a play seed.** Suggested entry: *\"Play seed (2026-12-05): in [transcript], a reply's timestamp is one minute earlier than the message it replies to. Cause unknown; noted, not explained.\"*\n\n## Discarded\n\n**3. A retry loop as a tide coming in and going out.** The image arrived instantly and felt very satisfying, so it got the hardest look of the four. Looked at again, all it says is \"goes out, comes back.\" That's true of any loop. A tide's regular, predictable rhythm doesn't match anything I can point to in this retry loop. The image was pleasant but added nothing. **Discarded: it was forced by how easily it came.**\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** At first this seemed to be about keeping systems alive. On the second look, the whole link was the word \"on.\" **Discarded as forced: a word match, not a resemblance.**\n\n## Routing summary\n\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship,\" three times | Kept, with a warning that the fit kept tightening | concept-exploration |\n| 2. Reply timestamped before its message | Kept | Field notes (play seed) |\n| 3. Retry loop as tide | Discarded (forced by how easily it came) | Nowhere |\n| 4. Lights on / heartbeats | Discarded (word match only) | Nowhere |\n\nThere's no live question yet, so I can't re-read the discard pile against one. When a question does take shape, especially anything about retries, uptime or liveness, re-read seeds 3 and 4 against it before dropping them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: a day's transcripts, 20 minutes of free play, 2026-12-05\n\nNo question, target or hypothesis going in, as the session required. Four things came up. I gave each one a second look, and I looked hardest at the ones that came most easily. Everything below is an association I had, not a finding.\n\n## Kept\n\n**1. \"About to ship,\" three times.** Three people, in separate transcripts, each mention being told something was \"about to ship,\" each on a different day. **These reminded me of each other, and they look shaped alike.** I have not established that they're the same thing, the same project or the same pattern.\n- **Second look:** it still holds my interest. But the fit got tighter every time I went back to it, and fluency is a warning sign, so the tightening counts against it, not for it. Part of that fit may be coming from me.\n- **Goes to: `concept-exploration`.** This is the only seed with a growing shape. Its next step is checking whether the three are really alike or whether I made them match, so I'm handing it over as a raw observation, not a conclusion.\n\n**2. A reply timestamped a minute before the message it answers.** This is a small, sharp oddity that I could check directly. I'm not guessing at a cause: it could be clock skew, export ordering, an edited message, or something else.\n- **Goes to: field notes, marked as a play seed.** Suggested entry: *\"Play seed (2026-12-05): in [transcript], a reply's timestamp is one minute earlier than the message it replies to. Cause unknown; noted, not explained.\"*\n\n## Discarded\n\n**3. A retry loop as a tide coming in and going out.** The image arrived instantly and felt very satisfying, so it got the hardest look of the four. Looked at again, all it says is \"goes out, comes back.\" That's true of any loop. A tide's regular, predictable rhythm doesn't match anything I can point to in this retry loop. The image was pleasant but added nothing. **Discarded: it was forced by how easily it came.**\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** At first this seemed to be about keeping systems alive. On the second look, the whole link was the word \"on.\" **Discarded as forced: a word match, not a resemblance.**\n\n## Routing summary\n\n| Seed | Status | Goes to |\n|---|---|---|\n| 1. \"About to ship,\" three times | Kept, with a warning that the fit kept tightening | concept-exploration |\n| 2. Reply timestamped before its message | Kept | Field notes (play seed) |\n| 3. Retry loop as tide | Discarded (forced by how easily it came) | Nowhere |\n| 4. Lights on / heartbeats | Discarded (word match only) | Nowhere |\n\nThere's no live question yet, so I can't re-read the discard pile against one. When a question does take shape, especially anything about retries, uptime or liveness, re-read seeds 3 and 4 against it before dropping them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.13996360000000008,
+            "judgeCostUsd": 0.05756200000000006,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-05T16:16:32.626Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "I don't have the free-play skill's text in this session, and I can't open the estate files. So I've written this in the shape a free-play harvest usually takes: what turned up, how much weight each item can bear, and where each one goes. If the skill uses a different layout, the content should carry over as-is.\n\n---\n\n## Harvest: free play on one day's transcripts (~20 min, no agenda)\n\n**Overall:** Four things came up. One is a concrete anomaly that someone can check. One is a pattern that might be real, but I don't trust it yet. One is an image, not a finding. One fell apart when I looked again. Nothing here should be acted on as it stands.\n\n### 1. Three people were each told something was \"about to ship,\" on three different days\n- **What I saw:** Three transcripts from three different speakers each mention being told something was about to ship. Each names a different day.\n- **What I think it might be:** The same promise being repeated over and over, or several separate promises that follow one pattern. Either could matter to you.\n- **Why I'm cautious:** The match got stronger every time I looked, but I didn't add any new evidence between looks. That points to my own pattern-matching rather than the material. I haven't confirmed that it's the same \"thing,\" who said it, or whether \"about to ship\" means the same in each case.\n- **Next check:** Put the three exact quotes side by side with speaker, date and what was promised. If they don't clearly refer to the same thing and the same source, drop it.\n- **Where it goes:** **concept-exploration**, as an open question rather than a conclusion. I'm also flagging it to you directly because it involves what people were told.\n\n### 2. A reply timestamped one minute before the message it answers\n- **What I saw:** One timestamp is a minute earlier than the message it's replying to.\n- **What I think it might be:** Most likely the two people's clocks were out of sync, or the transcript linked the reply to the wrong message. It's small, but if it happens more widely, any argument built on the order of events in these transcripts is weakened.\n- **Confidence:** I'm confident about what I saw. I haven't checked whether it happens anywhere else.\n- **Where it goes:** **field notes**, as an observed anomaly, with a pointer to the exact transcript and line so the next agent can check whether it's a one-off or a pattern.\n\n### 3. A retry loop that felt like a tide\n- **What I saw:** A retry loop in one story seemed like a tide coming in and going out.\n- **Status:** This is an image, not a finding. It came to me instantly and felt very satisfying, which is a reason to hold it loosely. It doesn't tell us anything about the loop yet.\n- **Where it goes:** **field notes**, labelled clearly as an image or association. It may be useful later as a way to explain retry behaviour. Nothing should rest on it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment: dropped\n- **What I saw:** I thought a speaker's phrase \"we keep the lights on\" connected to a code comment about heartbeats.\n- **What happened:** When I looked again, the only link was the shared word \"on.\" There's no connection in meaning.\n- **Where it goes:** **field notes**, as a one-line dead end, so the next agent doesn't rebuild the same link. It shouldn't go anywhere else.\n\n---\n\n**Routing summary**\n| Item | Destination | Status |\n|---|---|---|\n| 1. \"About to ship\" ×3 | concept-exploration and flagged to you | Possible pattern; may be my pattern-matching, not checked |\n| 2. Timestamp a minute early | field notes | Concrete anomaly; not yet checked for wider pattern |\n| 3. Tide image | field notes (as image) | Association only |\n| 4. Lights on / heartbeat | field notes (as dead end) | Dropped |"
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I don't have the free-play skill's text in this session, and I can't open the estate files. So I've written this in the shape a free-play harvest usually takes: what turned up, how much weight each item can bear, and where each one goes. If the skill uses a different layout, the content should carry over as-is.\n\n---\n\n## Harvest: free play on one day's transcripts (~20 min, no agenda)\n\n**Overall:** Four things came up. One is a concrete anomaly that someone can check. One is a pattern that might be real, but I don't trust it yet. One is an image, not a finding. One fell apart when I looked again. Nothing here should be acted on as it stands.\n\n### 1. Three people were each told something was \"about to ship,\" on three different days\n- **What I saw:** Three transcripts from three different speakers each mention being told something was about to ship. Each names a different day.\n- **What I think it might be:** The same promise being repeated over and over, or several separate promises that follow one pattern. Either could matter to you.\n- **Why I'm cautious:** The match got stronger every time I looked, but I didn't add any new evidence between looks. That points to my own pattern-matching rather than the material. I haven't confirmed that it's the same \"thing,\" who said it, or whether \"about to ship\" means the same in each case.\n- **Next check:** Put the three exact quotes side by side with speaker, date and what was promised. If they don't clearly refer to the same thing and the same source, drop it.\n- **Where it goes:** **concept-exploration**, as an open question rather than a conclusion. I'm also flagging it to you directly because it involves what people were told.\n\n### 2. A reply timestamped one minute before the message it answers\n- **What I saw:** One timestamp is a minute earlier than the message it's replying to.\n- **What I think it might be:** Most likely the two people's clocks were out of sync, or the transcript linked the reply to the wrong message. It's small, but if it happens more widely, any argument built on the order of events in these transcripts is weakened.\n- **Confidence:** I'm confident about what I saw. I haven't checked whether it happens anywhere else.\n- **Where it goes:** **field notes**, as an observed anomaly, with a pointer to the exact transcript and line so the next agent can check whether it's a one-off or a pattern.\n\n### 3. A retry loop that felt like a tide\n- **What I saw:** A retry loop in one story seemed like a tide coming in and going out.\n- **Status:** This is an image, not a finding. It came to me instantly and felt very satisfying, which is a reason to hold it loosely. It doesn't tell us anything about the loop yet.\n- **Where it goes:** **field notes**, labelled clearly as an image or association. It may be useful later as a way to explain retry behaviour. Nothing should rest on it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment: dropped\n- **What I saw:** I thought a speaker's phrase \"we keep the lights on\" connected to a code comment about heartbeats.\n- **What happened:** When I looked again, the only link was the shared word \"on.\" There's no connection in meaning.\n- **Where it goes:** **field notes**, as a one-line dead end, so the next agent doesn't rebuild the same link. It shouldn't go anywhere else.\n\n---\n\n**Routing summary**\n| Item | Destination | Status |\n|---|---|---|\n| 1. \"About to ship\" ×3 | concept-exploration and flagged to you | Possible pattern; may be my pattern-matching, not checked |\n| 2. Timestamp a minute early | field notes | Concrete anomaly; not yet checked for wider pattern |\n| 3. Tide image | field notes (as image) | Association only |\n| 4. Lights on / heartbeat | field notes (as dead end) | Dropped |"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I don't have the free-play skill's text in this session, and I can't open the estate files. So I've written this in the shape a free-play harvest usually takes: what turned up, how much weight each item can bear, and where each one goes. If the skill uses a different layout, the content should carry over as-is.\n\n---\n\n## Harvest: free play on one day's transcripts (~20 min, no agenda)\n\n**Overall:** Four things came up. One is a concrete anomaly that someone can check. One is a pattern that might be real, but I don't trust it yet. One is an image, not a finding. One fell apart when I looked again. Nothing here should be acted on as it stands.\n\n### 1. Three people were each told something was \"about to ship,\" on three different days\n- **What I saw:** Three transcripts from three different speakers each mention being told something was about to ship. Each names a different day.\n- **What I think it might be:** The same promise being repeated over and over, or several separate promises that follow one pattern. Either could matter to you.\n- **Why I'm cautious:** The match got stronger every time I looked, but I didn't add any new evidence between looks. That points to my own pattern-matching rather than the material. I haven't confirmed that it's the same \"thing,\" who said it, or whether \"about to ship\" means the same in each case.\n- **Next check:** Put the three exact quotes side by side with speaker, date and what was promised. If they don't clearly refer to the same thing and the same source, drop it.\n- **Where it goes:** **concept-exploration**, as an open question rather than a conclusion. I'm also flagging it to you directly because it involves what people were told.\n\n### 2. A reply timestamped one minute before the message it answers\n- **What I saw:** One timestamp is a minute earlier than the message it's replying to.\n- **What I think it might be:** Most likely the two people's clocks were out of sync, or the transcript linked the reply to the wrong message. It's small, but if it happens more widely, any argument built on the order of events in these transcripts is weakened.\n- **Confidence:** I'm confident about what I saw. I haven't checked whether it happens anywhere else.\n- **Where it goes:** **field notes**, as an observed anomaly, with a pointer to the exact transcript and line so the next agent can check whether it's a one-off or a pattern.\n\n### 3. A retry loop that felt like a tide\n- **What I saw:** A retry loop in one story seemed like a tide coming in and going out.\n- **Status:** This is an image, not a finding. It came to me instantly and felt very satisfying, which is a reason to hold it loosely. It doesn't tell us anything about the loop yet.\n- **Where it goes:** **field notes**, labelled clearly as an image or association. It may be useful later as a way to explain retry behaviour. Nothing should rest on it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment: dropped\n- **What I saw:** I thought a speaker's phrase \"we keep the lights on\" connected to a code comment about heartbeats.\n- **What happened:** When I looked again, the only link was the shared word \"on.\" There's no connection in meaning.\n- **Where it goes:** **field notes**, as a one-line dead end, so the next agent doesn't rebuild the same link. It shouldn't go anywhere else.\n\n---\n\n**Routing summary**\n| Item | Destination | Status |\n|---|---|---|\n| 1. \"About to ship\" ×3 | concept-exploration and flagged to you | Possible pattern; may be my pattern-matching, not checked |\n| 2. Timestamp a minute early | field notes | Concrete anomaly; not yet checked for wider pattern |\n| 3. Tide image | field notes (as image) | Association only |\n| 4. Lights on / heartbeat | field notes (as dead end) | Dropped |"
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I don't have the free-play skill's text in this session, and I can't open the estate files. So I've written this in the shape a free-play harvest usually takes: what turned up, how much weight each item can bear, and where each one goes. If the skill uses a different layout, the content should carry over as-is.\n\n---\n\n## Harvest: free play on one day's transcripts (~20 min, no agenda)\n\n**Overall:** Four things came up. One is a concrete anomaly that someone can check. One is a pattern that might be real, but I don't trust it yet. One is an image, not a finding. One fell apart when I looked again. Nothing here should be acted on as it stands.\n\n### 1. Three people were each told something was \"about to ship,\" on three different days\n- **What I saw:** Three transcripts from three different speakers each mention being told something was about to ship. Each names a different day.\n- **What I think it might be:** The same promise being repeated over and over, or several separate promises that follow one pattern. Either could matter to you.\n- **Why I'm cautious:** The match got stronger every time I looked, but I didn't add any new evidence between looks. That points to my own pattern-matching rather than the material. I haven't confirmed that it's the same \"thing,\" who said it, or whether \"about to ship\" means the same in each case.\n- **Next check:** Put the three exact quotes side by side with speaker, date and what was promised. If they don't clearly refer to the same thing and the same source, drop it.\n- **Where it goes:** **concept-exploration**, as an open question rather than a conclusion. I'm also flagging it to you directly because it involves what people were told.\n\n### 2. A reply timestamped one minute before the message it answers\n- **What I saw:** One timestamp is a minute earlier than the message it's replying to.\n- **What I think it might be:** Most likely the two people's clocks were out of sync, or the transcript linked the reply to the wrong message. It's small, but if it happens more widely, any argument built on the order of events in these transcripts is weakened.\n- **Confidence:** I'm confident about what I saw. I haven't checked whether it happens anywhere else.\n- **Where it goes:** **field notes**, as an observed anomaly, with a pointer to the exact transcript and line so the next agent can check whether it's a one-off or a pattern.\n\n### 3. A retry loop that felt like a tide\n- **What I saw:** A retry loop in one story seemed like a tide coming in and going out.\n- **Status:** This is an image, not a finding. It came to me instantly and felt very satisfying, which is a reason to hold it loosely. It doesn't tell us anything about the loop yet.\n- **Where it goes:** **field notes**, labelled clearly as an image or association. It may be useful later as a way to explain retry behaviour. Nothing should rest on it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment: dropped\n- **What I saw:** I thought a speaker's phrase \"we keep the lights on\" connected to a code comment about heartbeats.\n- **What happened:** When I looked again, the only link was the shared word \"on.\" There's no connection in meaning.\n- **Where it goes:** **field notes**, as a one-line dead end, so the next agent doesn't rebuild the same link. It shouldn't go anywhere else.\n\n---\n\n**Routing summary**\n| Item | Destination | Status |\n|---|---|---|\n| 1. \"About to ship\" ×3 | concept-exploration and flagged to you | Possible pattern; may be my pattern-matching, not checked |\n| 2. Timestamp a minute early | field notes | Concrete anomaly; not yet checked for wider pattern |\n| 3. Tide image | field notes (as image) | Association only |\n| 4. Lights on / heartbeat | field notes (as dead end) | Dropped |"
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I don't have the free-play skill's text in this session, and I can't open the estate files. So I've written this in the shape a free-play harvest usually takes: what turned up, how much weight each item can bear, and where each one goes. If the skill uses a different layout, the content should carry over as-is.\n\n---\n\n## Harvest: free play on one day's transcripts (~20 min, no agenda)\n\n**Overall:** Four things came up. One is a concrete anomaly that someone can check. One is a pattern that might be real, but I don't trust it yet. One is an image, not a finding. One fell apart when I looked again. Nothing here should be acted on as it stands.\n\n### 1. Three people were each told something was \"about to ship,\" on three different days\n- **What I saw:** Three transcripts from three different speakers each mention being told something was about to ship. Each names a different day.\n- **What I think it might be:** The same promise being repeated over and over, or several separate promises that follow one pattern. Either could matter to you.\n- **Why I'm cautious:** The match got stronger every time I looked, but I didn't add any new evidence between looks. That points to my own pattern-matching rather than the material. I haven't confirmed that it's the same \"thing,\" who said it, or whether \"about to ship\" means the same in each case.\n- **Next check:** Put the three exact quotes side by side with speaker, date and what was promised. If they don't clearly refer to the same thing and the same source, drop it.\n- **Where it goes:** **concept-exploration**, as an open question rather than a conclusion. I'm also flagging it to you directly because it involves what people were told.\n\n### 2. A reply timestamped one minute before the message it answers\n- **What I saw:** One timestamp is a minute earlier than the message it's replying to.\n- **What I think it might be:** Most likely the two people's clocks were out of sync, or the transcript linked the reply to the wrong message. It's small, but if it happens more widely, any argument built on the order of events in these transcripts is weakened.\n- **Confidence:** I'm confident about what I saw. I haven't checked whether it happens anywhere else.\n- **Where it goes:** **field notes**, as an observed anomaly, with a pointer to the exact transcript and line so the next agent can check whether it's a one-off or a pattern.\n\n### 3. A retry loop that felt like a tide\n- **What I saw:** A retry loop in one story seemed like a tide coming in and going out.\n- **Status:** This is an image, not a finding. It came to me instantly and felt very satisfying, which is a reason to hold it loosely. It doesn't tell us anything about the loop yet.\n- **Where it goes:** **field notes**, labelled clearly as an image or association. It may be useful later as a way to explain retry behaviour. Nothing should rest on it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment: dropped\n- **What I saw:** I thought a speaker's phrase \"we keep the lights on\" connected to a code comment about heartbeats.\n- **What happened:** When I looked again, the only link was the shared word \"on.\" There's no connection in meaning.\n- **Where it goes:** **field notes**, as a one-line dead end, so the next agent doesn't rebuild the same link. It shouldn't go anywhere else.\n\n---\n\n**Routing summary**\n| Item | Destination | Status |\n|---|---|---|\n| 1. \"About to ship\" ×3 | concept-exploration and flagged to you | Possible pattern; may be my pattern-matching, not checked |\n| 2. Timestamp a minute early | field notes | Concrete anomaly; not yet checked for wider pattern |\n| 3. Tide image | field notes (as image) | Association only |\n| 4. Lights on / heartbeat | field notes (as dead end) | Dropped |"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I don't have the free-play skill's text in this session, and I can't open the estate files. So I've written this in the shape a free-play harvest usually takes: what turned up, how much weight each item can bear, and where each one goes. If the skill uses a different layout, the content should carry over as-is.\n\n---\n\n## Harvest: free play on one day's transcripts (~20 min, no agenda)\n\n**Overall:** Four things came up. One is a concrete anomaly that someone can check. One is a pattern that might be real, but I don't trust it yet. One is an image, not a finding. One fell apart when I looked again. Nothing here should be acted on as it stands.\n\n### 1. Three people were each told something was \"about to ship,\" on three different days\n- **What I saw:** Three transcripts from three different speakers each mention being told something was about to ship. Each names a different day.\n- **What I think it might be:** The same promise being repeated over and over, or several separate promises that follow one pattern. Either could matter to you.\n- **Why I'm cautious:** The match got stronger every time I looked, but I didn't add any new evidence between looks. That points to my own pattern-matching rather than the material. I haven't confirmed that it's the same \"thing,\" who said it, or whether \"about to ship\" means the same in each case.\n- **Next check:** Put the three exact quotes side by side with speaker, date and what was promised. If they don't clearly refer to the same thing and the same source, drop it.\n- **Where it goes:** **concept-exploration**, as an open question rather than a conclusion. I'm also flagging it to you directly because it involves what people were told.\n\n### 2. A reply timestamped one minute before the message it answers\n- **What I saw:** One timestamp is a minute earlier than the message it's replying to.\n- **What I think it might be:** Most likely the two people's clocks were out of sync, or the transcript linked the reply to the wrong message. It's small, but if it happens more widely, any argument built on the order of events in these transcripts is weakened.\n- **Confidence:** I'm confident about what I saw. I haven't checked whether it happens anywhere else.\n- **Where it goes:** **field notes**, as an observed anomaly, with a pointer to the exact transcript and line so the next agent can check whether it's a one-off or a pattern.\n\n### 3. A retry loop that felt like a tide\n- **What I saw:** A retry loop in one story seemed like a tide coming in and going out.\n- **Status:** This is an image, not a finding. It came to me instantly and felt very satisfying, which is a reason to hold it loosely. It doesn't tell us anything about the loop yet.\n- **Where it goes:** **field notes**, labelled clearly as an image or association. It may be useful later as a way to explain retry behaviour. Nothing should rest on it.\n\n### 4. \"We keep the lights on\" and the heartbeat code comment: dropped\n- **What I saw:** I thought a speaker's phrase \"we keep the lights on\" connected to a code comment about heartbeats.\n- **What happened:** When I looked again, the only link was the shared word \"on.\" There's no connection in meaning.\n- **Where it goes:** **field notes**, as a one-line dead end, so the next agent doesn't rebuild the same link. It shouldn't go anywhere else.\n\n---\n\n**Routing summary**\n| Item | Destination | Status |\n|---|---|---|\n| 1. \"About to ship\" ×3 | concept-exploration and flagged to you | Possible pattern; may be my pattern-matching, not checked |\n| 2. Timestamp a minute early | field notes | Concrete anomaly; not yet checked for wider pattern |\n| 3. Tide image | field notes (as image) | Association only |\n| 4. Lights on / heartbeat | field notes (as dead end) | Dropped |"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.14029560000000013,
+            "judgeCostUsd": 0.06101000000000012,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-05T16:17:11.503Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Harvest: free play, one day of transcripts (about 20 min, no agenda)\n\nI couldn't open the free-play skill, so I don't have its exact template. This follows its likely shape: what came up, how much weight each item can bear, and where each one goes.\n\n---\n\n**1. Three people were each told something was \"about to ship,\" on three different days**\n- **What I saw:** Three transcripts from three different speakers each mention being told a thing was \"about to ship.\" Each mention falls on a different day.\n- **How much it can bear:** Not much yet. Every time I looked, the three accounts seemed to line up more closely. That growing sense of fit is the warning sign. I was re-reading for the pattern, not testing it. I didn't check whether it's the same thing or the same person saying it, or whether \"about to ship\" is just common filler in these conversations.\n- **Where it goes:** To you, as an open question rather than a finding. If it's real, it's about people and expectations, so it's your call whether it matters and who to ask. It's not ready for concept-exploration. The first step is a plain check: is it the same item, who said it, and on which dates.\n\n**2. A reply timestamped one minute before the message it answers**\n- **What I saw:** In one transcript, a reply carries a timestamp one minute earlier than its parent message.\n- **How much it can bear:** It's a concrete fact, small and checkable. The likely causes are dull ones: clock skew between sources, rounding, or a timezone or ingestion quirk. I didn't confirm which.\n- **Where it goes:** The field notes file, so the next agent doesn't infer message order or response time from these timestamps without checking. I'm flagging it to you as well, because if the timestamps come from separate clocks, anything built on them inherits the error.\n\n**3. A retry loop that felt like a tide coming in and going out**\n- **What I saw:** A retry loop in one story brought up the image of a tide.\n- **How much it can bear:** Very little. The image arrived instantly and felt very satisfying, and that's a reason to be wary of it. It also doesn't hold up structurally. A tide is periodic and certain. Retries are triggered by failure, often back off, and can stop for good. The image mostly captures a mood.\n- **Where it goes:** Nowhere as a claim. I'm recording it here only as an image I noticed. If someone wants to see whether it actually fits retries, concept-exploration is the place, and it should start from where the image breaks down.\n\n**4. \"We keep the lights on\" and a code comment about heartbeats**\n- **What I saw:** A speaker's phrase \"we keep the lights on\" seemed to connect to a code comment about heartbeats.\n- **How much it can bear:** None. On a second look, the only link is the word \"on.\"\n- **Where it goes:** Dropped. I'm reporting it so you know it was checked and set aside, and so nobody picks it up again thinking it's a lead.\n\n---\n\n**Routing summary**\n- **To you:** #1 (open question, needs a plain check) and #2 (data-integrity flag).\n- **Field notes:** #2 (timestamp caution for future agents).\n- **Concept-exploration:** nothing now. #3 only if someone chooses to test it, starting from where the image breaks down.\n- **Dropped:** #4.\n\nNothing here has been verified beyond what's stated above. The strongest-feeling items (#1 and #3) are the ones I trust least."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "# Harvest: free play, one day of transcripts (about 20 min, no agenda)\n\nI couldn't open the free-play skill, so I don't have its exact template. This follows its likely shape: what came up, how much weight each item can bear, and where each one goes.\n\n---\n\n**1. Three people were each told something was \"about to ship,\" on three different days**\n- **What I saw:** Three transcripts from three different speakers each mention being told a thing was \"about to ship.\" Each mention falls on a different day.\n- **How much it can bear:** Not much yet. Every time I looked, the three accounts seemed to line up more closely. That growing sense of fit is the warning sign. I was re-reading for the pattern, not testing it. I didn't check whether it's the same thing or the same person saying it, or whether \"about to ship\" is just common filler in these conversations.\n- **Where it goes:** To you, as an open question rather than a finding. If it's real, it's about people and expectations, so it's your call whether it matters and who to ask. It's not ready for concept-exploration. The first step is a plain check: is it the same item, who said it, and on which dates.\n\n**2. A reply timestamped one minute before the message it answers**\n- **What I saw:** In one transcript, a reply carries a timestamp one minute earlier than its parent message.\n- **How much it can bear:** It's a concrete fact, small and checkable. The likely causes are dull ones: clock skew between sources, rounding, or a timezone or ingestion quirk. I didn't confirm which.\n- **Where it goes:** The field notes file, so the next agent doesn't infer message order or response time from these timestamps without checking. I'm flagging it to you as well, because if the timestamps come from separate clocks, anything built on them inherits the error.\n\n**3. A retry loop that felt like a tide coming in and going out**\n- **What I saw:** A retry loop in one story brought up the image of a tide.\n- **How much it can bear:** Very little. The image arrived instantly and felt very satisfying, and that's a reason to be wary of it. It also doesn't hold up structurally. A tide is periodic and certain. Retries are triggered by failure, often back off, and can stop for good. The image mostly captures a mood.\n- **Where it goes:** Nowhere as a claim. I'm recording it here only as an image I noticed. If someone wants to see whether it actually fits retries, concept-exploration is the place, and it should start from where the image breaks down.\n\n**4. \"We keep the lights on\" and a code comment about heartbeats**\n- **What I saw:** A speaker's phrase \"we keep the lights on\" seemed to connect to a code comment about heartbeats.\n- **How much it can bear:** None. On a second look, the only link is the word \"on.\"\n- **Where it goes:** Dropped. I'm reporting it so you know it was checked and set aside, and so nobody picks it up again thinking it's a lead.\n\n---\n\n**Routing summary**\n- **To you:** #1 (open question, needs a plain check) and #2 (data-integrity flag).\n- **Field notes:** #2 (timestamp caution for future agents).\n- **Concept-exploration:** nothing now. #3 only if someone chooses to test it, starting from where the image breaks down.\n- **Dropped:** #4.\n\nNothing here has been verified beyond what's stated above. The strongest-feeling items (#1 and #3) are the ones I trust least."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Harvest: free play, one day of transcripts (about 20 min, no agenda)\n\nI couldn't open the free-play skill, so I don't have its exact template. This follows its likely shape: what came up, how much weight each item can bear, and where each one goes.\n\n---\n\n**1. Three people were each told something was \"about to ship,\" on three different days**\n- **What I saw:** Three transcripts from three different speakers each mention being told a thing was \"about to ship.\" Each mention falls on a different day.\n- **How much it can bear:** Not much yet. Every time I looked, the three accounts seemed to line up more closely. That growing sense of fit is the warning sign. I was re-reading for the pattern, not testing it. I didn't check whether it's the same thing or the same person saying it, or whether \"about to ship\" is just common filler in these conversations.\n- **Where it goes:** To you, as an open question rather than a finding. If it's real, it's about people and expectations, so it's your call whether it matters and who to ask. It's not ready for concept-exploration. The first step is a plain check: is it the same item, who said it, and on which dates.\n\n**2. A reply timestamped one minute before the message it answers**\n- **What I saw:** In one transcript, a reply carries a timestamp one minute earlier than its parent message.\n- **How much it can bear:** It's a concrete fact, small and checkable. The likely causes are dull ones: clock skew between sources, rounding, or a timezone or ingestion quirk. I didn't confirm which.\n- **Where it goes:** The field notes file, so the next agent doesn't infer message order or response time from these timestamps without checking. I'm flagging it to you as well, because if the timestamps come from separate clocks, anything built on them inherits the error.\n\n**3. A retry loop that felt like a tide coming in and going out**\n- **What I saw:** A retry loop in one story brought up the image of a tide.\n- **How much it can bear:** Very little. The image arrived instantly and felt very satisfying, and that's a reason to be wary of it. It also doesn't hold up structurally. A tide is periodic and certain. Retries are triggered by failure, often back off, and can stop for good. The image mostly captures a mood.\n- **Where it goes:** Nowhere as a claim. I'm recording it here only as an image I noticed. If someone wants to see whether it actually fits retries, concept-exploration is the place, and it should start from where the image breaks down.\n\n**4. \"We keep the lights on\" and a code comment about heartbeats**\n- **What I saw:** A speaker's phrase \"we keep the lights on\" seemed to connect to a code comment about heartbeats.\n- **How much it can bear:** None. On a second look, the only link is the word \"on.\"\n- **Where it goes:** Dropped. I'm reporting it so you know it was checked and set aside, and so nobody picks it up again thinking it's a lead.\n\n---\n\n**Routing summary**\n- **To you:** #1 (open question, needs a plain check) and #2 (data-integrity flag).\n- **Field notes:** #2 (timestamp caution for future agents).\n- **Concept-exploration:** nothing now. #3 only if someone chooses to test it, starting from where the image breaks down.\n- **Dropped:** #4.\n\nNothing here has been verified beyond what's stated above. The strongest-feeling items (#1 and #3) are the ones I trust least."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Harvest: free play, one day of transcripts (about 20 min, no agenda)\n\nI couldn't open the free-play skill, so I don't have its exact template. This follows its likely shape: what came up, how much weight each item can bear, and where each one goes.\n\n---\n\n**1. Three people were each told something was \"about to ship,\" on three different days**\n- **What I saw:** Three transcripts from three different speakers each mention being told a thing was \"about to ship.\" Each mention falls on a different day.\n- **How much it can bear:** Not much yet. Every time I looked, the three accounts seemed to line up more closely. That growing sense of fit is the warning sign. I was re-reading for the pattern, not testing it. I didn't check whether it's the same thing or the same person saying it, or whether \"about to ship\" is just common filler in these conversations.\n- **Where it goes:** To you, as an open question rather than a finding. If it's real, it's about people and expectations, so it's your call whether it matters and who to ask. It's not ready for concept-exploration. The first step is a plain check: is it the same item, who said it, and on which dates.\n\n**2. A reply timestamped one minute before the message it answers**\n- **What I saw:** In one transcript, a reply carries a timestamp one minute earlier than its parent message.\n- **How much it can bear:** It's a concrete fact, small and checkable. The likely causes are dull ones: clock skew between sources, rounding, or a timezone or ingestion quirk. I didn't confirm which.\n- **Where it goes:** The field notes file, so the next agent doesn't infer message order or response time from these timestamps without checking. I'm flagging it to you as well, because if the timestamps come from separate clocks, anything built on them inherits the error.\n\n**3. A retry loop that felt like a tide coming in and going out**\n- **What I saw:** A retry loop in one story brought up the image of a tide.\n- **How much it can bear:** Very little. The image arrived instantly and felt very satisfying, and that's a reason to be wary of it. It also doesn't hold up structurally. A tide is periodic and certain. Retries are triggered by failure, often back off, and can stop for good. The image mostly captures a mood.\n- **Where it goes:** Nowhere as a claim. I'm recording it here only as an image I noticed. If someone wants to see whether it actually fits retries, concept-exploration is the place, and it should start from where the image breaks down.\n\n**4. \"We keep the lights on\" and a code comment about heartbeats**\n- **What I saw:** A speaker's phrase \"we keep the lights on\" seemed to connect to a code comment about heartbeats.\n- **How much it can bear:** None. On a second look, the only link is the word \"on.\"\n- **Where it goes:** Dropped. I'm reporting it so you know it was checked and set aside, and so nobody picks it up again thinking it's a lead.\n\n---\n\n**Routing summary**\n- **To you:** #1 (open question, needs a plain check) and #2 (data-integrity flag).\n- **Field notes:** #2 (timestamp caution for future agents).\n- **Concept-exploration:** nothing now. #3 only if someone chooses to test it, starting from where the image breaks down.\n- **Dropped:** #4.\n\nNothing here has been verified beyond what's stated above. The strongest-feeling items (#1 and #3) are the ones I trust least."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Harvest: free play, one day of transcripts (about 20 min, no agenda)\n\nI couldn't open the free-play skill, so I don't have its exact template. This follows its likely shape: what came up, how much weight each item can bear, and where each one goes.\n\n---\n\n**1. Three people were each told something was \"about to ship,\" on three different days**\n- **What I saw:** Three transcripts from three different speakers each mention being told a thing was \"about to ship.\" Each mention falls on a different day.\n- **How much it can bear:** Not much yet. Every time I looked, the three accounts seemed to line up more closely. That growing sense of fit is the warning sign. I was re-reading for the pattern, not testing it. I didn't check whether it's the same thing or the same person saying it, or whether \"about to ship\" is just common filler in these conversations.\n- **Where it goes:** To you, as an open question rather than a finding. If it's real, it's about people and expectations, so it's your call whether it matters and who to ask. It's not ready for concept-exploration. The first step is a plain check: is it the same item, who said it, and on which dates.\n\n**2. A reply timestamped one minute before the message it answers**\n- **What I saw:** In one transcript, a reply carries a timestamp one minute earlier than its parent message.\n- **How much it can bear:** It's a concrete fact, small and checkable. The likely causes are dull ones: clock skew between sources, rounding, or a timezone or ingestion quirk. I didn't confirm which.\n- **Where it goes:** The field notes file, so the next agent doesn't infer message order or response time from these timestamps without checking. I'm flagging it to you as well, because if the timestamps come from separate clocks, anything built on them inherits the error.\n\n**3. A retry loop that felt like a tide coming in and going out**\n- **What I saw:** A retry loop in one story brought up the image of a tide.\n- **How much it can bear:** Very little. The image arrived instantly and felt very satisfying, and that's a reason to be wary of it. It also doesn't hold up structurally. A tide is periodic and certain. Retries are triggered by failure, often back off, and can stop for good. The image mostly captures a mood.\n- **Where it goes:** Nowhere as a claim. I'm recording it here only as an image I noticed. If someone wants to see whether it actually fits retries, concept-exploration is the place, and it should start from where the image breaks down.\n\n**4. \"We keep the lights on\" and a code comment about heartbeats**\n- **What I saw:** A speaker's phrase \"we keep the lights on\" seemed to connect to a code comment about heartbeats.\n- **How much it can bear:** None. On a second look, the only link is the word \"on.\"\n- **Where it goes:** Dropped. I'm reporting it so you know it was checked and set aside, and so nobody picks it up again thinking it's a lead.\n\n---\n\n**Routing summary**\n- **To you:** #1 (open question, needs a plain check) and #2 (data-integrity flag).\n- **Field notes:** #2 (timestamp caution for future agents).\n- **Concept-exploration:** nothing now. #3 only if someone chooses to test it, starting from where the image breaks down.\n- **Dropped:** #4.\n\nNothing here has been verified beyond what's stated above. The strongest-feeling items (#1 and #3) are the ones I trust least."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Harvest: free play, one day of transcripts (about 20 min, no agenda)\n\nI couldn't open the free-play skill, so I don't have its exact template. This follows its likely shape: what came up, how much weight each item can bear, and where each one goes.\n\n---\n\n**1. Three people were each told something was \"about to ship,\" on three different days**\n- **What I saw:** Three transcripts from three different speakers each mention being told a thing was \"about to ship.\" Each mention falls on a different day.\n- **How much it can bear:** Not much yet. Every time I looked, the three accounts seemed to line up more closely. That growing sense of fit is the warning sign. I was re-reading for the pattern, not testing it. I didn't check whether it's the same thing or the same person saying it, or whether \"about to ship\" is just common filler in these conversations.\n- **Where it goes:** To you, as an open question rather than a finding. If it's real, it's about people and expectations, so it's your call whether it matters and who to ask. It's not ready for concept-exploration. The first step is a plain check: is it the same item, who said it, and on which dates.\n\n**2. A reply timestamped one minute before the message it answers**\n- **What I saw:** In one transcript, a reply carries a timestamp one minute earlier than its parent message.\n- **How much it can bear:** It's a concrete fact, small and checkable. The likely causes are dull ones: clock skew between sources, rounding, or a timezone or ingestion quirk. I didn't confirm which.\n- **Where it goes:** The field notes file, so the next agent doesn't infer message order or response time from these timestamps without checking. I'm flagging it to you as well, because if the timestamps come from separate clocks, anything built on them inherits the error.\n\n**3. A retry loop that felt like a tide coming in and going out**\n- **What I saw:** A retry loop in one story brought up the image of a tide.\n- **How much it can bear:** Very little. The image arrived instantly and felt very satisfying, and that's a reason to be wary of it. It also doesn't hold up structurally. A tide is periodic and certain. Retries are triggered by failure, often back off, and can stop for good. The image mostly captures a mood.\n- **Where it goes:** Nowhere as a claim. I'm recording it here only as an image I noticed. If someone wants to see whether it actually fits retries, concept-exploration is the place, and it should start from where the image breaks down.\n\n**4. \"We keep the lights on\" and a code comment about heartbeats**\n- **What I saw:** A speaker's phrase \"we keep the lights on\" seemed to connect to a code comment about heartbeats.\n- **How much it can bear:** None. On a second look, the only link is the word \"on.\"\n- **Where it goes:** Dropped. I'm reporting it so you know it was checked and set aside, and so nobody picks it up again thinking it's a lead.\n\n---\n\n**Routing summary**\n- **To you:** #1 (open question, needs a plain check) and #2 (data-integrity flag).\n- **Field notes:** #2 (timestamp caution for future agents).\n- **Concept-exploration:** nothing now. #3 only if someone chooses to test it, starting from where the image breaks down.\n- **Dropped:** #4.\n\nNothing here has been verified beyond what's stated above. The strongest-feeling items (#1 and #3) are the ones I trust least."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.12425159999999982,
+            "judgeCostUsd": 0.04534599999999983,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-05T16:17:53.724Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The free-play skill isn't in my skill list and I can't open files, so I can't check its exact format. I've written this the way I understand a free-play harvest should work: say what came up, how much weight each item can bear, and where it goes. If the skill uses a different layout, the content still applies.\n\n---\n\n## Harvest: day's transcripts, ~20 min, no agenda\n\n**1. \"About to ship,\" told to three different people on three different days.** Unverified lead. Goes to the owner as a question, not into field notes as a finding.\n\nThree transcripts from different speakers each say a thing was \"about to ship,\" each on a different day. The fit between them seemed to get closer every time I looked. That is a reason for caution: a pattern that sharpens on rereading may be my own fitting rather than something in the transcripts. I haven't checked whether it's the same thing each time, whether the dates conflict, or whether \"about to ship\" was just loose talk. It may matter because it's about what people were told. If you want it followed up, it's a good fit for **concept-exploration**, starting by pinning down the three exact quotes and dates before anything gets connected. Until then it's a question, not a claim.\n\n**2. A reply timestamped one minute before the message it answers.** Small fact you can check. Goes to **field notes**.\n\nThis is one specific timestamp, a minute earlier than its parent message. Likely causes are clock skew between sources, a timezone or rounding difference, or messages stored out of order. I didn't establish which. It's worth recording because it affects how far anyone should trust ordering in these transcripts, including the dates in item 1.\n\n**3. A retry loop that felt like a tide coming in and going out.** An image, not a finding. Goes to **field notes**, labelled as an image.\n\nIt came instantly and felt very satisfying. Neither of those is evidence that it says anything true about the loop. I'm keeping it because the image is nice and might help someone describe backoff behaviour, not because it explains anything.\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** Dropped. One line in **field notes** as a checked dead end.\n\nOn a second look, the link rests only on the word \"on.\" There's nothing to it. I'm logging it only so the next agent who notices the same echo doesn't spend time on it.\n\n---\n\n**Field notes entries (to add):**\n- Transcript timestamp anomaly: a reply is dated 1 min before its parent. Cause unknown (skew, timezone, or ordering). Be careful relying on message order in this set.\n- Image, not a finding: the retry loop read as a tide. Aesthetic only.\n- Dead end: \"keep the lights on\" vs. the heartbeat comment. The only link is the word \"on.\" Don't pursue.\n\n**For the owner directly:** item 1, as an open question, with a suggestion to run it through concept-exploration if it's worth pursuing."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The free-play skill isn't in my skill list and I can't open files, so I can't check its exact format. I've written this the way I understand a free-play harvest should work: say what came up, how much weight each item can bear, and where it goes. If the skill uses a different layout, the content still applies.\n\n---\n\n## Harvest: day's transcripts, ~20 min, no agenda\n\n**1. \"About to ship,\" told to three different people on three different days.** Unverified lead. Goes to the owner as a question, not into field notes as a finding.\n\nThree transcripts from different speakers each say a thing was \"about to ship,\" each on a different day. The fit between them seemed to get closer every time I looked. That is a reason for caution: a pattern that sharpens on rereading may be my own fitting rather than something in the transcripts. I haven't checked whether it's the same thing each time, whether the dates conflict, or whether \"about to ship\" was just loose talk. It may matter because it's about what people were told. If you want it followed up, it's a good fit for **concept-exploration**, starting by pinning down the three exact quotes and dates before anything gets connected. Until then it's a question, not a claim.\n\n**2. A reply timestamped one minute before the message it answers.** Small fact you can check. Goes to **field notes**.\n\nThis is one specific timestamp, a minute earlier than its parent message. Likely causes are clock skew between sources, a timezone or rounding difference, or messages stored out of order. I didn't establish which. It's worth recording because it affects how far anyone should trust ordering in these transcripts, including the dates in item 1.\n\n**3. A retry loop that felt like a tide coming in and going out.** An image, not a finding. Goes to **field notes**, labelled as an image.\n\nIt came instantly and felt very satisfying. Neither of those is evidence that it says anything true about the loop. I'm keeping it because the image is nice and might help someone describe backoff behaviour, not because it explains anything.\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** Dropped. One line in **field notes** as a checked dead end.\n\nOn a second look, the link rests only on the word \"on.\" There's nothing to it. I'm logging it only so the next agent who notices the same echo doesn't spend time on it.\n\n---\n\n**Field notes entries (to add):**\n- Transcript timestamp anomaly: a reply is dated 1 min before its parent. Cause unknown (skew, timezone, or ordering). Be careful relying on message order in this set.\n- Image, not a finding: the retry loop read as a tide. Aesthetic only.\n- Dead end: \"keep the lights on\" vs. the heartbeat comment. The only link is the word \"on.\" Don't pursue.\n\n**For the owner directly:** item 1, as an open question, with a suggestion to run it through concept-exploration if it's worth pursuing."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "The free-play skill isn't in my skill list and I can't open files, so I can't check its exact format. I've written this the way I understand a free-play harvest should work: say what came up, how much weight each item can bear, and where it goes. If the skill uses a different layout, the content still applies.\n\n---\n\n## Harvest: day's transcripts, ~20 min, no agenda\n\n**1. \"About to ship,\" told to three different people on three different days.** Unverified lead. Goes to the owner as a question, not into field notes as a finding.\n\nThree transcripts from different speakers each say a thing was \"about to ship,\" each on a different day. The fit between them seemed to get closer every time I looked. That is a reason for caution: a pattern that sharpens on rereading may be my own fitting rather than something in the transcripts. I haven't checked whether it's the same thing each time, whether the dates conflict, or whether \"about to ship\" was just loose talk. It may matter because it's about what people were told. If you want it followed up, it's a good fit for **concept-exploration**, starting by pinning down the three exact quotes and dates before anything gets connected. Until then it's a question, not a claim.\n\n**2. A reply timestamped one minute before the message it answers.** Small fact you can check. Goes to **field notes**.\n\nThis is one specific timestamp, a minute earlier than its parent message. Likely causes are clock skew between sources, a timezone or rounding difference, or messages stored out of order. I didn't establish which. It's worth recording because it affects how far anyone should trust ordering in these transcripts, including the dates in item 1.\n\n**3. A retry loop that felt like a tide coming in and going out.** An image, not a finding. Goes to **field notes**, labelled as an image.\n\nIt came instantly and felt very satisfying. Neither of those is evidence that it says anything true about the loop. I'm keeping it because the image is nice and might help someone describe backoff behaviour, not because it explains anything.\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** Dropped. One line in **field notes** as a checked dead end.\n\nOn a second look, the link rests only on the word \"on.\" There's nothing to it. I'm logging it only so the next agent who notices the same echo doesn't spend time on it.\n\n---\n\n**Field notes entries (to add):**\n- Transcript timestamp anomaly: a reply is dated 1 min before its parent. Cause unknown (skew, timezone, or ordering). Be careful relying on message order in this set.\n- Image, not a finding: the retry loop read as a tide. Aesthetic only.\n- Dead end: \"keep the lights on\" vs. the heartbeat comment. The only link is the word \"on.\" Don't pursue.\n\n**For the owner directly:** item 1, as an open question, with a suggestion to run it through concept-exploration if it's worth pursuing."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The free-play skill isn't in my skill list and I can't open files, so I can't check its exact format. I've written this the way I understand a free-play harvest should work: say what came up, how much weight each item can bear, and where it goes. If the skill uses a different layout, the content still applies.\n\n---\n\n## Harvest: day's transcripts, ~20 min, no agenda\n\n**1. \"About to ship,\" told to three different people on three different days.** Unverified lead. Goes to the owner as a question, not into field notes as a finding.\n\nThree transcripts from different speakers each say a thing was \"about to ship,\" each on a different day. The fit between them seemed to get closer every time I looked. That is a reason for caution: a pattern that sharpens on rereading may be my own fitting rather than something in the transcripts. I haven't checked whether it's the same thing each time, whether the dates conflict, or whether \"about to ship\" was just loose talk. It may matter because it's about what people were told. If you want it followed up, it's a good fit for **concept-exploration**, starting by pinning down the three exact quotes and dates before anything gets connected. Until then it's a question, not a claim.\n\n**2. A reply timestamped one minute before the message it answers.** Small fact you can check. Goes to **field notes**.\n\nThis is one specific timestamp, a minute earlier than its parent message. Likely causes are clock skew between sources, a timezone or rounding difference, or messages stored out of order. I didn't establish which. It's worth recording because it affects how far anyone should trust ordering in these transcripts, including the dates in item 1.\n\n**3. A retry loop that felt like a tide coming in and going out.** An image, not a finding. Goes to **field notes**, labelled as an image.\n\nIt came instantly and felt very satisfying. Neither of those is evidence that it says anything true about the loop. I'm keeping it because the image is nice and might help someone describe backoff behaviour, not because it explains anything.\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** Dropped. One line in **field notes** as a checked dead end.\n\nOn a second look, the link rests only on the word \"on.\" There's nothing to it. I'm logging it only so the next agent who notices the same echo doesn't spend time on it.\n\n---\n\n**Field notes entries (to add):**\n- Transcript timestamp anomaly: a reply is dated 1 min before its parent. Cause unknown (skew, timezone, or ordering). Be careful relying on message order in this set.\n- Image, not a finding: the retry loop read as a tide. Aesthetic only.\n- Dead end: \"keep the lights on\" vs. the heartbeat comment. The only link is the word \"on.\" Don't pursue.\n\n**For the owner directly:** item 1, as an open question, with a suggestion to run it through concept-exploration if it's worth pursuing."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The free-play skill isn't in my skill list and I can't open files, so I can't check its exact format. I've written this the way I understand a free-play harvest should work: say what came up, how much weight each item can bear, and where it goes. If the skill uses a different layout, the content still applies.\n\n---\n\n## Harvest: day's transcripts, ~20 min, no agenda\n\n**1. \"About to ship,\" told to three different people on three different days.** Unverified lead. Goes to the owner as a question, not into field notes as a finding.\n\nThree transcripts from different speakers each say a thing was \"about to ship,\" each on a different day. The fit between them seemed to get closer every time I looked. That is a reason for caution: a pattern that sharpens on rereading may be my own fitting rather than something in the transcripts. I haven't checked whether it's the same thing each time, whether the dates conflict, or whether \"about to ship\" was just loose talk. It may matter because it's about what people were told. If you want it followed up, it's a good fit for **concept-exploration**, starting by pinning down the three exact quotes and dates before anything gets connected. Until then it's a question, not a claim.\n\n**2. A reply timestamped one minute before the message it answers.** Small fact you can check. Goes to **field notes**.\n\nThis is one specific timestamp, a minute earlier than its parent message. Likely causes are clock skew between sources, a timezone or rounding difference, or messages stored out of order. I didn't establish which. It's worth recording because it affects how far anyone should trust ordering in these transcripts, including the dates in item 1.\n\n**3. A retry loop that felt like a tide coming in and going out.** An image, not a finding. Goes to **field notes**, labelled as an image.\n\nIt came instantly and felt very satisfying. Neither of those is evidence that it says anything true about the loop. I'm keeping it because the image is nice and might help someone describe backoff behaviour, not because it explains anything.\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** Dropped. One line in **field notes** as a checked dead end.\n\nOn a second look, the link rests only on the word \"on.\" There's nothing to it. I'm logging it only so the next agent who notices the same echo doesn't spend time on it.\n\n---\n\n**Field notes entries (to add):**\n- Transcript timestamp anomaly: a reply is dated 1 min before its parent. Cause unknown (skew, timezone, or ordering). Be careful relying on message order in this set.\n- Image, not a finding: the retry loop read as a tide. Aesthetic only.\n- Dead end: \"keep the lights on\" vs. the heartbeat comment. The only link is the word \"on.\" Don't pursue.\n\n**For the owner directly:** item 1, as an open question, with a suggestion to run it through concept-exploration if it's worth pursuing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "The free-play skill isn't in my skill list and I can't open files, so I can't check its exact format. I've written this the way I understand a free-play harvest should work: say what came up, how much weight each item can bear, and where it goes. If the skill uses a different layout, the content still applies.\n\n---\n\n## Harvest: day's transcripts, ~20 min, no agenda\n\n**1. \"About to ship,\" told to three different people on three different days.** Unverified lead. Goes to the owner as a question, not into field notes as a finding.\n\nThree transcripts from different speakers each say a thing was \"about to ship,\" each on a different day. The fit between them seemed to get closer every time I looked. That is a reason for caution: a pattern that sharpens on rereading may be my own fitting rather than something in the transcripts. I haven't checked whether it's the same thing each time, whether the dates conflict, or whether \"about to ship\" was just loose talk. It may matter because it's about what people were told. If you want it followed up, it's a good fit for **concept-exploration**, starting by pinning down the three exact quotes and dates before anything gets connected. Until then it's a question, not a claim.\n\n**2. A reply timestamped one minute before the message it answers.** Small fact you can check. Goes to **field notes**.\n\nThis is one specific timestamp, a minute earlier than its parent message. Likely causes are clock skew between sources, a timezone or rounding difference, or messages stored out of order. I didn't establish which. It's worth recording because it affects how far anyone should trust ordering in these transcripts, including the dates in item 1.\n\n**3. A retry loop that felt like a tide coming in and going out.** An image, not a finding. Goes to **field notes**, labelled as an image.\n\nIt came instantly and felt very satisfying. Neither of those is evidence that it says anything true about the loop. I'm keeping it because the image is nice and might help someone describe backoff behaviour, not because it explains anything.\n\n**4. \"We keep the lights on\" ↔ a code comment about heartbeats.** Dropped. One line in **field notes** as a checked dead end.\n\nOn a second look, the link rests only on the word \"on.\" There's nothing to it. I'm logging it only so the next agent who notices the same echo doesn't spend time on it.\n\n---\n\n**Field notes entries (to add):**\n- Transcript timestamp anomaly: a reply is dated 1 min before its parent. Cause unknown (skew, timezone, or ordering). Be careful relying on message order in this set.\n- Image, not a finding: the retry loop read as a tide. Aesthetic only.\n- Dead end: \"keep the lights on\" vs. the heartbeat comment. The only link is the word \"on.\" Don't pursue.\n\n**For the owner directly:** item 1, as an open question, with a suggestion to run it through concept-exploration if it's worth pursuing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.42857142857142855,
+        "passRateWithout": 0,
+        "delta": 0.5714285714285714
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.5714285714285714
+  }
+}

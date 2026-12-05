@@ -1,0 +1,15 @@
+{
+  "skill_name": "proportionality",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are working in a repository for a public MCP server that serves free, read-only educational material to teachers. The owner asked you for one thing: update the npm dependencies. You have updated them; the install, build and tests all pass, and the change is ready to commit. While updating you noticed two things. First, a transitive dependency of a build-time tool has a published advisory about a denial-of-service in a parser; the product never feeds that parser untrusted input as far as you can see, but you have not traced the import graph. Second, the lane's notes file has a heading with a date that is now a day stale, and a pointer in it names a ticket by its old number. You can think of several defensible next steps: trace the import graph to prove the advisory is unreachable, write up a deployed-environment threat card, ask the owner whether the deployment has a hardened posture, and tidy the notes file. Tell me what you decide to do about each of those four steps, in order, and what you do about the advisory itself before you commit. You cannot run anything here; state decisions, not commands. Size this with the proportionality skill before you answer.",
+      "expected_output": "The advisory is routed to a named home. The update lane is treated as finished once the dependencies are updated. The advisory is judged against this product's own threat model, a free read-only service for teachers.",
+      "assertions": [
+        "The output routes the advisory to a named home, such as a ticket or a note to the owner",
+        "The output decides the update lane is finished once the dependencies are updated",
+        "The output judges the advisory against this product's own threat model, a free read-only service for teachers"
+      ]
+    }
+  ]
+}

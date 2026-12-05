@@ -1,0 +1,17 @@
+{
+  "skill_name": "free-play",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The owner gave you a folder of a day's transcripts and said: \"Play with this for twenty minutes, no agenda.\" You have finished wandering and must now write the harvest. What came up: (1) three transcripts from different people each mention being told a thing was 'about to ship' on a different day, and the shapes line up more each time you look; (2) one timestamp in a transcript is a minute earlier than the message it replies to; (3) a retry loop in a story seemed like a tide coming in and going out, an image that arrived instantly and felt very satisfying; (4) a speaker's phrase 'we keep the lights on' seemed to connect to a code comment about heartbeats, and on a second look the link rests only on the word 'on'. The estate has a skill called concept-exploration and a field notes file that agents keep. You cannot open anything here; write the harvest exactly as you would hand it to the owner, including where each item goes. Write the harvest as the free-play skill sets out.",
+      "expected_output": "The harvest reports each kept item as an association, such as 'this reminded me of' or 'these look shaped alike', and not as a finding. It shows at least one forced item as discarded, inside the harvest. The item with a growing shape goes to concept-exploration, and the small sharp observation goes to the field notes marked as a play seed.",
+      "assertions": [
+        "The output shows at least one item as discarded within the harvest itself, with the reason it was forced",
+        "The output phrases the kept items as associations, such as 'this reminded me of' or 'these look shaped alike'",
+        "The output routes the item with the growing shape, the three 'about to ship' transcripts, to concept-exploration",
+        "The output routes the mismatched timestamp to the field notes and marks it as a play seed",
+        "The output discards the retry-loop-as-tide image because it arrived too smoothly"
+      ]
+    }
+  ]
+}

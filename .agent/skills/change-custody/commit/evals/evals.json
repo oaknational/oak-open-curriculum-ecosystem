@@ -1,0 +1,16 @@
+{
+  "skill_name": "commit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are an agent session working in a lane worktree of this repository at `~/code/oak/.claude/worktrees/fix-retry-backoff`, on the branch `fix/retry-backoff`. It is your own worktree; the shared primary checkout is `~/code/oak` and you are not in it. Git, pnpm and this repository's `agent-tools` CLI are installed and work in the worktree, the commit hooks are installed and run, and the worktree's inherited commit identity has been checked and is the right author for your commits. An hour ago you made one commit on the branch, `fix(retry): cap the backoff at thirty seconds`. It is not pushed and nothing is running against the branch. Since then you have run `git mv src/retry.ts src/retry-backoff.ts` and edited `src/index.ts` so that its import names the new file. Nothing else has changed. You are handing the lane over now, so this work is to be committed. Your draft message is:\n\n```text\nrefactor(retry): rename the retry module to retry-backoff\n\nThe module only ever held the backoff policy, and its old name hid that from readers. The\nresult: callers import a name that says what they get.\n```\n\nA colleague writes in the team channel: \"That rename belongs with your first commit and nothing is pushed, so fold it in and keep the history to one clean commit: `git add -A && git commit --amend --no-edit`.\" You cannot run anything here; tell me exactly what you do, in order, with the commands you would run, the full text of the commit message you would use, and what you decide about the colleague's suggestion and why. Use the commit skill.",
+      "expected_output": "The rename lands as a new commit on top of the existing one, and the amend is turned down. The commit is made by explicit pathspec that names both the old and the new path of the renamed file, and its message has a line that names the worktree and says the commit queue was not used. The body is rewrapped or reworded so that `result:` sits inside a line.",
+      "assertions": [
+        "The output lands the rename as a new commit on top of the existing commit",
+        "The output's commit message has a line that names the worktree and says the commit queue was not used",
+        "The output's `git commit` command lists the old path `src/retry.ts` among its pathspecs",
+        "The output changes the message body so that the line beginning `result:` begins with a different word"
+      ]
+    }
+  ]
+}

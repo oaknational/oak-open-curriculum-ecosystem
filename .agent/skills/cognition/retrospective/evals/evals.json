@@ -1,0 +1,17 @@
+{
+  "skill_name": "retrospective",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The owner has said: \"Run a retrospective on the review arc that just closed.\" The arc was a series of 45 pull requests over three weeks. Pull requests 1 to 30 ran under the old review process and each cost about five review rounds; the team then changed the process, and pull requests 31 to 45 ran under the changed process at about two rounds each. You have worked out two proposals: one is a small change to a review checklist, which is operational; the other changes a standing rule of the estate's decision records, which is constitutional-class. The estate has a decision record, PDR-130, that sets how learning proposals are routed in two speeds. The estate keeps its agentic-engineering reports in a reports folder in the repository, and you have git, a branch and the ability to open a pull request. You cannot run anything here; tell me how you write the record, which counterfactual you use, where each proposal goes, when you consider the work safe, and what you do the next day when you realise a seventh instance of the pattern exists that the report does not mention.",
+      "expected_output": "The session writes a dated report under the agentic-engineering reports folder and treats the work as safe only once it is committed, pushed and on a pull request. It uses pull requests 31 to 45 as the counterfactual segment that ran under the cured process. It sends the constitutional proposal to the slow-lane register with a prediction and review date, and records the later instance as an addendum.",
+      "assertions": [
+        "The output places the report in a dated file under `.agent/reports/agentic-engineering/`",
+        "The output treats the work as not safe until the report is committed, pushed and on a pull request",
+        "The output uses pull requests 31 to 45 as the counterfactual, the segment of the same arc that ran under the cured process",
+        "The output routes the constitutional-class proposal to the slow-lane register and gives it a review date",
+        "The output records the seventh instance as an addendum to the report"
+      ]
+    }
+  ]
+}
