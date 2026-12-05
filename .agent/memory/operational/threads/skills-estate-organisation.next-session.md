@@ -292,6 +292,11 @@ merge_class: index-narrative-tables
   `update-dependencies` (core 13,788 and the verification tail), `plan`, and `graduate` (core
   13,922 and its first-steps file 10,070). Each reference is routed by a moment a session can
   recognise. This is the seat's judgement, not an owner ruling.
+- `under-the-hood` cannot be moved by the script. Its canonical file is the source of the
+  digest the MCP server serves (`agent-tools/src/under-the-hood-content-generate/`), so a
+  lifted section leaves the served content. The push gate refused the move and it was
+  withdrawn. Whether the generator learns to read references, or the limit is waived for
+  this file, is the owner's decision and has not been put to him as a card yet.
 - After pull request 1196: its description is rewritten from the diff (the measured table of
   all 31 bodies, the skills over by the counting rule, the cases that do not separate the
   arms), it is marked ready and taken to the merge door. Then the second pull request:

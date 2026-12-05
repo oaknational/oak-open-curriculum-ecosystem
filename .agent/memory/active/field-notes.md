@@ -441,3 +441,8 @@ skills, not from their text.
   against the record.
 - `skill:proportionality` held without being invoked: route text written to explain a false
   pointer was removed and the pointer corrected, since the ruling allows the direct cure.
+- The seat and a builder moved `under-the-hood` as if it were only a skill. The push gate
+  refused: the MCP server serves a digest generated from that file, with each heading
+  classified as served or excluded. Before a skill's text is moved, search the code for
+  readers of its canonical file; the adapters are not the only consumer. The move is
+  withdrawn and the decision is the owner's.

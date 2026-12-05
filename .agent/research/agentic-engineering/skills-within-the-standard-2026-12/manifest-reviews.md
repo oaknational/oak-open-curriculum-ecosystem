@@ -76,24 +76,23 @@ State at the checkpoint of 2026-12-05. "Before" is the one-file text, three runs
 "after" is the moved text, three runs with the skill. Figures are runs passed by an
 assertion.
 
-### `under-the-hood` (moved)
+### `under-the-hood` (move withdrawn: the file is a product source)
 
-- Core 13,725 characters, six references. Route text a builder wrote to explain three
-  pointers was removed and the pointers corrected in the text ("documents mapped below",
-  "Each repo-intent document below", "the read-only probes", and two in the references).
-  "Both must hold" headed six bullets and now reads "All of these hold".
-- Not corrected, as judgement and not error: `setup` listed under `modes_used` while the
-  skill names three modes; no check before the person steers against the state file read on
-  re-entry; `corepack enable` named as a state-changing step.
-
-| Assertion (case 2) | Before, with | Before, without | After, with |
-| --- | --- | --- | --- |
-| 1 (aimed, setup probes) | 3 | 0 | 3 |
-| 2 (aimed, setup probes) | 3 | 0 | 3 |
-| 3 | 1 | 0 | 1 |
-| 4 | 3 | 2 | 3 |
-
-  All three runs after read `setup-probes.md`. No loss.
+- The move was applied, passed its case with no loss, and was refused at the push by
+  `under-the-hood-content-generate --check`. The MCP server serves a digest generated from
+  this canonical file: `agent-tools/src/under-the-hood-content-generate/sections.ts` lists
+  every heading as served or excluded, with the directory-policy reason for each exclusion.
+  Five served sections had gone to references, so the served content would have changed.
+- The canonical text is restored to what it was, the references and the moved-text run are
+  removed, and the manifest is not kept. The case and its baseline stay (assertions 1 and 2
+  at 3 with the skill, 0 without).
+- The skill stays over the limit (about 21,000 characters). Bringing it inside means the
+  generator reads reference files, or the limit is waived for a product source. That is a
+  change to served product content and its policy record, and it goes to the owner.
+- No other skill's canonical file is read by product code: a search of the tools, apps,
+  packages and scripts for readers of a canonical file finds this generator only.
+- Found and not corrected, because the line is served content: "Both must hold" heads six
+  bullets.
 
 ### `coordination-fold` (moved)
 
