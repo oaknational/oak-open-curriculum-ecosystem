@@ -6,7 +6,10 @@ part marked "dedent"; and the level of the headings in a lifted part, raised tog
 highest heading is a second-level one (the lint rule on heading order needs that under the
 reference's title).
 
-Usage: python3 split_skill.py <skill dir> <manifest.json> [--write]
+Usage: python3 split_skill.py <skill dir> <manifest.json> [--write | --preview <dir>]
+
+--preview writes the new files into <dir>, which must not exist, and leaves the skill as it
+is, so the result can be read before the move is applied.
 
 Manifest keys:
   "skill"           optional. The skill's name in each reference's opening line. Default: the
@@ -43,6 +46,7 @@ DEFAULT_INTRO = ("The rest of this skill is in reference files. Read the one for
                  "are at, in full, before acting at that point.")
 
 skill = Path(sys.argv[1]); manifest = json.loads(Path(sys.argv[2]).read_text()); write = "--write" in sys.argv
+preview = Path(sys.argv[sys.argv.index("--preview") + 1]) if "--preview" in sys.argv else None
 src = (skill / "SKILL-CANONICAL.md").read_text().split("\n")
 
 
@@ -101,7 +105,10 @@ def paragraph_run(idx, first, last):
     if last:
         b = [k for k, r in enumerate(runs) if k >= a[0] and src[r[0]].lstrip().startswith(last)]
         assert len(b) == 1, f"{last!r} starts {len(b)} paragraphs at or after {first!r}"
-    return [i for i in idx if runs[a[0]][0] <= i <= runs[b[0]][-1]]
+    block = [i for i in idx if runs[a[0]][0] <= i <= runs[b[0]][-1]]
+    crossed = [src[i] for i in block if not fenced[i] and re.match(r"#{1,6} ", src[i])]
+    assert not crossed, f"a run of paragraphs from {first!r} crosses a heading: {crossed[0]!r}"
+    return block
 
 
 # Where each line goes: None for the core, else a reference's file name.
@@ -183,6 +190,7 @@ for h in manifest["core"]:
     core += take([i for i in sections[h] if home[i] is None], None)
 routing = ["## Where the rest is", "", manifest.get("routing_intro", DEFAULT_INTRO), "", "| Read | When |", "| --- | --- |"]
 for f, spec in references.items():
+    assert "|" not in spec.get("route", spec["when"]), f"the route text of {f} has a table bar in it"
     routing.append(f"| [`references/{f}`](references/{f}) | {spec.get('route', spec['when'])} |")
 routing = [(None, l) for l in routing]
 at = manifest.get("routing_before")
@@ -230,8 +238,11 @@ for path, ls in out.items():
     if path != "SKILL-CANONICAL.md":
         print(f"  {path:45s} {len(ls):5d} lines {len(chr(10).join(l for _, l in ls)):6d} characters")
 assert conserved, "a line of the old file is missing, changed or placed twice"
-if write:
+for path, ls in out.items():
+    assert path == "SKILL-CANONICAL.md" or not (skill / path).exists(), f"{skill / path} exists already"
+if preview is not None:
+    assert not preview.exists(), f"{preview} exists already"
+if write or preview is not None:
     for path, ls in out.items():
-        p = skill / path
-        assert path == "SKILL-CANONICAL.md" or not p.exists(), f"{p} exists already"
-        p.parent.mkdir(exist_ok=True); p.write_text("\n".join(l for _, l in ls))
+        p = (preview if preview is not None else skill) / path
+        p.parent.mkdir(parents=True, exist_ok=True); p.write_text("\n".join(l for _, l in ls))

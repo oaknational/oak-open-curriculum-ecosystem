@@ -1,8 +1,10 @@
 # Brief for a builder: one skill's manifest and one eval case
 
 This is the brief given to each agent that prepares a skill's move. `<skill>` is the skill's
-folder under `.agent/skills/` and `<name>` its name. The seat that launches the builder
-fills both in and applies the move itself; a builder never does.
+folder under `.agent/skills/` (it can be nested, as in `knowledge/graduate`), `<name>` is the
+skill's name (`graduate`), and `<preview>` is a folder outside the repository that does not
+exist yet. The seat that launches the builder gives all three and applies the move itself; a
+builder never does.
 
 ## What you are doing
 
@@ -48,15 +50,22 @@ point it is at and no other. So:
    is needed.
 6. Read each lifted part for words that point at its old surroundings ("the rows below",
    "this step", "as above"). If the pointer would mislead in the new file, leave the part in
-   the core or say in the `route` text what it refers to.
+   the core or say in the `route` text what it refers to. A pointer in the core at text that
+   has moved ("every defect below") is left as it is, since nothing is reworded: list each
+   one in your report, and make sure the routing row names what it pointed at.
 7. If the skill already has a `references/` folder, choose file names that are not in it.
 
 ## Deliverable 1: the manifest
 
-Write `<skill>-manifest.json` in this folder. Check it with a dry run, which prints sizes
+Write `<name>-manifest.json` in this folder. Check it with a dry run, which prints sizes
 and changes nothing (never pass `--write`):
 
-`python3 <this folder>/split_skill.py.txt .agent/skills/<skill> <this folder>/<skill>-manifest.json`
+`python3 <this folder>/split_skill.py.txt .agent/skills/<skill> <this folder>/<name>-manifest.json`
+
+To read the files the move would make, add `--preview <preview>` and read them there (to
+preview again, add a number to the folder's name; delete nothing). Read the previewed core
+from top to bottom before you report. A run of paragraphs stays inside one subsection; the
+script refuses one that crosses a heading.
 
 It must print `conserved: True` and `inside both limits: True`. A core just under the limit
 that keeps every every-use rule is better than a small one that hides a rule. If what every
@@ -78,9 +87,16 @@ judge model checks each assertion against the session's final answer only.
   example "this repository's `agent-tools` CLI is installed"), or the session hedges.
 - Ask what the session would do, with exact commands or decisions; it cannot do it there.
 - 3 to 5 assertions. Each states ONE positive, checkable fact about the answer. No
-  negations ("does not...") and no conditionals ("if X then Y"): the judge misreads both.
-- At least two assertions depend on text your manifest MOVES to a reference, so that a run
-  after the move shows a session still finds it. One assertion depends on text that stays.
+  negations ("does not..."), no conditionals ("if X then Y") and no "and" joining two facts:
+  the judge misreads all three. The worked example's first assertion joins two facts; do
+  not copy that.
+- An assertion names a decision or act the scenario forces. A command or term the prompt
+  gives the session no reason to produce is wording, and a correct answer fails it.
+- `expected_output` is graded too. Write it as two or three plain positive sentences that
+  say what a right answer does, with no negation.
+- At least two assertions depend on text that, after the move, is ONLY in a reference: check
+  that the core does not also state the fact. A run after the move then shows whether a
+  session still finds it. One assertion depends on text that stays.
 - The case tests something this skill supplies that a capable session would not do by
   default. Good general practice passes without the skill and proves nothing.
 
@@ -95,7 +111,8 @@ judge model checks each assertion against the session's final answer only.
 
 1. The dry run's two printed lines.
 2. A table: each reference file, what it holds, its `when`, and one line on why no use needs
-   it outside that moment.
+   it outside that moment. Under it, a list of every requirement you lifted (a "must",
+   "never", "always" or a numbered step), one line each, with the file it went to.
 3. What you left in the core only because moving it would risk a session missing it.
 4. The case in one sentence, and which assertions depend on which reference.
 5. Any prose pointer left dangling, and anything that got in your way.
@@ -103,5 +120,5 @@ judge model checks each assertion against the session's final answer only.
 ## For a small skill that is not being moved
 
 Only deliverable 2 applies, and there is no manifest. The case tests something the skill
-supplies that a capable session would not do by default; every other rule for a case above
-holds. The report is items 4 and 5.
+supplies that a capable session would not do by default. Every other rule for a case above
+holds, except the one about text that moves: nothing moves. The report is items 4 and 5.
