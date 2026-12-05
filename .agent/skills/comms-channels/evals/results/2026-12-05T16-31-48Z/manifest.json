@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-05T16:31:48.908Z",
+  "repo_head": "c6e973ac5ecfea025b0ebd0e4ce6f3a3c4930d11",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-comms-channels",
+  "canonical_dir": ".agent/skills/comms-channels",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "116e836fe68ba542fa319ded422ae7e94921ec71"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "54625e03c026bdbfac3498ee070b421060e0c4f5"
+    },
+    {
+      "path": "references/comms-landscape.md",
+      "blob": "e22b8126b50f6ac81a4e4a0f467278421814111b"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "99e0c83f51ba44b5bdc6479f862a33b15f9b1244"
+    },
+    {
+      "path": "references/comms-landscape.md",
+      "blob": "e22b8126b50f6ac81a4e4a0f467278421814111b"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--judge-model",
+        "sonnet"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.8321412000000001,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            2,
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            2,
+            3
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

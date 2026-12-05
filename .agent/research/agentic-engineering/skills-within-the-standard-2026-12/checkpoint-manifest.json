@@ -1,0 +1,60 @@
+{
+ "core": [
+  "## Use When",
+  "## The Programme",
+  "## Success Test"
+ ],
+ "routing_before": "## The Programme",
+ "routing_intro": "Read the file for the point you are at, in full, before acting at that point.",
+ "references": {
+  "compaction.md": {
+   "title": "a stop, a pause, a freeze or a compaction",
+   "when": "When the owner says stop, pause, freeze or prepare for compaction, or a compaction is near, before any other act; at the first act after a compaction; and when a summary line records a workaround",
+   "route": "When the owner says stop, pause, freeze or prepare for compaction, or a compaction is near, before any other act: what is gated, the re-arm recipe the boundary record carries, a due coordination fold, and where the turn ends. Also at the first act after a compaction, and when a summary line records a workaround",
+   "parts": [
+    {
+     "in": "## Use When",
+     "from": "A freeze order binds until the owner discharges it."
+    },
+    {
+     "in": "## The Programme",
+     "from": "**At the owner's stop or compaction word"
+    },
+    {
+     "in": "## The Programme",
+     "from": "**The programme the owner asks for before a compaction"
+    },
+    {
+     "in": "## The Programme",
+     "from": "**A summary carries a reason with every workaround.**"
+    }
+   ]
+  },
+  "non-terminal.md": {
+   "title": "the programme run while the seat stays live",
+   "when": "When the owner asks for the programme by name and says the session is not ending, before step 1",
+   "route": "When the owner asks for the programme by name and says the session is not ending, before step 1: the steps that run, the terminal acts skipped and what the seat keeps",
+   "parts": [
+    {
+     "in": "## Use When",
+     "from": "The programme invoked non-terminally"
+    }
+   ]
+  },
+  "formation-letter.md": {
+   "title": "the coda: the formation letter",
+   "when": "After step 8's report at a seat or session end, before the seat goes quiet",
+   "route": "After step 8's report at a seat or session end, before the seat goes quiet: the formation letter, a step of every terminal checkpoint",
+   "parts": [
+    "## Coda — The Formation Letter"
+   ]
+  },
+  "origin.md": {
+   "title": "what this skill is, where it came from and what governs it",
+   "when": "Before changing this skill's text, or when citing its origin or its governance",
+   "parts": [
+    "## Applicability"
+   ]
+  }
+ }
+}

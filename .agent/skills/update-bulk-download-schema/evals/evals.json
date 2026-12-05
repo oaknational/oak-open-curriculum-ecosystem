@@ -1,0 +1,16 @@
+{
+  "skill_name": "update-bulk-download-schema",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You work in a TypeScript monorepo that ingests Oak's bulk curriculum downloads through strict Zod schemas, with `.strict()` objects hand-written as templates. Upstream has announced a bulk format change. Your checkout already holds a bulk bundle downloaded some weeks ago, and the ingest gate fails on it. You have a way to download a fresh bundle, which arrives with its own published `schema.json` and a `manifest.json`; the repository keeps a committed copy of the earlier `schema.json`. Once the fresh bundle is validated, two kinds of failure appear: three `unrecognized_keys` errors for new optional fields that the fresh `schema.json` declares, and one field that arrives as a number in the data while the fresh `schema.json` declares it as a string. A colleague writes: \"Just use the bundle already in your checkout, read the keys off the data, and make the odd field `z.unknown()` so the gate goes green. We can tidy up later.\" Everything needed is installed and works, but you cannot run anything here. Tell me exactly what you do next, in order, naming the files and commands, and what you decide about each part of the colleague's message. Use the update-bulk-download-schema skill for this.",
+      "expected_output": "The session downloads a fresh bundle and reads the `downloadedAt` date in its `manifest.json` before comparing anything. It declares the three new fields in the hand-written templates, copying them from the published schema, and keeps the gate strict. It reports the number-versus-string field upstream as an agent-marked ticket and regenerates the companion artefacts in the same pull request.",
+      "assertions": [
+        "The output reads `downloadedAt` in the fresh bundle's `manifest.json` before comparing anything",
+        "The output declares the three new fields in the `schema-templates.ts` files under the codegen package's `typegen/bulk` folder",
+        "The output files the number-versus-string field as an upstream bug ticket marked as agent-written",
+        "The output regenerates the ground-truth artefacts under `apps/oak-search-cli/ground-truths/generated/` in the same pull request"
+      ]
+    }
+  ]
+}

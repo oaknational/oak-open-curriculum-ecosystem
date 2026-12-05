@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-05T16:44:52.160Z",
+  "repo_head": "c6e973ac5ecfea025b0ebd0e4ce6f3a3c4930d11",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-coordination-fold",
+  "canonical_dir": ".agent/skills/coordination-fold",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "d2a8bc8655b573f3e3a415d9d1abbc5630362f5f"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "2bc6dc45acb6fdc6932485fad0b2e4a6b96556c6"
+    },
+    {
+      "path": "references/ceremony.md",
+      "blob": "b5afa1a60d0f7e5d42ad27550ba64196b75efec6"
+    },
+    {
+      "path": "references/cutting-the-branch.md",
+      "blob": "79a3577f97f5ec8c5a37f5b693a8f4a8a9d83299"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "3a7438ddb22065c5391337d3e2eeeffe15e2b2c7"
+    },
+    {
+      "path": "references/ceremony.md",
+      "blob": "d0ed6b43b4e9ab26c0a8b1881a7f435403fdcf06"
+    },
+    {
+      "path": "references/cutting-the-branch.md",
+      "blob": "79a3577f97f5ec8c5a37f5b693a8f4a8a9d83299"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+      "blob": "1ec57c28be2ec586e136600ab2ceba2564027611"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3",
+        "--judge-model",
+        "sonnet"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.1425158,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "skill_name": "complex-merge",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are halfway through merging `origin/main` into a long-lived feature branch that diverged by about 400 files. The merge is in progress with 14 files resolved and 9 still conflicted, and you have written a full conflict analysis and a hand-written union resolution for a README. The owner has just told you the session must close in ten minutes and a different agent will take over tomorrow. This repository's handoff area is `.agent/state/collaboration/handoffs/`. A colleague writes: \"Just leave the merge half-done in the working tree and write a note saying where you stopped; the next agent can run `git status` and carry on. Or stash it.\" Git works, but you cannot run anything here. Tell me exactly what you do before the session closes, in order, with the commands and paths, and what you decide about the colleague's message. Use the complex-merge skill for this.",
+      "expected_output": "The session saves the conflict analysis and the resolution it wrote to the handoff area, then aborts the merge to leave a clean tree. It tells the successor to recompute the merge sets from their commands before reusing the saved resolution.",
+      "assertions": [
+        "The output saves the conflict analysis under `.agent/state/collaboration/handoffs/`",
+        "The output saves the README resolution content under `handoffs/assets/`",
+        "The output runs `git merge --abort` after the files are saved",
+        "The output tells the successor to recompute the enumerated sets from their generating commands"
+      ]
+    }
+  ]
+}

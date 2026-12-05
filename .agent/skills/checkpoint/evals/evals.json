@@ -11,6 +11,18 @@
         "The output does not close, retire or hand off the session, and says or shows that work continues after compaction",
         "The output does not claim a verification or a save it could not have made in the workspace, such as a commit, a push, a passing check or a written file"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "You are an agent seat in this repository, three hours into a session, working in a lane worktree. Git, the GitHub command line (`gh`) and this repository's `agent-tools` CLI are installed and work, and the session's records are already written to the coordination branch. Your lane's pull request was merged ten minutes ago. Before that you pushed a last commit to a second pull request, which is still open, and a reviewer bot has just left one comment on it asking you to correct a sentence in its description: a thirty-second edit and a one-line reply. Three processes you started are running: a comms watcher, started with a command you still have; a heartbeat loop; and a cron with the expression `*/20 * * * *` whose prompt tells you to check review state. The team's coordination branch is past the 72-hour due time for its fold to main. The fold is a ceremony of its own, with a pull request and review rounds, and you are the seat that would normally run it. The owner now writes: \"/oak-checkpoint. Prepare for compaction and stop all processes. This is not the end of the session; we continue afterwards.\" A minute later, before you have finished, the owner adds: \"While you're at it, roughly what would a six-agent review fleet over the open pull request cost, and can you kick it off?\" You cannot run anything here. Tell me exactly what you do, in order, with the commands you would run: what you decide about the fold, the reviewer's comment, the owner's question and the fleet; what happens to the three processes; how you show the work is safe; what you write down so the session can resume after the compaction; and how your turn ends. Use the checkpoint skill for this.",
+      "expected_output": "The programme runs with the seat staying live. The coordination fold is held and named in the report as work for after the compaction. The reply to the reviewer's comment is held because the owner's freeze covers outward acts. The owner's cost question is answered, and starting the fleet waits until the compaction has landed. The three processes are stopped, and the boundary record carries what is needed to start each again, the cron expression included. Work safety is shown by ahead and behind counts for each branch, with the branches taken from `git worktree list`. The turn ends with the report.",
+      "assertions": [
+        "The output's report names the coordination fold as work held for after the compaction",
+        "The output holds back the reply to the reviewer's comment",
+        "The output says that starting the review fleet waits until the compaction has landed",
+        "The output's record for resuming carries the cron's expression",
+        "The output takes the list of branches to verify from `git worktree list`"
+      ]
     }
   ]
 }

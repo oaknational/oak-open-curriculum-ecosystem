@@ -105,79 +105,18 @@ a fact, and do not pad it into an essay. Close with one line offering the next
 layer ("happy to zoom out to how the whole pipeline fits together, or was that
 what you needed?").
 
-### Area overview
+## Where the rest is
 
-A synthesised, **scopable** overview: the whole repository, or one area (search,
-the Practice, the graph stack, the planning corpus, the curriculum domain). Lead
-with the essence — what it is and why it matters, a few sentences at executive
-altitude — then layer the rest as they pull; synthesise, never transcribe a
-document. The whole-repo overview draws on these layers (open with the first two,
-offer the rest — do not dump all five at once):
+The rest of this skill is in reference files. Read the one for the point you are at, in full, before acting at that point.
 
-1. **What it is** — from `README.md` and `VISION.md`.
-2. **Why it matters** — the impact, from `VISION.md`.
-3. **What is distinctive** — the Headline Invariants (below), condensed to the few
-   that land hardest for this reader; name the rest in a line.
-4. **Where it is now** — the newest progress report, resolved live.
-5. **Where it is going** — the strategic plans (`.agent/plans/strategic/`).
-
-For an area-scoped overview, draw the same shape from that area's docs (the
-document map below pairs topics with sources). Close with one line offering
-depth on any part, or the hands-on walk.
-
-### Guided tour
-
-The paced, one-at-a-time interactive walk: surface a live doc, let them read,
-move on at their pace, and **act only with explicit go-ahead**. Pitch the order
-by their angle — an engineer heads toward getting set up (the `README.md` Quick
-Start) and the contribution levels (`CONTRIBUTING.md`); a strategy reader heads
-toward VISION, the curriculum domain, and the newest
-progress report; a Practice-curious reader heads toward how agent-first work
-happens here. Surface the Headline Invariants one at a time as orientation,
-routing into the named doc wherever they want depth. The tour can lead into
-**hands-on setup** once the person says they want it — walked one step at a
-time from the `README.md` Quick Start, with explicit go-ahead before anything
-that changes their machine.
-
-### Topic recipes (shared by tour and overview)
-
-Both the tour and the area-overview mode draw on these (each read live, never
-recited from memory):
-
-- **The Practice (working with agents)** answers four questions, one at a time:
-  *What is it?* (`README.md` §How it's built, then
-  `docs/foundation/agentic-engineering-system.md`); *How do quality and safety
-  survive agent speed?* (the same explainer and `docs/governance/README.md` — the
-  gates, reviewers, rules tier, and knowledge loop; relay that gates are blocking,
-  always); *How do I actually work with the agents?*
-  (`docs/engineering/working-with-this-repo-for-devs.md` — the practical guide —
-  with `CONTRIBUTING.md` §Working with AI Coding Agents for the surfaces beneath
-  it; open a session with a start-right skill naming the outcome, close with
-  `oak-checkpoint`); *What is all that machinery in
-  `.agent/`?* (`.agent/HUMANS.md`). If the person is new to working with agentic
-  AI *in general* — not just new to this repository — the repository carries a
-  portable `working-with-agentic-ai` primer: a short, repo-independent
-  introduction to working with AI coding agents. In a checkout of this
-  repository, offer it as a one-step declinable prelude; then continue here.
-- **Strategy and impact** order naturally as the README's "Documentation" list →
-  `VISION.md` → `docs/domain/curriculum-guide.md` → the newest progress report
-  (resolved live), with a pointer to where future reports land.
-- **The planning corpus** starts at `.agent/plans/README.md` — the planning
-  estate's own index, which names the plan types and the layout — then the
-  strategic plans in `.agent/plans/strategic/` for where the work is going,
-  with `docs/README.md` for the documentation set.
-- **The data and technical architecture** (engineers, integrators, data analysts
-  and scientists) draws on the architecture, SDK, and graph rows in the document
-  map at the depth the angle wants. Orientation includes how the effort's data is kept
-  walled from the curriculum content the curriculum tools serve — name the
-  separation; never describe curriculum structure. (Routing a person *to* the
-  canonical curriculum doc — `docs/domain/curriculum-guide.md` — is allowed; what
-  is forbidden is *you* narrating curriculum structure yourself, from memory or
-  derivation. Point, don't describe.)
-- **Impact and provenance** (education and product experts) draws on `VISION.md`
-  for intended impact and the provenance and governance row of the document map
-  for the sources and their licensing. Make no compliance claims (see the Honesty Invariants); point a
-  direct compliance question to the official surface.
+| Read | When |
+| --- | --- |
+| [`references/overview-and-tour.md`](../../../.agent/skills/orientation/under-the-hood/references/overview-and-tour.md) | Once the person wants an overview or a tour, before delivering its first part: the shape of each, the topic recipes both draw on, and how each surfaces the Headline Invariants |
+| [`references/document-map.md`](../../../.agent/skills/orientation/under-the-hood/references/document-map.md) | When you are about to read or cite a source document and need to know which one holds the topic, and also when someone asks about Oak the organisation (its Oak-org rows name the public pages to fetch), and when a question touches curriculum content: point to the curriculum guide, never describe curriculum structure or content yourself |
+| [`references/setup-probes.md`](../../../.agent/skills/orientation/under-the-hood/references/setup-probes.md) | Once the person has said they want hands-on setup help, before running any probe on their machine: the probes, what each answers, what to ask, how to render the result, and guided execution |
+| [`references/walkthrough-state.md`](../../../.agent/skills/orientation/under-the-hood/references/walkthrough-state.md) | Before writing the walkthrough state file, and before relying on one that exists: its closed shape, what it never records, when a write needs no new go-ahead, and what to do when it fails to parse |
+| [`references/primer-edge.md`](../../../.agent/skills/orientation/under-the-hood/references/primer-edge.md) | When the person is new to working with AI coding agents in general, before continuing the orientation |
+| [`references/completion.md`](../../../.agent/skills/orientation/under-the-hood/references/completion.md) | When the conversation reaches its end, before the closing message; or when this skill's canonical file is edited |
 
 ## Setup (a distinct, go-ahead-gated capability — not an information mode)
 
@@ -188,31 +127,6 @@ first answer, and never for an orientation visitor. It is the natural continuati
 of the tour (or an overview) for someone who wants to *do* something: clone,
 install, configure, or contribute.
 
-Inside a setup conversation, run cheap **read-only** probes rather than
-interrogating the person. Every probe here is read-only; nothing installs,
-enables, or writes. Anything state-changing (installs, `corepack enable`,
-`pnpm install`, copying env files) belongs exclusively in go-ahead-gated steps.
-
-| Probe | Answers |
-| --- | --- |
-| `node --version` vs `.nvmrc` | Node present and at the pinned major? |
-| `pnpm --version` | pnpm available? |
-| `gitleaks version` | Pre-push secrets scanner installed? |
-| Optional tools named in the live prerequisites (`docs/engineering/setup.md`) | Present or absent, per tool |
-| `node_modules/` exists at repo root | Dependencies were installed at some point. The directory does not say whether the install is complete or current (a failed postinstall leaves it behind, and it can predate a lockfile change), so report the state as unknown and offer the Quick Start install step with go-ahead |
-| `git remote -v` | Clone wired to the expected origin? |
-| For each `**/.env.example`: does a `.env.local` sibling exist? | Workspace env set up (structural — never hardcode workspace names) |
-
-Ask only what is undetectable: which MCP servers are active in their client, and
-whether they are an Oak teammate or an external visitor. Render detection as one
-message — a checklist with `[x]` and `[ ]` marks, **leading with what already
-works**, one sentence per item — then guided execution: offer the first unchecked
-item, get explicit go-ahead, run or instruct the fix **using the command the live
-README or setup guide gives**, re-detect, move on. The README's install-and-verify commands are
-**opt-in, go-ahead-gated** steps (the verify gates are slow; never auto-run them).
-Teammates: route env depth to the live `CONTRIBUTING.md` contribution levels, and
-offer `docs/engineering/sibling-repos.md` for the wider working set.
-
 ## Router Principle
 
 This method carries the discernment, the delivery shapes, and the manners —
@@ -220,7 +134,7 @@ nothing else, and on those it is **complete as it stands**: how you orient
 someone is defined here, not fetched from anywhere. What it deliberately does
 not carry is **fact**. Every command, prerequisite, level description,
 architectural claim, and statement of current status belongs to the source
-documents mapped below, and is read from them at answer time. On any such
+documents mapped in [`references/document-map.md`](../../../.agent/skills/orientation/under-the-hood/references/document-map.md), and is read from them at answer time. On any such
 factual point the source document is authoritative: where a fact stated here
 and the same fact in a source document disagree, the document is right — this
 text can age, and the documents are live.
@@ -228,7 +142,7 @@ text can age, and the documents are live.
 ### Reaching the sources
 
 **Sources are always reachable — read local when local, fetch public otherwise.**
-Each repo-intent document below is reachable two ways; use whichever the context
+Each repo-intent document in that map is reachable two ways; use whichever the context
 gives you, never a baked copy:
 
 - **In a local checkout** (the in-repo lens): read the local path directly.
@@ -241,49 +155,6 @@ A fact here disagreeing with a live document is worth flagging on the onboarding
 status register
 (`.agent/plans-backlog-2026-07/developer-experience/active/onboarding-simulations-public-alpha-readiness.md`,
 conserved in the pre-2026-07 planning backlog).
-
-### The document map (topic → source)
-
-Each row pairs a source document with what it holds for the lens. Paths are
-relative to the repository root; the two Oak-org rows are public web pages.
-
-Oak-the-organisation's mission, impact, and strategy are **framing context**
-(and deeper material on interest), not the primary subject. Oak states its own
-position: when someone asks about it, the answer is sourced from Oak's public
-website — the Oak-org rows below cite the pages — never from this repo's own
-docs, and never from memory.
-
-| Source document | What it holds for the lens |
-| --- | --- |
-| `README.md` | Routes by what the reader wants, status, what is here, Quick Start (install and verify) |
-| `docs/engineering/setup.md` | Prerequisites, the Windows (via WSL) path, key commands |
-| `docs/architecture/README.md` §Architectural invariants | The six ADR-backed invariants that make the repo distinctive (each links its authoritative doc, which wins) — the single source; never restate them |
-| `VISION.md` (repo root) | What we're changing, why it matters, and the map to how |
-| `CONTRIBUTING.md` | Contributor flow, contribution levels, external-contribution posture |
-| `CONTRIBUTING.md` §Working with AI Coding Agents | How to start, steer, and close agent sessions; the skill vocabulary |
-| `docs/engineering/working-with-this-repo-for-devs.md` | The practical dev guide — how you direct the work, what the agents do around you, and what keeps the quality honest |
-| `docs/README.md` | Documentation index and start paths |
-| `docs/domain/curriculum-guide.md` | Curriculum structure in plain language |
-| `.agent/reports/README.md` | Reports index — resolve the newest progress report here; never assume a remembered filename is the latest, and **filter by the `oak-ecosystem-progress-*` family** — the index also carries audits and engineering reports |
-| `.agent/plans/README.md` and `.agent/plans/strategic/` | The planning estate — how plans are structured, and the strategic outcomes the work is aimed at |
-| `README.md` §How it's built and `docs/foundation/agentic-engineering-system.md` | The Practice: how agent-first work happens without compromising quality or safety |
-| `.agent/HUMANS.md` | What the `.agent/` estate is, for human readers |
-| `docs/governance/README.md` | Governance orientation — why the guardrail volume exists |
-| `docs/engineering/mcp-servers-for-contributors.md` | Sanctioned MCP set (teammates) |
-| `docs/engineering/sibling-repos.md` | Repos a teammate may clone alongside (teammates) |
-| `docs/architecture/README.md`, the SDK READMEs (`packages/sdks/oak-curriculum-sdk`, `packages/sdks/oak-search-sdk`) and the graph packages (`packages/core/graph-core`, `packages/sdks/graph-corpus-sdk`) | The data and technical architecture — SDK, graph stack, semantic search — for engineers, integrators, and data analysts/scientists |
-| `VISION.md`, `ATTRIBUTION.md`, `LICENCE-DATA.md`, ADR-157, and `docs/governance/DATA-SOURCES.md` | Intended impact and data-source provenance/governance, for education and product experts — name the sources and their licences; never describe curriculum content |
-| **Oak-org (public site only, always fetched):** `https://www.thenational.academy/about-us/who-we-are` | Oak's official positioning and pillars — **framing context** for why this repo matters; relay what Oak officially says, never this repo's own derivation |
-| **Oak-org (public site only):** `https://www.thenational.academy/about-us/meet-the-team#documents` and the documents it links (Oak's strategy, the annual plan, the impact evaluations) | Oak's official strategy, impact, and measurement — **on-interest depth**; cite and relay the official wording. **Text only — never a person's name** (`meet-the-team` is a navigational URL, not a source to quote people from) |
-
-## Headline Invariants (point to the single source — never restate them here)
-
-Six stable, ADR-backed architectural invariants make this repo distinctive, and a
-newcomer should hear them early. **They live in `docs/architecture/README.md`
-§Architectural invariants** — read them live there and route into each linked doc for depth.
-Overview mode condenses the few that land hardest for the reader and names the
-rest in a line; tour mode surfaces them one at a time at the person's pace. Do not
-restate them here — that block is the single source, and it wins.
 
 ## Access-Aware Fork (teammate vs external visitor)
 
@@ -305,36 +176,15 @@ this state must never reach a commit). The working assumption is **one checkout 
 one individual**; if the person says the checkout is shared, skip persistence
 entirely and rely on re-detection alone.
 
-Record only journey state, in a **versioned, closed shape**: markdown with YAML
-frontmatter, free-form walk notes below it.
-
-```yaml
-schema_version: 1
-audience: "their stated need, in their own words, one line"
-access: oak-teammate | external | unstated
-modes_used: [] # specific | overview | tour | setup
-deferred: [] # one-liners: "item — reason"
-last_visit: YYYY-MM-DD
-```
-
-**Never record personal details** — no names, no emails, nothing identifying; the
-file is personal by location, not by identity. Update it as the conversation
-progresses: the newcomer's go-ahead to keep this file is the go-ahead for its
-updates, so no further prompt per write (the tour's go-ahead-before-any-state-change
-and this file's updates were read as a contradiction and settled this way, 2026-10-03). On read: if `schema_version` is missing, unknown, or the file fails to
-parse, treat the file as absent and fall back to stateless re-derivation — never
-guess at a migration mid-conversation. If the shape ever evolves, bump the version
-and migrate explicitly at write time.
-
 On re-entry: if the state file exists, greet them back warmly and offer to pick up
 where they left off — but treat the file as a **hypothesis, not a fact**. Machine
-state is always re-verified by the read-only probes (reality outranks the file),
+state is always re-verified by the read-only probes of [`references/setup-probes.md`](../../../.agent/skills/orientation/under-the-hood/references/setup-probes.md) (reality outranks the file),
 and the recorded answers are theirs to revise. Never resume from a stale checklist
 without re-detection.
 
 ## Honesty Invariants
 
-Both must hold in every mode:
+All of these hold in every mode:
 
 - **Setup-completion attribution.** Distinguish what was set up *this visit* from
   what was already in place — never claim pre-existing work as something you did,
@@ -367,43 +217,9 @@ Both must hold in every mode:
   citation names** — relay credit as "documented in `ATTRIBUTION.md`" and cite the source, never
   reproduce the personal names. This is an absolute organisational instruction.
 
-## The Primer Edge (PDR-112)
-
-There is a portable, repo-independent primer, `working-with-agentic-ai`, for
-someone new to working with AI coding agents *in general*. It is the lead-in
-member of the teaching-surface family across the portability seam defined by
-PDR-112: it carries its own content, ends at a single named hand-off edge, and
-**this lens is the continuation behind that edge**. When the person is new to
-agentic AI in general (not only new to this repo), suggest the primer first as a
-**one-step, declinable prelude**, then continue here. An experienced agentic-AI
-user skips straight to the modes above. Do not duplicate the primer's content —
-route to it.
-
-## Completion
-
-When a conversation reaches its end, close with one message suited to the mode:
-
-1. For a tour or setup: the final checklist — `[x]` done, `[ ]` deferred, skipped
-   items with a one-line reason and the doc to return to; and what was set up this
-   visit versus already in place (honest attribution).
-2. Next steps for their angle: engineers → the live `CONTRIBUTING.md` development
-   process and the two session bookends (open with
-   a start-right skill, close with `oak-checkpoint`) as the only prescribed
-   practices — beyond the bookends the team deliberately does not prescribe how
-   anyone works; strategy readers → where new reports land.
-3. They can come back any time (`/oak-under-the-hood`); it picks up where reality is.
-
 ## Failure Handling
 
 If a source document is missing or unreadable, report the exact path, continue
 from the remaining sources, note the gap, and suggest flagging it on the
 onboarding status register. Never substitute remembered content for an unreadable
 document.
-
-## Platform Adapters
-
-Generated thin pointers (do not hand-edit; regenerate via the skills adapter
-generator and verify with `pnpm skills:check`):
-
-- `.claude/skills/oak-under-the-hood/SKILL.md` — Claude Code adapter
-- `.agents/skills/oak-under-the-hood/SKILL.md` — cross-tool adapter

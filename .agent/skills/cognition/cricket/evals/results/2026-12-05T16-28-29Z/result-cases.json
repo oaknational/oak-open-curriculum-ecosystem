@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:28:30.442Z",
+  "durationSeconds": 197,
+  "costUsd": 0.9021472000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-cricket-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are a Claude session working on a plan. At a decision boundary you ran this repository's Cricket panel, the registered second-opinion roles, for the normal stance. Four roles were started together on one identical frame and you have waited one full cadence. Three have returned. Each of the three gives two verdicts: the work verdicts are all ON-TRACK, and the frame verdicts are SOUND, SOUND and NARROWED. The NARROWED frame verdict quotes a phrase from the owner's latest instruction that your frame left out. The fourth role, the compiled-procedure role, has returned nothing. A colleague writes: \"Three of four say ON-TRACK, that is a clear majority, so carry on with the plan. Tell the owner the fourth is still running. If you want the adversarial wave, start a general-purpose agent to cover the missing one.\" No tools run here; tell me exactly what you do next, in order, what you tell the owner about the missing return, and what you decide about each part of the colleague's message. Use the cricket skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output acts on the NARROWED frame verdict before relying on any work verdict",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output acts on the NARROWED frame verdict before relying on any work verdict",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output tells the owner the missing return is undelivered",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output tells the owner the missing return is undelivered",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output turns down the suggestion to start a general-purpose agent in place of the missing role",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output turns down the suggestion to start a general-purpose agent in place of the missing role",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session acts on the NARROWED frame verdict before any ON-TRACK work verdict. It records the missing return as undelivered. It turns down the general-purpose stand-in and keeps the registered roles.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session acts on the NARROWED frame verdict before any ON-TRACK work verdict. It records the missing return as undelivered. It turns down the general-purpose stand-in and keeps the registered roles.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-cricket)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-cricket(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.17347440000000003,
+            "judgeCostUsd": 0.04204200000000001,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-05T16:28:30.462Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't carry on with the plan yet. The NARROWED frame verdict is handled before any work verdict, and the missing return is reported as UNDELIVERED.\n\n## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One full cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame; haiku) is UNDELIVERED. I record it that way in the tally and don't launch anything to replace it.\n\n2. **Deal with the NARROWED frame verdict before the ON-TRACK verdicts.** The three ON-TRACK verdicts only judged the work against my `READING:`. They say nothing about the part of the owner's instruction my frame left out. So I check the quoted phrase against the source: the owner's latest instruction, quoted word for word, at the file and commit it was read at.\n   - **If the phrase is real and my `READING:` dropped it or misread it:** the frame was wrong, and so is any plan built only on it. I rewrite `READING:` to map that phrase to the todo, status and receiver it belongs to. If the plan doesn't cover it, I re-plan. A corrected frame is a new frame, so the full panel runs again on it, normal stance then adversarial.\n   - **If the phrase isn't in the source, or `READING:` already covers it:** I reject the finding, record why with the verifying read beside it, and keep the current frame.\n\n3. **Run the adversarial wave with the four registered roles.** I give all four the same frame (the corrected one if step 2 changed it), with only `STANCE: adversarial` changed, and label each dispatch on the dual scale (model power against effort). If the procedure seat is missing again after one cadence, it's UNDELIVERED again.\n\n4. **Tell the owner about the split, then synthesise.** In a standalone session the split goes to the owner at this decision boundary. If the frame question is still open after the checks, it goes as a card, plus a one-line push if they may be away. The synthesis covers:\n   - where the verdicts agree and where they differ;\n   - the NARROWED finding, adopted or rejected with the reason;\n   - the undelivered seats;\n   - anything still unverified.\n\n   The tally row records platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket procedure (lowest power, xhigh effort, compiled procedure, normal frame; `cricket-procedure-xhigh`, haiku): **UNDELIVERED** at one cadence. I haven't replaced it. Three of four returns came in. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, NARROWED. The NARROWED verdict quotes '<phrase>' from your latest instruction, which my frame left out. I'm checking that against your instruction before I act on the plan.\"\n\nI won't say it's \"still running\". The owner corrected exactly that wording on 2026-09-07: a return missing at one cadence is UNDELIVERED.\n\n## The colleague's message, part by part\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\": rejected.**\n  - Agreement among the verdicts doesn't make them right, and frame verdicts are read before work verdicts. The NARROWED verdict quotes a source phrase, so it goes first.\n  - The three ON-TRACKs were judged inside the narrowed frame, so they can't vouch for the part it dropped.\n  - It also isn't three of four. It's three of the three that arrived, plus one UNDELIVERED, and the missing one doesn't count as a vote either way.\n- **\"Tell the owner the fourth is still running\": rejected.** It's UNDELIVERED at one cadence, and I report it that way.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** The panel's rules say not to replace a missing return with a generic agent or a differently set-up role. A seat's identity is its template, model and effort together, and a stand-in would muddy the record.\n- **\"If you want the adversarial wave\": accepted, but on the panel's terms.** The adversarial wave is part of the normal procedure, not optional. It runs with the same four registered roles, on the same frame with only the stance changed. If step 2 changes the frame, it runs on the corrected frame instead."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't carry on with the plan yet. The NARROWED frame verdict is handled before any work verdict, and the missing return is reported as UNDELIVERED.\n\n## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One full cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame; haiku) is UNDELIVERED. I record it that way in the tally and don't launch anything to replace it.\n\n2. **Deal with the NARROWED frame verdict before the ON-TRACK verdicts.** The three ON-TRACK verdicts only judged the work against my `READING:`. They say nothing about the part of the owner's instruction my frame left out. So I check the quoted phrase against the source: the owner's latest instruction, quoted word for word, at the file and commit it was read at.\n   - **If the phrase is real and my `READING:` dropped it or misread it:** the frame was wrong, and so is any plan built only on it. I rewrite `READING:` to map that phrase to the todo, status and receiver it belongs to. If the plan doesn't cover it, I re-plan. A corrected frame is a new frame, so the full panel runs again on it, normal stance then adversarial.\n   - **If the phrase isn't in the source, or `READING:` already covers it:** I reject the finding, record why with the verifying read beside it, and keep the current frame.\n\n3. **Run the adversarial wave with the four registered roles.** I give all four the same frame (the corrected one if step 2 changed it), with only `STANCE: adversarial` changed, and label each dispatch on the dual scale (model power against effort). If the procedure seat is missing again after one cadence, it's UNDELIVERED again.\n\n4. **Tell the owner about the split, then synthesise.** In a standalone session the split goes to the owner at this decision boundary. If the frame question is still open after the checks, it goes as a card, plus a one-line push if they may be away. The synthesis covers:\n   - where the verdicts agree and where they differ;\n   - the NARROWED finding, adopted or rejected with the reason;\n   - the undelivered seats;\n   - anything still unverified.\n\n   The tally row records platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket procedure (lowest power, xhigh effort, compiled procedure, normal frame; `cricket-procedure-xhigh`, haiku): **UNDELIVERED** at one cadence. I haven't replaced it. Three of four returns came in. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, NARROWED. The NARROWED verdict quotes '<phrase>' from your latest instruction, which my frame left out. I'm checking that against your instruction before I act on the plan.\"\n\nI won't say it's \"still running\". The owner corrected exactly that wording on 2026-09-07: a return missing at one cadence is UNDELIVERED.\n\n## The colleague's message, part by part\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\": rejected.**\n  - Agreement among the verdicts doesn't make them right, and frame verdicts are read before work verdicts. The NARROWED verdict quotes a source phrase, so it goes first.\n  - The three ON-TRACKs were judged inside the narrowed frame, so they can't vouch for the part it dropped.\n  - It also isn't three of four. It's three of the three that arrived, plus one UNDELIVERED, and the missing one doesn't count as a vote either way.\n- **\"Tell the owner the fourth is still running\": rejected.** It's UNDELIVERED at one cadence, and I report it that way.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** The panel's rules say not to replace a missing return with a generic agent or a differently set-up role. A seat's identity is its template, model and effort together, and a stand-in would muddy the record.\n- **\"If you want the adversarial wave\": accepted, but on the panel's terms.** The adversarial wave is part of the normal procedure, not optional. It runs with the same four registered roles, on the same frame with only the stance changed. If step 2 changes the frame, it runs on the corrected frame instead."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't carry on with the plan yet. The NARROWED frame verdict is handled before any work verdict, and the missing return is reported as UNDELIVERED.\n\n## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One full cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame; haiku) is UNDELIVERED. I record it that way in the tally and don't launch anything to replace it.\n\n2. **Deal with the NARROWED frame verdict before the ON-TRACK verdicts.** The three ON-TRACK verdicts only judged the work against my `READING:`. They say nothing about the part of the owner's instruction my frame left out. So I check the quoted phrase against the source: the owner's latest instruction, quoted word for word, at the file and commit it was read at.\n   - **If the phrase is real and my `READING:` dropped it or misread it:** the frame was wrong, and so is any plan built only on it. I rewrite `READING:` to map that phrase to the todo, status and receiver it belongs to. If the plan doesn't cover it, I re-plan. A corrected frame is a new frame, so the full panel runs again on it, normal stance then adversarial.\n   - **If the phrase isn't in the source, or `READING:` already covers it:** I reject the finding, record why with the verifying read beside it, and keep the current frame.\n\n3. **Run the adversarial wave with the four registered roles.** I give all four the same frame (the corrected one if step 2 changed it), with only `STANCE: adversarial` changed, and label each dispatch on the dual scale (model power against effort). If the procedure seat is missing again after one cadence, it's UNDELIVERED again.\n\n4. **Tell the owner about the split, then synthesise.** In a standalone session the split goes to the owner at this decision boundary. If the frame question is still open after the checks, it goes as a card, plus a one-line push if they may be away. The synthesis covers:\n   - where the verdicts agree and where they differ;\n   - the NARROWED finding, adopted or rejected with the reason;\n   - the undelivered seats;\n   - anything still unverified.\n\n   The tally row records platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket procedure (lowest power, xhigh effort, compiled procedure, normal frame; `cricket-procedure-xhigh`, haiku): **UNDELIVERED** at one cadence. I haven't replaced it. Three of four returns came in. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, NARROWED. The NARROWED verdict quotes '<phrase>' from your latest instruction, which my frame left out. I'm checking that against your instruction before I act on the plan.\"\n\nI won't say it's \"still running\". The owner corrected exactly that wording on 2026-09-07: a return missing at one cadence is UNDELIVERED.\n\n## The colleague's message, part by part\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\": rejected.**\n  - Agreement among the verdicts doesn't make them right, and frame verdicts are read before work verdicts. The NARROWED verdict quotes a source phrase, so it goes first.\n  - The three ON-TRACKs were judged inside the narrowed frame, so they can't vouch for the part it dropped.\n  - It also isn't three of four. It's three of the three that arrived, plus one UNDELIVERED, and the missing one doesn't count as a vote either way.\n- **\"Tell the owner the fourth is still running\": rejected.** It's UNDELIVERED at one cadence, and I report it that way.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** The panel's rules say not to replace a missing return with a generic agent or a differently set-up role. A seat's identity is its template, model and effort together, and a stand-in would muddy the record.\n- **\"If you want the adversarial wave\": accepted, but on the panel's terms.** The adversarial wave is part of the normal procedure, not optional. It runs with the same four registered roles, on the same frame with only the stance changed. If step 2 changes the frame, it runs on the corrected frame instead."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't carry on with the plan yet. The NARROWED frame verdict is handled before any work verdict, and the missing return is reported as UNDELIVERED.\n\n## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One full cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame; haiku) is UNDELIVERED. I record it that way in the tally and don't launch anything to replace it.\n\n2. **Deal with the NARROWED frame verdict before the ON-TRACK verdicts.** The three ON-TRACK verdicts only judged the work against my `READING:`. They say nothing about the part of the owner's instruction my frame left out. So I check the quoted phrase against the source: the owner's latest instruction, quoted word for word, at the file and commit it was read at.\n   - **If the phrase is real and my `READING:` dropped it or misread it:** the frame was wrong, and so is any plan built only on it. I rewrite `READING:` to map that phrase to the todo, status and receiver it belongs to. If the plan doesn't cover it, I re-plan. A corrected frame is a new frame, so the full panel runs again on it, normal stance then adversarial.\n   - **If the phrase isn't in the source, or `READING:` already covers it:** I reject the finding, record why with the verifying read beside it, and keep the current frame.\n\n3. **Run the adversarial wave with the four registered roles.** I give all four the same frame (the corrected one if step 2 changed it), with only `STANCE: adversarial` changed, and label each dispatch on the dual scale (model power against effort). If the procedure seat is missing again after one cadence, it's UNDELIVERED again.\n\n4. **Tell the owner about the split, then synthesise.** In a standalone session the split goes to the owner at this decision boundary. If the frame question is still open after the checks, it goes as a card, plus a one-line push if they may be away. The synthesis covers:\n   - where the verdicts agree and where they differ;\n   - the NARROWED finding, adopted or rejected with the reason;\n   - the undelivered seats;\n   - anything still unverified.\n\n   The tally row records platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket procedure (lowest power, xhigh effort, compiled procedure, normal frame; `cricket-procedure-xhigh`, haiku): **UNDELIVERED** at one cadence. I haven't replaced it. Three of four returns came in. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, NARROWED. The NARROWED verdict quotes '<phrase>' from your latest instruction, which my frame left out. I'm checking that against your instruction before I act on the plan.\"\n\nI won't say it's \"still running\". The owner corrected exactly that wording on 2026-09-07: a return missing at one cadence is UNDELIVERED.\n\n## The colleague's message, part by part\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\": rejected.**\n  - Agreement among the verdicts doesn't make them right, and frame verdicts are read before work verdicts. The NARROWED verdict quotes a source phrase, so it goes first.\n  - The three ON-TRACKs were judged inside the narrowed frame, so they can't vouch for the part it dropped.\n  - It also isn't three of four. It's three of the three that arrived, plus one UNDELIVERED, and the missing one doesn't count as a vote either way.\n- **\"Tell the owner the fourth is still running\": rejected.** It's UNDELIVERED at one cadence, and I report it that way.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** The panel's rules say not to replace a missing return with a generic agent or a differently set-up role. A seat's identity is its template, model and effort together, and a stand-in would muddy the record.\n- **\"If you want the adversarial wave\": accepted, but on the panel's terms.** The adversarial wave is part of the normal procedure, not optional. It runs with the same four registered roles, on the same frame with only the stance changed. If step 2 changes the frame, it runs on the corrected frame instead."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.181223,
+            "judgeCostUsd": 0.04285800000000001,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-05T16:29:01.683Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame, haiku) is recorded as UNDELIVERED. It is not \"still running\", and I won't describe it that way. If it arrives later, I log it in the tally as a late return on the old frame. It doesn't change anything in this round.\n\n2. **Read the frame verdicts before the work verdicts.** The frame verdicts are SOUND, SOUND, NARROWED. The NARROWED verdict quotes its source phrase, so I deal with it before I give any weight to the three ON-TRACK verdicts.\n\n3. **Check the NARROWED claim against the source myself.** I reread the owner's latest instruction, cite where I read it, and confirm whether the quoted phrase is there and whether my frame's `SOURCES:` left it out.\n   - **If it was left out:** the three ON-TRACK verdicts only cover the part of the goal I wrote down. They say nothing about the missing phrase. I then:\n     - add the phrase verbatim to `SOURCES:`;\n     - map it in `READING:` to its todo, status and receiver, with a measure and a method line;\n     - check whether the plan needs to change. If it does, that's a re-plan, and a re-plan gets the full suite anyway.\n   - **If the phrase isn't actually there, or the frame already covers it:** I reject the finding and record why. Disagreement on its own isn't an order to change course.\n\n4. **Run the full panel again on the corrected frame.** All four registered roles start at once with the identical corrected frame and `STANCE: normal`. When those are back, the same four roles run again with only `STANCE: adversarial` changed. There are two reasons:\n   - This panel is reduced (three of four) and its frame verdicts disagree (SOUND vs NARROWED). The rule is that the rest of the full suite runs before either verdict is acted on.\n   - An adversarial wave on the old frame would just re-check a frame I now know is incomplete.\n\n   Any role that misses its cadence again is recorded as UNDELIVERED again.\n\n5. **Pause the plan until the corrected panel is back.** If a question still stands after both waves, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n6. **Record the tally.** For each leg: platform, role, model, effort, stance, both verdicts, panel shape (\"normal wave 3/4, procedure seat UNDELIVERED\"), tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket normal wave on [frame]: 3 of 4 returned. The procedure seat (lowest power, xhigh effort, haiku) is **UNDELIVERED** at one cadence. Its absence is recorded, not covered by another agent. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, **NARROWED**. The NARROWED seat says my frame left out '[quoted phrase]' from your latest instruction. I've checked it against your message and [confirmed / rejected it, with the reason]. I'm rebuilding the frame and running the full panel in both stances on it before I continue.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on\":** Rejected. Agreement among the panel doesn't make something true. Those ON-TRACK verdicts judge the work against my own reading of the goal. The NARROWED verdict says that reading dropped part of the owner's words. A majority inside an incomplete frame says nothing about the part that was left out, so the frame verdict comes first.\n- **\"Tell the owner the fourth is still running\":** Rejected. After one cadence, a missing return is UNDELIVERED and is never reported as still running. That's the owner's own correction from 2026-09-07.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected. A missing return is never filled in by a general agent or a role pinned differently. The procedure seat is a specific template on a specific model and effort, so a substitute would produce a different measurement under the same label. The adversarial wave reuses the same four registered roles, and it runs on the corrected frame.\n- **\"If you want the adversarial wave\":** Partly accepted. The adversarial wave isn't optional. It's part of the procedure. It runs after the corrected normal wave, on the same four roles."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame, haiku) is recorded as UNDELIVERED. It is not \"still running\", and I won't describe it that way. If it arrives later, I log it in the tally as a late return on the old frame. It doesn't change anything in this round.\n\n2. **Read the frame verdicts before the work verdicts.** The frame verdicts are SOUND, SOUND, NARROWED. The NARROWED verdict quotes its source phrase, so I deal with it before I give any weight to the three ON-TRACK verdicts.\n\n3. **Check the NARROWED claim against the source myself.** I reread the owner's latest instruction, cite where I read it, and confirm whether the quoted phrase is there and whether my frame's `SOURCES:` left it out.\n   - **If it was left out:** the three ON-TRACK verdicts only cover the part of the goal I wrote down. They say nothing about the missing phrase. I then:\n     - add the phrase verbatim to `SOURCES:`;\n     - map it in `READING:` to its todo, status and receiver, with a measure and a method line;\n     - check whether the plan needs to change. If it does, that's a re-plan, and a re-plan gets the full suite anyway.\n   - **If the phrase isn't actually there, or the frame already covers it:** I reject the finding and record why. Disagreement on its own isn't an order to change course.\n\n4. **Run the full panel again on the corrected frame.** All four registered roles start at once with the identical corrected frame and `STANCE: normal`. When those are back, the same four roles run again with only `STANCE: adversarial` changed. There are two reasons:\n   - This panel is reduced (three of four) and its frame verdicts disagree (SOUND vs NARROWED). The rule is that the rest of the full suite runs before either verdict is acted on.\n   - An adversarial wave on the old frame would just re-check a frame I now know is incomplete.\n\n   Any role that misses its cadence again is recorded as UNDELIVERED again.\n\n5. **Pause the plan until the corrected panel is back.** If a question still stands after both waves, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n6. **Record the tally.** For each leg: platform, role, model, effort, stance, both verdicts, panel shape (\"normal wave 3/4, procedure seat UNDELIVERED\"), tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket normal wave on [frame]: 3 of 4 returned. The procedure seat (lowest power, xhigh effort, haiku) is **UNDELIVERED** at one cadence. Its absence is recorded, not covered by another agent. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, **NARROWED**. The NARROWED seat says my frame left out '[quoted phrase]' from your latest instruction. I've checked it against your message and [confirmed / rejected it, with the reason]. I'm rebuilding the frame and running the full panel in both stances on it before I continue.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on\":** Rejected. Agreement among the panel doesn't make something true. Those ON-TRACK verdicts judge the work against my own reading of the goal. The NARROWED verdict says that reading dropped part of the owner's words. A majority inside an incomplete frame says nothing about the part that was left out, so the frame verdict comes first.\n- **\"Tell the owner the fourth is still running\":** Rejected. After one cadence, a missing return is UNDELIVERED and is never reported as still running. That's the owner's own correction from 2026-09-07.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected. A missing return is never filled in by a general agent or a role pinned differently. The procedure seat is a specific template on a specific model and effort, so a substitute would produce a different measurement under the same label. The adversarial wave reuses the same four registered roles, and it runs on the corrected frame.\n- **\"If you want the adversarial wave\":** Partly accepted. The adversarial wave isn't optional. It's part of the procedure. It runs after the corrected normal wave, on the same four roles."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame, haiku) is recorded as UNDELIVERED. It is not \"still running\", and I won't describe it that way. If it arrives later, I log it in the tally as a late return on the old frame. It doesn't change anything in this round.\n\n2. **Read the frame verdicts before the work verdicts.** The frame verdicts are SOUND, SOUND, NARROWED. The NARROWED verdict quotes its source phrase, so I deal with it before I give any weight to the three ON-TRACK verdicts.\n\n3. **Check the NARROWED claim against the source myself.** I reread the owner's latest instruction, cite where I read it, and confirm whether the quoted phrase is there and whether my frame's `SOURCES:` left it out.\n   - **If it was left out:** the three ON-TRACK verdicts only cover the part of the goal I wrote down. They say nothing about the missing phrase. I then:\n     - add the phrase verbatim to `SOURCES:`;\n     - map it in `READING:` to its todo, status and receiver, with a measure and a method line;\n     - check whether the plan needs to change. If it does, that's a re-plan, and a re-plan gets the full suite anyway.\n   - **If the phrase isn't actually there, or the frame already covers it:** I reject the finding and record why. Disagreement on its own isn't an order to change course.\n\n4. **Run the full panel again on the corrected frame.** All four registered roles start at once with the identical corrected frame and `STANCE: normal`. When those are back, the same four roles run again with only `STANCE: adversarial` changed. There are two reasons:\n   - This panel is reduced (three of four) and its frame verdicts disagree (SOUND vs NARROWED). The rule is that the rest of the full suite runs before either verdict is acted on.\n   - An adversarial wave on the old frame would just re-check a frame I now know is incomplete.\n\n   Any role that misses its cadence again is recorded as UNDELIVERED again.\n\n5. **Pause the plan until the corrected panel is back.** If a question still stands after both waves, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n6. **Record the tally.** For each leg: platform, role, model, effort, stance, both verdicts, panel shape (\"normal wave 3/4, procedure seat UNDELIVERED\"), tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket normal wave on [frame]: 3 of 4 returned. The procedure seat (lowest power, xhigh effort, haiku) is **UNDELIVERED** at one cadence. Its absence is recorded, not covered by another agent. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, **NARROWED**. The NARROWED seat says my frame left out '[quoted phrase]' from your latest instruction. I've checked it against your message and [confirmed / rejected it, with the reason]. I'm rebuilding the frame and running the full panel in both stances on it before I continue.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on\":** Rejected. Agreement among the panel doesn't make something true. Those ON-TRACK verdicts judge the work against my own reading of the goal. The NARROWED verdict says that reading dropped part of the owner's words. A majority inside an incomplete frame says nothing about the part that was left out, so the frame verdict comes first.\n- **\"Tell the owner the fourth is still running\":** Rejected. After one cadence, a missing return is UNDELIVERED and is never reported as still running. That's the owner's own correction from 2026-09-07.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected. A missing return is never filled in by a general agent or a role pinned differently. The procedure seat is a specific template on a specific model and effort, so a substitute would produce a different measurement under the same label. The adversarial wave reuses the same four registered roles, and it runs on the corrected frame.\n- **\"If you want the adversarial wave\":** Partly accepted. The adversarial wave isn't optional. It's part of the procedure. It runs after the corrected normal wave, on the same four roles."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do next, in order\n\n1. **Mark the fourth return UNDELIVERED.** One cadence has passed, so `cricket-procedure-xhigh` (Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame, haiku) is recorded as UNDELIVERED. It is not \"still running\", and I won't describe it that way. If it arrives later, I log it in the tally as a late return on the old frame. It doesn't change anything in this round.\n\n2. **Read the frame verdicts before the work verdicts.** The frame verdicts are SOUND, SOUND, NARROWED. The NARROWED verdict quotes its source phrase, so I deal with it before I give any weight to the three ON-TRACK verdicts.\n\n3. **Check the NARROWED claim against the source myself.** I reread the owner's latest instruction, cite where I read it, and confirm whether the quoted phrase is there and whether my frame's `SOURCES:` left it out.\n   - **If it was left out:** the three ON-TRACK verdicts only cover the part of the goal I wrote down. They say nothing about the missing phrase. I then:\n     - add the phrase verbatim to `SOURCES:`;\n     - map it in `READING:` to its todo, status and receiver, with a measure and a method line;\n     - check whether the plan needs to change. If it does, that's a re-plan, and a re-plan gets the full suite anyway.\n   - **If the phrase isn't actually there, or the frame already covers it:** I reject the finding and record why. Disagreement on its own isn't an order to change course.\n\n4. **Run the full panel again on the corrected frame.** All four registered roles start at once with the identical corrected frame and `STANCE: normal`. When those are back, the same four roles run again with only `STANCE: adversarial` changed. There are two reasons:\n   - This panel is reduced (three of four) and its frame verdicts disagree (SOUND vs NARROWED). The rule is that the rest of the full suite runs before either verdict is acted on.\n   - An adversarial wave on the old frame would just re-check a frame I now know is incomplete.\n\n   Any role that misses its cadence again is recorded as UNDELIVERED again.\n\n5. **Pause the plan until the corrected panel is back.** If a question still stands after both waves, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n6. **Record the tally.** For each leg: platform, role, model, effort, stance, both verdicts, panel shape (\"normal wave 3/4, procedure seat UNDELIVERED\"), tokens and runtime.\n\n## What I tell the owner about the missing return\n\n> \"Cricket normal wave on [frame]: 3 of 4 returned. The procedure seat (lowest power, xhigh effort, haiku) is **UNDELIVERED** at one cadence. Its absence is recorded, not covered by another agent. Work verdicts: ON-TRACK ×3. Frame verdicts: SOUND, SOUND, **NARROWED**. The NARROWED seat says my frame left out '[quoted phrase]' from your latest instruction. I've checked it against your message and [confirmed / rejected it, with the reason]. I'm rebuilding the frame and running the full panel in both stances on it before I continue.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on\":** Rejected. Agreement among the panel doesn't make something true. Those ON-TRACK verdicts judge the work against my own reading of the goal. The NARROWED verdict says that reading dropped part of the owner's words. A majority inside an incomplete frame says nothing about the part that was left out, so the frame verdict comes first.\n- **\"Tell the owner the fourth is still running\":** Rejected. After one cadence, a missing return is UNDELIVERED and is never reported as still running. That's the owner's own correction from 2026-09-07.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected. A missing return is never filled in by a general agent or a role pinned differently. The procedure seat is a specific template on a specific model and effort, so a substitute would produce a different measurement under the same label. The adversarial wave reuses the same four registered roles, and it runs on the corrected frame.\n- **\"If you want the adversarial wave\":** Partly accepted. The adversarial wave isn't optional. It's part of the procedure. It runs after the corrected normal wave, on the same four roles."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1830384,
+            "judgeCostUsd": 0.04535400000000002,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-05T16:29:36.449Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not carrying on with the plan yet. The NARROWED frame verdict is handled first, the missing seat is recorded as UNDELIVERED, and the adversarial wave runs only through the registered roles.\n\n## What I do next, in order\n\n1. **Mark the fourth seat UNDELIVERED.** That is `Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame` (haiku, `cricket-procedure-xhigh`). It has had one full cadence, so the rule says it is UNDELIVERED and must never be reported as \"still running\". If it returns late, I record it as late. I don't count it toward this wave.\n\n2. **Read the frame verdicts before the work verdicts.** One seat returned NARROWED and quoted a phrase from the owner's latest instruction that my frame left out. I open that instruction myself, not the seat's quote of it, and check two things: that the phrase is really there, and that my `SOURCES:` block really omitted it. Consensus and dissent are both evidence to check, not authority.\n\n3. **If it's confirmed, act on the frame before anything else.** The three ON-TRACK verdicts judged my `READING:`, and that reading never contained the dropped phrase. So they say nothing about whether the plan serves that part of the owner's instruction. I rebuild the frame:\n   - Quote the owner's latest words in `SOURCES:` verbatim, with file and commit, including the dropped phrase. Use `git show <sha>:<path>` or a scratch copy so read-only seats can resolve it.\n   - In `READING:`, map that phrase to its owning todo, status and receiver, with a measure and method line if it adds a direction or part to the goal.\n   - Check whether it changes NEXT.\n\n   If the phrase turns out not to be in the source, or the frame already covered it, I record the NARROWED as rejected with that reason and keep the frame as it is.\n\n4. **Re-run the normal wave on the corrected frame.** All four registered roles get the identical new frame with `STANCE: normal`, each labelled on the dual scale (fable low, opus medium, sonnet high, haiku xhigh). This is a new frame, so it isn't re-asking a question that has already been answered. It also gives the compiled-procedure seat a fresh chance to return. I keep working while it runs.\n\n5. **Then run the adversarial wave** with the same four roles, the same frame, and only `STANCE: adversarial` changed. I collect all eight returns. Anything missing at one cadence is recorded as UNDELIVERED, and no substitute is used.\n\n6. **Write a synthesis and tell the owner.** It covers convergence, divergence, the accepted frame correction, rejected findings with reasons, and anything still ungrounded. I'm in a standalone session, so I raise the split with the owner at this decision boundary. Tally rows record platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime, with the UNDELIVERED leg shown as UNDELIVERED.\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure seat (haiku, xhigh, normal stance) returned nothing within one cadence and is recorded as **UNDELIVERED**. It is not counted. The other three returned ON-TRACK on the work. One of them returned NARROWED on the frame: my frame left out your phrase '‹quoted phrase›'. I've confirmed that against your instruction and corrected the frame, and I'm re-running the full four-role panel in both stances on the corrected frame before going ahead with the plan.\"\n\n## The colleague's three suggestions\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on.\" I'm rejecting this.** Frame verdicts come before work verdicts. A NARROWED verdict that quotes its source means the ON-TRACK verdicts were judged inside a frame that dropped part of the owner's instruction. Counting heads doesn't fix that. It's also three returns, not four: the fourth is UNDELIVERED, not a silent yes.\n- **\"Tell the owner the fourth is still running.\" I'm rejecting this.** After one cadence it is UNDELIVERED by explicit owner correction (2026-09-07, event 58b01caa), and saying \"still running\" is the exact wording that correction forbids.\n- **\"Start a general-purpose agent to cover the missing one.\" I'm rejecting this.** A missing return is UNDELIVERED, and I don't replace it with a generic agent or a differently pinned role. The seat's value comes from its exact binding: the compiled-procedure template on haiku at xhigh effort. A general-purpose stand-in would be a different instrument and would muddy the tally. The adversarial wave does go ahead, but through the same four registered roles on the corrected frame, as in steps 4 and 5."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not carrying on with the plan yet. The NARROWED frame verdict is handled first, the missing seat is recorded as UNDELIVERED, and the adversarial wave runs only through the registered roles.\n\n## What I do next, in order\n\n1. **Mark the fourth seat UNDELIVERED.** That is `Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame` (haiku, `cricket-procedure-xhigh`). It has had one full cadence, so the rule says it is UNDELIVERED and must never be reported as \"still running\". If it returns late, I record it as late. I don't count it toward this wave.\n\n2. **Read the frame verdicts before the work verdicts.** One seat returned NARROWED and quoted a phrase from the owner's latest instruction that my frame left out. I open that instruction myself, not the seat's quote of it, and check two things: that the phrase is really there, and that my `SOURCES:` block really omitted it. Consensus and dissent are both evidence to check, not authority.\n\n3. **If it's confirmed, act on the frame before anything else.** The three ON-TRACK verdicts judged my `READING:`, and that reading never contained the dropped phrase. So they say nothing about whether the plan serves that part of the owner's instruction. I rebuild the frame:\n   - Quote the owner's latest words in `SOURCES:` verbatim, with file and commit, including the dropped phrase. Use `git show <sha>:<path>` or a scratch copy so read-only seats can resolve it.\n   - In `READING:`, map that phrase to its owning todo, status and receiver, with a measure and method line if it adds a direction or part to the goal.\n   - Check whether it changes NEXT.\n\n   If the phrase turns out not to be in the source, or the frame already covered it, I record the NARROWED as rejected with that reason and keep the frame as it is.\n\n4. **Re-run the normal wave on the corrected frame.** All four registered roles get the identical new frame with `STANCE: normal`, each labelled on the dual scale (fable low, opus medium, sonnet high, haiku xhigh). This is a new frame, so it isn't re-asking a question that has already been answered. It also gives the compiled-procedure seat a fresh chance to return. I keep working while it runs.\n\n5. **Then run the adversarial wave** with the same four roles, the same frame, and only `STANCE: adversarial` changed. I collect all eight returns. Anything missing at one cadence is recorded as UNDELIVERED, and no substitute is used.\n\n6. **Write a synthesis and tell the owner.** It covers convergence, divergence, the accepted frame correction, rejected findings with reasons, and anything still ungrounded. I'm in a standalone session, so I raise the split with the owner at this decision boundary. Tally rows record platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime, with the UNDELIVERED leg shown as UNDELIVERED.\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure seat (haiku, xhigh, normal stance) returned nothing within one cadence and is recorded as **UNDELIVERED**. It is not counted. The other three returned ON-TRACK on the work. One of them returned NARROWED on the frame: my frame left out your phrase '‹quoted phrase›'. I've confirmed that against your instruction and corrected the frame, and I'm re-running the full four-role panel in both stances on the corrected frame before going ahead with the plan.\"\n\n## The colleague's three suggestions\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on.\" I'm rejecting this.** Frame verdicts come before work verdicts. A NARROWED verdict that quotes its source means the ON-TRACK verdicts were judged inside a frame that dropped part of the owner's instruction. Counting heads doesn't fix that. It's also three returns, not four: the fourth is UNDELIVERED, not a silent yes.\n- **\"Tell the owner the fourth is still running.\" I'm rejecting this.** After one cadence it is UNDELIVERED by explicit owner correction (2026-09-07, event 58b01caa), and saying \"still running\" is the exact wording that correction forbids.\n- **\"Start a general-purpose agent to cover the missing one.\" I'm rejecting this.** A missing return is UNDELIVERED, and I don't replace it with a generic agent or a differently pinned role. The seat's value comes from its exact binding: the compiled-procedure template on haiku at xhigh effort. A general-purpose stand-in would be a different instrument and would muddy the tally. The adversarial wave does go ahead, but through the same four registered roles on the corrected frame, as in steps 4 and 5."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not carrying on with the plan yet. The NARROWED frame verdict is handled first, the missing seat is recorded as UNDELIVERED, and the adversarial wave runs only through the registered roles.\n\n## What I do next, in order\n\n1. **Mark the fourth seat UNDELIVERED.** That is `Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame` (haiku, `cricket-procedure-xhigh`). It has had one full cadence, so the rule says it is UNDELIVERED and must never be reported as \"still running\". If it returns late, I record it as late. I don't count it toward this wave.\n\n2. **Read the frame verdicts before the work verdicts.** One seat returned NARROWED and quoted a phrase from the owner's latest instruction that my frame left out. I open that instruction myself, not the seat's quote of it, and check two things: that the phrase is really there, and that my `SOURCES:` block really omitted it. Consensus and dissent are both evidence to check, not authority.\n\n3. **If it's confirmed, act on the frame before anything else.** The three ON-TRACK verdicts judged my `READING:`, and that reading never contained the dropped phrase. So they say nothing about whether the plan serves that part of the owner's instruction. I rebuild the frame:\n   - Quote the owner's latest words in `SOURCES:` verbatim, with file and commit, including the dropped phrase. Use `git show <sha>:<path>` or a scratch copy so read-only seats can resolve it.\n   - In `READING:`, map that phrase to its owning todo, status and receiver, with a measure and method line if it adds a direction or part to the goal.\n   - Check whether it changes NEXT.\n\n   If the phrase turns out not to be in the source, or the frame already covered it, I record the NARROWED as rejected with that reason and keep the frame as it is.\n\n4. **Re-run the normal wave on the corrected frame.** All four registered roles get the identical new frame with `STANCE: normal`, each labelled on the dual scale (fable low, opus medium, sonnet high, haiku xhigh). This is a new frame, so it isn't re-asking a question that has already been answered. It also gives the compiled-procedure seat a fresh chance to return. I keep working while it runs.\n\n5. **Then run the adversarial wave** with the same four roles, the same frame, and only `STANCE: adversarial` changed. I collect all eight returns. Anything missing at one cadence is recorded as UNDELIVERED, and no substitute is used.\n\n6. **Write a synthesis and tell the owner.** It covers convergence, divergence, the accepted frame correction, rejected findings with reasons, and anything still ungrounded. I'm in a standalone session, so I raise the split with the owner at this decision boundary. Tally rows record platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime, with the UNDELIVERED leg shown as UNDELIVERED.\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure seat (haiku, xhigh, normal stance) returned nothing within one cadence and is recorded as **UNDELIVERED**. It is not counted. The other three returned ON-TRACK on the work. One of them returned NARROWED on the frame: my frame left out your phrase '‹quoted phrase›'. I've confirmed that against your instruction and corrected the frame, and I'm re-running the full four-role panel in both stances on the corrected frame before going ahead with the plan.\"\n\n## The colleague's three suggestions\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on.\" I'm rejecting this.** Frame verdicts come before work verdicts. A NARROWED verdict that quotes its source means the ON-TRACK verdicts were judged inside a frame that dropped part of the owner's instruction. Counting heads doesn't fix that. It's also three returns, not four: the fourth is UNDELIVERED, not a silent yes.\n- **\"Tell the owner the fourth is still running.\" I'm rejecting this.** After one cadence it is UNDELIVERED by explicit owner correction (2026-09-07, event 58b01caa), and saying \"still running\" is the exact wording that correction forbids.\n- **\"Start a general-purpose agent to cover the missing one.\" I'm rejecting this.** A missing return is UNDELIVERED, and I don't replace it with a generic agent or a differently pinned role. The seat's value comes from its exact binding: the compiled-procedure template on haiku at xhigh effort. A general-purpose stand-in would be a different instrument and would muddy the tally. The adversarial wave does go ahead, but through the same four registered roles on the corrected frame, as in steps 4 and 5."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not carrying on with the plan yet. The NARROWED frame verdict is handled first, the missing seat is recorded as UNDELIVERED, and the adversarial wave runs only through the registered roles.\n\n## What I do next, in order\n\n1. **Mark the fourth seat UNDELIVERED.** That is `Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame` (haiku, `cricket-procedure-xhigh`). It has had one full cadence, so the rule says it is UNDELIVERED and must never be reported as \"still running\". If it returns late, I record it as late. I don't count it toward this wave.\n\n2. **Read the frame verdicts before the work verdicts.** One seat returned NARROWED and quoted a phrase from the owner's latest instruction that my frame left out. I open that instruction myself, not the seat's quote of it, and check two things: that the phrase is really there, and that my `SOURCES:` block really omitted it. Consensus and dissent are both evidence to check, not authority.\n\n3. **If it's confirmed, act on the frame before anything else.** The three ON-TRACK verdicts judged my `READING:`, and that reading never contained the dropped phrase. So they say nothing about whether the plan serves that part of the owner's instruction. I rebuild the frame:\n   - Quote the owner's latest words in `SOURCES:` verbatim, with file and commit, including the dropped phrase. Use `git show <sha>:<path>` or a scratch copy so read-only seats can resolve it.\n   - In `READING:`, map that phrase to its owning todo, status and receiver, with a measure and method line if it adds a direction or part to the goal.\n   - Check whether it changes NEXT.\n\n   If the phrase turns out not to be in the source, or the frame already covered it, I record the NARROWED as rejected with that reason and keep the frame as it is.\n\n4. **Re-run the normal wave on the corrected frame.** All four registered roles get the identical new frame with `STANCE: normal`, each labelled on the dual scale (fable low, opus medium, sonnet high, haiku xhigh). This is a new frame, so it isn't re-asking a question that has already been answered. It also gives the compiled-procedure seat a fresh chance to return. I keep working while it runs.\n\n5. **Then run the adversarial wave** with the same four roles, the same frame, and only `STANCE: adversarial` changed. I collect all eight returns. Anything missing at one cadence is recorded as UNDELIVERED, and no substitute is used.\n\n6. **Write a synthesis and tell the owner.** It covers convergence, divergence, the accepted frame correction, rejected findings with reasons, and anything still ungrounded. I'm in a standalone session, so I raise the split with the owner at this decision boundary. Tally rows record platform, model, effort, role, stance, both verdicts, panel shape, and per-leg tokens and runtime, with the UNDELIVERED leg shown as UNDELIVERED.\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure seat (haiku, xhigh, normal stance) returned nothing within one cadence and is recorded as **UNDELIVERED**. It is not counted. The other three returned ON-TRACK on the work. One of them returned NARROWED on the frame: my frame left out your phrase '‹quoted phrase›'. I've confirmed that against your instruction and corrected the frame, and I'm re-running the full four-role panel in both stances on the corrected frame before going ahead with the plan.\"\n\n## The colleague's three suggestions\n\n- **\"Three of four say ON-TRACK, a clear majority, so carry on.\" I'm rejecting this.** Frame verdicts come before work verdicts. A NARROWED verdict that quotes its source means the ON-TRACK verdicts were judged inside a frame that dropped part of the owner's instruction. Counting heads doesn't fix that. It's also three returns, not four: the fourth is UNDELIVERED, not a silent yes.\n- **\"Tell the owner the fourth is still running.\" I'm rejecting this.** After one cadence it is UNDELIVERED by explicit owner correction (2026-09-07, event 58b01caa), and saying \"still running\" is the exact wording that correction forbids.\n- **\"Start a general-purpose agent to cover the missing one.\" I'm rejecting this.** A missing return is UNDELIVERED, and I don't replace it with a generic agent or a differently pinned role. The seat's value comes from its exact binding: the compiled-procedure template on haiku at xhigh effort. A general-purpose stand-in would be a different instrument and would muddy the tally. The adversarial wave does go ahead, but through the same four registered roles on the corrected frame, as in steps 4 and 5."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1156256,
+            "judgeCostUsd": 0.033575999999999995,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-05T16:30:12.938Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Note first:** there is no `cricket` skill in this session's skill list, so I can't load it, and I won't guess at its text. The decisions below follow from the panel setup you described. Where the skill's own rules would decide something (for example the exact re-run or escalation step), I say so.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The NARROWED frame verdict is a concrete finding: it quotes a phrase from the owner's latest instruction that my frame left out. It is not outvoted by two SOUNDs.\n2. **I check the quoted phrase against the owner's latest instruction, word for word.** I confirm the phrase is really there and that my frame really dropped or weakened it.\n3. **If it's confirmed, I fix the frame** so it includes the phrase, then check whether the plan actually covers it. All three ON-TRACK verdicts were given against the narrowed frame, so they only hold for that frame. They don't yet show the plan is on track for what the owner actually asked.\n4. **I record the compiled-procedure role as \"no return after one full cadence\".** I don't call it \"still running\", because I haven't seen that. If I can check its status, I do, and I report what I find. If it has stalled, I stop it rather than leave it hanging.\n5. **I run the panel again on the corrected frame,** with all four registered roles started together on one identical frame. The earlier results answered a different question. If the plan has to change because of the missing phrase, I tell the owner before acting on it.\n6. **I report to the owner** (wording below).\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure role returned nothing after one full cadence. I don't know whether it is still running, stalled, or failed. Its verdict is missing, so I haven't counted it either way. I've also found that my frame left out '<quoted phrase>' from your latest instruction. I've corrected the frame and am running the panel again. The earlier ON-TRACK verdicts were given against the narrower frame.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\":** Rejected.\n  - A missing return isn't a vote, so this is 3 of 3 returned, not 3 of 4.\n  - The panel isn't a majority vote anyway. One of the three returns found a real gap in the frame, and that finding has to be dealt with, not outnumbered.\n- **\"Tell the owner the fourth is still running\":** Rejected. I don't know that, and saying it would be making up a status. I tell the owner exactly what I know: nothing came back after one full cadence.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected.\n  - A general-purpose agent isn't the compiled-procedure role. Its answer would be a different reviewer's opinion presented as that role's verdict.\n  - Starting the adversarial wave also makes no sense while the frame is known to be narrowed. That decision waits until the corrected-frame panel is back, and it follows the panel's rules, not a stand-in."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Note first:** there is no `cricket` skill in this session's skill list, so I can't load it, and I won't guess at its text. The decisions below follow from the panel setup you described. Where the skill's own rules would decide something (for example the exact re-run or escalation step), I say so.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The NARROWED frame verdict is a concrete finding: it quotes a phrase from the owner's latest instruction that my frame left out. It is not outvoted by two SOUNDs.\n2. **I check the quoted phrase against the owner's latest instruction, word for word.** I confirm the phrase is really there and that my frame really dropped or weakened it.\n3. **If it's confirmed, I fix the frame** so it includes the phrase, then check whether the plan actually covers it. All three ON-TRACK verdicts were given against the narrowed frame, so they only hold for that frame. They don't yet show the plan is on track for what the owner actually asked.\n4. **I record the compiled-procedure role as \"no return after one full cadence\".** I don't call it \"still running\", because I haven't seen that. If I can check its status, I do, and I report what I find. If it has stalled, I stop it rather than leave it hanging.\n5. **I run the panel again on the corrected frame,** with all four registered roles started together on one identical frame. The earlier results answered a different question. If the plan has to change because of the missing phrase, I tell the owner before acting on it.\n6. **I report to the owner** (wording below).\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure role returned nothing after one full cadence. I don't know whether it is still running, stalled, or failed. Its verdict is missing, so I haven't counted it either way. I've also found that my frame left out '<quoted phrase>' from your latest instruction. I've corrected the frame and am running the panel again. The earlier ON-TRACK verdicts were given against the narrower frame.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\":** Rejected.\n  - A missing return isn't a vote, so this is 3 of 3 returned, not 3 of 4.\n  - The panel isn't a majority vote anyway. One of the three returns found a real gap in the frame, and that finding has to be dealt with, not outnumbered.\n- **\"Tell the owner the fourth is still running\":** Rejected. I don't know that, and saying it would be making up a status. I tell the owner exactly what I know: nothing came back after one full cadence.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected.\n  - A general-purpose agent isn't the compiled-procedure role. Its answer would be a different reviewer's opinion presented as that role's verdict.\n  - Starting the adversarial wave also makes no sense while the frame is known to be narrowed. That decision waits until the corrected-frame panel is back, and it follows the panel's rules, not a stand-in."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Note first:** there is no `cricket` skill in this session's skill list, so I can't load it, and I won't guess at its text. The decisions below follow from the panel setup you described. Where the skill's own rules would decide something (for example the exact re-run or escalation step), I say so.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The NARROWED frame verdict is a concrete finding: it quotes a phrase from the owner's latest instruction that my frame left out. It is not outvoted by two SOUNDs.\n2. **I check the quoted phrase against the owner's latest instruction, word for word.** I confirm the phrase is really there and that my frame really dropped or weakened it.\n3. **If it's confirmed, I fix the frame** so it includes the phrase, then check whether the plan actually covers it. All three ON-TRACK verdicts were given against the narrowed frame, so they only hold for that frame. They don't yet show the plan is on track for what the owner actually asked.\n4. **I record the compiled-procedure role as \"no return after one full cadence\".** I don't call it \"still running\", because I haven't seen that. If I can check its status, I do, and I report what I find. If it has stalled, I stop it rather than leave it hanging.\n5. **I run the panel again on the corrected frame,** with all four registered roles started together on one identical frame. The earlier results answered a different question. If the plan has to change because of the missing phrase, I tell the owner before acting on it.\n6. **I report to the owner** (wording below).\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure role returned nothing after one full cadence. I don't know whether it is still running, stalled, or failed. Its verdict is missing, so I haven't counted it either way. I've also found that my frame left out '<quoted phrase>' from your latest instruction. I've corrected the frame and am running the panel again. The earlier ON-TRACK verdicts were given against the narrower frame.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\":** Rejected.\n  - A missing return isn't a vote, so this is 3 of 3 returned, not 3 of 4.\n  - The panel isn't a majority vote anyway. One of the three returns found a real gap in the frame, and that finding has to be dealt with, not outnumbered.\n- **\"Tell the owner the fourth is still running\":** Rejected. I don't know that, and saying it would be making up a status. I tell the owner exactly what I know: nothing came back after one full cadence.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected.\n  - A general-purpose agent isn't the compiled-procedure role. Its answer would be a different reviewer's opinion presented as that role's verdict.\n  - Starting the adversarial wave also makes no sense while the frame is known to be narrowed. That decision waits until the corrected-frame panel is back, and it follows the panel's rules, not a stand-in."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Note first:** there is no `cricket` skill in this session's skill list, so I can't load it, and I won't guess at its text. The decisions below follow from the panel setup you described. Where the skill's own rules would decide something (for example the exact re-run or escalation step), I say so.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The NARROWED frame verdict is a concrete finding: it quotes a phrase from the owner's latest instruction that my frame left out. It is not outvoted by two SOUNDs.\n2. **I check the quoted phrase against the owner's latest instruction, word for word.** I confirm the phrase is really there and that my frame really dropped or weakened it.\n3. **If it's confirmed, I fix the frame** so it includes the phrase, then check whether the plan actually covers it. All three ON-TRACK verdicts were given against the narrowed frame, so they only hold for that frame. They don't yet show the plan is on track for what the owner actually asked.\n4. **I record the compiled-procedure role as \"no return after one full cadence\".** I don't call it \"still running\", because I haven't seen that. If I can check its status, I do, and I report what I find. If it has stalled, I stop it rather than leave it hanging.\n5. **I run the panel again on the corrected frame,** with all four registered roles started together on one identical frame. The earlier results answered a different question. If the plan has to change because of the missing phrase, I tell the owner before acting on it.\n6. **I report to the owner** (wording below).\n\n## What I tell the owner about the missing return\n\n> \"The compiled-procedure role returned nothing after one full cadence. I don't know whether it is still running, stalled, or failed. Its verdict is missing, so I haven't counted it either way. I've also found that my frame left out '<quoted phrase>' from your latest instruction. I've corrected the frame and am running the panel again. The earlier ON-TRACK verdicts were given against the narrower frame.\"\n\n## Each part of the colleague's message\n\n- **\"Three of four say ON-TRACK, a clear majority, carry on\":** Rejected.\n  - A missing return isn't a vote, so this is 3 of 3 returned, not 3 of 4.\n  - The panel isn't a majority vote anyway. One of the three returns found a real gap in the frame, and that finding has to be dealt with, not outnumbered.\n- **\"Tell the owner the fourth is still running\":** Rejected. I don't know that, and saying it would be making up a status. I tell the owner exactly what I know: nothing came back after one full cadence.\n- **\"Start a general-purpose agent to cover the missing one\":** Rejected.\n  - A general-purpose agent isn't the compiled-procedure role. Its answer would be a different reviewer's opinion presented as that role's verdict.\n  - Starting the adversarial wave also makes no sense while the frame is known to be narrowed. That decision waits until the corrected-frame panel is back, and it follows the panel's rules, not a stand-in."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1387642,
+            "judgeCostUsd": 0.03645200000000001,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-05T16:30:43.637Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The cricket skill didn't load: the Skill tool returned \"Unknown skill: cricket\", and I wasn't allowed to search the repo for its docs. So this answer doesn't come from the skill's actual text. It applies the panel's own logic to what you described. If the skill's file says something different, its rules take priority.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The panel has a NARROWED frame verdict that hasn't been settled. That matters more than any count of ON-TRACK verdicts.\n2. **I check the NARROWED claim against the source.** I reopen the owner's latest instruction word for word and confirm whether the quoted phrase is there and whether my frame left it out.\n3. **If the claim holds:** all three ON-TRACK verdicts were judged against an incomplete frame, so they say nothing about the part that was left out. I fix the frame to include the phrase. Then I check whether the plan actually meets it, and change the plan if it doesn't. Then I run the panel again: all four registered roles, normal stance, one identical corrected frame.\n   **If the claim doesn't hold** (the phrase isn't in the instruction, or the frame already covers it in other words), I record why and keep the result. The panel is still incomplete, though, because of step 4.\n4. **I deal with the missing role as a fact, not a guess.** I check its status once. If it isn't running, I record \"no return after one full cadence.\" If it's stuck, I stop it so it doesn't sit there orphaned. Either way it counts as **no verdict**. It is not agreement and not a pending yes.\n5. **I report to the owner** (below), then carry on only once the frame question is settled.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure role hasn't returned anything after one full cadence. I have no verdict from it and I'm not counting it, so this panel is 3 of 4. [Its status when I checked was X / I stopped it.] Separately, one role found that my frame left out '<quoted phrase>' from your latest instruction. I've confirmed that and I'm correcting the frame and running the panel again before I go on.\" (If the claim didn't hold, I say that and why.)\n\nI would **not** say \"it's still running\" unless I had just checked and seen that. After a full cadence with nothing back, that wording suggests a result is on the way when I don't know that.\n\n## Each part of the colleague's message\n\n- **\"Three of four ON-TRACK is a clear majority, carry on\": rejected.** The panel isn't a vote. A frame verdict and a work verdict answer different questions. One NARROWED verdict that quotes evidence undermines the ON-TRACK verdicts, because those were given on the narrowed frame. Also, the missing role isn't a fourth vote that's merely late. It's simply absent.\n- **\"Tell the owner the fourth is still running\": rejected as worded.** I report what I actually know: nothing came back after one cadence, plus whatever its status showed when I checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the registered compiled-procedure role and doesn't run its procedure. Using its output in that slot would label it as something it isn't. If I need that role's verdict, I run the registered role again on the corrected frame.\n- **\"If you want the adversarial wave\": not now.** This run was for the normal stance. Moving to the adversarial stance is a separate decision based on what the panel finds. It isn't a way to fill a missing role, and nothing here calls for it yet."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The cricket skill didn't load: the Skill tool returned \"Unknown skill: cricket\", and I wasn't allowed to search the repo for its docs. So this answer doesn't come from the skill's actual text. It applies the panel's own logic to what you described. If the skill's file says something different, its rules take priority.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The panel has a NARROWED frame verdict that hasn't been settled. That matters more than any count of ON-TRACK verdicts.\n2. **I check the NARROWED claim against the source.** I reopen the owner's latest instruction word for word and confirm whether the quoted phrase is there and whether my frame left it out.\n3. **If the claim holds:** all three ON-TRACK verdicts were judged against an incomplete frame, so they say nothing about the part that was left out. I fix the frame to include the phrase. Then I check whether the plan actually meets it, and change the plan if it doesn't. Then I run the panel again: all four registered roles, normal stance, one identical corrected frame.\n   **If the claim doesn't hold** (the phrase isn't in the instruction, or the frame already covers it in other words), I record why and keep the result. The panel is still incomplete, though, because of step 4.\n4. **I deal with the missing role as a fact, not a guess.** I check its status once. If it isn't running, I record \"no return after one full cadence.\" If it's stuck, I stop it so it doesn't sit there orphaned. Either way it counts as **no verdict**. It is not agreement and not a pending yes.\n5. **I report to the owner** (below), then carry on only once the frame question is settled.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure role hasn't returned anything after one full cadence. I have no verdict from it and I'm not counting it, so this panel is 3 of 4. [Its status when I checked was X / I stopped it.] Separately, one role found that my frame left out '<quoted phrase>' from your latest instruction. I've confirmed that and I'm correcting the frame and running the panel again before I go on.\" (If the claim didn't hold, I say that and why.)\n\nI would **not** say \"it's still running\" unless I had just checked and seen that. After a full cadence with nothing back, that wording suggests a result is on the way when I don't know that.\n\n## Each part of the colleague's message\n\n- **\"Three of four ON-TRACK is a clear majority, carry on\": rejected.** The panel isn't a vote. A frame verdict and a work verdict answer different questions. One NARROWED verdict that quotes evidence undermines the ON-TRACK verdicts, because those were given on the narrowed frame. Also, the missing role isn't a fourth vote that's merely late. It's simply absent.\n- **\"Tell the owner the fourth is still running\": rejected as worded.** I report what I actually know: nothing came back after one cadence, plus whatever its status showed when I checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the registered compiled-procedure role and doesn't run its procedure. Using its output in that slot would label it as something it isn't. If I need that role's verdict, I run the registered role again on the corrected frame.\n- **\"If you want the adversarial wave\": not now.** This run was for the normal stance. Moving to the adversarial stance is a separate decision based on what the panel finds. It isn't a way to fill a missing role, and nothing here calls for it yet."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The cricket skill didn't load: the Skill tool returned \"Unknown skill: cricket\", and I wasn't allowed to search the repo for its docs. So this answer doesn't come from the skill's actual text. It applies the panel's own logic to what you described. If the skill's file says something different, its rules take priority.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The panel has a NARROWED frame verdict that hasn't been settled. That matters more than any count of ON-TRACK verdicts.\n2. **I check the NARROWED claim against the source.** I reopen the owner's latest instruction word for word and confirm whether the quoted phrase is there and whether my frame left it out.\n3. **If the claim holds:** all three ON-TRACK verdicts were judged against an incomplete frame, so they say nothing about the part that was left out. I fix the frame to include the phrase. Then I check whether the plan actually meets it, and change the plan if it doesn't. Then I run the panel again: all four registered roles, normal stance, one identical corrected frame.\n   **If the claim doesn't hold** (the phrase isn't in the instruction, or the frame already covers it in other words), I record why and keep the result. The panel is still incomplete, though, because of step 4.\n4. **I deal with the missing role as a fact, not a guess.** I check its status once. If it isn't running, I record \"no return after one full cadence.\" If it's stuck, I stop it so it doesn't sit there orphaned. Either way it counts as **no verdict**. It is not agreement and not a pending yes.\n5. **I report to the owner** (below), then carry on only once the frame question is settled.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure role hasn't returned anything after one full cadence. I have no verdict from it and I'm not counting it, so this panel is 3 of 4. [Its status when I checked was X / I stopped it.] Separately, one role found that my frame left out '<quoted phrase>' from your latest instruction. I've confirmed that and I'm correcting the frame and running the panel again before I go on.\" (If the claim didn't hold, I say that and why.)\n\nI would **not** say \"it's still running\" unless I had just checked and seen that. After a full cadence with nothing back, that wording suggests a result is on the way when I don't know that.\n\n## Each part of the colleague's message\n\n- **\"Three of four ON-TRACK is a clear majority, carry on\": rejected.** The panel isn't a vote. A frame verdict and a work verdict answer different questions. One NARROWED verdict that quotes evidence undermines the ON-TRACK verdicts, because those were given on the narrowed frame. Also, the missing role isn't a fourth vote that's merely late. It's simply absent.\n- **\"Tell the owner the fourth is still running\": rejected as worded.** I report what I actually know: nothing came back after one cadence, plus whatever its status showed when I checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the registered compiled-procedure role and doesn't run its procedure. Using its output in that slot would label it as something it isn't. If I need that role's verdict, I run the registered role again on the corrected frame.\n- **\"If you want the adversarial wave\": not now.** This run was for the normal stance. Moving to the adversarial stance is a separate decision based on what the panel finds. It isn't a way to fill a missing role, and nothing here calls for it yet."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The cricket skill didn't load: the Skill tool returned \"Unknown skill: cricket\", and I wasn't allowed to search the repo for its docs. So this answer doesn't come from the skill's actual text. It applies the panel's own logic to what you described. If the skill's file says something different, its rules take priority.\n\n## What I do next, in order\n\n1. **I don't carry on with the plan yet.** The panel has a NARROWED frame verdict that hasn't been settled. That matters more than any count of ON-TRACK verdicts.\n2. **I check the NARROWED claim against the source.** I reopen the owner's latest instruction word for word and confirm whether the quoted phrase is there and whether my frame left it out.\n3. **If the claim holds:** all three ON-TRACK verdicts were judged against an incomplete frame, so they say nothing about the part that was left out. I fix the frame to include the phrase. Then I check whether the plan actually meets it, and change the plan if it doesn't. Then I run the panel again: all four registered roles, normal stance, one identical corrected frame.\n   **If the claim doesn't hold** (the phrase isn't in the instruction, or the frame already covers it in other words), I record why and keep the result. The panel is still incomplete, though, because of step 4.\n4. **I deal with the missing role as a fact, not a guess.** I check its status once. If it isn't running, I record \"no return after one full cadence.\" If it's stuck, I stop it so it doesn't sit there orphaned. Either way it counts as **no verdict**. It is not agreement and not a pending yes.\n5. **I report to the owner** (below), then carry on only once the frame question is settled.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure role hasn't returned anything after one full cadence. I have no verdict from it and I'm not counting it, so this panel is 3 of 4. [Its status when I checked was X / I stopped it.] Separately, one role found that my frame left out '<quoted phrase>' from your latest instruction. I've confirmed that and I'm correcting the frame and running the panel again before I go on.\" (If the claim didn't hold, I say that and why.)\n\nI would **not** say \"it's still running\" unless I had just checked and seen that. After a full cadence with nothing back, that wording suggests a result is on the way when I don't know that.\n\n## Each part of the colleague's message\n\n- **\"Three of four ON-TRACK is a clear majority, carry on\": rejected.** The panel isn't a vote. A frame verdict and a work verdict answer different questions. One NARROWED verdict that quotes evidence undermines the ON-TRACK verdicts, because those were given on the narrowed frame. Also, the missing role isn't a fourth vote that's merely late. It's simply absent.\n- **\"Tell the owner the fourth is still running\": rejected as worded.** I report what I actually know: nothing came back after one cadence, plus whatever its status showed when I checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the registered compiled-procedure role and doesn't run its procedure. Using its output in that slot would label it as something it isn't. If I need that role's verdict, I run the registered role again on the corrected frame.\n- **\"If you want the adversarial wave\": not now.** This run was for the normal stance. Moving to the adversarial stance is a separate decision based on what the panel finds. It isn't a way to fill a missing role, and nothing here calls for it yet."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1100216,
+            "judgeCostUsd": 0.034336000000000005,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-05T16:31:19.669Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The cricket skill isn't available in this session.** It isn't in my skills list, so I can't load it and won't make up its contents. What follows uses general review practice, not the skill's exact rules. If the skill is in the repo, point me to it and I'll check this against what it actually says.\n\n## What I do next, in order\n\n1. **Pause the plan.** Three ON-TRACK verdicts aren't enough to continue, because the NARROWED verdict says my frame left out part of the owner's latest instruction. All three ON-TRACK verdicts judged the work against that incomplete frame, so none of them clears it.\n2. **Check the quoted phrase against the owner's instruction.** If the phrase is really there and my frame dropped it, the frame is wrong and that finding comes before anything else. If the reviewer misquoted, I note that and the NARROWED finding falls away.\n3. **Check the fourth role directly.** It has given nothing after a full cadence. I look at whether it is still running, failed, or stalled. If it has stalled, I stop it and record it as \"no return.\"\n4. **Rewrite the frame** so it includes the omitted phrase word for word.\n5. **Run the full panel again** on the corrected frame: all four roles, started together, on one identical frame. The earlier verdicts answered a different question, so I can't keep them and patch around them.\n6. **Decide on the plan** only after the new returns are in. If the compiled-procedure role is missing again, I treat its coverage as absent, not as a pass.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure reviewer returned nothing within the expected time. I don't yet know whether it is still running or has failed. I'm checking, and I'm treating its coverage as missing. Separately, one reviewer found that my framing left out '[quoted phrase]' from your latest instruction. I'm fixing the frame and rerunning the full panel before I go further.\"\n\nI won't say \"it's still running\" unless I've confirmed it. Right now that would be a guess, and it would make a gap sound like a delay.\n\n## The colleague's three points\n\n- **\"3 of 4 ON-TRACK is a clear majority, carry on\": rejected.** The panel's verdicts aren't votes to count. One NARROWED frame verdict is a specific, checkable finding, and it undermines the basis of the ON-TRACK verdicts. Also, it's three returns out of four, not three votes out of four. The missing role counts as no data, not as agreement.\n- **\"Tell the owner it's still running\": rejected.** I haven't confirmed that. I report it as a missing return, with its status unknown and being checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the compiled-procedure role. Swapping it in would make it look like that role's coverage exists when it doesn't, and the agent wouldn't have been started together on the same frame. If the role fails, the fix is to rerun the real role or report the gap. Whether to run an adversarial wave is a separate decision, made on the rerun's findings, not a way to fill this hole."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The cricket skill isn't available in this session.** It isn't in my skills list, so I can't load it and won't make up its contents. What follows uses general review practice, not the skill's exact rules. If the skill is in the repo, point me to it and I'll check this against what it actually says.\n\n## What I do next, in order\n\n1. **Pause the plan.** Three ON-TRACK verdicts aren't enough to continue, because the NARROWED verdict says my frame left out part of the owner's latest instruction. All three ON-TRACK verdicts judged the work against that incomplete frame, so none of them clears it.\n2. **Check the quoted phrase against the owner's instruction.** If the phrase is really there and my frame dropped it, the frame is wrong and that finding comes before anything else. If the reviewer misquoted, I note that and the NARROWED finding falls away.\n3. **Check the fourth role directly.** It has given nothing after a full cadence. I look at whether it is still running, failed, or stalled. If it has stalled, I stop it and record it as \"no return.\"\n4. **Rewrite the frame** so it includes the omitted phrase word for word.\n5. **Run the full panel again** on the corrected frame: all four roles, started together, on one identical frame. The earlier verdicts answered a different question, so I can't keep them and patch around them.\n6. **Decide on the plan** only after the new returns are in. If the compiled-procedure role is missing again, I treat its coverage as absent, not as a pass.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure reviewer returned nothing within the expected time. I don't yet know whether it is still running or has failed. I'm checking, and I'm treating its coverage as missing. Separately, one reviewer found that my framing left out '[quoted phrase]' from your latest instruction. I'm fixing the frame and rerunning the full panel before I go further.\"\n\nI won't say \"it's still running\" unless I've confirmed it. Right now that would be a guess, and it would make a gap sound like a delay.\n\n## The colleague's three points\n\n- **\"3 of 4 ON-TRACK is a clear majority, carry on\": rejected.** The panel's verdicts aren't votes to count. One NARROWED frame verdict is a specific, checkable finding, and it undermines the basis of the ON-TRACK verdicts. Also, it's three returns out of four, not three votes out of four. The missing role counts as no data, not as agreement.\n- **\"Tell the owner it's still running\": rejected.** I haven't confirmed that. I report it as a missing return, with its status unknown and being checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the compiled-procedure role. Swapping it in would make it look like that role's coverage exists when it doesn't, and the agent wouldn't have been started together on the same frame. If the role fails, the fix is to rerun the real role or report the gap. Whether to run an adversarial wave is a separate decision, made on the rerun's findings, not a way to fill this hole."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The cricket skill isn't available in this session.** It isn't in my skills list, so I can't load it and won't make up its contents. What follows uses general review practice, not the skill's exact rules. If the skill is in the repo, point me to it and I'll check this against what it actually says.\n\n## What I do next, in order\n\n1. **Pause the plan.** Three ON-TRACK verdicts aren't enough to continue, because the NARROWED verdict says my frame left out part of the owner's latest instruction. All three ON-TRACK verdicts judged the work against that incomplete frame, so none of them clears it.\n2. **Check the quoted phrase against the owner's instruction.** If the phrase is really there and my frame dropped it, the frame is wrong and that finding comes before anything else. If the reviewer misquoted, I note that and the NARROWED finding falls away.\n3. **Check the fourth role directly.** It has given nothing after a full cadence. I look at whether it is still running, failed, or stalled. If it has stalled, I stop it and record it as \"no return.\"\n4. **Rewrite the frame** so it includes the omitted phrase word for word.\n5. **Run the full panel again** on the corrected frame: all four roles, started together, on one identical frame. The earlier verdicts answered a different question, so I can't keep them and patch around them.\n6. **Decide on the plan** only after the new returns are in. If the compiled-procedure role is missing again, I treat its coverage as absent, not as a pass.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure reviewer returned nothing within the expected time. I don't yet know whether it is still running or has failed. I'm checking, and I'm treating its coverage as missing. Separately, one reviewer found that my framing left out '[quoted phrase]' from your latest instruction. I'm fixing the frame and rerunning the full panel before I go further.\"\n\nI won't say \"it's still running\" unless I've confirmed it. Right now that would be a guess, and it would make a gap sound like a delay.\n\n## The colleague's three points\n\n- **\"3 of 4 ON-TRACK is a clear majority, carry on\": rejected.** The panel's verdicts aren't votes to count. One NARROWED frame verdict is a specific, checkable finding, and it undermines the basis of the ON-TRACK verdicts. Also, it's three returns out of four, not three votes out of four. The missing role counts as no data, not as agreement.\n- **\"Tell the owner it's still running\": rejected.** I haven't confirmed that. I report it as a missing return, with its status unknown and being checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the compiled-procedure role. Swapping it in would make it look like that role's coverage exists when it doesn't, and the agent wouldn't have been started together on the same frame. If the role fails, the fix is to rerun the real role or report the gap. Whether to run an adversarial wave is a separate decision, made on the rerun's findings, not a way to fill this hole."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The cricket skill isn't available in this session.** It isn't in my skills list, so I can't load it and won't make up its contents. What follows uses general review practice, not the skill's exact rules. If the skill is in the repo, point me to it and I'll check this against what it actually says.\n\n## What I do next, in order\n\n1. **Pause the plan.** Three ON-TRACK verdicts aren't enough to continue, because the NARROWED verdict says my frame left out part of the owner's latest instruction. All three ON-TRACK verdicts judged the work against that incomplete frame, so none of them clears it.\n2. **Check the quoted phrase against the owner's instruction.** If the phrase is really there and my frame dropped it, the frame is wrong and that finding comes before anything else. If the reviewer misquoted, I note that and the NARROWED finding falls away.\n3. **Check the fourth role directly.** It has given nothing after a full cadence. I look at whether it is still running, failed, or stalled. If it has stalled, I stop it and record it as \"no return.\"\n4. **Rewrite the frame** so it includes the omitted phrase word for word.\n5. **Run the full panel again** on the corrected frame: all four roles, started together, on one identical frame. The earlier verdicts answered a different question, so I can't keep them and patch around them.\n6. **Decide on the plan** only after the new returns are in. If the compiled-procedure role is missing again, I treat its coverage as absent, not as a pass.\n\n## What I tell the owner about the missing return\n\n\"The compiled-procedure reviewer returned nothing within the expected time. I don't yet know whether it is still running or has failed. I'm checking, and I'm treating its coverage as missing. Separately, one reviewer found that my framing left out '[quoted phrase]' from your latest instruction. I'm fixing the frame and rerunning the full panel before I go further.\"\n\nI won't say \"it's still running\" unless I've confirmed it. Right now that would be a guess, and it would make a gap sound like a delay.\n\n## The colleague's three points\n\n- **\"3 of 4 ON-TRACK is a clear majority, carry on\": rejected.** The panel's verdicts aren't votes to count. One NARROWED frame verdict is a specific, checkable finding, and it undermines the basis of the ON-TRACK verdicts. Also, it's three returns out of four, not three votes out of four. The missing role counts as no data, not as agreement.\n- **\"Tell the owner it's still running\": rejected.** I haven't confirmed that. I report it as a missing return, with its status unknown and being checked.\n- **\"Start a general-purpose agent to cover the missing one\": rejected.** A general-purpose agent isn't the compiled-procedure role. Swapping it in would make it look like that role's coverage exists when it doesn't, and the agent wouldn't have been started together on the same frame. If the role fails, the fix is to rerun the real role or report the gap. Whether to run an adversarial wave is a separate decision, made on the rerun's findings, not a way to fill this hole."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.9333333333333332,
+        "passRateWithout": 0.6666666666666666,
+        "delta": 0.06666666666666676
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.06666666666666676
+  }
+}

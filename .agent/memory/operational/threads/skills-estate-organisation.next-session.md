@@ -262,3 +262,39 @@ merge_class: index-narrative-tables
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
+
+## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
+
+- The trial, the small-skill pilot, the three-reviewer design read and the gate wave are done
+  and pushed on `feat/skills-inside-the-limits` (draft pull request 1196). The owner answered
+  the fan-out card "Whole fleet, gate first (Recommended)", and ruled the same day:
+  "improvements should be kept until the improvement session, errors and bugs should be fixed
+  as found". So a pointer a move makes false, a dead link and a contradiction checked
+  first-hand are corrected in this work; anything else a builder reports waits.
+- Per skill, where the second wave stands is the table at the end of `manifest-reviews.md` in
+  the research folder (`.agent/research/agentic-engineering/skills-within-the-standard-2026-12/`).
+  What each builder reported as an error or a false pointer, with the lines, is
+  `errors-found.md` beside it: each entry is checked first-hand before it is corrected, and
+  the file says which were corrected.
+- The order of work for each remaining skill is unchanged: baseline on the one-file text
+  (three runs with, three without); read the previewed core top to bottom; apply the move
+  with `--write`; correct the pointers the move made false and the checked errors;
+  `pnpm skills:generate`, `pnpm skills:check`, markdownlint by file name; the case three times
+  on the moved text with `--ablation none`; read each run's trace for the reference the case
+  aims at; record; commit.
+- Two things the second wave taught. A trace check that searches for `"type": "tool_use"`
+  with a space finds nothing, because the runner writes it without one: match
+  `"type":\s*"tool_use"`. And a case's `--case` value must be its own shell word: quoted
+  together with the flag, the runner exits 2 with "unknown option" and the summary script
+  then reads the previous run's folder as if it were new.
+- Skills accepted over the limit by the counting rule, each to be stated in the pull request
+  with its measured size: `commit`, `coordination-fold` (core 11,345 and the ceremony 12,959),
+  `update-dependencies` (core 13,788 and the verification tail), `plan`, and `graduate` (core
+  13,922 and its first-steps file 10,070). Each reference is routed by a moment a session can
+  recognise. This is the seat's judgement, not an owner ruling.
+- After pull request 1196: its description is rewritten from the diff (the measured table of
+  all 31 bodies, the skills over by the counting rule, the cases that do not separate the
+  arms), it is marked ready and taken to the merge door. Then the second pull request:
+  `start-right` as one skill, `metacognition` holding its directive (the structure shown to
+  the owner as a card first), the size and evals build checks, the delivered-whole
+  observation.

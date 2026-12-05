@@ -1,0 +1,40 @@
+{
+ "core": [
+  "## One stage or the whole inquiry",
+  "## Invariants",
+  "## Workflow"
+ ],
+ "routing_intro": "Three parts of the workflow have their own files, in two rows. When you reach one of those moments, read the file in full before acting.",
+ "references": {
+  "handoff-and-learning-signal.md": {
+   "title": "handoff, return to the world, and the Practice learning signal",
+   "when": "At the end of an inquiry, after step 5 has set the status and before you hand anything over, report, or close; and when a surprise, correction, routing failure, method failure or reusable success has occurred",
+   "route": "At the end of an inquiry, after step 5 has set the status and before you hand anything over, report, or close; and whenever a surprise, correction, routing failure, method failure or reusable success has occurred. This file holds step 6 (the artifacts to produce or update, including the World-Return Contract and the reader-facing report, and the rule to take no external action unless authorised) and step 7 (the structured Practice learning signal and the rule not to edit skills or memory silently). A request for one stage that ends in a handoff needs step 6 too",
+   "parts": [
+    {
+     "in": "## Workflow",
+     "heading": "### 6. Handoff and return to the world"
+    },
+    {
+     "in": "## Workflow",
+     "heading": "### 7. Emit a Practice learning signal"
+    }
+   ]
+  },
+  "stage-context-and-independence.md": {
+   "title": "challenging the inquiry, and how a stage run is recorded: native or emulated, shared-context or independent",
+   "when": "At step 3, when a stage is about to run in this same context or its stage file cannot be read; at step 4, when you challenge the inquiry; and at step 4 or 5 before you record an execution mode or independence or claim independent assurance",
+   "route": "At step 3, when a stage is about to run in this same context or its stage file cannot be read; at step 4, when you challenge the inquiry; and at step 4 or 5 before you record an execution mode or independence or claim independent assurance. This file holds the step 4 list of what to search for and the rule that the same pass is not independent assurance, and the rules for a native run, the degraded emulated mode (emulated-reduced), the shared-context record, and the statement that an audit in the orchestrating context can never satisfy a requirement for independent assurance",
+   "parts": [
+    {
+     "in": "## Workflow",
+     "from": "A stage performed by reading its stage file"
+    },
+    {
+     "in": "## Workflow",
+     "heading": "### 4. Challenge the inquiry"
+    }
+   ]
+  }
+ }
+}

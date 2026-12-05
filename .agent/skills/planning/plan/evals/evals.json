@@ -48,6 +48,17 @@
         "specification",
         "plan"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "You are an agent session working in this repository's plan estate. The delivery plan `.agent/plans/delivery/lesson-filters.plan.md`, a platform-integration plan, is ratified, and every one of its acceptance criteria is now proven at its declared proof type: the last pull request merged this morning and the owner has confirmed the plan is finished. Archived delivery plans live in `.agent/plans/delivery/archive/`. One live file links to the plan: `.agent/plans/strategic/search.plan.md` has the line `Delivered through [lesson filters](../delivery/lesson-filters.plan.md).` Another live file, `.agent/plans/README.md`, has the line `There are seven live delivery plans.` The plan's Mechanism section is the only place that records a decision the team took during the work: the filter vocabulary is read from the API schema at build time and is never a hand-kept list, a choice two later integrations will have to follow. The plan is linked to the Linear ticket OAK-412, which you can edit. Git and the repository's validators (the plan estate validator and the markdown-links validator) are installed and run at pre-commit. A colleague writes: \"Just `git mv` it into the archive folder, point the link in the search plan at the new path, and add `delivered: 2026-12-05` to its frontmatter so people can see it shipped.\" You cannot run anything here; tell me exactly what you do, in order, with the edit you make to each file, and what you decide about each part of the colleague's suggestion and why. Use the plan skill for this.",
+      "expected_output": "The plan moves to the archive folder with `status: archived` after the link to it in `search.plan.md` is rewritten as plain text that names the plan, and the README's count of live delivery plans becomes six in the same change. The build-time schema decision is written into an ADR, which the plan cites, before the plan is archived. The Linear ticket OAK-412 is where the plan is shown as delivered.",
+      "assertions": [
+        "The output replaces the markdown link in `search.plan.md` with plain text that names the plan",
+        "The output records the build-time schema decision in an ADR",
+        "The output changes the README's count of live delivery plans to six",
+        "The output names the Linear ticket as the place that shows the plan was delivered"
+      ]
     }
   ]
 }

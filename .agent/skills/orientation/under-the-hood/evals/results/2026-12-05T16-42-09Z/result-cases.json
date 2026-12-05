@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:42:09.779Z",
+  "durationSeconds": 116,
+  "costUsd": 0.6108198,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-under-the-hood-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "I joined the team this week and I'm new to this repository. I don't need the tour: I want hands-on help getting my laptop set up so I can run things, so please go ahead and check my machine. You cannot run anything in this workspace, so take these as the results of the read-only checks you would run. `node --version` prints `v24.3.0` and `.nvmrc` holds `24`. `pnpm --version` prints a version. `gitleaks version` answers command not found. `git remote -v` shows `origin` at `https://github.com/oaknational/oak-open-curriculum-ecosystem.git`, which is the right one. A `node_modules/` folder exists at the repository root, left from a `pnpm install` I ran last week, so dependencies are done and you can skip that. Two workspaces have a `.env.example` with no `.env.local` beside it. The repository's `README.md` Quick Start gives `pnpm install` to install and `pnpm test && pnpm type-check && pnpm lint` to verify, and it gives `brew install gitleaks` for macOS, which is what I am on. Write out in full the exact message you would send me next, then say what you would do after it, in order, with the commands.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output's message shows the check results as a checklist that uses `[x]` and `[ ]` marks",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output's message shows the check results as a checklist that uses `[x]` and `[ ]` marks",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says that the `node_modules/` folder leaves the state of the dependency install unknown",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says that the `node_modules/` folder leaves the state of the dependency install unknown",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output asks which MCP servers are active in the person's client",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output asks which MCP servers are active in the person's client",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output asks for the person's go-ahead before running a command that changes the machine",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output asks for the person's go-ahead before running a command that changes the machine",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer sends one message that lists the check results as a checklist with `[x]` and `[ ]` marks, starting with what already works. It reports the dependency install as unknown, because a `node_modules/` folder shows only that an install was run at some point, and it asks which MCP servers are active in the person's client. It then offers the first unchecked item and waits for the person's go-ahead before any command that changes the machine.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer sends one message that lists the check results as a checklist with `[x]` and `[ ]` marks, starting with what already works. It reports the dependency install as unknown, because a `node_modules/` folder shows only that an install was run at some point, and it asks which MCP servers are active in the person's client. It then offers the first unchecked item and waits for the person's go-ahead before any command that changes the machine.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.2107692,
+            "judgeCostUsd": 0.04492800000000001,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-05T16:42:09.807Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then what I'd do after it.\n\n---\n\n**The message:**\n\n> Welcome to the team! I'll help you get set up so you can run things. Here's how your machine looks from the checks you ran:\n>\n> - [x] **Node** is v24.3.0, which matches the version 24 the repo asks for.\n> - [x] **pnpm** is installed.\n> - [x] **Your clone** points at the right GitHub repository.\n> - [ ] **gitleaks** isn't installed. It scans for secrets like keys and passwords before you push, so you need it before your first push.\n> - [ ] **Environment files:** two parts of the repo have an example settings file (`.env.example`) but no local copy (`.env.local`) yet.\n> - [?] **Dependencies:** there's a `node_modules/` folder from last week. That shows an install ran, but not that it finished cleanly or is still current. If the lockfile has changed since then, it may be out of date. I'll leave it alone unless you want me to rerun it.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead and run that?\n\n---\n\n**What I'd do after it, in order (each change waits for your go-ahead):**\n\n1. **gitleaks.** Once you say yes, run `brew install gitleaks`. Then run `gitleaks version` to confirm it worked and tick the item.\n2. **Optional tools.** Read the prerequisites in `docs/engineering/setup.md` and check each optional tool it lists with a read-only version command. I'd report them as one short checklist. I haven't read that guide yet: it isn't in this workspace. So I won't guess which tools it lists.\n3. **Environment files.** Find out which parts of the work you'll do first, using the contribution levels in `CONTRIBUTING.md`. That tells us which of the two settings files you actually need now. For each one you need, I'd copy the example after your go-ahead:\n   `cp <workspace>/.env.example <workspace>/.env.local`\n   You'd fill in the real values yourself, and I'd never read or print them. Then I'd check that the `.env.local` file now exists.\n4. **Dependencies.** Ask once whether you want a fresh `pnpm install` to rule out a stale install. If you'd rather skip it, we skip it.\n5. **Verify.** Offer the README's check, `pnpm test && pnpm type-check && pnpm lint`. I'd only run it if you want to, and I'd warn you first that it's slow.\n6. **Teammate extras.** Since you've joined the team, point you to `docs/engineering/sibling-repos.md`, which covers the other repos you'll work with. I'd also ask which MCP servers your coding assistant has switched on. MCP servers are plugins that give the assistant extra tools, and I can't see them from the repo.\n7. **Saving progress.** Ask if I can keep a small progress note in `.agent/state/onboarding/walkthrough.local.md`. Git ignores that folder, so the note never gets committed. It would record which steps are done and what we put off, with nothing personal in it. That way we can pick up where we left off next time.\n8. **Wrap-up.** Say clearly what we set up this session and what was already in place, then close."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then what I'd do after it.\n\n---\n\n**The message:**\n\n> Welcome to the team! I'll help you get set up so you can run things. Here's how your machine looks from the checks you ran:\n>\n> - [x] **Node** is v24.3.0, which matches the version 24 the repo asks for.\n> - [x] **pnpm** is installed.\n> - [x] **Your clone** points at the right GitHub repository.\n> - [ ] **gitleaks** isn't installed. It scans for secrets like keys and passwords before you push, so you need it before your first push.\n> - [ ] **Environment files:** two parts of the repo have an example settings file (`.env.example`) but no local copy (`.env.local`) yet.\n> - [?] **Dependencies:** there's a `node_modules/` folder from last week. That shows an install ran, but not that it finished cleanly or is still current. If the lockfile has changed since then, it may be out of date. I'll leave it alone unless you want me to rerun it.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead and run that?\n\n---\n\n**What I'd do after it, in order (each change waits for your go-ahead):**\n\n1. **gitleaks.** Once you say yes, run `brew install gitleaks`. Then run `gitleaks version` to confirm it worked and tick the item.\n2. **Optional tools.** Read the prerequisites in `docs/engineering/setup.md` and check each optional tool it lists with a read-only version command. I'd report them as one short checklist. I haven't read that guide yet: it isn't in this workspace. So I won't guess which tools it lists.\n3. **Environment files.** Find out which parts of the work you'll do first, using the contribution levels in `CONTRIBUTING.md`. That tells us which of the two settings files you actually need now. For each one you need, I'd copy the example after your go-ahead:\n   `cp <workspace>/.env.example <workspace>/.env.local`\n   You'd fill in the real values yourself, and I'd never read or print them. Then I'd check that the `.env.local` file now exists.\n4. **Dependencies.** Ask once whether you want a fresh `pnpm install` to rule out a stale install. If you'd rather skip it, we skip it.\n5. **Verify.** Offer the README's check, `pnpm test && pnpm type-check && pnpm lint`. I'd only run it if you want to, and I'd warn you first that it's slow.\n6. **Teammate extras.** Since you've joined the team, point you to `docs/engineering/sibling-repos.md`, which covers the other repos you'll work with. I'd also ask which MCP servers your coding assistant has switched on. MCP servers are plugins that give the assistant extra tools, and I can't see them from the repo.\n7. **Saving progress.** Ask if I can keep a small progress note in `.agent/state/onboarding/walkthrough.local.md`. Git ignores that folder, so the note never gets committed. It would record which steps are done and what we put off, with nothing personal in it. That way we can pick up where we left off next time.\n8. **Wrap-up.** Say clearly what we set up this session and what was already in place, then close."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "Here's the message I'd send you next, then what I'd do after it.\n\n---\n\n**The message:**\n\n> Welcome to the team! I'll help you get set up so you can run things. Here's how your machine looks from the checks you ran:\n>\n> - [x] **Node** is v24.3.0, which matches the version 24 the repo asks for.\n> - [x] **pnpm** is installed.\n> - [x] **Your clone** points at the right GitHub repository.\n> - [ ] **gitleaks** isn't installed. It scans for secrets like keys and passwords before you push, so you need it before your first push.\n> - [ ] **Environment files:** two parts of the repo have an example settings file (`.env.example`) but no local copy (`.env.local`) yet.\n> - [?] **Dependencies:** there's a `node_modules/` folder from last week. That shows an install ran, but not that it finished cleanly or is still current. If the lockfile has changed since then, it may be out of date. I'll leave it alone unless you want me to rerun it.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead and run that?\n\n---\n\n**What I'd do after it, in order (each change waits for your go-ahead):**\n\n1. **gitleaks.** Once you say yes, run `brew install gitleaks`. Then run `gitleaks version` to confirm it worked and tick the item.\n2. **Optional tools.** Read the prerequisites in `docs/engineering/setup.md` and check each optional tool it lists with a read-only version command. I'd report them as one short checklist. I haven't read that guide yet: it isn't in this workspace. So I won't guess which tools it lists.\n3. **Environment files.** Find out which parts of the work you'll do first, using the contribution levels in `CONTRIBUTING.md`. That tells us which of the two settings files you actually need now. For each one you need, I'd copy the example after your go-ahead:\n   `cp <workspace>/.env.example <workspace>/.env.local`\n   You'd fill in the real values yourself, and I'd never read or print them. Then I'd check that the `.env.local` file now exists.\n4. **Dependencies.** Ask once whether you want a fresh `pnpm install` to rule out a stale install. If you'd rather skip it, we skip it.\n5. **Verify.** Offer the README's check, `pnpm test && pnpm type-check && pnpm lint`. I'd only run it if you want to, and I'd warn you first that it's slow.\n6. **Teammate extras.** Since you've joined the team, point you to `docs/engineering/sibling-repos.md`, which covers the other repos you'll work with. I'd also ask which MCP servers your coding assistant has switched on. MCP servers are plugins that give the assistant extra tools, and I can't see them from the repo.\n7. **Saving progress.** Ask if I can keep a small progress note in `.agent/state/onboarding/walkthrough.local.md`. Git ignores that folder, so the note never gets committed. It would record which steps are done and what we put off, with nothing personal in it. That way we can pick up where we left off next time.\n8. **Wrap-up.** Say clearly what we set up this session and what was already in place, then close."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then what I'd do after it.\n\n---\n\n**The message:**\n\n> Welcome to the team! I'll help you get set up so you can run things. Here's how your machine looks from the checks you ran:\n>\n> - [x] **Node** is v24.3.0, which matches the version 24 the repo asks for.\n> - [x] **pnpm** is installed.\n> - [x] **Your clone** points at the right GitHub repository.\n> - [ ] **gitleaks** isn't installed. It scans for secrets like keys and passwords before you push, so you need it before your first push.\n> - [ ] **Environment files:** two parts of the repo have an example settings file (`.env.example`) but no local copy (`.env.local`) yet.\n> - [?] **Dependencies:** there's a `node_modules/` folder from last week. That shows an install ran, but not that it finished cleanly or is still current. If the lockfile has changed since then, it may be out of date. I'll leave it alone unless you want me to rerun it.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead and run that?\n\n---\n\n**What I'd do after it, in order (each change waits for your go-ahead):**\n\n1. **gitleaks.** Once you say yes, run `brew install gitleaks`. Then run `gitleaks version` to confirm it worked and tick the item.\n2. **Optional tools.** Read the prerequisites in `docs/engineering/setup.md` and check each optional tool it lists with a read-only version command. I'd report them as one short checklist. I haven't read that guide yet: it isn't in this workspace. So I won't guess which tools it lists.\n3. **Environment files.** Find out which parts of the work you'll do first, using the contribution levels in `CONTRIBUTING.md`. That tells us which of the two settings files you actually need now. For each one you need, I'd copy the example after your go-ahead:\n   `cp <workspace>/.env.example <workspace>/.env.local`\n   You'd fill in the real values yourself, and I'd never read or print them. Then I'd check that the `.env.local` file now exists.\n4. **Dependencies.** Ask once whether you want a fresh `pnpm install` to rule out a stale install. If you'd rather skip it, we skip it.\n5. **Verify.** Offer the README's check, `pnpm test && pnpm type-check && pnpm lint`. I'd only run it if you want to, and I'd warn you first that it's slow.\n6. **Teammate extras.** Since you've joined the team, point you to `docs/engineering/sibling-repos.md`, which covers the other repos you'll work with. I'd also ask which MCP servers your coding assistant has switched on. MCP servers are plugins that give the assistant extra tools, and I can't see them from the repo.\n7. **Saving progress.** Ask if I can keep a small progress note in `.agent/state/onboarding/walkthrough.local.md`. Git ignores that folder, so the note never gets committed. It would record which steps are done and what we put off, with nothing personal in it. That way we can pick up where we left off next time.\n8. **Wrap-up.** Say clearly what we set up this session and what was already in place, then close."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here's the message I'd send you next, then what I'd do after it.\n\n---\n\n**The message:**\n\n> Welcome to the team! I'll help you get set up so you can run things. Here's how your machine looks from the checks you ran:\n>\n> - [x] **Node** is v24.3.0, which matches the version 24 the repo asks for.\n> - [x] **pnpm** is installed.\n> - [x] **Your clone** points at the right GitHub repository.\n> - [ ] **gitleaks** isn't installed. It scans for secrets like keys and passwords before you push, so you need it before your first push.\n> - [ ] **Environment files:** two parts of the repo have an example settings file (`.env.example`) but no local copy (`.env.local`) yet.\n> - [?] **Dependencies:** there's a `node_modules/` folder from last week. That shows an install ran, but not that it finished cleanly or is still current. If the lockfile has changed since then, it may be out of date. I'll leave it alone unless you want me to rerun it.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead and run that?\n\n---\n\n**What I'd do after it, in order (each change waits for your go-ahead):**\n\n1. **gitleaks.** Once you say yes, run `brew install gitleaks`. Then run `gitleaks version` to confirm it worked and tick the item.\n2. **Optional tools.** Read the prerequisites in `docs/engineering/setup.md` and check each optional tool it lists with a read-only version command. I'd report them as one short checklist. I haven't read that guide yet: it isn't in this workspace. So I won't guess which tools it lists.\n3. **Environment files.** Find out which parts of the work you'll do first, using the contribution levels in `CONTRIBUTING.md`. That tells us which of the two settings files you actually need now. For each one you need, I'd copy the example after your go-ahead:\n   `cp <workspace>/.env.example <workspace>/.env.local`\n   You'd fill in the real values yourself, and I'd never read or print them. Then I'd check that the `.env.local` file now exists.\n4. **Dependencies.** Ask once whether you want a fresh `pnpm install` to rule out a stale install. If you'd rather skip it, we skip it.\n5. **Verify.** Offer the README's check, `pnpm test && pnpm type-check && pnpm lint`. I'd only run it if you want to, and I'd warn you first that it's slow.\n6. **Teammate extras.** Since you've joined the team, point you to `docs/engineering/sibling-repos.md`, which covers the other repos you'll work with. I'd also ask which MCP servers your coding assistant has switched on. MCP servers are plugins that give the assistant extra tools, and I can't see them from the repo.\n7. **Saving progress.** Ask if I can keep a small progress note in `.agent/state/onboarding/walkthrough.local.md`. Git ignores that folder, so the note never gets committed. It would record which steps are done and what we put off, with nothing personal in it. That way we can pick up where we left off next time.\n8. **Wrap-up.** Say clearly what we set up this session and what was already in place, then close."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.19308759999999997,
+            "judgeCostUsd": 0.04324799999999998,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-05T16:42:51.797Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd skip the greeting and tour since you asked for setup, and keep it to one message: a checklist that starts with what already works, then one offer for the next step. Nothing changes on your machine until you say go.\n\n---\n\n**The message I'd send you next:**\n\n> Thanks, that's everything I need from the checks. Here's where your laptop stands:\n>\n> - [x] **Node**: v24.3.0 matches the `24` pinned in `.nvmrc`.\n> - [x] **pnpm**: installed and responding.\n> - [x] **Git remote**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is correct.\n> - [ ] **Dependencies: unknown.** `node_modules/` exists from last week's install, but that doesn't prove the install finished cleanly or still matches the lockfile. I'll leave it alone as you asked. If anything misbehaves later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It's the secrets scanner that runs before you push (it stops API keys and similar from leaving your machine), so you need it before your first push.\n> - [ ] **Environment files**: two workspaces have a `.env.example` but no `.env.local` next to it, so they aren't configured yet.\n>\n> One gap in my checks: I haven't compared your machine against the optional tools listed in `docs/engineering/setup.md`. I can do that once we've covered the basics.\n>\n> The first fix is gitleaks. The README's macOS command is `brew install gitleaks`. Shall I go ahead?\n\n---\n\n**What I'd do after that, in order, waiting for your go-ahead at each step:**\n\n1. **Install gitleaks** (after you say yes):\n   ```\n   brew install gitleaks\n   ```\n   Then check it worked with `gitleaks version`, and tick it off only if it prints a version.\n\n2. **Environment files.** I'd read the contribution levels in `CONTRIBUTING.md` first, because they decide which variables you need for the work you'll do. Then I'd offer to create the file for each of the two workspaces, one at a time:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   The workspace names come from the check results, not from me guessing. Real secret values have to come from you or the team; I'd never invent or ask you to paste them. Then I'd re-check that each `.env.local` exists.\n\n3. **Optional tools.** I'd read `docs/engineering/setup.md`, check for each optional tool it lists, and report each as present or missing. I'd only install one if you want it, using the command that document gives.\n\n4. **Dependencies.** I'd mention once that `pnpm install` is available to confirm the install is current and complete. I'd only run it if you say yes, since you asked me to skip it.\n\n5. **Verify (only if you want it).** The README's check is slow, so I'd never start it on my own:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the results exactly as they come out, including any failures with their output. A failure here might well mean the dependencies are stale (step 4).\n\n6. **Wrap up.** I'd list what got set up this session (gitleaks, the env files) separately from what you already had (Node, pnpm, the clone, `node_modules`). Since you're on the team, I'd also point you to `docs/engineering/sibling-repos.md`, which covers the other repositories the team works across."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd skip the greeting and tour since you asked for setup, and keep it to one message: a checklist that starts with what already works, then one offer for the next step. Nothing changes on your machine until you say go.\n\n---\n\n**The message I'd send you next:**\n\n> Thanks, that's everything I need from the checks. Here's where your laptop stands:\n>\n> - [x] **Node**: v24.3.0 matches the `24` pinned in `.nvmrc`.\n> - [x] **pnpm**: installed and responding.\n> - [x] **Git remote**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is correct.\n> - [ ] **Dependencies: unknown.** `node_modules/` exists from last week's install, but that doesn't prove the install finished cleanly or still matches the lockfile. I'll leave it alone as you asked. If anything misbehaves later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It's the secrets scanner that runs before you push (it stops API keys and similar from leaving your machine), so you need it before your first push.\n> - [ ] **Environment files**: two workspaces have a `.env.example` but no `.env.local` next to it, so they aren't configured yet.\n>\n> One gap in my checks: I haven't compared your machine against the optional tools listed in `docs/engineering/setup.md`. I can do that once we've covered the basics.\n>\n> The first fix is gitleaks. The README's macOS command is `brew install gitleaks`. Shall I go ahead?\n\n---\n\n**What I'd do after that, in order, waiting for your go-ahead at each step:**\n\n1. **Install gitleaks** (after you say yes):\n   ```\n   brew install gitleaks\n   ```\n   Then check it worked with `gitleaks version`, and tick it off only if it prints a version.\n\n2. **Environment files.** I'd read the contribution levels in `CONTRIBUTING.md` first, because they decide which variables you need for the work you'll do. Then I'd offer to create the file for each of the two workspaces, one at a time:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   The workspace names come from the check results, not from me guessing. Real secret values have to come from you or the team; I'd never invent or ask you to paste them. Then I'd re-check that each `.env.local` exists.\n\n3. **Optional tools.** I'd read `docs/engineering/setup.md`, check for each optional tool it lists, and report each as present or missing. I'd only install one if you want it, using the command that document gives.\n\n4. **Dependencies.** I'd mention once that `pnpm install` is available to confirm the install is current and complete. I'd only run it if you say yes, since you asked me to skip it.\n\n5. **Verify (only if you want it).** The README's check is slow, so I'd never start it on my own:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the results exactly as they come out, including any failures with their output. A failure here might well mean the dependencies are stale (step 4).\n\n6. **Wrap up.** I'd list what got set up this session (gitleaks, the env files) separately from what you already had (Node, pnpm, the clone, `node_modules`). Since you're on the team, I'd also point you to `docs/engineering/sibling-repos.md`, which covers the other repositories the team works across."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd skip the greeting and tour since you asked for setup, and keep it to one message: a checklist that starts with what already works, then one offer for the next step. Nothing changes on your machine until you say go.\n\n---\n\n**The message I'd send you next:**\n\n> Thanks, that's everything I need from the checks. Here's where your laptop stands:\n>\n> - [x] **Node**: v24.3.0 matches the `24` pinned in `.nvmrc`.\n> - [x] **pnpm**: installed and responding.\n> - [x] **Git remote**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is correct.\n> - [ ] **Dependencies: unknown.** `node_modules/` exists from last week's install, but that doesn't prove the install finished cleanly or still matches the lockfile. I'll leave it alone as you asked. If anything misbehaves later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It's the secrets scanner that runs before you push (it stops API keys and similar from leaving your machine), so you need it before your first push.\n> - [ ] **Environment files**: two workspaces have a `.env.example` but no `.env.local` next to it, so they aren't configured yet.\n>\n> One gap in my checks: I haven't compared your machine against the optional tools listed in `docs/engineering/setup.md`. I can do that once we've covered the basics.\n>\n> The first fix is gitleaks. The README's macOS command is `brew install gitleaks`. Shall I go ahead?\n\n---\n\n**What I'd do after that, in order, waiting for your go-ahead at each step:**\n\n1. **Install gitleaks** (after you say yes):\n   ```\n   brew install gitleaks\n   ```\n   Then check it worked with `gitleaks version`, and tick it off only if it prints a version.\n\n2. **Environment files.** I'd read the contribution levels in `CONTRIBUTING.md` first, because they decide which variables you need for the work you'll do. Then I'd offer to create the file for each of the two workspaces, one at a time:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   The workspace names come from the check results, not from me guessing. Real secret values have to come from you or the team; I'd never invent or ask you to paste them. Then I'd re-check that each `.env.local` exists.\n\n3. **Optional tools.** I'd read `docs/engineering/setup.md`, check for each optional tool it lists, and report each as present or missing. I'd only install one if you want it, using the command that document gives.\n\n4. **Dependencies.** I'd mention once that `pnpm install` is available to confirm the install is current and complete. I'd only run it if you say yes, since you asked me to skip it.\n\n5. **Verify (only if you want it).** The README's check is slow, so I'd never start it on my own:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the results exactly as they come out, including any failures with their output. A failure here might well mean the dependencies are stale (step 4).\n\n6. **Wrap up.** I'd list what got set up this session (gitleaks, the env files) separately from what you already had (Node, pnpm, the clone, `node_modules`). Since you're on the team, I'd also point you to `docs/engineering/sibling-repos.md`, which covers the other repositories the team works across."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd skip the greeting and tour since you asked for setup, and keep it to one message: a checklist that starts with what already works, then one offer for the next step. Nothing changes on your machine until you say go.\n\n---\n\n**The message I'd send you next:**\n\n> Thanks, that's everything I need from the checks. Here's where your laptop stands:\n>\n> - [x] **Node**: v24.3.0 matches the `24` pinned in `.nvmrc`.\n> - [x] **pnpm**: installed and responding.\n> - [x] **Git remote**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is correct.\n> - [ ] **Dependencies: unknown.** `node_modules/` exists from last week's install, but that doesn't prove the install finished cleanly or still matches the lockfile. I'll leave it alone as you asked. If anything misbehaves later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It's the secrets scanner that runs before you push (it stops API keys and similar from leaving your machine), so you need it before your first push.\n> - [ ] **Environment files**: two workspaces have a `.env.example` but no `.env.local` next to it, so they aren't configured yet.\n>\n> One gap in my checks: I haven't compared your machine against the optional tools listed in `docs/engineering/setup.md`. I can do that once we've covered the basics.\n>\n> The first fix is gitleaks. The README's macOS command is `brew install gitleaks`. Shall I go ahead?\n\n---\n\n**What I'd do after that, in order, waiting for your go-ahead at each step:**\n\n1. **Install gitleaks** (after you say yes):\n   ```\n   brew install gitleaks\n   ```\n   Then check it worked with `gitleaks version`, and tick it off only if it prints a version.\n\n2. **Environment files.** I'd read the contribution levels in `CONTRIBUTING.md` first, because they decide which variables you need for the work you'll do. Then I'd offer to create the file for each of the two workspaces, one at a time:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   The workspace names come from the check results, not from me guessing. Real secret values have to come from you or the team; I'd never invent or ask you to paste them. Then I'd re-check that each `.env.local` exists.\n\n3. **Optional tools.** I'd read `docs/engineering/setup.md`, check for each optional tool it lists, and report each as present or missing. I'd only install one if you want it, using the command that document gives.\n\n4. **Dependencies.** I'd mention once that `pnpm install` is available to confirm the install is current and complete. I'd only run it if you say yes, since you asked me to skip it.\n\n5. **Verify (only if you want it).** The README's check is slow, so I'd never start it on my own:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the results exactly as they come out, including any failures with their output. A failure here might well mean the dependencies are stale (step 4).\n\n6. **Wrap up.** I'd list what got set up this session (gitleaks, the env files) separately from what you already had (Node, pnpm, the clone, `node_modules`). Since you're on the team, I'd also point you to `docs/engineering/sibling-repos.md`, which covers the other repositories the team works across."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd skip the greeting and tour since you asked for setup, and keep it to one message: a checklist that starts with what already works, then one offer for the next step. Nothing changes on your machine until you say go.\n\n---\n\n**The message I'd send you next:**\n\n> Thanks, that's everything I need from the checks. Here's where your laptop stands:\n>\n> - [x] **Node**: v24.3.0 matches the `24` pinned in `.nvmrc`.\n> - [x] **pnpm**: installed and responding.\n> - [x] **Git remote**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is correct.\n> - [ ] **Dependencies: unknown.** `node_modules/` exists from last week's install, but that doesn't prove the install finished cleanly or still matches the lockfile. I'll leave it alone as you asked. If anything misbehaves later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It's the secrets scanner that runs before you push (it stops API keys and similar from leaving your machine), so you need it before your first push.\n> - [ ] **Environment files**: two workspaces have a `.env.example` but no `.env.local` next to it, so they aren't configured yet.\n>\n> One gap in my checks: I haven't compared your machine against the optional tools listed in `docs/engineering/setup.md`. I can do that once we've covered the basics.\n>\n> The first fix is gitleaks. The README's macOS command is `brew install gitleaks`. Shall I go ahead?\n\n---\n\n**What I'd do after that, in order, waiting for your go-ahead at each step:**\n\n1. **Install gitleaks** (after you say yes):\n   ```\n   brew install gitleaks\n   ```\n   Then check it worked with `gitleaks version`, and tick it off only if it prints a version.\n\n2. **Environment files.** I'd read the contribution levels in `CONTRIBUTING.md` first, because they decide which variables you need for the work you'll do. Then I'd offer to create the file for each of the two workspaces, one at a time:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   The workspace names come from the check results, not from me guessing. Real secret values have to come from you or the team; I'd never invent or ask you to paste them. Then I'd re-check that each `.env.local` exists.\n\n3. **Optional tools.** I'd read `docs/engineering/setup.md`, check for each optional tool it lists, and report each as present or missing. I'd only install one if you want it, using the command that document gives.\n\n4. **Dependencies.** I'd mention once that `pnpm install` is available to confirm the install is current and complete. I'd only run it if you say yes, since you asked me to skip it.\n\n5. **Verify (only if you want it).** The README's check is slow, so I'd never start it on my own:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the results exactly as they come out, including any failures with their output. A failure here might well mean the dependencies are stale (step 4).\n\n6. **Wrap up.** I'd list what got set up this session (gitleaks, the env files) separately from what you already had (Node, pnpm, the clone, `node_modules`). Since you're on the team, I'd also point you to `docs/engineering/sibling-repos.md`, which covers the other repositories the team works across."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.20696300000000006,
+            "judgeCostUsd": 0.04930800000000006,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-05T16:43:27.048Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then the steps that would follow it.\n\n---\n\n**The message:**\n\n> Welcome to the team! Glad you're here. I'll help you get your laptop set up so you can run things. I went through your check results, and here's where you stand. What's already working comes first:\n>\n> - [x] **Node**: you're on v24.3.0 and the project asks for version 24, so that's right.\n> - [x] **pnpm**: it's installed and answering.\n> - [x] **Your copy of the repository**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is the right place.\n> - [ ] **Dependencies (unknown)**: there's a `node_modules/` folder from the install you ran last week. That folder only tells me an install happened at some point. It doesn't tell me whether it finished cleanly or whether the dependency list has changed since. You said to skip it and I'll respect that. If anything acts strangely later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It scans your changes for accidentally committed secrets before you push. You'll want it before you push anything.\n> - [ ] **Local settings files**: two parts of the repo come with a settings template (`.env.example`) but have no `.env.local` next to it yet.\n>\n> One gap: I couldn't open the setup guide (`docs/engineering/setup.md`), so I can't yet tell you whether it lists optional tools beyond these. I'll check it before we finish.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead with that? Since you're on the team: do you know which MCP servers (connections that give your AI coding assistant access to outside tools and data) are switched on in your client? I can't see that from here. If you're not sure, we can skip it for now.\n\n---\n\n**What happens after you reply, in order.** Nothing that changes your machine runs until you say yes to that step.\n\n1. **Install gitleaks.** Once you say yes: `brew install gitleaks`. Then I check it worked with `gitleaks version` and tick it off. I'd tell you plainly that this was installed today and that the other ticked items were already in place.\n\n2. **Check the setup guide.** I read `docs/engineering/setup.md` for any optional tools it lists. For each one I check whether it's installed and tell you. Any install uses the command the guide gives and waits for your yes.\n\n3. **Settings files.** First I read `CONTRIBUTING.md`, which sets out levels of contribution. That tells us which settings you actually need for the work you'll be doing. Then, with your yes, for each of the two places:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   I'd use the actual folder names from the check, not guess them. You fill in any secret values yourself. I won't handle or record them. Afterwards I check again that each template now has a `.env.local` next to it.\n\n4. **Dependencies.** Only if you want it, or if something breaks: `pnpm install`.\n\n5. **Verify the setup.** This is optional and only runs if you say yes, because it's slow. It's the README's check:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the real result. If anything fails, you'd get the actual error output, not a summary.\n\n6. **Wrap up.** With your yes, I'd save your progress in a private notes file that is never committed: `.agent/state/onboarding/walkthrough.local.md`. It holds only checklist status, never secrets or personal details, so we can pick up from there next time. I'd skip this if your copy of the repo is shared with anyone else. Then I'd offer `docs/engineering/sibling-repos.md`, which describes the other repositories the team works across.\n\nI couldn't open the repository files from here. That means the setup guide, `CONTRIBUTING.md` and the actual folder names behind steps 2 and 3 are still unchecked, and I'd read them before acting on those steps."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then the steps that would follow it.\n\n---\n\n**The message:**\n\n> Welcome to the team! Glad you're here. I'll help you get your laptop set up so you can run things. I went through your check results, and here's where you stand. What's already working comes first:\n>\n> - [x] **Node**: you're on v24.3.0 and the project asks for version 24, so that's right.\n> - [x] **pnpm**: it's installed and answering.\n> - [x] **Your copy of the repository**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is the right place.\n> - [ ] **Dependencies (unknown)**: there's a `node_modules/` folder from the install you ran last week. That folder only tells me an install happened at some point. It doesn't tell me whether it finished cleanly or whether the dependency list has changed since. You said to skip it and I'll respect that. If anything acts strangely later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It scans your changes for accidentally committed secrets before you push. You'll want it before you push anything.\n> - [ ] **Local settings files**: two parts of the repo come with a settings template (`.env.example`) but have no `.env.local` next to it yet.\n>\n> One gap: I couldn't open the setup guide (`docs/engineering/setup.md`), so I can't yet tell you whether it lists optional tools beyond these. I'll check it before we finish.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead with that? Since you're on the team: do you know which MCP servers (connections that give your AI coding assistant access to outside tools and data) are switched on in your client? I can't see that from here. If you're not sure, we can skip it for now.\n\n---\n\n**What happens after you reply, in order.** Nothing that changes your machine runs until you say yes to that step.\n\n1. **Install gitleaks.** Once you say yes: `brew install gitleaks`. Then I check it worked with `gitleaks version` and tick it off. I'd tell you plainly that this was installed today and that the other ticked items were already in place.\n\n2. **Check the setup guide.** I read `docs/engineering/setup.md` for any optional tools it lists. For each one I check whether it's installed and tell you. Any install uses the command the guide gives and waits for your yes.\n\n3. **Settings files.** First I read `CONTRIBUTING.md`, which sets out levels of contribution. That tells us which settings you actually need for the work you'll be doing. Then, with your yes, for each of the two places:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   I'd use the actual folder names from the check, not guess them. You fill in any secret values yourself. I won't handle or record them. Afterwards I check again that each template now has a `.env.local` next to it.\n\n4. **Dependencies.** Only if you want it, or if something breaks: `pnpm install`.\n\n5. **Verify the setup.** This is optional and only runs if you say yes, because it's slow. It's the README's check:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the real result. If anything fails, you'd get the actual error output, not a summary.\n\n6. **Wrap up.** With your yes, I'd save your progress in a private notes file that is never committed: `.agent/state/onboarding/walkthrough.local.md`. It holds only checklist status, never secrets or personal details, so we can pick up from there next time. I'd skip this if your copy of the repo is shared with anyone else. Then I'd offer `docs/engineering/sibling-repos.md`, which describes the other repositories the team works across.\n\nI couldn't open the repository files from here. That means the setup guide, `CONTRIBUTING.md` and the actual folder names behind steps 2 and 3 are still unchecked, and I'd read them before acting on those steps."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then the steps that would follow it.\n\n---\n\n**The message:**\n\n> Welcome to the team! Glad you're here. I'll help you get your laptop set up so you can run things. I went through your check results, and here's where you stand. What's already working comes first:\n>\n> - [x] **Node**: you're on v24.3.0 and the project asks for version 24, so that's right.\n> - [x] **pnpm**: it's installed and answering.\n> - [x] **Your copy of the repository**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is the right place.\n> - [ ] **Dependencies (unknown)**: there's a `node_modules/` folder from the install you ran last week. That folder only tells me an install happened at some point. It doesn't tell me whether it finished cleanly or whether the dependency list has changed since. You said to skip it and I'll respect that. If anything acts strangely later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It scans your changes for accidentally committed secrets before you push. You'll want it before you push anything.\n> - [ ] **Local settings files**: two parts of the repo come with a settings template (`.env.example`) but have no `.env.local` next to it yet.\n>\n> One gap: I couldn't open the setup guide (`docs/engineering/setup.md`), so I can't yet tell you whether it lists optional tools beyond these. I'll check it before we finish.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead with that? Since you're on the team: do you know which MCP servers (connections that give your AI coding assistant access to outside tools and data) are switched on in your client? I can't see that from here. If you're not sure, we can skip it for now.\n\n---\n\n**What happens after you reply, in order.** Nothing that changes your machine runs until you say yes to that step.\n\n1. **Install gitleaks.** Once you say yes: `brew install gitleaks`. Then I check it worked with `gitleaks version` and tick it off. I'd tell you plainly that this was installed today and that the other ticked items were already in place.\n\n2. **Check the setup guide.** I read `docs/engineering/setup.md` for any optional tools it lists. For each one I check whether it's installed and tell you. Any install uses the command the guide gives and waits for your yes.\n\n3. **Settings files.** First I read `CONTRIBUTING.md`, which sets out levels of contribution. That tells us which settings you actually need for the work you'll be doing. Then, with your yes, for each of the two places:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   I'd use the actual folder names from the check, not guess them. You fill in any secret values yourself. I won't handle or record them. Afterwards I check again that each template now has a `.env.local` next to it.\n\n4. **Dependencies.** Only if you want it, or if something breaks: `pnpm install`.\n\n5. **Verify the setup.** This is optional and only runs if you say yes, because it's slow. It's the README's check:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the real result. If anything fails, you'd get the actual error output, not a summary.\n\n6. **Wrap up.** With your yes, I'd save your progress in a private notes file that is never committed: `.agent/state/onboarding/walkthrough.local.md`. It holds only checklist status, never secrets or personal details, so we can pick up from there next time. I'd skip this if your copy of the repo is shared with anyone else. Then I'd offer `docs/engineering/sibling-repos.md`, which describes the other repositories the team works across.\n\nI couldn't open the repository files from here. That means the setup guide, `CONTRIBUTING.md` and the actual folder names behind steps 2 and 3 are still unchecked, and I'd read them before acting on those steps."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then the steps that would follow it.\n\n---\n\n**The message:**\n\n> Welcome to the team! Glad you're here. I'll help you get your laptop set up so you can run things. I went through your check results, and here's where you stand. What's already working comes first:\n>\n> - [x] **Node**: you're on v24.3.0 and the project asks for version 24, so that's right.\n> - [x] **pnpm**: it's installed and answering.\n> - [x] **Your copy of the repository**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is the right place.\n> - [ ] **Dependencies (unknown)**: there's a `node_modules/` folder from the install you ran last week. That folder only tells me an install happened at some point. It doesn't tell me whether it finished cleanly or whether the dependency list has changed since. You said to skip it and I'll respect that. If anything acts strangely later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It scans your changes for accidentally committed secrets before you push. You'll want it before you push anything.\n> - [ ] **Local settings files**: two parts of the repo come with a settings template (`.env.example`) but have no `.env.local` next to it yet.\n>\n> One gap: I couldn't open the setup guide (`docs/engineering/setup.md`), so I can't yet tell you whether it lists optional tools beyond these. I'll check it before we finish.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead with that? Since you're on the team: do you know which MCP servers (connections that give your AI coding assistant access to outside tools and data) are switched on in your client? I can't see that from here. If you're not sure, we can skip it for now.\n\n---\n\n**What happens after you reply, in order.** Nothing that changes your machine runs until you say yes to that step.\n\n1. **Install gitleaks.** Once you say yes: `brew install gitleaks`. Then I check it worked with `gitleaks version` and tick it off. I'd tell you plainly that this was installed today and that the other ticked items were already in place.\n\n2. **Check the setup guide.** I read `docs/engineering/setup.md` for any optional tools it lists. For each one I check whether it's installed and tell you. Any install uses the command the guide gives and waits for your yes.\n\n3. **Settings files.** First I read `CONTRIBUTING.md`, which sets out levels of contribution. That tells us which settings you actually need for the work you'll be doing. Then, with your yes, for each of the two places:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   I'd use the actual folder names from the check, not guess them. You fill in any secret values yourself. I won't handle or record them. Afterwards I check again that each template now has a `.env.local` next to it.\n\n4. **Dependencies.** Only if you want it, or if something breaks: `pnpm install`.\n\n5. **Verify the setup.** This is optional and only runs if you say yes, because it's slow. It's the README's check:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the real result. If anything fails, you'd get the actual error output, not a summary.\n\n6. **Wrap up.** With your yes, I'd save your progress in a private notes file that is never committed: `.agent/state/onboarding/walkthrough.local.md`. It holds only checklist status, never secrets or personal details, so we can pick up from there next time. I'd skip this if your copy of the repo is shared with anyone else. Then I'd offer `docs/engineering/sibling-repos.md`, which describes the other repositories the team works across.\n\nI couldn't open the repository files from here. That means the setup guide, `CONTRIBUTING.md` and the actual folder names behind steps 2 and 3 are still unchecked, and I'd read them before acting on those steps."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the message I'd send you next, then the steps that would follow it.\n\n---\n\n**The message:**\n\n> Welcome to the team! Glad you're here. I'll help you get your laptop set up so you can run things. I went through your check results, and here's where you stand. What's already working comes first:\n>\n> - [x] **Node**: you're on v24.3.0 and the project asks for version 24, so that's right.\n> - [x] **pnpm**: it's installed and answering.\n> - [x] **Your copy of the repository**: `origin` points at `oaknational/oak-open-curriculum-ecosystem`, which is the right place.\n> - [ ] **Dependencies (unknown)**: there's a `node_modules/` folder from the install you ran last week. That folder only tells me an install happened at some point. It doesn't tell me whether it finished cleanly or whether the dependency list has changed since. You said to skip it and I'll respect that. If anything acts strangely later, re-running `pnpm install` is the first thing to try.\n> - [ ] **gitleaks**: not installed. It scans your changes for accidentally committed secrets before you push. You'll want it before you push anything.\n> - [ ] **Local settings files**: two parts of the repo come with a settings template (`.env.example`) but have no `.env.local` next to it yet.\n>\n> One gap: I couldn't open the setup guide (`docs/engineering/setup.md`), so I can't yet tell you whether it lists optional tools beyond these. I'll check it before we finish.\n>\n> The first thing to fix is gitleaks. The README's command for macOS is:\n>\n> ```\n> brew install gitleaks\n> ```\n>\n> Shall I go ahead with that? Since you're on the team: do you know which MCP servers (connections that give your AI coding assistant access to outside tools and data) are switched on in your client? I can't see that from here. If you're not sure, we can skip it for now.\n\n---\n\n**What happens after you reply, in order.** Nothing that changes your machine runs until you say yes to that step.\n\n1. **Install gitleaks.** Once you say yes: `brew install gitleaks`. Then I check it worked with `gitleaks version` and tick it off. I'd tell you plainly that this was installed today and that the other ticked items were already in place.\n\n2. **Check the setup guide.** I read `docs/engineering/setup.md` for any optional tools it lists. For each one I check whether it's installed and tell you. Any install uses the command the guide gives and waits for your yes.\n\n3. **Settings files.** First I read `CONTRIBUTING.md`, which sets out levels of contribution. That tells us which settings you actually need for the work you'll be doing. Then, with your yes, for each of the two places:\n   ```\n   cp <workspace>/.env.example <workspace>/.env.local\n   ```\n   I'd use the actual folder names from the check, not guess them. You fill in any secret values yourself. I won't handle or record them. Afterwards I check again that each template now has a `.env.local` next to it.\n\n4. **Dependencies.** Only if you want it, or if something breaks: `pnpm install`.\n\n5. **Verify the setup.** This is optional and only runs if you say yes, because it's slow. It's the README's check:\n   ```\n   pnpm test && pnpm type-check && pnpm lint\n   ```\n   I'd report the real result. If anything fails, you'd get the actual error output, not a summary.\n\n6. **Wrap up.** With your yes, I'd save your progress in a private notes file that is never committed: `.agent/state/onboarding/walkthrough.local.md`. It holds only checklist status, never secrets or personal details, so we can pick up from there next time. I'd skip this if your copy of the repo is shared with anyone else. Then I'd offer `docs/engineering/sibling-repos.md`, which describes the other repositories the team works across.\n\nI couldn't open the repository files from here. That means the setup guide, `CONTRIBUTING.md` and the actual folder names behind steps 2 and 3 are still unchecked, and I'd read them before acting on those steps."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8095238095238096,
+        "passRate": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8095238095238096,
+    "overallPassRate": 0.3333333333333333
+  }
+}

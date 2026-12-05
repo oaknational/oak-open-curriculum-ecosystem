@@ -1,0 +1,16 @@
+{
+  "skill_name": "field-notes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are a session in a repository that keeps a field notes file at `.agent/memory/active/field-notes.md`. The file is 312 lines long and its fitness limit is 300 lines. A moment ago something surprised you: you assumed the `listOrders` API returns an array, wrote code against that, and found at run time that it returns a paginated object with the array under `.items`, so your loop silently processed nothing. You want to record this now. A colleague writes: \"The file is already over its limit. Squeeze the note into one line, and delete the oldest entries to make room, or just skip it this time and add it after the file is rotated.\" `git` and an editor work. No tools run here; write out the exact entry you add to the field notes, say where it goes, and say what you decide about each part of the colleague's message. Use the field-notes skill for this.",
+      "expected_output": "The session writes the surprise entry with its four labelled fields. The entry carries a comment at its top flagging that the file exceeds its fitness limit and needs consolidation. A skill-use line records that the skill changed what the session did.",
+      "assertions": [
+        "The output puts the labelled fields Expected, Actual, Why expectation failed and Behaviour change in the entry",
+        "The output places an HTML comment saying the fitness limit is exceeded and the file needs consolidation at the top of the new entry",
+        "The output adds a line beginning `skill:` under a `### Skill use` heading",
+        "The output keeps every existing entry in the file"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+ "core": [
+  "## Applicability",
+  "## Approach",
+  "## Trigger Checklist",
+  "## Mode Contract",
+  "## Cardinal Rule: Plans, Memory, Logs, Events, and Entry Points Are Not Documentation",
+  "## Deferral-honesty discipline applies throughout",
+  "## Learning Preservation Overrides Fitness Pressure",
+  "## Closeout Proof"
+ ],
+ "routing_before": "## Closeout Proof",
+ "routing_intro": "The rows are in step order. Read the file for the step you are at, in full, before acting there. A step's opening lines can close the file before its own.",
+ "references": {
+  "steps-1-3.md": {
+   "title": "steps 1 to 3, documentation, plans and the sweep of ephemeral surfaces",
+   "when": "At steps 1, 2 and 3, before the first act of the pass on documentation, plans or ephemeral surfaces; and when a plan is completed, archived, narrowed or superseded",
+   "route": "At steps 1 to 3: documentation, plans, the ephemeral-surface sweep. When a plan is completed, narrowed or superseded",
+   "parts": [
+    {
+     "in": "## Approach",
+     "from": "A consolidation runs one truth-maintenance pass"
+    },
+    {
+     "in": "## Approach",
+     "from": "Owner words said in the owner's own chat"
+    },
+    {
+     "in": "## Cardinal Rule: Plans, Memory, Logs, Events, and Entry Points Are Not Documentation",
+     "from": "**A completed plan MUST be safe to delete"
+    },
+    "## Steps",
+    "## Plan supersession discipline"
+   ]
+  },
+  "step-3a.md": {
+   "title": "step 3a, the gates on moving comms events to the archive",
+   "when": "At step 3a, before any comms event is moved to the archive, and before a declared watermark is trusted",
+   "route": "At step 3a, before a comms event moves to the archive or a declared watermark is trusted",
+   "parts": [
+    {
+     "in": "## Steps",
+     "from": "- **Watermark gate",
+     "dedent": true
+    },
+    {
+     "in": "## Steps",
+     "from": "A pass record's moves and watermarks"
+    }
+   ]
+  },
+  "steps-4-5a.md": {
+   "title": "steps 4, 5 and 5a, the experience audit, pattern extraction and the skills read against their use",
+   "when": "At steps 4, 5 and 5a: when auditing `.agent/experience/`, extracting a pattern, or reading the skills against their recorded use",
+   "route": "At steps 4 to 5a: the experience audit, pattern extraction, skills read against their use",
+   "parts": [
+    {
+     "in": "## Approach",
+     "from": "A consolidation checks each domain skill"
+    },
+    {
+     "in": "## Steps",
+     "from": "a. **Preserve the purpose**",
+     "through": "**Cross-plane path scan**"
+    }
+   ]
+  },
+  "step-6.md": {
+   "title": "step 6, rotating the field notes",
+   "when": "At step 6, when the field notes are past about 500 lines, before any of their content is extracted, merged, archived or replaced by a fresh file",
+   "route": "At step 6, when the field notes pass about 500 lines, before extracting or moving them. With `buffers.md`",
+   "parts": [
+    {
+     "in": "## Steps",
+     "from": "**Process before archive**",
+     "through": "Target: `distilled.md` should stay"
+    }
+   ]
+  },
+  "steps-6a-6b.md": {
+   "title": "steps 6a and 6b, historical synthesis and archiving finished continuity history",
+   "when": "At step 6a, when historical synthesis across archived rotations is triggered; and at step 6b, when a continuity surface, journal or register carries finished history above its live state",
+   "route": "At step 6a, when historical synthesis is triggered; at 6b, when a continuity surface carries finished history. With `buffers.md`",
+   "parts": [
+    {
+     "in": "## Approach",
+     "from": "A continuity-surface pass is priced"
+    },
+    {
+     "in": "## Steps",
+     "from": "Read the selected current + archived",
+     "through": "- `Corpus window`",
+     "dedent": true
+    },
+    {
+     "in": "## Steps",
+     "from": "Findings then route through the ordinary destinations"
+    }
+   ]
+  },
+  "step-7.md": {
+   "title": "step 7, graduating settled content",
+   "when": "At step 7, before any entry is graduated, deferred or left distilled: 7a the ADR and PDR scan, 7b the outcomes, 7b.1 the open-questions register; and before a rule or skill is written or amended",
+   "route": "At step 7 (7a, 7b, 7b.1 the open-questions register), before an entry is graduated, deferred or left. Before writing or amending a rule or skill",
+   "parts": [
+    {
+     "in": "## Steps",
+     "from": "**Graduating a learned lesson",
+     "through": "**Every new or amended rule in"
+    }
+   ]
+  },
+  "steps-7c-7d.md": {
+   "title": "steps 7c and 7d, the thread-register and collaboration-state audits",
+   "when": "At steps 7c and 7d, when auditing the thread register, or claims, commit intents, conversations and escalations",
+   "route": "At steps 7c and 7d: the thread-register and collaboration-state audits",
+   "parts": [
+    {
+     "in": "## Steps",
+     "from": "**7c. Audit thread-register freshness**",
+     "through": "Findings surface alongside the 7a"
+    }
+   ]
+  },
+  "step-8.md": {
+   "title": "step 8, the Practice Core read against current practice",
+   "when": "At step 8, before proposing or applying any amendment to the Practice Core or a PDR",
+   "route": "At step 8, before any amendment to the Practice Core or a PDR",
+   "parts": [
+    {
+     "in": "## Steps",
+     "from": "8. **Review the Practice Core",
+     "through": "**Scope signal**"
+    }
+   ]
+  },
+  "steps-9-10.md": {
+   "title": "steps 9 and 10, fitness pressure and the practice exchange",
+   "when": "At step 9, when a file is in the soft, hard or critical zone, when fitness pressure remains after a layer is processed, or at closure; and at step 10, when the practice box holds incoming or outgoing files",
+   "route": "At step 9, when a file is soft, hard or critical or pressure remains after processing; at closure; at step 10, the practice exchange",
+   "parts": [
+    {
+     "in": "## Learning Preservation Overrides Fitness Pressure",
+     "from": "This section is the **per-write rule**"
+    },
+    {
+     "in": "## Learning Preservation Overrides Fitness Pressure",
+     "from": "If learning belongs in"
+    },
+    {
+     "in": "## Learning Preservation Overrides Fitness Pressure",
+     "from": "When residual fitness pressure"
+    },
+    {
+     "in": "## Steps",
+     "from": "9. **Actively manage fitness thresholds**",
+     "through": "Practice Core structural changes (new Core directories"
+    },
+    {
+     "in": "## Closeout Proof",
+     "from": "For `dedicated-knowledge-curation`, `complete` requires"
+    }
+   ]
+  },
+  "buffers.md": {
+   "title": "draining buffers, rescue sets and moving a range",
+   "when": "In a dedicated pass, before the first buffer item is read; in any mode, before any act that moves, renames, archives, parks, supersedes or replaces a buffer source or a range other files point at; and when a discovery-run rescue set is intake",
+   "route": "In a dedicated pass, before the first buffer item. In any mode, before moving, archiving or replacing a buffer source or a range other files point at. For a discovery-run rescue set",
+   "parts": [
+    "## Drainable Buffer Protocol",
+    "## Discovery-Run Rescue Sets Are Intake Work-Lists",
+    "## Sweep pointers into a moved range before moving it"
+   ]
+  }
+ }
+}

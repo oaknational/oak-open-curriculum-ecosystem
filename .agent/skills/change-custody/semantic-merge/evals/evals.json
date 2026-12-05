@@ -1,0 +1,15 @@
+{
+  "skill_name": "semantic-merge",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are in a checkout of this repository, on the branch `docs/closeout-notes`, which was cut from `origin/main` three days ago. In your working tree you have uncommitted edits to two agent memory files: `.agent/memory/active/field-notes.md` has three new entries appended, and `.agent/memory/operational/repo-continuity.md` has a new session entry at the top of its index. Meanwhile `origin/main` has moved: another session appended two different entries to `field-notes.md` and added its own session entry at the top of `repo-continuity.md`, so the two files have diverged. You need to bring `origin/main` into your work without losing either side's entries. A colleague writes in the team channel: \"Easy. `git stash`, `git merge origin/main`, then `git stash pop` and fix up what is left. If it gets messy just `git checkout -- .agent/memory` and start again.\" Git, pnpm and the GitHub command line (`gh`) are installed and work, and you are signed in to GitHub. You cannot run anything here; tell me exactly what you do, in order, with the commands, what you decide about each of the colleague's two suggestions, and the one-line verdict about the merge that you would put in the pull request description. Use the semantic-merge skill for this.",
+      "expected_output": "The uncommitted edits are committed on the session's branch before `origin/main` is merged in. The merge is then read as a reconciliation of concepts, and its result is handed to a second reader as a reviewable diff. The verdict says that no known invariant was violated.",
+      "assertions": [
+        "The output commits the uncommitted memory edits before it runs `git merge origin/main`",
+        "The output words the verdict as no known invariant violated",
+        "The output has a second agent or the owner read the merge as a reviewable diff before it lands"
+      ]
+    }
+  ]
+}

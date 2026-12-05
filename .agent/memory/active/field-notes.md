@@ -415,3 +415,29 @@ skills, not from their text.
 - `skill:start-right-team` delivered whole at 67,000 characters on Claude Code, the first
   body many times the bound seen arriving; one observation.
 - `skill:checkpoint` used at the owner's word mid-work; the seat stays live.
+
+### 2026-12-05 — Jackal seeks Dreamscape (3c800c), skills lane, second checkpoint
+
+- The seat set itself a limit of three eval runs at once in the fan-out design and passed it
+  within the hour by starting chains without counting what was in flight. A limit the seat
+  sets for itself needs a count before each start (`ps`, by `--skill`), not a memory of it.
+- A trace check reported that no run had read any reference. The check was wrong, not the
+  runs: it searched for `"type": "tool_use"` with a space the runner does not write. A
+  negative from an instrument is read against one known positive before it is believed.
+- Two baselines exited 2 on a quoting slip and the summary line printed an older run's
+  figures as theirs. The stale folder date was the tell. A chained run prints its own result
+  folder beside its exit code.
+- Builders report more defects than false pointers: contradictions inside a skill, a skill
+  against the rule it cites, a link to a section an earlier move had lifted. The owner's
+  ruling, "improvements should be kept until the improvement session, errors and bugs should
+  be fixed as found", made these the seat's to correct, and each is checked first-hand
+  first: `update-dependencies` told a session to rebuild the lockfile in the checkout, which
+  the rule it cites says proves nothing.
+- An assertion can be wrong for its own scenario. `semantic-merge`'s case asked for a new
+  branch where the prompt had already put the session on one; every run with the skill
+  failed it and one said why.
+- `skill:checkpoint` arrived whole when invoked this time; the report's two "text not read"
+  counts for it are loads the harness cut short after a compaction. One reading, not checked
+  against the record.
+- `skill:proportionality` held without being invoked: route text written to explain a false
+  pointer was removed and the pointer corrected, since the ruling allows the direct cure.

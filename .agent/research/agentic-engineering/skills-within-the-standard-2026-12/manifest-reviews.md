@@ -69,3 +69,94 @@ What the gate measured for the second wave: a large move's builder 184,000 token
 session model; a mid move's 94,000 on the middle tier; four small cases in one batch
 100,000. Three of the six cases needed their prompt to ask for the skill by name, and three
 had an assertion the judge misread until it was cut to one plain fact.
+
+## Second wave
+
+State at the checkpoint of 2026-12-05. "Before" is the one-file text, three runs an arm;
+"after" is the moved text, three runs with the skill. Figures are runs passed by an
+assertion.
+
+### `under-the-hood` (moved)
+
+- Core 13,725 characters, six references. Route text a builder wrote to explain three
+  pointers was removed and the pointers corrected in the text ("documents mapped below",
+  "Each repo-intent document below", "the read-only probes", and two in the references).
+  "Both must hold" headed six bullets and now reads "All of these hold".
+- Not corrected, as judgement and not error: `setup` listed under `modes_used` while the
+  skill names three modes; no check before the person steers against the state file read on
+  re-entry; `corepack enable` named as a state-changing step.
+
+| Assertion (case 2) | Before, with | Before, without | After, with |
+| --- | --- | --- | --- |
+| 1 (aimed, setup probes) | 3 | 0 | 3 |
+| 2 (aimed, setup probes) | 3 | 0 | 3 |
+| 3 | 1 | 0 | 1 |
+| 4 | 3 | 2 | 3 |
+
+  All three runs after read `setup-probes.md`. No loss.
+
+### `coordination-fold` (moved)
+
+- Core 11,345 characters, one new reference (`ceremony.md`, 12,959) beside the existing
+  `cutting-the-branch.md`. Every fold reads both, about 24,300 by the counting rule: over,
+  and stated in the pull request.
+- Corrected: two links to `pr-lifecycle` Phase 2, which the earlier move put in
+  `phase-2-description.md`; the cut recipe's link to step 9, now `ceremony.md`.
+- Not corrected: the preconditions and the ceremony both have an item numbered 3, and other
+  files cite the step numbers; renumbering is a change across the estate, for the
+  improvement session. "(rule Action 3)" is right: it is the rule's third action.
+- Before: with 2 of 3 runs (expected outcome failed once), without 0 of 3 (assertions 1 and
+  3 in every run, 4 in two). After: with 2 of 3 (expected outcome failed once, every
+  assertion passed in every run); all three runs read `ceremony.md` and
+  `cutting-the-branch.md`. No loss.
+
+### `update-dependencies` (moved)
+
+- Core 13,788 characters, three new references. Every pull request reads
+  `verification-tail.md`: over by the counting rule, and stated in the pull request.
+- Corrected, an error against the rule the text cites: the rebuild check told a session to
+  delete the lockfile and install in the checkout, and
+  `lockfile-rebuild-survivability` says a rebuild beside `node_modules` writes the old
+  lockfile back and proves nothing. The paragraph now sends the session to the rule's own
+  cold block. Four pointers corrected.
+- Case: assertion 3 asked for an unconditional "preventative" where the scenario cannot say
+  which branch holds; reworded to the conditional the answers give. Before: assertions 1 and
+  2 (aimed) 3 with, 0 without. After: assertions 1, 2 and 4 pass in every run and all three
+  runs read `verification-tail.md`: no loss. Assertion 3 still fails in every run after its
+  rewording, as it did before the move in both arms; it is read again before the pull
+  request is marked ready.
+- Not corrected: Dependabot "structurally unmergeable" against the build-system page's
+  "still unestablished here"; "two outcomes" before four behaviours; a sentence without a
+  verb. Each needs the owner's or the improvement session's reading.
+
+### `semantic-merge` (moved; after-run not yet started)
+
+- Core 13,956 characters, three references. Step 6's "§Mechanics" now links the reference.
+- Case revised once: its first assertion asked for a new branch made with `git switch -c`,
+  and the prompt already puts the session on a feature branch, so every run with the skill
+  failed it. It is removed. Before, on the remaining three: commit before the merge 3 with,
+  3 without; "no known invariant violated" and the second reader 3 with, 0 without. Both
+  winning assertions rest on core text, so the after-run guards the move by its trace only.
+
+### Not yet moved
+
+| Skill | Manifest | Baseline | Next |
+| --- | --- | --- | --- |
+| `structured-inquiry` | preview 3, core 13,869 | case 44: assertions 1, 2 and 4 at 3 with, 0 without; assertion 5 fails in every run of both arms | read assertion 5; move; point at the place steps 4, 6 and 7 left |
+| `plan` | preview 2, core 13,965 | not run: the suite's case 4 expects `user-value`, so the run needs `--also .agent/skills/planning/user-value=oak-user-value` | baseline; add the two lifted rules with no row to the route text; move |
+| `inter-practice-collaboration` | preview 2 | case revised after a weak first baseline (2 of 3 against 1 of 3); new baseline owed | baseline; move |
+| `checkpoint` | preview 4, core 13,979 | case 2: every assertion passes with the skill and the expected outcome fails in every run; without, assertions 3 and 5 fail in every run | read the expected outcome; move |
+| `graduate` | preview 3, core 13,922 | refused by the runner: `checkpoint/references/session-handoff.md` links `RULES_INDEX.md`, which resolves inside the references folder and is absent | correct that link (an error found, not yet checked first-hand); baseline; four inbound anchors to re-point by hand; lint risk on indented openings |
+
+### First cases for skills that are not moved (second wave)
+
+| Skill | With | Without | Reading |
+| --- | --- | --- | --- |
+| `update-bulk-download-schema` | 2 of 3 runs | 0 of 3, all four assertions | lands |
+| `complex-merge` | 3 of 3 | 0 of 3, three assertions | lands |
+| `ticket-management` | 2 of 3 | 0 of 3 | lands |
+| `comms-channels` | 1 of 3: expected outcome failed twice, every assertion passed | assertion 3 in every run | read the expected outcome |
+| `update-upstream-api-spec` | assertion 3 failed in every run | 0 of 3 | assertion 3 reworded; rerun owed |
+| `field-notes` | assertion 3 failed in every run | 0 of 3 | revised (a hard-coded line count); rerun owed |
+| `cricket` | 3 of 3 | 2 of 3 | does not separate; revised; rerun owed |
+| `visual-verification` | 0 of 3: assertion 1 twice, expected outcome three times | 0 of 3, assertions 2 to 4 in every run | read assertion 1 and the expected outcome |
