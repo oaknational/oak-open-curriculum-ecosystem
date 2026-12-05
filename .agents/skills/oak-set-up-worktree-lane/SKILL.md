@@ -35,6 +35,16 @@ Not for: switching branches in place; the session-level residency switch on its 
 (`EnterWorktree` — step 4 here); disposing of a finished worktree (that is
 `worktree-hygiene` §6).
 
+## Where the rest is
+
+Three situations have their own file. When one applies, read its file in full before you act.
+
+| Read | When |
+| --- | --- |
+| [`references/chatgpt-work.md`](../../../.agent/skills/set-up-worktree-lane/references/chatgpt-work.md) | When step 0 selects the ChatGPT Work profile, before step 1. Steps 4, 5 and 6 carry no marker for it: this file holds what replaces the entry at step 4, the narrower checks at step 5, and the `HUSKY=0`, draft-PR and CI route step 0 places in step 6 |
+| [`references/vocabulary-push.md`](../../../.agent/skills/set-up-worktree-lane/references/vocabulary-push.md) | Before any push, the first at step 6 included, that changes a vocabulary, an order or a bound: a renamed term, a re-sequenced step or a re-scoped rule |
+| [`references/failure-shapes.md`](../../../.agent/skills/set-up-worktree-lane/references/failure-shapes.md) | When a commit, push or pnpm command fails in the worktree and the change does not explain it, before changing an environment variable, purging `node_modules` or retrying under `CI=true`: the `PNPM_HOME` rule and the store-path check are here. Also when a worktree's commits show no matching GitHub user |
+
 ## The procedure
 
 ### 0. Classify the host before setup
@@ -166,9 +176,6 @@ vintage stays honest.
 
 ### 4. Establish residency — or decide not to enter
 
-In detected ChatGPT Work cloud, operate through the tool's explicit `workdir`
-or absolute paths. Do not invoke Claude's `EnterWorktree`; continue at step 5.
-
 Issue `EnterWorktree` with the path. The platform prompts the human only for a path
 outside `.claude/worktrees/` ([Claude Code worktrees documentation](https://code.claude.com/docs/en/worktrees),
 since v2.1.206), so a lane cut at step 1 enters without a prompt whether or not the
@@ -189,11 +196,6 @@ The arm shapes and the guard's checks are in
 
 ### 5. Verify before trusting it
 
-In the ChatGPT Work cloud profile, verify only the branch, explicit base,
-story-only diff, exact changed-file set and static file/link invariants. The
-identity and attribution rows below belong to the standard profile, and no
-local runtime or full-gate claim is made.
-
 | Check | Command | Expected |
 | --- | --- | --- |
 | Identity resolves in the worktree | `git -C <path> config user.name` and `git -C <path> config user.email` | the primary's name and address |
@@ -213,55 +215,6 @@ commit (`worktree-hygiene` §1). Push from the worktree, not the principal — t
 hooks gate the whole tree, so one seat's dirty file blocks every seat — and give the
 push a **600s timeout**, because the 120s default kills the hook suite mid-run and
 leaves an ambiguous write.
-
-Before any push that changes a vocabulary, an order or a bound — a renamed term, a
-re-sequenced step, a re-scoped rule — read every surface that carries it (the touched
-files' siblings, the rules and skills they cite, the adapters and index rows) and cure
-them in the same push; derive the terms from the change's own before→after words,
-never from a reviewer's. This is the review-round tally instrument's practice half:
-its absence cost one records PR eight rounds (2026-09-08), each round the next
-surface the reviewer sampled.
-
-In a detected ChatGPT Work cloud session, use `HUSKY=0` for any local git
-commit or push and the configured default credential; when shell transport has
-no configured credential, use the already-authenticated GitHub connector. Open
-the draft PR immediately and treat only a concluded `run-quality-gates` check
-on that head as execution evidence. Static inspection is reported separately,
-never as a local-gate result.
-
-## Failure shapes this procedure exists to prevent
-
-- **Attribution that resolves to nobody** (2026-08-04). The shared config carried the
-  app id in the commit email, and worktree-scoped copies masked the fault unevenly —
-  some worktrees right, the rest broken, with no surface reporting the split. It
-  surfaced only as a Vercel deployment warning — "Invalid git email address / No
-  matching user / Vercel Account: Unavailable" — days after the drift. The cure is
-  structural and now doctrine: one copy in the shared config, so a correction cannot
-  be half-applied. Ticket MCP-490 tracks making the check mechanical.
-- **The contaminated base** (PR #673). Fresh-mode branch creation from the
-  principal's HEAD; the lane PR carried coordination commits; cost a close-recreate.
-- **The gate that blames the wrong thing** (2026-08-04). A hook's *nested* pnpm call
-  can fail for an environment reason while the pre-commit gate reports "formatting
-  issues" for a checker that never ran. If a gate blames formatting on a file you have
-  just formatted, read the gate's own output before believing it. One such reason: an
-  inherited `COREPACK_ROOT` makes a standalone pnpm on `PATH` refuse the
-  `packageManager` pin with `ERR_PNPM_BAD_PM_VERSION`; the cure is the operator's
-  ([`shell-and-tooling-gotchas.md`](../../../.agent/reference/shell-and-tooling-gotchas.md)).
-  **Never re-point `PNPM_HOME` to make the gate run** — pnpm derives its store root
-  from `PNPM_HOME` (`pnpm store path` proves it), so a re-pointed value silently
-  creates a second store and rebinds every tree it installs into; every default-env
-  pnpm run in such a tree then demands a destructive modules purge
-  (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`), and auto-confirming that with
-  `CI=true` is a bypass (owner ruling 2026-08-04). The same error appeared with
-  `PNPM_HOME` correct in a worktree another seat had installed (2026-09-24);
-  the seat cleared it with that bypass before its first commit, which is
-  recorded here as evidence that the cause is still open, never as the
-  cure: read `pnpm store path` in the new tree and the primary, and surface a
-  difference before any purge. A wrong `PNPM_HOME` is an
-  environment misconfiguration: surface it to the owner and fix the value itself;
-  worked instance 2026-08-04 (two trees rebound to an accidental
-  `$PNPM_HOME/store`, a fleet-wide write freeze, and a two-workaround stack that
-  each hid the other's cause).
 
 ## Related surfaces
 

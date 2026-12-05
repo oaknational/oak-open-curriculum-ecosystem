@@ -1,0 +1,107 @@
+# Brief for a builder: one skill's manifest and one eval case
+
+This is the brief given to each agent that prepares a skill's move. `<skill>` is the skill's
+folder under `.agent/skills/` and `<name>` its name. The seat that launches the builder
+fills both in and applies the move itself; a builder never does.
+
+## What you are doing
+
+You are helping restructure one agent skill so its main file fits a size limit, without
+rewording it. You write two files and a short report. You do NOT apply the restructure.
+
+The limit: `SKILL-CANONICAL.md` under 500 lines, and a body (frontmatter excluded) of at
+most 14,000 characters.
+
+## Background
+
+A skill's main file is what a session keeps after its context is compacted (about the first
+5,000 tokens). So the main file ("the core") must hold what EVERY use of the skill needs.
+Text needed only at one step, in one situation, or as history or a worked instance moves to
+files under the skill's own `references/` folder. The core gets a table that names each
+reference and WHEN to read it.
+
+Text is moved, never reworded. A script does the move from a manifest you write:
+
+- Script: `split_skill.py.txt` in this folder. Its docstring is the manifest format. A part
+  is a whole `## ` section, a subsection named by its heading, or a run of whole paragraphs
+  named by the first words of its first and last paragraphs.
+- Worked manifests: `set-up-worktree-lane-manifest.json` (parts inside a procedure) and
+  `pr-lifecycle-manifest.json` (whole sections; it uses the older key `sections`).
+
+What went wrong the first time this was done (`pr-lifecycle`): nothing was lost, but
+sessions scored worse afterwards, because a requirement needed at one moment had landed in a
+file the routing table did not send them to at that moment. A session opens the file for the
+point it is at and no other. So:
+
+1. A rule that applies at every step stays in the core.
+2. Each reference's `when` names a moment a session can recognise from where it is in the
+   work ("At step 4, before creating the branch", "When the install fails"). Never "at every
+   use", never "for background".
+3. If a requirement in one file is also needed at the moment for another, say so in the
+   `route` text (the table row), which may be longer than `when`. The table's text counts
+   against the limit.
+4. Lifting a paragraph out of a numbered procedure leaves no marker at that point; only the
+   table says it exists. Prefer lifting worked instances, history, dated owner quotes and
+   failure catalogues over lifting steps a session must do.
+5. A part is whole paragraphs. A bullet list with no blank lines between its items, or a
+   paragraph that mixes a rule with its history, cannot be divided; leave it where the rule
+   is needed.
+6. Read each lifted part for words that point at its old surroundings ("the rows below",
+   "this step", "as above"). If the pointer would mislead in the new file, leave the part in
+   the core or say in the `route` text what it refers to.
+7. If the skill already has a `references/` folder, choose file names that are not in it.
+
+## Deliverable 1: the manifest
+
+Write `<skill>-manifest.json` in this folder. Check it with a dry run, which prints sizes
+and changes nothing (never pass `--write`):
+
+`python3 <this folder>/split_skill.py.txt .agent/skills/<skill> <this folder>/<skill>-manifest.json`
+
+It must print `conserved: True` and `inside both limits: True`. A core just under the limit
+that keeps every every-use rule is better than a small one that hides a rule. If what every
+use needs is itself over 14,000 characters, stop and report the number; do not force it.
+
+## Deliverable 2: one eval case
+
+Write or extend `.agent/skills/<skill>/evals/evals.json` with ONE behaviour case aimed at
+text your manifest moves. If the file exists, add your case with the next free id and
+change nothing else in it; if an existing case already depends on text you move, name it in
+your report and add none. Format: `.agent/skills/set-up-worktree-lane/evals/evals.json`.
+What was learned about writing cases: `.agent/skills/change-custody/pr-lifecycle/evals/README.md`.
+
+How a case is run: a fresh session in an EMPTY workspace, once with this skill loaded and
+once without. There is no repository, no git history and no installed tooling there. A
+judge model checks each assertion against the session's final answer only.
+
+- The prompt carries the whole scenario in words. Say plainly what exists and works (for
+  example "this repository's `agent-tools` CLI is installed"), or the session hedges.
+- Ask what the session would do, with exact commands or decisions; it cannot do it there.
+- 3 to 5 assertions. Each states ONE positive, checkable fact about the answer. No
+  negations ("does not...") and no conditionals ("if X then Y"): the judge misreads both.
+- At least two assertions depend on text your manifest MOVES to a reference, so that a run
+  after the move shows a session still finds it. One assertion depends on text that stays.
+- The case tests something this skill supplies that a capable session would not do by
+  default. Good general practice passes without the skill and proves nothing.
+
+## Rules
+
+- Do not edit `SKILL-CANONICAL.md` or any other existing file except `evals.json` as above.
+  Do not run the script with `--write`. Do not run any eval. Do not commit, stage or push.
+  Create no other file.
+- Read the skill in full before deciding anything.
+
+## Report (final message, under 400 words)
+
+1. The dry run's two printed lines.
+2. A table: each reference file, what it holds, its `when`, and one line on why no use needs
+   it outside that moment.
+3. What you left in the core only because moving it would risk a session missing it.
+4. The case in one sentence, and which assertions depend on which reference.
+5. Any prose pointer left dangling, and anything that got in your way.
+
+## For a small skill that is not being moved
+
+Only deliverable 2 applies, and there is no manifest. The case tests something the skill
+supplies that a capable session would not do by default; every other rule for a case above
+holds. The report is items 4 and 5.

@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-05T15:28:10.298Z",
+  "repo_head": "46ddbfcd052b3785435dcbbe6ac19a43640f745a",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-set-up-worktree-lane",
+  "canonical_dir": ".agent/skills/set-up-worktree-lane",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "16e234b697042b381011bad94251e879c3627242"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "7f947b979fb0367cfa03a4ad62f1f006c4e810de"
+    },
+    {
+      "path": "references/chatgpt-work.md",
+      "blob": "ad2c2cf6cd9a44a795e8228dc601509bc1134721"
+    },
+    {
+      "path": "references/failure-shapes.md",
+      "blob": "238c2e8a63e5872a41a629deb4b38fa54b53d1a0"
+    },
+    {
+      "path": "references/vocabulary-push.md",
+      "blob": "a5f516322a89fe8153bdc52f2e5394d0286525c3"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "e5713ab68432a07ae4acb769bd06b31bcd441b52"
+    },
+    {
+      "path": "references/chatgpt-work.md",
+      "blob": "577fc5aec731ac8074465afe2fcfedf40479ba48"
+    },
+    {
+      "path": "references/failure-shapes.md",
+      "blob": "5f207d94ad681b111c9b16dff47992e64cbd37f1"
+    },
+    {
+      "path": "references/vocabulary-push.md",
+      "blob": "69531266fc3e15c469c943342ff38a07bf2064ef"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/cloud-environment-routing.md",
+      "blob": "835e535346478ac73d849f2537b988cfa90a7771"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4",
+        "--judge-model",
+        "sonnet"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.8081334,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [],
+      "notes": []
+    }
+  ]
+}
