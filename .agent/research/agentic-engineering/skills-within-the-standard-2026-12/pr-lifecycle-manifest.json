@@ -5,6 +5,7 @@
   "## Failure modes this skill exists to prevent (all observed)"
  ],
  "routing_before": "## Failure modes this skill exists to prevent (all observed)",
+ "routing_intro": "Each phase and the review-round state machine is a reference file. Read the one for the point you are at, in full, before acting at that point.",
  "references": {
   "phase-1-before-opening.md": {
    "title": "before opening",

@@ -390,3 +390,28 @@ skills, not from their text.
 - `skill:pr-lifecycle` missed: three pull requests were merged on a tip no reviewer had read
   after cure commits; the door allows it, and the skill's text on a fresh round was not
   opened.
+
+### 2026-12-05 — Jackal seeks Dreamscape (3c800c), skills lane, safety checkpoint
+
+- A move that rewords nothing can still lose behaviour. The plan said a script's line check
+  made an eval unnecessary; `pr-lifecycle` kept every line and fell from 13 to 8 of 18 runs.
+  The seat carried the false sentence in a ratified plan for a day after the evidence
+  existed, and found it only when asked to review the plan.
+- Two claims arrived smoothly and were wrong: "the script can do all twelve" (it moved only
+  top-level sections and named one skill) and "18 skills are inside" (it ignored the plan's
+  own counting rule). Reading the script and re-counting took ten minutes.
+- The owner corrected a scope line: moving the metacognition directive into the skill "as a
+  resource" was already decided, and the seat had filed it as later work. His reason for
+  care: "it is not a list of instructions, it is a journey that must be experienced".
+- The seat told the owner the lane claim could not be found. It had searched the lane
+  worktree; the claims file is in the primary checkout.
+- `skill:metacognition` changed: its fluency section sent the seat to read the script before
+  planning on it.
+- `skill:reason` changed: one skill end to end as a trial replaced a design agent.
+- `skill:proportionality` changed: start-right and metacognition were split from the twelve
+  mechanical moves as a different kind of work; six pull requests became two.
+- `skill:user-value` held: a first case serves the next session that changes the skill, so
+  it must run in the runner's empty workspace.
+- `skill:start-right-team` delivered whole at 67,000 characters on Claude Code, the first
+  body many times the bound seen arriving; one observation.
+- `skill:checkpoint` used at the owner's word mid-work; the seat stays live.

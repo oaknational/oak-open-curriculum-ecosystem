@@ -184,6 +184,52 @@ merge_class: index-narrative-tables
   (`SHA:fe69e32f2`, `SHA:630111535`). The last four have rows in the review-cost ledger; the fifty before
   them have none, because no reading was written when they merged.
 
+## State at the checkpoint of 2026-12-05 (the seat stays live)
+
+- Merged since the entries above: 1191 (the standard), 1192 (the Codex reader), 1193 (a judge
+  for each assertion), 1194 (the rules study, survey plan and pilot; its main read is parked)
+  and 1195 (`pr-lifecycle` restructured, with six cases and retained runs).
+- The owner's word, 2026-12-05: "plan to bring all skills inside the limits, and add at least
+  one eval case to each skill ... I think we can do it in fewer PRs". The plan node
+  `skills-within-the-standard` is amended to it on the branch `feat/skills-inside-the-limits`:
+  two pull requests. The first holds twelve moves by the script and a first case for 21
+  skills. The second holds the two skills structured by hand (`start-right` as one skill, and
+  `metacognition` holding its directive's text as a resource, at the owner's word the same
+  day), the two build checks and the delivered-whole observation.
+- The split script takes a subsection or a run of whole paragraphs as a part, raises a lifted
+  part's headings so its highest is second-level (the lint rule on heading order), and
+  reproduces `pr-lifecycle`'s committed split byte for byte from the tracked manifest.
+- The trial is `set-up-worktree-lane`. A builder wrote its manifest (core 13,972 characters,
+  three references) and one case aimed at the failure-shapes text that moves; the builder
+  used 175,000 tokens. The baseline run (three with, three without, on the one-file text) was
+  started at this checkpoint. Next, in order: read the baseline; apply the move with
+  `--write`; `pnpm skills:generate`; run the case three times with the skill; compare. A loss
+  of two or more of three runs is cured once in the routing row, then the skill leaves the
+  pull request.
+- After the trial the fan-out is priced. At the trial's rate the remaining eleven manifests
+  and thirteen small cases are near 2.5 million tokens, over the fleet rule's line, so three
+  reviewers read the design and the price goes to the owner as a question card before any
+  builder starts. The builder's brief is in this session's record; its rules are: write a
+  manifest and a case and nothing else, never apply a move, never route a reference "at every
+  use", name a moment a session can recognise in each `when`, and aim two or more assertions
+  at text that moves.
+- What the trial builder reported about the method: a part is whole paragraphs, so a bullet
+  list or a mixed paragraph cannot be divided; a lifted paragraph loses its step heading; a
+  prose pointer such as "the rows below" can dangle after a move; and the routing table's text
+  counts against the limit.
+- Eval traces are not committed from this date (an ignore line; the template says so).
+- Corrections to what the seat told the owner on 2026-12-04 and 05: the lane claim was never
+  lost, it is `1a42ed16` in the primary checkout's `active-claims.json` and is held; and 17
+  skills, not 18, were inside the limits, since `start-right-thorough` tells every use to read
+  two files of 45,000 characters.
+- Not ticketed, at the Linear rule (tickets at the owner's word): three places where the merge
+  tool differs from an owner ruling (a quota-skipped round ruled settled while the door
+  refuses; a posted subagent review ruled to serve when vendors are down; the ten-minute quiet
+  window ruled replaceable by measured state).
+- Five lane worktrees hold fully merged branches with no uncommitted work
+  (`agent-a2808df1…`, `agent-a578a30e…`, `agent-a9d6014e…`, `agent-adb15249…` and
+  `steering-survey`); retiring them by `worktree-hygiene`'s content check is owed.
+
 ## Open items the journal named, with no other home
 
 - WS6 landing legs beyond #731: the three cross-family routing edges (reason stop-gate
@@ -215,4 +261,4 @@ merge_class: index-narrative-tables
 | Agent | Platform | Model | Prefix | Role / outcome | First | Last |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
-| `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-03 |
+| `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
