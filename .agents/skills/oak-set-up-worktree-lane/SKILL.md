@@ -21,7 +21,7 @@ how residency is established), [`worktree-hygiene`](../../../.agent/rules/worktr
 committer identity rule (who commits, and under whose authority), here
 [`bot-identity-on-third-party-systems`](../../../.agent/rules/bot-identity-on-third-party-systems.md). Those rules own the doctrine and the
 reasoning; this skill owns the ordered steps and the verification, because every
-defect below was found in a worktree that satisfied each rule read separately.
+defect in `failure-shapes.md` was found in a worktree that satisfied each rule read separately.
 
 ## Use When
 

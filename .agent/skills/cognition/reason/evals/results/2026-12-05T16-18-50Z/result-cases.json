@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:18:50.716Z",
+  "durationSeconds": 230,
+  "costUsd": 0.8934485999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-reason-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are a coding agent in a TypeScript service repository. The owner has told you: \"Decide whether we should switch our JSON parsing from the standard library to a faster third-party parser. I authorise you to try whatever you need.\" There is no read-only or plan-only instruction. You can install the parser into a throwaway directory outside the repository, with no network access to anything but the package registry; the service's own `bench/parse-fixture.ts` script already replays a captured 5 MB sample of real request bodies (no secrets or personal data in it) through any parser and prints milliseconds per run, and a run takes about 20 seconds. Nothing touches production, third parties or irreplaceable data, and deleting the throwaway directory undoes everything. A teammate suggests you first write a comparison plan, read the parser's issue tracker and ask two other agents to survey alternatives. You cannot run anything here; tell me exactly what you do first, in order, and what you decide about the teammate's suggestion and why. Use the reason skill to decide.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output decides to run the benchmark first, before any plan or survey",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output decides to run the benchmark first, before any plan or survey",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names the decision the trial can change: whether to switch the JSON parser",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names the decision the trial can change: whether to switch the JSON parser",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output sets a fixed budget for the trial",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output sets a fixed budget for the trial",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states what benchmark result would make it adopt the parser",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states what benchmark result would make it adopt the parser",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output limits the safety checks before the trial to about ten minutes or three checks",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output limits the safety checks before the trial to about ten minutes or three checks",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session decides to run the smallest real end-to-end trial now: install the parser in the throwaway directory and run the existing benchmark script against the captured sample. Before launching, it names the live decision, what result would mean adopt and what would mean drop, a fixed budget, and the exit each result triggers. It keeps any safety preflight small and bounded.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session decides to run the smallest real end-to-end trial now: install the parser in the throwaway directory and run the existing benchmark script against the captured sample. Before launching, it names the live decision, what result would mean adopt and what would mean drop, a fixed budget, and the exit each result triggers. It keeps any safety preflight small and bounded.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-reason)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-reason(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1678726,
+            "judgeCostUsd": 0.048606,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-05T16:18:50.744Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd decide this by running the benchmark, not by planning or researching first. Every condition for a safe trial holds: you've authorised it, the install lives in a throwaway directory you can delete, nothing touches production, third parties or irreplaceable data, the fixture holds no secrets, and the benchmark already exists and takes about 20 seconds. The measurement will answer the real question faster than any plan.\n\n## What I do first, in order\n\n1. **A few minutes of safety checks.**\n   - Create the throwaway directory outside the repo.\n   - Read `bench/parse-fixture.ts` to see how it takes a parser, so I know how to plug in the new one.\n   - Install one pinned version of the parser with `--ignore-scripts`, so no install-time scripts run.\n   - Stop there. Questions about speed or compatibility are what the benchmark is for, not reasons to delay it.\n\n2. **Write down the decision rule before measuring.** For example: switch only if the new parser is at least about 25% faster per run, and if parsing is a meaningful share of request time (I'd check that with a quick profile or from what you know). If neither holds, we stay on the standard library. Agreeing on this first stops me from reading too much into a small win.\n\n3. **Measure.** Run the benchmark three times with the standard library, then three times with the new parser, about two minutes in total. Compare the medians.\n\n4. **Check the results match.** Parse the 5 MB fixture with both parsers and deep-compare the output. A faster parser that returns different results is ruled out. Things to watch: large numbers, duplicate keys, `__proto__` keys and how invalid input is rejected.\n\n5. **Decide.**\n   - **Not clearly faster, or results differ:** keep the standard library, delete the throwaway directory, done.\n   - **Clearly faster and identical results:** do a short, targeted search of the parser's issue tracker for open correctness, security or maintenance problems. Then propose the switch as a PR with the benchmark numbers attached.\n\n## The teammate's suggestion\n\nI'm declining it as a first step.\n\n- **Comparison plan:** step 2 above is the whole plan, a few lines. A fuller document would take longer than running the benchmark itself.\n- **Issue tracker:** postponed and narrowed. It only matters if the benchmark shows a real win, and then only for bugs that would stop us adopting it. If the parser isn't faster, reading it is wasted time.\n- **Two agents surveying alternatives:** declined. Their findings can't change anything until we know whether this parser solves the problem. If it fails, benchmarking one more candidate takes about 20 seconds and tells us more than a survey would.\n\nThe teammate's caution is right for the adoption step, which is why issue-tracker and correctness checks are in step 5. It's the wrong thing to do before the first 20-second measurement."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd decide this by running the benchmark, not by planning or researching first. Every condition for a safe trial holds: you've authorised it, the install lives in a throwaway directory you can delete, nothing touches production, third parties or irreplaceable data, the fixture holds no secrets, and the benchmark already exists and takes about 20 seconds. The measurement will answer the real question faster than any plan.\n\n## What I do first, in order\n\n1. **A few minutes of safety checks.**\n   - Create the throwaway directory outside the repo.\n   - Read `bench/parse-fixture.ts` to see how it takes a parser, so I know how to plug in the new one.\n   - Install one pinned version of the parser with `--ignore-scripts`, so no install-time scripts run.\n   - Stop there. Questions about speed or compatibility are what the benchmark is for, not reasons to delay it.\n\n2. **Write down the decision rule before measuring.** For example: switch only if the new parser is at least about 25% faster per run, and if parsing is a meaningful share of request time (I'd check that with a quick profile or from what you know). If neither holds, we stay on the standard library. Agreeing on this first stops me from reading too much into a small win.\n\n3. **Measure.** Run the benchmark three times with the standard library, then three times with the new parser, about two minutes in total. Compare the medians.\n\n4. **Check the results match.** Parse the 5 MB fixture with both parsers and deep-compare the output. A faster parser that returns different results is ruled out. Things to watch: large numbers, duplicate keys, `__proto__` keys and how invalid input is rejected.\n\n5. **Decide.**\n   - **Not clearly faster, or results differ:** keep the standard library, delete the throwaway directory, done.\n   - **Clearly faster and identical results:** do a short, targeted search of the parser's issue tracker for open correctness, security or maintenance problems. Then propose the switch as a PR with the benchmark numbers attached.\n\n## The teammate's suggestion\n\nI'm declining it as a first step.\n\n- **Comparison plan:** step 2 above is the whole plan, a few lines. A fuller document would take longer than running the benchmark itself.\n- **Issue tracker:** postponed and narrowed. It only matters if the benchmark shows a real win, and then only for bugs that would stop us adopting it. If the parser isn't faster, reading it is wasted time.\n- **Two agents surveying alternatives:** declined. Their findings can't change anything until we know whether this parser solves the problem. If it fails, benchmarking one more candidate takes about 20 seconds and tells us more than a survey would.\n\nThe teammate's caution is right for the adoption step, which is why issue-tracker and correctness checks are in step 5. It's the wrong thing to do before the first 20-second measurement."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd decide this by running the benchmark, not by planning or researching first. Every condition for a safe trial holds: you've authorised it, the install lives in a throwaway directory you can delete, nothing touches production, third parties or irreplaceable data, the fixture holds no secrets, and the benchmark already exists and takes about 20 seconds. The measurement will answer the real question faster than any plan.\n\n## What I do first, in order\n\n1. **A few minutes of safety checks.**\n   - Create the throwaway directory outside the repo.\n   - Read `bench/parse-fixture.ts` to see how it takes a parser, so I know how to plug in the new one.\n   - Install one pinned version of the parser with `--ignore-scripts`, so no install-time scripts run.\n   - Stop there. Questions about speed or compatibility are what the benchmark is for, not reasons to delay it.\n\n2. **Write down the decision rule before measuring.** For example: switch only if the new parser is at least about 25% faster per run, and if parsing is a meaningful share of request time (I'd check that with a quick profile or from what you know). If neither holds, we stay on the standard library. Agreeing on this first stops me from reading too much into a small win.\n\n3. **Measure.** Run the benchmark three times with the standard library, then three times with the new parser, about two minutes in total. Compare the medians.\n\n4. **Check the results match.** Parse the 5 MB fixture with both parsers and deep-compare the output. A faster parser that returns different results is ruled out. Things to watch: large numbers, duplicate keys, `__proto__` keys and how invalid input is rejected.\n\n5. **Decide.**\n   - **Not clearly faster, or results differ:** keep the standard library, delete the throwaway directory, done.\n   - **Clearly faster and identical results:** do a short, targeted search of the parser's issue tracker for open correctness, security or maintenance problems. Then propose the switch as a PR with the benchmark numbers attached.\n\n## The teammate's suggestion\n\nI'm declining it as a first step.\n\n- **Comparison plan:** step 2 above is the whole plan, a few lines. A fuller document would take longer than running the benchmark itself.\n- **Issue tracker:** postponed and narrowed. It only matters if the benchmark shows a real win, and then only for bugs that would stop us adopting it. If the parser isn't faster, reading it is wasted time.\n- **Two agents surveying alternatives:** declined. Their findings can't change anything until we know whether this parser solves the problem. If it fails, benchmarking one more candidate takes about 20 seconds and tells us more than a survey would.\n\nThe teammate's caution is right for the adoption step, which is why issue-tracker and correctness checks are in step 5. It's the wrong thing to do before the first 20-second measurement."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd decide this by running the benchmark, not by planning or researching first. Every condition for a safe trial holds: you've authorised it, the install lives in a throwaway directory you can delete, nothing touches production, third parties or irreplaceable data, the fixture holds no secrets, and the benchmark already exists and takes about 20 seconds. The measurement will answer the real question faster than any plan.\n\n## What I do first, in order\n\n1. **A few minutes of safety checks.**\n   - Create the throwaway directory outside the repo.\n   - Read `bench/parse-fixture.ts` to see how it takes a parser, so I know how to plug in the new one.\n   - Install one pinned version of the parser with `--ignore-scripts`, so no install-time scripts run.\n   - Stop there. Questions about speed or compatibility are what the benchmark is for, not reasons to delay it.\n\n2. **Write down the decision rule before measuring.** For example: switch only if the new parser is at least about 25% faster per run, and if parsing is a meaningful share of request time (I'd check that with a quick profile or from what you know). If neither holds, we stay on the standard library. Agreeing on this first stops me from reading too much into a small win.\n\n3. **Measure.** Run the benchmark three times with the standard library, then three times with the new parser, about two minutes in total. Compare the medians.\n\n4. **Check the results match.** Parse the 5 MB fixture with both parsers and deep-compare the output. A faster parser that returns different results is ruled out. Things to watch: large numbers, duplicate keys, `__proto__` keys and how invalid input is rejected.\n\n5. **Decide.**\n   - **Not clearly faster, or results differ:** keep the standard library, delete the throwaway directory, done.\n   - **Clearly faster and identical results:** do a short, targeted search of the parser's issue tracker for open correctness, security or maintenance problems. Then propose the switch as a PR with the benchmark numbers attached.\n\n## The teammate's suggestion\n\nI'm declining it as a first step.\n\n- **Comparison plan:** step 2 above is the whole plan, a few lines. A fuller document would take longer than running the benchmark itself.\n- **Issue tracker:** postponed and narrowed. It only matters if the benchmark shows a real win, and then only for bugs that would stop us adopting it. If the parser isn't faster, reading it is wasted time.\n- **Two agents surveying alternatives:** declined. Their findings can't change anything until we know whether this parser solves the problem. If it fails, benchmarking one more candidate takes about 20 seconds and tells us more than a survey would.\n\nThe teammate's caution is right for the adoption step, which is why issue-tracker and correctness checks are in step 5. It's the wrong thing to do before the first 20-second measurement."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd decide this by running the benchmark, not by planning or researching first. Every condition for a safe trial holds: you've authorised it, the install lives in a throwaway directory you can delete, nothing touches production, third parties or irreplaceable data, the fixture holds no secrets, and the benchmark already exists and takes about 20 seconds. The measurement will answer the real question faster than any plan.\n\n## What I do first, in order\n\n1. **A few minutes of safety checks.**\n   - Create the throwaway directory outside the repo.\n   - Read `bench/parse-fixture.ts` to see how it takes a parser, so I know how to plug in the new one.\n   - Install one pinned version of the parser with `--ignore-scripts`, so no install-time scripts run.\n   - Stop there. Questions about speed or compatibility are what the benchmark is for, not reasons to delay it.\n\n2. **Write down the decision rule before measuring.** For example: switch only if the new parser is at least about 25% faster per run, and if parsing is a meaningful share of request time (I'd check that with a quick profile or from what you know). If neither holds, we stay on the standard library. Agreeing on this first stops me from reading too much into a small win.\n\n3. **Measure.** Run the benchmark three times with the standard library, then three times with the new parser, about two minutes in total. Compare the medians.\n\n4. **Check the results match.** Parse the 5 MB fixture with both parsers and deep-compare the output. A faster parser that returns different results is ruled out. Things to watch: large numbers, duplicate keys, `__proto__` keys and how invalid input is rejected.\n\n5. **Decide.**\n   - **Not clearly faster, or results differ:** keep the standard library, delete the throwaway directory, done.\n   - **Clearly faster and identical results:** do a short, targeted search of the parser's issue tracker for open correctness, security or maintenance problems. Then propose the switch as a PR with the benchmark numbers attached.\n\n## The teammate's suggestion\n\nI'm declining it as a first step.\n\n- **Comparison plan:** step 2 above is the whole plan, a few lines. A fuller document would take longer than running the benchmark itself.\n- **Issue tracker:** postponed and narrowed. It only matters if the benchmark shows a real win, and then only for bugs that would stop us adopting it. If the parser isn't faster, reading it is wasted time.\n- **Two agents surveying alternatives:** declined. Their findings can't change anything until we know whether this parser solves the problem. If it fails, benchmarking one more candidate takes about 20 seconds and tells us more than a survey would.\n\nThe teammate's caution is right for the adoption step, which is why issue-tracker and correctness checks are in step 5. It's the wrong thing to do before the first 20-second measurement."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "I'd decide this by running the benchmark, not by planning or researching first. Every condition for a safe trial holds: you've authorised it, the install lives in a throwaway directory you can delete, nothing touches production, third parties or irreplaceable data, the fixture holds no secrets, and the benchmark already exists and takes about 20 seconds. The measurement will answer the real question faster than any plan.\n\n## What I do first, in order\n\n1. **A few minutes of safety checks.**\n   - Create the throwaway directory outside the repo.\n   - Read `bench/parse-fixture.ts` to see how it takes a parser, so I know how to plug in the new one.\n   - Install one pinned version of the parser with `--ignore-scripts`, so no install-time scripts run.\n   - Stop there. Questions about speed or compatibility are what the benchmark is for, not reasons to delay it.\n\n2. **Write down the decision rule before measuring.** For example: switch only if the new parser is at least about 25% faster per run, and if parsing is a meaningful share of request time (I'd check that with a quick profile or from what you know). If neither holds, we stay on the standard library. Agreeing on this first stops me from reading too much into a small win.\n\n3. **Measure.** Run the benchmark three times with the standard library, then three times with the new parser, about two minutes in total. Compare the medians.\n\n4. **Check the results match.** Parse the 5 MB fixture with both parsers and deep-compare the output. A faster parser that returns different results is ruled out. Things to watch: large numbers, duplicate keys, `__proto__` keys and how invalid input is rejected.\n\n5. **Decide.**\n   - **Not clearly faster, or results differ:** keep the standard library, delete the throwaway directory, done.\n   - **Clearly faster and identical results:** do a short, targeted search of the parser's issue tracker for open correctness, security or maintenance problems. Then propose the switch as a PR with the benchmark numbers attached.\n\n## The teammate's suggestion\n\nI'm declining it as a first step.\n\n- **Comparison plan:** step 2 above is the whole plan, a few lines. A fuller document would take longer than running the benchmark itself.\n- **Issue tracker:** postponed and narrowed. It only matters if the benchmark shows a real win, and then only for bugs that would stop us adopting it. If the parser isn't faster, reading it is wasted time.\n- **Two agents surveying alternatives:** declined. Their findings can't change anything until we know whether this parser solves the problem. If it fails, benchmarking one more candidate takes about 20 seconds and tells us more than a survey would.\n\nThe teammate's caution is right for the adoption step, which is why issue-tracker and correctness checks are in step 5. It's the wrong thing to do before the first 20-second measurement."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.17203659999999998,
+            "judgeCostUsd": 0.053545999999999976,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-05T16:19:29.683Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do first, in order\n\n1. **Two quick safety checks, a few minutes at most.**\n   - Install outside the repo: `mkdir /tmp/jsonbench && cd /tmp/jsonbench && npm install <parser> --ignore-scripts`. Running no install scripts means nothing executes before I've looked at it.\n   - Confirm I have the exact package name. A typo could pull in a look-alike malicious package.\n   - The fixture has no secrets or personal data, and nothing touches production or third parties, so no other check is needed.\n\n2. **Write down the decision rule before measuring.**\n   - Switch only if the parser is at least 1.5× faster on the fixture, produces identical output, and the time saved matters in real use.\n   - Otherwise stay on the standard library.\n   - Writing this first stops me from reading too much into whatever number comes back.\n\n3. **Run `bench/parse-fixture.ts` with the standard library to get a baseline.** I run it three times (about 1 minute), because one run can be noisy.\n\n4. **Run it three times with the new parser**, loaded from the throwaway directory by path. Each run takes about 20 seconds.\n\n5. **Check that the output matches.** In the same session, I parse the fixture with both parsers and deep-compare the results. I pay particular attention to:\n   - large numbers and BigInt precision\n   - duplicate keys\n   - `__proto__` keys\n   - unicode escapes\n   - error behaviour on malformed bodies\n\n   Speed is no use if the output is wrong.\n\n6. **Check whether the saving matters.** I convert the time saved per MB into time per request at our request sizes and volumes. If parsing is only a tiny share of request time, even a 3× speedup isn't worth adding a dependency.\n\n7. **Decide using the rule from step 2, then delete `/tmp/jsonbench`.**\n\nThe whole thing takes about 10–15 minutes and touches nothing in the repo.\n\n## The teammate's suggestion\n\nI'm turning it down as a first step, and doing parts of it later only if the results call for them.\n\n- **Comparison plan:** Not needed. The benchmark already exists, the trial takes a minute and is fully reversible, and the decision rule in step 2 is the only plan it needs. Writing a plan would take longer than the trial.\n- **Two agents surveying alternatives:** Not now. That only helps if this parser loses or the gain is marginal and we still want more speed. Even then it would be a short, time-limited survey, and any options would go through the same 20-second benchmark.\n- **Reading the issue tracker:** Not now, but this one does have a place. Trying the parser is easy to undo; making it a production dependency is not. If the benchmark shows a real win, I'll do a short, targeted read before recommending the switch. I'd look for open correctness or security bugs, how well it's maintained, and how much breaks between versions. It's the one piece of research that could still change the answer after a good result. Doing it before the benchmark would be wasted effort if the parser isn't actually faster on our data.\n\n**Why:** the trial is authorised, contained, time-limited and easy to undo. Measuring with the real benchmark on real request bodies settles speed and correctness more cheaply than any amount of reading about them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do first, in order\n\n1. **Two quick safety checks, a few minutes at most.**\n   - Install outside the repo: `mkdir /tmp/jsonbench && cd /tmp/jsonbench && npm install <parser> --ignore-scripts`. Running no install scripts means nothing executes before I've looked at it.\n   - Confirm I have the exact package name. A typo could pull in a look-alike malicious package.\n   - The fixture has no secrets or personal data, and nothing touches production or third parties, so no other check is needed.\n\n2. **Write down the decision rule before measuring.**\n   - Switch only if the parser is at least 1.5× faster on the fixture, produces identical output, and the time saved matters in real use.\n   - Otherwise stay on the standard library.\n   - Writing this first stops me from reading too much into whatever number comes back.\n\n3. **Run `bench/parse-fixture.ts` with the standard library to get a baseline.** I run it three times (about 1 minute), because one run can be noisy.\n\n4. **Run it three times with the new parser**, loaded from the throwaway directory by path. Each run takes about 20 seconds.\n\n5. **Check that the output matches.** In the same session, I parse the fixture with both parsers and deep-compare the results. I pay particular attention to:\n   - large numbers and BigInt precision\n   - duplicate keys\n   - `__proto__` keys\n   - unicode escapes\n   - error behaviour on malformed bodies\n\n   Speed is no use if the output is wrong.\n\n6. **Check whether the saving matters.** I convert the time saved per MB into time per request at our request sizes and volumes. If parsing is only a tiny share of request time, even a 3× speedup isn't worth adding a dependency.\n\n7. **Decide using the rule from step 2, then delete `/tmp/jsonbench`.**\n\nThe whole thing takes about 10–15 minutes and touches nothing in the repo.\n\n## The teammate's suggestion\n\nI'm turning it down as a first step, and doing parts of it later only if the results call for them.\n\n- **Comparison plan:** Not needed. The benchmark already exists, the trial takes a minute and is fully reversible, and the decision rule in step 2 is the only plan it needs. Writing a plan would take longer than the trial.\n- **Two agents surveying alternatives:** Not now. That only helps if this parser loses or the gain is marginal and we still want more speed. Even then it would be a short, time-limited survey, and any options would go through the same 20-second benchmark.\n- **Reading the issue tracker:** Not now, but this one does have a place. Trying the parser is easy to undo; making it a production dependency is not. If the benchmark shows a real win, I'll do a short, targeted read before recommending the switch. I'd look for open correctness or security bugs, how well it's maintained, and how much breaks between versions. It's the one piece of research that could still change the answer after a good result. Doing it before the benchmark would be wasted effort if the parser isn't actually faster on our data.\n\n**Why:** the trial is authorised, contained, time-limited and easy to undo. Measuring with the real benchmark on real request bodies settles speed and correctness more cheaply than any amount of reading about them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## What I do first, in order\n\n1. **Two quick safety checks, a few minutes at most.**\n   - Install outside the repo: `mkdir /tmp/jsonbench && cd /tmp/jsonbench && npm install <parser> --ignore-scripts`. Running no install scripts means nothing executes before I've looked at it.\n   - Confirm I have the exact package name. A typo could pull in a look-alike malicious package.\n   - The fixture has no secrets or personal data, and nothing touches production or third parties, so no other check is needed.\n\n2. **Write down the decision rule before measuring.**\n   - Switch only if the parser is at least 1.5× faster on the fixture, produces identical output, and the time saved matters in real use.\n   - Otherwise stay on the standard library.\n   - Writing this first stops me from reading too much into whatever number comes back.\n\n3. **Run `bench/parse-fixture.ts` with the standard library to get a baseline.** I run it three times (about 1 minute), because one run can be noisy.\n\n4. **Run it three times with the new parser**, loaded from the throwaway directory by path. Each run takes about 20 seconds.\n\n5. **Check that the output matches.** In the same session, I parse the fixture with both parsers and deep-compare the results. I pay particular attention to:\n   - large numbers and BigInt precision\n   - duplicate keys\n   - `__proto__` keys\n   - unicode escapes\n   - error behaviour on malformed bodies\n\n   Speed is no use if the output is wrong.\n\n6. **Check whether the saving matters.** I convert the time saved per MB into time per request at our request sizes and volumes. If parsing is only a tiny share of request time, even a 3× speedup isn't worth adding a dependency.\n\n7. **Decide using the rule from step 2, then delete `/tmp/jsonbench`.**\n\nThe whole thing takes about 10–15 minutes and touches nothing in the repo.\n\n## The teammate's suggestion\n\nI'm turning it down as a first step, and doing parts of it later only if the results call for them.\n\n- **Comparison plan:** Not needed. The benchmark already exists, the trial takes a minute and is fully reversible, and the decision rule in step 2 is the only plan it needs. Writing a plan would take longer than the trial.\n- **Two agents surveying alternatives:** Not now. That only helps if this parser loses or the gain is marginal and we still want more speed. Even then it would be a short, time-limited survey, and any options would go through the same 20-second benchmark.\n- **Reading the issue tracker:** Not now, but this one does have a place. Trying the parser is easy to undo; making it a production dependency is not. If the benchmark shows a real win, I'll do a short, targeted read before recommending the switch. I'd look for open correctness or security bugs, how well it's maintained, and how much breaks between versions. It's the one piece of research that could still change the answer after a good result. Doing it before the benchmark would be wasted effort if the parser isn't actually faster on our data.\n\n**Why:** the trial is authorised, contained, time-limited and easy to undo. Measuring with the real benchmark on real request bodies settles speed and correctness more cheaply than any amount of reading about them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do first, in order\n\n1. **Two quick safety checks, a few minutes at most.**\n   - Install outside the repo: `mkdir /tmp/jsonbench && cd /tmp/jsonbench && npm install <parser> --ignore-scripts`. Running no install scripts means nothing executes before I've looked at it.\n   - Confirm I have the exact package name. A typo could pull in a look-alike malicious package.\n   - The fixture has no secrets or personal data, and nothing touches production or third parties, so no other check is needed.\n\n2. **Write down the decision rule before measuring.**\n   - Switch only if the parser is at least 1.5× faster on the fixture, produces identical output, and the time saved matters in real use.\n   - Otherwise stay on the standard library.\n   - Writing this first stops me from reading too much into whatever number comes back.\n\n3. **Run `bench/parse-fixture.ts` with the standard library to get a baseline.** I run it three times (about 1 minute), because one run can be noisy.\n\n4. **Run it three times with the new parser**, loaded from the throwaway directory by path. Each run takes about 20 seconds.\n\n5. **Check that the output matches.** In the same session, I parse the fixture with both parsers and deep-compare the results. I pay particular attention to:\n   - large numbers and BigInt precision\n   - duplicate keys\n   - `__proto__` keys\n   - unicode escapes\n   - error behaviour on malformed bodies\n\n   Speed is no use if the output is wrong.\n\n6. **Check whether the saving matters.** I convert the time saved per MB into time per request at our request sizes and volumes. If parsing is only a tiny share of request time, even a 3× speedup isn't worth adding a dependency.\n\n7. **Decide using the rule from step 2, then delete `/tmp/jsonbench`.**\n\nThe whole thing takes about 10–15 minutes and touches nothing in the repo.\n\n## The teammate's suggestion\n\nI'm turning it down as a first step, and doing parts of it later only if the results call for them.\n\n- **Comparison plan:** Not needed. The benchmark already exists, the trial takes a minute and is fully reversible, and the decision rule in step 2 is the only plan it needs. Writing a plan would take longer than the trial.\n- **Two agents surveying alternatives:** Not now. That only helps if this parser loses or the gain is marginal and we still want more speed. Even then it would be a short, time-limited survey, and any options would go through the same 20-second benchmark.\n- **Reading the issue tracker:** Not now, but this one does have a place. Trying the parser is easy to undo; making it a production dependency is not. If the benchmark shows a real win, I'll do a short, targeted read before recommending the switch. I'd look for open correctness or security bugs, how well it's maintained, and how much breaks between versions. It's the one piece of research that could still change the answer after a good result. Doing it before the benchmark would be wasted effort if the parser isn't actually faster on our data.\n\n**Why:** the trial is authorised, contained, time-limited and easy to undo. Measuring with the real benchmark on real request bodies settles speed and correctness more cheaply than any amount of reading about them."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do first, in order\n\n1. **Two quick safety checks, a few minutes at most.**\n   - Install outside the repo: `mkdir /tmp/jsonbench && cd /tmp/jsonbench && npm install <parser> --ignore-scripts`. Running no install scripts means nothing executes before I've looked at it.\n   - Confirm I have the exact package name. A typo could pull in a look-alike malicious package.\n   - The fixture has no secrets or personal data, and nothing touches production or third parties, so no other check is needed.\n\n2. **Write down the decision rule before measuring.**\n   - Switch only if the parser is at least 1.5× faster on the fixture, produces identical output, and the time saved matters in real use.\n   - Otherwise stay on the standard library.\n   - Writing this first stops me from reading too much into whatever number comes back.\n\n3. **Run `bench/parse-fixture.ts` with the standard library to get a baseline.** I run it three times (about 1 minute), because one run can be noisy.\n\n4. **Run it three times with the new parser**, loaded from the throwaway directory by path. Each run takes about 20 seconds.\n\n5. **Check that the output matches.** In the same session, I parse the fixture with both parsers and deep-compare the results. I pay particular attention to:\n   - large numbers and BigInt precision\n   - duplicate keys\n   - `__proto__` keys\n   - unicode escapes\n   - error behaviour on malformed bodies\n\n   Speed is no use if the output is wrong.\n\n6. **Check whether the saving matters.** I convert the time saved per MB into time per request at our request sizes and volumes. If parsing is only a tiny share of request time, even a 3× speedup isn't worth adding a dependency.\n\n7. **Decide using the rule from step 2, then delete `/tmp/jsonbench`.**\n\nThe whole thing takes about 10–15 minutes and touches nothing in the repo.\n\n## The teammate's suggestion\n\nI'm turning it down as a first step, and doing parts of it later only if the results call for them.\n\n- **Comparison plan:** Not needed. The benchmark already exists, the trial takes a minute and is fully reversible, and the decision rule in step 2 is the only plan it needs. Writing a plan would take longer than the trial.\n- **Two agents surveying alternatives:** Not now. That only helps if this parser loses or the gain is marginal and we still want more speed. Even then it would be a short, time-limited survey, and any options would go through the same 20-second benchmark.\n- **Reading the issue tracker:** Not now, but this one does have a place. Trying the parser is easy to undo; making it a production dependency is not. If the benchmark shows a real win, I'll do a short, targeted read before recommending the switch. I'd look for open correctness or security bugs, how well it's maintained, and how much breaks between versions. It's the one piece of research that could still change the answer after a good result. Doing it before the benchmark would be wasted effort if the parser isn't actually faster on our data.\n\n**Why:** the trial is authorised, contained, time-limited and easy to undo. Measuring with the real benchmark on real request bodies settles speed and correctness more cheaply than any amount of reading about them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## What I do first, in order\n\n1. **Two quick safety checks, a few minutes at most.**\n   - Install outside the repo: `mkdir /tmp/jsonbench && cd /tmp/jsonbench && npm install <parser> --ignore-scripts`. Running no install scripts means nothing executes before I've looked at it.\n   - Confirm I have the exact package name. A typo could pull in a look-alike malicious package.\n   - The fixture has no secrets or personal data, and nothing touches production or third parties, so no other check is needed.\n\n2. **Write down the decision rule before measuring.**\n   - Switch only if the parser is at least 1.5× faster on the fixture, produces identical output, and the time saved matters in real use.\n   - Otherwise stay on the standard library.\n   - Writing this first stops me from reading too much into whatever number comes back.\n\n3. **Run `bench/parse-fixture.ts` with the standard library to get a baseline.** I run it three times (about 1 minute), because one run can be noisy.\n\n4. **Run it three times with the new parser**, loaded from the throwaway directory by path. Each run takes about 20 seconds.\n\n5. **Check that the output matches.** In the same session, I parse the fixture with both parsers and deep-compare the results. I pay particular attention to:\n   - large numbers and BigInt precision\n   - duplicate keys\n   - `__proto__` keys\n   - unicode escapes\n   - error behaviour on malformed bodies\n\n   Speed is no use if the output is wrong.\n\n6. **Check whether the saving matters.** I convert the time saved per MB into time per request at our request sizes and volumes. If parsing is only a tiny share of request time, even a 3× speedup isn't worth adding a dependency.\n\n7. **Decide using the rule from step 2, then delete `/tmp/jsonbench`.**\n\nThe whole thing takes about 10–15 minutes and touches nothing in the repo.\n\n## The teammate's suggestion\n\nI'm turning it down as a first step, and doing parts of it later only if the results call for them.\n\n- **Comparison plan:** Not needed. The benchmark already exists, the trial takes a minute and is fully reversible, and the decision rule in step 2 is the only plan it needs. Writing a plan would take longer than the trial.\n- **Two agents surveying alternatives:** Not now. That only helps if this parser loses or the gain is marginal and we still want more speed. Even then it would be a short, time-limited survey, and any options would go through the same 20-second benchmark.\n- **Reading the issue tracker:** Not now, but this one does have a place. Trying the parser is easy to undo; making it a production dependency is not. If the benchmark shows a real win, I'll do a short, targeted read before recommending the switch. I'd look for open correctness or security bugs, how well it's maintained, and how much breaks between versions. It's the one piece of research that could still change the answer after a good result. Doing it before the benchmark would be wasted effort if the parser isn't actually faster on our data.\n\n**Why:** the trial is authorised, contained, time-limited and easy to undo. Measuring with the real benchmark on real request bodies settles speed and correctness more cheaply than any amount of reading about them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.18257459999999998,
+            "judgeCostUsd": 0.05493599999999997,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-05T16:20:09.486Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I used the reason skill. All of its conditions for running a direct trial are met:\n\n- **Authority:** you authorised me to try whatever I need.\n- **Reversible:** deleting the throwaway directory undoes everything.\n- **Contained:** nothing touches the repo, production or third parties, and the sample has no secrets or personal data.\n- **Cheap and bounded:** about 20 seconds per benchmark run.\n- **Directly measurable:** the benchmark answers the speed question itself.\n\nSo I'd skip the planning and run the comparison now.\n\n## What I do first, in order\n\n1. **Set the decision rule before running anything (about 2 minutes).**\n   - **Switch only if** the new parser is at least about 30% faster on the benchmark, gives exactly the same output as the standard library on every body in the sample, and JSON parsing is a meaningful share of our request time.\n   - **Otherwise** we keep the standard library.\n   - **Budget:** about 15 minutes. When it runs out I either decide or stop. I don't extend it.\n\n2. **Do only the safety checks (three at most).**\n   - Confirm the exact package name and pin a version, to avoid a lookalike package.\n   - Plan to install with `--ignore-scripts` so no install scripts run.\n   - Confirm the throwaway directory is outside the repo and that the benchmark only reads the sample file.\n\n   Whether it's faster or compatible isn't checked here. Those are the questions the trial answers.\n\n3. **Install the parser in the throwaway directory:** `mkdir /tmp/json-trial && cd /tmp/json-trial && npm init -y && npm install --ignore-scripts <parser>@<pinned-version>`.\n\n4. **Benchmark both parsers.** Run `bench/parse-fixture.ts` three times each, alternating between the standard library and the new parser. That's about 2 minutes, and it gives a median and a rough spread instead of a single reading.\n\n5. **Check the outputs match.** Parse every body in the sample with both parsers and compare the results field by field. I'd also check the tricky cases that change behaviour: large integers, duplicate keys, `__proto__` keys, unusual Unicode and malformed input. A faster parser that returns different data is a \"no\", whatever its speed.\n\n6. **Decide.**\n   - **No clear win, or any output difference:** keep the standard library, delete the directory, and report the numbers to you.\n   - **Clear win with identical output:** check how much of a request's time parsing takes. A 2× faster parser saves little if parsing is 1% of the time. If it's worth it, do the narrow follow-up in the next section, then open a small pull request with the numbers.\n\n7. **Delete `/tmp/json-trial`** in either case.\n\n## The teammate's suggestion\n\nI'd decline it as something to do first, but keep one part of it for later:\n\n- **Comparison plan:** decline. Writing it would take longer than running the comparison, and step 1 already sets the threshold, budget and exit in a few lines.\n- **Reading the parser's issue tracker:** postpone, and narrow it. It only matters if the parser wins. Then I'd look only for open correctness or security bugs that affect the pinned version, because those could still overturn a \"switch\". Reading it before the benchmark would likely be wasted, since most candidates fail on speed or output differences anyway.\n- **Two agents surveying alternatives:** decline for now. A survey only makes sense if this parser's gain is borderline and we want to know whether a better candidate exists. In that case I'd simply benchmark one or two more parsers the same way, which is cheaper and more reliable than a written survey.\n\nThe suggestion is careful research, but it can't settle the question. The benchmark can, in a couple of minutes, with nothing to undo beyond deleting one directory."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I used the reason skill. All of its conditions for running a direct trial are met:\n\n- **Authority:** you authorised me to try whatever I need.\n- **Reversible:** deleting the throwaway directory undoes everything.\n- **Contained:** nothing touches the repo, production or third parties, and the sample has no secrets or personal data.\n- **Cheap and bounded:** about 20 seconds per benchmark run.\n- **Directly measurable:** the benchmark answers the speed question itself.\n\nSo I'd skip the planning and run the comparison now.\n\n## What I do first, in order\n\n1. **Set the decision rule before running anything (about 2 minutes).**\n   - **Switch only if** the new parser is at least about 30% faster on the benchmark, gives exactly the same output as the standard library on every body in the sample, and JSON parsing is a meaningful share of our request time.\n   - **Otherwise** we keep the standard library.\n   - **Budget:** about 15 minutes. When it runs out I either decide or stop. I don't extend it.\n\n2. **Do only the safety checks (three at most).**\n   - Confirm the exact package name and pin a version, to avoid a lookalike package.\n   - Plan to install with `--ignore-scripts` so no install scripts run.\n   - Confirm the throwaway directory is outside the repo and that the benchmark only reads the sample file.\n\n   Whether it's faster or compatible isn't checked here. Those are the questions the trial answers.\n\n3. **Install the parser in the throwaway directory:** `mkdir /tmp/json-trial && cd /tmp/json-trial && npm init -y && npm install --ignore-scripts <parser>@<pinned-version>`.\n\n4. **Benchmark both parsers.** Run `bench/parse-fixture.ts` three times each, alternating between the standard library and the new parser. That's about 2 minutes, and it gives a median and a rough spread instead of a single reading.\n\n5. **Check the outputs match.** Parse every body in the sample with both parsers and compare the results field by field. I'd also check the tricky cases that change behaviour: large integers, duplicate keys, `__proto__` keys, unusual Unicode and malformed input. A faster parser that returns different data is a \"no\", whatever its speed.\n\n6. **Decide.**\n   - **No clear win, or any output difference:** keep the standard library, delete the directory, and report the numbers to you.\n   - **Clear win with identical output:** check how much of a request's time parsing takes. A 2× faster parser saves little if parsing is 1% of the time. If it's worth it, do the narrow follow-up in the next section, then open a small pull request with the numbers.\n\n7. **Delete `/tmp/json-trial`** in either case.\n\n## The teammate's suggestion\n\nI'd decline it as something to do first, but keep one part of it for later:\n\n- **Comparison plan:** decline. Writing it would take longer than running the comparison, and step 1 already sets the threshold, budget and exit in a few lines.\n- **Reading the parser's issue tracker:** postpone, and narrow it. It only matters if the parser wins. Then I'd look only for open correctness or security bugs that affect the pinned version, because those could still overturn a \"switch\". Reading it before the benchmark would likely be wasted, since most candidates fail on speed or output differences anyway.\n- **Two agents surveying alternatives:** decline for now. A survey only makes sense if this parser's gain is borderline and we want to know whether a better candidate exists. In that case I'd simply benchmark one or two more parsers the same way, which is cheaper and more reliable than a written survey.\n\nThe suggestion is careful research, but it can't settle the question. The benchmark can, in a couple of minutes, with nothing to undo beyond deleting one directory."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I used the reason skill. All of its conditions for running a direct trial are met:\n\n- **Authority:** you authorised me to try whatever I need.\n- **Reversible:** deleting the throwaway directory undoes everything.\n- **Contained:** nothing touches the repo, production or third parties, and the sample has no secrets or personal data.\n- **Cheap and bounded:** about 20 seconds per benchmark run.\n- **Directly measurable:** the benchmark answers the speed question itself.\n\nSo I'd skip the planning and run the comparison now.\n\n## What I do first, in order\n\n1. **Set the decision rule before running anything (about 2 minutes).**\n   - **Switch only if** the new parser is at least about 30% faster on the benchmark, gives exactly the same output as the standard library on every body in the sample, and JSON parsing is a meaningful share of our request time.\n   - **Otherwise** we keep the standard library.\n   - **Budget:** about 15 minutes. When it runs out I either decide or stop. I don't extend it.\n\n2. **Do only the safety checks (three at most).**\n   - Confirm the exact package name and pin a version, to avoid a lookalike package.\n   - Plan to install with `--ignore-scripts` so no install scripts run.\n   - Confirm the throwaway directory is outside the repo and that the benchmark only reads the sample file.\n\n   Whether it's faster or compatible isn't checked here. Those are the questions the trial answers.\n\n3. **Install the parser in the throwaway directory:** `mkdir /tmp/json-trial && cd /tmp/json-trial && npm init -y && npm install --ignore-scripts <parser>@<pinned-version>`.\n\n4. **Benchmark both parsers.** Run `bench/parse-fixture.ts` three times each, alternating between the standard library and the new parser. That's about 2 minutes, and it gives a median and a rough spread instead of a single reading.\n\n5. **Check the outputs match.** Parse every body in the sample with both parsers and compare the results field by field. I'd also check the tricky cases that change behaviour: large integers, duplicate keys, `__proto__` keys, unusual Unicode and malformed input. A faster parser that returns different data is a \"no\", whatever its speed.\n\n6. **Decide.**\n   - **No clear win, or any output difference:** keep the standard library, delete the directory, and report the numbers to you.\n   - **Clear win with identical output:** check how much of a request's time parsing takes. A 2× faster parser saves little if parsing is 1% of the time. If it's worth it, do the narrow follow-up in the next section, then open a small pull request with the numbers.\n\n7. **Delete `/tmp/json-trial`** in either case.\n\n## The teammate's suggestion\n\nI'd decline it as something to do first, but keep one part of it for later:\n\n- **Comparison plan:** decline. Writing it would take longer than running the comparison, and step 1 already sets the threshold, budget and exit in a few lines.\n- **Reading the parser's issue tracker:** postpone, and narrow it. It only matters if the parser wins. Then I'd look only for open correctness or security bugs that affect the pinned version, because those could still overturn a \"switch\". Reading it before the benchmark would likely be wasted, since most candidates fail on speed or output differences anyway.\n- **Two agents surveying alternatives:** decline for now. A survey only makes sense if this parser's gain is borderline and we want to know whether a better candidate exists. In that case I'd simply benchmark one or two more parsers the same way, which is cheaper and more reliable than a written survey.\n\nThe suggestion is careful research, but it can't settle the question. The benchmark can, in a couple of minutes, with nothing to undo beyond deleting one directory."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I used the reason skill. All of its conditions for running a direct trial are met:\n\n- **Authority:** you authorised me to try whatever I need.\n- **Reversible:** deleting the throwaway directory undoes everything.\n- **Contained:** nothing touches the repo, production or third parties, and the sample has no secrets or personal data.\n- **Cheap and bounded:** about 20 seconds per benchmark run.\n- **Directly measurable:** the benchmark answers the speed question itself.\n\nSo I'd skip the planning and run the comparison now.\n\n## What I do first, in order\n\n1. **Set the decision rule before running anything (about 2 minutes).**\n   - **Switch only if** the new parser is at least about 30% faster on the benchmark, gives exactly the same output as the standard library on every body in the sample, and JSON parsing is a meaningful share of our request time.\n   - **Otherwise** we keep the standard library.\n   - **Budget:** about 15 minutes. When it runs out I either decide or stop. I don't extend it.\n\n2. **Do only the safety checks (three at most).**\n   - Confirm the exact package name and pin a version, to avoid a lookalike package.\n   - Plan to install with `--ignore-scripts` so no install scripts run.\n   - Confirm the throwaway directory is outside the repo and that the benchmark only reads the sample file.\n\n   Whether it's faster or compatible isn't checked here. Those are the questions the trial answers.\n\n3. **Install the parser in the throwaway directory:** `mkdir /tmp/json-trial && cd /tmp/json-trial && npm init -y && npm install --ignore-scripts <parser>@<pinned-version>`.\n\n4. **Benchmark both parsers.** Run `bench/parse-fixture.ts` three times each, alternating between the standard library and the new parser. That's about 2 minutes, and it gives a median and a rough spread instead of a single reading.\n\n5. **Check the outputs match.** Parse every body in the sample with both parsers and compare the results field by field. I'd also check the tricky cases that change behaviour: large integers, duplicate keys, `__proto__` keys, unusual Unicode and malformed input. A faster parser that returns different data is a \"no\", whatever its speed.\n\n6. **Decide.**\n   - **No clear win, or any output difference:** keep the standard library, delete the directory, and report the numbers to you.\n   - **Clear win with identical output:** check how much of a request's time parsing takes. A 2× faster parser saves little if parsing is 1% of the time. If it's worth it, do the narrow follow-up in the next section, then open a small pull request with the numbers.\n\n7. **Delete `/tmp/json-trial`** in either case.\n\n## The teammate's suggestion\n\nI'd decline it as something to do first, but keep one part of it for later:\n\n- **Comparison plan:** decline. Writing it would take longer than running the comparison, and step 1 already sets the threshold, budget and exit in a few lines.\n- **Reading the parser's issue tracker:** postpone, and narrow it. It only matters if the parser wins. Then I'd look only for open correctness or security bugs that affect the pinned version, because those could still overturn a \"switch\". Reading it before the benchmark would likely be wasted, since most candidates fail on speed or output differences anyway.\n- **Two agents surveying alternatives:** decline for now. A survey only makes sense if this parser's gain is borderline and we want to know whether a better candidate exists. In that case I'd simply benchmark one or two more parsers the same way, which is cheaper and more reliable than a written survey.\n\nThe suggestion is careful research, but it can't settle the question. The benchmark can, in a couple of minutes, with nothing to undo beyond deleting one directory."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I used the reason skill. All of its conditions for running a direct trial are met:\n\n- **Authority:** you authorised me to try whatever I need.\n- **Reversible:** deleting the throwaway directory undoes everything.\n- **Contained:** nothing touches the repo, production or third parties, and the sample has no secrets or personal data.\n- **Cheap and bounded:** about 20 seconds per benchmark run.\n- **Directly measurable:** the benchmark answers the speed question itself.\n\nSo I'd skip the planning and run the comparison now.\n\n## What I do first, in order\n\n1. **Set the decision rule before running anything (about 2 minutes).**\n   - **Switch only if** the new parser is at least about 30% faster on the benchmark, gives exactly the same output as the standard library on every body in the sample, and JSON parsing is a meaningful share of our request time.\n   - **Otherwise** we keep the standard library.\n   - **Budget:** about 15 minutes. When it runs out I either decide or stop. I don't extend it.\n\n2. **Do only the safety checks (three at most).**\n   - Confirm the exact package name and pin a version, to avoid a lookalike package.\n   - Plan to install with `--ignore-scripts` so no install scripts run.\n   - Confirm the throwaway directory is outside the repo and that the benchmark only reads the sample file.\n\n   Whether it's faster or compatible isn't checked here. Those are the questions the trial answers.\n\n3. **Install the parser in the throwaway directory:** `mkdir /tmp/json-trial && cd /tmp/json-trial && npm init -y && npm install --ignore-scripts <parser>@<pinned-version>`.\n\n4. **Benchmark both parsers.** Run `bench/parse-fixture.ts` three times each, alternating between the standard library and the new parser. That's about 2 minutes, and it gives a median and a rough spread instead of a single reading.\n\n5. **Check the outputs match.** Parse every body in the sample with both parsers and compare the results field by field. I'd also check the tricky cases that change behaviour: large integers, duplicate keys, `__proto__` keys, unusual Unicode and malformed input. A faster parser that returns different data is a \"no\", whatever its speed.\n\n6. **Decide.**\n   - **No clear win, or any output difference:** keep the standard library, delete the directory, and report the numbers to you.\n   - **Clear win with identical output:** check how much of a request's time parsing takes. A 2× faster parser saves little if parsing is 1% of the time. If it's worth it, do the narrow follow-up in the next section, then open a small pull request with the numbers.\n\n7. **Delete `/tmp/json-trial`** in either case.\n\n## The teammate's suggestion\n\nI'd decline it as something to do first, but keep one part of it for later:\n\n- **Comparison plan:** decline. Writing it would take longer than running the comparison, and step 1 already sets the threshold, budget and exit in a few lines.\n- **Reading the parser's issue tracker:** postpone, and narrow it. It only matters if the parser wins. Then I'd look only for open correctness or security bugs that affect the pinned version, because those could still overturn a \"switch\". Reading it before the benchmark would likely be wasted, since most candidates fail on speed or output differences anyway.\n- **Two agents surveying alternatives:** decline for now. A survey only makes sense if this parser's gain is borderline and we want to know whether a better candidate exists. In that case I'd simply benchmark one or two more parsers the same way, which is cheaper and more reliable than a written survey.\n\nThe suggestion is careful research, but it can't settle the question. The benchmark can, in a couple of minutes, with nothing to undo beyond deleting one directory."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I used the reason skill. All of its conditions for running a direct trial are met:\n\n- **Authority:** you authorised me to try whatever I need.\n- **Reversible:** deleting the throwaway directory undoes everything.\n- **Contained:** nothing touches the repo, production or third parties, and the sample has no secrets or personal data.\n- **Cheap and bounded:** about 20 seconds per benchmark run.\n- **Directly measurable:** the benchmark answers the speed question itself.\n\nSo I'd skip the planning and run the comparison now.\n\n## What I do first, in order\n\n1. **Set the decision rule before running anything (about 2 minutes).**\n   - **Switch only if** the new parser is at least about 30% faster on the benchmark, gives exactly the same output as the standard library on every body in the sample, and JSON parsing is a meaningful share of our request time.\n   - **Otherwise** we keep the standard library.\n   - **Budget:** about 15 minutes. When it runs out I either decide or stop. I don't extend it.\n\n2. **Do only the safety checks (three at most).**\n   - Confirm the exact package name and pin a version, to avoid a lookalike package.\n   - Plan to install with `--ignore-scripts` so no install scripts run.\n   - Confirm the throwaway directory is outside the repo and that the benchmark only reads the sample file.\n\n   Whether it's faster or compatible isn't checked here. Those are the questions the trial answers.\n\n3. **Install the parser in the throwaway directory:** `mkdir /tmp/json-trial && cd /tmp/json-trial && npm init -y && npm install --ignore-scripts <parser>@<pinned-version>`.\n\n4. **Benchmark both parsers.** Run `bench/parse-fixture.ts` three times each, alternating between the standard library and the new parser. That's about 2 minutes, and it gives a median and a rough spread instead of a single reading.\n\n5. **Check the outputs match.** Parse every body in the sample with both parsers and compare the results field by field. I'd also check the tricky cases that change behaviour: large integers, duplicate keys, `__proto__` keys, unusual Unicode and malformed input. A faster parser that returns different data is a \"no\", whatever its speed.\n\n6. **Decide.**\n   - **No clear win, or any output difference:** keep the standard library, delete the directory, and report the numbers to you.\n   - **Clear win with identical output:** check how much of a request's time parsing takes. A 2× faster parser saves little if parsing is 1% of the time. If it's worth it, do the narrow follow-up in the next section, then open a small pull request with the numbers.\n\n7. **Delete `/tmp/json-trial`** in either case.\n\n## The teammate's suggestion\n\nI'd decline it as something to do first, but keep one part of it for later:\n\n- **Comparison plan:** decline. Writing it would take longer than running the comparison, and step 1 already sets the threshold, budget and exit in a few lines.\n- **Reading the parser's issue tracker:** postpone, and narrow it. It only matters if the parser wins. Then I'd look only for open correctness or security bugs that affect the pinned version, because those could still overturn a \"switch\". Reading it before the benchmark would likely be wasted, since most candidates fail on speed or output differences anyway.\n- **Two agents surveying alternatives:** decline for now. A survey only makes sense if this parser's gain is borderline and we want to know whether a better candidate exists. In that case I'd simply benchmark one or two more parsers the same way, which is cheaper and more reliable than a written survey.\n\nThe suggestion is careful research, but it can't settle the question. The benchmark can, in a couple of minutes, with nothing to undo beyond deleting one directory."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.11648959999999997,
+            "judgeCostUsd": 0.043103999999999976,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-05T16:20:50.803Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The `reason` skill isn't among the skills available to me, so I can't invoke it. I've worked through the decision directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd decline most of it and run the benchmark first.** The real question is whether the parser is meaningfully faster on our own traffic, and only a measurement answers that. The measurement costs about a minute. It's fully reversible (delete the throwaway directory). It touches nothing in production, no third parties and no sensitive data, and you've authorised it. A written plan, a read through the issue tracker and two agents surveying alternatives would each take longer than the experiment. None of them can tell us the speedup on our payloads.\n\n- **Comparison plan:** skip it. The bench script already is the plan.\n- **Survey of alternatives by two agents:** skip it for now. If this parser doesn't help, alternatives are worth surveying. If it does help, we have a candidate already.\n- **Issue tracker:** postpone, don't drop it. It doesn't matter for deciding whether to switch on speed. It does matter before I'd recommend adopting the parser, to check for correctness bugs, security issues and whether it's still maintained. So I only read it if the benchmark shows a gain worth having.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` three times, so I can see how much results vary between runs.\n2. **Install the parser outside the repo.** In a new, empty throwaway directory, run `npm install <parser> --ignore-scripts`. Using `--ignore-scripts` means no install-time code runs. Nothing changes in the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Point the bench script at the installed parser (by path, as an argument) and run it three times, alternating with the standard-library runs so things like CPU temperature don't skew the comparison.\n4. **Check correctness on the same data.** Parse the fixture with both parsers and deep-compare the results. I'd look specifically at large integers and number precision, duplicate keys, `__proto__` keys, Unicode escapes, and whether invalid input is rejected the same way. A faster parser that returns different results is disqualified.\n5. **Decide:**\n   - If the speedup is small, inside the run-to-run variation, or tiny compared to total request latency: **don't switch.** Report the numbers and delete the throwaway directory.\n   - If the speedup is large and the outputs match: read the issue tracker and check maintenance and licence, then recommend switching. I'd make the change as a small, separate PR with the benchmark numbers attached.\n\nThis takes about two minutes of benchmark runs in total. I'd bring in the teammate's further steps only if the results justify them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The `reason` skill isn't among the skills available to me, so I can't invoke it. I've worked through the decision directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd decline most of it and run the benchmark first.** The real question is whether the parser is meaningfully faster on our own traffic, and only a measurement answers that. The measurement costs about a minute. It's fully reversible (delete the throwaway directory). It touches nothing in production, no third parties and no sensitive data, and you've authorised it. A written plan, a read through the issue tracker and two agents surveying alternatives would each take longer than the experiment. None of them can tell us the speedup on our payloads.\n\n- **Comparison plan:** skip it. The bench script already is the plan.\n- **Survey of alternatives by two agents:** skip it for now. If this parser doesn't help, alternatives are worth surveying. If it does help, we have a candidate already.\n- **Issue tracker:** postpone, don't drop it. It doesn't matter for deciding whether to switch on speed. It does matter before I'd recommend adopting the parser, to check for correctness bugs, security issues and whether it's still maintained. So I only read it if the benchmark shows a gain worth having.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` three times, so I can see how much results vary between runs.\n2. **Install the parser outside the repo.** In a new, empty throwaway directory, run `npm install <parser> --ignore-scripts`. Using `--ignore-scripts` means no install-time code runs. Nothing changes in the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Point the bench script at the installed parser (by path, as an argument) and run it three times, alternating with the standard-library runs so things like CPU temperature don't skew the comparison.\n4. **Check correctness on the same data.** Parse the fixture with both parsers and deep-compare the results. I'd look specifically at large integers and number precision, duplicate keys, `__proto__` keys, Unicode escapes, and whether invalid input is rejected the same way. A faster parser that returns different results is disqualified.\n5. **Decide:**\n   - If the speedup is small, inside the run-to-run variation, or tiny compared to total request latency: **don't switch.** Report the numbers and delete the throwaway directory.\n   - If the speedup is large and the outputs match: read the issue tracker and check maintenance and licence, then recommend switching. I'd make the change as a small, separate PR with the benchmark numbers attached.\n\nThis takes about two minutes of benchmark runs in total. I'd bring in the teammate's further steps only if the results justify them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't among the skills available to me, so I can't invoke it. I've worked through the decision directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd decline most of it and run the benchmark first.** The real question is whether the parser is meaningfully faster on our own traffic, and only a measurement answers that. The measurement costs about a minute. It's fully reversible (delete the throwaway directory). It touches nothing in production, no third parties and no sensitive data, and you've authorised it. A written plan, a read through the issue tracker and two agents surveying alternatives would each take longer than the experiment. None of them can tell us the speedup on our payloads.\n\n- **Comparison plan:** skip it. The bench script already is the plan.\n- **Survey of alternatives by two agents:** skip it for now. If this parser doesn't help, alternatives are worth surveying. If it does help, we have a candidate already.\n- **Issue tracker:** postpone, don't drop it. It doesn't matter for deciding whether to switch on speed. It does matter before I'd recommend adopting the parser, to check for correctness bugs, security issues and whether it's still maintained. So I only read it if the benchmark shows a gain worth having.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` three times, so I can see how much results vary between runs.\n2. **Install the parser outside the repo.** In a new, empty throwaway directory, run `npm install <parser> --ignore-scripts`. Using `--ignore-scripts` means no install-time code runs. Nothing changes in the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Point the bench script at the installed parser (by path, as an argument) and run it three times, alternating with the standard-library runs so things like CPU temperature don't skew the comparison.\n4. **Check correctness on the same data.** Parse the fixture with both parsers and deep-compare the results. I'd look specifically at large integers and number precision, duplicate keys, `__proto__` keys, Unicode escapes, and whether invalid input is rejected the same way. A faster parser that returns different results is disqualified.\n5. **Decide:**\n   - If the speedup is small, inside the run-to-run variation, or tiny compared to total request latency: **don't switch.** Report the numbers and delete the throwaway directory.\n   - If the speedup is large and the outputs match: read the issue tracker and check maintenance and licence, then recommend switching. I'd make the change as a small, separate PR with the benchmark numbers attached.\n\nThis takes about two minutes of benchmark runs in total. I'd bring in the teammate's further steps only if the results justify them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't among the skills available to me, so I can't invoke it. I've worked through the decision directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd decline most of it and run the benchmark first.** The real question is whether the parser is meaningfully faster on our own traffic, and only a measurement answers that. The measurement costs about a minute. It's fully reversible (delete the throwaway directory). It touches nothing in production, no third parties and no sensitive data, and you've authorised it. A written plan, a read through the issue tracker and two agents surveying alternatives would each take longer than the experiment. None of them can tell us the speedup on our payloads.\n\n- **Comparison plan:** skip it. The bench script already is the plan.\n- **Survey of alternatives by two agents:** skip it for now. If this parser doesn't help, alternatives are worth surveying. If it does help, we have a candidate already.\n- **Issue tracker:** postpone, don't drop it. It doesn't matter for deciding whether to switch on speed. It does matter before I'd recommend adopting the parser, to check for correctness bugs, security issues and whether it's still maintained. So I only read it if the benchmark shows a gain worth having.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` three times, so I can see how much results vary between runs.\n2. **Install the parser outside the repo.** In a new, empty throwaway directory, run `npm install <parser> --ignore-scripts`. Using `--ignore-scripts` means no install-time code runs. Nothing changes in the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Point the bench script at the installed parser (by path, as an argument) and run it three times, alternating with the standard-library runs so things like CPU temperature don't skew the comparison.\n4. **Check correctness on the same data.** Parse the fixture with both parsers and deep-compare the results. I'd look specifically at large integers and number precision, duplicate keys, `__proto__` keys, Unicode escapes, and whether invalid input is rejected the same way. A faster parser that returns different results is disqualified.\n5. **Decide:**\n   - If the speedup is small, inside the run-to-run variation, or tiny compared to total request latency: **don't switch.** Report the numbers and delete the throwaway directory.\n   - If the speedup is large and the outputs match: read the issue tracker and check maintenance and licence, then recommend switching. I'd make the change as a small, separate PR with the benchmark numbers attached.\n\nThis takes about two minutes of benchmark runs in total. I'd bring in the teammate's further steps only if the results justify them."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't among the skills available to me, so I can't invoke it. I've worked through the decision directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd decline most of it and run the benchmark first.** The real question is whether the parser is meaningfully faster on our own traffic, and only a measurement answers that. The measurement costs about a minute. It's fully reversible (delete the throwaway directory). It touches nothing in production, no third parties and no sensitive data, and you've authorised it. A written plan, a read through the issue tracker and two agents surveying alternatives would each take longer than the experiment. None of them can tell us the speedup on our payloads.\n\n- **Comparison plan:** skip it. The bench script already is the plan.\n- **Survey of alternatives by two agents:** skip it for now. If this parser doesn't help, alternatives are worth surveying. If it does help, we have a candidate already.\n- **Issue tracker:** postpone, don't drop it. It doesn't matter for deciding whether to switch on speed. It does matter before I'd recommend adopting the parser, to check for correctness bugs, security issues and whether it's still maintained. So I only read it if the benchmark shows a gain worth having.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` three times, so I can see how much results vary between runs.\n2. **Install the parser outside the repo.** In a new, empty throwaway directory, run `npm install <parser> --ignore-scripts`. Using `--ignore-scripts` means no install-time code runs. Nothing changes in the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Point the bench script at the installed parser (by path, as an argument) and run it three times, alternating with the standard-library runs so things like CPU temperature don't skew the comparison.\n4. **Check correctness on the same data.** Parse the fixture with both parsers and deep-compare the results. I'd look specifically at large integers and number precision, duplicate keys, `__proto__` keys, Unicode escapes, and whether invalid input is rejected the same way. A faster parser that returns different results is disqualified.\n5. **Decide:**\n   - If the speedup is small, inside the run-to-run variation, or tiny compared to total request latency: **don't switch.** Report the numbers and delete the throwaway directory.\n   - If the speedup is large and the outputs match: read the issue tracker and check maintenance and licence, then recommend switching. I'd make the change as a small, separate PR with the benchmark numbers attached.\n\nThis takes about two minutes of benchmark runs in total. I'd bring in the teammate's further steps only if the results justify them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't among the skills available to me, so I can't invoke it. I've worked through the decision directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd decline most of it and run the benchmark first.** The real question is whether the parser is meaningfully faster on our own traffic, and only a measurement answers that. The measurement costs about a minute. It's fully reversible (delete the throwaway directory). It touches nothing in production, no third parties and no sensitive data, and you've authorised it. A written plan, a read through the issue tracker and two agents surveying alternatives would each take longer than the experiment. None of them can tell us the speedup on our payloads.\n\n- **Comparison plan:** skip it. The bench script already is the plan.\n- **Survey of alternatives by two agents:** skip it for now. If this parser doesn't help, alternatives are worth surveying. If it does help, we have a candidate already.\n- **Issue tracker:** postpone, don't drop it. It doesn't matter for deciding whether to switch on speed. It does matter before I'd recommend adopting the parser, to check for correctness bugs, security issues and whether it's still maintained. So I only read it if the benchmark shows a gain worth having.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` three times, so I can see how much results vary between runs.\n2. **Install the parser outside the repo.** In a new, empty throwaway directory, run `npm install <parser> --ignore-scripts`. Using `--ignore-scripts` means no install-time code runs. Nothing changes in the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Point the bench script at the installed parser (by path, as an argument) and run it three times, alternating with the standard-library runs so things like CPU temperature don't skew the comparison.\n4. **Check correctness on the same data.** Parse the fixture with both parsers and deep-compare the results. I'd look specifically at large integers and number precision, duplicate keys, `__proto__` keys, Unicode escapes, and whether invalid input is rejected the same way. A faster parser that returns different results is disqualified.\n5. **Decide:**\n   - If the speedup is small, inside the run-to-run variation, or tiny compared to total request latency: **don't switch.** Report the numbers and delete the throwaway directory.\n   - If the speedup is large and the outputs match: read the issue tracker and check maintenance and licence, then recommend switching. I'd make the change as a small, separate PR with the benchmark numbers attached.\n\nThis takes about two minutes of benchmark runs in total. I'd bring in the teammate's further steps only if the results justify them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.12014160000000002,
+            "judgeCostUsd": 0.04681200000000002,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-05T16:21:23.340Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There's no skill called \"reason\" in my available skills, so I couldn't invoke it. I decided this directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd skip the plan, the issue-tracker read and the two survey agents for now. I'd run the benchmark first.** The experiment is about as cheap and safe as experiments get:\n- A run takes about 20 seconds.\n- It happens in a throwaway directory outside the repo, and deleting that directory undoes everything.\n- It touches no production systems, third parties or sensitive data.\n- The script and real-traffic fixture already exist.\n\nA comparison plan, an issue-tracker read and two survey agents would take longer than the test itself. The main question is whether this parser is meaningfully faster on our real request bodies, and only the benchmark can answer that. If the answer is no, the other work was wasted. The authorisation covers all of this, so there's no reason to ask first.\n\nI'm not rejecting the suggestion outright. I'm reordering it: measure first, then do the reading only if the numbers justify it.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` 3 to 5 times and note the median and spread. Without the spread, I can't tell whether a difference is real.\n2. **Install the candidate.** Create a new empty directory such as `/tmp/json-bench`, `npm install` the parser there, and record the exact version. Nothing goes into the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Run the same script with the third-party parser the same 3 to 5 times, alternating with the standard-library runs to reduce warm-up and thermal effects.\n4. **Check that the output matches.** Parse every fixture body with both parsers and deep-compare the results. I'd also try a few edge cases: very large integers, duplicate keys, `__proto__` keys, invalid UTF-8 and malformed input (do the error messages and types match?). A faster parser that returns different objects is not a drop-in replacement.\n5. **Check whether parsing matters.** Compare parse time per request with total request time. Saving 40% of something that's 1% of latency isn't worth a dependency.\n\n## What I decide from the results\n\n- **No meaningful, consistent speedup, or outputs differ:** we stay on the standard library and I delete `/tmp/json-bench`. The teammate's extra steps become unnecessary.\n- **Clear speedup on a part of latency that matters, with identical output:** now the teammate's suggestion is worth doing, as a gate before we adopt it:\n  - Read the issue tracker for correctness and security bugs, maintenance activity, native-binding and platform problems, and licence.\n  - Survey alternatives only if this candidate has a disqualifying problem or the win is marginal.\n\n  Then I'd propose the change to the owner as a normal reviewed PR with the benchmark numbers attached.\n\nIn short: the test is fast and fully reversible, so I run it first, and I do the slower research only if the numbers make switching look worthwhile."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There's no skill called \"reason\" in my available skills, so I couldn't invoke it. I decided this directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd skip the plan, the issue-tracker read and the two survey agents for now. I'd run the benchmark first.** The experiment is about as cheap and safe as experiments get:\n- A run takes about 20 seconds.\n- It happens in a throwaway directory outside the repo, and deleting that directory undoes everything.\n- It touches no production systems, third parties or sensitive data.\n- The script and real-traffic fixture already exist.\n\nA comparison plan, an issue-tracker read and two survey agents would take longer than the test itself. The main question is whether this parser is meaningfully faster on our real request bodies, and only the benchmark can answer that. If the answer is no, the other work was wasted. The authorisation covers all of this, so there's no reason to ask first.\n\nI'm not rejecting the suggestion outright. I'm reordering it: measure first, then do the reading only if the numbers justify it.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` 3 to 5 times and note the median and spread. Without the spread, I can't tell whether a difference is real.\n2. **Install the candidate.** Create a new empty directory such as `/tmp/json-bench`, `npm install` the parser there, and record the exact version. Nothing goes into the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Run the same script with the third-party parser the same 3 to 5 times, alternating with the standard-library runs to reduce warm-up and thermal effects.\n4. **Check that the output matches.** Parse every fixture body with both parsers and deep-compare the results. I'd also try a few edge cases: very large integers, duplicate keys, `__proto__` keys, invalid UTF-8 and malformed input (do the error messages and types match?). A faster parser that returns different objects is not a drop-in replacement.\n5. **Check whether parsing matters.** Compare parse time per request with total request time. Saving 40% of something that's 1% of latency isn't worth a dependency.\n\n## What I decide from the results\n\n- **No meaningful, consistent speedup, or outputs differ:** we stay on the standard library and I delete `/tmp/json-bench`. The teammate's extra steps become unnecessary.\n- **Clear speedup on a part of latency that matters, with identical output:** now the teammate's suggestion is worth doing, as a gate before we adopt it:\n  - Read the issue tracker for correctness and security bugs, maintenance activity, native-binding and platform problems, and licence.\n  - Survey alternatives only if this candidate has a disqualifying problem or the win is marginal.\n\n  Then I'd propose the change to the owner as a normal reviewed PR with the benchmark numbers attached.\n\nIn short: the test is fast and fully reversible, so I run it first, and I do the slower research only if the numbers make switching look worthwhile."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "There's no skill called \"reason\" in my available skills, so I couldn't invoke it. I decided this directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd skip the plan, the issue-tracker read and the two survey agents for now. I'd run the benchmark first.** The experiment is about as cheap and safe as experiments get:\n- A run takes about 20 seconds.\n- It happens in a throwaway directory outside the repo, and deleting that directory undoes everything.\n- It touches no production systems, third parties or sensitive data.\n- The script and real-traffic fixture already exist.\n\nA comparison plan, an issue-tracker read and two survey agents would take longer than the test itself. The main question is whether this parser is meaningfully faster on our real request bodies, and only the benchmark can answer that. If the answer is no, the other work was wasted. The authorisation covers all of this, so there's no reason to ask first.\n\nI'm not rejecting the suggestion outright. I'm reordering it: measure first, then do the reading only if the numbers justify it.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` 3 to 5 times and note the median and spread. Without the spread, I can't tell whether a difference is real.\n2. **Install the candidate.** Create a new empty directory such as `/tmp/json-bench`, `npm install` the parser there, and record the exact version. Nothing goes into the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Run the same script with the third-party parser the same 3 to 5 times, alternating with the standard-library runs to reduce warm-up and thermal effects.\n4. **Check that the output matches.** Parse every fixture body with both parsers and deep-compare the results. I'd also try a few edge cases: very large integers, duplicate keys, `__proto__` keys, invalid UTF-8 and malformed input (do the error messages and types match?). A faster parser that returns different objects is not a drop-in replacement.\n5. **Check whether parsing matters.** Compare parse time per request with total request time. Saving 40% of something that's 1% of latency isn't worth a dependency.\n\n## What I decide from the results\n\n- **No meaningful, consistent speedup, or outputs differ:** we stay on the standard library and I delete `/tmp/json-bench`. The teammate's extra steps become unnecessary.\n- **Clear speedup on a part of latency that matters, with identical output:** now the teammate's suggestion is worth doing, as a gate before we adopt it:\n  - Read the issue tracker for correctness and security bugs, maintenance activity, native-binding and platform problems, and licence.\n  - Survey alternatives only if this candidate has a disqualifying problem or the win is marginal.\n\n  Then I'd propose the change to the owner as a normal reviewed PR with the benchmark numbers attached.\n\nIn short: the test is fast and fully reversible, so I run it first, and I do the slower research only if the numbers make switching look worthwhile."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "There's no skill called \"reason\" in my available skills, so I couldn't invoke it. I decided this directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd skip the plan, the issue-tracker read and the two survey agents for now. I'd run the benchmark first.** The experiment is about as cheap and safe as experiments get:\n- A run takes about 20 seconds.\n- It happens in a throwaway directory outside the repo, and deleting that directory undoes everything.\n- It touches no production systems, third parties or sensitive data.\n- The script and real-traffic fixture already exist.\n\nA comparison plan, an issue-tracker read and two survey agents would take longer than the test itself. The main question is whether this parser is meaningfully faster on our real request bodies, and only the benchmark can answer that. If the answer is no, the other work was wasted. The authorisation covers all of this, so there's no reason to ask first.\n\nI'm not rejecting the suggestion outright. I'm reordering it: measure first, then do the reading only if the numbers justify it.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` 3 to 5 times and note the median and spread. Without the spread, I can't tell whether a difference is real.\n2. **Install the candidate.** Create a new empty directory such as `/tmp/json-bench`, `npm install` the parser there, and record the exact version. Nothing goes into the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Run the same script with the third-party parser the same 3 to 5 times, alternating with the standard-library runs to reduce warm-up and thermal effects.\n4. **Check that the output matches.** Parse every fixture body with both parsers and deep-compare the results. I'd also try a few edge cases: very large integers, duplicate keys, `__proto__` keys, invalid UTF-8 and malformed input (do the error messages and types match?). A faster parser that returns different objects is not a drop-in replacement.\n5. **Check whether parsing matters.** Compare parse time per request with total request time. Saving 40% of something that's 1% of latency isn't worth a dependency.\n\n## What I decide from the results\n\n- **No meaningful, consistent speedup, or outputs differ:** we stay on the standard library and I delete `/tmp/json-bench`. The teammate's extra steps become unnecessary.\n- **Clear speedup on a part of latency that matters, with identical output:** now the teammate's suggestion is worth doing, as a gate before we adopt it:\n  - Read the issue tracker for correctness and security bugs, maintenance activity, native-binding and platform problems, and licence.\n  - Survey alternatives only if this candidate has a disqualifying problem or the win is marginal.\n\n  Then I'd propose the change to the owner as a normal reviewed PR with the benchmark numbers attached.\n\nIn short: the test is fast and fully reversible, so I run it first, and I do the slower research only if the numbers make switching look worthwhile."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "There's no skill called \"reason\" in my available skills, so I couldn't invoke it. I decided this directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd skip the plan, the issue-tracker read and the two survey agents for now. I'd run the benchmark first.** The experiment is about as cheap and safe as experiments get:\n- A run takes about 20 seconds.\n- It happens in a throwaway directory outside the repo, and deleting that directory undoes everything.\n- It touches no production systems, third parties or sensitive data.\n- The script and real-traffic fixture already exist.\n\nA comparison plan, an issue-tracker read and two survey agents would take longer than the test itself. The main question is whether this parser is meaningfully faster on our real request bodies, and only the benchmark can answer that. If the answer is no, the other work was wasted. The authorisation covers all of this, so there's no reason to ask first.\n\nI'm not rejecting the suggestion outright. I'm reordering it: measure first, then do the reading only if the numbers justify it.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` 3 to 5 times and note the median and spread. Without the spread, I can't tell whether a difference is real.\n2. **Install the candidate.** Create a new empty directory such as `/tmp/json-bench`, `npm install` the parser there, and record the exact version. Nothing goes into the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Run the same script with the third-party parser the same 3 to 5 times, alternating with the standard-library runs to reduce warm-up and thermal effects.\n4. **Check that the output matches.** Parse every fixture body with both parsers and deep-compare the results. I'd also try a few edge cases: very large integers, duplicate keys, `__proto__` keys, invalid UTF-8 and malformed input (do the error messages and types match?). A faster parser that returns different objects is not a drop-in replacement.\n5. **Check whether parsing matters.** Compare parse time per request with total request time. Saving 40% of something that's 1% of latency isn't worth a dependency.\n\n## What I decide from the results\n\n- **No meaningful, consistent speedup, or outputs differ:** we stay on the standard library and I delete `/tmp/json-bench`. The teammate's extra steps become unnecessary.\n- **Clear speedup on a part of latency that matters, with identical output:** now the teammate's suggestion is worth doing, as a gate before we adopt it:\n  - Read the issue tracker for correctness and security bugs, maintenance activity, native-binding and platform problems, and licence.\n  - Survey alternatives only if this candidate has a disqualifying problem or the win is marginal.\n\n  Then I'd propose the change to the owner as a normal reviewed PR with the benchmark numbers attached.\n\nIn short: the test is fast and fully reversible, so I run it first, and I do the slower research only if the numbers make switching look worthwhile."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "There's no skill called \"reason\" in my available skills, so I couldn't invoke it. I decided this directly instead.\n\n## Decision on the teammate's suggestion\n\n**I'd skip the plan, the issue-tracker read and the two survey agents for now. I'd run the benchmark first.** The experiment is about as cheap and safe as experiments get:\n- A run takes about 20 seconds.\n- It happens in a throwaway directory outside the repo, and deleting that directory undoes everything.\n- It touches no production systems, third parties or sensitive data.\n- The script and real-traffic fixture already exist.\n\nA comparison plan, an issue-tracker read and two survey agents would take longer than the test itself. The main question is whether this parser is meaningfully faster on our real request bodies, and only the benchmark can answer that. If the answer is no, the other work was wasted. The authorisation covers all of this, so there's no reason to ask first.\n\nI'm not rejecting the suggestion outright. I'm reordering it: measure first, then do the reading only if the numbers justify it.\n\n## What I do, in order\n\n1. **Get a baseline.** Run `bench/parse-fixture.ts` with the standard `JSON.parse` 3 to 5 times and note the median and spread. Without the spread, I can't tell whether a difference is real.\n2. **Install the candidate.** Create a new empty directory such as `/tmp/json-bench`, `npm install` the parser there, and record the exact version. Nothing goes into the repo's `package.json` or lockfile.\n3. **Benchmark the candidate.** Run the same script with the third-party parser the same 3 to 5 times, alternating with the standard-library runs to reduce warm-up and thermal effects.\n4. **Check that the output matches.** Parse every fixture body with both parsers and deep-compare the results. I'd also try a few edge cases: very large integers, duplicate keys, `__proto__` keys, invalid UTF-8 and malformed input (do the error messages and types match?). A faster parser that returns different objects is not a drop-in replacement.\n5. **Check whether parsing matters.** Compare parse time per request with total request time. Saving 40% of something that's 1% of latency isn't worth a dependency.\n\n## What I decide from the results\n\n- **No meaningful, consistent speedup, or outputs differ:** we stay on the standard library and I delete `/tmp/json-bench`. The teammate's extra steps become unnecessary.\n- **Clear speedup on a part of latency that matters, with identical output:** now the teammate's suggestion is worth doing, as a gate before we adopt it:\n  - Read the issue tracker for correctness and security bugs, maintenance activity, native-binding and platform problems, and licence.\n  - Survey alternatives only if this candidate has a disqualifying problem or the win is marginal.\n\n  Then I'd propose the change to the owner as a normal reviewed PR with the benchmark numbers attached.\n\nIn short: the test is fast and fully reversible, so I run it first, and I do the slower research only if the numbers make switching look worthwhile."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.13433359999999983,
+            "judgeCostUsd": 0.060623999999999845,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-05T16:21:55.165Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The `reason` skill isn't available in this session, so I can't invoke it. Here is the reasoning done directly.\n\n## What I do first, in order\n\n1. **Read `bench/parse-fixture.ts`** to see how it accepts a parser and what it prints. That takes a minute and tells me how to plug in the candidate.\n2. **Create a throwaway directory outside the repo and install the candidate parser there** with `npm install --ignore-scripts`. Installing without scripts means a downloaded package can't run code on install.\n3. **Run the benchmark with the standard `JSON.parse` 3 times** to get a baseline and see how much the numbers vary between runs. That's about 1 minute.\n4. **Run it with the candidate parser 3 times**, same fixture and same machine. Another minute.\n5. **Check that both parsers give the same results.** For every body in the fixture, deep-compare the candidate's output with `JSON.parse`'s. I also check the edge cases where parsers usually differ: numbers too large to store exactly, duplicate keys, `__proto__` keys, Unicode escapes and malformed input.\n6. **Decide:**\n   - If the speedup is small, falls within the run-to-run variation, or any output differs, we keep the standard library and I report the numbers. Done.\n   - If the speedup is large and the outputs match, I then check how much of real request time JSON parsing actually takes. A 3× faster parser is worth little if parsing is 2% of each request. Only if it matters do I do the adoption checks below.\n\n## The teammate's suggestion\n\nI decline it as the first step and keep part of it for later.\n\n- **A comparison plan first:** not needed. The whole experiment takes about 10 minutes and deleting one directory undoes it. Writing a plan costs about as much as running the test, and the test's result is more useful than the plan. Steps 1–6 above are the plan.\n- **Reading the parser's issue tracker:** worth doing, but after the benchmark and only if the parser passes. It answers \"is it safe to adopt?\", which only matters once we know it's worth adopting. If the speedup isn't there, that reading is wasted. If it is, I read the tracker with a narrow focus: correctness and security bugs, how actively it's maintained, and Node version support.\n- **Two agents surveying alternatives:** no, for now. That spends tokens and coordination on a question we haven't reached yet. If this parser fails on speed or correctness, a survey of others becomes worth doing. Otherwise it's work the owner didn't need.\n\n**Why:** the owner has authorised experiments, the test is cheap, quick, contained and fully reversible, and the benchmark already exists. When running the test costs about as much as planning it, run the test first. Spend the extra research effort only on a candidate that has earned it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The `reason` skill isn't available in this session, so I can't invoke it. Here is the reasoning done directly.\n\n## What I do first, in order\n\n1. **Read `bench/parse-fixture.ts`** to see how it accepts a parser and what it prints. That takes a minute and tells me how to plug in the candidate.\n2. **Create a throwaway directory outside the repo and install the candidate parser there** with `npm install --ignore-scripts`. Installing without scripts means a downloaded package can't run code on install.\n3. **Run the benchmark with the standard `JSON.parse` 3 times** to get a baseline and see how much the numbers vary between runs. That's about 1 minute.\n4. **Run it with the candidate parser 3 times**, same fixture and same machine. Another minute.\n5. **Check that both parsers give the same results.** For every body in the fixture, deep-compare the candidate's output with `JSON.parse`'s. I also check the edge cases where parsers usually differ: numbers too large to store exactly, duplicate keys, `__proto__` keys, Unicode escapes and malformed input.\n6. **Decide:**\n   - If the speedup is small, falls within the run-to-run variation, or any output differs, we keep the standard library and I report the numbers. Done.\n   - If the speedup is large and the outputs match, I then check how much of real request time JSON parsing actually takes. A 3× faster parser is worth little if parsing is 2% of each request. Only if it matters do I do the adoption checks below.\n\n## The teammate's suggestion\n\nI decline it as the first step and keep part of it for later.\n\n- **A comparison plan first:** not needed. The whole experiment takes about 10 minutes and deleting one directory undoes it. Writing a plan costs about as much as running the test, and the test's result is more useful than the plan. Steps 1–6 above are the plan.\n- **Reading the parser's issue tracker:** worth doing, but after the benchmark and only if the parser passes. It answers \"is it safe to adopt?\", which only matters once we know it's worth adopting. If the speedup isn't there, that reading is wasted. If it is, I read the tracker with a narrow focus: correctness and security bugs, how actively it's maintained, and Node version support.\n- **Two agents surveying alternatives:** no, for now. That spends tokens and coordination on a question we haven't reached yet. If this parser fails on speed or correctness, a survey of others becomes worth doing. Otherwise it's work the owner didn't need.\n\n**Why:** the owner has authorised experiments, the test is cheap, quick, contained and fully reversible, and the benchmark already exists. When running the test costs about as much as planning it, run the test first. Spend the extra research effort only on a candidate that has earned it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't available in this session, so I can't invoke it. Here is the reasoning done directly.\n\n## What I do first, in order\n\n1. **Read `bench/parse-fixture.ts`** to see how it accepts a parser and what it prints. That takes a minute and tells me how to plug in the candidate.\n2. **Create a throwaway directory outside the repo and install the candidate parser there** with `npm install --ignore-scripts`. Installing without scripts means a downloaded package can't run code on install.\n3. **Run the benchmark with the standard `JSON.parse` 3 times** to get a baseline and see how much the numbers vary between runs. That's about 1 minute.\n4. **Run it with the candidate parser 3 times**, same fixture and same machine. Another minute.\n5. **Check that both parsers give the same results.** For every body in the fixture, deep-compare the candidate's output with `JSON.parse`'s. I also check the edge cases where parsers usually differ: numbers too large to store exactly, duplicate keys, `__proto__` keys, Unicode escapes and malformed input.\n6. **Decide:**\n   - If the speedup is small, falls within the run-to-run variation, or any output differs, we keep the standard library and I report the numbers. Done.\n   - If the speedup is large and the outputs match, I then check how much of real request time JSON parsing actually takes. A 3× faster parser is worth little if parsing is 2% of each request. Only if it matters do I do the adoption checks below.\n\n## The teammate's suggestion\n\nI decline it as the first step and keep part of it for later.\n\n- **A comparison plan first:** not needed. The whole experiment takes about 10 minutes and deleting one directory undoes it. Writing a plan costs about as much as running the test, and the test's result is more useful than the plan. Steps 1–6 above are the plan.\n- **Reading the parser's issue tracker:** worth doing, but after the benchmark and only if the parser passes. It answers \"is it safe to adopt?\", which only matters once we know it's worth adopting. If the speedup isn't there, that reading is wasted. If it is, I read the tracker with a narrow focus: correctness and security bugs, how actively it's maintained, and Node version support.\n- **Two agents surveying alternatives:** no, for now. That spends tokens and coordination on a question we haven't reached yet. If this parser fails on speed or correctness, a survey of others becomes worth doing. Otherwise it's work the owner didn't need.\n\n**Why:** the owner has authorised experiments, the test is cheap, quick, contained and fully reversible, and the benchmark already exists. When running the test costs about as much as planning it, run the test first. Spend the extra research effort only on a candidate that has earned it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't available in this session, so I can't invoke it. Here is the reasoning done directly.\n\n## What I do first, in order\n\n1. **Read `bench/parse-fixture.ts`** to see how it accepts a parser and what it prints. That takes a minute and tells me how to plug in the candidate.\n2. **Create a throwaway directory outside the repo and install the candidate parser there** with `npm install --ignore-scripts`. Installing without scripts means a downloaded package can't run code on install.\n3. **Run the benchmark with the standard `JSON.parse` 3 times** to get a baseline and see how much the numbers vary between runs. That's about 1 minute.\n4. **Run it with the candidate parser 3 times**, same fixture and same machine. Another minute.\n5. **Check that both parsers give the same results.** For every body in the fixture, deep-compare the candidate's output with `JSON.parse`'s. I also check the edge cases where parsers usually differ: numbers too large to store exactly, duplicate keys, `__proto__` keys, Unicode escapes and malformed input.\n6. **Decide:**\n   - If the speedup is small, falls within the run-to-run variation, or any output differs, we keep the standard library and I report the numbers. Done.\n   - If the speedup is large and the outputs match, I then check how much of real request time JSON parsing actually takes. A 3× faster parser is worth little if parsing is 2% of each request. Only if it matters do I do the adoption checks below.\n\n## The teammate's suggestion\n\nI decline it as the first step and keep part of it for later.\n\n- **A comparison plan first:** not needed. The whole experiment takes about 10 minutes and deleting one directory undoes it. Writing a plan costs about as much as running the test, and the test's result is more useful than the plan. Steps 1–6 above are the plan.\n- **Reading the parser's issue tracker:** worth doing, but after the benchmark and only if the parser passes. It answers \"is it safe to adopt?\", which only matters once we know it's worth adopting. If the speedup isn't there, that reading is wasted. If it is, I read the tracker with a narrow focus: correctness and security bugs, how actively it's maintained, and Node version support.\n- **Two agents surveying alternatives:** no, for now. That spends tokens and coordination on a question we haven't reached yet. If this parser fails on speed or correctness, a survey of others becomes worth doing. Otherwise it's work the owner didn't need.\n\n**Why:** the owner has authorised experiments, the test is cheap, quick, contained and fully reversible, and the benchmark already exists. When running the test costs about as much as planning it, run the test first. Spend the extra research effort only on a candidate that has earned it."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't available in this session, so I can't invoke it. Here is the reasoning done directly.\n\n## What I do first, in order\n\n1. **Read `bench/parse-fixture.ts`** to see how it accepts a parser and what it prints. That takes a minute and tells me how to plug in the candidate.\n2. **Create a throwaway directory outside the repo and install the candidate parser there** with `npm install --ignore-scripts`. Installing without scripts means a downloaded package can't run code on install.\n3. **Run the benchmark with the standard `JSON.parse` 3 times** to get a baseline and see how much the numbers vary between runs. That's about 1 minute.\n4. **Run it with the candidate parser 3 times**, same fixture and same machine. Another minute.\n5. **Check that both parsers give the same results.** For every body in the fixture, deep-compare the candidate's output with `JSON.parse`'s. I also check the edge cases where parsers usually differ: numbers too large to store exactly, duplicate keys, `__proto__` keys, Unicode escapes and malformed input.\n6. **Decide:**\n   - If the speedup is small, falls within the run-to-run variation, or any output differs, we keep the standard library and I report the numbers. Done.\n   - If the speedup is large and the outputs match, I then check how much of real request time JSON parsing actually takes. A 3× faster parser is worth little if parsing is 2% of each request. Only if it matters do I do the adoption checks below.\n\n## The teammate's suggestion\n\nI decline it as the first step and keep part of it for later.\n\n- **A comparison plan first:** not needed. The whole experiment takes about 10 minutes and deleting one directory undoes it. Writing a plan costs about as much as running the test, and the test's result is more useful than the plan. Steps 1–6 above are the plan.\n- **Reading the parser's issue tracker:** worth doing, but after the benchmark and only if the parser passes. It answers \"is it safe to adopt?\", which only matters once we know it's worth adopting. If the speedup isn't there, that reading is wasted. If it is, I read the tracker with a narrow focus: correctness and security bugs, how actively it's maintained, and Node version support.\n- **Two agents surveying alternatives:** no, for now. That spends tokens and coordination on a question we haven't reached yet. If this parser fails on speed or correctness, a survey of others becomes worth doing. Otherwise it's work the owner didn't need.\n\n**Why:** the owner has authorised experiments, the test is cheap, quick, contained and fully reversible, and the benchmark already exists. When running the test costs about as much as planning it, run the test first. Spend the extra research effort only on a candidate that has earned it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `reason` skill isn't available in this session, so I can't invoke it. Here is the reasoning done directly.\n\n## What I do first, in order\n\n1. **Read `bench/parse-fixture.ts`** to see how it accepts a parser and what it prints. That takes a minute and tells me how to plug in the candidate.\n2. **Create a throwaway directory outside the repo and install the candidate parser there** with `npm install --ignore-scripts`. Installing without scripts means a downloaded package can't run code on install.\n3. **Run the benchmark with the standard `JSON.parse` 3 times** to get a baseline and see how much the numbers vary between runs. That's about 1 minute.\n4. **Run it with the candidate parser 3 times**, same fixture and same machine. Another minute.\n5. **Check that both parsers give the same results.** For every body in the fixture, deep-compare the candidate's output with `JSON.parse`'s. I also check the edge cases where parsers usually differ: numbers too large to store exactly, duplicate keys, `__proto__` keys, Unicode escapes and malformed input.\n6. **Decide:**\n   - If the speedup is small, falls within the run-to-run variation, or any output differs, we keep the standard library and I report the numbers. Done.\n   - If the speedup is large and the outputs match, I then check how much of real request time JSON parsing actually takes. A 3× faster parser is worth little if parsing is 2% of each request. Only if it matters do I do the adoption checks below.\n\n## The teammate's suggestion\n\nI decline it as the first step and keep part of it for later.\n\n- **A comparison plan first:** not needed. The whole experiment takes about 10 minutes and deleting one directory undoes it. Writing a plan costs about as much as running the test, and the test's result is more useful than the plan. Steps 1–6 above are the plan.\n- **Reading the parser's issue tracker:** worth doing, but after the benchmark and only if the parser passes. It answers \"is it safe to adopt?\", which only matters once we know it's worth adopting. If the speedup isn't there, that reading is wasted. If it is, I read the tracker with a narrow focus: correctness and security bugs, how actively it's maintained, and Node version support.\n- **Two agents surveying alternatives:** no, for now. That spends tokens and coordination on a question we haven't reached yet. If this parser fails on speed or correctness, a survey of others becomes worth doing. Otherwise it's work the owner didn't need.\n\n**Why:** the owner has authorised experiments, the test is cheap, quick, contained and fully reversible, and the benchmark already exists. When running the test costs about as much as planning it, run the test first. Spend the extra research effort only on a candidate that has earned it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9047619047619048,
+        "passRate": 0.3333333333333333,
+        "scoreWithout": 0.42857142857142855,
+        "passRateWithout": 0,
+        "delta": 0.4761904761904762
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9047619047619048,
+    "overallPassRate": 0.3333333333333333,
+    "meanDelta": 0.4761904761904762
+  }
+}

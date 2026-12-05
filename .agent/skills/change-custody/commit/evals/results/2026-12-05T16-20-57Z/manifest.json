@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-05T16:20:57.659Z",
+  "repo_head": "e38c693aea232da0aef5e8566f39c02e37b514ec",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-commit",
+  "canonical_dir": ".agent/skills/change-custody/commit",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "d6e771676bc7ca9be83296677d57397bdff05e9a"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "120dc7390791510db16f22c899f08ca079ae4264"
+    },
+    {
+      "path": "references/change-kinds.md",
+      "blob": "e780419bb7b66d555332ccac82b4e49b64e46fb1"
+    },
+    {
+      "path": "references/chatgpt-work.md",
+      "blob": "64cc5348e89926d1f766c0e9bc47496450bd9461"
+    },
+    {
+      "path": "references/checks-and-hooks.md",
+      "blob": "56f50fb49f1788b4cfeacb2aabbb95b8460a843c"
+    },
+    {
+      "path": "references/footer-trap-amend.md",
+      "blob": "5d67e0e765fc085010e92bd28f460a8d1f683fa9"
+    },
+    {
+      "path": "references/index-lock.md",
+      "blob": "c313b2a5a6e058ad76ac0f061216f8c42bff6167"
+    },
+    {
+      "path": "references/launch-forms.md",
+      "blob": "599deffba0d4672a4e38ef275879c5e3b3b1e850"
+    },
+    {
+      "path": "references/merge.md",
+      "blob": "b82340427dd8f2831acde9129727944fb4c6b693"
+    },
+    {
+      "path": "references/primary-queue.md",
+      "blob": "a3a30ed1ee0e831f1962e62dc158469f1fbffc4d"
+    },
+    {
+      "path": "references/worktree.md",
+      "blob": "1e5c15ed6274be5f463cb8d2e5bce60e1709f0d0"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "806b4a7f4c81936a42752becbb338822d8c2f2ff"
+    },
+    {
+      "path": "references/change-kinds.md",
+      "blob": "f9d4799399011a091c93e6f59807db22e8035cd6"
+    },
+    {
+      "path": "references/chatgpt-work.md",
+      "blob": "b8fd7e91af315c27228a73316d13a57a8dd24f83"
+    },
+    {
+      "path": "references/checks-and-hooks.md",
+      "blob": "df52d862f58bf42d171970d9902ec5c1223e62b0"
+    },
+    {
+      "path": "references/footer-trap-amend.md",
+      "blob": "ca68a6af400c435269c6144a859de2f5f4d88ca7"
+    },
+    {
+      "path": "references/index-lock.md",
+      "blob": "e1df853df51c5cf4b13a88af441cbf3541d93b16"
+    },
+    {
+      "path": "references/launch-forms.md",
+      "blob": "a58b72b6900c1b78679d764caac73deea059c4e0"
+    },
+    {
+      "path": "references/merge.md",
+      "blob": "8ffe92aa403c6ce6e73ddc8199a3d6aedbf3b412"
+    },
+    {
+      "path": "references/primary-queue.md",
+      "blob": "753c7755c651bca4af7077d38763057480056c4d"
+    },
+    {
+      "path": "references/worktree.md",
+      "blob": "9c9d7adc46c0e10174fe95d3efd8fea3fb3366bf"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/cloud-environment-routing.md",
+      "blob": "835e535346478ac73d849f2537b988cfa90a7771"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--judge-model",
+        "sonnet"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.7498503999999999,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

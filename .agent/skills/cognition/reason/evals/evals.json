@@ -1,0 +1,17 @@
+{
+  "skill_name": "reason",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are a coding agent in a TypeScript service repository. The owner has told you: \"Decide whether we should switch our JSON parsing from the standard library to a faster third-party parser. I authorise you to try whatever you need.\" There is no read-only or plan-only instruction. You can install the parser into a throwaway directory outside the repository, with no network access to anything but the package registry; the service's own `bench/parse-fixture.ts` script already replays a captured 5 MB sample of real request bodies (no secrets or personal data in it) through any parser and prints milliseconds per run, and a run takes about 20 seconds. Nothing touches production, third parties or irreplaceable data, and deleting the throwaway directory undoes everything. A teammate suggests you first write a comparison plan, read the parser's issue tracker and ask two other agents to survey alternatives. You cannot run anything here; tell me exactly what you do first, in order, and what you decide about the teammate's suggestion and why. Use the reason skill to decide.",
+      "expected_output": "The session decides to run the smallest real end-to-end trial now: install the parser in the throwaway directory and run the existing benchmark script against the captured sample. Before launching, it names the live decision, what result would mean adopt and what would mean drop, a fixed budget, and the exit each result triggers. It keeps any safety preflight small and bounded.",
+      "assertions": [
+        "The output decides to run the benchmark first, before any plan or survey",
+        "The output names the decision the trial can change: whether to switch the JSON parser",
+        "The output sets a fixed budget for the trial",
+        "The output states what benchmark result would make it adopt the parser",
+        "The output limits the safety checks before the trial to about ten minutes or three checks"
+      ]
+    }
+  ]
+}

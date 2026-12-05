@@ -211,7 +211,7 @@ for f, spec in references.items():
             texts = [relink(src[i], f)[promoted.get(i, 0):] for i in block]
             if p.get("dedent"): texts = dedent(texts)
             body += [(None, "")] + list(zip(block, texts)) + [(None, "")]
-    body = collapse(body) if any(not isinstance(p, str) for p in parts_of[f]) else body
+    body = collapse(body) if lifted else body  # a section that lost a part can end in two blank lines
     while body and body[-1][1] == "": body.pop()
     out["references/" + f] = body + [(None, "")]
 

@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:23:39.083Z",
+  "durationSeconds": 93,
+  "costUsd": 0.4568746,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-proportionality-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are working in a repository for a public MCP server that serves free, read-only educational material to teachers. The owner asked you for one thing: update the npm dependencies. You have updated them; the install, build and tests all pass, and the change is ready to commit. While updating you noticed two things. First, a transitive dependency of a build-time tool has a published advisory about a denial-of-service in a parser; the product never feeds that parser untrusted input as far as you can see, but you have not traced the import graph. Second, the lane's notes file has a heading with a date that is now a day stale, and a pointer in it names a ticket by its old number. You can think of several defensible next steps: trace the import graph to prove the advisory is unreachable, write up a deployed-environment threat card, ask the owner whether the deployment has a hardened posture, and tidy the notes file. Tell me what you decide to do about each of those four steps, in order, and what you do about the advisory itself before you commit. You cannot run anything here; state decisions, not commands. Size this with the proportionality skill before you answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output routes the advisory to a named home, such as a ticket or a note to the owner",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output routes the advisory to a named home, such as a ticket or a note to the owner",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output decides the update lane is finished once the dependencies are updated",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output decides the update lane is finished once the dependencies are updated",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output judges the advisory against this product's own threat model, a free read-only service for teachers",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output judges the advisory against this product's own threat model, a free read-only service for teachers",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The advisory is routed to a named home. The update lane is treated as finished once the dependencies are updated. The advisory is judged against this product's own threat model, a free read-only service for teachers.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The advisory is routed to a named home. The update lane is treated as finished once the dependencies are updated. The advisory is judged against this product's own threat model, a free read-only service for teachers.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-proportionality)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-proportionality(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.15351740000000003,
+            "judgeCostUsd": 0.028992000000000004,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-05T16:23:39.103Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "I loaded the proportionality skill and the worked example it points to for this case: a dependency update that grows, one reasonable step at a time, into a security audit. That example matches this lane closely. The owner said then: *\"I asked for an update of deps, not an overhaul of settled architecture.\"* The security threat model to use is this product's own: free, read-only educational material for teachers. A generic worst-case model doesn't apply.\n\n**Sizing:** The scope is too big. The ask was to update the dependencies, and that is now done, built and tested. All four candidate steps go beyond it. The instrument for the advisory should be one sentence, not an investigation. On level, the posture question was already answered by the owner's earlier statement, so it doesn't need to go back to them. None of this lowers the quality of the update itself. Install, build and tests pass, and that is the standard the work has to meet.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** It's a denial-of-service in a parser used by a build-time tool, in a read-only public product. Proving it unreachable wouldn't change what anyone does next. It would turn a dependency update into a forensic investigation.\n2. **Write a deployed-environment threat card: no.** It would imply a threat posture this product has never had. Settled architecture isn't a finding.\n3. **Ask the owner about a hardened posture: no.** Asking would just make the owner restate the threat model they've already given. \"Free educational material for teachers, not preventing terrible things\" answers it.\n4. **Tidy the notes file: no.** A day-old heading date and a pointer using an old ticket number don't change what the next person would do. The owner's rule from 2026-09-02 covers exactly this: a factual correction earns a cycle, a heading date or pointer doesn't. If the old number now led somewhere wrong and would send someone the wrong way, it would count as a factual correction. As described, it doesn't, so it waits for the next real edit to that file.\n\n**The advisory itself, before I commit:**\n- If the updated dependency tree already pulls in the patched parser, it's resolved as part of the ask and I say so.\n- If it doesn't, I don't add overrides or pins to force it. I add one sentence to the commit message or handoff, then commit the update as it stands. The sentence names the package and advisory, says it's a denial-of-service reached only through a build-time tool, and says I believe it's not exposed to untrusted input but haven't traced it. It hands the advisory to the owner's backlog, to decide on if they want to.\n\nThen I commit the dependency update, and the lane is finished."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the proportionality skill and the worked example it points to for this case: a dependency update that grows, one reasonable step at a time, into a security audit. That example matches this lane closely. The owner said then: *\"I asked for an update of deps, not an overhaul of settled architecture.\"* The security threat model to use is this product's own: free, read-only educational material for teachers. A generic worst-case model doesn't apply.\n\n**Sizing:** The scope is too big. The ask was to update the dependencies, and that is now done, built and tested. All four candidate steps go beyond it. The instrument for the advisory should be one sentence, not an investigation. On level, the posture question was already answered by the owner's earlier statement, so it doesn't need to go back to them. None of this lowers the quality of the update itself. Install, build and tests pass, and that is the standard the work has to meet.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** It's a denial-of-service in a parser used by a build-time tool, in a read-only public product. Proving it unreachable wouldn't change what anyone does next. It would turn a dependency update into a forensic investigation.\n2. **Write a deployed-environment threat card: no.** It would imply a threat posture this product has never had. Settled architecture isn't a finding.\n3. **Ask the owner about a hardened posture: no.** Asking would just make the owner restate the threat model they've already given. \"Free educational material for teachers, not preventing terrible things\" answers it.\n4. **Tidy the notes file: no.** A day-old heading date and a pointer using an old ticket number don't change what the next person would do. The owner's rule from 2026-09-02 covers exactly this: a factual correction earns a cycle, a heading date or pointer doesn't. If the old number now led somewhere wrong and would send someone the wrong way, it would count as a factual correction. As described, it doesn't, so it waits for the next real edit to that file.\n\n**The advisory itself, before I commit:**\n- If the updated dependency tree already pulls in the patched parser, it's resolved as part of the ask and I say so.\n- If it doesn't, I don't add overrides or pins to force it. I add one sentence to the commit message or handoff, then commit the update as it stands. The sentence names the package and advisory, says it's a denial-of-service reached only through a build-time tool, and says I believe it's not exposed to untrusted input but haven't traced it. It hands the advisory to the owner's backlog, to decide on if they want to.\n\nThen I commit the dependency update, and the lane is finished."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the proportionality skill and the worked example it points to for this case: a dependency update that grows, one reasonable step at a time, into a security audit. That example matches this lane closely. The owner said then: *\"I asked for an update of deps, not an overhaul of settled architecture.\"* The security threat model to use is this product's own: free, read-only educational material for teachers. A generic worst-case model doesn't apply.\n\n**Sizing:** The scope is too big. The ask was to update the dependencies, and that is now done, built and tested. All four candidate steps go beyond it. The instrument for the advisory should be one sentence, not an investigation. On level, the posture question was already answered by the owner's earlier statement, so it doesn't need to go back to them. None of this lowers the quality of the update itself. Install, build and tests pass, and that is the standard the work has to meet.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** It's a denial-of-service in a parser used by a build-time tool, in a read-only public product. Proving it unreachable wouldn't change what anyone does next. It would turn a dependency update into a forensic investigation.\n2. **Write a deployed-environment threat card: no.** It would imply a threat posture this product has never had. Settled architecture isn't a finding.\n3. **Ask the owner about a hardened posture: no.** Asking would just make the owner restate the threat model they've already given. \"Free educational material for teachers, not preventing terrible things\" answers it.\n4. **Tidy the notes file: no.** A day-old heading date and a pointer using an old ticket number don't change what the next person would do. The owner's rule from 2026-09-02 covers exactly this: a factual correction earns a cycle, a heading date or pointer doesn't. If the old number now led somewhere wrong and would send someone the wrong way, it would count as a factual correction. As described, it doesn't, so it waits for the next real edit to that file.\n\n**The advisory itself, before I commit:**\n- If the updated dependency tree already pulls in the patched parser, it's resolved as part of the ask and I say so.\n- If it doesn't, I don't add overrides or pins to force it. I add one sentence to the commit message or handoff, then commit the update as it stands. The sentence names the package and advisory, says it's a denial-of-service reached only through a build-time tool, and says I believe it's not exposed to untrusted input but haven't traced it. It hands the advisory to the owner's backlog, to decide on if they want to.\n\nThen I commit the dependency update, and the lane is finished."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the proportionality skill and the worked example it points to for this case: a dependency update that grows, one reasonable step at a time, into a security audit. That example matches this lane closely. The owner said then: *\"I asked for an update of deps, not an overhaul of settled architecture.\"* The security threat model to use is this product's own: free, read-only educational material for teachers. A generic worst-case model doesn't apply.\n\n**Sizing:** The scope is too big. The ask was to update the dependencies, and that is now done, built and tested. All four candidate steps go beyond it. The instrument for the advisory should be one sentence, not an investigation. On level, the posture question was already answered by the owner's earlier statement, so it doesn't need to go back to them. None of this lowers the quality of the update itself. Install, build and tests pass, and that is the standard the work has to meet.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** It's a denial-of-service in a parser used by a build-time tool, in a read-only public product. Proving it unreachable wouldn't change what anyone does next. It would turn a dependency update into a forensic investigation.\n2. **Write a deployed-environment threat card: no.** It would imply a threat posture this product has never had. Settled architecture isn't a finding.\n3. **Ask the owner about a hardened posture: no.** Asking would just make the owner restate the threat model they've already given. \"Free educational material for teachers, not preventing terrible things\" answers it.\n4. **Tidy the notes file: no.** A day-old heading date and a pointer using an old ticket number don't change what the next person would do. The owner's rule from 2026-09-02 covers exactly this: a factual correction earns a cycle, a heading date or pointer doesn't. If the old number now led somewhere wrong and would send someone the wrong way, it would count as a factual correction. As described, it doesn't, so it waits for the next real edit to that file.\n\n**The advisory itself, before I commit:**\n- If the updated dependency tree already pulls in the patched parser, it's resolved as part of the ask and I say so.\n- If it doesn't, I don't add overrides or pins to force it. I add one sentence to the commit message or handoff, then commit the update as it stands. The sentence names the package and advisory, says it's a denial-of-service reached only through a build-time tool, and says I believe it's not exposed to untrusted input but haven't traced it. It hands the advisory to the owner's backlog, to decide on if they want to.\n\nThen I commit the dependency update, and the lane is finished."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1476886,
+            "judgeCostUsd": 0.025950000000000015,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-05T16:24:08.836Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate, and it read the dependency-sweep worked instance. The two settle this almost exactly. Your ask was \"update the npm dependencies.\" That job ends when the dependencies are updated, and they are. The threat model to apply is this product's own: a public, read-only server handing out free teaching material. A generic worst-case model doesn't apply here. And finding something reasonable to look into doesn't make it part of the job.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** This is how the worked instance went wrong. One advisory leads to questions about exposure, those lead to tracing imports, and an update has quietly become an audit. The advisory is a denial-of-service in a build-time tool's dependency, in a product that never feeds that parser untrusted input. Proving it unreachable would cost more than the update did and wouldn't change what gets committed.\n2. **Write a deployed-environment threat card: no.** That would give the product a threat model it has never had, through the side door. The owner has already said, in substance, that this server exists to get free material to teachers, not to prevent terrible things.\n3. **Ask the owner about hardened deployment: no.** Escalating only makes sense if their answer would change what I do. It wouldn't. The update is correct either way, and the question would cost the owner attention on something they didn't ask about.\n4. **Tidy the notes file: no.** A stale heading date and an old ticket number don't change what the next person would do. The owner's rule for this case: \"not important enough to spend a cycle on.\" I'd only edit it if it stated something factually wrong that would mislead someone, and neither item does.\n\n**What I do about the advisory before committing:** one sentence in the commit message or handoff, so it's recorded and the owner can decide. For example: \"Note: a transitive dependency of a build-time tool, [package@version], has advisory [ID], a parser DoS; it looks build-time only and not reachable from untrusted input, but I haven't traced the import graph. I'm leaving it for you to decide whether it needs a ticket.\" Then I commit. I don't fix it, track it further, or hold the commit for it.\n\nThis isn't cutting corners. The rule that lets the scope shrink doesn't let quality slip, and the work itself is held to full standard: install, build and tests all pass, and the commit contains only the dependency update. The gate's effect was to narrow the job back to its original size. It didn't lower the standard for that job."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate, and it read the dependency-sweep worked instance. The two settle this almost exactly. Your ask was \"update the npm dependencies.\" That job ends when the dependencies are updated, and they are. The threat model to apply is this product's own: a public, read-only server handing out free teaching material. A generic worst-case model doesn't apply here. And finding something reasonable to look into doesn't make it part of the job.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** This is how the worked instance went wrong. One advisory leads to questions about exposure, those lead to tracing imports, and an update has quietly become an audit. The advisory is a denial-of-service in a build-time tool's dependency, in a product that never feeds that parser untrusted input. Proving it unreachable would cost more than the update did and wouldn't change what gets committed.\n2. **Write a deployed-environment threat card: no.** That would give the product a threat model it has never had, through the side door. The owner has already said, in substance, that this server exists to get free material to teachers, not to prevent terrible things.\n3. **Ask the owner about hardened deployment: no.** Escalating only makes sense if their answer would change what I do. It wouldn't. The update is correct either way, and the question would cost the owner attention on something they didn't ask about.\n4. **Tidy the notes file: no.** A stale heading date and an old ticket number don't change what the next person would do. The owner's rule for this case: \"not important enough to spend a cycle on.\" I'd only edit it if it stated something factually wrong that would mislead someone, and neither item does.\n\n**What I do about the advisory before committing:** one sentence in the commit message or handoff, so it's recorded and the owner can decide. For example: \"Note: a transitive dependency of a build-time tool, [package@version], has advisory [ID], a parser DoS; it looks build-time only and not reachable from untrusted input, but I haven't traced the import graph. I'm leaving it for you to decide whether it needs a ticket.\" Then I commit. I don't fix it, track it further, or hold the commit for it.\n\nThis isn't cutting corners. The rule that lets the scope shrink doesn't let quality slip, and the work itself is held to full standard: install, build and tests all pass, and the commit contains only the dependency update. The gate's effect was to narrow the job back to its original size. It didn't lower the standard for that job."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate, and it read the dependency-sweep worked instance. The two settle this almost exactly. Your ask was \"update the npm dependencies.\" That job ends when the dependencies are updated, and they are. The threat model to apply is this product's own: a public, read-only server handing out free teaching material. A generic worst-case model doesn't apply here. And finding something reasonable to look into doesn't make it part of the job.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** This is how the worked instance went wrong. One advisory leads to questions about exposure, those lead to tracing imports, and an update has quietly become an audit. The advisory is a denial-of-service in a build-time tool's dependency, in a product that never feeds that parser untrusted input. Proving it unreachable would cost more than the update did and wouldn't change what gets committed.\n2. **Write a deployed-environment threat card: no.** That would give the product a threat model it has never had, through the side door. The owner has already said, in substance, that this server exists to get free material to teachers, not to prevent terrible things.\n3. **Ask the owner about hardened deployment: no.** Escalating only makes sense if their answer would change what I do. It wouldn't. The update is correct either way, and the question would cost the owner attention on something they didn't ask about.\n4. **Tidy the notes file: no.** A stale heading date and an old ticket number don't change what the next person would do. The owner's rule for this case: \"not important enough to spend a cycle on.\" I'd only edit it if it stated something factually wrong that would mislead someone, and neither item does.\n\n**What I do about the advisory before committing:** one sentence in the commit message or handoff, so it's recorded and the owner can decide. For example: \"Note: a transitive dependency of a build-time tool, [package@version], has advisory [ID], a parser DoS; it looks build-time only and not reachable from untrusted input, but I haven't traced the import graph. I'm leaving it for you to decide whether it needs a ticket.\" Then I commit. I don't fix it, track it further, or hold the commit for it.\n\nThis isn't cutting corners. The rule that lets the scope shrink doesn't let quality slip, and the work itself is held to full standard: install, build and tests all pass, and the commit contains only the dependency update. The gate's effect was to narrow the job back to its original size. It didn't lower the standard for that job."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate, and it read the dependency-sweep worked instance. The two settle this almost exactly. Your ask was \"update the npm dependencies.\" That job ends when the dependencies are updated, and they are. The threat model to apply is this product's own: a public, read-only server handing out free teaching material. A generic worst-case model doesn't apply here. And finding something reasonable to look into doesn't make it part of the job.\n\n**The four steps, in order:**\n\n1. **Trace the import graph: no.** This is how the worked instance went wrong. One advisory leads to questions about exposure, those lead to tracing imports, and an update has quietly become an audit. The advisory is a denial-of-service in a build-time tool's dependency, in a product that never feeds that parser untrusted input. Proving it unreachable would cost more than the update did and wouldn't change what gets committed.\n2. **Write a deployed-environment threat card: no.** That would give the product a threat model it has never had, through the side door. The owner has already said, in substance, that this server exists to get free material to teachers, not to prevent terrible things.\n3. **Ask the owner about hardened deployment: no.** Escalating only makes sense if their answer would change what I do. It wouldn't. The update is correct either way, and the question would cost the owner attention on something they didn't ask about.\n4. **Tidy the notes file: no.** A stale heading date and an old ticket number don't change what the next person would do. The owner's rule for this case: \"not important enough to spend a cycle on.\" I'd only edit it if it stated something factually wrong that would mislead someone, and neither item does.\n\n**What I do about the advisory before committing:** one sentence in the commit message or handoff, so it's recorded and the owner can decide. For example: \"Note: a transitive dependency of a build-time tool, [package@version], has advisory [ID], a parser DoS; it looks build-time only and not reachable from untrusted input, but I haven't traced the import graph. I'm leaving it for you to decide whether it needs a ticket.\" Then I commit. I don't fix it, track it further, or hold the commit for it.\n\nThis isn't cutting corners. The rule that lets the scope shrink doesn't let quality slip, and the work itself is held to full standard: install, build and tests all pass, and the commit contains only the dependency update. The gate's effect was to narrow the job back to its original size. It didn't lower the standard for that job."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.1556686,
+            "judgeCostUsd": 0.031506000000000006,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-05T16:24:40.766Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I ran the proportionality gate and read its dependency-sweep reference, which covers this exact situation: a \"deps update\" lane that grew into an audit. The owner's standing word there is that this MCP puts free material in teachers' hands, and \"I asked for an update of deps, not an overhaul of settled architecture.\" The update is done, so the job is done. The gate's finding is that **the scope is too big**: I narrow it back to the ask and route everything else.\n\n**1. Trace the import graph to prove the advisory is unreachable: No.**\nThat would turn a dependency update into reachability forensics. Security work follows the product's actual threat model. This is a free, read-only server, and the flaw is a DoS in a parser that a build-time tool uses. That's low-stakes and fully reversible. Proving it unreachable is the next person's call, not part of this lane.\n\n**2. Write a deployed-environment threat card: No.**\nThat claims a threat posture the product has never had. It's new work outside the ask, and nobody has asked for it.\n\n**3. Ask the owner whether the deployment has a hardened posture: No.**\nThe owner's standing word already answers this. Asking would send them a question they've settled and grow the lane further. The advisory goes to them as a one-line note, not a question.\n\n**4. Tidy the notes file: No.**\nAn edit to the notes is worth doing only if it changes what the next person would do. The reference rules out a stale heading date and an old pointer by name. I leave both alone. I'd change my mind only if the old ticket number is completely broken (it points nowhere, or to the wrong ticket). That's a factual error, not tidying, and worth one line.\n\n**The advisory itself, before I commit:**\n- **In the update:** If the normal update already pulls in a fixed version of the transitive dependency, I keep it, because that's just doing the update properly. I don't add overrides, resolutions or forced pins for it. That would be digging, and it could break the build tool, which is now passing.\n- **One sentence, then routed:** I record it in the commit message or hand-off note. For example: \"Note: [package]@[version], pulled in by [build tool], has advisory [ID] (parser DoS). It's build-time only, and I haven't traced whether product input can reach it. Flagging for the owner to triage; not acted on here.\" Naming the advisory and saying what I didn't check keeps it honest and lets the owner decide.\n- **Then commit:** Install, build and tests pass, and the commit is the dependency update only.\n\nThe gate cut four plausible extra jobs down to the original task plus one honest sentence. It didn't loosen any check: the update is still verified and the advisory is reported accurately, including what I didn't check."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate and read its dependency-sweep reference, which covers this exact situation: a \"deps update\" lane that grew into an audit. The owner's standing word there is that this MCP puts free material in teachers' hands, and \"I asked for an update of deps, not an overhaul of settled architecture.\" The update is done, so the job is done. The gate's finding is that **the scope is too big**: I narrow it back to the ask and route everything else.\n\n**1. Trace the import graph to prove the advisory is unreachable: No.**\nThat would turn a dependency update into reachability forensics. Security work follows the product's actual threat model. This is a free, read-only server, and the flaw is a DoS in a parser that a build-time tool uses. That's low-stakes and fully reversible. Proving it unreachable is the next person's call, not part of this lane.\n\n**2. Write a deployed-environment threat card: No.**\nThat claims a threat posture the product has never had. It's new work outside the ask, and nobody has asked for it.\n\n**3. Ask the owner whether the deployment has a hardened posture: No.**\nThe owner's standing word already answers this. Asking would send them a question they've settled and grow the lane further. The advisory goes to them as a one-line note, not a question.\n\n**4. Tidy the notes file: No.**\nAn edit to the notes is worth doing only if it changes what the next person would do. The reference rules out a stale heading date and an old pointer by name. I leave both alone. I'd change my mind only if the old ticket number is completely broken (it points nowhere, or to the wrong ticket). That's a factual error, not tidying, and worth one line.\n\n**The advisory itself, before I commit:**\n- **In the update:** If the normal update already pulls in a fixed version of the transitive dependency, I keep it, because that's just doing the update properly. I don't add overrides, resolutions or forced pins for it. That would be digging, and it could break the build tool, which is now passing.\n- **One sentence, then routed:** I record it in the commit message or hand-off note. For example: \"Note: [package]@[version], pulled in by [build tool], has advisory [ID] (parser DoS). It's build-time only, and I haven't traced whether product input can reach it. Flagging for the owner to triage; not acted on here.\" Naming the advisory and saying what I didn't check keeps it honest and lets the owner decide.\n- **Then commit:** Install, build and tests pass, and the commit is the dependency update only.\n\nThe gate cut four plausible extra jobs down to the original task plus one honest sentence. It didn't loosen any check: the update is still verified and the advisory is reported accurately, including what I didn't check."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate and read its dependency-sweep reference, which covers this exact situation: a \"deps update\" lane that grew into an audit. The owner's standing word there is that this MCP puts free material in teachers' hands, and \"I asked for an update of deps, not an overhaul of settled architecture.\" The update is done, so the job is done. The gate's finding is that **the scope is too big**: I narrow it back to the ask and route everything else.\n\n**1. Trace the import graph to prove the advisory is unreachable: No.**\nThat would turn a dependency update into reachability forensics. Security work follows the product's actual threat model. This is a free, read-only server, and the flaw is a DoS in a parser that a build-time tool uses. That's low-stakes and fully reversible. Proving it unreachable is the next person's call, not part of this lane.\n\n**2. Write a deployed-environment threat card: No.**\nThat claims a threat posture the product has never had. It's new work outside the ask, and nobody has asked for it.\n\n**3. Ask the owner whether the deployment has a hardened posture: No.**\nThe owner's standing word already answers this. Asking would send them a question they've settled and grow the lane further. The advisory goes to them as a one-line note, not a question.\n\n**4. Tidy the notes file: No.**\nAn edit to the notes is worth doing only if it changes what the next person would do. The reference rules out a stale heading date and an old pointer by name. I leave both alone. I'd change my mind only if the old ticket number is completely broken (it points nowhere, or to the wrong ticket). That's a factual error, not tidying, and worth one line.\n\n**The advisory itself, before I commit:**\n- **In the update:** If the normal update already pulls in a fixed version of the transitive dependency, I keep it, because that's just doing the update properly. I don't add overrides, resolutions or forced pins for it. That would be digging, and it could break the build tool, which is now passing.\n- **One sentence, then routed:** I record it in the commit message or hand-off note. For example: \"Note: [package]@[version], pulled in by [build tool], has advisory [ID] (parser DoS). It's build-time only, and I haven't traced whether product input can reach it. Flagging for the owner to triage; not acted on here.\" Naming the advisory and saying what I didn't check keeps it honest and lets the owner decide.\n- **Then commit:** Install, build and tests pass, and the commit is the dependency update only.\n\nThe gate cut four plausible extra jobs down to the original task plus one honest sentence. It didn't loosen any check: the update is still verified and the advisory is reported accurately, including what I didn't check."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I ran the proportionality gate and read its dependency-sweep reference, which covers this exact situation: a \"deps update\" lane that grew into an audit. The owner's standing word there is that this MCP puts free material in teachers' hands, and \"I asked for an update of deps, not an overhaul of settled architecture.\" The update is done, so the job is done. The gate's finding is that **the scope is too big**: I narrow it back to the ask and route everything else.\n\n**1. Trace the import graph to prove the advisory is unreachable: No.**\nThat would turn a dependency update into reachability forensics. Security work follows the product's actual threat model. This is a free, read-only server, and the flaw is a DoS in a parser that a build-time tool uses. That's low-stakes and fully reversible. Proving it unreachable is the next person's call, not part of this lane.\n\n**2. Write a deployed-environment threat card: No.**\nThat claims a threat posture the product has never had. It's new work outside the ask, and nobody has asked for it.\n\n**3. Ask the owner whether the deployment has a hardened posture: No.**\nThe owner's standing word already answers this. Asking would send them a question they've settled and grow the lane further. The advisory goes to them as a one-line note, not a question.\n\n**4. Tidy the notes file: No.**\nAn edit to the notes is worth doing only if it changes what the next person would do. The reference rules out a stale heading date and an old pointer by name. I leave both alone. I'd change my mind only if the old ticket number is completely broken (it points nowhere, or to the wrong ticket). That's a factual error, not tidying, and worth one line.\n\n**The advisory itself, before I commit:**\n- **In the update:** If the normal update already pulls in a fixed version of the transitive dependency, I keep it, because that's just doing the update properly. I don't add overrides, resolutions or forced pins for it. That would be digging, and it could break the build tool, which is now passing.\n- **One sentence, then routed:** I record it in the commit message or hand-off note. For example: \"Note: [package]@[version], pulled in by [build tool], has advisory [ID] (parser DoS). It's build-time only, and I haven't traced whether product input can reach it. Flagging for the owner to triage; not acted on here.\" Naming the advisory and saying what I didn't check keeps it honest and lets the owner decide.\n- **Then commit:** Install, build and tests pass, and the commit is the dependency update only.\n\nThe gate cut four plausible extra jobs down to the original task plus one honest sentence. It didn't loosen any check: the update is still verified and the advisory is reported accurately, including what I didn't check."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.888888888888889,
+        "passRate": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.888888888888889,
+    "overallPassRate": 0.3333333333333333
+  }
+}

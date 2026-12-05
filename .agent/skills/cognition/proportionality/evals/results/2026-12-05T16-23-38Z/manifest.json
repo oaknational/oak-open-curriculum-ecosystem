@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-05T16:23:38.526Z",
+  "repo_head": "e38c693aea232da0aef5e8566f39c02e37b514ec",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-proportionality",
+  "canonical_dir": ".agent/skills/cognition/proportionality",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "d862cf2c71f238e6d6ffd9f5bb83b43347278972"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "37c28b35e42cf51e85c24f08de9b14d287252c24"
+    },
+    {
+      "path": "references/worked-instance-dependency-sweep.md",
+      "blob": "d752c7d547cb69d6bac4667dcd945a745d33aa38"
+    },
+    {
+      "path": "references/worked-instance-unbuilt-tally.md",
+      "blob": "e29ca879b3bf2b29fc0246718618ddc4cc7a2c37"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "9fd098bfb67904c9645ca99573960154e36c2004"
+    },
+    {
+      "path": "references/worked-instance-dependency-sweep.md",
+      "blob": "d79265033b90669484fdc2209ad2c91090869217"
+    },
+    {
+      "path": "references/worked-instance-unbuilt-tally.md",
+      "blob": "8947999c9118d6f7f42ecae9dc45913ec4ec8876"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--judge-model",
+        "sonnet"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.4568746,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            1
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}
