@@ -1,0 +1,150 @@
+{
+ "core": [
+  "## Applicability",
+  "## Cadence Gate — Is This Parcel's Sitting Over?",
+  "## Before You Draft — Load the Live Constraints",
+  "## Process",
+  "## Commit Message Template",
+  "## Safety Rules"
+ ],
+ "routing_before": "## Process",
+ "routing_intro": "Every commit reads one of the first two files, by checkout. Read the file for the point you are at, in full, before acting at that point.",
+ "references": {
+  "worktree.md": {
+   "title": "a commit from a lane worktree",
+   "when": "Before staging, when the commit is made in a lane worktree: any checkout other than the shared primary",
+   "route": "Before staging, when the commit is made in a lane worktree: any checkout other than the shared primary. A plain pathspec commit with no queue intent and no window claim, so the moves Process names are not used there",
+   "parts": [
+    {
+     "in": "## Commit Queue And Window Protocol",
+     "from": "**Scope (owner ruling"
+    }
+   ]
+  },
+  "primary-queue.md": {
+   "title": "the queue and window protocol on the shared primary",
+   "when": "Before staging, when the commit is made in the shared primary checkout",
+   "route": "Before staging, when the commit is made in the shared primary checkout: this is the \"four-move protocol above\" of Process. Also when an attempt is abandoned there, and for a commit that persists collaboration state",
+   "parts": [
+    "## Commit Queue And Window Protocol"
+   ]
+  },
+  "merge.md": {
+   "title": "a merge commit",
+   "when": "Before recording a merge commit, in any checkout",
+   "route": "Before recording a merge commit, in any checkout. On the shared primary it also uses moves 1 and 4 of `primary-queue.md`",
+   "parts": [
+    {
+     "in": "## Commit Queue And Window Protocol",
+     "heading": "### Merge commits — the queue workflow does not apply"
+    }
+   ]
+  },
+  "index-lock.md": {
+   "title": "a foreign index lock",
+   "when": "When git reports an index lock, before any other act, or when a commit lands with content or parents you did not stage",
+   "route": "When git reports an index lock, before any other act: never delete, poll or wait on the lock file. Also when a commit lands with content or parents you did not stage",
+   "parts": [
+    {
+     "in": "## Commit Queue And Window Protocol",
+     "heading": "### Foreign index lock — no autonomous contact, including waits"
+    },
+    {
+     "in": "## Commit Queue And Window Protocol",
+     "from": "This protocol is awareness, ordering, and auditability, not a mechanical lock."
+    }
+   ]
+  },
+  "chatgpt-work.md": {
+   "title": "the ChatGPT Work cloud fast path",
+   "when": "When the host classifies as ChatGPT Work cloud, before any package-manager, queue, hook, identity or gate work",
+   "route": "When the host classifies as ChatGPT Work cloud, before any package-manager, queue, hook, identity or gate work. It replaces the first two files. Its hand check also needs the second trap in `footer-trap-amend.md` and step 5 in `change-kinds.md`",
+   "parts": [
+    "## ChatGPT Work Cloud Fast Path"
+   ]
+  },
+  "footer-trap-amend.md": {
+   "title": "the wrapped footer trap, and amending",
+   "when": "When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`",
+   "route": "When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included",
+   "parts": [
+    {
+     "in": "## Before You Draft — Load the Live Constraints",
+     "from": "**Second shape, created by WRAPPING",
+     "dedent": true
+    }
+   ]
+  },
+  "checks-and-hooks.md": {
+   "title": "which check is firing, and with what authority",
+   "when": "When any check or hook refuses, warns or looks void, before proposing a response; when hooks do not run under a standing `HUSKY=0` ruling; or when the advisory orchestrator is run directly on a draft message",
+   "route": "When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading",
+   "parts": [
+    {
+     "in": "## Before You Draft — Load the Live Constraints",
+     "from": "**The `commit-msg` hook is the real gate",
+     "dedent": true
+    },
+    {
+     "in": "## Commit Queue And Window Protocol",
+     "from": "If a whole-repo hook fails on a minor issue"
+    },
+    "## Tooling",
+    "## Advisory Orchestrator In Isolation",
+    "## Quality Gates Are Always Blocking; the Orchestrator Is Advisory",
+    "## Commit-Attempt Logging"
+   ]
+  },
+  "launch-forms.md": {
+   "title": "how the commit command is launched",
+   "when": "When `git commit` output is cut off mid-hook, when `commit-queue -- commit` fails, when the message goes on stdin, or when a chain script opens a push window",
+   "route": "When `git commit` output is cut off mid-hook, or `commit-queue -- commit` fails: no other route lands that commit. Also when the message goes on stdin (the HEREDOC form), and when a chain script opens a push window",
+   "parts": [
+    "## Stream truncation at the depcruise → turbo handover — workaround",
+    {
+     "in": "## Commit Message Template",
+     "from": "Use a HEREDOC",
+     "through": "(`git commit -F -` reads"
+    },
+    {
+     "in": "## Commit Message Template",
+     "from": "A chain that opens a push window"
+    }
+   ]
+  },
+  "change-kinds.md": {
+   "title": "kinds of change, and why this skill is built as it is",
+   "when": "When the change edits a canonical skill file, touches version-bearing files or is a generalisation move",
+   "route": "When the change edits a canonical skill file (render the adapters before the commit), touches version-bearing files (step 5 of Before You Draft is here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records",
+   "parts": [
+    "## Platform Adapters",
+    {
+     "in": "## Before You Draft — Load the Live Constraints",
+     "from": "5. **Surface any repo-specific"
+    },
+    {
+     "in": "## Commit Message Template",
+     "from": "When the change is a generalisation move"
+    },
+    {
+     "in": "## Applicability",
+     "from": "Create a well-formed commit for the current changes."
+    },
+    {
+     "in": "## Applicability",
+     "from": "**Always-on**"
+    },
+    {
+     "in": "## Applicability",
+     "from": "**Motivating pattern**"
+    },
+    {
+     "in": "## Cadence Gate — Is This Parcel's Sitting Over?",
+     "from": "Owner-ratified, three corrections"
+    },
+    "## Why This Skill is Active, Not Passive",
+    "## Related Surfaces"
+   ]
+  }
+ }
+}

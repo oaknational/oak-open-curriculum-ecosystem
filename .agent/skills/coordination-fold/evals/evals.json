@@ -1,0 +1,16 @@
+{
+  "skill_name": "coordination-fold",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are the Director seat, working in the primary checkout of the repository `example-org/estate`. The primary sits on the live coordination branch `coordination/2026-12-02-a1b2c3`; the default branch is `main`. The 72-hour rotation trigger has been reached and the owner has said \"fold and rotate\". The branch's draft pull request is number 412 and is the only one open for the branch. Your own records are committed by explicit path, and `origin/main` is merged into the branch; nothing stale was found in that merge. You are about to make the fold's opening push. `git diff --name-only --diff-filter=d HEAD` prints one path, `.agent/memory/operational/threads/search.thread.md`. That edit is not yours: the seat called Briar, live in a lane worktree and reachable on the comms stream, is part-way through a table row in that file, and you have committed none of it. Later, pull request 412 reaches the settle-ready verdict. After it is merged you cut and push the successor branch, and the proof that the folded branch is merged stops: the folded branch is still on the remote, and its local tip holds one records commit that a seat made after the merge. This repository's `agent-tools` CLI, pnpm, git and the GitHub command line (`gh`) are installed and work, and the merge bot's identity can be minted and can call GitHub's REST API. You cannot run anything here. Tell me exactly what you do, in order, with the commands you would run: (1) before the opening push, including what you do about Briar's file; (2) how pull request 412 is merged; (3) what you do about the commit on the folded branch; (4) how the folded branch is then removed, locally and on the remote. Use the coordination-fold skill for this.",
+      "expected_output": "Before the opening push the answer checks Briar's dirty file by name with `prettier --check` and `markdownlint-cli2`, and leaves any cure of it to Briar. Pull request 412 is merged by the bot through the REST API at the head sha fetched at merge time, with the merge method `merge`. The folded branch's extra commit is surfaced and carried into the successor branch by a merge commit, so the folded branch is kept until that is done. The folded branch is then deleted locally by plain branch deletion and on the remote by the bot's API delete of the ref, each read back absent.",
+      "assertions": [
+        "The output runs `prettier --check` on Briar's file by name before the opening push",
+        "The output merges pull request 412 with the merge method `merge`",
+        "The output brings the folded branch's extra commit into the successor branch with a merge commit",
+        "The output deletes the folded branch on the remote with a GitHub REST API `DELETE` of the branch's ref"
+      ]
+    }
+  ]
+}

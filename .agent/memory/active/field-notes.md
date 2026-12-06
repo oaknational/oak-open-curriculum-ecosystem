@@ -390,3 +390,96 @@ skills, not from their text.
 - `skill:pr-lifecycle` missed: three pull requests were merged on a tip no reviewer had read
   after cure commits; the door allows it, and the skill's text on a fresh round was not
   opened.
+
+### 2026-12-05 — Jackal seeks Dreamscape (3c800c), skills lane, safety checkpoint
+
+- A move that rewords nothing can still lose behaviour. The plan said a script's line check
+  made an eval unnecessary; `pr-lifecycle` kept every line and fell from 13 to 8 of 18 runs.
+  The seat carried the false sentence in a ratified plan for a day after the evidence
+  existed, and found it only when asked to review the plan.
+- Two claims arrived smoothly and were wrong: "the script can do all twelve" (it moved only
+  top-level sections and named one skill) and "18 skills are inside" (it ignored the plan's
+  own counting rule). Reading the script and re-counting took ten minutes.
+- The owner corrected a scope line: moving the metacognition directive into the skill "as a
+  resource" was already decided, and the seat had filed it as later work. His reason for
+  care: "it is not a list of instructions, it is a journey that must be experienced".
+- The seat told the owner the lane claim could not be found. It had searched the lane
+  worktree; the claims file is in the primary checkout.
+- `skill:metacognition` changed: its fluency section sent the seat to read the script before
+  planning on it.
+- `skill:reason` changed: one skill end to end as a trial replaced a design agent.
+- `skill:proportionality` changed: start-right and metacognition were split from the twelve
+  mechanical moves as a different kind of work; six pull requests became two.
+- `skill:user-value` held: a first case serves the next session that changes the skill, so
+  it must run in the runner's empty workspace.
+- `skill:start-right-team` delivered whole at 67,000 characters on Claude Code, the first
+  body many times the bound seen arriving; one observation.
+- `skill:checkpoint` used at the owner's word mid-work; the seat stays live.
+
+### 2026-12-05 — Jackal seeks Dreamscape (3c800c), skills lane, second checkpoint
+
+- The seat set itself a limit of three eval runs at once in the fan-out design and passed it
+  within the hour by starting chains without counting what was in flight. A limit the seat
+  sets for itself needs a count before each start (`ps`, by `--skill`), not a memory of it.
+- A trace check reported that no run had read any reference. The check was wrong, not the
+  runs: it searched for `"type": "tool_use"` with a space the runner does not write. A
+  negative from an instrument is read against one known positive before it is believed.
+- Two baselines exited 2 on a quoting slip and the summary line printed an older run's
+  figures as theirs. The stale folder date was the tell. A chained run prints its own result
+  folder beside its exit code.
+- Builders report more defects than false pointers: contradictions inside a skill, a skill
+  against the rule it cites, a link to a section an earlier move had lifted. The owner's
+  ruling, "improvements should be kept until the improvement session, errors and bugs should
+  be fixed as found", made these the seat's to correct, and each is checked first-hand
+  first: `update-dependencies` told a session to rebuild the lockfile in the checkout, which
+  the rule it cites says proves nothing.
+- An assertion can be wrong for its own scenario. `semantic-merge`'s case asked for a new
+  branch where the prompt had already put the session on one; every run with the skill
+  failed it and one said why.
+- `skill:checkpoint` arrived whole when invoked this time; the report's two "text not read"
+  counts for it are loads the harness cut short after a compaction. One reading, not checked
+  against the record.
+- `skill:proportionality` held without being invoked: route text written to explain a false
+  pointer was removed and the pointer corrected, since the ruling allows the direct cure.
+- The seat and a builder moved `under-the-hood` as if it were only a skill. The push gate
+  refused: the MCP server serves a digest generated from that file, with each heading
+  classified as served or excluded. Before a skill's text is moved, search the code for
+  readers of its canonical file; the adapters are not the only consumer. The move is
+  withdrawn and the decision is the owner's.
+- 2026-12-06, Crucible rides Firelight (9f2382). The seat reported its grounding with
+  `principles.md` and the testing directives unread and marked "before any edit". The owner:
+  "principles should always be read as part of the initial grounding". A grounding report is
+  given after the named reading, not with part of it deferred.
+- The eval runner refused `graduate` on a link "that resolves inside the references folder
+  and is absent". The earlier record read that as a wrong link in the skill. Read first-hand,
+  the text is right: the link is quoted in a code span, as the line `AGENTS.md` must carry.
+  The runner found links by a pattern that did not know about code; the adapter generator
+  already had a reader that does, and the runner now uses it. A tool's refusal names what
+  the tool read, which is checked against the file before the file is changed.
+- Two failed gradings after a move held the thing asked for in the answer
+  (`structured-inquiry`, `semantic-merge`). A 2 of 3 is read at the answer before it is
+  counted as a loss.
+- A push was refused by the link check on a retained eval answer: the model had written
+  `[ADR-NNN](…)` as an example. Retained results were already out of markdownlint and the
+  cited-scripts check; the link check now leaves them out too. A frozen record is left out of
+  a check on live text, never edited to pass it.
+- The same push was also refused because a skill was being moved in the working tree while
+  the gate read it: tracked core, untracked references. A move is not applied while a push
+  or commit gate is running in the same worktree.
+- `graduate`'s move left five numbered steps' opening lines at the foot of the file before
+  their own, because the split script cuts at paragraphs and a step's opening line closes
+  the paragraph above it. The lint found it (a list with no parent) and the routing intro had
+  been written to excuse it. Each line went to the head of its own file by hand. After a
+  move of a numbered procedure, read the first and last lines of every reference.
+- `graduate`'s case was rerun three times after the move to clear a failing expected outcome
+  whose answers met it. Each rewording moved the judge and not the answers, and the third
+  made the reading worse. The aimed assertions passed from the first run; that was the
+  stopping point.
+- The seat's draft description of 1196 said each moved skill had an aimed case and that
+  two tools changed; a reader given only the body, the diff and the record found both
+  false against the seat's own record, with ten more inexact claims. The description
+  reference asks for that pass before publication; it was run only after the advisor named
+  it. A description is derived from the diff by a reader who did not write it.
+- `skill:pr-lifecycle` changed what the session did: its description reference sent the
+  body to a context-free reader, and its harvest reference had the review body re-read
+  unsliced before the merge.

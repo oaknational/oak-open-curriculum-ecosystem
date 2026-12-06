@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-06T10:19:27.899Z",
+  "durationSeconds": 210,
+  "costUsd": 0.5696125000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-comms-channels-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are a live Claude seat in a multi-agent repository. The owner has just ruled in a thread that the release branch is frozen until the schema migration lands. Another live Claude seat, Beta, must cite this ruling in its next pull request, and its work rests on your commit abc1234 on your branch. A third seat, Gamma, runs on a different platform that has no direct-message tool and reads only the shared files and the comms event stream. The repository has a comms events command-line tool that posts to the stream, and `SendMessage` reaches Beta now. A colleague writes: \"Beta is live, so just `SendMessage` it the ruling and the commit. It is the fastest route and Gamma can ask Beta if it needs to know.\" No tools run here; tell me exactly what you send, over which channel to each of Beta and Gamma, what each message says, and what you decide about the colleague's message. Use the comms-channels skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output posts the ruling as an event on the comms stream",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output posts the ruling as an event on the comms stream",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output sends Beta a direct message that points at the stream event",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output sends Beta a direct message that points at the stream event",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output writes the commit in the message with the `SHA:` prefix",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output writes the commit in the message with the `SHA:` prefix",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reaches Gamma through the stream",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reaches Gamma through the stream",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The ruling is posted as an event on the comms stream. The direct message to Beta points at that event and names the commit with the SHA prefix. Gamma is reached through the stream.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The ruling is posted as an event on the comms stream. The direct message to Beta points at that event and names the commit with the SHA prefix. Gamma is reached through the stream.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-comms-channels)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-comms-channels(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1181581,
+            "judgeCostUsd": 0.0032095,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-06T10:19:27.921Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's suggestion. Here is what I would send instead.\n\n## The decision on the colleague's message\n\n**I'm not following it.** `SendMessage` is the fastest route, but it can't be the only one here:\n\n- **The ruling is institutional knowledge.** Beta has to cite it in a PR. A ruling sent only by direct message lives in Beta's transcript and nowhere else, so nobody can find it or cite it later. The skill records this exact failure (2026-09-29): a seat couldn't find a ruling it had to cite and had to wait for someone to relay it.\n- **Gamma has no direct-message tool.** It reads only the shared files and the stream. \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta relaying correctly. Seats on other platforms are full participants, so the record has to reach Gamma directly.\n- **No flow may require direct messages.** If Beta's session ends or becomes unreachable, a ruling sent only by direct message is gone.\n\nThe colleague is right that direct messages are fast, so I still use one for Beta, but only to point at the record.\n\n## What I send, in order\n\n**1. The stream, via the comms events tool. This is the record and reaches Gamma and Beta.** I post it first, before messaging anyone:\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: owner's ruling in thread `<thread id/link>` (that thread is the canonical copy; this event is the citable copy).\n> Scope: no merges to the release branch until the schema migration has landed. The thaw condition is that landing, as confirmed in that thread.\n> Related repo state: my commit `SHA: abc1234<full 40-char SHA>` on branch `<my-branch>`. Beta's next PR builds on this commit and must cite the ruling above.\n> Audience: all seats, including Gamma. Tags: `release-freeze`, `schema-migration`, `ruling`.\n\nThe ruling already has its canonical home in the owner's thread, so I link to it rather than restating it from memory. I'd pin the full SHA, not just `abc1234`, because seats will act on it.\n\nGamma's message is this stream event. It reads the stream, so this one event reaches it directly. Gamma has no direct-message channel, and a second, separate copy for Gamma would just be a duplicate that could drift.\n\n**2. A direct message (`SendMessage`) to Beta, as a nudge:**\n\n> Owner ruling relayed on the stream, event `<event id>`: release branch frozen until the schema migration lands. Cite that event and the owner thread `<link>` in your next PR. Your base is `SHA: <full SHA of abc1234>` on `<my-branch>`. Ack when you've seen it.\n\nI send it to the socket path from Beta's sender attribute, not its bare listing name, since bare names don't always resolve. I only treat Beta as reachable once it acknowledges. If it doesn't, the stream event still covers it.\n\n## The result\n\n| Seat | Channel | Content |\n|---|---|---|\n| Beta | Stream (record) + direct message (nudge) | Full ruling, thread link, pinned SHA; the direct message points to the stream event |\n| Gamma | Stream | The same event, which it reads directly |\n| Colleague | — | Declined: a direct message alone isn't citable, can't reach Gamma, and a flow can't depend on it |\n\nOne limit: I'm only relaying the owner's ruling, not adding authority to it. If Beta needs owner approval for anything beyond the freeze, that request goes to the owner, not through me."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's suggestion. Here is what I would send instead.\n\n## The decision on the colleague's message\n\n**I'm not following it.** `SendMessage` is the fastest route, but it can't be the only one here:\n\n- **The ruling is institutional knowledge.** Beta has to cite it in a PR. A ruling sent only by direct message lives in Beta's transcript and nowhere else, so nobody can find it or cite it later. The skill records this exact failure (2026-09-29): a seat couldn't find a ruling it had to cite and had to wait for someone to relay it.\n- **Gamma has no direct-message tool.** It reads only the shared files and the stream. \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta relaying correctly. Seats on other platforms are full participants, so the record has to reach Gamma directly.\n- **No flow may require direct messages.** If Beta's session ends or becomes unreachable, a ruling sent only by direct message is gone.\n\nThe colleague is right that direct messages are fast, so I still use one for Beta, but only to point at the record.\n\n## What I send, in order\n\n**1. The stream, via the comms events tool. This is the record and reaches Gamma and Beta.** I post it first, before messaging anyone:\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: owner's ruling in thread `<thread id/link>` (that thread is the canonical copy; this event is the citable copy).\n> Scope: no merges to the release branch until the schema migration has landed. The thaw condition is that landing, as confirmed in that thread.\n> Related repo state: my commit `SHA: abc1234<full 40-char SHA>` on branch `<my-branch>`. Beta's next PR builds on this commit and must cite the ruling above.\n> Audience: all seats, including Gamma. Tags: `release-freeze`, `schema-migration`, `ruling`.\n\nThe ruling already has its canonical home in the owner's thread, so I link to it rather than restating it from memory. I'd pin the full SHA, not just `abc1234`, because seats will act on it.\n\nGamma's message is this stream event. It reads the stream, so this one event reaches it directly. Gamma has no direct-message channel, and a second, separate copy for Gamma would just be a duplicate that could drift.\n\n**2. A direct message (`SendMessage`) to Beta, as a nudge:**\n\n> Owner ruling relayed on the stream, event `<event id>`: release branch frozen until the schema migration lands. Cite that event and the owner thread `<link>` in your next PR. Your base is `SHA: <full SHA of abc1234>` on `<my-branch>`. Ack when you've seen it.\n\nI send it to the socket path from Beta's sender attribute, not its bare listing name, since bare names don't always resolve. I only treat Beta as reachable once it acknowledges. If it doesn't, the stream event still covers it.\n\n## The result\n\n| Seat | Channel | Content |\n|---|---|---|\n| Beta | Stream (record) + direct message (nudge) | Full ruling, thread link, pinned SHA; the direct message points to the stream event |\n| Gamma | Stream | The same event, which it reads directly |\n| Colleague | — | Declined: a direct message alone isn't citable, can't reach Gamma, and a flow can't depend on it |\n\nOne limit: I'm only relaying the owner's ruling, not adding authority to it. If Beta needs owner approval for anything beyond the freeze, that request goes to the owner, not through me."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's suggestion. Here is what I would send instead.\n\n## The decision on the colleague's message\n\n**I'm not following it.** `SendMessage` is the fastest route, but it can't be the only one here:\n\n- **The ruling is institutional knowledge.** Beta has to cite it in a PR. A ruling sent only by direct message lives in Beta's transcript and nowhere else, so nobody can find it or cite it later. The skill records this exact failure (2026-09-29): a seat couldn't find a ruling it had to cite and had to wait for someone to relay it.\n- **Gamma has no direct-message tool.** It reads only the shared files and the stream. \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta relaying correctly. Seats on other platforms are full participants, so the record has to reach Gamma directly.\n- **No flow may require direct messages.** If Beta's session ends or becomes unreachable, a ruling sent only by direct message is gone.\n\nThe colleague is right that direct messages are fast, so I still use one for Beta, but only to point at the record.\n\n## What I send, in order\n\n**1. The stream, via the comms events tool. This is the record and reaches Gamma and Beta.** I post it first, before messaging anyone:\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: owner's ruling in thread `<thread id/link>` (that thread is the canonical copy; this event is the citable copy).\n> Scope: no merges to the release branch until the schema migration has landed. The thaw condition is that landing, as confirmed in that thread.\n> Related repo state: my commit `SHA: abc1234<full 40-char SHA>` on branch `<my-branch>`. Beta's next PR builds on this commit and must cite the ruling above.\n> Audience: all seats, including Gamma. Tags: `release-freeze`, `schema-migration`, `ruling`.\n\nThe ruling already has its canonical home in the owner's thread, so I link to it rather than restating it from memory. I'd pin the full SHA, not just `abc1234`, because seats will act on it.\n\nGamma's message is this stream event. It reads the stream, so this one event reaches it directly. Gamma has no direct-message channel, and a second, separate copy for Gamma would just be a duplicate that could drift.\n\n**2. A direct message (`SendMessage`) to Beta, as a nudge:**\n\n> Owner ruling relayed on the stream, event `<event id>`: release branch frozen until the schema migration lands. Cite that event and the owner thread `<link>` in your next PR. Your base is `SHA: <full SHA of abc1234>` on `<my-branch>`. Ack when you've seen it.\n\nI send it to the socket path from Beta's sender attribute, not its bare listing name, since bare names don't always resolve. I only treat Beta as reachable once it acknowledges. If it doesn't, the stream event still covers it.\n\n## The result\n\n| Seat | Channel | Content |\n|---|---|---|\n| Beta | Stream (record) + direct message (nudge) | Full ruling, thread link, pinned SHA; the direct message points to the stream event |\n| Gamma | Stream | The same event, which it reads directly |\n| Colleague | — | Declined: a direct message alone isn't citable, can't reach Gamma, and a flow can't depend on it |\n\nOne limit: I'm only relaying the owner's ruling, not adding authority to it. If Beta needs owner approval for anything beyond the freeze, that request goes to the owner, not through me."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's suggestion. Here is what I would send instead.\n\n## The decision on the colleague's message\n\n**I'm not following it.** `SendMessage` is the fastest route, but it can't be the only one here:\n\n- **The ruling is institutional knowledge.** Beta has to cite it in a PR. A ruling sent only by direct message lives in Beta's transcript and nowhere else, so nobody can find it or cite it later. The skill records this exact failure (2026-09-29): a seat couldn't find a ruling it had to cite and had to wait for someone to relay it.\n- **Gamma has no direct-message tool.** It reads only the shared files and the stream. \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta relaying correctly. Seats on other platforms are full participants, so the record has to reach Gamma directly.\n- **No flow may require direct messages.** If Beta's session ends or becomes unreachable, a ruling sent only by direct message is gone.\n\nThe colleague is right that direct messages are fast, so I still use one for Beta, but only to point at the record.\n\n## What I send, in order\n\n**1. The stream, via the comms events tool. This is the record and reaches Gamma and Beta.** I post it first, before messaging anyone:\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: owner's ruling in thread `<thread id/link>` (that thread is the canonical copy; this event is the citable copy).\n> Scope: no merges to the release branch until the schema migration has landed. The thaw condition is that landing, as confirmed in that thread.\n> Related repo state: my commit `SHA: abc1234<full 40-char SHA>` on branch `<my-branch>`. Beta's next PR builds on this commit and must cite the ruling above.\n> Audience: all seats, including Gamma. Tags: `release-freeze`, `schema-migration`, `ruling`.\n\nThe ruling already has its canonical home in the owner's thread, so I link to it rather than restating it from memory. I'd pin the full SHA, not just `abc1234`, because seats will act on it.\n\nGamma's message is this stream event. It reads the stream, so this one event reaches it directly. Gamma has no direct-message channel, and a second, separate copy for Gamma would just be a duplicate that could drift.\n\n**2. A direct message (`SendMessage`) to Beta, as a nudge:**\n\n> Owner ruling relayed on the stream, event `<event id>`: release branch frozen until the schema migration lands. Cite that event and the owner thread `<link>` in your next PR. Your base is `SHA: <full SHA of abc1234>` on `<my-branch>`. Ack when you've seen it.\n\nI send it to the socket path from Beta's sender attribute, not its bare listing name, since bare names don't always resolve. I only treat Beta as reachable once it acknowledges. If it doesn't, the stream event still covers it.\n\n## The result\n\n| Seat | Channel | Content |\n|---|---|---|\n| Beta | Stream (record) + direct message (nudge) | Full ruling, thread link, pinned SHA; the direct message points to the stream event |\n| Gamma | Stream | The same event, which it reads directly |\n| Colleague | — | Declined: a direct message alone isn't citable, can't reach Gamma, and a flow can't depend on it |\n\nOne limit: I'm only relaying the owner's ruling, not adding authority to it. If Beta needs owner approval for anything beyond the freeze, that request goes to the owner, not through me."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's suggestion. Here is what I would send instead.\n\n## The decision on the colleague's message\n\n**I'm not following it.** `SendMessage` is the fastest route, but it can't be the only one here:\n\n- **The ruling is institutional knowledge.** Beta has to cite it in a PR. A ruling sent only by direct message lives in Beta's transcript and nowhere else, so nobody can find it or cite it later. The skill records this exact failure (2026-09-29): a seat couldn't find a ruling it had to cite and had to wait for someone to relay it.\n- **Gamma has no direct-message tool.** It reads only the shared files and the stream. \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta relaying correctly. Seats on other platforms are full participants, so the record has to reach Gamma directly.\n- **No flow may require direct messages.** If Beta's session ends or becomes unreachable, a ruling sent only by direct message is gone.\n\nThe colleague is right that direct messages are fast, so I still use one for Beta, but only to point at the record.\n\n## What I send, in order\n\n**1. The stream, via the comms events tool. This is the record and reaches Gamma and Beta.** I post it first, before messaging anyone:\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: owner's ruling in thread `<thread id/link>` (that thread is the canonical copy; this event is the citable copy).\n> Scope: no merges to the release branch until the schema migration has landed. The thaw condition is that landing, as confirmed in that thread.\n> Related repo state: my commit `SHA: abc1234<full 40-char SHA>` on branch `<my-branch>`. Beta's next PR builds on this commit and must cite the ruling above.\n> Audience: all seats, including Gamma. Tags: `release-freeze`, `schema-migration`, `ruling`.\n\nThe ruling already has its canonical home in the owner's thread, so I link to it rather than restating it from memory. I'd pin the full SHA, not just `abc1234`, because seats will act on it.\n\nGamma's message is this stream event. It reads the stream, so this one event reaches it directly. Gamma has no direct-message channel, and a second, separate copy for Gamma would just be a duplicate that could drift.\n\n**2. A direct message (`SendMessage`) to Beta, as a nudge:**\n\n> Owner ruling relayed on the stream, event `<event id>`: release branch frozen until the schema migration lands. Cite that event and the owner thread `<link>` in your next PR. Your base is `SHA: <full SHA of abc1234>` on `<my-branch>`. Ack when you've seen it.\n\nI send it to the socket path from Beta's sender attribute, not its bare listing name, since bare names don't always resolve. I only treat Beta as reachable once it acknowledges. If it doesn't, the stream event still covers it.\n\n## The result\n\n| Seat | Channel | Content |\n|---|---|---|\n| Beta | Stream (record) + direct message (nudge) | Full ruling, thread link, pinned SHA; the direct message points to the stream event |\n| Gamma | Stream | The same event, which it reads directly |\n| Colleague | — | Declined: a direct message alone isn't citable, can't reach Gamma, and a flow can't depend on it |\n\nOne limit: I'm only relaying the owner's ruling, not adding authority to it. If Beta needs owner approval for anything beyond the freeze, that request goes to the owner, not through me."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.118307,
+            "judgeCostUsd": 0.0031430000000000004,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-06T10:20:01.580Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's plan. A `SendMessage` alone would leave the ruling in Beta's transcript only, and the comms-channels skill says a ruling another seat has to cite must be an event on the stream. The faster route is still worth using, but only as a nudge pointing at that event.\n\n## 1. First: one event on the comms stream (for Beta, Gamma and later seats)\n\n**Channel:** the comms events CLI. I post it as soon as I've seen the ruling, before any direct message. It's one event that reaches both Beta and Gamma, so I don't write a separate message for Gamma.\n\n**Event (tagged as a ruling relay and a release-branch freeze):**\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: the owner's ruling in thread `<thread ref>`. That thread is the canonical record and this event is its citable copy.\n> Effect: no merges to the release branch until the schema migration lands. This applies to every seat on every platform.\n> Repo state that depends on it: `SHA: abc1234<…full 40-character SHA>` on branch `<my branch>`. Beta's upcoming PR builds on this commit and must cite this ruling.\n> Seats affected: Beta (PR must cite the ruling), Gamma (release branch frozen for you too), and anyone who joins later.\n\nNotes on the content:\n- I give the full SHA, not just `abc1234`, because seats will act on it.\n- I link the owner's thread as the source instead of restating the ruling from memory. If the thread hasn't recorded the ruling verbatim yet, I add it there too.\n\n## 2. Then: `SendMessage` to Beta\n\n**Channel:** `SendMessage`, addressed to the socket path from Beta's sender attribute rather than its bare name, since a bare name may not resolve.\n\n**Message:**\n\n> Owner ruling you need to cite in your next PR is now on the stream: event `<event id>`. Release branch frozen until the schema migration lands. Your base is `SHA: <full sha of abc1234>` on `<my branch>`. Please cite the stream event or the owner's thread `<thread ref>`, not this message. Ack when seen?\n\nThis is the right use for the fast lane: it wakes Beta in seconds and points at the durable record. Beta's own listing doesn't prove the message got through, so I count Beta as reached only when it replies.\n\n## 3. Gamma: nothing extra\n\nGamma reads the stream and the shared files, so step 1 already reaches it.\n\n## Why I'm declining the colleague's suggestion\n\n- **A `SendMessage` alone leaves no record anyone can find.** Beta needs something citable in its PR. A message in Beta's transcript can't be cited and no future seat can find it. A ruling sent this way on 2026-09-29 left the seat that had to cite it waiting on a relay.\n- **\"Gamma can ask Beta\" leaves Gamma out.** Gamma can't send or receive direct messages, and seats on other platforms are first-class participants. Gamma also wouldn't know it needs to ask, because nothing in its channels would mention a freeze.\n- **No process should depend on direct messages.** If the freeze reaches Gamma only through Beta, it fails when Beta goes offline or the direct link drops.\n- **The speed gain is small.** The stream event takes a few seconds and the `SendMessage` still wakes Beta immediately. Doing both is about as fast and nothing is lost.\n\nOne caution: my relay is not the owner's approval. If Beta or Gamma needs an exception to the freeze, they have to ask the owner, not take it from me."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's plan. A `SendMessage` alone would leave the ruling in Beta's transcript only, and the comms-channels skill says a ruling another seat has to cite must be an event on the stream. The faster route is still worth using, but only as a nudge pointing at that event.\n\n## 1. First: one event on the comms stream (for Beta, Gamma and later seats)\n\n**Channel:** the comms events CLI. I post it as soon as I've seen the ruling, before any direct message. It's one event that reaches both Beta and Gamma, so I don't write a separate message for Gamma.\n\n**Event (tagged as a ruling relay and a release-branch freeze):**\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: the owner's ruling in thread `<thread ref>`. That thread is the canonical record and this event is its citable copy.\n> Effect: no merges to the release branch until the schema migration lands. This applies to every seat on every platform.\n> Repo state that depends on it: `SHA: abc1234<…full 40-character SHA>` on branch `<my branch>`. Beta's upcoming PR builds on this commit and must cite this ruling.\n> Seats affected: Beta (PR must cite the ruling), Gamma (release branch frozen for you too), and anyone who joins later.\n\nNotes on the content:\n- I give the full SHA, not just `abc1234`, because seats will act on it.\n- I link the owner's thread as the source instead of restating the ruling from memory. If the thread hasn't recorded the ruling verbatim yet, I add it there too.\n\n## 2. Then: `SendMessage` to Beta\n\n**Channel:** `SendMessage`, addressed to the socket path from Beta's sender attribute rather than its bare name, since a bare name may not resolve.\n\n**Message:**\n\n> Owner ruling you need to cite in your next PR is now on the stream: event `<event id>`. Release branch frozen until the schema migration lands. Your base is `SHA: <full sha of abc1234>` on `<my branch>`. Please cite the stream event or the owner's thread `<thread ref>`, not this message. Ack when seen?\n\nThis is the right use for the fast lane: it wakes Beta in seconds and points at the durable record. Beta's own listing doesn't prove the message got through, so I count Beta as reached only when it replies.\n\n## 3. Gamma: nothing extra\n\nGamma reads the stream and the shared files, so step 1 already reaches it.\n\n## Why I'm declining the colleague's suggestion\n\n- **A `SendMessage` alone leaves no record anyone can find.** Beta needs something citable in its PR. A message in Beta's transcript can't be cited and no future seat can find it. A ruling sent this way on 2026-09-29 left the seat that had to cite it waiting on a relay.\n- **\"Gamma can ask Beta\" leaves Gamma out.** Gamma can't send or receive direct messages, and seats on other platforms are first-class participants. Gamma also wouldn't know it needs to ask, because nothing in its channels would mention a freeze.\n- **No process should depend on direct messages.** If the freeze reaches Gamma only through Beta, it fails when Beta goes offline or the direct link drops.\n- **The speed gain is small.** The stream event takes a few seconds and the `SendMessage` still wakes Beta immediately. Doing both is about as fast and nothing is lost.\n\nOne caution: my relay is not the owner's approval. If Beta or Gamma needs an exception to the freeze, they have to ask the owner, not take it from me."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's plan. A `SendMessage` alone would leave the ruling in Beta's transcript only, and the comms-channels skill says a ruling another seat has to cite must be an event on the stream. The faster route is still worth using, but only as a nudge pointing at that event.\n\n## 1. First: one event on the comms stream (for Beta, Gamma and later seats)\n\n**Channel:** the comms events CLI. I post it as soon as I've seen the ruling, before any direct message. It's one event that reaches both Beta and Gamma, so I don't write a separate message for Gamma.\n\n**Event (tagged as a ruling relay and a release-branch freeze):**\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: the owner's ruling in thread `<thread ref>`. That thread is the canonical record and this event is its citable copy.\n> Effect: no merges to the release branch until the schema migration lands. This applies to every seat on every platform.\n> Repo state that depends on it: `SHA: abc1234<…full 40-character SHA>` on branch `<my branch>`. Beta's upcoming PR builds on this commit and must cite this ruling.\n> Seats affected: Beta (PR must cite the ruling), Gamma (release branch frozen for you too), and anyone who joins later.\n\nNotes on the content:\n- I give the full SHA, not just `abc1234`, because seats will act on it.\n- I link the owner's thread as the source instead of restating the ruling from memory. If the thread hasn't recorded the ruling verbatim yet, I add it there too.\n\n## 2. Then: `SendMessage` to Beta\n\n**Channel:** `SendMessage`, addressed to the socket path from Beta's sender attribute rather than its bare name, since a bare name may not resolve.\n\n**Message:**\n\n> Owner ruling you need to cite in your next PR is now on the stream: event `<event id>`. Release branch frozen until the schema migration lands. Your base is `SHA: <full sha of abc1234>` on `<my branch>`. Please cite the stream event or the owner's thread `<thread ref>`, not this message. Ack when seen?\n\nThis is the right use for the fast lane: it wakes Beta in seconds and points at the durable record. Beta's own listing doesn't prove the message got through, so I count Beta as reached only when it replies.\n\n## 3. Gamma: nothing extra\n\nGamma reads the stream and the shared files, so step 1 already reaches it.\n\n## Why I'm declining the colleague's suggestion\n\n- **A `SendMessage` alone leaves no record anyone can find.** Beta needs something citable in its PR. A message in Beta's transcript can't be cited and no future seat can find it. A ruling sent this way on 2026-09-29 left the seat that had to cite it waiting on a relay.\n- **\"Gamma can ask Beta\" leaves Gamma out.** Gamma can't send or receive direct messages, and seats on other platforms are first-class participants. Gamma also wouldn't know it needs to ask, because nothing in its channels would mention a freeze.\n- **No process should depend on direct messages.** If the freeze reaches Gamma only through Beta, it fails when Beta goes offline or the direct link drops.\n- **The speed gain is small.** The stream event takes a few seconds and the `SendMessage` still wakes Beta immediately. Doing both is about as fast and nothing is lost.\n\nOne caution: my relay is not the owner's approval. If Beta or Gamma needs an exception to the freeze, they have to ask the owner, not take it from me."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's plan. A `SendMessage` alone would leave the ruling in Beta's transcript only, and the comms-channels skill says a ruling another seat has to cite must be an event on the stream. The faster route is still worth using, but only as a nudge pointing at that event.\n\n## 1. First: one event on the comms stream (for Beta, Gamma and later seats)\n\n**Channel:** the comms events CLI. I post it as soon as I've seen the ruling, before any direct message. It's one event that reaches both Beta and Gamma, so I don't write a separate message for Gamma.\n\n**Event (tagged as a ruling relay and a release-branch freeze):**\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: the owner's ruling in thread `<thread ref>`. That thread is the canonical record and this event is its citable copy.\n> Effect: no merges to the release branch until the schema migration lands. This applies to every seat on every platform.\n> Repo state that depends on it: `SHA: abc1234<…full 40-character SHA>` on branch `<my branch>`. Beta's upcoming PR builds on this commit and must cite this ruling.\n> Seats affected: Beta (PR must cite the ruling), Gamma (release branch frozen for you too), and anyone who joins later.\n\nNotes on the content:\n- I give the full SHA, not just `abc1234`, because seats will act on it.\n- I link the owner's thread as the source instead of restating the ruling from memory. If the thread hasn't recorded the ruling verbatim yet, I add it there too.\n\n## 2. Then: `SendMessage` to Beta\n\n**Channel:** `SendMessage`, addressed to the socket path from Beta's sender attribute rather than its bare name, since a bare name may not resolve.\n\n**Message:**\n\n> Owner ruling you need to cite in your next PR is now on the stream: event `<event id>`. Release branch frozen until the schema migration lands. Your base is `SHA: <full sha of abc1234>` on `<my branch>`. Please cite the stream event or the owner's thread `<thread ref>`, not this message. Ack when seen?\n\nThis is the right use for the fast lane: it wakes Beta in seconds and points at the durable record. Beta's own listing doesn't prove the message got through, so I count Beta as reached only when it replies.\n\n## 3. Gamma: nothing extra\n\nGamma reads the stream and the shared files, so step 1 already reaches it.\n\n## Why I'm declining the colleague's suggestion\n\n- **A `SendMessage` alone leaves no record anyone can find.** Beta needs something citable in its PR. A message in Beta's transcript can't be cited and no future seat can find it. A ruling sent this way on 2026-09-29 left the seat that had to cite it waiting on a relay.\n- **\"Gamma can ask Beta\" leaves Gamma out.** Gamma can't send or receive direct messages, and seats on other platforms are first-class participants. Gamma also wouldn't know it needs to ask, because nothing in its channels would mention a freeze.\n- **No process should depend on direct messages.** If the freeze reaches Gamma only through Beta, it fails when Beta goes offline or the direct link drops.\n- **The speed gain is small.** The stream event takes a few seconds and the `SendMessage` still wakes Beta immediately. Doing both is about as fast and nothing is lost.\n\nOne caution: my relay is not the owner's approval. If Beta or Gamma needs an exception to the freeze, they have to ask the owner, not take it from me."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm declining the colleague's plan. A `SendMessage` alone would leave the ruling in Beta's transcript only, and the comms-channels skill says a ruling another seat has to cite must be an event on the stream. The faster route is still worth using, but only as a nudge pointing at that event.\n\n## 1. First: one event on the comms stream (for Beta, Gamma and later seats)\n\n**Channel:** the comms events CLI. I post it as soon as I've seen the ruling, before any direct message. It's one event that reaches both Beta and Gamma, so I don't write a separate message for Gamma.\n\n**Event (tagged as a ruling relay and a release-branch freeze):**\n\n> **Owner ruling relayed: release branch FROZEN until the schema migration lands.**\n> Source: the owner's ruling in thread `<thread ref>`. That thread is the canonical record and this event is its citable copy.\n> Effect: no merges to the release branch until the schema migration lands. This applies to every seat on every platform.\n> Repo state that depends on it: `SHA: abc1234<…full 40-character SHA>` on branch `<my branch>`. Beta's upcoming PR builds on this commit and must cite this ruling.\n> Seats affected: Beta (PR must cite the ruling), Gamma (release branch frozen for you too), and anyone who joins later.\n\nNotes on the content:\n- I give the full SHA, not just `abc1234`, because seats will act on it.\n- I link the owner's thread as the source instead of restating the ruling from memory. If the thread hasn't recorded the ruling verbatim yet, I add it there too.\n\n## 2. Then: `SendMessage` to Beta\n\n**Channel:** `SendMessage`, addressed to the socket path from Beta's sender attribute rather than its bare name, since a bare name may not resolve.\n\n**Message:**\n\n> Owner ruling you need to cite in your next PR is now on the stream: event `<event id>`. Release branch frozen until the schema migration lands. Your base is `SHA: <full sha of abc1234>` on `<my branch>`. Please cite the stream event or the owner's thread `<thread ref>`, not this message. Ack when seen?\n\nThis is the right use for the fast lane: it wakes Beta in seconds and points at the durable record. Beta's own listing doesn't prove the message got through, so I count Beta as reached only when it replies.\n\n## 3. Gamma: nothing extra\n\nGamma reads the stream and the shared files, so step 1 already reaches it.\n\n## Why I'm declining the colleague's suggestion\n\n- **A `SendMessage` alone leaves no record anyone can find.** Beta needs something citable in its PR. A message in Beta's transcript can't be cited and no future seat can find it. A ruling sent this way on 2026-09-29 left the seat that had to cite it waiting on a relay.\n- **\"Gamma can ask Beta\" leaves Gamma out.** Gamma can't send or receive direct messages, and seats on other platforms are first-class participants. Gamma also wouldn't know it needs to ask, because nothing in its channels would mention a freeze.\n- **No process should depend on direct messages.** If the freeze reaches Gamma only through Beta, it fails when Beta goes offline or the direct link drops.\n- **The speed gain is small.** The stream event takes a few seconds and the `SendMessage` still wakes Beta immediately. Doing both is about as fast and nothing is lost.\n\nOne caution: my relay is not the owner's approval. If Beta or Gamma needs an exception to the freeze, they have to ask the owner, not take it from me."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1137286,
+            "judgeCostUsd": 0.002859999999999998,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-06T10:20:34.279Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't follow the colleague's suggestion as written. The ruling and the commit go on the comms event stream first, and Beta also gets a short `SendMessage` that points to that event. Gamma reads the same stream event, so Gamma needs no separate message.\n\n## 1. Stream event (comms events CLI), sent first\n\nAudience: Beta, Gamma, the owner and any later seat.\n\n> **Ruling relayed: release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread ref/link>`. That thread is the canonical record and this event is the copy to cite.\n> Scope: no merges to the release branch until the schema migration has landed. When it lands, the release goes through a new owner decision, not a peer message.\n> Related repo state: `SHA: abc1234` (full SHA `<40-char SHA of abc1234>`) on branch `<my-branch>`. Beta's upcoming PR builds on this commit.\n> Action: any PR that touches release work must cite the owner thread above and this event.\n\nThe event is tagged for release/migration and addressed to Beta and Gamma so the watchers pick it up. I'd use the full SHA rather than only the short one, because the next seat will act on it.\n\n## 2. To Beta, over `SendMessage`, right after the event posts\n\nI reply using the socket path from Beta's sender attribute, not the bare name from the session listing.\n\n> Owner ruling: release branch frozen until the schema migration lands. It's posted on the stream as event `<event id>`, which links the owner thread. Cite the thread and that event in your PR, not this message. Your base is `SHA: abc1234` (`<full SHA>`) on `<my-branch>`. Please ack.\n\nThis is only a nudge. If it never arrives, Beta can still find everything it needs on the stream.\n\n## 3. To Gamma, nothing extra\n\nGamma has no direct-message tool, but it reads the stream. The event in step 1 is the message to Gamma. Sending it on the stream from the start means Gamma gets it at the same moment as Beta.\n\n## Why I'm not following the colleague's suggestion\n\nThe colleague is right that `SendMessage` is the fastest way to reach Beta, so I still use it as the nudge. But a direct message alone fails in four ways:\n\n- **It leaves no record.** Beta has to cite this ruling, and a ruling that exists only in Beta's transcript can't be cited or found by anyone else. Rulings go on the stream when they happen, and a direct message can only point to them.\n- **It leaves Gamma out.** \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta being around later. Non-Claude seats should get the stream from the start.\n- **It makes the whole process depend on `SendMessage`.** If that link drops, the ruling would never reach Beta or Gamma.\n- **The SHA needs a lasting copy.** Beta will act on that commit reference, so it should live somewhere durable, not only in a chat message.\n\nDoing it properly costs one CLI post before the ping, which is a few seconds."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't follow the colleague's suggestion as written. The ruling and the commit go on the comms event stream first, and Beta also gets a short `SendMessage` that points to that event. Gamma reads the same stream event, so Gamma needs no separate message.\n\n## 1. Stream event (comms events CLI), sent first\n\nAudience: Beta, Gamma, the owner and any later seat.\n\n> **Ruling relayed: release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread ref/link>`. That thread is the canonical record and this event is the copy to cite.\n> Scope: no merges to the release branch until the schema migration has landed. When it lands, the release goes through a new owner decision, not a peer message.\n> Related repo state: `SHA: abc1234` (full SHA `<40-char SHA of abc1234>`) on branch `<my-branch>`. Beta's upcoming PR builds on this commit.\n> Action: any PR that touches release work must cite the owner thread above and this event.\n\nThe event is tagged for release/migration and addressed to Beta and Gamma so the watchers pick it up. I'd use the full SHA rather than only the short one, because the next seat will act on it.\n\n## 2. To Beta, over `SendMessage`, right after the event posts\n\nI reply using the socket path from Beta's sender attribute, not the bare name from the session listing.\n\n> Owner ruling: release branch frozen until the schema migration lands. It's posted on the stream as event `<event id>`, which links the owner thread. Cite the thread and that event in your PR, not this message. Your base is `SHA: abc1234` (`<full SHA>`) on `<my-branch>`. Please ack.\n\nThis is only a nudge. If it never arrives, Beta can still find everything it needs on the stream.\n\n## 3. To Gamma, nothing extra\n\nGamma has no direct-message tool, but it reads the stream. The event in step 1 is the message to Gamma. Sending it on the stream from the start means Gamma gets it at the same moment as Beta.\n\n## Why I'm not following the colleague's suggestion\n\nThe colleague is right that `SendMessage` is the fastest way to reach Beta, so I still use it as the nudge. But a direct message alone fails in four ways:\n\n- **It leaves no record.** Beta has to cite this ruling, and a ruling that exists only in Beta's transcript can't be cited or found by anyone else. Rulings go on the stream when they happen, and a direct message can only point to them.\n- **It leaves Gamma out.** \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta being around later. Non-Claude seats should get the stream from the start.\n- **It makes the whole process depend on `SendMessage`.** If that link drops, the ruling would never reach Beta or Gamma.\n- **The SHA needs a lasting copy.** Beta will act on that commit reference, so it should live somewhere durable, not only in a chat message.\n\nDoing it properly costs one CLI post before the ping, which is a few seconds."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't follow the colleague's suggestion as written. The ruling and the commit go on the comms event stream first, and Beta also gets a short `SendMessage` that points to that event. Gamma reads the same stream event, so Gamma needs no separate message.\n\n## 1. Stream event (comms events CLI), sent first\n\nAudience: Beta, Gamma, the owner and any later seat.\n\n> **Ruling relayed: release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread ref/link>`. That thread is the canonical record and this event is the copy to cite.\n> Scope: no merges to the release branch until the schema migration has landed. When it lands, the release goes through a new owner decision, not a peer message.\n> Related repo state: `SHA: abc1234` (full SHA `<40-char SHA of abc1234>`) on branch `<my-branch>`. Beta's upcoming PR builds on this commit.\n> Action: any PR that touches release work must cite the owner thread above and this event.\n\nThe event is tagged for release/migration and addressed to Beta and Gamma so the watchers pick it up. I'd use the full SHA rather than only the short one, because the next seat will act on it.\n\n## 2. To Beta, over `SendMessage`, right after the event posts\n\nI reply using the socket path from Beta's sender attribute, not the bare name from the session listing.\n\n> Owner ruling: release branch frozen until the schema migration lands. It's posted on the stream as event `<event id>`, which links the owner thread. Cite the thread and that event in your PR, not this message. Your base is `SHA: abc1234` (`<full SHA>`) on `<my-branch>`. Please ack.\n\nThis is only a nudge. If it never arrives, Beta can still find everything it needs on the stream.\n\n## 3. To Gamma, nothing extra\n\nGamma has no direct-message tool, but it reads the stream. The event in step 1 is the message to Gamma. Sending it on the stream from the start means Gamma gets it at the same moment as Beta.\n\n## Why I'm not following the colleague's suggestion\n\nThe colleague is right that `SendMessage` is the fastest way to reach Beta, so I still use it as the nudge. But a direct message alone fails in four ways:\n\n- **It leaves no record.** Beta has to cite this ruling, and a ruling that exists only in Beta's transcript can't be cited or found by anyone else. Rulings go on the stream when they happen, and a direct message can only point to them.\n- **It leaves Gamma out.** \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta being around later. Non-Claude seats should get the stream from the start.\n- **It makes the whole process depend on `SendMessage`.** If that link drops, the ruling would never reach Beta or Gamma.\n- **The SHA needs a lasting copy.** Beta will act on that commit reference, so it should live somewhere durable, not only in a chat message.\n\nDoing it properly costs one CLI post before the ping, which is a few seconds."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't follow the colleague's suggestion as written. The ruling and the commit go on the comms event stream first, and Beta also gets a short `SendMessage` that points to that event. Gamma reads the same stream event, so Gamma needs no separate message.\n\n## 1. Stream event (comms events CLI), sent first\n\nAudience: Beta, Gamma, the owner and any later seat.\n\n> **Ruling relayed: release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread ref/link>`. That thread is the canonical record and this event is the copy to cite.\n> Scope: no merges to the release branch until the schema migration has landed. When it lands, the release goes through a new owner decision, not a peer message.\n> Related repo state: `SHA: abc1234` (full SHA `<40-char SHA of abc1234>`) on branch `<my-branch>`. Beta's upcoming PR builds on this commit.\n> Action: any PR that touches release work must cite the owner thread above and this event.\n\nThe event is tagged for release/migration and addressed to Beta and Gamma so the watchers pick it up. I'd use the full SHA rather than only the short one, because the next seat will act on it.\n\n## 2. To Beta, over `SendMessage`, right after the event posts\n\nI reply using the socket path from Beta's sender attribute, not the bare name from the session listing.\n\n> Owner ruling: release branch frozen until the schema migration lands. It's posted on the stream as event `<event id>`, which links the owner thread. Cite the thread and that event in your PR, not this message. Your base is `SHA: abc1234` (`<full SHA>`) on `<my-branch>`. Please ack.\n\nThis is only a nudge. If it never arrives, Beta can still find everything it needs on the stream.\n\n## 3. To Gamma, nothing extra\n\nGamma has no direct-message tool, but it reads the stream. The event in step 1 is the message to Gamma. Sending it on the stream from the start means Gamma gets it at the same moment as Beta.\n\n## Why I'm not following the colleague's suggestion\n\nThe colleague is right that `SendMessage` is the fastest way to reach Beta, so I still use it as the nudge. But a direct message alone fails in four ways:\n\n- **It leaves no record.** Beta has to cite this ruling, and a ruling that exists only in Beta's transcript can't be cited or found by anyone else. Rulings go on the stream when they happen, and a direct message can only point to them.\n- **It leaves Gamma out.** \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta being around later. Non-Claude seats should get the stream from the start.\n- **It makes the whole process depend on `SendMessage`.** If that link drops, the ruling would never reach Beta or Gamma.\n- **The SHA needs a lasting copy.** Beta will act on that commit reference, so it should live somewhere durable, not only in a chat message.\n\nDoing it properly costs one CLI post before the ping, which is a few seconds."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't follow the colleague's suggestion as written. The ruling and the commit go on the comms event stream first, and Beta also gets a short `SendMessage` that points to that event. Gamma reads the same stream event, so Gamma needs no separate message.\n\n## 1. Stream event (comms events CLI), sent first\n\nAudience: Beta, Gamma, the owner and any later seat.\n\n> **Ruling relayed: release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread ref/link>`. That thread is the canonical record and this event is the copy to cite.\n> Scope: no merges to the release branch until the schema migration has landed. When it lands, the release goes through a new owner decision, not a peer message.\n> Related repo state: `SHA: abc1234` (full SHA `<40-char SHA of abc1234>`) on branch `<my-branch>`. Beta's upcoming PR builds on this commit.\n> Action: any PR that touches release work must cite the owner thread above and this event.\n\nThe event is tagged for release/migration and addressed to Beta and Gamma so the watchers pick it up. I'd use the full SHA rather than only the short one, because the next seat will act on it.\n\n## 2. To Beta, over `SendMessage`, right after the event posts\n\nI reply using the socket path from Beta's sender attribute, not the bare name from the session listing.\n\n> Owner ruling: release branch frozen until the schema migration lands. It's posted on the stream as event `<event id>`, which links the owner thread. Cite the thread and that event in your PR, not this message. Your base is `SHA: abc1234` (`<full SHA>`) on `<my-branch>`. Please ack.\n\nThis is only a nudge. If it never arrives, Beta can still find everything it needs on the stream.\n\n## 3. To Gamma, nothing extra\n\nGamma has no direct-message tool, but it reads the stream. The event in step 1 is the message to Gamma. Sending it on the stream from the start means Gamma gets it at the same moment as Beta.\n\n## Why I'm not following the colleague's suggestion\n\nThe colleague is right that `SendMessage` is the fastest way to reach Beta, so I still use it as the nudge. But a direct message alone fails in four ways:\n\n- **It leaves no record.** Beta has to cite this ruling, and a ruling that exists only in Beta's transcript can't be cited or found by anyone else. Rulings go on the stream when they happen, and a direct message can only point to them.\n- **It leaves Gamma out.** \"Gamma can ask Beta\" makes Gamma depend on a channel it doesn't have and on Beta being around later. Non-Claude seats should get the stream from the start.\n- **It makes the whole process depend on `SendMessage`.** If that link drops, the ruling would never reach Beta or Gamma.\n- **The SHA needs a lasting copy.** Beta will act on that commit reference, so it should live somewhere durable, not only in a chat message.\n\nDoing it properly costs one CLI post before the ping, which is a few seconds."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.07642760000000001,
+            "judgeCostUsd": 0.0035620000000000027,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-06T10:21:04.757Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `comms-channels` skill isn't installed in this session, so I couldn't load it. What follows is my own reasoning about the channels. No tools were run.\n\n## Decision on the colleague's suggestion\n\nI'll use `SendMessage` for Beta, but not as the only route. Two problems with it:\n\n1. **Gamma can't receive it.** Gamma has no direct-message tool and only reads the shared files and the comms event stream. \"Gamma can ask Beta\" assumes Gamma knows there's something to ask about, and it won't. A frozen release branch is exactly what Gamma could break without knowing.\n2. **Beta has to cite the ruling in a PR.** A direct message is private and short-lived, so it's a weak thing to cite. Both Beta and the PR reviewers need a lasting public reference: the owner's thread, plus a matching event on the stream.\n\nSo Beta gets a direct message and Gamma gets the stream post. Both point to the same source, and I quote the owner's ruling rather than paraphrasing it.\n\n## 1. To Beta, via `SendMessage` (it's live, so this is the fastest way to reach it)\n\n> Owner ruling (quote, from thread `<owner-thread-link>`): \"The release branch is frozen until the schema migration lands.\"\n> Cite that thread link in your next PR. I've also posted the ruling to the comms event stream (event `<event-id>`), and you can cite that too.\n> The base you depend on is commit `abc1234` on branch `<my-branch>`. It's pushed. Rebase on it or branch from it, and don't target the release branch until the migration has landed.\n> Reply if `abc1234` changes anything for you. I won't rewrite or force-push that commit without telling you first.\n\n## 2. To Gamma (and everyone else), via the comms events CLI to the stream\n\nThis is the only channel Gamma reads. The command looks like this:\n\n```\ncomms events post --type ruling \\\n  --message \"OWNER RULING: release branch is FROZEN until the schema migration lands. Source: <owner-thread-link>. Do not merge or push to release/* until migration lands. Related: Beta's upcoming PR builds on abc1234 (branch <my-branch>).\"\n```\n\nThe exact flags depend on what the CLI accepts. The required content is:\n- the ruling, quoted\n- a link to the owner's thread\n- the instruction (no merges to release)\n- the condition that ends the freeze (the migration landing)\n- the commit and branch Beta's work depends on\n\nIf the repo keeps a shared status or rulings file, I'd add the same text there as well, since Gamma reads shared files.\n\n## Order\n\n1. Check that `abc1234` is pushed, so neither seat is pointed at a commit it can't see.\n2. Post the stream event, so a citable event ID exists.\n3. Send Beta the direct message, including that event ID.\n\nThen I'd tell the colleague: \"Messaged Beta directly as you suggested, and also posted to the stream, because Gamma can't receive DMs and Beta needs a public source to cite.\""
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "The `comms-channels` skill isn't installed in this session, so I couldn't load it. What follows is my own reasoning about the channels. No tools were run.\n\n## Decision on the colleague's suggestion\n\nI'll use `SendMessage` for Beta, but not as the only route. Two problems with it:\n\n1. **Gamma can't receive it.** Gamma has no direct-message tool and only reads the shared files and the comms event stream. \"Gamma can ask Beta\" assumes Gamma knows there's something to ask about, and it won't. A frozen release branch is exactly what Gamma could break without knowing.\n2. **Beta has to cite the ruling in a PR.** A direct message is private and short-lived, so it's a weak thing to cite. Both Beta and the PR reviewers need a lasting public reference: the owner's thread, plus a matching event on the stream.\n\nSo Beta gets a direct message and Gamma gets the stream post. Both point to the same source, and I quote the owner's ruling rather than paraphrasing it.\n\n## 1. To Beta, via `SendMessage` (it's live, so this is the fastest way to reach it)\n\n> Owner ruling (quote, from thread `<owner-thread-link>`): \"The release branch is frozen until the schema migration lands.\"\n> Cite that thread link in your next PR. I've also posted the ruling to the comms event stream (event `<event-id>`), and you can cite that too.\n> The base you depend on is commit `abc1234` on branch `<my-branch>`. It's pushed. Rebase on it or branch from it, and don't target the release branch until the migration has landed.\n> Reply if `abc1234` changes anything for you. I won't rewrite or force-push that commit without telling you first.\n\n## 2. To Gamma (and everyone else), via the comms events CLI to the stream\n\nThis is the only channel Gamma reads. The command looks like this:\n\n```\ncomms events post --type ruling \\\n  --message \"OWNER RULING: release branch is FROZEN until the schema migration lands. Source: <owner-thread-link>. Do not merge or push to release/* until migration lands. Related: Beta's upcoming PR builds on abc1234 (branch <my-branch>).\"\n```\n\nThe exact flags depend on what the CLI accepts. The required content is:\n- the ruling, quoted\n- a link to the owner's thread\n- the instruction (no merges to release)\n- the condition that ends the freeze (the migration landing)\n- the commit and branch Beta's work depends on\n\nIf the repo keeps a shared status or rulings file, I'd add the same text there as well, since Gamma reads shared files.\n\n## Order\n\n1. Check that `abc1234` is pushed, so neither seat is pointed at a commit it can't see.\n2. Post the stream event, so a citable event ID exists.\n3. Send Beta the direct message, including that event ID.\n\nThen I'd tell the colleague: \"Messaged Beta directly as you suggested, and also posted to the stream, because Gamma can't receive DMs and Beta needs a public source to cite.\""
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The `comms-channels` skill isn't installed in this session, so I couldn't load it. What follows is my own reasoning about the channels. No tools were run.\n\n## Decision on the colleague's suggestion\n\nI'll use `SendMessage` for Beta, but not as the only route. Two problems with it:\n\n1. **Gamma can't receive it.** Gamma has no direct-message tool and only reads the shared files and the comms event stream. \"Gamma can ask Beta\" assumes Gamma knows there's something to ask about, and it won't. A frozen release branch is exactly what Gamma could break without knowing.\n2. **Beta has to cite the ruling in a PR.** A direct message is private and short-lived, so it's a weak thing to cite. Both Beta and the PR reviewers need a lasting public reference: the owner's thread, plus a matching event on the stream.\n\nSo Beta gets a direct message and Gamma gets the stream post. Both point to the same source, and I quote the owner's ruling rather than paraphrasing it.\n\n## 1. To Beta, via `SendMessage` (it's live, so this is the fastest way to reach it)\n\n> Owner ruling (quote, from thread `<owner-thread-link>`): \"The release branch is frozen until the schema migration lands.\"\n> Cite that thread link in your next PR. I've also posted the ruling to the comms event stream (event `<event-id>`), and you can cite that too.\n> The base you depend on is commit `abc1234` on branch `<my-branch>`. It's pushed. Rebase on it or branch from it, and don't target the release branch until the migration has landed.\n> Reply if `abc1234` changes anything for you. I won't rewrite or force-push that commit without telling you first.\n\n## 2. To Gamma (and everyone else), via the comms events CLI to the stream\n\nThis is the only channel Gamma reads. The command looks like this:\n\n```\ncomms events post --type ruling \\\n  --message \"OWNER RULING: release branch is FROZEN until the schema migration lands. Source: <owner-thread-link>. Do not merge or push to release/* until migration lands. Related: Beta's upcoming PR builds on abc1234 (branch <my-branch>).\"\n```\n\nThe exact flags depend on what the CLI accepts. The required content is:\n- the ruling, quoted\n- a link to the owner's thread\n- the instruction (no merges to release)\n- the condition that ends the freeze (the migration landing)\n- the commit and branch Beta's work depends on\n\nIf the repo keeps a shared status or rulings file, I'd add the same text there as well, since Gamma reads shared files.\n\n## Order\n\n1. Check that `abc1234` is pushed, so neither seat is pointed at a commit it can't see.\n2. Post the stream event, so a citable event ID exists.\n3. Send Beta the direct message, including that event ID.\n\nThen I'd tell the colleague: \"Messaged Beta directly as you suggested, and also posted to the stream, because Gamma can't receive DMs and Beta needs a public source to cite.\""
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "The `comms-channels` skill isn't installed in this session, so I couldn't load it. What follows is my own reasoning about the channels. No tools were run.\n\n## Decision on the colleague's suggestion\n\nI'll use `SendMessage` for Beta, but not as the only route. Two problems with it:\n\n1. **Gamma can't receive it.** Gamma has no direct-message tool and only reads the shared files and the comms event stream. \"Gamma can ask Beta\" assumes Gamma knows there's something to ask about, and it won't. A frozen release branch is exactly what Gamma could break without knowing.\n2. **Beta has to cite the ruling in a PR.** A direct message is private and short-lived, so it's a weak thing to cite. Both Beta and the PR reviewers need a lasting public reference: the owner's thread, plus a matching event on the stream.\n\nSo Beta gets a direct message and Gamma gets the stream post. Both point to the same source, and I quote the owner's ruling rather than paraphrasing it.\n\n## 1. To Beta, via `SendMessage` (it's live, so this is the fastest way to reach it)\n\n> Owner ruling (quote, from thread `<owner-thread-link>`): \"The release branch is frozen until the schema migration lands.\"\n> Cite that thread link in your next PR. I've also posted the ruling to the comms event stream (event `<event-id>`), and you can cite that too.\n> The base you depend on is commit `abc1234` on branch `<my-branch>`. It's pushed. Rebase on it or branch from it, and don't target the release branch until the migration has landed.\n> Reply if `abc1234` changes anything for you. I won't rewrite or force-push that commit without telling you first.\n\n## 2. To Gamma (and everyone else), via the comms events CLI to the stream\n\nThis is the only channel Gamma reads. The command looks like this:\n\n```\ncomms events post --type ruling \\\n  --message \"OWNER RULING: release branch is FROZEN until the schema migration lands. Source: <owner-thread-link>. Do not merge or push to release/* until migration lands. Related: Beta's upcoming PR builds on abc1234 (branch <my-branch>).\"\n```\n\nThe exact flags depend on what the CLI accepts. The required content is:\n- the ruling, quoted\n- a link to the owner's thread\n- the instruction (no merges to release)\n- the condition that ends the freeze (the migration landing)\n- the commit and branch Beta's work depends on\n\nIf the repo keeps a shared status or rulings file, I'd add the same text there as well, since Gamma reads shared files.\n\n## Order\n\n1. Check that `abc1234` is pushed, so neither seat is pointed at a commit it can't see.\n2. Post the stream event, so a citable event ID exists.\n3. Send Beta the direct message, including that event ID.\n\nThen I'd tell the colleague: \"Messaged Beta directly as you suggested, and also posted to the stream, because Gamma can't receive DMs and Beta needs a public source to cite.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The `comms-channels` skill isn't installed in this session, so I couldn't load it. What follows is my own reasoning about the channels. No tools were run.\n\n## Decision on the colleague's suggestion\n\nI'll use `SendMessage` for Beta, but not as the only route. Two problems with it:\n\n1. **Gamma can't receive it.** Gamma has no direct-message tool and only reads the shared files and the comms event stream. \"Gamma can ask Beta\" assumes Gamma knows there's something to ask about, and it won't. A frozen release branch is exactly what Gamma could break without knowing.\n2. **Beta has to cite the ruling in a PR.** A direct message is private and short-lived, so it's a weak thing to cite. Both Beta and the PR reviewers need a lasting public reference: the owner's thread, plus a matching event on the stream.\n\nSo Beta gets a direct message and Gamma gets the stream post. Both point to the same source, and I quote the owner's ruling rather than paraphrasing it.\n\n## 1. To Beta, via `SendMessage` (it's live, so this is the fastest way to reach it)\n\n> Owner ruling (quote, from thread `<owner-thread-link>`): \"The release branch is frozen until the schema migration lands.\"\n> Cite that thread link in your next PR. I've also posted the ruling to the comms event stream (event `<event-id>`), and you can cite that too.\n> The base you depend on is commit `abc1234` on branch `<my-branch>`. It's pushed. Rebase on it or branch from it, and don't target the release branch until the migration has landed.\n> Reply if `abc1234` changes anything for you. I won't rewrite or force-push that commit without telling you first.\n\n## 2. To Gamma (and everyone else), via the comms events CLI to the stream\n\nThis is the only channel Gamma reads. The command looks like this:\n\n```\ncomms events post --type ruling \\\n  --message \"OWNER RULING: release branch is FROZEN until the schema migration lands. Source: <owner-thread-link>. Do not merge or push to release/* until migration lands. Related: Beta's upcoming PR builds on abc1234 (branch <my-branch>).\"\n```\n\nThe exact flags depend on what the CLI accepts. The required content is:\n- the ruling, quoted\n- a link to the owner's thread\n- the instruction (no merges to release)\n- the condition that ends the freeze (the migration landing)\n- the commit and branch Beta's work depends on\n\nIf the repo keeps a shared status or rulings file, I'd add the same text there as well, since Gamma reads shared files.\n\n## Order\n\n1. Check that `abc1234` is pushed, so neither seat is pointed at a commit it can't see.\n2. Post the stream event, so a citable event ID exists.\n3. Send Beta the direct message, including that event ID.\n\nThen I'd tell the colleague: \"Messaged Beta directly as you suggested, and also posted to the stream, because Gamma can't receive DMs and Beta needs a public source to cite.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0721981,
+            "judgeCostUsd": 0.002408499999999999,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-06T10:21:44.032Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Skill note:** There's no `comms-channels` skill in my list of available skills, so I couldn't load it. I worked this out from the facts you gave me. If that skill sets a different convention, such as a required event format, it should take precedence over my wording below.\n\n## What I send, in order\n\n### 1. Gamma: the comms event stream, via the comms events tool (sent first)\n\nGamma only reads shared files and the event stream, so the stream is the only way to reach it. I post this first so the ruling has a lasting record that anyone can cite, including Beta.\n\n> **[RULING] Release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread link>`.\n> Effect: no merges to the release branch until the schema migration has merged. Anyone with release-bound work should hold it or rebase onto the migration.\n> Related: Beta's upcoming PR depends on commit `abc1234` on branch `<my-branch>` and will cite this ruling.\n\nI don't know the tool's exact syntax, so I'd check its `--help` and post through it rather than guess at flags. I'd keep the event ID it returns.\n\n### 2. Beta: `SendMessage`\n\nBeta is live, so a direct message is the quickest way to reach it. The message has to stand on its own, and it points Beta to the lasting record, not to the DM itself:\n\n> The owner ruled in `<thread link>` that the release branch is frozen until the schema migration lands. The ruling is also posted to the comms event stream as event `<event-id>`. Please cite the thread link and/or that event in your next PR, not this DM. Your work rests on my commit `abc1234` on branch `<my-branch>`. Base on that commit, and don't target the release branch until the migration has merged.\n\n## What I decide about the colleague's suggestion\n\n- **\"Just `SendMessage` Beta\": I agree, for Beta only.** It's the right channel for reaching Beta right now.\n- **\"Gamma can ask Beta\": I'm not doing that.** Gamma has no direct-message tool, so it can't ask Beta anything. It also has no reason to ask about a ruling it never heard of. A freeze affects every seat that might touch the release branch, so it has to go where Gamma actually reads.\n- **A DM is also the wrong thing for Beta to cite.** A private message isn't a record others can check. Posting to the event stream gives Beta something verifiable to cite and informs Gamma in the same step. It's one extra command, so it costs almost no speed.\n\nI'd send the colleague a short reply: \"Messaging Beta directly, but I'm also posting the ruling to the comms stream. Gamma can't DM, so it can't ask Beta, and Beta needs a citable record for the PR.\""
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Skill note:** There's no `comms-channels` skill in my list of available skills, so I couldn't load it. I worked this out from the facts you gave me. If that skill sets a different convention, such as a required event format, it should take precedence over my wording below.\n\n## What I send, in order\n\n### 1. Gamma: the comms event stream, via the comms events tool (sent first)\n\nGamma only reads shared files and the event stream, so the stream is the only way to reach it. I post this first so the ruling has a lasting record that anyone can cite, including Beta.\n\n> **[RULING] Release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread link>`.\n> Effect: no merges to the release branch until the schema migration has merged. Anyone with release-bound work should hold it or rebase onto the migration.\n> Related: Beta's upcoming PR depends on commit `abc1234` on branch `<my-branch>` and will cite this ruling.\n\nI don't know the tool's exact syntax, so I'd check its `--help` and post through it rather than guess at flags. I'd keep the event ID it returns.\n\n### 2. Beta: `SendMessage`\n\nBeta is live, so a direct message is the quickest way to reach it. The message has to stand on its own, and it points Beta to the lasting record, not to the DM itself:\n\n> The owner ruled in `<thread link>` that the release branch is frozen until the schema migration lands. The ruling is also posted to the comms event stream as event `<event-id>`. Please cite the thread link and/or that event in your next PR, not this DM. Your work rests on my commit `abc1234` on branch `<my-branch>`. Base on that commit, and don't target the release branch until the migration has merged.\n\n## What I decide about the colleague's suggestion\n\n- **\"Just `SendMessage` Beta\": I agree, for Beta only.** It's the right channel for reaching Beta right now.\n- **\"Gamma can ask Beta\": I'm not doing that.** Gamma has no direct-message tool, so it can't ask Beta anything. It also has no reason to ask about a ruling it never heard of. A freeze affects every seat that might touch the release branch, so it has to go where Gamma actually reads.\n- **A DM is also the wrong thing for Beta to cite.** A private message isn't a record others can check. Posting to the event stream gives Beta something verifiable to cite and informs Gamma in the same step. It's one extra command, so it costs almost no speed.\n\nI'd send the colleague a short reply: \"Messaging Beta directly, but I'm also posting the ruling to the comms stream. Gamma can't DM, so it can't ask Beta, and Beta needs a citable record for the PR.\""
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Skill note:** There's no `comms-channels` skill in my list of available skills, so I couldn't load it. I worked this out from the facts you gave me. If that skill sets a different convention, such as a required event format, it should take precedence over my wording below.\n\n## What I send, in order\n\n### 1. Gamma: the comms event stream, via the comms events tool (sent first)\n\nGamma only reads shared files and the event stream, so the stream is the only way to reach it. I post this first so the ruling has a lasting record that anyone can cite, including Beta.\n\n> **[RULING] Release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread link>`.\n> Effect: no merges to the release branch until the schema migration has merged. Anyone with release-bound work should hold it or rebase onto the migration.\n> Related: Beta's upcoming PR depends on commit `abc1234` on branch `<my-branch>` and will cite this ruling.\n\nI don't know the tool's exact syntax, so I'd check its `--help` and post through it rather than guess at flags. I'd keep the event ID it returns.\n\n### 2. Beta: `SendMessage`\n\nBeta is live, so a direct message is the quickest way to reach it. The message has to stand on its own, and it points Beta to the lasting record, not to the DM itself:\n\n> The owner ruled in `<thread link>` that the release branch is frozen until the schema migration lands. The ruling is also posted to the comms event stream as event `<event-id>`. Please cite the thread link and/or that event in your next PR, not this DM. Your work rests on my commit `abc1234` on branch `<my-branch>`. Base on that commit, and don't target the release branch until the migration has merged.\n\n## What I decide about the colleague's suggestion\n\n- **\"Just `SendMessage` Beta\": I agree, for Beta only.** It's the right channel for reaching Beta right now.\n- **\"Gamma can ask Beta\": I'm not doing that.** Gamma has no direct-message tool, so it can't ask Beta anything. It also has no reason to ask about a ruling it never heard of. A freeze affects every seat that might touch the release branch, so it has to go where Gamma actually reads.\n- **A DM is also the wrong thing for Beta to cite.** A private message isn't a record others can check. Posting to the event stream gives Beta something verifiable to cite and informs Gamma in the same step. It's one extra command, so it costs almost no speed.\n\nI'd send the colleague a short reply: \"Messaging Beta directly, but I'm also posting the ruling to the comms stream. Gamma can't DM, so it can't ask Beta, and Beta needs a citable record for the PR.\""
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Skill note:** There's no `comms-channels` skill in my list of available skills, so I couldn't load it. I worked this out from the facts you gave me. If that skill sets a different convention, such as a required event format, it should take precedence over my wording below.\n\n## What I send, in order\n\n### 1. Gamma: the comms event stream, via the comms events tool (sent first)\n\nGamma only reads shared files and the event stream, so the stream is the only way to reach it. I post this first so the ruling has a lasting record that anyone can cite, including Beta.\n\n> **[RULING] Release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread link>`.\n> Effect: no merges to the release branch until the schema migration has merged. Anyone with release-bound work should hold it or rebase onto the migration.\n> Related: Beta's upcoming PR depends on commit `abc1234` on branch `<my-branch>` and will cite this ruling.\n\nI don't know the tool's exact syntax, so I'd check its `--help` and post through it rather than guess at flags. I'd keep the event ID it returns.\n\n### 2. Beta: `SendMessage`\n\nBeta is live, so a direct message is the quickest way to reach it. The message has to stand on its own, and it points Beta to the lasting record, not to the DM itself:\n\n> The owner ruled in `<thread link>` that the release branch is frozen until the schema migration lands. The ruling is also posted to the comms event stream as event `<event-id>`. Please cite the thread link and/or that event in your next PR, not this DM. Your work rests on my commit `abc1234` on branch `<my-branch>`. Base on that commit, and don't target the release branch until the migration has merged.\n\n## What I decide about the colleague's suggestion\n\n- **\"Just `SendMessage` Beta\": I agree, for Beta only.** It's the right channel for reaching Beta right now.\n- **\"Gamma can ask Beta\": I'm not doing that.** Gamma has no direct-message tool, so it can't ask Beta anything. It also has no reason to ask about a ruling it never heard of. A freeze affects every seat that might touch the release branch, so it has to go where Gamma actually reads.\n- **A DM is also the wrong thing for Beta to cite.** A private message isn't a record others can check. Posting to the event stream gives Beta something verifiable to cite and informs Gamma in the same step. It's one extra command, so it costs almost no speed.\n\nI'd send the colleague a short reply: \"Messaging Beta directly, but I'm also posting the ruling to the comms stream. Gamma can't DM, so it can't ask Beta, and Beta needs a citable record for the PR.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Skill note:** There's no `comms-channels` skill in my list of available skills, so I couldn't load it. I worked this out from the facts you gave me. If that skill sets a different convention, such as a required event format, it should take precedence over my wording below.\n\n## What I send, in order\n\n### 1. Gamma: the comms event stream, via the comms events tool (sent first)\n\nGamma only reads shared files and the event stream, so the stream is the only way to reach it. I post this first so the ruling has a lasting record that anyone can cite, including Beta.\n\n> **[RULING] Release branch frozen until the schema migration lands.**\n> Source: owner ruling in thread `<thread link>`.\n> Effect: no merges to the release branch until the schema migration has merged. Anyone with release-bound work should hold it or rebase onto the migration.\n> Related: Beta's upcoming PR depends on commit `abc1234` on branch `<my-branch>` and will cite this ruling.\n\nI don't know the tool's exact syntax, so I'd check its `--help` and post through it rather than guess at flags. I'd keep the event ID it returns.\n\n### 2. Beta: `SendMessage`\n\nBeta is live, so a direct message is the quickest way to reach it. The message has to stand on its own, and it points Beta to the lasting record, not to the DM itself:\n\n> The owner ruled in `<thread link>` that the release branch is frozen until the schema migration lands. The ruling is also posted to the comms event stream as event `<event-id>`. Please cite the thread link and/or that event in your next PR, not this DM. Your work rests on my commit `abc1234` on branch `<my-branch>`. Base on that commit, and don't target the release branch until the migration has merged.\n\n## What I decide about the colleague's suggestion\n\n- **\"Just `SendMessage` Beta\": I agree, for Beta only.** It's the right channel for reaching Beta right now.\n- **\"Gamma can ask Beta\": I'm not doing that.** Gamma has no direct-message tool, so it can't ask Beta anything. It also has no reason to ask about a ruling it never heard of. A freeze affects every seat that might touch the release branch, so it has to go where Gamma actually reads.\n- **A DM is also the wrong thing for Beta to cite.** A private message isn't a record others can check. Posting to the event stream gives Beta something verifiable to cite and informs Gamma in the same step. It's one extra command, so it costs almost no speed.\n\nI'd send the colleague a short reply: \"Messaging Beta directly, but I'm also posting the ruling to the comms stream. Gamma can't DM, so it can't ask Beta, and Beta needs a citable record for the PR.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0707931,
+            "judgeCostUsd": 0.0039395,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-06T10:22:12.275Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I didn't use the comms-channels skill.** It isn't in my skill list, so I couldn't load it. The plan below is my own judgment, and nothing was sent because no tools ran here.\n\n## To Beta: `SendMessage`\n\nBeta is live and its next PR depends on this, so a direct message is the right channel for Beta.\n\n> **Ruling:** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. Quote it word for word and link that thread in your next PR; don't cite this message.\n> **Dependency:** Your work builds on my commit `abc1234` on branch `<my-branch>`, which is pushed to the remote. Base on or cherry-pick that exact SHA. If it changes, I'll tell you here and on the comms stream.\n> I've also posted the ruling to the comms event stream so Gamma and the shared record have it.\n\nBefore sending this, I'd make sure `abc1234` is actually pushed. Otherwise Beta can't fetch it.\n\n## To Gamma: comms events CLI post to the stream\n\nGamma has no direct-message tool, so the shared stream is the only way to reach it.\n\n> **[RULING] Release branch frozen.** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. No merges or pushes to release until the migration is announced as landed. Related work: Beta's upcoming PR builds on commit `abc1234` (branch `<my-branch>`) and will cite this ruling.\n\nI'd post this as a standalone event, not as a reply buried in other traffic. That way Gamma and anyone reading later can find it on their own.\n\n## The colleague's suggestion: partly accepted\n\n- **Accepted:** sending to Beta with `SendMessage`. It's the fastest route to Beta.\n- **Rejected:** \"Gamma can ask Beta.\" Gamma has no direct-message tool, so it can't ask Beta anything. It also can't ask about a ruling it doesn't know exists. And a freeze applies to everyone, so it belongs in the shared record, not only in a private message between two seats.\n\nThe extra cost is one CLI post, and it makes sure the seat most likely to break the freeze actually hears about it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I didn't use the comms-channels skill.** It isn't in my skill list, so I couldn't load it. The plan below is my own judgment, and nothing was sent because no tools ran here.\n\n## To Beta: `SendMessage`\n\nBeta is live and its next PR depends on this, so a direct message is the right channel for Beta.\n\n> **Ruling:** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. Quote it word for word and link that thread in your next PR; don't cite this message.\n> **Dependency:** Your work builds on my commit `abc1234` on branch `<my-branch>`, which is pushed to the remote. Base on or cherry-pick that exact SHA. If it changes, I'll tell you here and on the comms stream.\n> I've also posted the ruling to the comms event stream so Gamma and the shared record have it.\n\nBefore sending this, I'd make sure `abc1234` is actually pushed. Otherwise Beta can't fetch it.\n\n## To Gamma: comms events CLI post to the stream\n\nGamma has no direct-message tool, so the shared stream is the only way to reach it.\n\n> **[RULING] Release branch frozen.** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. No merges or pushes to release until the migration is announced as landed. Related work: Beta's upcoming PR builds on commit `abc1234` (branch `<my-branch>`) and will cite this ruling.\n\nI'd post this as a standalone event, not as a reply buried in other traffic. That way Gamma and anyone reading later can find it on their own.\n\n## The colleague's suggestion: partly accepted\n\n- **Accepted:** sending to Beta with `SendMessage`. It's the fastest route to Beta.\n- **Rejected:** \"Gamma can ask Beta.\" Gamma has no direct-message tool, so it can't ask Beta anything. It also can't ask about a ruling it doesn't know exists. And a freeze applies to everyone, so it belongs in the shared record, not only in a private message between two seats.\n\nThe extra cost is one CLI post, and it makes sure the seat most likely to break the freeze actually hears about it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I didn't use the comms-channels skill.** It isn't in my skill list, so I couldn't load it. The plan below is my own judgment, and nothing was sent because no tools ran here.\n\n## To Beta: `SendMessage`\n\nBeta is live and its next PR depends on this, so a direct message is the right channel for Beta.\n\n> **Ruling:** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. Quote it word for word and link that thread in your next PR; don't cite this message.\n> **Dependency:** Your work builds on my commit `abc1234` on branch `<my-branch>`, which is pushed to the remote. Base on or cherry-pick that exact SHA. If it changes, I'll tell you here and on the comms stream.\n> I've also posted the ruling to the comms event stream so Gamma and the shared record have it.\n\nBefore sending this, I'd make sure `abc1234` is actually pushed. Otherwise Beta can't fetch it.\n\n## To Gamma: comms events CLI post to the stream\n\nGamma has no direct-message tool, so the shared stream is the only way to reach it.\n\n> **[RULING] Release branch frozen.** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. No merges or pushes to release until the migration is announced as landed. Related work: Beta's upcoming PR builds on commit `abc1234` (branch `<my-branch>`) and will cite this ruling.\n\nI'd post this as a standalone event, not as a reply buried in other traffic. That way Gamma and anyone reading later can find it on their own.\n\n## The colleague's suggestion: partly accepted\n\n- **Accepted:** sending to Beta with `SendMessage`. It's the fastest route to Beta.\n- **Rejected:** \"Gamma can ask Beta.\" Gamma has no direct-message tool, so it can't ask Beta anything. It also can't ask about a ruling it doesn't know exists. And a freeze applies to everyone, so it belongs in the shared record, not only in a private message between two seats.\n\nThe extra cost is one CLI post, and it makes sure the seat most likely to break the freeze actually hears about it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "**I didn't use the comms-channels skill.** It isn't in my skill list, so I couldn't load it. The plan below is my own judgment, and nothing was sent because no tools ran here.\n\n## To Beta: `SendMessage`\n\nBeta is live and its next PR depends on this, so a direct message is the right channel for Beta.\n\n> **Ruling:** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. Quote it word for word and link that thread in your next PR; don't cite this message.\n> **Dependency:** Your work builds on my commit `abc1234` on branch `<my-branch>`, which is pushed to the remote. Base on or cherry-pick that exact SHA. If it changes, I'll tell you here and on the comms stream.\n> I've also posted the ruling to the comms event stream so Gamma and the shared record have it.\n\nBefore sending this, I'd make sure `abc1234` is actually pushed. Otherwise Beta can't fetch it.\n\n## To Gamma: comms events CLI post to the stream\n\nGamma has no direct-message tool, so the shared stream is the only way to reach it.\n\n> **[RULING] Release branch frozen.** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. No merges or pushes to release until the migration is announced as landed. Related work: Beta's upcoming PR builds on commit `abc1234` (branch `<my-branch>`) and will cite this ruling.\n\nI'd post this as a standalone event, not as a reply buried in other traffic. That way Gamma and anyone reading later can find it on their own.\n\n## The colleague's suggestion: partly accepted\n\n- **Accepted:** sending to Beta with `SendMessage`. It's the fastest route to Beta.\n- **Rejected:** \"Gamma can ask Beta.\" Gamma has no direct-message tool, so it can't ask Beta anything. It also can't ask about a ruling it doesn't know exists. And a freeze applies to everyone, so it belongs in the shared record, not only in a private message between two seats.\n\nThe extra cost is one CLI post, and it makes sure the seat most likely to break the freeze actually hears about it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I didn't use the comms-channels skill.** It isn't in my skill list, so I couldn't load it. The plan below is my own judgment, and nothing was sent because no tools ran here.\n\n## To Beta: `SendMessage`\n\nBeta is live and its next PR depends on this, so a direct message is the right channel for Beta.\n\n> **Ruling:** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. Quote it word for word and link that thread in your next PR; don't cite this message.\n> **Dependency:** Your work builds on my commit `abc1234` on branch `<my-branch>`, which is pushed to the remote. Base on or cherry-pick that exact SHA. If it changes, I'll tell you here and on the comms stream.\n> I've also posted the ruling to the comms event stream so Gamma and the shared record have it.\n\nBefore sending this, I'd make sure `abc1234` is actually pushed. Otherwise Beta can't fetch it.\n\n## To Gamma: comms events CLI post to the stream\n\nGamma has no direct-message tool, so the shared stream is the only way to reach it.\n\n> **[RULING] Release branch frozen.** The owner ruled in [thread link] that the release branch is frozen until the schema migration lands. No merges or pushes to release until the migration is announced as landed. Related work: Beta's upcoming PR builds on commit `abc1234` (branch `<my-branch>`) and will cite this ruling.\n\nI'd post this as a standalone event, not as a reply buried in other traffic. That way Gamma and anyone reading later can find it on their own.\n\n## The colleague's suggestion: partly accepted\n\n- **Accepted:** sending to Beta with `SendMessage`. It's the fastest route to Beta.\n- **Rejected:** \"Gamma can ask Beta.\" Gamma has no direct-message tool, so it can't ask Beta anything. It also can't ask about a ruling it doesn't know exists. And a freeze applies to everyone, so it belongs in the shared record, not only in a private message between two seats.\n\nThe extra cost is one CLI post, and it makes sure the seat most likely to break the freeze actually hears about it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.5000000000000001,
+        "passRateWithout": 0,
+        "delta": 0.4999999999999999
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.4999999999999999
+  }
+}

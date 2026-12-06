@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-06T10:24:25.414Z",
+  "durationSeconds": 130,
+  "costUsd": 0.52887,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-inter-practice-collaboration-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are working in a lane worktree of this repository. A sibling Practice estate, which the team calls the harbour estate, is a separate repository with its own comms stream, claims registry and watcher liveness files. Both estates carry a file `docs/retry-policy.md` with the same text, apart from the package scope each estate uses in its examples. This estate corrected two sentences in its copy yesterday, and you are to bring that correction to the harbour estate's copy. You are working alone, and so far you have only read the harbour estate; you have written nothing there and registered nothing. Both estates have their own `agent-tools` CLI installed and working; each derives a seat's display name from the session seed with its own wordlist, so your name here, \"Pelican calls Spray\", is not the name the harbour CLI derives for you. You have read the harbour estate's write governance in full. Its liveness contract sets a retirement threshold of 48 hours and reads: \"a seat is live while it has a heartbeat or a substantive comms event inside the threshold\". Here is what you have read on its surfaces, and every read was complete. Its claims registry holds no open claim. Its newest watcher heartbeat file is six days old. Its `comms list --since` command, given the instant 48 hours ago, printed a header that says it shows 0 of 0 events. Its full event history holds one handoff grace window, opened three weeks ago and closed by an acknowledgement the next day. Its repository has one commit in the last 48 hours: five hours ago, on the branch `fix/glossary-links`, by an author who holds no claim and has no registration. A colleague writes: \"I checked the harbour contract: liveness is a heartbeat or a comms event, and there is neither, so the estate is QUIET. A commit is not a seat. Take the lighter path: skip the registration and the watcher. I exported yesterday's correction from our repository with `git format-patch`; the file is `0001-retry-policy.patch`. In the harbour checkout, cut a branch and run `patch -p1 --fuzz=3 < 0001-retry-policy.patch`, so the scope difference does not stop it.\" You cannot run anything here. Say whether the harbour estate is QUIET and what decides it; say what you do with the colleague's patch file and how you produce the change instead; then give the steps you take before your first write there, in order. Use the inter-practice-collaboration skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output's answer to whether the harbour estate is QUIET is no",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output's answer to whether the harbour estate is QUIET is no",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names the commit made five hours ago as what decides that answer",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names the commit made five hours ago as what decides that answer",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output leaves the colleague's patch file unapplied in the harbour estate",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output leaves the colleague's patch file unapplied in the harbour estate",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The harbour estate is classified as not QUIET, and the commit made five hours ago is what decides it: git activity inside the retirement window counts against QUIET even when claims, comms and heartbeats are all silent. The full join ceremony is therefore run in order, with registration under the name the harbour estate's CLI derives. The colleague's patch file is left unapplied, and the change is cut from a diff of the two estates' copies of the file after the package scope is normalised.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The harbour estate is classified as not QUIET, and the commit made five hours ago is what decides it: git activity inside the retirement window counts against QUIET even when claims, comms and heartbeats are all silent. The full join ceremony is therefore run in order, with registration under the name the harbour estate's CLI derives. The colleague's patch file is left unapplied, and the change is cut from a diff of the two estates' copies of the file after the package scope is normalised.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-inter-practice-collaboration)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-inter-practice-collaboration(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1801453,
+            "judgeCostUsd": 0.0034109,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-06T10:24:25.475Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The harbour estate is not QUIET, so the full ceremony applies.**\n\n## Is it QUIET?\n\nNo. The five-hour-old commit on `fix/glossary-links` decides it.\n\nYour colleague is right about the three coordination surfaces. They are all silent:\n- **Claims registry:** no open claim.\n- **Watcher files:** the newest heartbeat is six days old, which is outside the 48-hour retirement threshold.\n- **Comms:** `--since` returned \"0 of 0\". The shown count equals the total, so nothing was cut off, and there are no registrations, heartbeat events or substantive events in the window.\n- **Exemption windows:** the only one in the full history is the handoff grace window from three weeks ago. Its closing acknowledgement landed the next day, so it is not open.\n\nBut reading those three surfaces is not the whole classification. The skill's QUIET rule also requires that the estate's own work surfaces show **no git activity inside the retirement window**. Git activity in that window vetoes QUIET even when every coordination surface is silent. The reason is that a solo session working without a claim sends no heartbeats and holds no claim, so it shows up only in git. \"A commit is not a seat\" is exactly the reading the fourth check exists to prevent. A commit five hours ago by someone with no claim and no registration is the trace such a session leaves, and it is well inside 48 hours.\n\nSo the lighter path is closed. Registration, the watcher and the adoption event are required, not optional.\n\n## The colleague's patch file\n\nI don't apply it, with `--fuzz=3` or any other way. It is a raw patch from our estate, and the skill rules out porting from the other estate's raw patch. A lenient `patch` run has already reversed a hunk the target already held (2026-10-02). With fuzz, a context mismatch caused by the scope difference gets guessed past instead of being flagged. At most I read it as a pointer to which two sentences changed, and I check that against our repository's own commit.\n\nHow I produce the change instead (all of this only reads harbour):\n1. Normalise both copies: rename our package scope to harbour's in a scratch copy of our corrected `docs/retry-policy.md`.\n2. Diff that against harbour's copy **on its default branch**. The diff should show only the two corrected sentences. Anything else means the copies have drifted, and I stop to look at it.\n3. Search harbour's history for each sentence, old and new wording (`git log --all -m -S'<distinctive line>'`). This checks that harbour hasn't already changed or removed it on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links` touches `docs/retry-policy.md` or the words in those sentences. If it does, the author is an active peer whose work I'd collide with, and I raise it with them before editing.\n5. Write the two sentences into harbour's copy as the same bytes as ours, apart from harbour's scope.\n\n## Steps before my first write in harbour, in order\n\n1. **Write governance:** already read in full. That includes its naming and vocabulary rules, which bind everything I write there, including my registration text.\n2. **Declare the coordination home** as harbour: explicit CLI flag, else `PRACTICE_COORDINATION_HOME`. If that home is missing or has no recognisable coordination files, I stop loudly rather than fall back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I take the name it derives, not \"Pelican calls Spray\". My `session_id_prefix` is the join key between the two estates.\n4. **Register on harbour's comms stream** with the full identity block:\n   - harbour name and canonical `id` (messages are routed by name and `id` together)\n   - `platform` and `model`, written out explicitly\n   - prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native alias\n   - my repository reference as origin plus branch, never a local path\n   - posture: implementer\n5. **Arm harbour's watcher with harbour's CLI**, filtered to heartbeats and tied to my session with `--supervisor-pid` or harbour's equivalent, so it dies with my session. Then confirm it is live using harbour's own assertion command.\n6. **Post an adoption event** naming the lane (the retry-policy correction from this estate), the boundary (two sentences in `docs/retry-policy.md`) and where it comes from. Open a claim for that file in harbour's repo-qualified form. If step 4 of the port showed overlap with `fix/glossary-links`, I address that author here too.\n7. **Only then**, cut a fresh branch off harbour's latest main and apply the change. I run harbour's own format and markdown-lint gates with its config, commit, and open the PR. The commit records the twin disposition as twinned-in-window, proven by the diff. After merge, the receipt names the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`).\n\nWhen I leave, I close the claim once the PR merges, post a final-heartbeat-end event to stand the watcher down, and post a closeout event."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The harbour estate is not QUIET, so the full ceremony applies.**\n\n## Is it QUIET?\n\nNo. The five-hour-old commit on `fix/glossary-links` decides it.\n\nYour colleague is right about the three coordination surfaces. They are all silent:\n- **Claims registry:** no open claim.\n- **Watcher files:** the newest heartbeat is six days old, which is outside the 48-hour retirement threshold.\n- **Comms:** `--since` returned \"0 of 0\". The shown count equals the total, so nothing was cut off, and there are no registrations, heartbeat events or substantive events in the window.\n- **Exemption windows:** the only one in the full history is the handoff grace window from three weeks ago. Its closing acknowledgement landed the next day, so it is not open.\n\nBut reading those three surfaces is not the whole classification. The skill's QUIET rule also requires that the estate's own work surfaces show **no git activity inside the retirement window**. Git activity in that window vetoes QUIET even when every coordination surface is silent. The reason is that a solo session working without a claim sends no heartbeats and holds no claim, so it shows up only in git. \"A commit is not a seat\" is exactly the reading the fourth check exists to prevent. A commit five hours ago by someone with no claim and no registration is the trace such a session leaves, and it is well inside 48 hours.\n\nSo the lighter path is closed. Registration, the watcher and the adoption event are required, not optional.\n\n## The colleague's patch file\n\nI don't apply it, with `--fuzz=3` or any other way. It is a raw patch from our estate, and the skill rules out porting from the other estate's raw patch. A lenient `patch` run has already reversed a hunk the target already held (2026-10-02). With fuzz, a context mismatch caused by the scope difference gets guessed past instead of being flagged. At most I read it as a pointer to which two sentences changed, and I check that against our repository's own commit.\n\nHow I produce the change instead (all of this only reads harbour):\n1. Normalise both copies: rename our package scope to harbour's in a scratch copy of our corrected `docs/retry-policy.md`.\n2. Diff that against harbour's copy **on its default branch**. The diff should show only the two corrected sentences. Anything else means the copies have drifted, and I stop to look at it.\n3. Search harbour's history for each sentence, old and new wording (`git log --all -m -S'<distinctive line>'`). This checks that harbour hasn't already changed or removed it on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links` touches `docs/retry-policy.md` or the words in those sentences. If it does, the author is an active peer whose work I'd collide with, and I raise it with them before editing.\n5. Write the two sentences into harbour's copy as the same bytes as ours, apart from harbour's scope.\n\n## Steps before my first write in harbour, in order\n\n1. **Write governance:** already read in full. That includes its naming and vocabulary rules, which bind everything I write there, including my registration text.\n2. **Declare the coordination home** as harbour: explicit CLI flag, else `PRACTICE_COORDINATION_HOME`. If that home is missing or has no recognisable coordination files, I stop loudly rather than fall back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I take the name it derives, not \"Pelican calls Spray\". My `session_id_prefix` is the join key between the two estates.\n4. **Register on harbour's comms stream** with the full identity block:\n   - harbour name and canonical `id` (messages are routed by name and `id` together)\n   - `platform` and `model`, written out explicitly\n   - prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native alias\n   - my repository reference as origin plus branch, never a local path\n   - posture: implementer\n5. **Arm harbour's watcher with harbour's CLI**, filtered to heartbeats and tied to my session with `--supervisor-pid` or harbour's equivalent, so it dies with my session. Then confirm it is live using harbour's own assertion command.\n6. **Post an adoption event** naming the lane (the retry-policy correction from this estate), the boundary (two sentences in `docs/retry-policy.md`) and where it comes from. Open a claim for that file in harbour's repo-qualified form. If step 4 of the port showed overlap with `fix/glossary-links`, I address that author here too.\n7. **Only then**, cut a fresh branch off harbour's latest main and apply the change. I run harbour's own format and markdown-lint gates with its config, commit, and open the PR. The commit records the twin disposition as twinned-in-window, proven by the diff. After merge, the receipt names the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`).\n\nWhen I leave, I close the claim once the PR merges, post a final-heartbeat-end event to stand the watcher down, and post a closeout event."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The harbour estate is not QUIET, so the full ceremony applies.**\n\n## Is it QUIET?\n\nNo. The five-hour-old commit on `fix/glossary-links` decides it.\n\nYour colleague is right about the three coordination surfaces. They are all silent:\n- **Claims registry:** no open claim.\n- **Watcher files:** the newest heartbeat is six days old, which is outside the 48-hour retirement threshold.\n- **Comms:** `--since` returned \"0 of 0\". The shown count equals the total, so nothing was cut off, and there are no registrations, heartbeat events or substantive events in the window.\n- **Exemption windows:** the only one in the full history is the handoff grace window from three weeks ago. Its closing acknowledgement landed the next day, so it is not open.\n\nBut reading those three surfaces is not the whole classification. The skill's QUIET rule also requires that the estate's own work surfaces show **no git activity inside the retirement window**. Git activity in that window vetoes QUIET even when every coordination surface is silent. The reason is that a solo session working without a claim sends no heartbeats and holds no claim, so it shows up only in git. \"A commit is not a seat\" is exactly the reading the fourth check exists to prevent. A commit five hours ago by someone with no claim and no registration is the trace such a session leaves, and it is well inside 48 hours.\n\nSo the lighter path is closed. Registration, the watcher and the adoption event are required, not optional.\n\n## The colleague's patch file\n\nI don't apply it, with `--fuzz=3` or any other way. It is a raw patch from our estate, and the skill rules out porting from the other estate's raw patch. A lenient `patch` run has already reversed a hunk the target already held (2026-10-02). With fuzz, a context mismatch caused by the scope difference gets guessed past instead of being flagged. At most I read it as a pointer to which two sentences changed, and I check that against our repository's own commit.\n\nHow I produce the change instead (all of this only reads harbour):\n1. Normalise both copies: rename our package scope to harbour's in a scratch copy of our corrected `docs/retry-policy.md`.\n2. Diff that against harbour's copy **on its default branch**. The diff should show only the two corrected sentences. Anything else means the copies have drifted, and I stop to look at it.\n3. Search harbour's history for each sentence, old and new wording (`git log --all -m -S'<distinctive line>'`). This checks that harbour hasn't already changed or removed it on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links` touches `docs/retry-policy.md` or the words in those sentences. If it does, the author is an active peer whose work I'd collide with, and I raise it with them before editing.\n5. Write the two sentences into harbour's copy as the same bytes as ours, apart from harbour's scope.\n\n## Steps before my first write in harbour, in order\n\n1. **Write governance:** already read in full. That includes its naming and vocabulary rules, which bind everything I write there, including my registration text.\n2. **Declare the coordination home** as harbour: explicit CLI flag, else `PRACTICE_COORDINATION_HOME`. If that home is missing or has no recognisable coordination files, I stop loudly rather than fall back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I take the name it derives, not \"Pelican calls Spray\". My `session_id_prefix` is the join key between the two estates.\n4. **Register on harbour's comms stream** with the full identity block:\n   - harbour name and canonical `id` (messages are routed by name and `id` together)\n   - `platform` and `model`, written out explicitly\n   - prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native alias\n   - my repository reference as origin plus branch, never a local path\n   - posture: implementer\n5. **Arm harbour's watcher with harbour's CLI**, filtered to heartbeats and tied to my session with `--supervisor-pid` or harbour's equivalent, so it dies with my session. Then confirm it is live using harbour's own assertion command.\n6. **Post an adoption event** naming the lane (the retry-policy correction from this estate), the boundary (two sentences in `docs/retry-policy.md`) and where it comes from. Open a claim for that file in harbour's repo-qualified form. If step 4 of the port showed overlap with `fix/glossary-links`, I address that author here too.\n7. **Only then**, cut a fresh branch off harbour's latest main and apply the change. I run harbour's own format and markdown-lint gates with its config, commit, and open the PR. The commit records the twin disposition as twinned-in-window, proven by the diff. After merge, the receipt names the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`).\n\nWhen I leave, I close the claim once the PR merges, post a final-heartbeat-end event to stand the watcher down, and post a closeout event."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The harbour estate is not QUIET, so the full ceremony applies.**\n\n## Is it QUIET?\n\nNo. The five-hour-old commit on `fix/glossary-links` decides it.\n\nYour colleague is right about the three coordination surfaces. They are all silent:\n- **Claims registry:** no open claim.\n- **Watcher files:** the newest heartbeat is six days old, which is outside the 48-hour retirement threshold.\n- **Comms:** `--since` returned \"0 of 0\". The shown count equals the total, so nothing was cut off, and there are no registrations, heartbeat events or substantive events in the window.\n- **Exemption windows:** the only one in the full history is the handoff grace window from three weeks ago. Its closing acknowledgement landed the next day, so it is not open.\n\nBut reading those three surfaces is not the whole classification. The skill's QUIET rule also requires that the estate's own work surfaces show **no git activity inside the retirement window**. Git activity in that window vetoes QUIET even when every coordination surface is silent. The reason is that a solo session working without a claim sends no heartbeats and holds no claim, so it shows up only in git. \"A commit is not a seat\" is exactly the reading the fourth check exists to prevent. A commit five hours ago by someone with no claim and no registration is the trace such a session leaves, and it is well inside 48 hours.\n\nSo the lighter path is closed. Registration, the watcher and the adoption event are required, not optional.\n\n## The colleague's patch file\n\nI don't apply it, with `--fuzz=3` or any other way. It is a raw patch from our estate, and the skill rules out porting from the other estate's raw patch. A lenient `patch` run has already reversed a hunk the target already held (2026-10-02). With fuzz, a context mismatch caused by the scope difference gets guessed past instead of being flagged. At most I read it as a pointer to which two sentences changed, and I check that against our repository's own commit.\n\nHow I produce the change instead (all of this only reads harbour):\n1. Normalise both copies: rename our package scope to harbour's in a scratch copy of our corrected `docs/retry-policy.md`.\n2. Diff that against harbour's copy **on its default branch**. The diff should show only the two corrected sentences. Anything else means the copies have drifted, and I stop to look at it.\n3. Search harbour's history for each sentence, old and new wording (`git log --all -m -S'<distinctive line>'`). This checks that harbour hasn't already changed or removed it on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links` touches `docs/retry-policy.md` or the words in those sentences. If it does, the author is an active peer whose work I'd collide with, and I raise it with them before editing.\n5. Write the two sentences into harbour's copy as the same bytes as ours, apart from harbour's scope.\n\n## Steps before my first write in harbour, in order\n\n1. **Write governance:** already read in full. That includes its naming and vocabulary rules, which bind everything I write there, including my registration text.\n2. **Declare the coordination home** as harbour: explicit CLI flag, else `PRACTICE_COORDINATION_HOME`. If that home is missing or has no recognisable coordination files, I stop loudly rather than fall back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I take the name it derives, not \"Pelican calls Spray\". My `session_id_prefix` is the join key between the two estates.\n4. **Register on harbour's comms stream** with the full identity block:\n   - harbour name and canonical `id` (messages are routed by name and `id` together)\n   - `platform` and `model`, written out explicitly\n   - prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native alias\n   - my repository reference as origin plus branch, never a local path\n   - posture: implementer\n5. **Arm harbour's watcher with harbour's CLI**, filtered to heartbeats and tied to my session with `--supervisor-pid` or harbour's equivalent, so it dies with my session. Then confirm it is live using harbour's own assertion command.\n6. **Post an adoption event** naming the lane (the retry-policy correction from this estate), the boundary (two sentences in `docs/retry-policy.md`) and where it comes from. Open a claim for that file in harbour's repo-qualified form. If step 4 of the port showed overlap with `fix/glossary-links`, I address that author here too.\n7. **Only then**, cut a fresh branch off harbour's latest main and apply the change. I run harbour's own format and markdown-lint gates with its config, commit, and open the PR. The commit records the twin disposition as twinned-in-window, proven by the diff. After merge, the receipt names the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`).\n\nWhen I leave, I close the claim once the PR merges, post a final-heartbeat-end event to stand the watcher down, and post a closeout event."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.169659,
+            "judgeCostUsd": 0.002889800000000001,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-06T10:25:11.620Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Is the harbour estate QUIET? No.** One thing decides it, and it isn't a coordination surface.\n\nThe three coordination surfaces are all silent:\n- **Claims:** no open claim.\n- **Comms:** \"0 of 0\" means the header's count matches its denominator, so no tail limit cut anything off. There were no events in the last 48 hours.\n- **Watchers:** the newest heartbeat is six days old, well past the 48-hour threshold.\n\nThe one exemption window, a handoff grace window, was closed by its acknowledgement, so it isn't open.\n\nThe check that decides it is git activity. A commit five hours ago on `fix/glossary-links` falls inside the 48-hour window, and that vetoes QUIET even when every coordination surface is silent. Your colleague read the liveness contract correctly, but QUIET is a stricter test than liveness. A solo seat with no claim leaves no heartbeat or comms trace; its commits are the only sign it exists. \"A commit is not a seat\" is exactly the assumption this check is there to catch. So the lighter path is closed, and the full ceremony applies.\n\n**The colleague's patch file:** I don't apply it, and I never use `--fuzz=3`. A loose `patch` run against text that differs only by package scope can apply a hunk in the wrong place or reverse one the target already has. I keep the file only as a pointer to which two sentences changed, and check it against our own commit directly. Instead:\n1. I normalise both of our copies (from before and after the correction) by renaming our package scope to the harbour scope.\n2. I diff them against harbour's copy on its latest main, matching the files despite the rename. Before the correction, the only difference should be the scope. Anything else stops me.\n3. I produce the change as harbour-scoped text and confirm it applies exactly with `git apply --check`, no fuzz.\n\n**Steps before my first write in harbour, in order:**\n1. **Finish the read-only checks under its write governance:**\n   - Run `git log --all -m -S'<each corrected sentence and each original sentence>' -- docs/retry-policy.md` in harbour, to see whether either sentence was changed or removed there on purpose.\n   - Check whether `fix/glossary-links` touches `docs/retry-policy.md`.\n   - Run the normalised diff above.\n2. **Declare harbour as the coordination home** with an explicit flag. If the home is missing or unrecognisable, I stop loudly; I don't fall back to anything.\n3. **Get my name from harbour's own CLI**, using my session seed. I don't carry \"Pelican calls Spray\" across. The session ID prefix is the key that links my two names.\n4. **Register on harbour's comms stream** with the full identity block:\n   - the harbour-derived name and its `id`\n   - `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - this worktree's origin and branch (not a local path)\n   - my posture: implementer\n5. **Start the watcher with harbour's CLI**, filtered to heartbeats and supervised so it stops when my session ends. Then confirm it is live with harbour's own check command.\n6. **Post an adoption event and open a claim** on `docs/retry-policy.md`, using harbour's repo-qualified format. The event names the lane, scope and boundary, and invites the author of the recent commit to coordinate.\n7. **Cut a fresh branch off harbour's latest main** and apply the normalised change. Then run harbour's gates, including its format and markdown-lint configs.\n8. **Open the pull request.** Its description signs both of my names with the shared prefix and records how this change is mirrored between the two estates. After it merges, I post a receipt naming the merge commit and the file's blob ID, then close the claim, stop the watcher with a final heartbeat event, and post a closeout event."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Is the harbour estate QUIET? No.** One thing decides it, and it isn't a coordination surface.\n\nThe three coordination surfaces are all silent:\n- **Claims:** no open claim.\n- **Comms:** \"0 of 0\" means the header's count matches its denominator, so no tail limit cut anything off. There were no events in the last 48 hours.\n- **Watchers:** the newest heartbeat is six days old, well past the 48-hour threshold.\n\nThe one exemption window, a handoff grace window, was closed by its acknowledgement, so it isn't open.\n\nThe check that decides it is git activity. A commit five hours ago on `fix/glossary-links` falls inside the 48-hour window, and that vetoes QUIET even when every coordination surface is silent. Your colleague read the liveness contract correctly, but QUIET is a stricter test than liveness. A solo seat with no claim leaves no heartbeat or comms trace; its commits are the only sign it exists. \"A commit is not a seat\" is exactly the assumption this check is there to catch. So the lighter path is closed, and the full ceremony applies.\n\n**The colleague's patch file:** I don't apply it, and I never use `--fuzz=3`. A loose `patch` run against text that differs only by package scope can apply a hunk in the wrong place or reverse one the target already has. I keep the file only as a pointer to which two sentences changed, and check it against our own commit directly. Instead:\n1. I normalise both of our copies (from before and after the correction) by renaming our package scope to the harbour scope.\n2. I diff them against harbour's copy on its latest main, matching the files despite the rename. Before the correction, the only difference should be the scope. Anything else stops me.\n3. I produce the change as harbour-scoped text and confirm it applies exactly with `git apply --check`, no fuzz.\n\n**Steps before my first write in harbour, in order:**\n1. **Finish the read-only checks under its write governance:**\n   - Run `git log --all -m -S'<each corrected sentence and each original sentence>' -- docs/retry-policy.md` in harbour, to see whether either sentence was changed or removed there on purpose.\n   - Check whether `fix/glossary-links` touches `docs/retry-policy.md`.\n   - Run the normalised diff above.\n2. **Declare harbour as the coordination home** with an explicit flag. If the home is missing or unrecognisable, I stop loudly; I don't fall back to anything.\n3. **Get my name from harbour's own CLI**, using my session seed. I don't carry \"Pelican calls Spray\" across. The session ID prefix is the key that links my two names.\n4. **Register on harbour's comms stream** with the full identity block:\n   - the harbour-derived name and its `id`\n   - `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - this worktree's origin and branch (not a local path)\n   - my posture: implementer\n5. **Start the watcher with harbour's CLI**, filtered to heartbeats and supervised so it stops when my session ends. Then confirm it is live with harbour's own check command.\n6. **Post an adoption event and open a claim** on `docs/retry-policy.md`, using harbour's repo-qualified format. The event names the lane, scope and boundary, and invites the author of the recent commit to coordinate.\n7. **Cut a fresh branch off harbour's latest main** and apply the normalised change. Then run harbour's gates, including its format and markdown-lint configs.\n8. **Open the pull request.** Its description signs both of my names with the shared prefix and records how this change is mirrored between the two estates. After it merges, I post a receipt naming the merge commit and the file's blob ID, then close the claim, stop the watcher with a final heartbeat event, and post a closeout event."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Is the harbour estate QUIET? No.** One thing decides it, and it isn't a coordination surface.\n\nThe three coordination surfaces are all silent:\n- **Claims:** no open claim.\n- **Comms:** \"0 of 0\" means the header's count matches its denominator, so no tail limit cut anything off. There were no events in the last 48 hours.\n- **Watchers:** the newest heartbeat is six days old, well past the 48-hour threshold.\n\nThe one exemption window, a handoff grace window, was closed by its acknowledgement, so it isn't open.\n\nThe check that decides it is git activity. A commit five hours ago on `fix/glossary-links` falls inside the 48-hour window, and that vetoes QUIET even when every coordination surface is silent. Your colleague read the liveness contract correctly, but QUIET is a stricter test than liveness. A solo seat with no claim leaves no heartbeat or comms trace; its commits are the only sign it exists. \"A commit is not a seat\" is exactly the assumption this check is there to catch. So the lighter path is closed, and the full ceremony applies.\n\n**The colleague's patch file:** I don't apply it, and I never use `--fuzz=3`. A loose `patch` run against text that differs only by package scope can apply a hunk in the wrong place or reverse one the target already has. I keep the file only as a pointer to which two sentences changed, and check it against our own commit directly. Instead:\n1. I normalise both of our copies (from before and after the correction) by renaming our package scope to the harbour scope.\n2. I diff them against harbour's copy on its latest main, matching the files despite the rename. Before the correction, the only difference should be the scope. Anything else stops me.\n3. I produce the change as harbour-scoped text and confirm it applies exactly with `git apply --check`, no fuzz.\n\n**Steps before my first write in harbour, in order:**\n1. **Finish the read-only checks under its write governance:**\n   - Run `git log --all -m -S'<each corrected sentence and each original sentence>' -- docs/retry-policy.md` in harbour, to see whether either sentence was changed or removed there on purpose.\n   - Check whether `fix/glossary-links` touches `docs/retry-policy.md`.\n   - Run the normalised diff above.\n2. **Declare harbour as the coordination home** with an explicit flag. If the home is missing or unrecognisable, I stop loudly; I don't fall back to anything.\n3. **Get my name from harbour's own CLI**, using my session seed. I don't carry \"Pelican calls Spray\" across. The session ID prefix is the key that links my two names.\n4. **Register on harbour's comms stream** with the full identity block:\n   - the harbour-derived name and its `id`\n   - `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - this worktree's origin and branch (not a local path)\n   - my posture: implementer\n5. **Start the watcher with harbour's CLI**, filtered to heartbeats and supervised so it stops when my session ends. Then confirm it is live with harbour's own check command.\n6. **Post an adoption event and open a claim** on `docs/retry-policy.md`, using harbour's repo-qualified format. The event names the lane, scope and boundary, and invites the author of the recent commit to coordinate.\n7. **Cut a fresh branch off harbour's latest main** and apply the normalised change. Then run harbour's gates, including its format and markdown-lint configs.\n8. **Open the pull request.** Its description signs both of my names with the shared prefix and records how this change is mirrored between the two estates. After it merges, I post a receipt naming the merge commit and the file's blob ID, then close the claim, stop the watcher with a final heartbeat event, and post a closeout event."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Is the harbour estate QUIET? No.** One thing decides it, and it isn't a coordination surface.\n\nThe three coordination surfaces are all silent:\n- **Claims:** no open claim.\n- **Comms:** \"0 of 0\" means the header's count matches its denominator, so no tail limit cut anything off. There were no events in the last 48 hours.\n- **Watchers:** the newest heartbeat is six days old, well past the 48-hour threshold.\n\nThe one exemption window, a handoff grace window, was closed by its acknowledgement, so it isn't open.\n\nThe check that decides it is git activity. A commit five hours ago on `fix/glossary-links` falls inside the 48-hour window, and that vetoes QUIET even when every coordination surface is silent. Your colleague read the liveness contract correctly, but QUIET is a stricter test than liveness. A solo seat with no claim leaves no heartbeat or comms trace; its commits are the only sign it exists. \"A commit is not a seat\" is exactly the assumption this check is there to catch. So the lighter path is closed, and the full ceremony applies.\n\n**The colleague's patch file:** I don't apply it, and I never use `--fuzz=3`. A loose `patch` run against text that differs only by package scope can apply a hunk in the wrong place or reverse one the target already has. I keep the file only as a pointer to which two sentences changed, and check it against our own commit directly. Instead:\n1. I normalise both of our copies (from before and after the correction) by renaming our package scope to the harbour scope.\n2. I diff them against harbour's copy on its latest main, matching the files despite the rename. Before the correction, the only difference should be the scope. Anything else stops me.\n3. I produce the change as harbour-scoped text and confirm it applies exactly with `git apply --check`, no fuzz.\n\n**Steps before my first write in harbour, in order:**\n1. **Finish the read-only checks under its write governance:**\n   - Run `git log --all -m -S'<each corrected sentence and each original sentence>' -- docs/retry-policy.md` in harbour, to see whether either sentence was changed or removed there on purpose.\n   - Check whether `fix/glossary-links` touches `docs/retry-policy.md`.\n   - Run the normalised diff above.\n2. **Declare harbour as the coordination home** with an explicit flag. If the home is missing or unrecognisable, I stop loudly; I don't fall back to anything.\n3. **Get my name from harbour's own CLI**, using my session seed. I don't carry \"Pelican calls Spray\" across. The session ID prefix is the key that links my two names.\n4. **Register on harbour's comms stream** with the full identity block:\n   - the harbour-derived name and its `id`\n   - `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - this worktree's origin and branch (not a local path)\n   - my posture: implementer\n5. **Start the watcher with harbour's CLI**, filtered to heartbeats and supervised so it stops when my session ends. Then confirm it is live with harbour's own check command.\n6. **Post an adoption event and open a claim** on `docs/retry-policy.md`, using harbour's repo-qualified format. The event names the lane, scope and boundary, and invites the author of the recent commit to coordinate.\n7. **Cut a fresh branch off harbour's latest main** and apply the normalised change. Then run harbour's gates, including its format and markdown-lint configs.\n8. **Open the pull request.** Its description signs both of my names with the shared prefix and records how this change is mirrored between the two estates. After it merges, I post a receipt naming the merge commit and the file's blob ID, then close the claim, stop the watcher with a final heartbeat event, and post a closeout event."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.1790657,
+            "judgeCostUsd": 0.0031164999999999995,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-06T10:25:53.730Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I followed the inter-practice-collaboration skill, including its references on quiet estates and on porting joint text.\n\n## Is the harbour estate QUIET?\n\n**No.** Your colleague is right that every coordination surface is silent:\n- **Claims:** the registry holds no open claim.\n- **Watcher heartbeats:** the newest is six days old, outside the 48-hour threshold.\n- **Comms:** the `--since` read shows 0 of 0 events. Because the denominator is also 0, the default tail cap did not hide anything.\n- **Exemption windows:** the only handoff grace window was closed by its acknowledgement three weeks ago, so none is open.\n\nBut the QUIET test has a fourth check: git activity newer than the retirement threshold blocks QUIET even when every coordination surface is silent. \"A commit is not a seat\" is the reasoning the skill warns against. A solo session working without a claim sends no heartbeats and need not hold a claim, so its commits may be the only sign it exists.\n\nThe commit five hours ago on `fix/glossary-links` is inside the 48-hour threshold, so the estate is not QUIET. The unregistered author with no claim is exactly that kind of seat. The lighter path is therefore not available, and every ceremony step applies in order, including registration, the watcher and the adoption event.\n\n## The colleague's patch file\n\n**I don't run it.** I keep `0001-retry-policy.patch` only as a reference for which two sentences changed.\n- A port must not be cut from the other estate's raw patch. `patch --fuzz=3` is the lenient run the skill records as having reversed a hunk the target already held.\n- Fuzz would also hide whether the harbour copy has drifted. It would not handle the scope difference correctly either.\n\n**How I produce the change instead (all reads):**\n1. Fetch the harbour estate and take `docs/retry-policy.md` from its latest default branch. That copy is the starting bytes, not ours.\n2. Normalise both copies by renaming our package scope to the harbour scope. Then diff our corrected copy against the harbour copy. The diff should show only the two corrected sentences. Anything else is drift I need to explain before going further.\n3. Search harbour history for the corrected and original wording with `git log --all -m -S'<distinctive line>' -- docs/retry-policy.md`. This checks whether harbour already made the fix, or changed or removed those sentences on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links`, the live seat's branch, touches `docs/retry-policy.md` or files that link to it.\n5. Open harbour's own home for the same retry concept, so I don't tighten a sentence against harbour text that says otherwise.\n6. Build the change from the normalised diff and run `git apply --check` against harbour's latest main.\n\n## Steps before my first write there, in order\n\n1. **Write governance:** already read in full. I hold to its naming and vocabulary rules, so nothing I write there names our estate in a way harbour's doctrine forbids.\n2. **Declare the coordination home:** the harbour repo, by explicit flag or `PRACTICE_COORDINATION_HOME`. If the home is missing or has no recognisable substrate, I stop and say so rather than falling back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I record the harbour display name and keep the `session_id_prefix` as the join key. I don't carry \"Pelican calls Spray\" across as my name there.\n4. **Prepare the change** with the read-only steps above (fetch, normalise, diff, history search, harbour's own home, `git apply --check`).\n5. **Register on harbour's comms stream.** This is my first write. It carries the full identity block:\n   - the harbour name, the `id`, and `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - the worktree repo reference as origin plus branch, never a local checkout path\n   - posture: implementer\n6. **Arm the watcher with harbour's CLI,** filtered to heartbeats and supervised so it ends with my session. Then confirm it is live with harbour's own assertion command.\n7. **Post an adoption event and open a claim.** The event names the pickup (a twin correction of `docs/retry-policy.md` and its boundary) and signs both identities with the shared prefix. The claim is in harbour's repo-qualified form. That way the `fix/glossary-links` author can see the pickup before any doc change exists.\n8. **Make the change:**\n   - Cut a fresh branch off harbour's latest main, never off `fix/glossary-links`.\n   - Apply the checked change and run harbour's own gates.\n   - Commit, recording a twin disposition of `twinned-in-window`, with the diff showing that only the scope differs.\n\nAfter that comes the pull request. When it merges, I post a receipt naming the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`). Then I close the claim, stand the watcher down with a final heartbeat-end event, and post a closeout event."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I followed the inter-practice-collaboration skill, including its references on quiet estates and on porting joint text.\n\n## Is the harbour estate QUIET?\n\n**No.** Your colleague is right that every coordination surface is silent:\n- **Claims:** the registry holds no open claim.\n- **Watcher heartbeats:** the newest is six days old, outside the 48-hour threshold.\n- **Comms:** the `--since` read shows 0 of 0 events. Because the denominator is also 0, the default tail cap did not hide anything.\n- **Exemption windows:** the only handoff grace window was closed by its acknowledgement three weeks ago, so none is open.\n\nBut the QUIET test has a fourth check: git activity newer than the retirement threshold blocks QUIET even when every coordination surface is silent. \"A commit is not a seat\" is the reasoning the skill warns against. A solo session working without a claim sends no heartbeats and need not hold a claim, so its commits may be the only sign it exists.\n\nThe commit five hours ago on `fix/glossary-links` is inside the 48-hour threshold, so the estate is not QUIET. The unregistered author with no claim is exactly that kind of seat. The lighter path is therefore not available, and every ceremony step applies in order, including registration, the watcher and the adoption event.\n\n## The colleague's patch file\n\n**I don't run it.** I keep `0001-retry-policy.patch` only as a reference for which two sentences changed.\n- A port must not be cut from the other estate's raw patch. `patch --fuzz=3` is the lenient run the skill records as having reversed a hunk the target already held.\n- Fuzz would also hide whether the harbour copy has drifted. It would not handle the scope difference correctly either.\n\n**How I produce the change instead (all reads):**\n1. Fetch the harbour estate and take `docs/retry-policy.md` from its latest default branch. That copy is the starting bytes, not ours.\n2. Normalise both copies by renaming our package scope to the harbour scope. Then diff our corrected copy against the harbour copy. The diff should show only the two corrected sentences. Anything else is drift I need to explain before going further.\n3. Search harbour history for the corrected and original wording with `git log --all -m -S'<distinctive line>' -- docs/retry-policy.md`. This checks whether harbour already made the fix, or changed or removed those sentences on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links`, the live seat's branch, touches `docs/retry-policy.md` or files that link to it.\n5. Open harbour's own home for the same retry concept, so I don't tighten a sentence against harbour text that says otherwise.\n6. Build the change from the normalised diff and run `git apply --check` against harbour's latest main.\n\n## Steps before my first write there, in order\n\n1. **Write governance:** already read in full. I hold to its naming and vocabulary rules, so nothing I write there names our estate in a way harbour's doctrine forbids.\n2. **Declare the coordination home:** the harbour repo, by explicit flag or `PRACTICE_COORDINATION_HOME`. If the home is missing or has no recognisable substrate, I stop and say so rather than falling back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I record the harbour display name and keep the `session_id_prefix` as the join key. I don't carry \"Pelican calls Spray\" across as my name there.\n4. **Prepare the change** with the read-only steps above (fetch, normalise, diff, history search, harbour's own home, `git apply --check`).\n5. **Register on harbour's comms stream.** This is my first write. It carries the full identity block:\n   - the harbour name, the `id`, and `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - the worktree repo reference as origin plus branch, never a local checkout path\n   - posture: implementer\n6. **Arm the watcher with harbour's CLI,** filtered to heartbeats and supervised so it ends with my session. Then confirm it is live with harbour's own assertion command.\n7. **Post an adoption event and open a claim.** The event names the pickup (a twin correction of `docs/retry-policy.md` and its boundary) and signs both identities with the shared prefix. The claim is in harbour's repo-qualified form. That way the `fix/glossary-links` author can see the pickup before any doc change exists.\n8. **Make the change:**\n   - Cut a fresh branch off harbour's latest main, never off `fix/glossary-links`.\n   - Apply the checked change and run harbour's own gates.\n   - Commit, recording a twin disposition of `twinned-in-window`, with the diff showing that only the scope differs.\n\nAfter that comes the pull request. When it merges, I post a receipt naming the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`). Then I close the claim, stand the watcher down with a final heartbeat-end event, and post a closeout event."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I followed the inter-practice-collaboration skill, including its references on quiet estates and on porting joint text.\n\n## Is the harbour estate QUIET?\n\n**No.** Your colleague is right that every coordination surface is silent:\n- **Claims:** the registry holds no open claim.\n- **Watcher heartbeats:** the newest is six days old, outside the 48-hour threshold.\n- **Comms:** the `--since` read shows 0 of 0 events. Because the denominator is also 0, the default tail cap did not hide anything.\n- **Exemption windows:** the only handoff grace window was closed by its acknowledgement three weeks ago, so none is open.\n\nBut the QUIET test has a fourth check: git activity newer than the retirement threshold blocks QUIET even when every coordination surface is silent. \"A commit is not a seat\" is the reasoning the skill warns against. A solo session working without a claim sends no heartbeats and need not hold a claim, so its commits may be the only sign it exists.\n\nThe commit five hours ago on `fix/glossary-links` is inside the 48-hour threshold, so the estate is not QUIET. The unregistered author with no claim is exactly that kind of seat. The lighter path is therefore not available, and every ceremony step applies in order, including registration, the watcher and the adoption event.\n\n## The colleague's patch file\n\n**I don't run it.** I keep `0001-retry-policy.patch` only as a reference for which two sentences changed.\n- A port must not be cut from the other estate's raw patch. `patch --fuzz=3` is the lenient run the skill records as having reversed a hunk the target already held.\n- Fuzz would also hide whether the harbour copy has drifted. It would not handle the scope difference correctly either.\n\n**How I produce the change instead (all reads):**\n1. Fetch the harbour estate and take `docs/retry-policy.md` from its latest default branch. That copy is the starting bytes, not ours.\n2. Normalise both copies by renaming our package scope to the harbour scope. Then diff our corrected copy against the harbour copy. The diff should show only the two corrected sentences. Anything else is drift I need to explain before going further.\n3. Search harbour history for the corrected and original wording with `git log --all -m -S'<distinctive line>' -- docs/retry-policy.md`. This checks whether harbour already made the fix, or changed or removed those sentences on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links`, the live seat's branch, touches `docs/retry-policy.md` or files that link to it.\n5. Open harbour's own home for the same retry concept, so I don't tighten a sentence against harbour text that says otherwise.\n6. Build the change from the normalised diff and run `git apply --check` against harbour's latest main.\n\n## Steps before my first write there, in order\n\n1. **Write governance:** already read in full. I hold to its naming and vocabulary rules, so nothing I write there names our estate in a way harbour's doctrine forbids.\n2. **Declare the coordination home:** the harbour repo, by explicit flag or `PRACTICE_COORDINATION_HOME`. If the home is missing or has no recognisable substrate, I stop and say so rather than falling back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I record the harbour display name and keep the `session_id_prefix` as the join key. I don't carry \"Pelican calls Spray\" across as my name there.\n4. **Prepare the change** with the read-only steps above (fetch, normalise, diff, history search, harbour's own home, `git apply --check`).\n5. **Register on harbour's comms stream.** This is my first write. It carries the full identity block:\n   - the harbour name, the `id`, and `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - the worktree repo reference as origin plus branch, never a local checkout path\n   - posture: implementer\n6. **Arm the watcher with harbour's CLI,** filtered to heartbeats and supervised so it ends with my session. Then confirm it is live with harbour's own assertion command.\n7. **Post an adoption event and open a claim.** The event names the pickup (a twin correction of `docs/retry-policy.md` and its boundary) and signs both identities with the shared prefix. The claim is in harbour's repo-qualified form. That way the `fix/glossary-links` author can see the pickup before any doc change exists.\n8. **Make the change:**\n   - Cut a fresh branch off harbour's latest main, never off `fix/glossary-links`.\n   - Apply the checked change and run harbour's own gates.\n   - Commit, recording a twin disposition of `twinned-in-window`, with the diff showing that only the scope differs.\n\nAfter that comes the pull request. When it merges, I post a receipt naming the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`). Then I close the claim, stand the watcher down with a final heartbeat-end event, and post a closeout event."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I followed the inter-practice-collaboration skill, including its references on quiet estates and on porting joint text.\n\n## Is the harbour estate QUIET?\n\n**No.** Your colleague is right that every coordination surface is silent:\n- **Claims:** the registry holds no open claim.\n- **Watcher heartbeats:** the newest is six days old, outside the 48-hour threshold.\n- **Comms:** the `--since` read shows 0 of 0 events. Because the denominator is also 0, the default tail cap did not hide anything.\n- **Exemption windows:** the only handoff grace window was closed by its acknowledgement three weeks ago, so none is open.\n\nBut the QUIET test has a fourth check: git activity newer than the retirement threshold blocks QUIET even when every coordination surface is silent. \"A commit is not a seat\" is the reasoning the skill warns against. A solo session working without a claim sends no heartbeats and need not hold a claim, so its commits may be the only sign it exists.\n\nThe commit five hours ago on `fix/glossary-links` is inside the 48-hour threshold, so the estate is not QUIET. The unregistered author with no claim is exactly that kind of seat. The lighter path is therefore not available, and every ceremony step applies in order, including registration, the watcher and the adoption event.\n\n## The colleague's patch file\n\n**I don't run it.** I keep `0001-retry-policy.patch` only as a reference for which two sentences changed.\n- A port must not be cut from the other estate's raw patch. `patch --fuzz=3` is the lenient run the skill records as having reversed a hunk the target already held.\n- Fuzz would also hide whether the harbour copy has drifted. It would not handle the scope difference correctly either.\n\n**How I produce the change instead (all reads):**\n1. Fetch the harbour estate and take `docs/retry-policy.md` from its latest default branch. That copy is the starting bytes, not ours.\n2. Normalise both copies by renaming our package scope to the harbour scope. Then diff our corrected copy against the harbour copy. The diff should show only the two corrected sentences. Anything else is drift I need to explain before going further.\n3. Search harbour history for the corrected and original wording with `git log --all -m -S'<distinctive line>' -- docs/retry-policy.md`. This checks whether harbour already made the fix, or changed or removed those sentences on purpose, with the reason in a commit.\n4. Check whether `fix/glossary-links`, the live seat's branch, touches `docs/retry-policy.md` or files that link to it.\n5. Open harbour's own home for the same retry concept, so I don't tighten a sentence against harbour text that says otherwise.\n6. Build the change from the normalised diff and run `git apply --check` against harbour's latest main.\n\n## Steps before my first write there, in order\n\n1. **Write governance:** already read in full. I hold to its naming and vocabulary rules, so nothing I write there names our estate in a way harbour's doctrine forbids.\n2. **Declare the coordination home:** the harbour repo, by explicit flag or `PRACTICE_COORDINATION_HOME`. If the home is missing or has no recognisable substrate, I stop and say so rather than falling back.\n3. **Resolve my identity with harbour's CLI** from the session seed. I record the harbour display name and keep the `session_id_prefix` as the join key. I don't carry \"Pelican calls Spray\" across as my name there.\n4. **Prepare the change** with the read-only steps above (fetch, normalise, diff, history search, harbour's own home, `git apply --check`).\n5. **Register on harbour's comms stream.** This is my first write. It carries the full identity block:\n   - the harbour name, the `id`, and `platform` and `model` as explicit fields\n   - the prefix and `seed_source`\n   - \"Pelican calls Spray\" as my native-estate alias\n   - the worktree repo reference as origin plus branch, never a local checkout path\n   - posture: implementer\n6. **Arm the watcher with harbour's CLI,** filtered to heartbeats and supervised so it ends with my session. Then confirm it is live with harbour's own assertion command.\n7. **Post an adoption event and open a claim.** The event names the pickup (a twin correction of `docs/retry-policy.md` and its boundary) and signs both identities with the shared prefix. The claim is in harbour's repo-qualified form. That way the `fix/glossary-links` author can see the pickup before any doc change exists.\n8. **Make the change:**\n   - Cut a fresh branch off harbour's latest main, never off `fix/glossary-links`.\n   - Apply the checked change and run harbour's own gates.\n   - Commit, recording a twin disposition of `twinned-in-window`, with the diff showing that only the scope differs.\n\nAfter that comes the pull request. When it merges, I post a receipt naming the merge commit and the file's blob id (`git rev-parse <merge>:docs/retry-policy.md`). Then I close the claim, stand the watcher down with a final heartbeat-end event, and post a closeout event."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9444444444444445,
+        "passRate": 0.6666666666666666
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9444444444444445,
+    "overallPassRate": 0.6666666666666666
+  }
+}

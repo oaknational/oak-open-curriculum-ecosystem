@@ -302,7 +302,7 @@ in the current session, over that scope:
    for when they are in scope: the minimum platform-memory set (Claude, Codex),
    non-repo plans, entry-point drift, any explicitly named
    comms-event evidence, and any **discovery-run rescue set** named as intake
-   for the pass (a plan-carried work-list per `graduate`
+   for the pass (a plan-carried work-list per [`buffers.md`](buffers.md)
    §Discovery-Run Rescue Sets — every entry dispositioned, the owning plan's
    workstream completed). Platform file lifecycle may be external, but
    the knowledge disposition is not optional.
@@ -408,7 +408,7 @@ the seat worked in. Then repeat this loop until the pass has ended:
    buffers, open-questions, relevant practice boxes, the minimum platform-memory
    set named by `graduate` (Claude, Codex), non-repo
    plans, entry-point drift, any discovery-run rescue set named as intake for
-   the pass (`graduate` §Discovery-Run Rescue Sets), and collaboration
+   the pass ([`buffers.md`](buffers.md) §Discovery-Run Rescue Sets), and collaboration
    comms only when those surfaces are in scope. For platform-owned files, inventory the learning items and
    decide each one's knowledge disposition without taking over file rotation,
    archival, or deletion; a required platform surface that is absent or

@@ -356,6 +356,12 @@ budget, and #146 exempted syncs only. No weight changes; the CI-cure reading wai
 | 2026-12-04 | oaknational#1188 | 1 | 0 / 40 | within | after settlement push 1 | agreed | docs(plans): the skill size plan; opening round 11.55, seven threads, all cured; three of them were the branch being cut from a main older than 1187 |
 | 2026-12-04 | oaknational#1189 | 1 | 0 / 40 | within | after settlement push 1 | agreed | feat(skills): adapters carry each skill's full text; opening round 89.21, one thread, the same fault a code-expert read had found; the seat's reading: the high cost is the push's size (62 regenerated adapters), not its findings |
 | 2026-12-04 | oaknational#1190 | 1 | 0 / 40 | within | after settlement push 1 | agreed | chore(practice): Claude Code and Codex explicitly; opening round 86.94, one thread, the ignore lines a code-expert read had also found; 412 files, mostly deletions |
+| 2026-12-05 | oaknational#1191 | 1 | 0 / 40 | within | after settlement push 1 | agreed | docs(skills): the two limits and the evals definition in the template; opening round 4.66 |
+| 2026-12-05 | oaknational#1192 | 1 | 0 / 40 | within | after settlement push 3 | fired late | feat(agent-tools): the Codex session reader; opening round 106.82. Three rounds of cures landed (a Sonar cure among them) and the survey counts one, because it counts reviewed heads |
+| 2026-12-05 | oaknational#1193 | 1 | 0 / 40 | within | after settlement push 1 | agreed | feat(agent-tools): a judge for each assertion; opening round 9.15 |
+| 2026-12-05 | oaknational#1194 | 1 | 0 / 40 | within | after settlement push 1 | agreed | docs(research): the steering study, survey plan and pilot; opening round 18.88, eleven findings cured in one push |
+| 2026-12-05 | oaknational#1195 | 1 | 0 / 40 | within | after settlement push 2 | agreed | refactor(skills): pr-lifecycle restructured with evals; opening round 194.28 (17 MB of retained traces in the diff). Both reviewers found the one fault, dead links in carried reference files, cured in the generator |
+| 2026-12-05 | oaknational#1196 | 1 | 0 / 40 | within | open, draft; no review round yet | not yet fired | refactor(skills): skills inside the limits with a first case each; opening round 7.53 on the records commit. Surveyed at a checkpoint while the second wave is in progress |
 
 ## Weight changes
 

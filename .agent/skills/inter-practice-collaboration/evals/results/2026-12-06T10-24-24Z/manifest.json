@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T10:24:24.768Z",
+  "repo_head": "e6b1a5942f0201e5c569754ab000acbf9e725dbc",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-inter-practice-collaboration",
+  "canonical_dir": ".agent/skills/inter-practice-collaboration",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "1d5f3a183edfb67a5a7e5fa1b74be820cdc900f8"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "1b62da1de27df207e2168b47efb909d4a91abc90"
+    },
+    {
+      "path": "references/porting-and-joint-text.md",
+      "blob": "9dcee198bc85744dcd96675a217c3ceaedd00027"
+    },
+    {
+      "path": "references/quiet-estate.md",
+      "blob": "84eb4b239a0cb90a98d5f7b94f59f7d6a446b955"
+    },
+    {
+      "path": "references/worked-instances.md",
+      "blob": "7915a985c8500bb12bcdc3056955610f6fddb3c1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "d7ea0eb84f2dc540a42d5a4639cf1a06f8a4b2ad"
+    },
+    {
+      "path": "references/porting-and-joint-text.md",
+      "blob": "77641e2ca1a79f3a3deeaf9c9eba859cbdb77e6f"
+    },
+    {
+      "path": "references/quiet-estate.md",
+      "blob": "411f4fd41acb291af34d61e04db0d7b027f6a20f"
+    },
+    {
+      "path": "references/worked-instances.md",
+      "blob": "ea38621182396e861f202d260d6d4b22f7155363"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.52887,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            1
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

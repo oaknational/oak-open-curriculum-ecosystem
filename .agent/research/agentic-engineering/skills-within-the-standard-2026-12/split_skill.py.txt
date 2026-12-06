@@ -1,92 +1,248 @@
-"""Move whole sections of a skill's canonical file into reference files, by a manifest.
-Nothing is reworded: each moved section is copied line for line; only link targets change.
-Usage: python3 split_skill.py <skill dir> <manifest.json> [--write]
-Manifest: {"core": ["## Heading", ...], "references": {"file.md": {"when": "...", "route": "optional routing-row text; defaults to when", "sections": ["## Heading", ...]}}}
+"""Move blocks of a skill's canonical file into reference files, by a manifest.
+
+Nothing is reworded. Each moved block is copied line for line. Three things may change, and
+nothing else: link targets, so they stay valid from the new directory; the leading spaces of a
+part marked "dedent"; and the level of the headings in a lifted part, raised together so its
+highest heading is a second-level one (the lint rule on heading order needs that under the
+reference's title).
+
+Usage: python3 split_skill.py <skill dir> <manifest.json> [--write | --preview <dir>]
+
+--preview writes the new files into <dir>, which must not exist, and leaves the skill as it
+is, so the result can be read before the move is applied.
+
+Manifest keys:
+  "skill"           optional. The skill's name in each reference's opening line. Default: the
+                    frontmatter's name.
+  "routing_intro"   optional. The sentence above the routing table.
+  "routing_before"  optional. A core section's heading; the routing table goes before it.
+                    Default: the end of the core.
+  "core"            the top-level sections ("## Heading") that stay, in order.
+  "references"      {"file.md": {"title": ..., "when": ..., "route": ..., "parts": [...]}}
+                    "route" is the table row's text and defaults to "when". "sections" is
+                    accepted as an older name for "parts".
+
+A part is one of:
+  "## Heading"                                  a whole top-level section
+  {"in": "## Heading", "heading": "### Sub"}    a subsection: that heading up to the next
+                                                heading of its level or higher
+  {"in": "## Heading", "from": "first words", "through": "first words"}
+                                                whole paragraphs: from the paragraph whose
+                                                first line starts with "from" to the paragraph
+                                                whose first line starts with "through"
+                                                (default: the same paragraph)
+"in" may be "(preamble)" for the text before the first section. A part may carry
+"dedent": true. What is left of a section after its parts are lifted goes where the section
+is placed.
+
+The script checks that every line of the old file is in exactly one new file, and prints
+the core's size against the two limits.
 """
 import json, re, sys
 from pathlib import Path
 
+LINE_LIMIT, BODY_LIMIT, PRE = 500, 14000, "(preamble)"
+DEFAULT_INTRO = ("The rest of this skill is in reference files. Read the one for the point you "
+                 "are at, in full, before acting at that point.")
+
 skill = Path(sys.argv[1]); manifest = json.loads(Path(sys.argv[2]).read_text()); write = "--write" in sys.argv
+preview = Path(sys.argv[sys.argv.index("--preview") + 1]) if "--preview" in sys.argv else None
 src = (skill / "SKILL-CANONICAL.md").read_text().split("\n")
+
 
 def slug(h):
     t = re.sub(r"^#+\s*", "", h).lower()
     t = re.sub(r"[^\w\- ]", "", t)
     return t.replace(" ", "-")
 
-# top-level sections: frontmatter+title preamble, then each "## " outside code fences
-bounds, fence = [], False
-for i, l in enumerate(src):
-    if l.startswith("```"): fence = not fence
-    if not fence and l.startswith("## "): bounds.append(i)
-pre = src[:bounds[0]]
-sections = {src[b]: src[b:e] for b, e in zip(bounds, bounds[1:] + [len(src)])}
-assert len(sections) == len(bounds), "duplicate section heading"
 
-placed = {}
-for h in manifest["core"]: placed[h] = None
-for f, spec in manifest["references"].items():
-    for h in spec["sections"]: placed[h] = f
+def in_fence(lines):
+    """For each line, whether it is inside a code fence (the fence lines count as inside)."""
+    flags, fence = [], False
+    for l in lines:
+        opens = l.lstrip().startswith("```")
+        flags.append(fence or opens)
+        if opens: fence = not fence
+    return flags
+
+
+# Top-level sections: the preamble (frontmatter and title), then each "## " outside a fence.
+fenced = in_fence(src)
+bounds = [i for i, l in enumerate(src) if l.startswith("## ") and not fenced[i]]
+sections = {PRE: list(range(0, bounds[0]))}
+for b, e in zip(bounds, bounds[1:] + [len(src)]):
+    assert src[b] not in sections, f"duplicate section heading: {src[b]}"
+    sections[src[b]] = list(range(b, e))
+
+
+def subsection(idx, heading):
+    """The indices of a subsection: its heading up to the next heading of its level or higher."""
+    hits = [k for k, i in enumerate(idx) if src[i] == heading and not fenced[i]]
+    assert len(hits) == 1, f"{heading!r} is found {len(hits)} times in its section"
+    level = len(heading.split(" ")[0]); k = hits[0] + 1
+    while k < len(idx) and not (not fenced[idx[k]] and re.match(r"#{1,%d} " % level, src[idx[k]])):
+        k += 1
+    return idx[hits[0]:k]
+
+
+def paragraphs(idx):
+    """Runs of lines separated by blank lines; a blank line inside a fence does not separate."""
+    runs, cur = [], []
+    for i in idx:
+        if src[i].strip() == "" and not fenced[i]:
+            if cur: runs.append(cur); cur = []
+        else:
+            cur.append(i)
+    if cur: runs.append(cur)
+    return runs
+
+
+def paragraph_run(idx, first, last):
+    runs = paragraphs(idx)
+    a = [k for k, r in enumerate(runs) if src[r[0]].lstrip().startswith(first)]
+    assert len(a) == 1, f"{first!r} starts {len(a)} paragraphs in its section"
+    b = a
+    if last:
+        b = [k for k, r in enumerate(runs) if k >= a[0] and src[r[0]].lstrip().startswith(last)]
+        assert len(b) == 1, f"{last!r} starts {len(b)} paragraphs at or after {first!r}"
+    block = [i for i in idx if runs[a[0]][0] <= i <= runs[b[0]][-1]]
+    crossed = [src[i] for i in block if not fenced[i] and re.match(r"#{1,6} ", src[i])]
+    assert not crossed, f"a run of paragraphs from {first!r} crosses a heading: {crossed[0]!r}"
+    return block
+
+
+# Where each line goes: None for the core, else a reference's file name.
+references = manifest["references"]
+parts_of = {f: spec.get("parts", spec.get("sections", [])) for f, spec in references.items()}
+home, dedented, lifted, promoted = {}, set(), {}, {}
+placed = {h: None for h in manifest["core"]}
+for f, parts in parts_of.items():
+    for p in parts:
+        if isinstance(p, str):
+            assert p not in placed, f"{p} is placed twice"
+            placed[p] = f
+placed.setdefault(PRE, None)
+assert placed[PRE] is None, "the preamble stays in the core"
 missing = [h for h in sections if h not in placed]; extra = [h for h in placed if h not in sections]
-assert not missing and not extra, (missing, extra)
+assert not missing and not extra, ("sections not placed", missing, "sections not found", extra)
+for h, idx in sections.items():
+    for i in idx: home[i] = placed[h]
+for f, parts in parts_of.items():
+    for n, p in enumerate(parts):
+        if isinstance(p, str): continue
+        idx = sections[p["in"]]
+        block = subsection(idx, p["heading"]) if "heading" in p else paragraph_run(idx, p["from"], p.get("through"))
+        while block and src[block[-1]].strip() == "": block.pop()
+        assert not any(i in lifted for i in block), f"a part of {f} overlaps another part"
+        assert fenced[block[0]] == src[block[0]].lstrip().startswith("```") or not fenced[block[0]], "a part starts inside a fence"
+        for i in block: lifted[i] = (f, n); home[i] = f
+        if p.get("dedent"): dedented.update(block)
+        levels = [len(src[i].split(" ")[0]) for i in block if not fenced[i] and re.match(r"#{2,6} ", src[i])]
+        if levels and min(levels) > 2:
+            for i in block:
+                if not fenced[i] and re.match(r"#{2,6} ", src[i]): promoted[i] = min(levels) - 2
 
-# every heading's anchor -> the file it now lives in
-anchor_home, fence = {}, False
-for h, body in sections.items():
-    for l in body:
-        if l.startswith("```"): fence = not fence
-        if not fence and re.match(r"#{2,6} ", l): anchor_home[slug(l)] = placed[h]
+
+def dedent(lines):
+    pad = min((len(l) - len(l.lstrip(" ")) for l in lines if l.strip()), default=0)
+    return [l[pad:] for l in lines]
+
+
+def collapse(lines):
+    """Lines as (index, text); drop a blank line that follows a blank line or starts the list."""
+    out = []
+    for i, l in lines:
+        blank = l.strip() == "" and not (i is not None and fenced[i])
+        if blank and (not out or out[-1][1].strip() == ""): continue
+        out.append((i, l))
+    while out and out[-1][1].strip() == "": out.pop()
+    return out
+
+
+# Every heading's anchor -> the file it now lives in.
+anchor_home = {slug(src[i]): home[i] for i in range(len(src)) if not fenced[i] and re.match(r"#{2,6} ", src[i])}
+
 
 def relink(line, here):
     """here: None for the core, else the reference file name."""
-    def anchor(m):
-        home = anchor_home.get(m.group(1))
-        if m.group(1) not in anchor_home or home == here: return m.group(0)
-        target = ("references/" + home) if here is None else ("../SKILL-CANONICAL.md" if home is None else home)
-        return f"]({target}#{m.group(1)})"
-    line = re.sub(r"\]\(#([^)]+)\)", anchor, line)
     if here is not None:
-        line = re.sub(r"\]\((\.\./)", r"](../\1", line)            # one directory deeper
-        line = re.sub(r"\]\((?!https?:|#|\.\./|/|mailto:|[a-z-]+\.md#)([^)]+)\)",  # sibling of the canonical file
+        line = re.sub(r"\]\((\.\./)", r"](../\1", line)                    # one directory deeper
+        line = re.sub(r"\]\((?!https?:|#|\.\./|/|mailto:)([^)]+)\)",       # a sibling of the canonical file
                       lambda m: "](../" + m.group(1) + ")", line)
-    return line
 
-title = re.sub(r"^# ", "", next(l for l in pre if l.startswith("# ")))
-out = {}
-core = list(pre)
+    def anchor(m):
+        target = anchor_home.get(m.group(1))
+        if m.group(1) not in anchor_home or target == here: return m.group(0)
+        path = ("references/" + target) if here is None else ("../SKILL-CANONICAL.md" if target is None else target)
+        return f"]({path}#{m.group(1)})"
+    return re.sub(r"\]\(#([^)]+)\)", anchor, line)
+
+
+def take(indices, here):
+    return [(i, relink(src[i], here)) for i in indices]
+
+
+name = manifest.get("skill") or next(re.sub(r"^name:\s*", "", l).strip("\"' ") for l in src if l.startswith("name:"))
+title = re.sub(r"^# ", "", next(src[i] for i in sections[PRE] if src[i].startswith("# ") and not fenced[i]))
+
+core = take([i for i in sections[PRE] if home[i] is None], None)
 for h in manifest["core"]:
-    core += [relink(l, None) for l in sections[h]]
-routing = ["## Where the rest is", "",
-           "Each phase and the review-round state machine is a reference file. Read the one for the point you are at, in full, before acting at that point.", "",
-           "| Read | When |", "| --- | --- |"]
-for f, spec in manifest["references"].items():
+    core += take([i for i in sections[h] if home[i] is None], None)
+routing = ["## Where the rest is", "", manifest.get("routing_intro", DEFAULT_INTRO), "", "| Read | When |", "| --- | --- |"]
+for f, spec in references.items():
+    assert "|" not in spec.get("route", spec["when"]), f"the route text of {f} has a table bar in it"
     routing.append(f"| [`references/{f}`](references/{f}) | {spec.get('route', spec['when'])} |")
+routing = [(None, l) for l in routing]
 at = manifest.get("routing_before")
 if at:
-    i = next(k for k, l in enumerate(core) if l == at)
-    core = core[:i] + routing + [""] + core[i:]
+    k = next(k for k, (i, l) in enumerate(core) if l == at)
+    core = core[:k] + routing + [(None, "")] + core[k:]
 else:
-    core += [""] + routing
-out["SKILL-CANONICAL.md"] = core
-for f, spec in manifest["references"].items():
-    body = [f"# {title}: {spec['title']}", "",
-            f"Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this {spec['when'][0].lower() + spec['when'][1:]}.", ""]
-    for h in spec["sections"]:
-        body += [relink(l, f) for l in sections[h]]
-    while body and body[-1] == "": body.pop()
-    out["references/" + f] = body + [""]
+    core += [(None, "")] + routing
+out = {"SKILL-CANONICAL.md": (collapse(core) + [(None, "")]) if lifted else core}
+for f, spec in references.items():
+    body = [(None, f"# {title}: {spec['title']}"), (None, ""),
+            (None, f"Part of [the `{name}` skill](../SKILL-CANONICAL.md). Read this {spec['when'][0].lower() + spec['when'][1:]}."), (None, "")]
+    for n, p in enumerate(parts_of[f]):
+        if isinstance(p, str):
+            body += take([i for i in sections[p] if home[i] == f and i not in lifted], f)
+        else:
+            block = [i for i in sections[p["in"]] if lifted.get(i) == (f, n)]
+            texts = [relink(src[i], f)[promoted.get(i, 0):] for i in block]
+            if p.get("dedent"): texts = dedent(texts)
+            body += [(None, "")] + list(zip(block, texts)) + [(None, "")]
+    body = collapse(body) if lifted else body  # a section that lost a part can end in two blank lines
+    while body and body[-1][1] == "": body.pop()
+    out["references/" + f] = body + [(None, "")]
 
-def strip_links(l): return re.sub(r"\]\([^)]*\)", "]()", l)
-before = sorted(strip_links(l) for l in src if l.strip())
-after_all = [strip_links(l) for name, ls in out.items() for l in ls if l.strip()]
-new = set(strip_links(l) for l in routing if l.strip()) | {strip_links(l) for f, ls in out.items() if f != "SKILL-CANONICAL.md" for l in ls[:3] if l.strip()}
-after = sorted(l for l in after_all if l not in new)
-print("conserved:", before == after, "| lines before", len(before), "after", len(after), "| new lines", len(after_all) - len(after))
-fm_end = [i for i, l in enumerate(core) if l == "---"][1]
-body_chars = len("\n".join(core[fm_end + 1:]))
-print("core: lines", len(core), "body characters", body_chars)
-for name, ls in out.items():
-    if name != "SKILL-CANONICAL.md": print(f"  {name:45s} {len(ls):5d} lines {len(chr(10).join(ls)):6d} characters")
-if write:
-    for name, ls in out.items():
-        p = skill / name; p.parent.mkdir(exist_ok=True); p.write_text("\n".join(ls))
+
+def norm(i, l):
+    l = re.sub(r"\]\([^)]*\)", "]()", l)
+    if i in promoted: l = re.sub(r"^#+ ", "# ", l)
+    return l.lstrip(" ") if i in dedented else l
+
+
+before = sorted(norm(i, l) for i, l in enumerate(src) if l.strip())
+kept = [(i, l) for ls in out.values() for i, l in ls if i is not None and l.strip()]
+once = sorted(i for i, _ in kept) == [i for i, l in enumerate(src) if l.strip()]
+conserved = once and before == sorted(norm(i, l) for i, l in kept)
+new = sum(1 for ls in out.values() for i, l in ls if i is None and l.strip())
+print("conserved:", conserved, "| lines before", len(before), "after", len(kept), "| new lines", new,
+      "| headings raised", len(promoted), "| lines dedented", len(dedented))
+core_lines = [l for _, l in out["SKILL-CANONICAL.md"]]
+fm_end = [k for k, l in enumerate(core_lines) if l == "---"][1]
+body_chars = len("\n".join(core_lines[fm_end + 1:]))
+inside = len(core_lines) < LINE_LIMIT and body_chars <= BODY_LIMIT
+print("core: lines", len(core_lines), "body characters", body_chars, "| inside both limits:", inside)
+for path, ls in out.items():
+    if path != "SKILL-CANONICAL.md":
+        print(f"  {path:45s} {len(ls):5d} lines {len(chr(10).join(l for _, l in ls)):6d} characters")
+assert conserved, "a line of the old file is missing, changed or placed twice"
+for path, ls in out.items():
+    assert path == "SKILL-CANONICAL.md" or not (skill / path).exists(), f"{skill / path} exists already"
+if preview is not None:
+    assert not preview.exists(), f"{preview} exists already"
+if write or preview is not None:
+    for path, ls in out.items():
+        p = (preview if preview is not None else skill) / path
+        p.parent.mkdir(parents=True, exist_ok=True); p.write_text("\n".join(l for _, l in ls))

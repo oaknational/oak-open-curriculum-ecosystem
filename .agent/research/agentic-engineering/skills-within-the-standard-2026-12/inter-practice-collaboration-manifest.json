@@ -1,0 +1,42 @@
+{
+ "core": [
+  "## Applicability",
+  "## Fire condition",
+  "## The ceremony (ordered, each step gates the next)",
+  "## Leaving"
+ ],
+ "routing_before": "## The ceremony (ordered, each step gates the next)",
+ "routing_intro": "Three situations have their own file. When one applies, read its file in full before you act.",
+ "references": {
+  "quiet-estate.md": {
+   "title": "the lighter path for a solo write into a quiet estate",
+   "when": "Before a solo write into a sibling estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step",
+   "route": "Before a solo write into a sibling estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch)",
+   "parts": [
+    {
+     "in": "## Fire condition",
+     "from": "**Quiet-estate solo writes take the lighter path**"
+    }
+   ]
+  },
+  "porting-and-joint-text.md": {
+   "title": "porting and joint text, five lessons",
+   "when": "Before cutting a port from the other estate, before amending a peer's joint text, and before opening or merging a pull request for text both estates carry",
+   "parts": [
+    {
+     "in": "## The ceremony (ordered, each step gates the next)",
+     "from": "**Porting and joint text, five lessons.**"
+    }
+   ]
+  },
+  "worked-instances.md": {
+   "title": "worked instances, and the platform adapter",
+   "when": "When a Core record needs a cure in both estates, before delivering a batch on the strength of a scripted anchor pass, and when this skill's canonical file is edited",
+   "route": "When a Core record needs a cure in both estates, and before delivering a batch on the strength of a scripted anchor pass. Also when this skill's canonical file is edited: the adapter is regenerated",
+   "parts": [
+    "## Worked instances",
+    "## Platform Adapters"
+   ]
+  }
+ }
+}

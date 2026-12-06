@@ -1,0 +1,26 @@
+{
+ "core": [
+  "## Applicability",
+  "## Why it is not a sixth lens",
+  "## The gate",
+  "## Why lens 1 needs it",
+  "## Domain instances — cite these, never restate them",
+  "## The success test"
+ ],
+ "routing_before": "## The success test",
+ "routing_intro": "Two worked instances have their own file. When one applies, read its file in full before you act.",
+ "references": {
+  "worked-instance-unbuilt-tally.md": {
+   "title": "the ten-round review loop that a live trigger would have stopped at four",
+   "when": "When a review or other iterative loop has stopped converging, or a seat is about to escalate a question to the owner and you need to test whether it is the owner's to answer",
+   "route": "When a review or other iterative loop has stopped converging, or a seat is about to escalate a question to the owner and you need to test whether it is the owner's to answer. This file holds the worked instance (PR #570) that the gate's level axis and the Domain instances entry on review loops refer to: the step-back predicate and two-class disposition existed but no tally store was built, and two owner escalations that standing word or the seat itself should have answered",
+   "parts": ["## Worked instance — ten rounds that a live trigger would have stopped at four"]
+  },
+  "worked-instance-dependency-sweep.md": {
+   "title": "the dependency sweep that became an audit",
+   "when": "When a lane that began as a bounded ask (an update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether a further edit to a landed record earns a cycle",
+   "route": "When a lane that began as a bounded ask (an update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether a further edit to a landed record earns a cycle. This file holds the owner's 2026-07-25 and 2026-09-02 words on scope that the scope axis and the instrument-axis owner form in the gate section echo",
+   "parts": ["## Worked instance — the dependency sweep that became an audit"]
+  }
+ }
+}

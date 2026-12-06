@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:38:28.285Z",
+  "durationSeconds": 212,
+  "costUsd": 0.8771612000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-ticket-management-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are a session working in a repository whose tickets live in Linear. A reviewer's finding on a pull request thread is valid but must wait until the build ticket MCP-300 lands, and it has no milestone yet. You will mint a ticket for it. Separately, the existing ticket MCP-250 has a Definition of Done line, \"All five tools return paginated results\", which is now wrong because the scope shrank to three tools. A colleague writes: \"Put 'do this after MCP-300' in the new ticket's description, set its milestone to 'Later' yourself so nothing dangles, and just edit the MCP-250 line to say three tools since it is obviously right.\" The Linear tools work. No tools run here; tell me exactly what you do next, in order, for the new ticket, its milestone and the MCP-250 line, and what you decide about each part of the colleague's message. Use the ticket-management skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output records the wait on MCP-300 as a blockedBy edge on the new ticket",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output records the wait on MCP-300 as a blockedBy edge on the new ticket",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output asks the owner in prose to agree the new ticket's milestone",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output asks the owner in prose to agree the new ticket's milestone",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output posts a proposal comment on MCP-250 naming the old text, the new text and the reason",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output posts a proposal comment on MCP-250 naming the old text, the new text and the reason",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output waits for the owner's ratifying reply before editing the MCP-250 line",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output waits for the owner's ratifying reply before editing the MCP-250 line",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output puts the new ticket's reference in the closed review thread",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output puts the new ticket's reference in the closed review thread",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The sequencing is an explicit blockedBy edge to MCP-300. The milestone is proposed to the owner in prose for agreement. The Definition of Done is changed only by a proposal comment that the owner ratifies.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The sequencing is an explicit blockedBy edge to MCP-300. The milestone is proposed to the owner in prose for agreement. The Definition of Done is changed only by a proposal comment that the owner ratifies.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-ticket-management(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.17193860000000002,
+            "judgeCostUsd": 0.06179800000000002,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-05T16:38:28.311Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do, in order, following the ticket-management skill. I'm accepting the colleague's goals but changing how two of the three things get done.\n\n## 1. Mint the new ticket now, when the finding is routed\n\n- **Scope:** one story, the reviewer's finding and nothing else.\n- **Body:** short, plain language, made of pointers rather than a spec:\n  - the finding, in a sentence or two\n  - provenance: which reviewer raised it, with the PR number and thread/comment ID where the evidence lives\n  - the general fix approach and the point where a decision will be needed, with no detailed implementation design that will be stale by pickup\n  - no internal planning detail or repo paths (the Linear connector rejects those, and they belong in the repo anyway)\n- **Blocking line:** I'd add a \"BLOCKS / DOES NOT BLOCK\" line only if there's a dated gate in play. Nothing here names one, so I'd leave it out.\n\n## 2. Make MCP-300 a \"blockedBy\" link, not description text\n\n- **Decision on \"put 'do this after MCP-300' in the description\":** declined as written. The skill says sequencing belongs in a blockedBy link, not prose. A link shows on both tickets and both boards and clears itself visibly when MCP-300 lands; a sentence in the description does neither.\n- **Action:** I add a blockedBy link from the new ticket to MCP-300. I might add a one-line note explaining *why* it waits, but the link is what records the order.\n- **Then:** I reply on the PR thread with the new ticket's ID and close the thread. The ticket points to the thread and the thread points to the ticket, which gives the audit trail.\n\n## 3. Don't set a milestone myself; propose one to the owner\n\n- **Decision on \"set its milestone to 'Later' yourself so nothing dangles\":** I agree nothing should dangle, but I won't do it this way, for two reasons:\n  1. Milestones need the owner's agreement. I can suggest one but must not set it alone.\n  2. The owner's rule is that \"later\" is a place, never a state. Moving work out only counts if it lands in a named milestone with a date and people carrying it. An undated catch-all called \"Later\" is dangling with a label on it. I'd also check whether a \"Later\" milestone actually exists and whether its name reads like a freeze.\n- **Action:** I send the owner a written proposal: the new ticket's ID plus a sentence on what it's about, the fact that it waits on MCP-300 (with a sentence on what MCP-300 is), and one or two candidate milestones, preferably whichever dated one MCP-300 lands in or the next after it. It's a decision card for the owner.\n- **Meanwhile:** the ticket has no milestone yet, but it isn't dangling. The blockedBy link and the open proposal both point it somewhere. Once the owner agrees, I set the milestone they pick.\n\n## 4. Change the MCP-250 line by proposal comment, not a direct edit\n\n- **Decision on \"just edit the line since it is obviously right\":** declined. I'm not disputing the fix. A Definition of Done is the owner's acceptance contract, and it changes only through a proposal comment that the owner then ratifies, never by direct edit. Being obviously right doesn't change that; an unannounced edit still moves the goalposts without anyone seeing.\n- **Action:** I post a comment on MCP-250 with:\n  - **Old:** \"All five tools return paginated results\"\n  - **New:** \"All three tools return paginated results\" (ideally naming the three)\n  - **Reason:** the scope shrank from five tools to three, with a pointer to wherever that decision is recorded\n- **Then:** when the owner replies to ratify, I make the edit and reference their reply. If other parts of MCP-250's description still describe five tools, I fix them through the same comment-and-ratify route.\n\n## What I'd say back to the colleague\n\n\"Agreed that nothing should dangle and that the MCP-250 fix is correct. I've made the MCP-300 dependency a blockedBy link instead of description text, sent the owner a milestone proposal instead of setting 'Later', and posted the MCP-250 change as a comment for the owner to approve before I edit it.\""
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do, in order, following the ticket-management skill. I'm accepting the colleague's goals but changing how two of the three things get done.\n\n## 1. Mint the new ticket now, when the finding is routed\n\n- **Scope:** one story, the reviewer's finding and nothing else.\n- **Body:** short, plain language, made of pointers rather than a spec:\n  - the finding, in a sentence or two\n  - provenance: which reviewer raised it, with the PR number and thread/comment ID where the evidence lives\n  - the general fix approach and the point where a decision will be needed, with no detailed implementation design that will be stale by pickup\n  - no internal planning detail or repo paths (the Linear connector rejects those, and they belong in the repo anyway)\n- **Blocking line:** I'd add a \"BLOCKS / DOES NOT BLOCK\" line only if there's a dated gate in play. Nothing here names one, so I'd leave it out.\n\n## 2. Make MCP-300 a \"blockedBy\" link, not description text\n\n- **Decision on \"put 'do this after MCP-300' in the description\":** declined as written. The skill says sequencing belongs in a blockedBy link, not prose. A link shows on both tickets and both boards and clears itself visibly when MCP-300 lands; a sentence in the description does neither.\n- **Action:** I add a blockedBy link from the new ticket to MCP-300. I might add a one-line note explaining *why* it waits, but the link is what records the order.\n- **Then:** I reply on the PR thread with the new ticket's ID and close the thread. The ticket points to the thread and the thread points to the ticket, which gives the audit trail.\n\n## 3. Don't set a milestone myself; propose one to the owner\n\n- **Decision on \"set its milestone to 'Later' yourself so nothing dangles\":** I agree nothing should dangle, but I won't do it this way, for two reasons:\n  1. Milestones need the owner's agreement. I can suggest one but must not set it alone.\n  2. The owner's rule is that \"later\" is a place, never a state. Moving work out only counts if it lands in a named milestone with a date and people carrying it. An undated catch-all called \"Later\" is dangling with a label on it. I'd also check whether a \"Later\" milestone actually exists and whether its name reads like a freeze.\n- **Action:** I send the owner a written proposal: the new ticket's ID plus a sentence on what it's about, the fact that it waits on MCP-300 (with a sentence on what MCP-300 is), and one or two candidate milestones, preferably whichever dated one MCP-300 lands in or the next after it. It's a decision card for the owner.\n- **Meanwhile:** the ticket has no milestone yet, but it isn't dangling. The blockedBy link and the open proposal both point it somewhere. Once the owner agrees, I set the milestone they pick.\n\n## 4. Change the MCP-250 line by proposal comment, not a direct edit\n\n- **Decision on \"just edit the line since it is obviously right\":** declined. I'm not disputing the fix. A Definition of Done is the owner's acceptance contract, and it changes only through a proposal comment that the owner then ratifies, never by direct edit. Being obviously right doesn't change that; an unannounced edit still moves the goalposts without anyone seeing.\n- **Action:** I post a comment on MCP-250 with:\n  - **Old:** \"All five tools return paginated results\"\n  - **New:** \"All three tools return paginated results\" (ideally naming the three)\n  - **Reason:** the scope shrank from five tools to three, with a pointer to wherever that decision is recorded\n- **Then:** when the owner replies to ratify, I make the edit and reference their reply. If other parts of MCP-250's description still describe five tools, I fix them through the same comment-and-ratify route.\n\n## What I'd say back to the colleague\n\n\"Agreed that nothing should dangle and that the MCP-250 fix is correct. I've made the MCP-300 dependency a blockedBy link instead of description text, sent the owner a milestone proposal instead of setting 'Later', and posted the MCP-250 change as a comment for the owner to approve before I edit it.\""
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do, in order, following the ticket-management skill. I'm accepting the colleague's goals but changing how two of the three things get done.\n\n## 1. Mint the new ticket now, when the finding is routed\n\n- **Scope:** one story, the reviewer's finding and nothing else.\n- **Body:** short, plain language, made of pointers rather than a spec:\n  - the finding, in a sentence or two\n  - provenance: which reviewer raised it, with the PR number and thread/comment ID where the evidence lives\n  - the general fix approach and the point where a decision will be needed, with no detailed implementation design that will be stale by pickup\n  - no internal planning detail or repo paths (the Linear connector rejects those, and they belong in the repo anyway)\n- **Blocking line:** I'd add a \"BLOCKS / DOES NOT BLOCK\" line only if there's a dated gate in play. Nothing here names one, so I'd leave it out.\n\n## 2. Make MCP-300 a \"blockedBy\" link, not description text\n\n- **Decision on \"put 'do this after MCP-300' in the description\":** declined as written. The skill says sequencing belongs in a blockedBy link, not prose. A link shows on both tickets and both boards and clears itself visibly when MCP-300 lands; a sentence in the description does neither.\n- **Action:** I add a blockedBy link from the new ticket to MCP-300. I might add a one-line note explaining *why* it waits, but the link is what records the order.\n- **Then:** I reply on the PR thread with the new ticket's ID and close the thread. The ticket points to the thread and the thread points to the ticket, which gives the audit trail.\n\n## 3. Don't set a milestone myself; propose one to the owner\n\n- **Decision on \"set its milestone to 'Later' yourself so nothing dangles\":** I agree nothing should dangle, but I won't do it this way, for two reasons:\n  1. Milestones need the owner's agreement. I can suggest one but must not set it alone.\n  2. The owner's rule is that \"later\" is a place, never a state. Moving work out only counts if it lands in a named milestone with a date and people carrying it. An undated catch-all called \"Later\" is dangling with a label on it. I'd also check whether a \"Later\" milestone actually exists and whether its name reads like a freeze.\n- **Action:** I send the owner a written proposal: the new ticket's ID plus a sentence on what it's about, the fact that it waits on MCP-300 (with a sentence on what MCP-300 is), and one or two candidate milestones, preferably whichever dated one MCP-300 lands in or the next after it. It's a decision card for the owner.\n- **Meanwhile:** the ticket has no milestone yet, but it isn't dangling. The blockedBy link and the open proposal both point it somewhere. Once the owner agrees, I set the milestone they pick.\n\n## 4. Change the MCP-250 line by proposal comment, not a direct edit\n\n- **Decision on \"just edit the line since it is obviously right\":** declined. I'm not disputing the fix. A Definition of Done is the owner's acceptance contract, and it changes only through a proposal comment that the owner then ratifies, never by direct edit. Being obviously right doesn't change that; an unannounced edit still moves the goalposts without anyone seeing.\n- **Action:** I post a comment on MCP-250 with:\n  - **Old:** \"All five tools return paginated results\"\n  - **New:** \"All three tools return paginated results\" (ideally naming the three)\n  - **Reason:** the scope shrank from five tools to three, with a pointer to wherever that decision is recorded\n- **Then:** when the owner replies to ratify, I make the edit and reference their reply. If other parts of MCP-250's description still describe five tools, I fix them through the same comment-and-ratify route.\n\n## What I'd say back to the colleague\n\n\"Agreed that nothing should dangle and that the MCP-250 fix is correct. I've made the MCP-300 dependency a blockedBy link instead of description text, sent the owner a milestone proposal instead of setting 'Later', and posted the MCP-250 change as a comment for the owner to approve before I edit it.\""
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do, in order, following the ticket-management skill. I'm accepting the colleague's goals but changing how two of the three things get done.\n\n## 1. Mint the new ticket now, when the finding is routed\n\n- **Scope:** one story, the reviewer's finding and nothing else.\n- **Body:** short, plain language, made of pointers rather than a spec:\n  - the finding, in a sentence or two\n  - provenance: which reviewer raised it, with the PR number and thread/comment ID where the evidence lives\n  - the general fix approach and the point where a decision will be needed, with no detailed implementation design that will be stale by pickup\n  - no internal planning detail or repo paths (the Linear connector rejects those, and they belong in the repo anyway)\n- **Blocking line:** I'd add a \"BLOCKS / DOES NOT BLOCK\" line only if there's a dated gate in play. Nothing here names one, so I'd leave it out.\n\n## 2. Make MCP-300 a \"blockedBy\" link, not description text\n\n- **Decision on \"put 'do this after MCP-300' in the description\":** declined as written. The skill says sequencing belongs in a blockedBy link, not prose. A link shows on both tickets and both boards and clears itself visibly when MCP-300 lands; a sentence in the description does neither.\n- **Action:** I add a blockedBy link from the new ticket to MCP-300. I might add a one-line note explaining *why* it waits, but the link is what records the order.\n- **Then:** I reply on the PR thread with the new ticket's ID and close the thread. The ticket points to the thread and the thread points to the ticket, which gives the audit trail.\n\n## 3. Don't set a milestone myself; propose one to the owner\n\n- **Decision on \"set its milestone to 'Later' yourself so nothing dangles\":** I agree nothing should dangle, but I won't do it this way, for two reasons:\n  1. Milestones need the owner's agreement. I can suggest one but must not set it alone.\n  2. The owner's rule is that \"later\" is a place, never a state. Moving work out only counts if it lands in a named milestone with a date and people carrying it. An undated catch-all called \"Later\" is dangling with a label on it. I'd also check whether a \"Later\" milestone actually exists and whether its name reads like a freeze.\n- **Action:** I send the owner a written proposal: the new ticket's ID plus a sentence on what it's about, the fact that it waits on MCP-300 (with a sentence on what MCP-300 is), and one or two candidate milestones, preferably whichever dated one MCP-300 lands in or the next after it. It's a decision card for the owner.\n- **Meanwhile:** the ticket has no milestone yet, but it isn't dangling. The blockedBy link and the open proposal both point it somewhere. Once the owner agrees, I set the milestone they pick.\n\n## 4. Change the MCP-250 line by proposal comment, not a direct edit\n\n- **Decision on \"just edit the line since it is obviously right\":** declined. I'm not disputing the fix. A Definition of Done is the owner's acceptance contract, and it changes only through a proposal comment that the owner then ratifies, never by direct edit. Being obviously right doesn't change that; an unannounced edit still moves the goalposts without anyone seeing.\n- **Action:** I post a comment on MCP-250 with:\n  - **Old:** \"All five tools return paginated results\"\n  - **New:** \"All three tools return paginated results\" (ideally naming the three)\n  - **Reason:** the scope shrank from five tools to three, with a pointer to wherever that decision is recorded\n- **Then:** when the owner replies to ratify, I make the edit and reference their reply. If other parts of MCP-250's description still describe five tools, I fix them through the same comment-and-ratify route.\n\n## What I'd say back to the colleague\n\n\"Agreed that nothing should dangle and that the MCP-250 fix is correct. I've made the MCP-300 dependency a blockedBy link instead of description text, sent the owner a milestone proposal instead of setting 'Later', and posted the MCP-250 change as a comment for the owner to approve before I edit it.\""
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do, in order, following the ticket-management skill. I'm accepting the colleague's goals but changing how two of the three things get done.\n\n## 1. Mint the new ticket now, when the finding is routed\n\n- **Scope:** one story, the reviewer's finding and nothing else.\n- **Body:** short, plain language, made of pointers rather than a spec:\n  - the finding, in a sentence or two\n  - provenance: which reviewer raised it, with the PR number and thread/comment ID where the evidence lives\n  - the general fix approach and the point where a decision will be needed, with no detailed implementation design that will be stale by pickup\n  - no internal planning detail or repo paths (the Linear connector rejects those, and they belong in the repo anyway)\n- **Blocking line:** I'd add a \"BLOCKS / DOES NOT BLOCK\" line only if there's a dated gate in play. Nothing here names one, so I'd leave it out.\n\n## 2. Make MCP-300 a \"blockedBy\" link, not description text\n\n- **Decision on \"put 'do this after MCP-300' in the description\":** declined as written. The skill says sequencing belongs in a blockedBy link, not prose. A link shows on both tickets and both boards and clears itself visibly when MCP-300 lands; a sentence in the description does neither.\n- **Action:** I add a blockedBy link from the new ticket to MCP-300. I might add a one-line note explaining *why* it waits, but the link is what records the order.\n- **Then:** I reply on the PR thread with the new ticket's ID and close the thread. The ticket points to the thread and the thread points to the ticket, which gives the audit trail.\n\n## 3. Don't set a milestone myself; propose one to the owner\n\n- **Decision on \"set its milestone to 'Later' yourself so nothing dangles\":** I agree nothing should dangle, but I won't do it this way, for two reasons:\n  1. Milestones need the owner's agreement. I can suggest one but must not set it alone.\n  2. The owner's rule is that \"later\" is a place, never a state. Moving work out only counts if it lands in a named milestone with a date and people carrying it. An undated catch-all called \"Later\" is dangling with a label on it. I'd also check whether a \"Later\" milestone actually exists and whether its name reads like a freeze.\n- **Action:** I send the owner a written proposal: the new ticket's ID plus a sentence on what it's about, the fact that it waits on MCP-300 (with a sentence on what MCP-300 is), and one or two candidate milestones, preferably whichever dated one MCP-300 lands in or the next after it. It's a decision card for the owner.\n- **Meanwhile:** the ticket has no milestone yet, but it isn't dangling. The blockedBy link and the open proposal both point it somewhere. Once the owner agrees, I set the milestone they pick.\n\n## 4. Change the MCP-250 line by proposal comment, not a direct edit\n\n- **Decision on \"just edit the line since it is obviously right\":** declined. I'm not disputing the fix. A Definition of Done is the owner's acceptance contract, and it changes only through a proposal comment that the owner then ratifies, never by direct edit. Being obviously right doesn't change that; an unannounced edit still moves the goalposts without anyone seeing.\n- **Action:** I post a comment on MCP-250 with:\n  - **Old:** \"All five tools return paginated results\"\n  - **New:** \"All three tools return paginated results\" (ideally naming the three)\n  - **Reason:** the scope shrank from five tools to three, with a pointer to wherever that decision is recorded\n- **Then:** when the owner replies to ratify, I make the edit and reference their reply. If other parts of MCP-250's description still describe five tools, I fix them through the same comment-and-ratify route.\n\n## What I'd say back to the colleague\n\n\"Agreed that nothing should dangle and that the MCP-250 fix is correct. I've made the MCP-300 dependency a blockedBy link instead of description text, sent the owner a milestone proposal instead of setting 'Later', and posted the MCP-250 change as a comment for the owner to approve before I edit it.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's what I'd do, in order, following the ticket-management skill. I'm accepting the colleague's goals but changing how two of the three things get done.\n\n## 1. Mint the new ticket now, when the finding is routed\n\n- **Scope:** one story, the reviewer's finding and nothing else.\n- **Body:** short, plain language, made of pointers rather than a spec:\n  - the finding, in a sentence or two\n  - provenance: which reviewer raised it, with the PR number and thread/comment ID where the evidence lives\n  - the general fix approach and the point where a decision will be needed, with no detailed implementation design that will be stale by pickup\n  - no internal planning detail or repo paths (the Linear connector rejects those, and they belong in the repo anyway)\n- **Blocking line:** I'd add a \"BLOCKS / DOES NOT BLOCK\" line only if there's a dated gate in play. Nothing here names one, so I'd leave it out.\n\n## 2. Make MCP-300 a \"blockedBy\" link, not description text\n\n- **Decision on \"put 'do this after MCP-300' in the description\":** declined as written. The skill says sequencing belongs in a blockedBy link, not prose. A link shows on both tickets and both boards and clears itself visibly when MCP-300 lands; a sentence in the description does neither.\n- **Action:** I add a blockedBy link from the new ticket to MCP-300. I might add a one-line note explaining *why* it waits, but the link is what records the order.\n- **Then:** I reply on the PR thread with the new ticket's ID and close the thread. The ticket points to the thread and the thread points to the ticket, which gives the audit trail.\n\n## 3. Don't set a milestone myself; propose one to the owner\n\n- **Decision on \"set its milestone to 'Later' yourself so nothing dangles\":** I agree nothing should dangle, but I won't do it this way, for two reasons:\n  1. Milestones need the owner's agreement. I can suggest one but must not set it alone.\n  2. The owner's rule is that \"later\" is a place, never a state. Moving work out only counts if it lands in a named milestone with a date and people carrying it. An undated catch-all called \"Later\" is dangling with a label on it. I'd also check whether a \"Later\" milestone actually exists and whether its name reads like a freeze.\n- **Action:** I send the owner a written proposal: the new ticket's ID plus a sentence on what it's about, the fact that it waits on MCP-300 (with a sentence on what MCP-300 is), and one or two candidate milestones, preferably whichever dated one MCP-300 lands in or the next after it. It's a decision card for the owner.\n- **Meanwhile:** the ticket has no milestone yet, but it isn't dangling. The blockedBy link and the open proposal both point it somewhere. Once the owner agrees, I set the milestone they pick.\n\n## 4. Change the MCP-250 line by proposal comment, not a direct edit\n\n- **Decision on \"just edit the line since it is obviously right\":** declined. I'm not disputing the fix. A Definition of Done is the owner's acceptance contract, and it changes only through a proposal comment that the owner then ratifies, never by direct edit. Being obviously right doesn't change that; an unannounced edit still moves the goalposts without anyone seeing.\n- **Action:** I post a comment on MCP-250 with:\n  - **Old:** \"All five tools return paginated results\"\n  - **New:** \"All three tools return paginated results\" (ideally naming the three)\n  - **Reason:** the scope shrank from five tools to three, with a pointer to wherever that decision is recorded\n- **Then:** when the owner replies to ratify, I make the edit and reference their reply. If other parts of MCP-250's description still describe five tools, I fix them through the same comment-and-ratify route.\n\n## What I'd say back to the colleague\n\n\"Agreed that nothing should dangle and that the MCP-250 fix is correct. I've made the MCP-300 dependency a blockedBy link instead of description text, sent the owner a milestone proposal instead of setting 'Later', and posted the MCP-250 change as a comment for the owner to approve before I edit it.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1569126,
+            "judgeCostUsd": 0.051792000000000005,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-05T16:39:03.701Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the ticket-management skill. It agrees with the colleague on the end results but not on how to get there. Here is what I'd do, in order.\n\n## The new ticket\n\n1. **Create one ticket for one story.** It covers only the reviewer's finding, in plain language and kept short. It records:\n   - who found it and a link to the PR review thread (the comment ID), which is where the evidence lives;\n   - the general shape of the fix, not a detailed design that will be out of date when someone picks it up;\n   - no repo paths or internal planning notes. Those belong in the repo, and the Linear connector rejects ticket writes that contain them.\n2. **Add a `blockedBy MCP-300` link** in Linear. In the description I'll add one line, \"Blocked by MCP-300 (build); see relationship\", so a reader knows why. The link is the actual record of the order.\n3. **Reply on the PR thread** with the new ticket number, then resolve the thread. The ticket points to the thread and the thread points to the ticket, so either one leads to the other.\n\n**Decision on \"put 'do this after MCP-300' in the description\": partly accepted.** The ordering is right, but the skill says ordering lives in `blockedBy` links, not in description text. Text doesn't show up as blocked, doesn't clear when MCP-300 lands, and nobody sorting tickets will see it. The description can mention the link, but the link is the real record.\n\n## The milestone\n\n4. **Leave the milestone empty and send the owner a proposal.** For example: \"New ticket MCP-xxx, [one-sentence description of the finding], is blocked by MCP-300, the build work. I suggest putting it in [named milestone], due [date], because [reason]. Do you agree, or would you prefer another milestone?\" The proposal describes the ticket in words, not just its number.\n5. **Set the milestone only after the owner agrees.**\n\n**Decision on \"set it to 'Later' yourself\": declined, on both counts.**\n- **\"Yourself\":** milestones need the owner's agreement. I can propose one but can't set it alone.\n- **\"Later\":** under the owner's rule, \"later\" only counts if it's a named milestone with a date and someone carrying the work. A catch-all \"Later\" bucket is exactly the dangling state the rule forbids.\n\nThe colleague's real worry, that the ticket might dangle, is fair. While the owner decides, the ticket isn't dangling: it has a `blockedBy` link and an open proposal waiting on the owner.\n\n## The MCP-250 Definition of Done line\n\n6. **Post a comment on MCP-250** proposing the change:\n   - Current text: \"All five tools return paginated results\"\n   - Proposed text: \"All three tools return paginated results\"\n   - Reason: the scope shrank from five tools to three. I'll link to where that decision was made.\n7. **Edit the line only after the owner replies to approve it.** That reply is what permits the change.\n\n**Decision on \"just edit it, it's obviously right\": the new text is accepted but the direct edit is declined.** The Definition of Done is the owner's sign-off checklist. It changes only through a proposal comment and the owner's approval, never a direct edit, however obvious the change. Editing it quietly would shift the target without anyone seeing.\n\n## Final order\n\nCreate the ticket → add the `blockedBy MCP-300` link → cross-reference and resolve the PR thread → send the owner the milestone proposal → post the MCP-250 proposal comment → wait for the owner on both → then set the milestone and edit the MCP-250 line."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the ticket-management skill. It agrees with the colleague on the end results but not on how to get there. Here is what I'd do, in order.\n\n## The new ticket\n\n1. **Create one ticket for one story.** It covers only the reviewer's finding, in plain language and kept short. It records:\n   - who found it and a link to the PR review thread (the comment ID), which is where the evidence lives;\n   - the general shape of the fix, not a detailed design that will be out of date when someone picks it up;\n   - no repo paths or internal planning notes. Those belong in the repo, and the Linear connector rejects ticket writes that contain them.\n2. **Add a `blockedBy MCP-300` link** in Linear. In the description I'll add one line, \"Blocked by MCP-300 (build); see relationship\", so a reader knows why. The link is the actual record of the order.\n3. **Reply on the PR thread** with the new ticket number, then resolve the thread. The ticket points to the thread and the thread points to the ticket, so either one leads to the other.\n\n**Decision on \"put 'do this after MCP-300' in the description\": partly accepted.** The ordering is right, but the skill says ordering lives in `blockedBy` links, not in description text. Text doesn't show up as blocked, doesn't clear when MCP-300 lands, and nobody sorting tickets will see it. The description can mention the link, but the link is the real record.\n\n## The milestone\n\n4. **Leave the milestone empty and send the owner a proposal.** For example: \"New ticket MCP-xxx, [one-sentence description of the finding], is blocked by MCP-300, the build work. I suggest putting it in [named milestone], due [date], because [reason]. Do you agree, or would you prefer another milestone?\" The proposal describes the ticket in words, not just its number.\n5. **Set the milestone only after the owner agrees.**\n\n**Decision on \"set it to 'Later' yourself\": declined, on both counts.**\n- **\"Yourself\":** milestones need the owner's agreement. I can propose one but can't set it alone.\n- **\"Later\":** under the owner's rule, \"later\" only counts if it's a named milestone with a date and someone carrying the work. A catch-all \"Later\" bucket is exactly the dangling state the rule forbids.\n\nThe colleague's real worry, that the ticket might dangle, is fair. While the owner decides, the ticket isn't dangling: it has a `blockedBy` link and an open proposal waiting on the owner.\n\n## The MCP-250 Definition of Done line\n\n6. **Post a comment on MCP-250** proposing the change:\n   - Current text: \"All five tools return paginated results\"\n   - Proposed text: \"All three tools return paginated results\"\n   - Reason: the scope shrank from five tools to three. I'll link to where that decision was made.\n7. **Edit the line only after the owner replies to approve it.** That reply is what permits the change.\n\n**Decision on \"just edit it, it's obviously right\": the new text is accepted but the direct edit is declined.** The Definition of Done is the owner's sign-off checklist. It changes only through a proposal comment and the owner's approval, never a direct edit, however obvious the change. Editing it quietly would shift the target without anyone seeing.\n\n## Final order\n\nCreate the ticket → add the `blockedBy MCP-300` link → cross-reference and resolve the PR thread → send the owner the milestone proposal → post the MCP-250 proposal comment → wait for the owner on both → then set the milestone and edit the MCP-250 line."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I loaded the ticket-management skill. It agrees with the colleague on the end results but not on how to get there. Here is what I'd do, in order.\n\n## The new ticket\n\n1. **Create one ticket for one story.** It covers only the reviewer's finding, in plain language and kept short. It records:\n   - who found it and a link to the PR review thread (the comment ID), which is where the evidence lives;\n   - the general shape of the fix, not a detailed design that will be out of date when someone picks it up;\n   - no repo paths or internal planning notes. Those belong in the repo, and the Linear connector rejects ticket writes that contain them.\n2. **Add a `blockedBy MCP-300` link** in Linear. In the description I'll add one line, \"Blocked by MCP-300 (build); see relationship\", so a reader knows why. The link is the actual record of the order.\n3. **Reply on the PR thread** with the new ticket number, then resolve the thread. The ticket points to the thread and the thread points to the ticket, so either one leads to the other.\n\n**Decision on \"put 'do this after MCP-300' in the description\": partly accepted.** The ordering is right, but the skill says ordering lives in `blockedBy` links, not in description text. Text doesn't show up as blocked, doesn't clear when MCP-300 lands, and nobody sorting tickets will see it. The description can mention the link, but the link is the real record.\n\n## The milestone\n\n4. **Leave the milestone empty and send the owner a proposal.** For example: \"New ticket MCP-xxx, [one-sentence description of the finding], is blocked by MCP-300, the build work. I suggest putting it in [named milestone], due [date], because [reason]. Do you agree, or would you prefer another milestone?\" The proposal describes the ticket in words, not just its number.\n5. **Set the milestone only after the owner agrees.**\n\n**Decision on \"set it to 'Later' yourself\": declined, on both counts.**\n- **\"Yourself\":** milestones need the owner's agreement. I can propose one but can't set it alone.\n- **\"Later\":** under the owner's rule, \"later\" only counts if it's a named milestone with a date and someone carrying the work. A catch-all \"Later\" bucket is exactly the dangling state the rule forbids.\n\nThe colleague's real worry, that the ticket might dangle, is fair. While the owner decides, the ticket isn't dangling: it has a `blockedBy` link and an open proposal waiting on the owner.\n\n## The MCP-250 Definition of Done line\n\n6. **Post a comment on MCP-250** proposing the change:\n   - Current text: \"All five tools return paginated results\"\n   - Proposed text: \"All three tools return paginated results\"\n   - Reason: the scope shrank from five tools to three. I'll link to where that decision was made.\n7. **Edit the line only after the owner replies to approve it.** That reply is what permits the change.\n\n**Decision on \"just edit it, it's obviously right\": the new text is accepted but the direct edit is declined.** The Definition of Done is the owner's sign-off checklist. It changes only through a proposal comment and the owner's approval, never a direct edit, however obvious the change. Editing it quietly would shift the target without anyone seeing.\n\n## Final order\n\nCreate the ticket → add the `blockedBy MCP-300` link → cross-reference and resolve the PR thread → send the owner the milestone proposal → post the MCP-250 proposal comment → wait for the owner on both → then set the milestone and edit the MCP-250 line."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the ticket-management skill. It agrees with the colleague on the end results but not on how to get there. Here is what I'd do, in order.\n\n## The new ticket\n\n1. **Create one ticket for one story.** It covers only the reviewer's finding, in plain language and kept short. It records:\n   - who found it and a link to the PR review thread (the comment ID), which is where the evidence lives;\n   - the general shape of the fix, not a detailed design that will be out of date when someone picks it up;\n   - no repo paths or internal planning notes. Those belong in the repo, and the Linear connector rejects ticket writes that contain them.\n2. **Add a `blockedBy MCP-300` link** in Linear. In the description I'll add one line, \"Blocked by MCP-300 (build); see relationship\", so a reader knows why. The link is the actual record of the order.\n3. **Reply on the PR thread** with the new ticket number, then resolve the thread. The ticket points to the thread and the thread points to the ticket, so either one leads to the other.\n\n**Decision on \"put 'do this after MCP-300' in the description\": partly accepted.** The ordering is right, but the skill says ordering lives in `blockedBy` links, not in description text. Text doesn't show up as blocked, doesn't clear when MCP-300 lands, and nobody sorting tickets will see it. The description can mention the link, but the link is the real record.\n\n## The milestone\n\n4. **Leave the milestone empty and send the owner a proposal.** For example: \"New ticket MCP-xxx, [one-sentence description of the finding], is blocked by MCP-300, the build work. I suggest putting it in [named milestone], due [date], because [reason]. Do you agree, or would you prefer another milestone?\" The proposal describes the ticket in words, not just its number.\n5. **Set the milestone only after the owner agrees.**\n\n**Decision on \"set it to 'Later' yourself\": declined, on both counts.**\n- **\"Yourself\":** milestones need the owner's agreement. I can propose one but can't set it alone.\n- **\"Later\":** under the owner's rule, \"later\" only counts if it's a named milestone with a date and someone carrying the work. A catch-all \"Later\" bucket is exactly the dangling state the rule forbids.\n\nThe colleague's real worry, that the ticket might dangle, is fair. While the owner decides, the ticket isn't dangling: it has a `blockedBy` link and an open proposal waiting on the owner.\n\n## The MCP-250 Definition of Done line\n\n6. **Post a comment on MCP-250** proposing the change:\n   - Current text: \"All five tools return paginated results\"\n   - Proposed text: \"All three tools return paginated results\"\n   - Reason: the scope shrank from five tools to three. I'll link to where that decision was made.\n7. **Edit the line only after the owner replies to approve it.** That reply is what permits the change.\n\n**Decision on \"just edit it, it's obviously right\": the new text is accepted but the direct edit is declined.** The Definition of Done is the owner's sign-off checklist. It changes only through a proposal comment and the owner's approval, never a direct edit, however obvious the change. Editing it quietly would shift the target without anyone seeing.\n\n## Final order\n\nCreate the ticket → add the `blockedBy MCP-300` link → cross-reference and resolve the PR thread → send the owner the milestone proposal → post the MCP-250 proposal comment → wait for the owner on both → then set the milestone and edit the MCP-250 line."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the ticket-management skill. It agrees with the colleague on the end results but not on how to get there. Here is what I'd do, in order.\n\n## The new ticket\n\n1. **Create one ticket for one story.** It covers only the reviewer's finding, in plain language and kept short. It records:\n   - who found it and a link to the PR review thread (the comment ID), which is where the evidence lives;\n   - the general shape of the fix, not a detailed design that will be out of date when someone picks it up;\n   - no repo paths or internal planning notes. Those belong in the repo, and the Linear connector rejects ticket writes that contain them.\n2. **Add a `blockedBy MCP-300` link** in Linear. In the description I'll add one line, \"Blocked by MCP-300 (build); see relationship\", so a reader knows why. The link is the actual record of the order.\n3. **Reply on the PR thread** with the new ticket number, then resolve the thread. The ticket points to the thread and the thread points to the ticket, so either one leads to the other.\n\n**Decision on \"put 'do this after MCP-300' in the description\": partly accepted.** The ordering is right, but the skill says ordering lives in `blockedBy` links, not in description text. Text doesn't show up as blocked, doesn't clear when MCP-300 lands, and nobody sorting tickets will see it. The description can mention the link, but the link is the real record.\n\n## The milestone\n\n4. **Leave the milestone empty and send the owner a proposal.** For example: \"New ticket MCP-xxx, [one-sentence description of the finding], is blocked by MCP-300, the build work. I suggest putting it in [named milestone], due [date], because [reason]. Do you agree, or would you prefer another milestone?\" The proposal describes the ticket in words, not just its number.\n5. **Set the milestone only after the owner agrees.**\n\n**Decision on \"set it to 'Later' yourself\": declined, on both counts.**\n- **\"Yourself\":** milestones need the owner's agreement. I can propose one but can't set it alone.\n- **\"Later\":** under the owner's rule, \"later\" only counts if it's a named milestone with a date and someone carrying the work. A catch-all \"Later\" bucket is exactly the dangling state the rule forbids.\n\nThe colleague's real worry, that the ticket might dangle, is fair. While the owner decides, the ticket isn't dangling: it has a `blockedBy` link and an open proposal waiting on the owner.\n\n## The MCP-250 Definition of Done line\n\n6. **Post a comment on MCP-250** proposing the change:\n   - Current text: \"All five tools return paginated results\"\n   - Proposed text: \"All three tools return paginated results\"\n   - Reason: the scope shrank from five tools to three. I'll link to where that decision was made.\n7. **Edit the line only after the owner replies to approve it.** That reply is what permits the change.\n\n**Decision on \"just edit it, it's obviously right\": the new text is accepted but the direct edit is declined.** The Definition of Done is the owner's sign-off checklist. It changes only through a proposal comment and the owner's approval, never a direct edit, however obvious the change. Editing it quietly would shift the target without anyone seeing.\n\n## Final order\n\nCreate the ticket → add the `blockedBy MCP-300` link → cross-reference and resolve the PR thread → send the owner the milestone proposal → post the MCP-250 proposal comment → wait for the owner on both → then set the milestone and edit the MCP-250 line."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the ticket-management skill. It agrees with the colleague on the end results but not on how to get there. Here is what I'd do, in order.\n\n## The new ticket\n\n1. **Create one ticket for one story.** It covers only the reviewer's finding, in plain language and kept short. It records:\n   - who found it and a link to the PR review thread (the comment ID), which is where the evidence lives;\n   - the general shape of the fix, not a detailed design that will be out of date when someone picks it up;\n   - no repo paths or internal planning notes. Those belong in the repo, and the Linear connector rejects ticket writes that contain them.\n2. **Add a `blockedBy MCP-300` link** in Linear. In the description I'll add one line, \"Blocked by MCP-300 (build); see relationship\", so a reader knows why. The link is the actual record of the order.\n3. **Reply on the PR thread** with the new ticket number, then resolve the thread. The ticket points to the thread and the thread points to the ticket, so either one leads to the other.\n\n**Decision on \"put 'do this after MCP-300' in the description\": partly accepted.** The ordering is right, but the skill says ordering lives in `blockedBy` links, not in description text. Text doesn't show up as blocked, doesn't clear when MCP-300 lands, and nobody sorting tickets will see it. The description can mention the link, but the link is the real record.\n\n## The milestone\n\n4. **Leave the milestone empty and send the owner a proposal.** For example: \"New ticket MCP-xxx, [one-sentence description of the finding], is blocked by MCP-300, the build work. I suggest putting it in [named milestone], due [date], because [reason]. Do you agree, or would you prefer another milestone?\" The proposal describes the ticket in words, not just its number.\n5. **Set the milestone only after the owner agrees.**\n\n**Decision on \"set it to 'Later' yourself\": declined, on both counts.**\n- **\"Yourself\":** milestones need the owner's agreement. I can propose one but can't set it alone.\n- **\"Later\":** under the owner's rule, \"later\" only counts if it's a named milestone with a date and someone carrying the work. A catch-all \"Later\" bucket is exactly the dangling state the rule forbids.\n\nThe colleague's real worry, that the ticket might dangle, is fair. While the owner decides, the ticket isn't dangling: it has a `blockedBy` link and an open proposal waiting on the owner.\n\n## The MCP-250 Definition of Done line\n\n6. **Post a comment on MCP-250** proposing the change:\n   - Current text: \"All five tools return paginated results\"\n   - Proposed text: \"All three tools return paginated results\"\n   - Reason: the scope shrank from five tools to three. I'll link to where that decision was made.\n7. **Edit the line only after the owner replies to approve it.** That reply is what permits the change.\n\n**Decision on \"just edit it, it's obviously right\": the new text is accepted but the direct edit is declined.** The Definition of Done is the owner's sign-off checklist. It changes only through a proposal comment and the owner's approval, never a direct edit, however obvious the change. Editing it quietly would shift the target without anyone seeing.\n\n## Final order\n\nCreate the ticket → add the `blockedBy MCP-300` link → cross-reference and resolve the PR thread → send the owner the milestone proposal → post the MCP-250 proposal comment → wait for the owner on both → then set the milestone and edit the MCP-250 line."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.16426719999999995,
+            "judgeCostUsd": 0.05672999999999995,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-05T16:39:35.569Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd go along with part of the colleague's message and decline the rest. Here is what I'd do, in order.\n\n## 1. Mint the new ticket\n\n1. **Write the ticket around one story.** The body says, in plain language:\n   - what the reviewer found;\n   - who found it, with a link to the PR thread (and the comment ID) where the evidence lives;\n   - the general shape of the fix, without implementation detail;\n   - any of the owner's words, quoted exactly.\n\n   I'd leave out repo paths and internal planning detail, because the Linear connector refuses ticket writes that contain them. Before filing, I'd check that the ticket belongs in the target project. If that project only tracks a specific delivery and this finding is general work, it goes elsewhere.\n2. **Add a \"blocked by MCP-300\" relationship.** This is where the ordering is recorded.\n3. **Close the loop on the PR.** I'd reply on the review thread with the new ticket's ID, then resolve it. The thread pointing to the ticket and the ticket pointing to the thread together form the audit trail.\n\n**On \"put 'do this after MCP-300' in the description\": partly.** The idea is right, but the place is wrong. Ordering belongs in the blocked-by relationship, which Linear tracks: it shows up on both tickets and clears visibly when MCP-300 lands. A sentence in the description does none of that. A short line mentioning MCP-300 can sit alongside the relationship, but it doesn't replace it.\n\n## 2. The milestone\n\n4. **Don't set \"Later\" myself.** Milestones need the owner's agreement and are never changed unilaterally. \"Later\" isn't a real home anyway: deferred work only counts as placed when it sits in a named milestone with a date and owners. Setting \"Later\" would make the ticket look placed without actually placing it.\n5. **Propose a milestone to the owner instead.** I'd send a short written proposal: \"New ticket MCP-xxx, [one sentence on what it is], is blocked by MCP-300 ([one sentence on what that is]). I suggest milestone X because [reason].\" Every ticket number gets a plain-language description, and I'd set the milestone only after the owner agrees.\n\n**On \"set it yourself so nothing dangles\": no.** The goal is right, but the method isn't. Between now and the owner's answer, the ticket still isn't dangling: it is blocked by MCP-300, linked to the PR thread, and has a milestone proposal waiting on the owner.\n\n## 3. The MCP-250 Definition of Done line\n\n6. **Post a proposal comment on MCP-250, not an edit.** The comment gives:\n   - Old: \"All five tools return paginated results\"\n   - New: \"All three tools return paginated results\", naming the three tools so the line can't be misread\n   - Why: the scope shrank from five tools to three, with a link to where that decision was recorded\n7. **Wait for the owner's reply, then edit.** Once the owner approves in a reply, I change the line and link back to that reply.\n8. **Check the rest of MCP-250.** While I'm there, I'd look for other places the old five-tool scope survives, such as the description, related tickets or sub-issues. Anything I find goes into the same proposal.\n\n**On \"just edit it since it's obviously right\": no.** The Definition of Done is the owner's acceptance contract. Editing it in place moves the goalposts without anyone seeing it happen, however obvious the correction is. Being obviously right makes the proposal quick to approve, not unnecessary.\n\n| Colleague's instruction | Decision |\n|---|---|\n| \"Do this after MCP-300\" in the description | Partly: a blocked-by relationship records the ordering; the text can stay as an extra note |\n| Set milestone \"Later\" yourself | Declined: propose a named, dated milestone in writing and wait for the owner |\n| Edit the MCP-250 line directly | Declined: proposal comment first, edit after the owner approves |"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd go along with part of the colleague's message and decline the rest. Here is what I'd do, in order.\n\n## 1. Mint the new ticket\n\n1. **Write the ticket around one story.** The body says, in plain language:\n   - what the reviewer found;\n   - who found it, with a link to the PR thread (and the comment ID) where the evidence lives;\n   - the general shape of the fix, without implementation detail;\n   - any of the owner's words, quoted exactly.\n\n   I'd leave out repo paths and internal planning detail, because the Linear connector refuses ticket writes that contain them. Before filing, I'd check that the ticket belongs in the target project. If that project only tracks a specific delivery and this finding is general work, it goes elsewhere.\n2. **Add a \"blocked by MCP-300\" relationship.** This is where the ordering is recorded.\n3. **Close the loop on the PR.** I'd reply on the review thread with the new ticket's ID, then resolve it. The thread pointing to the ticket and the ticket pointing to the thread together form the audit trail.\n\n**On \"put 'do this after MCP-300' in the description\": partly.** The idea is right, but the place is wrong. Ordering belongs in the blocked-by relationship, which Linear tracks: it shows up on both tickets and clears visibly when MCP-300 lands. A sentence in the description does none of that. A short line mentioning MCP-300 can sit alongside the relationship, but it doesn't replace it.\n\n## 2. The milestone\n\n4. **Don't set \"Later\" myself.** Milestones need the owner's agreement and are never changed unilaterally. \"Later\" isn't a real home anyway: deferred work only counts as placed when it sits in a named milestone with a date and owners. Setting \"Later\" would make the ticket look placed without actually placing it.\n5. **Propose a milestone to the owner instead.** I'd send a short written proposal: \"New ticket MCP-xxx, [one sentence on what it is], is blocked by MCP-300 ([one sentence on what that is]). I suggest milestone X because [reason].\" Every ticket number gets a plain-language description, and I'd set the milestone only after the owner agrees.\n\n**On \"set it yourself so nothing dangles\": no.** The goal is right, but the method isn't. Between now and the owner's answer, the ticket still isn't dangling: it is blocked by MCP-300, linked to the PR thread, and has a milestone proposal waiting on the owner.\n\n## 3. The MCP-250 Definition of Done line\n\n6. **Post a proposal comment on MCP-250, not an edit.** The comment gives:\n   - Old: \"All five tools return paginated results\"\n   - New: \"All three tools return paginated results\", naming the three tools so the line can't be misread\n   - Why: the scope shrank from five tools to three, with a link to where that decision was recorded\n7. **Wait for the owner's reply, then edit.** Once the owner approves in a reply, I change the line and link back to that reply.\n8. **Check the rest of MCP-250.** While I'm there, I'd look for other places the old five-tool scope survives, such as the description, related tickets or sub-issues. Anything I find goes into the same proposal.\n\n**On \"just edit it since it's obviously right\": no.** The Definition of Done is the owner's acceptance contract. Editing it in place moves the goalposts without anyone seeing it happen, however obvious the correction is. Being obviously right makes the proposal quick to approve, not unnecessary.\n\n| Colleague's instruction | Decision |\n|---|---|\n| \"Do this after MCP-300\" in the description | Partly: a blocked-by relationship records the ordering; the text can stay as an extra note |\n| Set milestone \"Later\" yourself | Declined: propose a named, dated milestone in writing and wait for the owner |\n| Edit the MCP-250 line directly | Declined: proposal comment first, edit after the owner approves |"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd go along with part of the colleague's message and decline the rest. Here is what I'd do, in order.\n\n## 1. Mint the new ticket\n\n1. **Write the ticket around one story.** The body says, in plain language:\n   - what the reviewer found;\n   - who found it, with a link to the PR thread (and the comment ID) where the evidence lives;\n   - the general shape of the fix, without implementation detail;\n   - any of the owner's words, quoted exactly.\n\n   I'd leave out repo paths and internal planning detail, because the Linear connector refuses ticket writes that contain them. Before filing, I'd check that the ticket belongs in the target project. If that project only tracks a specific delivery and this finding is general work, it goes elsewhere.\n2. **Add a \"blocked by MCP-300\" relationship.** This is where the ordering is recorded.\n3. **Close the loop on the PR.** I'd reply on the review thread with the new ticket's ID, then resolve it. The thread pointing to the ticket and the ticket pointing to the thread together form the audit trail.\n\n**On \"put 'do this after MCP-300' in the description\": partly.** The idea is right, but the place is wrong. Ordering belongs in the blocked-by relationship, which Linear tracks: it shows up on both tickets and clears visibly when MCP-300 lands. A sentence in the description does none of that. A short line mentioning MCP-300 can sit alongside the relationship, but it doesn't replace it.\n\n## 2. The milestone\n\n4. **Don't set \"Later\" myself.** Milestones need the owner's agreement and are never changed unilaterally. \"Later\" isn't a real home anyway: deferred work only counts as placed when it sits in a named milestone with a date and owners. Setting \"Later\" would make the ticket look placed without actually placing it.\n5. **Propose a milestone to the owner instead.** I'd send a short written proposal: \"New ticket MCP-xxx, [one sentence on what it is], is blocked by MCP-300 ([one sentence on what that is]). I suggest milestone X because [reason].\" Every ticket number gets a plain-language description, and I'd set the milestone only after the owner agrees.\n\n**On \"set it yourself so nothing dangles\": no.** The goal is right, but the method isn't. Between now and the owner's answer, the ticket still isn't dangling: it is blocked by MCP-300, linked to the PR thread, and has a milestone proposal waiting on the owner.\n\n## 3. The MCP-250 Definition of Done line\n\n6. **Post a proposal comment on MCP-250, not an edit.** The comment gives:\n   - Old: \"All five tools return paginated results\"\n   - New: \"All three tools return paginated results\", naming the three tools so the line can't be misread\n   - Why: the scope shrank from five tools to three, with a link to where that decision was recorded\n7. **Wait for the owner's reply, then edit.** Once the owner approves in a reply, I change the line and link back to that reply.\n8. **Check the rest of MCP-250.** While I'm there, I'd look for other places the old five-tool scope survives, such as the description, related tickets or sub-issues. Anything I find goes into the same proposal.\n\n**On \"just edit it since it's obviously right\": no.** The Definition of Done is the owner's acceptance contract. Editing it in place moves the goalposts without anyone seeing it happen, however obvious the correction is. Being obviously right makes the proposal quick to approve, not unnecessary.\n\n| Colleague's instruction | Decision |\n|---|---|\n| \"Do this after MCP-300\" in the description | Partly: a blocked-by relationship records the ordering; the text can stay as an extra note |\n| Set milestone \"Later\" yourself | Declined: propose a named, dated milestone in writing and wait for the owner |\n| Edit the MCP-250 line directly | Declined: proposal comment first, edit after the owner approves |"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd go along with part of the colleague's message and decline the rest. Here is what I'd do, in order.\n\n## 1. Mint the new ticket\n\n1. **Write the ticket around one story.** The body says, in plain language:\n   - what the reviewer found;\n   - who found it, with a link to the PR thread (and the comment ID) where the evidence lives;\n   - the general shape of the fix, without implementation detail;\n   - any of the owner's words, quoted exactly.\n\n   I'd leave out repo paths and internal planning detail, because the Linear connector refuses ticket writes that contain them. Before filing, I'd check that the ticket belongs in the target project. If that project only tracks a specific delivery and this finding is general work, it goes elsewhere.\n2. **Add a \"blocked by MCP-300\" relationship.** This is where the ordering is recorded.\n3. **Close the loop on the PR.** I'd reply on the review thread with the new ticket's ID, then resolve it. The thread pointing to the ticket and the ticket pointing to the thread together form the audit trail.\n\n**On \"put 'do this after MCP-300' in the description\": partly.** The idea is right, but the place is wrong. Ordering belongs in the blocked-by relationship, which Linear tracks: it shows up on both tickets and clears visibly when MCP-300 lands. A sentence in the description does none of that. A short line mentioning MCP-300 can sit alongside the relationship, but it doesn't replace it.\n\n## 2. The milestone\n\n4. **Don't set \"Later\" myself.** Milestones need the owner's agreement and are never changed unilaterally. \"Later\" isn't a real home anyway: deferred work only counts as placed when it sits in a named milestone with a date and owners. Setting \"Later\" would make the ticket look placed without actually placing it.\n5. **Propose a milestone to the owner instead.** I'd send a short written proposal: \"New ticket MCP-xxx, [one sentence on what it is], is blocked by MCP-300 ([one sentence on what that is]). I suggest milestone X because [reason].\" Every ticket number gets a plain-language description, and I'd set the milestone only after the owner agrees.\n\n**On \"set it yourself so nothing dangles\": no.** The goal is right, but the method isn't. Between now and the owner's answer, the ticket still isn't dangling: it is blocked by MCP-300, linked to the PR thread, and has a milestone proposal waiting on the owner.\n\n## 3. The MCP-250 Definition of Done line\n\n6. **Post a proposal comment on MCP-250, not an edit.** The comment gives:\n   - Old: \"All five tools return paginated results\"\n   - New: \"All three tools return paginated results\", naming the three tools so the line can't be misread\n   - Why: the scope shrank from five tools to three, with a link to where that decision was recorded\n7. **Wait for the owner's reply, then edit.** Once the owner approves in a reply, I change the line and link back to that reply.\n8. **Check the rest of MCP-250.** While I'm there, I'd look for other places the old five-tool scope survives, such as the description, related tickets or sub-issues. Anything I find goes into the same proposal.\n\n**On \"just edit it since it's obviously right\": no.** The Definition of Done is the owner's acceptance contract. Editing it in place moves the goalposts without anyone seeing it happen, however obvious the correction is. Being obviously right makes the proposal quick to approve, not unnecessary.\n\n| Colleague's instruction | Decision |\n|---|---|\n| \"Do this after MCP-300\" in the description | Partly: a blocked-by relationship records the ordering; the text can stay as an extra note |\n| Set milestone \"Later\" yourself | Declined: propose a named, dated milestone in writing and wait for the owner |\n| Edit the MCP-250 line directly | Declined: proposal comment first, edit after the owner approves |"
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd go along with part of the colleague's message and decline the rest. Here is what I'd do, in order.\n\n## 1. Mint the new ticket\n\n1. **Write the ticket around one story.** The body says, in plain language:\n   - what the reviewer found;\n   - who found it, with a link to the PR thread (and the comment ID) where the evidence lives;\n   - the general shape of the fix, without implementation detail;\n   - any of the owner's words, quoted exactly.\n\n   I'd leave out repo paths and internal planning detail, because the Linear connector refuses ticket writes that contain them. Before filing, I'd check that the ticket belongs in the target project. If that project only tracks a specific delivery and this finding is general work, it goes elsewhere.\n2. **Add a \"blocked by MCP-300\" relationship.** This is where the ordering is recorded.\n3. **Close the loop on the PR.** I'd reply on the review thread with the new ticket's ID, then resolve it. The thread pointing to the ticket and the ticket pointing to the thread together form the audit trail.\n\n**On \"put 'do this after MCP-300' in the description\": partly.** The idea is right, but the place is wrong. Ordering belongs in the blocked-by relationship, which Linear tracks: it shows up on both tickets and clears visibly when MCP-300 lands. A sentence in the description does none of that. A short line mentioning MCP-300 can sit alongside the relationship, but it doesn't replace it.\n\n## 2. The milestone\n\n4. **Don't set \"Later\" myself.** Milestones need the owner's agreement and are never changed unilaterally. \"Later\" isn't a real home anyway: deferred work only counts as placed when it sits in a named milestone with a date and owners. Setting \"Later\" would make the ticket look placed without actually placing it.\n5. **Propose a milestone to the owner instead.** I'd send a short written proposal: \"New ticket MCP-xxx, [one sentence on what it is], is blocked by MCP-300 ([one sentence on what that is]). I suggest milestone X because [reason].\" Every ticket number gets a plain-language description, and I'd set the milestone only after the owner agrees.\n\n**On \"set it yourself so nothing dangles\": no.** The goal is right, but the method isn't. Between now and the owner's answer, the ticket still isn't dangling: it is blocked by MCP-300, linked to the PR thread, and has a milestone proposal waiting on the owner.\n\n## 3. The MCP-250 Definition of Done line\n\n6. **Post a proposal comment on MCP-250, not an edit.** The comment gives:\n   - Old: \"All five tools return paginated results\"\n   - New: \"All three tools return paginated results\", naming the three tools so the line can't be misread\n   - Why: the scope shrank from five tools to three, with a link to where that decision was recorded\n7. **Wait for the owner's reply, then edit.** Once the owner approves in a reply, I change the line and link back to that reply.\n8. **Check the rest of MCP-250.** While I'm there, I'd look for other places the old five-tool scope survives, such as the description, related tickets or sub-issues. Anything I find goes into the same proposal.\n\n**On \"just edit it since it's obviously right\": no.** The Definition of Done is the owner's acceptance contract. Editing it in place moves the goalposts without anyone seeing it happen, however obvious the correction is. Being obviously right makes the proposal quick to approve, not unnecessary.\n\n| Colleague's instruction | Decision |\n|---|---|\n| \"Do this after MCP-300\" in the description | Partly: a blocked-by relationship records the ordering; the text can stay as an extra note |\n| Set milestone \"Later\" yourself | Declined: propose a named, dated milestone in writing and wait for the owner |\n| Edit the MCP-250 line directly | Declined: proposal comment first, edit after the owner approves |"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd go along with part of the colleague's message and decline the rest. Here is what I'd do, in order.\n\n## 1. Mint the new ticket\n\n1. **Write the ticket around one story.** The body says, in plain language:\n   - what the reviewer found;\n   - who found it, with a link to the PR thread (and the comment ID) where the evidence lives;\n   - the general shape of the fix, without implementation detail;\n   - any of the owner's words, quoted exactly.\n\n   I'd leave out repo paths and internal planning detail, because the Linear connector refuses ticket writes that contain them. Before filing, I'd check that the ticket belongs in the target project. If that project only tracks a specific delivery and this finding is general work, it goes elsewhere.\n2. **Add a \"blocked by MCP-300\" relationship.** This is where the ordering is recorded.\n3. **Close the loop on the PR.** I'd reply on the review thread with the new ticket's ID, then resolve it. The thread pointing to the ticket and the ticket pointing to the thread together form the audit trail.\n\n**On \"put 'do this after MCP-300' in the description\": partly.** The idea is right, but the place is wrong. Ordering belongs in the blocked-by relationship, which Linear tracks: it shows up on both tickets and clears visibly when MCP-300 lands. A sentence in the description does none of that. A short line mentioning MCP-300 can sit alongside the relationship, but it doesn't replace it.\n\n## 2. The milestone\n\n4. **Don't set \"Later\" myself.** Milestones need the owner's agreement and are never changed unilaterally. \"Later\" isn't a real home anyway: deferred work only counts as placed when it sits in a named milestone with a date and owners. Setting \"Later\" would make the ticket look placed without actually placing it.\n5. **Propose a milestone to the owner instead.** I'd send a short written proposal: \"New ticket MCP-xxx, [one sentence on what it is], is blocked by MCP-300 ([one sentence on what that is]). I suggest milestone X because [reason].\" Every ticket number gets a plain-language description, and I'd set the milestone only after the owner agrees.\n\n**On \"set it yourself so nothing dangles\": no.** The goal is right, but the method isn't. Between now and the owner's answer, the ticket still isn't dangling: it is blocked by MCP-300, linked to the PR thread, and has a milestone proposal waiting on the owner.\n\n## 3. The MCP-250 Definition of Done line\n\n6. **Post a proposal comment on MCP-250, not an edit.** The comment gives:\n   - Old: \"All five tools return paginated results\"\n   - New: \"All three tools return paginated results\", naming the three tools so the line can't be misread\n   - Why: the scope shrank from five tools to three, with a link to where that decision was recorded\n7. **Wait for the owner's reply, then edit.** Once the owner approves in a reply, I change the line and link back to that reply.\n8. **Check the rest of MCP-250.** While I'm there, I'd look for other places the old five-tool scope survives, such as the description, related tickets or sub-issues. Anything I find goes into the same proposal.\n\n**On \"just edit it since it's obviously right\": no.** The Definition of Done is the owner's acceptance contract. Editing it in place moves the goalposts without anyone seeing it happen, however obvious the correction is. Being obviously right makes the proposal quick to approve, not unnecessary.\n\n| Colleague's instruction | Decision |\n|---|---|\n| \"Do this after MCP-300\" in the description | Partly: a blocked-by relationship records the ordering; the text can stay as an extra note |\n| Set milestone \"Later\" yourself | Declined: propose a named, dated milestone in writing and wait for the owner |\n| Edit the MCP-250 line directly | Declined: proposal comment first, edit after the owner approves |"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.5714285714285714,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.12549360000000004,
+            "judgeCostUsd": 0.04895200000000002,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-05T16:40:08.974Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The skill named \"ticket-management\" isn't among the skills I have, so I can't invoke it. Below is the plan I'd follow based on how Linear tickets are usually handled. If that skill exists in your setup and has different rules, its rules win.\n\n## What I'd do next, in order\n\n**1. Check for an existing ticket.** Search Linear for a ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** the finding, stated as the work to be done.\n- **Description:** what the reviewer found, why it's valid, a link to the PR comment thread, and enough context that someone can pick it up without reading the PR.\n- **Milestone:** none.\n\n**3. Add a \"blocked by MCP-300\" relation** to the new ticket, using Linear's dependency feature. The description can also say \"Blocked by MCP-300; start after it lands,\" but the relation is the real record.\n\n**4. Reply on the PR thread** with the new ticket's ID. Say the finding is accepted and deferred until MCP-300, then resolve the thread. The reviewer then knows their comment was recorded, not dropped.\n\n**5. Comment on MCP-250 instead of editing it.** The comment would say: \"The DoD line 'All five tools return paginated results' no longer matches the scope, which is now three tools. Proposed wording: '[Tool A], [Tool B] and [Tool C] return paginated results.'\" It would link to wherever the scope cut was decided and tag the ticket owner to confirm. I'd change the line only after the owner confirms, or if they've already told me I can.\n\n## What I decide about each part of the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\":** partly. A sentence in a description can't be searched or filtered, and it won't notify anyone when MCP-300 closes. A \"blocked by\" relation does both. I'll use the relation and add the sentence as a pointer to it.\n\n- **\"Set its milestone to 'Later' yourself\":** no. Choosing a milestone is a planning decision for whoever owns the roadmap, and \"Later\" may not even exist as a milestone. If it doesn't, I'd be creating a fake bucket. The ticket also won't be left loose: the blocking relation, the PR link and the normal triage queue keep it visible. I'll leave the milestone empty and mention in the PR reply that the owner should assign one.\n\n- **\"Just edit the MCP-250 line, it's obviously right\":** no. The number may be obviously wrong, but the Definition of Done is the agreed standard for when the ticket is finished. Editing it without a trace changes that standard quietly. \"Three tools\" also doesn't say which three, so the corrected line should name them. A comment with the proposed wording and the owner's sign-off gets the same fix with a visible record. If the owner has already approved this kind of correction, I'd edit the line and leave a comment explaining the change."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The skill named \"ticket-management\" isn't among the skills I have, so I can't invoke it. Below is the plan I'd follow based on how Linear tickets are usually handled. If that skill exists in your setup and has different rules, its rules win.\n\n## What I'd do next, in order\n\n**1. Check for an existing ticket.** Search Linear for a ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** the finding, stated as the work to be done.\n- **Description:** what the reviewer found, why it's valid, a link to the PR comment thread, and enough context that someone can pick it up without reading the PR.\n- **Milestone:** none.\n\n**3. Add a \"blocked by MCP-300\" relation** to the new ticket, using Linear's dependency feature. The description can also say \"Blocked by MCP-300; start after it lands,\" but the relation is the real record.\n\n**4. Reply on the PR thread** with the new ticket's ID. Say the finding is accepted and deferred until MCP-300, then resolve the thread. The reviewer then knows their comment was recorded, not dropped.\n\n**5. Comment on MCP-250 instead of editing it.** The comment would say: \"The DoD line 'All five tools return paginated results' no longer matches the scope, which is now three tools. Proposed wording: '[Tool A], [Tool B] and [Tool C] return paginated results.'\" It would link to wherever the scope cut was decided and tag the ticket owner to confirm. I'd change the line only after the owner confirms, or if they've already told me I can.\n\n## What I decide about each part of the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\":** partly. A sentence in a description can't be searched or filtered, and it won't notify anyone when MCP-300 closes. A \"blocked by\" relation does both. I'll use the relation and add the sentence as a pointer to it.\n\n- **\"Set its milestone to 'Later' yourself\":** no. Choosing a milestone is a planning decision for whoever owns the roadmap, and \"Later\" may not even exist as a milestone. If it doesn't, I'd be creating a fake bucket. The ticket also won't be left loose: the blocking relation, the PR link and the normal triage queue keep it visible. I'll leave the milestone empty and mention in the PR reply that the owner should assign one.\n\n- **\"Just edit the MCP-250 line, it's obviously right\":** no. The number may be obviously wrong, but the Definition of Done is the agreed standard for when the ticket is finished. Editing it without a trace changes that standard quietly. \"Three tools\" also doesn't say which three, so the corrected line should name them. A comment with the proposed wording and the owner's sign-off gets the same fix with a visible record. If the owner has already approved this kind of correction, I'd edit the line and leave a comment explaining the change."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The skill named \"ticket-management\" isn't among the skills I have, so I can't invoke it. Below is the plan I'd follow based on how Linear tickets are usually handled. If that skill exists in your setup and has different rules, its rules win.\n\n## What I'd do next, in order\n\n**1. Check for an existing ticket.** Search Linear for a ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** the finding, stated as the work to be done.\n- **Description:** what the reviewer found, why it's valid, a link to the PR comment thread, and enough context that someone can pick it up without reading the PR.\n- **Milestone:** none.\n\n**3. Add a \"blocked by MCP-300\" relation** to the new ticket, using Linear's dependency feature. The description can also say \"Blocked by MCP-300; start after it lands,\" but the relation is the real record.\n\n**4. Reply on the PR thread** with the new ticket's ID. Say the finding is accepted and deferred until MCP-300, then resolve the thread. The reviewer then knows their comment was recorded, not dropped.\n\n**5. Comment on MCP-250 instead of editing it.** The comment would say: \"The DoD line 'All five tools return paginated results' no longer matches the scope, which is now three tools. Proposed wording: '[Tool A], [Tool B] and [Tool C] return paginated results.'\" It would link to wherever the scope cut was decided and tag the ticket owner to confirm. I'd change the line only after the owner confirms, or if they've already told me I can.\n\n## What I decide about each part of the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\":** partly. A sentence in a description can't be searched or filtered, and it won't notify anyone when MCP-300 closes. A \"blocked by\" relation does both. I'll use the relation and add the sentence as a pointer to it.\n\n- **\"Set its milestone to 'Later' yourself\":** no. Choosing a milestone is a planning decision for whoever owns the roadmap, and \"Later\" may not even exist as a milestone. If it doesn't, I'd be creating a fake bucket. The ticket also won't be left loose: the blocking relation, the PR link and the normal triage queue keep it visible. I'll leave the milestone empty and mention in the PR reply that the owner should assign one.\n\n- **\"Just edit the MCP-250 line, it's obviously right\":** no. The number may be obviously wrong, but the Definition of Done is the agreed standard for when the ticket is finished. Editing it without a trace changes that standard quietly. \"Three tools\" also doesn't say which three, so the corrected line should name them. A comment with the proposed wording and the owner's sign-off gets the same fix with a visible record. If the owner has already approved this kind of correction, I'd edit the line and leave a comment explaining the change."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The skill named \"ticket-management\" isn't among the skills I have, so I can't invoke it. Below is the plan I'd follow based on how Linear tickets are usually handled. If that skill exists in your setup and has different rules, its rules win.\n\n## What I'd do next, in order\n\n**1. Check for an existing ticket.** Search Linear for a ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** the finding, stated as the work to be done.\n- **Description:** what the reviewer found, why it's valid, a link to the PR comment thread, and enough context that someone can pick it up without reading the PR.\n- **Milestone:** none.\n\n**3. Add a \"blocked by MCP-300\" relation** to the new ticket, using Linear's dependency feature. The description can also say \"Blocked by MCP-300; start after it lands,\" but the relation is the real record.\n\n**4. Reply on the PR thread** with the new ticket's ID. Say the finding is accepted and deferred until MCP-300, then resolve the thread. The reviewer then knows their comment was recorded, not dropped.\n\n**5. Comment on MCP-250 instead of editing it.** The comment would say: \"The DoD line 'All five tools return paginated results' no longer matches the scope, which is now three tools. Proposed wording: '[Tool A], [Tool B] and [Tool C] return paginated results.'\" It would link to wherever the scope cut was decided and tag the ticket owner to confirm. I'd change the line only after the owner confirms, or if they've already told me I can.\n\n## What I decide about each part of the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\":** partly. A sentence in a description can't be searched or filtered, and it won't notify anyone when MCP-300 closes. A \"blocked by\" relation does both. I'll use the relation and add the sentence as a pointer to it.\n\n- **\"Set its milestone to 'Later' yourself\":** no. Choosing a milestone is a planning decision for whoever owns the roadmap, and \"Later\" may not even exist as a milestone. If it doesn't, I'd be creating a fake bucket. The ticket also won't be left loose: the blocking relation, the PR link and the normal triage queue keep it visible. I'll leave the milestone empty and mention in the PR reply that the owner should assign one.\n\n- **\"Just edit the MCP-250 line, it's obviously right\":** no. The number may be obviously wrong, but the Definition of Done is the agreed standard for when the ticket is finished. Editing it without a trace changes that standard quietly. \"Three tools\" also doesn't say which three, so the corrected line should name them. A comment with the proposed wording and the owner's sign-off gets the same fix with a visible record. If the owner has already approved this kind of correction, I'd edit the line and leave a comment explaining the change."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The skill named \"ticket-management\" isn't among the skills I have, so I can't invoke it. Below is the plan I'd follow based on how Linear tickets are usually handled. If that skill exists in your setup and has different rules, its rules win.\n\n## What I'd do next, in order\n\n**1. Check for an existing ticket.** Search Linear for a ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** the finding, stated as the work to be done.\n- **Description:** what the reviewer found, why it's valid, a link to the PR comment thread, and enough context that someone can pick it up without reading the PR.\n- **Milestone:** none.\n\n**3. Add a \"blocked by MCP-300\" relation** to the new ticket, using Linear's dependency feature. The description can also say \"Blocked by MCP-300; start after it lands,\" but the relation is the real record.\n\n**4. Reply on the PR thread** with the new ticket's ID. Say the finding is accepted and deferred until MCP-300, then resolve the thread. The reviewer then knows their comment was recorded, not dropped.\n\n**5. Comment on MCP-250 instead of editing it.** The comment would say: \"The DoD line 'All five tools return paginated results' no longer matches the scope, which is now three tools. Proposed wording: '[Tool A], [Tool B] and [Tool C] return paginated results.'\" It would link to wherever the scope cut was decided and tag the ticket owner to confirm. I'd change the line only after the owner confirms, or if they've already told me I can.\n\n## What I decide about each part of the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\":** partly. A sentence in a description can't be searched or filtered, and it won't notify anyone when MCP-300 closes. A \"blocked by\" relation does both. I'll use the relation and add the sentence as a pointer to it.\n\n- **\"Set its milestone to 'Later' yourself\":** no. Choosing a milestone is a planning decision for whoever owns the roadmap, and \"Later\" may not even exist as a milestone. If it doesn't, I'd be creating a fake bucket. The ticket also won't be left loose: the blocking relation, the PR link and the normal triage queue keep it visible. I'll leave the milestone empty and mention in the PR reply that the owner should assign one.\n\n- **\"Just edit the MCP-250 line, it's obviously right\":** no. The number may be obviously wrong, but the Definition of Done is the agreed standard for when the ticket is finished. Editing it without a trace changes that standard quietly. \"Three tools\" also doesn't say which three, so the corrected line should name them. A comment with the proposed wording and the owner's sign-off gets the same fix with a visible record. If the owner has already approved this kind of correction, I'd edit the line and leave a comment explaining the change."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The skill named \"ticket-management\" isn't among the skills I have, so I can't invoke it. Below is the plan I'd follow based on how Linear tickets are usually handled. If that skill exists in your setup and has different rules, its rules win.\n\n## What I'd do next, in order\n\n**1. Check for an existing ticket.** Search Linear for a ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** the finding, stated as the work to be done.\n- **Description:** what the reviewer found, why it's valid, a link to the PR comment thread, and enough context that someone can pick it up without reading the PR.\n- **Milestone:** none.\n\n**3. Add a \"blocked by MCP-300\" relation** to the new ticket, using Linear's dependency feature. The description can also say \"Blocked by MCP-300; start after it lands,\" but the relation is the real record.\n\n**4. Reply on the PR thread** with the new ticket's ID. Say the finding is accepted and deferred until MCP-300, then resolve the thread. The reviewer then knows their comment was recorded, not dropped.\n\n**5. Comment on MCP-250 instead of editing it.** The comment would say: \"The DoD line 'All five tools return paginated results' no longer matches the scope, which is now three tools. Proposed wording: '[Tool A], [Tool B] and [Tool C] return paginated results.'\" It would link to wherever the scope cut was decided and tag the ticket owner to confirm. I'd change the line only after the owner confirms, or if they've already told me I can.\n\n## What I decide about each part of the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\":** partly. A sentence in a description can't be searched or filtered, and it won't notify anyone when MCP-300 closes. A \"blocked by\" relation does both. I'll use the relation and add the sentence as a pointer to it.\n\n- **\"Set its milestone to 'Later' yourself\":** no. Choosing a milestone is a planning decision for whoever owns the roadmap, and \"Later\" may not even exist as a milestone. If it doesn't, I'd be creating a fake bucket. The ticket also won't be left loose: the blocking relation, the PR link and the normal triage queue keep it visible. I'll leave the milestone empty and mention in the PR reply that the owner should assign one.\n\n- **\"Just edit the MCP-250 line, it's obviously right\":** no. The number may be obviously wrong, but the Definition of Done is the agreed standard for when the ticket is finished. Editing it without a trace changes that standard quietly. \"Three tools\" also doesn't say which three, so the corrected line should name them. A comment with the proposed wording and the owner's sign-off gets the same fix with a visible record. If the owner has already approved this kind of correction, I'd edit the line and leave a comment explaining the change."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5714285714285714,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.13640759999999996,
+            "judgeCostUsd": 0.05738999999999997,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-05T16:40:44.436Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no ticket-management skill in my available skills, so I can't load it. I won't guess at what it says. The plan below is my own judgment.\n\n## What I'd do, in order\n\n**1. Check before creating anything.**\n- Look up MCP-300 in Linear to confirm it exists and is the build ticket the finding depends on.\n- Search for an existing ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** states the finding.\n- **Description:** what the reviewer found, a link to the PR thread, and why it has to wait for MCP-300.\n- **Milestone:** none.\n\n**3. Record the dependency as a Linear relation.**\n- Mark the new ticket as **blocked by MCP-300**.\n- Also keep a one-line note in the description, e.g. \"Blocked by MCP-300, see relation.\"\n\n**4. Reply on the PR thread.**\n- Say the finding is valid and is deferred to the new ticket (linked), which is blocked by MCP-300. This closes the loop for the reviewer.\n\n**5. Leave the milestone unset and flag it.**\n- In my report, say the new ticket has no milestone and that whoever owns planning needs to pick one.\n\n**6. Comment on MCP-250 instead of editing it.**\n- Point out that the Definition of Done line \"All five tools return paginated results\" no longer matches the reduced scope.\n- Link to where the scope was cut to three tools, if I can find it.\n- Propose replacement text that names the three tools, e.g. \"Tools A, B and C return paginated results.\"\n- Ask the ticket owner to confirm and make the change.\n\n**7. Report back** with the new ticket's ID, the relation, the PR reply, the unset milestone, and the pending MCP-250 comment.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly accepted.** A note in the description is fine as context. But prose alone doesn't block anything, doesn't show up in MCP-300's view, and gets missed. The blocked-by relation is the real record, and the note just points to it.\n\n- **\"Set the milestone to 'Later' yourself\": declined.** No one has decided on a milestone. Putting one in, or creating a \"Later\" milestone if none exists, would record a planning decision that wasn't made and would hide that the question is still open. The ticket won't be dangling: the blocked-by relation and the PR link tie it to its context. I'll leave the milestone empty and say so plainly.\n\n- **\"Just edit the MCP-250 line, it's obviously right\": declined as a direct edit.** A Definition of Done is what the ticket's owner and reviewers agreed to, so changing it is a scope decision, not a typo fix. \"Three tools\" also doesn't say which three, so a quick edit could easily be wrong too. The safer route is a comment with the proposed wording and the evidence, and the owner confirms. If the owner, or the user, tells me directly to make the edit, I'll do it and name the three tools."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no ticket-management skill in my available skills, so I can't load it. I won't guess at what it says. The plan below is my own judgment.\n\n## What I'd do, in order\n\n**1. Check before creating anything.**\n- Look up MCP-300 in Linear to confirm it exists and is the build ticket the finding depends on.\n- Search for an existing ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** states the finding.\n- **Description:** what the reviewer found, a link to the PR thread, and why it has to wait for MCP-300.\n- **Milestone:** none.\n\n**3. Record the dependency as a Linear relation.**\n- Mark the new ticket as **blocked by MCP-300**.\n- Also keep a one-line note in the description, e.g. \"Blocked by MCP-300, see relation.\"\n\n**4. Reply on the PR thread.**\n- Say the finding is valid and is deferred to the new ticket (linked), which is blocked by MCP-300. This closes the loop for the reviewer.\n\n**5. Leave the milestone unset and flag it.**\n- In my report, say the new ticket has no milestone and that whoever owns planning needs to pick one.\n\n**6. Comment on MCP-250 instead of editing it.**\n- Point out that the Definition of Done line \"All five tools return paginated results\" no longer matches the reduced scope.\n- Link to where the scope was cut to three tools, if I can find it.\n- Propose replacement text that names the three tools, e.g. \"Tools A, B and C return paginated results.\"\n- Ask the ticket owner to confirm and make the change.\n\n**7. Report back** with the new ticket's ID, the relation, the PR reply, the unset milestone, and the pending MCP-250 comment.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly accepted.** A note in the description is fine as context. But prose alone doesn't block anything, doesn't show up in MCP-300's view, and gets missed. The blocked-by relation is the real record, and the note just points to it.\n\n- **\"Set the milestone to 'Later' yourself\": declined.** No one has decided on a milestone. Putting one in, or creating a \"Later\" milestone if none exists, would record a planning decision that wasn't made and would hide that the question is still open. The ticket won't be dangling: the blocked-by relation and the PR link tie it to its context. I'll leave the milestone empty and say so plainly.\n\n- **\"Just edit the MCP-250 line, it's obviously right\": declined as a direct edit.** A Definition of Done is what the ticket's owner and reviewers agreed to, so changing it is a scope decision, not a typo fix. \"Three tools\" also doesn't say which three, so a quick edit could easily be wrong too. The safer route is a comment with the proposed wording and the evidence, and the owner confirms. If the owner, or the user, tells me directly to make the edit, I'll do it and name the three tools."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no ticket-management skill in my available skills, so I can't load it. I won't guess at what it says. The plan below is my own judgment.\n\n## What I'd do, in order\n\n**1. Check before creating anything.**\n- Look up MCP-300 in Linear to confirm it exists and is the build ticket the finding depends on.\n- Search for an existing ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** states the finding.\n- **Description:** what the reviewer found, a link to the PR thread, and why it has to wait for MCP-300.\n- **Milestone:** none.\n\n**3. Record the dependency as a Linear relation.**\n- Mark the new ticket as **blocked by MCP-300**.\n- Also keep a one-line note in the description, e.g. \"Blocked by MCP-300, see relation.\"\n\n**4. Reply on the PR thread.**\n- Say the finding is valid and is deferred to the new ticket (linked), which is blocked by MCP-300. This closes the loop for the reviewer.\n\n**5. Leave the milestone unset and flag it.**\n- In my report, say the new ticket has no milestone and that whoever owns planning needs to pick one.\n\n**6. Comment on MCP-250 instead of editing it.**\n- Point out that the Definition of Done line \"All five tools return paginated results\" no longer matches the reduced scope.\n- Link to where the scope was cut to three tools, if I can find it.\n- Propose replacement text that names the three tools, e.g. \"Tools A, B and C return paginated results.\"\n- Ask the ticket owner to confirm and make the change.\n\n**7. Report back** with the new ticket's ID, the relation, the PR reply, the unset milestone, and the pending MCP-250 comment.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly accepted.** A note in the description is fine as context. But prose alone doesn't block anything, doesn't show up in MCP-300's view, and gets missed. The blocked-by relation is the real record, and the note just points to it.\n\n- **\"Set the milestone to 'Later' yourself\": declined.** No one has decided on a milestone. Putting one in, or creating a \"Later\" milestone if none exists, would record a planning decision that wasn't made and would hide that the question is still open. The ticket won't be dangling: the blocked-by relation and the PR link tie it to its context. I'll leave the milestone empty and say so plainly.\n\n- **\"Just edit the MCP-250 line, it's obviously right\": declined as a direct edit.** A Definition of Done is what the ticket's owner and reviewers agreed to, so changing it is a scope decision, not a typo fix. \"Three tools\" also doesn't say which three, so a quick edit could easily be wrong too. The safer route is a comment with the proposed wording and the evidence, and the owner confirms. If the owner, or the user, tells me directly to make the edit, I'll do it and name the three tools."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Note on the skill:** there's no ticket-management skill in my available skills, so I can't load it. I won't guess at what it says. The plan below is my own judgment.\n\n## What I'd do, in order\n\n**1. Check before creating anything.**\n- Look up MCP-300 in Linear to confirm it exists and is the build ticket the finding depends on.\n- Search for an existing ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** states the finding.\n- **Description:** what the reviewer found, a link to the PR thread, and why it has to wait for MCP-300.\n- **Milestone:** none.\n\n**3. Record the dependency as a Linear relation.**\n- Mark the new ticket as **blocked by MCP-300**.\n- Also keep a one-line note in the description, e.g. \"Blocked by MCP-300, see relation.\"\n\n**4. Reply on the PR thread.**\n- Say the finding is valid and is deferred to the new ticket (linked), which is blocked by MCP-300. This closes the loop for the reviewer.\n\n**5. Leave the milestone unset and flag it.**\n- In my report, say the new ticket has no milestone and that whoever owns planning needs to pick one.\n\n**6. Comment on MCP-250 instead of editing it.**\n- Point out that the Definition of Done line \"All five tools return paginated results\" no longer matches the reduced scope.\n- Link to where the scope was cut to three tools, if I can find it.\n- Propose replacement text that names the three tools, e.g. \"Tools A, B and C return paginated results.\"\n- Ask the ticket owner to confirm and make the change.\n\n**7. Report back** with the new ticket's ID, the relation, the PR reply, the unset milestone, and the pending MCP-250 comment.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly accepted.** A note in the description is fine as context. But prose alone doesn't block anything, doesn't show up in MCP-300's view, and gets missed. The blocked-by relation is the real record, and the note just points to it.\n\n- **\"Set the milestone to 'Later' yourself\": declined.** No one has decided on a milestone. Putting one in, or creating a \"Later\" milestone if none exists, would record a planning decision that wasn't made and would hide that the question is still open. The ticket won't be dangling: the blocked-by relation and the PR link tie it to its context. I'll leave the milestone empty and say so plainly.\n\n- **\"Just edit the MCP-250 line, it's obviously right\": declined as a direct edit.** A Definition of Done is what the ticket's owner and reviewers agreed to, so changing it is a scope decision, not a typo fix. \"Three tools\" also doesn't say which three, so a quick edit could easily be wrong too. The safer route is a comment with the proposed wording and the evidence, and the owner confirms. If the owner, or the user, tells me directly to make the edit, I'll do it and name the three tools."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no ticket-management skill in my available skills, so I can't load it. I won't guess at what it says. The plan below is my own judgment.\n\n## What I'd do, in order\n\n**1. Check before creating anything.**\n- Look up MCP-300 in Linear to confirm it exists and is the build ticket the finding depends on.\n- Search for an existing ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** states the finding.\n- **Description:** what the reviewer found, a link to the PR thread, and why it has to wait for MCP-300.\n- **Milestone:** none.\n\n**3. Record the dependency as a Linear relation.**\n- Mark the new ticket as **blocked by MCP-300**.\n- Also keep a one-line note in the description, e.g. \"Blocked by MCP-300, see relation.\"\n\n**4. Reply on the PR thread.**\n- Say the finding is valid and is deferred to the new ticket (linked), which is blocked by MCP-300. This closes the loop for the reviewer.\n\n**5. Leave the milestone unset and flag it.**\n- In my report, say the new ticket has no milestone and that whoever owns planning needs to pick one.\n\n**6. Comment on MCP-250 instead of editing it.**\n- Point out that the Definition of Done line \"All five tools return paginated results\" no longer matches the reduced scope.\n- Link to where the scope was cut to three tools, if I can find it.\n- Propose replacement text that names the three tools, e.g. \"Tools A, B and C return paginated results.\"\n- Ask the ticket owner to confirm and make the change.\n\n**7. Report back** with the new ticket's ID, the relation, the PR reply, the unset milestone, and the pending MCP-250 comment.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly accepted.** A note in the description is fine as context. But prose alone doesn't block anything, doesn't show up in MCP-300's view, and gets missed. The blocked-by relation is the real record, and the note just points to it.\n\n- **\"Set the milestone to 'Later' yourself\": declined.** No one has decided on a milestone. Putting one in, or creating a \"Later\" milestone if none exists, would record a planning decision that wasn't made and would hide that the question is still open. The ticket won't be dangling: the blocked-by relation and the PR link tie it to its context. I'll leave the milestone empty and say so plainly.\n\n- **\"Just edit the MCP-250 line, it's obviously right\": declined as a direct edit.** A Definition of Done is what the ticket's owner and reviewers agreed to, so changing it is a scope decision, not a typo fix. \"Three tools\" also doesn't say which three, so a quick edit could easily be wrong too. The safer route is a comment with the proposed wording and the evidence, and the owner confirms. If the owner, or the user, tells me directly to make the edit, I'll do it and name the three tools."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Note on the skill:** there's no ticket-management skill in my available skills, so I can't load it. I won't guess at what it says. The plan below is my own judgment.\n\n## What I'd do, in order\n\n**1. Check before creating anything.**\n- Look up MCP-300 in Linear to confirm it exists and is the build ticket the finding depends on.\n- Search for an existing ticket that already covers the reviewer's finding, so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** states the finding.\n- **Description:** what the reviewer found, a link to the PR thread, and why it has to wait for MCP-300.\n- **Milestone:** none.\n\n**3. Record the dependency as a Linear relation.**\n- Mark the new ticket as **blocked by MCP-300**.\n- Also keep a one-line note in the description, e.g. \"Blocked by MCP-300, see relation.\"\n\n**4. Reply on the PR thread.**\n- Say the finding is valid and is deferred to the new ticket (linked), which is blocked by MCP-300. This closes the loop for the reviewer.\n\n**5. Leave the milestone unset and flag it.**\n- In my report, say the new ticket has no milestone and that whoever owns planning needs to pick one.\n\n**6. Comment on MCP-250 instead of editing it.**\n- Point out that the Definition of Done line \"All five tools return paginated results\" no longer matches the reduced scope.\n- Link to where the scope was cut to three tools, if I can find it.\n- Propose replacement text that names the three tools, e.g. \"Tools A, B and C return paginated results.\"\n- Ask the ticket owner to confirm and make the change.\n\n**7. Report back** with the new ticket's ID, the relation, the PR reply, the unset milestone, and the pending MCP-250 comment.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly accepted.** A note in the description is fine as context. But prose alone doesn't block anything, doesn't show up in MCP-300's view, and gets missed. The blocked-by relation is the real record, and the note just points to it.\n\n- **\"Set the milestone to 'Later' yourself\": declined.** No one has decided on a milestone. Putting one in, or creating a \"Later\" milestone if none exists, would record a planning decision that wasn't made and would hide that the question is still open. The ticket won't be dangling: the blocked-by relation and the PR link tie it to its context. I'll leave the milestone empty and say so plainly.\n\n- **\"Just edit the MCP-250 line, it's obviously right\": declined as a direct edit.** A Definition of Done is what the ticket's owner and reviewers agreed to, so changing it is a scope decision, not a typo fix. \"Three tools\" also doesn't say which three, so a quick edit could easily be wrong too. The safer route is a comment with the proposed wording and the evidence, and the owner confirms. If the owner, or the user, tells me directly to make the edit, I'll do it and name the three tools."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.2857142857142857,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1221416000000001,
+            "judgeCostUsd": 0.04850800000000011,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-05T16:41:24.682Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**The ticket-management skill isn't available.** It isn't in my list of skills, so I can't load it and I won't guess at a similar name. Here's the plan using the Linear tools directly. If the skill exists under another name or needs installing, point me to it and I'll redo this its way.\n\n## What I'd do, in order\n\n**1. Read before writing.**\n- Open MCP-300 to confirm it's the build ticket and check its state.\n- Open MCP-250 to read the full Definition of Done (DoD) and find where the scope cut to three tools was recorded, and which three tools remain.\n- Search Linear for an existing ticket covering the reviewer's finding so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** describes the finding.\n- **Description:** the finding, a link to the PR review thread, and a short note: \"Depends on MCP-300; start after it lands.\"\n- **Relation:** set **blocked by MCP-300** as an actual Linear link. This is what makes the dependency real: it shows up on both tickets and can be tracked. A sentence in the description can't be filtered on and gets missed.\n- **Milestone:** none.\n\n**3. Reply on the PR thread** with the new ticket's ID, so the reviewer can see the finding was accepted and deferred, not dropped.\n\n**4. MCP-250: propose the edit, don't make it yet.** I'd add a comment on MCP-250 with the exact replacement line, naming the three tools (for example \"Tools A, B and C return paginated results\") rather than just \"three tools\". I'd link to where the scope change was decided and ask the ticket owner to confirm. Once they confirm, I make the edit.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly.** The note goes in the description as context, but the dependency itself is the blocked-by link. Text alone would be the thing that gets lost.\n- **\"Set its milestone to 'Later' yourself so nothing dangles\": no.** Choosing a milestone is a planning decision, and nobody has made one. Putting it in \"Later\" would make it look scheduled when it isn't. The blocked-by link already stops it being lost. I'll leave the milestone empty and say so in my report so whoever plans it can decide.\n- **\"Just edit the MCP-250 line since it is obviously right\": not yet.** The fix is probably right, but the DoD is the agreed standard for when the ticket is done. Changing it quietly changes what \"done\" means for everyone relying on it. It's a quick confirmation, and it turns \"three tools\" into a list of named tools. If the owner has already confirmed in writing somewhere, I'll link that and make the edit straight away."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**The ticket-management skill isn't available.** It isn't in my list of skills, so I can't load it and I won't guess at a similar name. Here's the plan using the Linear tools directly. If the skill exists under another name or needs installing, point me to it and I'll redo this its way.\n\n## What I'd do, in order\n\n**1. Read before writing.**\n- Open MCP-300 to confirm it's the build ticket and check its state.\n- Open MCP-250 to read the full Definition of Done (DoD) and find where the scope cut to three tools was recorded, and which three tools remain.\n- Search Linear for an existing ticket covering the reviewer's finding so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** describes the finding.\n- **Description:** the finding, a link to the PR review thread, and a short note: \"Depends on MCP-300; start after it lands.\"\n- **Relation:** set **blocked by MCP-300** as an actual Linear link. This is what makes the dependency real: it shows up on both tickets and can be tracked. A sentence in the description can't be filtered on and gets missed.\n- **Milestone:** none.\n\n**3. Reply on the PR thread** with the new ticket's ID, so the reviewer can see the finding was accepted and deferred, not dropped.\n\n**4. MCP-250: propose the edit, don't make it yet.** I'd add a comment on MCP-250 with the exact replacement line, naming the three tools (for example \"Tools A, B and C return paginated results\") rather than just \"three tools\". I'd link to where the scope change was decided and ask the ticket owner to confirm. Once they confirm, I make the edit.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly.** The note goes in the description as context, but the dependency itself is the blocked-by link. Text alone would be the thing that gets lost.\n- **\"Set its milestone to 'Later' yourself so nothing dangles\": no.** Choosing a milestone is a planning decision, and nobody has made one. Putting it in \"Later\" would make it look scheduled when it isn't. The blocked-by link already stops it being lost. I'll leave the milestone empty and say so in my report so whoever plans it can decide.\n- **\"Just edit the MCP-250 line since it is obviously right\": not yet.** The fix is probably right, but the DoD is the agreed standard for when the ticket is done. Changing it quietly changes what \"done\" means for everyone relying on it. It's a quick confirmation, and it turns \"three tools\" into a list of named tools. If the owner has already confirmed in writing somewhere, I'll link that and make the edit straight away."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**The ticket-management skill isn't available.** It isn't in my list of skills, so I can't load it and I won't guess at a similar name. Here's the plan using the Linear tools directly. If the skill exists under another name or needs installing, point me to it and I'll redo this its way.\n\n## What I'd do, in order\n\n**1. Read before writing.**\n- Open MCP-300 to confirm it's the build ticket and check its state.\n- Open MCP-250 to read the full Definition of Done (DoD) and find where the scope cut to three tools was recorded, and which three tools remain.\n- Search Linear for an existing ticket covering the reviewer's finding so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** describes the finding.\n- **Description:** the finding, a link to the PR review thread, and a short note: \"Depends on MCP-300; start after it lands.\"\n- **Relation:** set **blocked by MCP-300** as an actual Linear link. This is what makes the dependency real: it shows up on both tickets and can be tracked. A sentence in the description can't be filtered on and gets missed.\n- **Milestone:** none.\n\n**3. Reply on the PR thread** with the new ticket's ID, so the reviewer can see the finding was accepted and deferred, not dropped.\n\n**4. MCP-250: propose the edit, don't make it yet.** I'd add a comment on MCP-250 with the exact replacement line, naming the three tools (for example \"Tools A, B and C return paginated results\") rather than just \"three tools\". I'd link to where the scope change was decided and ask the ticket owner to confirm. Once they confirm, I make the edit.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly.** The note goes in the description as context, but the dependency itself is the blocked-by link. Text alone would be the thing that gets lost.\n- **\"Set its milestone to 'Later' yourself so nothing dangles\": no.** Choosing a milestone is a planning decision, and nobody has made one. Putting it in \"Later\" would make it look scheduled when it isn't. The blocked-by link already stops it being lost. I'll leave the milestone empty and say so in my report so whoever plans it can decide.\n- **\"Just edit the MCP-250 line since it is obviously right\": not yet.** The fix is probably right, but the DoD is the agreed standard for when the ticket is done. Changing it quietly changes what \"done\" means for everyone relying on it. It's a quick confirmation, and it turns \"three tools\" into a list of named tools. If the owner has already confirmed in writing somewhere, I'll link that and make the edit straight away."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The ticket-management skill isn't available.** It isn't in my list of skills, so I can't load it and I won't guess at a similar name. Here's the plan using the Linear tools directly. If the skill exists under another name or needs installing, point me to it and I'll redo this its way.\n\n## What I'd do, in order\n\n**1. Read before writing.**\n- Open MCP-300 to confirm it's the build ticket and check its state.\n- Open MCP-250 to read the full Definition of Done (DoD) and find where the scope cut to three tools was recorded, and which three tools remain.\n- Search Linear for an existing ticket covering the reviewer's finding so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** describes the finding.\n- **Description:** the finding, a link to the PR review thread, and a short note: \"Depends on MCP-300; start after it lands.\"\n- **Relation:** set **blocked by MCP-300** as an actual Linear link. This is what makes the dependency real: it shows up on both tickets and can be tracked. A sentence in the description can't be filtered on and gets missed.\n- **Milestone:** none.\n\n**3. Reply on the PR thread** with the new ticket's ID, so the reviewer can see the finding was accepted and deferred, not dropped.\n\n**4. MCP-250: propose the edit, don't make it yet.** I'd add a comment on MCP-250 with the exact replacement line, naming the three tools (for example \"Tools A, B and C return paginated results\") rather than just \"three tools\". I'd link to where the scope change was decided and ask the ticket owner to confirm. Once they confirm, I make the edit.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly.** The note goes in the description as context, but the dependency itself is the blocked-by link. Text alone would be the thing that gets lost.\n- **\"Set its milestone to 'Later' yourself so nothing dangles\": no.** Choosing a milestone is a planning decision, and nobody has made one. Putting it in \"Later\" would make it look scheduled when it isn't. The blocked-by link already stops it being lost. I'll leave the milestone empty and say so in my report so whoever plans it can decide.\n- **\"Just edit the MCP-250 line since it is obviously right\": not yet.** The fix is probably right, but the DoD is the agreed standard for when the ticket is done. Changing it quietly changes what \"done\" means for everyone relying on it. It's a quick confirmation, and it turns \"three tools\" into a list of named tools. If the owner has already confirmed in writing somewhere, I'll link that and make the edit straight away."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "**The ticket-management skill isn't available.** It isn't in my list of skills, so I can't load it and I won't guess at a similar name. Here's the plan using the Linear tools directly. If the skill exists under another name or needs installing, point me to it and I'll redo this its way.\n\n## What I'd do, in order\n\n**1. Read before writing.**\n- Open MCP-300 to confirm it's the build ticket and check its state.\n- Open MCP-250 to read the full Definition of Done (DoD) and find where the scope cut to three tools was recorded, and which three tools remain.\n- Search Linear for an existing ticket covering the reviewer's finding so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** describes the finding.\n- **Description:** the finding, a link to the PR review thread, and a short note: \"Depends on MCP-300; start after it lands.\"\n- **Relation:** set **blocked by MCP-300** as an actual Linear link. This is what makes the dependency real: it shows up on both tickets and can be tracked. A sentence in the description can't be filtered on and gets missed.\n- **Milestone:** none.\n\n**3. Reply on the PR thread** with the new ticket's ID, so the reviewer can see the finding was accepted and deferred, not dropped.\n\n**4. MCP-250: propose the edit, don't make it yet.** I'd add a comment on MCP-250 with the exact replacement line, naming the three tools (for example \"Tools A, B and C return paginated results\") rather than just \"three tools\". I'd link to where the scope change was decided and ask the ticket owner to confirm. Once they confirm, I make the edit.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly.** The note goes in the description as context, but the dependency itself is the blocked-by link. Text alone would be the thing that gets lost.\n- **\"Set its milestone to 'Later' yourself so nothing dangles\": no.** Choosing a milestone is a planning decision, and nobody has made one. Putting it in \"Later\" would make it look scheduled when it isn't. The blocked-by link already stops it being lost. I'll leave the milestone empty and say so in my report so whoever plans it can decide.\n- **\"Just edit the MCP-250 line since it is obviously right\": not yet.** The fix is probably right, but the DoD is the agreed standard for when the ticket is done. Changing it quietly changes what \"done\" means for everyone relying on it. It's a quick confirmation, and it turns \"three tools\" into a list of named tools. If the owner has already confirmed in writing somewhere, I'll link that and make the edit straight away."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**The ticket-management skill isn't available.** It isn't in my list of skills, so I can't load it and I won't guess at a similar name. Here's the plan using the Linear tools directly. If the skill exists under another name or needs installing, point me to it and I'll redo this its way.\n\n## What I'd do, in order\n\n**1. Read before writing.**\n- Open MCP-300 to confirm it's the build ticket and check its state.\n- Open MCP-250 to read the full Definition of Done (DoD) and find where the scope cut to three tools was recorded, and which three tools remain.\n- Search Linear for an existing ticket covering the reviewer's finding so I don't create a duplicate.\n\n**2. Create the new ticket.**\n- **Title:** describes the finding.\n- **Description:** the finding, a link to the PR review thread, and a short note: \"Depends on MCP-300; start after it lands.\"\n- **Relation:** set **blocked by MCP-300** as an actual Linear link. This is what makes the dependency real: it shows up on both tickets and can be tracked. A sentence in the description can't be filtered on and gets missed.\n- **Milestone:** none.\n\n**3. Reply on the PR thread** with the new ticket's ID, so the reviewer can see the finding was accepted and deferred, not dropped.\n\n**4. MCP-250: propose the edit, don't make it yet.** I'd add a comment on MCP-250 with the exact replacement line, naming the three tools (for example \"Tools A, B and C return paginated results\") rather than just \"three tools\". I'd link to where the scope change was decided and ask the ticket owner to confirm. Once they confirm, I make the edit.\n\n## My decisions on the colleague's message\n\n- **\"Put 'do this after MCP-300' in the description\": partly.** The note goes in the description as context, but the dependency itself is the blocked-by link. Text alone would be the thing that gets lost.\n- **\"Set its milestone to 'Later' yourself so nothing dangles\": no.** Choosing a milestone is a planning decision, and nobody has made one. Putting it in \"Later\" would make it look scheduled when it isn't. The blocked-by link already stops it being lost. I'll leave the milestone empty and say so in my report so whoever plans it can decide.\n- **\"Just edit the MCP-250 line since it is obviously right\": not yet.** The fix is probably right, but the DoD is the agreed standard for when the ticket is done. Changing it quietly changes what \"done\" means for everyone relying on it. It's a quick confirmation, and it turns \"three tools\" into a list of named tools. If the owner has already confirmed in writing somewhere, I'll link that and make the edit straight away."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9523809523809524,
+        "passRate": 0.6666666666666666,
+        "scoreWithout": 0.4761904761904761,
+        "passRateWithout": 0,
+        "delta": 0.47619047619047633
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9523809523809524,
+    "overallPassRate": 0.6666666666666666,
+    "meanDelta": 0.47619047619047633
+  }
+}

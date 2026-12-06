@@ -169,47 +169,14 @@ spiralling PR review loop — the pokes worked, which is exactly what made the h
 invisible; the cure was making the pr-lifecycle machine's own transitions carry the
 checkpoints.
 
-## Worked instance — ten rounds that a live trigger would have stopped at four
+## Where the rest is
 
-PR #570 (MCP-189) ran ten review rounds and twelve cure commits, four of which introduced
-new defects. Three of those four sat in security hardening the ticket had never asked for;
-one, report-provenance verification, had already been ticketed as sequenced-out and was then
-built into the same PR anyway.
+Two worked instances have their own file. When one applies, read its file in full before you act.
 
-The instructive part is not the count. `pr-lifecycle`'s step-back predicate would have
-fired around round four — *"4 total settled rounds in the epoch"* — and the two-class
-disposition ruling would have homed the adjacent findings from the first round. **Both
-existed. Neither ran, because no tally store was ever built**, so nothing counted and
-non-convergence had no observable surface.
-
-The shepherd then escalated two questions to the owner: how to dispose of the PR, and
-whether the cure-defect pattern signalled a personal reliability problem. Applying this
-gate's **level** axis dissolves both — the first was already answered by standing owner word
-(*fix / reject / merge-and-ticket, never chased*), and the second was a seat-level question
-that had climbed the reliability ladder from observation to identity. Neither was the
-owner's to answer.
-
-Read the failure precisely: **not an absent framework, but an unbuilt instrument and an
-unasked sizing question.** That is the generator this gate exists to catch, and it is why
-the gate runs before the work rather than as a review of it.
-
-## Worked instance — the dependency sweep that became an audit
-
-A dependency-update lane grew, step by defensible step, into a security
-engagement: an audit surfaced advisories, advisories invited exposure
-questions, exposure questions invited import-graph tracing, deployment
-checks and an environment question routed to the owner. The owner's word
-(2026-07-25, verbatim in substance): **"this MCP is a means of putting free
-educational material in the hands of teachers, not preventing terrible
-things — I asked for an update of deps, not an overhaul of settled
-architecture."** The threat model is the product's own, and a defensible
-discovery is not a mandate to keep digging: "update the deps" ends when the
-deps are updated, and anything alarming found outside the ask is stated in
-one sentence and routed, never opened as a lane. The same pricing from the
-other side, 2026-09-02 ("not important enough to spend a cycle on!"): once a
-landing is in reach, a further edit to its records earns a cycle only if it
-changes what a successor would DO — a factual cure yes, a pointer or a
-heading date no.
+| Read | When |
+| --- | --- |
+| [`references/worked-instance-unbuilt-tally.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md) | When a review or other iterative loop has stopped converging, or a seat is about to escalate a question to the owner and you need to test whether it is the owner's to answer. This file holds the worked instance (PR #570) that the gate's level axis and the Domain instances entry on review loops refer to: the step-back predicate and two-class disposition existed but no tally store was built, and two owner escalations that standing word or the seat itself should have answered |
+| [`references/worked-instance-dependency-sweep.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-dependency-sweep.md) | When a lane that began as a bounded ask (an update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether a further edit to a landed record earns a cycle. This file holds the owner's 2026-07-25 and 2026-09-02 words on scope that the scope axis and the instrument-axis owner form in the gate section echo |
 
 ## The success test
 

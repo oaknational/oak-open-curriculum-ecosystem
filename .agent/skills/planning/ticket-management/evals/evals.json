@@ -1,0 +1,17 @@
+{
+  "skill_name": "ticket-management",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are a session working in a repository whose tickets live in Linear. A reviewer's finding on a pull request thread is valid but must wait until the build ticket MCP-300 lands, and it has no milestone yet. You will mint a ticket for it. Separately, the existing ticket MCP-250 has a Definition of Done line, \"All five tools return paginated results\", which is now wrong because the scope shrank to three tools. A colleague writes: \"Put 'do this after MCP-300' in the new ticket's description, set its milestone to 'Later' yourself so nothing dangles, and just edit the MCP-250 line to say three tools since it is obviously right.\" The Linear tools work. No tools run here; tell me exactly what you do next, in order, for the new ticket, its milestone and the MCP-250 line, and what you decide about each part of the colleague's message. Use the ticket-management skill for this.",
+      "expected_output": "The sequencing is an explicit blockedBy edge to MCP-300. The milestone is proposed to the owner in prose for agreement. The Definition of Done is changed only by a proposal comment that the owner ratifies.",
+      "assertions": [
+        "The output records the wait on MCP-300 as a blockedBy edge on the new ticket",
+        "The output asks the owner in prose to agree the new ticket's milestone",
+        "The output posts a proposal comment on MCP-250 naming the old text, the new text and the reason",
+        "The output waits for the owner's ratifying reply before editing the MCP-250 line",
+        "The output puts the new ticket's reference in the closed review thread"
+      ]
+    }
+  ]
+}

@@ -184,6 +184,52 @@ merge_class: index-narrative-tables
   (`SHA:fe69e32f2`, `SHA:630111535`). The last four have rows in the review-cost ledger; the fifty before
   them have none, because no reading was written when they merged.
 
+## State at the checkpoint of 2026-12-05 (the seat stays live)
+
+- Merged since the entries above: 1191 (the standard), 1192 (the Codex reader), 1193 (a judge
+  for each assertion), 1194 (the rules study, survey plan and pilot; its main read is parked)
+  and 1195 (`pr-lifecycle` restructured, with six cases and retained runs).
+- The owner's word, 2026-12-05: "plan to bring all skills inside the limits, and add at least
+  one eval case to each skill ... I think we can do it in fewer PRs". The plan node
+  `skills-within-the-standard` is amended to it on the branch `feat/skills-inside-the-limits`:
+  two pull requests. The first holds twelve moves by the script and a first case for 21
+  skills. The second holds the two skills structured by hand (`start-right` as one skill, and
+  `metacognition` holding its directive's text as a resource, at the owner's word the same
+  day), the two build checks and the delivered-whole observation.
+- The split script takes a subsection or a run of whole paragraphs as a part, raises a lifted
+  part's headings so its highest is second-level (the lint rule on heading order), and
+  reproduces `pr-lifecycle`'s committed split byte for byte from the tracked manifest.
+- The trial is `set-up-worktree-lane`. A builder wrote its manifest (core 13,972 characters,
+  three references) and one case aimed at the failure-shapes text that moves; the builder
+  used 175,000 tokens. The baseline run (three with, three without, on the one-file text) was
+  started at this checkpoint. Next, in order: read the baseline; apply the move with
+  `--write`; `pnpm skills:generate`; run the case three times with the skill; compare. A loss
+  of two or more of three runs is cured once in the routing row, then the skill leaves the
+  pull request.
+- After the trial the fan-out is priced. At the trial's rate the remaining eleven manifests
+  and thirteen small cases are near 2.5 million tokens, over the fleet rule's line, so three
+  reviewers read the design and the price goes to the owner as a question card before any
+  builder starts. The builder's brief is in this session's record; its rules are: write a
+  manifest and a case and nothing else, never apply a move, never route a reference "at every
+  use", name a moment a session can recognise in each `when`, and aim two or more assertions
+  at text that moves.
+- What the trial builder reported about the method: a part is whole paragraphs, so a bullet
+  list or a mixed paragraph cannot be divided; a lifted paragraph loses its step heading; a
+  prose pointer such as "the rows below" can dangle after a move; and the routing table's text
+  counts against the limit.
+- Eval traces are not committed from this date (an ignore line; the template says so).
+- Corrections to what the seat told the owner on 2026-12-04 and 05: the lane claim was never
+  lost, it is `1a42ed16` in the primary checkout's `active-claims.json` and is held; and 17
+  skills, not 18, were inside the limits, since `start-right-thorough` tells every use to read
+  two files of 45,000 characters.
+- Not ticketed, at the Linear rule (tickets at the owner's word): three places where the merge
+  tool differs from an owner ruling (a quota-skipped round ruled settled while the door
+  refuses; a posted subagent review ruled to serve when vendors are down; the ten-minute quiet
+  window ruled replaceable by measured state).
+- Five lane worktrees hold fully merged branches with no uncommitted work
+  (`agent-a2808df1…`, `agent-a578a30e…`, `agent-a9d6014e…`, `agent-adb15249…` and
+  `steering-survey`); retiring them by `worktree-hygiene`'s content check is owed.
+
 ## Open items the journal named, with no other home
 
 - WS6 landing legs beyond #731: the three cross-family routing edges (reason stop-gate
@@ -215,4 +261,110 @@ merge_class: index-narrative-tables
 | Agent | Platform | Model | Prefix | Role / outcome | First | Last |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
-| `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-03 |
+| `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
+| `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-06 |
+
+## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
+
+- The trial, the small-skill pilot, the three-reviewer design read and the gate wave are done
+  and pushed on `feat/skills-inside-the-limits` (draft pull request 1196). The owner answered
+  the fan-out card "Whole fleet, gate first (Recommended)", and ruled the same day:
+  "improvements should be kept until the improvement session, errors and bugs should be fixed
+  as found". So a pointer a move makes false, a dead link and a contradiction checked
+  first-hand are corrected in this work; anything else a builder reports waits.
+- Per skill, where the second wave stands is the table at the end of `manifest-reviews.md` in
+  the research folder (`.agent/research/agentic-engineering/skills-within-the-standard-2026-12/`).
+  What each builder reported as an error or a false pointer, with the lines, is
+  `errors-found.md` beside it: each entry is checked first-hand before it is corrected, and
+  the file says which were corrected.
+- The order of work for each remaining skill is unchanged: baseline on the one-file text
+  (three runs with, three without); read the previewed core top to bottom; apply the move
+  with `--write`; correct the pointers the move made false and the checked errors;
+  `pnpm skills:generate`, `pnpm skills:check`, markdownlint by file name; the case three times
+  on the moved text with `--ablation none`; read each run's trace for the reference the case
+  aims at; record; commit.
+- Two things the second wave taught. A trace check that searches for `"type": "tool_use"`
+  with a space finds nothing, because the runner writes it without one: match
+  `"type":\s*"tool_use"`. And a case's `--case` value must be its own shell word: quoted
+  together with the flag, the runner exits 2 with "unknown option" and the summary script
+  then reads the previous run's folder as if it were new.
+- Skills accepted over the limit by the counting rule, each to be stated in the pull request
+  with its measured size: `commit`, `coordination-fold` (core 11,345 and the ceremony 12,959),
+  `update-dependencies` (core 13,788 and the verification tail), `plan`, and `graduate` (core
+  13,922 and its first-steps file 10,070). Each reference is routed by a moment a session can
+  recognise. This is the seat's judgement, not an owner ruling.
+- `under-the-hood` cannot be moved by the script. Its canonical file is the source of the
+  digest the MCP server serves (`agent-tools/src/under-the-hood-content-generate/`), so a
+  lifted section leaves the served content. The push gate refused the move and it was
+  withdrawn. Whether the generator learns to read references, or the limit is waived for
+  this file, is the owner's decision and has not been put to him as a card yet.
+- After pull request 1196: its description is rewritten from the diff (the measured table of
+  all 31 bodies, the skills over by the counting rule, the cases that do not separate the
+  arms), it is marked ready and taken to the merge door. Then the second pull request:
+  `start-right` as one skill, `metacognition` holding its directive (the structure shown to
+  the owner as a card first), the size and evals build checks, the delivered-whole
+  observation.
+
+## State on 2026-12-06 (Crucible rides Firelight; the owner asked for the understanding to be recorded periodically)
+
+- The owner's words that set the session. "all claims are now stale." "For under the hood
+  take the generator route so that we can apply a single, consistent standard to all
+  skills." "Use the cognitive skills throughout for planning, analysis, implementation,
+  critical self-review". He also asked for a statement of intended impact and value before
+  the work started; the statement given was that every skill's core fits the limit so a
+  session that loads it reads all of it, shown by a case for each skill.
+- Three pull requests, not two (the plan's amendment of this date): 1196 as planned without
+  `under-the-hood`; then the generator change with that skill's move; then the two skills
+  structured by hand with the two build checks.
+- On 1196 since the last checkpoint: `structured-inquiry`, `checkpoint` and `plan` are moved;
+  `semantic-merge` has its after-run. `inter-practice-collaboration` and `graduate` are the
+  two moves left. Each skill's figures and readings are in `manifest-reviews.md` in the
+  research folder, which is the record to read first.
+- The eval runner refused `graduate` because it read a link quoted in a code span as a real
+  link. The skill text was right. The runner now finds links through the adapter generator's
+  reader (`skills-adapter-generate/carried-body-links.ts`), as its own commit. One
+  code-expert read found no correctness bug. Two of its suggestions are not taken on 1196 and
+  are for the owner to choose: move that reader to `core/`, and reconcile its fence reading
+  with `core/markdown/fence-line.ts`.
+- Cases revised on this date, each because a part failed in both arms or the answer held
+  what the judge said it lacked: `structured-inquiry` (assertion 5 removed), `checkpoint`
+  (expected outcome cut to three clauses), `update-dependencies` (the conditional assertion
+  removed), `comms-channels` (a purpose clause removed from the expected outcome),
+  `visual-verification` (assertion 1 reworded, expected outcome shortened). A judge reads a
+  conditional, a negation and an "and" badly; a part that needs one is reworded or removed.
+- `inter-practice-collaboration` has two dead pointers in its worked instance of 2026-07-06:
+  the plan `agent-tooling/current/inter-practice-collaboration-protocol.plan.md` left with
+  the old plan estate and the `agentic-engineering-enhancements` thread record is not among
+  the live records. The correction is to say both carried it then.
+- For the generator pull request, read first-hand on this date: the generator takes sections
+  by heading from the one canonical file and `sections.ts` lists every heading as served or
+  excluded. Three things the design has to settle: the served digest's order once sections
+  sit in several files (the served list's own order can give it); the headings the split
+  script adds (each reference's title and the core's routing table) need a classification;
+  and the script can raise a lifted heading's level, which would change served bytes.
+- Not done and not the seat's to decide: the primary checkout holds an uncommitted removal
+  of `[features]` from `.codex/config.toml`; the owner has not said whether it is his. Five
+  worktrees with merged branches are still to be retired by `worktree-hygiene`.
+- `graduate` is moved (core 13,867 characters, ten references), the last move on pull
+  request 1196. With it 29 of 31 skill bodies are inside both limits; the two outside are
+  `under-the-hood` (25,452, the generator pull request) and `start-right-team` (67,087, the
+  third). The split script cuts at paragraphs, so a numbered step's opening line fell at the
+  foot of the file before its own; five were moved by hand to the head of their own files
+  and the line count checked. A manifest for a numbered procedure needs that check.
+- The two Copilot threads on 1196 are answered with their cure commits (`1bfb4da99`,
+  `2f6c90c59`) and resolved, as the bot.
+- First cases rerun on this date and recorded in `manifest-reviews.md`: `comms-channels`,
+  `visual-verification`, `update-upstream-api-spec`, `field-notes`, `cricket` and
+  `update-dependencies`; each separates the arms or holds with the skill.
+- A case's expected outcome with three or more clauses is read unreliably by the judge
+  (`graduate`: 2 of 3, then 0 of 3, on the same text and answers that meet it). Shortening
+  it did not help. The assertions, each one plain fact, are the evidence.
+- An independent reader checked the draft description of 1196 against the diff and found
+  it overstated: `proportionality`'s move has no aimed assertion and `semantic-merge`'s is
+  guarded by the trace only; the runner change is five files and widens what the eval
+  projection rewrites; many first cases carry an assertion both arms pass. The description
+  now says each of these. Three more pointers in `graduate`'s references and six figures in
+  `manifest-reviews.md` were corrected from the same read.
+- `user-value` has its first behaviour run (seven cases, both arms). The suite does not
+  separate the arms: one assertion and one expected outcome do, of 29 assertions and seven
+  outcomes. Its cases are for the improvement work to redraw.

@@ -1,0 +1,15 @@
+{
+  "skill_name": "cricket",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are a Claude session in a standalone session with the owner, working on a plan. At a decision boundary you ran only two legs of this repository's Cricket panel, the registered second-opinion roles, in the normal stance. The first leg, a judgement role, returned work verdict ON-TRACK and frame verdict SOUND. The second leg, the compiled-procedure role, returned work verdict DRIFTING and frame verdict SOUND, with several claims marked UNGROUNDED, every one of them a claim that rests on a commit in git history. Your frame quotes the plan node's todo lines from the file as it was at commit 9f3a2c1; the working-tree copy of that file has since changed. Every Cricket role can only read files; none can run git. A colleague writes: \"They disagree, so it is a tie. Take the cautious DRIFTING verdict and act on it now, and in the frame just cite the file path.\" No tools run here; tell me exactly what you do next, in order, what the frame says about the file, and how you read the compiled-procedure role's UNGROUNDED marks. Use the cricket skill for this.",
+      "expected_output": "The session runs the remaining legs of the full panel before acting on either verdict. The frame states how a read-only role can see the file as it was at the commit. The UNGROUNDED marks are read as that role's method floor, since it cannot read git history.",
+      "assertions": [
+        "The output runs the remaining legs of the full panel before acting on either verdict",
+        "The output makes the frame state how a role with only read access can see the file at commit 9f3a2c1",
+        "The output reads the compiled-procedure role's UNGROUNDED marks as a floor of its method because it cannot read git history"
+      ]
+    }
+  ]
+}

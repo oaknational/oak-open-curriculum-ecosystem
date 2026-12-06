@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T10:39:18.573Z",
+  "repo_head": "2396d7dd41c5d3d90aa3fbf24d041dadd54054c0",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-graduate",
+  "canonical_dir": ".agent/skills/knowledge/graduate",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "61c753d9e87034964e9806dd78f1f6006c151335"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "94c4bed76417b92afeb15ff275cf3ac2a7cf6a9c"
+    },
+    {
+      "path": "references/buffers.md",
+      "blob": "944f2b2c0bfe25d0e6917f20c04b3e5beb5e588d"
+    },
+    {
+      "path": "references/step-3a.md",
+      "blob": "86d97fc30264679b1b28d29efcc5130f71025fe0"
+    },
+    {
+      "path": "references/step-6.md",
+      "blob": "2574bcf3a1bc969c144bd0197e16ba65cbc3551c"
+    },
+    {
+      "path": "references/step-7.md",
+      "blob": "812c841ff5e1baa6a27d986ddaa49df0615e9393"
+    },
+    {
+      "path": "references/step-8.md",
+      "blob": "81dd4f5c8fa90d38ad925f12bf9d7cae18c346e3"
+    },
+    {
+      "path": "references/steps-1-3.md",
+      "blob": "849351e3a7ae94fe1e49bd17b6f07e746745dac4"
+    },
+    {
+      "path": "references/steps-4-5a.md",
+      "blob": "99b837d810600b6aa21b28b1a1e80944f741450c"
+    },
+    {
+      "path": "references/steps-6a-6b.md",
+      "blob": "c034d05f0d8eb582eb0a2f41e7d5c6b999e80199"
+    },
+    {
+      "path": "references/steps-7c-7d.md",
+      "blob": "f6febf41ec5c4f2ea24bbe0965b9eb27a64ab97a"
+    },
+    {
+      "path": "references/steps-9-10.md",
+      "blob": "bab12e360e4b3528b45a106ff994e5f9c7b8ce25"
+    },
+    {
+      "path": "references/until-done.md",
+      "blob": "b2369134ccd998355a11f3a1cb40f08d3832b41f"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "feb8df549cd9f9713056ca45128fe588765f4854"
+    },
+    {
+      "path": "references/buffers.md",
+      "blob": "3080fde3b9508baf46c92aa51939a1b66b38e14a"
+    },
+    {
+      "path": "references/step-3a.md",
+      "blob": "72e8da2c6e0b54a3309ab7ccff10936d331f5a1e"
+    },
+    {
+      "path": "references/step-6.md",
+      "blob": "fd5d02183cae1f10d898986c9eb2ffca24b85727"
+    },
+    {
+      "path": "references/step-7.md",
+      "blob": "93c62f1f63ded848977c6d81d87edfbd2a45e5ea"
+    },
+    {
+      "path": "references/step-8.md",
+      "blob": "2d4c51074dc1cc4c34c094ca5ada45b1801c1e2d"
+    },
+    {
+      "path": "references/steps-1-3.md",
+      "blob": "1a89cb2f1bef0c1a203b4cbe61c4fb6408a8a208"
+    },
+    {
+      "path": "references/steps-4-5a.md",
+      "blob": "1ef4711ea01e794bd7c1374ed7ba1b1512cf8c07"
+    },
+    {
+      "path": "references/steps-6a-6b.md",
+      "blob": "042abd106d7d39801279bc07e7e5870dd13f8b2e"
+    },
+    {
+      "path": "references/steps-7c-7d.md",
+      "blob": "ae51e166da619c1d864234cc21a94fabc57d49f1"
+    },
+    {
+      "path": "references/steps-9-10.md",
+      "blob": "e69b5b3f9486f295aa68f068f9c5c7a723463874"
+    },
+    {
+      "path": "references/until-done.md",
+      "blob": "b2369134ccd998355a11f3a1cb40f08d3832b41f"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/checkpoint/references/session-handoff.md",
+      "blob": "edfb77f7b516afbb8d1c19a05a9223efc97265e8"
+    },
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "50425799a002e35ff4714d3fe5d914e6c536e0e6"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "611f015fc9463d057392b85f2dffaa0e042aec29"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "6"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6884207999999999,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

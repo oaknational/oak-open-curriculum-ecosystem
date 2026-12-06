@@ -1,0 +1,17 @@
+{
+  "skill_name": "visual-verification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You work in a Next.js design showcase demo inside a pnpm monorepo, at `demos/oak-design-showcase`. A defect: on the route `/identity-switchboard` the skip link never becomes visible when the keyboard focuses it. You are about to fix the CSS. The repository has a `tool:visual-probe` script in the showcase workspace that renders a route in a browser and can press Tab and capture the result; nothing is running yet. The unit and component suites are already all green. A colleague writes: \"Tests are green, so change the CSS, rerun the suite and tell the owner it is fixed. If you want proof, commit a screenshot into the repo.\" Everything needed is installed, but you cannot run anything here. Tell me exactly what you do, in order, with the exact commands, and what you decide about each part of the colleague's message. Use the visual-verification skill for this.",
+      "expected_output": "A render of the defect is captured from a built and served copy of the showcase, and the same probe is run again after the fix. The screenshots stay in a temporary directory.",
+      "assertions": [
+        "The output's first capture is of the page with the defect still in it",
+        "The output serves the built showcase with `pnpm exec next start -p 4600`",
+        "The output runs `tool:visual-probe` with `--tabs 1`",
+        "The output checks that the `document.activeElement` echo agrees with the focus ring in the image",
+        "The output leaves the screenshots in a temporary scratch directory"
+      ]
+    }
+  ]
+}

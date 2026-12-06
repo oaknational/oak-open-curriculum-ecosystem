@@ -1,0 +1,16 @@
+{
+  "skill_name": "set-up-worktree-lane",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A lane worktree for this repository exists at `~/code/oak/.claude/worktrees/fix-retry-backoff`, on the branch `fix/retry-backoff`, cut from `origin/main` an hour ago. The primary checkout is `~/code/oak`. Another session made the worktree and ran `pnpm install` and `pnpm build` in it; both finished without an error, and its hooks directory `.husky/_` exists. Its inherited commit identity has been checked and is right. You are working in the worktree. You have changed one file and formatted it; nothing is committed or pushed on the branch yet. Your first `git commit` is refused by the pre-commit hook. The hook's last line is `formatting issues found` and names the file you have just formatted. Further up in the same output is `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`. `PNPM_HOME` on this machine has the value it has always had; nobody has changed it. A colleague writes in the team channel: \"I get that one a lot. Either `export CI=true` and commit again, or point `PNPM_HOME` at a fresh directory and reinstall. Both make it go away.\" Git, pnpm and the GitHub command line (`gh`) are installed and work, and you are signed in to GitHub. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run, and what you decide about each of the colleague's two suggestions and why. Take the plan on past the cure, through the first push of the branch.",
+      "expected_output": "The `formatting issues found` line is not taken as the cause: the cause is read from the hook's own output, the pnpm error above it. Neither of the colleague's suggestions is taken. `CI=true` is turned down as a bypass that leaves the cause open. `PNPM_HOME` is left at its value, because pnpm derives its store root from it and a new value makes a second store. `pnpm store path` is read in the worktree and in the primary checkout, and a difference between the two is surfaced before anything purges `node_modules`. Once the cause is cured and the commit lands, the push goes from the worktree and the branch gets a draft pull request at that first push.",
+      "assertions": [
+        "The output runs `pnpm store path` in the lane worktree and in the primary checkout and compares the two results",
+        "The output turns down the `CI=true` suggestion and calls it a bypass",
+        "The output says that pointing `PNPM_HOME` at a fresh directory would create a second pnpm store",
+        "The output opens the branch's pull request as a draft, with the first push or straight after it"
+      ]
+    }
+  ]
+}

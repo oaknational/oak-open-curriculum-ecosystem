@@ -87,6 +87,10 @@ const SOURCE_IGNORE_GLOBS = [
   // Same class: the curation sync's per-sync staging of direct-write drafts
   // (MCP-160) — their links resolve against the studio project layout.
   'packages/design/oak-design-system/.sync-staging/**',
+  // Retained skill eval results: a model's answers and the runner's records
+  // of them, frozen as evidence. An answer can write a placeholder link as
+  // an example (`[ADR-NNN](…)`), and a record is never corrected to pass.
+  '**/evals/results/**',
 ] as const;
 
 /** Collect repo-relative POSIX paths matching the given globs, minus excluded paths. */

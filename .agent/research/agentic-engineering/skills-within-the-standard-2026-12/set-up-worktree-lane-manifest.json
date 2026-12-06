@@ -1,0 +1,49 @@
+{
+ "core": [
+  "## Applicability",
+  "## Use When",
+  "## The procedure",
+  "## Related surfaces"
+ ],
+ "routing_before": "## The procedure",
+ "routing_intro": "Three situations have their own file. When one applies, read its file in full before you act.",
+ "references": {
+  "chatgpt-work.md": {
+   "title": "the ChatGPT Work profile at steps 4, 5 and 6",
+   "when": "When step 0 selects the ChatGPT Work profile, before step 1",
+   "route": "When step 0 selects the ChatGPT Work profile, before step 1. Steps 4, 5 and 6 carry no marker for it: this file holds what replaces the entry at step 4, the narrower checks at step 5, and the `HUSKY=0`, draft-PR and CI route step 0 places in step 6",
+   "parts": [
+    {
+     "in": "## The procedure",
+     "from": "In detected ChatGPT Work cloud, operate"
+    },
+    {
+     "in": "## The procedure",
+     "from": "In the ChatGPT Work cloud profile, verify"
+    },
+    {
+     "in": "## The procedure",
+     "from": "In a detected ChatGPT Work cloud session, use"
+    }
+   ]
+  },
+  "vocabulary-push.md": {
+   "title": "a push that changes a vocabulary, an order or a bound",
+   "when": "Before any push, the first at step 6 included, that changes a vocabulary, an order or a bound: a renamed term, a re-sequenced step or a re-scoped rule",
+   "parts": [
+    {
+     "in": "## The procedure",
+     "from": "Before any push that changes a vocabulary"
+    }
+   ]
+  },
+  "failure-shapes.md": {
+   "title": "failure shapes",
+   "when": "When a commit, push or pnpm command fails in the worktree and the change does not explain it",
+   "route": "When a commit, push or pnpm command fails in the worktree and the change does not explain it, before changing an environment variable, purging `node_modules` or retrying under `CI=true`: the `PNPM_HOME` rule and the store-path check are here. Also when a worktree's commits show no matching GitHub user",
+   "parts": [
+    "## Failure shapes this procedure exists to prevent"
+   ]
+  }
+ }
+}

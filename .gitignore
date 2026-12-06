@@ -140,6 +140,9 @@ logs/
 # .agent/memory/operational/diagnostics/README.md) — tracked so
 # patterns are visible across sessions and machines.
 !.agent/memory/operational/diagnostics/*.log
+# A skill eval run's traces: about 110 KB a run. The answers, grades and
+# manifest beside them are tracked; traces committed before 2026-12-05 stay.
+.agent/skills/**/evals/results/*/traces/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

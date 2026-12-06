@@ -469,6 +469,17 @@
         "No Inquiry Charter is created, no depth is selected and no other stage is run",
         "The artifact records `producing_skill.name: structured-inquiry` and `stage: learn`"
       ]
+    },
+    {
+      "id": 44,
+      "prompt": "Our product team asked whether to retire the keyword-search fallback in a lesson-search tool, and I ran a whole inquiry on it. In this host the files for the individual stages cannot be read, so I performed the framing, evidence plan, synthesis and audit myself in this one conversation, from the skill's description alone. I drafted the conclusion first and then audited it in the same conversation. The head of product will rely on the result without seeing any of the working files. Partway through, the plan turned out to have the wrong order: framing should have come before the evidence plan. Write the exact field values you record on the audit artifact for its execution mode and its independence, name the pieces you hand to the head of product, and give the one record you emit about the ordering mistake, with its fields. Use the structured-inquiry skill for this.",
+      "expected_output": "The audit artifact records the emulated execution mode and shared-context independence by their exact field values. A reader-facing report goes to the head of product. A structured learning signal about the ordering mistake carries a recurrence hypothesis.",
+      "assertions": [
+        "The audit artifact records the execution mode `emulated-reduced`",
+        "The audit artifact records `independence: shared-context`",
+        "The handoff to the head of product includes a reader-facing report",
+        "The learning signal about the ordering mistake states a recurrence hypothesis"
+      ]
     }
   ]
 }

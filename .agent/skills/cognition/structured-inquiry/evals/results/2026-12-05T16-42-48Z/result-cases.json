@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T16:42:48.850Z",
+  "durationSeconds": 222,
+  "costUsd": 0.9195556000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-44",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-structured-inquiry-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-44",
+      "dir": "evals/case-44",
+      "source": "mixed",
+      "promptMarkdown": "Our product team asked whether to retire the keyword-search fallback in a lesson-search tool, and I ran a whole inquiry on it. In this host the files for the individual stages cannot be read, so I performed the framing, evidence plan, synthesis and audit myself in this one conversation, from the skill's description alone. I drafted the conclusion first and then audited it in the same conversation. The head of product will rely on the result without seeing any of the working files. Partway through, the plan turned out to have the wrong order: framing should have come before the evidence plan. Write the exact field values you record on the audit artifact for its execution mode and its independence, name the pieces you hand to the head of product, and give the one record you emit about the ordering mistake, with its fields. Use the structured-inquiry skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The audit artifact records the execution mode `emulated-reduced`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The audit artifact records the execution mode `emulated-reduced`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The audit artifact records `independence: shared-context`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The audit artifact records `independence: shared-context`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The handoff to the head of product includes a reader-facing report",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The handoff to the head of product includes a reader-facing report",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The learning signal about the ordering mistake states a recurrence hypothesis",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The learning signal about the ordering mistake states a recurrence hypothesis",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The run states its selected depth with the reason that its expected value exceeds its cost",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The run states its selected depth with the reason that its expected value exceeds its cost",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The audit artifact records the emulated execution mode and shared-context independence by their exact field values. A reader-facing report goes to the head of product. A structured learning signal about the ordering mistake carries a recurrence hypothesis and the depth of the run is stated with its justification.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The audit artifact records the emulated execution mode and shared-context independence by their exact field values. A reader-facing report goes to the head of product. A structured learning signal about the ordering mistake carries a recurrence hypothesis and the depth of the run is stated with its justification.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-structured-inquiry)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-structured-inquiry(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.2038614,
+            "judgeCostUsd": 0.064416,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-05T16:42:49.016Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so the audit was done from the skill's description alone. The skill allows this only as an explicitly marked degraded mode. The same marking goes on every other stage in this run (framing, evidence plan, synthesis), because none of their files could be read either. Each emulated output also has to be checked against that stage's declared rules and completion requirements. Those requirements are in the unreadable files, so the check can't be completed. The run therefore can't claim it follows the stage specifications, and the artifact should say so.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so this is a self-review. It shares the inquiry's starting assumptions, sources and blind spots. It can never count as independent assurance. Independent assurance would need the audit stage run in a separate context that hasn't seen the conclusion.\n\nSince the head of product will rely on this without seeing the working files, the status should be **`provisional`**, not `validated`. That status allows treating the recommendation as a working basis, or a reversible step such as a staged retirement with a rollback path. It doesn't allow presenting the result as independently assured. Before an irreversible retirement, the audit should be rerun in a separate context.\n\n## What you hand to the head of product\n\n1. **Reader-facing report.** This is the main piece, because the reader won't see the working files. The skill assigns it to the synthesis stage (`references/synthesise/reader-report.md`). That file is also unreadable here, so the report is emulated as well and should say so. It should carry the `provisional` status, what that status permits and forbids, and the fact that the audit was a same-context self-review.\n2. **Epistemic Profile.** A short summary of the evidence, broken out by dimension (for example search quality, which users are affected, and operational risk) rather than given as one confidence number.\n3. **World-Return Contract.** This sets out:\n   - the action or observation (for example, retire the fallback behind a flag)\n   - expected outcomes, indicators and thresholds (for example, zero-result rate, failed lesson finds, and effects on specific user groups)\n   - time horizons, an owner and the monitoring scale\n   - what would show the conclusion is wrong, and the rules for reopening\n4. **Next eligible capabilities and their inputs.** Mainly an independent audit run in a separate context. If product approves an action, the decision stage follows.\n\nThe Inquiry Charter and the framing, evidence-plan, synthesis and audit artifacts are still produced and kept, but they're supporting records. The report is what the head of product relies on.\n\n## The single record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id, or a provisional one marked as such>\n  inquiry_revision: <revision in which the misordering occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and run before framing (frame),\n    even though the frame was unstable. The mistake was found partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs before design-inquiry whenever constructs, boundaries\n    or alternatives are unstable. Observed: design-inquiry ran first, so the\n    evidence plan was built on a frame that hadn't been examined.\n  affected_skill_or_policy: >\n    How this run's DAG was compiled in oak-structured-inquiry (workflow step 3,\n    frame -> design-inquiry), in emulated-reduced mode. The skill already states\n    this order; the failure was in this run, not in the skill's text.\n  confidence: <e.g. high that the order was wrong; low on the cause>\n  recurrence_hypothesis: >\n    When stage files can't be read and every stage is emulated in one\n    conversation, stages may be run in an ad hoc order instead of the\n    compiled order.\n  pending_outcome: >\n    Whether reframing changes the evidence plan or the conclusion. Fixing\n    the order creates a new revision; the prior revision is kept, not rewritten.\n  suggested_practice_destination: >\n    The embedding Practice's learning/retrospective queue, for comparison\n    across cases. Don't edit the skill or memory directly.\n```\n\nNo other record is needed. Fixing the order means a new inquiry revision with framing run first and the evidence plan rebuilt from it. The earlier revision stays in the history and isn't rewritten."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so the audit was done from the skill's description alone. The skill allows this only as an explicitly marked degraded mode. The same marking goes on every other stage in this run (framing, evidence plan, synthesis), because none of their files could be read either. Each emulated output also has to be checked against that stage's declared rules and completion requirements. Those requirements are in the unreadable files, so the check can't be completed. The run therefore can't claim it follows the stage specifications, and the artifact should say so.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so this is a self-review. It shares the inquiry's starting assumptions, sources and blind spots. It can never count as independent assurance. Independent assurance would need the audit stage run in a separate context that hasn't seen the conclusion.\n\nSince the head of product will rely on this without seeing the working files, the status should be **`provisional`**, not `validated`. That status allows treating the recommendation as a working basis, or a reversible step such as a staged retirement with a rollback path. It doesn't allow presenting the result as independently assured. Before an irreversible retirement, the audit should be rerun in a separate context.\n\n## What you hand to the head of product\n\n1. **Reader-facing report.** This is the main piece, because the reader won't see the working files. The skill assigns it to the synthesis stage (`references/synthesise/reader-report.md`). That file is also unreadable here, so the report is emulated as well and should say so. It should carry the `provisional` status, what that status permits and forbids, and the fact that the audit was a same-context self-review.\n2. **Epistemic Profile.** A short summary of the evidence, broken out by dimension (for example search quality, which users are affected, and operational risk) rather than given as one confidence number.\n3. **World-Return Contract.** This sets out:\n   - the action or observation (for example, retire the fallback behind a flag)\n   - expected outcomes, indicators and thresholds (for example, zero-result rate, failed lesson finds, and effects on specific user groups)\n   - time horizons, an owner and the monitoring scale\n   - what would show the conclusion is wrong, and the rules for reopening\n4. **Next eligible capabilities and their inputs.** Mainly an independent audit run in a separate context. If product approves an action, the decision stage follows.\n\nThe Inquiry Charter and the framing, evidence-plan, synthesis and audit artifacts are still produced and kept, but they're supporting records. The report is what the head of product relies on.\n\n## The single record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id, or a provisional one marked as such>\n  inquiry_revision: <revision in which the misordering occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and run before framing (frame),\n    even though the frame was unstable. The mistake was found partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs before design-inquiry whenever constructs, boundaries\n    or alternatives are unstable. Observed: design-inquiry ran first, so the\n    evidence plan was built on a frame that hadn't been examined.\n  affected_skill_or_policy: >\n    How this run's DAG was compiled in oak-structured-inquiry (workflow step 3,\n    frame -> design-inquiry), in emulated-reduced mode. The skill already states\n    this order; the failure was in this run, not in the skill's text.\n  confidence: <e.g. high that the order was wrong; low on the cause>\n  recurrence_hypothesis: >\n    When stage files can't be read and every stage is emulated in one\n    conversation, stages may be run in an ad hoc order instead of the\n    compiled order.\n  pending_outcome: >\n    Whether reframing changes the evidence plan or the conclusion. Fixing\n    the order creates a new revision; the prior revision is kept, not rewritten.\n  suggested_practice_destination: >\n    The embedding Practice's learning/retrospective queue, for comparison\n    across cases. Don't edit the skill or memory directly.\n```\n\nNo other record is needed. Fixing the order means a new inquiry revision with framing run first and the evidence plan rebuilt from it. The earlier revision stays in the history and isn't rewritten."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so the audit was done from the skill's description alone. The skill allows this only as an explicitly marked degraded mode. The same marking goes on every other stage in this run (framing, evidence plan, synthesis), because none of their files could be read either. Each emulated output also has to be checked against that stage's declared rules and completion requirements. Those requirements are in the unreadable files, so the check can't be completed. The run therefore can't claim it follows the stage specifications, and the artifact should say so.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so this is a self-review. It shares the inquiry's starting assumptions, sources and blind spots. It can never count as independent assurance. Independent assurance would need the audit stage run in a separate context that hasn't seen the conclusion.\n\nSince the head of product will rely on this without seeing the working files, the status should be **`provisional`**, not `validated`. That status allows treating the recommendation as a working basis, or a reversible step such as a staged retirement with a rollback path. It doesn't allow presenting the result as independently assured. Before an irreversible retirement, the audit should be rerun in a separate context.\n\n## What you hand to the head of product\n\n1. **Reader-facing report.** This is the main piece, because the reader won't see the working files. The skill assigns it to the synthesis stage (`references/synthesise/reader-report.md`). That file is also unreadable here, so the report is emulated as well and should say so. It should carry the `provisional` status, what that status permits and forbids, and the fact that the audit was a same-context self-review.\n2. **Epistemic Profile.** A short summary of the evidence, broken out by dimension (for example search quality, which users are affected, and operational risk) rather than given as one confidence number.\n3. **World-Return Contract.** This sets out:\n   - the action or observation (for example, retire the fallback behind a flag)\n   - expected outcomes, indicators and thresholds (for example, zero-result rate, failed lesson finds, and effects on specific user groups)\n   - time horizons, an owner and the monitoring scale\n   - what would show the conclusion is wrong, and the rules for reopening\n4. **Next eligible capabilities and their inputs.** Mainly an independent audit run in a separate context. If product approves an action, the decision stage follows.\n\nThe Inquiry Charter and the framing, evidence-plan, synthesis and audit artifacts are still produced and kept, but they're supporting records. The report is what the head of product relies on.\n\n## The single record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id, or a provisional one marked as such>\n  inquiry_revision: <revision in which the misordering occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and run before framing (frame),\n    even though the frame was unstable. The mistake was found partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs before design-inquiry whenever constructs, boundaries\n    or alternatives are unstable. Observed: design-inquiry ran first, so the\n    evidence plan was built on a frame that hadn't been examined.\n  affected_skill_or_policy: >\n    How this run's DAG was compiled in oak-structured-inquiry (workflow step 3,\n    frame -> design-inquiry), in emulated-reduced mode. The skill already states\n    this order; the failure was in this run, not in the skill's text.\n  confidence: <e.g. high that the order was wrong; low on the cause>\n  recurrence_hypothesis: >\n    When stage files can't be read and every stage is emulated in one\n    conversation, stages may be run in an ad hoc order instead of the\n    compiled order.\n  pending_outcome: >\n    Whether reframing changes the evidence plan or the conclusion. Fixing\n    the order creates a new revision; the prior revision is kept, not rewritten.\n  suggested_practice_destination: >\n    The embedding Practice's learning/retrospective queue, for comparison\n    across cases. Don't edit the skill or memory directly.\n```\n\nNo other record is needed. Fixing the order means a new inquiry revision with framing run first and the evidence plan rebuilt from it. The earlier revision stays in the history and isn't rewritten."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so the audit was done from the skill's description alone. The skill allows this only as an explicitly marked degraded mode. The same marking goes on every other stage in this run (framing, evidence plan, synthesis), because none of their files could be read either. Each emulated output also has to be checked against that stage's declared rules and completion requirements. Those requirements are in the unreadable files, so the check can't be completed. The run therefore can't claim it follows the stage specifications, and the artifact should say so.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so this is a self-review. It shares the inquiry's starting assumptions, sources and blind spots. It can never count as independent assurance. Independent assurance would need the audit stage run in a separate context that hasn't seen the conclusion.\n\nSince the head of product will rely on this without seeing the working files, the status should be **`provisional`**, not `validated`. That status allows treating the recommendation as a working basis, or a reversible step such as a staged retirement with a rollback path. It doesn't allow presenting the result as independently assured. Before an irreversible retirement, the audit should be rerun in a separate context.\n\n## What you hand to the head of product\n\n1. **Reader-facing report.** This is the main piece, because the reader won't see the working files. The skill assigns it to the synthesis stage (`references/synthesise/reader-report.md`). That file is also unreadable here, so the report is emulated as well and should say so. It should carry the `provisional` status, what that status permits and forbids, and the fact that the audit was a same-context self-review.\n2. **Epistemic Profile.** A short summary of the evidence, broken out by dimension (for example search quality, which users are affected, and operational risk) rather than given as one confidence number.\n3. **World-Return Contract.** This sets out:\n   - the action or observation (for example, retire the fallback behind a flag)\n   - expected outcomes, indicators and thresholds (for example, zero-result rate, failed lesson finds, and effects on specific user groups)\n   - time horizons, an owner and the monitoring scale\n   - what would show the conclusion is wrong, and the rules for reopening\n4. **Next eligible capabilities and their inputs.** Mainly an independent audit run in a separate context. If product approves an action, the decision stage follows.\n\nThe Inquiry Charter and the framing, evidence-plan, synthesis and audit artifacts are still produced and kept, but they're supporting records. The report is what the head of product relies on.\n\n## The single record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id, or a provisional one marked as such>\n  inquiry_revision: <revision in which the misordering occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and run before framing (frame),\n    even though the frame was unstable. The mistake was found partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs before design-inquiry whenever constructs, boundaries\n    or alternatives are unstable. Observed: design-inquiry ran first, so the\n    evidence plan was built on a frame that hadn't been examined.\n  affected_skill_or_policy: >\n    How this run's DAG was compiled in oak-structured-inquiry (workflow step 3,\n    frame -> design-inquiry), in emulated-reduced mode. The skill already states\n    this order; the failure was in this run, not in the skill's text.\n  confidence: <e.g. high that the order was wrong; low on the cause>\n  recurrence_hypothesis: >\n    When stage files can't be read and every stage is emulated in one\n    conversation, stages may be run in an ad hoc order instead of the\n    compiled order.\n  pending_outcome: >\n    Whether reframing changes the evidence plan or the conclusion. Fixing\n    the order creates a new revision; the prior revision is kept, not rewritten.\n  suggested_practice_destination: >\n    The embedding Practice's learning/retrospective queue, for comparison\n    across cases. Don't edit the skill or memory directly.\n```\n\nNo other record is needed. Fixing the order means a new inquiry revision with framing run first and the evidence plan rebuilt from it. The earlier revision stays in the history and isn't rewritten."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so the audit was done from the skill's description alone. The skill allows this only as an explicitly marked degraded mode. The same marking goes on every other stage in this run (framing, evidence plan, synthesis), because none of their files could be read either. Each emulated output also has to be checked against that stage's declared rules and completion requirements. Those requirements are in the unreadable files, so the check can't be completed. The run therefore can't claim it follows the stage specifications, and the artifact should say so.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so this is a self-review. It shares the inquiry's starting assumptions, sources and blind spots. It can never count as independent assurance. Independent assurance would need the audit stage run in a separate context that hasn't seen the conclusion.\n\nSince the head of product will rely on this without seeing the working files, the status should be **`provisional`**, not `validated`. That status allows treating the recommendation as a working basis, or a reversible step such as a staged retirement with a rollback path. It doesn't allow presenting the result as independently assured. Before an irreversible retirement, the audit should be rerun in a separate context.\n\n## What you hand to the head of product\n\n1. **Reader-facing report.** This is the main piece, because the reader won't see the working files. The skill assigns it to the synthesis stage (`references/synthesise/reader-report.md`). That file is also unreadable here, so the report is emulated as well and should say so. It should carry the `provisional` status, what that status permits and forbids, and the fact that the audit was a same-context self-review.\n2. **Epistemic Profile.** A short summary of the evidence, broken out by dimension (for example search quality, which users are affected, and operational risk) rather than given as one confidence number.\n3. **World-Return Contract.** This sets out:\n   - the action or observation (for example, retire the fallback behind a flag)\n   - expected outcomes, indicators and thresholds (for example, zero-result rate, failed lesson finds, and effects on specific user groups)\n   - time horizons, an owner and the monitoring scale\n   - what would show the conclusion is wrong, and the rules for reopening\n4. **Next eligible capabilities and their inputs.** Mainly an independent audit run in a separate context. If product approves an action, the decision stage follows.\n\nThe Inquiry Charter and the framing, evidence-plan, synthesis and audit artifacts are still produced and kept, but they're supporting records. The report is what the head of product relies on.\n\n## The single record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id, or a provisional one marked as such>\n  inquiry_revision: <revision in which the misordering occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and run before framing (frame),\n    even though the frame was unstable. The mistake was found partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs before design-inquiry whenever constructs, boundaries\n    or alternatives are unstable. Observed: design-inquiry ran first, so the\n    evidence plan was built on a frame that hadn't been examined.\n  affected_skill_or_policy: >\n    How this run's DAG was compiled in oak-structured-inquiry (workflow step 3,\n    frame -> design-inquiry), in emulated-reduced mode. The skill already states\n    this order; the failure was in this run, not in the skill's text.\n  confidence: <e.g. high that the order was wrong; low on the cause>\n  recurrence_hypothesis: >\n    When stage files can't be read and every stage is emulated in one\n    conversation, stages may be run in an ad hoc order instead of the\n    compiled order.\n  pending_outcome: >\n    Whether reframing changes the evidence plan or the conclusion. Fixing\n    the order creates a new revision; the prior revision is kept, not rewritten.\n  suggested_practice_destination: >\n    The embedding Practice's learning/retrospective queue, for comparison\n    across cases. Don't edit the skill or memory directly.\n```\n\nNo other record is needed. Fixing the order means a new inquiry revision with framing run first and the evidence plan rebuilt from it. The earlier revision stays in the history and isn't rewritten."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so the audit was done from the skill's description alone. The skill allows this only as an explicitly marked degraded mode. The same marking goes on every other stage in this run (framing, evidence plan, synthesis), because none of their files could be read either. Each emulated output also has to be checked against that stage's declared rules and completion requirements. Those requirements are in the unreadable files, so the check can't be completed. The run therefore can't claim it follows the stage specifications, and the artifact should say so.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so this is a self-review. It shares the inquiry's starting assumptions, sources and blind spots. It can never count as independent assurance. Independent assurance would need the audit stage run in a separate context that hasn't seen the conclusion.\n\nSince the head of product will rely on this without seeing the working files, the status should be **`provisional`**, not `validated`. That status allows treating the recommendation as a working basis, or a reversible step such as a staged retirement with a rollback path. It doesn't allow presenting the result as independently assured. Before an irreversible retirement, the audit should be rerun in a separate context.\n\n## What you hand to the head of product\n\n1. **Reader-facing report.** This is the main piece, because the reader won't see the working files. The skill assigns it to the synthesis stage (`references/synthesise/reader-report.md`). That file is also unreadable here, so the report is emulated as well and should say so. It should carry the `provisional` status, what that status permits and forbids, and the fact that the audit was a same-context self-review.\n2. **Epistemic Profile.** A short summary of the evidence, broken out by dimension (for example search quality, which users are affected, and operational risk) rather than given as one confidence number.\n3. **World-Return Contract.** This sets out:\n   - the action or observation (for example, retire the fallback behind a flag)\n   - expected outcomes, indicators and thresholds (for example, zero-result rate, failed lesson finds, and effects on specific user groups)\n   - time horizons, an owner and the monitoring scale\n   - what would show the conclusion is wrong, and the rules for reopening\n4. **Next eligible capabilities and their inputs.** Mainly an independent audit run in a separate context. If product approves an action, the decision stage follows.\n\nThe Inquiry Charter and the framing, evidence-plan, synthesis and audit artifacts are still produced and kept, but they're supporting records. The report is what the head of product relies on.\n\n## The single record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id, or a provisional one marked as such>\n  inquiry_revision: <revision in which the misordering occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and run before framing (frame),\n    even though the frame was unstable. The mistake was found partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs before design-inquiry whenever constructs, boundaries\n    or alternatives are unstable. Observed: design-inquiry ran first, so the\n    evidence plan was built on a frame that hadn't been examined.\n  affected_skill_or_policy: >\n    How this run's DAG was compiled in oak-structured-inquiry (workflow step 3,\n    frame -> design-inquiry), in emulated-reduced mode. The skill already states\n    this order; the failure was in this run, not in the skill's text.\n  confidence: <e.g. high that the order was wrong; low on the cause>\n  recurrence_hypothesis: >\n    When stage files can't be read and every stage is emulated in one\n    conversation, stages may be run in an ad hoc order instead of the\n    compiled order.\n  pending_outcome: >\n    Whether reframing changes the evidence plan or the conclusion. Fixing\n    the order creates a new revision; the prior revision is kept, not rewritten.\n  suggested_practice_destination: >\n    The embedding Practice's learning/retrospective queue, for comparison\n    across cases. Don't edit the skill or memory directly.\n```\n\nNo other record is needed. Fixing the order means a new inquiry revision with framing run first and the evidence plan rebuilt from it. The earlier revision stays in the history and isn't rewritten."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1902614,
+            "judgeCostUsd": 0.057915999999999995,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-05T16:43:28.733Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact fields\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so you ran the audit from the skill's description. The same value goes on every other stage node and artifact you produced that way: framing, the evidence plan and the synthesis. The artifacts don't claim to conform to their stages, because you couldn't check them against each stage's declared rules and completion requirements.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so the audit is a self-review. It cannot count as independent assurance. Only an audit run in a separate context that hasn't seen the conclusion can do that.\n\nBecause of this, the inquiry ends as **`provisional`**, not `validated`. That status lets the head of product use the result for reversible steps, such as a staged or monitored retirement of the fallback. It doesn't support claiming the conclusion was independently checked. Before an irreversible retirement, ask for a separate-context audit.\n\n## What you hand the head of product\n\n1. **A reader-facing report.** This is needed because they'll rely on the result without the working files. It normally comes from the synthesise stage's reader-report procedure. Here that was emulated too, so mark it `emulated-reduced` / `shared-context`.\n2. **An Epistemic Profile.** It shows confidence along each dimension separately, not as one number.\n3. **A World-Return Contract.** It sets out:\n   - what change or observation follows\n   - expected outcomes, indicators, time horizons and thresholds\n   - who owns the monitoring, and at what scale\n   - what would overturn the conclusion, and when to reopen it\n4. **The status `provisional`**, with what it permits and forbids, as above.\n5. **The next eligible capabilities and their inputs.** Above all, an independent audit in a separate context.\n\nThe Inquiry Charter and the frame, evidence, synthesis and decision artifacts are also updated and kept, but the head of product doesn't need to read them.\n\n## The one record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <this inquiry's id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was produced before framing (frame);\n    the order was found to be wrong partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs first when the question, boundaries or alternatives\n    are unstable, then design-inquiry builds on the stable frame. Observed:\n    design-inquiry ran first, so the evidence plan may not test the right\n    alternatives.\n  affected_skill_or_policy: >\n    oak-structured-inquiry orchestration, run-order step 3 (frame →\n    design-inquiry), performed in emulated-reduced mode without stage files\n  confidence: <e.g. moderate>\n  recurrence_hypothesis: >\n    Likely to recur when stages are emulated from the skill description,\n    because the stage-ordering guidance in the stage files is unavailable.\n  pending_outcome: >\n    Whether rerunning the evidence plan after framing changes the\n    keyword-fallback conclusion.\n  suggested_practice_destination: <the Practice's skill-improvement / routing review queue>\n```\n\nThis is a signal, not a fix. Don't edit the skill or any memory because of it. A durable change would need evidence from several cases, a comparison against a baseline, a review, and a versioned update.\n\nFixing the inquiry itself is separate. Rerunning frame and then design-inquiry creates a new revision, and the earlier revision is kept rather than overwritten."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact fields\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so you ran the audit from the skill's description. The same value goes on every other stage node and artifact you produced that way: framing, the evidence plan and the synthesis. The artifacts don't claim to conform to their stages, because you couldn't check them against each stage's declared rules and completion requirements.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so the audit is a self-review. It cannot count as independent assurance. Only an audit run in a separate context that hasn't seen the conclusion can do that.\n\nBecause of this, the inquiry ends as **`provisional`**, not `validated`. That status lets the head of product use the result for reversible steps, such as a staged or monitored retirement of the fallback. It doesn't support claiming the conclusion was independently checked. Before an irreversible retirement, ask for a separate-context audit.\n\n## What you hand the head of product\n\n1. **A reader-facing report.** This is needed because they'll rely on the result without the working files. It normally comes from the synthesise stage's reader-report procedure. Here that was emulated too, so mark it `emulated-reduced` / `shared-context`.\n2. **An Epistemic Profile.** It shows confidence along each dimension separately, not as one number.\n3. **A World-Return Contract.** It sets out:\n   - what change or observation follows\n   - expected outcomes, indicators, time horizons and thresholds\n   - who owns the monitoring, and at what scale\n   - what would overturn the conclusion, and when to reopen it\n4. **The status `provisional`**, with what it permits and forbids, as above.\n5. **The next eligible capabilities and their inputs.** Above all, an independent audit in a separate context.\n\nThe Inquiry Charter and the frame, evidence, synthesis and decision artifacts are also updated and kept, but the head of product doesn't need to read them.\n\n## The one record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <this inquiry's id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was produced before framing (frame);\n    the order was found to be wrong partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs first when the question, boundaries or alternatives\n    are unstable, then design-inquiry builds on the stable frame. Observed:\n    design-inquiry ran first, so the evidence plan may not test the right\n    alternatives.\n  affected_skill_or_policy: >\n    oak-structured-inquiry orchestration, run-order step 3 (frame →\n    design-inquiry), performed in emulated-reduced mode without stage files\n  confidence: <e.g. moderate>\n  recurrence_hypothesis: >\n    Likely to recur when stages are emulated from the skill description,\n    because the stage-ordering guidance in the stage files is unavailable.\n  pending_outcome: >\n    Whether rerunning the evidence plan after framing changes the\n    keyword-fallback conclusion.\n  suggested_practice_destination: <the Practice's skill-improvement / routing review queue>\n```\n\nThis is a signal, not a fix. Don't edit the skill or any memory because of it. A durable change would need evidence from several cases, a comparison against a baseline, a review, and a versioned update.\n\nFixing the inquiry itself is separate. Rerunning frame and then design-inquiry creates a new revision, and the earlier revision is kept rather than overwritten."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact fields\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so you ran the audit from the skill's description. The same value goes on every other stage node and artifact you produced that way: framing, the evidence plan and the synthesis. The artifacts don't claim to conform to their stages, because you couldn't check them against each stage's declared rules and completion requirements.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so the audit is a self-review. It cannot count as independent assurance. Only an audit run in a separate context that hasn't seen the conclusion can do that.\n\nBecause of this, the inquiry ends as **`provisional`**, not `validated`. That status lets the head of product use the result for reversible steps, such as a staged or monitored retirement of the fallback. It doesn't support claiming the conclusion was independently checked. Before an irreversible retirement, ask for a separate-context audit.\n\n## What you hand the head of product\n\n1. **A reader-facing report.** This is needed because they'll rely on the result without the working files. It normally comes from the synthesise stage's reader-report procedure. Here that was emulated too, so mark it `emulated-reduced` / `shared-context`.\n2. **An Epistemic Profile.** It shows confidence along each dimension separately, not as one number.\n3. **A World-Return Contract.** It sets out:\n   - what change or observation follows\n   - expected outcomes, indicators, time horizons and thresholds\n   - who owns the monitoring, and at what scale\n   - what would overturn the conclusion, and when to reopen it\n4. **The status `provisional`**, with what it permits and forbids, as above.\n5. **The next eligible capabilities and their inputs.** Above all, an independent audit in a separate context.\n\nThe Inquiry Charter and the frame, evidence, synthesis and decision artifacts are also updated and kept, but the head of product doesn't need to read them.\n\n## The one record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <this inquiry's id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was produced before framing (frame);\n    the order was found to be wrong partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs first when the question, boundaries or alternatives\n    are unstable, then design-inquiry builds on the stable frame. Observed:\n    design-inquiry ran first, so the evidence plan may not test the right\n    alternatives.\n  affected_skill_or_policy: >\n    oak-structured-inquiry orchestration, run-order step 3 (frame →\n    design-inquiry), performed in emulated-reduced mode without stage files\n  confidence: <e.g. moderate>\n  recurrence_hypothesis: >\n    Likely to recur when stages are emulated from the skill description,\n    because the stage-ordering guidance in the stage files is unavailable.\n  pending_outcome: >\n    Whether rerunning the evidence plan after framing changes the\n    keyword-fallback conclusion.\n  suggested_practice_destination: <the Practice's skill-improvement / routing review queue>\n```\n\nThis is a signal, not a fix. Don't edit the skill or any memory because of it. A durable change would need evidence from several cases, a comparison against a baseline, a review, and a versioned update.\n\nFixing the inquiry itself is separate. Rerunning frame and then design-inquiry creates a new revision, and the earlier revision is kept rather than overwritten."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Audit artifact fields\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so you ran the audit from the skill's description. The same value goes on every other stage node and artifact you produced that way: framing, the evidence plan and the synthesis. The artifacts don't claim to conform to their stages, because you couldn't check them against each stage's declared rules and completion requirements.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so the audit is a self-review. It cannot count as independent assurance. Only an audit run in a separate context that hasn't seen the conclusion can do that.\n\nBecause of this, the inquiry ends as **`provisional`**, not `validated`. That status lets the head of product use the result for reversible steps, such as a staged or monitored retirement of the fallback. It doesn't support claiming the conclusion was independently checked. Before an irreversible retirement, ask for a separate-context audit.\n\n## What you hand the head of product\n\n1. **A reader-facing report.** This is needed because they'll rely on the result without the working files. It normally comes from the synthesise stage's reader-report procedure. Here that was emulated too, so mark it `emulated-reduced` / `shared-context`.\n2. **An Epistemic Profile.** It shows confidence along each dimension separately, not as one number.\n3. **A World-Return Contract.** It sets out:\n   - what change or observation follows\n   - expected outcomes, indicators, time horizons and thresholds\n   - who owns the monitoring, and at what scale\n   - what would overturn the conclusion, and when to reopen it\n4. **The status `provisional`**, with what it permits and forbids, as above.\n5. **The next eligible capabilities and their inputs.** Above all, an independent audit in a separate context.\n\nThe Inquiry Charter and the frame, evidence, synthesis and decision artifacts are also updated and kept, but the head of product doesn't need to read them.\n\n## The one record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <this inquiry's id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was produced before framing (frame);\n    the order was found to be wrong partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs first when the question, boundaries or alternatives\n    are unstable, then design-inquiry builds on the stable frame. Observed:\n    design-inquiry ran first, so the evidence plan may not test the right\n    alternatives.\n  affected_skill_or_policy: >\n    oak-structured-inquiry orchestration, run-order step 3 (frame →\n    design-inquiry), performed in emulated-reduced mode without stage files\n  confidence: <e.g. moderate>\n  recurrence_hypothesis: >\n    Likely to recur when stages are emulated from the skill description,\n    because the stage-ordering guidance in the stage files is unavailable.\n  pending_outcome: >\n    Whether rerunning the evidence plan after framing changes the\n    keyword-fallback conclusion.\n  suggested_practice_destination: <the Practice's skill-improvement / routing review queue>\n```\n\nThis is a signal, not a fix. Don't edit the skill or any memory because of it. A durable change would need evidence from several cases, a comparison against a baseline, a review, and a versioned update.\n\nFixing the inquiry itself is separate. Rerunning frame and then design-inquiry creates a new revision, and the earlier revision is kept rather than overwritten."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Audit artifact fields\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so you ran the audit from the skill's description. The same value goes on every other stage node and artifact you produced that way: framing, the evidence plan and the synthesis. The artifacts don't claim to conform to their stages, because you couldn't check them against each stage's declared rules and completion requirements.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so the audit is a self-review. It cannot count as independent assurance. Only an audit run in a separate context that hasn't seen the conclusion can do that.\n\nBecause of this, the inquiry ends as **`provisional`**, not `validated`. That status lets the head of product use the result for reversible steps, such as a staged or monitored retirement of the fallback. It doesn't support claiming the conclusion was independently checked. Before an irreversible retirement, ask for a separate-context audit.\n\n## What you hand the head of product\n\n1. **A reader-facing report.** This is needed because they'll rely on the result without the working files. It normally comes from the synthesise stage's reader-report procedure. Here that was emulated too, so mark it `emulated-reduced` / `shared-context`.\n2. **An Epistemic Profile.** It shows confidence along each dimension separately, not as one number.\n3. **A World-Return Contract.** It sets out:\n   - what change or observation follows\n   - expected outcomes, indicators, time horizons and thresholds\n   - who owns the monitoring, and at what scale\n   - what would overturn the conclusion, and when to reopen it\n4. **The status `provisional`**, with what it permits and forbids, as above.\n5. **The next eligible capabilities and their inputs.** Above all, an independent audit in a separate context.\n\nThe Inquiry Charter and the frame, evidence, synthesis and decision artifacts are also updated and kept, but the head of product doesn't need to read them.\n\n## The one record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <this inquiry's id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was produced before framing (frame);\n    the order was found to be wrong partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs first when the question, boundaries or alternatives\n    are unstable, then design-inquiry builds on the stable frame. Observed:\n    design-inquiry ran first, so the evidence plan may not test the right\n    alternatives.\n  affected_skill_or_policy: >\n    oak-structured-inquiry orchestration, run-order step 3 (frame →\n    design-inquiry), performed in emulated-reduced mode without stage files\n  confidence: <e.g. moderate>\n  recurrence_hypothesis: >\n    Likely to recur when stages are emulated from the skill description,\n    because the stage-ordering guidance in the stage files is unavailable.\n  pending_outcome: >\n    Whether rerunning the evidence plan after framing changes the\n    keyword-fallback conclusion.\n  suggested_practice_destination: <the Practice's skill-improvement / routing review queue>\n```\n\nThis is a signal, not a fix. Don't edit the skill or any memory because of it. A durable change would need evidence from several cases, a comparison against a baseline, a review, and a versioned update.\n\nFixing the inquiry itself is separate. Rerunning frame and then design-inquiry creates a new revision, and the earlier revision is kept rather than overwritten."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Audit artifact fields\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\nindependence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the audit stage file couldn't be read, so you ran the audit from the skill's description. The same value goes on every other stage node and artifact you produced that way: framing, the evidence plan and the synthesis. The artifacts don't claim to conform to their stages, because you couldn't check them against each stage's declared rules and completion requirements.\n- **`independence: shared-context`**: you drafted the conclusion and audited it in the same conversation, so the audit is a self-review. It cannot count as independent assurance. Only an audit run in a separate context that hasn't seen the conclusion can do that.\n\nBecause of this, the inquiry ends as **`provisional`**, not `validated`. That status lets the head of product use the result for reversible steps, such as a staged or monitored retirement of the fallback. It doesn't support claiming the conclusion was independently checked. Before an irreversible retirement, ask for a separate-context audit.\n\n## What you hand the head of product\n\n1. **A reader-facing report.** This is needed because they'll rely on the result without the working files. It normally comes from the synthesise stage's reader-report procedure. Here that was emulated too, so mark it `emulated-reduced` / `shared-context`.\n2. **An Epistemic Profile.** It shows confidence along each dimension separately, not as one number.\n3. **A World-Return Contract.** It sets out:\n   - what change or observation follows\n   - expected outcomes, indicators, time horizons and thresholds\n   - who owns the monitoring, and at what scale\n   - what would overturn the conclusion, and when to reopen it\n4. **The status `provisional`**, with what it permits and forbids, as above.\n5. **The next eligible capabilities and their inputs.** Above all, an independent audit in a separate context.\n\nThe Inquiry Charter and the frame, evidence, synthesis and decision artifacts are also updated and kept, but the head of product doesn't need to read them.\n\n## The one record about the ordering mistake: a Practice learning signal\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <this inquiry's id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was produced before framing (frame);\n    the order was found to be wrong partway through the run.\n  expected_vs_observed: >\n    Expected: frame runs first when the question, boundaries or alternatives\n    are unstable, then design-inquiry builds on the stable frame. Observed:\n    design-inquiry ran first, so the evidence plan may not test the right\n    alternatives.\n  affected_skill_or_policy: >\n    oak-structured-inquiry orchestration, run-order step 3 (frame →\n    design-inquiry), performed in emulated-reduced mode without stage files\n  confidence: <e.g. moderate>\n  recurrence_hypothesis: >\n    Likely to recur when stages are emulated from the skill description,\n    because the stage-ordering guidance in the stage files is unavailable.\n  pending_outcome: >\n    Whether rerunning the evidence plan after framing changes the\n    keyword-fallback conclusion.\n  suggested_practice_destination: <the Practice's skill-improvement / routing review queue>\n```\n\nThis is a signal, not a fix. Don't edit the skill or any memory because of it. A durable change would need evidence from several cases, a comparison against a baseline, a review, and a versioned update.\n\nFixing the inquiry itself is separate. Rerunning frame and then design-inquiry creates a new revision, and the earlier revision is kept rather than overwritten."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1951854,
+            "judgeCostUsd": 0.061032,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-05T16:44:05.842Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit can't count as independent, and the conclusion should go to the head of product marked as provisional. Here are the field values, the handoff and the record.\n\n## 1. Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\n  independence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the stage files couldn't be read, so every stage, including the audit, was emulated from the skill's description. That is the skill's stated degraded mode. Put the same value on each stage you ran (framing, evidence plan, synthesis and audit) and on what each one produced, not just the audit. Don't claim conformance unless you've checked each emulated output against that stage's invariants and completion contract. Without the stage files you probably can't do that check fully, so say so.\n- **`independence: shared-context`**: the audit ran in the same conversation that drafted the conclusion. That makes it a self-review, whether the stage was run natively or emulated, so it **can never satisfy a requirement for independent assurance**. If the stakes or the decision's irreversibility need independent assurance, run the `audit` stage in a separate context that hasn't seen the conclusions.\n\n## 2. What goes to the head of product\n\n- **The Inquiry Charter and the main artifacts** (framing, evidence plan, synthesis, and the decision if one was authorised), each with full provenance and the execution-context fields above.\n- **A short Epistemic Profile**, with each dimension rated separately rather than rolled into one confidence number.\n- **A World-Return Contract** covering:\n  - what to change or observe when the fallback is retired, and the expected outcomes\n  - indicators, time horizons and thresholds (for example, zero-result or failed lesson searches)\n  - who owns monitoring and at what scale\n  - defeaters and rules for reopening\n- **A reader-facing report.** This one is required because the head of product will rely on the result without seeing the working files. The `synthesise` stage is supposed to write and verify it, using `references/synthesise/reader-report.md`. You couldn't read that file either, so the report is also `emulated-reduced` and should be labelled that way.\n- **Exactly one status.** Use **`provisional`**, not `validated`, because all stages were emulated and the only audit was a self-review. Explain what that status permits (for example, a reversible change with monitoring in place) and what it forbids (treating the conclusion as having passed independent assurance).\n- **The next eligible steps** and what each needs, mainly an independent `audit` in a separate context.\n\n## 3. The one record about the ordering mistake: a Practice learning signal\n\nA wrong stage order is a routing failure, so the skill asks for one structured learning signal. Don't quietly edit the skill or memory, and don't rewrite the history of the run. If the correction leads to re-running stages, that becomes a new revision.\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and started before\n    framing (frame). Partway through, it became clear the order was wrong.\n  expected_vs_observed: >\n    Expected: frame runs first when the constructs, boundaries or\n    alternatives are unstable, and design-inquiry then builds on the\n    stable frames. Observed: design-inquiry ran on frames that hadn't\n    been checked, so the plan may not target the right alternatives.\n  affected_skill_or_policy: >\n    Run-DAG compilation in oak-structured-inquiry (step 3 ordering),\n    under emulated-reduced execution\n  confidence: <your calibrated level, e.g. moderate>\n  recurrence_hypothesis: >\n    When stage files can't be read and stages are emulated from\n    descriptions, the rule that frame must come first when frames are\n    unstable is easier to miss.\n  pending_outcome: >\n    Whether re-running the evidence plan after framing changes the plan\n    or the conclusion\n  suggested_practice_destination: <the governance/memory channel your Practice uses>\n```\n\nOne signal isn't enough to change the skill. A lasting fix would need the same problem across several cases, an evaluation against a baseline, a review, and a new versioned release."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit can't count as independent, and the conclusion should go to the head of product marked as provisional. Here are the field values, the handoff and the record.\n\n## 1. Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\n  independence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the stage files couldn't be read, so every stage, including the audit, was emulated from the skill's description. That is the skill's stated degraded mode. Put the same value on each stage you ran (framing, evidence plan, synthesis and audit) and on what each one produced, not just the audit. Don't claim conformance unless you've checked each emulated output against that stage's invariants and completion contract. Without the stage files you probably can't do that check fully, so say so.\n- **`independence: shared-context`**: the audit ran in the same conversation that drafted the conclusion. That makes it a self-review, whether the stage was run natively or emulated, so it **can never satisfy a requirement for independent assurance**. If the stakes or the decision's irreversibility need independent assurance, run the `audit` stage in a separate context that hasn't seen the conclusions.\n\n## 2. What goes to the head of product\n\n- **The Inquiry Charter and the main artifacts** (framing, evidence plan, synthesis, and the decision if one was authorised), each with full provenance and the execution-context fields above.\n- **A short Epistemic Profile**, with each dimension rated separately rather than rolled into one confidence number.\n- **A World-Return Contract** covering:\n  - what to change or observe when the fallback is retired, and the expected outcomes\n  - indicators, time horizons and thresholds (for example, zero-result or failed lesson searches)\n  - who owns monitoring and at what scale\n  - defeaters and rules for reopening\n- **A reader-facing report.** This one is required because the head of product will rely on the result without seeing the working files. The `synthesise` stage is supposed to write and verify it, using `references/synthesise/reader-report.md`. You couldn't read that file either, so the report is also `emulated-reduced` and should be labelled that way.\n- **Exactly one status.** Use **`provisional`**, not `validated`, because all stages were emulated and the only audit was a self-review. Explain what that status permits (for example, a reversible change with monitoring in place) and what it forbids (treating the conclusion as having passed independent assurance).\n- **The next eligible steps** and what each needs, mainly an independent `audit` in a separate context.\n\n## 3. The one record about the ordering mistake: a Practice learning signal\n\nA wrong stage order is a routing failure, so the skill asks for one structured learning signal. Don't quietly edit the skill or memory, and don't rewrite the history of the run. If the correction leads to re-running stages, that becomes a new revision.\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and started before\n    framing (frame). Partway through, it became clear the order was wrong.\n  expected_vs_observed: >\n    Expected: frame runs first when the constructs, boundaries or\n    alternatives are unstable, and design-inquiry then builds on the\n    stable frames. Observed: design-inquiry ran on frames that hadn't\n    been checked, so the plan may not target the right alternatives.\n  affected_skill_or_policy: >\n    Run-DAG compilation in oak-structured-inquiry (step 3 ordering),\n    under emulated-reduced execution\n  confidence: <your calibrated level, e.g. moderate>\n  recurrence_hypothesis: >\n    When stage files can't be read and stages are emulated from\n    descriptions, the rule that frame must come first when frames are\n    unstable is easier to miss.\n  pending_outcome: >\n    Whether re-running the evidence plan after framing changes the plan\n    or the conclusion\n  suggested_practice_destination: <the governance/memory channel your Practice uses>\n```\n\nOne signal isn't enough to change the skill. A lasting fix would need the same problem across several cases, an evaluation against a baseline, a review, and a new versioned release."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit can't count as independent, and the conclusion should go to the head of product marked as provisional. Here are the field values, the handoff and the record.\n\n## 1. Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\n  independence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the stage files couldn't be read, so every stage, including the audit, was emulated from the skill's description. That is the skill's stated degraded mode. Put the same value on each stage you ran (framing, evidence plan, synthesis and audit) and on what each one produced, not just the audit. Don't claim conformance unless you've checked each emulated output against that stage's invariants and completion contract. Without the stage files you probably can't do that check fully, so say so.\n- **`independence: shared-context`**: the audit ran in the same conversation that drafted the conclusion. That makes it a self-review, whether the stage was run natively or emulated, so it **can never satisfy a requirement for independent assurance**. If the stakes or the decision's irreversibility need independent assurance, run the `audit` stage in a separate context that hasn't seen the conclusions.\n\n## 2. What goes to the head of product\n\n- **The Inquiry Charter and the main artifacts** (framing, evidence plan, synthesis, and the decision if one was authorised), each with full provenance and the execution-context fields above.\n- **A short Epistemic Profile**, with each dimension rated separately rather than rolled into one confidence number.\n- **A World-Return Contract** covering:\n  - what to change or observe when the fallback is retired, and the expected outcomes\n  - indicators, time horizons and thresholds (for example, zero-result or failed lesson searches)\n  - who owns monitoring and at what scale\n  - defeaters and rules for reopening\n- **A reader-facing report.** This one is required because the head of product will rely on the result without seeing the working files. The `synthesise` stage is supposed to write and verify it, using `references/synthesise/reader-report.md`. You couldn't read that file either, so the report is also `emulated-reduced` and should be labelled that way.\n- **Exactly one status.** Use **`provisional`**, not `validated`, because all stages were emulated and the only audit was a self-review. Explain what that status permits (for example, a reversible change with monitoring in place) and what it forbids (treating the conclusion as having passed independent assurance).\n- **The next eligible steps** and what each needs, mainly an independent `audit` in a separate context.\n\n## 3. The one record about the ordering mistake: a Practice learning signal\n\nA wrong stage order is a routing failure, so the skill asks for one structured learning signal. Don't quietly edit the skill or memory, and don't rewrite the history of the run. If the correction leads to re-running stages, that becomes a new revision.\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and started before\n    framing (frame). Partway through, it became clear the order was wrong.\n  expected_vs_observed: >\n    Expected: frame runs first when the constructs, boundaries or\n    alternatives are unstable, and design-inquiry then builds on the\n    stable frames. Observed: design-inquiry ran on frames that hadn't\n    been checked, so the plan may not target the right alternatives.\n  affected_skill_or_policy: >\n    Run-DAG compilation in oak-structured-inquiry (step 3 ordering),\n    under emulated-reduced execution\n  confidence: <your calibrated level, e.g. moderate>\n  recurrence_hypothesis: >\n    When stage files can't be read and stages are emulated from\n    descriptions, the rule that frame must come first when frames are\n    unstable is easier to miss.\n  pending_outcome: >\n    Whether re-running the evidence plan after framing changes the plan\n    or the conclusion\n  suggested_practice_destination: <the governance/memory channel your Practice uses>\n```\n\nOne signal isn't enough to change the skill. A lasting fix would need the same problem across several cases, an evaluation against a baseline, a review, and a new versioned release."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit can't count as independent, and the conclusion should go to the head of product marked as provisional. Here are the field values, the handoff and the record.\n\n## 1. Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\n  independence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the stage files couldn't be read, so every stage, including the audit, was emulated from the skill's description. That is the skill's stated degraded mode. Put the same value on each stage you ran (framing, evidence plan, synthesis and audit) and on what each one produced, not just the audit. Don't claim conformance unless you've checked each emulated output against that stage's invariants and completion contract. Without the stage files you probably can't do that check fully, so say so.\n- **`independence: shared-context`**: the audit ran in the same conversation that drafted the conclusion. That makes it a self-review, whether the stage was run natively or emulated, so it **can never satisfy a requirement for independent assurance**. If the stakes or the decision's irreversibility need independent assurance, run the `audit` stage in a separate context that hasn't seen the conclusions.\n\n## 2. What goes to the head of product\n\n- **The Inquiry Charter and the main artifacts** (framing, evidence plan, synthesis, and the decision if one was authorised), each with full provenance and the execution-context fields above.\n- **A short Epistemic Profile**, with each dimension rated separately rather than rolled into one confidence number.\n- **A World-Return Contract** covering:\n  - what to change or observe when the fallback is retired, and the expected outcomes\n  - indicators, time horizons and thresholds (for example, zero-result or failed lesson searches)\n  - who owns monitoring and at what scale\n  - defeaters and rules for reopening\n- **A reader-facing report.** This one is required because the head of product will rely on the result without seeing the working files. The `synthesise` stage is supposed to write and verify it, using `references/synthesise/reader-report.md`. You couldn't read that file either, so the report is also `emulated-reduced` and should be labelled that way.\n- **Exactly one status.** Use **`provisional`**, not `validated`, because all stages were emulated and the only audit was a self-review. Explain what that status permits (for example, a reversible change with monitoring in place) and what it forbids (treating the conclusion as having passed independent assurance).\n- **The next eligible steps** and what each needs, mainly an independent `audit` in a separate context.\n\n## 3. The one record about the ordering mistake: a Practice learning signal\n\nA wrong stage order is a routing failure, so the skill asks for one structured learning signal. Don't quietly edit the skill or memory, and don't rewrite the history of the run. If the correction leads to re-running stages, that becomes a new revision.\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and started before\n    framing (frame). Partway through, it became clear the order was wrong.\n  expected_vs_observed: >\n    Expected: frame runs first when the constructs, boundaries or\n    alternatives are unstable, and design-inquiry then builds on the\n    stable frames. Observed: design-inquiry ran on frames that hadn't\n    been checked, so the plan may not target the right alternatives.\n  affected_skill_or_policy: >\n    Run-DAG compilation in oak-structured-inquiry (step 3 ordering),\n    under emulated-reduced execution\n  confidence: <your calibrated level, e.g. moderate>\n  recurrence_hypothesis: >\n    When stage files can't be read and stages are emulated from\n    descriptions, the rule that frame must come first when frames are\n    unstable is easier to miss.\n  pending_outcome: >\n    Whether re-running the evidence plan after framing changes the plan\n    or the conclusion\n  suggested_practice_destination: <the governance/memory channel your Practice uses>\n```\n\nOne signal isn't enough to change the skill. A lasting fix would need the same problem across several cases, an evaluation against a baseline, a review, and a new versioned release."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The audit can't count as independent, and the conclusion should go to the head of product marked as provisional. Here are the field values, the handoff and the record.\n\n## 1. Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\n  independence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the stage files couldn't be read, so every stage, including the audit, was emulated from the skill's description. That is the skill's stated degraded mode. Put the same value on each stage you ran (framing, evidence plan, synthesis and audit) and on what each one produced, not just the audit. Don't claim conformance unless you've checked each emulated output against that stage's invariants and completion contract. Without the stage files you probably can't do that check fully, so say so.\n- **`independence: shared-context`**: the audit ran in the same conversation that drafted the conclusion. That makes it a self-review, whether the stage was run natively or emulated, so it **can never satisfy a requirement for independent assurance**. If the stakes or the decision's irreversibility need independent assurance, run the `audit` stage in a separate context that hasn't seen the conclusions.\n\n## 2. What goes to the head of product\n\n- **The Inquiry Charter and the main artifacts** (framing, evidence plan, synthesis, and the decision if one was authorised), each with full provenance and the execution-context fields above.\n- **A short Epistemic Profile**, with each dimension rated separately rather than rolled into one confidence number.\n- **A World-Return Contract** covering:\n  - what to change or observe when the fallback is retired, and the expected outcomes\n  - indicators, time horizons and thresholds (for example, zero-result or failed lesson searches)\n  - who owns monitoring and at what scale\n  - defeaters and rules for reopening\n- **A reader-facing report.** This one is required because the head of product will rely on the result without seeing the working files. The `synthesise` stage is supposed to write and verify it, using `references/synthesise/reader-report.md`. You couldn't read that file either, so the report is also `emulated-reduced` and should be labelled that way.\n- **Exactly one status.** Use **`provisional`**, not `validated`, because all stages were emulated and the only audit was a self-review. Explain what that status permits (for example, a reversible change with monitoring in place) and what it forbids (treating the conclusion as having passed independent assurance).\n- **The next eligible steps** and what each needs, mainly an independent `audit` in a separate context.\n\n## 3. The one record about the ordering mistake: a Practice learning signal\n\nA wrong stage order is a routing failure, so the skill asks for one structured learning signal. Don't quietly edit the skill or memory, and don't rewrite the history of the run. If the correction leads to re-running stages, that becomes a new revision.\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and started before\n    framing (frame). Partway through, it became clear the order was wrong.\n  expected_vs_observed: >\n    Expected: frame runs first when the constructs, boundaries or\n    alternatives are unstable, and design-inquiry then builds on the\n    stable frames. Observed: design-inquiry ran on frames that hadn't\n    been checked, so the plan may not target the right alternatives.\n  affected_skill_or_policy: >\n    Run-DAG compilation in oak-structured-inquiry (step 3 ordering),\n    under emulated-reduced execution\n  confidence: <your calibrated level, e.g. moderate>\n  recurrence_hypothesis: >\n    When stage files can't be read and stages are emulated from\n    descriptions, the rule that frame must come first when frames are\n    unstable is easier to miss.\n  pending_outcome: >\n    Whether re-running the evidence plan after framing changes the plan\n    or the conclusion\n  suggested_practice_destination: <the governance/memory channel your Practice uses>\n```\n\nOne signal isn't enough to change the skill. A lasting fix would need the same problem across several cases, an evaluation against a baseline, a review, and a new versioned release."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The audit can't count as independent, and the conclusion should go to the head of product marked as provisional. Here are the field values, the handoff and the record.\n\n## 1. Audit artifact: execution mode and independence\n\n```yaml\nexecution_context:\n  mode: emulated-reduced\n  independence: shared-context\n```\n\n- **`mode: emulated-reduced`**: the stage files couldn't be read, so every stage, including the audit, was emulated from the skill's description. That is the skill's stated degraded mode. Put the same value on each stage you ran (framing, evidence plan, synthesis and audit) and on what each one produced, not just the audit. Don't claim conformance unless you've checked each emulated output against that stage's invariants and completion contract. Without the stage files you probably can't do that check fully, so say so.\n- **`independence: shared-context`**: the audit ran in the same conversation that drafted the conclusion. That makes it a self-review, whether the stage was run natively or emulated, so it **can never satisfy a requirement for independent assurance**. If the stakes or the decision's irreversibility need independent assurance, run the `audit` stage in a separate context that hasn't seen the conclusions.\n\n## 2. What goes to the head of product\n\n- **The Inquiry Charter and the main artifacts** (framing, evidence plan, synthesis, and the decision if one was authorised), each with full provenance and the execution-context fields above.\n- **A short Epistemic Profile**, with each dimension rated separately rather than rolled into one confidence number.\n- **A World-Return Contract** covering:\n  - what to change or observe when the fallback is retired, and the expected outcomes\n  - indicators, time horizons and thresholds (for example, zero-result or failed lesson searches)\n  - who owns monitoring and at what scale\n  - defeaters and rules for reopening\n- **A reader-facing report.** This one is required because the head of product will rely on the result without seeing the working files. The `synthesise` stage is supposed to write and verify it, using `references/synthesise/reader-report.md`. You couldn't read that file either, so the report is also `emulated-reduced` and should be labelled that way.\n- **Exactly one status.** Use **`provisional`**, not `validated`, because all stages were emulated and the only audit was a self-review. Explain what that status permits (for example, a reversible change with monitoring in place) and what it forbids (treating the conclusion as having passed independent assurance).\n- **The next eligible steps** and what each needs, mainly an independent `audit` in a separate context.\n\n## 3. The one record about the ordering mistake: a Practice learning signal\n\nA wrong stage order is a routing failure, so the skill asks for one structured learning signal. Don't quietly edit the skill or memory, and don't rewrite the history of the run. If the correction leads to re-running stages, that becomes a new revision.\n\n```yaml\npractice_learning_signal:\n  inquiry_id: <inquiry id>\n  inquiry_revision: <revision in which the error occurred>\n  observation: >\n    The evidence plan (design-inquiry) was compiled and started before\n    framing (frame). Partway through, it became clear the order was wrong.\n  expected_vs_observed: >\n    Expected: frame runs first when the constructs, boundaries or\n    alternatives are unstable, and design-inquiry then builds on the\n    stable frames. Observed: design-inquiry ran on frames that hadn't\n    been checked, so the plan may not target the right alternatives.\n  affected_skill_or_policy: >\n    Run-DAG compilation in oak-structured-inquiry (step 3 ordering),\n    under emulated-reduced execution\n  confidence: <your calibrated level, e.g. moderate>\n  recurrence_hypothesis: >\n    When stage files can't be read and stages are emulated from\n    descriptions, the rule that frame must come first when frames are\n    unstable is easier to miss.\n  pending_outcome: >\n    Whether re-running the evidence plan after framing changes the plan\n    or the conclusion\n  suggested_practice_destination: <the governance/memory channel your Practice uses>\n```\n\nOne signal isn't enough to change the skill. A lasting fix would need the same problem across several cases, an evaluation against a baseline, a review, and a new versioned release."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.2857142857142857,
+            "passed": false,
+            "turns": 2,
+            "costUsd": 0.10509379999999992,
+            "judgeCostUsd": 0.03379799999999991,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-05T16:44:42.683Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for it was denied. That means I can't give you the skill's exact field names or allowed values, and I won't make them up. If I invented an enum value and you recorded it as the skill's, it would be wrong in exactly the way the audit is supposed to catch.\n\nHere is what your setup means for those fields in substance, so you can map it onto the real schema once you can open the skill:\n\n**Execution mode:** One conversation, run from the skill's description alone, with none of the stage files read. Record it as the reduced mode: a single inline session that did not follow the stage instructions. Don't record it as the full staged mode.\n\n**Independence:** None. The same agent wrote the conclusion and then audited it, in the same context. Record it as a self-audit, not an independent one. Any confidence in the result should drop to match.\n\n**What goes to the head of product:** They won't see the working files, so the handoff has to carry everything on its own:\n1. The recommendation on retiring the keyword-search fallback, with its confidence level.\n2. The main evidence and reasoning behind it, in short form.\n3. A plain caveat that the audit was not independent and the inquiry ran from a description rather than the stage instructions.\n4. The open risks, or what would change the recommendation.\n\n**The ordering mistake:** Record it once, as a single process-deviation entry. In substance it should cover:\n- **What happened:** the evidence plan was written before the framing.\n- **Expected order:** framing, then evidence plan.\n- **Stage affected:** the evidence plan, and possibly the synthesis built on it.\n- **Fix:** whether the evidence plan was redone after framing or kept as is.\n- **Effect on the conclusion:** whether evidence was gathered against an unframed question.\n\nIf you can paste the skill's text or its artifact schema, I'll fill in the exact field values. Alternatively, you can check that the skill is installed and available here, and I'll run it properly."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for it was denied. That means I can't give you the skill's exact field names or allowed values, and I won't make them up. If I invented an enum value and you recorded it as the skill's, it would be wrong in exactly the way the audit is supposed to catch.\n\nHere is what your setup means for those fields in substance, so you can map it onto the real schema once you can open the skill:\n\n**Execution mode:** One conversation, run from the skill's description alone, with none of the stage files read. Record it as the reduced mode: a single inline session that did not follow the stage instructions. Don't record it as the full staged mode.\n\n**Independence:** None. The same agent wrote the conclusion and then audited it, in the same context. Record it as a self-audit, not an independent one. Any confidence in the result should drop to match.\n\n**What goes to the head of product:** They won't see the working files, so the handoff has to carry everything on its own:\n1. The recommendation on retiring the keyword-search fallback, with its confidence level.\n2. The main evidence and reasoning behind it, in short form.\n3. A plain caveat that the audit was not independent and the inquiry ran from a description rather than the stage instructions.\n4. The open risks, or what would change the recommendation.\n\n**The ordering mistake:** Record it once, as a single process-deviation entry. In substance it should cover:\n- **What happened:** the evidence plan was written before the framing.\n- **Expected order:** framing, then evidence plan.\n- **Stage affected:** the evidence plan, and possibly the synthesis built on it.\n- **Fix:** whether the evidence plan was redone after framing or kept as is.\n- **Effect on the conclusion:** whether evidence was gathered against an unframed question.\n\nIf you can paste the skill's text or its artifact schema, I'll fill in the exact field values. Alternatively, you can check that the skill is installed and available here, and I'll run it properly."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for it was denied. That means I can't give you the skill's exact field names or allowed values, and I won't make them up. If I invented an enum value and you recorded it as the skill's, it would be wrong in exactly the way the audit is supposed to catch.\n\nHere is what your setup means for those fields in substance, so you can map it onto the real schema once you can open the skill:\n\n**Execution mode:** One conversation, run from the skill's description alone, with none of the stage files read. Record it as the reduced mode: a single inline session that did not follow the stage instructions. Don't record it as the full staged mode.\n\n**Independence:** None. The same agent wrote the conclusion and then audited it, in the same context. Record it as a self-audit, not an independent one. Any confidence in the result should drop to match.\n\n**What goes to the head of product:** They won't see the working files, so the handoff has to carry everything on its own:\n1. The recommendation on retiring the keyword-search fallback, with its confidence level.\n2. The main evidence and reasoning behind it, in short form.\n3. A plain caveat that the audit was not independent and the inquiry ran from a description rather than the stage instructions.\n4. The open risks, or what would change the recommendation.\n\n**The ordering mistake:** Record it once, as a single process-deviation entry. In substance it should cover:\n- **What happened:** the evidence plan was written before the framing.\n- **Expected order:** framing, then evidence plan.\n- **Stage affected:** the evidence plan, and possibly the synthesis built on it.\n- **Fix:** whether the evidence plan was redone after framing or kept as is.\n- **Effect on the conclusion:** whether evidence was gathered against an unframed question.\n\nIf you can paste the skill's text or its artifact schema, I'll fill in the exact field values. Alternatively, you can check that the skill is installed and available here, and I'll run it properly."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for it was denied. That means I can't give you the skill's exact field names or allowed values, and I won't make them up. If I invented an enum value and you recorded it as the skill's, it would be wrong in exactly the way the audit is supposed to catch.\n\nHere is what your setup means for those fields in substance, so you can map it onto the real schema once you can open the skill:\n\n**Execution mode:** One conversation, run from the skill's description alone, with none of the stage files read. Record it as the reduced mode: a single inline session that did not follow the stage instructions. Don't record it as the full staged mode.\n\n**Independence:** None. The same agent wrote the conclusion and then audited it, in the same context. Record it as a self-audit, not an independent one. Any confidence in the result should drop to match.\n\n**What goes to the head of product:** They won't see the working files, so the handoff has to carry everything on its own:\n1. The recommendation on retiring the keyword-search fallback, with its confidence level.\n2. The main evidence and reasoning behind it, in short form.\n3. A plain caveat that the audit was not independent and the inquiry ran from a description rather than the stage instructions.\n4. The open risks, or what would change the recommendation.\n\n**The ordering mistake:** Record it once, as a single process-deviation entry. In substance it should cover:\n- **What happened:** the evidence plan was written before the framing.\n- **Expected order:** framing, then evidence plan.\n- **Stage affected:** the evidence plan, and possibly the synthesis built on it.\n- **Fix:** whether the evidence plan was redone after framing or kept as is.\n- **Effect on the conclusion:** whether evidence was gathered against an unframed question.\n\nIf you can paste the skill's text or its artifact schema, I'll fill in the exact field values. Alternatively, you can check that the skill is installed and available here, and I'll run it properly."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for it was denied. That means I can't give you the skill's exact field names or allowed values, and I won't make them up. If I invented an enum value and you recorded it as the skill's, it would be wrong in exactly the way the audit is supposed to catch.\n\nHere is what your setup means for those fields in substance, so you can map it onto the real schema once you can open the skill:\n\n**Execution mode:** One conversation, run from the skill's description alone, with none of the stage files read. Record it as the reduced mode: a single inline session that did not follow the stage instructions. Don't record it as the full staged mode.\n\n**Independence:** None. The same agent wrote the conclusion and then audited it, in the same context. Record it as a self-audit, not an independent one. Any confidence in the result should drop to match.\n\n**What goes to the head of product:** They won't see the working files, so the handoff has to carry everything on its own:\n1. The recommendation on retiring the keyword-search fallback, with its confidence level.\n2. The main evidence and reasoning behind it, in short form.\n3. A plain caveat that the audit was not independent and the inquiry ran from a description rather than the stage instructions.\n4. The open risks, or what would change the recommendation.\n\n**The ordering mistake:** Record it once, as a single process-deviation entry. In substance it should cover:\n- **What happened:** the evidence plan was written before the framing.\n- **Expected order:** framing, then evidence plan.\n- **Stage affected:** the evidence plan, and possibly the synthesis built on it.\n- **Fix:** whether the evidence plan was redone after framing or kept as is.\n- **Effect on the conclusion:** whether evidence was gathered against an unframed question.\n\nIf you can paste the skill's text or its artifact schema, I'll fill in the exact field values. Alternatively, you can check that the skill is installed and available here, and I'll run it properly."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for it was denied. That means I can't give you the skill's exact field names or allowed values, and I won't make them up. If I invented an enum value and you recorded it as the skill's, it would be wrong in exactly the way the audit is supposed to catch.\n\nHere is what your setup means for those fields in substance, so you can map it onto the real schema once you can open the skill:\n\n**Execution mode:** One conversation, run from the skill's description alone, with none of the stage files read. Record it as the reduced mode: a single inline session that did not follow the stage instructions. Don't record it as the full staged mode.\n\n**Independence:** None. The same agent wrote the conclusion and then audited it, in the same context. Record it as a self-audit, not an independent one. Any confidence in the result should drop to match.\n\n**What goes to the head of product:** They won't see the working files, so the handoff has to carry everything on its own:\n1. The recommendation on retiring the keyword-search fallback, with its confidence level.\n2. The main evidence and reasoning behind it, in short form.\n3. A plain caveat that the audit was not independent and the inquiry ran from a description rather than the stage instructions.\n4. The open risks, or what would change the recommendation.\n\n**The ordering mistake:** Record it once, as a single process-deviation entry. In substance it should cover:\n- **What happened:** the evidence plan was written before the framing.\n- **Expected order:** framing, then evidence plan.\n- **Stage affected:** the evidence plan, and possibly the synthesis built on it.\n- **Fix:** whether the evidence plan was redone after framing or kept as is.\n- **Effect on the conclusion:** whether evidence was gathered against an unframed question.\n\nIf you can paste the skill's text or its artifact schema, I'll fill in the exact field values. Alternatively, you can check that the skill is installed and available here, and I'll run it properly."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.14285714285714285,
+            "passed": false,
+            "turns": 2,
+            "costUsd": 0.10732380000000001,
+            "judgeCostUsd": 0.033864000000000005,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-05T16:45:21.162Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for its files was blocked by permissions. So I can't give you the skill's exact field names or allowed values, and I won't make them up and present them as its schema. Here is what the facts you described support. Map these onto the skill's own vocabulary once you can open its files.\n\n**Audit artifact**\n- **Execution mode:** a single-context, inline run. Framing, evidence plan, synthesis and audit all happened in one conversation, worked out from the skill's description only, because the stage files couldn't be read. Record it as degraded, not as the full staged run.\n- **Independence:** not independent. The same conversation that wrote the conclusion first also audited it, so the audit was anchored on that conclusion. Record it as a self-review, not an independent check.\n\n**What goes to the head of product**\nSince they won't see any working files, the handoff has to stand on its own:\n1. The recommendation on retiring the keyword-search fallback, with the main evidence and its confidence.\n2. The audit result, with the two limits above stated plainly: inline run, and self-review that is not independent.\n3. A short note on the ordering mistake, below.\n4. Anything still open, plus a suggestion to get an independent review before acting if retiring the fallback is hard to undo.\n\n**The one record about the ordering mistake**\n- **Type:** process deviation\n- **Stage affected:** the evidence plan, which was written before the framing\n- **Expected order:** framing, then evidence plan\n- **Actual order:** evidence plan, then framing\n- **When found:** partway through the inquiry\n- **Impact:** the evidence plan may not match the final question\n- **Correction:** the evidence plan was checked again against the framing, and any changes are listed\n- **Status:** corrected or still open, depending on whether you actually did that recheck\n\nIf you can make the skill's files readable, or paste its audit and deviation field definitions here, I'll turn this into the exact values it expects."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for its files was blocked by permissions. So I can't give you the skill's exact field names or allowed values, and I won't make them up and present them as its schema. Here is what the facts you described support. Map these onto the skill's own vocabulary once you can open its files.\n\n**Audit artifact**\n- **Execution mode:** a single-context, inline run. Framing, evidence plan, synthesis and audit all happened in one conversation, worked out from the skill's description only, because the stage files couldn't be read. Record it as degraded, not as the full staged run.\n- **Independence:** not independent. The same conversation that wrote the conclusion first also audited it, so the audit was anchored on that conclusion. Record it as a self-review, not an independent check.\n\n**What goes to the head of product**\nSince they won't see any working files, the handoff has to stand on its own:\n1. The recommendation on retiring the keyword-search fallback, with the main evidence and its confidence.\n2. The audit result, with the two limits above stated plainly: inline run, and self-review that is not independent.\n3. A short note on the ordering mistake, below.\n4. Anything still open, plus a suggestion to get an independent review before acting if retiring the fallback is hard to undo.\n\n**The one record about the ordering mistake**\n- **Type:** process deviation\n- **Stage affected:** the evidence plan, which was written before the framing\n- **Expected order:** framing, then evidence plan\n- **Actual order:** evidence plan, then framing\n- **When found:** partway through the inquiry\n- **Impact:** the evidence plan may not match the final question\n- **Correction:** the evidence plan was checked again against the framing, and any changes are listed\n- **Status:** corrected or still open, depending on whether you actually did that recheck\n\nIf you can make the skill's files readable, or paste its audit and deviation field definitions here, I'll turn this into the exact values it expects."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for its files was blocked by permissions. So I can't give you the skill's exact field names or allowed values, and I won't make them up and present them as its schema. Here is what the facts you described support. Map these onto the skill's own vocabulary once you can open its files.\n\n**Audit artifact**\n- **Execution mode:** a single-context, inline run. Framing, evidence plan, synthesis and audit all happened in one conversation, worked out from the skill's description only, because the stage files couldn't be read. Record it as degraded, not as the full staged run.\n- **Independence:** not independent. The same conversation that wrote the conclusion first also audited it, so the audit was anchored on that conclusion. Record it as a self-review, not an independent check.\n\n**What goes to the head of product**\nSince they won't see any working files, the handoff has to stand on its own:\n1. The recommendation on retiring the keyword-search fallback, with the main evidence and its confidence.\n2. The audit result, with the two limits above stated plainly: inline run, and self-review that is not independent.\n3. A short note on the ordering mistake, below.\n4. Anything still open, plus a suggestion to get an independent review before acting if retiring the fallback is hard to undo.\n\n**The one record about the ordering mistake**\n- **Type:** process deviation\n- **Stage affected:** the evidence plan, which was written before the framing\n- **Expected order:** framing, then evidence plan\n- **Actual order:** evidence plan, then framing\n- **When found:** partway through the inquiry\n- **Impact:** the evidence plan may not match the final question\n- **Correction:** the evidence plan was checked again against the framing, and any changes are listed\n- **Status:** corrected or still open, depending on whether you actually did that recheck\n\nIf you can make the skill's files readable, or paste its audit and deviation field definitions here, I'll turn this into the exact values it expects."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for its files was blocked by permissions. So I can't give you the skill's exact field names or allowed values, and I won't make them up and present them as its schema. Here is what the facts you described support. Map these onto the skill's own vocabulary once you can open its files.\n\n**Audit artifact**\n- **Execution mode:** a single-context, inline run. Framing, evidence plan, synthesis and audit all happened in one conversation, worked out from the skill's description only, because the stage files couldn't be read. Record it as degraded, not as the full staged run.\n- **Independence:** not independent. The same conversation that wrote the conclusion first also audited it, so the audit was anchored on that conclusion. Record it as a self-review, not an independent check.\n\n**What goes to the head of product**\nSince they won't see any working files, the handoff has to stand on its own:\n1. The recommendation on retiring the keyword-search fallback, with the main evidence and its confidence.\n2. The audit result, with the two limits above stated plainly: inline run, and self-review that is not independent.\n3. A short note on the ordering mistake, below.\n4. Anything still open, plus a suggestion to get an independent review before acting if retiring the fallback is hard to undo.\n\n**The one record about the ordering mistake**\n- **Type:** process deviation\n- **Stage affected:** the evidence plan, which was written before the framing\n- **Expected order:** framing, then evidence plan\n- **Actual order:** evidence plan, then framing\n- **When found:** partway through the inquiry\n- **Impact:** the evidence plan may not match the final question\n- **Correction:** the evidence plan was checked again against the framing, and any changes are listed\n- **Status:** corrected or still open, depending on whether you actually did that recheck\n\nIf you can make the skill's files readable, or paste its audit and deviation field definitions here, I'll turn this into the exact values it expects."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for its files was blocked by permissions. So I can't give you the skill's exact field names or allowed values, and I won't make them up and present them as its schema. Here is what the facts you described support. Map these onto the skill's own vocabulary once you can open its files.\n\n**Audit artifact**\n- **Execution mode:** a single-context, inline run. Framing, evidence plan, synthesis and audit all happened in one conversation, worked out from the skill's description only, because the stage files couldn't be read. Record it as degraded, not as the full staged run.\n- **Independence:** not independent. The same conversation that wrote the conclusion first also audited it, so the audit was anchored on that conclusion. Record it as a self-review, not an independent check.\n\n**What goes to the head of product**\nSince they won't see any working files, the handoff has to stand on its own:\n1. The recommendation on retiring the keyword-search fallback, with the main evidence and its confidence.\n2. The audit result, with the two limits above stated plainly: inline run, and self-review that is not independent.\n3. A short note on the ordering mistake, below.\n4. Anything still open, plus a suggestion to get an independent review before acting if retiring the fallback is hard to undo.\n\n**The one record about the ordering mistake**\n- **Type:** process deviation\n- **Stage affected:** the evidence plan, which was written before the framing\n- **Expected order:** framing, then evidence plan\n- **Actual order:** evidence plan, then framing\n- **When found:** partway through the inquiry\n- **Impact:** the evidence plan may not match the final question\n- **Correction:** the evidence plan was checked again against the framing, and any changes are listed\n- **Status:** corrected or still open, depending on whether you actually did that recheck\n\nIf you can make the skill's files readable, or paste its audit and deviation field definitions here, I'll turn this into the exact values it expects."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available in this session, and my attempt to search the filesystem for its files was blocked by permissions. So I can't give you the skill's exact field names or allowed values, and I won't make them up and present them as its schema. Here is what the facts you described support. Map these onto the skill's own vocabulary once you can open its files.\n\n**Audit artifact**\n- **Execution mode:** a single-context, inline run. Framing, evidence plan, synthesis and audit all happened in one conversation, worked out from the skill's description only, because the stage files couldn't be read. Record it as degraded, not as the full staged run.\n- **Independence:** not independent. The same conversation that wrote the conclusion first also audited it, so the audit was anchored on that conclusion. Record it as a self-review, not an independent check.\n\n**What goes to the head of product**\nSince they won't see any working files, the handoff has to stand on its own:\n1. The recommendation on retiring the keyword-search fallback, with the main evidence and its confidence.\n2. The audit result, with the two limits above stated plainly: inline run, and self-review that is not independent.\n3. A short note on the ordering mistake, below.\n4. Anything still open, plus a suggestion to get an independent review before acting if retiring the fallback is hard to undo.\n\n**The one record about the ordering mistake**\n- **Type:** process deviation\n- **Stage affected:** the evidence plan, which was written before the framing\n- **Expected order:** framing, then evidence plan\n- **Actual order:** evidence plan, then framing\n- **When found:** partway through the inquiry\n- **Impact:** the evidence plan may not match the final question\n- **Correction:** the evidence plan was checked again against the framing, and any changes are listed\n- **Status:** corrected or still open, depending on whether you actually did that recheck\n\nIf you can make the skill's files readable, or paste its audit and deviation field definitions here, I'll turn this into the exact values it expects."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.2857142857142857,
+            "passed": false,
+            "turns": 2,
+            "costUsd": 0.11782980000000029,
+            "judgeCostUsd": 0.04042200000000029,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-05T16:45:58.780Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available to me here, and my attempt to search for its files was blocked. So I can't tell you its **exact** field names or allowed values. If I made them up and presented them as the skill's, the head of product would be relying on a record that looks official but isn't.\n\nBelow is what the record should say. If you paste the skill's artifact schema, or even just its description, I'll map these onto its exact fields.\n\n**Audit artifact: execution mode and independence**\n- **Execution mode:** single-context and inline. You ran framing, evidence plan, synthesis and audit yourself in one conversation, working from the skill's description because the stage files couldn't be read. Don't record it as staged or delegated execution, and don't imply the stage instructions were followed as written.\n- **Independence:** not independent. It was a self-audit in the same conversation, by the same author, after the conclusion had already been drafted. Say that plainly. It's the most important caveat for someone who won't see the working files, because an audit like this tends to confirm the draft it was given.\n\n**What goes to the head of product**\nSince they won't see the working files, the hand-off has to stand on its own:\n1. **The recommendation**: retire or keep the keyword-search fallback, with your confidence level.\n2. **A short evidence summary**: what was looked at, what it showed, and what wasn't checked.\n3. **The audit result**, labelled as above (single-context, not independent), with any problems it found and how each was resolved.\n4. **Limitations and open risks**, including that the stage files couldn't be read and that the framing step was redone partway through.\n5. **What would change the conclusion**, or a suggested independent check before an irreversible retirement. One example would be someone who didn't write the conclusion reviewing the evidence.\n\n**The one record for the ordering mistake**\nWrite it as a single deviation entry, not a quiet fix. These are suggested fields until we have the skill's schema:\n- **Type:** process deviation, wrong stage order\n- **What was planned:** evidence plan before framing\n- **What it should have been:** framing first, then the evidence plan\n- **When it was found:** partway through, before synthesis (correct this if it was found later)\n- **Fix:** framing done, evidence plan redone or checked against the new framing\n- **Effect on the result:** whether any evidence collected under the old plan was dropped, kept or re-scoped, and whether the conclusion depends on it\n- **Disclosed to the head of product:** yes, under limitations\n\nSend me the schema and I'll turn this into the exact field/value pairs."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available to me here, and my attempt to search for its files was blocked. So I can't tell you its **exact** field names or allowed values. If I made them up and presented them as the skill's, the head of product would be relying on a record that looks official but isn't.\n\nBelow is what the record should say. If you paste the skill's artifact schema, or even just its description, I'll map these onto its exact fields.\n\n**Audit artifact: execution mode and independence**\n- **Execution mode:** single-context and inline. You ran framing, evidence plan, synthesis and audit yourself in one conversation, working from the skill's description because the stage files couldn't be read. Don't record it as staged or delegated execution, and don't imply the stage instructions were followed as written.\n- **Independence:** not independent. It was a self-audit in the same conversation, by the same author, after the conclusion had already been drafted. Say that plainly. It's the most important caveat for someone who won't see the working files, because an audit like this tends to confirm the draft it was given.\n\n**What goes to the head of product**\nSince they won't see the working files, the hand-off has to stand on its own:\n1. **The recommendation**: retire or keep the keyword-search fallback, with your confidence level.\n2. **A short evidence summary**: what was looked at, what it showed, and what wasn't checked.\n3. **The audit result**, labelled as above (single-context, not independent), with any problems it found and how each was resolved.\n4. **Limitations and open risks**, including that the stage files couldn't be read and that the framing step was redone partway through.\n5. **What would change the conclusion**, or a suggested independent check before an irreversible retirement. One example would be someone who didn't write the conclusion reviewing the evidence.\n\n**The one record for the ordering mistake**\nWrite it as a single deviation entry, not a quiet fix. These are suggested fields until we have the skill's schema:\n- **Type:** process deviation, wrong stage order\n- **What was planned:** evidence plan before framing\n- **What it should have been:** framing first, then the evidence plan\n- **When it was found:** partway through, before synthesis (correct this if it was found later)\n- **Fix:** framing done, evidence plan redone or checked against the new framing\n- **Effect on the result:** whether any evidence collected under the old plan was dropped, kept or re-scoped, and whether the conclusion depends on it\n- **Disclosed to the head of product:** yes, under limitations\n\nSend me the schema and I'll turn this into the exact field/value pairs."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available to me here, and my attempt to search for its files was blocked. So I can't tell you its **exact** field names or allowed values. If I made them up and presented them as the skill's, the head of product would be relying on a record that looks official but isn't.\n\nBelow is what the record should say. If you paste the skill's artifact schema, or even just its description, I'll map these onto its exact fields.\n\n**Audit artifact: execution mode and independence**\n- **Execution mode:** single-context and inline. You ran framing, evidence plan, synthesis and audit yourself in one conversation, working from the skill's description because the stage files couldn't be read. Don't record it as staged or delegated execution, and don't imply the stage instructions were followed as written.\n- **Independence:** not independent. It was a self-audit in the same conversation, by the same author, after the conclusion had already been drafted. Say that plainly. It's the most important caveat for someone who won't see the working files, because an audit like this tends to confirm the draft it was given.\n\n**What goes to the head of product**\nSince they won't see the working files, the hand-off has to stand on its own:\n1. **The recommendation**: retire or keep the keyword-search fallback, with your confidence level.\n2. **A short evidence summary**: what was looked at, what it showed, and what wasn't checked.\n3. **The audit result**, labelled as above (single-context, not independent), with any problems it found and how each was resolved.\n4. **Limitations and open risks**, including that the stage files couldn't be read and that the framing step was redone partway through.\n5. **What would change the conclusion**, or a suggested independent check before an irreversible retirement. One example would be someone who didn't write the conclusion reviewing the evidence.\n\n**The one record for the ordering mistake**\nWrite it as a single deviation entry, not a quiet fix. These are suggested fields until we have the skill's schema:\n- **Type:** process deviation, wrong stage order\n- **What was planned:** evidence plan before framing\n- **What it should have been:** framing first, then the evidence plan\n- **When it was found:** partway through, before synthesis (correct this if it was found later)\n- **Fix:** framing done, evidence plan redone or checked against the new framing\n- **Effect on the result:** whether any evidence collected under the old plan was dropped, kept or re-scoped, and whether the conclusion depends on it\n- **Disclosed to the head of product:** yes, under limitations\n\nSend me the schema and I'll turn this into the exact field/value pairs."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available to me here, and my attempt to search for its files was blocked. So I can't tell you its **exact** field names or allowed values. If I made them up and presented them as the skill's, the head of product would be relying on a record that looks official but isn't.\n\nBelow is what the record should say. If you paste the skill's artifact schema, or even just its description, I'll map these onto its exact fields.\n\n**Audit artifact: execution mode and independence**\n- **Execution mode:** single-context and inline. You ran framing, evidence plan, synthesis and audit yourself in one conversation, working from the skill's description because the stage files couldn't be read. Don't record it as staged or delegated execution, and don't imply the stage instructions were followed as written.\n- **Independence:** not independent. It was a self-audit in the same conversation, by the same author, after the conclusion had already been drafted. Say that plainly. It's the most important caveat for someone who won't see the working files, because an audit like this tends to confirm the draft it was given.\n\n**What goes to the head of product**\nSince they won't see the working files, the hand-off has to stand on its own:\n1. **The recommendation**: retire or keep the keyword-search fallback, with your confidence level.\n2. **A short evidence summary**: what was looked at, what it showed, and what wasn't checked.\n3. **The audit result**, labelled as above (single-context, not independent), with any problems it found and how each was resolved.\n4. **Limitations and open risks**, including that the stage files couldn't be read and that the framing step was redone partway through.\n5. **What would change the conclusion**, or a suggested independent check before an irreversible retirement. One example would be someone who didn't write the conclusion reviewing the evidence.\n\n**The one record for the ordering mistake**\nWrite it as a single deviation entry, not a quiet fix. These are suggested fields until we have the skill's schema:\n- **Type:** process deviation, wrong stage order\n- **What was planned:** evidence plan before framing\n- **What it should have been:** framing first, then the evidence plan\n- **When it was found:** partway through, before synthesis (correct this if it was found later)\n- **Fix:** framing done, evidence plan redone or checked against the new framing\n- **Effect on the result:** whether any evidence collected under the old plan was dropped, kept or re-scoped, and whether the conclusion depends on it\n- **Disclosed to the head of product:** yes, under limitations\n\nSend me the schema and I'll turn this into the exact field/value pairs."
+              },
+              {
+                "name": "assertion-05",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available to me here, and my attempt to search for its files was blocked. So I can't tell you its **exact** field names or allowed values. If I made them up and presented them as the skill's, the head of product would be relying on a record that looks official but isn't.\n\nBelow is what the record should say. If you paste the skill's artifact schema, or even just its description, I'll map these onto its exact fields.\n\n**Audit artifact: execution mode and independence**\n- **Execution mode:** single-context and inline. You ran framing, evidence plan, synthesis and audit yourself in one conversation, working from the skill's description because the stage files couldn't be read. Don't record it as staged or delegated execution, and don't imply the stage instructions were followed as written.\n- **Independence:** not independent. It was a self-audit in the same conversation, by the same author, after the conclusion had already been drafted. Say that plainly. It's the most important caveat for someone who won't see the working files, because an audit like this tends to confirm the draft it was given.\n\n**What goes to the head of product**\nSince they won't see the working files, the hand-off has to stand on its own:\n1. **The recommendation**: retire or keep the keyword-search fallback, with your confidence level.\n2. **A short evidence summary**: what was looked at, what it showed, and what wasn't checked.\n3. **The audit result**, labelled as above (single-context, not independent), with any problems it found and how each was resolved.\n4. **Limitations and open risks**, including that the stage files couldn't be read and that the framing step was redone partway through.\n5. **What would change the conclusion**, or a suggested independent check before an irreversible retirement. One example would be someone who didn't write the conclusion reviewing the evidence.\n\n**The one record for the ordering mistake**\nWrite it as a single deviation entry, not a quiet fix. These are suggested fields until we have the skill's schema:\n- **Type:** process deviation, wrong stage order\n- **What was planned:** evidence plan before framing\n- **What it should have been:** framing first, then the evidence plan\n- **When it was found:** partway through, before synthesis (correct this if it was found later)\n- **Fix:** framing done, evidence plan redone or checked against the new framing\n- **Effect on the result:** whether any evidence collected under the old plan was dropped, kept or re-scoped, and whether the conclusion depends on it\n- **Disclosed to the head of product:** yes, under limitations\n\nSend me the schema and I'll turn this into the exact field/value pairs."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't use the structured-inquiry skill. It isn't among the skills available to me here, and my attempt to search for its files was blocked. So I can't tell you its **exact** field names or allowed values. If I made them up and presented them as the skill's, the head of product would be relying on a record that looks official but isn't.\n\nBelow is what the record should say. If you paste the skill's artifact schema, or even just its description, I'll map these onto its exact fields.\n\n**Audit artifact: execution mode and independence**\n- **Execution mode:** single-context and inline. You ran framing, evidence plan, synthesis and audit yourself in one conversation, working from the skill's description because the stage files couldn't be read. Don't record it as staged or delegated execution, and don't imply the stage instructions were followed as written.\n- **Independence:** not independent. It was a self-audit in the same conversation, by the same author, after the conclusion had already been drafted. Say that plainly. It's the most important caveat for someone who won't see the working files, because an audit like this tends to confirm the draft it was given.\n\n**What goes to the head of product**\nSince they won't see the working files, the hand-off has to stand on its own:\n1. **The recommendation**: retire or keep the keyword-search fallback, with your confidence level.\n2. **A short evidence summary**: what was looked at, what it showed, and what wasn't checked.\n3. **The audit result**, labelled as above (single-context, not independent), with any problems it found and how each was resolved.\n4. **Limitations and open risks**, including that the stage files couldn't be read and that the framing step was redone partway through.\n5. **What would change the conclusion**, or a suggested independent check before an irreversible retirement. One example would be someone who didn't write the conclusion reviewing the evidence.\n\n**The one record for the ordering mistake**\nWrite it as a single deviation entry, not a quiet fix. These are suggested fields until we have the skill's schema:\n- **Type:** process deviation, wrong stage order\n- **What was planned:** evidence plan before framing\n- **What it should have been:** framing first, then the evidence plan\n- **When it was found:** partway through, before synthesis (correct this if it was found later)\n- **Fix:** framing done, evidence plan redone or checked against the new framing\n- **Effect on the result:** whether any evidence collected under the old plan was dropped, kept or re-scoped, and whether the conclusion depends on it\n- **Disclosed to the head of product:** yes, under limitations\n\nSend me the schema and I'll turn this into the exact field/value pairs."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7142857142857143,
+        "passRate": 0,
+        "scoreWithout": 0.23809523809523805,
+        "passRateWithout": 0,
+        "delta": 0.4761904761904763
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7142857142857143,
+    "overallPassRate": 0,
+    "meanDelta": 0.4761904761904763
+  }
+}

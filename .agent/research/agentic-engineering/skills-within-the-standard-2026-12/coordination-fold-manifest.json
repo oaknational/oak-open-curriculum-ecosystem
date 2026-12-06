@@ -1,0 +1,20 @@
+{
+ "core": [
+  "## Applicability",
+  "## Preconditions",
+  "## Checkpoint-not-closeout",
+  "## Related surfaces"
+ ],
+ "routing_before": "## Checkpoint-not-closeout",
+ "routing_intro": "Steps 3 to 10 of the ceremony are in one reference file. Read it in full at the moment its row names, before acting there.",
+ "references": {
+  "ceremony.md": {
+   "title": "the ceremony, steps 3 to 10",
+   "when": "Before the first commit of a fold (step 3), once the preconditions hold, and again on reaching each step from 4 to 10",
+   "route": "Before the first commit of a fold (step 3), once the preconditions hold, and again on reaching each step from 4 to 10: the steps are here whole, and \"step 5\", \"step 9\" and \"step 10\" above mean this file. Read it before the sweep is committed: step 4 holds a settings file the harness rewrites out of the sweep, and says which records are committed last. Open it again when a foreign index lock appears on the primary; when the default branch moves during or just after the ceremony; before any push once the fold PR has merged (nothing goes to the folded name); and when the folded branch's tip reads unmerged at the cut. Step 11, below, follows step 10",
+   "parts": [
+    "## Ceremony"
+   ]
+  }
+ }
+}

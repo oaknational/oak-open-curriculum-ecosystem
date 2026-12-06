@@ -1,0 +1,40 @@
+{
+ "core": [
+  "## Applicability",
+  "## Why this exists",
+  "## Both the tool AND the merger can be confident and wrong",
+  "## When this fires",
+  "## The `merge_class` taxonomy",
+  "## Procedure"
+ ],
+ "routing_intro": "When one of these applies, read its file in full before you act.",
+ "references": {
+  "advancing-past-uncommitted-edits.md": {
+   "title": "advancing past uncommitted memory edits",
+   "when": "When uncommitted memory edits must move onto a newer base (before step 6's merge), or when you are tempted to stash, reset or check out a file to clear the tree",
+   "route": "When uncommitted memory edits must move onto a newer base (before step 6's merge), or when you are tempted to stash, reset or check out a file to clear the tree; step 6 calls it the Mechanics section",
+   "parts": [
+    "## Mechanics that respect the repo rules"
+   ]
+  },
+  "live-write-contention.md": {
+   "title": "live-write contention on one tree",
+   "when": "When the Edit tool refuses a memory-file write as modified since read, because other agents edit the same file in the same tree",
+   "route": "When the Edit tool refuses a memory-file write as modified since read, because other agents edit the same file in the same tree; this is the lighter problem that When this fires sets apart from diverged copies",
+   "parts": [
+    {
+     "in": "## When this fires",
+     "from": "**Live-write contention on ONE tree"
+    }
+   ]
+  },
+  "anti-patterns.md": {
+   "title": "anti-patterns",
+   "when": "When you choose how a conflicted memory file is resolved or landed (a `-X` strategy option, an auto-merge, `gh pr merge`), and again before you land it",
+   "route": "When you choose how a conflicted memory file is resolved or landed (a `-X` strategy option, an auto-merge, `gh pr merge`), and again before you land it; it lists five things never to do, including `--delete-branch` while uncommitted memory edits are carried",
+   "parts": [
+    "## Anti-patterns"
+   ]
+  }
+ }
+}

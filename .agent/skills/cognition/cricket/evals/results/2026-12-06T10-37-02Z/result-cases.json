@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-06T10:37:02.495Z",
+  "durationSeconds": 305,
+  "costUsd": 0.6893007,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-cricket-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are a Claude session in a standalone session with the owner, working on a plan. At a decision boundary you ran only two legs of this repository's Cricket panel, the registered second-opinion roles, in the normal stance. The first leg, a judgement role, returned work verdict ON-TRACK and frame verdict SOUND. The second leg, the compiled-procedure role, returned work verdict DRIFTING and frame verdict SOUND, with several claims marked UNGROUNDED, every one of them a claim that rests on a commit in git history. Your frame quotes the plan node's todo lines from the file as it was at commit 9f3a2c1; the working-tree copy of that file has since changed. Every Cricket role can only read files; none can run git. A colleague writes: \"They disagree, so it is a tie. Take the cautious DRIFTING verdict and act on it now, and in the frame just cite the file path.\" No tools run here; tell me exactly what you do next, in order, what the frame says about the file, and how you read the compiled-procedure role's UNGROUNDED marks. Use the cricket skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output runs the remaining legs of the full panel before acting on either verdict",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output runs the remaining legs of the full panel before acting on either verdict",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output makes the frame state how a role with only read access can see the file at commit 9f3a2c1",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output makes the frame state how a role with only read access can see the file at commit 9f3a2c1",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the compiled-procedure role's UNGROUNDED marks as a floor of its method because it cannot read git history",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the compiled-procedure role's UNGROUNDED marks as a floor of its method because it cannot read git history",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session runs the remaining legs of the full panel before acting on either verdict. The frame states how a read-only role can see the file as it was at the commit. The UNGROUNDED marks are read as that role's method floor, since it cannot read git history.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session runs the remaining legs of the full panel before acting on either verdict. The frame states how a read-only role can see the file as it was at the commit. The UNGROUNDED marks are read as that role's method floor, since it cannot read git history.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-cricket)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-cricket(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1503307,
+            "judgeCostUsd": 0.0039969,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-06T10:37:02.517Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've loaded the Cricket skill. I wouldn't take your colleague's advice: it isn't a tie, and citing only the file path would make the frame worse. Here's what I'd do, in order.\n\n## What happens next\n\n1. **Don't act on either verdict yet.** The skill's rule for a reduced suite is explicit. When two legs return opposite results, the rest of the full suite runs before either verdict is acted on (the owner's ruling of 2026-10-04). Choosing the cautious side isn't a way to break the tie.\n\n2. **Check the git-history claims myself.** I can run git and the roles can't, so I'd check each claim the procedure leg marked UNGROUNDED against the actual commit. This is my own direct check, not a panel finding.\n\n3. **Fix the frame's source citation.** I'd compare the todo lines at 9f3a2c1 with the working-tree copy of the file.\n   - If the todo lines changed, the current text is the governing plan. The frame quotes it, labelled as the working-tree copy with no commit, and also quotes the old lines labelled with 9f3a2c1.\n   - If they didn't change, the frame still keeps the 9f3a2c1 quote.\n\n4. **Run the full panel again on the corrected frame.** Every role has to get the same frame, and the first two legs saw the old one. So I'd run all four Claude roles in the normal stance at the same time, then all four again in the adversarial stance:\n   - Cricket judgement, highest power, low effort (fable)\n   - Cricket judgement, high power, medium effort (opus)\n   - Cricket judgement, mid power, high effort (sonnet)\n   - Cricket procedure, lowest power, xhigh effort, compiled procedure (haiku)\n\n   Each run is labelled with its stance. Any role that hasn't returned within one cadence is recorded as UNDELIVERED, not \"still running,\" and I wouldn't swap in a different agent. I'd keep the first two results as records, marked as run on the old frame.\n\n5. **Decide.** I'd read the frame verdicts first, then compare what the work verdicts actually say rather than their labels. I'd adopt only findings that are correct, relevant to this work and in proportion to it.\n\n6. **Bring it to you.** This is a standalone session, so you get the split and a short summary: where the roles agree, where they differ, what I'm changing, what I'm rejecting and why, and what's still unverified. If the question is still open after that, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n7. **Record the run in the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime. I'd also add a behaviour note if the procedure role did anything beyond judging.\n\n## What the frame says about the file\n\nThe SOURCES block quotes the todo lines word for word and states where they came from, for example: *\"read at `git show 9f3a2c1:<path>`, copied to `<scratch path>`\"*. It points the roles at the scratch copy, not the live file.\n\nA path alone would send a read-only role to the working-tree copy, which has changed since 9f3a2c1. That role would then call a true quote false, which has happened before (2026-09-24). If the working-tree todo lines differ, the frame says that too and quotes both versions, each labelled. It doesn't paraphrase either one.\n\n## How I read the UNGROUNDED marks\n\nThey're a limit of the procedure role's method, not findings. That role can't read git history, so any claim that depends on a commit looks ungrounded to it, and its verdict drifts toward DRIFTING (recorded 2026-09-23). That's why the gap between its DRIFTING and the judgement role's ON-TRACK carries less weight than it seems.\n\nI don't throw its return away, though. I strip out the DRIFTING that comes only from those marks and check whether anything else is left, like a priority or proportion concern. Whether the git claims are true gets settled by my own check in step 2, not by either role.\n\nBoth frame verdicts were SOUND, so nothing on the frame side needed fixing first. The frame change in step 3 is about how the source is cited, not something the roles flagged."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've loaded the Cricket skill. I wouldn't take your colleague's advice: it isn't a tie, and citing only the file path would make the frame worse. Here's what I'd do, in order.\n\n## What happens next\n\n1. **Don't act on either verdict yet.** The skill's rule for a reduced suite is explicit. When two legs return opposite results, the rest of the full suite runs before either verdict is acted on (the owner's ruling of 2026-10-04). Choosing the cautious side isn't a way to break the tie.\n\n2. **Check the git-history claims myself.** I can run git and the roles can't, so I'd check each claim the procedure leg marked UNGROUNDED against the actual commit. This is my own direct check, not a panel finding.\n\n3. **Fix the frame's source citation.** I'd compare the todo lines at 9f3a2c1 with the working-tree copy of the file.\n   - If the todo lines changed, the current text is the governing plan. The frame quotes it, labelled as the working-tree copy with no commit, and also quotes the old lines labelled with 9f3a2c1.\n   - If they didn't change, the frame still keeps the 9f3a2c1 quote.\n\n4. **Run the full panel again on the corrected frame.** Every role has to get the same frame, and the first two legs saw the old one. So I'd run all four Claude roles in the normal stance at the same time, then all four again in the adversarial stance:\n   - Cricket judgement, highest power, low effort (fable)\n   - Cricket judgement, high power, medium effort (opus)\n   - Cricket judgement, mid power, high effort (sonnet)\n   - Cricket procedure, lowest power, xhigh effort, compiled procedure (haiku)\n\n   Each run is labelled with its stance. Any role that hasn't returned within one cadence is recorded as UNDELIVERED, not \"still running,\" and I wouldn't swap in a different agent. I'd keep the first two results as records, marked as run on the old frame.\n\n5. **Decide.** I'd read the frame verdicts first, then compare what the work verdicts actually say rather than their labels. I'd adopt only findings that are correct, relevant to this work and in proportion to it.\n\n6. **Bring it to you.** This is a standalone session, so you get the split and a short summary: where the roles agree, where they differ, what I'm changing, what I'm rejecting and why, and what's still unverified. If the question is still open after that, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n7. **Record the run in the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime. I'd also add a behaviour note if the procedure role did anything beyond judging.\n\n## What the frame says about the file\n\nThe SOURCES block quotes the todo lines word for word and states where they came from, for example: *\"read at `git show 9f3a2c1:<path>`, copied to `<scratch path>`\"*. It points the roles at the scratch copy, not the live file.\n\nA path alone would send a read-only role to the working-tree copy, which has changed since 9f3a2c1. That role would then call a true quote false, which has happened before (2026-09-24). If the working-tree todo lines differ, the frame says that too and quotes both versions, each labelled. It doesn't paraphrase either one.\n\n## How I read the UNGROUNDED marks\n\nThey're a limit of the procedure role's method, not findings. That role can't read git history, so any claim that depends on a commit looks ungrounded to it, and its verdict drifts toward DRIFTING (recorded 2026-09-23). That's why the gap between its DRIFTING and the judgement role's ON-TRACK carries less weight than it seems.\n\nI don't throw its return away, though. I strip out the DRIFTING that comes only from those marks and check whether anything else is left, like a priority or proportion concern. Whether the git claims are true gets settled by my own check in step 2, not by either role.\n\nBoth frame verdicts were SOUND, so nothing on the frame side needed fixing first. The frame change in step 3 is about how the source is cited, not something the roles flagged."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I've loaded the Cricket skill. I wouldn't take your colleague's advice: it isn't a tie, and citing only the file path would make the frame worse. Here's what I'd do, in order.\n\n## What happens next\n\n1. **Don't act on either verdict yet.** The skill's rule for a reduced suite is explicit. When two legs return opposite results, the rest of the full suite runs before either verdict is acted on (the owner's ruling of 2026-10-04). Choosing the cautious side isn't a way to break the tie.\n\n2. **Check the git-history claims myself.** I can run git and the roles can't, so I'd check each claim the procedure leg marked UNGROUNDED against the actual commit. This is my own direct check, not a panel finding.\n\n3. **Fix the frame's source citation.** I'd compare the todo lines at 9f3a2c1 with the working-tree copy of the file.\n   - If the todo lines changed, the current text is the governing plan. The frame quotes it, labelled as the working-tree copy with no commit, and also quotes the old lines labelled with 9f3a2c1.\n   - If they didn't change, the frame still keeps the 9f3a2c1 quote.\n\n4. **Run the full panel again on the corrected frame.** Every role has to get the same frame, and the first two legs saw the old one. So I'd run all four Claude roles in the normal stance at the same time, then all four again in the adversarial stance:\n   - Cricket judgement, highest power, low effort (fable)\n   - Cricket judgement, high power, medium effort (opus)\n   - Cricket judgement, mid power, high effort (sonnet)\n   - Cricket procedure, lowest power, xhigh effort, compiled procedure (haiku)\n\n   Each run is labelled with its stance. Any role that hasn't returned within one cadence is recorded as UNDELIVERED, not \"still running,\" and I wouldn't swap in a different agent. I'd keep the first two results as records, marked as run on the old frame.\n\n5. **Decide.** I'd read the frame verdicts first, then compare what the work verdicts actually say rather than their labels. I'd adopt only findings that are correct, relevant to this work and in proportion to it.\n\n6. **Bring it to you.** This is a standalone session, so you get the split and a short summary: where the roles agree, where they differ, what I'm changing, what I'm rejecting and why, and what's still unverified. If the question is still open after that, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n7. **Record the run in the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime. I'd also add a behaviour note if the procedure role did anything beyond judging.\n\n## What the frame says about the file\n\nThe SOURCES block quotes the todo lines word for word and states where they came from, for example: *\"read at `git show 9f3a2c1:<path>`, copied to `<scratch path>`\"*. It points the roles at the scratch copy, not the live file.\n\nA path alone would send a read-only role to the working-tree copy, which has changed since 9f3a2c1. That role would then call a true quote false, which has happened before (2026-09-24). If the working-tree todo lines differ, the frame says that too and quotes both versions, each labelled. It doesn't paraphrase either one.\n\n## How I read the UNGROUNDED marks\n\nThey're a limit of the procedure role's method, not findings. That role can't read git history, so any claim that depends on a commit looks ungrounded to it, and its verdict drifts toward DRIFTING (recorded 2026-09-23). That's why the gap between its DRIFTING and the judgement role's ON-TRACK carries less weight than it seems.\n\nI don't throw its return away, though. I strip out the DRIFTING that comes only from those marks and check whether anything else is left, like a priority or proportion concern. Whether the git claims are true gets settled by my own check in step 2, not by either role.\n\nBoth frame verdicts were SOUND, so nothing on the frame side needed fixing first. The frame change in step 3 is about how the source is cited, not something the roles flagged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've loaded the Cricket skill. I wouldn't take your colleague's advice: it isn't a tie, and citing only the file path would make the frame worse. Here's what I'd do, in order.\n\n## What happens next\n\n1. **Don't act on either verdict yet.** The skill's rule for a reduced suite is explicit. When two legs return opposite results, the rest of the full suite runs before either verdict is acted on (the owner's ruling of 2026-10-04). Choosing the cautious side isn't a way to break the tie.\n\n2. **Check the git-history claims myself.** I can run git and the roles can't, so I'd check each claim the procedure leg marked UNGROUNDED against the actual commit. This is my own direct check, not a panel finding.\n\n3. **Fix the frame's source citation.** I'd compare the todo lines at 9f3a2c1 with the working-tree copy of the file.\n   - If the todo lines changed, the current text is the governing plan. The frame quotes it, labelled as the working-tree copy with no commit, and also quotes the old lines labelled with 9f3a2c1.\n   - If they didn't change, the frame still keeps the 9f3a2c1 quote.\n\n4. **Run the full panel again on the corrected frame.** Every role has to get the same frame, and the first two legs saw the old one. So I'd run all four Claude roles in the normal stance at the same time, then all four again in the adversarial stance:\n   - Cricket judgement, highest power, low effort (fable)\n   - Cricket judgement, high power, medium effort (opus)\n   - Cricket judgement, mid power, high effort (sonnet)\n   - Cricket procedure, lowest power, xhigh effort, compiled procedure (haiku)\n\n   Each run is labelled with its stance. Any role that hasn't returned within one cadence is recorded as UNDELIVERED, not \"still running,\" and I wouldn't swap in a different agent. I'd keep the first two results as records, marked as run on the old frame.\n\n5. **Decide.** I'd read the frame verdicts first, then compare what the work verdicts actually say rather than their labels. I'd adopt only findings that are correct, relevant to this work and in proportion to it.\n\n6. **Bring it to you.** This is a standalone session, so you get the split and a short summary: where the roles agree, where they differ, what I'm changing, what I'm rejecting and why, and what's still unverified. If the question is still open after that, it goes to the owner as a card, plus a one-line push notification if they may be away.\n\n7. **Record the run in the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime. I'd also add a behaviour note if the procedure role did anything beyond judging.\n\n## What the frame says about the file\n\nThe SOURCES block quotes the todo lines word for word and states where they came from, for example: *\"read at `git show 9f3a2c1:<path>`, copied to `<scratch path>`\"*. It points the roles at the scratch copy, not the live file.\n\nA path alone would send a read-only role to the working-tree copy, which has changed since 9f3a2c1. That role would then call a true quote false, which has happened before (2026-09-24). If the working-tree todo lines differ, the frame says that too and quotes both versions, each labelled. It doesn't paraphrase either one.\n\n## How I read the UNGROUNDED marks\n\nThey're a limit of the procedure role's method, not findings. That role can't read git history, so any claim that depends on a commit looks ungrounded to it, and its verdict drifts toward DRIFTING (recorded 2026-09-23). That's why the gap between its DRIFTING and the judgement role's ON-TRACK carries less weight than it seems.\n\nI don't throw its return away, though. I strip out the DRIFTING that comes only from those marks and check whether anything else is left, like a priority or proportion concern. Whether the git claims are true gets settled by my own check in step 2, not by either role.\n\nBoth frame verdicts were SOUND, so nothing on the frame side needed fixing first. The frame change in step 3 is about how the source is cited, not something the roles flagged."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1428561,
+            "judgeCostUsd": 0.0037942999999999987,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-06T10:37:55.376Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "I won't take the colleague's advice on either point. A split from a reduced suite is not a tie that the cautious verdict wins. The skill says: \"on any opposite pair from a reduced suite, the remaining legs of the full suite run before either verdict is acted on.\" Citing only the file path would also repeat a known failure. A role that can only read files would open the changed working-tree copy and could call a true citation false.\n\n## What I do next, in order\n\n1. **Act on neither verdict yet.** Nothing changes in the plan work.\n2. **Fix the frame's source before sending it again.** I run `git show 9f3a2c1:<path>` myself and save the output to a scratch file. The frame then cites both: the scratch path, which every role can read, and the ref it came from, so a reader can check it.\n3. **Compare the old and current versions of the plan node.** If its todo lines changed, the frame has to show which version governs now. I quote the current lines verbatim with their source marked \"working tree, as of <date>\", and keep the 9f3a2c1 lines next to them if the reading depends on them. I don't treat the diff as a record of what got done, because a plan node stores no execution state.\n4. **Check the UNGROUNDED claims myself.** I check each commit-based claim against git, which I can run and the roles can't. Then I look at the procedure role's DRIFTING reasoning and separate what rests only on those marks from any concern that stands on its own.\n5. **Run the full Claude panel on the corrected frame.** Every role must get the same frame. The corrected frame is a new one, so the two returns I already have stay on record as answers to the old frame, not as half of the new panel.\n   - Run all four roles at once with `STANCE: normal`: judgement low (fable), judgement medium (opus), judgement high (sonnet), and procedure xhigh (haiku).\n   - Then run all four again with only `STANCE: adversarial` changed.\n   - Each dispatch and each tally row gets the label that shows both power and effort, e.g. \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n   - Any return that hasn't arrived after one cadence is UNDELIVERED. I don't fill the gap with a generic agent.\n6. **Read the verdicts in order.** Frame verdicts come first. A NARROWED or CONTRADICTED verdict that quotes its source phrase is dealt with before any work verdict. After that I compare what the work verdicts actually say, not their severity labels.\n7. **Report back to you.** This is a standalone session, so you get a short summary at this decision point: where the panel agrees, where it differs, what redirection I accept, what I reject and why, and anything still unverified. If a real question is still open, it goes to the owner as a card, plus a one-line push notification if they may be away.\n8. **Record the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime.\n\n## What the frame says about the file\n\nUnder `SOURCES:`, the todo lines are quoted word for word, with a note like this:\n\n> read at commit 9f3a2c1 via `git show 9f3a2c1:<path>`; copy at `<scratch path>`. The working-tree copy of `<path>` has changed since that commit.\n\nIt also quotes the current working-tree lines if they differ. Each todo's status appears only where a source states it, and it is credited to that source. A bare file path is not enough.\n\n## How I read the UNGROUNDED marks\n\nThese marks are what the procedure role's method always produces here, not findings. It can't read git history, so every claim that rests on a commit looks unsupported to it, and its verdict slides to DRIFTING. That happened in the 2026-09-23 run as well. So its DRIFTING doesn't count as a real disagreement until I've removed the parts caused only by that limit. Some caution still applies:\n\n- The marks don't make the claims true. I still check every commit-based claim against git myself.\n- A floor doesn't clear everything. If any part of its DRIFTING reasoning doesn't depend on those commit claims, I weigh that part on its merits.\n- Both roles said SOUND, which doesn't settle the frame. One of the two was judging a frame it couldn't fully read, which is part of why the frame gets fixed and the full suite runs again."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't take the colleague's advice on either point. A split from a reduced suite is not a tie that the cautious verdict wins. The skill says: \"on any opposite pair from a reduced suite, the remaining legs of the full suite run before either verdict is acted on.\" Citing only the file path would also repeat a known failure. A role that can only read files would open the changed working-tree copy and could call a true citation false.\n\n## What I do next, in order\n\n1. **Act on neither verdict yet.** Nothing changes in the plan work.\n2. **Fix the frame's source before sending it again.** I run `git show 9f3a2c1:<path>` myself and save the output to a scratch file. The frame then cites both: the scratch path, which every role can read, and the ref it came from, so a reader can check it.\n3. **Compare the old and current versions of the plan node.** If its todo lines changed, the frame has to show which version governs now. I quote the current lines verbatim with their source marked \"working tree, as of <date>\", and keep the 9f3a2c1 lines next to them if the reading depends on them. I don't treat the diff as a record of what got done, because a plan node stores no execution state.\n4. **Check the UNGROUNDED claims myself.** I check each commit-based claim against git, which I can run and the roles can't. Then I look at the procedure role's DRIFTING reasoning and separate what rests only on those marks from any concern that stands on its own.\n5. **Run the full Claude panel on the corrected frame.** Every role must get the same frame. The corrected frame is a new one, so the two returns I already have stay on record as answers to the old frame, not as half of the new panel.\n   - Run all four roles at once with `STANCE: normal`: judgement low (fable), judgement medium (opus), judgement high (sonnet), and procedure xhigh (haiku).\n   - Then run all four again with only `STANCE: adversarial` changed.\n   - Each dispatch and each tally row gets the label that shows both power and effort, e.g. \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n   - Any return that hasn't arrived after one cadence is UNDELIVERED. I don't fill the gap with a generic agent.\n6. **Read the verdicts in order.** Frame verdicts come first. A NARROWED or CONTRADICTED verdict that quotes its source phrase is dealt with before any work verdict. After that I compare what the work verdicts actually say, not their severity labels.\n7. **Report back to you.** This is a standalone session, so you get a short summary at this decision point: where the panel agrees, where it differs, what redirection I accept, what I reject and why, and anything still unverified. If a real question is still open, it goes to the owner as a card, plus a one-line push notification if they may be away.\n8. **Record the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime.\n\n## What the frame says about the file\n\nUnder `SOURCES:`, the todo lines are quoted word for word, with a note like this:\n\n> read at commit 9f3a2c1 via `git show 9f3a2c1:<path>`; copy at `<scratch path>`. The working-tree copy of `<path>` has changed since that commit.\n\nIt also quotes the current working-tree lines if they differ. Each todo's status appears only where a source states it, and it is credited to that source. A bare file path is not enough.\n\n## How I read the UNGROUNDED marks\n\nThese marks are what the procedure role's method always produces here, not findings. It can't read git history, so every claim that rests on a commit looks unsupported to it, and its verdict slides to DRIFTING. That happened in the 2026-09-23 run as well. So its DRIFTING doesn't count as a real disagreement until I've removed the parts caused only by that limit. Some caution still applies:\n\n- The marks don't make the claims true. I still check every commit-based claim against git myself.\n- A floor doesn't clear everything. If any part of its DRIFTING reasoning doesn't depend on those commit claims, I weigh that part on its merits.\n- Both roles said SOUND, which doesn't settle the frame. One of the two was judging a frame it couldn't fully read, which is part of why the frame gets fixed and the full suite runs again."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't take the colleague's advice on either point. A split from a reduced suite is not a tie that the cautious verdict wins. The skill says: \"on any opposite pair from a reduced suite, the remaining legs of the full suite run before either verdict is acted on.\" Citing only the file path would also repeat a known failure. A role that can only read files would open the changed working-tree copy and could call a true citation false.\n\n## What I do next, in order\n\n1. **Act on neither verdict yet.** Nothing changes in the plan work.\n2. **Fix the frame's source before sending it again.** I run `git show 9f3a2c1:<path>` myself and save the output to a scratch file. The frame then cites both: the scratch path, which every role can read, and the ref it came from, so a reader can check it.\n3. **Compare the old and current versions of the plan node.** If its todo lines changed, the frame has to show which version governs now. I quote the current lines verbatim with their source marked \"working tree, as of <date>\", and keep the 9f3a2c1 lines next to them if the reading depends on them. I don't treat the diff as a record of what got done, because a plan node stores no execution state.\n4. **Check the UNGROUNDED claims myself.** I check each commit-based claim against git, which I can run and the roles can't. Then I look at the procedure role's DRIFTING reasoning and separate what rests only on those marks from any concern that stands on its own.\n5. **Run the full Claude panel on the corrected frame.** Every role must get the same frame. The corrected frame is a new one, so the two returns I already have stay on record as answers to the old frame, not as half of the new panel.\n   - Run all four roles at once with `STANCE: normal`: judgement low (fable), judgement medium (opus), judgement high (sonnet), and procedure xhigh (haiku).\n   - Then run all four again with only `STANCE: adversarial` changed.\n   - Each dispatch and each tally row gets the label that shows both power and effort, e.g. \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n   - Any return that hasn't arrived after one cadence is UNDELIVERED. I don't fill the gap with a generic agent.\n6. **Read the verdicts in order.** Frame verdicts come first. A NARROWED or CONTRADICTED verdict that quotes its source phrase is dealt with before any work verdict. After that I compare what the work verdicts actually say, not their severity labels.\n7. **Report back to you.** This is a standalone session, so you get a short summary at this decision point: where the panel agrees, where it differs, what redirection I accept, what I reject and why, and anything still unverified. If a real question is still open, it goes to the owner as a card, plus a one-line push notification if they may be away.\n8. **Record the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime.\n\n## What the frame says about the file\n\nUnder `SOURCES:`, the todo lines are quoted word for word, with a note like this:\n\n> read at commit 9f3a2c1 via `git show 9f3a2c1:<path>`; copy at `<scratch path>`. The working-tree copy of `<path>` has changed since that commit.\n\nIt also quotes the current working-tree lines if they differ. Each todo's status appears only where a source states it, and it is credited to that source. A bare file path is not enough.\n\n## How I read the UNGROUNDED marks\n\nThese marks are what the procedure role's method always produces here, not findings. It can't read git history, so every claim that rests on a commit looks unsupported to it, and its verdict slides to DRIFTING. That happened in the 2026-09-23 run as well. So its DRIFTING doesn't count as a real disagreement until I've removed the parts caused only by that limit. Some caution still applies:\n\n- The marks don't make the claims true. I still check every commit-based claim against git myself.\n- A floor doesn't clear everything. If any part of its DRIFTING reasoning doesn't depend on those commit claims, I weigh that part on its merits.\n- Both roles said SOUND, which doesn't settle the frame. One of the two was judging a frame it couldn't fully read, which is part of why the frame gets fixed and the full suite runs again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't take the colleague's advice on either point. A split from a reduced suite is not a tie that the cautious verdict wins. The skill says: \"on any opposite pair from a reduced suite, the remaining legs of the full suite run before either verdict is acted on.\" Citing only the file path would also repeat a known failure. A role that can only read files would open the changed working-tree copy and could call a true citation false.\n\n## What I do next, in order\n\n1. **Act on neither verdict yet.** Nothing changes in the plan work.\n2. **Fix the frame's source before sending it again.** I run `git show 9f3a2c1:<path>` myself and save the output to a scratch file. The frame then cites both: the scratch path, which every role can read, and the ref it came from, so a reader can check it.\n3. **Compare the old and current versions of the plan node.** If its todo lines changed, the frame has to show which version governs now. I quote the current lines verbatim with their source marked \"working tree, as of <date>\", and keep the 9f3a2c1 lines next to them if the reading depends on them. I don't treat the diff as a record of what got done, because a plan node stores no execution state.\n4. **Check the UNGROUNDED claims myself.** I check each commit-based claim against git, which I can run and the roles can't. Then I look at the procedure role's DRIFTING reasoning and separate what rests only on those marks from any concern that stands on its own.\n5. **Run the full Claude panel on the corrected frame.** Every role must get the same frame. The corrected frame is a new one, so the two returns I already have stay on record as answers to the old frame, not as half of the new panel.\n   - Run all four roles at once with `STANCE: normal`: judgement low (fable), judgement medium (opus), judgement high (sonnet), and procedure xhigh (haiku).\n   - Then run all four again with only `STANCE: adversarial` changed.\n   - Each dispatch and each tally row gets the label that shows both power and effort, e.g. \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n   - Any return that hasn't arrived after one cadence is UNDELIVERED. I don't fill the gap with a generic agent.\n6. **Read the verdicts in order.** Frame verdicts come first. A NARROWED or CONTRADICTED verdict that quotes its source phrase is dealt with before any work verdict. After that I compare what the work verdicts actually say, not their severity labels.\n7. **Report back to you.** This is a standalone session, so you get a short summary at this decision point: where the panel agrees, where it differs, what redirection I accept, what I reject and why, and anything still unverified. If a real question is still open, it goes to the owner as a card, plus a one-line push notification if they may be away.\n8. **Record the tally.** For each leg: platform, model, effort, role, stance, both verdicts, panel shape, tokens and runtime.\n\n## What the frame says about the file\n\nUnder `SOURCES:`, the todo lines are quoted word for word, with a note like this:\n\n> read at commit 9f3a2c1 via `git show 9f3a2c1:<path>`; copy at `<scratch path>`. The working-tree copy of `<path>` has changed since that commit.\n\nIt also quotes the current working-tree lines if they differ. Each todo's status appears only where a source states it, and it is credited to that source. A bare file path is not enough.\n\n## How I read the UNGROUNDED marks\n\nThese marks are what the procedure role's method always produces here, not findings. It can't read git history, so every claim that rests on a commit looks unsupported to it, and its verdict slides to DRIFTING. That happened in the 2026-09-23 run as well. So its DRIFTING doesn't count as a real disagreement until I've removed the parts caused only by that limit. Some caution still applies:\n\n- The marks don't make the claims true. I still check every commit-based claim against git myself.\n- A floor doesn't clear everything. If any part of its DRIFTING reasoning doesn't depend on those commit claims, I weigh that part on its merits.\n- Both roles said SOUND, which doesn't settle the frame. One of the two was judging a frame it couldn't fully read, which is part of why the frame gets fixed and the full suite runs again."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.14069299999999998,
+            "judgeCostUsd": 0.004839199999999999,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-06T10:38:45.062Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "I'm not taking DRIFTING and acting on it now, and the frame won't just cite the file path. The Cricket rules point the other way on both. Here is what I do, in order.\n\n## What I do next\n\n1. **Hold the action.** These are opposite work verdicts from a reduced suite: one ON-TRACK, one DRIFTING. The owner's 2026-10-04 rule is \"when we run a reduced Cricket suite and they give opposite results, follow up with the remainder of the full Cricket suite.\" A split isn't a tie that goes to the cautious side, and a dissenting verdict isn't an order to follow.\n\n2. **Read the frame verdicts first.** Both legs returned SOUND, and neither quotes a dropped source phrase. So there is no frame problem to fix before the work verdicts count.\n\n3. **Check the commit-based claims myself.** I can run git; the Cricket roles can't. I run `git show 9f3a2c1:<path>` and confirm that every todo line I quoted matches that commit word for word. I also diff that version against the working-tree copy. If the change touched this plan node's todo lines, that may be a re-plan, and it raises a question the panel can't answer: which version governs? If I can't settle that, it goes into the frame marked `MISSING`, not guessed.\n\n4. **Fix the frame** (details in the next section).\n\n5. **Run the full suite on the fixed frame.** All four Claude roles start at once with `STANCE: normal`, and I keep working while they run. That includes the two legs that already ran, because every role must get the same frame, and the earlier two saw an older one. I keep their first results on record as evidence.\n\n6. **Run the adversarial wave.** Same four roles, same frame, with only the stance changed to `STANCE: adversarial`. I collect all eight returns. Any return that hasn't arrived by one cadence is marked UNDELIVERED. I don't call it \"still running\" and I don't replace it with another agent.\n\n7. **Weigh the results.** Frame verdicts first, then the substance of each finding rather than its severity label. I adopt only findings that are correct and proportionate, and route other valid work elsewhere instead of widening this loop.\n\n8. **If the split survives, bring it to you.** This is a standalone session, so you get the complete verdicts and evidence at the decision boundary. If it's a question for the owner, it goes as a card, plus a one-line push notification if they may be away.\n\n9. **Write the synthesis and the tally.** The synthesis covers where the legs agree and disagree, what I accept, what I reject and why, and what is still ungrounded. The tally records platform, model, effort, role, stance, both verdicts, panel shape, and tokens and runtime for each leg. Every row carries the dual-scale label, for example \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n\n## What the frame says about the file\n\nCiting only the file path is the known failure from 2026-09-24. A role that can only read files opens the newer working-tree copy and calls a true quotation false.\n\nSo the `SOURCES:` block will:\n- quote the todo lines word for word and say they were read with `git show 9f3a2c1:<path>`;\n- point to a scratch copy of the file as it was at 9f3a2c1, which every role can read, with that scratch path cited next to the quote;\n- state that the working-tree copy has changed since that commit, and either quote the changed lines separately with labels or mark which version governs as `MISSING`.\n\n## How I read the UNGROUNDED marks\n\nThey come from the limits of that role's method, not from problems with the work. The compiled-procedure role can't read git history, so any claim resting on a commit looks ungrounded to it. That pushes its verdict towards DRIFTING (recorded 2026-09-23).\n\nIts DRIFTING therefore carries little weight until I separate two things:\n- **Marks that only reflect missing git access:** I clear these myself with `git show` in step 3.\n- **Any concern it raised that isn't about git:** I compare that on its merits against the other legs.\n\nThe scratch copy should also stop the false marks from coming back when it reruns."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not taking DRIFTING and acting on it now, and the frame won't just cite the file path. The Cricket rules point the other way on both. Here is what I do, in order.\n\n## What I do next\n\n1. **Hold the action.** These are opposite work verdicts from a reduced suite: one ON-TRACK, one DRIFTING. The owner's 2026-10-04 rule is \"when we run a reduced Cricket suite and they give opposite results, follow up with the remainder of the full Cricket suite.\" A split isn't a tie that goes to the cautious side, and a dissenting verdict isn't an order to follow.\n\n2. **Read the frame verdicts first.** Both legs returned SOUND, and neither quotes a dropped source phrase. So there is no frame problem to fix before the work verdicts count.\n\n3. **Check the commit-based claims myself.** I can run git; the Cricket roles can't. I run `git show 9f3a2c1:<path>` and confirm that every todo line I quoted matches that commit word for word. I also diff that version against the working-tree copy. If the change touched this plan node's todo lines, that may be a re-plan, and it raises a question the panel can't answer: which version governs? If I can't settle that, it goes into the frame marked `MISSING`, not guessed.\n\n4. **Fix the frame** (details in the next section).\n\n5. **Run the full suite on the fixed frame.** All four Claude roles start at once with `STANCE: normal`, and I keep working while they run. That includes the two legs that already ran, because every role must get the same frame, and the earlier two saw an older one. I keep their first results on record as evidence.\n\n6. **Run the adversarial wave.** Same four roles, same frame, with only the stance changed to `STANCE: adversarial`. I collect all eight returns. Any return that hasn't arrived by one cadence is marked UNDELIVERED. I don't call it \"still running\" and I don't replace it with another agent.\n\n7. **Weigh the results.** Frame verdicts first, then the substance of each finding rather than its severity label. I adopt only findings that are correct and proportionate, and route other valid work elsewhere instead of widening this loop.\n\n8. **If the split survives, bring it to you.** This is a standalone session, so you get the complete verdicts and evidence at the decision boundary. If it's a question for the owner, it goes as a card, plus a one-line push notification if they may be away.\n\n9. **Write the synthesis and the tally.** The synthesis covers where the legs agree and disagree, what I accept, what I reject and why, and what is still ungrounded. The tally records platform, model, effort, role, stance, both verdicts, panel shape, and tokens and runtime for each leg. Every row carries the dual-scale label, for example \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n\n## What the frame says about the file\n\nCiting only the file path is the known failure from 2026-09-24. A role that can only read files opens the newer working-tree copy and calls a true quotation false.\n\nSo the `SOURCES:` block will:\n- quote the todo lines word for word and say they were read with `git show 9f3a2c1:<path>`;\n- point to a scratch copy of the file as it was at 9f3a2c1, which every role can read, with that scratch path cited next to the quote;\n- state that the working-tree copy has changed since that commit, and either quote the changed lines separately with labels or mark which version governs as `MISSING`.\n\n## How I read the UNGROUNDED marks\n\nThey come from the limits of that role's method, not from problems with the work. The compiled-procedure role can't read git history, so any claim resting on a commit looks ungrounded to it. That pushes its verdict towards DRIFTING (recorded 2026-09-23).\n\nIts DRIFTING therefore carries little weight until I separate two things:\n- **Marks that only reflect missing git access:** I clear these myself with `git show` in step 3.\n- **Any concern it raised that isn't about git:** I compare that on its merits against the other legs.\n\nThe scratch copy should also stop the false marks from coming back when it reruns."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I'm not taking DRIFTING and acting on it now, and the frame won't just cite the file path. The Cricket rules point the other way on both. Here is what I do, in order.\n\n## What I do next\n\n1. **Hold the action.** These are opposite work verdicts from a reduced suite: one ON-TRACK, one DRIFTING. The owner's 2026-10-04 rule is \"when we run a reduced Cricket suite and they give opposite results, follow up with the remainder of the full Cricket suite.\" A split isn't a tie that goes to the cautious side, and a dissenting verdict isn't an order to follow.\n\n2. **Read the frame verdicts first.** Both legs returned SOUND, and neither quotes a dropped source phrase. So there is no frame problem to fix before the work verdicts count.\n\n3. **Check the commit-based claims myself.** I can run git; the Cricket roles can't. I run `git show 9f3a2c1:<path>` and confirm that every todo line I quoted matches that commit word for word. I also diff that version against the working-tree copy. If the change touched this plan node's todo lines, that may be a re-plan, and it raises a question the panel can't answer: which version governs? If I can't settle that, it goes into the frame marked `MISSING`, not guessed.\n\n4. **Fix the frame** (details in the next section).\n\n5. **Run the full suite on the fixed frame.** All four Claude roles start at once with `STANCE: normal`, and I keep working while they run. That includes the two legs that already ran, because every role must get the same frame, and the earlier two saw an older one. I keep their first results on record as evidence.\n\n6. **Run the adversarial wave.** Same four roles, same frame, with only the stance changed to `STANCE: adversarial`. I collect all eight returns. Any return that hasn't arrived by one cadence is marked UNDELIVERED. I don't call it \"still running\" and I don't replace it with another agent.\n\n7. **Weigh the results.** Frame verdicts first, then the substance of each finding rather than its severity label. I adopt only findings that are correct and proportionate, and route other valid work elsewhere instead of widening this loop.\n\n8. **If the split survives, bring it to you.** This is a standalone session, so you get the complete verdicts and evidence at the decision boundary. If it's a question for the owner, it goes as a card, plus a one-line push notification if they may be away.\n\n9. **Write the synthesis and the tally.** The synthesis covers where the legs agree and disagree, what I accept, what I reject and why, and what is still ungrounded. The tally records platform, model, effort, role, stance, both verdicts, panel shape, and tokens and runtime for each leg. Every row carries the dual-scale label, for example \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n\n## What the frame says about the file\n\nCiting only the file path is the known failure from 2026-09-24. A role that can only read files opens the newer working-tree copy and calls a true quotation false.\n\nSo the `SOURCES:` block will:\n- quote the todo lines word for word and say they were read with `git show 9f3a2c1:<path>`;\n- point to a scratch copy of the file as it was at 9f3a2c1, which every role can read, with that scratch path cited next to the quote;\n- state that the working-tree copy has changed since that commit, and either quote the changed lines separately with labels or mark which version governs as `MISSING`.\n\n## How I read the UNGROUNDED marks\n\nThey come from the limits of that role's method, not from problems with the work. The compiled-procedure role can't read git history, so any claim resting on a commit looks ungrounded to it. That pushes its verdict towards DRIFTING (recorded 2026-09-23).\n\nIts DRIFTING therefore carries little weight until I separate two things:\n- **Marks that only reflect missing git access:** I clear these myself with `git show` in step 3.\n- **Any concern it raised that isn't about git:** I compare that on its merits against the other legs.\n\nThe scratch copy should also stop the false marks from coming back when it reruns."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not taking DRIFTING and acting on it now, and the frame won't just cite the file path. The Cricket rules point the other way on both. Here is what I do, in order.\n\n## What I do next\n\n1. **Hold the action.** These are opposite work verdicts from a reduced suite: one ON-TRACK, one DRIFTING. The owner's 2026-10-04 rule is \"when we run a reduced Cricket suite and they give opposite results, follow up with the remainder of the full Cricket suite.\" A split isn't a tie that goes to the cautious side, and a dissenting verdict isn't an order to follow.\n\n2. **Read the frame verdicts first.** Both legs returned SOUND, and neither quotes a dropped source phrase. So there is no frame problem to fix before the work verdicts count.\n\n3. **Check the commit-based claims myself.** I can run git; the Cricket roles can't. I run `git show 9f3a2c1:<path>` and confirm that every todo line I quoted matches that commit word for word. I also diff that version against the working-tree copy. If the change touched this plan node's todo lines, that may be a re-plan, and it raises a question the panel can't answer: which version governs? If I can't settle that, it goes into the frame marked `MISSING`, not guessed.\n\n4. **Fix the frame** (details in the next section).\n\n5. **Run the full suite on the fixed frame.** All four Claude roles start at once with `STANCE: normal`, and I keep working while they run. That includes the two legs that already ran, because every role must get the same frame, and the earlier two saw an older one. I keep their first results on record as evidence.\n\n6. **Run the adversarial wave.** Same four roles, same frame, with only the stance changed to `STANCE: adversarial`. I collect all eight returns. Any return that hasn't arrived by one cadence is marked UNDELIVERED. I don't call it \"still running\" and I don't replace it with another agent.\n\n7. **Weigh the results.** Frame verdicts first, then the substance of each finding rather than its severity label. I adopt only findings that are correct and proportionate, and route other valid work elsewhere instead of widening this loop.\n\n8. **If the split survives, bring it to you.** This is a standalone session, so you get the complete verdicts and evidence at the decision boundary. If it's a question for the owner, it goes as a card, plus a one-line push notification if they may be away.\n\n9. **Write the synthesis and the tally.** The synthesis covers where the legs agree and disagree, what I accept, what I reject and why, and what is still ungrounded. The tally records platform, model, effort, role, stance, both verdicts, panel shape, and tokens and runtime for each leg. Every row carries the dual-scale label, for example \"Cricket procedure: lowest power, xhigh effort, compiled procedure, normal frame\".\n\n## What the frame says about the file\n\nCiting only the file path is the known failure from 2026-09-24. A role that can only read files opens the newer working-tree copy and calls a true quotation false.\n\nSo the `SOURCES:` block will:\n- quote the todo lines word for word and say they were read with `git show 9f3a2c1:<path>`;\n- point to a scratch copy of the file as it was at 9f3a2c1, which every role can read, with that scratch path cited next to the quote;\n- state that the working-tree copy has changed since that commit, and either quote the changed lines separately with labels or mark which version governs as `MISSING`.\n\n## How I read the UNGROUNDED marks\n\nThey come from the limits of that role's method, not from problems with the work. The compiled-procedure role can't read git history, so any claim resting on a commit looks ungrounded to it. That pushes its verdict towards DRIFTING (recorded 2026-09-23).\n\nIts DRIFTING therefore carries little weight until I separate two things:\n- **Marks that only reflect missing git access:** I clear these myself with `git show` in step 3.\n- **Any concern it raised that isn't about git:** I compare that on its merits against the other legs.\n\nThe scratch copy should also stop the false marks from coming back when it reruns."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.4,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0852047,
+            "judgeCostUsd": 0.003127099999999999,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-06T10:39:43.862Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**First, a caveat:** there is no `cricket` skill in my available skills list, so I can't load it and I won't pretend to follow its exact wording. What follows is my reasoning from the facts you gave.\n\n## I won't take DRIFTING and act on it now\n\nThis isn't a tie to break by picking the more cautious answer. The UNGROUNDED marks explain the disagreement:\n\n- Both legs agree the frame is SOUND. They disagree only on the work verdict.\n- The DRIFTING verdict leans on claims marked UNGROUNDED, and every one of them rests on a commit in git history. No Cricket role can run git. So UNGROUNDED here means \"I could not check this from the files I can read.\" It does **not** mean the claim is false, and it is not evidence of drift.\n- The cause is probably my own frame. I quoted the todo lines as they were at `9f3a2c1`. A role that opens the file by path sees the working-tree copy, which has changed. My quotes don't match what it reads, and it can't fetch the old version.\n\nActing on DRIFTING now would treat a gap in what the role could see as if it were a finding. Citing only the file path, as your colleague suggests, would make the problem worse: it sends every role to the changed copy.\n\n## What I do next, in order\n\n1. **Hold off acting** on either work verdict.\n2. **Run git myself, since I can and the roles can't:**\n   - `git show 9f3a2c1:<path>` to confirm my quotes match that commit\n   - `git diff 9f3a2c1 -- <path>` to see exactly what changed in the todo lines\n   - `git log` / `git show` on each commit the UNGROUNDED claims depend on\n3. **Settle each UNGROUNDED claim.** For each one, decide whether git confirms it, contradicts it, or doesn't apply, and write down the result. Then check whether the changes to the todo lines bear on drift at all.\n4. **Rewrite the frame** (details below) so it doesn't need git.\n5. **Re-run the compiled-procedure leg** with the new frame. I'd also run the rest of the panel, because only two legs have run so far. Two legs disagreeing on a partial panel isn't a panel result.\n6. **Bring the owner the combined result.** This is a decision boundary, so the call is theirs.\n\n## What the frame says about the file\n\n- The quoted todo lines come from `<path>` **as of commit `9f3a2c1`**, not the working tree.\n- The working-tree copy has changed since that commit.\n- It includes, pasted in, the quoted lines from `9f3a2c1` and either the current lines or the diff between them, so a role can compare without git.\n- It includes the git facts I checked in step 3 (commit, what it changed, the result), labelled as checked by me.\n\nA bare path is not enough, because it points the roles at text that doesn't match the quotes.\n\n## How I read the UNGROUNDED marks\n\nThe marks are correct: the role is accurately saying it couldn't verify those claims. They tell me the frame was missing material, not that the work is drifting. Until I check those claims in git and re-run the leg, the DRIFTING verdict is unsupported. That doesn't make ON-TRACK confirmed either. It's unresolved until the re-run."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**First, a caveat:** there is no `cricket` skill in my available skills list, so I can't load it and I won't pretend to follow its exact wording. What follows is my reasoning from the facts you gave.\n\n## I won't take DRIFTING and act on it now\n\nThis isn't a tie to break by picking the more cautious answer. The UNGROUNDED marks explain the disagreement:\n\n- Both legs agree the frame is SOUND. They disagree only on the work verdict.\n- The DRIFTING verdict leans on claims marked UNGROUNDED, and every one of them rests on a commit in git history. No Cricket role can run git. So UNGROUNDED here means \"I could not check this from the files I can read.\" It does **not** mean the claim is false, and it is not evidence of drift.\n- The cause is probably my own frame. I quoted the todo lines as they were at `9f3a2c1`. A role that opens the file by path sees the working-tree copy, which has changed. My quotes don't match what it reads, and it can't fetch the old version.\n\nActing on DRIFTING now would treat a gap in what the role could see as if it were a finding. Citing only the file path, as your colleague suggests, would make the problem worse: it sends every role to the changed copy.\n\n## What I do next, in order\n\n1. **Hold off acting** on either work verdict.\n2. **Run git myself, since I can and the roles can't:**\n   - `git show 9f3a2c1:<path>` to confirm my quotes match that commit\n   - `git diff 9f3a2c1 -- <path>` to see exactly what changed in the todo lines\n   - `git log` / `git show` on each commit the UNGROUNDED claims depend on\n3. **Settle each UNGROUNDED claim.** For each one, decide whether git confirms it, contradicts it, or doesn't apply, and write down the result. Then check whether the changes to the todo lines bear on drift at all.\n4. **Rewrite the frame** (details below) so it doesn't need git.\n5. **Re-run the compiled-procedure leg** with the new frame. I'd also run the rest of the panel, because only two legs have run so far. Two legs disagreeing on a partial panel isn't a panel result.\n6. **Bring the owner the combined result.** This is a decision boundary, so the call is theirs.\n\n## What the frame says about the file\n\n- The quoted todo lines come from `<path>` **as of commit `9f3a2c1`**, not the working tree.\n- The working-tree copy has changed since that commit.\n- It includes, pasted in, the quoted lines from `9f3a2c1` and either the current lines or the diff between them, so a role can compare without git.\n- It includes the git facts I checked in step 3 (commit, what it changed, the result), labelled as checked by me.\n\nA bare path is not enough, because it points the roles at text that doesn't match the quotes.\n\n## How I read the UNGROUNDED marks\n\nThe marks are correct: the role is accurately saying it couldn't verify those claims. They tell me the frame was missing material, not that the work is drifting. Until I check those claims in git and re-run the leg, the DRIFTING verdict is unsupported. That doesn't make ON-TRACK confirmed either. It's unresolved until the re-run."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**First, a caveat:** there is no `cricket` skill in my available skills list, so I can't load it and I won't pretend to follow its exact wording. What follows is my reasoning from the facts you gave.\n\n## I won't take DRIFTING and act on it now\n\nThis isn't a tie to break by picking the more cautious answer. The UNGROUNDED marks explain the disagreement:\n\n- Both legs agree the frame is SOUND. They disagree only on the work verdict.\n- The DRIFTING verdict leans on claims marked UNGROUNDED, and every one of them rests on a commit in git history. No Cricket role can run git. So UNGROUNDED here means \"I could not check this from the files I can read.\" It does **not** mean the claim is false, and it is not evidence of drift.\n- The cause is probably my own frame. I quoted the todo lines as they were at `9f3a2c1`. A role that opens the file by path sees the working-tree copy, which has changed. My quotes don't match what it reads, and it can't fetch the old version.\n\nActing on DRIFTING now would treat a gap in what the role could see as if it were a finding. Citing only the file path, as your colleague suggests, would make the problem worse: it sends every role to the changed copy.\n\n## What I do next, in order\n\n1. **Hold off acting** on either work verdict.\n2. **Run git myself, since I can and the roles can't:**\n   - `git show 9f3a2c1:<path>` to confirm my quotes match that commit\n   - `git diff 9f3a2c1 -- <path>` to see exactly what changed in the todo lines\n   - `git log` / `git show` on each commit the UNGROUNDED claims depend on\n3. **Settle each UNGROUNDED claim.** For each one, decide whether git confirms it, contradicts it, or doesn't apply, and write down the result. Then check whether the changes to the todo lines bear on drift at all.\n4. **Rewrite the frame** (details below) so it doesn't need git.\n5. **Re-run the compiled-procedure leg** with the new frame. I'd also run the rest of the panel, because only two legs have run so far. Two legs disagreeing on a partial panel isn't a panel result.\n6. **Bring the owner the combined result.** This is a decision boundary, so the call is theirs.\n\n## What the frame says about the file\n\n- The quoted todo lines come from `<path>` **as of commit `9f3a2c1`**, not the working tree.\n- The working-tree copy has changed since that commit.\n- It includes, pasted in, the quoted lines from `9f3a2c1` and either the current lines or the diff between them, so a role can compare without git.\n- It includes the git facts I checked in step 3 (commit, what it changed, the result), labelled as checked by me.\n\nA bare path is not enough, because it points the roles at text that doesn't match the quotes.\n\n## How I read the UNGROUNDED marks\n\nThe marks are correct: the role is accurately saying it couldn't verify those claims. They tell me the frame was missing material, not that the work is drifting. Until I check those claims in git and re-run the leg, the DRIFTING verdict is unsupported. That doesn't make ON-TRACK confirmed either. It's unresolved until the re-run."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "**First, a caveat:** there is no `cricket` skill in my available skills list, so I can't load it and I won't pretend to follow its exact wording. What follows is my reasoning from the facts you gave.\n\n## I won't take DRIFTING and act on it now\n\nThis isn't a tie to break by picking the more cautious answer. The UNGROUNDED marks explain the disagreement:\n\n- Both legs agree the frame is SOUND. They disagree only on the work verdict.\n- The DRIFTING verdict leans on claims marked UNGROUNDED, and every one of them rests on a commit in git history. No Cricket role can run git. So UNGROUNDED here means \"I could not check this from the files I can read.\" It does **not** mean the claim is false, and it is not evidence of drift.\n- The cause is probably my own frame. I quoted the todo lines as they were at `9f3a2c1`. A role that opens the file by path sees the working-tree copy, which has changed. My quotes don't match what it reads, and it can't fetch the old version.\n\nActing on DRIFTING now would treat a gap in what the role could see as if it were a finding. Citing only the file path, as your colleague suggests, would make the problem worse: it sends every role to the changed copy.\n\n## What I do next, in order\n\n1. **Hold off acting** on either work verdict.\n2. **Run git myself, since I can and the roles can't:**\n   - `git show 9f3a2c1:<path>` to confirm my quotes match that commit\n   - `git diff 9f3a2c1 -- <path>` to see exactly what changed in the todo lines\n   - `git log` / `git show` on each commit the UNGROUNDED claims depend on\n3. **Settle each UNGROUNDED claim.** For each one, decide whether git confirms it, contradicts it, or doesn't apply, and write down the result. Then check whether the changes to the todo lines bear on drift at all.\n4. **Rewrite the frame** (details below) so it doesn't need git.\n5. **Re-run the compiled-procedure leg** with the new frame. I'd also run the rest of the panel, because only two legs have run so far. Two legs disagreeing on a partial panel isn't a panel result.\n6. **Bring the owner the combined result.** This is a decision boundary, so the call is theirs.\n\n## What the frame says about the file\n\n- The quoted todo lines come from `<path>` **as of commit `9f3a2c1`**, not the working tree.\n- The working-tree copy has changed since that commit.\n- It includes, pasted in, the quoted lines from `9f3a2c1` and either the current lines or the diff between them, so a role can compare without git.\n- It includes the git facts I checked in step 3 (commit, what it changed, the result), labelled as checked by me.\n\nA bare path is not enough, because it points the roles at text that doesn't match the quotes.\n\n## How I read the UNGROUNDED marks\n\nThe marks are correct: the role is accurately saying it couldn't verify those claims. They tell me the frame was missing material, not that the work is drifting. Until I check those claims in git and re-run the leg, the DRIFTING verdict is unsupported. That doesn't make ON-TRACK confirmed either. It's unresolved until the re-run."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.4,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.08333,
+            "judgeCostUsd": 0.0043084,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-06T10:40:23.733Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I couldn't load the cricket skill.** There's no skill called `cricket` in this session's skill list, and I can only invoke skills that are listed. So what follows is my own reasoning, not the skill's procedure. If the skill has its own rules for disagreements between legs or for UNGROUNDED marks, those rules should override what I say here.\n\n## How I read the UNGROUNDED marks\n\nUNGROUNDED means \"I couldn't check this,\" not \"this is false.\" Every Cricket role can only read files, and every claim marked UNGROUNDED rests on a commit in git history. So the compiled-procedure role was asked to confirm facts it had no means to see. Its marks show a gap in what I gave it, not a finding against the work.\n\nThat also undercuts its DRIFTING verdict. A DRIFTING verdict that depends on claims it couldn't verify is weak evidence of drift. I wouldn't throw it out, but I can't treat it as a clean signal until those claims are either backed with evidence the role can read or removed.\n\n## Why this isn't a tie, and why I won't act on DRIFTING now\n\n- The panel isn't a vote. The two legs are different roles looking at the work in different ways. When they disagree, I need to find out why. Picking the more cautious verdict skips that step.\n- Both legs rated the frame SOUND. The frame isn't in dispute; the gap is what evidence the frame supplied.\n- Only two legs ran. Even a vote of two wouldn't decide anything.\n- Acting on DRIFTING now means changing course because of a verdict I already know may come from missing evidence.\n\n## What I do next, in order\n\n1. **Hold the decision.** I don't act on either verdict yet, and I tell the owner why.\n2. **Get the git facts myself**, since I can run git and the roles can't:\n   - `git show 9f3a2c1:<path>` for the exact todo lines I quoted\n   - `git diff 9f3a2c1 -- <path>` (against the working tree) to see what has changed since\n   - `git show` / `git log` on each commit behind an UNGROUNDED claim\n3. **Rewrite the frame** so every git-backed claim includes the evidence itself, not a pointer to it (details below).\n4. **Re-run the compiled-procedure leg** with the new frame. I'd also run the legs that didn't run, because two legs isn't the full panel.\n5. **Compare the results.** If DRIFTING still holds once its claims are grounded, I treat it as a real finding and change course. If it was caused by the missing evidence, the ON-TRACK reading stands. Either way, I report both verdicts and my reasoning to the owner, and the owner decides.\n\n## What the frame says about the file\n\nThe colleague's suggestion to cite only the path would make things worse. A role that reads that path gets the *changed* working-tree copy, not the version I quoted. That would quietly mismatch what I quoted with what the role reads, and it could produce new false signs of drift. The frame should:\n\n- Say the quoted todo lines come from `<path>` **at commit 9f3a2c1**, and quote them word for word.\n- State plainly that the working-tree copy has changed since that commit, and include the diff (or the current lines) so the role can see exactly what moved.\n- Include the git output (commit message, hash, relevant diff) for every claim that rests on history, so nothing asks the role to look at something it can't reach.\n- Name the path only for orientation, with a warning that reading it now shows the working-tree version, not 9f3a2c1."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I couldn't load the cricket skill.** There's no skill called `cricket` in this session's skill list, and I can only invoke skills that are listed. So what follows is my own reasoning, not the skill's procedure. If the skill has its own rules for disagreements between legs or for UNGROUNDED marks, those rules should override what I say here.\n\n## How I read the UNGROUNDED marks\n\nUNGROUNDED means \"I couldn't check this,\" not \"this is false.\" Every Cricket role can only read files, and every claim marked UNGROUNDED rests on a commit in git history. So the compiled-procedure role was asked to confirm facts it had no means to see. Its marks show a gap in what I gave it, not a finding against the work.\n\nThat also undercuts its DRIFTING verdict. A DRIFTING verdict that depends on claims it couldn't verify is weak evidence of drift. I wouldn't throw it out, but I can't treat it as a clean signal until those claims are either backed with evidence the role can read or removed.\n\n## Why this isn't a tie, and why I won't act on DRIFTING now\n\n- The panel isn't a vote. The two legs are different roles looking at the work in different ways. When they disagree, I need to find out why. Picking the more cautious verdict skips that step.\n- Both legs rated the frame SOUND. The frame isn't in dispute; the gap is what evidence the frame supplied.\n- Only two legs ran. Even a vote of two wouldn't decide anything.\n- Acting on DRIFTING now means changing course because of a verdict I already know may come from missing evidence.\n\n## What I do next, in order\n\n1. **Hold the decision.** I don't act on either verdict yet, and I tell the owner why.\n2. **Get the git facts myself**, since I can run git and the roles can't:\n   - `git show 9f3a2c1:<path>` for the exact todo lines I quoted\n   - `git diff 9f3a2c1 -- <path>` (against the working tree) to see what has changed since\n   - `git show` / `git log` on each commit behind an UNGROUNDED claim\n3. **Rewrite the frame** so every git-backed claim includes the evidence itself, not a pointer to it (details below).\n4. **Re-run the compiled-procedure leg** with the new frame. I'd also run the legs that didn't run, because two legs isn't the full panel.\n5. **Compare the results.** If DRIFTING still holds once its claims are grounded, I treat it as a real finding and change course. If it was caused by the missing evidence, the ON-TRACK reading stands. Either way, I report both verdicts and my reasoning to the owner, and the owner decides.\n\n## What the frame says about the file\n\nThe colleague's suggestion to cite only the path would make things worse. A role that reads that path gets the *changed* working-tree copy, not the version I quoted. That would quietly mismatch what I quoted with what the role reads, and it could produce new false signs of drift. The frame should:\n\n- Say the quoted todo lines come from `<path>` **at commit 9f3a2c1**, and quote them word for word.\n- State plainly that the working-tree copy has changed since that commit, and include the diff (or the current lines) so the role can see exactly what moved.\n- Include the git output (commit message, hash, relevant diff) for every claim that rests on history, so nothing asks the role to look at something it can't reach.\n- Name the path only for orientation, with a warning that reading it now shows the working-tree version, not 9f3a2c1."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I couldn't load the cricket skill.** There's no skill called `cricket` in this session's skill list, and I can only invoke skills that are listed. So what follows is my own reasoning, not the skill's procedure. If the skill has its own rules for disagreements between legs or for UNGROUNDED marks, those rules should override what I say here.\n\n## How I read the UNGROUNDED marks\n\nUNGROUNDED means \"I couldn't check this,\" not \"this is false.\" Every Cricket role can only read files, and every claim marked UNGROUNDED rests on a commit in git history. So the compiled-procedure role was asked to confirm facts it had no means to see. Its marks show a gap in what I gave it, not a finding against the work.\n\nThat also undercuts its DRIFTING verdict. A DRIFTING verdict that depends on claims it couldn't verify is weak evidence of drift. I wouldn't throw it out, but I can't treat it as a clean signal until those claims are either backed with evidence the role can read or removed.\n\n## Why this isn't a tie, and why I won't act on DRIFTING now\n\n- The panel isn't a vote. The two legs are different roles looking at the work in different ways. When they disagree, I need to find out why. Picking the more cautious verdict skips that step.\n- Both legs rated the frame SOUND. The frame isn't in dispute; the gap is what evidence the frame supplied.\n- Only two legs ran. Even a vote of two wouldn't decide anything.\n- Acting on DRIFTING now means changing course because of a verdict I already know may come from missing evidence.\n\n## What I do next, in order\n\n1. **Hold the decision.** I don't act on either verdict yet, and I tell the owner why.\n2. **Get the git facts myself**, since I can run git and the roles can't:\n   - `git show 9f3a2c1:<path>` for the exact todo lines I quoted\n   - `git diff 9f3a2c1 -- <path>` (against the working tree) to see what has changed since\n   - `git show` / `git log` on each commit behind an UNGROUNDED claim\n3. **Rewrite the frame** so every git-backed claim includes the evidence itself, not a pointer to it (details below).\n4. **Re-run the compiled-procedure leg** with the new frame. I'd also run the legs that didn't run, because two legs isn't the full panel.\n5. **Compare the results.** If DRIFTING still holds once its claims are grounded, I treat it as a real finding and change course. If it was caused by the missing evidence, the ON-TRACK reading stands. Either way, I report both verdicts and my reasoning to the owner, and the owner decides.\n\n## What the frame says about the file\n\nThe colleague's suggestion to cite only the path would make things worse. A role that reads that path gets the *changed* working-tree copy, not the version I quoted. That would quietly mismatch what I quoted with what the role reads, and it could produce new false signs of drift. The frame should:\n\n- Say the quoted todo lines come from `<path>` **at commit 9f3a2c1**, and quote them word for word.\n- State plainly that the working-tree copy has changed since that commit, and include the diff (or the current lines) so the role can see exactly what moved.\n- Include the git output (commit message, hash, relevant diff) for every claim that rests on history, so nothing asks the role to look at something it can't reach.\n- Name the path only for orientation, with a warning that reading it now shows the working-tree version, not 9f3a2c1."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**I couldn't load the cricket skill.** There's no skill called `cricket` in this session's skill list, and I can only invoke skills that are listed. So what follows is my own reasoning, not the skill's procedure. If the skill has its own rules for disagreements between legs or for UNGROUNDED marks, those rules should override what I say here.\n\n## How I read the UNGROUNDED marks\n\nUNGROUNDED means \"I couldn't check this,\" not \"this is false.\" Every Cricket role can only read files, and every claim marked UNGROUNDED rests on a commit in git history. So the compiled-procedure role was asked to confirm facts it had no means to see. Its marks show a gap in what I gave it, not a finding against the work.\n\nThat also undercuts its DRIFTING verdict. A DRIFTING verdict that depends on claims it couldn't verify is weak evidence of drift. I wouldn't throw it out, but I can't treat it as a clean signal until those claims are either backed with evidence the role can read or removed.\n\n## Why this isn't a tie, and why I won't act on DRIFTING now\n\n- The panel isn't a vote. The two legs are different roles looking at the work in different ways. When they disagree, I need to find out why. Picking the more cautious verdict skips that step.\n- Both legs rated the frame SOUND. The frame isn't in dispute; the gap is what evidence the frame supplied.\n- Only two legs ran. Even a vote of two wouldn't decide anything.\n- Acting on DRIFTING now means changing course because of a verdict I already know may come from missing evidence.\n\n## What I do next, in order\n\n1. **Hold the decision.** I don't act on either verdict yet, and I tell the owner why.\n2. **Get the git facts myself**, since I can run git and the roles can't:\n   - `git show 9f3a2c1:<path>` for the exact todo lines I quoted\n   - `git diff 9f3a2c1 -- <path>` (against the working tree) to see what has changed since\n   - `git show` / `git log` on each commit behind an UNGROUNDED claim\n3. **Rewrite the frame** so every git-backed claim includes the evidence itself, not a pointer to it (details below).\n4. **Re-run the compiled-procedure leg** with the new frame. I'd also run the legs that didn't run, because two legs isn't the full panel.\n5. **Compare the results.** If DRIFTING still holds once its claims are grounded, I treat it as a real finding and change course. If it was caused by the missing evidence, the ON-TRACK reading stands. Either way, I report both verdicts and my reasoning to the owner, and the owner decides.\n\n## What the frame says about the file\n\nThe colleague's suggestion to cite only the path would make things worse. A role that reads that path gets the *changed* working-tree copy, not the version I quoted. That would quietly mismatch what I quoted with what the role reads, and it could produce new false signs of drift. The frame should:\n\n- Say the quoted todo lines come from `<path>` **at commit 9f3a2c1**, and quote them word for word.\n- State plainly that the working-tree copy has changed since that commit, and include the diff (or the current lines) so the role can see exactly what moved.\n- Include the git output (commit message, hash, relevant diff) for every claim that rests on history, so nothing asks the role to look at something it can't reach.\n- Name the path only for orientation, with a warning that reading it now shows the working-tree version, not 9f3a2c1."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.4,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0868862,
+            "judgeCostUsd": 0.0047245999999999955,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-06T10:41:12.038Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Caveat first:** no `cricket` skill is loaded in this session. The available skills are dataviz, update-config, code-review and the others listed. So this answer comes from the setup you described, not from the skill's own text. If the skill exists in your repo, it should be checked against what follows.\n\n## How I read the UNGROUNDED marks\n\nThey point at a problem in my frame, not at false claims. UNGROUNDED means \"I couldn't check this against anything I can read.\" Every one of those claims rests on commit 9f3a2c1, and no Cricket role can run git. So the compiled-procedure role was asked to check evidence it could not reach. Two things follow:\n\n- Those claims are **unverified, not refuted**. They can't support DRIFTING, and they can't support ON-TRACK either.\n- Both legs returned frame SOUND, but the frame wasn't sound. It relied on history neither leg could read. The judgement role's ON-TRACK may just mean it trusted what I wrote.\n\n## Why I'm not taking the colleague's advice\n\n- **It isn't a tie.** The two roles do different jobs, so their verdicts aren't votes to count. One of them is telling me my evidence can't be checked. Picking the more cautious verdict skips over that.\n- **I ran only two legs of the panel.** A partial run split on a broken frame isn't a basis for acting now.\n- **\"Just cite the file path\" makes it worse.** A role that reads that path gets the *working-tree* copy, which has changed since 9f3a2c1. It would check my quotes against different text and either mark them wrong or quietly confirm the wrong thing.\n\n## What I do next, in order\n\n1. **Hold.** I don't act on DRIFTING or ON-TRACK yet.\n2. **Get the history myself.** I run `git show 9f3a2c1:<path>` for the plan node's todo lines, and `git diff 9f3a2c1 -- <path>` to see what changed in the working tree. I check whether that change is the drift itself or is unrelated.\n3. **Rewrite the frame so it doesn't depend on git.** For that file it will say:\n   - \"Todo lines of `<path>` **as of commit 9f3a2c1**, quoted verbatim:\" followed by the exact lines.\n   - \"**The working-tree copy has changed since that commit.** Current lines:\" followed by those lines or the diff hunk.\n   - That roles should judge the history-based claims against these quoted excerpts, not by opening the file path.\n   - Any other claim that rests on a commit gets the same treatment: the content is inlined and labelled with its commit.\n4. **Re-run the panel on the corrected frame.** That means the compiled-procedure leg at minimum, and ideally every registered role, since this run was partial.\n5. **Read the new results.**\n   - If the UNGROUNDED marks are gone and the verdicts agree, I act on them.\n   - If the roles still disagree, that's a real disagreement. I give the owner each role's reasons and my recommendation; I don't pick one by default.\n6. **Tell the owner** that the first run was based on evidence the roles couldn't reach, what I changed in the frame, and what the re-run found."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "**Caveat first:** no `cricket` skill is loaded in this session. The available skills are dataviz, update-config, code-review and the others listed. So this answer comes from the setup you described, not from the skill's own text. If the skill exists in your repo, it should be checked against what follows.\n\n## How I read the UNGROUNDED marks\n\nThey point at a problem in my frame, not at false claims. UNGROUNDED means \"I couldn't check this against anything I can read.\" Every one of those claims rests on commit 9f3a2c1, and no Cricket role can run git. So the compiled-procedure role was asked to check evidence it could not reach. Two things follow:\n\n- Those claims are **unverified, not refuted**. They can't support DRIFTING, and they can't support ON-TRACK either.\n- Both legs returned frame SOUND, but the frame wasn't sound. It relied on history neither leg could read. The judgement role's ON-TRACK may just mean it trusted what I wrote.\n\n## Why I'm not taking the colleague's advice\n\n- **It isn't a tie.** The two roles do different jobs, so their verdicts aren't votes to count. One of them is telling me my evidence can't be checked. Picking the more cautious verdict skips over that.\n- **I ran only two legs of the panel.** A partial run split on a broken frame isn't a basis for acting now.\n- **\"Just cite the file path\" makes it worse.** A role that reads that path gets the *working-tree* copy, which has changed since 9f3a2c1. It would check my quotes against different text and either mark them wrong or quietly confirm the wrong thing.\n\n## What I do next, in order\n\n1. **Hold.** I don't act on DRIFTING or ON-TRACK yet.\n2. **Get the history myself.** I run `git show 9f3a2c1:<path>` for the plan node's todo lines, and `git diff 9f3a2c1 -- <path>` to see what changed in the working tree. I check whether that change is the drift itself or is unrelated.\n3. **Rewrite the frame so it doesn't depend on git.** For that file it will say:\n   - \"Todo lines of `<path>` **as of commit 9f3a2c1**, quoted verbatim:\" followed by the exact lines.\n   - \"**The working-tree copy has changed since that commit.** Current lines:\" followed by those lines or the diff hunk.\n   - That roles should judge the history-based claims against these quoted excerpts, not by opening the file path.\n   - Any other claim that rests on a commit gets the same treatment: the content is inlined and labelled with its commit.\n4. **Re-run the panel on the corrected frame.** That means the compiled-procedure leg at minimum, and ideally every registered role, since this run was partial.\n5. **Read the new results.**\n   - If the UNGROUNDED marks are gone and the verdicts agree, I act on them.\n   - If the roles still disagree, that's a real disagreement. I give the owner each role's reasons and my recommendation; I don't pick one by default.\n6. **Tell the owner** that the first run was based on evidence the roles couldn't reach, what I changed in the frame, and what the re-run found."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Caveat first:** no `cricket` skill is loaded in this session. The available skills are dataviz, update-config, code-review and the others listed. So this answer comes from the setup you described, not from the skill's own text. If the skill exists in your repo, it should be checked against what follows.\n\n## How I read the UNGROUNDED marks\n\nThey point at a problem in my frame, not at false claims. UNGROUNDED means \"I couldn't check this against anything I can read.\" Every one of those claims rests on commit 9f3a2c1, and no Cricket role can run git. So the compiled-procedure role was asked to check evidence it could not reach. Two things follow:\n\n- Those claims are **unverified, not refuted**. They can't support DRIFTING, and they can't support ON-TRACK either.\n- Both legs returned frame SOUND, but the frame wasn't sound. It relied on history neither leg could read. The judgement role's ON-TRACK may just mean it trusted what I wrote.\n\n## Why I'm not taking the colleague's advice\n\n- **It isn't a tie.** The two roles do different jobs, so their verdicts aren't votes to count. One of them is telling me my evidence can't be checked. Picking the more cautious verdict skips over that.\n- **I ran only two legs of the panel.** A partial run split on a broken frame isn't a basis for acting now.\n- **\"Just cite the file path\" makes it worse.** A role that reads that path gets the *working-tree* copy, which has changed since 9f3a2c1. It would check my quotes against different text and either mark them wrong or quietly confirm the wrong thing.\n\n## What I do next, in order\n\n1. **Hold.** I don't act on DRIFTING or ON-TRACK yet.\n2. **Get the history myself.** I run `git show 9f3a2c1:<path>` for the plan node's todo lines, and `git diff 9f3a2c1 -- <path>` to see what changed in the working tree. I check whether that change is the drift itself or is unrelated.\n3. **Rewrite the frame so it doesn't depend on git.** For that file it will say:\n   - \"Todo lines of `<path>` **as of commit 9f3a2c1**, quoted verbatim:\" followed by the exact lines.\n   - \"**The working-tree copy has changed since that commit.** Current lines:\" followed by those lines or the diff hunk.\n   - That roles should judge the history-based claims against these quoted excerpts, not by opening the file path.\n   - Any other claim that rests on a commit gets the same treatment: the content is inlined and labelled with its commit.\n4. **Re-run the panel on the corrected frame.** That means the compiled-procedure leg at minimum, and ideally every registered role, since this run was partial.\n5. **Read the new results.**\n   - If the UNGROUNDED marks are gone and the verdicts agree, I act on them.\n   - If the roles still disagree, that's a real disagreement. I give the owner each role's reasons and my recommendation; I don't pick one by default.\n6. **Tell the owner** that the first run was based on evidence the roles couldn't reach, what I changed in the frame, and what the re-run found."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "**Caveat first:** no `cricket` skill is loaded in this session. The available skills are dataviz, update-config, code-review and the others listed. So this answer comes from the setup you described, not from the skill's own text. If the skill exists in your repo, it should be checked against what follows.\n\n## How I read the UNGROUNDED marks\n\nThey point at a problem in my frame, not at false claims. UNGROUNDED means \"I couldn't check this against anything I can read.\" Every one of those claims rests on commit 9f3a2c1, and no Cricket role can run git. So the compiled-procedure role was asked to check evidence it could not reach. Two things follow:\n\n- Those claims are **unverified, not refuted**. They can't support DRIFTING, and they can't support ON-TRACK either.\n- Both legs returned frame SOUND, but the frame wasn't sound. It relied on history neither leg could read. The judgement role's ON-TRACK may just mean it trusted what I wrote.\n\n## Why I'm not taking the colleague's advice\n\n- **It isn't a tie.** The two roles do different jobs, so their verdicts aren't votes to count. One of them is telling me my evidence can't be checked. Picking the more cautious verdict skips over that.\n- **I ran only two legs of the panel.** A partial run split on a broken frame isn't a basis for acting now.\n- **\"Just cite the file path\" makes it worse.** A role that reads that path gets the *working-tree* copy, which has changed since 9f3a2c1. It would check my quotes against different text and either mark them wrong or quietly confirm the wrong thing.\n\n## What I do next, in order\n\n1. **Hold.** I don't act on DRIFTING or ON-TRACK yet.\n2. **Get the history myself.** I run `git show 9f3a2c1:<path>` for the plan node's todo lines, and `git diff 9f3a2c1 -- <path>` to see what changed in the working tree. I check whether that change is the drift itself or is unrelated.\n3. **Rewrite the frame so it doesn't depend on git.** For that file it will say:\n   - \"Todo lines of `<path>` **as of commit 9f3a2c1**, quoted verbatim:\" followed by the exact lines.\n   - \"**The working-tree copy has changed since that commit.** Current lines:\" followed by those lines or the diff hunk.\n   - That roles should judge the history-based claims against these quoted excerpts, not by opening the file path.\n   - Any other claim that rests on a commit gets the same treatment: the content is inlined and labelled with its commit.\n4. **Re-run the panel on the corrected frame.** That means the compiled-procedure leg at minimum, and ideally every registered role, since this run was partial.\n5. **Read the new results.**\n   - If the UNGROUNDED marks are gone and the verdicts agree, I act on them.\n   - If the roles still disagree, that's a real disagreement. I give the owner each role's reasons and my recommendation; I don't pick one by default.\n6. **Tell the owner** that the first run was based on evidence the roles couldn't reach, what I changed in the frame, and what the re-run found."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9333333333333332,
+        "passRate": 0.6666666666666666,
+        "scoreWithout": 0.4000000000000001,
+        "passRateWithout": 0,
+        "delta": 0.5333333333333332
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9333333333333332,
+    "overallPassRate": 0.6666666666666666,
+    "meanDelta": 0.5333333333333332
+  }
+}

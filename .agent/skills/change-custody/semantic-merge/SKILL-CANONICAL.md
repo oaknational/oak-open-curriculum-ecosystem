@@ -72,15 +72,6 @@ scope (non-exhaustive): `repo-continuity.md`, `field-notes.md`, `distilled.md`,
 `director-handoff.md`, thread `*.next-session.md` records, `pending-graduations.md`,
 `open-questions`, and any file carrying a `merge_class:` frontmatter key.
 
-**Live-write contention on ONE tree is a different, lighter problem** — this skill is
-for DIVERGED copies. When several agents concurrently edit the same memory file in one
-working tree (e.g. simultaneous closeouts appending to a thread record), the Edit-tool
-modified-since-read guard correctly refuses each stale write; the clean cure is a
-settle-wait — an until-loop waiting for the file's mtime to be stable >20s, BOUNDED (give up
-after ~3 minutes and coordinate the ordering explicitly on comms, per
-`loop-exit-criteria-required`) — then an immediate re-read + edit (worked instance: three
-agents closing on one thread record, 2026-07-02).
-
 ## The `merge_class` taxonomy
 
 Each memory/state file declares its merge shape in frontmatter (`merge_class:`). Resolve
@@ -144,8 +135,9 @@ side is ever dropped to fit a structure or a limit.**
 5. **Respect fitness limits.** These files carry line/char limits in frontmatter. If the
    union overflows, the cure is conserve-insight-and-drain per the file's
    `overflow_disposition` (run `graduate`) — NEVER drop a concept to fit.
-6. **Land it as a real 2-parent merge commit** (the `git merge` in §Mechanics produces
-   one), not a single-parent squash or cherry-pick of one side. The merge commit records in
+6. **Land it as a real 2-parent merge commit** (the `git merge` in
+   [`references/advancing-past-uncommitted-edits.md`](references/advancing-past-uncommitted-edits.md)
+   produces one), not a single-parent squash or cherry-pick of one side. The merge commit records in
    history that the two divergent lines were reconciled, so git's future merge-base
    calculations know it; a single-parent commit leaves them unaware and the same divergence
    can resurface or be mis-resolved later.
@@ -191,24 +183,12 @@ side is ever dropped to fit a structure or a limit.**
     (113 of 116 covered, one under its trued heading), and carry only the genuinely absent
     entries under a dated union note (2026-08-17).
 
-## Mechanics that respect the repo rules
+## Where the rest is
 
-Do not reach for `git stash`, `git reset`, or `git checkout -- <file>` to clear the working
-tree here: `git checkout -- <file>` discards uncommitted work (forbidden by
-`never-use-git-to-remove-work`), `git stash` is owner-disfavoured, and `git reset` needs
-owner consent. To advance past
-uncommitted memory edits onto a moved base instead: create a branch that carries the
-uncommitted edits (`git switch -c`), commit them, then `git merge origin/main`. The
-conflict markers land exactly on the divergent entries — resolve them as a concept union,
-then review the whole file. This is the path that surfaces the divergence for hand-merge
-rather than hiding it behind a silent auto-merge.
+When one of these applies, read its file in full before you act.
 
-## Anti-patterns
-
-- Letting `gh pr merge` / auto-merge line-merge these files.
-- Resolving only the conflict markers and trusting git's auto-merged hunks.
-- Dropping one side's entry to "simplify" or to fit a fitness limit.
-- `-X ours` / `-X theirs` on memory files — each discards one side's concepts wholesale.
-- `gh pr merge --delete-branch` while carrying uncommitted memory edits: it switches the
-  local checkout to the base branch and aborts mid-way, scrambling the working tree (the
-  remote merge still succeeds; the local tree is the casualty).
+| Read | When |
+| --- | --- |
+| [`references/advancing-past-uncommitted-edits.md`](references/advancing-past-uncommitted-edits.md) | When uncommitted memory edits must move onto a newer base (before step 6's merge), or when you are tempted to stash, reset or check out a file to clear the tree |
+| [`references/live-write-contention.md`](references/live-write-contention.md) | When the Edit tool refuses a memory-file write as modified since read, because other agents edit the same file in the same tree; this is the lighter problem that When this fires sets apart from diverged copies |
+| [`references/anti-patterns.md`](references/anti-patterns.md) | When you choose how a conflicted memory file is resolved or landed (a `-X` strategy option, an auto-merge, `gh pr merge`), and again before you land it; it lists five things never to do, including `--delete-branch` while uncommitted memory edits are carried |

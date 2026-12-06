@@ -201,7 +201,8 @@ Every skill has evals. That means:
 
 - **A behaviour suite** in `evals/evals.json`, with at least one case in
   which a session with the skill does better than a session without it.
-- **A retained result** of that suite under `evals/results/`.
+- **A retained result** of that suite under `evals/results/`: the run's
+  manifest, its answers and its grades. A run's traces are not committed.
 - **A trigger suite** where the skill is reached by its description. A
   skill reached by a directive, a rule or a workflow has one only for an
   owner's words that ask for it without naming it

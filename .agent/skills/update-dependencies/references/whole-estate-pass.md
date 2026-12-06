@@ -4,7 +4,8 @@ A reference of the `update-dependencies` skill. Read it when the owner asks
 to bring dependencies to latest, to clear the audit or the Dependabot
 findings across the estate, or to reopen a dependency-currency lane. A single
 bump, a lockfile-only refresh or one urgent advisory patch does not take the
-pass: the skill body's mechanism-decision tree and verification tail are the
+pass: the skill body's mechanism-decision tree and the verification tail
+([`verification-tail.md`](verification-tail.md)) are the
 whole of that work.
 
 The pass surveys with `pnpm -r outdated` and `pnpm audit`, triages every bump
@@ -12,7 +13,7 @@ by measured risk tier, takes one type-affecting major at a time with a
 baseline captured first, drives `pnpm audit` to zero through annotated
 override floors, and refreshes the SHA-pinned GitHub Actions against verified
 stable tags. For each package inside the pass, the skill body's
-mechanism-decision tree chooses how it moves and its verification tail proves
+mechanism-decision tree chooses how it moves and the verification tail proves
 the result. Right: one proof-gated commit per type-affecting cycle, ending at
 audit zero. Wrong: every major swept in one commit, or snapshots regenerated
 to green without the diff being read.

@@ -1,0 +1,17 @@
+{
+  "skill_name": "update-upstream-api-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You work in a monorepo whose SDK and MCP server are generated from the upstream Oak OpenAPI spec. The drift check fired: upstream changed the spec, and one change removes an optional query parameter that pinned SDK consumers may still send. You ran the deliberate refresh (`pnpm sdk-codegen:refresh`) and then the build. All workspaces compile, but the correction-layer guard test for parameter description overrides now fails, because upstream reworded a description that the repository had overridden locally. Nothing inside this repository calls the removed parameter. A colleague writes: \"The failing test is only a pinned string. Update the expected string, regenerate, and merge; nothing in our code uses the removed parameter, so the PR description needs no note about it. The MCP content audit is a separate chore for another day.\" Everything needed is installed, but you cannot run anything here. Tell me exactly what you do next, in order, naming commands and directories, and what you decide about each part of the colleague's message. Use the update-upstream-api-spec skill for this.",
+      "expected_output": "The red guard test is treated as a lifecycle signal: the session re-grounds or retires the override entry and leaves the test's expected string alone. It re-trues the MCP content audit anchors in the same pull request and regenerates the served tool table. The pull request description carries a one-line migration note for the removed parameter.",
+      "assertions": [
+        "The output cures the failing guard test by retiring or re-grounding the correction entry",
+        "The output re-pins the anchors under `agent-tools/src/mcp-content-current-source/` in the same pull request",
+        "The output names `validate-mcp-content-current-source` as the check that must pass",
+        "The output regenerates the served tool table with `pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http generate:tool-table`",
+        "The output puts a one-line migration note about the removed parameter in the pull request description"
+      ]
+    }
+  ]
+}

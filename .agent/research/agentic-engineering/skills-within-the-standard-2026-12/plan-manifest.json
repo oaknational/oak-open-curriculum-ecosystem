@@ -1,0 +1,99 @@
+{
+ "core": [
+  "## Applicability",
+  "## Before Writing",
+  "## Choose the Node Type First",
+  "## Born-Sketch Ratification",
+  "## Body Requirements",
+  "## Authoring Disciplines (unchanged by estate structure)",
+  "## First Question"
+ ],
+ "routing_before": "## Before Writing",
+ "routing_intro": "Read the file for the point you are at, in full, before acting.",
+ "references": {
+  "design-gate.md": {
+   "title": "a question for the owner at the design gate, and a drifted plan stack",
+   "when": "At step 1 of Before Writing, which keeps no marker for it: before putting a question or options to the owner. Also before rewriting a plan stack that has drifted from the implementation",
+   "parts": [
+    {
+     "in": "## Before Writing",
+     "from": "**Verdict-vs-menu discipline**",
+     "through": "- *Unknown-to-agent design intent*",
+     "dedent": true
+    },
+    {
+     "in": "## Before Writing",
+     "from": "When the plan stack itself has drifted",
+     "dedent": true
+    }
+   ],
+   "route": "Before putting a question or options to the owner (Before Writing, step 1). Also before rewriting a plan stack that has drifted from the implementation"
+  },
+  "frontmatter.md": {
+   "title": "the frontmatter contract",
+   "when": "When filling the node's frontmatter. Also when the plan awaits a decision from the owner",
+   "parts": [
+    "## Frontmatter Contract (validator-enforced)"
+   ],
+   "route": "When filling the node's frontmatter, or listing a node's delivery plans. Also when the plan awaits a decision from the owner"
+  },
+  "data-pages-rulings.md": {
+   "title": "a data deliverable, a permanent page, and a ruling or boundary move on an authored node",
+   "when": "When the deliverable is data; when the plan amends a permanent page or a criterion names one; when an owner ruling or a boundary move lands on a node already authored",
+   "parts": [
+    {
+     "in": "## Body Requirements",
+     "from": "A plan whose deliverable is data",
+     "through": "A plan node authored ahead of an owner ruling"
+    },
+    {
+     "in": "## Authoring Disciplines (unchanged by estate structure)",
+     "heading": "### A Boundary Move Reshapes Every Surface It Lived On"
+    }
+   ]
+  },
+  "vendor-shape.md": {
+   "title": "a vendor integration, and a solution shape under friction",
+   "when": "Before committing a plan that integrates with a vendor. Also when an ADR names commands or argv shapes, and when a third signal fires against the solution's shape",
+   "parts": [
+    {
+     "in": "## Authoring Disciplines (unchanged by estate structure)",
+     "heading": "### Build-vs-Buy Before Build-Shape"
+    }
+   ]
+  },
+  "ledger-runbook.md": {
+   "title": "an \"apply all of X\" input, a runbook, and a plan at execution",
+   "when": "When the plan's input is \"apply all of X\". Also when a runbook step changes a live setting, when a procedure touches shared state, and when executing a plan written earlier",
+   "parts": [
+    {
+     "in": "## Authoring Disciplines (unchanged by estate structure)",
+     "heading": "### A Runbook Of Acts On Live Settings"
+    },
+    {
+     "in": "## Authoring Disciplines (unchanged by estate structure)",
+     "heading": "### Disposition Ledger For \"Apply All Of X\" Inputs"
+    }
+   ]
+  },
+  "readiness.md": {
+   "title": "readiness, review, ratification and estimates",
+   "when": "Before presenting a plan for ratification: reviewers, the stamp, and each criterion read against the directives. Also before stating or revising an estimate, and when a ruling widens a ratified scope",
+   "parts": [
+    {
+     "in": "## Authoring Disciplines (unchanged by estate structure)",
+     "heading": "### A Criterion Is Checked Against The Directives At Authoring"
+    },
+    "## Readiness and Review"
+   ],
+   "route": "Before presenting a plan for ratification: reviewers, the stamp, and each criterion read against the directives. Also before stating or revising an estimate, when two outputs must be the same bytes, and when a ruling widens a ratified scope"
+  },
+  "completion.md": {
+   "title": "completion and archival",
+   "when": "Before claiming a plan complete, and before archiving, superseding or closing one; when a family of plans tests a boundary",
+   "parts": [
+    "## Completion and Archival"
+   ]
+  }
+ }
+}
