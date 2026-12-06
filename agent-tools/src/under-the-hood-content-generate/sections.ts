@@ -12,15 +12,22 @@
  * owner ruling 2026-07-29: the method is baked, factual public-document
  * references remain as citations).
  *
- * Classification is TOTAL and enforced at generation: every canonical H1–H3
- * heading must appear in exactly one of the two lists below. An unclassified
- * heading, a heading in both lists, a listed heading no longer in the
- * canonical (served or excluded), or a deeper-than-H3 heading inside a served
- * section all fail generation loudly — a deliberate decision forcing-function,
- * not an inconvenience.
+ * The skill's text is the canonical file and the markdown files in the
+ * `references` folder beside it; the generator reads them all. Classification
+ * is TOTAL and enforced at generation: every H1–H3 heading in those files must
+ * appear in exactly one of the two lists below, apart from the title that opens
+ * a reference file. An unclassified heading, a heading in both lists, a listed
+ * heading no longer in the skill (served or excluded), or a deeper-than-H3
+ * heading inside a served section all fail generation loudly — a deliberate
+ * decision forcing-function, not an inconvenience. `buildDigest` in
+ * `digest.ts` states how a heading in a reference file is matched.
  */
 
-/** Headings whose sections are served in the MCP digest, in canonical order. */
+/**
+ * Headings whose sections are served in the MCP digest. The list IS the
+ * digest's shape: its order is the digest's order, and each line is written at
+ * the level the digest gives that heading, whichever file holds the section.
+ */
 export const SERVED_SECTION_HEADINGS: readonly string[] = [
   '# Oak: Under the Hood — the orientation lens',
   '## The Front Door (discernment contract)',

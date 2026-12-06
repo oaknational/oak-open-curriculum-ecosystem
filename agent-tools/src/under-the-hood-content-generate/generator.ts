@@ -1,9 +1,11 @@
 /**
  * Under-the-hood MCP content generator.
  *
- * Reads the canonical orientation skill
- * (`.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md`), classifies every
- * section against the total allow/exclude lists in `sections.ts`, and emits
+ * Reads the orientation skill — its canonical file
+ * (`.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md`) and every
+ * markdown file in the `references` folder beside it — classifies every
+ * section against the total allow/exclude lists in `sections.ts` (the
+ * derivation is `buildDigest` in `digest.ts`), and emits
  * the served digest as a committed generated module in the MCP app
  * (`apps/oak-curriculum-mcp-streamable-http/src/generated/oak-under-the-hood-content.ts`).
  *
@@ -16,110 +18,25 @@
  * assertion. All fallible steps return `Result` (ADR-088); the CLI is the
  * single boundary that translates errors to exit codes.
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { err, isErr, ok, type Result } from '@oaknational/result';
 
 import { toLfText } from '../core/lf-text.js';
 
-import {
-  CANONICAL_SKILL_PATH,
-  parseCanonicalSections,
-  type CanonicalSection,
-} from './canonical-parser.js';
+import { CANONICAL_SKILL_PATH, REFERENCES_DIR_PATH } from './canonical-parser.js';
+import { buildDigest, type ReferenceFile, type SectionClassification } from './digest.js';
 import { EXCLUDED_SECTION_HEADINGS, SERVED_SECTION_HEADINGS } from './sections.js';
-import { servedSectionDefect } from './served-section-guards.js';
 
 /** Repo-relative path of the emitted generated module. */
 export const GENERATED_MODULE_PATH =
   'apps/oak-curriculum-mcp-streamable-http/src/generated/oak-under-the-hood-content.ts';
 
-/** A classification: the served allowlist and the excluded map (with reasons). */
-interface SectionClassification {
-  readonly served: readonly string[];
-  readonly excluded: ReadonlyMap<string, string>;
-}
-
 const CANONICAL_CLASSIFICATION: SectionClassification = {
   served: SERVED_SECTION_HEADINGS,
   excluded: EXCLUDED_SECTION_HEADINGS,
 };
-
-/**
- * Classifies every section and derives the served digest. Classification is
- * total: an unclassified heading, a heading classified in both lists, a
- * classified heading absent from the canonical (served or excluded), a
- * deeper-than-H3 heading inside a served section, or a raw-GitHub fetch-URL
- * form inside a served section all fail loudly, so canonical restructuring
- * forces a deliberate decision in `sections.ts` rather than silently changing
- * the served payload. The classification is an explicit input; production
- * callers pass `CANONICAL_CLASSIFICATION` (see `renderFromRepo`).
- */
-export function buildDigest(
-  canonical: string,
-  classification: SectionClassification,
-): Result<string, string> {
-  const parsed = parseCanonicalSections(canonical);
-  if (isErr(parsed)) {
-    return parsed;
-  }
-  const defect = classificationDefect(parsed.value, classification);
-  if (defect !== undefined) {
-    return err(defect);
-  }
-  const served = parsed.value.filter((s) => classification.served.includes(s.heading));
-  const digest = served
-    .map((s) => [s.heading, ...s.lines].join('\n').trimEnd())
-    .join('\n\n')
-    .trim();
-  return ok(`${digest}\n`);
-}
-
-/** The first total-classification defect, or undefined when the digest is safe to build. */
-function classificationDefect(
-  sections: readonly CanonicalSection[],
-  { served, excluded }: SectionClassification,
-): string | undefined {
-  const dual = served.filter((h) => excluded.has(h));
-  if (dual.length > 0) {
-    return (
-      `Heading(s) classified as BOTH served and excluded — exactly one classification ` +
-      `is required; fix sections.ts:\n${dual.join('\n')}`
-    );
-  }
-  const headings = sections.map((s) => s.heading);
-  const duplicates = [...new Set(headings.filter((h, i) => headings.indexOf(h) !== i))];
-  if (duplicates.length > 0) {
-    return (
-      `Duplicate section heading(s) in ${CANONICAL_SKILL_PATH} — headings must be unique or ` +
-      `a repeated section ships with no fresh classification decision:\n${duplicates.join('\n')}`
-    );
-  }
-  const unclassified = headings.filter((h) => !served.includes(h) && !excluded.has(h));
-  if (unclassified.length > 0) {
-    return (
-      `Unclassified section heading(s) in ${CANONICAL_SKILL_PATH} — classify each in ` +
-      `sections.ts (served or excluded, with reason):\n${unclassified.join('\n')}`
-    );
-  }
-  const present = new Set(headings);
-  const missingServed = served.filter((h) => !present.has(h));
-  if (missingServed.length > 0) {
-    return (
-      `Served section heading(s) missing from ${CANONICAL_SKILL_PATH} — the canonical was ` +
-      `restructured; re-decide the digest in sections.ts:\n${missingServed.join('\n')}`
-    );
-  }
-  const missingExcluded = [...excluded.keys()].filter((h) => !present.has(h));
-  if (missingExcluded.length > 0) {
-    return (
-      `Excluded section heading(s) missing from ${CANONICAL_SKILL_PATH} — stale exclusion ` +
-      `entries; remove or update them in sections.ts:\n${missingExcluded.join('\n')}`
-    );
-  }
-  return servedSectionDefect(sections, served);
-}
 
 /** Renders the generated TypeScript module for a digest. */
 export function renderGeneratedModule(digest: string): string {
@@ -146,6 +63,11 @@ export const OAK_UNDER_THE_HOOD_ORIENTATION = ${JSON.stringify(digest)} as const
 export interface GeneratorFileIo {
   /** Resolves undefined when the file cannot be read. */
   readonly readTextFile: (path: string) => Promise<string | undefined>;
+  /**
+   * The names of the `.md` files directly in a folder, sorted; none when it
+   * cannot be listed. Subfolders and other files are not read.
+   */
+  readonly listMarkdownFiles: (path: string) => Promise<readonly string[]>;
   /** May reject; the generator translates the failure to Err at this boundary. */
   readonly writeTextFile: (path: string, content: string) => Promise<void>;
 }
@@ -162,12 +84,26 @@ export const NODE_FILE_IO: GeneratorFileIo = {
       return undefined;
     }
   },
+  listMarkdownFiles: async (path: string): Promise<readonly string[]> => {
+    try {
+      const entries = await readdir(path, { withFileTypes: true });
+      return entries
+        .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+        .map((entry) => entry.name)
+        .sort((a, b) => a.localeCompare(b));
+    } catch {
+      // A folder that cannot be listed reads as empty, and that cannot pass
+      // unnoticed: a classified heading whose section lives there is then
+      // missing from the skill, which fails generation.
+      return [];
+    }
+  },
   writeTextFile: async (path: string, content: string): Promise<void> => {
     await writeFile(path, content, 'utf8');
   },
 };
 
-/** Generates the module from the repo's canonical and writes it. */
+/** Generates the module from the repo's copy of the skill and writes it. */
 export async function generateContentModule(
   repoRoot: string,
   io: GeneratorFileIo,
@@ -216,7 +152,16 @@ async function renderFromRepo(
   if (canonical === undefined) {
     return err(`Cannot read canonical skill: ${CANONICAL_SKILL_PATH}`);
   }
-  const digest = buildDigest(canonical, CANONICAL_CLASSIFICATION);
+  const references: ReferenceFile[] = [];
+  for (const name of await io.listMarkdownFiles(join(repoRoot, REFERENCES_DIR_PATH))) {
+    const path = `${REFERENCES_DIR_PATH}/${name}`;
+    const text = await io.readTextFile(join(repoRoot, path));
+    if (text === undefined) {
+      return err(`Cannot read the skill's reference file: ${path}`);
+    }
+    references.push({ path, text });
+  }
+  const digest = buildDigest({ canonical, references }, CANONICAL_CLASSIFICATION);
   if (isErr(digest)) {
     return digest;
   }
