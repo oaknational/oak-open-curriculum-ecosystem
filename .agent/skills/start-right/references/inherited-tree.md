@@ -1,6 +1,6 @@
 # Start right: verifying an inherited working tree
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when any team-start report names a working tree that is not clean.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when any team-start report names a working tree that is not clean, or when a solo seat inherits one.
 
 ## 1a. Verify Inherited Working-Tree State (one elected gate-runner)
 
@@ -20,6 +20,10 @@ the same overstated-foundation claim.
 reports a non-clean inherited working-tree status. If every team-start
 reports a clean tree, this step is trivial (no gate-runner election;
 proceed directly to move 5 of the First Moves in `team-bootstrap.md`).
+A solo seat that inherits a non-clean tree is its own gate-runner: it
+holds no election and posts no report, runs the gates as §Running the
+gates says, and takes a non-green result to the user before any source
+edit.
 
 **The structural property the step enforces**: only ONE agent runs the
 inherited-tree gates. All other agents wait for that agent's

@@ -1,11 +1,11 @@
 # Start right: solo or team: choosing the mode
 
-Part of [the `start-right` skill](../SKILL.md). Read this after the reading order and before recording a claim, at every start.
+Part of [the `start-right` skill](../SKILL.md). Read this at step 4 of the reading order, with `claims-and-identity.md` and before recording a claim, at every start.
 
 ## Mode Selection
 
-This skill is mode-aware. Read the reference that matches your role; the rest
-remains background.
+This skill is mode-aware. Read the entry below that matches your role, and the references it
+names; the rest remains background.
 
 - **solo**: no team is expected and no other live seat is observable. This
   is the ordinary case and the default session entry. A team is expected
@@ -36,7 +36,8 @@ remains background.
     is a team-session rule, and
     [`watcher-stops-after-three-quiet-periods`](../../../../.agent/rules/watcher-stops-after-three-quiet-periods.md)
     says a solo seat does not arm the watcher);
-  - runs the gates on an inherited dirty tree itself;
+  - runs the gates on an inherited dirty tree itself, as `inherited-tree.md`
+    §Running the gates says;
   - is its own closeout owner and closes with `checkpoint`;
   - takes a blocker to the user, there being no one on comms;
   - re-reads the registry and the stream at each natural boundary, and

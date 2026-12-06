@@ -492,3 +492,18 @@ door without the owner's word: the plan makes each file of the rename his to app
   backlog, patterns and research.
 - **Delivered whole (criterion 7):** on Claude Code, 30 of 30, recorded in
   `delivered-whole-2026-12-06.md` in the research folder. On Codex, not observed.
+
+### Review round one on pull request 1198 (2026-12-06)
+
+Copilot raised three findings on the routing; all three were true and caused by the join, and
+each is cured in the skill's files by hand (the join scripts under the research folder stay as
+the record of what ran, so they no longer reproduce these lines):
+
+- `choosing-the-mode.md` is now read at step 4 with `claims-and-identity.md`, since the claim
+  instructions sit at step 4 and the second of the solo test's three reads comes before the claim.
+- A solo seat that inherits a non-clean tree is routed to `inherited-tree.md` §Running the gates;
+  before the join that text loaded with the skill.
+- The mode reference says "the entry below that matches your role", since the roles are entries
+  of that file.
+
+The core's body is 13,918 characters after the cure. One settlement push of the two declared.
