@@ -82,11 +82,11 @@ settle it.
 
 Three that meet the bar:
 
-| Skill | Description | Characters |
-| --- | --- | --- |
-| `commit` | Create a conventional commit that meets this repository's commit checks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle). | 194 |
-| `semantic-merge` | Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use when a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge). | 249 |
-| `pr-lifecycle` | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit). | 212 |
+| Skill            | Description                                                                                                                                                                                                                                               | Characters |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `commit`         | Create a conventional commit that meets this repository's commit checks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle).                                                        | 194        |
+| `semantic-merge` | Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use when a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge). | 249        |
+| `pr-lifecycle`   | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit).                                      | 212        |
 
 Count a draft with `python3 -c 'print(len(input()))'`, pasting the
 one-line draft at its prompt. That counts code points, as the skill-form
@@ -96,7 +96,7 @@ validator does, and the shell never reads the draft's backticks.
 
 The canonical has one H1, and it is the skill's name: hyphens written as
 spaces, each word capitalised. `user-value` is `# User Value`;
-`start-right-team` is `# Start Right Team`. A word with an established
+`start-right` is `# Start Right`. A word with an established
 written form keeps it: a skill named `api-docs` would be `# API Docs`, and
 one named `tsdoc-audit` would be `# TSDoc Audit`.
 The title carries no subtitle, dash or parenthesis. What the skill does
@@ -127,16 +127,16 @@ alone sit between the components, under their own names.
 
 ### Components
 
-| Order | Component | Holds |
-| --- | --- | --- |
-| 1 | `## Applicability` | Use when, not for, right looks like, wrong looks like |
-| 2 | `## Goal` | One paragraph: the outcome, and the state the work is in when it is done |
-| 3 | `## Before You Start` | What to read or hold before the first step, as a list |
-| 4 | `## Workflow` | The numbered steps, each an imperative |
-| 5 | `## Invariants` | What holds at every step, whatever the step |
-| 6 | `## Done When` | The observable conditions that end the work |
-| 7 | `## Failure Handling` | What to do when a step cannot be completed |
-| 8 | `## Related` | The rules, records and skills a reader may need next, by repo-root path |
+| Order | Component             | Holds                                                                    |
+| ----- | --------------------- | ------------------------------------------------------------------------ |
+| 1     | `## Applicability`    | Use when, not for, right looks like, wrong looks like                    |
+| 2     | `## Goal`             | One paragraph: the outcome, and the state the work is in when it is done |
+| 3     | `## Before You Start` | What to read or hold before the first step, as a list                    |
+| 4     | `## Workflow`         | The numbered steps, each an imperative                                   |
+| 5     | `## Invariants`       | What holds at every step, whatever the step                              |
+| 6     | `## Done When`        | The observable conditions that end the work                              |
+| 7     | `## Failure Handling` | What to do when a step cannot be completed                               |
+| 8     | `## Related`          | The rules, records and skills a reader may need next, by repo-root path  |
 
 A component keeps its name exactly, so that a reader, and a check, can find
 it. A component the skill has no use for is left out; an empty one is never
@@ -147,11 +147,11 @@ kept as a placeholder.
 The three layouts are the three layers of
 `.agent/skills/references/skill-composition.md`.
 
-| Layout | For | Components, in order |
-| --- | --- | --- |
-| Workflow | One bounded task with ordered steps | Applicability, Goal, Before You Start, Workflow, Done When, Failure Handling, Related |
+| Layout    | For                                                       | Components, in order                                                                                                        |
+| --------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Workflow  | One bounded task with ordered steps                       | Applicability, Goal, Before You Start, Workflow, Done When, Failure Handling, Related                                       |
 | Programme | A composition that runs other skills towards an end-state | Applicability, Goal, Workflow (the skills it runs, in order, each named and never restated), Invariants, Done When, Related |
-| Mode | A way of thinking, entered and not executed | Applicability, the mode's own named sections, Done When, Related |
+| Mode      | A way of thinking, entered and not executed               | Applicability, the mode's own named sections, Done When, Related                                                            |
 
 A body states current requirements in the imperative. A skill names
 another skill; it reads another skill's file only where it is a programme
@@ -163,12 +163,12 @@ A skill follows the layout of the Agent Skills specification
 (<https://agentskills.io/specification>). The canonical holds the
 operational core, and everything else has a folder:
 
-| Folder | Holds |
-| --- | --- |
-| `references/` | Detail, variants and complexity, each file linked from the step that needs it |
-| `scripts/` | Tools the skill runs |
-| `assets/` | Templates and files the skill's output uses |
-| `evals/` | The skill's evaluations (`evals.json`) and their retained results (`results/`) |
+| Folder        | Holds                                                                          |
+| ------------- | ------------------------------------------------------------------------------ |
+| `references/` | Detail, variants and complexity, each file linked from the step that needs it  |
+| `scripts/`    | Tools the skill runs                                                           |
+| `assets/`     | Templates and files the skill's output uses                                    |
+| `evals/`      | The skill's evaluations (`evals.json`) and their retained results (`results/`) |
 
 A folder is present only when it holds something the skill uses.
 
@@ -178,10 +178,10 @@ A platform hands a session the whole of a skill's text when the skill is
 loaded, and after a compaction keeps only the head of it. So the core is
 short, and the detail sits in a file named at the step that needs it.
 
-| Limit | Bound | Counted on |
-| --- | --- | --- |
-| Lines | Fewer than 500 | `SKILL-CANONICAL.md`, frontmatter included |
-| Body | At most 14,000 characters | `SKILL-CANONICAL.md` after its frontmatter, each Unicode code point once |
+| Limit | Bound                     | Counted on                                                                                                            |
+| ----- | ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Lines | Fewer than 500            | `SKILL-CANONICAL.md`, frontmatter included                                                                            |
+| Body  | At most 14,000 characters | `SKILL-CANONICAL.md` after its frontmatter, without the blank space before and after it, each Unicode code point once |
 
 - **The body bound is 5,000 tokens,** the Agent Skills specification's
   recommendation, stated in characters so that a check gives the same
@@ -211,3 +211,10 @@ Every skill has evals. That means:
 A result of the present text is required before and after a restructure,
 and the pass in `graduate` reruns the evals of a skill it changes. A
 wording fix does not wait on a run.
+
+The build holds what a check can decide. `validate-skill-form`, in
+`pnpm repo-validators:check`, refuses a canonical file over either limit, a
+skill without `evals/evals.json`, and a skill with no run folder under
+`evals/results/` that holds a `result-cases.json`. Which references every
+use reads, and whether a case separates the two sessions, are held by
+review.

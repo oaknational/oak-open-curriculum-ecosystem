@@ -58,7 +58,7 @@ A watcher takes:
 - the comms directory path,
 - the watcher's own identity tuple (for self-exclusion only — NOT
   an addressee filter; see step 2 below and the
-  [`start-right-team` SKILL §0](../skills/start-right-team/SKILL-CANONICAL.md)
+  [`start-right` team bootstrap](../skills/start-right/references/team-bootstrap.md)
   all-channels-matter contract),
 - a path to a per-session "seen events" file (tracks which event
   ids have already been delivered to this session, so a restart
@@ -119,7 +119,7 @@ this stream, so the general Bash-background limitation in
 cannot be cured through the normal Monitor route.
 
 Until that capability changes, a Copilot CLI team session MUST apply
-[`start-right-team`'s periodic comms cadence](../skills/start-right-team/SKILL-CANONICAL.md#5-maintain-the-team-cadence)
+[`start-right`'s periodic comms cadence](../skills/start-right/references/team-cadence.md#5-maintain-the-team-cadence)
 through a scheduler-driven alert check:
 
 - keep `comms watch` running for all-channel delivery, cursor durability, and

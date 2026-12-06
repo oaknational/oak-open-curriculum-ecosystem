@@ -54,7 +54,7 @@ mechanism open and points here.
 [PDR-044 — Memetic Immune System](../../../practice-core/decision-records/PDR-044-memetic-immune-system.md);
 [PDR-029 — Perturbation-Mechanism Bundle](../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md);
 [PDR-038 — Stated principles require structural enforcement](../../../practice-core/decision-records/PDR-038-stated-principles-require-structural-enforcement.md);
-[metacognition directive](../../../directives/metacognition.md);
+[metacognition directive](../../../skills/cognition/metacognition/SKILL-CANONICAL.md);
 [`passive-guidance-loses-to-artefact-gravity`](../../../memory/active/patterns/passive-guidance-loses-to-artefact-gravity.md).
 
 ---
@@ -426,7 +426,7 @@ This plan operates under:
   — innate / adaptive two-layer model; citation discipline as the autoimmunity
   safeguard (any mechanism that fires on semantic pathogens must carry the same
   doctrinal-anchor discipline to avoid autoimmune false-positive fatigue).
-- [metacognition directive](../../../directives/metacognition.md) — pre-action
+- [metacognition directive](../../../skills/cognition/metacognition/SKILL-CANONICAL.md) — pre-action
   ratification of the action-to-impact bridge is the advisory-response content
   the mechanical firing would carry; the cure-shape note (structural, not
   doc-patch) is the test t6 enforces.

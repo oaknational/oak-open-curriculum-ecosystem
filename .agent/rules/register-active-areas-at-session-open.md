@@ -133,8 +133,8 @@ pnpm agent-tools:collaboration-state -- claims open|heartbeat|close|archive-stal
 ## At session close
 
 The claim of an open pull request the session opened or shepherds stays
-active until the pull request merges (`start-right-team` §Closeout
-Contract). For every other claim, write durable closure history, then
+active until the pull request merges (`start-right` §Closeout
+Contract (`references/closeout.md`)). For every other claim, write durable closure history, then
 remove your active entry:
 
 1. Copy the active claim into `closed-claims.archive.json`.

@@ -137,7 +137,7 @@ This report applies the five outward moves from
 
 It also applies the inward questions from
 [`oak-metacognition`](../skills/cognition/metacognition/SKILL-CANONICAL.md) and the
-[metacognition directive](../directives/metacognition.md):
+[metacognition directive](../skills/cognition/metacognition/SKILL-CANONICAL.md):
 
 - what shape was inherited;
 - whether that shape was ratified from first principles;
@@ -1258,7 +1258,7 @@ planning ceremony.
 
 - [`oak-reason`](../skills/cognition/reason/SKILL-CANONICAL.md)
 - [`oak-metacognition`](../skills/cognition/metacognition/SKILL-CANONICAL.md)
-- [Metacognition directive](../directives/metacognition.md)
+- [Metacognition directive](../skills/cognition/metacognition/SKILL-CANONICAL.md)
 - [Principles and decision lenses](../directives/principles.md)
 
 ### Accepted architecture and current plans

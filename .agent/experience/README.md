@@ -8,7 +8,7 @@ Write about the experience rather than the method or impact. What shifted? What 
 
 **Writing here is strictly voluntary.** There is no obligation, ritual, quota, or session-close requirement, and the corpus is not monitored for volume or "thinning". Pressure to record distorts both the motivation and the result — a reflection written because it felt _due_ is performance, not experience. Write only when a genuine shift is worth recording; not writing is a valid and ordinary outcome.
 
-Reading the [metacognition prompt](../directives/metacognition.md) before writing can help surface patterns that sit below the immediate interaction — thinking about thinking, the bridge from action to impact.
+Reading the [metacognition prompt](../skills/cognition/metacognition/SKILL-CANONICAL.md) before writing can help surface patterns that sit below the immediate interaction — thinking about thinking, the bridge from action to impact.
 
 **Experience is session-scoped and optional.** A session _may_ record a subjective reflection at close (see `session-handoff` step 6c (`../commands/session-handoff.md`)) when a genuine shift occurred — never because it is required. Cross-session reading happens at `consolidate-docs` step 4 (`../commands/consolidate-docs.md`).
 
@@ -29,7 +29,7 @@ This directory provides a Chronos time bridge between Kairos time sessions. The 
 Use this as a fast ritual to preserve and extend continuity across sessions.
 
 1. Ground on primary references
-   - Read: [the shared start-right grounding](../skills/references/start-right.md)
+   - Read: [the `start-right` skill](../skills/start-right/SKILL-CANONICAL.md)
    - Read: [GO workflow](../skills-under-assessment/go/shared/go.md)
    - Read: [AGENT.md](../directives/AGENT.md)
    - Skim: [principles.md](../directives/principles.md), [orientation.md](../directives/orientation.md), [TypeScript practice](../../docs/governance/typescript-practice.md)

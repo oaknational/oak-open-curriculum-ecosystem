@@ -19,6 +19,19 @@ import {
 } from './validate-skill-form-modes.js';
 import { findSkillFormFindings, type SkillObservation } from './validate-skill-form-standards.js';
 
+/** The text of an `evals.json` the eval runner reads, so that no finding here is about evals. */
+const RUNNABLE_EVALS = JSON.stringify({
+  skill_name: 'a-skill',
+  evals: [
+    {
+      id: 1,
+      prompt: 'Do the thing.',
+      expected_output: 'The thing is done.',
+      assertions: ['The thing is done.'],
+    },
+  ],
+});
+
 const CANONICAL_FILE = '.agent/skills/a-concern/a-skill/SKILL-CANONICAL.md';
 
 /** Two declared modes, each a regular file. */
@@ -36,7 +49,13 @@ function observe(descriptionLength: number, modes: ModesObservation): SkillObser
     canonicalPath: CANONICAL_FILE,
     frontmatter: ok({ name: 'a-skill', description: 'a'.repeat(descriptionLength) }),
     modes,
-    evals: { kind: 'no-evals-entry' },
+    size: { lineCount: 10, bodyCharacterCount: 100 },
+    evals: {
+      kind: 'evals-json',
+      text: RUNNABLE_EVALS,
+      triggersText: undefined,
+      retainedResultCount: 1,
+    },
   };
 }
 
@@ -99,7 +118,13 @@ describe('findSkillFormFindings: the description bound of a skill that declares 
       canonicalPath: CANONICAL_FILE,
       frontmatter: ok({ name: 'a-skill', description: 'Does a thing.', compatibility: ' ' }),
       modes: { kind: 'declared', entries: [] },
-      evals: { kind: 'no-evals-entry' },
+      size: { lineCount: 10, bodyCharacterCount: 100 },
+      evals: {
+        kind: 'evals-json',
+        text: RUNNABLE_EVALS,
+        triggersText: undefined,
+        retainedResultCount: 1,
+      },
     };
 
     expect(standardsOf(observation)).toEqual(['compatibility-not-empty', 'modes-at-least-two']);

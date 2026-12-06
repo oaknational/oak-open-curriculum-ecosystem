@@ -142,5 +142,5 @@ as `open-questions.md` Q-001.
 - [PDR-029](../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md)
   (tripwire-as-artefact doctrine)
 - `re-apply-first-question-at-elaboration-boundaries.md` (the sibling pruning question)
-- `directives/metacognition.md` §Two Modes (generative / purpose-by-default — this is
+- the `metacognition` skill §Two Modes (generative / purpose-by-default — this is
   that mode made routine)

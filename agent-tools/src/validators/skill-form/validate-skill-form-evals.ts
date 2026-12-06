@@ -1,15 +1,20 @@
 /**
- * The eval-home standards of the skill-form validator: where a skill's
- * directory holds an entry named `evals`, the entry is a folder, the folder
- * holds a regular file `evals.json` that the eval runner's reader accepts, and
- * a `trigger-validation.json` beside it is one that reader accepts too.
+ * The eval-home standards of the skill-form validator: a skill's directory
+ * holds a folder named `evals`, the folder holds a regular file `evals.json`
+ * that the eval runner's reader accepts, at least one run of those cases is
+ * retained beside it, and a `trigger-validation.json` beside it is one that
+ * reader accepts too.
  *
  * @remarks
  * The standards are this repository's eval home
  * (`.agent/directives/validation-strategy.md` §Eval home): "Skills, prompts and
- * sub-agents carry their evals as in-repo `evals/evals.json`". They ask only
- * that an entry named `evals` which exists is well formed. They do not ask a
- * skill to have one, and they do not ask for a trigger file.
+ * sub-agents carry their evals as in-repo `evals/evals.json`", and the
+ * estate's skill standard (`.agent/skills/skill-canonical-template.md`): every
+ * skill has a suite of cases and a retained result of it. They do not ask for
+ * a trigger file.
+ *
+ * What a retained result is, and what the standard does not ask of one, is
+ * in `validate-skill-form-results.ts`.
  *
  * The content of each file is held to the eval runner's own contract, the
  * readers `parseSkillEvalsFixture` and `parseTriggerValidation` in
@@ -28,6 +33,7 @@ import { posix } from 'node:path';
 import { parseSkillEvalsFixture, parseTriggerValidation } from '../../skill-evals/fixture.js';
 
 import type { SkillFormFinding } from './validate-skill-form-finding.js';
+import { findRetainedResultFindings } from './validate-skill-form-results.js';
 
 /** The name of the folder a skill keeps its evals in. */
 const EVALS_DIRECTORY_NAME = 'evals';
@@ -64,6 +70,11 @@ export type EvalsObservation =
        * the folder holds no regular file of that name.
        */
       readonly triggersText: string | undefined;
+      /**
+       * The run folders directly inside `evals/results/` that hold a regular
+       * file `result-cases.json`; zero when there is no such folder.
+       */
+      readonly retainedResultCount: number;
     };
 
 /** What each kind of entry that is not a folder is called in a finding. */
@@ -155,14 +166,22 @@ function triggersTextFindings(file: string, text: string): SkillFormFinding[] {
  * @param evals - What was observed under the name `evals`.
  * @returns One finding naming the entry or the missing `evals.json`; or, where
  * the folder holds an `evals.json`, one finding for each of the two files the
- * runner's reader refuses, the `evals.json` first.
+ * runner's reader refuses, the `evals.json` first, then one where no result
+ * of the cases is retained.
  */
 export function findEvalsFindings(
   canonicalPath: string,
   evals: EvalsObservation,
 ): SkillFormFinding[] {
   if (evals.kind === 'no-evals-entry') {
-    return [];
+    return [
+      {
+        file: evalsFileOf(canonicalPath),
+        standard: 'evals-json-present',
+        measured: `nothing named ${EVALS_DIRECTORY_NAME} in the skill's directory`,
+        limit: `every skill has ${EVALS_DIRECTORY_NAME}/${EVALS_FILENAME} with at least one case`,
+      },
+    ];
   }
   if (evals.kind === 'evals-not-a-folder') {
     return [
@@ -189,5 +208,9 @@ export function findEvalsFindings(
     evals.triggersText === undefined
       ? []
       : triggersTextFindings(triggersFileOf(canonicalPath), evals.triggersText);
-  return [...evalsTextFindings(file, evals.text), ...triggersFindings];
+  return [
+    ...evalsTextFindings(file, evals.text),
+    ...triggersFindings,
+    ...findRetainedResultFindings(evalsDirectoryOf(canonicalPath), evals.retainedResultCount),
+  ];
 }

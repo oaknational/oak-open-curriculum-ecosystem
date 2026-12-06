@@ -7,7 +7,7 @@ trigger: ceremony:loop-cycle
 # Pre-Execution Code-Expert Review Per /loop Cycle
 
 Composes with [`invoke-code-experts.md`](invoke-code-experts.md) and the
-[`start-right-team`](../skills/start-right-team/SKILL-CANONICAL.md) skill's
+[`start-right`](../skills/start-right/SKILL-CANONICAL.md) skill's
 "First Moves" and "Maintain The Team Cadence" sections. The reviewer roster,
 delegation snapshot, depth taxonomy, and reporting requirements come from
 `invoke-code-experts.md`; this rule binds those mechanics to a specific
@@ -27,7 +27,7 @@ defect, not a faster path.
 ## When (cadence position)
 
 The pre-execution moment lands between two existing cadence points in
-`start-right-team` SKILL §"First Moves":
+`start-right` SKILL §"First Moves" (`references/team-bootstrap.md`):
 
 1. The "next cycle is ready" decision point — plan / file scope / risk
    surface is settled enough to dispatch implementers.
@@ -184,6 +184,6 @@ review still happens. Neither rule yields; the executor moves.
   reviewer roster, delegation snapshot, depth taxonomy, reporting
   requirements, and the post-execution gateway review this rule
   composes with.
-- Cadence skill: [`start-right-team`](../skills/start-right-team/SKILL-CANONICAL.md)
+- Cadence skill: [`start-right`](../skills/start-right/SKILL-CANONICAL.md)
   §"First Moves" and §"Maintain The Team Cadence" — the cycle-step
   ordering this rule slots into.

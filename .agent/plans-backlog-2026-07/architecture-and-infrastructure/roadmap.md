@@ -2,7 +2,7 @@
 
 **Status**: Active M2 blocker execution, queued cross-app standardisation, and an agreed next hardening promotion after the current improvement tranche.
 **Last Updated**: 2026-07-15
-**Session Entry**: [`start-right-team`](../../skills/start-right-team/SKILL-CANONICAL.md) + [`memory/operational/repo-continuity.md`](../../memory/operational/repo-continuity.md)
+**Session Entry**: [`start-right-team`](../../skills/start-right/SKILL-CANONICAL.md) + [`memory/operational/repo-continuity.md`](../../memory/operational/repo-continuity.md)
 
 ---
 

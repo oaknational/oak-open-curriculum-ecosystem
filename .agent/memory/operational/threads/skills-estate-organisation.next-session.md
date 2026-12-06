@@ -347,7 +347,7 @@ merge_class: index-narrative-tables
   worktrees with merged branches are still to be retired by `worktree-hygiene`.
 - `graduate` is moved (core 13,867 characters, ten references), the last move on pull
   request 1196. With it 29 of 31 skill bodies are inside both limits; the two outside are
-  `under-the-hood` (25,452, the generator pull request) and `start-right-team` (67,087, the
+  `under-the-hood` (25,450, the generator pull request) and `start-right-team` (67,087, the
   third). The split script cuts at paragraphs, so a numbered step's opening line fell at the
   foot of the file before its own; five were moved by hand to the head of their own files
   and the line count checked. A manifest for a numbered procedure needs that check.
@@ -396,3 +396,122 @@ merge_class: index-narrative-tables
   `http` and `https` addresses that carry the scheme. Markdownlint binds the skill's files
   on the commit path and stops the second; its ignore pattern `**/reference/**` is one
   letter from `references/`.
+- Pull request 1197 merged on 2026-12-06 as `901278685`, by the merge door, sign-off class A
+  (the generated module the app ships is not in the diff). Copilot and Claude each reviewed
+  its head and found nothing; no thread was opened. An independent reader checked its
+  description against the diff before it was marked ready and ten statements were corrected.
+  Its remote branch was deleted at the merge; the lane worktree now holds
+  `feat/start-right-one-skill`, cut from main: the third pull request.
+
+## The third pull request, as designed on 2026-12-06 (Crucible rides Firelight)
+
+Todo 2 of the plan node: `start-right` as one skill, `metacognition` holding its directive's
+text, the size and evals checks, and the dated observation of each skill on each platform.
+
+- **`start-right` is assembled by a script,** `join_start_right.py.txt` in the research
+  folder, from the four files it replaces: the shared grounding
+  (`.agent/skills/references/start-right.md`), `start-right-team`, `start-right-thorough`
+  and that skill's `shared/start-right-thorough.md`. It reads them from a git ref, so it can
+  be rerun after they are gone. It places every non-blank line once (1,747 lines) or lists
+  it as dropped with the reason (42 lines: three frontmatters and titles, two Applicability
+  sections and the team skill's Goal, each replaced by the joined core's own). The core's
+  body is 13,796 characters after the pointer corrections; there are 17 references.
+- **What the core keeps** is what every start does: the environment classification, the
+  reading order (directives with `principles.md`, decision records, memory, live state,
+  plans, branch state), the foundation list, apply and report, the practice box, and the
+  four short commitments. Each case is a reference: choosing solo or team, the commitments
+  before the first edit, the operator profile, claims and identity, the human and the host,
+  checkouts, quality gates, regrounding, a thorough start, the Work host, and seven team
+  files (bootstrap, two seats, inherited tree, responsibilities, cadence, closeout,
+  handoffs).
+- **By the plan's "what counts" clause the skill is still over.** A solo start reads the
+  core and five references at every start (choosing the mode, commitments, operator
+  profile, claims and identity, human and host): about 35,000 characters, where it loaded
+  about 102,000 before (the team skill whole and the grounding). The build check reads the
+  core file, as it does for the five skills pull request 1196 reported the same way.
+- **46 pointers the join made false are corrected by a second script,**
+  `start_right_pointers.py.txt`, each old text matched exactly once. They are the only
+  rewording inside moved text.
+- **The eval case** is one solo start (`evals/evals.json`). Baseline on the team skill's text
+  before the join, three runs an arm: with the skill 3 of 3 on the three reads of the
+  registry, on starting no watcher or heartbeat, and on stating the landing target; 0 of 3
+  without. The assertion that `principles.md` is named scores 0 of 3 in both arms, because
+  the eval's plugin carries the team skill and not the shared grounding it tells the
+  session to read. After the join the reading order is in the core, so that assertion is
+  the one expected to change.
+- **`metacognition`**: the directive's text fits in the skill's body, whole and in its own
+  order, with the four steps after it: 13,696 characters measured on a built preview. The
+  owner sees the structure before it lands. The directive file then goes, and 45 files
+  point at it.
+- **The rename reaches about 80 live files** (directives, rules, Practice Core guides and
+  decision records, skills, `docs/`, `AGENTS.md`, `README.md`, `.claude/settings.json`,
+  and 14 tool source and test files). Records of past sessions keep the old names. Each
+  file is the owner's to approve on the diff, so the merge door for this pull request does
+  not start without his word.
+
+## The third pull request, as built on 2026-12-06 (Crucible rides Firelight, 9f2382)
+
+Draft pull request 1198, branch `feat/start-right-one-skill`. It does not go to the merge
+door without the owner's word: the plan makes each file of the rename his to approve.
+
+- **`start-right` is one skill.** Core 13,855 characters and 232 lines, 17 reference files.
+  The two old skills, the shared grounding and their adapters are deleted. The join is
+  `join_start_right.py.txt`, the rename `start_right_rename.py.txt`, and the reviewers'
+  corrections `start_right_review_fixes.py.txt`, all in the research folder.
+- **By the "what counts" clause the skill is still over.** Every start reads the core and
+  two references, and a solo start reads six: about 34,700 characters against about
+  102,000 before the join. The build check counts the canonical file alone.
+- **`metacognition` holds the directive's text**, whole and in order, body 13,696
+  characters. The directive file is deleted. The skill's description is rewritten, since
+  the old one only said to read the directive.
+- **Two build checks** in `validate-skill-form`: the size of the canonical file, and
+  `evals/evals.json` with one retained `result-cases.json`. 171 tests in the folder.
+- **Four reviewers read the staged change** (`code-expert`, `test-expert`,
+  `docs-adr-expert`, `onboarding-expert`); every finding of theirs that the change
+  introduced is cured. `subagent-architect` was not run.
+- **Decision records.** ADR-125's naming clause is amended (dated 2026-12-06). ADR-181 and
+  ADR-150 keep their decisions and dated entries as written and gain one amendment each.
+  A bare `start-right` section pointer in a rule or record now names the reference file.
+- **Left as found, for the owner or the improvement session:**
+  - Records of past sessions keep the old names in their words. Links in them are
+    re-pointed where the link check reads the file (16 files, 18 links); folders it does
+    not read keep dead links.
+  - Two served lines in `under-the-hood` say "a start-right skill"; changing them changes
+    what the MCP server sends.
+  - Pointers to `start-right` sections §0, §0.5 and §Roster, which did not exist before
+    the join either (three rules, ADR-186, PDR-077).
+  - In `thorough.md`: "one gate at a time" beside "never run gates by hand", and a solo
+    fast path without the three-read test. `README.md` orders the skill before `AGENT.md`.
+  - The runner's result file name is repeated in the evals check, not shared.
+- **Still owed:** the dated observation of each skill delivered whole on each platform,
+  the description rewritten from the diff, and the owner's read of the diff.
+- **Three pushes were refused before one landed.** The pre-push gate found unused exports
+  in the new test helper, then a machine-local path in the script kept beside the delivery
+  observation, then 18 dead links in record files. `pnpm repo-validators:check` does not
+  run the link check; `pnpm docs-validators:check` does, and it reads reports, the plans
+  backlog, patterns and research.
+- **Delivered whole (criterion 7):** on Claude Code, 30 of 30, recorded in
+  `delivered-whole-2026-12-06.md` in the research folder. On Codex, not observed.
+
+### Review round one on pull request 1198 (2026-12-06)
+
+Copilot raised three findings on the routing; all three were true and caused by the join, and
+each is cured in the skill's files by hand (the join scripts under the research folder stay as
+the record of what ran, so they no longer reproduce these lines):
+
+- `choosing-the-mode.md` is now read at step 4 with `claims-and-identity.md`, since the claim
+  instructions sit at step 4 and the second of the solo test's three reads comes before the claim.
+- A solo seat that inherits a non-clean tree is routed to `inherited-tree.md` §Running the gates;
+  before the join that text loaded with the skill.
+- The mode reference says "the entry below that matches your role", since the roles are entries
+  of that file.
+
+The core's body is 13,918 characters after the cure. One settlement push of the two declared.
+
+The review these findings came from binds `40ddb2183`, the commit before the join: it read the
+join scripts and the baseline, and no reviewer has read the joined skill, the `metacognition`
+move, the two checks or their tests. No review is requested on the tip, because the owner reads
+the rename on the diff first and a review of a tip that read may change is spent. A Copilot
+review of the tip is owed before the merge door. Sweep after the cure: `choosing-the-mode` and
+"Mode Selection" in the skill and its evals, 7 hits, none contradicts the step-4 placement;
+"after the reading order" outside the skill, 0 hits in live files.

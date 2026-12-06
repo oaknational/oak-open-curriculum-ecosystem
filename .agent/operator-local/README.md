@@ -27,8 +27,8 @@ surface in the authority order
 ([`orientation.md` §The Operator-Local Profile Tier](../directives/orientation.md#the-operator-local-profile-tier));
 identities named, credentials never; nothing load-bearing for a gate,
 validator or build; inferred content marked until the operator ratifies it.
-The single tracked read pointer is the shared start-right grounding
-([`references/start-right.md`](../skills/references/start-right.md)).
+The single tracked read pointer is the `start-right` skill's operator-profile reference
+([`operator-profile.md`](../skills/start-right/references/operator-profile.md)).
 
 This directory stays git-ignored (see the sibling `.gitignore`) so that a
 file placed here by an older habit remains untracked; it is not a home for

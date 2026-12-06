@@ -85,11 +85,11 @@ adoption, which needs no directed event from the departed seat.
 
 ### Skill amendments
 
-The `start-right-team` SKILL §Closeout Contract gains a subsection
+The `start-right` SKILL §Closeout Contract (`references/closeout.md`) gains a subsection
 naming mid-cycle retirement as a distinct closeout mode following
 PDR-063 instead of the natural-boundary contract.
 
-The `start-right-team` SKILL First Moves order is extended for
+The `start-right` SKILL First Moves (`references/team-bootstrap.md`) order is extended for
 agents picking up claims with `handoff_record_path` set: the
 handoff record is read before any source edit (peer of reading the
 thread record and current plan body).

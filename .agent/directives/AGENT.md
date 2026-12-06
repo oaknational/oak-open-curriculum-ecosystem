@@ -34,7 +34,7 @@ fast-path. In a coordinated multi-agent session the two first-class seats —
 and **Implementer** (ephemeral, owns one bounded lane) — are defined by
 [PDR-117](../practice-core/decision-records/PDR-117-director-and-implementer-roles.md).
 
-Read [metacognition.md](./metacognition.md) and apply it: its generative mode
+Read the [`metacognition` skill](../skills/cognition/metacognition/SKILL-CANONICAL.md) and apply it: its generative mode
 is the default for any non-trivial work, and its retrospective mode runs on
 every correction signal, wherever in the work it arrives, not only when a plan
 is being finalised.
@@ -55,13 +55,12 @@ Start with:
 - [practice-lineage.md](../practice-core/practice-lineage.md) — cross-repo
   propagation and plasmid exchange
 
-All work MUST start with the `start-right-team` or `start-right-thorough`
-skill. If none has been specified then read
-[`start-right-team/SKILL-CANONICAL.md`](../skills/start-right-team/SKILL-CANONICAL.md)
+All work MUST start with the `start-right` skill. If it has not been invoked then read
+[`start-right/SKILL-CANONICAL.md`](../skills/start-right/SKILL-CANONICAL.md)
 immediately after reading this file, and apply it. It grounds a solo session as
-well as a team. `start-right-thorough` is the entry for high-risk or
-planning-heavy work, alone for a solo session and added to
-`start-right-team` for a coordinated one.
+well as a team. High-risk or planning-heavy work adds its thorough start
+([`references/thorough.md`](../skills/start-right/references/thorough.md)),
+solo or coordinated.
 
 For the layering contract, authority order, and routing rule, see
 [orientation.md](./orientation.md).

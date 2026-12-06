@@ -165,7 +165,7 @@ receiver reads the interest behind an inherited action before obeying it (the se
 
 ## Cross-references
 
-- Composes with [`start-right-team` SKILL §Continuation Pointer Contract](../skills/start-right-team/SKILL-CANONICAL.md) — that section covers the specific continuation-record-as-pointer case; this rule is the broader principle applied to every handoff message.
+- Composes with [`start-right` SKILL §Continuation Pointer Contract](../skills/start-right/references/regrounding.md#continuation-pointer-contract) — that section covers the specific continuation-record-as-pointer case; this rule is the broader principle applied to every handoff message.
 - Composes with [PDR-063 mid-cycle retirement protocol](../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md) — handoff records (PDR-063's Step 2) MUST follow this rule.
 - Composes with [PDR-064 coordinator handoff two moments](../practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md) — pre-positioning events (Moment 1) MUST follow this rule.
 - Composes with [`continuity-surface-commits-as-orphans.md`](continuity-surface-commits-as-orphans.md) — when handoff is chosen over commit, the handoff message names the unstaged files explicitly.

@@ -21,10 +21,13 @@ type SkillFormStandard =
   | 'compatibility-length'
   | 'modes-at-least-two'
   | 'modes-are-files'
+  | 'canonical-line-count'
+  | 'body-character-count'
   | 'evals-is-folder'
   | 'evals-json-present'
   | 'evals-json-loads'
   | 'trigger-validation-loads'
+  | 'evals-result-retained'
   | 'skill-count';
 
 /** What each standard is called in a finding's line. */
@@ -39,10 +42,13 @@ const STANDARD_TITLES: Readonly<Record<SkillFormStandard, string>> = {
   'compatibility-length': 'compatibility length',
   'modes-at-least-two': 'two or more modes declared',
   'modes-are-files': 'declared modes being files',
+  'canonical-line-count': 'canonical file line count',
+  'body-character-count': 'body character count',
   'evals-is-folder': 'evals being a folder',
-  'evals-json-present': 'evals folder holding evals.json',
+  'evals-json-present': 'evals/evals.json for the skill',
   'evals-json-loads': 'evals.json the eval runner reads',
   'trigger-validation-loads': 'trigger-validation.json the eval runner reads',
+  'evals-result-retained': 'a retained result of the eval cases',
   'skill-count': 'number of skills',
 };
 
