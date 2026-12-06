@@ -792,7 +792,7 @@ The harness mirrors Vercel's invocation pattern:
 | Aspect           | Vercel Serverless                      | Local Harness                                    |
 | ---------------- | -------------------------------------- | ------------------------------------------------ |
 | Entry point      | `dist/server.js` default export        | Same deployed handler wrapped in `createServer`  |
-| Node version     | Configurable (Node 24.x recommended)   | Uses local Node version                          |
+| Node version     | Latest match of `engines.node` (26.x)  | Uses local Node version                          |
 | Environment      | Vercel env vars                        | Local `.env.harness.*` files                     |
 | Logging          | stdout captured by Vercel              | stdout to terminal                               |
 | Request handling | Per-request handler import + execution | Long-running local server calling the same entry |

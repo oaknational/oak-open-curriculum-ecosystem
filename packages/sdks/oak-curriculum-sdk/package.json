@@ -14,7 +14,7 @@
     "LICENCE"
   ],
   "engines": {
-    "node": "24.x"
+    "node": "24.x || 26.x"
   },
   "types": "dist/index.d.ts",
   "exports": {

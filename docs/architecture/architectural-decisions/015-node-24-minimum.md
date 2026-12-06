@@ -60,3 +60,18 @@ gains.
 - Use Node.js 24 features freely
 - Test against Node.js 24 in CI
 - Provide clear error message for older versions
+
+## Amendment (2026-12-06): Node.js 24.x or 26.x
+
+The requirement is now Node.js 24.x or 26.x. The decision above stands for 24.x
+as the lower bound: code uses nothing that 24 lacks.
+
+- Every workspace `package.json` declares `"engines": { "node": "24.x || 26.x" }`.
+- The deployed MCP app runs Node.js 26. Vercel deploys the latest version the
+  app's `engines.node` range matches, so the range that admits both selects 26
+  there; to hold a deployment on 24, narrow that one manifest to `24.x`.
+- `.nvmrc` is 26, so `nvm use` gives a contributor 26; `nvm use 24` selects 24.
+- `@types/node` stays on the 24 line, so code compiles against the API both
+  versions have (`docs/engineering/build-system.md` §Dependency updates).
+- CI and the release workflow run Node.js 26. Node.js 24 is not held by a
+  recurring check in CI.

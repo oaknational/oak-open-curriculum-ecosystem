@@ -36,7 +36,7 @@ the update-dependencies skill's age-floor census.
 ## Running
 
 - [tsx](https://www.npmjs.com/package/tsx) for directly running the TypeScript
-- [Node.js](https://nodejs.org) 24.x for running the compiled JavaScript
+- [Node.js](https://nodejs.org) 24.x or 26.x for running the compiled JavaScript
 
 ## External System Tools
 

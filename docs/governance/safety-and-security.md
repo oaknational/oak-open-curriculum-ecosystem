@@ -407,7 +407,7 @@ limiting as an internal consumer.
 
 ### Runtime Security
 
-- **Node.js 24.x**: Latest security patches
+- **Node.js 24.x or 26.x**: Latest security patches; the deployed MCP app runs 26.x
 - **ESM Only**: Modern module system
 - **No Eval**: No dynamic code execution
 - **Strict Mode**: JavaScript strict mode enabled

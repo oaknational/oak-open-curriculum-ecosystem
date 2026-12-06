@@ -59,7 +59,7 @@ the Practice.
 
 ## Quick Start
 
-**First, install the prerequisites** — Node.js 24, pnpm (standalone installer), bash 5.2 or later
+**First, install the prerequisites** — Node.js 24 or 26, pnpm (standalone installer), bash 5.2 or later
 (macOS ships 3.2) and `gh` — from the [setup guide](docs/engineering/setup.md#prerequisites).
 **On Windows, start at [Windows (via WSL)](docs/engineering/setup.md#windows-via-wsl) instead**; it
 returns you here at the right step. The setup guide also carries the full command list.

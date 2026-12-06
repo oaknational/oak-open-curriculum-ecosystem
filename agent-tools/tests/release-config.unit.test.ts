@@ -32,7 +32,7 @@ const releaseConfigSchema = z.object({
   }),
 });
 
-// require(esm) is stable on the repo's pinned Node 24 (`.nvmrc`, `engines`)
+// require(esm) is stable on both Node majors the repo admits, 24 and 26 (`engines`)
 // for modules without top-level await, so requiring the ESM `.releaserc.mjs`
 // does NOT throw ERR_REQUIRE_ESM. Dynamic import() is banned
 // (@oaknational/no-dynamic-import); createRequire is the repo's lint-clean
