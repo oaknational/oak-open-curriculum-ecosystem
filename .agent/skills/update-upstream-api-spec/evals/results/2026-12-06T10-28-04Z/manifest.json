@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T10:28:04.366Z",
+  "repo_head": "e6b1a5942f0201e5c569754ab000acbf9e725dbc",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-update-upstream-api-spec",
+  "canonical_dir": ".agent/skills/update-upstream-api-spec",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "f12c1284a812ccd2c9b8d571b5829b6bfe674181"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "14fee2a764c742b976993cdbf0f90be08da182cc"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "1da226ac1735c2667a4d220ecaf83a36824fc0d6"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6904974000000001,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1,
+            4
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "assertions": [
+            3,
+            4
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            1,
+            2
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

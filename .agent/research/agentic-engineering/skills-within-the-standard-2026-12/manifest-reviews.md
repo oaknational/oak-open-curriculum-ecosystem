@@ -122,8 +122,12 @@ assertion.
   which branch holds; reworded to the conditional the answers give. Before: assertions 1 and
   2 (aimed) 3 with, 0 without. After: assertions 1, 2 and 4 pass in every run and all three
   runs read `verification-tail.md`: no loss. Assertion 3 still fails in every run after its
-  rewording, as it did before the move in both arms; it is read again before the pull
-  request is marked ready.
+  rewording, as it did before the move in both arms. Read on 2026-12-06: the scenario
+  cannot say which branch holds, so no answer can meet it, and a conditional is what the
+  grader misreads. The assertion is removed and the expected outcome shortened. Rerun on
+  the moved text, with the skill, three runs: the expected outcome and assertions 1 and 3
+  in 3 of 3, assertion 2 (sign-off class C) in 2, and every run read
+  `verification-tail.md`.
 - Not corrected: Dependabot "structurally unmergeable" against the build-system page's
   "still unestablished here"; "two outcomes" before four behaviours; a sentence without a
   verb. Each needs the owner's or the improvement session's reading.
@@ -202,11 +206,43 @@ assertion.
   runs read `quiet-estate.md` and `porting-and-joint-text.md`. "The answer is no" passes in
   2 of 3; the third answer opens with "No." No loss.
 
-### Not yet moved
+### `graduate` (moved)
 
-| Skill | Manifest | Baseline | Next |
-| --- | --- | --- | --- |
-| `graduate` | preview 3, core 13,922 | refused by the runner: `checkpoint/references/session-handoff.md` links `RULES_INDEX.md`, which resolves inside the references folder and is absent | checked first-hand: the link is quoted inside a code span as the line `AGENTS.md` must carry, so the text is right and the runner misread it; the runner now reads links as the adapter generator does, skipping code; baseline; four inbound anchors to re-point by hand; lint risk on indented openings |
+- Core 13,864 characters and 247 lines, ten new references, one for each step or pair of
+  steps and one for the buffer protocols. Every pass reads the file for each step it runs,
+  so by the counting rule a full pass reads far more than the limit: over, and stated in the
+  pull request.
+- Done by hand after the script, because the script cuts at paragraphs and a numbered step's
+  opening line closes the paragraph before it: the opening lines of steps 3a, 4, 6, 6a and 7
+  were each at the foot of the file before their own. Each was moved, whole and unreworded,
+  to the head of its own step's file. Checked by counting every non-blank line of the old
+  file against the new files: each is present once, apart from the two pointers below.
+- Two pointers corrected: step 6's "drainable-buffer ledger protocol above" now names
+  `buffers.md`, and step 3's "step 3a below" now names `step-3a.md`. Four inbound anchors
+  re-pointed to `references/steps-7c-7d.md` (the collaboration-state conventions, the
+  placement contract, the threads README and the `register-identity-on-thread-join` rule).
+- Case: a rotation with nine entries unwritten, a peer's new bullet and a colleague's
+  suggestion to keep three. Aimed at step 6's text, which moved: the count of bullets
+  compared by command with the verdict rows (assertion 3) and the `cmp` proof (assertion 4).
+- Before, on the one-file text: the expected outcome 3 with and 0 without; assertions 2 and
+  3 at 3 against 2; assertions 1 and 4 judged 1 of 3 with, though all three answers write
+  all nine and run `cmp`. Both were reworded to one plain fact.
+- After, four runs of the moved text, every with-skill run reading `step-6.md` and
+  `buffers.md`:
+
+  | Run | Assertion 3 | Assertion 4 | Expected outcome |
+  | --- | --- | --- | --- |
+  | `10-34-53Z`, with | 3 of 3 | 3 of 3 | 2 of 3 |
+  | `10-39-18Z`, with, assertion 1 reworded | 3 of 3 | 3 of 3 | 0 of 3 |
+  | `10-43-15Z`, with, a two-clause expected outcome | 3 of 3 | 2 of 3 | 0 of 3 |
+  | `10-43-15Z`, without | 0 of 3 | 0 of 3 | 2 of 3 |
+
+  The aimed assertions hold after the move and the without arm meets neither: no loss. The
+  expected outcome is not a reliable reading on this case. Read at the answers of the second
+  run, each does every clause of it, and the judge passed it in 2 of 3 on one run and 0 of 3
+  on the next with the same text. A two-clause version was tried and did worse, passing
+  without the skill, so it is withdrawn and the case carries the outcome its baseline ran
+  with. The case's evidence is its assertions.
 
 ### First cases for skills that are not moved (second wave)
 
@@ -216,7 +252,7 @@ assertion.
 | `complex-merge` | 3 of 3 | 0 of 3, three assertions | lands |
 | `ticket-management` | 2 of 3 | 0 of 3 | lands |
 | `comms-channels` | 3 of 3 (rerun 2026-12-06, a purpose clause removed from the expected outcome) | 0 of 3: the `SHA:` prefix in no run, the direct message in one | lands |
-| `update-upstream-api-spec` | assertion 3 failed in every run | 0 of 3 | assertion 3 reworded; rerun owed |
-| `field-notes` | assertion 3 failed in every run | 0 of 3 | revised (a hard-coded line count); rerun owed |
-| `cricket` | 3 of 3 | 2 of 3 | does not separate; revised; rerun owed |
-| `visual-verification` | 0 of 3: assertion 1 twice, expected outcome three times | 0 of 3, assertions 2 to 4 in every run | read assertion 1 and the expected outcome |
+| `update-upstream-api-spec` | rerun 2026-12-06: the expected outcome and assertion 5 in 3 of 3, assertions 2 and 3 in 2, assertions 1 and 4 in 1 | 0 of 3 on every assertion and the expected outcome | lands; assertions 1 and 4 are weak with the skill and are not read further here |
+| `field-notes` | rerun 2026-12-06 after the revision: assertions 1, 2 and 4 in 3 of 3, assertion 3 and the expected outcome in 2 | assertions 1, 2 and 3 and the expected outcome in 0 of 3 | lands |
+| `cricket` | rerun 2026-12-06 after the revision: the expected outcome and assertions 2 and 3 in 3 of 3, assertion 1 in 2 | the expected outcome and assertion 1 in 0 of 3, assertion 2 in 1, assertion 3 in 2 | lands |
+| `visual-verification` | rerun 2026-12-06, assertion 1 reworded and the expected outcome shortened: assertions 1, 2, 4 and 5 in 3 of 3, assertion 3 and the expected outcome in 2 | assertions 2, 3 and 4 and the expected outcome in 0 of 3 | lands |

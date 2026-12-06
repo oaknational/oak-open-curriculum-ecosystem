@@ -345,3 +345,17 @@ merge_class: index-narrative-tables
 - Not done and not the seat's to decide: the primary checkout holds an uncommitted removal
   of `[features]` from `.codex/config.toml`; the owner has not said whether it is his. Five
   worktrees with merged branches are still to be retired by `worktree-hygiene`.
+- `graduate` is moved (core 13,864 characters, ten references), the last move on pull
+  request 1196. With it 29 of 31 skill bodies are inside both limits; the two outside are
+  `under-the-hood` (25,452, the generator pull request) and `start-right-team` (67,087, the
+  third). The split script cuts at paragraphs, so a numbered step's opening line fell at the
+  foot of the file before its own; five were moved by hand to the head of their own files
+  and the line count checked. A manifest for a numbered procedure needs that check.
+- The two Copilot threads on 1196 are answered with their cure commits (`1bfb4da99`,
+  `2f6c90c59`) and resolved, as the bot.
+- First cases rerun on this date and recorded in `manifest-reviews.md`: `comms-channels`,
+  `visual-verification`, `update-upstream-api-spec`, `field-notes`, `cricket` and
+  `update-dependencies`; each separates the arms or holds with the skill.
+- A case's expected outcome with three or more clauses is read unreliably by the judge
+  (`graduate`: 2 of 3, then 0 of 3, on the same text and answers that meet it). Shortening
+  it did not help. The assertions, each one plain fact, are the evidence.

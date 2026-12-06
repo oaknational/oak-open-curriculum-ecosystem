@@ -466,3 +466,12 @@ skills, not from their text.
 - The same push was also refused because a skill was being moved in the working tree while
   the gate read it: tracked core, untracked references. A move is not applied while a push
   or commit gate is running in the same worktree.
+- `graduate`'s move left five numbered steps' opening lines at the foot of the file before
+  their own, because the split script cuts at paragraphs and a step's opening line closes
+  the paragraph above it. The lint found it (a list with no parent) and the routing intro had
+  been written to excuse it. Each line went to the head of its own file by hand. After a
+  move of a numbered procedure, read the first and last lines of every reference.
+- `graduate`'s case was rerun three times after the move to clear a failing expected outcome
+  whose answers met it. Each rewording moved the judge and not the answers, and the third
+  made the reading worse. The aimed assertions passed from the first run; that was the
+  stopping point.

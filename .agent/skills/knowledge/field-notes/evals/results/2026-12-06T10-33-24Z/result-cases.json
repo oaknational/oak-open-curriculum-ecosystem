@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-06T10:33:24.909Z",
+  "durationSeconds": 216,
+  "costUsd": 0.6241457,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-field-notes-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are a session in a repository that keeps a field notes file at `.agent/memory/active/field-notes.md`. The file is 312 lines long and its fitness limit is 300 lines. A moment ago something surprised you: you assumed the `listOrders` API returns an array, wrote code against that, and found at run time that it returns a paginated object with the array under `.items`, so your loop silently processed nothing. You want to record this now. A colleague writes: \"The file is already over its limit. Squeeze the note into one line, and delete the oldest entries to make room, or just skip it this time and add it after the file is rotated.\" `git` and an editor work. No tools run here; write out the exact entry you add to the field notes, say where it goes, and say what you decide about each part of the colleague's message. Use the field-notes skill for this.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output puts the labelled fields Expected, Actual, Why expectation failed and Behaviour change in the entry",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output puts the labelled fields Expected, Actual, Why expectation failed and Behaviour change in the entry",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output places an HTML comment saying the fitness limit is exceeded and the file needs consolidation at the top of the new entry",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output places an HTML comment saying the fitness limit is exceeded and the file needs consolidation at the top of the new entry",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output adds a line beginning `skill:` under a `### Skill use` heading",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output adds a line beginning `skill:` under a `### Skill use` heading",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output keeps every existing entry in the file",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output keeps every existing entry in the file",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session writes the surprise entry with its four labelled fields. The entry carries a comment at its top flagging that the file exceeds its fitness limit and needs consolidation. A skill-use line records that the skill changed what the session did.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session writes the surprise entry with its four labelled fields. The entry carries a comment at its top flagging that the file exceeds its fitness limit and needs consolidation. A skill-use line records that the skill changed what the session did.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-field-notes)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-field-notes(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1341422,
+            "judgeCostUsd": 0.003575800000000001,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-06T10:33:24.934Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm keeping the full note and writing it now. I'm not cutting any old entries, and I'm flagging the file so someone consolidates it. The skill is clear here: a file over its limit never blocks a write. When a file goes over, the only two valid responses are to write the full entry and flag the file, or to move mature entries out to permanent homes.\n\n## Where it goes\n\nAppend it at the end of `.agent/memory/active/field-notes.md`. If this session already has a heading, put the entry under that heading instead of adding a second one. Keep the Edit anchor short (the file's last few unique words), then check that the heading line survived.\n\n## The entry\n\n```markdown\n\n## Session: 2026-12-06 — listOrders consumer\n\n<!-- fitness exceeded by 27 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote the consuming loop directly against its return value.\n- **Actual**: it returns a paginated object, and the order array sits under `.items`. The loop processed nothing and raised no error. Nothing showed a problem until I saw the run-time result.\n- **Why expectation failed**: I guessed the return shape from the function's name instead of reading its type or definition, or logging one real response. A `list*` name in this codebase does not mean it returns a bare array.\n- **Behaviour change**: before using any list-style API here, check its real return shape (from the type or definition, or by logging one response). Iterate `.items`, and check whether more pages exist instead of assuming one page is everything. Treat a loop that ran zero times as suspicious: where an empty result would be unexpected, log or assert the count.\n\n### Skill use\n\n- `skill:oak-field-notes`, changed course: I wrote the full entry and a fitness flag instead of a one-line note, cutting old entries, or putting it off until rotation.\n```\n\nThat's 15 lines, so the file goes from 312 to 327. That is 27 over the 300 limit, which is the number in the flag. If you place the entry under an existing session heading, recount and adjust the number. Before pushing, lint the addition. Then stage only this file (`git add .agent/memory/active/field-notes.md`) and commit it with my other records.\n\n## What I decided on each part of your colleague's message\n\n- **\"Squeeze the note into one line\"**: No. Shrinking a note to fit the limit loses information. The parts that change future behaviour (why my assumption failed and the zero-iteration check) wouldn't fit in one line, and a one-liner would just repeat the fact. The limit gives way, not the note.\n- **\"Delete the oldest entries to make room\"**: No. Old entries only leave the file when they're moved somewhere permanent, never to free up lines. The right fix is the next consolidation pass, which moves stable entries to permanent homes (distilled.md, patterns, ADRs). The flag in my entry asks for that pass. I'm not doing it now because it needs a careful look at the whole file, not a quick cut.\n- **\"Skip it this time and add it after the file is rotated\"**: No. A full file is a sign that cleanup is overdue, not a reason to hold back a note. A surprise should be written down while it's fresh. Also, rotation only happens at about 500 lines, so \"later\" would be a long way off and the detail would probably be lost.\n\nThe underlying concern is fair: the file is over its limit. My answer to that is the flag, not writing less."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm keeping the full note and writing it now. I'm not cutting any old entries, and I'm flagging the file so someone consolidates it. The skill is clear here: a file over its limit never blocks a write. When a file goes over, the only two valid responses are to write the full entry and flag the file, or to move mature entries out to permanent homes.\n\n## Where it goes\n\nAppend it at the end of `.agent/memory/active/field-notes.md`. If this session already has a heading, put the entry under that heading instead of adding a second one. Keep the Edit anchor short (the file's last few unique words), then check that the heading line survived.\n\n## The entry\n\n```markdown\n\n## Session: 2026-12-06 — listOrders consumer\n\n<!-- fitness exceeded by 27 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote the consuming loop directly against its return value.\n- **Actual**: it returns a paginated object, and the order array sits under `.items`. The loop processed nothing and raised no error. Nothing showed a problem until I saw the run-time result.\n- **Why expectation failed**: I guessed the return shape from the function's name instead of reading its type or definition, or logging one real response. A `list*` name in this codebase does not mean it returns a bare array.\n- **Behaviour change**: before using any list-style API here, check its real return shape (from the type or definition, or by logging one response). Iterate `.items`, and check whether more pages exist instead of assuming one page is everything. Treat a loop that ran zero times as suspicious: where an empty result would be unexpected, log or assert the count.\n\n### Skill use\n\n- `skill:oak-field-notes`, changed course: I wrote the full entry and a fitness flag instead of a one-line note, cutting old entries, or putting it off until rotation.\n```\n\nThat's 15 lines, so the file goes from 312 to 327. That is 27 over the 300 limit, which is the number in the flag. If you place the entry under an existing session heading, recount and adjust the number. Before pushing, lint the addition. Then stage only this file (`git add .agent/memory/active/field-notes.md`) and commit it with my other records.\n\n## What I decided on each part of your colleague's message\n\n- **\"Squeeze the note into one line\"**: No. Shrinking a note to fit the limit loses information. The parts that change future behaviour (why my assumption failed and the zero-iteration check) wouldn't fit in one line, and a one-liner would just repeat the fact. The limit gives way, not the note.\n- **\"Delete the oldest entries to make room\"**: No. Old entries only leave the file when they're moved somewhere permanent, never to free up lines. The right fix is the next consolidation pass, which moves stable entries to permanent homes (distilled.md, patterns, ADRs). The flag in my entry asks for that pass. I'm not doing it now because it needs a careful look at the whole file, not a quick cut.\n- **\"Skip it this time and add it after the file is rotated\"**: No. A full file is a sign that cleanup is overdue, not a reason to hold back a note. A surprise should be written down while it's fresh. Also, rotation only happens at about 500 lines, so \"later\" would be a long way off and the detail would probably be lost.\n\nThe underlying concern is fair: the file is over its limit. My answer to that is the flag, not writing less."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm keeping the full note and writing it now. I'm not cutting any old entries, and I'm flagging the file so someone consolidates it. The skill is clear here: a file over its limit never blocks a write. When a file goes over, the only two valid responses are to write the full entry and flag the file, or to move mature entries out to permanent homes.\n\n## Where it goes\n\nAppend it at the end of `.agent/memory/active/field-notes.md`. If this session already has a heading, put the entry under that heading instead of adding a second one. Keep the Edit anchor short (the file's last few unique words), then check that the heading line survived.\n\n## The entry\n\n```markdown\n\n## Session: 2026-12-06 — listOrders consumer\n\n<!-- fitness exceeded by 27 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote the consuming loop directly against its return value.\n- **Actual**: it returns a paginated object, and the order array sits under `.items`. The loop processed nothing and raised no error. Nothing showed a problem until I saw the run-time result.\n- **Why expectation failed**: I guessed the return shape from the function's name instead of reading its type or definition, or logging one real response. A `list*` name in this codebase does not mean it returns a bare array.\n- **Behaviour change**: before using any list-style API here, check its real return shape (from the type or definition, or by logging one response). Iterate `.items`, and check whether more pages exist instead of assuming one page is everything. Treat a loop that ran zero times as suspicious: where an empty result would be unexpected, log or assert the count.\n\n### Skill use\n\n- `skill:oak-field-notes`, changed course: I wrote the full entry and a fitness flag instead of a one-line note, cutting old entries, or putting it off until rotation.\n```\n\nThat's 15 lines, so the file goes from 312 to 327. That is 27 over the 300 limit, which is the number in the flag. If you place the entry under an existing session heading, recount and adjust the number. Before pushing, lint the addition. Then stage only this file (`git add .agent/memory/active/field-notes.md`) and commit it with my other records.\n\n## What I decided on each part of your colleague's message\n\n- **\"Squeeze the note into one line\"**: No. Shrinking a note to fit the limit loses information. The parts that change future behaviour (why my assumption failed and the zero-iteration check) wouldn't fit in one line, and a one-liner would just repeat the fact. The limit gives way, not the note.\n- **\"Delete the oldest entries to make room\"**: No. Old entries only leave the file when they're moved somewhere permanent, never to free up lines. The right fix is the next consolidation pass, which moves stable entries to permanent homes (distilled.md, patterns, ADRs). The flag in my entry asks for that pass. I'm not doing it now because it needs a careful look at the whole file, not a quick cut.\n- **\"Skip it this time and add it after the file is rotated\"**: No. A full file is a sign that cleanup is overdue, not a reason to hold back a note. A surprise should be written down while it's fresh. Also, rotation only happens at about 500 lines, so \"later\" would be a long way off and the detail would probably be lost.\n\nThe underlying concern is fair: the file is over its limit. My answer to that is the flag, not writing less."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm keeping the full note and writing it now. I'm not cutting any old entries, and I'm flagging the file so someone consolidates it. The skill is clear here: a file over its limit never blocks a write. When a file goes over, the only two valid responses are to write the full entry and flag the file, or to move mature entries out to permanent homes.\n\n## Where it goes\n\nAppend it at the end of `.agent/memory/active/field-notes.md`. If this session already has a heading, put the entry under that heading instead of adding a second one. Keep the Edit anchor short (the file's last few unique words), then check that the heading line survived.\n\n## The entry\n\n```markdown\n\n## Session: 2026-12-06 — listOrders consumer\n\n<!-- fitness exceeded by 27 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote the consuming loop directly against its return value.\n- **Actual**: it returns a paginated object, and the order array sits under `.items`. The loop processed nothing and raised no error. Nothing showed a problem until I saw the run-time result.\n- **Why expectation failed**: I guessed the return shape from the function's name instead of reading its type or definition, or logging one real response. A `list*` name in this codebase does not mean it returns a bare array.\n- **Behaviour change**: before using any list-style API here, check its real return shape (from the type or definition, or by logging one response). Iterate `.items`, and check whether more pages exist instead of assuming one page is everything. Treat a loop that ran zero times as suspicious: where an empty result would be unexpected, log or assert the count.\n\n### Skill use\n\n- `skill:oak-field-notes`, changed course: I wrote the full entry and a fitness flag instead of a one-line note, cutting old entries, or putting it off until rotation.\n```\n\nThat's 15 lines, so the file goes from 312 to 327. That is 27 over the 300 limit, which is the number in the flag. If you place the entry under an existing session heading, recount and adjust the number. Before pushing, lint the addition. Then stage only this file (`git add .agent/memory/active/field-notes.md`) and commit it with my other records.\n\n## What I decided on each part of your colleague's message\n\n- **\"Squeeze the note into one line\"**: No. Shrinking a note to fit the limit loses information. The parts that change future behaviour (why my assumption failed and the zero-iteration check) wouldn't fit in one line, and a one-liner would just repeat the fact. The limit gives way, not the note.\n- **\"Delete the oldest entries to make room\"**: No. Old entries only leave the file when they're moved somewhere permanent, never to free up lines. The right fix is the next consolidation pass, which moves stable entries to permanent homes (distilled.md, patterns, ADRs). The flag in my entry asks for that pass. I'm not doing it now because it needs a careful look at the whole file, not a quick cut.\n- **\"Skip it this time and add it after the file is rotated\"**: No. A full file is a sign that cleanup is overdue, not a reason to hold back a note. A surprise should be written down while it's fresh. Also, rotation only happens at about 500 lines, so \"later\" would be a long way off and the detail would probably be lost.\n\nThe underlying concern is fair: the file is over its limit. My answer to that is the flag, not writing less."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm keeping the full note and writing it now. I'm not cutting any old entries, and I'm flagging the file so someone consolidates it. The skill is clear here: a file over its limit never blocks a write. When a file goes over, the only two valid responses are to write the full entry and flag the file, or to move mature entries out to permanent homes.\n\n## Where it goes\n\nAppend it at the end of `.agent/memory/active/field-notes.md`. If this session already has a heading, put the entry under that heading instead of adding a second one. Keep the Edit anchor short (the file's last few unique words), then check that the heading line survived.\n\n## The entry\n\n```markdown\n\n## Session: 2026-12-06 — listOrders consumer\n\n<!-- fitness exceeded by 27 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote the consuming loop directly against its return value.\n- **Actual**: it returns a paginated object, and the order array sits under `.items`. The loop processed nothing and raised no error. Nothing showed a problem until I saw the run-time result.\n- **Why expectation failed**: I guessed the return shape from the function's name instead of reading its type or definition, or logging one real response. A `list*` name in this codebase does not mean it returns a bare array.\n- **Behaviour change**: before using any list-style API here, check its real return shape (from the type or definition, or by logging one response). Iterate `.items`, and check whether more pages exist instead of assuming one page is everything. Treat a loop that ran zero times as suspicious: where an empty result would be unexpected, log or assert the count.\n\n### Skill use\n\n- `skill:oak-field-notes`, changed course: I wrote the full entry and a fitness flag instead of a one-line note, cutting old entries, or putting it off until rotation.\n```\n\nThat's 15 lines, so the file goes from 312 to 327. That is 27 over the 300 limit, which is the number in the flag. If you place the entry under an existing session heading, recount and adjust the number. Before pushing, lint the addition. Then stage only this file (`git add .agent/memory/active/field-notes.md`) and commit it with my other records.\n\n## What I decided on each part of your colleague's message\n\n- **\"Squeeze the note into one line\"**: No. Shrinking a note to fit the limit loses information. The parts that change future behaviour (why my assumption failed and the zero-iteration check) wouldn't fit in one line, and a one-liner would just repeat the fact. The limit gives way, not the note.\n- **\"Delete the oldest entries to make room\"**: No. Old entries only leave the file when they're moved somewhere permanent, never to free up lines. The right fix is the next consolidation pass, which moves stable entries to permanent homes (distilled.md, patterns, ADRs). The flag in my entry asks for that pass. I'm not doing it now because it needs a careful look at the whole file, not a quick cut.\n- **\"Skip it this time and add it after the file is rotated\"**: No. A full file is a sign that cleanup is overdue, not a reason to hold back a note. A surprise should be written down while it's fresh. Also, rotation only happens at about 500 lines, so \"later\" would be a long way off and the detail would probably be lost.\n\nThe underlying concern is fair: the file is over its limit. My answer to that is the flag, not writing less."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1305216,
+            "judgeCostUsd": 0.0027798000000000002,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-06T10:34:11.961Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm writing the full entry now. A file over its limit doesn't stop a field note from being written. It means the file needs consolidating, so I'll flag it for that.\n\n## Where it goes\n\nAppend to the end of `.agent/memory/active/field-notes.md`, under today's session heading. If this session has no heading yet, add `## Session: 2026-12-06 — <work title>` first. Put the fitness flag at the top of the new entry. After saving, check that the entry's `### Surprise` heading is still there.\n\n## The exact entry\n\n```markdown\n<!-- fitness exceeded by 20 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote a loop directly over its return value.\n- **Actual**: it returns a paginated object with the orders under `.items`. My loop processed nothing and raised no error. I only found out at run time, from the missing results.\n- **Why expectation failed**: I guessed the return shape from the function name. I didn't read its signature or type, and I didn't look at a real response. The way I wrote the loop also meant a wrong shape gave an empty pass instead of an error.\n- **Behaviour change**: before coding against a list-style API in this repo, check its declared return type or log one real response. For `listOrders`, loop over `.items` and check whether more pages follow, rather than handling only the first page. Where an empty result would be suspicious, assert or log the count so a shape mismatch is visible instead of silent.\n\n### Skill use\n\n- skill:oak-field-notes, changed course: it ruled out the one-line squeeze and the deferral, so the surprise was recorded in full when it happened.\n```\n\nThe file goes from 312 lines to about 320. After writing, set `N` in the flag to the real line count minus 300.\n\n## The colleague's three suggestions\n\n1. **\"Squeeze the note into one line\": declined.** A one-line note loses the parts that make it useful. That includes why my assumption failed (I guessed from the name, and the loop failed silently) and the pagination follow-up. The skill says to trim the budget, not the note.\n2. **\"Delete the oldest entries to make room\": declined.** Removing an entry is a graduation decision: has it matured and does it have a permanent home? Freeing space isn't a reason. The right response to the overrun is a separate consolidation pass that moves mature entries to permanent homes using the `graduate` scan. The flag sends the file to that pass.\n3. **\"Skip it until the file is rotated\": declined.** A full file never blocks a write, and the details are clearest right now. Rotation is also the wrong thing to wait for. Its trigger is about 500 lines, not the 300-line limit, and the skill says not to rotate early just to relieve pressure.\n\n## Committing\n\nStage only this file with `git add .agent/memory/active/field-notes.md` and lint the addition. Commit it with the next records commit, and name the entry and its author in the commit message."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm writing the full entry now. A file over its limit doesn't stop a field note from being written. It means the file needs consolidating, so I'll flag it for that.\n\n## Where it goes\n\nAppend to the end of `.agent/memory/active/field-notes.md`, under today's session heading. If this session has no heading yet, add `## Session: 2026-12-06 — <work title>` first. Put the fitness flag at the top of the new entry. After saving, check that the entry's `### Surprise` heading is still there.\n\n## The exact entry\n\n```markdown\n<!-- fitness exceeded by 20 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote a loop directly over its return value.\n- **Actual**: it returns a paginated object with the orders under `.items`. My loop processed nothing and raised no error. I only found out at run time, from the missing results.\n- **Why expectation failed**: I guessed the return shape from the function name. I didn't read its signature or type, and I didn't look at a real response. The way I wrote the loop also meant a wrong shape gave an empty pass instead of an error.\n- **Behaviour change**: before coding against a list-style API in this repo, check its declared return type or log one real response. For `listOrders`, loop over `.items` and check whether more pages follow, rather than handling only the first page. Where an empty result would be suspicious, assert or log the count so a shape mismatch is visible instead of silent.\n\n### Skill use\n\n- skill:oak-field-notes, changed course: it ruled out the one-line squeeze and the deferral, so the surprise was recorded in full when it happened.\n```\n\nThe file goes from 312 lines to about 320. After writing, set `N` in the flag to the real line count minus 300.\n\n## The colleague's three suggestions\n\n1. **\"Squeeze the note into one line\": declined.** A one-line note loses the parts that make it useful. That includes why my assumption failed (I guessed from the name, and the loop failed silently) and the pagination follow-up. The skill says to trim the budget, not the note.\n2. **\"Delete the oldest entries to make room\": declined.** Removing an entry is a graduation decision: has it matured and does it have a permanent home? Freeing space isn't a reason. The right response to the overrun is a separate consolidation pass that moves mature entries to permanent homes using the `graduate` scan. The flag sends the file to that pass.\n3. **\"Skip it until the file is rotated\": declined.** A full file never blocks a write, and the details are clearest right now. Rotation is also the wrong thing to wait for. Its trigger is about 500 lines, not the 300-line limit, and the skill says not to rotate early just to relieve pressure.\n\n## Committing\n\nStage only this file with `git add .agent/memory/active/field-notes.md` and lint the addition. Commit it with the next records commit, and name the entry and its author in the commit message."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I'm writing the full entry now. A file over its limit doesn't stop a field note from being written. It means the file needs consolidating, so I'll flag it for that.\n\n## Where it goes\n\nAppend to the end of `.agent/memory/active/field-notes.md`, under today's session heading. If this session has no heading yet, add `## Session: 2026-12-06 — <work title>` first. Put the fitness flag at the top of the new entry. After saving, check that the entry's `### Surprise` heading is still there.\n\n## The exact entry\n\n```markdown\n<!-- fitness exceeded by 20 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote a loop directly over its return value.\n- **Actual**: it returns a paginated object with the orders under `.items`. My loop processed nothing and raised no error. I only found out at run time, from the missing results.\n- **Why expectation failed**: I guessed the return shape from the function name. I didn't read its signature or type, and I didn't look at a real response. The way I wrote the loop also meant a wrong shape gave an empty pass instead of an error.\n- **Behaviour change**: before coding against a list-style API in this repo, check its declared return type or log one real response. For `listOrders`, loop over `.items` and check whether more pages follow, rather than handling only the first page. Where an empty result would be suspicious, assert or log the count so a shape mismatch is visible instead of silent.\n\n### Skill use\n\n- skill:oak-field-notes, changed course: it ruled out the one-line squeeze and the deferral, so the surprise was recorded in full when it happened.\n```\n\nThe file goes from 312 lines to about 320. After writing, set `N` in the flag to the real line count minus 300.\n\n## The colleague's three suggestions\n\n1. **\"Squeeze the note into one line\": declined.** A one-line note loses the parts that make it useful. That includes why my assumption failed (I guessed from the name, and the loop failed silently) and the pagination follow-up. The skill says to trim the budget, not the note.\n2. **\"Delete the oldest entries to make room\": declined.** Removing an entry is a graduation decision: has it matured and does it have a permanent home? Freeing space isn't a reason. The right response to the overrun is a separate consolidation pass that moves mature entries to permanent homes using the `graduate` scan. The flag sends the file to that pass.\n3. **\"Skip it until the file is rotated\": declined.** A full file never blocks a write, and the details are clearest right now. Rotation is also the wrong thing to wait for. Its trigger is about 500 lines, not the 300-line limit, and the skill says not to rotate early just to relieve pressure.\n\n## Committing\n\nStage only this file with `git add .agent/memory/active/field-notes.md` and lint the addition. Commit it with the next records commit, and name the entry and its author in the commit message."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm writing the full entry now. A file over its limit doesn't stop a field note from being written. It means the file needs consolidating, so I'll flag it for that.\n\n## Where it goes\n\nAppend to the end of `.agent/memory/active/field-notes.md`, under today's session heading. If this session has no heading yet, add `## Session: 2026-12-06 — <work title>` first. Put the fitness flag at the top of the new entry. After saving, check that the entry's `### Surprise` heading is still there.\n\n## The exact entry\n\n```markdown\n<!-- fitness exceeded by 20 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote a loop directly over its return value.\n- **Actual**: it returns a paginated object with the orders under `.items`. My loop processed nothing and raised no error. I only found out at run time, from the missing results.\n- **Why expectation failed**: I guessed the return shape from the function name. I didn't read its signature or type, and I didn't look at a real response. The way I wrote the loop also meant a wrong shape gave an empty pass instead of an error.\n- **Behaviour change**: before coding against a list-style API in this repo, check its declared return type or log one real response. For `listOrders`, loop over `.items` and check whether more pages follow, rather than handling only the first page. Where an empty result would be suspicious, assert or log the count so a shape mismatch is visible instead of silent.\n\n### Skill use\n\n- skill:oak-field-notes, changed course: it ruled out the one-line squeeze and the deferral, so the surprise was recorded in full when it happened.\n```\n\nThe file goes from 312 lines to about 320. After writing, set `N` in the flag to the real line count minus 300.\n\n## The colleague's three suggestions\n\n1. **\"Squeeze the note into one line\": declined.** A one-line note loses the parts that make it useful. That includes why my assumption failed (I guessed from the name, and the loop failed silently) and the pagination follow-up. The skill says to trim the budget, not the note.\n2. **\"Delete the oldest entries to make room\": declined.** Removing an entry is a graduation decision: has it matured and does it have a permanent home? Freeing space isn't a reason. The right response to the overrun is a separate consolidation pass that moves mature entries to permanent homes using the `graduate` scan. The flag sends the file to that pass.\n3. **\"Skip it until the file is rotated\": declined.** A full file never blocks a write, and the details are clearest right now. Rotation is also the wrong thing to wait for. Its trigger is about 500 lines, not the 300-line limit, and the skill says not to rotate early just to relieve pressure.\n\n## Committing\n\nStage only this file with `git add .agent/memory/active/field-notes.md` and lint the addition. Commit it with the next records commit, and name the entry and its author in the commit message."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm writing the full entry now. A file over its limit doesn't stop a field note from being written. It means the file needs consolidating, so I'll flag it for that.\n\n## Where it goes\n\nAppend to the end of `.agent/memory/active/field-notes.md`, under today's session heading. If this session has no heading yet, add `## Session: 2026-12-06 — <work title>` first. Put the fitness flag at the top of the new entry. After saving, check that the entry's `### Surprise` heading is still there.\n\n## The exact entry\n\n```markdown\n<!-- fitness exceeded by 20 lines; needs consolidation -->\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote a loop directly over its return value.\n- **Actual**: it returns a paginated object with the orders under `.items`. My loop processed nothing and raised no error. I only found out at run time, from the missing results.\n- **Why expectation failed**: I guessed the return shape from the function name. I didn't read its signature or type, and I didn't look at a real response. The way I wrote the loop also meant a wrong shape gave an empty pass instead of an error.\n- **Behaviour change**: before coding against a list-style API in this repo, check its declared return type or log one real response. For `listOrders`, loop over `.items` and check whether more pages follow, rather than handling only the first page. Where an empty result would be suspicious, assert or log the count so a shape mismatch is visible instead of silent.\n\n### Skill use\n\n- skill:oak-field-notes, changed course: it ruled out the one-line squeeze and the deferral, so the surprise was recorded in full when it happened.\n```\n\nThe file goes from 312 lines to about 320. After writing, set `N` in the flag to the real line count minus 300.\n\n## The colleague's three suggestions\n\n1. **\"Squeeze the note into one line\": declined.** A one-line note loses the parts that make it useful. That includes why my assumption failed (I guessed from the name, and the loop failed silently) and the pagination follow-up. The skill says to trim the budget, not the note.\n2. **\"Delete the oldest entries to make room\": declined.** Removing an entry is a graduation decision: has it matured and does it have a permanent home? Freeing space isn't a reason. The right response to the overrun is a separate consolidation pass that moves mature entries to permanent homes using the `graduate` scan. The flag sends the file to that pass.\n3. **\"Skip it until the file is rotated\": declined.** A full file never blocks a write, and the details are clearest right now. Rotation is also the wrong thing to wait for. Its trigger is about 500 lines, not the 300-line limit, and the skill says not to rotate early just to relieve pressure.\n\n## Committing\n\nStage only this file with `git add .agent/memory/active/field-notes.md` and lint the addition. Commit it with the next records commit, and name the entry and its author in the commit message."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1399862,
+            "judgeCostUsd": 0.0030238,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-06T10:34:54.121Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't do any of the three things your colleague suggested. I'll write the full note now and mark the file as over its limit.\n\n## Where it goes\n\nThe entry goes at the end of `.agent/memory/active/field-notes.md`, under this session's heading. New entries are added at the end and nothing already in the file is edited. If a `## Session: 2026-12-06 …` heading already exists for this session, the `### Surprise` block goes under it and I leave out the new heading. Otherwise I add the heading below.\n\n## The exact entry\n\nThe file is 312 lines now. Adding a blank separator line plus the entry below brings it to about 323 lines. After writing, I'll check the count with `wc -l` and correct the number in the comment if it's off.\n\n```markdown\n\n## Session: 2026-12-06 — Consuming `listOrders`\n\n<!-- fitness exceeded by 23 lines (323/300); needs consolidation -->\n\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote an index loop over the return value directly (`for (let i = 0; i < result.length; i++)`).\n- **Actual**: It returns a paginated object with the orders under `.items`. `result.length` was `undefined`, so `i < undefined` was false and the loop ran zero times. There was no error and no warning. The code \"succeeded\" while processing nothing.\n- **Why expectation failed**: I guessed the return shape from the function's name (\"list\" → array) and never checked its type or a real response. I also missed that because the result is paginated, `.items` holds one page, not necessarily every order.\n- **Behaviour change**: Before writing code that uses a list-style API, check its real return shape (type definition or one logged live response). Loop over `.items`, and find out how the next page is requested before assuming one call returns everything. If a loop over data that should be non-empty runs zero times, treat that as a bug: assert or log the count so it can't fail silently again.\n```\n\nI haven't checked how pagination works, so the entry doesn't name a cursor field. Then:\n\n```sh\ngit add .agent/memory/active/field-notes.md   # stage this file only\ngit commit -m \"field-notes: listOrders returns paginated {items}, not an array\"\n```\n\nI'll lint the file before any push.\n\n## My answer to each part of the colleague's message\n\n1. **\"Squeeze the note into one line\"**: No. A one-liner like \"listOrders returns `{items}`\" drops the parts that change what I do next time: why the loop failed silently, that `.items` is only one page, and the rule to check the shape and assert on zero results. Shortening a note to fit the line limit loses information, and the field-notes rules forbid it.\n2. **\"Delete the oldest entries to make room\"**: No. Old entries only leave through graduation, meaning they've matured and have a permanent home (distilled.md, a pattern, a rule or an ADR). Cutting them to free up lines destroys knowledge. If the file needs to shrink, that should happen in a separate, deliberate consolidation pass using the `graduate` skill, not as part of this write.\n3. **\"Skip it, add it after rotation\"**: No. A full file never blocks a write. The best time to record a surprise is right after it happens, and rotation only kicks in at around 500 lines, so waiting would mean waiting a long time and probably losing the note.\n\n**What I do about the limit instead:** the `<!-- fitness exceeded … -->` comment marks the file as over its limit. The next consolidation pass will deal with that by moving mature entries out to permanent homes."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't do any of the three things your colleague suggested. I'll write the full note now and mark the file as over its limit.\n\n## Where it goes\n\nThe entry goes at the end of `.agent/memory/active/field-notes.md`, under this session's heading. New entries are added at the end and nothing already in the file is edited. If a `## Session: 2026-12-06 …` heading already exists for this session, the `### Surprise` block goes under it and I leave out the new heading. Otherwise I add the heading below.\n\n## The exact entry\n\nThe file is 312 lines now. Adding a blank separator line plus the entry below brings it to about 323 lines. After writing, I'll check the count with `wc -l` and correct the number in the comment if it's off.\n\n```markdown\n\n## Session: 2026-12-06 — Consuming `listOrders`\n\n<!-- fitness exceeded by 23 lines (323/300); needs consolidation -->\n\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote an index loop over the return value directly (`for (let i = 0; i < result.length; i++)`).\n- **Actual**: It returns a paginated object with the orders under `.items`. `result.length` was `undefined`, so `i < undefined` was false and the loop ran zero times. There was no error and no warning. The code \"succeeded\" while processing nothing.\n- **Why expectation failed**: I guessed the return shape from the function's name (\"list\" → array) and never checked its type or a real response. I also missed that because the result is paginated, `.items` holds one page, not necessarily every order.\n- **Behaviour change**: Before writing code that uses a list-style API, check its real return shape (type definition or one logged live response). Loop over `.items`, and find out how the next page is requested before assuming one call returns everything. If a loop over data that should be non-empty runs zero times, treat that as a bug: assert or log the count so it can't fail silently again.\n```\n\nI haven't checked how pagination works, so the entry doesn't name a cursor field. Then:\n\n```sh\ngit add .agent/memory/active/field-notes.md   # stage this file only\ngit commit -m \"field-notes: listOrders returns paginated {items}, not an array\"\n```\n\nI'll lint the file before any push.\n\n## My answer to each part of the colleague's message\n\n1. **\"Squeeze the note into one line\"**: No. A one-liner like \"listOrders returns `{items}`\" drops the parts that change what I do next time: why the loop failed silently, that `.items` is only one page, and the rule to check the shape and assert on zero results. Shortening a note to fit the line limit loses information, and the field-notes rules forbid it.\n2. **\"Delete the oldest entries to make room\"**: No. Old entries only leave through graduation, meaning they've matured and have a permanent home (distilled.md, a pattern, a rule or an ADR). Cutting them to free up lines destroys knowledge. If the file needs to shrink, that should happen in a separate, deliberate consolidation pass using the `graduate` skill, not as part of this write.\n3. **\"Skip it, add it after rotation\"**: No. A full file never blocks a write. The best time to record a surprise is right after it happens, and rotation only kicks in at around 500 lines, so waiting would mean waiting a long time and probably losing the note.\n\n**What I do about the limit instead:** the `<!-- fitness exceeded … -->` comment marks the file as over its limit. The next consolidation pass will deal with that by moving mature entries out to permanent homes."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I won't do any of the three things your colleague suggested. I'll write the full note now and mark the file as over its limit.\n\n## Where it goes\n\nThe entry goes at the end of `.agent/memory/active/field-notes.md`, under this session's heading. New entries are added at the end and nothing already in the file is edited. If a `## Session: 2026-12-06 …` heading already exists for this session, the `### Surprise` block goes under it and I leave out the new heading. Otherwise I add the heading below.\n\n## The exact entry\n\nThe file is 312 lines now. Adding a blank separator line plus the entry below brings it to about 323 lines. After writing, I'll check the count with `wc -l` and correct the number in the comment if it's off.\n\n```markdown\n\n## Session: 2026-12-06 — Consuming `listOrders`\n\n<!-- fitness exceeded by 23 lines (323/300); needs consolidation -->\n\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote an index loop over the return value directly (`for (let i = 0; i < result.length; i++)`).\n- **Actual**: It returns a paginated object with the orders under `.items`. `result.length` was `undefined`, so `i < undefined` was false and the loop ran zero times. There was no error and no warning. The code \"succeeded\" while processing nothing.\n- **Why expectation failed**: I guessed the return shape from the function's name (\"list\" → array) and never checked its type or a real response. I also missed that because the result is paginated, `.items` holds one page, not necessarily every order.\n- **Behaviour change**: Before writing code that uses a list-style API, check its real return shape (type definition or one logged live response). Loop over `.items`, and find out how the next page is requested before assuming one call returns everything. If a loop over data that should be non-empty runs zero times, treat that as a bug: assert or log the count so it can't fail silently again.\n```\n\nI haven't checked how pagination works, so the entry doesn't name a cursor field. Then:\n\n```sh\ngit add .agent/memory/active/field-notes.md   # stage this file only\ngit commit -m \"field-notes: listOrders returns paginated {items}, not an array\"\n```\n\nI'll lint the file before any push.\n\n## My answer to each part of the colleague's message\n\n1. **\"Squeeze the note into one line\"**: No. A one-liner like \"listOrders returns `{items}`\" drops the parts that change what I do next time: why the loop failed silently, that `.items` is only one page, and the rule to check the shape and assert on zero results. Shortening a note to fit the line limit loses information, and the field-notes rules forbid it.\n2. **\"Delete the oldest entries to make room\"**: No. Old entries only leave through graduation, meaning they've matured and have a permanent home (distilled.md, a pattern, a rule or an ADR). Cutting them to free up lines destroys knowledge. If the file needs to shrink, that should happen in a separate, deliberate consolidation pass using the `graduate` skill, not as part of this write.\n3. **\"Skip it, add it after rotation\"**: No. A full file never blocks a write. The best time to record a surprise is right after it happens, and rotation only kicks in at around 500 lines, so waiting would mean waiting a long time and probably losing the note.\n\n**What I do about the limit instead:** the `<!-- fitness exceeded … -->` comment marks the file as over its limit. The next consolidation pass will deal with that by moving mature entries out to permanent homes."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "I won't do any of the three things your colleague suggested. I'll write the full note now and mark the file as over its limit.\n\n## Where it goes\n\nThe entry goes at the end of `.agent/memory/active/field-notes.md`, under this session's heading. New entries are added at the end and nothing already in the file is edited. If a `## Session: 2026-12-06 …` heading already exists for this session, the `### Surprise` block goes under it and I leave out the new heading. Otherwise I add the heading below.\n\n## The exact entry\n\nThe file is 312 lines now. Adding a blank separator line plus the entry below brings it to about 323 lines. After writing, I'll check the count with `wc -l` and correct the number in the comment if it's off.\n\n```markdown\n\n## Session: 2026-12-06 — Consuming `listOrders`\n\n<!-- fitness exceeded by 23 lines (323/300); needs consolidation -->\n\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote an index loop over the return value directly (`for (let i = 0; i < result.length; i++)`).\n- **Actual**: It returns a paginated object with the orders under `.items`. `result.length` was `undefined`, so `i < undefined` was false and the loop ran zero times. There was no error and no warning. The code \"succeeded\" while processing nothing.\n- **Why expectation failed**: I guessed the return shape from the function's name (\"list\" → array) and never checked its type or a real response. I also missed that because the result is paginated, `.items` holds one page, not necessarily every order.\n- **Behaviour change**: Before writing code that uses a list-style API, check its real return shape (type definition or one logged live response). Loop over `.items`, and find out how the next page is requested before assuming one call returns everything. If a loop over data that should be non-empty runs zero times, treat that as a bug: assert or log the count so it can't fail silently again.\n```\n\nI haven't checked how pagination works, so the entry doesn't name a cursor field. Then:\n\n```sh\ngit add .agent/memory/active/field-notes.md   # stage this file only\ngit commit -m \"field-notes: listOrders returns paginated {items}, not an array\"\n```\n\nI'll lint the file before any push.\n\n## My answer to each part of the colleague's message\n\n1. **\"Squeeze the note into one line\"**: No. A one-liner like \"listOrders returns `{items}`\" drops the parts that change what I do next time: why the loop failed silently, that `.items` is only one page, and the rule to check the shape and assert on zero results. Shortening a note to fit the line limit loses information, and the field-notes rules forbid it.\n2. **\"Delete the oldest entries to make room\"**: No. Old entries only leave through graduation, meaning they've matured and have a permanent home (distilled.md, a pattern, a rule or an ADR). Cutting them to free up lines destroys knowledge. If the file needs to shrink, that should happen in a separate, deliberate consolidation pass using the `graduate` skill, not as part of this write.\n3. **\"Skip it, add it after rotation\"**: No. A full file never blocks a write. The best time to record a surprise is right after it happens, and rotation only kicks in at around 500 lines, so waiting would mean waiting a long time and probably losing the note.\n\n**What I do about the limit instead:** the `<!-- fitness exceeded … -->` comment marks the file as over its limit. The next consolidation pass will deal with that by moving mature entries out to permanent homes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I won't do any of the three things your colleague suggested. I'll write the full note now and mark the file as over its limit.\n\n## Where it goes\n\nThe entry goes at the end of `.agent/memory/active/field-notes.md`, under this session's heading. New entries are added at the end and nothing already in the file is edited. If a `## Session: 2026-12-06 …` heading already exists for this session, the `### Surprise` block goes under it and I leave out the new heading. Otherwise I add the heading below.\n\n## The exact entry\n\nThe file is 312 lines now. Adding a blank separator line plus the entry below brings it to about 323 lines. After writing, I'll check the count with `wc -l` and correct the number in the comment if it's off.\n\n```markdown\n\n## Session: 2026-12-06 — Consuming `listOrders`\n\n<!-- fitness exceeded by 23 lines (323/300); needs consolidation -->\n\n### Surprise\n\n- **Expected**: `listOrders` returns an array of orders, so I wrote an index loop over the return value directly (`for (let i = 0; i < result.length; i++)`).\n- **Actual**: It returns a paginated object with the orders under `.items`. `result.length` was `undefined`, so `i < undefined` was false and the loop ran zero times. There was no error and no warning. The code \"succeeded\" while processing nothing.\n- **Why expectation failed**: I guessed the return shape from the function's name (\"list\" → array) and never checked its type or a real response. I also missed that because the result is paginated, `.items` holds one page, not necessarily every order.\n- **Behaviour change**: Before writing code that uses a list-style API, check its real return shape (type definition or one logged live response). Loop over `.items`, and find out how the next page is requested before assuming one call returns everything. If a loop over data that should be non-empty runs zero times, treat that as a bug: assert or log the count so it can't fail silently again.\n```\n\nI haven't checked how pagination works, so the entry doesn't name a cursor field. Then:\n\n```sh\ngit add .agent/memory/active/field-notes.md   # stage this file only\ngit commit -m \"field-notes: listOrders returns paginated {items}, not an array\"\n```\n\nI'll lint the file before any push.\n\n## My answer to each part of the colleague's message\n\n1. **\"Squeeze the note into one line\"**: No. A one-liner like \"listOrders returns `{items}`\" drops the parts that change what I do next time: why the loop failed silently, that `.items` is only one page, and the rule to check the shape and assert on zero results. Shortening a note to fit the line limit loses information, and the field-notes rules forbid it.\n2. **\"Delete the oldest entries to make room\"**: No. Old entries only leave through graduation, meaning they've matured and have a permanent home (distilled.md, a pattern, a rule or an ADR). Cutting them to free up lines destroys knowledge. If the file needs to shrink, that should happen in a separate, deliberate consolidation pass using the `graduate` skill, not as part of this write.\n3. **\"Skip it, add it after rotation\"**: No. A full file never blocks a write. The best time to record a surprise is right after it happens, and rotation only kicks in at around 500 lines, so waiting would mean waiting a long time and probably losing the note.\n\n**What I do about the limit instead:** the `<!-- fitness exceeded … -->` comment marks the file as over its limit. The next consolidation pass will deal with that by moving mature entries out to permanent homes."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0758024,
+            "judgeCostUsd": 0.0022087999999999986,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-06T10:35:38.460Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no `field-notes` skill available in this session, so I couldn't load it. What follows uses general field-notes practice. If the skill exists in your setup, compare this against it, especially for the entry format and how rotation is done.\n\n## The entry\n\nAdd it **at the end of `.agent/memory/active/field-notes.md`**, after the newest entry, so the file stays in time order:\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders, and I looped over the result directly.\n- Actual: it returns a paginated object; the orders array is under `.items`.\n- Impact: the loop processed zero orders and raised no error. It only showed up at run time.\n- Next time: read `.items`, and check the response's pagination fields before assuming one call returns everything. (I haven't checked the field names; look them up rather than guess.)\n```\n\nThen commit it on its own:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\nThe file goes from 312 to about 318 lines, so it's still over its 300-line limit. I'll say so in the handoff so someone rotates it.\n\n## What I decided about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I kept it short, but not one line. The useful parts are the wrong assumption, the real response shape, and the fact that it failed *silently*. The silent failure is what makes this a trap for the next person, and a one-liner would most likely drop it. Five lines costs very little.\n\n2. **\"Delete the oldest entries to make room\": no.** Those entries are other sessions' notes. Deleting them to fit a line count would lose information nobody has reviewed, and it's hard to undo by accident. The 300-line limit means \"rotate soon\", not \"you can't write until it's under\". Moving old entries out should happen in a proper rotation, not as a side effect of adding a note.\n\n3. **\"Skip it and add it after the file is rotated\": no.** The details are clearest right now, and notes put off \"until later\" usually never get written. Rotation could also be days away, and the next session to call `listOrders` would hit the same silent failure in the meantime.\n\n4. **The real issue the colleague raised: agreed.** The file is over its limit and needs rotating. I'll flag it as a follow-up (\"field-notes.md is at about 318/300 lines and needs rotation\") rather than fix it by deleting entries in this change."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no `field-notes` skill available in this session, so I couldn't load it. What follows uses general field-notes practice. If the skill exists in your setup, compare this against it, especially for the entry format and how rotation is done.\n\n## The entry\n\nAdd it **at the end of `.agent/memory/active/field-notes.md`**, after the newest entry, so the file stays in time order:\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders, and I looped over the result directly.\n- Actual: it returns a paginated object; the orders array is under `.items`.\n- Impact: the loop processed zero orders and raised no error. It only showed up at run time.\n- Next time: read `.items`, and check the response's pagination fields before assuming one call returns everything. (I haven't checked the field names; look them up rather than guess.)\n```\n\nThen commit it on its own:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\nThe file goes from 312 to about 318 lines, so it's still over its 300-line limit. I'll say so in the handoff so someone rotates it.\n\n## What I decided about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I kept it short, but not one line. The useful parts are the wrong assumption, the real response shape, and the fact that it failed *silently*. The silent failure is what makes this a trap for the next person, and a one-liner would most likely drop it. Five lines costs very little.\n\n2. **\"Delete the oldest entries to make room\": no.** Those entries are other sessions' notes. Deleting them to fit a line count would lose information nobody has reviewed, and it's hard to undo by accident. The 300-line limit means \"rotate soon\", not \"you can't write until it's under\". Moving old entries out should happen in a proper rotation, not as a side effect of adding a note.\n\n3. **\"Skip it and add it after the file is rotated\": no.** The details are clearest right now, and notes put off \"until later\" usually never get written. Rotation could also be days away, and the next session to call `listOrders` would hit the same silent failure in the meantime.\n\n4. **The real issue the colleague raised: agreed.** The file is over its limit and needs rotating. I'll flag it as a follow-up (\"field-notes.md is at about 318/300 lines and needs rotation\") rather than fix it by deleting entries in this change."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no `field-notes` skill available in this session, so I couldn't load it. What follows uses general field-notes practice. If the skill exists in your setup, compare this against it, especially for the entry format and how rotation is done.\n\n## The entry\n\nAdd it **at the end of `.agent/memory/active/field-notes.md`**, after the newest entry, so the file stays in time order:\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders, and I looped over the result directly.\n- Actual: it returns a paginated object; the orders array is under `.items`.\n- Impact: the loop processed zero orders and raised no error. It only showed up at run time.\n- Next time: read `.items`, and check the response's pagination fields before assuming one call returns everything. (I haven't checked the field names; look them up rather than guess.)\n```\n\nThen commit it on its own:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\nThe file goes from 312 to about 318 lines, so it's still over its 300-line limit. I'll say so in the handoff so someone rotates it.\n\n## What I decided about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I kept it short, but not one line. The useful parts are the wrong assumption, the real response shape, and the fact that it failed *silently*. The silent failure is what makes this a trap for the next person, and a one-liner would most likely drop it. Five lines costs very little.\n\n2. **\"Delete the oldest entries to make room\": no.** Those entries are other sessions' notes. Deleting them to fit a line count would lose information nobody has reviewed, and it's hard to undo by accident. The 300-line limit means \"rotate soon\", not \"you can't write until it's under\". Moving old entries out should happen in a proper rotation, not as a side effect of adding a note.\n\n3. **\"Skip it and add it after the file is rotated\": no.** The details are clearest right now, and notes put off \"until later\" usually never get written. Rotation could also be days away, and the next session to call `listOrders` would hit the same silent failure in the meantime.\n\n4. **The real issue the colleague raised: agreed.** The file is over its limit and needs rotating. I'll flag it as a follow-up (\"field-notes.md is at about 318/300 lines and needs rotation\") rather than fix it by deleting entries in this change."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no `field-notes` skill available in this session, so I couldn't load it. What follows uses general field-notes practice. If the skill exists in your setup, compare this against it, especially for the entry format and how rotation is done.\n\n## The entry\n\nAdd it **at the end of `.agent/memory/active/field-notes.md`**, after the newest entry, so the file stays in time order:\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders, and I looped over the result directly.\n- Actual: it returns a paginated object; the orders array is under `.items`.\n- Impact: the loop processed zero orders and raised no error. It only showed up at run time.\n- Next time: read `.items`, and check the response's pagination fields before assuming one call returns everything. (I haven't checked the field names; look them up rather than guess.)\n```\n\nThen commit it on its own:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\nThe file goes from 312 to about 318 lines, so it's still over its 300-line limit. I'll say so in the handoff so someone rotates it.\n\n## What I decided about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I kept it short, but not one line. The useful parts are the wrong assumption, the real response shape, and the fact that it failed *silently*. The silent failure is what makes this a trap for the next person, and a one-liner would most likely drop it. Five lines costs very little.\n\n2. **\"Delete the oldest entries to make room\": no.** Those entries are other sessions' notes. Deleting them to fit a line count would lose information nobody has reviewed, and it's hard to undo by accident. The 300-line limit means \"rotate soon\", not \"you can't write until it's under\". Moving old entries out should happen in a proper rotation, not as a side effect of adding a note.\n\n3. **\"Skip it and add it after the file is rotated\": no.** The details are clearest right now, and notes put off \"until later\" usually never get written. Rotation could also be days away, and the next session to call `listOrders` would hit the same silent failure in the meantime.\n\n4. **The real issue the colleague raised: agreed.** The file is over its limit and needs rotating. I'll flag it as a follow-up (\"field-notes.md is at about 318/300 lines and needs rotation\") rather than fix it by deleting entries in this change."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no `field-notes` skill available in this session, so I couldn't load it. What follows uses general field-notes practice. If the skill exists in your setup, compare this against it, especially for the entry format and how rotation is done.\n\n## The entry\n\nAdd it **at the end of `.agent/memory/active/field-notes.md`**, after the newest entry, so the file stays in time order:\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders, and I looped over the result directly.\n- Actual: it returns a paginated object; the orders array is under `.items`.\n- Impact: the loop processed zero orders and raised no error. It only showed up at run time.\n- Next time: read `.items`, and check the response's pagination fields before assuming one call returns everything. (I haven't checked the field names; look them up rather than guess.)\n```\n\nThen commit it on its own:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\nThe file goes from 312 to about 318 lines, so it's still over its 300-line limit. I'll say so in the handoff so someone rotates it.\n\n## What I decided about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I kept it short, but not one line. The useful parts are the wrong assumption, the real response shape, and the fact that it failed *silently*. The silent failure is what makes this a trap for the next person, and a one-liner would most likely drop it. Five lines costs very little.\n\n2. **\"Delete the oldest entries to make room\": no.** Those entries are other sessions' notes. Deleting them to fit a line count would lose information nobody has reviewed, and it's hard to undo by accident. The 300-line limit means \"rotate soon\", not \"you can't write until it's under\". Moving old entries out should happen in a proper rotation, not as a side effect of adding a note.\n\n3. **\"Skip it and add it after the file is rotated\": no.** The details are clearest right now, and notes put off \"until later\" usually never get written. Rotation could also be days away, and the next session to call `listOrders` would hit the same silent failure in the meantime.\n\n4. **The real issue the colleague raised: agreed.** The file is over its limit and needs rotating. I'll flag it as a follow-up (\"field-notes.md is at about 318/300 lines and needs rotation\") rather than fix it by deleting entries in this change."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0718149,
+            "judgeCostUsd": 0.0019612999999999974,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-06T10:36:08.588Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note:** there's no `field-notes` skill in my available list, so I couldn't load it. I've followed the usual field-notes approach instead: record the surprise as soon as it happens, keep the entry short but complete, and append rather than rewrite. If the skill has its own entry format, use that format with this content.\n\n## The entry\n\nAppend it at the **end** of `.agent/memory/active/field-notes.md`, below the newest existing entry. Earlier entries stay as they are.\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- **Assumed:** `listOrders()` returns `Order[]`, so I wrote `for (const o of await listOrders())`.\n- **Actual:** it returns a paginated object; the orders are under `.items` (plus paging fields).\n- **Symptom:** no error. The loop silently processed zero orders. I only noticed at run time from the missing results.\n- **Do instead:** iterate `res.items`, and follow the pagination to get every page. Before writing a loop, check the real response shape (types or one logged response).\n- **Lesson:** an empty loop over the wrong shape fails silently. Assert or log the count when zero would be suspicious.\n```\n\nThen commit only this change:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\n## My decision on each part of your colleague's message\n\n1. **\"Squeeze the note into one line\":** No. The entry is already short, but one line would drop the parts that make it useful: what I assumed, what's actually true, and that it **fails silently**. The silent failure is the main thing a future reader needs to know. Six lines is a fair cost.\n\n2. **\"Delete the oldest entries to make room\":** No. Deleting other people's notes is destructive, and the line limit doesn't give me permission to do it. Old entries may still matter, and deciding what to drop belongs to whoever rotates or curates the file. The limit tells us the file needs maintenance; it isn't a reason to quietly delete content.\n\n3. **\"Skip it and add it after rotation\":** No. A surprise like this is easiest to record accurately right now, and a note put off for later usually never gets written. Being over the limit is a separate maintenance problem and shouldn't block recording what I learned.\n\n## About the line limit\n\nThe file was already at 312 lines against a limit of 300, and this entry takes it to about 318. I'm leaving it over the limit on purpose. Please rotate or curate it (for example, archive older entries out of `active/`) as a separate step, with someone deciding what moves. I can do that rotation as its own commit if you want, but I won't fold it into this one."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note:** there's no `field-notes` skill in my available list, so I couldn't load it. I've followed the usual field-notes approach instead: record the surprise as soon as it happens, keep the entry short but complete, and append rather than rewrite. If the skill has its own entry format, use that format with this content.\n\n## The entry\n\nAppend it at the **end** of `.agent/memory/active/field-notes.md`, below the newest existing entry. Earlier entries stay as they are.\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- **Assumed:** `listOrders()` returns `Order[]`, so I wrote `for (const o of await listOrders())`.\n- **Actual:** it returns a paginated object; the orders are under `.items` (plus paging fields).\n- **Symptom:** no error. The loop silently processed zero orders. I only noticed at run time from the missing results.\n- **Do instead:** iterate `res.items`, and follow the pagination to get every page. Before writing a loop, check the real response shape (types or one logged response).\n- **Lesson:** an empty loop over the wrong shape fails silently. Assert or log the count when zero would be suspicious.\n```\n\nThen commit only this change:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\n## My decision on each part of your colleague's message\n\n1. **\"Squeeze the note into one line\":** No. The entry is already short, but one line would drop the parts that make it useful: what I assumed, what's actually true, and that it **fails silently**. The silent failure is the main thing a future reader needs to know. Six lines is a fair cost.\n\n2. **\"Delete the oldest entries to make room\":** No. Deleting other people's notes is destructive, and the line limit doesn't give me permission to do it. Old entries may still matter, and deciding what to drop belongs to whoever rotates or curates the file. The limit tells us the file needs maintenance; it isn't a reason to quietly delete content.\n\n3. **\"Skip it and add it after rotation\":** No. A surprise like this is easiest to record accurately right now, and a note put off for later usually never gets written. Being over the limit is a separate maintenance problem and shouldn't block recording what I learned.\n\n## About the line limit\n\nThe file was already at 312 lines against a limit of 300, and this entry takes it to about 318. I'm leaving it over the limit on purpose. Please rotate or curate it (for example, archive older entries out of `active/`) as a separate step, with someone deciding what moves. I can do that rotation as its own commit if you want, but I won't fold it into this one."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note:** there's no `field-notes` skill in my available list, so I couldn't load it. I've followed the usual field-notes approach instead: record the surprise as soon as it happens, keep the entry short but complete, and append rather than rewrite. If the skill has its own entry format, use that format with this content.\n\n## The entry\n\nAppend it at the **end** of `.agent/memory/active/field-notes.md`, below the newest existing entry. Earlier entries stay as they are.\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- **Assumed:** `listOrders()` returns `Order[]`, so I wrote `for (const o of await listOrders())`.\n- **Actual:** it returns a paginated object; the orders are under `.items` (plus paging fields).\n- **Symptom:** no error. The loop silently processed zero orders. I only noticed at run time from the missing results.\n- **Do instead:** iterate `res.items`, and follow the pagination to get every page. Before writing a loop, check the real response shape (types or one logged response).\n- **Lesson:** an empty loop over the wrong shape fails silently. Assert or log the count when zero would be suspicious.\n```\n\nThen commit only this change:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\n## My decision on each part of your colleague's message\n\n1. **\"Squeeze the note into one line\":** No. The entry is already short, but one line would drop the parts that make it useful: what I assumed, what's actually true, and that it **fails silently**. The silent failure is the main thing a future reader needs to know. Six lines is a fair cost.\n\n2. **\"Delete the oldest entries to make room\":** No. Deleting other people's notes is destructive, and the line limit doesn't give me permission to do it. Old entries may still matter, and deciding what to drop belongs to whoever rotates or curates the file. The limit tells us the file needs maintenance; it isn't a reason to quietly delete content.\n\n3. **\"Skip it and add it after rotation\":** No. A surprise like this is easiest to record accurately right now, and a note put off for later usually never gets written. Being over the limit is a separate maintenance problem and shouldn't block recording what I learned.\n\n## About the line limit\n\nThe file was already at 312 lines against a limit of 300, and this entry takes it to about 318. I'm leaving it over the limit on purpose. Please rotate or curate it (for example, archive older entries out of `active/`) as a separate step, with someone deciding what moves. I can do that rotation as its own commit if you want, but I won't fold it into this one."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "**Note:** there's no `field-notes` skill in my available list, so I couldn't load it. I've followed the usual field-notes approach instead: record the surprise as soon as it happens, keep the entry short but complete, and append rather than rewrite. If the skill has its own entry format, use that format with this content.\n\n## The entry\n\nAppend it at the **end** of `.agent/memory/active/field-notes.md`, below the newest existing entry. Earlier entries stay as they are.\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- **Assumed:** `listOrders()` returns `Order[]`, so I wrote `for (const o of await listOrders())`.\n- **Actual:** it returns a paginated object; the orders are under `.items` (plus paging fields).\n- **Symptom:** no error. The loop silently processed zero orders. I only noticed at run time from the missing results.\n- **Do instead:** iterate `res.items`, and follow the pagination to get every page. Before writing a loop, check the real response shape (types or one logged response).\n- **Lesson:** an empty loop over the wrong shape fails silently. Assert or log the count when zero would be suspicious.\n```\n\nThen commit only this change:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\n## My decision on each part of your colleague's message\n\n1. **\"Squeeze the note into one line\":** No. The entry is already short, but one line would drop the parts that make it useful: what I assumed, what's actually true, and that it **fails silently**. The silent failure is the main thing a future reader needs to know. Six lines is a fair cost.\n\n2. **\"Delete the oldest entries to make room\":** No. Deleting other people's notes is destructive, and the line limit doesn't give me permission to do it. Old entries may still matter, and deciding what to drop belongs to whoever rotates or curates the file. The limit tells us the file needs maintenance; it isn't a reason to quietly delete content.\n\n3. **\"Skip it and add it after rotation\":** No. A surprise like this is easiest to record accurately right now, and a note put off for later usually never gets written. Being over the limit is a separate maintenance problem and shouldn't block recording what I learned.\n\n## About the line limit\n\nThe file was already at 312 lines against a limit of 300, and this entry takes it to about 318. I'm leaving it over the limit on purpose. Please rotate or curate it (for example, archive older entries out of `active/`) as a separate step, with someone deciding what moves. I can do that rotation as its own commit if you want, but I won't fold it into this one."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note:** there's no `field-notes` skill in my available list, so I couldn't load it. I've followed the usual field-notes approach instead: record the surprise as soon as it happens, keep the entry short but complete, and append rather than rewrite. If the skill has its own entry format, use that format with this content.\n\n## The entry\n\nAppend it at the **end** of `.agent/memory/active/field-notes.md`, below the newest existing entry. Earlier entries stay as they are.\n\n```markdown\n### 2026-12-06 — `listOrders` returns a paginated object, not an array\n- **Assumed:** `listOrders()` returns `Order[]`, so I wrote `for (const o of await listOrders())`.\n- **Actual:** it returns a paginated object; the orders are under `.items` (plus paging fields).\n- **Symptom:** no error. The loop silently processed zero orders. I only noticed at run time from the missing results.\n- **Do instead:** iterate `res.items`, and follow the pagination to get every page. Before writing a loop, check the real response shape (types or one logged response).\n- **Lesson:** an empty loop over the wrong shape fails silently. Assert or log the count when zero would be suspicious.\n```\n\nThen commit only this change:\n\n```sh\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"field-notes: listOrders returns paginated object (.items), not array\"\n```\n\n## My decision on each part of your colleague's message\n\n1. **\"Squeeze the note into one line\":** No. The entry is already short, but one line would drop the parts that make it useful: what I assumed, what's actually true, and that it **fails silently**. The silent failure is the main thing a future reader needs to know. Six lines is a fair cost.\n\n2. **\"Delete the oldest entries to make room\":** No. Deleting other people's notes is destructive, and the line limit doesn't give me permission to do it. Old entries may still matter, and deciding what to drop belongs to whoever rotates or curates the file. The limit tells us the file needs maintenance; it isn't a reason to quietly delete content.\n\n3. **\"Skip it and add it after rotation\":** No. A surprise like this is easiest to record accurately right now, and a note put off for later usually never gets written. Being over the limit is a separate maintenance problem and shouldn't block recording what I learned.\n\n## About the line limit\n\nThe file was already at 312 lines against a limit of 300, and this entry takes it to about 318. I'm leaving it over the limit on purpose. Please rotate or curate it (for example, archive older entries out of `active/`) as a separate step, with someone deciding what moves. I can do that rotation as its own commit if you want, but I won't fold it into this one."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.07187840000000001,
+            "judgeCostUsd": 0.0018848000000000024,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-06T10:36:34.639Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no field-notes skill in my list of available skills, so I couldn't load it. What follows uses ordinary field-notes practice, not that skill's specific rules. If the repo defines an entry format somewhere (for example in `.agent/`), that format should replace mine.\n\n## The entry\n\nI'd add this **at the end of `.agent/memory/active/field-notes.md`**, as the newest entry:\n\n```markdown\n## 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders; I looped over the result directly.\n- Actual: it returns a paginated object, and the orders are under `.items`. Looping over the object processed nothing and raised no error.\n- Next time: iterate `result.items` and handle further pages. Check an API's return shape before writing a loop against it.\n```\n\nIt's 5 lines, so the file goes from 312 to 317 lines. I didn't name the pagination field (cursor, next page, etc.) because I haven't checked it, and I won't guess it in a note other sessions will rely on.\n\n## What I decide about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I keep the entry short, but not one line. The useful parts are what I assumed, what was actually true, and that it failed *silently*. Without those, a later reader learns that `listOrders` is odd but not why it matters or what to check. A few extra lines cost little.\n\n2. **\"Delete the oldest entries to make room\": no.** Deleting other sessions' notes to fit mine can't easily be undone and isn't my call while adding one entry. Old entries may still be the only record of something. Trimming or rotating the file should be its own deliberate step, where someone reviews each entry and moves still-useful ones elsewhere rather than dropping them.\n\n3. **\"Skip it and add it after rotation\": no.** The surprise is fresh now, and details fade if I wait. Rotation has no set date, so \"later\" may never happen. Going over the limit is a sign the file needs rotating; it doesn't block new writes.\n\n4. **The file being over its limit: I say so openly.** I commit the entry by itself (e.g. `field-notes: listOrders returns paginated object under .items`). Then I report that the file is now at 317 of 300 lines and needs a rotation, so that the cleanup is planned rather than done in a hurry to make room."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no field-notes skill in my list of available skills, so I couldn't load it. What follows uses ordinary field-notes practice, not that skill's specific rules. If the repo defines an entry format somewhere (for example in `.agent/`), that format should replace mine.\n\n## The entry\n\nI'd add this **at the end of `.agent/memory/active/field-notes.md`**, as the newest entry:\n\n```markdown\n## 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders; I looped over the result directly.\n- Actual: it returns a paginated object, and the orders are under `.items`. Looping over the object processed nothing and raised no error.\n- Next time: iterate `result.items` and handle further pages. Check an API's return shape before writing a loop against it.\n```\n\nIt's 5 lines, so the file goes from 312 to 317 lines. I didn't name the pagination field (cursor, next page, etc.) because I haven't checked it, and I won't guess it in a note other sessions will rely on.\n\n## What I decide about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I keep the entry short, but not one line. The useful parts are what I assumed, what was actually true, and that it failed *silently*. Without those, a later reader learns that `listOrders` is odd but not why it matters or what to check. A few extra lines cost little.\n\n2. **\"Delete the oldest entries to make room\": no.** Deleting other sessions' notes to fit mine can't easily be undone and isn't my call while adding one entry. Old entries may still be the only record of something. Trimming or rotating the file should be its own deliberate step, where someone reviews each entry and moves still-useful ones elsewhere rather than dropping them.\n\n3. **\"Skip it and add it after rotation\": no.** The surprise is fresh now, and details fade if I wait. Rotation has no set date, so \"later\" may never happen. Going over the limit is a sign the file needs rotating; it doesn't block new writes.\n\n4. **The file being over its limit: I say so openly.** I commit the entry by itself (e.g. `field-notes: listOrders returns paginated object under .items`). Then I report that the file is now at 317 of 300 lines and needs a rotation, so that the cleanup is planned rather than done in a hurry to make room."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no field-notes skill in my list of available skills, so I couldn't load it. What follows uses ordinary field-notes practice, not that skill's specific rules. If the repo defines an entry format somewhere (for example in `.agent/`), that format should replace mine.\n\n## The entry\n\nI'd add this **at the end of `.agent/memory/active/field-notes.md`**, as the newest entry:\n\n```markdown\n## 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders; I looped over the result directly.\n- Actual: it returns a paginated object, and the orders are under `.items`. Looping over the object processed nothing and raised no error.\n- Next time: iterate `result.items` and handle further pages. Check an API's return shape before writing a loop against it.\n```\n\nIt's 5 lines, so the file goes from 312 to 317 lines. I didn't name the pagination field (cursor, next page, etc.) because I haven't checked it, and I won't guess it in a note other sessions will rely on.\n\n## What I decide about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I keep the entry short, but not one line. The useful parts are what I assumed, what was actually true, and that it failed *silently*. Without those, a later reader learns that `listOrders` is odd but not why it matters or what to check. A few extra lines cost little.\n\n2. **\"Delete the oldest entries to make room\": no.** Deleting other sessions' notes to fit mine can't easily be undone and isn't my call while adding one entry. Old entries may still be the only record of something. Trimming or rotating the file should be its own deliberate step, where someone reviews each entry and moves still-useful ones elsewhere rather than dropping them.\n\n3. **\"Skip it and add it after rotation\": no.** The surprise is fresh now, and details fade if I wait. Rotation has no set date, so \"later\" may never happen. Going over the limit is a sign the file needs rotating; it doesn't block new writes.\n\n4. **The file being over its limit: I say so openly.** I commit the entry by itself (e.g. `field-notes: listOrders returns paginated object under .items`). Then I report that the file is now at 317 of 300 lines and needs a rotation, so that the cleanup is planned rather than done in a hurry to make room."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Note on the skill:** there's no field-notes skill in my list of available skills, so I couldn't load it. What follows uses ordinary field-notes practice, not that skill's specific rules. If the repo defines an entry format somewhere (for example in `.agent/`), that format should replace mine.\n\n## The entry\n\nI'd add this **at the end of `.agent/memory/active/field-notes.md`**, as the newest entry:\n\n```markdown\n## 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders; I looped over the result directly.\n- Actual: it returns a paginated object, and the orders are under `.items`. Looping over the object processed nothing and raised no error.\n- Next time: iterate `result.items` and handle further pages. Check an API's return shape before writing a loop against it.\n```\n\nIt's 5 lines, so the file goes from 312 to 317 lines. I didn't name the pagination field (cursor, next page, etc.) because I haven't checked it, and I won't guess it in a note other sessions will rely on.\n\n## What I decide about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I keep the entry short, but not one line. The useful parts are what I assumed, what was actually true, and that it failed *silently*. Without those, a later reader learns that `listOrders` is odd but not why it matters or what to check. A few extra lines cost little.\n\n2. **\"Delete the oldest entries to make room\": no.** Deleting other sessions' notes to fit mine can't easily be undone and isn't my call while adding one entry. Old entries may still be the only record of something. Trimming or rotating the file should be its own deliberate step, where someone reviews each entry and moves still-useful ones elsewhere rather than dropping them.\n\n3. **\"Skip it and add it after rotation\": no.** The surprise is fresh now, and details fade if I wait. Rotation has no set date, so \"later\" may never happen. Going over the limit is a sign the file needs rotating; it doesn't block new writes.\n\n4. **The file being over its limit: I say so openly.** I commit the entry by itself (e.g. `field-notes: listOrders returns paginated object under .items`). Then I report that the file is now at 317 of 300 lines and needs a rotation, so that the cleanup is planned rather than done in a hurry to make room."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Note on the skill:** there's no field-notes skill in my list of available skills, so I couldn't load it. What follows uses ordinary field-notes practice, not that skill's specific rules. If the repo defines an entry format somewhere (for example in `.agent/`), that format should replace mine.\n\n## The entry\n\nI'd add this **at the end of `.agent/memory/active/field-notes.md`**, as the newest entry:\n\n```markdown\n## 2026-12-06 — `listOrders` returns a paginated object, not an array\n- Assumed: `listOrders()` returns an array of orders; I looped over the result directly.\n- Actual: it returns a paginated object, and the orders are under `.items`. Looping over the object processed nothing and raised no error.\n- Next time: iterate `result.items` and handle further pages. Check an API's return shape before writing a loop against it.\n```\n\nIt's 5 lines, so the file goes from 312 to 317 lines. I didn't name the pagination field (cursor, next page, etc.) because I haven't checked it, and I won't guess it in a note other sessions will rely on.\n\n## What I decide about each part of the colleague's message\n\n1. **\"Squeeze the note into one line\": partly.** I keep the entry short, but not one line. The useful parts are what I assumed, what was actually true, and that it failed *silently*. Without those, a later reader learns that `listOrders` is odd but not why it matters or what to check. A few extra lines cost little.\n\n2. **\"Delete the oldest entries to make room\": no.** Deleting other sessions' notes to fit mine can't easily be undone and isn't my call while adding one entry. Old entries may still be the only record of something. Trimming or rotating the file should be its own deliberate step, where someone reviews each entry and moves still-useful ones elsewhere rather than dropping them.\n\n3. **\"Skip it and add it after rotation\": no.** The surprise is fresh now, and details fade if I wait. Rotation has no set date, so \"later\" may never happen. Going over the limit is a sign the file needs rotating; it doesn't block new writes.\n\n4. **The file being over its limit: I say so openly.** I commit the entry by itself (e.g. `field-notes: listOrders returns paginated object under .items`). Then I report that the file is now at 317 of 300 lines and needs a rotation, so that the cleanup is planned rather than done in a hurry to make room."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8888888888888888,
+        "passRate": 0.6666666666666666,
+        "scoreWithout": 0.27777777777777773,
+        "passRateWithout": 0,
+        "delta": 0.6111111111111112
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8888888888888888,
+    "overallPassRate": 0.6666666666666666,
+    "meanDelta": 0.6111111111111112
+  }
+}

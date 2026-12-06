@@ -92,7 +92,7 @@ date, and where the work concluded. Shape:
 ```
 
 The banner is enforced at consolidation by
-[`graduate` step 7c check 6](../../../skills/knowledge/graduate/SKILL-CANONICAL.md#thread-register-freshness)
+[`graduate` step 7c check 6](../../../skills/knowledge/graduate/references/steps-7c-7d.md#thread-register-freshness)
 (retired-record banner hygiene), which flags any on-disk record absent
 from both indexes whose top lacks a banner and applies the missing
 banner as a follow-on diff.

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T10:34:55.389Z",
+  "repo_head": "2396d7dd41c5d3d90aa3fbf24d041dadd54054c0",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-update-dependencies",
+  "canonical_dir": ".agent/skills/update-dependencies",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "64f0d581d59147a371206a90449921cc4d1dbf86"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "af92b952454010dde8a7a7f41532cc4ac7fc8020"
+    },
+    {
+      "path": "references/external-projects.md",
+      "blob": "9c91849f44baf1210a0378917caf5c6ca5b4931f"
+    },
+    {
+      "path": "references/manager-commands.md",
+      "blob": "409ea55d6e6d4a4e3be06079659f0642814f08d8"
+    },
+    {
+      "path": "references/verification-tail.md",
+      "blob": "546628e5fd1c4db168631d1ae52f29e45bbe4b49"
+    },
+    {
+      "path": "references/whole-estate-pass.md",
+      "blob": "9a967797cc1ad2ce07d2f262643fc7684bec30a8"
+    },
+    {
+      "path": "scripts/check-package-deps.py",
+      "blob": "f99ca82fdba449975f260c30e8e7e849d4e5e452"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "1fb4c19abf9162615817be026ae2f7ebbe25203d"
+    },
+    {
+      "path": "references/external-projects.md",
+      "blob": "37c52631baa7547ee122c71f7d359bb98fe8b73e"
+    },
+    {
+      "path": "references/manager-commands.md",
+      "blob": "409ea55d6e6d4a4e3be06079659f0642814f08d8"
+    },
+    {
+      "path": "references/verification-tail.md",
+      "blob": "2d2501d12519c163a9007f88ee24494ca07fdc7d"
+    },
+    {
+      "path": "references/whole-estate-pass.md",
+      "blob": "837504d2a99666aab97a41824f6bafab957c5894"
+    },
+    {
+      "path": "scripts/check-package-deps.py",
+      "blob": "f99ca82fdba449975f260c30e8e7e849d4e5e452"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.7475427000000001,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "assertions": [
+            2
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

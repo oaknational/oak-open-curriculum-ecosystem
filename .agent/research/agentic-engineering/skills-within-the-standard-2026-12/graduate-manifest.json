@@ -10,7 +10,7 @@
   "## Closeout Proof"
  ],
  "routing_before": "## Closeout Proof",
- "routing_intro": "The rows are in step order. Read the file for the step you are at, in full, before acting there. A step's opening lines can close the file before its own.",
+ "routing_intro": "The rows are in step order. Read the file for the step you are at, in full, before acting there.",
  "references": {
   "steps-1-3.md": {
    "title": "steps 1 to 3, documentation, plans and the sweep of ephemeral surfaces",
