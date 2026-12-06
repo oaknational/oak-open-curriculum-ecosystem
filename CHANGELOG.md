@@ -1,3 +1,19 @@
+## [1.206.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.206.1...v1.206.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **agent-tools:** leave retained eval results out of the markdown link check ([b8cce06](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/b8cce065c08dfa9410f3215d32672e35173295cd))
+* **agent-tools:** read links in eval projection as the adapter generator does ([637c5a5](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/637c5a510b749a4d8e2e7380b836533d0f53deb3))
+* **skills:** name the numbered steps where graduate's core said "steps below" ([1193332](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/1193332b9b040b4de9b579e68b4f628d399d9743))
+* **skills:** one contradicting line in commit; first cases for six skills ([e38c693](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/e38c693aea232da0aef5e8566f39c02e37b514ec))
+* **skills:** three more graduate pointers, record figures, and user-value's run ([8a41390](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/8a413903f57b6ae5b87b17923fb9987ceeeb2c7d))
+
+
+### Reverts
+
+* **skills:** withdraw the under-the-hood move, a product source ([ab81060](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ab810600097c93e567d9da9ebfbeedb42946ee30))
+
 ## [1.206.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.206.0...v1.206.1) (2026-12-04)
 
 
