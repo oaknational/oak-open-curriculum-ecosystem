@@ -1,5 +1,5 @@
 import json,re,os,sys
-S='/private/tmp/claude-502/s/050871790735/scratchpad/deliver/'
+S=sys.argv[1].rstrip('/')+'/'  # the folder of event streams, one <adapter name>.jsonl each
 rows=[]
 for name in sorted(os.listdir('.claude/skills')):
     if not name.startswith('oak-'): continue
