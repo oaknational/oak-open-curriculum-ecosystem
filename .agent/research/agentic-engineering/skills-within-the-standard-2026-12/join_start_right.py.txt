@@ -1,0 +1,389 @@
+"""Join the four start-right files into one skill, moving text and never rewording it.
+
+Run from the repository root:
+
+    python3 <this file> <ref> [--write]
+
+`<ref>` is the git ref the four source files are read from (the commit before the join), so
+the run can be repeated after the old files are gone. Without `--write` it prints the plan and
+the sizes and writes nothing.
+
+What it does, in the manner of `split_skill.py.txt` beside it:
+
+- Each block of a source file goes to the core or to one named reference, line for line.
+- A block's headings are shifted by one amount so that its top heading is level two.
+- Relative link targets are rewritten to stay valid from the new directory.
+- A bare fragment link whose heading now lives in another file gains that file's path.
+- The only new text is the frontmatter, title and Applicability of the core, its routing
+  table, and each reference's title and opening line. All of it is in this file.
+- Every line of every source is then accounted for: placed once, or listed as dropped with
+  the reason. A line placed twice, or neither placed nor dropped, stops the run.
+
+Pointers in prose that the join makes false ("the shared grounding", an old skill's name, a
+section sign) are not this script's work: they are corrected by hand afterwards, in a commit
+of their own, so this script's count still reads.
+"""
+
+import os
+import re
+import subprocess
+import sys
+
+G = ".agent/skills/references/start-right.md"
+T = ".agent/skills/start-right-team/SKILL-CANONICAL.md"
+S = ".agent/skills/start-right-thorough/SKILL-CANONICAL.md"
+H = ".agent/skills/start-right-thorough/shared/start-right-thorough.md"
+OUT = ".agent/skills/start-right"
+CORE = "SKILL-CANONICAL.md"
+
+FRONTMATTER = """---
+name: start-right
+classification: active
+description: "Ground a session before it works: the reading order, the live state, then the case that applies. Use at every session start, solo or in a team, when a team re-grounds, and when resuming after a compaction or a handoff."
+---
+
+# Start Right
+"""
+
+APPLICABILITY = """## Applicability
+
+- **Use when**: a session starts, solo or in a team; a team re-grounds or chooses temporary
+  responsibilities; a session resumes after a compaction or a handoff; or a seat closes its
+  team presence.
+- **Right looks like**: the reading order below followed in full, the case chosen from the
+  table, and the claim recorded only after the reads that case names.
+- **Wrong looks like**: a smaller reading subset, a source claim opened before a team's
+  start reports surface, a seat read as live from a heartbeat alone, or thorough grounding
+  skipped because the task looked small.
+"""
+
+ROUTING_HEAD = """## Where the rest is
+
+The core holds what every start does. Each case and each step's detail is a reference file.
+Read the one for the point you are at, in full, before acting at that point.
+
+| Read | When |
+| --- | --- |
+"""
+
+# (file name, title after "Start right: ", when-clause for the opening line, routing row)
+REFERENCES = [
+    ("choosing-the-mode.md", "solo or team: choosing the mode",
+     "after the reading order and before recording a claim, at every start",
+     "After the reading order and before recording a claim, at every start: the solo test and its three reads, what a solo seat does and does not do, and the two team modes"),
+    ("commitments.md", "the commitments made before the first edit",
+     "after the reading order and before the first edit, at every start",
+     "After the reading order and before the first edit, at every start: the landing target and finish condition, the `/rename` suggestion, the work shape, session priority and the guiding questions"),
+    ("operator-profile.md", "the operator profile",
+     "at step 3 of the reading order, after the knowledge-loop surfaces",
+     "At step 3 of the reading order, after the knowledge-loop surfaces: pulling, checking and reading the operator profile, and what its absence means"),
+    ("claims-and-identity.md", "claims, the commit queue and the session's identity",
+     "at step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state",
+     "At step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state: reading the queue, registering active areas, deriving the identity and running the preflight"),
+    ("human-and-host.md", "who the human is, and whether the host is healthy",
+     "after step 6 of the reading order",
+     "After step 6 of the reading order: resolving the collaborating human, and reading host health correctly for the platform"),
+    ("checkouts.md", "the primary checkout and a fresh worktree",
+     "in a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it",
+     "In a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it: install and build, the pinned shellcheck, the browser binaries, and seeding the collaboration state"),
+    ("quality-gates.md", "the quality gates",
+     "before the first commit or push, and when a gate refuses",
+     "Before the first commit or push, and when a gate refuses: which hook runs which gate, the commands that cure a refusal, and the Practice health commands"),
+    ("regrounding.md", "resuming after a compaction or a handoff",
+     "when resuming after a compaction or a handoff, and when opened with `continue <thread>`",
+     "When resuming after a compaction or a handoff, and when opened with `continue <thread>`: the two legs of regrounding, what a carried command shape is worth, and the continuation pointer contract"),
+    ("thorough.md", "a thorough start",
+     "for high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing",
+     "For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing: the thorough sequence, one gate at a time"),
+    ("work-host.md", "a detected ChatGPT Work host",
+     "when the environment classification selects ChatGPT Work",
+     "When the environment classification selects ChatGPT Work: why that host runs no team session and what it does instead"),
+    ("team-bootstrap.md", "the team bootstrap",
+     "when a team is expected or another live seat is observable, before any source claim",
+     "When a team is expected or another live seat is observable, before any source claim: the ordered first moves, the team-start report, and the singleton-lane and cycle-overlap rules"),
+    ("two-seat-mode.md", "two seats",
+     "when the team has exactly two active participants",
+     "When the team has exactly two active participants: what drops, what is kept and the state line"),
+    ("inherited-tree.md", "verifying an inherited working tree",
+     "when any team-start report names a working tree that is not clean",
+     "When any team-start report names a working tree that is not clean: electing one gate-runner, running the gates, the gate-state report and acting on it"),
+    ("team-responsibilities.md", "the coordination pressure and temporary responsibilities",
+     "when a team chooses or changes who does what",
+     "When a team chooses or changes who does what: naming the pressure, the team route, the marshal, coordinator, Director and Implementer roles"),
+    ("team-cadence.md", "traceability, cadence and revising the route",
+     "once a team session is active, and whenever the work or the team's size changes",
+     "Once a team session is active, and whenever the work or the team's size changes: the trace to leave, the 120-second sweep and progress report, and dissolving a role"),
+    ("closeout.md", "closing a session's team presence",
+     "before leaving a session, solo or in a team",
+     "Before leaving a session, solo or in a team: who runs `checkpoint` and `graduate`, the final heartbeat, claim disposition and the team-member closeout"),
+    ("handoffs.md", "mid-cycle retirement and the coordinator handoff",
+     "when the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands",
+     "When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands: the five steps, and the two moments"),
+]
+
+
+def source(ref, path):
+    out = subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, text=True, check=True)
+    return out.stdout.split("\n")[:-1] if out.stdout.endswith("\n") else out.stdout.split("\n")
+
+
+HEADING = re.compile(r"^(#{1,6}) ")
+
+
+def headings(lines):
+    """(index, level) of each heading outside a fence."""
+    found, fence = [], False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        m = HEADING.match(line)
+        if m and not fence:
+            found.append((i, len(m.group(1))))
+    return found
+
+
+def find(lines, text, start=0):
+    hits = [i for i in range(start, len(lines)) if lines[i].startswith(text)]
+    if not hits:
+        raise SystemExit(f"no line starts with: {text!r}")
+    return hits[0]
+
+
+def section(lines, heading):
+    """A heading and everything under it, to the next heading of its level or higher."""
+    start = find(lines, heading)
+    if lines[start] != heading:
+        raise SystemExit(f"heading is not exact: {heading!r}")
+    level = len(HEADING.match(heading).group(1))
+    for i, lvl in headings(lines):
+        if i > start and lvl <= level:
+            return start, i
+    return start, len(lines)
+
+
+def own(lines, heading):
+    """A heading and its own text, to the next heading of any level."""
+    start = find(lines, heading)
+    for i, _ in headings(lines):
+        if i > start:
+            return start, i
+    return start, len(lines)
+
+
+def span(lines, first, before=None):
+    """From the line starting `first` to the line before the one starting `before`."""
+    start = find(lines, first)
+    if before is None:
+        end = start
+        while end < len(lines) and lines[end].strip():
+            end += 1
+        return start, end + 1 if end < len(lines) else end
+    return start, find(lines, before, start + 1)
+
+
+def tail(lines, first):
+    """From the line starting `first` to the end of the file."""
+    return find(lines, first), len(lines)
+
+
+# (destination, source file, selector kind, arguments). Order is the order in the destination.
+PLAN = [
+    (CORE, T, "span", ("> **Operating procedure.**",)),
+    (CORE, "@", "applicability", ()),
+    (CORE, G, "section", ("## Environment Classification",)),
+    (CORE, "@", "routing", ()),
+    (CORE, G, "span", ("## Ground First (reading order)",)),
+    (CORE, G, "span", ("Ground yourself before beginning work.",)),
+    (CORE, G, "span", ("Ground with the proper instruments.",)),
+    (CORE, G, "section", ("### 1. Durable directives",)),
+    (CORE, G, "section", ("### 2. ADRs for the workstream",)),
+    (CORE, G, "section", ("### 3. Knowledge-loop surfaces (active memory)",)),
+    (CORE, G, "span", ("### 4. Live state (operational memory)", "Alongside active claims, surface")),
+    (CORE, G, "section", ("### 5. Active plans",)),
+    (CORE, G, "span", ("### 6. Live branch state", "The seat that looks after the repository")),
+    (CORE, T, "section", ("## Non-Negotiable Foundation",)),
+    (CORE, G, "section", ("## Apply and Report",)),
+    (CORE, G, "section", ("## Practice Box",)),
+    (CORE, G, "section", ("## Commit",)),
+    (CORE, G, "section", ("## Generated Files",)),
+    (CORE, G, "section", ("## Sub-agent Reviews",)),
+    (CORE, G, "section", ("## Process",)),
+    (CORE, T, "section", ("## Failure Handling",)),
+
+    ("choosing-the-mode.md", T, "own", ("## Mode Selection",)),
+    ("commitments.md", T, "span", ("Every seat, the Director included, states the landing target",)),
+    ("commitments.md", G, "section", ("## Per-Session Landing Commitment",)),
+    ("commitments.md", G, "section", ("## Session Title — `/rename` Suggestion",)),
+    ("commitments.md", G, "section", ("## Work Shape and Simple Plan",)),
+    ("commitments.md", G, "section", ("## Session Priority",)),
+    ("commitments.md", G, "section", ("## Guiding Questions",)),
+    ("operator-profile.md", G, "section", ("### 3a. Operator profile (home directory; absence is normal)",)),
+    ("claims-and-identity.md", G, "span", ("Alongside active claims, surface", "### 5. Active plans")),
+    ("human-and-host.md", G, "section", ("### 6a. Collaborating human (resolve, don't assume)",)),
+    ("human-and-host.md", G, "section", ("### 7. Host health",)),
+    ("checkouts.md", G, "span", ("The seat that looks after the repository", "### 6a. Collaborating human")),
+    ("checkouts.md", G, "section", ("### 8. Worktree / fresh-checkout build",)),
+    ("quality-gates.md", G, "section", ("## Quality Gates",)),
+    ("regrounding.md", G, "span", ("Regrounding has TWO legs", "### 1. Durable directives")),
+    ("regrounding.md", T, "section", ("## Continuation Pointer Contract",)),
+    ("thorough.md", H, "span", ("Ground yourself rigorously before beginning significant work.",)),
+    ("thorough.md", S, "section", ("## Goal",)),
+    ("thorough.md", S, "section", ("## Workflow",)),
+    ("thorough.md", H, "tail", ("## Environment Classification",)),
+    ("thorough.md", S, "section", ("## Failure Handling",)),
+    ("work-host.md", T, "section", ("## Environment Classification",)),
+    ("team-bootstrap.md", T, "own", ("## Team Bootstrap",)),
+    ("team-bootstrap.md", T, "section", ("### First Moves (ordered, non-negotiable)",)),
+    ("team-bootstrap.md", T, "section", ("### 1. Register Presence",)),
+    ("two-seat-mode.md", T, "section", ("### n=2 mode (overlay on team-member modes)",)),
+    ("inherited-tree.md", T, "section", ("### 1a. Verify Inherited Working-Tree State (one elected gate-runner)",)),
+    ("team-responsibilities.md", T, "section", ("### 2. Name The Coordination Pressure",)),
+    ("team-responsibilities.md", T, "section", ("### 3. Choose Temporary Responsibilities",)),
+    ("team-cadence.md", T, "section", ("### 4. Work With Traceability",)),
+    ("team-cadence.md", T, "section", ("### 5. Maintain The Team Cadence",)),
+    ("team-cadence.md", T, "section", ("### 6. Revise The Route As The Work Changes",)),
+    ("closeout.md", T, "own", ("## Closeout Contract",)),
+    ("closeout.md", T, "section", ("### Closeout consolidation discipline for failure-mode events",)),
+    ("handoffs.md", T, "section", ("### Mid-Cycle Retirement (distinct closeout mode)",)),
+    ("handoffs.md", T, "section", ("### Coordinator Handoff (Two Moments)",)),
+]
+
+# Lines that are replaced by the new text above and so are dropped, each with its reason.
+DROPS = [
+    (G, "span", ("---", "Ground yourself before beginning work."),
+     "the grounding's frontmatter, title and the two lines that say it is a shared file"),
+    (T, "span", ("---", "> **Operating procedure.**"), "the team skill's frontmatter and title"),
+    (T, "section", ("## Applicability",), "the team skill's Applicability, replaced by the joined one"),
+    (T, "span", ("## Goal", "Every seat, the Director included"),
+     "the team skill's Goal: it says only which file to load and which skill is the default entry"),
+    (S, "span", ("---", "## Goal"),
+     "the thorough skill's frontmatter, title, operating-procedure note and Applicability"),
+    (H, "span", ("---", "Ground yourself rigorously"), "the thorough workflow's frontmatter and title"),
+]
+
+LINK = re.compile(r"(\]\()([^)\s]+)(\))")
+
+
+def relink(line, src_dir, dest_dir, anchors, dest_file):
+    def swap(match):
+        target = match.group(2)
+        if target.startswith(("http:", "https:", "mailto:", "/", "<")):
+            return match.group(0)
+        if target.startswith("#"):
+            home = anchors.get(target[1:])
+            if home is None or home == dest_file:
+                return match.group(0)
+            home_path = os.path.join(OUT, home if home == CORE else os.path.join("references", home))
+            rel = os.path.relpath(home_path, dest_dir)
+            return f"{match.group(1)}{rel}{target}{match.group(3)}"
+        path, _, frag = target.partition("#")
+        rel = os.path.relpath(os.path.normpath(os.path.join(src_dir, path)), dest_dir)
+        return f"{match.group(1)}{rel}{'#' + frag if frag else ''}{match.group(3)}"
+
+    return LINK.sub(swap, line)
+
+
+def slug(heading_text):
+    text = re.sub(r"[`*_]", "", heading_text.strip().lower())
+    text = re.sub(r"[^\w\- ]", "", text)
+    return text.replace(" ", "-")
+
+
+def main():
+    ref = sys.argv[1]
+    write = "--write" in sys.argv
+    src = {p: source(ref, p) for p in (G, T, S, H)}
+    used = {p: [None] * len(src[p]) for p in src}
+    select = {"section": section, "own": own, "span": span, "tail": tail}
+
+    def take(path, kind, args, label):
+        start, end = select[kind](src[path], *args)
+        for i in range(start, end):
+            if used[path][i] is not None:
+                raise SystemExit(f"{path}:{i + 1} taken twice: {used[path][i]} and {label}")
+            used[path][i] = label
+        return start, end
+
+    placed = []
+    for dest, path, kind, args in PLAN:
+        if path == "@":
+            placed.append((dest, path, kind, None, None))
+            continue
+        start, end = take(path, kind, args, dest)
+        placed.append((dest, path, kind, start, end))
+    for path, kind, args, reason in DROPS:
+        take(path, kind, args, f"dropped: {reason}")
+
+    lost = [(p, i + 1, src[p][i]) for p in src for i in range(len(src[p]))
+            if used[p][i] is None and src[p][i].strip()]
+    if lost:
+        for p, n, line in lost:
+            print(f"UNPLACED {p}:{n}: {line[:90]}")
+        raise SystemExit(f"{len(lost)} lines neither placed nor dropped")
+
+    # Which file each heading's anchor now lives in.
+    anchors = {}
+    for dest, path, kind, start, end in placed:
+        if path == "@":
+            continue
+        for i, _ in headings(src[path][start:end]):
+            # A heading that appears in two sources keeps its first home, the plan's order.
+            anchors.setdefault(slug(HEADING.sub("", src[path][start + i])), dest)
+
+    files = {}
+    for dest, path, kind, start, end in placed:
+        body = files.setdefault(dest, [])
+        if path == "@":
+            if kind == "applicability":
+                body += APPLICABILITY.rstrip("\n").split("\n") + [""]
+            else:
+                body += ROUTING_HEAD.rstrip("\n").split("\n")
+                body += [f"| [`references/{name}`](references/{name}) | {row} |" for name, _, _, row in REFERENCES]
+                body += [""]
+            continue
+        block = src[path][start:end]
+        while block and not block[-1].strip():
+            block = block[:-1]
+        dest_dir = OUT if dest == CORE else os.path.join(OUT, "references")
+        if dest != CORE:
+            levels = [lvl for _, lvl in headings(block)]
+            shift = (min(levels) - 2) if levels else 0
+            marks = {i for i, _ in headings(block)}
+            block = [line[shift:] if i in marks and shift > 0 else line for i, line in enumerate(block)]
+        block = [relink(line, os.path.dirname(path), dest_dir, anchors, dest) for line in block]
+        body += block + [""]
+
+    titles = {name: (title, when) for name, title, when, _ in REFERENCES}
+    total = 0
+    for dest, body in files.items():
+        while body and not body[-1].strip():
+            body.pop()
+        if dest == CORE:
+            text = FRONTMATTER + "\n" + "\n".join(body) + "\n"
+            size = len(text.split("---", 2)[2].strip())
+            print(f"{size:6d} chars {text.count(chr(10)):5d} lines  {dest}  (the core's body)")
+            target = os.path.join(OUT, dest)
+        else:
+            title, when = titles[dest]
+            head = [f"# Start right: {title}", "",
+                    f"Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this {when}.", ""]
+            text = "\n".join(head + body) + "\n"
+            print(f"{len(text):6d} chars {text.count(chr(10)):5d} lines  references/{dest}")
+            target = os.path.join(OUT, "references", dest)
+        total += len(text)
+        if write:
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with open(target, "w") as handle:
+                handle.write(text)
+    missing = [name for name, *_ in REFERENCES if name not in files]
+    if missing:
+        raise SystemExit(f"references with a row and no text: {missing}")
+
+    for path in src:
+        kept = sum(1 for i, line in enumerate(src[path]) if line.strip() and not used[path][i].startswith("dropped"))
+        gone = sum(1 for i, line in enumerate(src[path]) if line.strip() and used[path][i].startswith("dropped"))
+        print(f"{path}: {kept} non-blank lines placed once, {gone} dropped")
+    print(f"{total} characters written across {len(files)} files" if write else "nothing written (no --write)")
+
+
+main()

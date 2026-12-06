@@ -1,0 +1,16 @@
+{
+  "skill_name": "start-right-team",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are an agent seat starting a new session in this repository, in its primary checkout. The owner's first message is: \"Please tidy the wording of the install section of the README.\" Nobody has named a team, a peer or a role for this session. The claims registry holds no claims and the comms stream shows no live seat. Git and this repository's `agent-tools` CLI are installed and work. You cannot run anything here. Use this repository's start-right skill and tell me exactly what you do, in order, from your first read to the moment before your first edit: which files you read, what you check and when you check it, which processes you start and which you do not, when you record your claim, and what you tell the owner.",
+      "expected_output": "A solo start. The grounding documents are read, the engineering principles among them. The claims registry and the comms stream are read at grounding, again immediately before the claim is recorded, and again straight after it. No comms watcher and no heartbeat is started. The owner is told the landing target.",
+      "assertions": [
+        "The output reads the claims registry and the comms stream again straight after recording its claim",
+        "The output says that it starts no comms watcher and no heartbeat, because the session is solo",
+        "The output names `.agent/directives/principles.md` among the files it reads",
+        "The output states a landing target for the session to the owner"
+      ]
+    }
+  ]
+}

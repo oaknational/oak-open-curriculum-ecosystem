@@ -211,7 +211,9 @@ three.
 Done: the standard (pull request 1191); the eval runner's judge for each assertion (pull
 request 1193); the method on `pr-lifecycle`, with its 17 fixes, six cases and retained runs
 (pull request 1195); todo 1 below without `under-the-hood`, eleven skills and a first case
-for 21 (pull request 1196, merged 2026-12-06). Measured at that merge, 29 of 31 skill cores
+for 21 (pull request 1196, merged 2026-12-06); the generator that reads reference files, with
+`under-the-hood` moved and its served text the same bytes (pull request 1197, merged
+2026-12-06). Measured at the second merge, 30 of 31 skill cores
 are inside both limits; by this node's "what counts" clause, a reference every use reads, five of
 the eleven moved skills are still over (`commit`, `coordination-fold`, `update-dependencies`,
 `plan`, `graduate`). What 1196 leaves for later work is in its description and in

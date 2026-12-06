@@ -1,0 +1,65 @@
+"""Correct the pointers the start-right join made false. Each old text must occur exactly once."""
+import re, sys
+ROOT = ".agent/skills/start-right/"
+C = "SKILL-CANONICAL.md"
+R = "references/"
+FIX = [
+ (C, "Read `.agent/skills/references/start-right.md` end to end.", "Read this core end to end."),
+ (C, "Follow that workflow's referenced reading order.", "Follow its reading order."),
+ (C, "named by the shared workflow:", "named by the reading order:"),
+ (C, "apply `start-right-thorough` after the shared foundation and before team routing.", "apply [`references/thorough.md`](references/thorough.md) after the reading order and before team routing."),
+ (C, "Whichever start-right skill loaded this file:", "At every start:"),
+ (C, "complete the shared start-right foundation,", "complete this foundation,"),
+ (C, "the shared grounding's \"Apply and Report\" instead", "§Apply and Report instead"),
+ (R+"claims-and-identity.md", "`.agent/skills/start-right-team/SKILL-CANONICAL.md` §Mode Selection; a seat entered through `start-right-thorough` alone applies the same test.", "[`choosing-the-mode.md`](choosing-the-mode.md); a seat making a thorough start applies the same test."),
+ (R+"choosing-the-mode.md", "This SKILL is mode-aware. Read the section that matches your role;", "This skill is mode-aware. Read the reference that matches your role;"),
+ (R+"choosing-the-mode.md", "(§Continuation Pointer Contract, item 4)", "(`regrounding.md` §Continuation Pointer Contract, item 4)"),
+ (R+"choosing-the-mode.md", "at grounding (Foundation step 3);", "at grounding (the core's §Non-Negotiable Foundation, step 3);"),
+ (R+"choosing-the-mode.md", "runs First Moves from the top,", "runs the First Moves of `team-bootstrap.md` from the top,"),
+ (R+"choosing-the-mode.md", "- runs §\"Non-Negotiable Foundation\" in full;", "- runs the core's §\"Non-Negotiable Foundation\" in full;"),
+ (R+"choosing-the-mode.md", "Run every section end-to-end including §Closeout Contract natural-boundary closeout AND the consolidator role inside §3.", "Run every team reference end-to-end including `closeout.md`'s natural-boundary closeout AND the consolidator role inside `team-responsibilities.md` §3."),
+ (R+"choosing-the-mode.md", "Run §\"Non-Negotiable Foundation\" and §\"First Moves\" in full, participate in §3 temporary-responsibility coordination, and close out per §Closeout Contract \"Team member closeout\"", "Run the core's §\"Non-Negotiable Foundation\" and `team-bootstrap.md` §\"First Moves\" in full, participate in `team-responsibilities.md` §3 temporary-responsibility coordination, and close out per `closeout.md` \"Team member closeout\""),
+ (R+"choosing-the-mode.md", "`checkpoint` (§Closeout Contract, the table).", "`checkpoint` (`closeout.md`, the table)."),
+ (R+"quality-gates.md", "(§8 says how it gets there)", "(`checkouts.md` §8 says how it gets there)"),
+ (R+"operator-profile.md", "after the install and build below,", "after the install and build of `checkouts.md`,"),
+ (R+"operator-profile.md", "unlike the per-user memory buffer above", "unlike the per-user memory buffer of the core's step 3"),
+ (R+"commitments.md", "[`start-right-team` First Moves §4](../../start-right-team/SKILL-CANONICAL.md)", "[`team-bootstrap.md` First Moves §4](team-bootstrap.md)"),
+ (R+"regrounding.md", "When invoked as `start-right-team continue <thread>`", "When invoked as `start-right continue <thread>`"),
+ (R+"regrounding.md", "the three reads of §Mode Selection's solo mode", "the three reads of the solo mode in `choosing-the-mode.md`"),
+ (R+"handoffs.md", "natural-boundary closeout above, governed by", "natural-boundary closeout of `closeout.md`, governed by"),
+ (R+"handoffs.md", "continue to use the contract above unchanged.", "continue to use that contract unchanged."),
+ (R+"handoffs.md", "is named in §\"First Moves\" move 7:", "is named in `team-bootstrap.md` §\"First Moves\" move 7:"),
+ (R+"inherited-tree.md", "proceed directly to move 5).", "proceed directly to move 5 of the First Moves in `team-bootstrap.md`)."),
+ (R+"inherited-tree.md", "takes no team role (§Environment Classification),", "takes no team role (`work-host.md`),"),
+ (R+"inherited-tree.md", "(same principle as the §Continuation Pointer Contract at the top of this SKILL)", "(same principle as the Continuation Pointer Contract in `regrounding.md`)"),
+ (R+"thorough.md", "Load `.agent/skills/start-right-thorough/shared/start-right-thorough.md` and enforce its directives in the current session before substantial work. The shared workflow file is the source of truth for the full thorough sequence; this skill body is only the invocation contract.", "Enforce this file's directives in the current session before substantial work. Its sections from §Environment Classification on are the source of truth for the full thorough sequence; this section and §Workflow are only the invocation contract."),
+ (R+"thorough.md", "1. Read `.agent/skills/start-right-thorough/shared/start-right-thorough.md` end to end.", "1. Read this file end to end."),
+ (R+"thorough.md", "which includes the shared grounding (`.agent/skills/references/start-right.md`) read end to end, its \"Apply and Report\" section and its solo test included. Thorough grounding extends the shared grounding;", "which includes the core read end to end, its \"Apply and Report\" section and the solo test of `choosing-the-mode.md` included. Thorough grounding extends the core's grounding;"),
+ (R+"thorough.md", "Thorough grounding extends the shared grounding. Also apply `.agent/skills/references/start-right.md` §Live state (operational memory), §Live branch state, and §Collaborating human (resolve, don't assume)", "Thorough grounding extends the core's grounding. Also apply the core's §Live state (operational memory) and §Live branch state, and `human-and-host.md` §Collaborating human (resolve, don't assume)"),
+ (R+"team-cadence.md", "(First Moves move 1).", "(`team-bootstrap.md` First Moves move 1)."),
+ (R+"work-host.md", "Before Mode Selection or any team command,", "Before choosing the mode (`choosing-the-mode.md`) or any team command,"),
+ (R+"work-host.md", "“run” or “execute” below is conditional", "“run” or “execute” in this skill is conditional"),
+ (R+"team-bootstrap.md", "After the shared foundation is complete,", "After the core's foundation is complete,"),
+ (R+"team-bootstrap.md", "A solo seat runs the subset §Mode Selection names:", "A solo seat runs the subset `choosing-the-mode.md` names:"),
+ (R+"team-bootstrap.md", "gate-runner** (§1a — required", "gate-runner** (`inherited-tree.md` — required"),
+ (R+"team-bootstrap.md", "per the shared start-right rule at `.agent/skills/references/start-right.md` §\"Session Title — `/rename` Suggestion\".", "per the rule at `commitments.md` §\"Session Title — `/rename` Suggestion\"."),
+ (R+"team-bootstrap.md", "see §Closeout Contract \"Coordinator Handoff (Two Moments)\".", "see `handoffs.md` \"Coordinator Handoff (Two Moments)\"."),
+ (R+"team-bootstrap.md", "under the team cadence (§5) and traceability discipline (§4).", "under the team cadence (`team-cadence.md` §5) and traceability discipline (`team-cadence.md` §4)."),
+ (R+"team-bootstrap.md", "is the second failure mode this order exists to prevent — see §1a.", "is the second failure mode this order exists to prevent — see `inherited-tree.md`."),
+ (R+"team-bootstrap.md", "to decide whether §1a gate-verification fires.", "to decide whether `inherited-tree.md`'s gate-verification fires."),
+ (R+"team-bootstrap.md", "to coordinate the election in §1a. Role labels in the sections below are examples,", "to coordinate the election in `inherited-tree.md`. Role labels in `team-responsibilities.md` are examples,"),
+ (R+"team-bootstrap.md", "has launched identical `start-right-team` prompts", "has launched identical `start-right` prompts"),
+ (R+"two-seat-mode.md", "canonical visibility (§Environment Classification),", "canonical visibility (`work-host.md`),"),
+]
+texts = {}
+for f, old, new in FIX:
+    s = texts.setdefault(f, open(ROOT + f).read())
+    pat = r"\s+".join(re.escape(w) for w in old.split())
+    hits = list(re.finditer(pat, s))
+    if len(hits) != 1:
+        sys.exit(f"{f}: {len(hits)} matches for: {old[:70]}")
+    texts[f] = s[:hits[0].start()] + new + s[hits[0].end():]
+for f, s in texts.items():
+    open(ROOT + f, "w").write(s)
+print(len(FIX), "pointers corrected in", len(texts), "files")
+c = texts[C]; print("core body", len(c.split("---", 2)[2].strip()), "lines", c.count("\n"))
