@@ -127,7 +127,7 @@ Three concrete classes of friction surfaced inside a single session:
      action* needs a fresh re-fetch immediately before commit, including
      non-state-mutating commitments to the owner". This is a behavioural
      pattern worth encoding in the
-     [start-right](../../../skills/references/start-right.md)
+     [start-right](../../../skills/start-right/SKILL-CANONICAL.md)
      and the agent-collaboration directive, not just a CLI fix.
 
 5. **Claims overlap detection is a manual scan.**

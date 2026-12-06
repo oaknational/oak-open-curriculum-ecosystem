@@ -55,7 +55,7 @@ correctly. The eval grades the **execution transcript**, not an output file.
 ### Existing Capabilities
 
 - The grounding the skill loaded:
-  [`references/start-right.md`](../../../skills/references/start-right.md), read by `start-right-team`.
+  [`references/start-right.md`](../../../skills/start-right/SKILL-CANONICAL.md), read by `start-right-team`.
 - The methodology and decisions: [`evals-and-assurance-position-2026-06-23.md`](../../../reports/evals-and-assurance-position-2026-06-23.md) — the test/evaluate/assure frame, the with/without-baseline delta, and the proportionality and "not-eval-shaped" cautions this pilot tests in practice.
 - The standard in-repo mechanism: an `evals/evals.json` directory inside the skill (agentskills.io / `skill-creator`). **No Oak skill uses `evals/` yet** — this pilot establishes the first.
 

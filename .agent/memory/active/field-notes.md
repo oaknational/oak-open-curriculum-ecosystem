@@ -518,3 +518,12 @@ skills, not from their text.
 - A test file grew past the 700-line lint limit when the reviewers' cases went in. The
   cure was a shared fake estate in `test-helpers/` and a second test file, not shorter
   tests.
+- I told the owner that the link check does not read the records folders. It does: the
+  pre-push gate refused 18 dead links in reports, the plans backlog, patterns and research.
+  I had run `repo-validators:check` and taken its pass for the link check, which is in
+  `docs-validators:check`. After a delete or a rename, run the documentation validators
+  before saying which files a check reads.
+- Three pushes in a row were refused, each for a different cause the gate named plainly
+  (unused exports, a machine-local path, dead links), and each cost a full gate run. The
+  unused-export check and the documentation validators take seconds alone; a new module
+  or a deleted file is the cue to run them before the commit.

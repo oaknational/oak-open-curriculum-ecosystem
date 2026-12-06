@@ -473,8 +473,9 @@ door without the owner's word: the plan makes each file of the rename his to app
   ADR-150 keep their decisions and dated entries as written and gain one amendment each.
   A bare `start-right` section pointer in a rule or record now names the reference file.
 - **Left as found, for the owner or the improvement session:**
-  - Records of past sessions keep links to the deleted files; the link check does not read
-    those folders.
+  - Records of past sessions keep the old names in their words. Links in them are
+    re-pointed where the link check reads the file (16 files, 18 links); folders it does
+    not read keep dead links.
   - Two served lines in `under-the-hood` say "a start-right skill"; changing them changes
     what the MCP server sends.
   - Pointers to `start-right` sections §0, §0.5 and §Roster, which did not exist before
@@ -484,3 +485,10 @@ door without the owner's word: the plan makes each file of the rename his to app
   - The runner's result file name is repeated in the evals check, not shared.
 - **Still owed:** the dated observation of each skill delivered whole on each platform,
   the description rewritten from the diff, and the owner's read of the diff.
+- **Three pushes were refused before one landed.** The pre-push gate found unused exports
+  in the new test helper, then a machine-local path in the script kept beside the delivery
+  observation, then 18 dead links in record files. `pnpm repo-validators:check` does not
+  run the link check; `pnpm docs-validators:check` does, and it reads reports, the plans
+  backlog, patterns and research.
+- **Delivered whole (criterion 7):** on Claude Code, 30 of 30, recorded in
+  `delivered-whole-2026-12-06.md` in the research folder. On Codex, not observed.
