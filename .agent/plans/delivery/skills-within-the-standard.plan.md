@@ -19,7 +19,7 @@ depends_on:
     kind: blocking
   - plan: rules-and-skills-system-design
     kind: beneficial
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 ---
 
 # Every skill inside the standard's limits, on the template, with evals
@@ -210,7 +210,14 @@ three.
 
 Done: the standard (pull request 1191); the eval runner's judge for each assertion (pull
 request 1193); the method on `pr-lifecycle`, with its 17 fixes, six cases and retained runs
-(pull request 1195).
+(pull request 1195); todo 1 below without `under-the-hood`, eleven skills and a first case
+for 21 (pull request 1196, merged 2026-12-06). Measured at that merge, 29 of 31 skill cores
+are inside both limits; by this node's "what counts" clause, a reference every use reads, five of
+the eleven moved skills are still over (`commit`, `coordination-fold`, `update-dependencies`,
+`plan`, `graduate`). What 1196 leaves for later work is in its description and in
+`manifest-reviews.md` in the research folder: `proportionality`'s move has no aimed
+assertion, `user-value`'s cases do not separate the arms, and many first cases carry an
+assertion both arms pass.
 
 Counted on 2026-12-05: 31 skills. Fourteen need work: twelve are moved by the script, and
 two are structured by hand. Seven have a suite and 24 have none.

@@ -368,3 +368,8 @@ merge_class: index-narrative-tables
 - `user-value` has its first behaviour run (seven cases, both arms). The suite does not
   separate the arms: one assertion and one expected outcome do, of 29 assertions and seven
   outcomes. Its cases are for the improvement work to redraw.
+- Pull request 1196 merged on 2026-12-06 as `52a0d6124`, by the merge door, with one Copilot
+  review of its first commit and one Claude review of its last head that found nothing. Its
+  remote branch was deleted at the merge. The lane worktree `skills-rename-field-notes` now
+  holds the next branch, `feat/under-the-hood-reads-references`, cut from main: the
+  generator pull request.
