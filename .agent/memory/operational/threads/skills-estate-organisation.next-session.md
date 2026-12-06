@@ -526,3 +526,35 @@ link to the `start-right` core outside the skill whose text names a section (7 h
 now goes to the reference that holds the section, with the old label kept in the four records
 of past sessions. `session-handoff.md` said §4 for the per-user memory read, which is step 3 of
 the reading order. This is the second of the two declared settlement pushes.
+
+## State at the pause of 2026-12-06 (Crucible rides Firelight)
+
+Pull request 1198 merged as `d4996f7ac` on the owner's approval of the diff, so the three pull
+requests of `skills-within-the-standard.plan.md` are all merged. The session entry skill is
+`start-right`; the adapters `oak-start-right-team` and `oak-start-right-thorough` no longer exist.
+
+What a later session on this lane starts from:
+
+- **A graduate pass is due**, because a plan has closed. It was not run at this pause: the
+  owner asked for a pause, and the pass is the improvement session's first act.
+- **By the template's "what counts" clause `start-right` is still over.** A solo start reads the
+  core and six references, about 34,700 characters. The build counts the canonical file alone.
+- **The `start-right` eval was not rerun after the two rounds of review cures** to its routing
+  table and pointers. Its retained result predates them.
+- **Codex delivery of skill text is not observed.** One trial `codex exec --json` run did not
+  expose the text its loader hands a session.
+- **`subagent-architect` was not run on 1198**, and `docs-adr-expert` was not run on 1197.
+- **Two served lines in `under-the-hood` say "a start-right skill".** Changing them changes
+  what the MCP server sends, so the owner decides.
+- **The `under-the-hood` setup probe compares `node --version` with `.nvmrc`.** Pull request
+  1199 makes `.nvmrc` 26 while Node 24 stays admitted, so the probe's "pinned major" wording
+  is too narrow once 1199 merges. It is served content.
+- **Five worktrees with merged branches are listed for retirement** in this record and were
+  not re-checked this session. The worktree `skills-rename-field-notes` held 1198's branch,
+  which is merged and deleted on the remote; it is one more to retire.
+- **The claim `1a42ed16`** over the skills folders is still open under this seat's name. No
+  pull request of this lane is open, so the next session on the lane closes or adopts it.
+
+Not this lane, done in the same session at the owner's request: pull request 1199, which admits
+Node 24 or 26 and moves CI, `.nvmrc` and the deployed MCP app to 26. Its description holds what
+was verified and what was not.

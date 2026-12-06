@@ -534,3 +534,45 @@ skills, not from their text.
   The harvest after a push is the step; a head and a description read back are not it. The
   review also bound the commit before the join, which the thread count alone does not show:
   read `commit{oid}` on each review before saying what a round covered.
+
+- **A draft opened on a records commit draws a review of that commit** (2026-12-06, 1198).
+  Copilot reviews the first push. The draft's first head held the join scripts and a baseline
+  run, so the first round's three findings were about scripts and no reviewer had read the
+  join until a review of the tip was requested after the owner's approval. Open the draft on
+  the head that carries the change, or expect to request a review of the tip.
+- **A pointer sweep that follows links misses a pointer whose link still resolves** (1198,
+  round two). After the join, seven pointers named a section that had moved to a reference
+  file while their link still went to the core, so the link check passed. The sweep that finds
+  them greps every link to the joined file for text naming a section.
+- **Vercel deploys the latest Node version a manifest's `engines.node` range matches**
+  (read in Vercel's Node versions page, 2026-12-06). `24.x || 26.x` on the deployed app's
+  manifest selects 26, per deployment: a pull request's preview first, production at the next
+  release build after merge. There is no way to admit both and prefer the lower in that field.
+- **Nothing here enforced the Node version locally before 1199**: `pnpm install
+  --frozen-lockfile` passed under Node 26.14.0 with every manifest at `24.x`. The `engines`
+  field is read by Vercel and by the cloud setup scripts, which take its first number.
+- **The release does not use the npm that Node bundles.** `@semantic-release/npm` 13.1.5 runs
+  its own locked dependency (npm 11.19.0), with `npmPublish: false`. Node 24.22.2 bundles npm
+  11.19.1 and Node 26.14.0 bundles 11.21.3.
+- **A production runtime major was decided in the session, with no ticket** (1199). The
+  sign-off rubric's class D asks for a ticket first. The owner chose to widen the deployed
+  app's manifest by question prompt after reading that production would move to Node 26; the
+  description records that. candidate: the rubric names dependencies and rewrites and says
+  nothing of the runtime's own major.
+- **The same lint refusal three times in one sitting**: a record appended with a Python
+  triple-quoted string that already ended in a newline, plus one more, leaves two blank lines
+  at the end of the file, and markdownlint refuses the commit after the whole gate has run.
+  Strip the file's end and add one newline when appending.
+- **Loss scan at the pause of 2026-12-06.** What only the session held, and where it now is:
+  the state of the skills lane (the thread record's pause section); what 1199 verified and did
+  not (its description); the owner's question on the `.codex/config.toml` change in the
+  primary checkout, asked three times and not answered, so the file is still modified there
+  and untouched. A second pass re-found only these; the scan closes here. Its limit: it cannot
+  see what the compaction summary dropped from the first half of the session, and the
+  transcript was not re-read for promises made before it.
+- **Skill use this session** (the harvest ran; the report was read for this session's id).
+  `pr-lifecycle` changed the work twice: its harvest step, once read, showed three open
+  threads a state report had missed, and its merge reference set the order of ready, premises,
+  request and door. `set-up-worktree-lane` gave the explicit `origin/main` start point for the
+  Node lane. `checkpoint` and `commit` were each reloaded after a compaction cut their text.
+  A moment that wanted a skill and had none: deciding the sign-off class of a runtime change.
