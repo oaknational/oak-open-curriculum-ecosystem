@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T10:09:46.790Z",
+  "repo_head": "ab810600097c93e567d9da9ebfbeedb42946ee30",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-plan",
+  "canonical_dir": ".agent/skills/planning/plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "2968848c1ce4a639c6189e4c0a98c9f56751a63a"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "2dc773efd814869e01a0c681ac6344f274a84612"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "80883ed9b35763cb47edd530399ba6cbdc63875a"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "f576b606c1e33d35be57a725ff6d951ba8e17d3e"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [
+    {
+      "host_skill": "oak-user-value",
+      "canonical_dir": ".agent/skills/planning/user-value",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "7f9d5bbd17b00e6ba5706e6463ec513f0303d365"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "116bbb9bf76f86a61c29caebe78440b6fcc06de5"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "d5189f7edb8014f47c991e126cafbe65781c00ce"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "85107e92d20f00ac125c216d574ad8fe3dab62ec"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-specification",
+      "canonical_dir": ".agent/skills/specification",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "d943732f7b1442881e021e64e1eecb9c929a3203"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "ef539f9be361e1916fa5f94212e9aef75fd052c2"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a9ff82ca2141f448ba5f94cc8e226359ef0efd1c"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "shared_reference_files": []
+    }
+  ],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-05"
+      ],
+      "ran": [
+        "case-05"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-05",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.8961341000000002,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-05",
+          "arm": "with",
+          "run": 2,
+          "assertions": [
+            4
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            1,
+            2,
+            3
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            1,
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

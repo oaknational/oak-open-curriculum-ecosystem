@@ -237,7 +237,7 @@ two are structured by hand. Seven have a suite and 24 have none.
      is 1,332 characters and the directive's 12,601, so 13,933 of 14,000 together. The owner
      sees the structure before it lands.
    - **The size check and the evals check** fail the build, with unit tests.
-   - **One dated observation** of a skill delivered whole on each platform (criterion 7).
+   - **A dated observation of each skill** delivered whole on each platform (criterion 7).
 
 The stops:
 

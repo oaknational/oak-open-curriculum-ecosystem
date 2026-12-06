@@ -446,3 +446,16 @@ skills, not from their text.
   classified as served or excluded. Before a skill's text is moved, search the code for
   readers of its canonical file; the adapters are not the only consumer. The move is
   withdrawn and the decision is the owner's.
+- 2026-12-06, Crucible rides Firelight (9f2382). The seat reported its grounding with
+  `principles.md` and the testing directives unread and marked "before any edit". The owner:
+  "principles should always be read as part of the initial grounding". A grounding report is
+  given after the named reading, not with part of it deferred.
+- The eval runner refused `graduate` on a link "that resolves inside the references folder
+  and is absent". The earlier record read that as a wrong link in the skill. Read first-hand,
+  the text is right: the link is quoted in a code span, as the line `AGENTS.md` must carry.
+  The runner found links by a pattern that did not know about code; the adapter generator
+  already had a reader that does, and the runner now uses it. A tool's refusal names what
+  the tool read, which is checked against the file before the file is changed.
+- Two failed gradings after a move held the thing asked for in the answer
+  (`structured-inquiry`, `semantic-merge`). A 2 of 3 is read at the answer before it is
+  counted as a loss.

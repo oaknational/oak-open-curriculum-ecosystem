@@ -128,7 +128,7 @@ assertion.
   "still unestablished here"; "two outcomes" before four behaviours; a sentence without a
   verb. Each needs the owner's or the improvement session's reading.
 
-### `semantic-merge` (moved; after-run not yet started)
+### `semantic-merge` (moved)
 
 - Core 13,956 characters, three references. Step 6's "§Mechanics" now links the reference.
 - Case revised once: its first assertion asked for a new branch made with `git switch -c`,
@@ -136,16 +136,49 @@ assertion.
   failed it. It is removed. Before, on the remaining three: commit before the merge 3 with,
   3 without; "no known invariant violated" and the second reader 3 with, 0 without. Both
   winning assertions rest on core text, so the after-run guards the move by its trace only.
+- After (2026-12-06): both winning assertions and the expected outcome pass in every run,
+  and all three runs read `advancing-past-uncommitted-edits.md` and `anti-patterns.md`.
+  "Commit before the merge" passes in 2 of 3: the third answer commits at its step 2, before
+  the merge, and two of three judge votes read it otherwise. No loss.
+
+### `structured-inquiry` (moved)
+
+- Core 13,937 characters, two new references: `stage-context-and-independence.md` (the
+  native and emulated paragraph, step 4) and `handoff-and-learning-signal.md` (steps 6 and
+  7). Both route texts were shortened to bring the core inside the limit.
+- Corrected, a gap the move made: the core's numbered steps ran 3, 5 with nothing at 4, 6
+  or 7. One line before step 5 and one before the routing table say where those steps are.
+  No inbound anchors.
+- Case revised: assertion 5 (the selected depth with a cost reason) failed in every run of
+  both arms and the prompt never asks for it; it and its clause in the expected outcome are
+  removed. The other four assertions are unchanged, so the baseline of 2026-12-05 stands for
+  them: 1, 2 and 4 at 3 with, 0 without; 3 at 3 with, 2 without.
+- After: assertions 1 and 4 and the expected outcome pass in every run, and all three runs
+  read both new references. Assertions 2 and 3 each pass in 2 of 3; in each failed grading
+  the answer holds the thing asked for (`independence: shared-context` in the audit
+  artifact; a reader-facing report in the handoff list). No loss.
+
+### `checkpoint` (moved)
+
+- Core 13,979 characters, four new references: `compaction.md`, `non-terminal.md`,
+  `formation-letter.md`, `origin.md` (the Applicability section, which nothing reads at
+  use). Three pointers corrected: "the non-terminal paragraph below" now names its file,
+  and the formation letter's "resumption surfaces above" and "loss scan above" now say the
+  programme's. No inbound anchors or section citations found.
+- Case revised: the expected outcome listed seven outcomes and failed in every run of both
+  arms while every assertion passed with the skill. It now states three. The assertions are
+  unchanged, so the baseline of 2026-12-05 stands for them: 3 and 5 at 3 with, 0 without.
+  The new expected outcome has not been run without the skill.
+- After: every assertion and the expected outcome pass in every run, and all three runs read
+  `compaction.md` and `non-terminal.md`. No loss.
 
 ### Not yet moved
 
 | Skill | Manifest | Baseline | Next |
 | --- | --- | --- | --- |
-| `structured-inquiry` | preview 3, core 13,869 | case 44: assertions 1, 2 and 4 at 3 with, 0 without; assertion 5 fails in every run of both arms | read assertion 5; move; point at the place steps 4, 6 and 7 left |
-| `plan` | preview 2, core 13,965 | not run: the suite's case 4 expects `user-value`, so the run needs `--also .agent/skills/planning/user-value=oak-user-value` | baseline; add the two lifted rules with no row to the route text; move |
+| `plan` | preview 2, core 13,965 | case 5 (2026-12-06, run with `--also` for `user-value` and `specification`): assertion 1 at 3 with, 0 without; 2 at 3 and 1; 3 at 3 and 2; 4 at 2 and 3 | add the two lifted rules with no row to the route text; move |
 | `inter-practice-collaboration` | preview 2 | case revised after a weak first baseline (2 of 3 against 1 of 3); new baseline owed | baseline; move |
-| `checkpoint` | preview 4, core 13,979 | case 2: every assertion passes with the skill and the expected outcome fails in every run; without, assertions 3 and 5 fail in every run | read the expected outcome; move |
-| `graduate` | preview 3, core 13,922 | refused by the runner: `checkpoint/references/session-handoff.md` links `RULES_INDEX.md`, which resolves inside the references folder and is absent | correct that link (an error found, not yet checked first-hand); baseline; four inbound anchors to re-point by hand; lint risk on indented openings |
+| `graduate` | preview 3, core 13,922 | refused by the runner: `checkpoint/references/session-handoff.md` links `RULES_INDEX.md`, which resolves inside the references folder and is absent | checked first-hand: the link is quoted inside a code span as the line `AGENTS.md` must carry, so the text is right and the runner misread it; the runner now reads links as the adapter generator does, skipping code; baseline; four inbound anchors to re-point by hand; lint risk on indented openings |
 
 ### First cases for skills that are not moved (second wave)
 

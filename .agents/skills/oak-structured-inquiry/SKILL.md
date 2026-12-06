@@ -83,22 +83,7 @@ Compile the current revision into a run DAG from the reusable cyclic capability 
 
 Allow protected branches to run before sharing conclusions when anchoring would undermine useful diversity. Use exhaustive parallelism only relative to an explicit candidate set and coverage criterion.
 
-A stage performed by reading its stage file and following it is a native run of that stage. Use emulation only as an explicit degraded mode, when a stage file cannot be read: mark the capability node and produced artifact `execution_context.mode: emulated-reduced`, and check the emulated output against the stage's declared invariants and completion contract. Do not claim conformance when those checks cannot be completed. A stage run in the orchestrating context shares that context's anchors, sources and competence limits; record `independence: shared-context`. An audit run in the orchestrating context, native or emulated, is always a same-context self-review, recorded `independence: shared-context`; it can never satisfy a requirement for independent assurance. Independent assurance needs the `audit` stage run in a separate context that has not seen the inquiry's conclusions; its stage file says what that context is given and what it is not.
-
-### 4. Challenge the inquiry
-
-Search actively for:
-
-- a plausible frame that changes the answer;
-- an omitted scale, stakeholder, or interaction;
-- unsupported bridge or crosswalk claims;
-- dependent evidence presented as corroboration;
-- disconfirming observations and alternative mechanisms;
-- proxy, construct, selection, aggregation, and distributional failures;
-- a cheaper inquiry or a reversible action that dominates further analysis;
-- evidence that the task should be declined, reframed, or reopened.
-
-Do not let the same pass count as independent assurance. Request a separate audit where independence is material.
+Step 4, challenging the inquiry, is in [`references/stage-context-and-independence.md`](../../../.agent/skills/cognition/structured-inquiry/references/stage-context-and-independence.md): read it before step 5.
 
 ### 5. Validate and report status
 
@@ -106,18 +91,13 @@ Check artifact identity and provenance, declared coverage, unresolved conflicts,
 
 End with exactly one status: `validated`, `provisional`, `inconclusive`, `insufficient-evidence`, `declined`, `reopened`, or `superseded`. Explain what the status permits and forbids.
 
-### 6. Handoff and return to the world
+Steps 6 and 7, the handoff and the learning signal, are in [`references/handoff-and-learning-signal.md`](../../../.agent/skills/cognition/structured-inquiry/references/handoff-and-learning-signal.md): read it before you hand over or close.
 
-Produce or update:
+## Where the rest is
 
-- the Inquiry Charter and material frame, evidence, synthesis, and decision artifacts;
-- a concise Epistemic Profile rather than a single confidence number where dimensions differ;
-- a World-Return Contract specifying intervention or observation, expected outcomes, indicators, time horizons, thresholds, ownership, monitoring scale, defeaters, and reopening rules;
-- a reader-facing report where the consumer will rely on the result without these artifacts, written and verified by the `synthesise` stage, `references/synthesise/reader-report.md`;
-- the next eligible capabilities and their required inputs.
+Three parts of the workflow have their own files, in two rows. When you reach one of those moments, read the file in full before acting.
 
-Do not perform an external action unless the user or embedding environment authorises it.
-
-### 7. Emit a Practice learning signal
-
-When a surprise, correction, routing failure, method failure, or reusable success occurred, emit a structured signal containing inquiry and revision IDs, observation, expected-versus-observed difference, affected skill or policy, confidence, recurrence hypothesis, pending outcome, and suggested Practice destination. Do not silently edit skills or memory. Durable improvement requires cross-case distillation, evaluation against a baseline, review, and a versioned canonical update.
+| Read | When |
+| --- | --- |
+| [`references/handoff-and-learning-signal.md`](../../../.agent/skills/cognition/structured-inquiry/references/handoff-and-learning-signal.md) | At the end of an inquiry, after step 5 has set the status and before you hand anything over, report, or close; and whenever a surprise, correction, routing failure, method failure or reusable success has occurred. Holds step 6 (the artifacts to produce, the World-Return Contract, the reader-facing report, no external action unless authorised) and step 7 (the Practice learning signal). A request for one stage that ends in a handoff needs step 6 too |
+| [`references/stage-context-and-independence.md`](../../../.agent/skills/cognition/structured-inquiry/references/stage-context-and-independence.md) | At step 3, when a stage is about to run in this same context or its stage file cannot be read; at step 4, when you challenge the inquiry; and at step 4 or 5 before you record an execution mode or independence or claim independent assurance. Holds step 4 (what to search for; the same pass is never independent assurance) and the rules for a native run, the emulated mode (emulated-reduced) and the shared-context record |

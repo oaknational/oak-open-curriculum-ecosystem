@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T10:08:15.235Z",
+  "repo_head": "ab810600097c93e567d9da9ebfbeedb42946ee30",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-semantic-merge",
+  "canonical_dir": ".agent/skills/change-custody/semantic-merge",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "d7ecf5033540b052451e7e7fa4deac06a36d20fc"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "007f6b8acb6cd5ce6e3cedab3e584d98433acdaf"
+    },
+    {
+      "path": "references/advancing-past-uncommitted-edits.md",
+      "blob": "af234b15f77b574d1f057dc9da4a3ba703e3b24c"
+    },
+    {
+      "path": "references/anti-patterns.md",
+      "blob": "b5dd4fbcadcc91b0e47a0b59b9aef1df117785c4"
+    },
+    {
+      "path": "references/live-write-contention.md",
+      "blob": "71549725ab815b32938d8b8c22186cd7b51b5769"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "207e07b589b994c619eae6e35b0613c737662e6c"
+    },
+    {
+      "path": "references/advancing-past-uncommitted-edits.md",
+      "blob": "5d7bfcf4902925a6afe2ffe197e265a72098803e"
+    },
+    {
+      "path": "references/anti-patterns.md",
+      "blob": "ce4d7e4eff3ed64e63f69170c086c441b55b1f92"
+    },
+    {
+      "path": "references/live-write-contention.md",
+      "blob": "69ab4e4bf06078839c5f7fdb7886388f5ed54b47"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.5634577999999999,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            1
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}
