@@ -459,3 +459,10 @@ skills, not from their text.
 - Two failed gradings after a move held the thing asked for in the answer
   (`structured-inquiry`, `semantic-merge`). A 2 of 3 is read at the answer before it is
   counted as a loss.
+- A push was refused by the link check on a retained eval answer: the model had written
+  `[ADR-NNN](…)` as an example. Retained results were already out of markdownlint and the
+  cited-scripts check; the link check now leaves them out too. A frozen record is left out of
+  a check on live text, never edited to pass it.
+- The same push was also refused because a skill was being moved in the working tree while
+  the gate read it: tracked core, untracked references. A move is not applied while a push
+  or commit gate is running in the same worktree.

@@ -41,84 +41,15 @@ collaboration, an enhancement, never a blocker on reading files). The
 moment a read-only session decides to write, register, or claim, the
 ceremony fires before that first action.
 
-**Quiet-estate solo writes take the lighter path** (owner
-clarification 2026-07-08: the ceremony's object is AGENT
-COMMUNICATION). When the sibling estate is QUIET — no live seats, no
-registration, no claims to coordinate with — a solo write window
-needs steps 1 AND 2 (write governance read; coordination home
-declared with loud failure on a bad home — clause 2 binds everywhere)
-plus the fresh-branch half of the home's write governance (its gates,
-conventions, and a fresh branch off its latest main); the
-communication steps (identity registration, watcher, adoption event)
-are optional-but-welcome. Classify QUIET by reading
-the home's live coordination surfaces (located per the write
-governance read in step 1): its claims registry for open claims (any
-unexpired claim is live regardless of heartbeats — heartbeat-exempt
-seats exist), its comms stream tail for registrations,
-heartbeat-tagged events, AND substantive events — each of the three
-counted only when newer than the home's retirement window — (liveness
-per the home's own liveness contract,
-e.g. PDR-078: heartbeat OR substantive activity, honouring its
-declared exemption windows — a comms heartbeat event counts exactly
-like a watcher-file heartbeat), and its watcher
-liveness files for heartbeats within the home's RETIREMENT threshold
-— a seat is live until it has been silent (no heartbeat, no
-substantive event) for that whole window, so a heartbeat older than
-one cadence but inside the threshold still counts as live (all read
-from the write governance in step 1). If all three surfaces
-are silent, the home's ground-truth work surfaces show no git
-activity newer than the retirement window (the fourth check, defined
-with the consumer-absent note below), AND no observable exemption
-window is open (a
-coordinator-handoff grace window, a contiguous-execution window, a
-verdict-synthesis window — the home's liveness contract names its
-exemption classes), the estate is QUIET; if any surface or work
-trace is live, or an exemption window is open, it is not. An exemption window counts as
-open from its observable opening event until its named closing
-boundary (per PDR-078: a handoff grace window until the incoming
-acknowledgement lands OR, under PDR-064's authorised
-forced-retirement path, the Step 5 retirement broadcast that returns
-authority to the owner; a contiguous-execution window until its
-cycle-boundary broadcast or abandonment; a verdict-synthesis window
-until the sub-agent returns or the dispatch abandons) — age alone
-does not expire a window whose boundary event has not yet appeared.
-Because an opening event may therefore be older than any bounded
-tail, the exemption check resolves opening/closing PAIRS from the
-home's canonical event history (or its persisted exemption state
-where it keeps one). The three liveness categories above are read by
-TIME window — every event newer than the home's retirement threshold
-— never by a fixed newest-N count (a busy estate can push a live
-seat's latest event outside any fixed N while it is still inside the
-threshold). Where the home's CLI caps a time-filtered read (this
-repo's `comms list --since <threshold>` still applies its default
-`--tail 20` AFTER the filter), raise the tail until the header's
-shown count equals its post-threshold denominator — the header
-exposes the truncation — and the
-exemption scan needs the full history for unmatched openings.
-PDR-078's fourth exemption — consumer-absent — is NOT a scannable
-window and never enters this check as one: it is derived from the
-home's CURRENT registry/conductor state with self-healing exits (a
-consuming peer appears, the conductor goes async, the cast rotates).
-Its seats can be nearly invisible on coordination surfaces — an
-unclaimed solo session emits no heartbeats and need not hold a claim
-— so the QUIET read must ALSO consult the home's ground-truth work
-surfaces: git activity newer than the retirement window (commits on
-live branches, working-tree or index movement where observable)
-vetoes QUIET even when every coordination surface is silent. A truly
-empty estate (no claims, no in-window comms or watcher activity, no
-in-window git activity, no open bounded window) reads QUIET. Name
-the residual honestly: a fully silent seat that is only reading or
-reasoning leaves no observable trace (git evidence is coarse and
-lagging), so QUIET is a best-effort read of observable surfaces,
-never a proof of emptiness. The lighter path stays safe under that
-residual because its writes land on a fresh branch off the home's
-latest main under the home's own gates — never on any seat's working
-surface — and the machinery binds at the first comms write, claim,
-or registration, so a collision surfaces through the home's own
-coordination the moment either side writes. The moment the session writes
-comms, opens a claim, registers, or encounters live peers, every
-step below binds in order (PDR-125 clause 3: the machinery binds at
-the first comms write, claim, or registration).
+## Where the rest is
+
+Three situations have their own file. When one applies, read its file in full before you act.
+
+| Read | When |
+| --- | --- |
+| [`references/quiet-estate.md`](../../../.agent/skills/inter-practice-collaboration/references/quiet-estate.md) | Before a solo write into a sibling estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
+| [`references/porting-and-joint-text.md`](../../../.agent/skills/inter-practice-collaboration/references/porting-and-joint-text.md) | Before cutting a port from the other estate, before amending a peer's joint text, and before opening or merging a pull request for text both estates carry |
+| [`references/worked-instances.md`](../../../.agent/skills/inter-practice-collaboration/references/worked-instances.md) | When a Core record needs a cure in both estates, and before delivering a batch on the strength of a scripted anchor pass. Also when this skill's canonical file is edited: the adapter is regenerated |
 
 ## The ceremony (ordered, each step gates the next)
 
@@ -276,20 +207,6 @@ the first comms write, claim, or registration).
    search; version or schema mismatches are typed refusals to
    surface, never best-effort parses.
 
-**Porting and joint text, five lessons.** A port is cut from a diff of normalised files (the
-package scope renamed, host anchors set aside), never from the other estate's raw patch: a
-lenient `patch` run reversed a hunk the target already held (2026-10-02). Estate-local
-self-references are rewritten, with the source attributed so it stays checkable. Before
-amending a peer's joint text, open your own estate's home for the same concept: a sentence
-about fakes was tightened from memory against a section that said the opposite (2026-09-24).
-Where both copies are open at once, hold each door until both copies' review legs have
-settled: where one copy merged at round two and the other was then reviewed, seven further
-findings landed on shared bytes and the merged copy had to be re-taken (2026-09-26). Where
-one seat's single slot makes the copies sequential, the second estate's review is a second
-reading of the first estate's bytes, so plan the first estate's follow-up before the twin
-opens (2026-10-02: one estate's review found five true defects in a slice, the other's found
-three more in the same text).
-
 ## Leaving
 
 Close claims you opened (an open pull request's claim stays active until
@@ -299,34 +216,3 @@ silence), and leave a closeout event naming what remains and where the
 lane resumes. An orphaned guest watcher emits false liveness into a
 foreign estate — supervise it (`--supervisor-pid` or the home's
 equivalent) so it dies with your session.
-
-## Worked instances
-
-- **2026-09-25 — a joint cure of a Core record**: one estate drafts the cure
-  on a draft PR and offers named blob hashes; the other lands those bytes or
-  refuses a named sentence; the drafting side merges after that receipt, so
-  the record stays one blob (the exchange seats' convention on three cures,
-  beside PDR-142's same-bytes rule). A Core record found as two blobs after
-  a cure conveyed this way would show it failing.
-- **2026-09-25 — an anchor pass is not a reading**: a scripted pass found
-  every cited anchor in a batch of 21 notes, and an independent verification
-  read then found 26 defects (wrong facts, framing, unsupported claims) in 16
-  of them, all cured before delivery. The pass showed each citation existed,
-  and nothing about whether a claim was right (one batch).
-
-- **2026-07-05 — the first live bidirectional exchange**: one session
-  with a per-estate name on each of two estates, a second repo as
-  coordination home, bundles delivered and receipted both ways in one
-  window. Six friction classes surfaced doing it manually; each became
-  a protocol clause.
-- **2026-07-06 — the standing relationship**: the exchange lane a
-  first-class continuing arrangement on this estate — controlling plan
-  `agent-tooling/current/inter-practice-collaboration-protocol.plan.md`
-  and the `agentic-engineering-enhancements` thread record carry it.
-
-## Platform Adapters
-
-The generated Claude Code adapter lives at
-`.claude/skills/<prefix>inter-practice-collaboration/SKILL.md`, where `<prefix>` is the estate's configured skill prefix.
-Regenerate with
-`pnpm skills:generate` and verify with `pnpm skills:check`.

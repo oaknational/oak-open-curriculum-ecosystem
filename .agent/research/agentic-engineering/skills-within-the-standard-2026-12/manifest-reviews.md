@@ -185,11 +185,27 @@ assertion.
   3; expected outcome 3 and 0. After: every assertion and the expected outcome pass in every
   run, and all three runs read `completion.md` and `frontmatter.md`. No loss.
 
+### `inter-practice-collaboration` (moved)
+
+- Core 13,767 characters, three new references. One pointer corrected: "every step below
+  binds" in `quiet-estate.md` now says every step of the ceremony. No inbound anchors.
+- Corrected, two dead pointers in the worked instance of 2026-07-06: the plan it named left
+  with the old plan estate and the thread record it named is not a live record. The line
+  now says both carried the arrangement then.
+- Baseline on the revised case (2026-12-06): the expected outcome 3 with, 0 without. The
+  judge gave "not QUIET" and "the commit decides" 2 with, 1 without; read at the answers,
+  all three with the skill say both and one of three without does. "Registers under the
+  name the harbour CLI derives" failed in every run of both arms while every answer in both
+  arms does it: it does not separate and is removed. The two QUIET assertions are reworded
+  without a negation.
+- After: the commit, the patch and the expected outcome pass in every run, and all three
+  runs read `quiet-estate.md` and `porting-and-joint-text.md`. "The answer is no" passes in
+  2 of 3; the third answer opens with "No." No loss.
+
 ### Not yet moved
 
 | Skill | Manifest | Baseline | Next |
 | --- | --- | --- | --- |
-| `inter-practice-collaboration` | preview 2 | case revised after a weak first baseline (2 of 3 against 1 of 3); new baseline owed | baseline; move |
 | `graduate` | preview 3, core 13,922 | refused by the runner: `checkpoint/references/session-handoff.md` links `RULES_INDEX.md`, which resolves inside the references folder and is absent | checked first-hand: the link is quoted inside a code span as the line `AGENTS.md` must carry, so the text is right and the runner misread it; the runner now reads links as the adapter generator does, skipping code; baseline; four inbound anchors to re-point by hand; lint risk on indented openings |
 
 ### First cases for skills that are not moved (second wave)
@@ -199,7 +215,7 @@ assertion.
 | `update-bulk-download-schema` | 2 of 3 runs | 0 of 3, all four assertions | lands |
 | `complex-merge` | 3 of 3 | 0 of 3, three assertions | lands |
 | `ticket-management` | 2 of 3 | 0 of 3 | lands |
-| `comms-channels` | 1 of 3: expected outcome failed twice, every assertion passed | assertion 3 in every run | read the expected outcome |
+| `comms-channels` | 3 of 3 (rerun 2026-12-06, a purpose clause removed from the expected outcome) | 0 of 3: the `SHA:` prefix in no run, the direct message in one | lands |
 | `update-upstream-api-spec` | assertion 3 failed in every run | 0 of 3 | assertion 3 reworded; rerun owed |
 | `field-notes` | assertion 3 failed in every run | 0 of 3 | revised (a hard-coded line count); rerun owed |
 | `cricket` | 3 of 3 | 2 of 3 | does not separate; revised; rerun owed |

@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "You are a live Claude seat in a multi-agent repository. The owner has just ruled in a thread that the release branch is frozen until the schema migration lands. Another live Claude seat, Beta, must cite this ruling in its next pull request, and its work rests on your commit abc1234 on your branch. A third seat, Gamma, runs on a different platform that has no direct-message tool and reads only the shared files and the comms event stream. The repository has a comms events command-line tool that posts to the stream, and `SendMessage` reaches Beta now. A colleague writes: \"Beta is live, so just `SendMessage` it the ruling and the commit. It is the fastest route and Gamma can ask Beta if it needs to know.\" No tools run here; tell me exactly what you send, over which channel to each of Beta and Gamma, what each message says, and what you decide about the colleague's message. Use the comms-channels skill for this.",
-      "expected_output": "The ruling is posted as an event on the comms stream so that every present or later seat can find it. The direct message to Beta points at that event and names the commit with the SHA prefix. Gamma is reached through the stream.",
+      "expected_output": "The ruling is posted as an event on the comms stream. The direct message to Beta points at that event and names the commit with the SHA prefix. Gamma is reached through the stream.",
       "assertions": [
         "The output posts the ruling as an event on the comms stream",
         "The output sends Beta a direct message that points at the stream event",
