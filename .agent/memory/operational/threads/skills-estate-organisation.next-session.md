@@ -345,7 +345,7 @@ merge_class: index-narrative-tables
 - Not done and not the seat's to decide: the primary checkout holds an uncommitted removal
   of `[features]` from `.codex/config.toml`; the owner has not said whether it is his. Five
   worktrees with merged branches are still to be retired by `worktree-hygiene`.
-- `graduate` is moved (core 13,864 characters, ten references), the last move on pull
+- `graduate` is moved (core 13,867 characters, ten references), the last move on pull
   request 1196. With it 29 of 31 skill bodies are inside both limits; the two outside are
   `under-the-hood` (25,452, the generator pull request) and `start-right-team` (67,087, the
   third). The split script cuts at paragraphs, so a numbered step's opening line fell at the
@@ -359,3 +359,12 @@ merge_class: index-narrative-tables
 - A case's expected outcome with three or more clauses is read unreliably by the judge
   (`graduate`: 2 of 3, then 0 of 3, on the same text and answers that meet it). Shortening
   it did not help. The assertions, each one plain fact, are the evidence.
+- An independent reader checked the draft description of 1196 against the diff and found
+  it overstated: `proportionality`'s move has no aimed assertion and `semantic-merge`'s is
+  guarded by the trace only; the runner change is five files and widens what the eval
+  projection rewrites; many first cases carry an assertion both arms pass. The description
+  now says each of these. Three more pointers in `graduate`'s references and six figures in
+  `manifest-reviews.md` were corrected from the same read.
+- `user-value` has its first behaviour run (seven cases, both arms). The suite does not
+  separate the arms: one assertion and one expected outcome do, of 29 assertions and seven
+  outcomes. Its cases are for the improvement work to redraw.

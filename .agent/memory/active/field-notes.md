@@ -475,3 +475,11 @@ skills, not from their text.
   whose answers met it. Each rewording moved the judge and not the answers, and the third
   made the reading worse. The aimed assertions passed from the first run; that was the
   stopping point.
+- The seat's draft description of 1196 said each moved skill had an aimed case and that
+  two tools changed; a reader given only the body, the diff and the record found both
+  false against the seat's own record, with ten more inexact claims. The description
+  reference asks for that pass before publication; it was run only after the advisor named
+  it. A description is derived from the diff by a reader who did not write it.
+- `skill:pr-lifecycle` changed what the session did: its description reference sent the
+  body to a context-free reader, and its harvest reference had the review body re-read
+  unsliced before the merge.

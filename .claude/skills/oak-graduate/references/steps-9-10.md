@@ -2,7 +2,7 @@
 
 Part of [the `graduate` skill](../SKILL.md). Read this at step 9, when a file is in the soft, hard or critical zone, when fitness pressure remains after a layer is processed, or at closure; and at step 10, when the practice box holds incoming or outgoing files.
 
-This section is the **per-write rule**: it governs the moment of
+The core's section on learning preservation is the **per-write rule**: it governs the moment of
 individual capture or graduation. The companion **layer-orchestration
 rule** is
 [PDR-046 (Layered Knowledge Processing — Preserve First, Restructure

@@ -27,8 +27,9 @@ import type { PluginSkill, ProjectedFile } from './project.js';
  *
  * A link the reader does not read is not carried and is not refused. That
  * reader's named bounds apply here: a fence left open hides the rest of the
- * file, and a code span over a line break or an indented code block is read
- * as text.
+ * file, a code span over a line break or an indented code block is read as
+ * text, and on a line that is a reference definition only the definition's
+ * destination is read.
  *
  * @packageDocumentation
  */

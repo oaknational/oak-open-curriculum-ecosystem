@@ -60,9 +60,9 @@ the move.
 | Skill | Assertions the skill wins (with, without) | Assertions it does not |
 | --- | --- | --- |
 | `gates` | three at 3 against 0 | one at 3 against 3 |
-| `free-play` | every run: 3 of 3 against 0 of 3 | |
+| `free-play` | every run's expected outcome: 3 of 3 against 0 of 3 | assertion 1 at 3 against 3 |
 | `retrospective` | two at 3 or 2 against 0 | |
-| `concept-exploration` | two at 3 and 2 against 0 | two that fail once in each arm |
+| `concept-exploration` | assertion 3 at 2 against 0; assertion 1 at 2 against 1 | assertion 2 at 3 against 3 |
 | `reason` | three at 3 against 0 | the fixed budget: 1 against 0 |
 
 What the gate measured for the second wave: a large move's builder 184,000 tokens on the
@@ -86,7 +86,7 @@ assertion.
 - The canonical text is restored to what it was, the references and the moved-text run are
   removed, and the manifest is not kept. The case and its baseline stay (assertions 1 and 2
   at 3 with the skill, 0 without).
-- The skill stays over the limit (about 21,000 characters). Bringing it inside means the
+- The skill stays over the limit (25,452 characters, measured 2026-12-06). Bringing it inside means the
   generator reads reference files, or the limit is waived for a product source. That is a
   change to served product content and its policy record, and it goes to the owner.
 - No other skill's canonical file is read by product code: a search of the tools, apps,
@@ -111,7 +111,7 @@ assertion.
 
 ### `update-dependencies` (moved)
 
-- Core 13,788 characters, three new references. Every pull request reads
+- Core 13,788 characters, two new references. Every pull request reads
   `verification-tail.md`: over by the counting rule, and stated in the pull request.
 - Corrected, an error against the rule the text cites: the rebuild check told a session to
   delete the lockfile and install in the checkout, and
@@ -164,7 +164,7 @@ assertion.
 
 ### `checkpoint` (moved)
 
-- Core 13,979 characters, four new references: `compaction.md`, `non-terminal.md`,
+- Core 13,975 characters, four new references: `compaction.md`, `non-terminal.md`,
   `formation-letter.md`, `origin.md` (the Applicability section, which nothing reads at
   use). Three pointers corrected: "the non-terminal paragraph below" now names its file,
   and the formation letter's "resumption surfaces above" and "loss scan above" now say the
@@ -208,7 +208,7 @@ assertion.
 
 ### `graduate` (moved)
 
-- Core 13,864 characters and 247 lines, ten new references, one for each step or pair of
+- Core 13,867 characters and 247 lines, ten new references, one for each step or pair of
   steps and one for the buffer protocols. Every pass reads the file for each step it runs,
   so by the counting rule a full pass reads far more than the limit: over, and stated in the
   pull request.
@@ -217,8 +217,10 @@ assertion.
   were each at the foot of the file before their own. Each was moved, whole and unreworded,
   to the head of its own step's file. Checked by counting every non-blank line of the old
   file against the new files: each is present once, apart from the two pointers below.
-- Two pointers corrected: step 6's "drainable-buffer ledger protocol above" now names
-  `buffers.md`, and step 3's "step 3a below" now names `step-3a.md`. Four inbound anchors
+- Pointers corrected: step 6's "drainable-buffer ledger protocol above" now names
+  `buffers.md`; step 3's "step 3a below" names `step-3a.md`; the core's "steps below" reads
+  "numbered steps"; `until-done.md`'s two "`graduate` §Discovery-Run Rescue Sets" name
+  `buffers.md`; and "This section" at the head of `steps-9-10.md` names the core's section. Four inbound anchors
   re-pointed to `references/steps-7c-7d.md` (the collaboration-state conventions, the
   placement contract, the threads README and the `register-identity-on-thread-join` rule).
 - Case: a rotation with nine entries unwritten, a peer's new bullet and a colleague's
@@ -256,3 +258,24 @@ assertion.
 | `field-notes` | rerun 2026-12-06 after the revision: assertions 1, 2 and 4 in 3 of 3, assertion 3 and the expected outcome in 2 | assertions 1, 2 and 3 and the expected outcome in 0 of 3 | lands |
 | `cricket` | rerun 2026-12-06 after the revision: the expected outcome and assertions 2 and 3 in 3 of 3, assertion 1 in 2 | the expected outcome and assertion 1 in 0 of 3, assertion 2 in 1, assertion 3 in 2 | lands |
 | `visual-verification` | rerun 2026-12-06, assertion 1 reworded and the expected outcome shortened: assertions 1, 2, 4 and 5 in 3 of 3, assertion 3 and the expected outcome in 2 | assertions 2, 3 and 4 and the expected outcome in 0 of 3 | lands |
+
+### `user-value`: its first behaviour run
+
+The skill held only trigger results. Run `2026-12-06T11-05-17Z`: its seven cases, three runs
+with the skill and three without. The cases were written for triggering and were not
+revised here.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | every assertion and the expected outcome in 3 of 3 | assertions 3 and 5 in 2 of 3, the rest in 3 |
+| 2 | all in 3 of 3 | assertions in 3 of 3, the expected outcome in 1 |
+| 3 | assertion 1 in 0 of 3, the rest in 3 | assertion 1 in 0 of 3, the expected outcome in 2 |
+| 4 | all in 3 of 3 | all in 3 of 3 |
+| 5 | assertion 4 in 2 of 3, the expected outcome in 1 | assertions in 3 of 3, the expected outcome in 0 |
+| 6 | assertion 3 in 2 of 3, the rest in 3 | the same |
+| 7 | all in 3 of 3 | assertion 4 in 0 of 3, the rest in 3 |
+
+Reading: the suite does not show the skill changing behaviour. Only case 7's assertion 4
+and case 2's expected outcome separate the arms; cases 4 and 6 are identical in both, and
+case 3's first assertion fails in every run of both. The cases are for the improvement
+work to redraw: each needs an assertion a session without the skill does not meet.
