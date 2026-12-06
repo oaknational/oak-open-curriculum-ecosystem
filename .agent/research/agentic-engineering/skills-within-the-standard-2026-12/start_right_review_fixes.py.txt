@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Corrections from the docs-adr-expert read of the start-right rename, 2026-12-06.
+Dated history in decision records keeps the names it was written with; a section pointer
+names the reference file that now holds the section. Run once from the repository root."""
+import re, subprocess, sys
+A = "docs/architecture/architectural-decisions/"
+P = ".agent/practice-core/"
+def head(path): return subprocess.run(["git","show","HEAD:"+path],capture_output=True,text=True,check=True).stdout
+def once(t, old, new, path, regex=False):
+    pat = old if regex else r"\s+".join(re.escape(x) for x in old.split())
+    n = len(re.findall(pat, t, flags=re.S))
+    if n != 1: sys.exit(f"{path}: expected 1, found {n}: {old[:70]}")
+    return re.sub(pat, lambda _m: new, t, count=1, flags=re.S)
+out = {}
+def load(p): return out.get(p) or open(p).read()
+
+# ADR-181: the decision and its 2026-12-02 amendment as written; one dead link unlinked; one new amendment.
+p = A + "181-agent-team-start-and-action-log.md"
+t = head(p)
+t = once(t, "[`.agent/skills/start-right-team/SKILL-CANONICAL.md`](../../../.agent/skills/start-right-team/SKILL-CANONICAL.md)",
+         "`.agent/skills/start-right-team/SKILL-CANONICAL.md`", p)
+t = once(t, "## Context\n", '''## Amendment (2026-12-06): one skill
+
+`start-right-team`, `start-right-thorough` and the grounding both read are now
+one skill, [`start-right`](../../../.agent/skills/start-right/SKILL-CANONICAL.md).
+Its core is the grounding every session reads; the solo mode, the team
+bootstrap and the thorough start are reference files the core routes to. The
+owner ruled it on 2026-12-04: "One skill, cases in references". This
+supersedes the 2026-12-02 amendment's sentence that `start-right-thorough`
+stays as a skill: a thorough start is now a reference of the one skill. The
+text above and below keeps the names and paths it was written with; none of
+those files exists now. The decisions below stand.
+
+## Context
+''', p, regex=True)
+out[p] = t
+
+# ADR-150: the 2026-12-02 entry and the 2026-07-28 entry as written; one new entry; section 4 names the skill.
+p = A + "150-continuity-surfaces-session-handoff-and-surprise-pipeline.md"
+t = head(p)
+t = once(t, "## Amendment Log\n\n", '''## Amendment Log
+
+- **2026-12-06 — §4 names the `start-right` skill.** The grounding §4 named
+  became the core of the one `start-right` skill,
+  `.agent/skills/start-right/SKILL-CANONICAL.md`, and the file the entry below
+  names is gone. Doctrine unchanged.
+''', p, regex=True)
+t = once(t, "three things: the shared start-right grounding; the canonical continuity",
+         "three things: the `start-right` skill's grounding; the canonical continuity", p)
+out[p] = t
+
+# ADR-125: the clause change is an amendment.
+p = A + "125-agent-artefact-portability.md"
+t = load(p)
+t = once(t, "**Status**: Accepted\n**Date**: 2026-03-04\n", '''**Status**: Accepted
+**Date**: 2026-03-04
+**Amended**: 2026-12-06 — the Skills Structure Contract's naming clause: modes of one
+skill are reference files under it, not sibling skills. Owner-directed; see the 2026-12-06
+amendment below.
+
+''', p)
+t = once(t, "### 2026-12-04 — Practice platforms:", '''### 2026-12-06 — Modes of one skill are its references
+
+Clause 3 of the Skills Structure Contract read "sibling modes use explicit IDs
+(`start-right-team`, `start-right-thorough`)". The owner ruled on 2026-12-04 that the
+session-start skills become "One skill, cases in references", and the two siblings and the
+grounding they shared are now the one skill `start-right`. The clause now says what that
+ruling makes general: a skill's ID is explicit and stable, and a mode of a skill is a
+reference file under it. A skill that declares its modes does so in `metadata.modes`, which
+`validate-skill-form` reads.
+
+### 2026-12-04 — Practice platforms:''', p)
+out[p] = t
+
+p = A + "README.md"
+t = load(p)
+t = once(t, "amended 2026-12-02 — the default session entry, solo included)",
+         "amended 2026-12-02 — the default session entry, solo included; amended\n  2026-12-06 — one skill)", p)
+out[p] = t
+
+p = P + "decision-records/PDR-082-n2-collaboration-mode.md"
+out[p] = once(load(p), "sibling SKILL `start-right-n2`?", "sibling SKILL `start-right-team-n2`?", p)
+
+# Section pointers name the reference that holds the section.
+SECTION = [
+ (r"(start-right`?(?:\*\*)?(?: SKILL)?)(\s+)(§?Closeout)(\s+)(Contract)(?!\]\()(?! \(`references)", r"\1\2\3\4\5 (`references/closeout.md`)"),
+ (r"(start-right`?(?: SKILL)?)(\s+)(§?\"?First Moves\"?)(?! move \d\]\()(?! \(`references)", r"\1\2\3 (`references/team-bootstrap.md`)"),
+ (r"(start-right`?(?:\*\*)?(?: SKILL)?)(\s+)§1\b", r"\1\2`references/team-bootstrap.md` §1"),
+ (r"(start-right`?(?:\*\*)?(?: SKILL)?)(\s+)§3\b", r"\1\2`references/team-responsibilities.md` §3"),
+ (r"(start-right`?(?: SKILL)?)(\s+)§Choose Temporary", r"\1\2`references/team-responsibilities.md` §Choose Temporary"),
+ (r"(start-right`?(?: SKILL)?)(\s+)§5\b", r"\1\2`references/team-cadence.md` §5"),
+]
+files = [f for f in subprocess.run(["git","ls-files",".agent/practice-core",".agent/practice-index.md",".agent/rules","docs",".agent/skills",".agent/reference"],capture_output=True,text=True).stdout.split() if f.endswith(".md") and not f.startswith(".agent/skills/start-right/") and "CHANGELOG" not in f]
+files += [P+"decision-records/PDR-117-director-and-implementer-roles.md", P+"decision-records/PDR-077-marshal-as-cycle-discipline.md",
+          ".agent/rules/register-active-areas-at-session-open.md", P+"decision-records/PDR-082-n2-collaboration-mode.md"]
+count = 0
+for p in sorted(set(files)):
+    if p.endswith("181-agent-team-start-and-action-log.md"): continue
+    t = load(p)
+    for pat, new in SECTION:
+        t, n = re.subn(pat, new, t); count += n
+    out[p] = t
+
+# Live pointers in files the sweep's exclusions hid.
+p = ".agent/experience/README.md"
+t = load(p)
+t = once(t, "[metacognition prompt](../directives/metacognition.md)", "[metacognition prompt](../skills/cognition/metacognition/SKILL-CANONICAL.md)", p)
+t = once(t, "[the shared start-right grounding](../skills/references/start-right.md)", "[the `start-right` skill](../skills/start-right/SKILL-CANONICAL.md)", p)
+out[p] = t
+p = ".agent/state/collaboration/handoffs/README.md"
+out[p] = once(load(p), "`start-right-team` SKILL §Closeout Contract", "`start-right` SKILL §Closeout Contract (`references/closeout.md`)", p)
+
+# The practice guides call the metacognition text a skill, and keep the portable path flat.
+p = P + "practice-bootstrap.md"
+t = load(p)
+t = once(t, "the `metacognition` skill, `.agent/skills/cognition/metacognition/SKILL-CANONICAL.md` (universal", "the `metacognition` skill, a `metacognition/SKILL-CANONICAL.md` under `.agent/skills/`\n(universal", p)
+t = once(t, "directive must create recursive self-reflection", "skill's text must create recursive self-reflection", p)
+t = once(t, "when the metacognition directive is broken", "when the metacognition text is broken", p)
+out[p] = t
+p = P + "practice-verification.md"
+t = load(p); n = t.count("metacognition directive")
+if n != 3: sys.exit(f"{p}: metacognition directive x{n}")
+out[p] = t.replace("metacognition directive", "metacognition skill")
+
+for p, t in out.items(): open(p, "w").write(t)
+print(len(out), "files written;", count, "section pointers named")

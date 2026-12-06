@@ -495,3 +495,26 @@ skills, not from their text.
 - The generator's tests were written before the code and both reviewers still found gaps
   the red phase could not show: a fake keyed on a path separator that fails on Windows, and
   four behaviours each new function had that no test would notice losing.
+
+### 2026-12-06 — Crucible rides Firelight (9f2382), skills lane, the third pull request
+
+- At session open I reported "up to speed" with `principles.md` unread, and the owner
+  corrected it: principles are part of the initial grounding, always. The grounding names
+  the file; deferring it was my choice, and the report did not say which files were unread
+  until asked.
+- A rename sweep's exclude list missed the root `CHANGELOG.md` (the pattern covered nested
+  ones only) and rewrote a release record. Caught by reading the changed-file list, cured
+  by writing the file back from HEAD. Read the list of files a sweep touched before
+  anything else.
+- The same sweep rewrote dated entries in three decision records as if the old decision
+  had named the new skill. A reviewer caught it. A rename re-points links in history and
+  leaves its words; the present state goes in a new dated amendment.
+- Joining three files gave the core its own steps 1 to 6, so every bare "start-right §3"
+  in a rule or record began to point at a different section without any link breaking. The
+  link check cannot see it. After a join, search for section pointers by number.
+- A duty read at every start (keep the primary checkout current) moved into a reference
+  whose "when" only a reader who already knew the duty would match. The routing table's
+  "when" has to be written for the reader who does not know what the file holds.
+- A test file grew past the 700-line lint limit when the reviewers' cases went in. The
+  cure was a shared fake estate in `test-helpers/` and a second test file, not shorter
+  tests.

@@ -246,9 +246,10 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   CLI; amended 2026-09-25 — the designed-sentinel carve-out retired; amended
   2026-09-26 — §2 gains `command-records`, the seat-rollout reader)
 - [ADR-181: Agent Team Start Ritual and Action-Trace Surface](181-agent-team-start-and-action-log.md)
-  (`start-right-team`, emergent temporary responsibilities, team handoff
+  (`start-right`, emergent temporary responsibilities, team handoff
   routing, and future action-trace event surface; Accepted 2026-05-14,
-  amended 2026-12-02 — the default session entry, solo included)
+  amended 2026-12-02 — the default session entry, solo included; amended
+  2026-12-06 — one skill)
 - [ADR-182: Mid-Cycle Handoff Record Substrate](182-mid-cycle-handoff-record-substrate.md)
   (handoff records, `handoff_record_path`, and `mid-cycle-handoff`
   directed-message value for token-bounded handoff; Proposed)

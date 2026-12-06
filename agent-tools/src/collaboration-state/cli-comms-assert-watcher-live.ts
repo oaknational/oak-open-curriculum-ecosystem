@@ -7,7 +7,7 @@
  * live watcher — so a session cannot proceed blind to the comms stream by
  * merely forgetting to run the watcher.
  *
- * Solo/n=1 sessions are unaffected: this check is invoked by `start-right-team`,
+ * Solo/n=1 sessions are unaffected: this check is invoked by `start-right`,
  * and the unskippable backstop is the `claims open` precondition (Option B),
  * which exempts the bootstrap fast-path.
  */
@@ -54,7 +54,7 @@ export async function assertWatcherLive(
     return unwrapOrThrow<never>(
       err(
         new Error(
-          `${verdict.reason}. Arm the all-channels comms watcher as start-right-team move 1, before ` +
+          `${verdict.reason}. Arm the all-channels comms watcher as start-right's team bootstrap move 1, before ` +
             `coordinating or opening a claim (see .agent/rules/comms-all-channels-watcher.md). ` +
             `Heartbeat expected at ${heartbeatFile}.`,
         ),

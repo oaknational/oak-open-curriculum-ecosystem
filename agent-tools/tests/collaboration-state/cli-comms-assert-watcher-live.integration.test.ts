@@ -98,7 +98,7 @@ describe('comms assert-watcher-live', () => {
 
     expect(result.exitCode).toBe(2);
     expect(result.stderr).toContain('no comms watcher heartbeat');
-    expect(result.stderr).toContain('start-right-team move 1');
+    expect(result.stderr).toContain('team bootstrap move 1');
   });
 
   it('exits non-zero when the heartbeat mtime has aged out', async () => {

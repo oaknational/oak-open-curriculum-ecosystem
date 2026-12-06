@@ -83,7 +83,7 @@ graph TB
 ### Philosophy
 
 The principles and learning mechanisms. The First Question ("could it be
-simpler?"), metacognition (`.agent/directives/metacognition.md`), experience
+simpler?"), metacognition (the `metacognition` skill), experience
 records (`.agent/experience/`), and the knowledge loop. **Architectural
 enforcement** is a core philosophical commitment: preferring physical
 constraints (lint rules, boundary tooling) over human vigilance. **Strict and
@@ -365,7 +365,7 @@ graph LR
 ```
 
 - **Skills** (`.agent/skills/`) — canonical skill definitions providing session workflows
-  (start-right-team, start-right-thorough, go) and passive capabilities (field notes,
+  (start-right, go) and passive capabilities (field notes,
   patterns, etc.). Platform adapters in `.claude/skills/`
   and `.agents/skills/` are generated copies of the canonical skills
 - **Continuity host** — one explicit surface must carry the live continuity

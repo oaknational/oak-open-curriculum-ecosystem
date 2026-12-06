@@ -26,8 +26,7 @@ mapped onto each estate's skill roster.
   end-state across sittings: `checkpoint` (the close of every session, to the
   metaloss fixed point), the dedicated pass of `graduate` (grounding plus consolidation
   passes until every buffer is drained), and the
-  session-boot compositions (`start-right-team`,
-  `start-right-thorough`) that structure a whole session's execution. A programme owns the loop, the exit contract, and the
+  session-boot composition (`start-right`) that structures a whole session's execution. A programme owns the loop, the exit contract, and the
   honest partial-exit; the work inside each pass belongs to the summoned
   workflows.
 
@@ -55,9 +54,9 @@ programmes   checkpoint ──────────────▶ modes; wor
                                           (conditional); retrospective
                                           (offered); owns the metaloss
                                           recursion to its fixed point
-             graduate, until done ▶ shared grounding, its own steps
-             start-right-* ────────────▶ grounding over everything
-             go ───────────────────────▶ shared grounding at each GROUNDING
+             graduate, until done ▶ start-right's grounding, its own steps
+             start-right ──────────────▶ grounding over everything
+             go ───────────────────────▶ start-right's grounding at each GROUNDING
                                           step; the ACTION/REVIEW/GROUNDING
                                           cadence over a session's todo list
 

@@ -448,3 +448,39 @@ text, the size and evals checks, and the dated observation of each skill on each
   and 14 tool source and test files). Records of past sessions keep the old names. Each
   file is the owner's to approve on the diff, so the merge door for this pull request does
   not start without his word.
+
+## The third pull request, as built on 2026-12-06 (Crucible rides Firelight, 9f2382)
+
+Draft pull request 1198, branch `feat/start-right-one-skill`. It does not go to the merge
+door without the owner's word: the plan makes each file of the rename his to approve.
+
+- **`start-right` is one skill.** Core 13,855 characters and 232 lines, 17 reference files.
+  The two old skills, the shared grounding and their adapters are deleted. The join is
+  `join_start_right.py.txt`, the rename `start_right_rename.py.txt`, and the reviewers'
+  corrections `start_right_review_fixes.py.txt`, all in the research folder.
+- **By the "what counts" clause the skill is still over.** Every start reads the core and
+  two references, and a solo start reads six: about 34,700 characters against about
+  102,000 before the join. The build check counts the canonical file alone.
+- **`metacognition` holds the directive's text**, whole and in order, body 13,696
+  characters. The directive file is deleted. The skill's description is rewritten, since
+  the old one only said to read the directive.
+- **Two build checks** in `validate-skill-form`: the size of the canonical file, and
+  `evals/evals.json` with one retained `result-cases.json`. 171 tests in the folder.
+- **Four reviewers read the staged change** (`code-expert`, `test-expert`,
+  `docs-adr-expert`, `onboarding-expert`); every finding of theirs that the change
+  introduced is cured. `subagent-architect` was not run.
+- **Decision records.** ADR-125's naming clause is amended (dated 2026-12-06). ADR-181 and
+  ADR-150 keep their decisions and dated entries as written and gain one amendment each.
+  A bare `start-right` section pointer in a rule or record now names the reference file.
+- **Left as found, for the owner or the improvement session:**
+  - Records of past sessions keep links to the deleted files; the link check does not read
+    those folders.
+  - Two served lines in `under-the-hood` say "a start-right skill"; changing them changes
+    what the MCP server sends.
+  - Pointers to `start-right` sections §0, §0.5 and §Roster, which did not exist before
+    the join either (three rules, ADR-186, PDR-077).
+  - In `thorough.md`: "one gate at a time" beside "never run gates by hand", and a solo
+    fast path without the three-read test. `README.md` orders the skill before `AGENT.md`.
+  - The runner's result file name is repeated in the evals check, not shared.
+- **Still owed:** the dated observation of each skill delivered whole on each platform,
+  the description rewritten from the diff, and the owner's read of the diff.

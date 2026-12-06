@@ -55,7 +55,7 @@ Adjacent surfaces (not part of this boundary):
 3. **Understanding the engineering approach?** Read
    [The Cost-of-Change Gradient](./cost-of-change-gradient.md), then
    [How the Agentic Engineering System Works](./agentic-engineering-system.md).
-4. **Working as an agent?** Begin with `start-right-team` and the
+4. **Working as an agent?** Begin with `start-right` and the
    [Practice Index](../../.agent/practice-index.md).
 
 For cross-boundary navigation, return to the root docs index:

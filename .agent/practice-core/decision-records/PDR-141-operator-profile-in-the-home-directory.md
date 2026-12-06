@@ -115,7 +115,7 @@ scopes by repository identity instead.
    tracked file may resolve through one. Nothing load-bearing for a gate,
    validator or build. Content an agent inferred from observed behaviour is
    marked inferred until the operator ratifies it.
-7. **Readers.** The shared start-right grounding is the single tracked read
+7. **Readers.** The `start-right` skill is the single tracked read
    pointer. Where the profile root is a repository with a remote, decision
    14's session-open sync runs first (2026-09-17 amendment); then the
    grounding runs the host's profile check before anything is read (the

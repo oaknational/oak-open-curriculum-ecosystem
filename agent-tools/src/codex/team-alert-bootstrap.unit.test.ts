@@ -14,7 +14,7 @@ import {
 
 const PROJECTION = `## Codex team-session alert bootstrap
 
-Load \`$oak-start-right-team\` for coordinated Codex work.
+Load \`$oak-start-right\` for coordinated Codex work.
 `;
 
 function canonicalWith(projection: string): string {

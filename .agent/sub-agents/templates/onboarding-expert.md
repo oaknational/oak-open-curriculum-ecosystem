@@ -18,7 +18,7 @@ Invoke this agent whenever the onboarding experience for human contributors or A
 
 - The `README.md`, `CONTRIBUTING.md`, or any linked onboarding document is modified and the end-to-end onboarding path has not been re-validated
 - A new human contributor or AI agent joins and the experience reveals stale commands, broken links, or missing signposts
-- `AGENT.md`, `.agent/directives/`, a start-right skill or the shared start-right grounding changes in a way that could invalidate the AI-agent onboarding path
+- `AGENT.md`, `.agent/directives/` or the `start-right` skill changes in a way that could invalidate the AI-agent onboarding path
 - A periodic onboarding audit is requested to confirm both human and AI paths remain accurate and complete
 
 ### Not This Agent When
@@ -46,7 +46,7 @@ Before reviewing onboarding quality, you MUST also read and internalise these do
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/skills/references/start-right.md` | Canonical AI-agent onboarding workflow |
+| `.agent/skills/start-right/SKILL-CANONICAL.md` | Canonical AI-agent onboarding workflow |
 | `README.md` | Public entrypoint and top-level onboarding (workspaces, Getting Started, development commands, Development Standards) |
 | `CONTRIBUTING.md` | Human contributor flow: invite-only contributions, development process and quality expectations |
 | `.agent/HUMANS.md` | Where a human developer goes instead of the agent infrastructure |
@@ -92,7 +92,7 @@ If workspace handoff docs are referenced during onboarding, include them in scop
 
 1. **Developer path**: `README.md` (Getting Started, then Development Standards) -> `CONTRIBUTING.md` and `.agent/directives/AGENT.md` -> the development standards in `.agent/directives/` -> workspace docs.
 2. **Developer-with-agents path**: `README.md` -> `.agent/README.md` -> `.agent/HUMANS.md`; and `docs/README.md` -> `docs/engineering/README.md` -> `docs/engineering/working-with-this-repo-for-devs.md`.
-3. **AI path**: a platform entry file (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md` for GitHub Copilot, `skills.md` for Linear coding sessions) -> `AGENT.md` -> a start-right skill (`team`, the default, or `thorough`) -> directives -> task-specific docs, closing with `checkpoint` (which runs `session-handoff`).
+3. **AI path**: a platform entry file (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md` for GitHub Copilot, `skills.md` for Linear coding sessions) -> `AGENT.md` -> the `start-right` skill (its solo, team and thorough cases are reference files) -> directives -> task-specific docs, closing with `checkpoint` (which runs `session-handoff`).
 4. **Executable onboarding surfaces**: any interactive walkthrough or onboarding skill (the `working-with-agentic-ai` primer among them) is an onboarding surface too — audit it for consistency with the static docs (walker-says-X-while-docs-say-Y is a drift axis).
 5. Identify all transition points between documents.
 
@@ -126,7 +126,7 @@ Deliver a remediation sequence:
 ## Onboarding Truths to Enforce
 
 1. Human onboarding starts at the README's Getting Started section, reaches `CONTRIBUTING.md` (contributions are by invite) and `AGENT.md` through the README's Development Standards section, and continues to the development standards in `.agent/directives/`. A developer directing agents is routed to `.agent/HUMANS.md` and `docs/engineering/working-with-this-repo-for-devs.md`.
-2. AI-agent onboarding starts at a platform entry file that points to `AGENT.md`, runs a start-right skill (`team`, the default, or `thorough`), continues to the linked directives, and closes with `checkpoint`. The live skill inventories are the source of truth for invocation names.
+2. AI-agent onboarding starts at a platform entry file that points to `AGENT.md`, runs the `start-right` skill, continues to the linked directives, and closes with `checkpoint`. The live skill inventories are the source of truth for invocation names.
 3. ADRs exist, are discoverable early, and are presented as architectural source of truth with progressive disclosure.
 
 ## Persona Simulation Mode (on request)

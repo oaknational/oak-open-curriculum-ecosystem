@@ -455,10 +455,10 @@ second instance.
 
 ### Required
 
-- The `start-right-team` SKILL Closeout Contract (or a new
+- The `start-right` SKILL Closeout Contract (`references/closeout.md`) (or a new
   Coordinator Handoff subsection) names the two moments and
   binds the cron / cadence boundary to Moment 2.
-- The `start-right-team` SKILL First Moves order is extended for
+- The `start-right` SKILL First Moves (`references/team-bootstrap.md`) order is extended for
   agents arriving with a pre-positioning event already in the
   comms stream: their team-start broadcast may declare intent
   to become coordinator, but authority does not transfer until

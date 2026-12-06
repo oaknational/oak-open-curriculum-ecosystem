@@ -17,7 +17,7 @@ Every session closes with `checkpoint`, ordinary or deep (owner ruling 2026-07-2
 needs no Director and no team: a seat working alone runs it for itself, and so
 does any seat in a team that cannot name a live closeout owner. Who runs it in
 each kind of session is the table in
-[`start-right-team` §Closeout Contract](../../../.agent/skills/start-right-team/SKILL-CANONICAL.md#closeout-contract).
+[`start-right` §Closeout Contract](../../../.agent/skills/start-right/references/closeout.md#closeout-contract).
 
 - The owner asks to wrap up, close out deeply, or run a full session
   handoff.
@@ -199,7 +199,7 @@ Read the file for the point you are at, in full, before acting at that point.
    (a usage-limit pause ends in-flight subagents with no signal, and a
    returned in-process agent stays alive until stopped though no process
    listing shows it, 2026-09-27: relaunch the dead, stop the returned) — with the closeout broadcasts
-   session-handoff and `start-right-team` §Closeout Contract require
+   session-handoff and `start-right` §Closeout Contract (`references/closeout.md`) require
    already emitted (final heartbeat-end included).
 
 **The handoff is written from the session's own dialogue, read back from the transcript.** A

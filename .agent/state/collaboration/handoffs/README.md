@@ -5,7 +5,7 @@ under the mid-cycle retirement protocol. The protocol fires when the
 owner calls a handoff of a seat's in-flight work to a successor before
 the natural boundary it was heading for; natural-boundary closeouts
 continue to use the existing
-`start-right-team` SKILL §Closeout Contract unchanged.
+`start-right` SKILL §Closeout Contract (`references/closeout.md`) unchanged.
 
 The genotype (portable principle) is
 [`../../../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md`](../../../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md).

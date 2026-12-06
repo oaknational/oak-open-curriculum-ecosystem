@@ -77,7 +77,7 @@ Before running the steps below, classify the session shape. The default is
 **sole contributor**.
 
 You are in a team handoff only when the current work has an explicit team
-route: the owner asked for a team/coordinator, `start-right-team` established a
+route: the owner asked for a team/coordinator, `start-right` established a
 closeout owner, active current-session comms named team responsibilities, or
 another live coordination surface explicitly assigns you a team closeout
 boundary. Historical comms, old claims, dirty files, or the mere existence of
@@ -135,7 +135,7 @@ Team member closeout:
 ```
 
 Then clean up any claims, queue entries, or comms obligations you own, except the
-claim of an open pull request, which `start-right-team` §Closeout Contract
+claim of an open pull request, which `start-right` §Closeout Contract (`references/closeout.md`)
 retains until the pull request merges. Stop there unless the owner or closeout
 owner gives a further assignment.
 
@@ -383,7 +383,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    unmirrored material remains live for consolidation rather than being
    considered processed.
    Symmetry note: this auxiliary input is also enumerated in
-   the shared start-right grounding (`.agent/skills/references/start-right.md`)
+   the `start-right` skill (`.agent/skills/start-right/SKILL-CANONICAL.md`)
    §4 (own-platform read at session open) and
    `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) step 3
    (cross-platform read at thread-scoped depth); session-handoff is
@@ -727,7 +727,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
       session.
    2. For every matching claim except an open pull request's claim
       (which stays active until the pull request merges, named per
-      `start-right-team` §Closeout Contract), copy the full claim entry into
+      `start-right` §Closeout Contract (`references/closeout.md`)), copy the full claim entry into
       `.agent/state/collaboration/closed-claims.archive.json`, add
       `archived_at`, and add `closure.kind: "explicit"`,
       `closure.closed_at`, `closure.closed_by`, `closure.summary`, and

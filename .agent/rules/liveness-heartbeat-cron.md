@@ -65,7 +65,7 @@ claim heartbeat and a canonical lifecycle heartbeat are distinct" (the seat's cl
 
 ## Trigger
 
-A team session is bootstrapping (`start-right-team` SKILL First Moves
+A team session is bootstrapping (`start-right` SKILL First Moves (`references/team-bootstrap.md`)
 move 2) or an existing team session is being rejoined after compaction
 or handoff. This rule fires after the all-channels comms watcher
 (`comms-all-channels-watcher.md`) is running and before the team-start
@@ -615,7 +615,7 @@ the specific commit and event identifiers.
 
 ## Why a Rule, Not a SKILL Clause
 
-This rule was extracted from `start-right-team` SKILL §0.5 because the
+This rule was extracted from `start-right` SKILL §0.5 because the
 heartbeat cron discipline is a discrete operational invariant with a
 single Trigger (team session bootstrap) and a single Action (cron loop
 running). The SKILL retains a thin-pointer paragraph naming this rule;
@@ -656,7 +656,7 @@ bootstrap.
   / `PROGRESS` coverage sits inside, and the home of the reading rule,
   the self-observation corollary, the two external instruments, the
   absence conjunction, and the platform-declaration obligation.
-- [`start-right-team` SKILL First Moves move 2](../skills/start-right-team/SKILL-CANONICAL.md)
+- [`start-right` SKILL First Moves move 2](../skills/start-right/references/team-bootstrap.md#first-moves-ordered-non-negotiable)
   — the thin-pointer host that names this rule's firing moment. The First
   Moves entry IS the trigger surface; removing it would make this rule
   unreachable from session bootstrap.

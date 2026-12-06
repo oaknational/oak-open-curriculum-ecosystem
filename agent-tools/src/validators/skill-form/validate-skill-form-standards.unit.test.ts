@@ -39,14 +39,6 @@ interface SkillInput {
  */
 const PREFIX = 'example-';
 
-/** A skill that meets every standard and has nothing named `evals`. */
-const CONFORMING: SkillInput = {
-  directory: 'a-skill',
-  name: 'a-skill',
-  description: 'Does one thing. Use when that thing is needed.',
-  evals: { kind: 'no-evals-entry' },
-};
-
 /** The canonical file of the skill in the directory `a-skill`. */
 const CANONICAL_FILE = '.agent/skills/a-concern/a-skill/SKILL-CANONICAL.md';
 
@@ -78,6 +70,25 @@ const RUNNABLE = {
 /** The text of an `evals.json` the eval runner reads. */
 const RUNNABLE_EVALS = JSON.stringify(RUNNABLE);
 
+/** A skill that meets every standard: evals the runner reads, and one retained result. */
+const CONFORMING: SkillInput = {
+  directory: 'a-skill',
+  name: 'a-skill',
+  description: 'Does one thing. Use when that thing is needed.',
+  evals: {
+    kind: 'evals-json',
+    text: RUNNABLE_EVALS,
+    triggersText: undefined,
+    retainedResultCount: 1,
+  },
+};
+
+/** The folder of retained results of the skill in the directory `a-skill`. */
+const RESULTS_FOLDER = '.agent/skills/a-concern/a-skill/evals/results';
+
+/** A size inside both limits. */
+const SMALL = { lineCount: 10, bodyCharacterCount: 100 };
+
 /** The text of an `evals.json` that holds a top-level key the eval runner does not read. */
 const EVALS_WITH_METADATA = JSON.stringify({ ...RUNNABLE, metadata: {} });
 
@@ -99,10 +110,11 @@ const TRIGGERS_WITH_A_WORD_FOR_AN_ANSWER = JSON.stringify(
 
 /**
  * The observation of an `evals` folder that holds an `evals.json` with the
- * given text and, when a second text is given, a `trigger-validation.json`.
+ * given text, one retained result and, when a second text is given, a
+ * `trigger-validation.json`.
  */
 function evalsFolder(text: string, triggersText?: string): EvalsObservation {
-  return { kind: 'evals-json', text, triggersText };
+  return { kind: 'evals-json', text, triggersText, retainedResultCount: 1 };
 }
 
 /** The observation of a skill whose frontmatter the reader accepted. */
@@ -111,6 +123,7 @@ function observe(input: SkillInput): SkillObservation {
     canonicalPath: `.agent/skills/a-concern/${input.directory}/SKILL-CANONICAL.md`,
     frontmatter: ok({ name: input.name, description: input.description }),
     modes: { kind: 'none-declared' },
+    size: SMALL,
     evals: input.evals,
   };
 }
@@ -125,6 +138,7 @@ function observeDeclaring(compatibility: string): SkillObservation {
       compatibility,
     }),
     modes: { kind: 'none-declared' },
+    size: SMALL,
     evals: CONFORMING.evals,
   };
 }
@@ -143,7 +157,7 @@ function sitesOf(observation: SkillObservation): string[][] {
 }
 
 describe('findSkillFormFindings: the frontmatter as a whole', () => {
-  it('finds nothing in a skill that meets every standard and has nothing named evals', () => {
+  it('finds nothing in a skill that meets every standard', () => {
     expect(findSkillFormFindings(observe(CONFORMING), PREFIX)).toEqual([]);
   });
 
@@ -155,6 +169,7 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
         canonicalPath: CANONICAL_FILE,
         frontmatter: err(reason),
         modes: { kind: 'none-declared' },
+        size: SMALL,
         evals: CONFORMING.evals,
       },
       PREFIX,
@@ -173,6 +188,7 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
       canonicalPath: CANONICAL_FILE,
       frontmatter: err('no YAML frontmatter fence'),
       modes: { kind: 'none-declared' },
+      size: SMALL,
       evals: { kind: 'evals-json-absent' },
     };
 
@@ -207,6 +223,7 @@ describe('findSkillFormFindings: the frontmatter as a whole', () => {
         compatibility: ' '.repeat(501),
       }),
       modes: { kind: 'none-declared' },
+      size: SMALL,
       evals: CONFORMING.evals,
     };
 
@@ -350,7 +367,75 @@ describe('findSkillFormFindings: the compatibility', () => {
   });
 });
 
+describe('findSkillFormFindings: the size of the canonical file', () => {
+  it('reports a canonical file over a size limit, after the frontmatter findings and before the evals', () => {
+    const observation: SkillObservation = {
+      ...observe({
+        ...CONFORMING,
+        description: 'a'.repeat(251),
+        evals: { kind: 'evals-json-absent' },
+      }),
+      size: { lineCount: 500, bodyCharacterCount: 14_001 },
+    };
+
+    expect(sitesOf(observation)).toEqual([
+      [CANONICAL_FILE, 'description-length'],
+      [CANONICAL_FILE, 'canonical-line-count'],
+      [CANONICAL_FILE, 'body-character-count'],
+      [EVALS_FILE, 'evals-json-present'],
+    ]);
+  });
+});
+
 describe('findSkillFormFindings: the entry named evals', () => {
+  it('reports a skill with nothing named evals, at the path of the missing evals.json', () => {
+    const observation = observe({ ...CONFORMING, evals: { kind: 'no-evals-entry' } });
+
+    expect(sitesOf(observation)).toEqual([[EVALS_FILE, 'evals-json-present']]);
+  });
+
+  it('says in the finding whether nothing is named evals or the folder lacks its evals.json', () => {
+    const [nothingNamed] = findSkillFormFindings(
+      observe({ ...CONFORMING, evals: { kind: 'no-evals-entry' } }),
+      PREFIX,
+    );
+    const [folderWithoutFile] = findSkillFormFindings(
+      observe({ ...CONFORMING, evals: { kind: 'evals-json-absent' } }),
+      PREFIX,
+    );
+
+    expect(nothingNamed?.measured).toContain('nothing named evals');
+    expect(folderWithoutFile?.measured).not.toContain('nothing named evals');
+  });
+
+  it('reports an evals.json with no retained result beside it, at the results folder', () => {
+    const observation = observe({
+      ...CONFORMING,
+      evals: {
+        kind: 'evals-json',
+        text: RUNNABLE_EVALS,
+        triggersText: undefined,
+        retainedResultCount: 0,
+      },
+    });
+
+    expect(sitesOf(observation)).toEqual([[RESULTS_FOLDER, 'evals-result-retained']]);
+    expect(findSkillFormFindings(observation, PREFIX)[0]?.measured).toContain('result-cases.json');
+  });
+
+  it('reports the evals.json, then the trigger file, then the missing result, when all three fail', () => {
+    const observation = observe({
+      ...CONFORMING,
+      evals: { kind: 'evals-json', text: '', triggersText: '', retainedResultCount: 0 },
+    });
+
+    expect(sitesOf(observation)).toEqual([
+      [EVALS_FILE, 'evals-json-loads'],
+      [TRIGGERS_FILE, 'trigger-validation-loads'],
+      [RESULTS_FOLDER, 'evals-result-retained'],
+    ]);
+  });
+
   it.each(NOT_FOLDERS)(
     'reports an entry named evals that is not a folder (%s), at that entry',
     (found) => {
