@@ -6,7 +6,7 @@
 
 ## Why this note exists
 
-The all-channels comms watcher (`comms-all-channels-watcher` rule; [`start-right-team` First Moves move 1](../skills/start-right-team/SKILL-CANONICAL.md)) is the *constitutive* incoming-visibility surface of a team session. Across one long multi-agent session its `drain` step timed out and the watcher died repeatedly, going blind for minutes. This note separates two things that are easy to conflate: a **real but latent code inefficiency** (the drain re-reads the whole dir every cycle) and the **actual cause of this session's deaths** (per-file I/O contention under host load) — they are not the same, and the cure for each differs.
+The all-channels comms watcher (`comms-all-channels-watcher` rule; [`start-right-team` First Moves move 1](../skills/start-right/references/team-bootstrap.md)) is the *constitutive* incoming-visibility surface of a team session. Across one long multi-agent session its `drain` step timed out and the watcher died repeatedly, going blind for minutes. This note separates two things that are easy to conflate: a **real but latent code inefficiency** (the drain re-reads the whole dir every cycle) and the **actual cause of this session's deaths** (per-file I/O contention under host load) — they are not the same, and the cure for each differs.
 
 ## The mechanism (confirmed against source, first-hand + independently)
 

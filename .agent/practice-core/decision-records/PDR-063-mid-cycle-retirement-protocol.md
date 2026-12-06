@@ -52,7 +52,7 @@ mid-claim. (When this PDR was written, a seat nearing its context
 budget retired this way. Since 2026-09-25 no context reading starts
 a handoff: §Context readings never stop a seat.)
 
-The existing closeout contract (codified in the `start-right-team`
+The existing closeout contract (codified in the `start-right`
 SKILL §Closeout Contract) only governs natural-boundary closeouts.
 A handoff at an unnatural boundary has two failure paths the
 closeout contract cannot prevent:
@@ -85,7 +85,7 @@ owner starts every handoff a live seat makes (§Deliberate succession
 below); no context reading starts one (§Context readings never stop a
 seat, next). A seat gone silent is recovered under PDR-078 §3.
 Natural-boundary closeouts continue to use the existing
-`start-right-team` §Closeout Contract unchanged.
+`start-right` §Closeout Contract (`references/closeout.md`) unchanged.
 
 ### Context readings never stop a seat (owner word, 2026-09-25)
 
@@ -566,9 +566,9 @@ absorbed inline.
   formal schema once the first worked instance accumulates.
 - A reference example record exists once the first instance lands,
   so future agents have an anchor.
-- The `start-right-team` SKILL §Closeout Contract names mid-cycle
+- The `start-right` SKILL §Closeout Contract (`references/closeout.md`) names mid-cycle
   retirement as a distinct closeout mode following this protocol.
-- The `start-right-team` SKILL First Moves order extends for
+- The `start-right` SKILL First Moves (`references/team-bootstrap.md`) order extends for
   agents picking up a claim carrying a handoff-record pointer:
   the handoff record is read before any source edit.
 
@@ -614,7 +614,7 @@ Accepted.
 2. **Picker contention.** If two agents observe a mid-cycle
    handoff event before either acknowledges, how is the contention
    resolved? (Hypothesis: first-acknowledgement-wins, same as
-   singleton-lane coordination in `start-right-team` §1.)
+   singleton-lane coordination in `start-right` `references/team-bootstrap.md` §1.)
 3. **Re-handoff.** If the owner hands the receiving agent's work on
    again before the open decisions resolve, does that agent write a
    second handoff record on the same claim, or does the chain

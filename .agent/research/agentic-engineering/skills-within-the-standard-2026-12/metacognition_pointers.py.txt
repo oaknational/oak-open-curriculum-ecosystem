@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Re-point the live pointers to the metacognition directive at the skill that now holds its text.
+Each old text is matched exactly once (whitespace between words is flexible)."""
+import re, sys
+SK = "skills/cognition/metacognition/SKILL-CANONICAL.md"
+E = [
+ (".agent/directives/AGENT.md", "Read [metacognition.md](./metacognition.md) and apply it:",
+  "Read the [`metacognition` skill](../" + SK + ") and apply it:"),
+ (".agent/practice-core/practice-bootstrap.md", "(AGENT.md, principles.md, testing-strategy.md, metacognition.md)",
+  "(AGENT.md, principles.md, testing-strategy.md)"),
+ (".agent/practice-core/practice-bootstrap.md", "Create as `.agent/directives/metacognition.md` (universal — no project-specific content).",
+  "Create as\nthe `metacognition` skill, `.agent/" + SK + "`\n(universal — no project-specific content)."),
+ (".agent/practice-core/practice.md", "metacognition (`.agent/directives/metacognition.md`)",
+  "metacognition (the `metacognition` skill)"),
+ (".agent/practice-index.md", "re:\\| \\[metacognition\\.md\\]\\(directives/metacognition\\.md\\)[^\n]*\n", ""),
+ (".agent/rules/present-verdicts-not-menus.md", "[`metacognition.md`](../directives/metacognition.md) §Fluency",
+  "[`metacognition`](../" + SK + ") §Fluency"),
+ (".agent/rules/scope-from-goal-before-approach.md", "`directives/metacognition.md` §Two Modes",
+  "the `metacognition` skill §Two Modes"),
+ (".agent/skills/references/operating-procedure-skills.md",
+  "The practice itself is `.agent/directives/metacognition.md`; the skill is the door to it.",
+  "The practice\nitself is the skill's own text."),
+ (".agent/skills/references/operating-procedure-skills.md",
+  "| `reason` | directive `metacognition`, `principles`;", "| `reason` | directive `principles`; skill `metacognition`;"),
+ ("docs/foundation/agentic-engineering-system.md", "[metacognition](../../.agent/directives/metacognition.md)",
+  "[metacognition](../../.agent/" + SK + ")"),
+]
+bad = 0
+for path, old, new in E:
+    t = open(path).read()
+    pat = old[3:] if old.startswith("re:") else r"\s+".join(re.escape(p) for p in old.split())
+    n = len(re.findall(pat, t))
+    if n != 1:
+        print("PROBLEM", path, n, old[:60]); bad += 1; continue
+    open(path, "w").write(re.sub(pat, lambda _m: new, t, count=1))
+print(len(E), "edits,", bad, "problems"); sys.exit(1 if bad else 0)

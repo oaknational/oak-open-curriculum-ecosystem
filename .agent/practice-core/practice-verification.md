@@ -43,7 +43,7 @@ After creating all files, validate:
 5. Every agent's reading requirements point to files that exist.
 6. `AGENTS.md` links to `AGENT.md`, which links to `principles.md` and
    `testing-strategy.md`.
-7. The `start-right-team` skill, or the grounding it reads, references all foundation
+7. The `start-right` skill references all foundation
    documents and the collaboration-state consultation surfaces used before mutation.
 8. The field-notes rule points to a field-notes skill that exists.
 9. **Canonical quality gates** (per PDR-008 as amended) are wired
@@ -93,7 +93,7 @@ consolidation, and transplantation close.
   provides the one permitted Core → local external link; all its
   links resolve.
 - **Start-flow skills**: canonical session-start workflows exist
-  (typically `start-right-team`, `start-right-thorough`) with
+  (typically `start-right`) with
   platform adapters per PDR-009.
 - **Collaboration-state consultation**: host-local operational state
   exists for Practice-owned coordination concepts: shared log entries,
@@ -165,7 +165,7 @@ After the Bootstrap Checklist passes, run this intent-level verification.
 Structure alone does not guarantee a working Practice — shallow artefacts
 look correct but fail silently. This check is mandatory, not optional.
 
-1. **Metacognition verification** — read the metacognition directive. It
+1. **Metacognition verification** — read the metacognition skill. It
    must contain explicitly named layers (thoughts, reflections, insights),
    an affective break, and a grounding anchor. If any are missing, the
    directive has been reduced to a planning template — rewrite it from
@@ -182,10 +182,10 @@ look correct but fail silently. This check is mandatory, not optional.
    verify a corresponding adapter exists in each configured platform
    directory. Missing adapters mean rules do not fire on that platform.
    Record gaps in the surface matrix if one exists.
-5. **Self-reflection** — run the metacognition directive on the
+5. **Self-reflection** — run the metacognition skill on the
    integration itself. If it produces genuine insights, the integration
    is likely healthy. If it produces a summary of steps taken, the
-   metacognition directive is probably broken (return to step 1).
+   metacognition skill is probably broken (return to step 1).
 6. **Continuity-host existence** — if `checkpoint` or
    start-right references a continuity surface, that surface must exist.
    Doctrine without a host surface is not operational continuity.

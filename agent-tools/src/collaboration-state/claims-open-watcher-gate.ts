@@ -129,7 +129,7 @@ export function assertNotBlindWithOtherAgents(input: {
     err(
       new Error(
         `refusing to open a claim while blind to comms: ${input.watcherVerdict.reason}. Other agents ` +
-          `are live in the registry; arm the all-channels comms watcher as start-right-team move 1 ` +
+          `are live in the registry; arm the all-channels comms watcher as start-right's team bootstrap move 1 ` +
           `first (see .agent/rules/comms-all-channels-watcher.md).`,
       ),
     ),

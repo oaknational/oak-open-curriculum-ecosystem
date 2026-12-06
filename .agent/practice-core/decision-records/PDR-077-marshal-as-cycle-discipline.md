@@ -308,8 +308,8 @@ throughput is still materially higher than the single-role baseline.
 
 1. **No SKILL amendment yet encodes the Commit Marshal as a
    gate-singleton-bearing seat distinct from coordinator with
-   two-moments role-transition** in `start-right-team` SKILL §Closeout
-   Contract or §Roster Discipline. The amendment is required to make
+   two-moments role-transition** in `start-right` SKILL §Closeout
+   Contract (`references/closeout.md`) or §Roster Discipline. The amendment is required to make
    the role-class discoverable to future sessions; SKILL surfaces
    already reference "marshal" in three places but without the
    gate-singleton + two-moments encoding that distinguishes the seat
@@ -469,7 +469,7 @@ falsification signal, not a null result.
 
 **Proposed → Accepted**: multi-session validation of the empirical
 shape across at least two further sessions, plus the SKILL amendment
-landing in `start-right-team` SKILL §Closeout Contract or §Roster
+landing in `start-right` SKILL §Closeout Contract (`references/closeout.md`) or §Roster
 Discipline, plus resolution of at least Open Questions 2, 3, and 4
 (routing-default, auto-rebalance protocol, gate-singleton
 enforcement).

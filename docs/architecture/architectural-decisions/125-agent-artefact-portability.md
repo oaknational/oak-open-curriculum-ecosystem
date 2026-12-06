@@ -2,6 +2,10 @@
 
 **Status**: Accepted
 **Date**: 2026-03-04
+**Amended**: 2026-12-06 — the Skills Structure Contract's naming clause: modes of one
+skill are reference files under it, not sibling skills. Owner-directed; see the 2026-12-06
+amendment below.
+
 **Amended**: 2026-12-04 — the Practice supports Claude Code and Codex explicitly, and
 other standards-compliant agent harnesses through `.agents/skills/`. The adapter surfaces
 are `.claude/`, `.codex/` and `.agents/`; the entry points are `CLAUDE.md`, `AGENTS.md`,
@@ -347,7 +351,7 @@ guidance lives in the canonical rule or the surface it points at.
 
 1. **One skill, one owner directory**: each skill is rooted at one of the three ratified depths — `.agent/skills/<skill-id>/`, `.agent/skills/<concern>/<skill-id>/`, or `.agent/skills/<concern>/<domain>/<skill-id>/` (owner-ruled 2026-08-10; the tree closes at three tiers; `skill-tree-walk.ts` is the topology SSOT; adapter surfaces stay flat).
 2. **Canonical filename**: the canonical body is named `SKILL-CANONICAL.md` — non-discoverable by every documented vendor scanner. Discovery filenames (`SKILL.md`) appear only in adapter directories.
-3. **Stable naming**: sibling modes use explicit IDs (`start-right-team`, `start-right-thorough`).
+3. **Stable naming**: a skill's ID is explicit and stable. Modes of one skill are reference files under it, not sibling skills (`start-right`, with `references/thorough.md`).
 4. **Supporting files**: optional `references/`, `scripts/`, `assets/` directories under canonical, copied into both adapter trees by the generator: bytewise, except that a markdown file's relative links are re-pointed so each still names its file from the adapter's directory.
 5. **Practice vs Vendor**: every canonical skill under `.agent/skills/` is Oak-authored and Practice-governed. Third-party skills never become canonicals — they are Vendor-class, managed by the external skills machinery, and invisible to our projection tooling and permission census (see §Skill classes and validation jurisdiction).
 6. **Adapter surfaces**: exactly two — `.agents/skills/` (cross-tool alias, read by Codex, Copilot CLI and other standards-compliant agent harnesses) and `.claude/skills/` (Claude Code only). No other skill adapter surfaces are emitted.
@@ -763,7 +767,7 @@ follows the existing canonical-first boundary:
 - native startup supplies context and creates no shared coordination state; any
   working session, quick-start included, still registers a bounded active claim
   before its first edit under the always-loaded registration rule, and
-  `oak-start-right-team` is the deliberate boundary for continuous team
+  `oak-start-right` is the deliberate boundary for continuous team
   participation — heartbeat emission, the all-channels watcher, and the
   handoff/retirement lifecycle.
 
@@ -912,6 +916,16 @@ Two limits are part of the decision:
   levels below it, is refused by the generator and the drift check. A deeper one is not
   inspected, as at any fourth level of the tree. The portability and skill-form
   validators do not read such a file and leave the refusal to the generator.
+
+### 2026-12-06 — Modes of one skill are its references
+
+Clause 3 of the Skills Structure Contract read "sibling modes use explicit IDs
+(`start-right-team`, `start-right-thorough`)". The owner ruled on 2026-12-04 that the
+session-start skills become "One skill, cases in references", and the two siblings and the
+grounding they shared are now the one skill `start-right`. The clause now says what that
+ruling makes general: a skill's ID is explicit and stable, and a mode of a skill is a
+reference file under it. A skill that declares its modes does so in `metadata.modes`, which
+`validate-skill-form` reads.
 
 ### 2026-12-04 — Practice platforms: Claude Code and Codex, and other standards-compliant harnesses
 

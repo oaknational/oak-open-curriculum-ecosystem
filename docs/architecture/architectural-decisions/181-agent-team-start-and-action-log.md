@@ -16,7 +16,7 @@ continuity and handoff surfaces.
 Decisions 1–3 are operational at acceptance time:
 
 - **Decision 1** (`start-right-team` skill): canonical at
-  [`.agent/skills/start-right-team/SKILL-CANONICAL.md`](../../../.agent/skills/start-right-team/SKILL-CANONICAL.md)
+  `.agent/skills/start-right-team/SKILL-CANONICAL.md`
   with platform adapters under `.agents/skills/oak-start-right-team/SKILL.md`
   and `.claude/skills/start-right-team/SKILL.md`. Landed at commit
   `bfa26e01`.
@@ -59,6 +59,18 @@ shared grounding, arms no comms watcher or heartbeat, and suspends the other
 steps that serve a peer; a seat tests whether it is solo before and after it
 records its claim. `start-right-thorough` stays, alone for a solo session and added to the
 team skill for a coordinated one. Decision 1 below stands as written.
+
+## Amendment (2026-12-06): one skill
+
+`start-right-team`, `start-right-thorough` and the grounding both read are now
+one skill, [`start-right`](../../../.agent/skills/start-right/SKILL-CANONICAL.md).
+Its core is the grounding every session reads; the solo mode, the team
+bootstrap and the thorough start are reference files the core routes to. The
+owner ruled it on 2026-12-04: "One skill, cases in references". This
+supersedes the 2026-12-02 amendment's sentence that `start-right-thorough`
+stays as a skill: a thorough start is now a reference of the one skill. The
+text above and below keeps the names and paths it was written with; none of
+those files exists now. The decisions below stand.
 
 ## Context
 

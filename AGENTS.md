@@ -23,7 +23,7 @@ is spent, items on code unchanged since your last review are observations, not f
 
 ## Codex team-session alert bootstrap
 
-For coordinated Codex work, load `$oak-start-right-team` before claiming and
+For coordinated Codex work, load `$oak-start-right` before claiming and
 keep the root watcher live. Then follow the Codex relay procedure at
 `.agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay`.
 The relay is an ACTIVE-TURN ALERT, not idle wake: `collaboration.send_message`

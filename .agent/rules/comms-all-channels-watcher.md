@@ -30,7 +30,7 @@ work resumes, another seat is known to have joined, or the owner asks.
 
 ## Trigger
 
-A team session is bootstrapping (`start-right-team` SKILL First Moves move
+A team session is bootstrapping (`start-right` SKILL First Moves (`references/team-bootstrap.md`) move
 `1`) or an existing team session is being rejoined after compaction or
 handoff. This rule fires before any other team-bootstrap move — before
 heartbeat cron, before team-start broadcast, before any source claim.
@@ -590,7 +590,7 @@ team-bootstrap move so the same gap cannot recur.
 
 ## Why a Rule, Not a SKILL Clause
 
-This rule was extracted from `start-right-team` SKILL §0 because the
+This rule was extracted from `start-right` SKILL §0 because the
 all-channels watcher discipline is a discrete operational invariant with
 a single Trigger (team session bootstrap) and a single Action
 (persistent watcher running). The SKILL retains a thin-pointer paragraph
@@ -608,7 +608,7 @@ naming the rule; the substance lives here for two reasons:
 
 ## Related Surfaces
 
-- [`start-right-team` SKILL First Moves move 1](../skills/start-right-team/SKILL-CANONICAL.md)
+- [`start-right` SKILL First Moves move 1](../skills/start-right/references/team-bootstrap.md#first-moves-ordered-non-negotiable)
   — the thin-pointer host that names this rule's firing moment. The First
   Moves entry IS the trigger surface; removing it would make this rule
   unreachable from session bootstrap.
@@ -708,7 +708,7 @@ wrong. Check these before trusting a quiet channel:
   delivery-liveness, and notification-liveness are three separate checks.
   On a platform whose primitive cannot wake the harness (e.g. Copilot CLI
   1.0.75 detached Bash output), apply the
-  [`start-right-team` periodic comms cadence](../skills/start-right-team/SKILL-CANONICAL.md#5-maintain-the-team-cadence)
+  [`start-right` periodic comms cadence](../skills/start-right/references/team-cadence.md#5-maintain-the-team-cadence)
   with a separate harness-absorption cursor; the portable acceptance test
   belongs in
   [`comms-watch-mechanism`](../reference/comms-watch-mechanism.md).

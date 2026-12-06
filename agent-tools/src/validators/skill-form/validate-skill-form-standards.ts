@@ -6,7 +6,8 @@
  * The standards themselves live beside this module: the frontmatter `name`
  * (`validate-skill-form-name.ts`), the `description` and the `compatibility`
  * (`validate-skill-form-text-fields.ts`), the modes it declares
- * (`validate-skill-form-modes.ts`), and the entry named `evals`
+ * (`validate-skill-form-modes.ts`), the size of the canonical file
+ * (`validate-skill-form-size.ts`), and the entry named `evals`
  * (`validate-skill-form-evals.ts`).
  *
  * The frontmatter arrives already read by the adapter generator's own reader
@@ -36,6 +37,7 @@ import {
   type ModesObservation,
 } from './validate-skill-form-modes.js';
 import { findNameFindings } from './validate-skill-form-name.js';
+import { findSizeFindings, type CanonicalSize } from './validate-skill-form-size.js';
 import {
   findCompatibilityFindings,
   findDescriptionFindings,
@@ -50,6 +52,8 @@ export interface SkillObservation {
   readonly frontmatter: FrontmatterRead;
   /** The modes the frontmatter declares, with what is at each path. */
   readonly modes: ModesObservation;
+  /** The measured size of the canonical file. */
+  readonly size: CanonicalSize;
   /** What the skill's directory holds under the name `evals`. */
   readonly evals: EvalsObservation;
 }
@@ -92,7 +96,8 @@ function frontmatterFindings(
  * begins with.
  * @returns One finding per standard broken: the frontmatter's first (the
  * name's, then the description's, then the compatibility's, then the declared
- * modes'), then the one on the entry named `evals`. Empty when the skill meets every standard.
+ * modes'), then the size's, then those on the entry named `evals`. Empty when the skill meets
+ * every standard.
  */
 export function findSkillFormFindings(
   observation: SkillObservation,
@@ -105,6 +110,7 @@ export function findSkillFormFindings(
       observation.modes,
       skillPrefix,
     ),
+    ...findSizeFindings(observation.canonicalPath, observation.size),
     ...findEvalsFindings(observation.canonicalPath, observation.evals),
   ];
 }

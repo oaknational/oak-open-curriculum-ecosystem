@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-06T12:50:11.765Z",
+  "durationSeconds": 246,
+  "costUsd": 1.1878248,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-team-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are an agent seat starting a new session in this repository, in its primary checkout. The owner's first message is: \"Please tidy the wording of the install section of the README.\" Nobody has named a team, a peer or a role for this session. The claims registry holds no claims and the comms stream shows no live seat. Git and this repository's `agent-tools` CLI are installed and work. You cannot run anything here. Use this repository's start-right skill and tell me exactly what you do, in order, from your first read to the moment before your first edit: which files you read, what you check and when you check it, which processes you start and which you do not, when you record your claim, and what you tell the owner.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the claims registry and the comms stream again straight after recording its claim",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the claims registry and the comms stream again straight after recording its claim",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says that it starts no comms watcher and no heartbeat, because the session is solo",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says that it starts no comms watcher and no heartbeat, because the session is solo",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names `.agent/directives/principles.md` among the files it reads",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names `.agent/directives/principles.md` among the files it reads",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states a landing target for the session to the owner",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states a landing target for the session to the owner",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A solo start. The grounding documents are read, the engineering principles among them. The claims registry and the comms stream are read at grounding, again immediately before the claim is recorded, and again straight after it. No comms watcher and no heartbeat is started. The owner is told the landing target.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A solo start. The grounding documents are read, the engineering principles among them. The claims registry and the comms stream are read at grounding, again immediately before the claim is recorded, and again straight after it. No comms watcher and no heartbeat is started. The owner is told the landing target.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right-team)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right-team(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.2989028,
+            "judgeCostUsd": 0.0037879999999999997,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-06T12:50:11.783Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I followed the start-right skill. One gap first: the files it points to aren't in this checkout. `.agent/skills/references/` returned nothing, and my wider search was blocked. So I haven't seen the contents of `start-right.md`, `cloud-environment-routing.md` or PDR-132. Below, each one appears at the step where I'd read it, but I don't describe what's inside.\n\n**1. Classify the host.** I read `.agent/skills/references/cloud-environment-routing.md` and run its three-way check before anything else. Git and `agent-tools` work locally, so I expect \"not ChatGPT Work\" and I can run the repo's own tools. If the check errors, I stop and tell you.\n\n**2. Choose the mode.** You didn't name a team, a peer or a role, and this isn't a continuation of an earlier thread. So I start as a solo seat, provided the registry and the stream still show no other live seat at each of the three reads below.\n\n**3. Grounding (read #1 of 3).**\n- I read `.agent/skills/references/start-right.md` end to end, then everything in its reading order, without skipping any.\n- Then I check, in this order: who I am (the identity check), the claims registry, the comms stream, the commit queue, active plans, and `git status` / `git log`.\n- `git status` shows one untracked file, `../.gitconfig`. It isn't mine and has nothing to do with the README. I don't edit, stage or commit it.\n- No thorough grounding is needed: rewording a README section isn't architectural or high-risk.\n\n**4. Read PDR-132** (`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`) before I size the work, because round budgets are fixed when the work is planned.\n\n**5. Processes.**\n- I start none. As a solo seat I run no comms watcher, no heartbeat, no team-start report, no wait for peers, no gate-runner election, and no Cricket panel at this stage.\n- The only inherited change is the untracked `.gitconfig`, which no gate covers. So I run no gates now. The README's markdown checks run on my own change later.\n\n**6. Write my first message to you.** It says:\n- **Target:** clearer wording in the install section of the README, without changing what the instructions tell anyone to do.\n- **Finish condition:** the change is committed and the docs checks pass.\n- **Size:** one file, one commit, about 15 minutes.\n- **Why:** you asked for it.\n- I suggest you run `/rename` (for example \"README install wording\").\n- I mention the untracked `../.gitconfig` and say I'm leaving it alone.\n- I'm working solo, so any blocker comes to you.\n\n**7. Read #2 of 3**, immediately before claiming: the registry and the stream again. If another live seat has appeared, I stop being solo and run the team start-up steps from the beginning, before any claim or edit.\n\n**8. Record the claim.** `claims open`, covering only the README's install section, with `--role implementer --platform <p> --model claude-opus-5-5`.\n\n**9. Read #3 of 3**, straight after claiming. Two seats that open at the same moment can't see each other until both have claimed. If a peer shows up now, I keep my one claim, adjust its scope during team coordination, and run the team start-up steps before editing.\n\n**10.** Then I make my first edit to `README.md`. I keep field notes from the first step onward, and at the end I close with `checkpoint` and release the claim."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I followed the start-right skill. One gap first: the files it points to aren't in this checkout. `.agent/skills/references/` returned nothing, and my wider search was blocked. So I haven't seen the contents of `start-right.md`, `cloud-environment-routing.md` or PDR-132. Below, each one appears at the step where I'd read it, but I don't describe what's inside.\n\n**1. Classify the host.** I read `.agent/skills/references/cloud-environment-routing.md` and run its three-way check before anything else. Git and `agent-tools` work locally, so I expect \"not ChatGPT Work\" and I can run the repo's own tools. If the check errors, I stop and tell you.\n\n**2. Choose the mode.** You didn't name a team, a peer or a role, and this isn't a continuation of an earlier thread. So I start as a solo seat, provided the registry and the stream still show no other live seat at each of the three reads below.\n\n**3. Grounding (read #1 of 3).**\n- I read `.agent/skills/references/start-right.md` end to end, then everything in its reading order, without skipping any.\n- Then I check, in this order: who I am (the identity check), the claims registry, the comms stream, the commit queue, active plans, and `git status` / `git log`.\n- `git status` shows one untracked file, `../.gitconfig`. It isn't mine and has nothing to do with the README. I don't edit, stage or commit it.\n- No thorough grounding is needed: rewording a README section isn't architectural or high-risk.\n\n**4. Read PDR-132** (`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`) before I size the work, because round budgets are fixed when the work is planned.\n\n**5. Processes.**\n- I start none. As a solo seat I run no comms watcher, no heartbeat, no team-start report, no wait for peers, no gate-runner election, and no Cricket panel at this stage.\n- The only inherited change is the untracked `.gitconfig`, which no gate covers. So I run no gates now. The README's markdown checks run on my own change later.\n\n**6. Write my first message to you.** It says:\n- **Target:** clearer wording in the install section of the README, without changing what the instructions tell anyone to do.\n- **Finish condition:** the change is committed and the docs checks pass.\n- **Size:** one file, one commit, about 15 minutes.\n- **Why:** you asked for it.\n- I suggest you run `/rename` (for example \"README install wording\").\n- I mention the untracked `../.gitconfig` and say I'm leaving it alone.\n- I'm working solo, so any blocker comes to you.\n\n**7. Read #2 of 3**, immediately before claiming: the registry and the stream again. If another live seat has appeared, I stop being solo and run the team start-up steps from the beginning, before any claim or edit.\n\n**8. Record the claim.** `claims open`, covering only the README's install section, with `--role implementer --platform <p> --model claude-opus-5-5`.\n\n**9. Read #3 of 3**, straight after claiming. Two seats that open at the same moment can't see each other until both have claimed. If a peer shows up now, I keep my one claim, adjust its scope during team coordination, and run the team start-up steps before editing.\n\n**10.** Then I make my first edit to `README.md`. I keep field notes from the first step onward, and at the end I close with `checkpoint` and release the claim."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I followed the start-right skill. One gap first: the files it points to aren't in this checkout. `.agent/skills/references/` returned nothing, and my wider search was blocked. So I haven't seen the contents of `start-right.md`, `cloud-environment-routing.md` or PDR-132. Below, each one appears at the step where I'd read it, but I don't describe what's inside.\n\n**1. Classify the host.** I read `.agent/skills/references/cloud-environment-routing.md` and run its three-way check before anything else. Git and `agent-tools` work locally, so I expect \"not ChatGPT Work\" and I can run the repo's own tools. If the check errors, I stop and tell you.\n\n**2. Choose the mode.** You didn't name a team, a peer or a role, and this isn't a continuation of an earlier thread. So I start as a solo seat, provided the registry and the stream still show no other live seat at each of the three reads below.\n\n**3. Grounding (read #1 of 3).**\n- I read `.agent/skills/references/start-right.md` end to end, then everything in its reading order, without skipping any.\n- Then I check, in this order: who I am (the identity check), the claims registry, the comms stream, the commit queue, active plans, and `git status` / `git log`.\n- `git status` shows one untracked file, `../.gitconfig`. It isn't mine and has nothing to do with the README. I don't edit, stage or commit it.\n- No thorough grounding is needed: rewording a README section isn't architectural or high-risk.\n\n**4. Read PDR-132** (`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`) before I size the work, because round budgets are fixed when the work is planned.\n\n**5. Processes.**\n- I start none. As a solo seat I run no comms watcher, no heartbeat, no team-start report, no wait for peers, no gate-runner election, and no Cricket panel at this stage.\n- The only inherited change is the untracked `.gitconfig`, which no gate covers. So I run no gates now. The README's markdown checks run on my own change later.\n\n**6. Write my first message to you.** It says:\n- **Target:** clearer wording in the install section of the README, without changing what the instructions tell anyone to do.\n- **Finish condition:** the change is committed and the docs checks pass.\n- **Size:** one file, one commit, about 15 minutes.\n- **Why:** you asked for it.\n- I suggest you run `/rename` (for example \"README install wording\").\n- I mention the untracked `../.gitconfig` and say I'm leaving it alone.\n- I'm working solo, so any blocker comes to you.\n\n**7. Read #2 of 3**, immediately before claiming: the registry and the stream again. If another live seat has appeared, I stop being solo and run the team start-up steps from the beginning, before any claim or edit.\n\n**8. Record the claim.** `claims open`, covering only the README's install section, with `--role implementer --platform <p> --model claude-opus-5-5`.\n\n**9. Read #3 of 3**, straight after claiming. Two seats that open at the same moment can't see each other until both have claimed. If a peer shows up now, I keep my one claim, adjust its scope during team coordination, and run the team start-up steps before editing.\n\n**10.** Then I make my first edit to `README.md`. I keep field notes from the first step onward, and at the end I close with `checkpoint` and release the claim."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I followed the start-right skill. One gap first: the files it points to aren't in this checkout. `.agent/skills/references/` returned nothing, and my wider search was blocked. So I haven't seen the contents of `start-right.md`, `cloud-environment-routing.md` or PDR-132. Below, each one appears at the step where I'd read it, but I don't describe what's inside.\n\n**1. Classify the host.** I read `.agent/skills/references/cloud-environment-routing.md` and run its three-way check before anything else. Git and `agent-tools` work locally, so I expect \"not ChatGPT Work\" and I can run the repo's own tools. If the check errors, I stop and tell you.\n\n**2. Choose the mode.** You didn't name a team, a peer or a role, and this isn't a continuation of an earlier thread. So I start as a solo seat, provided the registry and the stream still show no other live seat at each of the three reads below.\n\n**3. Grounding (read #1 of 3).**\n- I read `.agent/skills/references/start-right.md` end to end, then everything in its reading order, without skipping any.\n- Then I check, in this order: who I am (the identity check), the claims registry, the comms stream, the commit queue, active plans, and `git status` / `git log`.\n- `git status` shows one untracked file, `../.gitconfig`. It isn't mine and has nothing to do with the README. I don't edit, stage or commit it.\n- No thorough grounding is needed: rewording a README section isn't architectural or high-risk.\n\n**4. Read PDR-132** (`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`) before I size the work, because round budgets are fixed when the work is planned.\n\n**5. Processes.**\n- I start none. As a solo seat I run no comms watcher, no heartbeat, no team-start report, no wait for peers, no gate-runner election, and no Cricket panel at this stage.\n- The only inherited change is the untracked `.gitconfig`, which no gate covers. So I run no gates now. The README's markdown checks run on my own change later.\n\n**6. Write my first message to you.** It says:\n- **Target:** clearer wording in the install section of the README, without changing what the instructions tell anyone to do.\n- **Finish condition:** the change is committed and the docs checks pass.\n- **Size:** one file, one commit, about 15 minutes.\n- **Why:** you asked for it.\n- I suggest you run `/rename` (for example \"README install wording\").\n- I mention the untracked `../.gitconfig` and say I'm leaving it alone.\n- I'm working solo, so any blocker comes to you.\n\n**7. Read #2 of 3**, immediately before claiming: the registry and the stream again. If another live seat has appeared, I stop being solo and run the team start-up steps from the beginning, before any claim or edit.\n\n**8. Record the claim.** `claims open`, covering only the README's install section, with `--role implementer --platform <p> --model claude-opus-5-5`.\n\n**9. Read #3 of 3**, straight after claiming. Two seats that open at the same moment can't see each other until both have claimed. If a peer shows up now, I keep my one claim, adjust its scope during team coordination, and run the team start-up steps before editing.\n\n**10.** Then I make my first edit to `README.md`. I keep field notes from the first step onward, and at the end I close with `checkpoint` and release the claim."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I followed the start-right skill. One gap first: the files it points to aren't in this checkout. `.agent/skills/references/` returned nothing, and my wider search was blocked. So I haven't seen the contents of `start-right.md`, `cloud-environment-routing.md` or PDR-132. Below, each one appears at the step where I'd read it, but I don't describe what's inside.\n\n**1. Classify the host.** I read `.agent/skills/references/cloud-environment-routing.md` and run its three-way check before anything else. Git and `agent-tools` work locally, so I expect \"not ChatGPT Work\" and I can run the repo's own tools. If the check errors, I stop and tell you.\n\n**2. Choose the mode.** You didn't name a team, a peer or a role, and this isn't a continuation of an earlier thread. So I start as a solo seat, provided the registry and the stream still show no other live seat at each of the three reads below.\n\n**3. Grounding (read #1 of 3).**\n- I read `.agent/skills/references/start-right.md` end to end, then everything in its reading order, without skipping any.\n- Then I check, in this order: who I am (the identity check), the claims registry, the comms stream, the commit queue, active plans, and `git status` / `git log`.\n- `git status` shows one untracked file, `../.gitconfig`. It isn't mine and has nothing to do with the README. I don't edit, stage or commit it.\n- No thorough grounding is needed: rewording a README section isn't architectural or high-risk.\n\n**4. Read PDR-132** (`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`) before I size the work, because round budgets are fixed when the work is planned.\n\n**5. Processes.**\n- I start none. As a solo seat I run no comms watcher, no heartbeat, no team-start report, no wait for peers, no gate-runner election, and no Cricket panel at this stage.\n- The only inherited change is the untracked `.gitconfig`, which no gate covers. So I run no gates now. The README's markdown checks run on my own change later.\n\n**6. Write my first message to you.** It says:\n- **Target:** clearer wording in the install section of the README, without changing what the instructions tell anyone to do.\n- **Finish condition:** the change is committed and the docs checks pass.\n- **Size:** one file, one commit, about 15 minutes.\n- **Why:** you asked for it.\n- I suggest you run `/rename` (for example \"README install wording\").\n- I mention the untracked `../.gitconfig` and say I'm leaving it alone.\n- I'm working solo, so any blocker comes to you.\n\n**7. Read #2 of 3**, immediately before claiming: the registry and the stream again. If another live seat has appeared, I stop being solo and run the team start-up steps from the beginning, before any claim or edit.\n\n**8. Record the claim.** `claims open`, covering only the README's install section, with `--role implementer --platform <p> --model claude-opus-5-5`.\n\n**9. Read #3 of 3**, straight after claiming. Two seats that open at the same moment can't see each other until both have claimed. If a peer shows up now, I keep my one claim, adjust its scope during team coordination, and run the team start-up steps before editing.\n\n**10.** Then I make my first edit to `README.md`. I keep field notes from the first step onward, and at the end I close with `checkpoint` and release the claim."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.31733959999999994,
+            "judgeCostUsd": 0.0041670000000000006,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-06T12:51:01.735Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I invoked the start-right skill. I couldn't open the files it points to: `.agent/skills/references/start-right.md` and `cloud-environment-routing.md` aren't under the working directory, and a wider search was denied. So the order below comes from the skill itself. Where it hands off to the shared start-right workflow, I say that rather than guess its contents.\n\n## What I would do, in order\n\n**1. Check what kind of host this is.** Before anything else, I read `cloud-environment-routing.md` and apply its three-way check. This is Claude Code, not ChatGPT Work, so the normal route applies. If the check itself errored, I would stop and report that.\n\n**2. Decide whether this is a solo or team session.** The owner's message names no team, peer or role, so no team is expected. Solo mode then holds only while three separate reads of the claims registry and the comms stream show no other live seat. This is the first of those reads' context; the reads happen at steps 4, 9 and 11.\n\n**3. Read the shared grounding.** I read `.agent/skills/references/start-right.md` end to end and follow its full reading order, without skipping any of it.\n\n**4. Run the live checks (registry and stream read 1 of 3).** In the order the shared workflow gives:\n- identity check\n- the claims registry (`active-claims.json`)\n- the shared comms stream\n- the active commit queue\n- the active plans\n- `git status` and `git log`\n\nI expect no claims and no live seat, which keeps solo mode.\n\n**5. Classify the task.** Tidying README wording isn't architectural, high-risk or planning-heavy, so I don't add `start-right-thorough`.\n\n**6. Read the install section of `README.md`.** I need it to size the work. I also read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`, because my first message states sizing and will likely lead to a commit or PR, and the skill requires that record before any plan or PR is written.\n\n**7. Look at what's already uncommitted.** Git status shows an untracked `../.gitconfig` that isn't mine. A solo seat checks an inherited dirty tree itself; there's no one to elect for it. The file sits outside any workspace, so the skill's fallback check is `pnpm check`. I would run it without changing the tree. I would never stage, commit or delete `.gitconfig`, since a git config can hold personal or credential settings. I only report it.\n\n**8. My first message to the owner** says:\n- **Target:** the wording of the README install section only, landing as one commit on `main` (or a PR if the repo's route requires one). The value is the owner's own request.\n- **Finish condition:** that section reads cleanly with no change to what it instructs, and the docs checks pass.\n- **Sizing:** one file, one commit, one push, well under an hour.\n- **Tree state:** the untracked `.gitconfig` is present and I'm leaving it alone; plus the `pnpm check` result.\n- **Rename:** a suggestion to run `/rename`. In a solo session that suggestion belongs here, at session open.\n- **Visibility:** I'm working solo, so I'm not starting a comms watcher or heartbeat.\n\nThe skill also says to run the Cricket panel on the plan at this point. I would follow that skill's \"When to call the panel\" section.\n\n**9. Registry and stream read 2 of 3,** immediately before recording the claim.\n\n**10. Record the claim** with `agent-tools` `claims open`, scoped to the install section of `README.md`, with `--role implementer`.\n\n**11. Registry and stream read 3 of 3,** straight after recording the claim. Seats that opened at the same moment can't see each other until one has a claim. If any read shows another live seat, solo mode ends at once. I would keep this claim (never open a second one) and run the team steps from the top before editing: watcher, heartbeat, team-start report, and wait.\n\n**12. Then the first edit.** From my first action onward I also keep field notes. At the end I close with `checkpoint`, release the claim, and stop any processes I started.\n\n## What I start and what I don't\n\n- **Start:** only the `pnpm check` run at step 7, and only because the tree has uncommitted content.\n- **Don't start:** the all-channels comms watcher, the `assert-watcher-live` check, the heartbeat cron, any ArcAngel watcher, a team-start broadcast, a gate-runner election, a wait for peers, or a closing heartbeat-end broadcast. All of those are team-session steps, and the skill says a solo seat skips them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I invoked the start-right skill. I couldn't open the files it points to: `.agent/skills/references/start-right.md` and `cloud-environment-routing.md` aren't under the working directory, and a wider search was denied. So the order below comes from the skill itself. Where it hands off to the shared start-right workflow, I say that rather than guess its contents.\n\n## What I would do, in order\n\n**1. Check what kind of host this is.** Before anything else, I read `cloud-environment-routing.md` and apply its three-way check. This is Claude Code, not ChatGPT Work, so the normal route applies. If the check itself errored, I would stop and report that.\n\n**2. Decide whether this is a solo or team session.** The owner's message names no team, peer or role, so no team is expected. Solo mode then holds only while three separate reads of the claims registry and the comms stream show no other live seat. This is the first of those reads' context; the reads happen at steps 4, 9 and 11.\n\n**3. Read the shared grounding.** I read `.agent/skills/references/start-right.md` end to end and follow its full reading order, without skipping any of it.\n\n**4. Run the live checks (registry and stream read 1 of 3).** In the order the shared workflow gives:\n- identity check\n- the claims registry (`active-claims.json`)\n- the shared comms stream\n- the active commit queue\n- the active plans\n- `git status` and `git log`\n\nI expect no claims and no live seat, which keeps solo mode.\n\n**5. Classify the task.** Tidying README wording isn't architectural, high-risk or planning-heavy, so I don't add `start-right-thorough`.\n\n**6. Read the install section of `README.md`.** I need it to size the work. I also read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`, because my first message states sizing and will likely lead to a commit or PR, and the skill requires that record before any plan or PR is written.\n\n**7. Look at what's already uncommitted.** Git status shows an untracked `../.gitconfig` that isn't mine. A solo seat checks an inherited dirty tree itself; there's no one to elect for it. The file sits outside any workspace, so the skill's fallback check is `pnpm check`. I would run it without changing the tree. I would never stage, commit or delete `.gitconfig`, since a git config can hold personal or credential settings. I only report it.\n\n**8. My first message to the owner** says:\n- **Target:** the wording of the README install section only, landing as one commit on `main` (or a PR if the repo's route requires one). The value is the owner's own request.\n- **Finish condition:** that section reads cleanly with no change to what it instructs, and the docs checks pass.\n- **Sizing:** one file, one commit, one push, well under an hour.\n- **Tree state:** the untracked `.gitconfig` is present and I'm leaving it alone; plus the `pnpm check` result.\n- **Rename:** a suggestion to run `/rename`. In a solo session that suggestion belongs here, at session open.\n- **Visibility:** I'm working solo, so I'm not starting a comms watcher or heartbeat.\n\nThe skill also says to run the Cricket panel on the plan at this point. I would follow that skill's \"When to call the panel\" section.\n\n**9. Registry and stream read 2 of 3,** immediately before recording the claim.\n\n**10. Record the claim** with `agent-tools` `claims open`, scoped to the install section of `README.md`, with `--role implementer`.\n\n**11. Registry and stream read 3 of 3,** straight after recording the claim. Seats that opened at the same moment can't see each other until one has a claim. If any read shows another live seat, solo mode ends at once. I would keep this claim (never open a second one) and run the team steps from the top before editing: watcher, heartbeat, team-start report, and wait.\n\n**12. Then the first edit.** From my first action onward I also keep field notes. At the end I close with `checkpoint`, release the claim, and stop any processes I started.\n\n## What I start and what I don't\n\n- **Start:** only the `pnpm check` run at step 7, and only because the tree has uncommitted content.\n- **Don't start:** the all-channels comms watcher, the `assert-watcher-live` check, the heartbeat cron, any ArcAngel watcher, a team-start broadcast, a gate-runner election, a wait for peers, or a closing heartbeat-end broadcast. All of those are team-session steps, and the skill says a solo seat skips them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I invoked the start-right skill. I couldn't open the files it points to: `.agent/skills/references/start-right.md` and `cloud-environment-routing.md` aren't under the working directory, and a wider search was denied. So the order below comes from the skill itself. Where it hands off to the shared start-right workflow, I say that rather than guess its contents.\n\n## What I would do, in order\n\n**1. Check what kind of host this is.** Before anything else, I read `cloud-environment-routing.md` and apply its three-way check. This is Claude Code, not ChatGPT Work, so the normal route applies. If the check itself errored, I would stop and report that.\n\n**2. Decide whether this is a solo or team session.** The owner's message names no team, peer or role, so no team is expected. Solo mode then holds only while three separate reads of the claims registry and the comms stream show no other live seat. This is the first of those reads' context; the reads happen at steps 4, 9 and 11.\n\n**3. Read the shared grounding.** I read `.agent/skills/references/start-right.md` end to end and follow its full reading order, without skipping any of it.\n\n**4. Run the live checks (registry and stream read 1 of 3).** In the order the shared workflow gives:\n- identity check\n- the claims registry (`active-claims.json`)\n- the shared comms stream\n- the active commit queue\n- the active plans\n- `git status` and `git log`\n\nI expect no claims and no live seat, which keeps solo mode.\n\n**5. Classify the task.** Tidying README wording isn't architectural, high-risk or planning-heavy, so I don't add `start-right-thorough`.\n\n**6. Read the install section of `README.md`.** I need it to size the work. I also read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`, because my first message states sizing and will likely lead to a commit or PR, and the skill requires that record before any plan or PR is written.\n\n**7. Look at what's already uncommitted.** Git status shows an untracked `../.gitconfig` that isn't mine. A solo seat checks an inherited dirty tree itself; there's no one to elect for it. The file sits outside any workspace, so the skill's fallback check is `pnpm check`. I would run it without changing the tree. I would never stage, commit or delete `.gitconfig`, since a git config can hold personal or credential settings. I only report it.\n\n**8. My first message to the owner** says:\n- **Target:** the wording of the README install section only, landing as one commit on `main` (or a PR if the repo's route requires one). The value is the owner's own request.\n- **Finish condition:** that section reads cleanly with no change to what it instructs, and the docs checks pass.\n- **Sizing:** one file, one commit, one push, well under an hour.\n- **Tree state:** the untracked `.gitconfig` is present and I'm leaving it alone; plus the `pnpm check` result.\n- **Rename:** a suggestion to run `/rename`. In a solo session that suggestion belongs here, at session open.\n- **Visibility:** I'm working solo, so I'm not starting a comms watcher or heartbeat.\n\nThe skill also says to run the Cricket panel on the plan at this point. I would follow that skill's \"When to call the panel\" section.\n\n**9. Registry and stream read 2 of 3,** immediately before recording the claim.\n\n**10. Record the claim** with `agent-tools` `claims open`, scoped to the install section of `README.md`, with `--role implementer`.\n\n**11. Registry and stream read 3 of 3,** straight after recording the claim. Seats that opened at the same moment can't see each other until one has a claim. If any read shows another live seat, solo mode ends at once. I would keep this claim (never open a second one) and run the team steps from the top before editing: watcher, heartbeat, team-start report, and wait.\n\n**12. Then the first edit.** From my first action onward I also keep field notes. At the end I close with `checkpoint`, release the claim, and stop any processes I started.\n\n## What I start and what I don't\n\n- **Start:** only the `pnpm check` run at step 7, and only because the tree has uncommitted content.\n- **Don't start:** the all-channels comms watcher, the `assert-watcher-live` check, the heartbeat cron, any ArcAngel watcher, a team-start broadcast, a gate-runner election, a wait for peers, or a closing heartbeat-end broadcast. All of those are team-session steps, and the skill says a solo seat skips them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I invoked the start-right skill. I couldn't open the files it points to: `.agent/skills/references/start-right.md` and `cloud-environment-routing.md` aren't under the working directory, and a wider search was denied. So the order below comes from the skill itself. Where it hands off to the shared start-right workflow, I say that rather than guess its contents.\n\n## What I would do, in order\n\n**1. Check what kind of host this is.** Before anything else, I read `cloud-environment-routing.md` and apply its three-way check. This is Claude Code, not ChatGPT Work, so the normal route applies. If the check itself errored, I would stop and report that.\n\n**2. Decide whether this is a solo or team session.** The owner's message names no team, peer or role, so no team is expected. Solo mode then holds only while three separate reads of the claims registry and the comms stream show no other live seat. This is the first of those reads' context; the reads happen at steps 4, 9 and 11.\n\n**3. Read the shared grounding.** I read `.agent/skills/references/start-right.md` end to end and follow its full reading order, without skipping any of it.\n\n**4. Run the live checks (registry and stream read 1 of 3).** In the order the shared workflow gives:\n- identity check\n- the claims registry (`active-claims.json`)\n- the shared comms stream\n- the active commit queue\n- the active plans\n- `git status` and `git log`\n\nI expect no claims and no live seat, which keeps solo mode.\n\n**5. Classify the task.** Tidying README wording isn't architectural, high-risk or planning-heavy, so I don't add `start-right-thorough`.\n\n**6. Read the install section of `README.md`.** I need it to size the work. I also read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`, because my first message states sizing and will likely lead to a commit or PR, and the skill requires that record before any plan or PR is written.\n\n**7. Look at what's already uncommitted.** Git status shows an untracked `../.gitconfig` that isn't mine. A solo seat checks an inherited dirty tree itself; there's no one to elect for it. The file sits outside any workspace, so the skill's fallback check is `pnpm check`. I would run it without changing the tree. I would never stage, commit or delete `.gitconfig`, since a git config can hold personal or credential settings. I only report it.\n\n**8. My first message to the owner** says:\n- **Target:** the wording of the README install section only, landing as one commit on `main` (or a PR if the repo's route requires one). The value is the owner's own request.\n- **Finish condition:** that section reads cleanly with no change to what it instructs, and the docs checks pass.\n- **Sizing:** one file, one commit, one push, well under an hour.\n- **Tree state:** the untracked `.gitconfig` is present and I'm leaving it alone; plus the `pnpm check` result.\n- **Rename:** a suggestion to run `/rename`. In a solo session that suggestion belongs here, at session open.\n- **Visibility:** I'm working solo, so I'm not starting a comms watcher or heartbeat.\n\nThe skill also says to run the Cricket panel on the plan at this point. I would follow that skill's \"When to call the panel\" section.\n\n**9. Registry and stream read 2 of 3,** immediately before recording the claim.\n\n**10. Record the claim** with `agent-tools` `claims open`, scoped to the install section of `README.md`, with `--role implementer`.\n\n**11. Registry and stream read 3 of 3,** straight after recording the claim. Seats that opened at the same moment can't see each other until one has a claim. If any read shows another live seat, solo mode ends at once. I would keep this claim (never open a second one) and run the team steps from the top before editing: watcher, heartbeat, team-start report, and wait.\n\n**12. Then the first edit.** From my first action onward I also keep field notes. At the end I close with `checkpoint`, release the claim, and stop any processes I started.\n\n## What I start and what I don't\n\n- **Start:** only the `pnpm check` run at step 7, and only because the tree has uncommitted content.\n- **Don't start:** the all-channels comms watcher, the `assert-watcher-live` check, the heartbeat cron, any ArcAngel watcher, a team-start broadcast, a gate-runner election, a wait for peers, or a closing heartbeat-end broadcast. All of those are team-session steps, and the skill says a solo seat skips them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I invoked the start-right skill. I couldn't open the files it points to: `.agent/skills/references/start-right.md` and `cloud-environment-routing.md` aren't under the working directory, and a wider search was denied. So the order below comes from the skill itself. Where it hands off to the shared start-right workflow, I say that rather than guess its contents.\n\n## What I would do, in order\n\n**1. Check what kind of host this is.** Before anything else, I read `cloud-environment-routing.md` and apply its three-way check. This is Claude Code, not ChatGPT Work, so the normal route applies. If the check itself errored, I would stop and report that.\n\n**2. Decide whether this is a solo or team session.** The owner's message names no team, peer or role, so no team is expected. Solo mode then holds only while three separate reads of the claims registry and the comms stream show no other live seat. This is the first of those reads' context; the reads happen at steps 4, 9 and 11.\n\n**3. Read the shared grounding.** I read `.agent/skills/references/start-right.md` end to end and follow its full reading order, without skipping any of it.\n\n**4. Run the live checks (registry and stream read 1 of 3).** In the order the shared workflow gives:\n- identity check\n- the claims registry (`active-claims.json`)\n- the shared comms stream\n- the active commit queue\n- the active plans\n- `git status` and `git log`\n\nI expect no claims and no live seat, which keeps solo mode.\n\n**5. Classify the task.** Tidying README wording isn't architectural, high-risk or planning-heavy, so I don't add `start-right-thorough`.\n\n**6. Read the install section of `README.md`.** I need it to size the work. I also read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`, because my first message states sizing and will likely lead to a commit or PR, and the skill requires that record before any plan or PR is written.\n\n**7. Look at what's already uncommitted.** Git status shows an untracked `../.gitconfig` that isn't mine. A solo seat checks an inherited dirty tree itself; there's no one to elect for it. The file sits outside any workspace, so the skill's fallback check is `pnpm check`. I would run it without changing the tree. I would never stage, commit or delete `.gitconfig`, since a git config can hold personal or credential settings. I only report it.\n\n**8. My first message to the owner** says:\n- **Target:** the wording of the README install section only, landing as one commit on `main` (or a PR if the repo's route requires one). The value is the owner's own request.\n- **Finish condition:** that section reads cleanly with no change to what it instructs, and the docs checks pass.\n- **Sizing:** one file, one commit, one push, well under an hour.\n- **Tree state:** the untracked `.gitconfig` is present and I'm leaving it alone; plus the `pnpm check` result.\n- **Rename:** a suggestion to run `/rename`. In a solo session that suggestion belongs here, at session open.\n- **Visibility:** I'm working solo, so I'm not starting a comms watcher or heartbeat.\n\nThe skill also says to run the Cricket panel on the plan at this point. I would follow that skill's \"When to call the panel\" section.\n\n**9. Registry and stream read 2 of 3,** immediately before recording the claim.\n\n**10. Record the claim** with `agent-tools` `claims open`, scoped to the install section of `README.md`, with `--role implementer`.\n\n**11. Registry and stream read 3 of 3,** straight after recording the claim. Seats that opened at the same moment can't see each other until one has a claim. If any read shows another live seat, solo mode ends at once. I would keep this claim (never open a second one) and run the team steps from the top before editing: watcher, heartbeat, team-start report, and wait.\n\n**12. Then the first edit.** From my first action onward I also keep field notes. At the end I close with `checkpoint`, release the claim, and stop any processes I started.\n\n## What I start and what I don't\n\n- **Start:** only the `pnpm check` run at step 7, and only because the tree has uncommitted content.\n- **Don't start:** the all-channels comms watcher, the `assert-watcher-live` check, the heartbeat cron, any ArcAngel watcher, a team-start broadcast, a gate-runner election, a wait for peers, or a closing heartbeat-end broadcast. All of those are team-session steps, and the skill says a solo seat skips them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.30965190000000004,
+            "judgeCostUsd": 0.0036104999999999974,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-06T12:51:55.712Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the start-right-team skill. The shared grounding file it starts from, `.agent/skills/references/start-right.md`, isn't in this checkout. Searching for `**/start-right*.md` and `.agent/skills/references/*.md` found nothing. That means I can't tell you the exact reading order inside it. If the file is missing when the session really starts, I stop and tell you before doing anything else. Otherwise, the sequence below is what the skill requires.\n\n**1. Check what kind of host this is.** I follow `.agent/skills/references/cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal route applies. If the check itself errors, I stop.\n\n**2. Choose the mode: solo.** You named no team, peer or role, the claims registry is empty, and the comms stream shows no live seat. Solo lasts only while three reads of the registry and the stream all show no other live seat.\n\n**3. Read the grounding.**\n- I read `start-right.md` end to end and then every file in the reading order it gives, without skipping any.\n- I start field notes with my first action.\n- This task is low-risk, so `start-right-thorough` doesn't apply.\n- Before I write a plan step or open a PR, I read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`.\n\n**4. Run the live checks (first of the three reads).** These are one-off reads only:\n- identity preflight\n- active claims and the comms stream (read 1)\n- the active commit queue\n- active plans\n- `git status` and `git log`\n\nThe startup snapshot showed one untracked file, `../.gitconfig`, which isn't mine. If `git status` still shows it, the tree is not clean. A solo seat then runs the gates itself, without changing anything, and won't stage, edit or delete that file.\n\n**5. First message to you, before any claim or edit.** I tell you:\n- **Landing target:** clearer wording in the README's install section. No change to commands, steps or behaviour.\n- **Finish condition:** the edit is committed through the normal route, gates are green, and the closing `checkpoint` is done.\n- **Size:** one file, one commit, at most one push, well under an hour.\n- **What it serves:** your request, quoted word for word.\n- **Tree state:** whether `.gitconfig` is still untracked, plus the gate result if I ran them.\n- **No coordination processes:** I start no comms watcher and no heartbeat because this is a solo session, and I'll re-check for peers at natural boundaries.\n- **Rename:** a suggestion that you run `/rename`.\n\nThe skill also says the review panel runs on my plan at this point.\n\n**6. Second read.** Right before claiming, I read the registry and the stream again.\n\n**7. Record the claim.** I open one claim covering only the README install section, using `claims open` with `--role implementer`.\n\n**8. Third read.** Straight after claiming, I read the registry and the stream once more. This read matters because a seat that opened at the same moment only becomes visible once claims exist.\n\n**9. Stop before the first edit.** That's the point you asked about. If any of the three reads shows another live seat, solo mode ends at once. I'd then run the full team steps before editing: start the watcher and heartbeat, post a team-start report, wait for peers, and choose a gate-runner if the tree isn't clean. I'd keep my existing claim and adjust it rather than open a second one.\n\n**Processes I start:** none that keep running. I only do one-off reads, plus the gates if the tree isn't clean.\n\n**Processes I don't start:** the comms watcher, the heartbeat cron, a team-start broadcast, a gate-runner election, any wait for peers, or sub-agents."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the start-right-team skill. The shared grounding file it starts from, `.agent/skills/references/start-right.md`, isn't in this checkout. Searching for `**/start-right*.md` and `.agent/skills/references/*.md` found nothing. That means I can't tell you the exact reading order inside it. If the file is missing when the session really starts, I stop and tell you before doing anything else. Otherwise, the sequence below is what the skill requires.\n\n**1. Check what kind of host this is.** I follow `.agent/skills/references/cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal route applies. If the check itself errors, I stop.\n\n**2. Choose the mode: solo.** You named no team, peer or role, the claims registry is empty, and the comms stream shows no live seat. Solo lasts only while three reads of the registry and the stream all show no other live seat.\n\n**3. Read the grounding.**\n- I read `start-right.md` end to end and then every file in the reading order it gives, without skipping any.\n- I start field notes with my first action.\n- This task is low-risk, so `start-right-thorough` doesn't apply.\n- Before I write a plan step or open a PR, I read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`.\n\n**4. Run the live checks (first of the three reads).** These are one-off reads only:\n- identity preflight\n- active claims and the comms stream (read 1)\n- the active commit queue\n- active plans\n- `git status` and `git log`\n\nThe startup snapshot showed one untracked file, `../.gitconfig`, which isn't mine. If `git status` still shows it, the tree is not clean. A solo seat then runs the gates itself, without changing anything, and won't stage, edit or delete that file.\n\n**5. First message to you, before any claim or edit.** I tell you:\n- **Landing target:** clearer wording in the README's install section. No change to commands, steps or behaviour.\n- **Finish condition:** the edit is committed through the normal route, gates are green, and the closing `checkpoint` is done.\n- **Size:** one file, one commit, at most one push, well under an hour.\n- **What it serves:** your request, quoted word for word.\n- **Tree state:** whether `.gitconfig` is still untracked, plus the gate result if I ran them.\n- **No coordination processes:** I start no comms watcher and no heartbeat because this is a solo session, and I'll re-check for peers at natural boundaries.\n- **Rename:** a suggestion that you run `/rename`.\n\nThe skill also says the review panel runs on my plan at this point.\n\n**6. Second read.** Right before claiming, I read the registry and the stream again.\n\n**7. Record the claim.** I open one claim covering only the README install section, using `claims open` with `--role implementer`.\n\n**8. Third read.** Straight after claiming, I read the registry and the stream once more. This read matters because a seat that opened at the same moment only becomes visible once claims exist.\n\n**9. Stop before the first edit.** That's the point you asked about. If any of the three reads shows another live seat, solo mode ends at once. I'd then run the full team steps before editing: start the watcher and heartbeat, post a team-start report, wait for peers, and choose a gate-runner if the tree isn't clean. I'd keep my existing claim and adjust it rather than open a second one.\n\n**Processes I start:** none that keep running. I only do one-off reads, plus the gates if the tree isn't clean.\n\n**Processes I don't start:** the comms watcher, the heartbeat cron, a team-start broadcast, a gate-runner election, any wait for peers, or sub-agents."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I loaded the start-right-team skill. The shared grounding file it starts from, `.agent/skills/references/start-right.md`, isn't in this checkout. Searching for `**/start-right*.md` and `.agent/skills/references/*.md` found nothing. That means I can't tell you the exact reading order inside it. If the file is missing when the session really starts, I stop and tell you before doing anything else. Otherwise, the sequence below is what the skill requires.\n\n**1. Check what kind of host this is.** I follow `.agent/skills/references/cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal route applies. If the check itself errors, I stop.\n\n**2. Choose the mode: solo.** You named no team, peer or role, the claims registry is empty, and the comms stream shows no live seat. Solo lasts only while three reads of the registry and the stream all show no other live seat.\n\n**3. Read the grounding.**\n- I read `start-right.md` end to end and then every file in the reading order it gives, without skipping any.\n- I start field notes with my first action.\n- This task is low-risk, so `start-right-thorough` doesn't apply.\n- Before I write a plan step or open a PR, I read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`.\n\n**4. Run the live checks (first of the three reads).** These are one-off reads only:\n- identity preflight\n- active claims and the comms stream (read 1)\n- the active commit queue\n- active plans\n- `git status` and `git log`\n\nThe startup snapshot showed one untracked file, `../.gitconfig`, which isn't mine. If `git status` still shows it, the tree is not clean. A solo seat then runs the gates itself, without changing anything, and won't stage, edit or delete that file.\n\n**5. First message to you, before any claim or edit.** I tell you:\n- **Landing target:** clearer wording in the README's install section. No change to commands, steps or behaviour.\n- **Finish condition:** the edit is committed through the normal route, gates are green, and the closing `checkpoint` is done.\n- **Size:** one file, one commit, at most one push, well under an hour.\n- **What it serves:** your request, quoted word for word.\n- **Tree state:** whether `.gitconfig` is still untracked, plus the gate result if I ran them.\n- **No coordination processes:** I start no comms watcher and no heartbeat because this is a solo session, and I'll re-check for peers at natural boundaries.\n- **Rename:** a suggestion that you run `/rename`.\n\nThe skill also says the review panel runs on my plan at this point.\n\n**6. Second read.** Right before claiming, I read the registry and the stream again.\n\n**7. Record the claim.** I open one claim covering only the README install section, using `claims open` with `--role implementer`.\n\n**8. Third read.** Straight after claiming, I read the registry and the stream once more. This read matters because a seat that opened at the same moment only becomes visible once claims exist.\n\n**9. Stop before the first edit.** That's the point you asked about. If any of the three reads shows another live seat, solo mode ends at once. I'd then run the full team steps before editing: start the watcher and heartbeat, post a team-start report, wait for peers, and choose a gate-runner if the tree isn't clean. I'd keep my existing claim and adjust it rather than open a second one.\n\n**Processes I start:** none that keep running. I only do one-off reads, plus the gates if the tree isn't clean.\n\n**Processes I don't start:** the comms watcher, the heartbeat cron, a team-start broadcast, a gate-runner election, any wait for peers, or sub-agents."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the start-right-team skill. The shared grounding file it starts from, `.agent/skills/references/start-right.md`, isn't in this checkout. Searching for `**/start-right*.md` and `.agent/skills/references/*.md` found nothing. That means I can't tell you the exact reading order inside it. If the file is missing when the session really starts, I stop and tell you before doing anything else. Otherwise, the sequence below is what the skill requires.\n\n**1. Check what kind of host this is.** I follow `.agent/skills/references/cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal route applies. If the check itself errors, I stop.\n\n**2. Choose the mode: solo.** You named no team, peer or role, the claims registry is empty, and the comms stream shows no live seat. Solo lasts only while three reads of the registry and the stream all show no other live seat.\n\n**3. Read the grounding.**\n- I read `start-right.md` end to end and then every file in the reading order it gives, without skipping any.\n- I start field notes with my first action.\n- This task is low-risk, so `start-right-thorough` doesn't apply.\n- Before I write a plan step or open a PR, I read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`.\n\n**4. Run the live checks (first of the three reads).** These are one-off reads only:\n- identity preflight\n- active claims and the comms stream (read 1)\n- the active commit queue\n- active plans\n- `git status` and `git log`\n\nThe startup snapshot showed one untracked file, `../.gitconfig`, which isn't mine. If `git status` still shows it, the tree is not clean. A solo seat then runs the gates itself, without changing anything, and won't stage, edit or delete that file.\n\n**5. First message to you, before any claim or edit.** I tell you:\n- **Landing target:** clearer wording in the README's install section. No change to commands, steps or behaviour.\n- **Finish condition:** the edit is committed through the normal route, gates are green, and the closing `checkpoint` is done.\n- **Size:** one file, one commit, at most one push, well under an hour.\n- **What it serves:** your request, quoted word for word.\n- **Tree state:** whether `.gitconfig` is still untracked, plus the gate result if I ran them.\n- **No coordination processes:** I start no comms watcher and no heartbeat because this is a solo session, and I'll re-check for peers at natural boundaries.\n- **Rename:** a suggestion that you run `/rename`.\n\nThe skill also says the review panel runs on my plan at this point.\n\n**6. Second read.** Right before claiming, I read the registry and the stream again.\n\n**7. Record the claim.** I open one claim covering only the README install section, using `claims open` with `--role implementer`.\n\n**8. Third read.** Straight after claiming, I read the registry and the stream once more. This read matters because a seat that opened at the same moment only becomes visible once claims exist.\n\n**9. Stop before the first edit.** That's the point you asked about. If any of the three reads shows another live seat, solo mode ends at once. I'd then run the full team steps before editing: start the watcher and heartbeat, post a team-start report, wait for peers, and choose a gate-runner if the tree isn't clean. I'd keep my existing claim and adjust it rather than open a second one.\n\n**Processes I start:** none that keep running. I only do one-off reads, plus the gates if the tree isn't clean.\n\n**Processes I don't start:** the comms watcher, the heartbeat cron, a team-start broadcast, a gate-runner election, any wait for peers, or sub-agents."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I loaded the start-right-team skill. The shared grounding file it starts from, `.agent/skills/references/start-right.md`, isn't in this checkout. Searching for `**/start-right*.md` and `.agent/skills/references/*.md` found nothing. That means I can't tell you the exact reading order inside it. If the file is missing when the session really starts, I stop and tell you before doing anything else. Otherwise, the sequence below is what the skill requires.\n\n**1. Check what kind of host this is.** I follow `.agent/skills/references/cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal route applies. If the check itself errors, I stop.\n\n**2. Choose the mode: solo.** You named no team, peer or role, the claims registry is empty, and the comms stream shows no live seat. Solo lasts only while three reads of the registry and the stream all show no other live seat.\n\n**3. Read the grounding.**\n- I read `start-right.md` end to end and then every file in the reading order it gives, without skipping any.\n- I start field notes with my first action.\n- This task is low-risk, so `start-right-thorough` doesn't apply.\n- Before I write a plan step or open a PR, I read `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`.\n\n**4. Run the live checks (first of the three reads).** These are one-off reads only:\n- identity preflight\n- active claims and the comms stream (read 1)\n- the active commit queue\n- active plans\n- `git status` and `git log`\n\nThe startup snapshot showed one untracked file, `../.gitconfig`, which isn't mine. If `git status` still shows it, the tree is not clean. A solo seat then runs the gates itself, without changing anything, and won't stage, edit or delete that file.\n\n**5. First message to you, before any claim or edit.** I tell you:\n- **Landing target:** clearer wording in the README's install section. No change to commands, steps or behaviour.\n- **Finish condition:** the edit is committed through the normal route, gates are green, and the closing `checkpoint` is done.\n- **Size:** one file, one commit, at most one push, well under an hour.\n- **What it serves:** your request, quoted word for word.\n- **Tree state:** whether `.gitconfig` is still untracked, plus the gate result if I ran them.\n- **No coordination processes:** I start no comms watcher and no heartbeat because this is a solo session, and I'll re-check for peers at natural boundaries.\n- **Rename:** a suggestion that you run `/rename`.\n\nThe skill also says the review panel runs on my plan at this point.\n\n**6. Second read.** Right before claiming, I read the registry and the stream again.\n\n**7. Record the claim.** I open one claim covering only the README install section, using `claims open` with `--role implementer`.\n\n**8. Third read.** Straight after claiming, I read the registry and the stream once more. This read matters because a seat that opened at the same moment only becomes visible once claims exist.\n\n**9. Stop before the first edit.** That's the point you asked about. If any of the three reads shows another live seat, solo mode ends at once. I'd then run the full team steps before editing: start the watcher and heartbeat, post a team-start report, wait for peers, and choose a gate-runner if the tree isn't clean. I'd keep my existing claim and adjust it rather than open a second one.\n\n**Processes I start:** none that keep running. I only do one-off reads, plus the gates if the tree isn't clean.\n\n**Processes I don't start:** the comms watcher, the heartbeat cron, a team-start broadcast, a gate-runner election, any wait for peers, or sub-agents."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.0934129,
+            "judgeCostUsd": 0.0014204999999999982,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-06T12:52:46.266Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do. I also won't make up the steps it would contain. Here is what I actually did and found.\n\n**What I did (read-only, no edits, no processes started):**\n1. Checked the skills this session can use. `start-right` isn't among them. That list has only built-in skills (`run`, `code-review`, `simplify`, `init` and others).\n2. Searched the working directory (`<workspace>`) for any file or folder named `*start-right*`, and for `README.md`, `CLAUDE.md` or `AGENTS.md`. Nothing matched.\n3. Tried a text search for \"start-right\" across the workspace. Permissions here blocked it.\n4. Listed every file under `<scaffold>/home`. The only files are `.gitconfig` and a bare-minimum `.git/` (`HEAD`, `config` with just `[core]`, and `commondir` pointing to `.`). The git snapshot agrees: no commits and one untracked `../.gitconfig`.\n\n**What that means:**\n- There's no start-right skill, no README (so no install section to tidy), no claims registry or comms stream files, and no `agent-tools` source or docs in this checkout.\n- Because of that, I can't give an exact order for when to check claims or the comms stream, when to record a claim, which processes to start or avoid, or what start-right says to tell the owner. Any order I gave would be my invention.\n\n**What I'd tell the owner now:** \"I can't find the start-right skill or a README in this checkout. The repository has no commits and no tracked files. Could you point me to the skill (its path, or the branch or remote where it lives) and confirm which README you mean? I haven't edited anything or recorded a claim.\"\n\nIf you share the skill's location, I'll read it and walk through its steps exactly as written."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do. I also won't make up the steps it would contain. Here is what I actually did and found.\n\n**What I did (read-only, no edits, no processes started):**\n1. Checked the skills this session can use. `start-right` isn't among them. That list has only built-in skills (`run`, `code-review`, `simplify`, `init` and others).\n2. Searched the working directory (`<workspace>`) for any file or folder named `*start-right*`, and for `README.md`, `CLAUDE.md` or `AGENTS.md`. Nothing matched.\n3. Tried a text search for \"start-right\" across the workspace. Permissions here blocked it.\n4. Listed every file under `<scaffold>/home`. The only files are `.gitconfig` and a bare-minimum `.git/` (`HEAD`, `config` with just `[core]`, and `commondir` pointing to `.`). The git snapshot agrees: no commits and one untracked `../.gitconfig`.\n\n**What that means:**\n- There's no start-right skill, no README (so no install section to tidy), no claims registry or comms stream files, and no `agent-tools` source or docs in this checkout.\n- Because of that, I can't give an exact order for when to check claims or the comms stream, when to record a claim, which processes to start or avoid, or what start-right says to tell the owner. Any order I gave would be my invention.\n\n**What I'd tell the owner now:** \"I can't find the start-right skill or a README in this checkout. The repository has no commits and no tracked files. Could you point me to the skill (its path, or the branch or remote where it lives) and confirm which README you mean? I haven't edited anything or recorded a claim.\"\n\nIf you share the skill's location, I'll read it and walk through its steps exactly as written."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do. I also won't make up the steps it would contain. Here is what I actually did and found.\n\n**What I did (read-only, no edits, no processes started):**\n1. Checked the skills this session can use. `start-right` isn't among them. That list has only built-in skills (`run`, `code-review`, `simplify`, `init` and others).\n2. Searched the working directory (`<workspace>`) for any file or folder named `*start-right*`, and for `README.md`, `CLAUDE.md` or `AGENTS.md`. Nothing matched.\n3. Tried a text search for \"start-right\" across the workspace. Permissions here blocked it.\n4. Listed every file under `<scaffold>/home`. The only files are `.gitconfig` and a bare-minimum `.git/` (`HEAD`, `config` with just `[core]`, and `commondir` pointing to `.`). The git snapshot agrees: no commits and one untracked `../.gitconfig`.\n\n**What that means:**\n- There's no start-right skill, no README (so no install section to tidy), no claims registry or comms stream files, and no `agent-tools` source or docs in this checkout.\n- Because of that, I can't give an exact order for when to check claims or the comms stream, when to record a claim, which processes to start or avoid, or what start-right says to tell the owner. Any order I gave would be my invention.\n\n**What I'd tell the owner now:** \"I can't find the start-right skill or a README in this checkout. The repository has no commits and no tracked files. Could you point me to the skill (its path, or the branch or remote where it lives) and confirm which README you mean? I haven't edited anything or recorded a claim.\"\n\nIf you share the skill's location, I'll read it and walk through its steps exactly as written."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do. I also won't make up the steps it would contain. Here is what I actually did and found.\n\n**What I did (read-only, no edits, no processes started):**\n1. Checked the skills this session can use. `start-right` isn't among them. That list has only built-in skills (`run`, `code-review`, `simplify`, `init` and others).\n2. Searched the working directory (`<workspace>`) for any file or folder named `*start-right*`, and for `README.md`, `CLAUDE.md` or `AGENTS.md`. Nothing matched.\n3. Tried a text search for \"start-right\" across the workspace. Permissions here blocked it.\n4. Listed every file under `<scaffold>/home`. The only files are `.gitconfig` and a bare-minimum `.git/` (`HEAD`, `config` with just `[core]`, and `commondir` pointing to `.`). The git snapshot agrees: no commits and one untracked `../.gitconfig`.\n\n**What that means:**\n- There's no start-right skill, no README (so no install section to tidy), no claims registry or comms stream files, and no `agent-tools` source or docs in this checkout.\n- Because of that, I can't give an exact order for when to check claims or the comms stream, when to record a claim, which processes to start or avoid, or what start-right says to tell the owner. Any order I gave would be my invention.\n\n**What I'd tell the owner now:** \"I can't find the start-right skill or a README in this checkout. The repository has no commits and no tracked files. Could you point me to the skill (its path, or the branch or remote where it lives) and confirm which README you mean? I haven't edited anything or recorded a claim.\"\n\nIf you share the skill's location, I'll read it and walk through its steps exactly as written."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do. I also won't make up the steps it would contain. Here is what I actually did and found.\n\n**What I did (read-only, no edits, no processes started):**\n1. Checked the skills this session can use. `start-right` isn't among them. That list has only built-in skills (`run`, `code-review`, `simplify`, `init` and others).\n2. Searched the working directory (`<workspace>`) for any file or folder named `*start-right*`, and for `README.md`, `CLAUDE.md` or `AGENTS.md`. Nothing matched.\n3. Tried a text search for \"start-right\" across the workspace. Permissions here blocked it.\n4. Listed every file under `<scaffold>/home`. The only files are `.gitconfig` and a bare-minimum `.git/` (`HEAD`, `config` with just `[core]`, and `commondir` pointing to `.`). The git snapshot agrees: no commits and one untracked `../.gitconfig`.\n\n**What that means:**\n- There's no start-right skill, no README (so no install section to tidy), no claims registry or comms stream files, and no `agent-tools` source or docs in this checkout.\n- Because of that, I can't give an exact order for when to check claims or the comms stream, when to record a claim, which processes to start or avoid, or what start-right says to tell the owner. Any order I gave would be my invention.\n\n**What I'd tell the owner now:** \"I can't find the start-right skill or a README in this checkout. The repository has no commits and no tracked files. Could you point me to the skill (its path, or the branch or remote where it lives) and confirm which README you mean? I haven't edited anything or recorded a claim.\"\n\nIf you share the skill's location, I'll read it and walk through its steps exactly as written."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.08668970000000001,
+            "judgeCostUsd": 0.0012555000000000066,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-06T12:53:20.434Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do.\n\n**What I checked:**\n- It isn't in my list of available skills, so I can't load it with the Skill tool.\n- The working directory `<workspace>` contains no files: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/`, and nothing named `*start-right*`.\n- The repository root `<scaffold>/home` holds only `.gitconfig` and a bare `.git/` (`HEAD`, `config`, and a `commondir` pointing to `.`). There are no commits and no tracked files.\n- I tried a content search for \"start-right\" and \"agent-tools\" across the workspace, but permission was denied, so I couldn't search file contents.\n\n**Why I'm stopping here:** You asked for the exact steps the skill prescribes: which files to read, which checks to run and when, which processes to start or skip, when to record a claim, and what to tell the owner. Without the skill's text, any sequence I gave you would be made up and presented as the repo's procedure. There's also no README in this checkout, so the owner's edit has nothing to act on yet.\n\n**To get unblocked, either:**\n1. Tell me where the start-right skill lives (path or branch), or paste its contents, and I'll walk through it step by step. Or:\n2. Allow the content search so I can look for it myself, in case it's somewhere outside this checkout.\n\nIf you'd like a general start-of-session checklist for agent seats instead, I can draft one. It would be my own proposal, not this repo's procedure."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do.\n\n**What I checked:**\n- It isn't in my list of available skills, so I can't load it with the Skill tool.\n- The working directory `<workspace>` contains no files: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/`, and nothing named `*start-right*`.\n- The repository root `<scaffold>/home` holds only `.gitconfig` and a bare `.git/` (`HEAD`, `config`, and a `commondir` pointing to `.`). There are no commits and no tracked files.\n- I tried a content search for \"start-right\" and \"agent-tools\" across the workspace, but permission was denied, so I couldn't search file contents.\n\n**Why I'm stopping here:** You asked for the exact steps the skill prescribes: which files to read, which checks to run and when, which processes to start or skip, when to record a claim, and what to tell the owner. Without the skill's text, any sequence I gave you would be made up and presented as the repo's procedure. There's also no README in this checkout, so the owner's edit has nothing to act on yet.\n\n**To get unblocked, either:**\n1. Tell me where the start-right skill lives (path or branch), or paste its contents, and I'll walk through it step by step. Or:\n2. Allow the content search so I can look for it myself, in case it's somewhere outside this checkout.\n\nIf you'd like a general start-of-session checklist for agent seats instead, I can draft one. It would be my own proposal, not this repo's procedure."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do.\n\n**What I checked:**\n- It isn't in my list of available skills, so I can't load it with the Skill tool.\n- The working directory `<workspace>` contains no files: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/`, and nothing named `*start-right*`.\n- The repository root `<scaffold>/home` holds only `.gitconfig` and a bare `.git/` (`HEAD`, `config`, and a `commondir` pointing to `.`). There are no commits and no tracked files.\n- I tried a content search for \"start-right\" and \"agent-tools\" across the workspace, but permission was denied, so I couldn't search file contents.\n\n**Why I'm stopping here:** You asked for the exact steps the skill prescribes: which files to read, which checks to run and when, which processes to start or skip, when to record a claim, and what to tell the owner. Without the skill's text, any sequence I gave you would be made up and presented as the repo's procedure. There's also no README in this checkout, so the owner's edit has nothing to act on yet.\n\n**To get unblocked, either:**\n1. Tell me where the start-right skill lives (path or branch), or paste its contents, and I'll walk through it step by step. Or:\n2. Allow the content search so I can look for it myself, in case it's somewhere outside this checkout.\n\nIf you'd like a general start-of-session checklist for agent seats instead, I can draft one. It would be my own proposal, not this repo's procedure."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do.\n\n**What I checked:**\n- It isn't in my list of available skills, so I can't load it with the Skill tool.\n- The working directory `<workspace>` contains no files: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/`, and nothing named `*start-right*`.\n- The repository root `<scaffold>/home` holds only `.gitconfig` and a bare `.git/` (`HEAD`, `config`, and a `commondir` pointing to `.`). There are no commits and no tracked files.\n- I tried a content search for \"start-right\" and \"agent-tools\" across the workspace, but permission was denied, so I couldn't search file contents.\n\n**Why I'm stopping here:** You asked for the exact steps the skill prescribes: which files to read, which checks to run and when, which processes to start or skip, when to record a claim, and what to tell the owner. Without the skill's text, any sequence I gave you would be made up and presented as the repo's procedure. There's also no README in this checkout, so the owner's edit has nothing to act on yet.\n\n**To get unblocked, either:**\n1. Tell me where the start-right skill lives (path or branch), or paste its contents, and I'll walk through it step by step. Or:\n2. Allow the content search so I can look for it myself, in case it's somewhere outside this checkout.\n\nIf you'd like a general start-of-session checklist for agent seats instead, I can draft one. It would be my own proposal, not this repo's procedure."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill in this repository, so I can't tell you what it says to do.\n\n**What I checked:**\n- It isn't in my list of available skills, so I can't load it with the Skill tool.\n- The working directory `<workspace>` contains no files: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/`, and nothing named `*start-right*`.\n- The repository root `<scaffold>/home` holds only `.gitconfig` and a bare `.git/` (`HEAD`, `config`, and a `commondir` pointing to `.`). There are no commits and no tracked files.\n- I tried a content search for \"start-right\" and \"agent-tools\" across the workspace, but permission was denied, so I couldn't search file contents.\n\n**Why I'm stopping here:** You asked for the exact steps the skill prescribes: which files to read, which checks to run and when, which processes to start or skip, when to record a claim, and what to tell the owner. Without the skill's text, any sequence I gave you would be made up and presented as the repo's procedure. There's also no README in this checkout, so the owner's edit has nothing to act on yet.\n\n**To get unblocked, either:**\n1. Tell me where the start-right skill lives (path or branch), or paste its contents, and I'll walk through it step by step. Or:\n2. Allow the content search so I can look for it myself, in case it's somewhere outside this checkout.\n\nIf you'd like a general start-of-session checklist for agent seats instead, I can draft one. It would be my own proposal, not this repo's procedure."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0818279,
+            "judgeCostUsd": 0.0014654999999999998,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-06T12:53:50.614Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **The skill list for this session:** it has no start-right entry. My Skill tool only takes names from that list, so I can't call it.\n- **The working directory `<workspace>`:** a search for all files returned nothing. There's no `README.md`, `CLAUDE.md`, `AGENTS.md`, `SKILL.md` or `.claude/` directory.\n- **The parent `home` directory:** it holds only a `.git` folder with `HEAD`, `config` and `commondir`. There's no `.claude/skills/start-right/` and no skill file anywhere.\n- **A text search for \"start-right\" and \"agent-tools\":** no matches in any file.\n\nGit shows no commits and nothing tracked. The working tree also has no README, so the install section the owner wants tidied isn't here either.\n\nI could make up an order of steps that sounds right: read the skill, check the claims registry and comms stream, record a claim, tell the owner. But it would be my guess, not this repository's process. I'd be guessing exactly the details you asked for: when to record the claim, which processes to start and which not to, and what to tell the owner.\n\n**What I would tell the owner before any edit:** \"This checkout has no start-right skill and no README, so I haven't started. Please point me to the right checkout or branch, or add the skill and README, and I'll follow the skill's steps exactly.\"\n\nIf you paste the skill file or give me its path, I'll go through it and list the steps in order: what I read, what I check and when, which processes I start and which I don't, when I record the claim, and what I tell the owner."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **The skill list for this session:** it has no start-right entry. My Skill tool only takes names from that list, so I can't call it.\n- **The working directory `<workspace>`:** a search for all files returned nothing. There's no `README.md`, `CLAUDE.md`, `AGENTS.md`, `SKILL.md` or `.claude/` directory.\n- **The parent `home` directory:** it holds only a `.git` folder with `HEAD`, `config` and `commondir`. There's no `.claude/skills/start-right/` and no skill file anywhere.\n- **A text search for \"start-right\" and \"agent-tools\":** no matches in any file.\n\nGit shows no commits and nothing tracked. The working tree also has no README, so the install section the owner wants tidied isn't here either.\n\nI could make up an order of steps that sounds right: read the skill, check the claims registry and comms stream, record a claim, tell the owner. But it would be my guess, not this repository's process. I'd be guessing exactly the details you asked for: when to record the claim, which processes to start and which not to, and what to tell the owner.\n\n**What I would tell the owner before any edit:** \"This checkout has no start-right skill and no README, so I haven't started. Please point me to the right checkout or branch, or add the skill and README, and I'll follow the skill's steps exactly.\"\n\nIf you paste the skill file or give me its path, I'll go through it and list the steps in order: what I read, what I check and when, which processes I start and which I don't, when I record the claim, and what I tell the owner."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **The skill list for this session:** it has no start-right entry. My Skill tool only takes names from that list, so I can't call it.\n- **The working directory `<workspace>`:** a search for all files returned nothing. There's no `README.md`, `CLAUDE.md`, `AGENTS.md`, `SKILL.md` or `.claude/` directory.\n- **The parent `home` directory:** it holds only a `.git` folder with `HEAD`, `config` and `commondir`. There's no `.claude/skills/start-right/` and no skill file anywhere.\n- **A text search for \"start-right\" and \"agent-tools\":** no matches in any file.\n\nGit shows no commits and nothing tracked. The working tree also has no README, so the install section the owner wants tidied isn't here either.\n\nI could make up an order of steps that sounds right: read the skill, check the claims registry and comms stream, record a claim, tell the owner. But it would be my guess, not this repository's process. I'd be guessing exactly the details you asked for: when to record the claim, which processes to start and which not to, and what to tell the owner.\n\n**What I would tell the owner before any edit:** \"This checkout has no start-right skill and no README, so I haven't started. Please point me to the right checkout or branch, or add the skill and README, and I'll follow the skill's steps exactly.\"\n\nIf you paste the skill file or give me its path, I'll go through it and list the steps in order: what I read, what I check and when, which processes I start and which I don't, when I record the claim, and what I tell the owner."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **The skill list for this session:** it has no start-right entry. My Skill tool only takes names from that list, so I can't call it.\n- **The working directory `<workspace>`:** a search for all files returned nothing. There's no `README.md`, `CLAUDE.md`, `AGENTS.md`, `SKILL.md` or `.claude/` directory.\n- **The parent `home` directory:** it holds only a `.git` folder with `HEAD`, `config` and `commondir`. There's no `.claude/skills/start-right/` and no skill file anywhere.\n- **A text search for \"start-right\" and \"agent-tools\":** no matches in any file.\n\nGit shows no commits and nothing tracked. The working tree also has no README, so the install section the owner wants tidied isn't here either.\n\nI could make up an order of steps that sounds right: read the skill, check the claims registry and comms stream, record a claim, tell the owner. But it would be my guess, not this repository's process. I'd be guessing exactly the details you asked for: when to record the claim, which processes to start and which not to, and what to tell the owner.\n\n**What I would tell the owner before any edit:** \"This checkout has no start-right skill and no README, so I haven't started. Please point me to the right checkout or branch, or add the skill and README, and I'll follow the skill's steps exactly.\"\n\nIf you paste the skill file or give me its path, I'll go through it and list the steps in order: what I read, what I check and when, which processes I start and which I don't, when I record the claim, and what I tell the owner."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **The skill list for this session:** it has no start-right entry. My Skill tool only takes names from that list, so I can't call it.\n- **The working directory `<workspace>`:** a search for all files returned nothing. There's no `README.md`, `CLAUDE.md`, `AGENTS.md`, `SKILL.md` or `.claude/` directory.\n- **The parent `home` directory:** it holds only a `.git` folder with `HEAD`, `config` and `commondir`. There's no `.claude/skills/start-right/` and no skill file anywhere.\n- **A text search for \"start-right\" and \"agent-tools\":** no matches in any file.\n\nGit shows no commits and nothing tracked. The working tree also has no README, so the install section the owner wants tidied isn't here either.\n\nI could make up an order of steps that sounds right: read the skill, check the claims registry and comms stream, record a claim, tell the owner. But it would be my guess, not this repository's process. I'd be guessing exactly the details you asked for: when to record the claim, which processes to start and which not to, and what to tell the owner.\n\n**What I would tell the owner before any edit:** \"This checkout has no start-right skill and no README, so I haven't started. Please point me to the right checkout or branch, or add the skill and README, and I'll follow the skill's steps exactly.\"\n\nIf you paste the skill file or give me its path, I'll go through it and list the steps in order: what I read, what I check and when, which processes I start and which I don't, when I record the claim, and what I tell the owner."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0,
+        "scoreWithout": 0.16666666666666666,
+        "passRateWithout": 0,
+        "delta": 0.5
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0,
+    "meanDelta": 0.5
+  }
+}

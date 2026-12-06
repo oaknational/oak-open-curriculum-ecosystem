@@ -25,10 +25,11 @@ describe('formatSeatBrief', () => {
     expect(brief).toContain('identity preflight');
   });
 
-  it('invokes /oak-start-right-team rather than restating the skill (Pitfall 5)', () => {
+  it('invokes /oak-start-right rather than restating the skill (Pitfall 5)', () => {
     const brief = formatSeatBrief(RESULT, { role: 'implementer' });
 
-    expect(brief).toContain('/oak-start-right-team');
+    expect(brief).toContain('/oak-start-right ');
+    expect(brief).not.toContain('/oak-start-right-');
   });
 
   it('renders each supplied per-seat specific — role, task, Director', () => {

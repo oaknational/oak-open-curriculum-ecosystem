@@ -10,7 +10,7 @@ PDR-078 (liveness-heartbeat contract — the portable genotype this
 ADR provides the repo-bound phenotype for; **Status: Candidate**
 at the time of ADR-186 landing; ratifies Candidate→Accepted at
 Cycle 8 of `post-m1-attestation-tidy-up.plan.md` concurrent with
-the thin `start-right-team` SKILL §0.5 pointer adopting it as
+the thin `start-right` SKILL §0.5 pointer adopting it as
 authoritative contract);
 [ADR-183](183-comms-event-tag-namespace-substrate.md) (comms-event
 tag namespace substrate — heartbeat is a registered consumer of
@@ -379,7 +379,7 @@ Kiln's resume contract at commit `9725ae09`. ADR-186 lands while
 PDR-078 is still Candidate because the phenotype is a precondition
 for ratifying the contract: PDR-078 ratifies Candidate→Accepted at
 Cycle 8 of `post-m1-attestation-tidy-up.plan.md` (concurrent with
-the thin `start-right-team` SKILL §0.5 pointer landing), at which
+the thin `start-right` SKILL §0.5 pointer landing), at which
 point the contract is validated against this phenotype's
 substrate. The ordering matches the plan's stated phenotype-
 precedes-ratification pattern: the phenotype provides the

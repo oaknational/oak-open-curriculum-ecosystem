@@ -18,7 +18,7 @@ role is explicitly opt-in);
 [PDR-078](PDR-078-liveness-heartbeat-contract.md)
 (liveness-heartbeat contract — the protocol this PDR scopes for
 n=2 reduction);
-`start-right-team` SKILL
+`start-right` SKILL
 (team-bootstrap workflow — the SKILL this PDR amends scope for);
 `feedback_coordinator_role_threshold` user-memory
 (coordinator role expected default at ≥4 agents; n=2 mode generalises
@@ -26,7 +26,7 @@ the principle to the full team-bootstrap protocol).
 
 ## Context
 
-The `start-right-team` SKILL + PDR-078 heartbeat contract were
+The `start-right` SKILL + PDR-078 heartbeat contract were
 designed to scale across multi-agent rotating-cast sessions, where
 silent retirement detection, coordinator-less-window prevention,
 gate-singleton coordination, and the
@@ -259,7 +259,7 @@ n=2 mode does not relax this.
 
 ### Required
 
-- The `start-right-team` SKILL gains an n=2 mode section
+- The `start-right` SKILL gains an n=2 mode section
   documenting the trigger, drop-set, retain-set, and exit. The
   SKILL becomes the operational entry point; this PDR is the
   doctrine source.
@@ -342,7 +342,7 @@ Second-instance evidence path:
    default) rather than opt-in; second-instance evidence may
    refine.
 5. SKILL amendment shape: a new §"n=2 collaboration mode" section
-   inside `start-right-team` SKILL-CANONICAL.md, OR a separate
+   inside `start-right` SKILL-CANONICAL.md, OR a separate
    sibling SKILL `start-right-team-n2`? First draft favours the
    inline-section shape (one canonical entry, mode-section
    within).
@@ -374,7 +374,7 @@ liveness substrate) and #3 (atomic third-agent re-entry), neither of which yet
 has a second worked instance. Adopted status ratifies the mode as the default
 shape at n=2; it does not retire those two falsification watches, which a future
 n=2 (and 2→3) session still tests. The required SKILL consequence — the
-`start-right-team` n=2-mode section — lands with this adoption.
+`start-right` n=2-mode section — lands with this adoption.
 
 ## Notes (first-instance authoring)
 
@@ -392,8 +392,8 @@ described under Adoption.
 
 Owner card (2026-09-16, adopting proposal 6 of the transplant arc's
 retrospective). §Decision gains the operating default: an arc opens at
-n=2 and widens only on measured seat-hours per merge. `start-right-team`
-§Choose Temporary Responsibilities carries the operational form.
+n=2 and widens only on measured seat-hours per merge. `start-right`
+`references/team-responsibilities.md` §Choose Temporary Responsibilities carries the operational form.
 
 ### 2026-09-14 — the 120-second state line is the n=2 liveness convention
 
@@ -407,7 +407,7 @@ never as work."
 
 What changes. §What drops at n=2 still drops the team-cadence message-sweep
 and the heartbeat substrate; the seat's own outgoing progress report
-(`start-right-team` §5) is not dropped with them. During a long turn each seat
+(`start-right` `references/team-cadence.md` §5) is not dropped with them. During a long turn each seat
 sends its partner one state line at least every 120 seconds, on the dialogue
 channel §What changes at n=2 names (native session messaging where both seats
 can use it, otherwise the ARC channel); the line names the current state, any
@@ -418,5 +418,5 @@ such a silence is the native liveness probe and a ping
 (`ping-before-escalate`), never an escalation to the owner. Worked instance,
 the proposal's source: on 2026-09-13 the Implementer seat was silent for 80
 minutes in a long turn, the silence was read as a block and escalated to the
-owner, and the seat was fine. The `start-right-team` n=2 overlay points here
+owner, and the seat was fine. The `start-right` n=2 overlay points here
 for the state line.

@@ -8,7 +8,7 @@ description: "Invoke Codex as a sub-agent with `codex exec`, from templates for 
 
 ## Applicability
 
-Invoke Codex as a sub-agent for well-defined tasks using `codex exec`. Provides templates for brief one-shot tasks (no grounding) and longer repo-aware sessions (with the shared start-right grounding). Use when delegating a self-contained task to Codex from Claude Code or from a shell script.
+Invoke Codex as a sub-agent for well-defined tasks using `codex exec`. Provides templates for brief one-shot tasks (no grounding) and longer repo-aware sessions (with the `start-right` skill). Use when delegating a self-contained task to Codex from Claude Code or from a shell script.
 
 Use `codex exec` to delegate well-defined tasks to a Codex agent.
 The MCP server (`mcp__codex__codex`) is suitable for short continuation
@@ -90,7 +90,7 @@ All context the agent needs inline.
 BRIEF
 ```
 
-## Grounded Session Template (with the shared start-right grounding)
+## Grounded Session Template (with the `start-right` skill)
 
 For tasks that read or write repo state, touch shared claim surfaces, or
 need the agent to understand current branch context before acting.
@@ -101,7 +101,7 @@ codex exec \
   --sandbox workspace-write \
   -C /path/to/repo \
   - <<'BRIEF'
-Before starting, read and apply .agent/skills/references/start-right.md to
+Before starting, read and apply .agent/skills/start-right/SKILL-CANONICAL.md to
 ground yourself in this repository's current state.
 
 <task>
@@ -224,6 +224,6 @@ A well-scoped brief prevents the agent from filling ambiguity with guesses:
 - State the expected output format explicitly.
 - Include all necessary context inline — the agent has no session memory.
 - Keep grounded briefs to one coherent goal; multi-goal briefs drift.
-- For repo-aware tasks, the shared start-right grounding (`.agent/skills/references/start-right.md`)
+- For repo-aware tasks, the `start-right` skill (`.agent/skills/start-right/SKILL-CANONICAL.md`)
   handles claim-scanning, branch state, and comms-surface checks — do not
   duplicate that in the brief body.

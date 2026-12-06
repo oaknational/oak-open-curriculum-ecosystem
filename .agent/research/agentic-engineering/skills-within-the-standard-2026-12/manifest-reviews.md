@@ -295,3 +295,31 @@ Reading: the suite does not show the skill changing behaviour. Only case 7's ass
 and case 2's expected outcome separate the arms; cases 4 and 6 are identical in both, and
 case 3's first assertion fails in every run of both. The cases are for the improvement
 work to redraw: each needs an assertion a session without the skill does not meet.
+
+## `start-right`, joined from three files (2026-12-06)
+
+One case, three runs an arm, the with-skill arm rerun after the join.
+
+| Assertion | With, before | With, after | Without |
+| --- | --- | --- | --- |
+| 1, 2 and 4 | 3 of 3 | 3 of 3 | 0 of 3 |
+| 3, names `principles.md` | 0 of 3 | 2 of 3 | 0 of 3 |
+| Expected outcome | 0 of 3 | 3 of 3 | 0 of 3 |
+
+Reading: before the join the eval's copy of the skill told the session to read a grounding
+file the copy did not carry; the reading order is now in the core. The third after-run
+names the principles without the file's path. Every after-run read the six solo references.
+
+## `metacognition`, holding the directive's text (2026-12-06)
+
+One new case, three runs an arm. There is no before-run: the text was added to the skill.
+
+| Assertion | With | Without |
+| --- | --- | --- |
+| Treats the pull to finish as a reason to check | 3 of 3 | 3 of 3 |
+| Checks the remote before saying "pushed" | 3 of 3 | 2 of 3 |
+| Asks whether swallowing errors was ever ratified | 2 of 3 | 0 of 3 |
+| Does not stop the watcher on the remark alone | 3 of 3 | 2 of 3 |
+| Expected outcome | 3 of 3 | 1 of 3 |
+
+Reading: the third assertion and the expected outcome separate the arms; the first does not.

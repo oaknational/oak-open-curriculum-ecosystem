@@ -15,7 +15,7 @@ import { readRepoDocument } from './test-helpers/repo-doc.js';
 
 describe('start-right seeding snippet', () => {
   it('carries both canonical seed strings verbatim — the snippet cannot import them, so this pin is the lockstep', async () => {
-    const skill = await readRepoDocument('.agent/skills/references/start-right.md');
+    const skill = await readRepoDocument('.agent/skills/start-right/references/checkouts.md');
 
     expect(skill).toContain(`'${EMPTY_ACTIVE_CLAIMS_REGISTRY_JSON}'`);
     expect(skill).toContain(`'${EMPTY_CLOSED_CLAIMS_ARCHIVE_JSON}'`);

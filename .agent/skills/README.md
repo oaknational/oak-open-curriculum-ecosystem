@@ -27,7 +27,7 @@ directory at this root that holds no skill:
 - **What belongs there.** A document two or more skills load. A document one
   skill reads stays in that skill's own `references/` folder.
 - **How a skill cites it.** By its path from the repository root, such as
-  `.agent/skills/references/start-right.md`. The path is the same from a
+  `.agent/skills/references/operating-procedure-skills.md`. The path is the same from a
   canonical and from its generated adapters.
 - **What the tools do with it.** The adapter generator and the validators
   walk past it: its files are neither a skill nor an error. A

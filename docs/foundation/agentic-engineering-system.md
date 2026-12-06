@@ -54,7 +54,7 @@ The three-layer architecture ([ADR-125](../architecture/architectural-decisions/
 
 The Practice operates in three layers, each building on the one below. See [`practice.md` §Three Layers](../../.agent/practice-core/practice.md) for the full treatment.
 
-- **Philosophy** — the principles and learning mechanisms that define _why_ it works. The [First Question](../../.agent/directives/AGENT.md) ("could it be simpler?"), [metacognition](../../.agent/directives/metacognition.md), and the knowledge loop. Architectural enforcement is a core commitment: physical constraints (lint rules, boundary tooling) are preferred over human vigilance.
+- **Philosophy** — the principles and learning mechanisms that define _why_ it works. The [First Question](../../.agent/directives/AGENT.md) ("could it be simpler?"), [metacognition](../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md), and the knowledge loop. Architectural enforcement is a core commitment: physical constraints (lint rules, boundary tooling) are preferred over human vigilance.
 - **Structure** — the organisational patterns that define _what_ it consists of. [Directives](../../.agent/directives/), [plans](../../.agent/plans/), [ADRs](../architecture/architectural-decisions/), [specialist reviewers](../../.agent/sub-agents/), [quality gates](../../.agent/directives/principles.md), and [institutional memory](../../.agent/memory/).
 - **Tooling** — the platform-specific implementations that define _how_ it is used. Canonical content in `.agent/`, platform adapters, entry points. This layer means the same rules and capabilities work whether you're using Claude Code, Codex, another standards-compliant agent harness, or a Linear coding session.
 

@@ -125,7 +125,7 @@ within. See
 - [Curriculum guide](docs/domain/curriculum-guide.md): how the curriculum data is structured.
 - [Documentation index](docs/README.md): everything else.
 - AI agents: read the
-  [shared start-right grounding](.agent/skills/references/start-right.md), then
+  [`start-right` skill](.agent/skills/start-right/SKILL-CANONICAL.md), then
   [AGENT.md](.agent/directives/AGENT.md).
 
 ## Contributing

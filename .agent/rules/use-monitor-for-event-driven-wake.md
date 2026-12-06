@@ -180,7 +180,7 @@ never "is my watcher green?".
 <!-- CODEX_TEAM_ALERT_BOOTSTRAP_SOURCE_START -->
 ## Codex team-session alert bootstrap
 
-For coordinated Codex work, load `$oak-start-right-team` before claiming and
+For coordinated Codex work, load `$oak-start-right` before claiming and
 keep the root watcher live. Then follow the Codex relay procedure at
 `.agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay`.
 The relay is an ACTIVE-TURN ALERT, not idle wake: `collaboration.send_message`
@@ -206,7 +206,7 @@ REQUIREMENT of Codex participation (PDR-133 discipline 4's substituting
 proxy), not a degraded fallback.
 
 The relay is an **additional notification watcher**, not the participating
-root's watcher. Keep the root-identity watcher from `start-right-team` armed:
+root's watcher. Keep the root-identity watcher from `start-right` armed:
 its exact-display-name heartbeat is what `assert-watcher-live` and the
 `claims open` F-95 backstop attest. The relay has a different identity and
 cursor, so its heartbeat cannot and must not attest the root.
@@ -346,7 +346,7 @@ failure cause reaches the output file even when it does not notify.
 ## Why This Is a Rule, Not a Preference
 
 A single instance landed as a behavioural surface
-(the `start-right-team` SKILL §0 defaults to Monitor), but the
+(the `start-right` SKILL §0 defaults to Monitor), but the
 underlying choice — *which harness wrapper to use for any
 event-driven stream* — generalises beyond comms watching. Treating
 it as a general rule prevents the same Bash-background reflex from

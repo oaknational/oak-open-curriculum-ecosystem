@@ -68,8 +68,7 @@ activation wrapper identifies exactly one canonical source and stays thin.
 
 Two types need no adapters — consumed directly by all platforms:
 
-- **Directives** (`.agent/directives/`) — policy documents (AGENT.md,
-  principles.md, testing-strategy.md, metacognition.md). Platform-agnostic
+- **Directives** (`.agent/directives/`) — policy documents (AGENT.md, principles.md, testing-strategy.md). Platform-agnostic
   by nature. Canonical rules operationalise aspects of these policies; the
   directives are the authoritative source.
 - **Plans** (`.agent/plans/`) — all platforms read plans from the same
@@ -130,11 +129,11 @@ change the framing? Why?
 
 This costs nothing and prevents shallow execution. Apply before every
 plan, architectural decision, and non-trivial implementation. Create as
-`.agent/directives/metacognition.md` (universal — no project-specific
-content).
+the `metacognition` skill, a `metacognition/SKILL-CANONICAL.md` under `.agent/skills/`
+(universal — no project-specific content).
 
 **Critical**: Metacognition is a **technology**, not a checklist. The
-directive must create recursive self-reflection through explicitly named
+skill's text must create recursive self-reflection through explicitly named
 layers (thoughts → reflections → insights), with each layer's output
 becoming the next layer's input. Common failure modes:
 
@@ -143,7 +142,7 @@ becoming the next layer's input. Common failure modes:
   a different thing that prevents the depth it was meant to create.
   Planning templates produce plans; the metacognitive prompt produces
   insights about the nature of the work itself.
-- **The recursive failure**: when the metacognition directive is broken,
+- **The recursive failure**: when the metacognition text is broken,
   you cannot use metacognition to discover that it is broken. Detection
   requires external comparison — reading the evolved version from another
   repo and applying it to itself to feel the difference between
@@ -421,7 +420,7 @@ that mapping in its host bridge; this portable contract stays flat.)
 
 | Skill            | Canonical body                                                | Core logic                                                                                                                                                                                                                             |
 | ---------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| start-right | `.agent/skills/start-right-team/SKILL-CANONICAL.md` | Read and follow the start-right-team skill at session open, solo or in a team. |
+| start-right | `.agent/skills/start-right/SKILL-CANONICAL.md` | Read and follow the start-right skill at session open, solo or in a team. |
 | checkpoint | `.agent/skills/checkpoint/SKILL-CANONICAL.md` | Close every session: verify the work, refresh the continuity contract, close own collaboration claims, update decision threads, capture surprises, scan for what only the context holds, and escalate into the `graduate` skill only when due. |
 | gates            | `.agent/skills/gates/SKILL-CANONICAL.md`                      | Run `type-check -> lint -> build -> test`. All blocking; restart after any fix.                                                                                                                                                        |
 | commit           | `.agent/skills/commit/SKILL-CANONICAL.md`                     | Check status, review diff, verify gates, stage selectively, and use a conventional commit. Never force push, amend pushed commits, or use `--no-verify`.                                                                                |
@@ -459,17 +458,17 @@ which are generated aliases, and which are unsupported.
 Session workflows live as canonical skills. Commands and platform adapters
 are thin wrappers.
 
-- **start-right-team** — the default session entry point, for a solo session
-  as for a team. It reads the start-right grounding (directives, memory,
-  collaboration state, guiding questions, practice box) and applies session
-  priority: (1) bugs first, (2) unfinished planned work second, (3) new work
-  last. In a team it then runs the team bootstrap. A solo session runs the
-  grounding and records its claim, checking for other live seats before and
-  after; it starts none of the team's watchers or reports until a peer
-  appears. The grounding is one text that every entry skill reads.
-- **start-right-thorough** — extends the grounding with domain context reading,
-  metacognition, testing-strategy review, practice orientation,
-  collaboration-overlap checks, and an execution outline.
+- **start-right** — the session entry point, for a solo session as for a
+  team. Its core is the grounding every session reads (directives, memory,
+  collaboration state, practice box). Its references hold each case: session
+  priority ((1) bugs first, (2) unfinished planned work second, (3) new work
+  last) with the guiding questions, the team bootstrap, and a thorough start.
+  A solo session runs the grounding and records its claim, checking for other
+  live seats before and after; it starts none of the team's watchers or
+  reports until a peer appears. A thorough start, for high-risk or
+  planning-heavy work, adds domain context reading, metacognition,
+  testing-strategy review, practice orientation, collaboration-overlap checks,
+  and an execution outline.
 
 ### Continuity Contract
 

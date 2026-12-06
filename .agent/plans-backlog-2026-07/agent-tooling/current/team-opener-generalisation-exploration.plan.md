@@ -187,7 +187,7 @@ This plan does NOT fragment the collaboration-plan estate
 (the portable protocol) and
 [`n-agent-collaboration-experiments.plan.md`](n-agent-collaboration-experiments.plan.md)
 (the observe-during-real-work discipline), and references the
-[`start-right-team` SKILL](../../../skills/start-right-team/SKILL-CANONICAL.md) as
+[`start-right-team` SKILL](../../../skills/start-right/SKILL-CANONICAL.md) as
 the bootstrap surface whose overlap with the opener is the central question. If
 x1 finds the right move is to amend an existing plan rather than stand this one
 up as decision-complete, that is a valid outcome — the exploration is the point.

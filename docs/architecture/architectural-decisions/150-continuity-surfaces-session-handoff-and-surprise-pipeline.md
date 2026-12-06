@@ -17,6 +17,10 @@ doctrine carried forward in the parallel PDR-011 amendment)
 
 ## Amendment Log
 
+- **2026-12-06 — §4 names the `start-right` skill.** The grounding §4 named
+  became the core of the one `start-right` skill,
+  `.agent/skills/start-right/SKILL-CANONICAL.md`, and the file the entry below
+  names is gone. Doctrine unchanged.
 - **2026-12-02 — §4 names the shared start-right grounding.** The
   session-entry skill §4 named, `start-right-quick`, was retired at the
   owner's direction. §4 now names the grounding that skill loaded,
@@ -274,7 +278,7 @@ continuity state.
 ### 4. `GO` is a mid-session execution cadence
 
 Retain `GO` as a complementary execution workflow. It starts from
-three things: the shared start-right grounding; the canonical continuity
+three things: the `start-right` skill's grounding; the canonical continuity
 surface, with the relevant workstream brief it links to; and the active plan
 set for the current lane.
 
