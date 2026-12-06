@@ -1,17 +1,24 @@
 /**
- * Section parser for the under-the-hood canonical skill. Owns the section
- * model and the markdown split; classification and digest derivation live in
- * `generator.ts`.
+ * Section parser for the under-the-hood skill's files: the canonical file and
+ * each file in its references folder. Owns the section model and the markdown
+ * split; classification and digest derivation live in `digest.ts`.
  */
 import { err, ok, isErr, type Result } from '@oaknational/result';
 
 /** Repo-relative path of the canonical skill the digest derives from. */
 export const CANONICAL_SKILL_PATH = '.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md';
 
-/** One markdown section: its exact heading line and verbatim body lines. */
+/** Repo-relative path of the folder whose markdown files hold the rest of the skill's text. */
+export const REFERENCES_DIR_PATH = '.agent/skills/orientation/under-the-hood/references';
+
+/**
+ * One markdown section: its exact heading line, its verbatim body lines and
+ * the repo-relative path of the file it was read from.
+ */
 export interface CanonicalSection {
   readonly heading: string;
   readonly lines: readonly string[];
+  readonly sourcePath: string;
 }
 
 /**
@@ -86,51 +93,56 @@ function closesFence(open: FenceDelimiter, candidate: FenceDelimiter): boolean {
 }
 
 /**
- * Splits the canonical into sections by heading line, fence-aware (a `#`
- * line inside a code fence is content, not a heading) and with the leading
- * YAML frontmatter block stripped. ATX levels 1–3 are the classification
+ * Splits one of the skill's files into sections by heading line, fence-aware
+ * (a `#` line inside a code fence is content, not a heading) and with the
+ * leading YAML frontmatter block stripped. `sourcePath` is the file's
+ * repo-relative path: each section carries it and each error names it. ATX levels 1–3 are the classification
  * grain; deeper headings are section content — and inside a SERVED section
  * they are rejected at classification (see `buildDigest`). Non-blank
  * content BEFORE the first heading has no section to be classified under
- * and fails loudly — silent discard would let canonical content drift with
+ * and fails loudly — silent discard would let the skill's content drift with
  * a green parity gate. The scanner covers CommonMark's ATX forms (space,
  * tab, or end-of-line after the hashes) and both fence styles; the estate's
- * markdownlint gate binds the canonical on the same commit path (hard tabs
+ * markdownlint gate binds the skill's files on the same commit path (hard tabs
  * and mixed fence styles are lint errors there), so these forms are
  * defence-in-depth, not a live dialect.
  */
-export function parseCanonicalSections(
-  canonical: string,
+export function parseSkillSections(
+  markdown: string,
+  sourcePath: string,
 ): Result<readonly CanonicalSection[], string> {
-  const stripped = stripFrontmatter(canonical.split('\n'));
+  const stripped = stripFrontmatter(markdown.split('\n'), sourcePath);
   if (isErr(stripped)) {
     return stripped;
   }
-  const { sections, preamble } = splitSections(stripped.value);
+  const { sections, preamble } = splitSections(stripped.value, sourcePath);
   const stray = preamble.filter((line) => line.trim() !== '');
   if (stray.length > 0) {
     return err(
-      `Content before the first heading in ${CANONICAL_SKILL_PATH} cannot be classified — ` +
+      `Content before the first heading in ${sourcePath} cannot be classified — ` +
         `move it under an H1–H3 heading:\n${stray.join('\n')}`,
     );
   }
   return ok(sections);
 }
 
-function splitSections(lines: readonly string[]): {
+function splitSections(
+  lines: readonly string[],
+  sourcePath: string,
+): {
   readonly sections: readonly CanonicalSection[];
   readonly preamble: readonly string[];
 } {
   const sections: CanonicalSection[] = [];
   const preamble: string[] = [];
-  let current: { heading: string; lines: string[] } | undefined;
+  let current: { heading: string; lines: string[]; sourcePath: string } | undefined;
   const fenced = createFenceTracker();
   for (const line of lines) {
     if (!fenced(line) && /^#{1,3}(?:[ \t]|$)/.test(line)) {
       if (current !== undefined) {
         sections.push(current);
       }
-      current = { heading: line, lines: [] };
+      current = { heading: line, lines: [], sourcePath };
       continue;
     }
     if (current === undefined) {
@@ -145,13 +157,16 @@ function splitSections(lines: readonly string[]): {
   return { sections, preamble };
 }
 
-function stripFrontmatter(lines: readonly string[]): Result<readonly string[], string> {
+function stripFrontmatter(
+  lines: readonly string[],
+  sourcePath: string,
+): Result<readonly string[], string> {
   if (lines[0] !== '---') {
     return ok(lines);
   }
   const closing = lines.indexOf('---', 1);
   if (closing === -1) {
-    return err(`Unterminated YAML frontmatter in ${CANONICAL_SKILL_PATH}`);
+    return err(`Unterminated YAML frontmatter in ${sourcePath}`);
   }
   return ok(lines.slice(closing + 1));
 }

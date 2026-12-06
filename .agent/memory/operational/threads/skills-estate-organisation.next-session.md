@@ -368,3 +368,31 @@ merge_class: index-narrative-tables
 - `user-value` has its first behaviour run (seven cases, both arms). The suite does not
   separate the arms: one assertion and one expected outcome do, of 29 assertions and seven
   outcomes. Its cases are for the improvement work to redraw.
+- Pull request 1196 merged on 2026-12-06 as `52a0d6124`, by the merge door, with one Copilot
+  review of its first commit and one Claude review of its last head that found nothing. Its
+  remote branch was deleted at the merge. The lane worktree `skills-rename-field-notes` now
+  holds the next branch, `feat/under-the-hood-reads-references`, cut from main: the
+  generator pull request.
+- The generator pull request, on `feat/under-the-hood-reads-references`: the generator reads
+  the skill's references folder (commit `6a1b8705c`, reviewed by `code-expert` and
+  `test-expert`), and `under-the-hood` is moved by the script from the manifest restored in
+  the research folder. Its core is 13,702 characters. The content check passes on the
+  committed module with no regeneration, which is the proof that the served text is the same
+  bytes. Three lines of served text now describe the digest and not the skill's files, and
+  the module's header names one file; they are listed in `manifest-reviews.md` under
+  `under-the-hood` and are the owner's to change, since changing them changes what the
+  server sends.
+- Measured after that move, 30 of 31 skill cores are inside both limits. The one outside is
+  `start-right-team`, the third pull request's.
+- `security-expert` read the generator change on 2026-12-06: low risk, no new path into the
+  digest and no guard escaped. It named four gaps that are on main already and that the
+  change makes reachable from the reference files as well. None is cured in the generator
+  pull request, which changes where sections are read from and not how a file is parsed.
+  They are follow-up work for whoever next changes the parser or the guards:
+  a fence left open at the end of a file hides later headings in that file
+  (`canonical-parser.ts`, the section split); a heading indented one to three spaces, or
+  written in the underlined form, is not read as a heading; a lone carriage return is kept
+  by `core/lf-text.ts`, so it joins lines for both guards; and the URL guard matches only
+  `http` and `https` addresses that carry the scheme. Markdownlint binds the skill's files
+  on the commit path and stops the second; its ignore pattern `**/reference/**` is one
+  letter from `references/`.

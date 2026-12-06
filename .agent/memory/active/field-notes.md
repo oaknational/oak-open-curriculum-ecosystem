@@ -483,3 +483,15 @@ skills, not from their text.
 - `skill:pr-lifecycle` changed what the session did: its description reference sent the
   body to a context-free reader, and its harvest reference had the review body re-read
   unsliced before the merge.
+- A served section moved to a reference keeps its bytes, so a pointer in it that the move
+  makes false of the skill's files ("the documents mapped below") cannot be corrected
+  without changing what the server sends. The earlier seat's corrections of those lines
+  were part of why the first move changed the digest. In a file that is also a product
+  source, a pointer correction is a product change and is classified before it is made.
+- Three commands in one hour failed on the shell and not on the work: two `grep --include=*.x`
+  globs that zsh refused, and a commit whose paths sat in one unsplit variable. Each printed
+  its failure and the next step read the empty result as an answer once. Quote the glob;
+  pass paths as separate words; read the exit line before the output.
+- The generator's tests were written before the code and both reviewers still found gaps
+  the red phase could not show: a fake keyed on a path separator that fails on Windows, and
+  four behaviours each new function had that no test would notice losing.

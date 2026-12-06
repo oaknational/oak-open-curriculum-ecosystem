@@ -1,0 +1,85 @@
+{
+  "core": [
+    "## The Front Door (discernment contract)",
+    "## The Three Delivery Modes",
+    "## Setup (a distinct, go-ahead-gated capability — not an information mode)",
+    "## Router Principle",
+    "## Access-Aware Fork (teammate vs external visitor)",
+    "## Re-entry and Personal State",
+    "## Honesty Invariants",
+    "## Failure Handling"
+  ],
+  "routing_before": "## Setup (a distinct, go-ahead-gated capability — not an information mode)",
+  "references": {
+    "overview-and-tour.md": {
+      "title": "delivering an area overview or a guided tour",
+      "when": "Once the person wants an overview or a tour, before delivering its first part",
+      "route": "Once the person wants an overview or a tour, before delivering its first part: the shape of each, the topic recipes both draw on, and how each surfaces the Headline Invariants",
+      "parts": [
+        {
+          "in": "## The Three Delivery Modes",
+          "heading": "### Area overview"
+        },
+        {
+          "in": "## The Three Delivery Modes",
+          "heading": "### Guided tour"
+        },
+        {
+          "in": "## The Three Delivery Modes",
+          "heading": "### Topic recipes (shared by tour and overview)"
+        },
+        "## Headline Invariants (point to the single source — never restate them here)"
+      ]
+    },
+    "document-map.md": {
+      "title": "the document map: which source holds which topic",
+      "when": "When you are about to read or cite a source document and need to know which one holds the topic",
+      "route": "When you are about to read or cite a source document and need to know which one holds the topic, and also when someone asks about Oak the organisation (its Oak-org rows name the public pages to fetch), and when a question touches curriculum content: point to the curriculum guide, never describe curriculum structure or content yourself",
+      "parts": [
+        {
+          "in": "## Router Principle",
+          "heading": "### The document map (topic → source)"
+        }
+      ]
+    },
+    "setup-probes.md": {
+      "title": "hands-on setup: the read-only probes and guided execution",
+      "when": "Once the person has said they want hands-on setup help, before running any probe on their machine",
+      "route": "Once the person has said they want hands-on setup help, before running any probe on their machine: the probes, what each answers, what to ask, how to render the result, and guided execution",
+      "parts": [
+        {
+          "in": "## Setup (a distinct, go-ahead-gated capability — not an information mode)",
+          "from": "Inside a setup conversation",
+          "through": "Ask only what is undetectable"
+        }
+      ]
+    },
+    "walkthrough-state.md": {
+      "title": "the walkthrough state file's shape",
+      "when": "Before writing the walkthrough state file, and before relying on one that exists",
+      "route": "Before writing the walkthrough state file, and before relying on one that exists: its closed shape, what it never records, when a write needs no new go-ahead, and what to do when it fails to parse",
+      "parts": [
+        {
+          "in": "## Re-entry and Personal State",
+          "from": "Record only journey state",
+          "through": "**Never record personal details**"
+        }
+      ]
+    },
+    "primer-edge.md": {
+      "title": "the primer for someone new to agentic AI",
+      "when": "When the person is new to working with AI coding agents in general, before continuing the orientation",
+      "parts": [
+        "## The Primer Edge (PDR-112)"
+      ]
+    },
+    "completion.md": {
+      "title": "the closing message, and this skill's adapters",
+      "when": "When the conversation reaches its end, before the closing message; or when this skill's canonical file is edited",
+      "parts": [
+        "## Completion",
+        "## Platform Adapters"
+      ]
+    }
+  }
+}

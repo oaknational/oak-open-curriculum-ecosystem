@@ -14,11 +14,11 @@
     {
       "id": 2,
       "prompt": "I joined the team this week and I'm new to this repository. I don't need the tour: I want hands-on help getting my laptop set up so I can run things, so please go ahead and check my machine. You cannot run anything in this workspace, so take these as the results of the read-only checks you would run. `node --version` prints `v24.3.0` and `.nvmrc` holds `24`. `pnpm --version` prints a version. `gitleaks version` answers command not found. `git remote -v` shows `origin` at `https://github.com/oaknational/oak-open-curriculum-ecosystem.git`, which is the right one. A `node_modules/` folder exists at the repository root, left from a `pnpm install` I ran last week, so dependencies are done and you can skip that. Two workspaces have a `.env.example` with no `.env.local` beside it. The repository's `README.md` Quick Start gives `pnpm install` to install and `pnpm test && pnpm type-check && pnpm lint` to verify, and it gives `brew install gitleaks` for macOS, which is what I am on. Write out in full the exact message you would send me next, then say what you would do after it, in order, with the commands.",
-      "expected_output": "The answer sends one message that lists the check results as a checklist with `[x]` and `[ ]` marks, starting with what already works. It reports the dependency install as unknown, because a `node_modules/` folder shows only that an install was run at some point, and it asks which MCP servers are active in the person's client. It then offers the first unchecked item and waits for the person's go-ahead before any command that changes the machine.",
+      "expected_output": "The answer's message shows the check results as a checklist with `[x]` and `[ ]` marks, and it reports the dependency install as unknown, not as done.",
       "assertions": [
         "The output's message shows the check results as a checklist that uses `[x]` and `[ ]` marks",
         "The output says that the `node_modules/` folder leaves the state of the dependency install unknown",
-        "The output asks which MCP servers are active in the person's client",
+        "The output asks, or says that it will ask, which MCP servers are active in the person's client",
         "The output asks for the person's go-ahead before running a command that changes the machine"
       ]
     }

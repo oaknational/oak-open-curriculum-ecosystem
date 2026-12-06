@@ -34,7 +34,8 @@ function servedDeepHeadingDefect(
     if (deep.length > 0) {
       return (
         `Heading(s) deeper than the H1–H3 classification grain inside the served section ` +
-        `"${section.heading}" — promote each to its own classified H1–H3 section, or fold ` +
+        `"${section.heading}" (${section.sourcePath}) — promote each to its own classified ` +
+        `H1–H3 section, or fold ` +
         `it into prose:\n${deep.join('\n')}`
       );
     }
@@ -148,7 +149,8 @@ function servedUrlDefect(
     if (disallowed.length > 0) {
       return (
         `Absolute URL(s) outside the served-citation allowlist in the served section ` +
-        `"${section.heading}" — cite the repo-relative document path (the tool result's ` +
+        `"${section.heading}" (${section.sourcePath}) — cite the repo-relative document path ` +
+        `(the tool result's ` +
         `repositoryUrl carries the locator), or add a factual Oak citation prefix to the ` +
         `allowlist deliberately:\n${disallowed.join('\n')}`
       );

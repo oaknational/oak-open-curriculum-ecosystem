@@ -13,11 +13,15 @@ import {
   renderGeneratedModule,
   type GeneratorFileIo,
 } from './generator.js';
+import { SERVED_SECTION_HEADINGS } from './sections.js';
 import { syntheticCanonical } from './test-helpers/synthetic-canonical.js';
 
 /** A reader that serves the synthetic canonical and nothing else. */
 const readsCanonicalOnly: GeneratorFileIo['readTextFile'] = (path: string) =>
   Promise.resolve(path.endsWith('SKILL-CANONICAL.md') ? syntheticCanonical() : undefined);
+
+/** A listing for a skill that has no reference files. */
+const noReferences: GeneratorFileIo['listMarkdownFiles'] = () => Promise.resolve([]);
 
 /** A writer that refuses every write, so a check that writes is caught. */
 const neverWrites: GeneratorFileIo['writeTextFile'] = () =>
@@ -27,6 +31,7 @@ describe('generateContentModule (integration)', () => {
   it('surfaces a filesystem write failure as Err, never a rejection', async () => {
     const io: GeneratorFileIo = {
       readTextFile: readsCanonicalOnly,
+      listMarkdownFiles: noReferences,
       writeTextFile: () => Promise.reject(new Error('EACCES: permission denied')),
     };
     const result = await generateContentModule('/repo', io);
@@ -39,6 +44,7 @@ describe('generateContentModule (integration)', () => {
     const written = new Map<string, string>();
     const io: GeneratorFileIo = {
       readTextFile: readsCanonicalOnly,
+      listMarkdownFiles: noReferences,
       writeTextFile: (path: string, content: string) => {
         written.set(path, content);
         return Promise.resolve();
@@ -59,9 +65,59 @@ function ioWithCommittedModule(committed: string | undefined): GeneratorFileIo {
       }
       return Promise.resolve(committed);
     },
+    listMarkdownFiles: noReferences,
     writeTextFile: neverWrites,
   };
 }
+
+describe('generateContentModule over reference files (integration)', () => {
+  const movedHeading = '## Honesty Invariants';
+  const movedIndex = SERVED_SECTION_HEADINGS.indexOf(movedHeading);
+  const movedSection = `${movedHeading}\n\nServed body ${movedIndex}.`;
+  const canonicalWithoutMoved = syntheticCanonical().replace(`${movedSection}\n\n`, '');
+
+  /**
+   * A skill whose last served section sits in the second of two reference
+   * files. The fake models the skill's folder as its files by name, whatever
+   * folder separators the path carries.
+   */
+  function ioWithReference(
+    honestyText: string | undefined,
+    written: Map<string, string>,
+  ): GeneratorFileIo {
+    const filesByName = new Map<string, string | undefined>([
+      ['SKILL-CANONICAL.md', canonicalWithoutMoved],
+      ['empty.md', '# Under the hood: nothing served\n\nPart of the skill.\n'],
+      ['honesty.md', honestyText],
+    ]);
+    return {
+      readTextFile: (path: string) =>
+        Promise.resolve(filesByName.get(path.split(/[\\/]/).at(-1) ?? '')),
+      listMarkdownFiles: () => Promise.resolve(['empty.md', 'honesty.md']),
+      writeTextFile: (path: string, content: string) => {
+        written.set(path, content);
+        return Promise.resolve();
+      },
+    };
+  }
+
+  it("writes the same module when a served section is read from the skill's references folder", async () => {
+    const written = new Map<string, string>();
+    const reference = `# Under the hood: honesty\n\nPart of the skill.\n\n${movedSection}\n`;
+    const outputPath = unwrap(
+      await generateContentModule('/repo', ioWithReference(reference, written)),
+    );
+    expect(written.get(outputPath)).toBe(await generateExpectedModule());
+  });
+
+  it('reports a listed reference file that cannot be read, by name, and writes nothing', async () => {
+    const written = new Map<string, string>();
+    const result = await generateContentModule('/repo', ioWithReference(undefined, written));
+    expect(isErr(result)).toBe(true);
+    expect(unwrapErr(result)).toContain('references/honesty.md');
+    expect(written.size).toBe(0);
+  });
+});
 
 describe('checkContentModule (integration)', () => {
   it('reports up to date when the committed module matches the regeneration', async () => {
@@ -92,6 +148,7 @@ async function generateExpectedModule(): Promise<string> {
   const io: GeneratorFileIo = {
     readTextFile: (path: string) =>
       Promise.resolve(path.endsWith('SKILL-CANONICAL.md') ? syntheticCanonical() : undefined),
+    listMarkdownFiles: noReferences,
     writeTextFile: (path: string, content: string) => {
       written.set(path, content);
       return Promise.resolve();
