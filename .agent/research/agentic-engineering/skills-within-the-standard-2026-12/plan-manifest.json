@@ -9,7 +9,7 @@
   "## First Question"
  ],
  "routing_before": "## Before Writing",
- "routing_intro": "Read the file for the point you are at, in full, before acting at that point.",
+ "routing_intro": "Read the file for the point you are at, in full, before acting.",
  "references": {
   "design-gate.md": {
    "title": "a question for the owner at the design gate, and a drifted plan stack",
@@ -26,14 +26,16 @@
      "from": "When the plan stack itself has drifted",
      "dedent": true
     }
-   ]
+   ],
+   "route": "Before putting a question or options to the owner (Before Writing, step 1). Also before rewriting a plan stack that has drifted from the implementation"
   },
   "frontmatter.md": {
    "title": "the frontmatter contract",
    "when": "When filling the node's frontmatter. Also when the plan awaits a decision from the owner",
    "parts": [
     "## Frontmatter Contract (validator-enforced)"
-   ]
+   ],
+   "route": "When filling the node's frontmatter, or listing a node's delivery plans. Also when the plan awaits a decision from the owner"
   },
   "data-pages-rulings.md": {
    "title": "a data deliverable, a permanent page, and a ruling or boundary move on an authored node",
@@ -83,7 +85,8 @@
      "heading": "### A Criterion Is Checked Against The Directives At Authoring"
     },
     "## Readiness and Review"
-   ]
+   ],
+   "route": "Before presenting a plan for ratification: reviewers, the stamp, and each criterion read against the directives. Also before stating or revising an estimate, when two outputs must be the same bytes, and when a ruling widens a ratified scope"
   },
   "completion.md": {
    "title": "completion and archival",

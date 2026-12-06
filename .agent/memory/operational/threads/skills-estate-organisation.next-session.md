@@ -262,6 +262,7 @@ merge_class: index-narrative-tables
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
+| `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-06 |
 
 ## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
 
@@ -303,3 +304,44 @@ merge_class: index-narrative-tables
   `start-right` as one skill, `metacognition` holding its directive (the structure shown to
   the owner as a card first), the size and evals build checks, the delivered-whole
   observation.
+
+## State on 2026-12-06 (Crucible rides Firelight; the owner asked for the understanding to be recorded periodically)
+
+- The owner's words that set the session. "all claims are now stale." "For under the hood
+  take the generator route so that we can apply a single, consistent standard to all
+  skills." "Use the cognitive skills throughout for planning, analysis, implementation,
+  critical self-review". He also asked for a statement of intended impact and value before
+  the work started; the statement given was that every skill's core fits the limit so a
+  session that loads it reads all of it, shown by a case for each skill.
+- Three pull requests, not two (the plan's amendment of this date): 1196 as planned without
+  `under-the-hood`; then the generator change with that skill's move; then the two skills
+  structured by hand with the two build checks.
+- On 1196 since the last checkpoint: `structured-inquiry`, `checkpoint` and `plan` are moved;
+  `semantic-merge` has its after-run. `inter-practice-collaboration` and `graduate` are the
+  two moves left. Each skill's figures and readings are in `manifest-reviews.md` in the
+  research folder, which is the record to read first.
+- The eval runner refused `graduate` because it read a link quoted in a code span as a real
+  link. The skill text was right. The runner now finds links through the adapter generator's
+  reader (`skills-adapter-generate/carried-body-links.ts`), as its own commit. One
+  code-expert read found no correctness bug. Two of its suggestions are not taken on 1196 and
+  are for the owner to choose: move that reader to `core/`, and reconcile its fence reading
+  with `core/markdown/fence-line.ts`.
+- Cases revised on this date, each because a part failed in both arms or the answer held
+  what the judge said it lacked: `structured-inquiry` (assertion 5 removed), `checkpoint`
+  (expected outcome cut to three clauses), `update-dependencies` (the conditional assertion
+  removed), `comms-channels` (a purpose clause removed from the expected outcome),
+  `visual-verification` (assertion 1 reworded, expected outcome shortened). A judge reads a
+  conditional, a negation and an "and" badly; a part that needs one is reworded or removed.
+- `inter-practice-collaboration` has two dead pointers in its worked instance of 2026-07-06:
+  the plan `agent-tooling/current/inter-practice-collaboration-protocol.plan.md` left with
+  the old plan estate and the `agentic-engineering-enhancements` thread record is not among
+  the live records. The correction is to say both carried it then.
+- For the generator pull request, read first-hand on this date: the generator takes sections
+  by heading from the one canonical file and `sections.ts` lists every heading as served or
+  excluded. Three things the design has to settle: the served digest's order once sections
+  sit in several files (the served list's own order can give it); the headings the split
+  script adds (each reference's title and the core's routing table) need a classification;
+  and the script can raise a lifted heading's level, which would change served bytes.
+- Not done and not the seat's to decide: the primary checkout holds an uncommitted removal
+  of `[features]` from `.codex/config.toml`; the owner has not said whether it is his. Five
+  worktrees with merged branches are still to be retired by `worktree-hygiene`.

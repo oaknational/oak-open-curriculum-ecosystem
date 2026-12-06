@@ -172,11 +172,23 @@ assertion.
 - After: every assertion and the expected outcome pass in every run, and all three runs read
   `compaction.md` and `non-terminal.md`. No loss.
 
+### `plan` (moved)
+
+- Core 13,994 characters, seven new references. The route text now names the two lifted
+  rules that had no row: listing a node's delivery plans (`frontmatter.md`) and two outputs
+  that must be the same bytes (`readiness.md`); the routing sentence and the design-gate row
+  were shortened to make room. One pointer corrected: "this design-gate step" in
+  `design-gate.md` now names step 1 of Before Writing. "The proof contract" in
+  `completion.md` named no section before the move and is left. No inbound anchors.
+- Case 5, run with `--also` for `user-value` and `specification`, which the suite's case 4
+  expects. Before: assertion 1 at 3 with, 0 without; 2 at 3 and 1; 3 at 3 and 2; 4 at 2 and
+  3; expected outcome 3 and 0. After: every assertion and the expected outcome pass in every
+  run, and all three runs read `completion.md` and `frontmatter.md`. No loss.
+
 ### Not yet moved
 
 | Skill | Manifest | Baseline | Next |
 | --- | --- | --- | --- |
-| `plan` | preview 2, core 13,965 | case 5 (2026-12-06, run with `--also` for `user-value` and `specification`): assertion 1 at 3 with, 0 without; 2 at 3 and 1; 3 at 3 and 2; 4 at 2 and 3 | add the two lifted rules with no row to the route text; move |
 | `inter-practice-collaboration` | preview 2 | case revised after a weak first baseline (2 of 3 against 1 of 3); new baseline owed | baseline; move |
 | `graduate` | preview 3, core 13,922 | refused by the runner: `checkpoint/references/session-handoff.md` links `RULES_INDEX.md`, which resolves inside the references folder and is absent | checked first-hand: the link is quoted inside a code span as the line `AGENTS.md` must carry, so the text is right and the runner misread it; the runner now reads links as the adapter generator does, skipping code; baseline; four inbound anchors to re-point by hand; lint risk on indented openings |
 

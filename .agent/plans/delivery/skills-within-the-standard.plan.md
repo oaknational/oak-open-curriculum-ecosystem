@@ -199,6 +199,15 @@ least one eval case to each skill ... I think we can do it in fewer PRs". On 202
 good)". The ten pull requests this section held are two. The figure of three or more cases
 a skill was this node's and is gone; the standard's "at least one case" stands.
 
+Amended 2026-12-06 at the owner's word: "For under the hood take the generator route so that
+we can apply a single, consistent standard to all skills". `under-the-hood` leaves todo 1 and
+has its own pull request between todos 1 and 2: the generator in
+`agent-tools/src/under-the-hood-content-generate/` reads the skill's reference files, the
+served digest stays the same bytes, and the skill is moved by the script in the same change.
+It is its own pull request because the move cannot pass the content check without the
+generator change, and that change is tool code written test-first. The two pull requests are
+three.
+
 Done: the standard (pull request 1191); the eval runner's judge for each assertion (pull
 request 1193); the method on `pr-lifecycle`, with its 17 fixes, six cases and retained runs
 (pull request 1195).
