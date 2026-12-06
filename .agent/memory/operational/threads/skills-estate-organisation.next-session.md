@@ -507,3 +507,11 @@ the record of what ran, so they no longer reproduce these lines):
   of that file.
 
 The core's body is 13,918 characters after the cure. One settlement push of the two declared.
+
+The review these findings came from binds `40ddb2183`, the commit before the join: it read the
+join scripts and the baseline, and no reviewer has read the joined skill, the `metacognition`
+move, the two checks or their tests. No review is requested on the tip, because the owner reads
+the rename on the diff first and a review of a tip that read may change is spent. A Copilot
+review of the tip is owed before the merge door. Sweep after the cure: `choosing-the-mode` and
+"Mode Selection" in the skill and its evals, 7 hits, none contradicts the step-4 placement;
+"after the reading order" outside the skill, 0 hits in live files.

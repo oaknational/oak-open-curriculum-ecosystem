@@ -527,3 +527,10 @@ skills, not from their text.
   (unused exports, a machine-local path, dead links), and each cost a full gate run. The
   unused-export check and the documentation validators take seconds alone; a new module
   or a deleted file is the cue to run them before the commit.
+
+- **Reported a pull request's state without harvesting its reviews** (2026-12-06, 1198). After
+  the fourth push I told the owner the draft was on the remote with its description replaced,
+  and had not read the review surface: three Copilot threads had been open for ninety minutes.
+  The harvest after a push is the step; a head and a description read back are not it. The
+  review also bound the commit before the join, which the thread count alone does not show:
+  read `commit{oid}` on each review before saying what a round covered.
