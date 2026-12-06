@@ -1,3 +1,10 @@
+# [1.207.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.206.2...v1.207.0) (2026-12-06)
+
+
+### Features
+
+* **agent-tools:** under-the-hood content generator reads the skill's reference files ([6a1b870](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/6a1b8705c5357d51e83b5424c9ae859ed319e309))
+
 ## [1.206.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.206.1...v1.206.2) (2026-12-06)
 
 
