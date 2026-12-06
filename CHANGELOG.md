@@ -1,3 +1,18 @@
+# [1.208.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.207.0...v1.208.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **agent-tools:** keep skill-form test helpers private, record the delivery observation ([038e255](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/038e255b625c2385b47931cb808c4af40f744c53))
+* **skills:** point moved start-right sections at their reference files ([fed0464](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/fed04640d555a6555e5ba9bdbc7e87f0be917e1d))
+* **skills:** route mode choice and a solo dirty tree in start-right ([d12712f](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/d12712f872fbf4068bb9949852dc2fc6384fa887))
+* **skills:** take the event-stream folder as an argument in the delivery check ([a56f734](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/a56f7346d6871856ab6e6c3575993468fe9dc2aa))
+
+
+### Features
+
+* **skills:** join start-right into one skill, hold metacognition whole, check size and evals ([fbbc927](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/fbbc92768c62b5572cde24215af48751be746ab5))
+
 # [1.207.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.206.2...v1.207.0) (2026-12-06)
 
 
