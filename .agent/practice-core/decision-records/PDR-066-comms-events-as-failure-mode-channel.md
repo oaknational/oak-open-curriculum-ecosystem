@@ -57,7 +57,7 @@ spawned against a bounded per-agent context budget) because:
    distilled rule — the diagnostic redundancy is wasteful and the
    consolidation lag is operationally costly.
 
-The all-channels comms watcher (mandated by `start-right-team`
+The all-channels comms watcher (mandated by `start-right`
 SKILL §0) gives every team agent a real-time event stream they
 already monitor. Surfacing failure modes as comms-events makes
 them visible to the next coordinator's watcher *during the next
@@ -65,7 +65,7 @@ coordinator's session*, not at the prior coordinator's close.
 
 The capture trigger for this PDR is the rotating-cast operational
 model plus the all-channels-watcher-non-negotiable discipline
-already in `start-right-team` (which is implicit infrastructure
+already in `start-right` (which is implicit infrastructure
 for this protocol but does not yet name failure-mode capture as a
 load-bearing use case).
 
@@ -173,7 +173,7 @@ consolidated view at retirement.
 ## Rationale
 
 **Why comms-events, not the consolidation surface alone.** The
-all-channels watcher discipline (mandated by `start-right-team`
+all-channels watcher discipline (mandated by `start-right`
 SKILL §0) is the existing real-time substrate every team agent
 monitors. Adding a parallel real-time substrate would fragment
 the team's attention; reusing the comms stream amortises the

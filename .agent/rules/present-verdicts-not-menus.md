@@ -126,7 +126,7 @@ brief, the stronger the false pull to read completeness as permission:
 completeness is a rush-amplifier, and the smoothness of "it's this
 detailed — just run it" is the fluency tripwire to re-check the gate, not
 confirmation to proceed (the general doctrine is
-[`metacognition.md`](../directives/metacognition.md) §Fluency Is a
+[`metacognition`](../skills/cognition/metacognition/SKILL-CANONICAL.md) §Fluency Is a
 Warning).
 
 ## Pre-Pose Viability Check

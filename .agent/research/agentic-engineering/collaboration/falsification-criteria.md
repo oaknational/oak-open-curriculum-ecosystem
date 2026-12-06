@@ -51,7 +51,7 @@ roles. Mode transitions are recorded in the comms log.
   a single session, with each transition surfaced via comms event, and
   the peer agent reads the transition correctly without coordination
   cost. **Also strengthens (added 2026-05-14)**: across the
-  [`start-right-team`](../../../skills/start-right-team/SKILL-CANONICAL.md)
+  [`start-right-team`](../../../skills/start-right/SKILL-CANONICAL.md)
   experiment at N≥3 multi-agent sessions, role labels chosen by agents
   emerge from the named coordination pressure each time, dissolve when
   the pressure ends, and **vary across sessions on the same thread when

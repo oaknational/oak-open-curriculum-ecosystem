@@ -4,7 +4,7 @@
 **Status**: focused research note
 **Thread**: `agentic-engineering-enhancements`
 **Related artefacts**:
-[`start-right-team`](../../../skills/start-right-team/SKILL-CANONICAL.md),
+[`start-right-team`](../../../skills/start-right/SKILL-CANONICAL.md),
 [ADR-181](../../../../docs/architecture/architectural-decisions/181-agent-team-start-and-action-log.md),
 [`team-handoff-routing-and-action-log-exploration.plan.md`](../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/team-handoff-routing-and-action-log-exploration.plan.md)
 

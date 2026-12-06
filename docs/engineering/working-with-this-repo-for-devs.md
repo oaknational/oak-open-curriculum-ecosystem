@@ -38,10 +38,9 @@ gates enforce the standards regardless of who — or what — wrote the change.
 
 Open an agent session (Claude Code and Codex have the deepest integration today; every
 adapter listed in [CONTRIBUTING.md](../../CONTRIBUTING.md) works)
-and start with a start-right skill. The two options are:
+and start with the start-right skill:
 
-- `/oak-start-right-team` - Ground a session before work, solo or as part of a coordinated multi-agent session
-- `/oak-start-right-thorough` - Ground a deep session before work; on its own for solo work, with the team skill for a coordinated session
+- `/oak-start-right` - Ground a session before work, solo or as part of a coordinated multi-agent session. Say so when the work is high-risk or planning-heavy, and it adds its thorough start
 
 The start-right skill grounds the agent in the repo's rules, memory, active claims, comms (for teams),
 and git state before it acts.
@@ -51,30 +50,30 @@ Examples:
 ### Solo Session
 
 ```text
-/oak-start-right-team find the most frequent user-impact bug from Sentry,
+/oak-start-right find the most frequent user-impact bug from Sentry,
 create a plan for resolving it, then execute it
 ```
 
 ### Team Session
 
 ```text
-/oak-start-right-team you are the Director of a new team, create a plan for implementing feature MCP-123 from Linear, write the plan to the repo, then hand it off to the team.
+/oak-start-right you are the Director of a new team, create a plan for implementing feature MCP-123 from Linear, write the plan to the repo, then hand it off to the team.
 ```
 
 ```text
-/oak-start-right-team you are an Implementer, the Director will tell you what to do.
+/oak-start-right you are an Implementer, the Director will tell you what to do.
 ```
 
 For existing threads, prefer a pointer to the thread continuation record rather than restating
 live state in the prompt:
 
 ```text
-/oak-start-right-team continue <thread-slug> from
+/oak-start-right continue <thread-slug> from
 .agent/memory/operational/threads/<thread-slug>.next-session.md.
 Treat this opener as a hypothesis until live grounding confirms it.
 ```
 
-In team sessions, `oak-start-right-team` should name the closeout owner; only that owner runs
+In team sessions, `oak-start-right` should name the closeout owner; only that owner runs
 the full handoff, while other team members leave boundary-scoped closeout notes.
 
 Note that the agents have names; use them to help teammates know which agent you are referring to.
@@ -88,7 +87,7 @@ Habits worth forming:
 - **Close with a handoff** — Use `/oak-checkpoint` at the end of every session. This scans the session context for all relevant information and writes it to memory in the repo, ensuring future sessions can both continue the work and learn from the session.
 
 Session open and close are the agents' required ritual: they are bound to ground before
-acting and to hand off before stopping. Invoking the bookends `/oak-start-right-*` and `/oak-checkpoint` helps them do it.
+acting and to hand off before stopping. Invoking the bookends `/oak-start-right` and `/oak-checkpoint` helps them do it.
 
 After a long session, or several smaller ones, you will need to run a dedicated
 consolidation session to make sure the lessons learned are captured and durable. Start a
@@ -177,15 +176,14 @@ Your assurance does not rest on trusting an agent's self-report:
 The full vocabulary lives in [`.agent/skills/`](../../.agent/skills/) (canonical) with
 platform adapters alongside (for example `.claude/skills/`); these are the everyday ones:
 
-| Command                     | What it does                                            |
-| --------------------------- | ------------------------------------------------------- |
-| `/oak-start-right-team`     | Ground a session, solo or in a team                     |
-| `/oak-start-right-thorough` | Ground a deep session before work                       |
-| `/oak-under-the-hood`       | Orientation lens — answers, overviews, or a guided tour |
-| `/oak-checkpoint`           | Safe closeout at every session end                      |
-| `/oak-gates`                | Run all quality gates and fix issues                    |
-| `/oak-commit`               | Well-formed conventional commit with validation         |
-| `/oak-pr-lifecycle`         | Open a PR and shepherd it to a truly green merge        |
+| Command               | What it does                                            |
+| --------------------- | ------------------------------------------------------- |
+| `/oak-start-right`    | Ground a session, solo or in a team                     |
+| `/oak-under-the-hood` | Orientation lens — answers, overviews, or a guided tour |
+| `/oak-checkpoint`     | Safe closeout at every session end                      |
+| `/oak-gates`          | Run all quality gates and fix issues                    |
+| `/oak-commit`         | Well-formed conventional commit with validation         |
+| `/oak-pr-lifecycle`   | Open a PR and shepherd it to a truly green merge        |
 
 (In Codex the same skills are invoked as `$oak-…`.)
 

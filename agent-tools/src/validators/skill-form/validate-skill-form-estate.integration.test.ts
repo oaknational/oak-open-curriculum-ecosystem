@@ -14,150 +14,37 @@
  * never a missing prefix.
  */
 
-import { unwrap, unwrapErr, type Result } from '@oaknational/result';
+import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { inspectSkillEstate, type SkillEstateReport } from './validate-skill-form-estate.js';
-import type { SkillFormFs } from './validate-skill-form-readings.js';
-
-/** One answer of the file view's directory listing. */
-type Listing = Awaited<ReturnType<SkillFormFs['listSubdirectoryNames']>>;
-/** One answer of the file view's entry probe. */
-type Probe = Awaited<ReturnType<SkillFormFs['entryKind']>>;
-/** One answer of the file view's file read. */
-type Read = Awaited<ReturnType<SkillFormFs['readRegularFileText']>>;
-
-/** The answers one test gives, keyed by repo-relative path. */
-interface FakeEstate {
-  /** What listing each directory answers. */
-  readonly listings: ReadonlyMap<string, Listing>;
-  /** What probing each entry answers. */
-  readonly probes: ReadonlyMap<string, Probe>;
-  /** What reading each file answers. */
-  readonly reads: ReadonlyMap<string, Read>;
-}
-
-/** The file view of an estate: one map lookup per method. */
-function fileViewOf(estate: FakeEstate): SkillFormFs {
-  return {
-    listSubdirectoryNames: async (path) => estate.listings.get(path) ?? { kind: 'ok', value: [] },
-    entryKind: async (path) => estate.probes.get(path) ?? { kind: 'ok', value: 'absent' },
-    readRegularFileText: async (path) => estate.reads.get(path) ?? { kind: 'ok', value: undefined },
-  };
-}
-
-/** An answer that carries a value. */
-function found<T>(value: T): { readonly kind: 'ok'; readonly value: T } {
-  return { kind: 'ok', value };
-}
-
-/** The text of a canonical file with the given name and a short description. */
-function canonicalText(name: string): string {
-  return `---\nname: ${name}\nclassification: passive\ndescription: Does one thing.\n---\n\n# A skill\n`;
-}
-
-/** The text of a host-values file that declares the given skill prefix. */
-function hostValuesText(skillPrefix: string): string {
-  return JSON.stringify({ scope: '@example', skill_prefix: skillPrefix });
-}
-
-/** The file and the standard of each finding of an inspection that was made. */
-function findingsOf(inspection: Result<SkillEstateReport, readonly string[]>): string[][] {
-  return unwrap(inspection).findings.map((finding) => [finding.file, finding.standard]);
-}
-
-/** The canonical file of a flat skill. */
-const ALPHA = '.agent/skills/alpha/SKILL-CANONICAL.md';
-/** The canonical file of a skill under a concern. */
-const BETA = '.agent/skills/a-concern/beta/SKILL-CANONICAL.md';
-/** The entry named `evals` of the flat skill. */
-const ALPHA_EVALS = '.agent/skills/alpha/evals';
-/** The evals file of the flat skill. */
-const ALPHA_EVALS_FILE = '.agent/skills/alpha/evals/evals.json';
-/** The trigger file of the flat skill. */
-const ALPHA_TRIGGERS_FILE = '.agent/skills/alpha/evals/trigger-validation.json';
-/** The entry named `evals` of the skill under a concern. */
-const BETA_EVALS = '.agent/skills/a-concern/beta/evals';
-/** The evals file of the skill under a concern. */
-const BETA_EVALS_FILE = '.agent/skills/a-concern/beta/evals/evals.json';
-/** The file the estate declares its skill prefix in. */
-const HOST_VALUES = '.agent/family/host.json';
-/** The schema document that holds the shape of the host values. */
-const FAMILY_SCHEMA = '.agent/practice-core/schemas/family-conformance.schema.json';
-/** The kinds of entry named `evals` that are not a folder. */
-const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
-/** The kinds of entry at a trigger file's path that are not a regular file. */
-const NOT_REGULAR_FILES: readonly ('directory' | 'other')[] = ['directory', 'other'];
-/** The text of a `trigger-validation.json` the eval runner reads. */
-const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([{ query: 'Do the thing.', should_trigger: true }]);
-/** The text of an `evals.json` the eval runner reads, for the skill named. */
-function runnableEvalsText(skillName: string): string {
-  return JSON.stringify({
-    skill_name: skillName,
-    evals: [
-      {
-        id: 1,
-        prompt: 'Do the thing.',
-        expected_output: 'The thing is done.',
-        assertions: ['The thing is done.'],
-      },
-    ],
-  });
-}
-/** The first mode file the skill under a concern declares. */
-const BETA_FIRST_MODE = '.agent/skills/a-concern/beta/references/first.md';
-/** The second mode file the skill under a concern declares. */
-const BETA_SECOND_MODE = '.agent/skills/a-concern/beta/references/second.md';
-/**
- * The text of the canonical file of `beta` with a description of the given
- * length and a `metadata.modes` that holds the given value.
- */
-function canonicalTextWithModes(descriptionLength: number, modes: string): string {
-  const description = 'a'.repeat(descriptionLength);
-  return `---\nname: beta\ndescription: ${description}\nmetadata:\n  modes: "${modes}"\n---\n\n# Beta\n`;
-}
-/** The message every failing answer carries. */
-const SEAM_FAILURE = 'the seam failed';
-/** The answer of a call that failed. */
-const FAILED = { kind: 'failure', message: SEAM_FAILURE } satisfies Read;
-
-/** A schema document that asks the host values for a scope and a skill prefix. */
-const FAMILY_SCHEMA_TEXT = JSON.stringify({
-  $id: 'family-conformance.schema.json',
-  $defs: {
-    host_values: {
-      type: 'object',
-      required: ['scope', 'skill_prefix'],
-      properties: { scope: { type: 'string' }, skill_prefix: { type: 'string' } },
-    },
-  },
-});
-
-/**
- * A flat skill with evals and a trigger file, and a skill under a concern,
- * both meeting every standard under the prefix `example-`, beside a directory
- * that holds no skill.
- */
-const CONFORMING: FakeEstate = {
-  listings: new Map([
-    ['.agent/skills', found(['alpha', 'a-concern', 'holds-no-skill'])],
-    ['.agent/skills/a-concern', found(['beta'])],
-  ]),
-  probes: new Map<string, Probe>([
-    [ALPHA, found('file')],
-    [BETA, found('file')],
-    [ALPHA_EVALS, found('directory')],
-    [ALPHA_TRIGGERS_FILE, found('file')],
-  ]),
-  reads: new Map<string, Read>([
-    [HOST_VALUES, found(hostValuesText('example-'))],
-    [FAMILY_SCHEMA, found(FAMILY_SCHEMA_TEXT)],
-    [ALPHA, found(canonicalText('alpha'))],
-    [BETA, found(canonicalText('beta'))],
-    [ALPHA_EVALS_FILE, found(runnableEvalsText('alpha'))],
-    [ALPHA_TRIGGERS_FILE, found(RUNNABLE_TRIGGERS_TEXT)],
-  ]),
-};
+import { inspectSkillEstate } from './validate-skill-form-estate.js';
+import {
+  ALPHA,
+  ALPHA_EVALS,
+  ALPHA_EVALS_FILE,
+  ALPHA_RESULTS,
+  ALPHA_RESULT_FILE,
+  ALPHA_TRIGGERS_FILE,
+  BETA,
+  BETA_EVALS,
+  BETA_FIRST_MODE,
+  BETA_SECOND_MODE,
+  CONFORMING,
+  FAILED,
+  FAMILY_SCHEMA,
+  HOST_VALUES,
+  NOT_FOLDERS,
+  NOT_REGULAR_FILES,
+  SEAM_FAILURE,
+  canonicalText,
+  canonicalTextWithModes,
+  fileViewOf,
+  findingsOf,
+  found,
+  hostValuesText,
+  type FakeEstate,
+  type Probe,
+} from './test-helpers/fake-estate.js';
 
 /** The conforming estate with one call failing, beside skills that still read. */
 const ESTATES_WITH_ONE_FAILURE: readonly { readonly where: string; readonly estate: FakeEstate }[] =
@@ -186,6 +73,27 @@ const ESTATES_WITH_ONE_FAILURE: readonly { readonly where: string; readonly esta
       estate: { ...CONFORMING, reads: new Map([...CONFORMING.reads, [ALPHA_EVALS_FILE, FAILED]]) },
     },
     {
+      where: 'the listing of a folder of retained results',
+      estate: {
+        ...CONFORMING,
+        listings: new Map([...CONFORMING.listings, [ALPHA_RESULTS, FAILED]]),
+      },
+    },
+    {
+      where: 'the probe of a folder of retained results',
+      estate: {
+        ...CONFORMING,
+        probes: new Map([...CONFORMING.probes, [ALPHA_RESULTS, FAILED]]),
+      },
+    },
+    {
+      where: 'the probe of a retained result',
+      estate: {
+        ...CONFORMING,
+        probes: new Map([...CONFORMING.probes, [ALPHA_RESULT_FILE, FAILED]]),
+      },
+    },
+    {
       where: 'the read of a trigger-validation.json',
       estate: {
         ...CONFORMING,
@@ -203,7 +111,7 @@ const ESTATES_WITH_ONE_FAILURE: readonly { readonly where: string; readonly esta
   ];
 
 describe('inspectSkillEstate: what it finds', () => {
-  it('finds nothing in skills that meet every standard, with or without an evals folder', async () => {
+  it('finds nothing in skills that meet every standard', async () => {
     const inspection = await inspectSkillEstate(fileViewOf(CONFORMING));
 
     expect(unwrap(inspection).findings).toEqual([]);
@@ -430,15 +338,20 @@ describe('inspectSkillEstate: what it counts', () => {
   });
 
   it('counts every skill that has an evals folder', async () => {
+    const inspection = await inspectSkillEstate(fileViewOf(CONFORMING));
+
+    expect(unwrap(inspection).evalsFolderCount).toBe(2);
+  });
+
+  it('does not count a skill with nothing named evals', async () => {
     const estate: FakeEstate = {
       ...CONFORMING,
-      probes: new Map([...CONFORMING.probes, [BETA_EVALS, found('directory')]]),
-      reads: new Map([...CONFORMING.reads, [BETA_EVALS_FILE, found(runnableEvalsText('beta'))]]),
+      probes: new Map([...CONFORMING.probes, [BETA_EVALS, found('absent')]]),
     };
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
-    expect(unwrap(inspection).evalsFolderCount).toBe(2);
+    expect(unwrap(inspection).evalsFolderCount).toBe(1);
   });
 
   it('counts an evals folder that holds no evals.json', async () => {
@@ -449,7 +362,7 @@ describe('inspectSkillEstate: what it counts', () => {
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
-    expect(unwrap(inspection).evalsFolderCount).toBe(1);
+    expect(unwrap(inspection).evalsFolderCount).toBe(2);
   });
 
   it('does not count an entry named evals that is a regular file', async () => {
@@ -460,7 +373,7 @@ describe('inspectSkillEstate: what it counts', () => {
 
     const inspection = await inspectSkillEstate(fileViewOf(estate));
 
-    expect(unwrap(inspection).evalsFolderCount).toBe(0);
+    expect(unwrap(inspection).evalsFolderCount).toBe(1);
   });
 });
 

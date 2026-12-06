@@ -343,7 +343,7 @@ the load-bearing claim; the checklist is its operationalisation.
 
 This PDR is doctrine. Implementation surfaces emerge from it:
 
-- **SKILL amendment to `start-right-team`** §3 ("Choose Temporary
+- **SKILL amendment to `start-right`** `references/team-responsibilities.md` §3 ("Choose Temporary
   Responsibilities") adds the routing-moment ratification checklist
   and three-mode standby model as Director protocol. Lives in
   pending-graduations until second-instance evidence accumulates.

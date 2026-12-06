@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Re-point every live file from the three old start-right files to the one skill.
+
+Run from the repository root:  python3 start_right_rename.py [--write]
+
+Hand edits come first, each matched exactly once (whitespace between words is
+flexible, so a wrapped line still matches). The general renames follow. The
+script fails if an old name is left in any file it was given.
+Records of past sessions are not in the list and keep the old names.
+"""
+import re
+import subprocess
+import sys
+
+WRITE = "--write" in sys.argv
+
+EXCLUDE = [
+    ":!.agent/analysis", ":!.agent/experience", ":!.agent/memory", ":!.agent/plans",
+    ":!.agent/plans-backlog-2026-07", ":!.agent/research", ":!.agent/state",
+    ":!.agent/archive", ":!.agent/reports", ":!.agent/collaboration",
+    ":!**/evals/results/**", ":!**/CHANGELOG.md", ":!CHANGELOG.md", ":!**/archive/**",
+    ":!.agents", ":!.claude/skills",
+    ":!.agent/skills/start-right-team", ":!.agent/skills/start-right-thorough",
+    ":!.agent/skills/references/start-right.md", ":!.agent/skills/start-right",
+    ":!agent-tools/src/skill-use/owner-prompt.unit.test.ts",
+]
+OLD = r"start-right-team|start-right-thorough|skills/references/start-right\.md|shared start-right grounding"
+
+AD = "docs/architecture/architectural-decisions/"
+PC = ".agent/practice-core/"
+
+# (file, old, new). Old is matched once, whitespace-flexibly, unless it starts with "re:".
+HAND = [
+    (".agent/directives/AGENT.md",
+     "All work MUST start with the `start-right-team` or `start-right-thorough` skill. If none has been specified then read [`start-right-team/SKILL-CANONICAL.md`](../skills/start-right-team/SKILL-CANONICAL.md) immediately after reading this file, and apply it. It grounds a solo session as well as a team. `start-right-thorough` is the entry for high-risk or planning-heavy work, alone for a solo session and added to `start-right-team` for a coordinated one.",
+     "All work MUST start with the `start-right` skill. If it has not been invoked then read\n[`start-right/SKILL-CANONICAL.md`](../skills/start-right/SKILL-CANONICAL.md)\nimmediately after reading this file, and apply it. It grounds a solo session as\nwell as a team. High-risk or planning-heavy work adds its thorough start\n([`references/thorough.md`](../skills/start-right/references/thorough.md)),\nsolo or coordinated."),
+    (".agent/operator-local/README.md",
+     "the shared start-right grounding ([`references/start-right.md`](../skills/references/start-right.md))",
+     "the `start-right` skill's operator-profile reference\n([`operator-profile.md`](../skills/start-right/references/operator-profile.md))"),
+    (PC + "practice-bootstrap.md",
+     r"re:- \*\*start-right-team\*\* —.*?and an execution outline\.",
+     "- **start-right** — the session entry point, for a solo session as for a\n  team. Its core is the grounding every session reads (directives, memory,\n  collaboration state, practice box). Its references hold each case: session\n  priority ((1) bugs first, (2) unfinished planned work second, (3) new work\n  last) with the guiding questions, the team bootstrap, and a thorough start.\n  A solo session runs the grounding and records its claim, checking for other\n  live seats before and after; it starts none of the team's watchers or\n  reports until a peer appears. A thorough start, for high-risk or\n  planning-heavy work, adds domain context reading, metacognition,\n  testing-strategy review, practice orientation, collaboration-overlap checks,\n  and an execution outline."),
+    (PC + "practice-verification.md",
+     "The `start-right-team` skill, or the grounding it reads, references",
+     "The `start-right` skill references"),
+    (PC + "practice-verification.md",
+     "(typically `start-right-team`, `start-right-thorough`) with",
+     "(typically `start-right`) with"),
+    (PC + "practice.md", "(start-right-team, start-right-thorough, go)", "(start-right, go)"),
+    (PC + "decision-records/PDR-024-vital-integration-surfaces.md",
+     "Canonical `start-right-team` / `start-right-thorough` skills with platform adapters",
+     "Canonical `start-right` skill with platform adapters"),
+    (PC + "decision-records/PDR-026-per-session-landing-commitment.md",
+     "(`start-right-team`, `start-right-thorough`, `session-handoff`)",
+     "(`start-right`, `session-handoff`)"),
+    (PC + "decision-records/PDR-029-perturbation-mechanism-bundle.md",
+     "A short file that start-right-team / start-right-thorough reads before",
+     "A short file that start-right reads before"),
+    (".agent/practice-index.md",
+     "`start-right-team`, `start-right-thorough`, `checkpoint`", "`start-right`, `checkpoint`"),
+    (".agent/practice-index.md",
+     "[`start-right-team`](skills/start-right-team/SKILL-CANONICAL.md), [`start-right-thorough`](skills/start-right-thorough/SKILL-CANONICAL.md), ",
+     "[`start-right`](skills/start-right/SKILL-CANONICAL.md), "),
+    (".agent/reference/comms-watch-mechanism.md",
+     "[`start-right-team` SKILL §0](../skills/start-right-team/SKILL-CANONICAL.md)",
+     "[`start-right` team bootstrap](../skills/start-right/references/team-bootstrap.md)"),
+    (".agent/rules/comms-all-channels-watcher.md",
+     "[`start-right-team` SKILL First Moves move 1](../skills/start-right-team/SKILL-CANONICAL.md)",
+     "[`start-right` SKILL First Moves move 1](../skills/start-right/references/team-bootstrap.md#first-moves-ordered-non-negotiable)"),
+    (".agent/rules/liveness-heartbeat-cron.md",
+     "[`start-right-team` SKILL First Moves move 2](../skills/start-right-team/SKILL-CANONICAL.md)",
+     "[`start-right` SKILL First Moves move 2](../skills/start-right/references/team-bootstrap.md#first-moves-ordered-non-negotiable)"),
+    (".agent/rules/handoff-messages-self-contained.md",
+     "[`start-right-team` SKILL §Continuation Pointer Contract](../skills/start-right-team/SKILL-CANONICAL.md)",
+     "[`start-right` SKILL §Continuation Pointer Contract](../skills/start-right/references/regrounding.md#continuation-pointer-contract)"),
+    (".agent/skills/README.md",
+     "`.agent/skills/references/start-right.md`",
+     "`.agent/skills/references/operating-procedure-skills.md`"),
+    (".agent/skills/knowledge/graduate/references/until-done.md",
+     "the shared start-right grounding (`.agent/skills/references/start-right.md`). Where the claims registry or the stream shows another live seat, read and apply `start-right-team` (`.agent/skills/start-right-team/SKILL-CANONICAL.md`) in its place (watcher first).",
+     "the `start-right` skill (`.agent/skills/start-right/SKILL-CANONICAL.md`). Where the\n   claims registry or the stream shows another live seat, its team bootstrap\n   applies (`references/team-bootstrap.md` in that skill; watcher first)."),
+    (".agent/skills/references/operating-procedure-skills.md",
+     "(the shared start-right grounding, `start-right-team`, `start-right-thorough`, `graduate`, `checkpoint`",
+     "(`start-right`, `graduate`, `checkpoint`"),
+    (".agent/skills/references/operating-procedure-skills.md",
+     "re:; the shared start-right grounding; workflow `start-right-thorough`, `checkpoint` \\|(?=\n\\| `cricket`|\n\\| `metacognition`|\n)",
+     None),  # placeholder, replaced below by ALL-occurrence rules
+    (".agent/skills/references/skill-composition.md",
+     "session-boot compositions (`start-right-team`, `start-right-thorough`) that structure a whole",
+     "session-boot composition (`start-right`) that structures a whole"),
+    (".agent/skills/skill-canonical-template.md",
+     "`start-right-team` is `# Start Right Team`", "`start-right` is `# Start Right`"),
+    (".agent/sub-agents/templates/onboarding-expert.md",
+     "a start-right skill or the shared start-right grounding changes",
+     "the `start-right` skill changes"),
+    (".claude/settings.json", 're:      "Skill\\(oak-start-right-thorough\\)",\n', ""),
+    (".claude/settings.json", 're:      "Skill\\(oak-start-right-thorough:\\*\\)",\n', ""),
+    ("docs/engineering/working-with-this-repo-for-devs.md",
+     "re:and start with a start-right skill\\. The two options are:\n\n- `/oak-start-right-team`[^\n]*\n- `/oak-start-right-thorough`[^\n]*\n",
+     "and start with the start-right skill:\n\n- `/oak-start-right` - Ground a session before work, solo or as part of a coordinated multi-agent session. Say so when the work is high-risk or planning-heavy, and it adds its thorough start\n"),
+    ("docs/engineering/working-with-this-repo-for-devs.md",
+     "re:\\| `/oak-start-right-thorough` \\|[^\n]*\n", ""),
+    (AD + "125-agent-artefact-portability.md",
+     "**Stable naming**: sibling modes use explicit IDs (`start-right-team`, `start-right-thorough`).",
+     "**Stable naming**: a skill's ID is explicit and stable. Modes of one skill are reference files under it, not sibling skills (`start-right`, with `references/thorough.md`)."),
+    (AD + "150-continuity-surfaces-session-handoff-and-surprise-pipeline.md",
+     "## Amendment Log\n\n- **2026-12-02 — §4 names the shared start-right grounding.** The session-entry skill §4 named, `start-right-quick`, was retired at the owner's direction. §4 now names the grounding that skill loaded, `.agent/skills/references/start-right.md`. Doctrine unchanged.",
+     "## Amendment Log\n\n- **2026-12-06 — §4 names the `start-right` skill.** The grounding §4 named\n  became the core of the one `start-right` skill,\n  `.agent/skills/start-right/SKILL-CANONICAL.md`. Doctrine unchanged.\n- **2026-12-02 — §4 names the session grounding.** The\n  session-entry skill §4 named, `start-right-quick`, was retired at the\n  owner's direction. §4 then named the grounding that skill loaded.\n  Doctrine unchanged."),
+    (AD + "150-continuity-surfaces-session-handoff-and-surprise-pipeline.md",
+     "three things: the shared start-right grounding; the canonical continuity",
+     "three things: the `start-right` skill's grounding; the canonical continuity"),
+    (AD + "181-agent-team-start-and-action-log.md",
+     "- **Decision 1** (`start-right-team` skill): canonical at [`.agent/skills/start-right-team/SKILL-CANONICAL.md`](../../../.agent/skills/start-right-team/SKILL-CANONICAL.md) with platform adapters under `.agents/skills/oak-start-right-team/SKILL.md` and `.claude/skills/start-right-team/SKILL.md`. Landed at commit",
+     "- **Decision 1** (the team start skill, now\n  [`start-right`](../../../.agent/skills/start-right/SKILL-CANONICAL.md)):\n  a canonical skill with platform adapters. Landed at commit"),
+    (AD + "181-agent-team-start-and-action-log.md",
+     "re:(`start-right-team` is the default session entry for a solo session as well as.*?Decision 1 below stands as written\\.\n)",
+     "__AMEND181__"),
+    (AD + "181-agent-team-start-and-action-log.md",
+     "### 1. Add `start-right-team` as the team entry ritual Create a canonical `.agent/skills/start-right-team/SKILL-CANONICAL.md` skill with thin platform adapters under `.agents/skills/` and `.claude/skills/`. The skill must first point every participant at `.agent/skills/references/start-right.md`. Team sessions inherit",
+     "### 1. Add a team entry ritual to the start-right skill\n\nCreate a canonical team start skill\nwith thin platform adapters under `.agents/skills/` and `.claude/skills/`.\n\nThe skill must first point every participant at\nthe session grounding. Team sessions inherit"),
+]
+
+AMEND181 = """The team start skill is the default session entry for a solo session as well as
+a team, and the single-agent skill `start-right-quick` is retired. The owner
+directed it: start right is almost always the team skill, which already
+handles a session of one. The team skill carries a solo mode that runs the
+shared grounding, arms no comms watcher or heartbeat, and suspends the other
+steps that serve a peer; a seat tests whether it is solo before and after it
+records its claim. Decision 1 below stands as written.
+
+## Amendment (2026-12-06): one skill
+
+The team start skill, the thorough start skill and the grounding both read are
+one skill, [`start-right`](../../../.agent/skills/start-right/SKILL-CANONICAL.md).
+Its core is the grounding every session reads; the solo mode, the team
+bootstrap and the thorough start are reference files the core routes to. The
+owner ruled it on 2026-12-04: "One skill, cases in references". Decisions 1 to
+3 stand.
+"""
+
+# Applied to every file, in order, every occurrence.
+GENERAL = [
+    (r"start-right-team/SKILL-CANONICAL\.md#closeout-contract", "start-right/references/closeout.md#closeout-contract"),
+    (r"start-right-team/SKILL-CANONICAL\.md#5-maintain-the-team-cadence", "start-right/references/team-cadence.md#5-maintain-the-team-cadence"),
+    (r"; the shared start-right grounding; workflow `start-right-thorough`, `checkpoint`", "; workflow `start-right`, `checkpoint`"),
+    (r"; the shared start-right grounding; workflow `checkpoint`", "; workflow `start-right`, `checkpoint`"),
+    (r"(\| `start-right-team` \|[^\n]*?); workflow `start-right-thorough`, `checkpoint` \|\n\| `start-right-thorough` \|[^\n]*\n", r"\1; workflow `checkpoint` |\n"),
+    (r"as start-right-team move 1", "as start-right's team bootstrap move 1"),
+    (r"'start-right-team move 1'", "'team bootstrap move 1'"),
+    (r"readRepoDocument\('\.agent/skills/references/start-right\.md'\)", "readRepoDocument('.agent/skills/start-right/references/checkouts.md')"),
+    (r"skills/references/start-right\.md", "skills/start-right/SKILL-CANONICAL.md"),
+    (r"\[shared start-right grounding\]", "[`start-right` skill]"),
+    (r"([Tt])he shared start-right grounding", r"\1he `start-right` skill"),
+    (r"shared start-right grounding", "`start-right` skill"),
+    (r"start-right-team", "start-right"),
+]
+
+
+def flexible(old):
+    return r"\s+".join(re.escape(part) for part in old.split())
+
+
+files = subprocess.run(["git", "grep", "-l", "-E", OLD, "--", ".", *EXCLUDE],
+                       capture_output=True, text=True).stdout.split()
+texts = {f: open(f).read() for f in files}
+problems = []
+
+for path, old, new in HAND:
+    if new is None:
+        continue
+    if path not in texts:
+        problems.append(f"hand edit names a file not in the list: {path}")
+        continue
+    pattern = old[3:] if old.startswith("re:") else flexible(old)
+    found = re.findall(pattern, texts[path], flags=re.S)
+    if len(found) != 1:
+        problems.append(f"{path}: expected 1 match, found {len(found)}: {old[:70]}")
+        continue
+    if new == "__AMEND181__":
+        new = AMEND181
+    texts[path] = re.sub(pattern, lambda _m, n=new: n, texts[path], count=1, flags=re.S)
+
+changed = 0
+for path in files:
+    text = texts[path]
+    for pattern, new in GENERAL:
+        text = re.sub(pattern, new, text)
+    left = re.findall(OLD + r"|start-right-thorough", text)
+    if left:
+        problems.append(f"{path}: old name left: {sorted(set(left))}")
+    if text != open(path).read():
+        changed += 1
+        if WRITE:
+            open(path, "w").write(text)
+
+for p in problems:
+    print("PROBLEM", p)
+print(f"{len(files)} files in the list, {changed} changed, {len(problems)} problems, write={WRITE}")
+sys.exit(1 if problems else 0)

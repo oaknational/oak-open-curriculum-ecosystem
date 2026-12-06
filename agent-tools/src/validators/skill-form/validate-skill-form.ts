@@ -8,9 +8,10 @@
  * `name` (`validate-skill-form-name.ts`) and the `compatibility`, the estate's
  * own two bounds on the `description` (`validate-skill-form-text-fields.ts`),
  * the modes a skill declares to claim the longer of those bounds
- * (`validate-skill-form-modes.ts`), and an
- * `evals/evals.json` that the eval runner's reader accepts wherever a skill has
- * an entry named `evals`, with the `trigger-validation.json` beside it where
+ * (`validate-skill-form-modes.ts`), the two size limits on the canonical file
+ * (`validate-skill-form-size.ts`), and an
+ * `evals/evals.json` that the eval runner's reader accepts, with a retained
+ * result of its cases and with the `trigger-validation.json` beside it where
  * there is one (`validate-skill-form-evals.ts`). A skill that breaks one fails
  * the run, and each finding names the file, the standard, what was measured and
  * the limit.

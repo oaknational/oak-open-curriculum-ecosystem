@@ -46,6 +46,8 @@ import {
   type DeclaredMode,
   type ModesObservation,
 } from './validate-skill-form-modes.js';
+import { countRetainedResults } from './validate-skill-form-results.js';
+import { measureCanonicalSize } from './validate-skill-form-size.js';
 import type { SkillObservation } from './validate-skill-form-standards.js';
 
 /**
@@ -149,7 +151,16 @@ async function observeEvals(
   if (!triggersText.ok) {
     return triggersText;
   }
-  return ok({ kind: 'evals-json', text: file.value, triggersText: triggersText.value });
+  const retainedResultCount = await countRetainedResults(fs, evalsDirectoryOf(canonicalPath));
+  if (!retainedResultCount.ok) {
+    return retainedResultCount;
+  }
+  return ok({
+    kind: 'evals-json',
+    text: file.value,
+    triggersText: triggersText.value,
+    retainedResultCount: retainedResultCount.value,
+  });
 }
 
 /**
@@ -228,5 +239,11 @@ export async function observeSkill(
   if (!modes.ok) {
     return modes;
   }
-  return ok({ canonicalPath, frontmatter, modes: modes.value, evals: evals.value });
+  return ok({
+    canonicalPath,
+    frontmatter,
+    modes: modes.value,
+    size: measureCanonicalSize(canonical.value),
+    evals: evals.value,
+  });
 }

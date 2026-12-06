@@ -42,7 +42,7 @@ and the active-claims registry before opening the pass.
 
 ## Foundation
 
-Run the shared start-right grounding first. Identity preflight,
+Run the `start-right` skill first. Identity preflight,
 active-claims survey, comms-tail survey, working-tree status. A
 curator pass that has not grounded against live state will route
 substance to stale homes.

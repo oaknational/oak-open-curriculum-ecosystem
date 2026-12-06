@@ -146,7 +146,7 @@ export function usage(): string {
     '',
     'Creates a sibling oak-<slug> worktree on a <type>/<slug> branch cut from <ref>',
     'and emits a seat brief (worktree/branch plus any supplied role/task/Director)',
-    'that invokes /oak-start-right-team. The session identity is assigned at launch',
+    'that invokes /oak-start-right. The session identity is assigned at launch',
     'by the SessionStart hook, not predicted here.',
     `Defaults: --type ${DEFAULT_TYPE}, --base ${DEFAULT_BASE}.`,
     '',

@@ -212,7 +212,7 @@ Before doing anything substantive:
   "almost-right" remediation whose only justification is speed is
   excluded from consideration. See
   [`principles.md` § Architectural Excellence Over Expediency](../../../directives/principles.md),
-  [`start-right-team`](../../../skills/start-right-team/SKILL-CANONICAL.md),
+  [`start-right-team`](../../../skills/start-right/SKILL-CANONICAL.md),
   and ADR-172.
 - **Test-first for every CLI / helper fix.** No audit-shaped tests.
   See B-01 entry in the parent plan.

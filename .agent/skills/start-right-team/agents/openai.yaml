@@ -1,4 +1,0 @@
-interface:
-  display_name: "Start Right (Team)"
-  short_description: "Ground a session, solo or in a team: shared grounding plus team routing"
-  default_prompt: "Use $start-right-team to apply the shared start-right foundation, and, where a team is present, establish temporary team responsibilities for this session."

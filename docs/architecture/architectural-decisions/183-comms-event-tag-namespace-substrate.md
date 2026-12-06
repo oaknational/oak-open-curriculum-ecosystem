@@ -119,7 +119,7 @@ render with the new prefix.
 
 ### Skill amendments
 
-The `start-right-team` SKILL adds a subsection naming PDR-066 as
+The `start-right` SKILL adds a subsection naming PDR-066 as
 the governing protocol for real-time failure-mode capture (or
 extends an existing closeout-related subsection). The SKILL §0
 all-channels watcher requirement is unchanged; this ADR's CLI
@@ -170,7 +170,7 @@ only.
   field above (Tranche 1).
 - The watch CLI renders tag tokens per the rendering convention
   above (Tranche 1 or Tranche 2).
-- The `start-right-team` SKILL points at PDR-066 for the real-time
+- The `start-right` SKILL points at PDR-066 for the real-time
   failure-mode capture protocol.
 - The closeout field-notes discipline reads failure-mode events from the
   comms substrate rather than capturing fresh.

@@ -127,7 +127,7 @@ amendment.
 - `pr-lifecycle` SKILL: round-budget expectation note in the review-round
   state machine; silent-wait verification legs in Phases 6 and 7; Phase 1
   changeset-shape check (pointer form).
-- `start-right-team` SKILL: this record joins the foundation reading.
+- `start-right` SKILL: this record joins the foundation reading.
 - `design-work-for-small-prs` rule: the lower bound of item 7 (pointer form).
 - The falsifier's measurement is the corpus-methodology re-run above; the
   register's added dimensions are the standing instrument once landed.

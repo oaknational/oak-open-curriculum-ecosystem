@@ -297,14 +297,15 @@ describe('runSpawnCli', () => {
     expect(cap.text()).toMatch(/spawn/u);
   });
 
-  it('emits a seat brief that invokes /oak-start-right-team after the spawn result (1D)', () => {
+  it('emits a seat brief that invokes /oak-start-right after the spawn result (1D)', () => {
     const cap = capture();
     const exitCode = runSpawnCli({ ...baseInput(), stdout: cap.out, stderr: cap.err });
 
     expect(exitCode).toBe(0);
     const text = cap.text();
     expect(text).toContain('Seat brief');
-    expect(text).toContain('/oak-start-right-team');
+    expect(text).toContain('/oak-start-right ');
+    expect(text).not.toContain('/oak-start-right-');
     // The seat coordinates are derived from the spawn result, not a separate store.
     expect(text).toContain('feat/spawn-flow');
     // Identity is not predicted — the brief defers it to launch.

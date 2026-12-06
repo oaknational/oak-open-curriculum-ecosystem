@@ -31,7 +31,7 @@ dispatch is mandatory for both due items per the
 high-stakes governance edits). See
 [`principles.md` § Architectural Excellence Over Expediency](../../../directives/principles.md)
 and
-[`start-right-team`](../../../skills/start-right-team/SKILL-CANONICAL.md).
+[`start-right-team`](../../../skills/start-right/SKILL-CANONICAL.md).
 
 ## Why this opener exists
 

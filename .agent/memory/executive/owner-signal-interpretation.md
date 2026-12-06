@@ -18,7 +18,7 @@ is a design decision, not an execution grant, and any standing constraint
 (read-only posture, a gate, a claim boundary) still gates the real action.
 When the hedge matters, confirm the grant before acting on it — the
 smoothness of the "they told me to" frame is itself the fluency tell
-([`metacognition.md`](../../directives/metacognition.md) §Fluency Is a
+([`metacognition.md`](../../skills/cognition/metacognition/SKILL-CANONICAL.md) §Fluency Is a
 Warning). And an assent scopes to the deliverable named, never to the
 side-artefacts an offer bundled with it: a "yes, please create a sketch"
 was read as covering the offer's earlier "with a ticket to anchor it"

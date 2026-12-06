@@ -1,7 +1,7 @@
 ---
 name: go
 classification: active
-description: "Re-ground the session and structure execution in an action, review, grounding cadence. Use when the user says go, or work needs re-grounding mid-session. Not for opening a session (start-right-team) or closing one (checkpoint)."
+description: "Re-ground the session and structure execution in an action, review, grounding cadence. Use when the user says go, or work needs re-grounding mid-session. Not for opening a session (start-right) or closing one (checkpoint)."
 ---
 
 # Go
@@ -17,13 +17,13 @@ Load `.agent/skills-under-assessment/go/shared/go.md` and enforce its ACTION/REV
 ## Workflow
 
 1. Read `.agent/skills-under-assessment/go/shared/go.md`.
-2. Follow the grounding step: read `.agent/skills/references/start-right.md` and all linked directives.
+2. Follow the grounding step: read `.agent/skills/start-right/SKILL-CANONICAL.md` and all linked directives.
 3. Identify and state the current plan and its intent. If the plan and the continuity
    surfaces disagree, reconcile them before editing.
 4. Structure the todo list with atomic, actionable tasks following the cadence:
    - Every task prefixed with `ACTION:` followed immediately by a `REVIEW:` item.
    - Periodic `QUALITY-GATE:` items to run quality gates.
-   - Periodic `GROUNDING:` items to re-read the GO workflow and the shared start-right grounding.
+   - Periodic `GROUNDING:` items to re-read the GO workflow and the `start-right` skill.
    - Every fourth `REVIEW:` is a holistic review invoking multiple sub-agents.
    - Every third item must be `GROUNDING: read the GO workflow and re-apply it. This must include re-adding this instruction to read the GO workflow. The recursion is the point.`.
 5. Post a concise summary confirming the workflow is applied and listing the current plan and first actions.

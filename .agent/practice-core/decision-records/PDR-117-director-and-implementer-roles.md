@@ -24,7 +24,7 @@ into owner-visible peers);
 (liveness-heartbeat contract — how the Director consumes Implementer presence);
 [PDR-111](PDR-111-agent-experience-is-first-class.md)
 (agent experience is first-class);
-`start-right-team` SKILL §3
+`start-right` SKILL `references/team-responsibilities.md` §3
 (temporary-responsibilities — the operational entry point this PDR makes
 first-class for these two roles);
 `feedback_director_pure_direction_only` per-user memory
@@ -47,7 +47,7 @@ directions:
   of the agents doing the work, or each new agent reconstructs it expensively
   from lossy durable artefacts (or builds the wrong thing).
 
-`start-right-team` §3 already holds that coordination roles are
+`start-right` `references/team-responsibilities.md` §3 already holds that coordination roles are
 **session-local examples, not a fixed ontology — except that "a recurring
 singleton or critical role earns a definition."** The commit-warden / marshal
 earned exactly such a definition. Two more seats earn the same. The
@@ -165,7 +165,7 @@ the awareness (Director, minimum action).**
   a route asks for (2026-09-23 amendment) — this is what keeps the
   Director's metabolism slow.
 - **Retires with a record.** At the natural boundary it closes out per the
-  start-right-team Closeout Contract. When the owner calls its handoff
+  start-right Closeout Contract (`references/closeout.md`). When the owner calls its handoff
   mid-cycle, it freezes work-in-progress to its PDR-063 handoff record,
   where the Director reads it when it needs it. Routes durable,
   repo-wide substance **up to the Director** rather than editing repo-wide
@@ -205,7 +205,7 @@ the awareness (Director, minimum action).**
 
 The routing norm carries **owner ratification (2026-06-24): it is a general
 instruction for the Implementer role.** Its operational home is the
-`start-right-team` §3 clause this PDR requires.
+`start-right` `references/team-responsibilities.md` §3 clause this PDR requires.
 
 - **The upward flow.** Questions and decisions travel **Implementer →
   Director → owner**; the owner is reached only when the lenses fail or the
@@ -343,7 +343,7 @@ instruction for the Implementer role.** Its operational home is the
 
 ### Required
 
-- `start-right-team` §3 gains a **routing clause** (the contract above) and
+- `start-right` `references/team-responsibilities.md` §3 gains a **routing clause** (the contract above) and
   names Director + Implementer as first-class roles with a pointer to this PDR.
   The clause is the complement to the existing
   coordinator-delegates-sub-agent-launches discipline.

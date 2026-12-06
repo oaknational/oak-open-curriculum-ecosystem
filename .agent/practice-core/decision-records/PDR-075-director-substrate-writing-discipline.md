@@ -276,7 +276,7 @@ from the stream alone, or on the owner's ratification.
 - Director handoff records reduce to the minimum-irreducible
   substrate (Moment 1 metadata, lineage chain, single-highest-
   priority action, comms-event range pointer).
-- The `start-right-team` SKILL Closeout Contract subsection
+- The `start-right` SKILL Closeout Contract (`references/closeout.md`) subsection
   "Coordinator Handoff (Two Moments)" references PDR-075 for the
   in-window substrate-writing discipline. The SKILL amendment is a
   follow-on slice after PDR-075 lands; it is not part of this
@@ -459,7 +459,7 @@ record reduced to under 2k tokens.
 
 4. **Interaction with team-cadence 120s sweep.** Does substrate-emit
    count toward team-cadence progress reporting (120s minimum per
-   `start-right-team` §5), or are they distinct cadences? Hypothesis:
+   `start-right` `references/team-cadence.md` §5), or are they distinct cadences? Hypothesis:
    substrate-emit satisfies team-cadence trivially when it fires;
    absence of substrate-events for more than 120s still requires a
    progress broadcast.
