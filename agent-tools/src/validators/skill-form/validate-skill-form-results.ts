@@ -45,7 +45,7 @@ export interface RetainedResultsFs {
  * @param evalsDirectory - The skill's `evals` folder, relative to the repository root.
  * @returns The folder's path, relative to the repository root.
  */
-export function resultsDirectoryOf(evalsDirectory: string): string {
+function resultsDirectoryOf(evalsDirectory: string): string {
   return posix.join(evalsDirectory, RESULTS_DIRECTORY_NAME);
 }
 

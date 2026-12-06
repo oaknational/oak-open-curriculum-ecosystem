@@ -16,7 +16,7 @@ import type { SkillEstateReport } from '../validate-skill-form-estate.js';
 import type { SkillFormFs } from '../validate-skill-form-readings.js';
 
 /** One answer of the file view's directory listing. */
-export type Listing = Awaited<ReturnType<SkillFormFs['listSubdirectoryNames']>>;
+type Listing = Awaited<ReturnType<SkillFormFs['listSubdirectoryNames']>>;
 /** One answer of the file view's entry probe. */
 export type Probe = Awaited<ReturnType<SkillFormFs['entryKind']>>;
 /** One answer of the file view's file read. */
@@ -85,20 +85,18 @@ export const ALPHA_RESULTS = '.agent/skills/alpha/evals/results';
 export const ALPHA_RESULT_FILE =
   '.agent/skills/alpha/evals/results/2026-01-01T00-00-00Z/result-cases.json';
 /** The folder of retained results of the skill under a concern. */
-export const BETA_RESULTS = '.agent/skills/a-concern/beta/evals/results';
+const BETA_RESULTS = '.agent/skills/a-concern/beta/evals/results';
 /** The result of the one retained run of that skill's cases. */
-export const BETA_RESULT_FILE =
+const BETA_RESULT_FILE =
   '.agent/skills/a-concern/beta/evals/results/2026-01-01T00-00-00Z/result-cases.json';
 /** The kinds of entry named `evals` that are not a folder. */
 export const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
 /** The kinds of entry at a trigger file's path that are not a regular file. */
 export const NOT_REGULAR_FILES: readonly ('directory' | 'other')[] = ['directory', 'other'];
 /** The text of a `trigger-validation.json` the eval runner reads. */
-export const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([
-  { query: 'Do the thing.', should_trigger: true },
-]);
+const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([{ query: 'Do the thing.', should_trigger: true }]);
 /** The text of an `evals.json` the eval runner reads, for the skill named. */
-export function runnableEvalsText(skillName: string): string {
+function runnableEvalsText(skillName: string): string {
   return JSON.stringify({
     skill_name: skillName,
     evals: [
@@ -129,7 +127,7 @@ export const SEAM_FAILURE = 'the seam failed';
 export const FAILED = { kind: 'failure', message: SEAM_FAILURE } satisfies Read;
 
 /** A schema document that asks the host values for a scope and a skill prefix. */
-export const FAMILY_SCHEMA_TEXT = JSON.stringify({
+const FAMILY_SCHEMA_TEXT = JSON.stringify({
   $id: 'family-conformance.schema.json',
   $defs: {
     host_values: {

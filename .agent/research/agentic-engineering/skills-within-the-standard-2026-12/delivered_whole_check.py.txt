@@ -1,0 +1,24 @@
+import json,re,os,sys
+S='/private/tmp/claude-502/s/050871790735/scratchpad/deliver/'
+rows=[]
+for name in sorted(os.listdir('.claude/skills')):
+    if not name.startswith('oak-'): continue
+    body=re.sub(r'^---\n.*?\n---\n','',open(f'.claude/skills/{name}/SKILL.md').read(),flags=re.S).strip()
+    texts=[]
+    def walk(o):
+        if isinstance(o,str):
+            if len(o)>500: texts.append(o)
+        elif isinstance(o,dict):
+            for v in o.values(): walk(v)
+        elif isinstance(o,list):
+            for v in o: walk(v)
+    p=S+name+'.jsonl'
+    if os.path.exists(p):
+        for line in open(p):
+            try: e=json.loads(line)
+            except: continue
+            if e.get('type')=='user': walk(e)
+    whole=any(body in t for t in texts)
+    rows.append((name,len(body),whole,max([len(t) for t in texts],default=0)))
+for r in rows: print(*r)
+print(sum(r[2] for r in rows),'of',len(rows),'whole')
