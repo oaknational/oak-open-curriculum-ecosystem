@@ -58,19 +58,27 @@ export interface CarriedBody {
 }
 
 /**
- * Where the file a link names sits for the adapter's reader.
+ * Where the file a link names sits for the relocated text's reader. Called
+ * once for each relative link that resolves inside the base, in document
+ * order.
  *
  * @param resolved - The file the link names where it was written, relative to the repository root, POSIX form, no trailing slash.
- * @returns The repository path the link must name; nothing when the link stays as written.
+ * @param target - The link's target as written, fragment included, for a caller that reports the link.
+ * @returns The path the link must name, from the same base as `toDir`; nothing when the link stays as written.
  */
-export type LinkPlacement = (resolved: string) => string | undefined;
+export type LinkPlacement = (resolved: string, target: string) => string | undefined;
 
-/** A markdown text, the directory its links were written from, and the one they are written again for. */
+/**
+ * A markdown text, the directory its links were written from, and the one
+ * they are written again for. `toDir` and what `placeOf` returns share one
+ * base, which need not be the repository root: the skill eval projector
+ * gives both relative to its plugin.
+ */
 export interface RelocatedText {
   readonly text: string;
   /** The directory the text's links were written from, relative to the repository root, POSIX form. */
   readonly fromDir: string;
-  /** The directory the text now sits in, relative to the repository root, POSIX form. */
+  /** The directory the text now sits in, POSIX form, from the base `placeOf` answers in. */
   readonly toDir: string;
   readonly placeOf: LinkPlacement;
 }
@@ -130,7 +138,7 @@ function repointedTarget(target: string, directories: LinkDirectories): string |
   if (resolved === '..' || resolved.startsWith('../')) {
     return undefined;
   }
-  const placed = directories.placeOf(resolved.replace(/\/$/u, ''));
+  const placed = directories.placeOf(resolved.replace(/\/$/u, ''), target);
   if (placed === undefined) {
     return undefined;
   }

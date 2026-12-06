@@ -4,27 +4,15 @@
  *
  * @remarks
  * A file copied or projected to another directory keeps its meaning only
- * if its relative links are re-pointed. The skill eval projector
- * (`skill-evals/sibling-references.ts`) and the skills adapter generator
- * (`skills-adapter-generate/carried-body-links.ts`) both do that, each to
- * its own destination; what they share is how a link is found and which
- * targets are paths at all, and that lives here once.
+ * if its relative links are re-pointed. The skills adapter generator
+ * (`skills-adapter-generate/carried-body-links.ts`) finds the links and
+ * re-points them, and the skill eval projector
+ * (`skill-evals/sibling-references.ts`) re-points through it; which
+ * targets are paths at all, and where a target's fragment starts, live
+ * here once.
  *
  * @packageDocumentation
  */
-
-/**
- * An inline markdown link's target: `](target)`, the target free of `)`
- * and whitespace. Reference-style definitions, titled links and links with
- * spaces in their target do not match. The eval projector reads links by
- * this pattern alone; the adapter generator reads those other forms too,
- * by its own patterns.
- *
- * @remarks
- * The pattern carries the global flag, so it holds a cursor: use it only
- * with `String.prototype.replaceAll` or `matchAll`, which never read it.
- */
-export const INLINE_LINK = /\]\(([^)\s]+)\)/gu;
 
 /**
  * Whether a link target is a relative path a projector may rewrite: no

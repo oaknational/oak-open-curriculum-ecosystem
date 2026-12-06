@@ -1,6 +1,6 @@
 import { posix } from 'node:path';
 
-import { INLINE_LINK, isRelativePath, splitFragment } from '../core/markdown-inline-links.js';
+import { repointRelativeLinks } from '../skills-adapter-generate/carried-body-links.js';
 import type { PluginSkill, ProjectedFile } from './project.js';
 
 /**
@@ -11,15 +11,24 @@ import type { PluginSkill, ProjectedFile } from './project.js';
  * (`../<sibling>/references/<file>` from the body, `../../<sibling>/...`
  * from a reference: read and never copied in the repository). In the
  * plugin the skill sits under `skills/<host>/`, where such a path names
- * nothing, so every inline link is resolved against the file's canonical
+ * nothing, so every link is resolved against the file's canonical
  * location; one that lands in a sibling's `references/` is pointed at
  * `references/<sibling>/<file>` under the skill, and the file it names is
  * reported for projection there; one that lands in the skill's own
  * `references/` is pointed at that copy from wherever the linking file now
- * sits, so a sibling's file that links back keeps resolving. Links with a
- * scheme, absolute links, bare fragments and links that would resolve above
- * the repository are left as written, as are reference-style definitions,
- * titled links and angle-bracket links.
+ * sits, so a sibling's file that links back keeps resolving.
+ *
+ * Links are found as the skills adapter generator finds them
+ * (`skills-adapter-generate/carried-body-links.ts`): inline, titled,
+ * angle-bracketed and reference definitions, and nothing inside a fenced
+ * code block or an inline code span, where a link is an example and names
+ * no file to carry. Links with a scheme, absolute links, bare fragments and
+ * links that would resolve above the repository are left as written.
+ *
+ * A link the reader does not read is not carried and is not refused. That
+ * reader's named bounds apply here: a fence left open hides the rest of the
+ * file, and a code span over a line break or an indented code block is read
+ * as text.
  *
  * @packageDocumentation
  */
@@ -67,47 +76,32 @@ function projectedReferencePath(
   );
 }
 
-/** One link's rewrite: the link to the reference's place in the plugin and, for a sibling's, the copy it needs; nothing when it names no reference. */
-function referenceLink(
-  target: string,
-  sourcePath: string,
-  projectedPath: string,
-  skill: PluginSkill,
-): { readonly link: string; readonly needed: SiblingReference | undefined } | undefined {
-  if (!isRelativePath(target)) {
-    return undefined;
-  }
-  const { path, fragment } = splitFragment(target);
-  const resolved = posix.normalize(posix.join(posix.dirname(sourcePath), path));
-  const reference = resolved.startsWith('../') ? undefined : referenceOf(resolved);
-  if (reference === undefined) {
-    return undefined;
-  }
-  const projected = projectedReferencePath(reference, skill);
-  const own = reference.skillDir === skill.canonicalRelativeDir;
-  return {
-    link: `](${posix.relative(posix.dirname(projectedPath), projected)}${fragment})`,
-    needed: own
-      ? undefined
-      : { sourcePath: resolved, projectedPath: projected, linkedFrom: sourcePath, target },
-  };
-}
-
 /** The file with every link into a skill's references pointed at where the plugin holds it (a sibling's copy, or the skill's own from wherever the linking file now sits), and the sibling copies it needs, in link order. */
 export function rewriteSiblingLinks(
   sourced: SourcedFile,
   skill: PluginSkill,
 ): { readonly file: ProjectedFile; readonly needed: readonly SiblingReference[] } {
   const needed: SiblingReference[] = [];
-  const content = sourced.file.content.replaceAll(INLINE_LINK, (link: string, target: string) => {
-    const rewrite = referenceLink(target, sourced.sourcePath, sourced.file.path, skill);
-    if (rewrite === undefined) {
-      return link;
-    }
-    if (rewrite.needed !== undefined) {
-      needed.push(rewrite.needed);
-    }
-    return rewrite.link;
+  const content = repointRelativeLinks({
+    text: sourced.file.content,
+    fromDir: posix.dirname(sourced.sourcePath),
+    toDir: posix.dirname(sourced.file.path),
+    placeOf: (resolved, target) => {
+      const reference = referenceOf(resolved);
+      if (reference === undefined) {
+        return undefined;
+      }
+      const projected = projectedReferencePath(reference, skill);
+      if (reference.skillDir !== skill.canonicalRelativeDir) {
+        needed.push({
+          sourcePath: resolved,
+          projectedPath: projected,
+          linkedFrom: sourced.sourcePath,
+          target,
+        });
+      }
+      return projected;
+    },
   });
   return { file: { ...sourced.file, content }, needed };
 }

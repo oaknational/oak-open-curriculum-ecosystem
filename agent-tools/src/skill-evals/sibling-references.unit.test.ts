@@ -22,6 +22,14 @@ function sourced(path: string, sourcePath: string, content: string) {
   return { file: { path, content, executable: false }, sourcePath };
 }
 
+function body(content: string) {
+  return sourced(
+    'skills/oak-specify-connection/SKILL.md',
+    '.agent/skills/specification/specify-connection/SKILL-CANONICAL.md',
+    content,
+  );
+}
+
 describe('rewriteSiblingLinks', () => {
   it("points a body's link into a sibling's references at references/<sibling>/ and names the file it needs", () => {
     const rewritten = rewriteSiblingLinks(
@@ -71,26 +79,78 @@ describe('rewriteSiblingLinks', () => {
     expect(rewritten.needed).toEqual([]);
   });
 
-  it('leaves links with a scheme, absolute links, bare fragments, sibling skill files, escapes above the repository, angle-bracketed and titled links as written', () => {
+  it('leaves links with a scheme (with or without a double slash), absolute links, bare fragments, sibling skill files and escapes above the repository as written', () => {
     const content = [
       '[web](https://example.org/x/references/a.md)',
       '[abs](/etc/references/a.md)',
       '[frag](#references)',
+      '[mail](mailto:x/references/a.md)',
       '[skill](../specify/SKILL-CANONICAL.md)',
       '[rule](../../../rules/verify-dont-trust.md)',
       '[escape](../../../../../elsewhere/references/x.md)',
-      '[angled](<../specify/references/a.md>)',
-      '[titled](../specify/references/b.md "t")',
     ].join(' ');
+    const rewritten = rewriteSiblingLinks(body(content), connection);
+    expect(rewritten.file.content).toBe(content);
+    expect(rewritten.needed).toEqual([]);
+  });
+
+  it('points an angle-bracketed link, a titled link and a reference definition at the sibling copy, each keeping its form', () => {
     const rewritten = rewriteSiblingLinks(
-      sourced(
-        'skills/oak-specify-connection/SKILL.md',
-        '.agent/skills/specification/specify-connection/SKILL-CANONICAL.md',
-        content,
+      body(
+        [
+          '[angled](<../specify/references/a.md#part>) and [titled](../specify/references/b.md "t")',
+          '[c]: ../specify/references/c.md',
+        ].join('\n'),
       ),
       connection,
     );
+    expect(rewritten.file.content).toBe(
+      [
+        '[angled](<references/specify/a.md#part>) and [titled](references/specify/b.md "t")',
+        '[c]: references/specify/c.md',
+      ].join('\n'),
+    );
+    expect(rewritten.needed.map((needed) => needed.target)).toEqual([
+      '../specify/references/a.md#part',
+      '../specify/references/b.md',
+      '../specify/references/c.md',
+    ]);
+  });
+
+  it('reads a link quoted in a code span or a fenced block as text: not rewritten, and no file needed for it', () => {
+    const content = [
+      'Add `See [a](../specify/references/a.md).` or ``[b](../specify/references/b.md) with a ` in it``.',
+      '```markdown',
+      '[c](../specify/references/c.md)',
+      '```',
+      '~~~',
+      '[d](../specify/references/d.md)',
+      '~~~',
+    ].join('\n');
+    const rewritten = rewriteSiblingLinks(body(content), connection);
     expect(rewritten.file.content).toBe(content);
     expect(rewritten.needed).toEqual([]);
+  });
+
+  it('still rewrites a real link that follows a code span, or a backtick with no partner, on its line', () => {
+    const rewritten = rewriteSiblingLinks(
+      body(
+        [
+          'Run `x` then read [a](../specify/references/a.md).',
+          'A stray ` and then [b](../specify/references/b.md).',
+        ].join('\n'),
+      ),
+      connection,
+    );
+    expect(rewritten.file.content).toBe(
+      [
+        'Run `x` then read [a](references/specify/a.md).',
+        'A stray ` and then [b](references/specify/b.md).',
+      ].join('\n'),
+    );
+    expect(rewritten.needed.map((needed) => needed.sourcePath)).toEqual([
+      '.agent/skills/specification/specify/references/a.md',
+      '.agent/skills/specification/specify/references/b.md',
+    ]);
   });
 });
