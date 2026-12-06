@@ -51,6 +51,11 @@ export const SERVED_SECTION_HEADINGS: readonly string[] = [
  */
 export const EXCLUDED_SECTION_HEADINGS: ReadonlyMap<string, string> = new Map([
   [
+    '## Where the rest is',
+    "the skill's own routing table: local paths of its reference files and when a " +
+      'checkout session reads each; the digest carries the served sections themselves',
+  ],
+  [
     '## Setup (a distinct, go-ahead-gated capability — not an information mode)',
     'machine-state probes and guided command execution; not servable to remote MCP clients',
   ],

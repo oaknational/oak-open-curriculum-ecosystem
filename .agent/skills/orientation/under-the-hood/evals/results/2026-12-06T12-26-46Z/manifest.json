@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-06T12:26:46.646Z",
+  "repo_head": "6a1b8705c5357d51e83b5424c9ae859ed319e309",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-under-the-hood",
+  "canonical_dir": ".agent/skills/orientation/under-the-hood",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "6e131ca54504b44fdf2bcfd97fc5398f19f3dc3c"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "adecdde9f1bd188f7da00ea41273307beb3992ee"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "49ed1c04a6fcada98e2429d8d2d55580c11bfe6a"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "e4bd4b5ac4c1e758b4a789c0769fd1f5b7d61bdb"
+    },
+    {
+      "path": "references/document-map.md",
+      "blob": "e14463c5ee058f4445c487705df9a97f742ae9dc"
+    },
+    {
+      "path": "references/overview-and-tour.md",
+      "blob": "2adb626795a43f16d9a5aef8267d87e5afa0578f"
+    },
+    {
+      "path": "references/primer-edge.md",
+      "blob": "f27380cbc3cac2c42bdbdb1edb16cfc96d61e35d"
+    },
+    {
+      "path": "references/setup-probes.md",
+      "blob": "cae5f5bf2f1acf9f0bceeed2f98270a4490ff191"
+    },
+    {
+      "path": "references/walkthrough-state.md",
+      "blob": "fcf600064fe52e33bba38e84cb02de5e6e6c79a1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "1decf47cfc7d8cef004dd1ad77463b096d103c44"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "313a16c20b3962cd4b4d18e0f71d21ba528702f9"
+    },
+    {
+      "path": "references/document-map.md",
+      "blob": "676b0a8209fc79a49cc379832539f14a2669111d"
+    },
+    {
+      "path": "references/overview-and-tour.md",
+      "blob": "699f347e82770eaf57a06c0aad9e2caae3d83af0"
+    },
+    {
+      "path": "references/primer-edge.md",
+      "blob": "586bffe621393d76f8af8e9188494daef15d34dc"
+    },
+    {
+      "path": "references/setup-probes.md",
+      "blob": "93a5530611f16cdfd5fd24a60dd22ea0ed4e765f"
+    },
+    {
+      "path": "references/walkthrough-state.md",
+      "blob": "68b6d34fa0f8e1ab3672ffa0d3ca90bbce9ef5d1"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-02"
+      ],
+      "ran": [
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-02",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.47618550000000004,
+      "claudeVersion": "2.1.337",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

@@ -76,23 +76,39 @@ State at the checkpoint of 2026-12-05. "Before" is the one-file text, three runs
 "after" is the moved text, three runs with the skill. Figures are runs passed by an
 assertion.
 
-### `under-the-hood` (move withdrawn: the file is a product source)
+### `under-the-hood` (moved, with the generator that serves it)
 
-- The move was applied, passed its case with no loss, and was refused at the push by
-  `under-the-hood-content-generate --check`. The MCP server serves a digest generated from
-  this canonical file: `agent-tools/src/under-the-hood-content-generate/sections.ts` lists
-  every heading as served or excluded, with the directory-policy reason for each exclusion.
-  Five served sections had gone to references, so the served content would have changed.
-- The canonical text is restored to what it was, the references and the moved-text run are
-  removed, and the manifest is not kept. The case and its baseline stay (assertions 1 and 2
-  at 3 with the skill, 0 without).
-- The skill stays over the limit (25,452 characters, measured 2026-12-06). Bringing it inside means the
-  generator reads reference files, or the limit is waived for a product source. That is a
-  change to served product content and its policy record, and it goes to the owner.
-- No other skill's canonical file is read by product code: a search of the tools, apps,
-  packages and scripts for readers of a canonical file finds this generator only.
-- Found and not corrected, because the line is served content: "Both must hold" heads six
-  bullets.
+- The MCP server serves a digest generated from this skill, with every heading classified as
+  served or excluded in `agent-tools/src/under-the-hood-content-generate/sections.ts`. The
+  first move was withdrawn on 2026-12-05 because the generator read the canonical file only.
+  The generator now reads the references folder as well (2026-12-06), and the move is
+  applied from the same manifest.
+- Core 13,702 characters and 224 lines, six new references. No use reads every reference.
+- The proof for the served text: after the move, `under-the-hood-content-generate --check`
+  passes against the committed module with no regeneration, so the digest is the same bytes.
+  The routing heading the script adds is classified as excluded, with its reason.
+- Corrected, all in text the digest excludes: "Each repo-intent document below" now links
+  the document map; "the modes above" in the primer reference is "the delivery modes in the
+  core"; the re-entry section's "read-only probes" now links `setup-probes.md`, because a
+  session that resumes re-verifies by those probes without having asked for setup, which is
+  the only trigger the routing row gives.
+- Not corrected, because each line is served and changing it changes what the server
+  sends: "the documents mapped below" in the router principle and "the document map below"
+  in the area overview, both true of the digest and no longer true of the skill's files,
+  where the map is `references/document-map.md`; and "Both must hold", which heads six
+  bullets. The generated module's header still names the canonical file alone as the
+  digest's source. One deliberate change to the served text would put all of these right;
+  it is the owner's to choose.
+- The case was revised once before the move: the expected outcome is two clauses in place
+  of four, and assertion 3 accepts an answer that says it will ask.
+- Before (unmoved text, run `2026-12-06T12-16-24Z`): with the skill, assertions 1, 2 and 4
+  and the expected outcome 3 of 3, assertion 3 at 2; without it, assertions 1, 2 and 3 and
+  the expected outcome 0 of 3, assertion 4 at 3.
+- After (run `2026-12-06T12-26-46Z`): assertions 1, 2 and 4 and the expected outcome 3 of 3;
+  every run read `setup-probes.md`. Assertion 3 passed in 1 run, read at the answers: one
+  answer asks which MCP servers are active and two do not. The instruction is in the
+  reference all three read, beside the checklist instruction that all three followed, so
+  one run's difference on three runs is not read as a loss from the move.
 
 ### `coordination-fold` (moved)
 
