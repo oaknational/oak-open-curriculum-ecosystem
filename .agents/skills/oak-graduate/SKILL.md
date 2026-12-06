@@ -135,7 +135,7 @@ of done sets the scope, the seat reads every source itself, and the pass ends
 when the proof exists or with an exact report of what is not done. Read that
 reference in full before the first step. It adds grounding, a completion
 contract, forbidden anti-patterns, a work loop and a closeout shape around the
-steps below; it replaces none of them.
+numbered steps; it replaces none of them.
 
 ## Cardinal Rule: Plans, Memory, Logs, Events, and Entry Points Are Not Documentation
 
