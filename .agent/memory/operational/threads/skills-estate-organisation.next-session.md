@@ -515,3 +515,14 @@ the rename on the diff first and a review of a tip that read may change is spent
 review of the tip is owed before the merge door. Sweep after the cure: `choosing-the-mode` and
 "Mode Selection" in the skill and its evals, 7 hits, none contradicts the step-4 placement;
 "after the reading order" outside the skill, 0 hits in live files.
+
+### Review round two on pull request 1198 (2026-12-06)
+
+The owner read the diff and approved the pull request for merge. It was synced with `main`,
+marked ready, and a Copilot review of the tip requested; that review bound `12531f7d5` and raised
+one finding, true and caused by the join: pointers that named a section the join had moved into
+a reference file while the link still went to the core. Cured as a class: the sweep was every
+link to the `start-right` core outside the skill whose text names a section (7 hits), and each
+now goes to the reference that holds the section, with the old label kept in the four records
+of past sessions. `session-handoff.md` said §4 for the per-user memory read, which is step 3 of
+the reading order. This is the second of the two declared settlement pushes.

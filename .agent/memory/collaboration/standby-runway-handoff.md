@@ -69,4 +69,4 @@ the third rotation).
 Related: [PDR-063 (mid-cycle retirement protocol)](../../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md);
 [PDR-078 §4 (consumer-absent exemption)](../../practice-core/decision-records/PDR-078-liveness-heartbeat-contract.md);
 [`liveness-heartbeat-cron` §Exemptions](../../rules/liveness-heartbeat-cron.md)
-(the standby worked instance); [`start-right-team` §3 standby seat](../../skills/start-right/SKILL-CANONICAL.md).
+(the standby worked instance); [`start-right-team` §3 standby seat](../../skills/start-right/references/team-responsibilities.md).

@@ -384,7 +384,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    considered processed.
    Symmetry note: this auxiliary input is also enumerated in
    the `start-right` skill (`.agent/skills/start-right/SKILL-CANONICAL.md`)
-   §4 (own-platform read at session open) and
+   step 3 of the reading order (own-platform read at session open) and
    `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) step 3
    (cross-platform read at thread-scoped depth); session-handoff is
    the session-close edge of the same surface.

@@ -8,7 +8,8 @@ trigger: ceremony:loop-cycle
 
 Composes with [`invoke-code-experts.md`](invoke-code-experts.md) and the
 [`start-right`](../skills/start-right/SKILL-CANONICAL.md) skill's
-"First Moves" and "Maintain The Team Cadence" sections. The reviewer roster,
+"First Moves" (`references/team-bootstrap.md`) and "Maintain The Team
+Cadence" (`references/team-cadence.md`) sections. The reviewer roster,
 delegation snapshot, depth taxonomy, and reporting requirements come from
 `invoke-code-experts.md`; this rule binds those mechanics to a specific
 cadence step in /loop cycle execution.
@@ -185,5 +186,6 @@ review still happens. Neither rule yields; the executor moves.
   requirements, and the post-execution gateway review this rule
   composes with.
 - Cadence skill: [`start-right`](../skills/start-right/SKILL-CANONICAL.md)
-  §"First Moves" and §"Maintain The Team Cadence" — the cycle-step
+  §"First Moves" (`references/team-bootstrap.md`) and §"Maintain The Team
+  Cadence" (`references/team-cadence.md`) — the cycle-step
   ordering this rule slots into.
