@@ -105,6 +105,17 @@ root from recursive commands — where it is missing, add
   next lockfile re-resolution) and cap it to the held major in the same
   step, raising the cap only with the deliberate major bump.
 
+- **A hold is a declaration, never a lockfile entry**: a package kept back
+  while its declared range admits the release being avoided is held by the
+  lockfile alone, and the next re-resolution takes that release. Declare the
+  hold where the range is stated (an exact version in every manifest that
+  names the package, or a capped override) and record it with its reopen
+  condition. Run the rebuild-survivability check of the verification tail
+  when the first hold of a pass is made, not only before the pull request
+  opens: the cold resolve is what shows a hold that binds nothing (three
+  tool holds were described as held in a pushed commit while their ranges
+  admitted the failing releases, 2026-12-07).
+
 ### 3. Triage into tiers
 
 | Tier                        | Examples                                              | Proof                                                                 |
@@ -149,7 +160,17 @@ post-bump run against that capture firsthand.
 
 Read the lockfile diff line by line, with the expected lines filtered out and
 what is left counted. A comparison of the set of versions before and after
-misses a consumer that moves between two versions both already present. When
+misses a consumer that moves between two versions both already present.
+
+Move packages by name. An update over the whole workspace with exclusions,
+and an update to latest of named packages, both re-resolve transitive
+dependencies beneath packages they were not asked to move; an in-range
+update of named packages, and a major raised in the manifest followed by a
+plain install, leave the other subtrees as they were (measured 2026-12-07:
+an update to latest of seven tools moved a production SDK the pass was
+holding). The check is the dependency closure of each held or excluded
+package in the lockfile, compared before and after; the command's own
+output does not show the move. When
 a combined in-range update moves a transitive major or leaves two copies of
 one package, split it: each package's diff is then the package and what is
 keyed on it. For a build-tool bump the proof is the task input sets from
