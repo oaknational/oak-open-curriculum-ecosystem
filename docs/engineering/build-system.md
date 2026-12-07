@@ -162,6 +162,22 @@ One version is held below its latest minor, for a peer range and not a major:
 Every hold above must survive a full lockfile rebuild — see
 [`lockfile-rebuild-survivability`](../../.agent/rules/lockfile-rebuild-survivability.md).
 
+One audit finding is accepted and not cured:
+
+- **`zod` 3.25.76 under `openapi-zod-client`** (GHSA-mrhx-c7xc-m3w5, high: memory
+  exhaustion when validating oversized constrained collections; patched only on
+  `zod` 4). It is the one copy of `zod` 3 in the lockfile, reached only through
+  `@oaknational/openapi-zod-client-adapter`, by way of `openapi-zod-client` and
+  `@zodios/core`. The floor for the advisory in `pnpm-workspace.yaml` is scoped
+  to its other parent so that this copy is not taken across a major. The owner
+  accepted the finding on 2026-12-07: "only Zod 4 enters the rest of the app,
+  3.25.76 is deliberately constrained to that boundary workspace. The best way
+  to remove it entirely is to finish the initial version of Castr". **It ends
+  when Castr's first version replaces `openapi-zod-client`.** The owner chose
+  to record no calendar date, where
+  [ADR-174](../architecture/architectural-decisions/174-dependency-vulnerability-scanning-quality-gate.md)
+  asks for an accepted finding to be time-bounded.
+
 **Project `.npmrc` is optional.** Use it for npm-compatible registry and auth
 only (`registry`, scoped registry maps, tokens). Avoid pnpm-only keys in
 `.npmrc`: npm 9+ warns on unknown project config, and a future npm major may
