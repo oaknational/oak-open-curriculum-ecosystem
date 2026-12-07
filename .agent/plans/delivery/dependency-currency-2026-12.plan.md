@@ -43,6 +43,17 @@ only when one breaks and the cure is not obvious; production-path majors go to t
 and are not started; the two Clerk packages on the auth boundary go in their own pull
 request, after specialist review, and wait for the owner's go-ahead.
 
+The in-range step is a named update, not a blanket one. A blanket
+`pnpm update -r` re-resolves every transitive dependency, so it moves the
+dependency trees of the auth and telemetry SDKs even when those SDKs are
+excluded by name (measured in this pass: a webhook-verification package under
+Clerk and the OpenTelemetry packages under Sentry both moved). Naming only the
+direct dependencies off those boundaries leaves those trees byte-identical in
+the lockfile, which a closure comparison before and after confirms. The held
+set therefore goes together in the second pull request: `@clerk/*`,
+`@sentry/*`, `posthog-node`, `@posthog/*` and `@vercel/functions` (its update
+carries a major of its token helper), with the rest of the transitive refresh.
+
 Each package moves by the skill's mechanism-decision tree. The lane is pushed and its draft
 pull request opened after the first commit, and pushed again after each later commit.
 
@@ -73,7 +84,7 @@ pass and lifted only if the task input sets match before and after.
 One pull request, commits in this order, default review-round budget:
 
 1. This node and the two Actions pins.
-2. The in-range sweep, `@clerk/*` excluded.
+2. The named in-range update, with the `ws` security floor.
 3. The `turbo` hold: input sets compared, then lifted or kept with the reason.
 4. The dev-tooling majors together: `eslint-plugin-unicorn` 80, `tsup` 9,
    `semantic-release` 26, `@sentry/cli` 4, `@mcpjam/cli` 7, `pixelmatch` 8, `ink` 8 and
@@ -82,11 +93,30 @@ One pull request, commits in this order, default review-round budget:
 6. The pass reference's "supported Node major" wording, corrected now that two majors are
    admitted.
 
-Then the ticket is updated, and the Clerk in-range pull request is opened last.
+Then the ticket is updated, and the pull request for the held set is opened last.
 
 ## Progress
 
-Per-commit proofs are added here as each commit lands.
+- **Actions pins.** `actions/setup-node` 7.2.0 and `github/codeql-action` 4.39.5, each the
+  commit of its newest stable tag; the other nine pins were already current.
+- **Named in-range update and `ws` floor.** Twenty-two direct dependencies named; no package
+  gained a new major line; the dependency closures of `@sentry/node`, `posthog-node`,
+  `@clerk/express` and `@clerk/backend` are unchanged. `cross-spawn` 7.0.6 to 7.1.2 cures
+  the critical and two high advisories. `ws` resolved 8.21.3 before the floor and 8.23.1
+  after it, the floor being the only change in that resolve. Audit, all scopes: 12 findings
+  to 7; production scope: 8 to 3.
+- **Residuals after this commit.** `zod` 3.25.76 under `openapi-zod-client` (patched only
+  on 4); `minimatch` 10.2.6 (no patched release on the 10 line); `glob` 13.0.6 under the
+  Sentry build plugin (13.0.7 arrives with the held set; two further advisories are
+  patched only on 14); `katex` 0.16.47 (patched on 0.18).
+- **Left out of the named update, with the reason.** The `typescript-eslint` family (8.74.0)
+  and the Vite family (`vite` 8.4.1, `vitest` 5.1.2, their plugins). With them the
+  `no-deprecated` rule reports twenty-five sites: zod's `message` option (now `error`) in
+  eight workspaces, the curriculum SDK's request-path validation and a generated
+  ground-truth schema among them; `rollupOptions` in the MCP app's widget build
+  configuration; and one test-environment option. Fixing those sites changes
+  production source and a build configuration, so it is its own change with its own
+  sign-off class, and is carried with the held set.
 
 ## Out of scope
 
