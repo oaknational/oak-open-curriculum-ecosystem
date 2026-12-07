@@ -362,6 +362,7 @@ budget, and #146 exempted syncs only. No weight changes; the CI-cure reading wai
 | 2026-12-05 | oaknational#1194 | 1 | 0 / 40 | within | after settlement push 1 | agreed | docs(research): the steering study, survey plan and pilot; opening round 18.88, eleven findings cured in one push |
 | 2026-12-05 | oaknational#1195 | 1 | 0 / 40 | within | after settlement push 2 | agreed | refactor(skills): pr-lifecycle restructured with evals; opening round 194.28 (17 MB of retained traces in the diff). Both reviewers found the one fault, dead links in carried reference files, cured in the generator |
 | 2026-12-05 | oaknational#1196 | 1 | 0 / 40 | within | open, draft; no review round yet | not yet fired | refactor(skills): skills inside the limits with a first case each; opening round 7.53 on the records commit. Surveyed at a checkpoint while the second wave is in progress |
+| 2026-12-07 | oaknational#1199 | 2 | 144.03 / 40 | exhausted | at the opening round | fired late | chore(node): Node 24 or 26. Opening round 7.83 on the commit holding every Node change, no finding. The second round priced 144.03 on a commit of session records and a merge of main, and its one finding was a wrong sentence in a record. One push past the budget cured it. Numbers read from the gate's hold at the push, 2026-12-07; the survey command returned a usage error at this checkpoint. Records on a code pull request are what the second round cost |
 
 ## Weight changes
 

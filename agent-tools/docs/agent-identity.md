@@ -313,10 +313,10 @@ only on a Claude platform.
 
 ### Codex `SessionStart` wiring
 
-Codex project hooks are enabled in `.codex/config.toml` with
-`features.hooks = true` and a `SessionStart` matcher for `startup|resume`.
-`hooks` is stable in Codex CLI `0.145.0`; the older `codex_hooks` name is not
-the current public configuration key. The hook shape follows the official
+Codex project hooks are wired in `.codex/config.toml` with a `SessionStart`
+matcher for `startup|resume`. The `hooks` feature is stable and on by default
+in Codex CLI (`codex features list` shows it), so the file sets no feature
+flag; the older `codex_hooks` name is not the current public configuration key. The hook shape follows the official
 [Codex Hooks](https://developers.openai.com/codex/hooks) contract:
 command hooks receive JSON on stdin, including `session_id`, and
 `SessionStart` supports `hookSpecificOutput.additionalContext`.
