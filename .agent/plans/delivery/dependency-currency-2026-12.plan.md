@@ -40,8 +40,8 @@ The whole-estate pass of the `update-dependencies` skill. The owner agreed the e
 pass on 2026-12-07, in session: in-range updates, Actions pins, advisories and the
 dev-tooling majors are taken; the dev-tooling majors go together in one commit and are split
 only when one breaks and the cure is not obvious; production-path majors go to the ticket
-and are not started; the two Clerk packages on the auth boundary go in their own pull
-request, after specialist review, and wait for the owner's go-ahead.
+and are not started; packages on the auth boundary, or that send data to a third party,
+go in their own pull request, after specialist review, and wait for the owner's go-ahead.
 
 The in-range step is a named update, not a blanket one. A blanket
 `pnpm update -r` re-resolves every transitive dependency, so it moves the
@@ -49,17 +49,20 @@ dependency trees of the auth and telemetry SDKs even when those SDKs are
 excluded by name (measured in this pass: a webhook-verification package under
 Clerk and the OpenTelemetry packages under Sentry both moved). Naming only the
 direct dependencies off those boundaries leaves those trees byte-identical in
-the lockfile, which a closure comparison before and after confirms. The held
-set therefore goes together in the second pull request: `@clerk/*`,
+the lockfile, which a closure comparison before and after confirms. A major is
+taken by raising its range in the manifest and running a plain install, for the
+same reason. The held set goes in the second pull request: `@clerk/*`,
 `@sentry/*`, `posthog-node`, `@posthog/*` and `@vercel/functions` (its update
-carries a major of its token helper), with the rest of the transitive refresh.
+carries a major of its token helper). Transitive dependencies that no named
+update reaches move at the next lockfile rebuild, not in this pass.
 
 Each package moves by the skill's mechanism-decision tree. The lane is pushed and its draft
 pull request opened after the first commit, and pushed again after each later commit.
 
 Holds kept, as `docs/engineering/build-system.md` records them: `typescript` 6.x,
 `@types/node` 24.x and `@opentelemetry/api` below 1.10. The `turbo` hold is tested in this
-pass and lifted only if the task input sets match before and after.
+pass and lifted only if the task input sets match before and after. A tool whose newer
+release fails a gate here is held as an exact version with a lift condition on that page.
 
 ## Acceptance criteria (each with a proof — required)
 
@@ -67,15 +70,17 @@ pass and lifted only if the task input sets match before and after.
    `repo-safe`: the pins in `.github/`, read against `git ls-remote --tags`; CI runs on
    them.
 2. `pnpm audit` and `pnpm audit --prod` report nothing that has a patched version on its
-   resolved line. `repo-safe`: both commands, recounted after the last commit; each
-   residual is named in the pull request with its reason.
+   resolved major line and within its dependents' declared ranges. `repo-safe`: both
+   commands, recounted after the last commit; each residual is named in the pull request
+   with its reason.
 3. The fix survives a lockfile rebuild. `repo-safe`: the four assertions of the
    `lockfile-rebuild-survivability` rule.
 4. The dev-tooling majors change no build output that an app ships. `repo-safe`: a listing
    of each built workspace's output captured before the bump and compared after it; lint,
    type-check and tests through the push gate.
-5. `pnpm -r outdated` shows only held, ticketed and too-young rows. `repo-safe`: the
-   command's output, each remaining row named.
+5. `pnpm -r outdated` shows only rows that are held on the build-system page, listed on
+   the ticket, or left for the second pull request. `repo-safe`: the command's output,
+   each remaining row named in this node.
 6. The preview deployment of the pull request serves. `owner-held`: the Vercel preview
    check on the pull request, read by the seat.
 
@@ -173,11 +178,29 @@ Then the ticket is updated, and the pull request for the held set is opened last
   declared; the audit is not worse (full scope one high, four moderate, one low; production
   scope one high, two moderate); `CI=true pnpm install --frozen-lockfile` passes in the
   checkout.
-- **Audit on the committed lockfile:** full scope one high, five moderate, one low;
+- **Audit on the committed lockfile:** full scope one high, four moderate, one low;
   production scope one high, two moderate. The high is `zod` 3.25.76 under
   `openapi-zod-client`, patched only on zod 4. The moderates are `minimatch` 10.2.6, whose
-  10.x line has no patched release, and `glob` 13.0.6 under the Sentry bundler plugins,
-  which moves with the held set. The low is `katex` 0.16.47.
+  10.x line has no patched release, and `glob` 13.0.7 under the Sentry bundler plugins,
+  whose remaining advisories are patched only on 14. The low is `katex` 0.16.47.
+- **A `glob` security floor** (`>=13.0.7 <14`) in `pnpm-workspace.yaml`. `glob` is reached
+  only through `@sentry/bundler-plugins`, which declares `^13.0.6`. With the floor the sole
+  change, `glob` moves from 13.0.6 to 13.0.7 and nothing else in the lockfile moves. The two
+  `glob` advisories patched only on 14 remain.
+- **`pnpm -r outdated` after the last commit, every row named.** Held on the build-system
+  page: `typescript`, `@types/node`, `@opentelemetry/api`, the `typescript-eslint` family,
+  `eslint-plugin-sonarjs`, `knip`. On the ticket: `@sentry/node`, `@sentry/esbuild-plugin`,
+  `@sentry/cli`, `posthog-node` 6, `@posthog/mcp` 1, `@clerk/mcp-tools` 1,
+  `@modelcontextprotocol/ext-apps` 2, `dotenv` 18, `cross-spawn` 8, `semantic-release` 26,
+  `@mcpjam/cli` 7. For the second pull request: `@clerk/backend`, `@clerk/express`,
+  `@vercel/functions`. Exact pins that a range update does not move, left as they are and
+  added to the ticket: `next` and `@next/eslint-plugin-next` 16.4.6 (16.5.0 exists) in the
+  two demos and the lint package, and the `pnpm` package-manager pin 12.17.0 (12.26.0
+  exists).
+- **Dependabot alerts, read against the audit.** Eleven are open on `main`. Four close when
+  this merges: three on `cross-spawn` and one on `minimatch` 11. One closes with the `glob`
+  floor. Six remain and match the audit's residuals: `zod`, `katex`, two on `glob` patched
+  only on 14, two on `minimatch` 10.
 - **Found, not changed here.** A fresh widget build does not reproduce the committed
   `src/generated/widget-html-content.ts` of the MCP app, on the lockfile as it stood before
   this pass. The committed copy is left as it is and the difference is reported to the owner.
