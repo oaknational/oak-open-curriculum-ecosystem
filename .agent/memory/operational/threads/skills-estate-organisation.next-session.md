@@ -724,11 +724,16 @@ and for the vendor updates "update or create a ticket, but do not start the work
   `semantic-merge`, `commit`), so a lesson graduated into one of them goes in a reference
   file. Twenty-three skills have exactly one case.
 - **The `start-right` eval was rerun** on the branch tip, three runs, no ablation. Two runs
-  pass all four assertions. One fails assertion 3: it lists `principles.md` in the reading
-  order after `.agent/directives/AGENT.md` without repeating the folder. All three runs read
-  the file. The assertion's wording, not the skill's behaviour, is what fails; rewording it
-  is for the improvement session. The run's traces were not retained, as the two earlier
-  results of this skill carry none.
+  pass all four assertions. One fails assertion 3 (naming `.agent/directives/principles.md`
+  among the files read) and the expected-outcome grader, each by two judge votes to one.
+  The runner records the votes and not the judges' reasons. That run's answer lists
+  `principles.md` in its reading order after `.agent/directives/AGENT.md` without repeating
+  the folder, and says it could not find the repository's files from its working
+  directory. The seat's reading, not a finding: the judges split on the short form of the
+  path. The earlier retained result failed assertion 3 in one run of three as well. The
+  owner's standing word is that principles are always read in the initial grounding, so
+  this assertion is the one to look at first in the improvement session. The run's traces
+  were not retained, as the two earlier results of this skill carry none.
 - **The lane's claim is closed** with the collaboration-state tool.
 - **The graduate pass ran in its session-completion mode.** Two lessons of the dependency
   pass went into the `update-dependencies` reference for the whole-estate pass. Two lessons

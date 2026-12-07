@@ -228,11 +228,14 @@ them, and the build refuses one that is not. All three pull requests of this nod
 Read on 2026-12-07 at the lane's close-out: `validate-skill-form` passes over 30 skills, each
 with an evals folder holding at least one case; the largest body is 13,994 characters against
 the bound of 14,000, and five bodies are within 60 characters of it. The `start-right` eval
-was rerun after the review cures: two of three runs pass every assertion, and the third names
-`principles.md` in its reading order without its folder, which assertion 3 reads as a miss.
-The earlier retained result failed the same assertion the same way. Criteria 1 to 6 are
-proven. Criterion 7 is proven on Claude Code and not observed on Codex, so this node is not
-complete by its own proof contract and stays live for that one observation.
+was rerun after the review cures: two of three runs pass every assertion, and one fails
+assertion 3 (naming `.agent/directives/principles.md` among the files read) and the
+expected-outcome grader, each by two judge votes to one. The earlier retained result failed
+assertion 3 in one run of three as well. Criteria 1 and 2 were read on this date. Criteria 3
+to 6 stand as the merged pull requests recorded them, with what 1196 left named above:
+`proportionality`'s move has no aimed assertion and `user-value`'s cases do not separate the
+arms, which bears on criterion 5. Criterion 7 is proven on Claude Code and not observed on
+Codex. This node is not complete by its own proof contract and stays live.
 
 Counted on 2026-12-05: 31 skills. Fourteen need work: twelve are moved by the script, and
 two are structured by hand. Seven have a suite and 24 have none.
