@@ -50,10 +50,10 @@ const PairSchema = z
     notes: z.string().optional(),
   })
   .refine((pair) => pair.kind !== 'reference-only' || !pair.diffEligible, {
-    message: 'reference-only pairs must not be diff-eligible (unmatched geometry)',
+    error: 'reference-only pairs must not be diff-eligible (unmatched geometry)',
   })
   .refine((pair) => pair.kind !== 'section-element' || pair.sectionId !== undefined, {
-    message: 'section-element pairs need the sectionId their deep link drives',
+    error: 'section-element pairs need the sectionId their deep link drives',
   });
 
 /** The shared map-level wrapper around this app's own pair schema —

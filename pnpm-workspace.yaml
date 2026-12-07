@@ -172,6 +172,13 @@ overrides:
   # 0.29/1.x on rebuild unreviewed. Move floor and bound together with
   # the manifests at the next esbuild raise.
   esbuild: '>=0.28.2 <0.29'
+  # Security floor, added 2026-12-07: glob 13.x advisory patched in 13.0.7.
+  # Reached only through @sentry/bundler-plugins, the build-time source-map
+  # upload path; no production reachability established. Bounded below 14:
+  # the plugin declares the 13 line. Two further glob advisories are patched
+  # only on 14 and clear with the Sentry major. Remove when
+  # @sentry/bundler-plugins declares >=13.0.7 or leaves the 13 line.
+  glob: '>=13.0.7 <14'
   # Security floor: host confusion via a literal backslash in fast-uri's URI
   # parser (high; patched in 3.1.4); a second host-confusion advisory via a
   # backslash authority introducer patched in 3.1.5 (raised 2026-08-11,
@@ -296,6 +303,14 @@ overrides:
   # the zod 3 copy under openapi-zod-client is NOT dragged across a major.
   # Remove when @vercel/cli-config declares >=4.6.6.
   '@vercel/cli-config>zod': '>=4.6.6 <5'
+  # Security floor, added 2026-12-07: ws memory-exhaustion advisory
+  # (unbounded automatic pong responses, high), patched in 8.23.0. ws is
+  # transitive only (@mcpjam/cli, happy-dom, @vercel/functions), so no
+  # in-range refresh of a direct dependency moves it; every consumer sits on
+  # the 8 line. The @vercel/functions chain is a production dependency of
+  # the MCP app, which imports only waitUntil from it. Bounded below 9.
+  # Remove when every dependent declares >=8.23.0.
+  ws: '>=8.23.0 <9'
   # Security floor, added 2026-11-02: @xmldom/xmldom advisories patched in
   # 0.8.15 on the consumed 0.8 line. Bounded below 0.9 (0.x minors are
   # breaking lines). Remove when every dependent declares >=0.8.15.

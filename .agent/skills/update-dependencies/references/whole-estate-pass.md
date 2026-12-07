@@ -76,15 +76,17 @@ root from recursive commands — where it is missing, add
 
 ### 2. Holds — resolve before triage
 
-- **Node and @types/node**: read the supported Node major from the root
-  `package.json` `engines.node` field — never hardcode it:
+- **Node and @types/node**: read the Node majors the estate admits from the
+  root `package.json` `engines.node` field — never hardcode them. Where the
+  field admits more than one, the major meant below is the lowest:
 
   ```bash
   node -p "require('./package.json').engines.node"
   ```
 
-  `@types/node` stays on that same major even when newer majors exist: the
-  type surface must describe the shipped runtime, never one ahead of it
+  `@types/node` stays on that major even when newer majors exist: the
+  type surface must describe every admitted runtime, never one ahead of the
+  lowest
   (castr: ADR-049). In-range refreshes within the major are fine. Raising
   the Node major is a deliberate, decision-record-amending act that bumps
   `engines`, `@types/node`, any `.nvmrc`, and CI together — out of scope

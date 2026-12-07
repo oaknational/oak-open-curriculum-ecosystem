@@ -18,7 +18,6 @@ const config: KnipConfig = {
     '@stryker-mutator/typescript-checker',
     // ESLint ecosystem: consumed transitively via typescript-eslint flat config
     '@typescript-eslint/eslint-plugin',
-    '@typescript-eslint/parser',
     'eslint-config-prettier',
     'eslint-plugin-prettier',
     // supertest used in scripts/

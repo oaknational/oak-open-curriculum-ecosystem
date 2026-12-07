@@ -48,7 +48,7 @@ const PairSchema = z
     notes: z.string().optional(),
   })
   .refine((pair) => pair.kind !== 'reference-only' || !pair.diffEligible, {
-    message: 'reference-only pairs must not be diff-eligible (unmatched geometry)',
+    error: 'reference-only pairs must not be diff-eligible (unmatched geometry)',
   });
 
 /** The shared map-level wrapper around this app's own pair schema —
@@ -124,7 +124,7 @@ const DERIVATION_NOTE = fragmentsResult.ok ? '' : ` (${fragmentsResult.error})`;
 const ShowcaseMapSchema = PairingMapSchema.refine(
   (map) => DIFF_PAIR_IDS.every((id) => map.pairs.some((pair) => pair.id === id)),
   {
-    message: `the declared map must carry all six specimen pairs (${EXPECTED_IDS}) — identity derivation failed; see lib/identities.ts${DERIVATION_NOTE}`,
+    error: `the declared map must carry all six specimen pairs (${EXPECTED_IDS}) — identity derivation failed; see lib/identities.ts${DERIVATION_NOTE}`,
   },
 );
 

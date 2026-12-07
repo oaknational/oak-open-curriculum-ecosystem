@@ -49,6 +49,6 @@ export function buildPairingMapSchema<P extends z.ZodType<{ id: string }>>(
       ),
     })
     .refine((map) => new Set(map.pairs.map((pair) => pair.id)).size === map.pairs.length, {
-      message: 'pair ids must be unique',
+      error: 'pair ids must be unique',
     });
 }

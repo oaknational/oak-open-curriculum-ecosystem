@@ -24,7 +24,7 @@ const ownerCopySentence = z
   .string()
   .min(1)
   .refine((value) => value.trim().length > 0, {
-    message: 'owner copy must not be blank',
+    error: 'owner copy must not be blank',
   });
 
 export const reviewerPackPreambleSchema = z
