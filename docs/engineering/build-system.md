@@ -112,22 +112,19 @@ Two majors are held deliberately. A sweep must not cross either, and
   covers workspaces that pull it only as a transitive peer. Lift it when the
   project drops Node 24.
 
-One version is held below its latest patch, for a defect and not a major:
+One version is pinned exactly, and raised only with a proof:
 
-- **`turbo` is pinned at exactly 2.11.10.** From 2.11.11, a task input glob
-  that reaches a pnpm workspace link under `node_modules` through `**` hashes
-  the linked package's files as inputs
+- **`turbo` is an exact version in the root manifest.** A patch release can
+  change which files a task hashes while every build stays green: 2.11.11 to
+  2.11.13 hashed the files of pnpm workspace links reached through `**`, which
+  took the task graph's inputs from about 41,000 files to about 361,000 and
+  made a task's cache key depend on which siblings had been built
   ([vercel/turborepo#15084](https://github.com/vercel/turborepo/issues/15084),
-  open, reproduced there on 2.11.11 to 2.11.13). Measured here on 2.11.13:
-  the inputs of the `build`, `type-check`, `lint`, `test`, `test:e2e` and
-  `sdk-codegen` graph rose from 41,002 files to 361,157, of which 320,724 sit
-  under `node_modules`, and they include sibling workspaces' `dist/`. A task's
-  cache key then depends on which siblings have been built, and the app's
-  `deploy-config-gate` end-to-end test fails reading the dry run. Enforced by
-  the exact version in the root manifest, which a lockfile rebuild cannot
-  move. **Lift condition: a turbo release that closes that issue**, proved by
-  comparing each task's input set from `turbo run … --dry=json` before and
-  after the raise.
+  closed in 2.11.14). An exact version cannot be moved by a lockfile rebuild.
+  **To raise it:** capture each task's input set with
+  `turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
+  the current version and on the new one, and take the new version only when
+  the sets are the same.
 
 One version is held below its latest minor, for a peer range and not a major:
 

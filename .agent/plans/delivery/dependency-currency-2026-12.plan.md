@@ -137,6 +137,11 @@ Then the ticket is updated, and the pull request for the held set is opened last
   `validate-mcp-content-current-source` until the audit's anchors are revised. Revising
   governed content is that workspace's own change, so those three files are unchanged, the
   linter update waits for it, and both are listed on the ticket.
+- **`turbo` 2.11.10 to 2.11.14: the hold is lifted.** The upstream defect is closed in
+  2.11.14. Input sets from `turbo run build type-check lint test test:e2e sdk-codegen
+  --dry=json`, before and after: 199 tasks and 41,264 input files on both, eight under
+  `node_modules` on both, and no task whose set differs. The build-system page now states
+  the exact pin and how to raise it.
 - **The Vite family is not yet taken** (`vite` 8.4.1, `vitest` 5.1.2, their plugins): it is
   the next commit, with the widget's built output compared before and after.
 - **Found, not changed here.** A fresh widget build does not reproduce the committed
