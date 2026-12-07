@@ -157,8 +157,27 @@ Then the ticket is updated, and the pull request for the held set is opened last
   majors on it is a re-baseline, and it adds a second `posthog-node` and new majors of the
   AI SDK packages. `@sentry/cli` 4 is the source-map uploader of the Sentry build path and
   moves with the held set.
-- **The Vite family is not yet taken** (`vite` 8.4.1, `vitest` 5.1.2, their plugins): it is
-  the next commit, with the widget's built output compared before and after.
+- **The Vite family, in range by name:** `vite` 8.3.8 to 8.4.1, `vitest` and
+  `@vitest/coverage-v8` 5.1.1 to 5.1.2, `@vitejs/plugin-react` 6.3.0 to 6.3.1, with
+  `rolldown` 1.2.19 to 1.3.4 beneath them. The widget's built `oak-banner.html` differs on
+  the new bundler. The app's deploy build does not run the widget build: it ships the
+  committed `src/generated/widget-html-content.ts`, which this pass leaves unchanged, so
+  the served widget is the same.
+- **The three tool holds are declared, not left to the lockfile.** `eslint-plugin-sonarjs`
+  4.2.2, `knip` 6.47.0 and the `typescript-eslint` family 8.73.0 are exact versions in the
+  manifests, and the build-system page lists each with its lift condition. Before this the
+  ranges admitted the failing releases and only the lockfile held them.
+- **Rebuild survivability, run cold in an empty directory on these declarations:** `ws`
+  8.23.1, `cross-spawn` 7.1.2, `typescript` 6.0.3, `@types/node` 24.19.4,
+  `@opentelemetry/api` 1.9.1, `turbo` 2.11.14 and the three tool holds all resolve as
+  declared; the audit is not worse (full scope one high, four moderate, one low; production
+  scope one high, two moderate); `CI=true pnpm install --frozen-lockfile` passes in the
+  checkout.
+- **Audit on the committed lockfile:** full scope one high, five moderate, one low;
+  production scope one high, two moderate. The high is `zod` 3.25.76 under
+  `openapi-zod-client`, patched only on zod 4. The moderates are `minimatch` 10.2.6, whose
+  10.x line has no patched release, and `glob` 13.0.6 under the Sentry bundler plugins,
+  which moves with the held set. The low is `katex` 0.16.47.
 - **Found, not changed here.** A fresh widget build does not reproduce the committed
   `src/generated/widget-html-content.ts` of the MCP app, on the lockfile as it stood before
   this pass. The committed copy is left as it is and the difference is reported to the owner.

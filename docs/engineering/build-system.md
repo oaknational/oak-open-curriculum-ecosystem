@@ -126,6 +126,25 @@ One version is pinned exactly, and raised only with a proof:
   the current version and on the new one, and take the new version only when
   the sets are the same.
 
+Three lint and analysis tools are exact versions in the manifests, each held
+below a release that fails a gate here. A range would let a lockfile rebuild
+take the failing release:
+
+- **`eslint-plugin-sonarjs` is exactly 4.2.2.** On 4.2.3 the
+  `sonarjs/pseudo-random` rule does not report `Math.random`, and
+  `recommended.unit.test.ts` in `packages/core/oak-eslint`, which asserts that
+  it does, fails. **Lift condition: a release on which that test passes.**
+- **`knip` is exactly 6.47.0.** 6.52.0 reports 933 files of this repository as
+  unused. **Lift condition: a release on which `pnpm knip` passes with the
+  configuration unchanged.**
+- **`typescript-eslint` and the four `@typescript-eslint/*` packages are exactly
+  8.73.0.** From 8.74.0 the `no-deprecated` rule reports zod's `message` option.
+  Three uses remain, in the curriculum SDK's tool-input validation
+  (`aggregated-search/validation.ts`, `aggregated-explore/validation.ts`,
+  `aggregated-fetch/execution.ts`), in blocks the MCP content audit anchors by
+  token hash. **Lift condition: those three renamed to `error` with the audit's
+  anchors revised in the same change.**
+
 One version is held below its latest minor, for a peer range and not a major:
 
 - **`@opentelemetry/api` stays below 1.10.** Every 2.x release of the
