@@ -14,16 +14,16 @@ tracked Oak activation.
 
 ## Current activation
 
-| Capability        | Tracked activation                                 | Current local posture                                                                                     |
-| ----------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Instructions      | `AGENTS.md` → `.agent/directives/AGENT.md`         | Thin entry point; canonical policy stays in `.agent/`                                                     |
-| Skills            | `.agents/skills/oak-*/SKILL.md`                    | Native Codex skills selected with `/skills` or `$skill-name`                                              |
-| Subagents         | `[agents]` in `config.toml` → `agents/*.toml`      | Project roles may pin model and effort, then add policy and canonical instructions                        |
-| Hooks             | `[[hooks.SessionStart]]` (hooks are on by default) | Trusted-project identity context plus a team-alert pointer; canonical `PreToolUse` guard is not yet wired |
-| MCP               | `[mcp_servers.*]` in `config.toml`                 | Two project-scoped remote servers with OAuth and write approval                                           |
-| Sandbox           | `sandbox_mode = "workspace-write"`                 | Tracked project policy; effective policy still follows Codex precedence                                   |
-| Command network   | `[sandbox_workspace_write].network_access = true`  | Enabled for commands inside the active sandbox policy                                                     |
-| Exec-policy rules | `rules/seat-landing.rules`                         | Seats commit and push through the merge bot with no prompt, in a trusted project                          |
+| Capability        | Tracked activation                                  | Current local posture                                                                                     |
+| ----------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Instructions      | `AGENTS.md` → `.agent/directives/AGENT.md`          | Thin entry point; canonical policy stays in `.agent/`                                                     |
+| Skills            | `.agents/skills/oak-*/SKILL.md`                     | Native Codex skills selected with `/skills` or `$skill-name`                                              |
+| Subagents         | `[agents]` in `config.toml` → `agents/*.toml`       | Project roles may pin model and effort, then add policy and canonical instructions                        |
+| Hooks             | `[[hooks.SessionStart]]` (on by default, `0.174.0`) | Trusted-project identity context plus a team-alert pointer; canonical `PreToolUse` guard is not yet wired |
+| MCP               | `[mcp_servers.*]` in `config.toml`                  | Two project-scoped remote servers with OAuth and write approval                                           |
+| Sandbox           | `sandbox_mode = "workspace-write"`                  | Tracked project policy; effective policy still follows Codex precedence                                   |
+| Command network   | `[sandbox_workspace_write].network_access = true`   | Enabled for commands inside the active sandbox policy                                                     |
+| Exec-policy rules | `rules/seat-landing.rules`                          | Seats commit and push through the merge bot with no prompt, in a trusted project                          |
 
 This is not the complete Codex CLI capability set. The
 [capability catalogue][catalogue] records the broader runtime and user-level
