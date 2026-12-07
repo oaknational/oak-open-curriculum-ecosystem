@@ -30,7 +30,7 @@
     "@oaknational/oak-design-tokens": "workspace:*"
   },
   "peerDependencies": {
-    "ink": "^7.0.2",
+    "ink": "^8.0.0",
     "react": "^19.2.6"
   },
   "devDependencies": {
@@ -40,10 +40,10 @@
     "@types/react": "^19.2.18",
     "eslint": "^10.8.1",
     "globals": "^17.9.0",
-    "ink": "^7.1.1",
+    "ink": "^8.0.0",
     "ink-testing-library": "^4.0.0",
     "react": "^19.2.8",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"
   },

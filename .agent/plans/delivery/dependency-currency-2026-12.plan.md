@@ -86,9 +86,8 @@ One pull request, commits in this order, default review-round budget:
 1. This node and the two Actions pins.
 2. The named in-range update, with the `ws` security floor.
 3. The `turbo` hold: input sets compared, then lifted or kept with the reason.
-4. The dev-tooling majors together: `eslint-plugin-unicorn` 80, `tsup` 9,
-   `semantic-release` 26, `@sentry/cli` 4, `@mcpjam/cli` 7, `pixelmatch` 8, `ink` 8 and
-   `markdownlint-cli2` 0.24.
+4. The dev-tooling majors together: `eslint-plugin-unicorn` 80, `tsup` 9, `pixelmatch` 8,
+   `ink` 8 and `markdownlint-cli2` 0.24.
 5. Remaining advisories: floors raised in place in `pnpm-workspace.yaml`.
 6. The pass reference's "supported Node major" wording, corrected now that two majors are
    admitted.
@@ -142,6 +141,22 @@ Then the ticket is updated, and the pull request for the held set is opened last
   --dry=json`, before and after: 199 tasks and 41,264 input files on both, eight under
   `node_modules` on both, and no task whose set differs. The build-system page now states
   the exact pin and how to raise it.
+- **Dev-tooling majors taken together:** `eslint-plugin-unicorn` 73 to 80, `tsup` 8 to 9,
+  `pixelmatch` 7 to 8, `ink` 7 to 8, `markdownlint-cli2` 0.23 to 0.24. The ranges are
+  raised in the manifests and resolved by a plain install: `pnpm update --latest` with
+  the same names moved the workspace's `posthog-node` and transitives under Sentry and
+  Clerk, and was undone. After the install the closures of `@sentry/node`,
+  `@clerk/express`, `@clerk/backend`, `@posthog/mcp`, `@clerk/mcp-tools` and the
+  workspace's `posthog-node` are unchanged. A full build on `tsup` 9 writes 4,463 files
+  under `dist`, byte-identical to the build on `tsup` 8 but for two reports that carry a
+  timestamp.
+- **Three majors listed for this step are not taken, and go on the ticket.**
+  `semantic-release` 26 requires Node 26.13 or later, which excludes Node 24, and depends
+  on beta versions of its own plugins. `@mcpjam/cli` 7 is the instrument of the MCP
+  conformance tool, whose baselines record the version they were true of (3.15.2); four
+  majors on it is a re-baseline, and it adds a second `posthog-node` and new majors of the
+  AI SDK packages. `@sentry/cli` 4 is the source-map uploader of the Sentry build path and
+  moves with the held set.
 - **The Vite family is not yet taken** (`vite` 8.4.1, `vitest` 5.1.2, their plugins): it is
   the next commit, with the widget's built output compared before and after.
 - **Found, not changed here.** A fresh widget build does not reproduce the committed

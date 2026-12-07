@@ -117,7 +117,7 @@
     "@oaknational/type-helpers": "workspace:*",
     "ajv": "^8.20.0",
     "cross-spawn": "^7.0.6",
-    "ink": "^7.1.1",
+    "ink": "^8.0.0",
     "jsonc-parser": "^3.3.1",
     "react": "^19.2.8",
     "smol-toml": "^1.7.1",
