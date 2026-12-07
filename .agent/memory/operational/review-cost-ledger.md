@@ -365,6 +365,7 @@ budget, and #146 exempted syncs only. No weight changes; the CI-cure reading wai
 | 2026-12-06 | oaknational#1196 | 1 | 0 / 40 | within | merged; one Copilot round | agreed | Surveyed again after merge: one reviewed head at 7.71. The seat's reading is that one round was the right stopping point |
 | 2026-12-06 | oaknational#1197 | 1 | 0 / 40 | within | merged; one Copilot round | agreed | The generator that reads reference files; one reviewed head at 22.67, the largest of the day, on a code change |
 | 2026-12-06 | oaknational#1198 | 2 | 0 / 40 | within | merged; two Copilot rounds, four findings, all cured | agreed | The first round read the commit before the join (11.95) and its three findings were on the join scripts; the second read the tip and raised one. The seat's reading is that the first round was spent on the wrong head: a draft opened on a records commit draws a review of that commit |
+| 2026-12-07 | oaknational#1199 | 2 | 144.03 / 40 | exhausted | at the opening round | fired late | chore(node): Node 24 or 26. Opening round 7.83 on the commit holding every Node change, no finding. The second round priced 144.03 on a commit of session records and a merge of main, and its one finding was a wrong sentence in a record. One push past the budget cured it. Numbers read from the gate's hold at the push, 2026-12-07; the survey command returned a usage error at this checkpoint. Records on a code pull request are what the second round cost |
 
 ## Weight changes
 

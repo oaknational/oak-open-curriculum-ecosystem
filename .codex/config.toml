@@ -6,10 +6,6 @@ project_doc_fallback_filenames = ["RULES_INDEX.md"]
 [sandbox_workspace_write]
 network_access = true
 
-[features]
-hooks = true
-multi_agent = true
-
 [[hooks.SessionStart]]
 matcher = "startup|resume"
 

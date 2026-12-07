@@ -562,3 +562,97 @@ What a later session on this lane starts from:
 Not this lane, done in the same session at the owner's request: pull request 1199, which admits
 Node 24 or 26 and moves CI, `.nvmrc` and the deployed MCP app to 26. Its description holds what
 was verified and what was not.
+
+## State at the checkpoint of 2026-12-07 (Crucible rides Firelight, 9f2382; before a compaction, the seat stays live)
+
+The owner approved a six-step plan on 2026-12-07 and asked for it to be carried out. The plan
+file is outside the repository (`~/.claude/plans/`, name beginning `virtual-spinning-hummingbird`);
+everything a successor needs from it is in this section.
+
+### The owner's decisions of 2026-12-07
+
+- **Dependency pass ends at:** in-range updates off the auth boundary, the GitHub Actions
+  pins, the turbo hold lifted if its proof holds, every advisory with a patched version on
+  its line, and the dev-tooling majors. The dev-tooling majors are changed all at once and
+  split only when something breaks and the cure is not obvious. Clerk's in-range updates are
+  their own pull request, after a security and a Clerk review, and wait for his go-ahead.
+  Production-path majors go on one ticket and are not started.
+- **The Vercel project's Node.js setting:** the owner changes it to 26.x himself, after the
+  first release build is seen on Node 26. The seat tells him when that build has run.
+- **The Dependabot pull requests** 1200, 1201 and 1114 were closed at his word; their bumps
+  land in the pass.
+- **His `.codex/config.toml` change** (the `[features]` block removed) is his deliberate
+  tidy-up. `under-the-hood` may be reworded to be accurate.
+- **His correction:** "roughly a day" for the dev-tooling majors was far too high; his figure
+  was thirty minutes.
+
+### The steps, and where each stands
+
+1. **Pull request 1199 (Node 24 or 26): merged on 2026-12-07** as `d25524da3`. Landing
+   premises are on the pull request (class D by the rubric, taken on the owner's
+   question-card choice of 2026-12-06). The merge door refused once on one open Copilot
+   thread, on the thread record's "served content" wording; the cure commit
+   "docs(memory): say which under-the-hood lines the server sends" was pushed after one
+   decision line past the review budget, and the thread was answered and resolved before
+   the merge. No reviewer read that last commit, which changed two record bullets. The
+   owner was told at the merge. Production moves to Node 26 at the next release.
+2. **Dependencies and GitHub Actions: surveyed, not started.** No worktree exists yet; cut
+   it from the default branch after 1199 merges. Findings so far:
+   - Two action pins are behind: `actions/setup-node` (7.1.0 to 7.2.0) and
+     `github/codeql-action` init and analyze (4.39.4 to 4.39.5). The other nine pins are on
+     their newest release tags. Read the tags again with `git ls-remote --tags` at the time.
+   - The audit read 1 critical, 4 high, 5 moderate and 2 low on the full scope. In-range
+     cures exist for `cross-spawn`, `ws`, one `glob` advisory and `minimatch` 11.
+   - Ticket MCP-978 already holds the production-path majors and the audit residuals with
+     no cure (`zod` 3 under `openapi-zod-client`, `minimatch` 10, `katex`). Update that
+     ticket at the end of the pass; do not mint a second one.
+   - `@sentry/esbuild-plugin` was put to the owner as dev tooling. It is the build plugin
+     of the deployed MCP app (`apps/oak-curriculum-mcp-streamable-http/esbuild.config.ts`),
+     and MCP-978 lists its major beside `@sentry/node` 11. The owner was told this in chat
+     and has not answered. The seat's intent: compare the app's built output before and
+     after; any difference moves it to the ticket.
+   - `semantic-release` 26 depended on pre-release versions of its own plugins when
+     MCP-978 was written; a failed release leg stops production builds, so its proof is a
+     release dry run.
+   - The turbo hold's upstream issue closed on 2026-12-01; the lift needs the input-set
+     comparison `docs/engineering/build-system.md` describes.
+   - Error to fix as found, its own commit: `update-dependencies/references/whole-estate-pass.md`
+     reads "the supported Node major" from `engines.node`, which now admits two.
+3. **The `.codex` tidy-up: edited, not committed.** The worktree `codex-tidy` (branch
+   `chore/codex-config-tidy`) holds the owner's removal of the `[features]` block, two
+   documents corrected to match (`.codex/README.md`, `agent-tools/docs/agent-identity.md`),
+   and this session's records. `codex features list` on 0.174.0 reads `hooks` stable and on
+   by default and `multi_agent` deprecated and on, so the removal changes no behaviour. Its
+   pull request opens after 1199 merges (one open pull request of this seat at a time).
+   After it merges, the primary checkout's own copy of the change is made to match HEAD
+   with the editing tool, and the checkout fast-forwards.
+4. **`under-the-hood` rewording: not started.** Three lines, one served:
+   `references/overview-and-tour.md` ("a start-right skill", served),
+   `references/completion.md` (same words, checkout only) and
+   `references/setup-probes.md` ("at the pinned major", checkout only). Regenerate with
+   `pnpm skills:generate` and `pnpm under-the-hood-content:generate`.
+5. **Skills lane close-out: not started.** The graduate pass, one rerun of the
+   `start-right` eval, and closing claim `1a42ed16-3d30-492b-9001-a0f604bb356c` (still open
+   under this seat, stale since 2026-12-03).
+6. **Housekeeping: the six merged worktrees and their local branches are removed.**
+
+### What this session got wrong, and what to do differently
+
+- Commits made by this seat on 1198 and 1199 carry the bot as author. The estate's rule is
+  the owner as author and the bot as committer, passed per commit with `--author`. Pushed
+  commits stay as they are; every later commit carries the flag.
+- `merge-bot ready`, `comment` and `request-review` are verbs of `merge-bot pull-request`,
+  not of `merge-bot`. The bare form exits non-zero with usage text.
+- The review cost gate reads `.agent/state/collaboration/review-rebudgets.md` in the
+  worktree that pushes. The file is ignored by git, so a lane has none until one is written.
+
+### Promises still open at this checkpoint
+
+- Tell the owner when the first release build after that merge has run on Node 26, so he
+  can change the Vercel project setting; then confirm the build warning is gone.
+- Run the `cricket` panel on the plan before the dependency pass starts.
+- The owner's standard, restated on 2026-12-07: uncommitted work is not safe, and work is
+  safe only once it is in a draft or ready pull request.
+- Where outside eyes caught this seat today: a reviewer on what the server sends, a gate
+  on where its decision file is read, a tool on its own verb. Point scrutiny at this
+  seat's statements of what a tool reads and what is served.

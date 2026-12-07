@@ -576,3 +576,36 @@ skills, not from their text.
   request and door. `set-up-worktree-lane` gave the explicit `origin/main` start point for the
   Node lane. `checkpoint` and `commit` were each reloaded after a compaction cut their text.
   A moment that wanted a skill and had none: deciding the sign-off class of a runtime change.
+
+- **An estimate of "roughly a day" for eight dev-tooling majors was far too high**
+  (2026-12-07). The owner's figure was thirty minutes, and his instruction was to change
+  them all at once and split only when a break has no obvious cure. I had priced each major
+  as its own commit with its own proof. Price a tooling bump by the gate run that proves
+  it, and take the bumps together.
+- **A record I knew was wrong drew a review round** (2026-12-07, 1199). The checkpoint
+  commit said the `under-the-hood` setup probe was served content. I read the generator
+  afterwards, put the correct fact in the pull request description, and requested a review
+  of the tip with the record uncorrected. Copilot found it, the merge door refused on the
+  open thread, and the cure cost a push past the review budget. When a later read
+  contradicts a record already on the branch, correct the record before asking for a review.
+- **The review cost gate reads its decision file from the worktree that pushes**
+  (2026-12-07). `.agent/state/collaboration/review-rebudgets.md` is ignored by git, so a
+  lane worktree has none, and the hold message names the path without saying which
+  checkout. I wrote the line in the primary checkout's copy and the next push was held
+  again with a count of zero. The line goes in the pushing worktree's own copy.
+- **Five slips in one day had one cause: acting on a remembered form at the moment of use**
+  (2026-12-07). The `merge-bot` verb, the decision file's checkout, the `--author` flag, the
+  "served" claim and the build plugin put to the owner as dev tooling were each answered by
+  a text or a call site I could have read in seconds, and each time the remembered form
+  arrived first. Three of the texts were skills cut by a compaction and reloaded only after
+  the slip. After a compaction, reload a skill before the first act it covers, and classify
+  a dependency by its call sites before putting it to the owner.
+- **Skill use, judged** (2026-12-07). `update-dependencies` and `pr-lifecycle` changed what
+  was done: the census before any bump, the premises before the merge. `proportionality`
+  changed where this checkpoint's records sit (the working tree of the next lane, not a
+  further push to a pull request at its review budget). `free-play` gave one seed, kept:
+  the estimate priced a day for the majors and nothing for a record sentence, and both
+  priced by the size of the diff where the gate run that proves the change is the cost.
+  The moment that wanted a skill and had none: a census of open pull requests by other
+  authors that this seat's dependency pass will collide with (1024 raises the release-age
+  floor).
