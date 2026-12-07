@@ -544,11 +544,15 @@ What a later session on this lane starts from:
 - **Codex delivery of skill text is not observed.** One trial `codex exec --json` run did not
   expose the text its loader hands a session.
 - **`subagent-architect` was not run on 1198**, and `docs-adr-expert` was not run on 1197.
-- **Two served lines in `under-the-hood` say "a start-right skill".** Changing them changes
-  what the MCP server sends, so the owner decides.
+- **Two lines in `under-the-hood` say "a start-right skill".** The one in
+  `references/overview-and-tour.md` (Topic recipes) is in the digest the MCP server sends, so
+  changing it changes served text; the one in `references/completion.md` is read in a
+  checkout only. The owner said on 2026-12-07 that both may be reworded to be accurate.
 - **The `under-the-hood` setup probe compares `node --version` with `.nvmrc`.** Pull request
   1199 makes `.nvmrc` 26 while Node 24 stays admitted, so the probe's "pinned major" wording
-  is too narrow once 1199 merges. It is served content.
+  is too narrow once 1199 merges. The Setup section is read in a checkout only:
+  `agent-tools/src/under-the-hood-content-generate/sections.ts` excludes it from the digest,
+  so correcting it changes nothing the server sends.
 - **Five worktrees with merged branches are listed for retirement** in this record and were
   not re-checked this session. The worktree `skills-rename-field-notes` held 1198's branch,
   which is merged and deleted on the remote; it is one more to retire.
