@@ -609,3 +609,36 @@ skills, not from their text.
   The moment that wanted a skill and had none: a census of open pull requests by other
   authors that this seat's dependency pass will collide with (1024 raises the release-age
   floor).
+- **The owner's safety standard, restated** (2026-12-07, verbatim): "uncommitted work is
+  not safe. We do not consider work safe until it is in a draft or ready PR". A pushed
+  branch with no pull request is not safe either. On the dependency lane four commits sat
+  on the remote with no pull request while the one-open-pull-request limit held another
+  pull request at the merge door; the draft opened the moment that one merged.
+- **`pnpm update` moves more than it is asked to** (2026-12-07, pull request 1203). A
+  blanket `pnpm update -r` with exclusions moved transitive dependencies under the excluded
+  Clerk, Sentry and PostHog packages. `pnpm update --latest` with seven tool names moved
+  the workspace's `posthog-node`. An in-range update by name, and a major raised in the
+  manifest followed by a plain install, moved neither. Both were found by comparing
+  dependency closures in the lockfile, not by reading the command's output.
+- **Three holds were not holds** (2026-12-07). `eslint-plugin-sonarjs`, `knip` and
+  `typescript-eslint` were called held in a pushed commit and in the pull request while
+  their ranges admitted the releases that fail the gates; only the lockfile held them. The
+  rebuild rule's cold resolve was owed at the first of them and was run only at the end.
+  Run it when the first hold is made.
+- **Gates run by hand** (2026-12-07). After hook refusals the seat ran lint, knip and one
+  package's tests directly to read the failure, against the estate's rule that the hook is
+  the gate. The refusal's own log held the same lines. Read the log the refused commit or
+  push wrote before running anything.
+- **A claim about a deploy was made from a search that found nothing** (2026-12-07). "The
+  deploy ships the committed widget module" rested on six files that did not mention the
+  widget build. The advisor asked for evidence; the log of a full build, which holds no
+  Vite or embed step, supplied it. An absence in a search is a question, not a finding.
+- **Cricket and the advisor on the dependency pass** (2026-12-07). The Cricket panel ran on
+  the plan before the pass began. The advisor's two reads changed the work: the first
+  moved lint fixes out from behind the vendor set; the second found an unproven claim, a
+  curable advisory left alone (`glob`), and two closing checks not run.
+- **Skill use, judged, second checkpoint** (2026-12-07). `update-dependencies` changed the
+  outcome through its verification tail: the cold rebuild exposed the undeclared holds.
+  `pr-lifecycle` held the merge until both review threads on 1202 were answered.
+  `set-up-worktree-lane` was reloaded before the third lane was cut and the lane was cut
+  from `main` after the merge it depended on. No moment wanted a skill and had none.

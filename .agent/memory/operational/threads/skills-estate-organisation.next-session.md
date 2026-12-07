@@ -656,3 +656,64 @@ everything a successor needs from it is in this section.
 - Where outside eyes caught this seat today: a reviewer on what the server sends, a gate
   on where its decision file is read, a tool on its own verb. Point scrutiny at this
   seat's statements of what a tool reads and what is served.
+
+## State at the second checkpoint of 2026-12-07 (Crucible rides Firelight, 9f2382; the owner asked for the context to be made safe; the seat stays live)
+
+### Landed since the last checkpoint
+
+- **Pull request 1199** (Node 24 or 26) merged. Production runs Node 26: the production
+  build of release 1.208.2 logs that 26.x is used. The owner was told on 2026-12-07 that he
+  can now set the Vercel project's Node version to 26.x; that setting is his to change.
+- **Pull request 1202** (the owner's `.codex/config.toml` tidy-up, with the session records)
+  merged.
+- **Pull request 1203** (the dependency and GitHub Actions pass) merged. Its plan node,
+  `.agent/plans/delivery/dependency-currency-2026-12.plan.md`, carries what moved, what is
+  held and every proof. The holds and their lift conditions are in
+  `docs/engineering/build-system.md`. What was not taken is on MCP-978, in a comment of
+  2026-12-07.
+
+### The owner's word on the zod finding (2026-12-07, a comment on pull request 1203)
+
+"Note that only Zod 4 enters the rest of the app, 3.25.76 is deliberately constrained to
+that boundary workspace. The best way to remove it entirely is to finish the initial version
+of Castr". It is recorded on MCP-978. The seat's reading, not the owner's: this states why
+the finding stands and how it is removed; it sets no date.
+
+### What remains of the approved plan, in order
+
+1. **The `under-the-hood` rewording**, on the lane `docs/under-the-hood-wording` (worktree
+   `.claude/worktrees/under-the-hood-wording`, cut from `main` after 1203). Three lines:
+   "a start-right skill" in `references/overview-and-tour.md` (served by the MCP server)
+   and in `references/completion.md`, and "at the pinned major?" in
+   `references/setup-probes.md`. Then `pnpm skills:generate` and
+   `pnpm under-the-hood-content:generate`. The owner allowed the rewording on 2026-12-07.
+   This pull request also carries these records.
+2. **The skills lane's close-out:** the `graduate` pass, one rerun of the `start-right`
+   eval, and closing claim `1a42ed16-3d30-492b-9001-a0f604bb356c`.
+3. **The vendor pull request**, opened last and left open for the owner's go-ahead:
+   in-range updates of `@clerk/backend`, `@clerk/express`, `@vercel/functions`, the Sentry
+   packages and the PostHog packages, by name, after `security-expert`, `clerk-expert` and
+   `sentry-expert` have read it. Whether it is one pull request or one per vendor is not
+   decided.
+
+### What a successor needs that the plan node does not hold
+
+- **Take updates by name.** `pnpm update -r` and `pnpm update --latest <names>` both
+  re-resolve transitive dependencies under packages they were not asked to move. An
+  in-range update by name, and a major raised in the manifest followed by a plain install,
+  leave the other subtrees as they were. The comparison is of dependency closures in the
+  lockfile, before and after.
+- **A hold is a declaration.** Three tool holds were first held by the lockfile alone,
+  while their ranges admitted the failing releases. The cold rebuild in an empty directory
+  is what shows this; they are exact versions now.
+- **The widget module is stale.** A fresh widget build does not reproduce the committed
+  `apps/oak-curriculum-mcp-streamable-http/src/generated/widget-html-content.ts`
+  (committed 2026-07-30). The deploy build runs no widget build and ships the committed
+  copy. Reported to the owner in session on 2026-12-07 and on MCP-978; nobody owns
+  regenerating it yet.
+- **The curriculum SDK's three zod `message` options** cannot be renamed without revising
+  the MCP content audit's anchors (`validate-mcp-content-current-source`); that is the
+  lift condition of the `typescript-eslint` hold.
+- **The bot tool has no verb for editing a pull request description.** It is done with
+  `gh pr edit --body-file` under a token from `merge-bot mint-token --scope
+  pull-request-work`, and the edit is read back.
