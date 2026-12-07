@@ -99,9 +99,12 @@ Then the ticket is updated, and the pull request for the held set is opened last
 
 - **Actions pins.** `actions/setup-node` 7.2.0 and `github/codeql-action` 4.39.5, each the
   commit of its newest stable tag; the other nine pins were already current.
-- **Named in-range update and `ws` floor.** Twenty-two direct dependencies named; no package
-  gained a new major line; the dependency closures of `@sentry/node`, `posthog-node`,
-  `@clerk/express` and `@clerk/backend` are unchanged. `cross-spawn` 7.0.6 to 7.1.2 cures
+- **Named in-range update and `ws` floor.** Twenty-one direct dependencies named; no package
+  gained a new major line. Measured on the final lockfile: the dependency closures of
+  `@sentry/node`, `posthog-node`, `@clerk/express` and `@clerk/backend` are unchanged; the
+  closure of `@posthog/mcp` changes only by `cross-spawn`; the closure of
+  `@clerk/mcp-tools` changes only by `cross-spawn`, `@types/node` with `undici-types`,
+  Playwright and `postcss`. `cross-spawn` 7.0.6 to 7.1.2 cures
   the critical and two high advisories. `ws` resolved 8.21.3 before the floor and 8.23.1
   after it, the floor being the only change in that resolve. Audit, all scopes: 12 findings
   to 7; production scope: 8 to 3.
@@ -109,6 +112,10 @@ Then the ticket is updated, and the pull request for the held set is opened last
   on 4); `minimatch` 10.2.6 (no patched release on the 10 line); `glob` 13.0.6 under the
   Sentry build plugin (13.0.7 arrives with the held set; two further advisories are
   patched only on 14); `katex` 0.16.47 (patched on 0.18).
+- **`eslint-plugin-sonarjs` stays at 4.2.2.** On 4.2.3 the plugin's own test here fails:
+  `sonarjs/pseudo-random` no longer reports `Math.random()` in the recommended
+  configuration. A rule that stops reporting is a lost signal, so the update is not taken
+  until the cause is read; it is listed on the ticket.
 - **Left out of the named update, with the reason.** The `typescript-eslint` family (8.74.0)
   and the Vite family (`vite` 8.4.1, `vitest` 5.1.2, their plugins). With them the
   `no-deprecated` rule reports twenty-five sites: zod's `message` option (now `error`) in
