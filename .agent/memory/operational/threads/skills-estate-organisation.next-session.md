@@ -527,6 +527,42 @@ now goes to the reference that holds the section, with the old label kept in the
 of past sessions. `session-handoff.md` said §4 for the per-user memory read, which is step 3 of
 the reading order. This is the second of the two declared settlement pushes.
 
+## State at the pause of 2026-12-06 (Crucible rides Firelight)
+
+Pull request 1198 merged as `d4996f7ac` on the owner's approval of the diff, so the three pull
+requests of `skills-within-the-standard.plan.md` are all merged. The session entry skill is
+`start-right`; the adapters `oak-start-right-team` and `oak-start-right-thorough` no longer exist.
+
+What a later session on this lane starts from:
+
+- **A graduate pass is due**, because a plan has closed. It was not run at this pause: the
+  owner asked for a pause, and the pass is the improvement session's first act.
+- **By the template's "what counts" clause `start-right` is still over.** A solo start reads the
+  core and six references, about 34,700 characters. The build counts the canonical file alone.
+- **The `start-right` eval was not rerun after the two rounds of review cures** to its routing
+  table and pointers. Its retained result predates them.
+- **Codex delivery of skill text is not observed.** One trial `codex exec --json` run did not
+  expose the text its loader hands a session.
+- **`subagent-architect` was not run on 1198**, and `docs-adr-expert` was not run on 1197.
+- **Two lines in `under-the-hood` say "a start-right skill".** The one in
+  `references/overview-and-tour.md` (Topic recipes) is in the digest the MCP server sends, so
+  changing it changes served text; the one in `references/completion.md` is read in a
+  checkout only. The owner said on 2026-12-07 that both may be reworded to be accurate.
+- **The `under-the-hood` setup probe compares `node --version` with `.nvmrc`.** Pull request
+  1199 makes `.nvmrc` 26 while Node 24 stays admitted, so the probe's "pinned major" wording
+  is too narrow once 1199 merges. The Setup section is read in a checkout only:
+  `agent-tools/src/under-the-hood-content-generate/sections.ts` excludes it from the digest,
+  so correcting it changes nothing the server sends.
+- **Five worktrees with merged branches are listed for retirement** in this record and were
+  not re-checked this session. The worktree `skills-rename-field-notes` held 1198's branch,
+  which is merged and deleted on the remote; it is one more to retire.
+- **The claim `1a42ed16`** over the skills folders is still open under this seat's name. No
+  pull request of this lane is open, so the next session on the lane closes or adopts it.
+
+Not this lane, done in the same session at the owner's request: pull request 1199, which admits
+Node 24 or 26 and moves CI, `.nvmrc` and the deployed MCP app to 26. Its description holds what
+was verified and what was not.
+
 ## State at the checkpoint of 2026-12-07 (Crucible rides Firelight, 9f2382; before a compaction, the seat stays live)
 
 The owner approved a six-step plan on 2026-12-07 and asked for it to be carried out. The plan
@@ -552,16 +588,14 @@ everything a successor needs from it is in this section.
 
 ### The steps, and where each stands
 
-1. **Pull request 1199 (Node 24 or 26): ready, not merged.** Landing premises are posted
-   (class D by the rubric, taken on the owner's question-card choice of 2026-12-06). The
-   merge door refused once on one open Copilot thread, on the thread record's "served
-   content" wording. The cure is the commit "docs(memory): say which under-the-hood lines
-   the server sends", made on the lane and pushed after one decision line past the review
-   budget. Owed after the push lands: read the remote tip, reply on the thread in the
-   signed disposition form naming the cure commit, resolve it, re-read the reviews and
-   checks on the new tip, then `merge-bot merge --pr 1199`. Then tell the owner, harvest
-   once, fast-forward the primary checkout, `merge-bot retire` the branch and remove the
-   worktree `node-24-or-26`.
+1. **Pull request 1199 (Node 24 or 26): merged on 2026-12-07** as `d25524da3`. Landing
+   premises are on the pull request (class D by the rubric, taken on the owner's
+   question-card choice of 2026-12-06). The merge door refused once on one open Copilot
+   thread, on the thread record's "served content" wording; the cure commit
+   "docs(memory): say which under-the-hood lines the server sends" was pushed after one
+   decision line past the review budget, and the thread was answered and resolved before
+   the merge. No reviewer read that last commit, which changed two record bullets. The
+   owner was told at the merge. Production moves to Node 26 at the next release.
 2. **Dependencies and GitHub Actions: surveyed, not started.** No worktree exists yet; cut
    it from the default branch after 1199 merges. Findings so far:
    - Two action pins are behind: `actions/setup-node` (7.1.0 to 7.2.0) and
@@ -614,14 +648,11 @@ everything a successor needs from it is in this section.
 
 ### Promises still open at this checkpoint
 
-- Tell the owner at the moment 1199 merges, in chat and by notification.
 - Tell the owner when the first release build after that merge has run on Node 26, so he
   can change the Vercel project setting; then confirm the build warning is gone.
 - Run the `cricket` panel on the plan before the dependency pass starts.
-- The description of 1199 ends without the session link line the attribution rule asks for.
-- These records are in the working tree of the worktree `codex-tidy`, uncommitted, because
-  1199 holds this seat's one open pull request and was at its review budget. They are
-  committed with the lane's first commit, the owner as author.
+- The owner's standard, restated on 2026-12-07: uncommitted work is not safe, and work is
+  safe only once it is in a draft or ready pull request.
 - Where outside eyes caught this seat today: a reviewer on what the server sends, a gate
   on where its decision file is read, a tool on its own verb. Point scrutiny at this
   seat's statements of what a tool reads and what is served.

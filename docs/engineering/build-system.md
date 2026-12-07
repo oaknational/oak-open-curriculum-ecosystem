@@ -106,10 +106,11 @@ Two majors are held deliberately. A sweep must not cross either, and
   rather than guess a subpath — correct on TS 6 too. Not built yet: it would
   unblock nothing while the lint stack is the binding constraint.
 
-- **`@types/node` stays on 24.x**, matching `engines.node: 24.x`. Enforced by
+- **`@types/node` stays on 24.x**, the lower of the two Node majors `engines.node`
+  admits (`24.x || 26.x`), so code compiles against the API both have. Enforced by
   the `'@types/node': '^24.x.y'` override in `pnpm-workspace.yaml`, which
   covers workspaces that pull it only as a transitive peer. Lift it when the
-  project moves Node majors.
+  project drops Node 24.
 
 One version is held below its latest patch, for a defect and not a major:
 

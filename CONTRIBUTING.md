@@ -177,7 +177,7 @@ Before making changes, follow the install and verify steps in the
 
 ### Prerequisites
 
-1. **Node.js 24.x**
+1. **Node.js 24.x or 26.x**
 2. **pnpm**
 3. **bash 5.2 or later**: the repository's bash scripts, the shellcheck
    installer among them, stop on an older bash with install advice. See the
@@ -527,7 +527,7 @@ pnpm -C apps/oak-curriculum-mcp-streamable-http dev
 See the [Troubleshooting Guide](docs/operations/troubleshooting.md) for
 detailed solutions. Quick fixes:
 
-- **Build fails** — check Node.js version (24.x required); clear with
+- **Build fails** — check Node.js version (24.x or 26.x required); clear with
   `rm -rf node_modules && pnpm install`
 - **Type errors** — use generated SDK types, not manual definitions; no `any`
   or `as`

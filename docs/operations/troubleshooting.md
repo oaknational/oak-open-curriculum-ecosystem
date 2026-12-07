@@ -19,7 +19,7 @@ each issue.
 Run these commands from the repo root to check your setup:
 
 ```bash
-node --version           # Should be 24.x
+node --version           # Should be 24.x or 26.x
 pnpm --version           # Should be 10.x
 pnpm install             # Install dependencies
 pnpm sdk-codegen         # Generate types from OpenAPI schema
