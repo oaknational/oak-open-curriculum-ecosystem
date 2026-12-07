@@ -99,7 +99,7 @@ Then the ticket is updated, and the pull request for the held set is opened last
 
 - **Actions pins.** `actions/setup-node` 7.2.0 and `github/codeql-action` 4.39.5, each the
   commit of its newest stable tag; the other nine pins were already current.
-- **Named in-range update and `ws` floor.** Twenty-one direct dependencies named; no package
+- **Named in-range update and `ws` floor.** Twenty direct dependencies named; no package
   gained a new major line. Measured on the final lockfile: the dependency closures of
   `@sentry/node`, `posthog-node`, `@clerk/express` and `@clerk/backend` are unchanged; the
   closure of `@posthog/mcp` changes only by `cross-spawn`; the closure of
@@ -116,6 +116,12 @@ Then the ticket is updated, and the pull request for the held set is opened last
   `sonarjs/pseudo-random` no longer reports `Math.random()` in the recommended
   configuration. A rule that stops reporting is a lost signal, so the update is not taken
   until the cause is read; it is listed on the ticket.
+- **`knip` stays at 6.47.0.** On 6.52.0 the dead-code gate reports 933 unused files, the
+  estate's test files among them, where 6.47.0 reports none: the newer release no longer
+  finds the test entry points. That is a change in what the gate sees, not a finding to
+  fix file by file, so the update is not taken; it is listed on the ticket. With the other
+  updates in place 6.47.0 reported one redundant `ignoreDependencies` entry
+  (`@typescript-eslint/parser`), which is removed from `knip.config.ts`.
 - **Left out of the named update, with the reason.** The `typescript-eslint` family (8.74.0)
   and the Vite family (`vite` 8.4.1, `vitest` 5.1.2, their plugins). With them the
   `no-deprecated` rule reports twenty-five sites: zod's `message` option (now `error`) in
