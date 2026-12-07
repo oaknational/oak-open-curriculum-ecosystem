@@ -9,7 +9,7 @@ enables, or writes. Anything state-changing (installs, `corepack enable`,
 
 | Probe | Answers |
 | --- | --- |
-| `node --version` vs `.nvmrc` | Node present and at the pinned major? |
+| `node --version` vs `engines.node` in `package.json` | Node present and at a major the repository admits? (`.nvmrc` names the default) |
 | `pnpm --version` | pnpm available? |
 | `gitleaks version` | Pre-push secrets scanner installed? |
 | Optional tools named in the live prerequisites (`docs/engineering/setup.md`) | Present or absent, per tool |

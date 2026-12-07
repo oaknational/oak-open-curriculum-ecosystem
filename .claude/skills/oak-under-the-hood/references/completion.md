@@ -11,7 +11,7 @@ When a conversation reaches its end, close with one message suited to the mode:
    visit versus already in place (honest attribution).
 2. Next steps for their angle: engineers → the live `CONTRIBUTING.md` development
    process and the two session bookends (open with
-   a start-right skill, close with `oak-checkpoint`) as the only prescribed
+   `oak-start-right`, close with `oak-checkpoint`) as the only prescribed
    practices — beyond the bookends the team deliberately does not prescribe how
    anyone works; strategy readers → where new reports land.
 3. They can come back any time (`/oak-under-the-hood`); it picks up where reality is.

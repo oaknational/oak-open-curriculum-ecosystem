@@ -49,7 +49,7 @@ recited from memory):
   always); *How do I actually work with the agents?*
   (`docs/engineering/working-with-this-repo-for-devs.md` — the practical guide —
   with `CONTRIBUTING.md` §Working with AI Coding Agents for the surfaces beneath
-  it; open a session with a start-right skill naming the outcome, close with
+  it; open a session with `oak-start-right`, naming the outcome, close with
   `oak-checkpoint`); *What is all that machinery in
   `.agent/`?* (`.agent/HUMANS.md`). If the person is new to working with agentic
   AI *in general* — not just new to this repository — the repository carries a
