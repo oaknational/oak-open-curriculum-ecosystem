@@ -127,9 +127,9 @@ overrides:
   'undici@^7': '>=7.30.1 <8'
   # Pin @types/node to the Node 24 LTS line across the whole tree, including
   # transitive peers (vite/vitest pull @types/node@26 as an optional peer).
-  # Matches engines.node 24.x and keeps every workspace — including those that
+  # Matches the lower bound of engines.node (24.x || 26.x) and keeps every workspace — including those that
   # do not declare @types/node directly — compiling against Node 24 types.
-  # This override IS the hold — lift it when the project moves Node majors
+  # This override IS the hold — lift it when the project drops Node 24
   # (docs/engineering/build-system.md §Dependency updates).
   '@types/node': '^24.13.3'
   # Hold, added 2026-11-23: @opentelemetry/api stays below 1.10. Every 2.x

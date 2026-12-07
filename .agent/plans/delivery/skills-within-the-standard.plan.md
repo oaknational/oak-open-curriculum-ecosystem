@@ -220,9 +220,10 @@ the eleven moved skills are still over (`commit`, `coordination-fold`, `update-d
 `manifest-reviews.md` in the research folder: `proportionality`'s move has no aimed
 assertion, `user-value`'s cases do not separate the arms, and many first cases carry an
 assertion both arms pass.
-The third pull request is draft 1198: `start-right` joined, `metacognition` holding its
-directive's text, and the size and evals checks in `validate-skill-form`; with it every
-canonical file is inside both limits as the build counts them. It waits on the owner's read.
+The third pull request, 1198, merged on 2026-12-06 after the owner read the diff and approved
+it: `start-right` joined, `metacognition` holding its directive's text, and the size and evals
+checks in `validate-skill-form`. Every canonical file is inside both limits as the build counts
+them, and the build refuses one that is not. All three pull requests of this node are merged.
 
 Counted on 2026-12-05: 31 skills. Fourteen need work: twelve are moved by the script, and
 two are structured by hand. Seven have a suite and 24 have none.
