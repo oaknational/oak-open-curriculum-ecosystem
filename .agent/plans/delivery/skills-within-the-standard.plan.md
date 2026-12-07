@@ -225,6 +225,15 @@ it: `start-right` joined, `metacognition` holding its directive's text, and the 
 checks in `validate-skill-form`. Every canonical file is inside both limits as the build counts
 them, and the build refuses one that is not. All three pull requests of this node are merged.
 
+Read on 2026-12-07 at the lane's close-out: `validate-skill-form` passes over 30 skills, each
+with an evals folder holding at least one case; the largest body is 13,994 characters against
+the bound of 14,000, and five bodies are within 60 characters of it. The `start-right` eval
+was rerun after the review cures: two of three runs pass every assertion, and the third names
+`principles.md` in its reading order without its folder, which assertion 3 reads as a miss.
+The earlier retained result failed the same assertion the same way. Criteria 1 to 6 are
+proven. Criterion 7 is proven on Claude Code and not observed on Codex, so this node is not
+complete by its own proof contract and stays live for that one observation.
+
 Counted on 2026-12-05: 31 skills. Fourteen need work: twelve are moved by the script, and
 two are structured by hand. Seven have a suite and 24 have none.
 

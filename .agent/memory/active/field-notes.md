@@ -642,3 +642,29 @@ skills, not from their text.
   `pr-lifecycle` held the merge until both review threads on 1202 were answered.
   `set-up-worktree-lane` was reloaded before the third lane was cut and the lane was cut
   from `main` after the merge it depended on. No moment wanted a skill and had none.
+
+### Practice/tooling feedback (2026-12-07, Crucible rides Firelight)
+
+- **Surface**: `agent-tools:merge-bot pull-request`
+- **Signal**: friction
+- **Observation**: there is no verb for editing a pull request's description. Each edit
+  this session went through `gh pr edit --body-file` under a minted token, and each was
+  read back by hand.
+- **Behaviour change / candidate follow-up**: an `edit` verb that takes a body file and
+  reads the stored body back.
+
+- **Surface**: the skill loader, after a compaction
+- **Signal**: surprise
+- **Observation**: the text of `checkpoint` shown again after a compaction was the copy
+  loaded on an earlier day and still linked a skill folder that the tracked file no longer
+  names. A grep of the branch found no such link.
+- **Behaviour change / candidate follow-up**: after a compaction, call the skill again
+  before relying on a link or a command in its text.
+
+- **Surface**: `agent-tools:review-cost survey`
+- **Signal**: insight
+- **Observation**: the survey returned a usage error at the first checkpoint of the day
+  and ran at the second. The difference was the `--since` date, which the first call left
+  out.
+- **Behaviour change / candidate follow-up**: none to the tool; the usage text names the
+  flag.

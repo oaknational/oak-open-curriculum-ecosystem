@@ -246,12 +246,6 @@ merge_class: index-narrative-tables
 
 ## Lessons with no other home (the record's words, dates)
 
-- 2026-08-02: the owner's untracked working copies on the primary (`.agent/skills/cognition/`,
-  `.agent/reports/cognitive-structure/`) are the owner's — never fold, never edit; Parallax
-  tracked at the owner's `5fa0b2a0a`, audit citations pin there.
-- 2026-08-03: one push per adjudicated review round; the Director merges the fold at
-  resolved+green+settled. Red-first, one cure commit, push, re-review. Merge at the full
-  condition (bot REST, never squash).
 - 2026-08-02: the owner's scope tests for a shared scheme — adopt it only if it adds value
   ("deep reflection"); simpler "without compromising quality OR functionality" (the conservation
   conjunct).
@@ -262,7 +256,7 @@ merge_class: index-narrative-tables
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
-| `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-06 |
+| `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-07 |
 
 ## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
 
@@ -476,8 +470,6 @@ door without the owner's word: the plan makes each file of the rename his to app
   - Records of past sessions keep the old names in their words. Links in them are
     re-pointed where the link check reads the file (16 files, 18 links); folders it does
     not read keep dead links.
-  - Two served lines in `under-the-hood` say "a start-right skill"; changing them changes
-    what the MCP server sends.
   - Pointers to `start-right` sections §0, §0.5 and §Roster, which did not exist before
     the join either (three rules, ADR-186, PDR-077).
   - In `thorough.md`: "one gate at a time" beside "never run gates by hand", and a solo
@@ -690,11 +682,11 @@ the finding stands and how it is removed; it sets no date.
    This pull request also carries these records.
 2. **The skills lane's close-out:** the `graduate` pass, one rerun of the `start-right`
    eval, and closing claim `1a42ed16-3d30-492b-9001-a0f604bb356c`.
-3. **The vendor pull request**, opened last and left open for the owner's go-ahead:
-   in-range updates of `@clerk/backend`, `@clerk/express`, `@vercel/functions`, the Sentry
-   packages and the PostHog packages, by name, after `security-expert`, `clerk-expert` and
-   `sentry-expert` have read it. Whether it is one pull request or one per vendor is not
-   decided.
+3. **The vendor in-range updates are ticketed and not started**, at the owner's word of
+   2026-12-07 ("update or create a ticket, but do not start the work yet"). The packages
+   are `@clerk/backend`, `@clerk/express`, `@vercel/functions`, the Sentry packages and the
+   PostHog packages. The ticket names the specialist reviews the change needs and that it
+   waits for his go-ahead. No pull request is opened for them.
 
 ### What a successor needs that the plan node does not hold
 
@@ -717,3 +709,40 @@ the finding stands and how it is removed; it sets no date.
 - **The bot tool has no verb for editing a pull request description.** It is done with
   `gh pr edit --body-file` under a token from `merge-bot mint-token --scope
   pull-request-work`, and the edit is read back.
+
+## The lane's close-out, 2026-12-07 (Crucible rides Firelight, 9f2382)
+
+The owner's word, 2026-12-07: the `under-the-hood` rewording first, then the close-out with "a
+check that all skills are within the size limits and all skills have at least one eval case",
+and for the vendor updates "update or create a ticket, but do not start the work yet".
+
+- **The rewording is on pull request 1204.** Three lines of `under-the-hood`; one is in the
+  text the MCP server sends, and the served module changed by that phrase alone.
+- **Sizes and evals: every skill passes.** `validate-skill-form` over 30 skills, and a
+  separate recount of each canonical file. No skill is over 265 lines; five bodies are within
+  60 characters of the 14,000 bound (`plan`, `checkpoint`, `set-up-worktree-lane`,
+  `semantic-merge`, `commit`), so a lesson graduated into one of them goes in a reference
+  file. Twenty-three skills have exactly one case.
+- **The `start-right` eval was rerun** on the branch tip, three runs, no ablation. Two runs
+  pass all four assertions. One fails assertion 3: it lists `principles.md` in the reading
+  order after `.agent/directives/AGENT.md` without repeating the folder. All three runs read
+  the file. The assertion's wording, not the skill's behaviour, is what fails; rewording it
+  is for the improvement session. The run's traces were not retained, as the two earlier
+  results of this skill carry none.
+- **The lane's claim is closed** with the collaboration-state tool.
+- **The graduate pass ran in its session-completion mode.** Two lessons of the dependency
+  pass went into the `update-dependencies` reference for the whole-estate pass. Two lessons
+  in this record that were already doctrine or overtaken were removed from it.
+- **The vendor in-range updates are on MCP-1026**, not started.
+
+What is live on this lane:
+
+- **Criterion 7 of `skills-within-the-standard.plan.md` on Codex.** No seat has observed each
+  skill delivered whole through its Codex adapter. It needs a session on Codex, or a way to
+  read what the Codex loader hands a session; a `codex exec --json` trial on 2026-12-06 did
+  not expose it. The plan node stays live until the observation is recorded.
+- **The field notes are past the rotation mark.** The rotation is not run while a session is
+  still writing to the file; it belongs to the first graduate pass that opens with the file
+  over the mark and no session adding to it.
+- **For the improvement session:** assertion 3 of the `start-right` case; the items listed
+  under "Left as found" above; `start-right` over the template's "what counts" measure.
