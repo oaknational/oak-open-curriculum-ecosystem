@@ -316,9 +316,12 @@ only on a Claude platform.
 Codex project hooks are wired in `.codex/config.toml` with a `SessionStart`
 matcher for `startup|resume`. The `hooks` feature is stable from Codex CLI
 `0.145.0`, and `codex features list` on `0.174.0` (read 2026-12-07) shows it on
-by default, so the file sets no feature flag. A CLI older than `0.174.0` has
-not been checked for that default: confirm it there with `codex features list`
-before relying on the hook. The older `codex_hooks` name is not the current
+by default, so the file sets no feature flag. The project configuration
+therefore no longer forces `hooks` or `multi_agent` on: a seat whose own user or
+system configuration turns either off keeps it off here, and the identity hook
+then does not run and reports nothing. A CLI older than `0.174.0` has not been
+checked for the default. In either case confirm both features with
+`codex features list` before relying on the hook or the agent registry. The older `codex_hooks` name is not the current
 public configuration key. The hook shape follows the official
 [Codex Hooks](https://developers.openai.com/codex/hooks) contract:
 command hooks receive JSON on stdin, including `session_id`, and
