@@ -159,7 +159,7 @@ One version is held below its latest minor, for a peer range and not a major:
   1.10.0. **Lift condition: the installed OpenTelemetry SDK packages admit
   1.10**: no dependent still brings a 2.x SDK package.
 
-All four holds must survive a full lockfile rebuild — see
+Every hold above must survive a full lockfile rebuild — see
 [`lockfile-rebuild-survivability`](../../.agent/rules/lockfile-rebuild-survivability.md).
 
 **Project `.npmrc` is optional.** Use it for npm-compatible registry and auth
