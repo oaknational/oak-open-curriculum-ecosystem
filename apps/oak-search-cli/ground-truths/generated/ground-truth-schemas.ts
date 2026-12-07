@@ -72,11 +72,11 @@ const GroundTruthQuerySchema = z.object({
       const wordCount = q.trim().split(/\s+/).length;
       return wordCount >= 1;
     },
-    { message: 'Query must have at least 1 word' }
+    { error: 'Query must have at least 1 word' }
   ),
   expectedRelevance: z.record(z.string(), RelevanceScoreSchema).refine(
     (obj) => typeSafeKeys(obj).length > 0,
-    { message: 'expectedRelevance must have at least one entry' }
+    { error: 'expectedRelevance must have at least one entry' }
   ),
   category: QueryCategorySchema.optional(),
   description: z.string().optional(),

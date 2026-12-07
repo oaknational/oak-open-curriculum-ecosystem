@@ -122,14 +122,20 @@ Then the ticket is updated, and the pull request for the held set is opened last
   fix file by file, so the update is not taken; it is listed on the ticket. With the other
   updates in place 6.47.0 reported one redundant `ignoreDependencies` entry
   (`@typescript-eslint/parser`), which is removed from `knip.config.ts`.
-- **Left out of the named update, with the reason.** The `typescript-eslint` family (8.74.0)
-  and the Vite family (`vite` 8.4.1, `vitest` 5.1.2, their plugins). With them the
-  `no-deprecated` rule reports twenty-five sites: zod's `message` option (now `error`) in
-  eight workspaces, the curriculum SDK's request-path validation and a generated
-  ground-truth schema among them; `rollupOptions` in the MCP app's widget build
-  configuration; and one test-environment option. Fixing those sites changes
-  production source and a build configuration, so it is its own change with its own
-  sign-off class, and is carried with the held set.
+- **`typescript-eslint` 8.74.0, with the sites its `no-deprecated` rule newly reports.**
+  Twenty-four uses of zod's `message` option become `error`, the option's current name,
+  in nine workspaces; the generated ground-truth schema is changed at its emitter and in
+  the generated file alike. The curriculum SDK's three files are tool-input validation on
+  a production path: the rename keeps each string, and the SDK's tests assert them. In the
+  MCP app's widget build configuration `rollupOptions` becomes `rolldownOptions`; the built
+  `oak-banner.html` has the same SHA-256 before and after. In the design showcase's test
+  configuration the deprecated `disableCSSFileLoading: true` becomes
+  `enableCSSFileLoading: false`, and its stylesheet guard test passes.
+- **The Vite family is not yet taken** (`vite` 8.4.1, `vitest` 5.1.2, their plugins): it is
+  the next commit, with the widget's built output compared before and after.
+- **Found, not changed here.** A fresh widget build does not reproduce the committed
+  `src/generated/widget-html-content.ts` of the MCP app, on the lockfile as it stood before
+  this pass. The committed copy is left as it is and the difference is reported to the owner.
 
 ## Out of scope
 

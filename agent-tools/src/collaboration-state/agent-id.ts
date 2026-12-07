@@ -18,7 +18,7 @@ import { NAMING_SCHEMA_VERSION_VALUES } from '../core/agent-identity/schema-regi
 export const uuidV5Schema = z
   .uuid()
   .refine((value) => value.charAt(14) === '5', {
-    message: 'expected UUID v5 (version nibble at position 14 must be 5)',
+    error: 'expected UUID v5 (version nibble at position 14 must be 5)',
   })
   .brand<'UuidV5'>();
 

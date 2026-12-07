@@ -68,7 +68,7 @@ export const CaptureManifestSchema = z
   .refine(
     (manifest) =>
       new Set(manifest.entries.map((entry) => entry.relativePath)).size === manifest.entries.length,
-    { message: 'manifest entries must be unique per relativePath' },
+    { error: 'manifest entries must be unique per relativePath' },
   );
 
 export type CaptureManifestEntry = z.infer<typeof CaptureManifestEntrySchema>;

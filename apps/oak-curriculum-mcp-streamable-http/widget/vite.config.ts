@@ -148,7 +148,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 100000000,
     cssCodeSplit: false,
     assetsDir: '',
-    rollupOptions: {
+    rolldownOptions: {
       input: resolve(widgetRoot, 'oak-banner.html'),
     },
   },

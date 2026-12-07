@@ -24,7 +24,7 @@ import { conformanceModeSchema, conformanceSuiteSchema } from './types.js';
 // missing fragment would cause, one space wide.
 const pinnedFragment = (label: string) =>
   z.string().refine((fragment) => fragment.trim().length > 0, {
-    message: `${label} must contain a non-whitespace fragment`,
+    error: `${label} must contain a non-whitespace fragment`,
   });
 
 const expectedCheckSchema = z.discriminatedUnion('status', [
@@ -73,7 +73,7 @@ export const baselineSchema = z
     expected: z
       .partialRecord(z.string().min(1), expectedCheckSchema)
       .refine((expected) => typeSafeKeys(expected).length > 0, {
-        message: 'a baseline must pin at least one expected check',
+        error: 'a baseline must pin at least one expected check',
       }),
   })
   .strict();

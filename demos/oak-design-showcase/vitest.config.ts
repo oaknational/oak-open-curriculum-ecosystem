@@ -10,11 +10,11 @@ import { defineConfig } from 'vitest/config';
  * API explicitly, so the type-checker sees exactly what the runtime
  * provides.
  *
- * Tests never do IO: happy-dom loads a `<link rel="stylesheet">` for real
- * by default, so a test that appends a link with any href fires an
- * unawaited fetch to the window's default origin (localhost port 3000)
- * whose refusal lands as an unhandled error at random. Stylesheet file
- * loading is therefore disabled for every test this config runs, and a
+ * Tests never do IO: when happy-dom loads a `<link rel="stylesheet">` for
+ * real, a test that appends a link with any href fires an unawaited fetch
+ * to the window's default origin (localhost port 3000) whose refusal lands
+ * as an unhandled error at random. Stylesheet file loading is therefore
+ * set off explicitly for every test this config runs, and a
  * disabled load is handled as success: an href-bearing link receives a
  * synthetic `load` event and no report, instead of a `NotSupportedError`
  * on the window's virtual console and an `error` event. Tests that exercise
@@ -31,7 +31,7 @@ export default defineConfig({
     environmentOptions: {
       happyDOM: {
         settings: {
-          disableCSSFileLoading: true,
+          enableCSSFileLoading: false,
           handleDisabledFileLoadingAsSuccess: true,
         },
       },

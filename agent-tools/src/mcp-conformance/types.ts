@@ -89,7 +89,7 @@ export const mcpjamReportSchema = z
   // exactly where the vendor fails hardest, so an empty group fails here at
   // the parse boundary instead. Subsumes the zero-cases-everywhere case.
   .refine((report) => report.groups.every((group) => group.cases.length > 0), {
-    message: 'every json-summary group must contain at least one check case',
+    error: 'every json-summary group must contain at least one check case',
   });
 
 export type McpjamCase = z.infer<typeof mcpjamCaseSchema>;

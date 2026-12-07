@@ -69,7 +69,7 @@ const agentTaskViewSchema = z
   // above), so a live run carrying it is unobserved rather than read as
   // "no mapping".
   .refine((view) => (view.pullRequestNumber === null) === (view.pullRequestUrl === null), {
-    message: 'pullRequestNumber and pullRequestUrl must be both present or both null',
+    error: 'pullRequestNumber and pullRequestUrl must be both present or both null',
     path: ['pullRequestUrl'],
   });
 

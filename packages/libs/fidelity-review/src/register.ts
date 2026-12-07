@@ -43,7 +43,7 @@ const RegisterEntrySchema = z
     date: z.iso.date(),
   })
   .refine((entry) => entry.id.startsWith(`${entry.pairId}/`), {
-    message: 'entry id must be prefixed by its pairId',
+    error: 'entry id must be prefixed by its pairId',
   });
 
 // strictObject, not object: this is an owner-edited JSON boundary, and a

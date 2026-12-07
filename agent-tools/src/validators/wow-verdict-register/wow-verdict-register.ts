@@ -68,7 +68,7 @@ const CriterionResultSchema = z
     note: z.string().min(1).optional(),
   })
   .refine((criterion) => criterion.verdict === 'PASS' || criterion.note !== undefined, {
-    message:
+    error:
       'a non-PASS criterion verdict requires a note — per-criterion evidence is what calibrates the instrument',
   });
 
@@ -82,7 +82,7 @@ const LegResultSchema = z
     notes: z.string().min(1).optional(),
   })
   .refine((leg) => leg.verdict === 'PASS' || leg.notes !== undefined, {
-    message:
+    error:
       'a FAIL or ITERATE leg verdict requires notes — the instrument earns its blocking authority through recorded evidence, so an unexplained FAIL must never parse',
   });
 
@@ -96,7 +96,7 @@ const RealDateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
   .refine((date) => !Number.isNaN(Date.parse(date)), {
-    message: 'dates in the register must be real calendar dates',
+    error: 'dates in the register must be real calendar dates',
   });
 
 const RowBase = {

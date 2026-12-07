@@ -9,7 +9,7 @@ import { z } from 'zod';
 export const VERCEL_ENVS = ['production', 'preview', 'development'] as const;
 
 const HOSTNAME_NOT_URL = z.string().refine((value) => !value.includes('://'), {
-  message:
+  error:
     'VERCEL_BRANCH_URL must be a hostname (no scheme). Per ' +
     'https://vercel.com/docs/environment-variables/system-environment-variables#VERCEL_BRANCH_URL ' +
     'this variable contains "the domain name of a Generated Deployment URL", ' +

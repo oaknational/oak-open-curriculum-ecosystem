@@ -61,7 +61,7 @@ export interface FetchArgs {
 const FetchStringSchema = z
   .string()
   .trim()
-  .min(1, { message: 'fetch requires an "id" string' })
+  .min(1, { error: 'fetch requires an "id" string' })
   .transform<FetchArgs>((id) => ({ id }));
 
 const FetchObjectSchema = z
@@ -69,7 +69,7 @@ const FetchObjectSchema = z
     id: z
       .string({ error: 'fetch requires an "id" string' })
       .trim()
-      .min(1, { message: 'fetch requires an "id" string' }),
+      .min(1, { error: 'fetch requires an "id" string' }),
   })
   .strict()
   .transform<FetchArgs>((value) => ({ id: value.id }));

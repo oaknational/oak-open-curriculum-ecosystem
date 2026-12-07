@@ -48,7 +48,7 @@ const reviewRequestSchema = z
   })
   .loose()
   .refine((value) => (value.login ?? value.slug ?? value.name) !== undefined, {
-    message: 'review request carries no User/Team identity field (login/slug/name)',
+    error: 'review request carries no User/Team identity field (login/slug/name)',
   })
   .transform((value) => ({
     identity: value.login ?? value.slug ?? value.name ?? 'unknown',

@@ -52,7 +52,7 @@ const SearchSdkObjectSchema = z
       );
     },
     {
-      message:
+      error:
         'search requires a non-empty query (threads scope can omit query when subject or keyStage filter is provided)',
       path: ['query'],
     },
