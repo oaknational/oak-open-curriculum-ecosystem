@@ -122,15 +122,21 @@ Then the ticket is updated, and the pull request for the held set is opened last
   fix file by file, so the update is not taken; it is listed on the ticket. With the other
   updates in place 6.47.0 reported one redundant `ignoreDependencies` entry
   (`@typescript-eslint/parser`), which is removed from `knip.config.ts`.
-- **`typescript-eslint` 8.74.0, with the sites its `no-deprecated` rule newly reports.**
-  Twenty-four uses of zod's `message` option become `error`, the option's current name,
-  in nine workspaces; the generated ground-truth schema is changed at its emitter and in
-  the generated file alike. The curriculum SDK's three files are tool-input validation on
-  a production path: the rename keeps each string, and the SDK's tests assert them. In the
-  MCP app's widget build configuration `rollupOptions` becomes `rolldownOptions`; the built
-  `oak-banner.html` has the same SHA-256 before and after. In the design showcase's test
-  configuration the deprecated `disableCSSFileLoading: true` becomes
-  `enableCSSFileLoading: false`, and its stylesheet guard test passes.
+- **`typescript-eslint` stays at 8.73.0; twenty-three of the sites it will report are fixed
+  ahead of it.** On 8.74.0 the `no-deprecated` rule reports 26 sites. Twenty-one uses of
+  zod's `message` option, in eight workspaces, are renamed to `error`, the option's current
+  name, with each string kept; the generated ground-truth schema is changed at its emitter
+  and in the generated file alike. In the MCP app's widget build configuration
+  `rollupOptions` becomes `rolldownOptions`; the built `oak-banner.html` has the same
+  SHA-256 before and after. In the design showcase's test configuration the deprecated
+  `disableCSSFileLoading: true` becomes `enableCSSFileLoading: false`, and its stylesheet
+  guard test passes. The remaining three sites are in the curriculum SDK's tool-input
+  validation (`aggregated-search/validation.ts`, `aggregated-explore/validation.ts`,
+  `aggregated-fetch/execution.ts`). The MCP content audit anchors those blocks by token
+  hash (items C094 and C113 among them), so the rename fails
+  `validate-mcp-content-current-source` until the audit's anchors are revised. Revising
+  governed content is that workspace's own change, so those three files are unchanged, the
+  linter update waits for it, and both are listed on the ticket.
 - **The Vite family is not yet taken** (`vite` 8.4.1, `vitest` 5.1.2, their plugins): it is
   the next commit, with the widget's built output compared before and after.
 - **Found, not changed here.** A fresh widget build does not reproduce the committed

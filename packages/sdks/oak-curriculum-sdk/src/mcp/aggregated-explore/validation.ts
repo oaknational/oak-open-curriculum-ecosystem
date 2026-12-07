@@ -18,7 +18,7 @@ const ExploreObjectSchema = z
     query: z
       .string({ error: 'explore-topic requires a non-empty query' })
       .trim()
-      .min(1, { error: 'explore-topic requires a non-empty query' }),
+      .min(1, { message: 'explore-topic requires a non-empty query' }),
     subject: z.string().optional(),
     keyStage: z.string().optional(),
   })
