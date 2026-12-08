@@ -1,3 +1,10 @@
+## [1.208.7](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.6...v1.208.7) (2026-12-08)
+
+
+### Bug Fixes
+
+* **skills:** name this repository's Cardinal Rule in start-right ([624e013](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/624e0131f1de8cd0c9ab4a23fe843a1df5bf61ec))
+
 ## [1.208.6](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.5...v1.208.6) (2026-12-08)
 
 ## [1.208.5](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.4...v1.208.5) (2026-12-08)
