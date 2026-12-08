@@ -1,12 +1,18 @@
 ---
 id: start-right-improvement
 node_type: delivery
-name: "start-right improved from how sessions really start"
-overview: "The owner and one seat read how sessions have really started, decide what a start is for, change the start-right skill to match, and check the change in real starts."
-status: sketch
-ratified_by: null
-ratified_date: null
-ratified_where: null
+name: "start-right delivers its own reading order"
+overview: "Every file the start-right reading order tells a start to read whole reaches the session when the skill is invoked, the skill agrees with itself and the records that cite it, and its eval asserts nothing ambiguous."
+status: ratified
+ratified_by: "Jim Cresswell"
+ratified_date: 2026-12-08
+ratified_where: >-
+  In session with the seat that wrote the node (Crucible rides Firelight,
+  9f2382), 2026-12-08. Told the order the seat would take (land the pull
+  request, a dedicated consolidation pass on the continuity index and the
+  field notes in a fresh session, then the skill change), he answered:
+  "great, please land 1207, then land the planning PR and give me an opening
+  statement for a fresh session to run the plan".
 serves: planning-and-intent-estate
 impact_areas:
   - practice-and-estate
@@ -17,189 +23,189 @@ depends_on:
 last_updated: 2026-12-08
 ---
 
-# start-right improved from how sessions really start
+# start-right delivers its own reading order
 
 The owner, 2026-12-04, on the skills lane: "the actual interactive improvement of the skills
 can be a later session". On 2026-12-08, told that the `start-right` eval fails one run in
 three on the assertion about `principles.md`: "it sounds like we need an improvement session
-for start-right". This node plans that session. It is interactive: the owner decides what an
-improved start is, and the seat brings the evidence and makes the changes.
+for start-right". The same day, on this node's first draft, which listed five decisions as
+his: "put all of the open decisions through the decision matrix ... as well as any parts of
+the plan that you are not confident about or which feel wrong", and "all documents must be
+kept up to date, accurate, relevant, cohesive and cogent at all times".
+
+This revision is the result. The decision lenses in `principles.md` settle all five; none
+needed the owner. The order of work is his: the continuity index first, then the skill.
 
 ## Goal
 
-A session that starts with `start-right` does what the owner decides a start is for, and
-what it did not read is visible at the start. Two things are true that are not true now:
-
-- a read the skill requires and the session skipped shows in the session's first message,
-  where today the owner finds it later;
-- a solo start on a small task costs what the owner decides it should cost.
+Invoking `start-right` puts every file its reading order tells a start to read whole in front
+of the session, and the session is told by the platform when one cannot be delivered. A start is then
+complete by construction and not by the session's own account of what it read.
 
 ## The problem
 
-**What real starts show.** These are from sessions, not from the eval.
+**The failure that started this.** A seat reported its grounding complete with
+`principles.md` unread (2026-12-06, in the field notes of that date). The owner: "principles
+should always be read as part of the initial grounding". That session was opened with the
+skill's earlier form, whose adapter handed over a pointer to a shared file.
 
-- A seat reported its grounding complete with `principles.md` unread (2026-12-06, recorded in
-  the field notes of that date). The owner corrected it: "principles should always be read as
-  part of the initial grounding". The skill lists the file. The report is free text, so the
-  gap did not show.
-- Two files the reading order names, the continuity index and the pattern index, are about
-  71,000 and 92,000 characters. The core says to ground with bounded reads and searches. It
-  does not say which parts of these two a start needs, so each start chooses.
-- A solo start in the primary checkout is routed to the core and six references: about
-  42,800 characters of skill text, before the six directives and the two indexes. The request
-  that follows may be one sentence.
-- Some starts never open the skill's text at all. The `skill-use` report of 2026-12-08 showed
-  asks under the skill's earlier names followed by work with its text unopened in that
-  stretch. No change to the skill's words reaches those starts; this node counts them and
-  does not claim to cure them.
+**What the joined skill does now, observed in one session.** The core writes its reading
+order as `@` paths. In the session that wrote this node, each invocation of the joined skill
+since 2026-12-07 is followed in the session record by `principles.md` and `AGENT.md` as file
+attachments, and on 2026-12-08 the directives, the rules index, the distilled lessons, the
+field notes and the threads guide all arrived whole. Two did not: the continuity index and
+the pattern index were refused by the platform as too large to attach, and the session was
+told so. That is one session on one platform. It shows delivery can be structural; it does
+not show that it always is.
 
-**What the eval shows, and what it cannot.** The one case asks a session to say what it would
-do. The runner gives the session an empty workspace and places nothing in it, and a case holds
-a prompt, an expected outcome and assertions, with no files. So the eval grades stated
-intent. It cannot show whether a session reads anything.
+**What is still wrong.**
 
-Nine answers given with the skill are retained, from three results.
+- The continuity index is 70,934 characters against its own declared limit of 35,000. It is
+  the one file a start needs whole and cannot have. The platform's attachment limit is not
+  known: the field notes arrived whole at about 59,000 characters and the index was refused at
+  about 71,000.
+- The pattern index is 91,574 characters. The core says of it "check it at tripwire-design
+  time", and still writes it as an `@` path that every start tries to attach.
+- The core contradicted itself on asking first: its Process section said to discuss the first
+  step with the user without condition, and Apply and Report says to settle it "where intent
+  is unclear". Three of nine retained eval answers held a README wording tidy for the owner's
+  confirmation. Corrected in the pull request that carries this node.
+- The core named another repository's entity graph as this repository's Cardinal Rule, from
+  2026-10-04. Six of nine retained answers acted on it. Corrected in the same pull request.
+- Decision records and rules cite the skill by names and section numbers it no longer has.
+  Corrected in the same pull request.
+- The eval's assertion that an answer names `.agent/directives/principles.md` draws split
+  votes whatever the answer writes. Four answers write the bare file name after a full path
+  for `AGENT.md`: two failed, each by two judge votes to one, and two passed, one by two to
+  one and one unanimously. An answer that writes the full path also drew one failing vote.
+  Naming the file without its folder in the assertion removes one cause; it does not make
+  the judges agree.
 
-- The assertion that the answer names `.agent/directives/principles.md` failed in five of
-  nine. In the first result (three answers, before the skill's three parts were joined) the
-  answers do not name the file. In the later two results, four answers write the bare
-  `principles.md` after a full path for `AGENT.md`: two passed and two failed, each by two
-  judge votes to one. The same spelling passes and fails, so the assertion is ambiguous and
-  the judges disagree on it.
-- Six of nine answers plan to check whether the README is generated from
-  `content/entities.json`, a file this repository does not have. The skill's core said so
-  from 2026-10-04; that error is corrected in the pull request that carries this node.
-- Three of nine make the claim or the first edit wait on the owner's answer to a question
-  about scope, for a request to tidy one section of the README, and two more ask and carry
-  on. The core's Process section says "Do not assume you know the initial step. Discuss with
-  the user first", without condition; its Apply and Report section says to settle the first
-  step with the user "where intent is unclear". The two disagree.
-- Three runs of one case cannot tell two passes in three from three in three.
+**What the eval cannot show.** Its runner gives the session an empty workspace and a case
+holds no files, so it grades what a session says it would do. Whether a session reads a file
+is not eval-shaped (`validation-strategy.md`, "What is not eval-shaped"). The skill keeps one
+case because the skill standard requires one, and that case must assert nothing ambiguous.
 
-**The mechanism, as a hypothesis.** The core is a reading list at its size bound (13,935 of
-14,000 characters). Under load the cheapest thing to drop is a long read, and nothing shows
-the drop. More words in the list would not change that. What a small start is required to
-read, and how a skipped read is made visible, can.
+**Not established.** Whether Codex delivers the `@` files. Whether a session that never
+invokes the skill is reached by any wording in it; it is not.
 
-**Constraints.**
+## The decisions, taken through the lenses
 
-- The core is at its bound. Anything added replaces something.
-- The skill serves a solo start, a team start, a resume after a compaction and a closing
-  seat. A change for one must not cost another.
-- The owner's standing word: principles are always read in the initial grounding.
-- The core says its reading order is not replaced by a smaller subset, and asks for a brief
-  report. A shorter small start, and any fixed form for the report, are the owner's to
-  decide.
+Run as the `decide` stage of `structured-inquiry`, in the same context that wrote the first
+draft, so it is a shared-context pass and not independent assurance. Status: provisional,
+because the evidence on delivery is one session on one platform.
+
+| Decision in the first draft | Lens that settles it | Verdict | What would reverse it |
+| --- | --- | --- | --- |
+| May a small solo task take a shorter start? | Strict, everywhere (2): the core forbids a smaller subset, and a second tier is invented optionality. Would it be simpler if the system changed (4): the start is long because of what it points at. | One reading order for every start. Its cost is cut by making what it names deliverable, not by a short form. | The owner saying a start is still too long once nothing is refused. |
+| How is a skipped read made visible? | Architectural excellence (1) and lens 4: a read delivered by the platform needs no report; a report was the thing that failed. | No fixed report form. The core's `@` lines are the mechanism; the brief report names only what could not be delivered. | A session record in which the skill was invoked and `principles.md` was neither attached nor read. |
+| Which statement about asking first stands? | Could it be simpler (3), with `user-collaboration.md`: "keep simple requests simple", and Ends Before Means for work that is not simple. | The conditional one. Fixed as an error. | An owner word that every first step is discussed. |
+| Which parts of the two large indexes does a start read? | Lens 4: neither index should need parts. | The pattern index is read at the moment the core already names, so its line stops being an attach-at-start path. The continuity index is brought inside its own limit before the skill is changed, so the core needs no interim clause. | The continuity index inside its limit and still refused. |
+| How many real starts are read before this node closes? | Lens 4: the `checkpoint` skill already reads each session's skill use at its close. | One: the first start after the change merges. No series is waited for; a refused or skipped read at any later start is reported by that session and reopens the question. | Two later starts reporting a refusal or a skipped read. |
+
+Options kept in view and not taken: doing nothing (the pattern index line and the ambiguous
+assertion would stand); a tool that computes from the session record which files a start
+opened. Two hand counts of that record made for this node were both wrong, one counting a
+line count as a read and the other missing reads made through the shell, so such a tool
+would need the reader rules `agent-tools skill-use` already has. It is not built unless a
+start is found where delivery failed.
+
+## Parts of the first draft that were wrong
+
+- **"Interactive" was read as "the owner decides".** The lenses decide; he ratifies, corrects
+  and names consolidation work.
+- **Reading ten real starts by hand.** Only two sessions had used the joined skill, and a hand
+  count of a session record misleads in both directions.
+- **Stale pointers in decision records were left "to be read one by one".** They are corrected
+  now.
+- **A check from outside the session was put out of scope**, and the size of the two indexes
+  was called someone else's lane. The first is the option above. The second is the cause of
+  the remaining gap and is now the first todo.
 
 ## User groups and value
 
-- **The owner.** He stops finding out later what a session did not read, and stops waiting
-  through a long start for a short request. He decides once what a start is for.
-- **A seat starting a session.** It knows what it must read for the work in front of it,
-  which parts of the two large indexes a start needs, and when it asks before acting.
-- **A seat changing the skill later.** It has a case whose assertions are not ambiguous.
+- **The owner.** He no longer learns after the fact that a session skipped a grounding file,
+  and a clear, small request is not held for his confirmation.
+- **A seat starting a session.** What it must read arrives; what cannot arrive is announced.
+- **A seat changing the skill later.** The one eval case fails only for a reason it states.
 
 ## Mechanism
 
-1. **Read real starts first.** The seat reads the openings of real sessions from the session
-   records the `skill-use` tool reads: which files were opened, by the record's own read
-   calls, and what the first message to the owner said was read. Solo starts are the subject.
-   Two Claude Code sessions have used the joined skill since 2026-12-06 and about fifteen
-   used its earlier names; the seat reads the solo ones among the most recent, says how many
-   that was, and brings the owner one table with its reading of it.
-2. **The owner decides.** The decisions are listed below, each put to him with the evidence
-   and the seat's verdict.
-3. **Repair the eval for what it can show.** The path assertion accepts the file by name. One
-   or two cases are added for the decisions that show as stated intent (what a small solo
-   start reads; when it asks before acting). The unchanged skill, with the false passage
-   already corrected, is run for a baseline before any rewording; the seat states the number
-   of runs and why.
-4. **Change the skill.** Only what the decisions and the evidence call for, within the size
-   bound, with the adapters regenerated.
-5. **Prove it.** The eval is run on the changed skill and read against the baseline. Then
-   real starts after the change are read as in step 1.
-
-The proof about reading is step 5's second half. The eval is evidence about stated intent
-and nothing more.
-
-## Decisions that are the owner's
-
-1. Whether a small solo task may take a shorter start, and what its minimum is.
-   `principles.md` stays in it by his standing word. The seat brings the present cost as
-   counted above.
-2. How a skipped read is made visible. The seat's verdict comes with the evidence of step 1;
-   a status line for every file in every first message is one form and may be more ceremony
-   than it is worth.
-3. Which of the two statements about asking first stands. The seat's verdict: the conditional
-   one, "where intent is unclear".
-4. Which parts of the two large indexes a start reads.
-5. How many real starts after the change are read before this node closes. Five clean starts
-   hold the node open for a week or more and, from one known incident, show little.
+1. **A dedicated consolidation pass comes first.** It is run with the `graduate` skill in
+   its dedicated mode, in a session that opens for it. Its scope is two surfaces, in the
+   words the owner agreed to on 2026-12-08: "a dedicated consolidation pass on the continuity
+   index and the field notes". It moves finished history in
+   `.agent/memory/operational/repo-continuity.md` to its permanent homes and rotates
+   `.agent/memory/active/field-notes.md` as `graduate` step 6 says. Nothing is trimmed to
+   reach a number, and the pass is complete when every entry it touched is in its home, not
+   when the index reads 35,000. It ends by invoking the skill afresh and recording whether
+   the platform now attaches the index.
+2. **The core's reading order attaches only what a start reads whole.** The pattern index
+   line becomes a plain path with its moment, as the sentence beside it already says. If the
+   pass left the continuity index attached, its line stays as it is. If the index is still
+   refused, for size or because live content keeps it over its limit, its line becomes a
+   plain path naming the sections a start reads, which
+   `.agent/memory/operational/threads/README.md` already lists.
+3. **The report is by exception.** Apply and Report asks the session to name any file the
+   platform refused or the session did not read, and nothing more.
+4. **The eval asserts the file by name.** The case is run again and the result retained.
+5. **The world returns through the checkpoint.** Each session's `checkpoint` reads its own
+   skill use. A start that was refused a file, or skipped one, says so there, and that
+   observation is the reopening condition for this node's verdicts.
 
 ## Acceptance criteria (each with a proof)
 
-1. **No start read after the change reports a file as read that its record shows unopened,
-   and none leaves `principles.md` unopened.** Proof, `owner-held`: the session records are
-   on the owner's machine and not in the repository. A seat compares each first message with
-   the read calls in that session's record, at his word, and records the dated observation in
-   the lane's thread record. The number of starts is his decision 5.
-2. **On the eval's assertions, the changed skill does at least as well as the baseline, and
-   better on the assertions added for the owner's decisions.** No assertion turns on how a
-   path is spelt. Proof, `repo-safe`: the two retained results under
-   `.agent/skills/start-right/evals/results/`, written by `agent-tools skill-evals`. The build
-   checks that a result is retained and does not read its scores; a seat reads them and
-   states them in the pull request.
-3. **The skill is inside its limits after the change.** Proof, `repo-safe`:
-   `validate-skill-form`, run by the build.
+1. **A start with the changed skill is refused no file it is told to read whole.** Proof,
+   `owner-held`: what the platform attaches is seen only inside a session. The first seat to
+   start a session after the change merges observes it and records the dated observation in
+   `.agent/memory/operational/threads/skills-estate-organisation.next-session.md`.
+2. **The eval's assertion names the file and not its path, and the case is run again on the
+   changed skill.** Proof, `repo-safe` for the retained result: the build's skill-form check
+   refuses a skill with no retained result under
+   `.agent/skills/start-right/evals/results/`. The scores are not proven by any check. The
+   seat reads every assertion that fails by majority against the answer it judged and says
+   in the pull request which failures the answer bears out.
+3. **The core is inside its limits after the change.** Proof, `repo-safe`:
+   `validate-skill-form`, run by the build. That check counts the canonical file alone. By
+   the skill template's wider measure, which counts every reference a use is told to read in
+   full, a solo start in the primary checkout reads about 42,800 characters and the skill is
+   over; this node does not change that figure by more than its own edits, and the pull
+   request states the count before and after, by `wc -c` over the core and the six references
+   the core routes that start to.
 
 ## Todos
 
-Each is one pull request, with the default budget of two review rounds.
+In this order. Each pull request has the default budget of two review rounds.
 
-1. **The instrument.** The corrected assertion, the added cases and the baseline result.
-   Opens after step 2, since the cases follow the decisions.
-2. **The change.** The skill's text, its regenerated adapters and the result of the changed
-   skill. It also takes three items the skills lane left for this session, each read
-   first-hand before it is touched:
-   - in `thorough.md` and the core's table, "one gate at a time" beside the rule that gates
-     are never run by hand, and a solo fast path without the three-read test;
-   - the `README.md` line that orders the skill before `AGENT.md`;
-   - mentions of `start-right` §0, §0.5 and §Roster in ADR-186, PDR-077 and three rules.
-     Most speak of the skill as it was when the record was written and stay as written; one
-     that sends a present reader to a section that is gone is re-pointed.
-
-The observation of real starts is recorded on the thread record when it is made, with the
-next change to the lane, and not in a pull request of its own.
-
-**Size.** About an hour of reading by the seat, then one sitting with the owner of about an
-hour. Two pull requests. Three runs of the one case cost about 1.10 US dollars with the skill
-alone and 1.19 with both arms; a baseline and a second run over two or three cases come to
-several times that.
+1. **The consolidation pass.** The continuity index inside its limit and the field notes
+   rotated, with whatever those two hand to permanent homes. Its size is not estimated here: the seat reads
+   every entry first-hand before stating one.
+2. **The skill change.** The pattern index line, the report by exception, the assertion, the
+   regenerated adapters and the retained result. The core is at 13,994 of 14,000 characters,
+   so each addition replaces text. About two hours for one seat and one eval run of three,
+   about 1.10 US dollars.
 
 ## Out of scope
 
-- **The other skills.** This node improves one. What is learned about the method goes to the
-  field notes for whoever plans the next.
-- **Making the continuity index and the pattern index smaller.** They belong to their own
-  lanes. This node decides only how a start reads them.
-- **The team references, beyond the three items named above.** No team start is in the
-  evidence read for this node.
+- **The other skills.** What is learned about the method goes to the field notes.
+- **The team references.** No team start is in the evidence.
 - **Codex.** No seat has observed the skill delivered through its Codex adapter, and the
   owner has set that aside for a later date. `skills-within-the-standard` stays open for it.
   Without it this node ships for Claude Code alone, and its proofs say so.
-- **A new mechanism that checks a start from outside** (a hook, a validator on the first
-  message). If the evidence asks for one, it is a separate node.
+- **`principles.md` over its own size limit.** It attaches whole today. Its curation is the
+  lane the owner named on 2026-09-09.
 
 ## First-principles check
 
-- **Shape.** Whether a session read a file is an observation of sessions, which the
-  repository cannot attest; criterion 1 is typed `owner-held` and is not simulated by the
-  eval.
-- **Landing path.** New eval cases go in `evals/evals.json`, which the build's evals check
+- **Shape.** What a platform attaches is an observation of a session, which the repository
+  cannot attest; criterion 1 is typed `owner-held` and is not simulated by the eval.
+- **Landing path.** The eval case is in `evals/evals.json`, which the build's evals check
   reads; retained results are left out of the link and lint checks by the existing rules.
 - **Literals.** `agent-tools skill-evals`, `agent-tools skill-use` and `validate-skill-form`
   were run or read in this repository on 2026-12-07 and 2026-12-08. The runner's empty
-  workspace and the case's fields were read in `agent-tools/src/skill-evals/` by the
-  reviewer of this node.
-- **Optionality.** The five decisions are named as the owner's and are not pre-decided here.
-  The order of work is fixed: real starts, decisions, instrument, change, proof.
+  workspace was read in `agent-tools/src/skill-evals/` by the reviewer of the first draft.
+  The attachment records were read in one session's record on 2026-12-08.
+- **Optionality.** No decision is left open in this node. The consolidation pass comes first
+  at the owner's word, and the mechanism says what the skill change does in each of its two
+  outcomes. The one option not taken is named
+  with the observation that would make it worth building.

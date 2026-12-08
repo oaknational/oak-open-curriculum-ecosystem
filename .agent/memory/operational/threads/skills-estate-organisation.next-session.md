@@ -810,22 +810,56 @@ What is live on this lane:
   traces, and the traces were four fifths of the result's size. The seat's choice, not a rule
   it found written; the traces were left in the session's scratch folder and are not kept.
 
-## After the pause: 1205 merged, and the start-right improvement session planned (2026-12-08, Crucible rides Firelight, 9f2382)
+## At the session's close, 2026-12-08 (Crucible rides Firelight, 9f2382; the owner said the session is complete)
 
-- **Pull request 1205 merged** after the owner lifted the pause with his start-right. No
-  reviewer read its cure commit, its records or its merge of the default branch; the seat
-  did not ask for a review of the tip and said so in the landing premises.
-- **The owner's decisions the same day.** MCP-1026 stays in place and unclaimed until a
-  higher-priority security issue needs one of its updates or one of those dependencies is
-  changed for our own work. The Codex observation is for a later date. The stale widget
-  module is dropped.
-- **The improvement session for `start-right` is planned**, at the owner's word, as the
-  sketch node `.agent/plans/delivery/start-right-improvement.plan.md`. It governs no work
-  until he ratifies it. Its evidence, its five decisions for him and its proofs are in the
-  node.
-- **One error in the skill was corrected beside the plan**, in its own commit: the core and
-  `thorough.md` named another repository's entity graph and two archived decision records as
-  this repository's Cardinal Rule.
-- **Next on this lane.** The owner reads the node. After that, he and the seat review the
-  `plan` skill; the seat's observations from using it are in the field notes under
-  2026-12-08.
+### What a session opening on this lane starts from
+
+- **The controlling plan is `.agent/plans/delivery/start-right-improvement.plan.md`**,
+  ratified by the owner on 2026-12-08. Its order is his: first a dedicated consolidation pass
+  that brings `.agent/memory/operational/repo-continuity.md` inside its own declared limit and
+  rotates `.agent/memory/active/field-notes.md`; then one pull request that changes the
+  `start-right` skill. The node says what each is, what proves it, and when to stop.
+- **The consolidation pass is run with the `graduate` skill in its dedicated mode**, at the
+  owner's word of 2026-12-08. No session is writing to the field notes when it opens, which
+  is the condition the rotation waited for.
+- **The seat that takes it adds its identity row to the table above** before its first edit.
+
+### What landed on 2026-12-08
+
+- Pull request 1205 merged: the accepted `zod` 3 audit finding in
+  `docs/engineering/build-system.md`. No reviewer read its cure commit, its records or its
+  merge of the default branch; the landing premises say so.
+- Pull request 1207 carries this record. It also carries the plan node, and corrections of
+  errors found while planning: the `start-right` core named another repository's entity
+  graph as this repository's Cardinal Rule; its Process section contradicted its Apply and
+  Report section on asking first; and decision records and rules cited the skill by names
+  and section numbers it no longer has. Whether it merged is the pull request's to say.
+
+### The owner's decisions of 2026-12-08
+
+- MCP-1026 (the vendor in-range updates) stays in place and unclaimed, to be taken up "only
+  when a higher priority security issues requires it, or when we are changing a dep for our
+  own work". It is on the ticket.
+- The Codex observation for `skills-within-the-standard` is for a later date. That node
+  stays open for it.
+- The stale widget module in the MCP app is dropped: "don't worry about the widget".
+- "All documents must be kept up to date, accurate, relevant, cohesive and cogent at all
+  times", said of decision records, skills and directives.
+
+### Not done, and whose it is
+
+- **The review of the `plan` skill with the owner.** He asked for it after the plan and then
+  closed the session. The seat's observations from using the skill are in the field notes
+  under 2026-12-08. Nobody is assigned; it is his to call.
+- **`principles.md` is over its own size limit.** Its curation is the lane the owner named on
+  2026-09-09. Nobody is assigned.
+- **The review-cost ledger's row for 1207** records one round. It is surveyed again by the
+  next checkpoint that touches it.
+
+### What the next seat should not take as fact
+
+- That the platform attaches every file under some known size. One session showed
+  `principles.md` attached at about 42,000 characters and the continuity index refused at
+  about 71,000. The limit itself is not known.
+- That `merge-bot retire` works after a merge. It exited 1 for 1205 and its message was not
+  captured; the remote branch was already gone.

@@ -774,3 +774,55 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
   skill, so "the ten most recent starts" did not exist. My first draft had a goal the
   instrument could not reach. A claim about what a tool can show is checked in the tool's
   source before a plan rests on it.
+
+### 2026-12-08 — Crucible rides Firelight (9f2382): the session's close
+
+- **I listed five decisions as the owner's that the decision lenses settle.** The first draft
+  of the `start-right` plan put five questions to him. He answered: "put all of the open
+  decisions through the decision matrix". Taken through the lenses in `principles.md`, none
+  needed him. I had read "interactive" as "the owner decides", and an earlier advisor note
+  said the same. The same slip is recorded on this lane for 2026-12-03. The plan skill's
+  design-gate reference, with its test for a verdict against a menu, was read before the draft
+  and did not fire.
+- **I left stale pointers in decision records and called it leaving history as written.** The
+  owner: "all documents must be kept up to date, accurate, relevant, cohesive and cogent at
+  all times". A dated entry keeps its words. A present-tense sentence that sends a reader to a
+  section that is gone is a false statement, and is corrected.
+- **Two hand counts of a session record were both wrong.** One counted a line count of a file
+  as a read of it. The other counted only the read tool and so missed every read made through
+  the shell. Neither went into the plan. What a session read is counted with the reader rules
+  `agent-tools skill-use` already has, checked against a known pass and a known fail.
+- **The joined skill delivers its reading order.** In this session each invocation of
+  `start-right` since 2026-12-07 was followed by `principles.md` and `AGENT.md` as file
+  attachments in the session record, and on 2026-12-08 nine of the eleven files it names
+  arrived whole. The continuity index and the pattern index were refused as too large. One
+  session, one platform.
+- **The owner asked whether it would be wise to bring the continuity index inside its limit
+  before the skill change.** My answer was yes: the skill change would otherwise carry an
+  interim clause. He agreed, and the plan now puts a dedicated consolidation pass first.
+- **The review of the `plan` skill with the owner did not happen.** He asked for it after the
+  plan and then closed the session. The observations for it are in the entry above this one.
+
+### Skill use, judged, at the session's close (2026-12-08)
+
+- `skill:plan` changed the node's frame and its todo count; its design gate did not stop
+  five questions going to the owner. The report shows one ask with its text not read: the
+  reload after a compaction, where I worked from the reloaded copy.
+- `skill:structured-inquiry` changed the outcome: its `decide` stage asked for no action and
+  a reversible probe among the options, which is how the tool that computes a start's reads
+  became a named option and not a build.
+- `skill:metacognition` and `skill:reason` each show two asks with the text not read. Both
+  were stacked asks where I answered from the copy loaded earlier in the session. On the
+  owner's last stacked ask I reloaded both and read them; the lens table came from that.
+- `skill:start-right` was read whole at the resume, with the references for a resume, the
+  mode, the claims and the commitments. It showed nothing unread.
+- `skill:pr-lifecycle` and `skill:set-up-worktree-lane` set the order of the two landings.
+- No moment wanted a skill and had none.
+- **The join of 2026-12-06 renamed a skill inside dated sentences and left dead section
+  numbers beside the new name** (my commit `fbbc92768`). A docs reviewer found thirteen
+  present-tense pointers to sections that are gone, two dated sentences whose words the
+  rename had altered, and no Practice Core changelog entry for a change that touched four
+  trinity files and thirteen decision records. All are corrected in pull request 1207. A
+  rename is followed by a read of every hit as either a dated entry, which keeps its words,
+  or a live statement, which is made true; and a change to the Practice Core writes its
+  changelog entry in the same commit.
