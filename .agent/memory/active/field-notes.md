@@ -713,3 +713,64 @@ skills, not from their text.
   a compaction and did not open the references it names. At this one it read the pause,
   the non-terminal and the handoff references before acting. No moment wanted a skill and
   had none.
+
+### 2026-12-08 — Crucible rides Firelight (9f2382): 1205 landed; the start-right plan
+
+- **I told the owner a review of the new tip was in flight, and it was not** (pull request
+  1205). The one outstanding request was the automatic code-owner request on the owner. I
+  read a count of one and did not read who it named. 1205 merged with no reviewer having
+  read the cure commit, the records or the merge of the default branch; the landing premises
+  say so. Read who a review request names before saying a round is in flight.
+- **`merge-bot retire` exited 1 after the merge of 1205 and I did not capture its message.**
+  The remote branch was gone when read. My reading, not observed: the platform deleted it at
+  the merge. The claim's closing summary says "branch retired", which is more than I saw.
+- **`merge-bot mint-token --help` is refused as an unknown flag.** The scope form used all
+  session (`--scope pull-request-work`) works.
+- **The owner's decisions of 2026-12-08, in session.** MCP-1026 "in place, unclaimed", to be
+  taken up "only when a higher priority security issues requires it, or when we are changing
+  a dep for our own work" (also on the ticket). Codex: "we will cover at a later date". The
+  stale widget module: "don't worry about the widget".
+- **A false passage sat in `start-right` from 2026-10-04 and the eval answers acted on it.**
+  The core and `thorough.md` named another repository's entity graph and two archived
+  decision records as this repository's Cardinal Rule. Both eval answers I read planned to
+  check whether the README is generated from that file. Found by reading retained answers
+  for a plan, not by any check. A retained answer is evidence about the skill's text as well
+  as about the run.
+- **My first search for existing plans was cut at sixty names and used my own phrase.** The
+  plan skill's "search by the object" clause describes that slip. The advisor caught it.
+
+### Using the plan skill, for its review with the owner (2026-12-08)
+
+Observations from authoring one delivery node, `start-right-improvement`. One use.
+
+- **Helped.** "Frame the problem, not the solution" turned a list of fixes into a statement
+  of what real starts show. "Search by the object" found where the improvement session was
+  already defined. The readiness reference's line that the pull requests a plan implies are
+  its cost set the todos at two.
+- **The reads it requires are about 50,000 characters for a one-page node**: the core, three
+  directives, the schema, the template index, the registry and three references. Of
+  `validation-strategy.md` (27,000 characters) about sixty lines bore on this plan.
+- **The problem frame has no home in the template.** Step 1 asks for gap, who is harmed,
+  mechanism, constraints and success; the body requirements and the delivery template have
+  no section for it. I added "The problem", as the sibling node had.
+- **Decisions awaited from the owner have a rule and no place.** The frontmatter reference
+  says each is a sentence in the body. A session planned to be interactive has five.
+- **Nothing in the skill covers a plan whose work is done with the owner present.** Who does
+  which step is named only for runbooks.
+- **The skill does not name the validator's command.** It says the estate validator runs in
+  CI and at pre-commit; I searched `package.json` for `validate-plan-corpus`.
+- **Two review instruments are asked of the same sketch**: the readiness reference asks for
+  reviewers by substance, and `start-right`'s commitments ask for a Cricket panel on the
+  seat's plan. I ran one reviewer and no panel.
+- **The schema that requires ratification is itself marked "Status: sketch"**, dated
+  2026-07-22.
+- **A reload after a compaction showed the skill's text with an old request attached**
+  ("plan the work, and then carry it out"). The loader's doing, not the skill's.
+- **The readiness review changed the plan's shape, on facts I had not checked.** The
+  `assumptions-expert` read all nine retained answers where I had read two, and the runner's
+  source. It found that the eval's workspace holds no files, so no case can show whether a
+  session reads anything; that the same spelling of `principles.md` both passed and failed,
+  so the assertion is ambiguous, not strict; and that only two sessions had used the joined
+  skill, so "the ten most recent starts" did not exist. My first draft had a goal the
+  instrument could not reach. A claim about what a tool can show is checked in the tool's
+  source before a plan rests on it.

@@ -809,3 +809,23 @@ What is live on this lane:
   retained results of `start-right` carry answers, a manifest and the result file and no
   traces, and the traces were four fifths of the result's size. The seat's choice, not a rule
   it found written; the traces were left in the session's scratch folder and are not kept.
+
+## After the pause: 1205 merged, and the start-right improvement session planned (2026-12-08, Crucible rides Firelight, 9f2382)
+
+- **Pull request 1205 merged** after the owner lifted the pause with his start-right. No
+  reviewer read its cure commit, its records or its merge of the default branch; the seat
+  did not ask for a review of the tip and said so in the landing premises.
+- **The owner's decisions the same day.** MCP-1026 stays in place and unclaimed until a
+  higher-priority security issue needs one of its updates or one of those dependencies is
+  changed for our own work. The Codex observation is for a later date. The stale widget
+  module is dropped.
+- **The improvement session for `start-right` is planned**, at the owner's word, as the
+  sketch node `.agent/plans/delivery/start-right-improvement.plan.md`. It governs no work
+  until he ratifies it. Its evidence, its five decisions for him and its proofs are in the
+  node.
+- **One error in the skill was corrected beside the plan**, in its own commit: the core and
+  `thorough.md` named another repository's entity graph and two archived decision records as
+  this repository's Cardinal Rule.
+- **Next on this lane.** The owner reads the node. After that, he and the seat review the
+  `plan` skill; the seat's observations from using it are in the field notes under
+  2026-12-08.
