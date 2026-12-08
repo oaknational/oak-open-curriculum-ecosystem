@@ -668,3 +668,48 @@ skills, not from their text.
   out.
 - **Behaviour change / candidate follow-up**: none to the tool; the usage text names the
   flag.
+
+### 2026-12-08 — Crucible rides Firelight (9f2382): the close-out, and the checkpoint at the owner's pause
+
+- **A record said more than had been read** (2026-12-07). The close-out first said criteria
+  1 to 6 of the skills plan were "proven". Two had been read that day; the rest stood on
+  earlier pull requests, and one of those had named gaps. It also gave a cause for the failed
+  eval run as fact, where the runner records judge votes and no reasons. Both were corrected
+  in a further commit. A record states what was read on the day and marks the rest as
+  carried forward; a cause nobody observed is written as the seat's reading.
+- **A description named a proof that did not exist** (2026-12-07). The first draft of pull
+  request 1204's description cited the Vercel preview as showing the new phrase in the
+  tool's response. Nobody had called the tool there. It was corrected before the edit was
+  sent. Each proof line in a description is checked against the act that produced it.
+- **An unclear sign-off class went to the owner as a question** (2026-12-07). The served
+  text changed on purpose, which class B does not cover. The seat held the merge and asked
+  whether his earlier word was the go-ahead for that pull request. He answered in one
+  message. The earlier permission to reword was not treated as a go-ahead to merge.
+- **The reviewer and the owner disagreed, and the owner's choice stood** (2026-12-07, pull
+  request 1205). The reviewer asked for a calendar date because ADR-174 asks for one. The
+  owner had been offered two dates and chose none. The reply said so and the entry records
+  the difference beside the ADR. A seat does not write a date the owner did not give.
+- **A draft opened on a records commit draws a review of that commit** (pull requests 1198
+  and 1204). Twice the opening round read the records and found the stated change absent.
+  Where the substantive commit is minutes away, it goes in the first push with the records.
+- **Loss scan at this checkpoint.** Held in context and now written to the thread record:
+  the exact question the owner's "yes please" answered and that it covered 1204 alone; his
+  "No calendar date" and the two dates offered; where 1205 stopped and the order to resume
+  in; why descriptions are edited with a minted token; why the eval traces were not
+  retained. Held in context and deliberately not written: the working of each command, which
+  git and the pull requests recompute.
+- **What this scan cannot see.** The promises sweep was made from the conversation as it
+  stands after three compactions, and the transcript before them was not reread. The error
+  signature of this session, for a successor's scrutiny: counts and "proven" verdicts the
+  seat states about its own work, and a cause given for a failure nobody observed. Outside
+  eyes (the advisor, the reviewers) caught four of those; the seat caught two.
+- **Skill use, judged, third checkpoint.** `graduate` changed the outcome: its step on
+  local facts kept two lessons general when they went into the pass reference, and its
+  rule against archiving unprocessed notes stopped a rotation mid-session.
+  `ticket-management` made the vendor ticket a pointer with the reviews it needs, and sent
+  the search for an existing ticket first. `pr-lifecycle`'s merge door refused 1205 on two
+  open threads, which is what made the seat answer them. `checkpoint` shows one ask whose
+  text was not read: at the second checkpoint the seat worked from the copy reloaded after
+  a compaction and did not open the references it names. At this one it read the pause,
+  the non-terminal and the handoff references before acting. No moment wanted a skill and
+  had none.
