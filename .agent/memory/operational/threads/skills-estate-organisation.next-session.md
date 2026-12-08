@@ -781,11 +781,12 @@ What is live on this lane:
 - **Where it stopped.** Marked ready, landing premises posted. The merge door was running
   when the owner said pause, and the seat stopped it. No reviewer had read the cure commit at
   the pause.
-- **To resume, in order.** Read the reviews and threads again, since a round on the cure
-  commit and on this records commit may have arrived. Bring the description up to date: it
-  describes the documentation change and does not yet say the branch carries session records.
-  Then start the merge door (`merge-bot merge --pr 1205`). The owner's pause is lifted by his
-  word or by his start-right, not by the seat.
+- **Resumed.** The owner lifted the pause with his start-right on 2026-12-08. The seat merged
+  the default branch into the lane, corrected the description and the landing premises to
+  name these records, and restarted the merge door (`merge-bot merge --pr 1205`). The pull
+  request's own state says whether it has landed; this record is not re-written for the
+  merge. If it reads open, the next act is the harvest and then the door; once it has merged,
+  nothing of this lane is open.
 
 ### Still live on the lane
 
