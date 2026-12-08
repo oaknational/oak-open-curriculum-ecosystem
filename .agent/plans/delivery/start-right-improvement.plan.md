@@ -144,8 +144,9 @@ start is found where delivery failed.
    line becomes a plain path with its moment, as the sentence beside it already says. If the
    pass left the continuity index attached, its line stays as it is. If the index is still
    refused, for size or because live content keeps it over its limit, its line becomes a
-   plain path naming the sections a start reads, which
-   `.agent/memory/operational/threads/README.md` already lists.
+   plain path with the instruction to read the file end to end in bounded reads, as
+   `.agent/memory/operational/threads/README.md` requires. No section list stands in for the
+   whole file: the core forbids a smaller reading subset.
 3. **The report is by exception.** Apply and Report asks the session to name any file the
    platform refused or the session did not read, and nothing more.
 4. **The eval asserts the file by name.** The case is run again and the result retained.
