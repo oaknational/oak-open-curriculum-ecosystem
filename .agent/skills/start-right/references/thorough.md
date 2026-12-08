@@ -19,7 +19,7 @@ Enforce this file's directives in the current session before substantial work. I
    the always-applied rule tier and the relevant thread record for thread
    state.
 4. Convert the workflow content into active commitments for this session:
-   - use one-gate-at-a-time quality validation for non-trivial work;
+   - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
    - include explicit re-grounding points in any long-running execution plan;
    - enforce reviewer invocation discipline per `invoke-code-experts`;
    - check live claims, comms, and git state before edits or commit-window
@@ -173,7 +173,7 @@ Check `.agent/practice-core/incoming/` for practice-core files. If present, aler
 
 ## Generated Files
 
-When analysing generated files, always analyse the generator code that produced them — the generator is the source of truth. Here that means the entity graph (`content/entities.json`) and the build that derives every rendered surface from it (the Cardinal Rule in `principles.md`).
+When analysing generated files, always analyse the generator code that produced them — the generator is the source of truth. Here that means the Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every type and schema from it (the Cardinal Rule in `principles.md`).
 
 ## After Each Piece of Work
 

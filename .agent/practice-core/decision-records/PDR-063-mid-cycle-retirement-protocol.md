@@ -566,7 +566,7 @@ absorbed inline.
   formal schema once the first worked instance accumulates.
 - A reference example record exists once the first instance lands,
   so future agents have an anchor.
-- The `start-right` SKILL §Closeout Contract (`references/closeout.md`) names mid-cycle
+- The `start-right` SKILL (`references/handoffs.md`, §Mid-Cycle Retirement) names mid-cycle
   retirement as a distinct closeout mode following this protocol.
 - The `start-right` SKILL First Moves (`references/team-bootstrap.md`) order extends for
   agents picking up a claim carrying a handoff-record pointer:

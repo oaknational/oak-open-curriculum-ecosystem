@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-077: Commit Marshal As Cycle-Discipline Role
 
-**Status**: Accepted (amended 2026-09-25 — the PDR-063 intersection
+**Status**: Accepted (amended 2026-12-08 — Open Question 1 noted against the skill; amended 2026-09-25 — the PDR-063 intersection
 starts on the owner's call, never on a context reading)
 **Date**: 2026-05-23
 **Adopted**: 2026-05-24
@@ -314,6 +314,13 @@ throughput is still materially higher than the single-role baseline.
    already reference "marshal" in three places but without the
    gate-singleton + two-moments encoding that distinguishes the seat
    from coordinator-class roles.
+   (Noted 2026-12-08: no §Roster Discipline section was written. The
+   session-entry skill's team-responsibilities reference names the
+   marshal as the one owner of the commit window, running the gate
+   once per round, and its handoffs reference applies the two-moments
+   transition to every singleton-authority role, the commit-warden
+   named. Whether those two passages close this question is not
+   decided by this note.)
 2. **Routing-default when no marshal is seated** is unresolved. Does
    the Director fall back to self-marshal? Does the tree freeze
    pending a marshal arrival? Does an opportunistic implementer

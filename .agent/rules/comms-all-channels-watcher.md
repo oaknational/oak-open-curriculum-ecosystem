@@ -590,11 +590,11 @@ team-bootstrap move so the same gap cannot recur.
 
 ## Why a Rule, Not a SKILL Clause
 
-This rule was extracted from `start-right` SKILL §0 because the
-all-channels watcher discipline is a discrete operational invariant with
-a single Trigger (team session bootstrap) and a single Action
-(persistent watcher running). The SKILL retains a thin-pointer paragraph
-naming the rule; the substance lives here for two reasons:
+This discipline is a rule because the all-channels watcher is a discrete
+operational invariant with a single Trigger (team session bootstrap) and a
+single Action (persistent watcher running). The `start-right` skill keeps a
+thin pointer naming the rule (First Moves move 1,
+`references/team-bootstrap.md`); the substance lives here for two reasons:
 
 1. The rule corpus is the discoverability surface for agent-general
    disciplines. Folding the watcher invocation inside a SKILL section

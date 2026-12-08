@@ -85,7 +85,7 @@ adoption, which needs no directed event from the departed seat.
 
 ### Skill amendments
 
-The `start-right` SKILL §Closeout Contract (`references/closeout.md`) gains a subsection
+The `start-right` SKILL gains a section (`references/handoffs.md`, §Mid-Cycle Retirement)
 naming mid-cycle retirement as a distinct closeout mode following
 PDR-063 instead of the natural-boundary contract.
 

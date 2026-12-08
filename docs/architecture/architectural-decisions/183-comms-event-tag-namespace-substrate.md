@@ -121,8 +121,9 @@ render with the new prefix.
 
 The `start-right` SKILL adds a subsection naming PDR-066 as
 the governing protocol for real-time failure-mode capture (or
-extends an existing closeout-related subsection). The SKILL §0
-all-channels watcher requirement is unchanged; this ADR's CLI
+extends an existing closeout-related subsection). The all-channels
+watcher requirement (the `comms-all-channels-watcher` rule, armed at the skill's
+First Moves move 1) is unchanged; this ADR's CLI
 rendering update preserves the watcher's existing channel-tag
 contract and adds tag tokens additively.
 

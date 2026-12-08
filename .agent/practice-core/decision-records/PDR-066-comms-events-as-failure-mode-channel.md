@@ -57,8 +57,8 @@ spawned against a bounded per-agent context budget) because:
    distilled rule — the diagnostic redundancy is wasteful and the
    consolidation lag is operationally costly.
 
-The all-channels comms watcher (mandated by `start-right`
-SKILL §0) gives every team agent a real-time event stream they
+The all-channels comms watcher (mandated by the
+`comms-all-channels-watcher` rule) gives every team agent a real-time event stream they
 already monitor. Surfacing failure modes as comms-events makes
 them visible to the next coordinator's watcher *during the next
 coordinator's session*, not at the prior coordinator's close.
@@ -173,8 +173,8 @@ consolidated view at retirement.
 ## Rationale
 
 **Why comms-events, not the consolidation surface alone.** The
-all-channels watcher discipline (mandated by `start-right`
-SKILL §0) is the existing real-time substrate every team agent
+all-channels watcher discipline (mandated by the
+`comms-all-channels-watcher` rule) is the existing real-time substrate every team agent
 monitors. Adding a parallel real-time substrate would fragment
 the team's attention; reusing the comms stream amortises the
 watcher cost already paid.

@@ -44,7 +44,7 @@ Read the one for the point you are at, in full, before acting at that point.
 | [`references/checkouts.md`](references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone before any gate: install and build, the pinned shellcheck, the browser binaries, and seeding the collaboration state |
 | [`references/quality-gates.md`](references/quality-gates.md) | Before the first commit or push, and when a gate refuses: which hook runs which gate, the commands that cure a refusal, and the Practice health commands |
 | [`references/regrounding.md`](references/regrounding.md) | When resuming after a compaction or a handoff, and when opened with `continue <thread>`: the two legs of regrounding, what a carried command shape is worth, and the continuation pointer contract |
-| [`references/thorough.md`](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing: the thorough sequence, one gate at a time |
+| [`references/thorough.md`](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing: the thorough sequence and the commitments it adds |
 | [`references/work-host.md`](references/work-host.md) | When the environment classification selects ChatGPT Work: why that host runs no team session and what it does instead |
 | [`references/team-bootstrap.md`](references/team-bootstrap.md) | When a team is expected or another live seat is observable, before any source claim: the ordered first moves, the team-start report, and the singleton-lane and cycle-overlap rules |
 | [`references/two-seat-mode.md`](references/two-seat-mode.md) | When the team has exactly two active participants: what drops, what is kept and the state line |
@@ -100,10 +100,10 @@ inventory rather than copying the rule list here.
 
 ### 2. ADRs for the workstream
 
-Open any ADR whose slug matches your current workstream from the
+Open any ADR whose slug matches your current workstream from
 the host's ADR index (the decision-record directory under `docs/architecture/`); the
-Cardinal Rule's records (ADR-020, ADR-021) apply to any work that touches a
-rendered surface.
+Cardinal Rule's records (ADR-029, ADR-030, ADR-031) apply to any work that touches a
+generated type or schema.
 
 ### 3. Knowledge-loop surfaces (active memory)
 
@@ -207,8 +207,8 @@ thinking.
 
 When analysing generated files, always analyse the generator code that
 produced them — the generator is the source of truth. Here that means the
-entity graph (`content/entities.json`) and the build that derives every
-rendered surface from it (the Cardinal Rule in `principles.md`).
+Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every
+type and schema from it (the Cardinal Rule in `principles.md`).
 
 ## Sub-agent Reviews
 
@@ -220,8 +220,8 @@ invocation examples live in executive memory:
 
 ## Process
 
-**Do not assume you know the initial step.** Discuss with the user
-first.
+**Do not assume you know the initial step.** Where it is unclear, settle
+it with the user first (§Apply and Report, step 3).
 
 ## Failure Handling
 

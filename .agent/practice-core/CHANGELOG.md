@@ -6,6 +6,21 @@ Practice Core package. A joint change carries the writing seat's repository
 tag in both repositories; the other repository's slug is never written here
 (the write hook refuses it, 2026-10-02).
 
+## [oak-open-curriculum-ecosystem] 2026-12-08 — one session-entry skill, `start-right`
+
+- **The change.** The reference instance joined `start-right-team`, `start-right-thorough`
+  and the grounding they shared into one skill, `start-right`, on 2026-12-06; its cases
+  are reference files the core routes to. `practice-bootstrap.md`, `practice.md`,
+  `practice-lineage.md`, `practice-verification.md` and PDR-024, PDR-026, PDR-029, PDR-063,
+  PDR-064, PDR-066, PDR-074, PDR-075, PDR-077, PDR-082, PDR-117, PDR-132 and PDR-141 name
+  `start-right`. That change was made on 2026-12-06 without an entry here; this is it.
+  On 2026-12-08 PDR-063 and PDR-066 were pointed at the present home of what they cite,
+  and PDR-077 and PDR-082 gained dated notes.
+- **Why.** The owner's ruling of 2026-12-04: "One skill, cases in references".
+- **What stays.** Dated entries here, the 2026-12-02 entry among them, keep the skill names
+  they were written with. That entry's advice to a receiving repository names
+  `start-right-team`; the entry skill is now `start-right`.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-04 — a carried markdown file's links are re-pointed
 
 - **The change.** PDR-051 said a skill's supporting files are copied bytewise into each

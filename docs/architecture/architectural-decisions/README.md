@@ -269,7 +269,8 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   tolerate-unknown-event-type render rule, `[HEARTBEAT]` token via
   ADR-183 tag composition; Accepted 2026-05-24; amended 2026-08-02 —
   migration executed: implemented-superset dual filter,
-  tag-retained-until-closure discipline, closure list retargeted)
+  tag-retained-until-closure discipline, closure list retargeted;
+  amended 2026-12-08 — heartbeat invocation named at the rule)
 - [ADR-187: Claude Self-Modification Authorisation Cure-Shape](187-claude-self-modification-authorisation-cure-shape.md)
   (WS-8 ratification: C2-near-term + C5-long-term + C4-fallback
   combination with C2/C5 platform-deferred triggers; C1 + C3
