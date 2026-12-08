@@ -256,7 +256,7 @@ merge_class: index-narrative-tables
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
-| `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-07 |
+| `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-08 |
 
 ## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
 
@@ -751,3 +751,61 @@ What is live on this lane:
   over the mark and no session adding to it.
 - **For the improvement session:** assertion 3 of the `start-right` case; the items listed
   under "Left as found" above; `start-right` over the template's "what counts" measure.
+
+## State at the pause of 2026-12-08 (Crucible rides Firelight, 9f2382; the owner said "Please pause now", then asked for the context to be made safe; the seat stays live)
+
+### Landed
+
+- **Pull request 1204 merged** on 2026-12-07: the `under-the-hood` rewording, the lane's
+  close-out records, two lessons in the `update-dependencies` pass reference and the retained
+  `start-right` eval result. The owner gave the go-ahead for it in session. The question put
+  to him was whether his earlier word, "feel free to reword under-the-hood to be accurate",
+  was the go-ahead to merge that pull request, because the served text changed on purpose and
+  the sign-off rubric's class B is for no intended change in behaviour. He answered "yes
+  please". That answer covered 1204 and nothing after it.
+
+### Open: pull request 1205, the accepted `zod` 3 audit finding
+
+- **What it is.** An entry in `docs/engineering/build-system.md`, section "Dependency
+  updates", recording the one high audit finding left after the dependency pass, with the
+  owner's words from his comment on pull request 1203. A second commit corrects "all four
+  holds" in the same section, which had gone stale.
+- **The owner's decisions it carries.** Asked in session on 2026-12-07 whether a date should
+  be recorded for the accepted finding, he answered "yes please". Asked which date, with
+  1 March 2027 and 1 June 2027 offered, he chose "No calendar date". The entry says so beside
+  ADR-174, which asks for an accepted finding to be time-bounded.
+- **Review so far.** The first round raised two points. Taken: the advisory is a link, and the
+  acceptance ends when `openapi-zod-client` has left the lockfile and the audit no longer
+  reports the advisory. Not taken: the reviewer's request for a calendar date, because the
+  disposition is the owner's and he chose none. Both threads are answered and resolved.
+- **Where it stopped.** Marked ready, landing premises posted. The merge door was running
+  when the owner said pause, and the seat stopped it. No reviewer had read the cure commit at
+  the pause.
+- **Resumed.** The owner lifted the pause with his start-right on 2026-12-08. The seat merged
+  the default branch into the lane, corrected the description and the landing premises to
+  name these records, and restarted the merge door (`merge-bot merge --pr 1205`). The pull
+  request's own state says whether it has landed; this record is not re-written for the
+  merge. If it reads open, the next act is the harvest and then the door; once it has merged,
+  nothing of this lane is open.
+
+### Still live on the lane
+
+- Criterion 7 of `skills-within-the-standard.plan.md` on Codex, as the close-out section
+  above says.
+- The field-notes rotation, for the first graduate pass that opens with no session writing
+  to the file.
+- MCP-1026, the vendor in-range updates: ticketed, not started, at the owner's word.
+- The committed widget module in the MCP app is stale against a fresh build. Reported to the
+  owner in session on 2026-12-07 and on MCP-978; nobody owns regenerating it.
+- The primary checkout is fast-forwarded to the default branch after each merge and at a
+  session's start; it was not moved during the pause.
+
+### Reasons behind two things a successor would otherwise repeat blind
+
+- **Pull request descriptions are edited with `gh pr edit` under a minted token** because the
+  bot tool has no verb for it. The token is minted with the pull-request-work scope so the
+  edit is the bot's, not the operator's, which is what the bot-identity rule requires.
+- **Eval traces were moved out of the retained result** before committing it. The earlier
+  retained results of `start-right` carry answers, a manifest and the result file and no
+  traces, and the traces were four fifths of the result's size. The seat's choice, not a rule
+  it found written; the traces were left in the session's scratch folder and are not kept.
