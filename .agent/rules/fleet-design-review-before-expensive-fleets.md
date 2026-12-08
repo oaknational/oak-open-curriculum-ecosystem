@@ -173,6 +173,23 @@ prohibition, not the economy: a heavyweight sweep can be warranted ("in
 this case it may well be warranted, I do not trust the state we were
 handed"), and that warrant is the owner's to price case by case.
 
+## Lower-tier readers and a top-tier writer: the writer opens the source
+
+Owner ruling, 2026-12-08, standing wherever a fleet uses this split: lower-tier
+legs read broadly, and one top-tier seat writes the durable result. This is
+the tiering above applied to reading and writing, and it holds on two
+conditions. The writer opens the source for every claim it writes, whether or
+not a leg marked the claim as unsure: a reading that overstates its source
+carries no mark, so a writer working from the notes repeats it, and nothing in
+the notes shows the difference. And the legs' notes are working material:
+they say where to look, they stay out of the durable record, and nothing cites
+them.
+
+The seat's reading of the ruling: a claim whose source the writer cannot open
+is not written; and the estimate prices the writer's source reads, because the
+split saves the breadth of the survey and never the reading behind what is
+written.
+
 ## Ahead-of-time cost estimate, pilot and yield (owner word 2026-09-07)
 
 The owner, on the 2026-09-06/07 mapping fleets: "your dynamic workflows have been
