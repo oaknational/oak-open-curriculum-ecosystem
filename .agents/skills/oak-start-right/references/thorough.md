@@ -173,7 +173,7 @@ Check `.agent/practice-core/incoming/` for practice-core files. If present, aler
 
 ## Generated Files
 
-When analysing generated files, always analyse the generator code that produced them — the generator is the source of truth. Here that means the entity graph (`content/entities.json`) and the build that derives every rendered surface from it (the Cardinal Rule in `principles.md`).
+When analysing generated files, always analyse the generator code that produced them — the generator is the source of truth. Here that means the Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every type and schema from it (the Cardinal Rule in `principles.md`).
 
 ## After Each Piece of Work
 

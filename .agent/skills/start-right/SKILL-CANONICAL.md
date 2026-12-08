@@ -100,10 +100,10 @@ inventory rather than copying the rule list here.
 
 ### 2. ADRs for the workstream
 
-Open any ADR whose slug matches your current workstream from the
+Open any ADR whose slug matches your current workstream from
 the host's ADR index (the decision-record directory under `docs/architecture/`); the
-Cardinal Rule's records (ADR-020, ADR-021) apply to any work that touches a
-rendered surface.
+Cardinal Rule's records (ADR-029, ADR-030, ADR-031) apply to any work that touches a
+generated type or schema.
 
 ### 3. Knowledge-loop surfaces (active memory)
 
@@ -207,8 +207,8 @@ thinking.
 
 When analysing generated files, always analyse the generator code that
 produced them — the generator is the source of truth. Here that means the
-entity graph (`content/entities.json`) and the build that derives every
-rendered surface from it (the Cardinal Rule in `principles.md`).
+Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every
+type and schema from it (the Cardinal Rule in `principles.md`).
 
 ## Sub-agent Reviews
 
