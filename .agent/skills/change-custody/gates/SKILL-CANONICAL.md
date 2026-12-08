@@ -11,7 +11,7 @@ description: "Read a quality-gate refusal and cure it: fix every issue it names,
 
 ## Applicability
 
-Run all quality gates and fix issues.
+Read a quality-gate refusal and fix every issue it names.
 
 The hooks run the quality gates: the pre-commit hook the light gate, the
 pre-push hook the full aggregate `pnpm check` under a host gate slot and then

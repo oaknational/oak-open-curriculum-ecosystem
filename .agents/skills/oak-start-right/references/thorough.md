@@ -19,7 +19,7 @@ Enforce this file's directives in the current session before substantial work. I
    the always-applied rule tier and the relevant thread record for thread
    state.
 4. Convert the workflow content into active commitments for this session:
-   - use one-gate-at-a-time quality validation for non-trivial work;
+   - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
    - include explicit re-grounding points in any long-running execution plan;
    - enforce reviewer invocation discipline per `invoke-code-experts`;
    - check live claims, comms, and git state before edits or commit-window

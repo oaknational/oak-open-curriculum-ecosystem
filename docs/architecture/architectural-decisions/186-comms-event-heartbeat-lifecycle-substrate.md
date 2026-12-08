@@ -1,6 +1,6 @@
 # ADR-186: Comms-Event Heartbeat Lifecycle Substrate
 
-**Status**: Accepted 2026-05-24; amended in place 2026-08-02
+**Status**: Accepted 2026-05-24; amended 2026-12-08 (the heartbeat invocation named at its present home, the rule; dated note under Migration discipline); amended in place 2026-08-02
 (migration executed — implemented superset predicate recorded,
 tag retention made mandatory until closure, closure cycle
 retargeted; dated notes inline)
@@ -10,7 +10,7 @@ PDR-078 (liveness-heartbeat contract — the portable genotype this
 ADR provides the repo-bound phenotype for; **Status: Candidate**
 at the time of ADR-186 landing; ratifies Candidate→Accepted at
 Cycle 8 of `post-m1-attestation-tidy-up.plan.md` concurrent with
-the thin `start-right` SKILL §0.5 pointer adopting it as
+the thin `start-right-team` SKILL §0.5 pointer adopting it as
 authoritative contract);
 [ADR-183](183-comms-event-tag-namespace-substrate.md) (comms-event
 tag namespace substrate — heartbeat is a registered consumer of
@@ -139,12 +139,18 @@ all-emitters cutover or a schema migration.
 
 ### Migration discipline
 
+(Noted 2026-12-08: the SKILL §0.5 this ADR was written against was a section of the
+`start-right-team` skill. The heartbeat invocation now lives in the
+`liveness-heartbeat-cron` rule, and the one `start-right` skill points at that rule
+from its team bootstrap, First Moves move 2. The three clauses that bind emitters
+name the rule; Related and Notes keep the name they were written with.)
+
 Existing operational heartbeats emitted as `narrative + tags:
 ["heartbeat"]` (observable in the comms stream during this
 session and prior team sessions) remain valid during the
 transition window. The migration to `lifecycle +
 event_type='heartbeat'` happens at each emission site's next
-natural cycle (a CLI flag update, a SKILL §0.5 refresh, a
+natural cycle (a CLI flag update, a refresh of the `liveness-heartbeat-cron` rule, a
 heartbeat-loop refactor) — not as a coordinated cutover. The
 shared rendering convention (the `[HEARTBEAT]` token) absorbs
 both shapes through ADR-183's tag composition until all emitters
@@ -193,7 +199,7 @@ cutover.
 
 **Migration window closure signal**: the dual-shape window
 closes when (a) all named heartbeat emitters in this repository
-(SKILL §0.5 reference implementation, agent-tools CLI heartbeat
+(the `liveness-heartbeat-cron` rule's invocation, agent-tools CLI heartbeat
 surface, any other documented emitters) have landed the
 lifecycle shape, and (b) a sweep of the operational
 comms-event stream confirms zero recent `narrative + tags:
@@ -304,7 +310,7 @@ event_type='heartbeat'` shape; the substrate names the
   - The agent-tools CLI heartbeat surface is the canonical
     emission point and enforces the literal by construction
     (TypeScript type-narrowing on the constant).
-  - SKILL §0.5 reference implementations and any host-local
+  - The `liveness-heartbeat-cron` rule's invocation and any host-local
     heartbeat-loop scripts MUST cite the typed constant by name
     rather than copying the string. Hand-rolled emitters
     bypassing the typed constant carry the typo risk explicitly
@@ -379,7 +385,7 @@ Kiln's resume contract at commit `9725ae09`. ADR-186 lands while
 PDR-078 is still Candidate because the phenotype is a precondition
 for ratifying the contract: PDR-078 ratifies Candidate→Accepted at
 Cycle 8 of `post-m1-attestation-tidy-up.plan.md` (concurrent with
-the thin `start-right` SKILL §0.5 pointer landing), at which
+the thin `start-right-team` SKILL §0.5 pointer landing), at which
 point the contract is validated against this phenotype's
 substrate. The ordering matches the plan's stated phenotype-
 precedes-ratification pattern: the phenotype provides the

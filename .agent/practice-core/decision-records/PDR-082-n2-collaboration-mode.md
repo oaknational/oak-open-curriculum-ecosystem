@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-082: n=2 Collaboration Mode (Lightweight Protocol for Two-Agent Teams)
 
-**Status**: Adopted (amended 2026-09-24 — see Amendment Log)
+**Status**: Adopted (amended 2026-09-24 and 2026-12-06 — see Amendment Log)
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:
@@ -387,6 +387,14 @@ consumer-presence generalisation reached two instances and graduated as
 described under Adoption.
 
 ## Amendment Log
+
+### 2026-12-06 — the mode is a reference of the session-entry skill
+
+The session-entry skills became one skill whose cases are reference
+files (owner, 2026-12-04: "One skill, cases in references"). The n=2
+mode section that §Adoption landed is that skill's two-seat
+reference. Open question 5 keeps the names it was written with.
+Doctrine unchanged. Recorded 2026-12-08.
 
 ### 2026-09-30 — open at two seats, widen on measured throughput
 

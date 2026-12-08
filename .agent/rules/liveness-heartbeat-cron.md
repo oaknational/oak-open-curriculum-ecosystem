@@ -615,10 +615,10 @@ the specific commit and event identifiers.
 
 ## Why a Rule, Not a SKILL Clause
 
-This rule was extracted from `start-right` SKILL §0.5 because the
-heartbeat cron discipline is a discrete operational invariant with a
+This discipline is a rule because the heartbeat cron is a discrete operational invariant with a
 single Trigger (team session bootstrap) and a single Action (cron loop
-running). The SKILL retains a thin-pointer paragraph naming this rule;
+running). The `start-right` skill keeps a thin pointer naming this rule
+(First Moves move 2, `references/team-bootstrap.md`);
 the substance lives here for the same two reasons that govern
 [`comms-all-channels-watcher`](comms-all-channels-watcher.md): rule
 discoverability and trigger-loaded doctrine cost.

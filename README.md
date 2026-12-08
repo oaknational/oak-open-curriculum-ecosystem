@@ -124,9 +124,8 @@ within. See
   approved set for Oak team members using an AI coding agent.
 - [Curriculum guide](docs/domain/curriculum-guide.md): how the curriculum data is structured.
 - [Documentation index](docs/README.md): everything else.
-- AI agents: read the
-  [`start-right` skill](.agent/skills/start-right/SKILL-CANONICAL.md), then
-  [AGENT.md](.agent/directives/AGENT.md).
+- AI agents: read [AGENT.md](.agent/directives/AGENT.md), then the
+  [`start-right` skill](.agent/skills/start-right/SKILL-CANONICAL.md).
 
 ## Contributing
 

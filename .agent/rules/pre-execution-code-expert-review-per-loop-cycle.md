@@ -27,8 +27,7 @@ defect, not a faster path.
 
 ## When (cadence position)
 
-The pre-execution moment lands between two existing cadence points in
-`start-right` SKILL §"First Moves" (`references/team-bootstrap.md`):
+The pre-execution moment lands between two points of a /loop cycle:
 
 1. The "next cycle is ready" decision point — plan / file scope / risk
    surface is settled enough to dispatch implementers.

@@ -1,6 +1,6 @@
 # ADR-150: Continuity Surfaces, Session Handoff, and Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02)
+**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06)
 **Date**: 2026-04-02 (amended 2026-04-20 — §3 abstracted from
 prompt-host to canonical repo-local surface; §4 generalised; Rationale
 and Consequences language aligned to the amendment per OAC Phase 4.3;
@@ -24,7 +24,10 @@ doctrine carried forward in the parallel PDR-011 amendment)
 - **2026-12-02 — §4 names the shared start-right grounding.** The
   session-entry skill §4 named, `start-right-quick`, was retired at the
   owner's direction. §4 now names the grounding that skill loaded,
-  `.agent/skills/references/start-right.md`. Doctrine unchanged.
+  `.agent/skills/references/start-right.md`. Doctrine unchanged. The 2026-07-28 entry's
+  `start-right-team` closeout contract is that skill's closeout reference
+  (`references/closeout.md`); the entry keeps the name it was written with
+  (noted 2026-12-08).
 - **2026-12-02 — the `wrap` skill is renamed `checkpoint`.** At the owner's confirmation
   of the name (2026-12-01). The programme, its steps and the 2026-07-28 ruling that it
   closes every session are unchanged; §1 and §4 body text use the new name. The
