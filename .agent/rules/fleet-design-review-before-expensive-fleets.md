@@ -204,7 +204,10 @@ that inventory, each take one part of the ground: the items only located;
 other names for the thing, including names older than it; neighbouring
 areas; history. Each returns place, short quotation, what it adds and a
 rating, and no conclusion. The top-tier seat opens every item rated
-worthwhile and corrects its answer in place. It is wrong when a sweeper's
+worthwhile and corrects its answer in place. Items given any other rating stay
+in the sweepers' returns, which are kept whole with the run's record: one
+sweeper's rating decides what the top-tier seat opens, and discards nothing
+(`agentic-judgment-conserve-by-default.md` §1). It is wrong when a sweeper's
 account is taken for the passage, or when the sweep starts before the
 inventory exists and cannot be aimed.
 
