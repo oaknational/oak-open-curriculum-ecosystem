@@ -26,8 +26,8 @@ the outputs of the plan".
 
 ## Goal
 
-The `plan` skill's text is what the owner has ruled on, each change pointing at the
-observation or the ruling that caused it. The estate holds a draft runbook for reviewing a
+When this plan's work has landed: the `plan` skill's text is what the owner has ruled on, each change pointing at the
+observation or the ruling that caused it, and the estate holds a draft runbook for reviewing a
 skill with the owner, written from this run and evaluated.
 
 ## User groups and value
