@@ -985,4 +985,28 @@ him in the session at all: this run suggests the pull request serves, on one ins
 **Landing.** Pull request 1210 merged on 2026-12-09 as `807c94941`, green and clean, by
 the merge door. The runbook is pull request 1211; its review at open raised one finding,
 that step 7 kept a one-session observation from ending in another instrument, and the
-step is corrected.
+step is corrected. It merged the same day as `1d80a55d0`.
+
+**The owner joined the session** after both pull requests were open, and gave two
+directions. A pull request is watched by a Monitor, never a shell script; the lesson is
+in the field notes. The GitHub plugin is installed in this repository and current: it is
+enabled in `.claude/settings.json` on pull request 1212. Its server writes as the owner
+of `GITHUB_PERSONAL_ACCESS_TOKEN`, which on his machine is his own account. Shown that,
+he said, 2026-12-09: "yes, merge, all agents already have that power via the gh cli, we
+still need to use the merge tools, this just gives us more options for e.g. subscribing
+to a PR". Agent writes to GitHub stay with `merge-bot`.
+
+**For the next session on this thread.**
+
+- The `plan` skill's next evidence is the next real plan node: whether its author
+  searched by the object first, and whether a decision a lens settles reached the owner.
+- Eval case 6 as corrected has not been run. It does not separate a session with the
+  skill from one without on the decision, so a run of it as it stands shows little; a
+  case that separates them needs a prompt where a session without the skill asks.
+- The runbook `skill-review` is a sketch from one run. Its next use is the test of it,
+  and the criteria 3 and 4 of `plan-skill-review.plan.md` close on the owner's reading.
+- `route-blocks-and-questions-to-director` names "genuine irreversibility" as the
+  owner's by kind and `owner-attention-at-action-moments` says it is not. One of the two
+  is to be corrected; this seat changed neither.
+- The settings change was not seen working: the plugin's server connects only in a
+  session started after the change.
