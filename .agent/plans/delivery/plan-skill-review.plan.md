@@ -3,7 +3,13 @@ id: plan-skill-review
 node_type: delivery
 name: "The plan skill reviewed with the owner"
 overview: "The owner and one seat read the evidence of how the plan skill is used, he rules on what it should ask of a plan and its author, and one pull request changes the skill to his rulings."
-status: sketch
+status: ratified
+ratified_by: "Jim Cresswell"
+ratified_date: 2026-12-09
+ratified_where: >-
+  In session with the seat that wrote the node (Falcon weaves Leeward,
+  c1eb93), 2026-12-09, by question card on draft pull request 1208: asked
+  "Do you ratify it?", he chose "Ratify as written".
 serves: planning-and-intent-estate
 impact_areas:
   - practice-and-estate
@@ -18,7 +24,7 @@ The owner, 2026-12-08, after ratifying a node written with the skill, asked for 
 the `plan` skill with him. On 2026-12-09: "please plan the plan skill review". His standing
 word for the skills lane, 2026-12-05: "improvements should be kept until the improvement
 session, errors and bugs should be fixed as found". The seat reads this review as the
-improvement session for the `plan` skill; he corrects that at ratification if it is not.
+improvement session for the `plan` skill, and he ratified the node with that reading in it.
 
 ## Goal
 
