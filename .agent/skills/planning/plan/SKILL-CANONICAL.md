@@ -16,7 +16,7 @@ discipline in
 and the plan-node estate (built first in OCE; one contract in both estates).
 The machine-enforced contract is the
 [plan-node schema](../../../plans/plan-node-schema.md); the estate validator
-runs in CI and at pre-commit.
+runs at the push hook and in CI.
 
 ## Where the rest is
 
