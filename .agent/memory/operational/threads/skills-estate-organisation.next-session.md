@@ -981,3 +981,8 @@ settle, outside this review.
 **What the owner alone holds.** His reading of pull request 1210 and of the runbook's
 pull request; the plan's criteria 1, 4 and 5 wait on it. Whether a skill's review needs
 him in the session at all: this run suggests the pull request serves, on one instance.
+
+**Landing.** Pull request 1210 merged on 2026-12-09 as `807c94941`, green and clean, by
+the merge door. The runbook is pull request 1211; its review at open raised one finding,
+that step 7 kept a one-session observation from ending in another instrument, and the
+step is corrected.
