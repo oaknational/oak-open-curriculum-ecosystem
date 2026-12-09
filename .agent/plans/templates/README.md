@@ -17,7 +17,7 @@ delete the guidance. Every plan is born `status: sketch` and governs no
 work until its ratification stamp is complete.
 
 A plan may keep a decision log; its rows are captures, never a ruling's
-durable home — the plan skill's Readiness section ("Ledger and
+durable home — the plan skill's `references/ledger-runbook.md` ("Ledger and
 decision-log rows are captures") carries the clause.
 
 The pre-D23 authoring templates are dispositioned and conserved in

@@ -83,7 +83,7 @@ testing-strategy, schema-first-execution):
 
 Invoke `/oak-metacognition` against the current session's plan
 context if the answer is uncertain. See
-[`.agent/directives/metacognition.md`](../../../skills/cognition/metacognition/SKILL-CANONICAL.md).
+[the `metacognition` skill](../../../skills/cognition/metacognition/SKILL-CANONICAL.md).
 
 This step is most valuable for the first two or three sessions of
 an arc, where inherited-framing risk is highest. Later sessions
