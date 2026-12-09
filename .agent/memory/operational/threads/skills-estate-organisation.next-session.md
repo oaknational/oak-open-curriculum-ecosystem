@@ -849,9 +849,9 @@ What is live on this lane:
 
 ### Not done, and whose it is
 
-- **The review of the `plan` skill with the owner.** Planned in
-  `.agent/plans/delivery/plan-skill-review.plan.md`, ratified by him on 2026-12-09. Its
-  first todo, the evidence and the verdicts, is not started and nobody is assigned. The seat's observations from using the skill are in the field notes under 2026-12-08.
+- **The review of the `plan` skill with the owner** is the next session's work on this
+  lane. Its plan is `.agent/plans/delivery/plan-skill-review.plan.md`, whose frontmatter
+  says whether it is ratified. The session starts at the plan's first step.
 - **`principles.md` is over its own size limit.** Its curation is the lane the owner named on
   2026-09-09. Nobody is assigned.
 
@@ -879,7 +879,9 @@ carries all three.
   exist, in the threads guide, the field notes header and two plan template components. The
   templates guide's pointer to a clause of the plan skill.
 - **Phase 8 of `pr-lifecycle` states that the worktree is removed before `retire`.**
-- **The review's plan is ratified** (his question-card answer, "Ratify as written"). It asks for an evidence pass by one seat, one sitting
-  with the owner, and one pull request to his rulings.
+- **The review's plan** runs the pass of `.agent/skills/references/skill-use-evidence.md`
+  for the one skill, with the owner ruling on each ending, and drafts and evaluates a
+  runbook for reviewing a skill with the owner (his word of 2026-12-09). He ratified it
+  in this form by question card on pull request 1209 ("Ratify and land").
 - **Seen and left for the improvement session.** The field notes header says to rotate over
   about 400 lines and `graduate` step 6 says over about 500.
