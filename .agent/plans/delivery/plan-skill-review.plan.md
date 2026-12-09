@@ -2,14 +2,8 @@
 id: plan-skill-review
 node_type: delivery
 name: "The plan skill reviewed with the owner"
-overview: "The periodic review of the plan skill: one session reads the evidence of how the skill is used, the owner rules on what it asks of a plan and its author, and one pull request changes the skill to his rulings."
-status: ratified
-ratified_by: "Jim Cresswell"
-ratified_date: 2026-12-09
-ratified_where: >-
-  In session with the seat that wrote the node (Falcon weaves Leeward,
-  c1eb93), 2026-12-09, by question card on draft pull request 1208: asked
-  "Do you ratify it?", he chose "Ratify as written".
+overview: "The review of the plan skill against its recorded use, with the owner ruling on each ending, and a draft runbook for reviewing a skill with the owner, written from this run and evaluated."
+status: sketch
 serves: planning-and-intent-estate
 impact_areas:
   - practice-and-estate
@@ -20,105 +14,94 @@ last_updated: 2026-12-09
 
 # The plan skill reviewed with the owner
 
-The owner, 2026-12-09: "all skills undergo periodic review. The Practice is always
-learning", and "please plan the plan skill review". This node is that review for the `plan`
-skill. It is the skill's improvement session, in his words for the skills lane of
-2026-12-05: "improvements should be kept until the improvement session, errors and bugs
-should be fixed as found".
+The owner asked for the review of the `plan` skill on 2026-12-09, and the same day for a
+second output: "please add the creation and evaluation of a draft skill review runbook to
+the outputs of the plan".
 
 ## Goal
 
-The `plan` skill tells a plan's author what the owner wants a plan's author told, by his
-rulings on its text and on the evidence of its use.
-
-## What the review reads
-
-A periodic review reads a skill whole against how it has been used since it was last read,
-and keeps, changes or removes each part on the owner's ruling.
-
-**The text.** The core (`.agent/skills/planning/plan/SKILL-CANONICAL.md`) and its seven
-references.
-
-**The evidence of use.**
-
-- The use log: `agent-tools skill-use report --skill plan`.
-- The retained eval results under `.agent/skills/planning/plan/evals/results/`: nine case
-  runs of the five cases, and five trigger runs.
-- The field notes of one seat that wrote one delivery node with the skill on 2026-12-08
-  (`.agent/memory/active/field-notes.md`, under that date): one bullet on what helped and
-  nine on what it met. Among them: about 50,000 characters of required reading for a
-  one-page node; the problem frame the skill asks for and the template's sections; where a
-  decision awaited from the owner is written; work done with the owner present. That seat's
-  first draft put five decisions to the owner that the decision lenses settle.
-
-**The questions the evidence answers.** Which of that seat's observations other seats' uses
-repeat. Which assertions of the five cases separate a session with the skill from one
-without.
+The `plan` skill's text is what the owner has ruled on, each change pointing at the
+observation or the ruling that caused it. The estate holds a draft runbook for reviewing a
+skill with the owner, written from this run and evaluated.
 
 ## User groups and value
 
-- **The owner.** The skill's whole text has been in front of him, and it says what he
-  ruled.
+- **The owner.** The skill's whole text has been in front of him and says what he ruled.
+  The next skill's review starts from a written procedure he has read.
 - **A seat authoring a plan.** It follows text the owner has ruled on.
+- **A seat reviewing another skill.** It follows the runbook.
 
 ## Mechanism
 
-One session, in this order.
+The method is the pass in `.agent/skills/references/skill-use-evidence.md`, section "The
+pass", run for the one skill `plan`. That section says what is read, the six endings, the
+eval run and the closeout. This review adds two things to it: the skill's whole text (the
+core and its seven references) is read with the owner, and each ending is his ruling.
 
-1. **The seat reads the evidence.** Each source first-hand. An error found is fixed as its
-   own commit; each observation goes forward to step 2.
-2. **The seat takes each observation through the decision lenses in `principles.md`.** One
-   the lenses settle goes to the owner as a verdict he can overturn. One that is his to
-   decide goes as a question card.
-3. **The owner rules.** He rules on the verdicts and the cards, and adds what he sees in
-   the text and the evidence. His words are recorded verbatim in this node under a dated
-   heading.
-4. **One pull request changes the skill to his rulings**, with the templates and the schema
-   where a ruling names them. The core is within ten characters of its limit, so an added
-   sentence displaces one. Each eval case whose text changed is run again.
+In order:
+
+1. **Harvest and read**, as the pass says: `pnpm --silent agent-tools skill-use harvest`,
+   then the skill's `logs/use.jsonl` line by line, the `skill:plan` lines and the entry of
+   2026-12-08 in the field notes, `distilled.md`, the comms record and the thread records
+   that name the skill. No earlier pass has a closeout, so every line is read. The retained
+   eval results are read too, each as a run of the text its manifest records.
+2. **Errors are fixed as found**, each as its own commit.
+3. **Each observation is taken through the decision lenses in `principles.md`** and goes to
+   the owner with the seat's verdict and the ending it proposes. A decision that is his
+   goes as a question card.
+4. **The owner rules**, on the verdicts, the cards and the text. His words are recorded
+   verbatim in this node under a dated heading.
+5. **The skill changes to his rulings.** The skill's evals are then run on the changed
+   text, under `.agent/rules/fleet-design-review-before-expensive-fleets.md`.
+6. **The runbook is drafted** as a sketch in `.agent/plans/runbooks/`, from what steps 1 to
+   5 did. It cites the pass for the method and holds the steps an owner-present review
+   adds.
+7. **The runbook is evaluated.** A reader in a fresh context is given the runbook and the
+   name of a different skill and writes how that review would open; the seat reads the
+   answer against what this review did, and corrects the runbook where the two differ. The
+   owner then reads the draft. Its ratification is a separate act of his.
+8. **The closeout**, as the pass says: what was read, what changed, the observation each
+   change points at, and what each eval run cost.
 
 ## Acceptance criteria (each with a proof)
 
-1. **Every change to what the skill says traces to a ruling of the session.** Proof,
-   `owner-held`: the pull request's description lists each change beside the owner's words
-   that asked for it, and he reads the diff before it goes to the merge door.
-2. **The skill is inside the standard's size limits after the change.** Proof, `repo-safe`:
-   `validate-skill-form`, in `repo-validators:check`, run at the push hook and in CI.
-3. **Each case whose text changed has a result on the changed text.** Proof, `owner-held`:
-   the pull request's description names each new result folder and, for each assertion
-   that failed by majority, whether the answer bears the failure out.
-4. **The plan corpus validates.** Proof, `repo-safe`: `validate-plan-corpus`, in
-   `repo-validators:check`.
+1. **Each commit that changes the skill names the false statement it corrects or the
+   owner's words it carries out.** Proof, `owner-held`: the owner, reading the pull
+   request's description, which lists each commit beside its cause; his rulings are in this
+   node under their dated heading.
+2. **The skill's evals have a run on the changed text.** Proof, `repo-safe`: the new
+   result's manifest records the blob of `SKILL-CANONICAL.md` it ran, and that blob equals
+   `git rev-parse HEAD:.agent/skills/planning/plan/SKILL-CANONICAL.md` on the pull
+   request's tip.
+3. **The draft runbook is a valid sketch in the plan estate.** Proof, `repo-safe`:
+   `validate-plan-corpus`, in `repo-validators:check`, at the push hook and in CI.
+4. **The runbook's evaluation is on record.** Proof, `owner-held`: the fresh reader's
+   answer and the seat's reading of it are in the runbook pull request's description, and
+   the owner's reading of the draft is recorded in this node.
+5. **The closeout names every observation and its ending.** Proof, `owner-held`: the
+   closeout in the thread record `skills-estate-organisation.next-session.md`, read by the
+   owner.
 
 ## Todos
 
-One session and one pull request, with the default budget of two review rounds.
-
-1. **The evidence and the verdicts** (Mechanism 1 and 2).
-2. **The rulings and the skill change** (Mechanism 3 and 4). The pull request carries the
-   error commits of todo 1. Its size is set by the rulings.
+1. **The review**, Mechanism 1 to 5 and 8, as one pull request for the skill change with
+   the default budget of two review rounds.
+2. **The runbook**, Mechanism 6 and 7, as its own pull request with the same budget.
 
 ## Out of scope
 
-- **The other skills.** Each has its own periodic review; what this one teaches about
-  method goes to the field notes.
-- **The validator's code and the plan nodes already written**, which change at a ruling
-  that names them.
-- **Codex delivery.** The use log counts Codex sessions that used the skill; what the
-  Codex adapter hands a session is `skills-within-the-standard`'s open criterion.
+- **The other skills**, each reviewed in its own run.
+- **Codex delivery of the skill's text**, which is `skills-within-the-standard`'s open
+  criterion.
 
 ## First-principles check
 
-- **Shape.** What the owner wants a plan's author told is held by the owner. The session
-  with him is the instrument, and criteria 1 and 3 are `owner-held` for that reason.
+- **Shape.** What the owner wants a plan's author told is held by the owner, so the
+  rulings are the instrument and criterion 1 is `owner-held`. The runbook is drafted after
+  one completed owner-present review, its first evidence.
 - **Landing path.** The skill's files are read by `skills:check`, `portability:check` and
-  `validate-skill-form`; the adapters are regenerated with `pnpm skills:generate`.
-- **Literals.** `agent-tools skill-use report --skill plan`, `validate-skill-form` and
-  `validate-plan-corpus` were run in this repository on 2026-12-09. The eval runner gives a
-  case an empty workspace (`agent-tools/src/skill-evals/project.ts`): a case grades what a
-  session says, and reads only the skill's own files.
-- **Optionality.** The node fixes how the review runs; its conclusions are the owner's
-  rulings. One item goes to him with the seat's verdict: `plan-node-schema.md` and
-  `impact-areas.md` read "Status: sketch" while the validator enforces the frontmatter
-  contract the first states and reads the second's table. The verdict offered is that both
-  be ratified, and the decision is his.
+  `validate-skill-form`; the adapters are regenerated with `pnpm skills:generate`. A
+  runbook node is read by `validate-plan-corpus`.
+- **Literals.** `agent-tools skill-use harvest` and `report`, `validate-skill-form` and
+  `validate-plan-corpus` were read or run in this repository on 2026-12-09. Each retained
+  result's `manifest.json` records the blob of the skill text it ran.

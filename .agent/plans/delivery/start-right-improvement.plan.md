@@ -28,13 +28,13 @@ last_updated: 2026-12-09
 The owner, 2026-12-04, on the skills lane: "the actual interactive improvement of the skills
 can be a later session". On 2026-12-08, told that the `start-right` eval fails one run in
 three on the assertion about `principles.md`: "it sounds like we need an improvement session
-for start-right". The same day, on this node's first draft, which listed five decisions as
-his: "put all of the open decisions through the decision matrix ... as well as any parts of
-the plan that you are not confident about or which feel wrong", and "all documents must be
-kept up to date, accurate, relevant, cohesive and cogent at all times".
+for start-right". The same day: "put all of the open decisions through the decision matrix
+... as well as any parts of the plan that you are not confident about or which feel wrong",
+and "all documents must be kept up to date, accurate, relevant, cohesive and cogent at all
+times".
 
-This revision is the result. The decision lenses in `principles.md` settle all five; none
-needed the owner. The order of work is his: the continuity index first, then the skill.
+The decision lenses in `principles.md` settle every decision in this node. The order of work
+is the owner's: the continuity index first, then the skill.
 
 ## Goal
 
@@ -95,7 +95,7 @@ Run as the `decide` stage of `structured-inquiry`, in the same context that wrot
 draft, so it is a shared-context pass and not independent assurance. Status: provisional,
 because the evidence on delivery is one session on one platform.
 
-| Decision in the first draft | Lens that settles it | Verdict | What would reverse it |
+| Decision | Lens that settles it | Verdict | What would reverse it |
 | --- | --- | --- | --- |
 | May a small solo task take a shorter start? | Strict, everywhere (2): the core forbids a smaller subset, and a second tier is invented optionality. Would it be simpler if the system changed (4): the start is long because of what it points at. | One reading order for every start. Its cost is cut by making what it names deliverable, not by a short form. | The owner saying a start is still too long once nothing is refused. |
 | How is a skipped read made visible? | Architectural excellence (1) and lens 4: a read delivered by the platform needs no report; a report was the thing that failed. | No fixed report form. The core's `@` lines are the mechanism; the brief report names only what could not be delivered. | A session record in which the skill was invoked and `principles.md` was neither attached nor read. |
@@ -109,18 +109,6 @@ opened. Two hand counts of that record made for this node were both wrong, one c
 line count as a read and the other missing reads made through the shell, so such a tool
 would need the reader rules `agent-tools skill-use` already has. It is not built unless a
 start is found where delivery failed.
-
-## Parts of the first draft that were wrong
-
-- **"Interactive" was read as "the owner decides".** The lenses decide; he ratifies, corrects
-  and names consolidation work.
-- **Reading ten real starts by hand.** Only two sessions had used the joined skill, and a hand
-  count of a session record misleads in both directions.
-- **Stale pointers in decision records were left "to be read one by one".** They are corrected
-  now.
-- **A check from outside the session was put out of scope**, and the size of the two indexes
-  was called someone else's lane. The first is the option above. The second is the cause of
-  the remaining gap and is now the first todo.
 
 ## User groups and value
 
@@ -208,7 +196,7 @@ Mechanism 1 and 2.
   reads; retained results are left out of the link and lint checks by the existing rules.
 - **Literals.** `agent-tools skill-evals`, `agent-tools skill-use` and `validate-skill-form`
   were run or read in this repository on 2026-12-07 and 2026-12-08. The runner's empty
-  workspace was read in `agent-tools/src/skill-evals/` by the reviewer of the first draft.
+  workspace was read in `agent-tools/src/skill-evals/` by this node's reviewer.
   The attachment records were read in one session's record on 2026-12-08.
 - **Optionality.** No decision is left open in this node. The consolidation pass comes first
   at the owner's word, and the mechanism says what the skill change does in each of its two
