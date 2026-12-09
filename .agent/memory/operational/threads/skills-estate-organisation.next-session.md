@@ -970,6 +970,14 @@ run, read the eval run and its proof as required where nothing changed, and foun
 state for an absent owner. Each is corrected in the draft. The owner's reading of it is
 not yet had.
 
+**The review on pull request 1210.** The automatic review at open raised one finding: the
+lens test named "a step that cannot be undone" as the owner's by kind, which
+`owner-attention-at-action-moments` excludes. It was right at its source and is cured in
+the design-gate reference. The seat had taken the list from
+`route-blocks-and-questions-to-director`, whose own list still names "genuine
+irreversibility"; the two rules differ on that point and the difference is theirs to
+settle, outside this review.
+
 **What the owner alone holds.** His reading of pull request 1210 and of the runbook's
 pull request; the plan's criteria 1, 4 and 5 wait on it. Whether a skill's review needs
 him in the session at all: this run suggests the pull request serves, on one instance.

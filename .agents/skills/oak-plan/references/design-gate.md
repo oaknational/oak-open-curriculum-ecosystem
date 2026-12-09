@@ -8,9 +8,12 @@ lenses in order
 architectural excellence, strictness, the simpler form, the system changed, user value. The
 first lens that decides the question governs, and the node records the answer with the lens
 that gave it. A question goes to the owner when all five leave it open, or when it is his by
-kind: product or feature scope, an action on an organisation's account, a step that cannot be
-undone. A plan's "decisions awaited" list is read against this test one item at a time before
-the plan is presented.
+kind: product or feature scope, or an action on an organisation's account. A step that cannot
+be undone is decided by the lenses like any other; running it is a separate matter, an
+owner-run step whose card presents the command
+([`owner-attention-at-action-moments`](../../../../.agent/rules/owner-attention-at-action-moments.md)).
+A plan's "decisions awaited" list is read against this test one item at a time before the
+plan is presented.
 
 **Verdict-vs-menu discipline** (per
 [`.agent/rules/present-verdicts-not-menus.md`](../../../../.agent/rules/present-verdicts-not-menus.md)):
