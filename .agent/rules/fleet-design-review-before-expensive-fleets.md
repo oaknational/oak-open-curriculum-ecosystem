@@ -190,6 +190,32 @@ is not written; and the estimate prices the writer's source reads, because the
 split saves the breadth of the survey and never the reading behind what is
 written.
 
+## A top-tier search, then a lower-tier gap sweep
+
+Owner words, 2026-12-09, on one top-tier seat's search of two large
+repositories for everything bearing on one question: send "a small fleet
+of Sonnet instances" to "check explicitly for sources and documents and
+mentions" the Fable search "did not find", after it finishes "so the
+Sonnet fleet can be directed efficiently", and "Anything worthwhile the
+fleet finds, Fable reads itself". So the top-tier seat searches, reads and
+writes first, with an inventory marking each item read whole, read by
+passage or only located. Then a few sweepers, started together and aimed by
+that inventory, each take one part of the ground: the items only located;
+other names for the thing, including names older than it; neighbouring
+areas; history. Each returns place, short quotation, what it adds and a
+rating, and no conclusion. The top-tier seat opens every item rated
+worthwhile and corrects its answer in place. It is wrong when a sweeper's
+account is taken for the passage, or when the sweep starts before the
+inventory exists and cannot be aimed.
+
+In that one run four sweepers used about 0.4 million tokens and rated 22
+items worthwhile; the top-tier seat took them up in nine calls and changed
+no headline and seven findings, one a whole area it had reported as absent
+because its search had matched nothing and the empty result was trusted. A
+search by name finds where a thing is discussed, not where it came from or
+where it is used: aim the sweep there. A sweeper given history needs a full clone,
+not a shallow one. The sweep checks coverage, not the reasoning.
+
 ## Ahead-of-time cost estimate, pilot and yield (owner word 2026-09-07)
 
 The owner, on the 2026-09-06/07 mapping fleets: "your dynamic workflows have been
