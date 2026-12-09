@@ -854,6 +854,16 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
 - **A use-log count joins periods that are not alike.** Of the `plan` skill's 40 owner
   asks, 26 are Codex sessions of July and August 2026 on older text. A count is stated by
   platform and period before anything is read from it.
+- **A wait at the merge door ran as a background shell, against the Monitor rule.** The
+  seat started `merge-bot merge` with its poll loop in the background and read the pull
+  request by a one-off script. The owner, 2026-12-09: "please always, ALWAYS use a proper
+  monitor for watching PRs, not an arbitrary shell script". `use-monitor-for-event-driven-wake`
+  already says so, and `pr-lifecycle` phase 5 gives the shape. The wait is the compound
+  watch under a Monitor; the merge is one call made when that watch reads green and clean.
+- **A list copied from one rule is read against its neighbours before it enters a skill.**
+  The lens test took "a step that cannot be undone" as owner-only from
+  `route-blocks-and-questions-to-director`; `owner-attention-at-action-moments` excludes
+  it. The review at open on pull request 1210 found it.
 
 ### Skill use
 
