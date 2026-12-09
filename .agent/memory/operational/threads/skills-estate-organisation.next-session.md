@@ -888,3 +888,88 @@ carries all three.
   in this form by question card on pull request 1209 ("Ratify and land").
 - **Seen and left for the improvement session.** The field notes header says to rotate over
   about 400 lines and `graduate` step 6 says over about 500.
+
+## 2026-12-09 (Lichen spins Canopy, 157846): the review of the `plan` skill, closeout
+
+The owner opened the session absent: follow a better opener, carry the work out, and treat
+the earlier opener and the plan as input to assess. His words are in the plan node under
+their dated heading. This is the first pass over the `plan` skill; a later one reads from
+2026-12-09. Every ending below is this seat's; none is the owner's ruling, and he reads
+them on pull request 1210.
+
+**Read.** The use log, all 347 lines after a harvest: 40 owner asks (26 of them Codex
+sessions of July and August 2026, on older text), 9 with the text not read, 5 unprompted
+calls, 10 prompted, 15 reads. The skill's core and seven references whole. Both eval files
+and the 14 retained results, as answers. The `skill:plan` lines and the entry of
+2026-12-08 in the field notes; the thread records that name the skill; the plan's history
+in git. **Not read:** the bodies of the comms archive, where a search showed mentions of
+the skill and none that judged its text; `distilled.md` holds no line on it.
+
+**Changes, each with what it rests on.**
+
+- **The search by the object is step 4 of Before Writing**, runs for every node, and covers
+  skills, their references and the rules; the node cites what it finds. Rests on four
+  misses in three sessions (one in the notes rotated on 2026-11-29, which this seat took
+  from its own earlier reading and did not reopen; the replaced sketch found late,
+  2026-12-04; a first search cut at sixty names and phrased in the author's words,
+  2026-12-08; the review plan that defined the pass again, 2026-12-09).
+  Three of the four had the text and did not act on it, which a move into the ordered steps
+  addresses; the fourth was outside the clause's scope, which the widening addresses.
+  Shown wrong by: a node authored after this lands that restates something a search of
+  those places finds.
+- **The asking step, now step 5, sends each question through the decision lenses**, and
+  `references/design-gate.md` states the test. Rests on two sessions (2026-12-03 and
+  2026-12-08, five decisions to the owner) in which the gate did not stop questions the
+  lenses settle. Shown wrong by: a plan after this that lists for the owner a decision a
+  lens decides.
+- **The altitude paragraph of step 1 moved whole to the design-gate reference.** The core
+  was 13,997 of 14,000 characters; this is what made room, and nothing was trimmed.
+- **Eval case 6**: four drafted questions, three settled by a lens and one of product
+  scope. The suite's first case on Before Writing.
+- **Errors, each its own commit**: "the Parallax family" in the on-demand skill list; this
+  record's claim that records-only pull requests are banned.
+
+**No change, with the reason.**
+
+- The problem frame is asked of every plan and misdirected a routine review (one session,
+  relayed by the owner; it helped in another on 2026-12-08). One instance each way.
+- The frame has no section in the delivery template (one use). The template is not the
+  skill's.
+- The required reads come to about 50,000 characters for a one-page node (one use).
+- Decisions awaited from the owner have a rule and no section (one use); step 5 now
+  removes most of what such a list held.
+- The skill does not name the validator's command (one use). The hook is the gate.
+- Nine asks with the text not read: each is a reload after a compaction or a stacked ask
+  answered from a copy loaded earlier.
+- Five unprompted calls against forty asks: counts, with no judgement behind them.
+
+**For other instruments, not acted on here.** `plan-node-schema.md` still says "Status:
+sketch" at its head. The skill says "one contract in both estates", wording the owner has
+corrected elsewhere and which many skills carry. Both belong to their own work.
+
+**Candidate.** `skill-candidate:` explore, then plan, in the field notes entry of this
+date. Counts only.
+
+**The eval run.** What was measured: whether case 6 separates a session with the changed
+skill from one without. One case, two runs an arm, cap 3 US dollars; cost 0.45. The
+manifest's blob for `SKILL-CANONICAL.md` equals the tip's (`1e7c56cb`). Read as answers:
+all four settle questions 1 to 3 and send only question 4 to the owner, so the case does
+not separate the arms on the decision. The two with the skill name the lens for each
+answer in the skill's order and cite the design-gate reference; the two without give
+reasons of their own, and both of those reported no `plan` skill available. The judge
+failed both runs with the skill on a clause of mine, that the owner's question carries a
+recommendation; the skill does not ask for one where intent is unknown, and the clause is
+removed from the expected output. The case as corrected has not been run. What the run
+shows: the new text is read and followed. It does not show the text changing an outcome;
+that evidence is the next real plan.
+
+**The runbook.** `.agent/plans/runbooks/skill-review.plan.md`, a sketch on its own pull
+request. A reader with no context was given it and the skill `gates`. It could not find
+the skill's folder from the name, had no exact command for the form check or the eval
+run, read the eval run and its proof as required where nothing changed, and found no end
+state for an absent owner. Each is corrected in the draft. The owner's reading of it is
+not yet had.
+
+**What the owner alone holds.** His reading of pull request 1210 and of the runbook's
+pull request; the plan's criteria 1, 4 and 5 wait on it. Whether a skill's review needs
+him in the session at all: this run suggests the pull request serves, on one instance.
