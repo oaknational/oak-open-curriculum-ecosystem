@@ -79,7 +79,9 @@ pass across every skill with new lines; this runbook is for one skill read whole
    `.agent/directives/principles.md`.
 7. `agent` — **End each observation in exactly one of the pass's six endings.** A change to
    the skill's text rests on two or more independent sessions that show the text failing.
-   An observation from one session ends as no change with its reason, or as an eval case.
+   That bound is on the skill's text alone. An observation from one session ends as no
+   change with its reason, as an eval case, or, where the fault it shows sits outside the
+   skill, as a change to the other instrument that holds it.
    Before wording a change, test it against every instance it rests on: a wording that
    would have changed only one of them is not the cure. A count with no session's judgement
    behind it supports a `skill-candidate:` line and no change.
