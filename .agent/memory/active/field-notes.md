@@ -864,6 +864,29 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
   The lens test took "a step that cannot be undone" as owner-only from
   `route-blocks-and-questions-to-director`; `owner-attention-at-action-moments` excludes
   it. The review at open on pull request 1210 found it.
+- **A pull request description is checked against the thing's own manifest.** The first
+  description of pull request 1212 said the GitHub plugin "grants no new way to write".
+  Its manifest, printed minutes earlier in the same session, lists issue, pull request and
+  review writes. A reviewer model caught it before the ready mark. The claim was written
+  from what the seat intended the plugin for, not from what it can do.
+- **A question card carries the fact that could change the answer.** The first card on the
+  plugin offered repository settings without saying whose token the server uses. The owner
+  was asked again with it. His answer held, with his reason: "all agents already have that
+  power via the gh cli, we still need to use the merge tools, this just gives us more
+  options for e.g. subscribing to a PR".
+- **The same wait was run as a shell loop twice in one session.** After the owner's
+  correction the seat ran `merge-bot merge` in the foreground through a quiet window and
+  met its poll budget. The third wait went under a Monitor and merged. The correction was
+  recorded and still not applied at the next instance of the same act; the act is
+  "anything that polls", not "the watch".
+- **Loss scan at the close.** Held only in context and now written: the watch script is
+  in the session's scratch folder and dies with it, and `pr-lifecycle` phase 5 says no
+  tool provides that loop yet, so the next seat writes it again; `merge-bot merge` under a
+  Monitor, with its poll lines filtered out, is a working one-shot wait; `skill-evals run
+  --case` needs every skill any case expects carried with `--also`; a `claude plugin
+  install --scope project` run in a worktree writes the tracked settings file there and
+  records the worktree's path as the project. Not recoverable: what the fresh reader of
+  the runbook would say of the corrected draft, since it was not asked.
 
 ### Skill use
 
@@ -883,6 +906,12 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   loaded at its act and the lane, the four commits and the draft went as written.
 - `skill:reason`, `skill:proportionality` and `skill:metacognition` changed: read on the
   first opener they found the unchecked ban and the over-long corrected opener.
+- `skill:pr-lifecycle` missed (this seat, at the close): its phase 5 was read only after
+  the owner's correction; the first wait had already run as a background shell.
+- `skill:checkpoint` held: its step 2 put these records on the last open pull request.
+- `skill:gates` shows in the session's table as six sub-agent lines: the runbook's fresh
+  reader was given `gates` as its subject. `skill:graduate` shows one sub-agent line whose
+  cause this seat did not trace. Neither was used for work.
 - `skill-candidate:` explore, then plan. Of the 40 owner asks that name `plan`, 35 name
   other skills with it and about 29 name `concept-exploration`; 26 of the 40 are Codex
   sessions of July and August 2026. What it would do: shape an unformed ask, then hand a
