@@ -88,6 +88,29 @@ In order:
    closeout in the thread record `skills-estate-organisation.next-session.md`, read by the
    owner.
 
+## 2026-12-09: the owner's direction for the run, and how the run went
+
+The owner, opening the session that ran this plan (Lichen spins Canopy, 157846): "Please
+come up with a better opener, then follow it and carry out the work, I will not be present
+/oak-start-right and do not treat anything in the original opener or plan as correct, treat
+it as input to be critically assessed.. for isntance, docs only PRs are banned... no, no
+they are not".
+
+The run under that direction:
+
+- Mechanism 1, 2, 5 and 8 ran as written. The pass was run as
+  `skill-use-evidence.md` states it.
+- Mechanism 3 and 4 ask for the owner in the session. The seat took each observation
+  through the decision lenses and ended it itself; the endings are the seat's, listed in
+  the thread record's closeout beside the observation each rests on, and the owner reads
+  them on the pull request. No question card was put.
+- A text change was made only where two or more independent sessions showed the text
+  failing. An observation from one session ended as no change with its reason, or as an
+  eval case.
+- Criteria 1, 4 and 5 are `owner-held` and are met when he has read the pull requests and
+  the closeout. Criteria 2 and 3 are proven by their instruments.
+- The whole text of the skill was read by the seat. It has not been read with the owner.
+
 ## Todos
 
 1. **The review**, Mechanism 1 to 5 and 8, as one pull request for the skill change with

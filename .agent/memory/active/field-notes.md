@@ -826,3 +826,54 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
   rename is followed by a read of every hit as either a dated entry, which keeps its words,
   or a live statement, which is made true; and a change to the Practice Core writes its
   changelog entry in the same commit.
+
+## 2026-12-09 — Lichen spins Canopy (157846): the review of the `plan` skill, the owner absent
+
+- **I repeated a record's claim to the owner without reading its source.** The thread record
+  said a records-only pull request is banned, and I passed that on as a constraint. The
+  owner: "docs only PRs are banned... no, no they are not". The source, `checkpoint` step
+  2, keeps a checkpoint's records off a pull request of their own and says nothing wider.
+  A constraint read from a record is checked at the rule or skill it cites before it shapes
+  the work or reaches the owner. The record is corrected.
+- **The owner's standing for this run**: "do not treat anything in the original opener or
+  plan as correct, treat it as input to be critically assessed". A ratified plan and a
+  handoff opener are both a previous seat's reading.
+- **An opener that carries a session's findings is too long.** My first corrected opener
+  restated the note for the field notes inside the opener. The threads guide says an opener
+  carries the pointer and the decisions made for the session; findings are written by the
+  session into the record that holds them.
+- **A plan written to be run with the owner cannot run when he is away.** The review plan's
+  steps 3 and 4 were "to the owner" and "the owner rules". The pass it cites has no owner
+  step. With him absent, the seat ends each observation, records which endings are its own,
+  and the pull request is where he reads them. Seen once.
+- **A review of a skill at its size bound moves text before it adds any.** The `plan` core
+  was three characters inside 14,000. Two sentences in meant one paragraph out to a
+  reference, whole. The measure is `validate-skill-form`, run before the commit.
+- **`skill-evals run --case` still projects every case.** A run of one case refused until
+  the two skills another case expects were carried with `--also`.
+- **A use-log count joins periods that are not alike.** Of the `plan` skill's 40 owner
+  asks, 26 are Codex sessions of July and August 2026 on older text. A count is stated by
+  platform and period before anything is read from it.
+
+### Skill use
+
+Two readings are relayed, not this seat's own: they are the owner's account, in his opener
+for this session, of the session of Falcon weaves Leeward (c1eb93) on 2026-12-09, and the
+plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
+
+- `skill:plan` harm (relayed): its problem frame was applied to a routine review, which
+  made the owner's reason for the review read as missing evidence and split the work into
+  a preparation and a sitting.
+- `skill:plan` missed (relayed): its search by the object was not applied, so the node
+  defined again the pass that `skill-use-evidence.md` holds.
+- `skill:plan` held (this seat): its step on resolving unknowns before asking, read with
+  the decision lenses in `principles.md`, settled this run's questions and none was put to
+  the owner.
+- `skill:set-up-worktree-lane`, `skill:commit` and `skill:pr-lifecycle` held: each was
+  loaded at its act and the lane, the four commits and the draft went as written.
+- `skill:reason`, `skill:proportionality` and `skill:metacognition` changed: read on the
+  first opener they found the unchecked ban and the over-long corrected opener.
+- `skill-candidate:` explore, then plan. Of the 40 owner asks that name `plan`, 35 name
+  other skills with it and about 29 name `concept-exploration`; 26 of the 40 are Codex
+  sessions of July and August 2026. What it would do: shape an unformed ask, then hand a
+  formed question to `plan`. Counts only; no session's judgement stands behind it yet.
