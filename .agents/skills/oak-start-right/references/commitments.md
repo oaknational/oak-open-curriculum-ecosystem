@@ -78,7 +78,8 @@ artefact whose size matches the work:
   touched thread record naming goal, scope, validation, and lifecycle
   touch points.
 - **Multi-session, architectural, Practice, cross-workspace, or high-risk
-  work**: use an executable repo plan in `current/` or `active/`.
+  work**: use a plan node in the plan estate (`.agent/plans/`, authored with the `plan`
+  skill).
 
 This is a work-shape declaration, not a repo plan file for every edit.
 It operationalises PDR-026 without turning small fixes into plan theatre.

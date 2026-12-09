@@ -158,7 +158,8 @@ artefact:
   thread record, naming goal, scope, validation, and lifecycle touch
   points;
 - multi-session, architectural, Practice, cross-workspace, or high-risk
-  work uses an executable repo plan in `current/` or `active/`.
+  work uses a plan node in the plan estate (`.agent/plans/`, authored with the `plan`
+  skill).
 
 Do not force a repo plan file for every small edit. The requirement is
 that the work shape and validation path are visible before mutation.
@@ -196,7 +197,8 @@ Invoke sub-agent reviewers per the `invoke-code-experts` rule after making chang
 
 ## Process
 
-**Do not assume you know the initial step.** Discuss with the user first.
+**Do not assume you know the initial step.** Where it is unclear, settle it with the user
+first (the core's Apply and Report, step 3).
 
 ## Quality Gates
 

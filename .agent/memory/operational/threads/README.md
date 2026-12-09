@@ -145,13 +145,13 @@ session-specific signal); the checklist handles the rest.
 The preferred opener is a pointer, not a state dump:
 
 ```text
-$oak-start-right-team continue <thread-slug> from
+$oak-start-right continue <thread-slug> from
 .agent/memory/operational/threads/<thread-slug>.next-session.md.
 Treat this opener as a hypothesis until live grounding confirms it.
 ```
 
-`start-right-team` serves a solo session too; high-risk work uses
-`start-right-thorough`. The continuation record owns current facts; the skill owns
+`start-right` serves a solo session and a team; high-risk work adds its
+`references/thorough.md`. The continuation record owns current facts; the skill owns
 the routing behaviour. Keep volatile state, live commit ids, branch state, next
 safe step, and team expectation in the record rather than copying them into a
 chat opener or permanent skill text.
@@ -219,8 +219,8 @@ are next touched — not a mass rewrite.)
 4. Any source surfaces the landing target names (napkin entries,
    pattern files, existing PDRs). Follow the explicit links.
 5. Foundation directives: `principles.md`, `testing-strategy.md`,
-   `schema-first-execution.md`, `metacognition.md`,
-   `orientation.md`.
+   `schema-first-execution.md`, `orientation.md`; and the
+   `metacognition` skill, which holds the text that directive held.
 6. If the plan references
    [`../../../plans/templates/components/session-discipline.md`](../../../plans/templates/components/session-discipline.md),
    read it — it defines the session-count / checkpoint /
@@ -250,7 +250,7 @@ are next touched — not a mass rewrite.)
 
 ### At session close
 
-- Run `/session-handoff` per its command spec.
+- Run the `checkpoint` skill, which runs the session handoff.
 - Refresh the thread record (landing outcome, identity row's
   `last_session`, next-session preconditions).
 - Delete the thread record's `Landing target` block only when all

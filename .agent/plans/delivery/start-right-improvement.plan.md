@@ -20,7 +20,7 @@ tickets: []
 depends_on:
   - plan: skills-within-the-standard
     kind: beneficial
-last_updated: 2026-12-08
+last_updated: 2026-12-09
 ---
 
 # start-right delivers its own reading order
@@ -100,7 +100,7 @@ because the evidence on delivery is one session on one platform.
 | May a small solo task take a shorter start? | Strict, everywhere (2): the core forbids a smaller subset, and a second tier is invented optionality. Would it be simpler if the system changed (4): the start is long because of what it points at. | One reading order for every start. Its cost is cut by making what it names deliverable, not by a short form. | The owner saying a start is still too long once nothing is refused. |
 | How is a skipped read made visible? | Architectural excellence (1) and lens 4: a read delivered by the platform needs no report; a report was the thing that failed. | No fixed report form. The core's `@` lines are the mechanism; the brief report names only what could not be delivered. | A session record in which the skill was invoked and `principles.md` was neither attached nor read. |
 | Which statement about asking first stands? | Could it be simpler (3), with `user-collaboration.md`: "keep simple requests simple", and Ends Before Means for work that is not simple. | The conditional one. Fixed as an error. | An owner word that every first step is discussed. |
-| Which parts of the two large indexes does a start read? | Lens 4: neither index should need parts. | The pattern index is read at the moment the core already names, so its line stops being an attach-at-start path. The continuity index is brought inside its own limit before the skill is changed, so the core needs no interim clause. | The continuity index inside its limit and still refused. |
+| Which parts of the two large indexes does a start read? | Lens 4: neither index should need parts. | The pattern index is read at the moment the core already names, so its line stops being an attach-at-start path. The consolidation pass on the continuity index runs before the skill is changed. If the index then attaches, the core needs no clause for it; if it is still refused, the core tells a start to read it end to end in bounded reads (Mechanism, 2). | The continuity index inside its limit and still refused. |
 | How many real starts are read before this node closes? | Lens 4: the `checkpoint` skill already reads each session's skill use at its close. | One: the first start after the change merges. No series is waited for; a refused or skipped read at any later start is reported by that session and reopens the question. | Two later starts reporting a refusal or a skipped read. |
 
 Options kept in view and not taken: doing nothing (the pattern index line and the ambiguous
@@ -178,13 +178,18 @@ start is found where delivery failed.
 
 In this order. Each pull request has the default budget of two review rounds.
 
-1. **The consolidation pass.** The continuity index inside its limit and the field notes
-   rotated, with whatever those two hand to permanent homes. Its size is not estimated here: the seat reads
-   every entry first-hand before stating one.
+1. **The consolidation pass.** The continuity index's finished history in its permanent
+   homes and the field notes rotated, with whatever those two hand on. It is complete as
+   Mechanism 1 says, not at a character count. Its size is not estimated here: the seat
+   reads every entry first-hand before stating one.
 2. **The skill change.** The pattern index line, the report by exception, the assertion, the
    regenerated adapters and the retained result. The core is at 13,994 of 14,000 characters,
    so each addition replaces text. About two hours for one seat and one eval run of three,
    about 1.10 US dollars.
+
+Amended 2026-12-09, with no change of scope: the fourth decision row and the first todo said
+the continuity index is brought inside its limit, which the mechanism does not promise. Both
+now say what Mechanism 1 and 2 say.
 
 ## Out of scope
 

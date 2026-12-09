@@ -35,6 +35,9 @@ update continuity surfaces; close claims. A merged branch whose tip is a
 proven ancestor of the default branch is deleted as the bot with
 `merge-bot retire`, with read-back and no ask, never `git push --delete`;
 the owner's authorisation gates only a deletion outside that proven class.
+Remove the worktree first: `retire` refuses a branch that a worktree still holds
+and names the worktree to remove, and it deletes the local branch with the
+remote one.
 
 **A follow-up pointer named at lane close is mirrored into a TRACKED home
 before the lane closes** — the owning plan node's dispositions table, or the

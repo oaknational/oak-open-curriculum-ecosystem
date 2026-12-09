@@ -257,6 +257,7 @@ merge_class: index-narrative-tables
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
 | `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-08 |
+| `Falcon weaves Leeward` | `claude-code` | `claude-fable-5-2` | `c1eb93` | skills-lane implementer, solo; the same conversation as Crucible rides Firelight, continued under the name the identity command gave on 2026-12-09 | 2026-12-09 | 2026-12-09 |
 
 ## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
 
@@ -848,18 +849,37 @@ What is live on this lane:
 
 ### Not done, and whose it is
 
-- **The review of the `plan` skill with the owner.** He asked for it after the plan and then
-  closed the session. The seat's observations from using the skill are in the field notes
-  under 2026-12-08. Nobody is assigned; it is his to call.
+- **The review of the `plan` skill with the owner.** Planned in
+  `.agent/plans/delivery/plan-skill-review.plan.md`, ratified by him on 2026-12-09. Its
+  first todo, the evidence and the verdicts, is not started and nobody is assigned. The seat's observations from using the skill are in the field notes under 2026-12-08.
 - **`principles.md` is over its own size limit.** Its curation is the lane the owner named on
   2026-09-09. Nobody is assigned.
-- **The review-cost ledger's row for 1207** records one round. It is surveyed again by the
-  next checkpoint that touches it.
 
 ### What the next seat should not take as fact
 
 - That the platform attaches every file under some known size. One session showed
   `principles.md` attached at about 42,000 characters and the continuity index refused at
   about 71,000. The limit itself is not known.
-- That `merge-bot retire` works after a merge. It exited 1 for 1205 and its message was not
-  captured; the remote branch was already gone.
+- That an exit of 1 from `merge-bot retire` means the tool is broken. After 1207 merged it
+  refused because the lane's worktree still held the branch, and its message named the
+  worktree. Removing the worktree first is the order, and phase 8 of `pr-lifecycle` now says
+  so. Its exit of 1 after 1205 was not captured and is not explained.
+
+## 2026-12-09 (Falcon weaves Leeward, c1eb93)
+
+The owner asked for three things: the small faults in documents on the default branch
+corrected, a view on whether the `retire` order needed writing down, and a plan for the
+review of the `plan` skill. One pull request, on the branch `docs/plan-skill-review-plan`,
+carries all three.
+
+- **Corrected as errors, each its own commit.** Two lines of the `start-right` plan that
+  promised the continuity index inside its limit, where its mechanism does not. The thorough
+  reference's unconditional "discuss with the user first", and the retired plan directories
+  it and the commitments reference named. Skill names and a directive file that no longer
+  exist, in the threads guide, the field notes header and two plan template components. The
+  templates guide's pointer to a clause of the plan skill.
+- **Phase 8 of `pr-lifecycle` states that the worktree is removed before `retire`.**
+- **The review's plan is ratified** (his question-card answer, "Ratify as written"). It asks for an evidence pass by one seat, one sitting
+  with the owner, and one pull request to his rulings.
+- **Seen and left for the improvement session.** The field notes header says to rotate over
+  about 400 lines and `graduate` step 6 says over about 500.
