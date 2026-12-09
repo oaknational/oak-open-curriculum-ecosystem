@@ -20,8 +20,10 @@ merge_class: index-narrative-tables
   `operating-procedure-skills.md` are moved on pull request 1183, open, with one review finding
   cured. Its merge door was stopped at the owner's stop word on 2026-12-03 and is re-armed by
   the door command in `pr-lifecycle`. This checkpoint's records ride that pull request as their
-  own commit, because the Oak remote has no coordination branch and a records-only pull
-  request is banned (`session-handoff` step 2).
+  own commit, because the Oak remote has no coordination branch and `checkpoint` step 2
+  keeps a checkpoint's records off a pull request of their own. That step covers checkpoint
+  records only: a pull request that changes only documents is ordinary work here (the owner,
+  2026-12-09).
 - How the next work is chosen. The owner, twice on 2026-12-03: "we absolutely want to improve
   the skills, we do not want to fall into the habit of machinery and ceremony over creating
   value". The seat had been working down the list this record carried. The seat's reading of
@@ -258,6 +260,7 @@ merge_class: index-narrative-tables
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
 | `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-08 |
 | `Falcon weaves Leeward` | `claude-code` | `claude-fable-5-2` | `c1eb93` | skills-lane implementer, solo; the same conversation as Crucible rides Firelight, continued under the name the identity command gave on 2026-12-09 | 2026-12-09 | 2026-12-09 |
+| `Lichen spins Canopy` | `claude-code` | `claude-fable-5-2` | `157846` | skills-lane implementer, solo, the owner absent; ran the review of the `plan` skill | 2026-12-09 | 2026-12-09 |
 
 ## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
 
