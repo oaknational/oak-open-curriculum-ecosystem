@@ -119,6 +119,7 @@ The pull request has the default budget of two review rounds.
   whether a session reads a repository file outside the skill.
 - **Optionality.** The node decides how the review is run and leaves what it concludes to
   the sitting. One item goes to the sitting with the seat's verdict: `plan-node-schema.md`
-  and `impact-areas.md` read "Status: sketch" while the validator enforces both, so the
-  status lines are stale and his word makes them ratified. The node does not depend on
+  and `impact-areas.md` read "Status: sketch", while the validator enforces the frontmatter
+  contract the first states and reads the second's table. The verdict offered is that both
+  be ratified; whether they are is his decision. The node does not depend on
   `start-right-improvement`: the two change different skills and either may run first.

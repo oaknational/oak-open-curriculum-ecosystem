@@ -18,7 +18,7 @@ touch points:
    - bounded non-trivial work: simple plan in chat or the touched thread
      record, naming goal, scope, validation, and lifecycle touch points;
    - multi-session, architectural, Practice, cross-workspace, or high-risk
-     work: executable repo plan in `current/` or `active/`.
+     work: a plan node in the plan estate (`.agent/plans/`).
 3. **Pre-edit coordination** — register active areas and leave an
    observable artefact proving the registry was consulted.
 4. **During work** — append to the shared communication log or a decision
