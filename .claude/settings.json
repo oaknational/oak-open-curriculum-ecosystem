@@ -241,6 +241,7 @@
     "posthog@claude-plugins-official": true,
     "vercel@claude-plugins-official": true,
     "elastic@anthropic-plugin-directory": true,
-    "sentry-cli@anthropic-plugin-directory": true
+    "sentry-cli@anthropic-plugin-directory": true,
+    "github@claude-plugins-official": true
   }
 }
