@@ -187,9 +187,8 @@ In this order. Each pull request has the default budget of two review rounds.
    so each addition replaces text. About two hours for one seat and one eval run of three,
    about 1.10 US dollars.
 
-Amended 2026-12-09, with no change of scope: the fourth decision row and the first todo said
-the continuity index is brought inside its limit, which the mechanism does not promise. Both
-now say what Mechanism 1 and 2 say.
+Amended 2026-12-09, scope unchanged: the fourth decision row and the first todo restate
+Mechanism 1 and 2.
 
 ## Out of scope
 

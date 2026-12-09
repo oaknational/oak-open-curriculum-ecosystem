@@ -2,7 +2,7 @@
 id: plan-skill-review
 node_type: delivery
 name: "The plan skill reviewed with the owner"
-overview: "The owner and one seat read the evidence of how the plan skill is used, he rules on what it should ask of a plan and its author, and one pull request changes the skill to his rulings."
+overview: "The periodic review of the plan skill: one session reads the evidence of how the skill is used, the owner rules on what it asks of a plan and its author, and one pull request changes the skill to his rulings."
 status: ratified
 ratified_by: "Jim Cresswell"
 ratified_date: 2026-12-09
@@ -20,106 +20,105 @@ last_updated: 2026-12-09
 
 # The plan skill reviewed with the owner
 
-The owner, 2026-12-08, after ratifying a node written with the skill, asked for a review of
-the `plan` skill with him. On 2026-12-09: "please plan the plan skill review". His standing
-word for the skills lane, 2026-12-05: "improvements should be kept until the improvement
-session, errors and bugs should be fixed as found". The seat reads this review as the
-improvement session for the `plan` skill, and he ratified the node with that reading in it.
+The owner, 2026-12-09: "all skills undergo periodic review. The Practice is always
+learning", and "please plan the plan skill review". This node is that review for the `plan`
+skill. It is the skill's improvement session, in his words for the skills lane of
+2026-12-05: "improvements should be kept until the improvement session, errors and bugs
+should be fixed as found".
 
 ## Goal
 
-The `plan` skill tells a plan's author what the owner wants a plan's author told, by his own
+The `plan` skill tells a plan's author what the owner wants a plan's author told, by his
 rulings on its text and on the evidence of its use.
 
-## The problem
+## What the review reads
 
-**The gap.** The owner asked for the review and his reasons are not on record: he closed
-the session after asking. They are the first thing the sitting hears, and this node does
-not guess them.
+A periodic review reads a skill whole against how it has been used since it was last read,
+and keeps, changes or removes each part on the owner's ruling.
 
-**Who it harms.** The owner, who receives the plans. A seat, which pays for the reads and
-for a draft that is sent back.
+**The text.** The core (`.agent/skills/planning/plan/SKILL-CANONICAL.md`) and its seven
+references.
 
-**What one use showed.** One seat wrote one delivery node with the skill on 2026-12-08 and
-recorded what it met in `.agent/memory/active/field-notes.md` under that date: one bullet
-on what helped and nine on what did not. They are one use, and observations. Among them:
-about 50,000 characters of required reading for a one-page node; no template section for
-the problem frame the skill asks for; a rule for decisions awaited from the owner and no
-place for them; nothing for work done with the owner present. In the same use the first
-draft put five decisions to the owner that the decision lenses settle, with the design-gate
-reference read beforehand.
+**The evidence of use.**
 
-**Not known.** Whether those observations recur in other seats' uses. Whether the five eval
-cases separate a session with the skill from one without on text that matters to him.
+- The use log: `agent-tools skill-use report --skill plan`.
+- The retained eval results under `.agent/skills/planning/plan/evals/results/`: nine case
+  runs of the five cases, and five trigger runs.
+- The field notes of one seat that wrote one delivery node with the skill on 2026-12-08
+  (`.agent/memory/active/field-notes.md`, under that date): one bullet on what helped and
+  nine on what it met. Among them: about 50,000 characters of required reading for a
+  one-page node; the problem frame the skill asks for and the template's sections; where a
+  decision awaited from the owner is written; work done with the owner present. That seat's
+  first draft put five decisions to the owner that the decision lenses settle.
+
+**The questions the evidence answers.** Which of that seat's observations other seats' uses
+repeat. Which assertions of the five cases separate a session with the skill from one
+without.
 
 ## User groups and value
 
-- **The owner.** The skill's whole text has been in front of him once, and it says what he
+- **The owner.** The skill's whole text has been in front of him, and it says what he
   ruled.
-- **A seat authoring a plan.** It follows text the owner has ruled on, not one seat's
-  reading of past incidents.
+- **A seat authoring a plan.** It follows text the owner has ruled on.
 
 ## Mechanism
 
-1. **The seat gathers the evidence before the sitting, and changes nothing but errors.**
-   Three sources, read first-hand: the use log, by `agent-tools skill-use report --skill
-   plan`; the nine retained case results under `.agent/skills/planning/plan/evals/results/`
-   (five more folders hold trigger runs only), read for which assertions separate the arms;
-   and the field-notes entry above. An error found on the way is fixed as its own commit.
+One session, in this order.
+
+1. **The seat reads the evidence.** Each source first-hand. An error found is fixed as its
+   own commit; each observation goes forward to step 2.
 2. **The seat takes each observation through the decision lenses in `principles.md`.** One
-   the lenses settle goes to the sitting as a verdict he can overturn. One that is his to
+   the lenses settle goes to the owner as a verdict he can overturn. One that is his to
    decide goes as a question card.
-3. **The sitting is one session with the owner.** It opens with what prompted his request.
-   He rules on the observations and adds what the evidence missed. His words are recorded
-   verbatim in this node under a dated heading, and the node is amended to them.
+3. **The owner rules.** He rules on the verdicts and the cards, and adds what he sees in
+   the text and the evidence. His words are recorded verbatim in this node under a dated
+   heading.
 4. **One pull request changes the skill to his rulings**, with the templates and the schema
-   where a ruling names them. The core has under ten characters of headroom below its limit, so
-   an added sentence displaces one. Each eval case whose text changed is run again.
+   where a ruling names them. The core is within ten characters of its limit, so an added
+   sentence displaces one. Each eval case whose text changed is run again.
 
 ## Acceptance criteria (each with a proof)
 
-1. **Every change to what the skill says traces to a ruling of the sitting.** Proof,
+1. **Every change to what the skill says traces to a ruling of the session.** Proof,
    `owner-held`: the pull request's description lists each change beside the owner's words
    that asked for it, and he reads the diff before it goes to the merge door.
 2. **The skill is inside the standard's size limits after the change.** Proof, `repo-safe`:
-   `validate-skill-form`, in `repo-validators:check`, run at the push hook and in CI. That
-   check does not show that a case was run again on the changed text; the pull request's
-   description names each new result folder, and the seat says there which failed
-   assertions the answers bear out.
-3. **The plan corpus validates.** Proof, `repo-safe`: `validate-plan-corpus`, in the same
-   check.
+   `validate-skill-form`, in `repo-validators:check`, run at the push hook and in CI.
+3. **Each case whose text changed has a result on the changed text.** Proof, `owner-held`:
+   the pull request's description names each new result folder and, for each assertion
+   that failed by majority, whether the answer bears the failure out.
+4. **The plan corpus validates.** Proof, `repo-safe`: `validate-plan-corpus`, in
+   `repo-validators:check`.
 
 ## Todos
 
-The pull request has the default budget of two review rounds.
+One session and one pull request, with the default budget of two review rounds.
 
-1. **The evidence and the verdicts.** One seat, before the sitting.
-2. **The sitting, then the skill change.** One pull request, which also carries any error
-   commits of todo 1. Its size is set by the rulings and is not estimated here.
+1. **The evidence and the verdicts** (Mechanism 1 and 2).
+2. **The rulings and the skill change** (Mechanism 3 and 4). The pull request carries the
+   error commits of todo 1. Its size is set by the rulings.
 
 ## Out of scope
 
-- **The other skills.** What the review teaches about method goes to the field notes.
-- **The validator's code**, unless a ruling names it.
-- **Rewording for its own sake.** Text the owner does not rule on stays as written.
-- **How Codex delivers the skill's text.** The use log counts Codex sessions that used the
-  skill; what its adapter hands a session has not been observed.
-- **An audit of the plan nodes already written.** No ruling is waiting on one.
+- **The other skills.** Each has its own periodic review; what this one teaches about
+  method goes to the field notes.
+- **The validator's code and the plan nodes already written**, which change at a ruling
+  that names them.
+- **Codex delivery.** The use log counts Codex sessions that used the skill; what the
+  Codex adapter hands a session is `skills-within-the-standard`'s open criterion.
 
 ## First-principles check
 
-- **Shape.** What the owner wants from a plan is not eval-shaped and is not in the
-  repository. The sitting is the instrument, and criterion 1 is `owner-held` for that
-  reason.
+- **Shape.** What the owner wants a plan's author told is held by the owner. The session
+  with him is the instrument, and criteria 1 and 3 are `owner-held` for that reason.
 - **Landing path.** The skill's files are read by `skills:check`, `portability:check` and
   `validate-skill-form`; the adapters are regenerated with `pnpm skills:generate`.
 - **Literals.** `agent-tools skill-use report --skill plan`, `validate-skill-form` and
   `validate-plan-corpus` were run in this repository on 2026-12-09. The eval runner gives a
-  case an empty workspace (`agent-tools/src/skill-evals/project.ts`), so no case shows
-  whether a session reads a repository file outside the skill.
-- **Optionality.** The node decides how the review is run and leaves what it concludes to
-  the sitting. One item goes to the sitting with the seat's verdict: `plan-node-schema.md`
-  and `impact-areas.md` read "Status: sketch", while the validator enforces the frontmatter
+  case an empty workspace (`agent-tools/src/skill-evals/project.ts`): a case grades what a
+  session says, and reads only the skill's own files.
+- **Optionality.** The node fixes how the review runs; its conclusions are the owner's
+  rulings. One item goes to him with the seat's verdict: `plan-node-schema.md` and
+  `impact-areas.md` read "Status: sketch" while the validator enforces the frontmatter
   contract the first states and reads the second's table. The verdict offered is that both
-  be ratified; whether they are is his decision. The node does not depend on
-  `start-right-improvement`: the two change different skills and either may run first.
+  be ratified, and the decision is his.
