@@ -3,7 +3,13 @@ id: plan-skill-review
 node_type: delivery
 name: "The plan skill reviewed with the owner"
 overview: "The review of the plan skill against its recorded use, with the owner ruling on each ending, and a draft runbook for reviewing a skill with the owner, written from this run and evaluated."
-status: sketch
+status: ratified
+ratified_by: "Jim Cresswell"
+ratified_date: 2026-12-09
+ratified_where: >-
+  In session with the seat that wrote the node (Falcon weaves Leeward,
+  c1eb93), 2026-12-09, by question card on draft pull request 1209: asked
+  "Do you ratify this version?", he chose "Ratify and land".
 serves: planning-and-intent-estate
 impact_areas:
   - practice-and-estate

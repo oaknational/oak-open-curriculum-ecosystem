@@ -881,8 +881,7 @@ carries all three.
 - **Phase 8 of `pr-lifecycle` states that the worktree is removed before `retire`.**
 - **The review's plan** runs the pass of `.agent/skills/references/skill-use-evidence.md`
   for the one skill, with the owner ruling on each ending, and drafts and evaluates a
-  runbook for reviewing a skill with the owner (his word of 2026-12-09). It was ratified by
-  question card on pull request 1208 and returned to sketch the same day when the runbook
-  was added to its outputs.
+  runbook for reviewing a skill with the owner (his word of 2026-12-09). He ratified it
+  in this form by question card on pull request 1209 ("Ratify and land").
 - **Seen and left for the improvement session.** The field notes header says to rotate over
   about 400 lines and `graduate` step 6 says over about 500.
