@@ -25,7 +25,7 @@ Read the file for the point you are at, in full, before acting.
 
 | Read | When |
 | --- | --- |
-| [`references/design-gate.md`](../../../.agent/skills/planning/plan/references/design-gate.md) | Before putting a question or options to the owner (Before Writing, step 1). Also before rewriting a plan stack that has drifted from the implementation |
+| [`references/design-gate.md`](../../../.agent/skills/planning/plan/references/design-gate.md) | Before putting a question or options to the owner (Before Writing, steps 1 and 5), and when "plan X" spans altitudes. Also before rewriting a plan stack that has drifted from the implementation |
 | [`references/frontmatter.md`](../../../.agent/skills/planning/plan/references/frontmatter.md) | When filling the node's frontmatter, or listing a node's delivery plans. Also when the plan awaits a decision from the owner |
 | [`references/data-pages-rulings.md`](../../../.agent/skills/planning/plan/references/data-pages-rulings.md) | When the deliverable is data; when the plan amends a permanent page or a criterion names one; when an owner ruling or a boundary move lands on a node already authored |
 | [`references/vendor-shape.md`](../../../.agent/skills/planning/plan/references/vendor-shape.md) | Before committing a plan that integrates with a vendor. Also when an ADR names commands or argv shapes, and when a third signal fires against the solution's shape |
@@ -66,10 +66,8 @@ definition only at a consequential gap.
    When "plan X" spans **altitudes** — the downstream product/strategy
    vs synthesising our own plan estate; future strategy vs immediate
    executable work — surface the altitude fork (or state the
-   lighter/immediate verdict) BEFORE drafting; never default to the
-   heavier altitude, and never bake an open decision in as a
-   load-bearing thesis. A reviewer can validate a plan's facts but
-   cannot catch a wrong altitude — the frame is the owner's to set.
+   lighter/immediate verdict) BEFORE drafting, as
+   `references/design-gate.md` says.
 
    **Frame the problem, not the solution.** Before choosing a structure,
    state the problem as gap + who it harms + mechanism (your causal
@@ -90,11 +88,18 @@ definition only at a consequential gap.
    - `.agent/plans/templates/README.md` (one template per node type)
    - `.agent/plans/impact-areas.md` (the closed registry)
 
-4. Resolve discoverable unknowns before asking the owner. Search the
-   repo, relevant plans, ADRs/PDRs, vendor docs or CLIs, and existing
-   code first. Ask specific questions only for owner-only decisions or
-   genuinely undiscoverable intent. Do not guess scope, intent, or
-   acceptance criteria.
+4. Search by the object before the design starts. List the plan directory
+   and read the names, then search the plans, the decision records, the
+   skills with their references and the rules for the node's central noun,
+   not for the words the author would have used for the idea. A ratified
+   node, an accepted record or a procedure a skill holds on the same subject
+   is read first; the node cites it and adds only what it lacks.
+
+5. Resolve discoverable unknowns before asking the owner. Search the
+   repo, vendor docs or CLIs, and existing code first. Take each question
+   that remains through the decision lenses, as
+   `references/design-gate.md` says, and ask only what they leave open or
+   is the owner's alone. Do not guess scope, intent, or acceptance criteria.
 
 ## Choose the Node Type First
 
@@ -234,13 +239,6 @@ the definite-sequence shape), remain legitimate. A step that needs an
 obligation not yet returned from a specification handoff is sequenced
 after the return; when that handoff's work is carried by a plan node of
 its own, the dependency is a `blocking` `depends_on` edge on it.
-
-### Search By The Object Before Claiming New Ground
-
-Before a node says nothing covers its ground, list the plan directory and read the names, and
-search the plans and the decision records for the node's central noun, not for the words the
-author would have used for the idea. Ratified nodes and accepted records on the same subject
-are read before the design starts.
 
 ## First Question
 
