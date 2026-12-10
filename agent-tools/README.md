@@ -604,7 +604,7 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   working directory, once per arm, so both arms find the same files (observed on the runner on 2026-12-10)
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
-- `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked),
+- `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused),
   `--ablation with-without|none`, `--runs <n>`, `--max-cost-usd <usd>` (the runner's ceiling; a run cut by it is
   recorded PARTIAL), `--judge-model <m>`, `--model <m>`, `--max-turns <n>`, `--trigger-max-turns <n>`,
   `--timeout-seconds <n>`, `--keep-plugin`, `--json`

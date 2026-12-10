@@ -527,4 +527,16 @@ describe('runSkillEvals with workspace files', () => {
     expect(h.runs).toHaveLength(1);
     expect(h.runs[0]?.args).not.toContain('--scaffold');
   });
+
+  it.each(['all', 'cases', 'triggers'] as const)(
+    'refuses a --case glob that would make the %s run reach the other kind of case, and runs nothing',
+    (suite) => {
+      const h = harness();
+      const error = unwrapErr(runSkillEvals({ ...options, suite, caseGlob: '*' }, h.seams));
+      expect(error.message).toContain("--case '*'");
+      expect(error.message).toContain('case-01');
+      expect(error.message).toContain('trigger-');
+      expect(h.runs).toEqual([]);
+    },
+  );
 });

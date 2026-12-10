@@ -11,7 +11,9 @@ import type { SuiteName } from './suite.js';
  * @remarks
  * A `--case` glob narrows within each suite; a suite it leaves empty is not
  * invoked; a selection that reaches nothing is a refusal, never a silent
- * success.
+ * success. The runner is given the glob as written, once per suite, so a glob
+ * that matches both kinds of case is refused: each run would otherwise reach
+ * the other kind under the wrong ablation and without its scaffold.
  *
  * @packageDocumentation
  */
@@ -48,6 +50,30 @@ function matchesGlob(name: string, glob: string): boolean {
   return new RegExp(`^${pattern}$`, 'u').test(name);
 }
 
+/** The prefix of the projected names each suite owns. */
+const KIND_PREFIX: Readonly<Record<SuiteName, string>> = { cases: 'case-', triggers: 'trigger-' };
+
+/** The names the glob reaches, all of them without one; the refusal when a glob reaches both kinds of case. */
+function matchedNames(
+  names: readonly string[],
+  glob: string | undefined,
+): Result<readonly string[], Error> {
+  if (glob === undefined) {
+    return ok(names);
+  }
+  const matched = names.filter((name) => matchesGlob(name, glob));
+  const aCase = matched.find((name) => name.startsWith(KIND_PREFIX.cases));
+  const aTrigger = matched.find((name) => name.startsWith(KIND_PREFIX.triggers));
+  if (aCase !== undefined && aTrigger !== undefined) {
+    return err(
+      new Error(
+        `--case '${glob}' matches both ${aCase} and ${aTrigger}; the runner is given one glob per run, so each run would reach the other kind of case under the wrong settings. Narrow it to 'case-*' or 'trigger-*' names`,
+      ),
+    );
+  }
+  return ok(matched);
+}
+
 /** The suites to invoke and the cases each is asked for, or the refusal when nothing would run. */
 export function planSuites(
   input: PlanInput,
@@ -60,15 +86,14 @@ export function planSuites(
   }
   const wanted: readonly SuiteName[] =
     input.suite === 'all' ? ['cases', 'triggers'] : [input.suite];
-  const names = projectedCaseNames(loaded.projection);
+  const matched = matchedNames(projectedCaseNames(loaded.projection), input.caseGlob);
+  if (!matched.ok) {
+    return matched;
+  }
   const scaffolded = new Set(scaffoldedCaseNames(loaded.projection));
   const planned = wanted
     .map((suite) => {
-      const cases = names.filter(
-        (name) =>
-          name.startsWith(suite === 'cases' ? 'case-' : 'trigger-') &&
-          (input.caseGlob === undefined || matchesGlob(name, input.caseGlob)),
-      );
+      const cases = matched.value.filter((name) => name.startsWith(KIND_PREFIX[suite]));
       return { suite, cases, scaffold: cases.some((name) => scaffolded.has(name)) };
     })
     .filter((plan) => plan.cases.length > 0);

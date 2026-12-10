@@ -7,6 +7,7 @@ import {
   skillFiredGrader,
   skillSilentGrader,
 } from './graders.js';
+import type { ProjectedFile } from './projected-file.js';
 import { skillRefusal } from './skill-refusal.js';
 import { hasWorkspace, scaffoldContextLines, workspaceFiles } from './workspace.js';
 
@@ -54,12 +55,7 @@ export interface ProjectionInput {
   readonly triggerMaxTurns: number;
 }
 
-/** One file of the projected suite, relative to the plugin root. */
-export interface ProjectedFile {
-  readonly path: string;
-  readonly content: string;
-  readonly executable: boolean;
-}
+export type { ProjectedFile } from './projected-file.js';
 
 const file = (path: string, content: string): ProjectedFile => ({
   path,

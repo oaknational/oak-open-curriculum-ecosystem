@@ -1,4 +1,5 @@
 import type { EvalCase } from './fixture.js';
+import type { ProjectedFile } from './projected-file.js';
 
 /**
  * The files a case places in the agent's working directory.
@@ -31,13 +32,6 @@ const SCAFFOLD_CONTENT = [
   '',
 ].join('\n');
 
-/** One projected workspace file, relative to the plugin root. */
-interface WorkspaceProjectedFile {
-  readonly path: string;
-  readonly content: string;
-  readonly executable: boolean;
-}
-
 /** Whether a case declares workspace files, so the runner must run its scaffold script. */
 export function hasWorkspace(evalCase: EvalCase): boolean {
   return evalCase.workspace !== undefined;
@@ -59,7 +53,7 @@ export function workspaceFiles(
   caseDir: string,
   name: string,
   evalCase: EvalCase,
-): readonly WorkspaceProjectedFile[] {
+): readonly ProjectedFile[] {
   if (evalCase.workspace === undefined) {
     return [];
   }
