@@ -129,7 +129,11 @@ miss, and cannot show effect. End each skill in exactly one of:
 - **A proposal to merge or retire it,** through the capability-landing procedure.
 - **No change, with the reason.**
 
-Run the evals of each skill the pass changed. An eval run is a paid run, governed by
+Run the evals of each skill the pass changed, and write down what is done about the results: keep
+the change, change it again, or restore the earlier text. The change is finished when both exist
+(`validation-strategy.md`, "Evals for Practice skills"). A case written for a change to the text
+runs on the earlier text first: it counts for the change once it has been seen failing there. An
+eval run is a paid run, governed by
 `.agent/rules/fleet-design-review-before-expensive-fleets.md`: a warrant, a measured estimate and
 tiers. Report what each run cost in the closeout.
 

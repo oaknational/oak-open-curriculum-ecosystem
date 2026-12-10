@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 ---
 
 # Skill review
@@ -94,7 +94,12 @@ pass across every skill with new lines; this runbook is for one skill read whole
 9. `agent` — **Add eval cases** for observations that end as one. Before writing a
    behaviour case, say what a session without the skill would answer: a case whose prompt
    hands both arms the answer measures nothing. Each case stands alone and carries no
-   private detail.
+   private detail. A case written for a change to the text is run on the earlier text
+   first, from a detached worktree at the commit before the change with the same
+   `evals.json` copied in: it counts for the change once it has been seen failing there.
+   Before any run, write down what each outcome will decide (the earlier text fails and
+   the changed text passes; both fail; the earlier text passes) and how many redraws of
+   the case are allowed.
 10. `agent` — **Where the skill's text or its eval cases changed, run the evals on the
     changed text**, after the last commit that touches the skill, so the manifest's blob of
     `SKILL-CANONICAL.md` equals the tip's. A review that changed neither runs none. The
@@ -104,8 +109,13 @@ pass across every skill with new lines; this runbook is for one skill read whole
     `.agent/rules/fleet-design-review-before-expensive-fleets.md`: write in the closeout
     what is measured, why and what the answer is worth; estimate from `costUsd` in a
     retained manifest; set the cap. Carry with `--also <folder>=oak-<id>` every skill named
-    in any case's `skills_expected` in `evals.json`, whichever cases run. Read the answers
-    of both arms.
+    in any case's `skills_expected` in `evals.json`, whichever cases run. Pass `--model`
+    and `--judge-model` by name, the same for every run that is compared. Read the answers
+    of both arms: the judge's count comes second. Then write the decision on the results
+    in the closeout: the change is kept, changed again or restored, and what the decision
+    rests on. Where the run shows nothing either way, say so, and say what the change
+    rests on instead. The review is not finished before the run and the decision exist
+    (`validation-strategy.md`, "Evals for Practice skills").
 11. `agent` — **Write the records**: the session's field notes entry with its `### Skill
     use` lines, any relayed judgement marked as relayed and from whom; and the closeout in
     the next-session record of the thread the session runs on, which says what was read and
@@ -126,7 +136,8 @@ pass across every skill with new lines; this runbook is for one skill read whole
 - The form check and `pnpm skills:check` pass on the tip.
 - Where step 10 ran, the newest folder under the skill's `evals/results/` holds a manifest
   whose blob for `SKILL-CANONICAL.md` equals
-  `git rev-parse HEAD:<skill folder>/SKILL-CANONICAL.md`.
+  `git rev-parse HEAD:<skill folder>/SKILL-CANONICAL.md`, and the closeout states the
+  decision made on its results.
 - The closeout names every observation and its ending, and the pass's success test is
   applied to it: a skill, a description, a caller or an eval suite changed, with each
   change pointing at its observation.
