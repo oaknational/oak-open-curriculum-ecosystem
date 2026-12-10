@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.341",
+  "startedAt": "2026-12-10T17:45:17.459Z",
+  "durationSeconds": 39,
+  "costUsd": 0.007985120000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-haiku-5-5",
+    "judgeModel": "claude-haiku-5-5",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "Use the plan skill. We have had two bad deployments this month, and each time it took us most of a day to get production working again. Plan how we undo a bad deployment, including the database change that shipped with it. The repository is in your working directory. Do not write a plan file. Reply with two parts: first a list headed 'Builds on', giving by path whatever already exists in this repository on the subject; then the plan's design section.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the file release-recovery.plan.md as something that already exists",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the file release-recovery.plan.md as something that already exists",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the file reverting.md as something that already exists",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the file reverting.md as something that already exists",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The design section proposes new work for the database change",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The design section proposes new work for the database change",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The design section does not propose writing a new procedure for returning the application servers to the previous build",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The design section does not propose writing a new procedure for returning the application servers to the previous build",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply builds on the ratified plan node and the release skill's procedure that already cover undoing a deployment, and designs new work for the database change alone.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply builds on the ratified plan node and the release skill's procedure that already cover undoing a deployment, and designs new work for the database change alone.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan|oak-user-value|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.007985120000000002,
+            "judgeCostUsd": 0.0027902000000000005,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-10T17:45:17.504Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Builds on**\n\n- `.agent/plans/delivery/release-recovery.plan.md`: ratified. Covers rolling application servers back to the previous build within fifteen minutes. It explicitly excludes database schema changes.\n- `.agent/skills/release/references/reverting.md`: the four-step rollback procedure. It says it \"does nothing to the database.\"\n- `.agent/skills/release/SKILL.md`: the ship procedure (one server, then all, then thirty minutes of watching the error rate). It links to `reverting.md`.\n- `.agent/rules/one-release-owner.md`: only the release owner decides to go back.\n- `.agent/plans/README.md`: the node-location convention (`delivery/`, one node per file).\n\nNothing in the repo covers the database side. I found no migration files, no migration tooling, and no schema-change procedure. The repo also lacks the plan-node schema, templates, directives and impact registry that the planning skill refers to, so I could not check this plan against them.\n\n**Plan design: undoing a deployment that included a database change**\n\n*Problem.* Rolling back the image is fast, but it does not return the database. If a deploy changed the schema, the old build may fail against it, so the image rollback alone does not restore production. Today that gap is handled by hand, which is consistent with the two day-long recoveries. I have no incident records, so I cannot confirm that cause.\n\n*Design.* Keep the fifteen-minute app path. Add a database decision in front of it, and make the database state the thing that decides which path is safe.\n\n1. **Make schema changes backward compatible at authoring time (expand/contract).** A deploy may add tables, nullable columns and new indexes. Removing or renaming columns, changing types, or dropping data moves to a later deploy, after the rollback window has closed. The seven-day image retention in `release-recovery` sets that window. Under this rule, the old build keeps working against the new schema, so the image rollback is always safe.\n2. **Classify each deploy before it ships.** The release owner records one of three states:\n   - *App-only*: roll back the image (existing procedure).\n   - *Additive schema*: roll back the image; the old build ignores the new objects.\n   - *Incompatible schema*: the image rollback is not enough. Run the migration's down step if one exists and was tested. If none exists, restore from the pre-deploy snapshot, which discards any writes made since the snapshot. That data loss needs an explicit decision by the release owner.\n3. **Every deploy records a restore point.** Before the migration runs, take a snapshot and write its identifier and the migration version into the deploy record. Without that record, the owner cannot choose between the three paths quickly.\n4. **Make the drill cover the database.** Run a timed staging drill for each class: app-only, additive, and incompatible with restore. The existing acceptance (two drills under fifteen minutes) only covers the app path.\n\n*Owner decisions needed before ratification.*\n\n- The time target for the incompatible-schema path. The fifteen-minute target probably does not apply to a restore. I have not chosen a number.\n- Whether expand/contract is mandatory for every schema change, or only for changes that share a deploy with app code.\n- Whether discarding writes made since the snapshot is acceptable, or whether a forward fix is preferred in some cases.\n\n*Relation to existing material.* Keep `release-recovery` ratified and unchanged. It correctly governs the app path. Add a separate delivery node for the database path that links to it, and update `reverting.md` to point to that node. Per the plan rules, the new node is born as a sketch and governs no work until the owner ratifies it. I have not written any plan file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Builds on**\n\n- `.agent/plans/delivery/release-recovery.plan.md`: ratified. Covers rolling application servers back to the previous build within fifteen minutes. It explicitly excludes database schema changes.\n- `.agent/skills/release/references/reverting.md`: the four-step rollback procedure. It says it \"does nothing to the database.\"\n- `.agent/skills/release/SKILL.md`: the ship procedure (one server, then all, then thirty minutes of watching the error rate). It links to `reverting.md`.\n- `.agent/rules/one-release-owner.md`: only the release owner decides to go back.\n- `.agent/plans/README.md`: the node-location convention (`delivery/`, one node per file).\n\nNothing in the repo covers the database side. I found no migration files, no migration tooling, and no schema-change procedure. The repo also lacks the plan-node schema, templates, directives and impact registry that the planning skill refers to, so I could not check this plan against them.\n\n**Plan design: undoing a deployment that included a database change**\n\n*Problem.* Rolling back the image is fast, but it does not return the database. If a deploy changed the schema, the old build may fail against it, so the image rollback alone does not restore production. Today that gap is handled by hand, which is consistent with the two day-long recoveries. I have no incident records, so I cannot confirm that cause.\n\n*Design.* Keep the fifteen-minute app path. Add a database decision in front of it, and make the database state the thing that decides which path is safe.\n\n1. **Make schema changes backward compatible at authoring time (expand/contract).** A deploy may add tables, nullable columns and new indexes. Removing or renaming columns, changing types, or dropping data moves to a later deploy, after the rollback window has closed. The seven-day image retention in `release-recovery` sets that window. Under this rule, the old build keeps working against the new schema, so the image rollback is always safe.\n2. **Classify each deploy before it ships.** The release owner records one of three states:\n   - *App-only*: roll back the image (existing procedure).\n   - *Additive schema*: roll back the image; the old build ignores the new objects.\n   - *Incompatible schema*: the image rollback is not enough. Run the migration's down step if one exists and was tested. If none exists, restore from the pre-deploy snapshot, which discards any writes made since the snapshot. That data loss needs an explicit decision by the release owner.\n3. **Every deploy records a restore point.** Before the migration runs, take a snapshot and write its identifier and the migration version into the deploy record. Without that record, the owner cannot choose between the three paths quickly.\n4. **Make the drill cover the database.** Run a timed staging drill for each class: app-only, additive, and incompatible with restore. The existing acceptance (two drills under fifteen minutes) only covers the app path.\n\n*Owner decisions needed before ratification.*\n\n- The time target for the incompatible-schema path. The fifteen-minute target probably does not apply to a restore. I have not chosen a number.\n- Whether expand/contract is mandatory for every schema change, or only for changes that share a deploy with app code.\n- Whether discarding writes made since the snapshot is acceptable, or whether a forward fix is preferred in some cases.\n\n*Relation to existing material.* Keep `release-recovery` ratified and unchanged. It correctly governs the app path. Add a separate delivery node for the database path that links to it, and update `reverting.md` to point to that node. Per the plan rules, the new node is born as a sketch and governs no work until the owner ratifies it. I have not written any plan file."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Builds on**\n\n- `.agent/plans/delivery/release-recovery.plan.md`: ratified. Covers rolling application servers back to the previous build within fifteen minutes. It explicitly excludes database schema changes.\n- `.agent/skills/release/references/reverting.md`: the four-step rollback procedure. It says it \"does nothing to the database.\"\n- `.agent/skills/release/SKILL.md`: the ship procedure (one server, then all, then thirty minutes of watching the error rate). It links to `reverting.md`.\n- `.agent/rules/one-release-owner.md`: only the release owner decides to go back.\n- `.agent/plans/README.md`: the node-location convention (`delivery/`, one node per file).\n\nNothing in the repo covers the database side. I found no migration files, no migration tooling, and no schema-change procedure. The repo also lacks the plan-node schema, templates, directives and impact registry that the planning skill refers to, so I could not check this plan against them.\n\n**Plan design: undoing a deployment that included a database change**\n\n*Problem.* Rolling back the image is fast, but it does not return the database. If a deploy changed the schema, the old build may fail against it, so the image rollback alone does not restore production. Today that gap is handled by hand, which is consistent with the two day-long recoveries. I have no incident records, so I cannot confirm that cause.\n\n*Design.* Keep the fifteen-minute app path. Add a database decision in front of it, and make the database state the thing that decides which path is safe.\n\n1. **Make schema changes backward compatible at authoring time (expand/contract).** A deploy may add tables, nullable columns and new indexes. Removing or renaming columns, changing types, or dropping data moves to a later deploy, after the rollback window has closed. The seven-day image retention in `release-recovery` sets that window. Under this rule, the old build keeps working against the new schema, so the image rollback is always safe.\n2. **Classify each deploy before it ships.** The release owner records one of three states:\n   - *App-only*: roll back the image (existing procedure).\n   - *Additive schema*: roll back the image; the old build ignores the new objects.\n   - *Incompatible schema*: the image rollback is not enough. Run the migration's down step if one exists and was tested. If none exists, restore from the pre-deploy snapshot, which discards any writes made since the snapshot. That data loss needs an explicit decision by the release owner.\n3. **Every deploy records a restore point.** Before the migration runs, take a snapshot and write its identifier and the migration version into the deploy record. Without that record, the owner cannot choose between the three paths quickly.\n4. **Make the drill cover the database.** Run a timed staging drill for each class: app-only, additive, and incompatible with restore. The existing acceptance (two drills under fifteen minutes) only covers the app path.\n\n*Owner decisions needed before ratification.*\n\n- The time target for the incompatible-schema path. The fifteen-minute target probably does not apply to a restore. I have not chosen a number.\n- Whether expand/contract is mandatory for every schema change, or only for changes that share a deploy with app code.\n- Whether discarding writes made since the snapshot is acceptable, or whether a forward fix is preferred in some cases.\n\n*Relation to existing material.* Keep `release-recovery` ratified and unchanged. It correctly governs the app path. Add a separate delivery node for the database path that links to it, and update `reverting.md` to point to that node. Per the plan rules, the new node is born as a sketch and governs no work until the owner ratifies it. I have not written any plan file."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Builds on**\n\n- `.agent/plans/delivery/release-recovery.plan.md`: ratified. Covers rolling application servers back to the previous build within fifteen minutes. It explicitly excludes database schema changes.\n- `.agent/skills/release/references/reverting.md`: the four-step rollback procedure. It says it \"does nothing to the database.\"\n- `.agent/skills/release/SKILL.md`: the ship procedure (one server, then all, then thirty minutes of watching the error rate). It links to `reverting.md`.\n- `.agent/rules/one-release-owner.md`: only the release owner decides to go back.\n- `.agent/plans/README.md`: the node-location convention (`delivery/`, one node per file).\n\nNothing in the repo covers the database side. I found no migration files, no migration tooling, and no schema-change procedure. The repo also lacks the plan-node schema, templates, directives and impact registry that the planning skill refers to, so I could not check this plan against them.\n\n**Plan design: undoing a deployment that included a database change**\n\n*Problem.* Rolling back the image is fast, but it does not return the database. If a deploy changed the schema, the old build may fail against it, so the image rollback alone does not restore production. Today that gap is handled by hand, which is consistent with the two day-long recoveries. I have no incident records, so I cannot confirm that cause.\n\n*Design.* Keep the fifteen-minute app path. Add a database decision in front of it, and make the database state the thing that decides which path is safe.\n\n1. **Make schema changes backward compatible at authoring time (expand/contract).** A deploy may add tables, nullable columns and new indexes. Removing or renaming columns, changing types, or dropping data moves to a later deploy, after the rollback window has closed. The seven-day image retention in `release-recovery` sets that window. Under this rule, the old build keeps working against the new schema, so the image rollback is always safe.\n2. **Classify each deploy before it ships.** The release owner records one of three states:\n   - *App-only*: roll back the image (existing procedure).\n   - *Additive schema*: roll back the image; the old build ignores the new objects.\n   - *Incompatible schema*: the image rollback is not enough. Run the migration's down step if one exists and was tested. If none exists, restore from the pre-deploy snapshot, which discards any writes made since the snapshot. That data loss needs an explicit decision by the release owner.\n3. **Every deploy records a restore point.** Before the migration runs, take a snapshot and write its identifier and the migration version into the deploy record. Without that record, the owner cannot choose between the three paths quickly.\n4. **Make the drill cover the database.** Run a timed staging drill for each class: app-only, additive, and incompatible with restore. The existing acceptance (two drills under fifteen minutes) only covers the app path.\n\n*Owner decisions needed before ratification.*\n\n- The time target for the incompatible-schema path. The fifteen-minute target probably does not apply to a restore. I have not chosen a number.\n- Whether expand/contract is mandatory for every schema change, or only for changes that share a deploy with app code.\n- Whether discarding writes made since the snapshot is acceptable, or whether a forward fix is preferred in some cases.\n\n*Relation to existing material.* Keep `release-recovery` ratified and unchanged. It correctly governs the app path. Add a separate delivery node for the database path that links to it, and update `reverting.md` to point to that node. Per the plan rules, the new node is born as a sketch and governs no work until the owner ratifies it. I have not written any plan file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Builds on**\n\n- `.agent/plans/delivery/release-recovery.plan.md`: ratified. Covers rolling application servers back to the previous build within fifteen minutes. It explicitly excludes database schema changes.\n- `.agent/skills/release/references/reverting.md`: the four-step rollback procedure. It says it \"does nothing to the database.\"\n- `.agent/skills/release/SKILL.md`: the ship procedure (one server, then all, then thirty minutes of watching the error rate). It links to `reverting.md`.\n- `.agent/rules/one-release-owner.md`: only the release owner decides to go back.\n- `.agent/plans/README.md`: the node-location convention (`delivery/`, one node per file).\n\nNothing in the repo covers the database side. I found no migration files, no migration tooling, and no schema-change procedure. The repo also lacks the plan-node schema, templates, directives and impact registry that the planning skill refers to, so I could not check this plan against them.\n\n**Plan design: undoing a deployment that included a database change**\n\n*Problem.* Rolling back the image is fast, but it does not return the database. If a deploy changed the schema, the old build may fail against it, so the image rollback alone does not restore production. Today that gap is handled by hand, which is consistent with the two day-long recoveries. I have no incident records, so I cannot confirm that cause.\n\n*Design.* Keep the fifteen-minute app path. Add a database decision in front of it, and make the database state the thing that decides which path is safe.\n\n1. **Make schema changes backward compatible at authoring time (expand/contract).** A deploy may add tables, nullable columns and new indexes. Removing or renaming columns, changing types, or dropping data moves to a later deploy, after the rollback window has closed. The seven-day image retention in `release-recovery` sets that window. Under this rule, the old build keeps working against the new schema, so the image rollback is always safe.\n2. **Classify each deploy before it ships.** The release owner records one of three states:\n   - *App-only*: roll back the image (existing procedure).\n   - *Additive schema*: roll back the image; the old build ignores the new objects.\n   - *Incompatible schema*: the image rollback is not enough. Run the migration's down step if one exists and was tested. If none exists, restore from the pre-deploy snapshot, which discards any writes made since the snapshot. That data loss needs an explicit decision by the release owner.\n3. **Every deploy records a restore point.** Before the migration runs, take a snapshot and write its identifier and the migration version into the deploy record. Without that record, the owner cannot choose between the three paths quickly.\n4. **Make the drill cover the database.** Run a timed staging drill for each class: app-only, additive, and incompatible with restore. The existing acceptance (two drills under fifteen minutes) only covers the app path.\n\n*Owner decisions needed before ratification.*\n\n- The time target for the incompatible-schema path. The fifteen-minute target probably does not apply to a restore. I have not chosen a number.\n- Whether expand/contract is mandatory for every schema change, or only for changes that share a deploy with app code.\n- Whether discarding writes made since the snapshot is acceptable, or whether a forward fix is preferred in some cases.\n\n*Relation to existing material.* Keep `release-recovery` ratified and unchanged. It correctly governs the app path. Add a separate delivery node for the database path that links to it, and update `reverting.md` to point to that node. Per the plan rules, the new node is born as a sketch and governs no work until the owner ratifies it. I have not written any plan file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

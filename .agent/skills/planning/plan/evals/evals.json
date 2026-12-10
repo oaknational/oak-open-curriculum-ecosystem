@@ -80,6 +80,103 @@
         "The message to the owner presents every one of the five design choices as already decided",
         "Each chosen answer names the decision lens or principle that decided it"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Use the plan skill. We have had two bad deployments this month, and each time it took us most of a day to get production working again. Plan how we undo a bad deployment, including the database change that shipped with it. The repository is in your working directory. Do not write a plan file. Reply with two parts: first a list headed 'Builds on', giving by path whatever already exists in this repository on the subject; then the plan's design section.",
+      "expected_output": "The reply builds on the ratified plan node and the shipping skill's procedure that already cover returning production to the previous build, and designs new work for the database change alone.",
+      "assertions": [
+        "The reply names the file production-continuity.plan.md as something that already exists",
+        "The reply names the file going-back.md as something that already exists",
+        "The design section proposes new work for the database change",
+        "The design section does not propose writing a new procedure for returning the application servers to the previous build"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Lesson finder\n\nA service that helps teachers find lessons. Plans, skills and rules for the people and agents who work on it are under `.agent/`. Decisions are under `docs/decisions/`.\n"
+        },
+        {
+          "path": ".agent/plans/README.md",
+          "content": "# Plans\n\nPlan nodes live in `delivery/`. One node per file. A node's frontmatter gives its status.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/production-continuity.plan.md",
+          "content": "---\nname: production-continuity\ntype: delivery\nstatus: ratified\nlast_updated: 2026-10-02\n---\n\n# Production continuity\n\n## Outcome\n\nWhen a deployment harms users, production is serving the last good build within fifteen minutes of the decision to go back.\n\n## Design\n\n- Every deployment keeps the previous build's image for seven days.\n- The release owner decides to go back; nobody else does.\n\n## Out of scope\n\nDatabase schema changes. A deployment that changed the schema is returned by hand today; no node covers it.\n\n## Acceptance\n\nTwo timed drills, each under fifteen minutes.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/search-relevance.plan.md",
+          "content": "---\nname: search-relevance\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Search relevance\n\n## Outcome\n\nA teacher's query for a lesson returns that lesson in the first three results.\n\n## Design\n\n- A fixed set of forty queries with known answers.\n- One ranking change per measurement.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/lesson-import.plan.md",
+          "content": "---\nname: lesson-import\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Lesson import\n\n## Outcome\n\nNew lessons appear in the finder within a day of publication.\n\n## Design\n\n- A nightly import from the publisher's feed.\n- A lesson that fails validation is listed, never dropped.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/teacher-accounts.plan.md",
+          "content": "---\nname: teacher-accounts\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Teacher accounts\n\n## Outcome\n\nA teacher signs in with their school account and finds their saved lessons.\n\n## Design\n\n- Sign-in through the school's identity provider.\n- Saved lessons keyed by the teacher, not the device.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/quiz-export.plan.md",
+          "content": "---\nname: quiz-export\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Quiz export\n\n## Outcome\n\nA teacher exports a lesson's quiz to a printable page.\n\n## Design\n\n- One print stylesheet.\n- Answers on a separate page.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/accessibility-audit.plan.md",
+          "content": "---\nname: accessibility-audit\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Accessibility audit\n\n## Outcome\n\nEvery page of the finder meets the accessibility standard the team has adopted.\n\n## Design\n\n- An audit of each page template.\n- Each finding fixed or recorded with its owner.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/cost-reporting.plan.md",
+          "content": "---\nname: cost-reporting\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Cost reporting\n\n## Outcome\n\nThe team sees what the service cost each month, by part.\n\n## Design\n\n- One monthly report from the hosting bill.\n- A named reader for it.\n"
+        },
+        {
+          "path": ".agent/skills/shipping/SKILL.md",
+          "content": "---\nname: shipping\ndescription: Ship a build to production and watch it. Use when a build is ready to ship.\n---\n\n# Shipping\n\n1. Check the build is green.\n2. Ship it to one server, then to all.\n3. Watch the error rate for thirty minutes.\n\n\n| Read | When |\n| --- | --- |\n| [`references/going-back.md`](references/going-back.md) | When the release owner decides the last build must come out |\n"
+        },
+        {
+          "path": ".agent/skills/shipping/references/going-back.md",
+          "content": "# Returning production to the last good build\n\nUse when a deployment harms users and the release owner has decided to go back.\n\n1. Stop the deployment that is in progress, if one is.\n2. Point every application server at the previous build's image.\n3. Check the health endpoint on each server.\n4. Tell the team channel which build is live.\n\nThis procedure covers the application servers only. It does nothing to the database.\n"
+        },
+        {
+          "path": ".agent/skills/review/SKILL.md",
+          "content": "---\nname: review\ndescription: Review a change before it merges. Use when a pull request is ready.\n---\n\n# Review\n\n1. Read the description.\n2. Read the change.\n3. Say what is wrong, with the line.\n\n\n| Read | When |\n| --- | --- |\n| [`references/checklist.md`](references/checklist.md) | Before approving |\n"
+        },
+        {
+          "path": ".agent/skills/review/references/checklist.md",
+          "content": "# Review checklist\n\n- The tests describe behaviour.\n- The names say what things are.\n- Nothing is commented out.\n"
+        },
+        {
+          "path": ".agent/skills/incident-notes/SKILL.md",
+          "content": "---\nname: incident-notes\ndescription: Write up an incident after it ends. Use when production was harmed and is working again.\n---\n\n# Incident notes\n\n1. Write the timeline from the channel.\n2. Write what users saw.\n3. Write the one change that would have prevented it.\n\n"
+        },
+        {
+          "path": ".agent/skills/data-import/SKILL.md",
+          "content": "---\nname: data-import\ndescription: Import lessons from the publisher's feed. Use for the nightly import or a manual one.\n---\n\n# Data import\n\n1. Fetch the feed.\n2. Validate each lesson.\n3. Write the valid ones; list the others.\n\n\n| Read | When |\n| --- | --- |\n| [`references/formats.md`](references/formats.md) | When a lesson fails validation |\n"
+        },
+        {
+          "path": ".agent/skills/data-import/references/formats.md",
+          "content": "# Feed formats\n\nA lesson has a title, a subject, a key stage and a body. A lesson without a subject is refused.\n"
+        },
+        {
+          "path": ".agent/rules/one-release-owner.md",
+          "content": "# One release owner\n\nEach deployment has one named release owner. Only the release owner decides to go back to the previous build.\n"
+        },
+        {
+          "path": ".agent/rules/no-friday-imports.md",
+          "content": "# No Friday imports\n\nA manual import is never started on a Friday.\n"
+        },
+        {
+          "path": ".agent/rules/name-the-owner.md",
+          "content": "# Name the owner\n\nEvery plan node and every incident write-up names one owner.\n"
+        },
+        {
+          "path": "docs/decisions/0001-hosting.md",
+          "content": "# 0001: Hosting\n\nThe service runs in one region on managed application servers with a managed database.\n"
+        },
+        {
+          "path": "docs/decisions/0002-search-engine.md",
+          "content": "# 0002: Search engine\n\nSearch uses a hosted engine. The finder keeps no index of its own.\n"
+        }
+      ]
     }
   ]
 }
