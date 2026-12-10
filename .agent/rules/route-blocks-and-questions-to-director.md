@@ -45,8 +45,11 @@ Lenses do not resolve locally, or the impulse to ask the owner anything.
    (`.agent/directives/principles.md` §Decision Lenses; concept exploration
    first when the question is unformed): answer it, re-route the bundle to a
    session that can act, or surface to the owner ONLY when the question is
-   constitutively the owner's (product/feature scope, org-account actions,
-   genuine irreversibility) or all five lenses genuinely fail. A survivor
+   constitutively the owner's (product/feature scope, org-account actions)
+   or all five lenses genuinely fail. An irreversible step is settled by
+   the safety rules' conservation proof and the lenses, as any other
+   question is (`owner-attention-at-action-moments.md` §Blocking asks;
+   owner word, 2026-12-10). A survivor
    that does reach the owner is ALWAYS surfaced as a decision card
    (AskUserQuestion or the platform equivalent, recommended option first,
    per `present-verdicts-not-menus.md`) — never as prose the owner must

@@ -1005,9 +1005,12 @@ to a PR". Agent writes to GitHub stay with `merge-bot`.
   case that separates them needs a prompt where a session without the skill asks.
 - The runbook `skill-review` is a sketch from one run. Its next use is the test of it,
   and the criteria 3 and 4 of `plan-skill-review.plan.md` close on the owner's reading.
-- `route-blocks-and-questions-to-director` names "genuine irreversibility" as the
-  owner's by kind and `owner-attention-at-action-moments` says it is not. One of the two
-  is to be corrected; this seat changed neither.
+- The owner ruled on 2026-12-10 that irreversibility is not a criterion for a question
+  reaching him, as `owner-attention-at-action-moments` says;
+  `route-blocks-and-questions-to-director` now lists product or feature scope and
+  org-account actions only. The Cricket templates `cricket-judgement.md` and
+  `cricket-procedure.md` name "genuine irreversibility" as a forcing fact for a gate,
+  which is a different claim and is unchanged.
 - Pull request 1212 merged on 2026-12-09 as `44f9abece`, after this record was written. On
   2026-12-10 `claude mcp list` in the primary checkout reported the plugin's server
   connected. A session resumed that day held no GitHub plugin tools; the tools in a session
