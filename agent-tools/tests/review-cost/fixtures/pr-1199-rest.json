@@ -1,0 +1,428 @@
+{
+  "requests": {
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1199": {
+      "id": 5680093648,
+      "node_id": "PR_kwDOPUA_4M8AAAABUo9Z0A",
+      "number": 1199,
+      "state": "closed",
+      "user": {
+        "login": "jimbot-oakington-iii[bot]",
+        "id": 307435217,
+        "node_id": "BOT_kgDOElMW0Q"
+      },
+      "body": "## Linear\n\nNot applicable \u2014 a tooling requirement change made at the owner's direct request, with no ticket.\n\n## Summary\n\nThe repository now admits Node.js 24 or 26, and everything that picks one picks 26.\n\n- **Manifests.** All 22 workspace `package.json` files declare `\"engines\": { \"node\": \"24.x || 26.x\" }` (was `24.x`).\n- **CI and release.** The shared setup action, `ci.yml` and `release.yml` set up Node 26 (was 24).\n- **`.nvmrc`** is 26, so `nvm use` gives a contributor 26. `nvm use 24` still works.\n- **The deployed MCP app moves to Node 26.** Vercel deploys the latest version a manifest's `engines.node` range matches, so the widened range in `apps/oak-curriculum-mcp-streamable-http/package.json` selects 26. This pull request's preview is built on 26; production follows at the next release after merge.\n- **Documents.** ADR-015 gains a dated amendment. `README.md`, `CONTRIBUTING.md`, the setup, tooling, build-system, troubleshooting and security pages, and the app's debugging page state the new requirement.\n- **Unchanged on purpose.** The `@types/node` override stays on the 24 line, the lower bound, so code compiles against the API both versions have.\n\nSign-off class **D** by the rubric's nearest reading: a major version of the runtime on a production path. The owner made the decision in session on 2026-12-06, choosing to widen the deployed app's manifest after being told that Vercel takes the latest match and that production would move to Node 26 at the next release. No ticket was raised first.\n\n## Why\n\nThe owner asked for the Node 24 requirement to become Node 24 or 26, then for CI and `.nvmrc` to move to 26. Widening the deployed app with the rest keeps CI and production on one Node version; leaving it at `24.x` would have left production on a version CI no longer runs.\n\n## Review focus\n\n- **The preview is the production proof.** Vercel's build log for the preview of commit `1afb8aa` says: \"Due to \\\"engines\\\": { \\\"node\\\": \\\"24.x || 26.x\\\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\\\"24.x\\\") will not apply, Node.js Version \\\"26.x\\\" will be used instead.\" The `preview-serves` check passed against that build.\n- **That log line is a warning and it will repeat on every build** until the Vercel project's Node.js setting is 26.x. The owner changes that setting himself (his answer of 2026-12-07); it is a project setting, outside this diff.\n- **Node 24 is no longer exercised by CI.** The manifests still admit it, and nothing recurring checks it. If 24 must stay supported in fact, a second CI job is the remedy; this pull request does not add one.\n- **npm.** Node 24.22.2 bundles npm 11.19.1 and Node 26.14.0 bundles npm 11.21.3, the same major. The repository does not call the bundled npm: installs and scripts run through pnpm, no workflow or script calls `npm` or `npx`, and the release plugin (`@semantic-release/npm` 13.1.5, `npmPublish: false`) runs its own locked dependency, npm 11.19.0, on either Node.\n- **The cloud setup scripts** read the first number in the root manifest's `engines.node`, which is still 24. Cloud sessions therefore keep installing Node 24.\n\n## Scope\n\n- In scope: the manifests, the three workflow files, `.nvmrc`, the documents that state the requirement, ADR-015's amendment, one test comment.\n- Also on this branch, in commit `1afb8aa71`: the session's checkpoint records for the skills lane (the thread record's pause section, the plan node, three review-cost ledger rows, the continuity index, field notes and one experience note). They change no code and no Node requirement.\n- Out of scope: the `@types/node` major; a Node 24 CI job; the cloud setup scripts' choice of Node; the `under-the-hood` setup probe, which compares `node --version` with `.nvmrc` (its wording is corrected in a later pull request; the Setup section is not in the digest the MCP server serves); records of past sessions that name Node 24.\n- A finding whose proposed remedy falls outside this scope is dispositioned by `pr-lifecycle` \u00a7Phase 4: the remedy is discarded, the observation still priced.\n- Specification and budget (the code findings): the checks this pull request's CI run carries are the specification; settlement-push budget \u2014 2\n\n## Validation\n\n- **Full local gate under Node 26**: `pnpm install --frozen-lockfile` and `pnpm check` both exited 0 under Node 26.14.0 in this worktree, before the CI, `.nvmrc` and MCP-manifest edits were added. Those later edits change no code.\n- **Before any edit**, an install under Node 26 passed with the manifests still at `24.x`: nothing in the repository enforced the Node version locally.\n- **CI on this pull request** ran on Node 26 and every check passed on `1afb8aa71`. The preview built on Node 26, read from its build log (quoted under Review focus).\n\nWhat this does not show:\n\n- Production behaviour on Node 26 beyond what the preview and its check exercise.\n- That the code still runs on Node 24 after future changes: no recurring check holds it.\n- Vercel reading `.nvmrc`: its documentation names `engines.node` and the project setting only, and I did not find a statement either way.\n\n## Risks and rollout\n\n- Production runtime changes from Node 24 to 26 at the next release build. Rollback is one line: narrow `apps/oak-curriculum-mcp-streamable-http/package.json` back to `24.x` and release.\n- A contributor on Node 24 sees `nvm use` switch them to 26; both are admitted.\n\n## Checklist\n\n- [x] The title begins with the primary Linear issue ID and a conventional-commit summary, or this PR explains a documented exception\n- [x] The Linear relationship above is accurate (`Fixes`, `References`, or a justified exception)\n- [x] Validation evidence reflects the final diff and all required quality gates pass (`pnpm check` is the canonical full local gate)\n- [x] Tests cover changed behaviour, or the validation section explains why tests are not applicable\n- [x] Documentation is updated where behaviour, interfaces, or contributor workflows changed\n- [x] An ADR is added or updated for architectural decisions (ADR-015 amended)\n- [x] No secrets, credentials, or sensitive data are included\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "head": {
+        "ref": "chore/node-24-or-26",
+        "sha": "53ca73b909cda0328bdcecc374f60b972c73e474",
+        "user": {
+          "login": "oaknational",
+          "id": 63889701,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjYzODg5NzAx"
+        }
+      },
+      "base": {
+        "ref": "main",
+        "sha": "d4996f7ac8e772daeca2a7d020710c82b4697ce3",
+        "user": {
+          "login": "oaknational",
+          "id": 63889701,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjYzODg5NzAx"
+        }
+      },
+      "commits": 4
+    },
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1199/commits?per_page=100&page=1": [
+      {
+        "sha": "087c96acc71598402ce4e80c4da8d3e2ff0e7ef2",
+        "node_id": "C_kwDOPUA_4NoAKDA4N2M5NmFjYzcxNTk4NDAyY2U0ZTgwYzRkYThkM2UyZmYwZTdlZjI",
+        "commit": {
+          "committer": {
+            "date": "2026-12-06T20:24:54Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "00abd28d774474fc4f353aca725e987126c31855",
+        "node_id": "C_kwDOPUA_4NoAKDAwYWJkMjhkNzc0NDc0ZmM0ZjM1M2FjYTcyNWU5ODcxMjZjMzE4NTU",
+        "commit": {
+          "committer": {
+            "date": "2026-12-06T20:30:38Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "1afb8aa7184eb83d46de08630d6fc3a2dfa1f9f6",
+        "node_id": "C_kwDOPUA_4NoAKDFhZmI4YWE3MTg0ZWI4M2Q0NmRlMDg2MzBkNmZjM2EyZGZhMWY5ZjY",
+        "commit": {
+          "committer": {
+            "date": "2026-12-06T20:33:08Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "53ca73b909cda0328bdcecc374f60b972c73e474",
+        "node_id": "C_kwDOPUA_4NoAKDUzY2E3M2I5MDljZGEwMzI4YmRjZWNjMzc0ZjYwYjk3MmM3M2U0NzQ",
+        "commit": {
+          "committer": {
+            "date": "2026-12-07T13:10:09Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1199/reviews?per_page=100&page=1": [
+      {
+        "id": 6213076404,
+        "node_id": "PRR_kwDOPUA_4M8AAAABclQFtA",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "<!-- ccr-overview-v2 -->\n\n### \ud83d\udd35 Needs a closer look\n\nThe production MCP runtime moves to Node 26, but preview build logs confirming that version and preview-serving results are unavailable, leaving the deployment change unverified.\n\n**No open issues** \ud83c\udf89\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR admits Node.js 24 or 26 across the workspace while selecting 26 for CI, releases, local defaults and the deployed MCP app.\n\n**Changes:**\n- Widen all package engine ranges to `24.x || 26.x`.\n- Move CI, release workflows and `.nvmrc` to Node 26.\n- Update documentation and comments while retaining Node 24 types.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| README.md | Updates Node prerequisites. |\r\n| pnpm-workspace.yaml | Clarifies the unchanged Node 24 types override. |\r\n| packages/\u200bsdks/\u200boak-search-sdk/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bsdks/\u200boak-sdk-codegen/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bsdks/\u200boak-curriculum-sdk/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bsdks/\u200bgraph-corpus-sdk/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200blibs/\u200bsentry-node/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200blibs/\u200bsearch-contracts/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200blibs/\u200bposthog-node/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200blibs/\u200blogger/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200blibs/\u200bfidelity-review/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200blibs/\u200benv-resolution/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bdesign/\u200boak-design-tokens/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bdesign/\u200boak-design-system/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bdesign/\u200boak-design-react/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bdesign/\u200boak-design-ink/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bdesign/\u200bdesign-tokens-core/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bcore/\u200bopenapi-zod-client-adapter/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bcore/\u200bobservability/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bcore/\u200benv/\u200bpackage.json | Admits Node 24 or 26. |\r\n| packages/\u200bcore/\u200bbuild-metadata/\u200bpackage.json | Admits Node 24 or 26. |\r\n| package.json | Widens the root Node engine range. |\r\n| docs/\u200boperations/\u200btroubleshooting.md | Updates expected Node versions. |\r\n| docs/\u200bgovernance/\u200bsafety-and-security.md | Documents the deployed Node 26 runtime. |\r\n| docs/\u200bengineering/\u200btooling.md | Lists both admitted Node versions. |\r\n| docs/\u200bengineering/\u200bsetup.md | Updates prerequisites and Node installation guidance. |\r\n| docs/\u200bengineering/\u200bbuild-system.md | Explains retaining Node 24 types. |\r\n| docs/\u200barchitecture/\u200barchitectural-decisions/\u200b015-node-24-minimum.md | Records the runtime-policy amendment. |\r\n| CONTRIBUTING.md | Updates prerequisites and troubleshooting guidance. |\r\n| apps/\u200boak-search-cli/\u200bpackage.json | Admits Node 24 or 26. |\r\n| apps/\u200boak-curriculum-mcp-streamable-http/\u200bpackage.json | Widens engines to allow Node 26 deployment. |\r\n| apps/\u200boak-curriculum-mcp-streamable-http/\u200bdocs/\u200boperational-debugging.md | Updates the documented Vercel runtime. |\r\n| agent-tools/\u200btests/\u200brelease-config.unit.test.ts | Updates a compatibility comment only. |\r\n| .nvmrc | Selects Node 26 locally. |\r\n| .github/\u200bworkflows/\u200brelease.yml | Selects Node 26 for releases. |\r\n| .github/\u200bworkflows/\u200bci.yml | Selects Node 26 for the secrets job. |\r\n| .github/\u200bactions/\u200bsetup/\u200baction.yml | Selects Node 26 for shared CI setup. |\r\n| .agent/\u200breference/\u200btooling.md | Lists both admitted Node versions. |\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+        "state": "COMMENTED",
+        "commit_id": "087c96acc71598402ce4e80c4da8d3e2ff0e7ef2"
+      },
+      {
+        "id": 6221789921,
+        "node_id": "PRR_kwDOPUA_4M8AAAABctj64Q",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "<!-- ccr-overview-v2 -->\n\n### \ud83d\udfe1 Changes recommended\n\nThe handoff should distinguish the checkout-only Setup wording correction from served MCP instructions to avoid misleading the next session.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Setup section is excluded from the served MCP digest](https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/1199#discussion_r4825764089) \u00b7 New\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+        "state": "COMMENTED",
+        "commit_id": "1afb8aa7184eb83d46de08630d6fc3a2dfa1f9f6"
+      },
+      {
+        "id": 6221792477,
+        "node_id": "PRR_kwDOPUA_4M8AAAABctkE3Q",
+        "user": {
+          "login": "claude[bot]",
+          "id": 209825114,
+          "node_id": "BOT_kgDODIGtWg"
+        },
+        "body": "**Code review found no issues**\n\nNo high-confidence issues detected in this change.\n\n<!-- bhfs:f7b3b268bd68531d2f78ecf2320a8d6bfa18f1cfc1d0f8ec -->\n\n<!-- bhrv:7d05bb720a83991f -->",
+        "state": "COMMENTED",
+        "commit_id": "1afb8aa7184eb83d46de08630d6fc3a2dfa1f9f6"
+      },
+      {
+        "id": 6222460156,
+        "node_id": "PRR_kwDOPUA_4M8AAAABcuM0_A",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "",
+        "state": "COMMENTED",
+        "commit_id": "53ca73b909cda0328bdcecc374f60b972c73e474"
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1199/comments?per_page=100&page=1": [
+      {
+        "pull_request_review_id": 6221789921,
+        "id": 4825764089,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABH6NQ-Q",
+        "commit_id": "1afb8aa7184eb83d46de08630d6fc3a2dfa1f9f6",
+        "user": {
+          "login": "Copilot",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "Observation: The setup probe is not served content: `agent-tools/src/under-the-hood-content-generate/sections.ts:59\u201360` explicitly excludes the Setup section from the MCP digest. This handoff could lead the next session to treat a checkout-only wording correction as a deployed-instruction change; distinguish it from the served lines in the preceding bullet."
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/git/matching-refs/heads/main": [
+      {
+        "ref": "refs/heads/main",
+        "node_id": "REF_kwDOPUA_4K9yZWZzL2hlYWRzL21haW4",
+        "object": {
+          "sha": "8f7e6fbb8fef88c18eeb0376e3ed3daaaf8c20fa"
+        }
+      }
+    ]
+  },
+  "diffs": {
+    "087c96acc71598402ce4e80c4da8d3e2ff0e7ef2^..087c96acc71598402ce4e80c4da8d3e2ff0e7ef2": {
+      "lines": 100,
+      "files": [
+        ".agent/reference/tooling.md",
+        ".github/actions/setup/action.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".nvmrc",
+        "CONTRIBUTING.md",
+        "README.md",
+        "agent-tools/tests/release-config.unit.test.ts",
+        "apps/oak-curriculum-mcp-streamable-http/docs/operational-debugging.md",
+        "apps/oak-curriculum-mcp-streamable-http/package.json",
+        "apps/oak-search-cli/package.json",
+        "docs/architecture/architectural-decisions/015-node-24-minimum.md",
+        "docs/engineering/build-system.md",
+        "docs/engineering/setup.md",
+        "docs/engineering/tooling.md",
+        "docs/governance/safety-and-security.md",
+        "docs/operations/troubleshooting.md",
+        "package.json",
+        "packages/core/build-metadata/package.json",
+        "packages/core/env/package.json",
+        "packages/core/observability/package.json",
+        "packages/core/openapi-zod-client-adapter/package.json",
+        "packages/design/design-tokens-core/package.json",
+        "packages/design/oak-design-ink/package.json",
+        "packages/design/oak-design-react/package.json",
+        "packages/design/oak-design-system/package.json",
+        "packages/design/oak-design-tokens/package.json",
+        "packages/libs/env-resolution/package.json",
+        "packages/libs/fidelity-review/package.json",
+        "packages/libs/logger/package.json",
+        "packages/libs/posthog-node/package.json",
+        "packages/libs/search-contracts/package.json",
+        "packages/libs/sentry-node/package.json",
+        "packages/sdks/graph-corpus-sdk/package.json",
+        "packages/sdks/oak-curriculum-sdk/package.json",
+        "packages/sdks/oak-sdk-codegen/package.json",
+        "packages/sdks/oak-search-sdk/package.json",
+        "pnpm-workspace.yaml"
+      ],
+      "sync": false
+    },
+    "087c96acc71598402ce4e80c4da8d3e2ff0e7ef2..1afb8aa7184eb83d46de08630d6fc3a2dfa1f9f6": {
+      "lines": 17265,
+      "files": [
+        ".agent/directives/AGENT.md",
+        ".agent/directives/definition-of-delivery.md",
+        ".agent/directives/metacognition.md",
+        ".agent/experience/2026-12-06-crucible-what-the-count-did-not-show.md",
+        ".agent/experience/README.md",
+        ".agent/memory/active/field-notes.md",
+        ".agent/memory/active/patterns/substrate-pointer-read-as-current-state.md",
+        ".agent/memory/collaboration/standby-runway-handoff.md",
+        ".agent/memory/executive/owner-signal-interpretation.md",
+        ".agent/memory/operational/repo-continuity.md",
+        ".agent/memory/operational/review-cost-ledger.md",
+        ".agent/memory/operational/threads/skills-estate-organisation.next-session.md",
+        ".agent/operator-local/README.md",
+        ".agent/plans-backlog-2026-07/agent-tooling/current/2026-05-11-collaboration-protocol-hardening-opener.md",
+        ".agent/plans-backlog-2026-07/agent-tooling/current/team-opener-generalisation-exploration.plan.md",
+        ".agent/plans-backlog-2026-07/agent-tooling/future/agent-coordination-cli-ergonomics-and-request-correlation.plan.md",
+        ".agent/plans-backlog-2026-07/agentic-engineering-enhancements/current/2026-05-11-graduation-candidates-drain-opener.md",
+        ".agent/plans-backlog-2026-07/agentic-engineering-enhancements/current/skill-evals-pilot-start-right-quick.plan.md",
+        ".agent/plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md",
+        ".agent/plans-backlog-2026-07/architecture-and-infrastructure/roadmap.md",
+        ".agent/plans-backlog-2026-07/security-and-privacy/roadmap.md",
+        ".agent/plans/delivery/skills-within-the-standard.plan.md",
+        ".agent/plans/templates/components/session-discipline.md",
+        ".agent/practice-core/decision-records/PDR-024-vital-integration-surfaces.md",
+        ".agent/practice-core/decision-records/PDR-026-per-session-landing-commitment.md",
+        ".agent/practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md",
+        ".agent/practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md",
+        ".agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md",
+        ".agent/practice-core/decision-records/PDR-066-comms-events-as-failure-mode-channel.md",
+        ".agent/practice-core/decision-records/PDR-074-director-value-is-mind-coherence-per-owner-attention.md",
+        ".agent/practice-core/decision-records/PDR-075-director-substrate-writing-discipline.md",
+        ".agent/practice-core/decision-records/PDR-077-marshal-as-cycle-discipline.md",
+        ".agent/practice-core/decision-records/PDR-082-n2-collaboration-mode.md",
+        ".agent/practice-core/decision-records/PDR-117-director-and-implementer-roles.md",
+        ".agent/practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md",
+        ".agent/practice-core/decision-records/PDR-141-operator-profile-in-the-home-directory.md",
+        ".agent/practice-core/practice-bootstrap.md",
+        ".agent/practice-core/practice-lineage.md",
+        ".agent/practice-core/practice-verification.md",
+        ".agent/practice-core/practice.md",
+        ".agent/practice-index.md",
+        ".agent/reference/comms-watch-mechanism.md",
+        ".agent/reports/comms-watch-drain-timeout-analysis-2026-06-29.md",
+        ".agent/reports/external-organising-and-stakeholder-surfaces-review-2026-07-13.md",
+        ".agent/research/agentic-engineering/collaboration/falsification-criteria.md",
+        ".agent/research/agentic-engineering/operating-model-and-platforms/team-start-ritual-and-action-trace-2026-05-14.md",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/delivered-whole-2026-12-06.md",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/delivered_whole_check.py.txt",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/join_start_right.py.txt",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/manifest-reviews.md",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/metacognition_pointers.py.txt",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/start_right_pointers.py.txt",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/start_right_rename.py.txt",
+        ".agent/research/agentic-engineering/skills-within-the-standard-2026-12/start_right_review_fixes.py.txt",
+        ".agent/rules/comms-all-channels-watcher.md",
+        ".agent/rules/handoff-messages-self-contained.md",
+        ".agent/rules/liveness-heartbeat-cron.md",
+        ".agent/rules/pre-execution-code-expert-review-per-loop-cycle.md",
+        ".agent/rules/present-verdicts-not-menus.md",
+        ".agent/rules/register-active-areas-at-session-open.md",
+        ".agent/rules/route-blocks-and-questions-to-director.md",
+        ".agent/rules/scope-from-goal-before-approach.md",
+        ".agent/rules/use-monitor-for-event-driven-wake.md",
+        ".agent/skills-under-assessment/go/SKILL-CANONICAL.md",
+        ".agent/skills-under-assessment/go/shared/go.md",
+        ".agent/skills-under-assessment/knowledge/curator-pass/SKILL-CANONICAL.md",
+        ".agent/skills-under-assessment/sif/instruments/codex-helper/SKILL-CANONICAL.md",
+        ".agent/skills/README.md",
+        ".agent/skills/checkpoint/SKILL-CANONICAL.md",
+        ".agent/skills/checkpoint/references/session-handoff.md",
+        ".agent/skills/cognition/metacognition/SKILL-CANONICAL.md",
+        ".agent/skills/cognition/metacognition/evals/evals.json",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/answers/case-01.with.1.md",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/answers/case-01.with.2.md",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/answers/case-01.with.3.md",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/answers/case-01.without.1.md",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/answers/case-01.without.2.md",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/answers/case-01.without.3.md",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/manifest.json",
+        ".agent/skills/cognition/metacognition/evals/results/2026-12-06T13-06-35Z/result-cases.json",
+        ".agent/skills/knowledge/graduate/references/until-done.md",
+        ".agent/skills/references/operating-procedure-skills.md",
+        ".agent/skills/references/skill-composition.md",
+        ".agent/skills/references/start-right.md",
+        ".agent/skills/skill-canonical-template.md",
+        ".agent/skills/start-right-team/SKILL-CANONICAL.md",
+        ".agent/skills/start-right-team/agents/openai.yaml",
+        ".agent/skills/start-right-thorough/SKILL-CANONICAL.md",
+        ".agent/skills/start-right-thorough/agents/openai.yaml",
+        ".agent/skills/start-right/SKILL-CANONICAL.md",
+        ".agent/skills/start-right/evals/evals.json",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/answers/case-01.with.1.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/answers/case-01.with.2.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/answers/case-01.with.3.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/answers/case-01.without.1.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/answers/case-01.without.2.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/answers/case-01.without.3.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/manifest.json",
+        ".agent/skills/start-right/evals/results/2026-12-06T12-50-11Z/result-cases.json",
+        ".agent/skills/start-right/evals/results/2026-12-06T13-02-38Z/answers/case-01.with.1.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T13-02-38Z/answers/case-01.with.2.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T13-02-38Z/answers/case-01.with.3.md",
+        ".agent/skills/start-right/evals/results/2026-12-06T13-02-38Z/manifest.json",
+        ".agent/skills/start-right/evals/results/2026-12-06T13-02-38Z/result-cases.json",
+        ".agent/skills/start-right/references/checkouts.md",
+        ".agent/skills/start-right/references/choosing-the-mode.md",
+        ".agent/skills/start-right/references/claims-and-identity.md",
+        ".agent/skills/start-right/references/closeout.md",
+        ".agent/skills/start-right/references/commitments.md",
+        ".agent/skills/start-right/references/handoffs.md",
+        ".agent/skills/start-right/references/human-and-host.md",
+        ".agent/skills/start-right/references/inherited-tree.md",
+        ".agent/skills/start-right/references/operator-profile.md",
+        ".agent/skills/start-right/references/quality-gates.md",
+        ".agent/skills/start-right/references/regrounding.md",
+        ".agent/skills/start-right/references/team-bootstrap.md",
+        ".agent/skills/start-right/references/team-cadence.md",
+        ".agent/skills/start-right/references/team-responsibilities.md",
+        ".agent/skills/{start-right-thorough/shared/start-right-thorough.md => start-right/references/thorough.md}",
+        ".agent/skills/start-right/references/two-seat-mode.md",
+        ".agent/skills/start-right/references/work-host.md",
+        ".agent/state/collaboration/handoffs/README.md",
+        ".agent/sub-agents/templates/onboarding-expert.md",
+        ".agents/skills/oak-checkpoint/SKILL.md",
+        ".agents/skills/oak-checkpoint/references/session-handoff.md",
+        ".agents/skills/oak-graduate/references/until-done.md",
+        ".agents/skills/oak-metacognition/SKILL.md",
+        ".agents/skills/oak-start-right-team/SKILL.md",
+        ".agents/skills/oak-start-right-thorough/SKILL.md",
+        ".agents/skills/oak-start-right/SKILL.md",
+        ".agents/skills/oak-start-right/references/checkouts.md",
+        ".agents/skills/oak-start-right/references/choosing-the-mode.md",
+        ".agents/skills/oak-start-right/references/claims-and-identity.md",
+        ".agents/skills/oak-start-right/references/closeout.md",
+        ".agents/skills/oak-start-right/references/commitments.md",
+        ".agents/skills/oak-start-right/references/handoffs.md",
+        ".agents/skills/oak-start-right/references/human-and-host.md",
+        ".agents/skills/oak-start-right/references/inherited-tree.md",
+        ".agents/skills/oak-start-right/references/operator-profile.md",
+        ".agents/skills/oak-start-right/references/quality-gates.md",
+        ".agents/skills/oak-start-right/references/regrounding.md",
+        ".agents/skills/oak-start-right/references/team-bootstrap.md",
+        ".agents/skills/oak-start-right/references/team-cadence.md",
+        ".agents/skills/oak-start-right/references/team-responsibilities.md",
+        ".agents/skills/oak-start-right/references/thorough.md",
+        ".agents/skills/oak-start-right/references/two-seat-mode.md",
+        ".agents/skills/oak-start-right/references/work-host.md",
+        ".claude/settings.json",
+        ".claude/skills/oak-checkpoint/SKILL.md",
+        ".claude/skills/oak-checkpoint/references/session-handoff.md",
+        ".claude/skills/oak-graduate/references/until-done.md",
+        ".claude/skills/oak-metacognition/SKILL.md",
+        ".claude/skills/oak-start-right-team/SKILL.md",
+        ".claude/skills/oak-start-right-thorough/SKILL.md",
+        ".claude/skills/oak-start-right/SKILL.md",
+        ".claude/skills/oak-start-right/references/checkouts.md",
+        ".claude/skills/oak-start-right/references/choosing-the-mode.md",
+        ".claude/skills/oak-start-right/references/claims-and-identity.md",
+        ".claude/skills/oak-start-right/references/closeout.md",
+        ".claude/skills/oak-start-right/references/commitments.md",
+        ".claude/skills/oak-start-right/references/handoffs.md",
+        ".claude/skills/oak-start-right/references/human-and-host.md",
+        ".claude/skills/oak-start-right/references/inherited-tree.md",
+        ".claude/skills/oak-start-right/references/operator-profile.md",
+        ".claude/skills/oak-start-right/references/quality-gates.md",
+        ".claude/skills/oak-start-right/references/regrounding.md",
+        ".claude/skills/oak-start-right/references/team-bootstrap.md",
+        ".claude/skills/oak-start-right/references/team-cadence.md",
+        ".claude/skills/oak-start-right/references/team-responsibilities.md",
+        ".claude/skills/oak-start-right/references/thorough.md",
+        ".claude/skills/oak-start-right/references/two-seat-mode.md",
+        ".claude/skills/oak-start-right/references/work-host.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "agent-tools/src/codex/team-alert-bootstrap-render.unit.test.ts",
+        "agent-tools/src/codex/team-alert-bootstrap.integration.test.ts",
+        "agent-tools/src/codex/team-alert-bootstrap.unit.test.ts",
+        "agent-tools/src/collaboration-state/claims-open-watcher-gate.ts",
+        "agent-tools/src/collaboration-state/cli-comms-assert-watcher-live.ts",
+        "agent-tools/src/collaboration-state/state-file-seeds.integration.test.ts",
+        "agent-tools/src/spawn/brief.ts",
+        "agent-tools/src/spawn/brief.unit.test.ts",
+        "agent-tools/src/spawn/cli-args.ts",
+        "agent-tools/src/spawn/cli.unit.test.ts",
+        "agent-tools/src/validators/skill-form/test-helpers/fake-estate.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-estate-evals.integration.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-estate.integration.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-evals.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-finding.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-modes.unit.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-readings.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-results.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-size.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-size.unit.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-standards.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-standards.unit.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form.ts",
+        "agent-tools/tests/collaboration-state/cli-comms-assert-watcher-live.integration.test.ts",
+        "docs/README.md",
+        "docs/architecture/architectural-decisions/125-agent-artefact-portability.md",
+        "docs/architecture/architectural-decisions/150-continuity-surfaces-session-handoff-and-surprise-pipeline.md",
+        "docs/architecture/architectural-decisions/181-agent-team-start-and-action-log.md",
+        "docs/architecture/architectural-decisions/182-mid-cycle-handoff-record-substrate.md",
+        "docs/architecture/architectural-decisions/183-comms-event-tag-namespace-substrate.md",
+        "docs/architecture/architectural-decisions/186-comms-event-heartbeat-lifecycle-substrate.md",
+        "docs/architecture/architectural-decisions/README.md",
+        "docs/engineering/working-with-this-repo-for-devs.md",
+        "docs/foundation/README.md",
+        "docs/foundation/agentic-engineering-system.md"
+      ],
+      "sync": false
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "requests": {
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1112": {
+      "id": 5544864100,
+      "node_id": "PR_kwDOPUA_4M8AAAABSn_pZA",
+      "number": 1112,
+      "state": "closed",
+      "user": {
+        "login": "jimbot-oakington-iii[bot]",
+        "id": 307435217,
+        "node_id": "BOT_kgDOElMW0Q"
+      },
+      "body": "**Agent work.** An AI agent wrote and opened this pull request, working from a human's instruction in session, [inside guardrails designed for that](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/foundation/agentic-engineering-system.md).\n\n**Sign-off class: A.** Plan documents only. No code, no configuration, nothing that runs.\n\n## What this is\n\nThree new plan nodes under `.agent/plans/delivery/`, and a dated note on a fourth. Each new node is born a sketch, and a sketch governs no work until the repository owner ratifies it. This pull request stays a draft until that word is given; the ratification stamps then land here.\n\nThe owner asked for a plan of each piece of work that the consolidation session of 2026-11-28 left not done, and of a structural review of one directive. Four of those pieces are steps of an existing skill that were not run, so they are planned in the thread record on the coordination branch and are not here. These three have a design in them.\n\n| Node | What it plans |\n| --- | --- |\n| `push-guard-where-a-bot-is-configured` | An agent's plain `git push` is refused, with the bot's commands named, only in a checkout whose own configuration names a merge bot. The guard's matcher, its refusal text and its policy file each need an addition first, so the work is two pull requests. The node has one section the owner is asked to read: the guard's condition is wider than the rule's. |\n| `skill-and-rule-authoring-standards` | The standard for a skill and for a rule stated once, in a skill an author follows, and the checks the estate passes today built. Three checks that most skills fail are named with their counts and wait on two decisions that are the owner's. |\n| `user-collaboration-directive-structure` | A reorder of `user-collaboration.md` under headings named for the moment a seat is in, with no sentence added, removed or changed, and a reader test before and after. It carries no size criterion and does not shorten the file. |\n\nThe dated note is on `rules-and-skills-system-design`, which said the owner had not yet said when the authoring-standards work starts.\n\n## What a reviewer can check\n\n- Each claim a node makes about code, a count or another plan, against its source.\n- Any sentence that contradicts a standing rule, directive or ratified node. The author's own search finds its own wording, so this is the check most worth a second reader.\n- Whether each acceptance criterion can be proven as typed.\n\nA plan-readiness review ran before the first push and found fourteen faults in the first drafts. The first comment lists each and what was done.\n\n## Not in this pull request\n\nNo directive, rule, skill, hook or code is changed. The nodes say what later pull requests would change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "head": {
+        "ref": "docs/plans-after-consolidation-2026-11-28",
+        "sha": "4ca7a18c54d553813756029b5784d2f87b933ea4",
+        "user": {
+          "login": "oaknational",
+          "id": 63889701,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjYzODg5NzAx"
+        }
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e61048de62a029e4d8f8d53a1c9a5c73ccacf5a7",
+        "user": {
+          "login": "oaknational",
+          "id": 63889701,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjYzODg5NzAx"
+        }
+      },
+      "commits": 14
+    },
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1112/commits?per_page=100&page=1": [
+      {
+        "sha": "3206e6d05c739f7dce9a20b911cb84c541e984a9",
+        "node_id": "C_kwDOPUA_4NoAKDMyMDZlNmQwNWM3MzlmN2RjZTlhMjBiOTExY2I4NGM1NDFlOTg0YTk",
+        "commit": {
+          "committer": {
+            "date": "2026-11-28T21:39:56Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "ebf55a5e78b3db1029833f2c0c220668b56e55e4",
+        "node_id": "C_kwDOPUA_4NoAKGViZjU1YTVlNzhiM2RiMTAyOTgzM2YyYzBjMjIwNjY4YjU2ZTU1ZTQ",
+        "commit": {
+          "committer": {
+            "date": "2026-11-28T21:48:43Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "9b08eec01d2b2ba5f7a1d4be97ee9409e7bafeab",
+        "node_id": "C_kwDOPUA_4NoAKDliMDhlZWMwMWQyYjJiYTVmN2ExZDRiZTk3ZWU5NDA5ZTdiYWZlYWI",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T09:57:03Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "8143840e76eef15396567f86a683298b3f2f2c45",
+        "node_id": "C_kwDOPUA_4NoAKDgxNDM4NDBlNzZlZWYxNTM5NjU2N2Y4NmE2ODMyOThiM2YyZjJjNDU",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T10:36:15Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "e44814526f6aada2a3460d156ba1c6108e1477a8",
+        "node_id": "C_kwDOPUA_4NoAKGU0NDgxNDUyNmY2YWFkYTJhMzQ2MGQxNTZiYTFjNjEwOGUxNDc3YTg",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T10:36:51Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "c976e9eaeeae6ebc5b4c0387a238f11bf10361f8",
+        "node_id": "C_kwDOPUA_4NoAKGM5NzZlOWVhZWVhZTZlYmM1YjRjMDM4N2EyMzhmMTFiZjEwMzYxZjg",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T10:37:04Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "8e7f15a15ae18518e5f66873fd10defb2db9dc9b",
+        "node_id": "C_kwDOPUA_4NoAKDhlN2YxNWExNWFlMTg1MThlNWY2Njg3M2ZkMTBkZWZiMmRiOWRjOWI",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T10:37:08Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "5e9ce507c46fb170a7e55a2e2633809b94ac4240",
+        "node_id": "C_kwDOPUA_4NoAKDVlOWNlNTA3YzQ2ZmIxNzBhN2U1NWEyZTI2MzM4MDliOTRhYzQyNDA",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T10:37:12Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "f5550ee5429063f4d23627fa15c5aa26f43f782f",
+        "node_id": "C_kwDOPUA_4NoAKGY1NTUwZWU1NDI5MDYzZjRkMjM2MjdmYTE1YzVhYTI2ZjQzZjc4MmY",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T11:31:12Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "d2c98d14153a5183bfc1cb1cb3e1e4af7344752a",
+        "node_id": "C_kwDOPUA_4NoAKGQyYzk4ZDE0MTUzYTUxODNiZmMxY2IxY2IzZTFlNGFmNzM0NDc1MmE",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T11:31:44Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "c4adbee03aad724e4042bbc13647bd3facf032a5",
+        "node_id": "C_kwDOPUA_4NoAKGM0YWRiZWUwM2FhZDcyNGU0MDQyYmJjMTM2NDdiZDNmYWNmMDMyYTU",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T11:31:48Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "f7d392771e76429227f4fd39764d490234babc20",
+        "node_id": "C_kwDOPUA_4NoAKGY3ZDM5Mjc3MWU3NjQyOTIyN2Y0ZmQzOTc2NGQ0OTAyMzRiYWJjMjA",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T11:31:51Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "9c383e443e26a0769bb830f98eba468b2d9973fb",
+        "node_id": "C_kwDOPUA_4NoAKDljMzgzZTQ0M2UyNmEwNzY5YmI4MzBmOThlYmE0NjhiMmQ5OTczZmI",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T11:42:54Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "4ca7a18c54d553813756029b5784d2f87b933ea4",
+        "node_id": "C_kwDOPUA_4NoAKDRjYTdhMThjNTRkNTUzODEzNzU2MDI5YjU3ODRkMmY4N2I5MzNlYTQ",
+        "commit": {
+          "committer": {
+            "date": "2026-11-30T11:47:17Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1112/reviews?per_page=100&page=1": [
+      {
+        "id": 6100227830,
+        "node_id": "PRR_kwDOPUA_4M8AAAABa5oW9g",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nThe authoring and push-guard plans contain unresolved gaps in evaluation-policy alignment, evidence placement, reader checks, and configuration-state and push-matcher distinctions.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Align plan criteria with governance rules and push-guard behavior](https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/1112#discussion_r4728939703) · New\n</details>\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis documentation-only PR captures follow-up work from the consolidation session as three sketch delivery plans. The sketches require owner ratification before governing implementation.\n\n**Changes:**\n- Plans a checkout-aware push guard and skill/rule authoring standards with build checks.\n- Proposes a reader-tested reorder of the user-collaboration directive without shortening it.\n- Records the owner's timing decision for the authoring-standards work.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `.agent/​plans/​delivery/​user-collaboration-directive-structure.plan.md` | Plans the directive reorder, reader checks and content-preservation proof. |\r\n| `.agent/​plans/​delivery/​skill-and-rule-authoring-standards.plan.md` | Plans authoring skills, validators and deferred owner decisions. |\r\n| `.agent/​plans/​delivery/​rules-and-skills-system-design.plan.md` | Adds a dated timing note linking the new authoring-standards sketch. |\r\n| `.agent/​plans/​delivery/​push-guard-where-a-bot-is-configured.plan.md` | Plans conditional push enforcement, replacement guidance and verification. |\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+        "state": "COMMENTED",
+        "commit_id": "3206e6d05c739f7dce9a20b911cb84c541e984a9"
+      },
+      {
+        "id": 6111620328,
+        "node_id": "PRR_kwDOPUA_4M8AAAABbEfs6A",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "",
+        "state": "COMMENTED",
+        "commit_id": "4ca7a18c54d553813756029b5784d2f87b933ea4"
+      },
+      {
+        "id": 6111623611,
+        "node_id": "PRR_kwDOPUA_4M8AAAABbEf5uw",
+        "user": {
+          "login": "claude[bot]",
+          "id": 209825114,
+          "node_id": "BOT_kgDODIGtWg"
+        },
+        "body": "⚠️ **Code review skipped** — your organization has no extra usage available to pay for this review.\n\nIf your organization's extra usage balance is empty, an organization admin can add extra usage credits at [claude.ai/admin-settings/usage](https://claude.ai/admin-settings/usage). If its monthly spend limit was reached, an admin can raise it on the same page. If neither applies, contact Anthropic support.\n\nOnce extra usage is available, someone with write access to this repository can comment `@claude review` on this pull request to trigger a review.",
+        "state": "COMMENTED",
+        "commit_id": "4ca7a18c54d553813756029b5784d2f87b933ea4"
+      },
+      {
+        "id": 6111691280,
+        "node_id": "PRR_kwDOPUA_4M8AAAABbEkCEA",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nThe review scope and sign-off rationale need updating because they describe documentation-only changes despite the addition of an executable validator and changes to skills, permissions, and operational workflows.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Update review scope to reflect executable validator and workflow changes](https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/1112#discussion_r4738786061) · New\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+        "state": "COMMENTED",
+        "commit_id": "4ca7a18c54d553813756029b5784d2f87b933ea4"
+      },
+      {
+        "id": 6111777488,
+        "node_id": "PRR_kwDOPUA_4M8AAAABbEpS0A",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "",
+        "state": "COMMENTED",
+        "commit_id": "4ca7a18c54d553813756029b5784d2f87b933ea4"
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1112/comments?per_page=100&page=1": [
+      {
+        "pull_request_review_id": 6100227830,
+        "id": 4728939703,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABGd3ktw",
+        "commit_id": "ebf55a5e78b3db1029833f2c0c220668b56e55e4",
+        "user": {
+          "login": "Copilot",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "Observation: In this authoring plan, acknowledge the existing universal-evals ruling in `skills-estate-organisation.plan.md:217–224` when requesting clarification of the Light-tier exception, and keep dated census evidence outside skills as `capability-landing-decision-procedure.md:151–158` requires. Criterion 3 also needs a reader check for each authoring skill, with rule-specific expected requirements rather than the skill-only table. In `push-guard-where-a-bot-is-configured.plan.md`, align criterion 2 with addition 4 by distinguishing `cannot-tell` from known-present but unreadable configuration, and restrict addition 7/criterion 4 to the new unrestricted push matcher so the existing unconditional forced-push entries remain valid."
+      },
+      {
+        "pull_request_review_id": 6111620328,
+        "id": 4738734301,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABGnNY3Q",
+        "commit_id": "ebf55a5e78b3db1029833f2c0c220668b56e55e4",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "Written by an agent (Leopard seeks Whisper, 89d5c1), not by a person.\n\nUpheld, and late: the seat had not read the ruling this points at when it decided what the eval check asserts.\n\n- `author-skills` now states the owner's bar, that every Practice skill has evals, and names `skills-estate-organisation` as the plan that carries the work. It no longer says that evals are optional for Practice tooling.\n- The archived node's note on its second decision says the question was already answered by that ruling. A presence check cannot land while 63 of the 79 skills have no evals, so the check built reads the form of an `evals` entry.\n- No count and no date is in either authoring skill. The census is in the archived plan node only.\n\nCommit `4ca7a18c5`.\n",
+        "in_reply_to_id": 4728939703
+      },
+      {
+        "pull_request_review_id": 6111691280,
+        "id": 4738786061,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABGnQjDQ",
+        "commit_id": "4ca7a18c54d553813756029b5784d2f87b933ea4",
+        "user": {
+          "login": "Copilot",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "Observation: The description still says “Plan documents only” and “nothing that runs”, but this line adds an executable validator to the push/CI gate, and the diff also changes skills, permissions and operational workflows. The stated sketch-review scope therefore no longer describes the changes reviewers must assess. Update the scope and sign-off rationale to reflect the implementation; this discrepancy alone does not establish that class A is wrong."
+      },
+      {
+        "pull_request_review_id": 6111777488,
+        "id": 4738854459,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABGnUuOw",
+        "commit_id": "4ca7a18c54d553813756029b5784d2f87b933ea4",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "Written by an agent (Leopard seeks Whisper, 89d5c1), not by a person.\n\nUpheld. The description was written when this pull request held three sketch plans, and it is stale.\n\nThe bot's tool has no verb that edits a description, so the scope and the sign-off rationale are restated in a comment: https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/1112#issuecomment-7277583387\n\nThat comment names the executable validator, the skill and permission changes and the plan changes. It keeps class A, for this reason: the validator is the repository's own build tooling, in the chain `pnpm repo-validators:check` runs, and nothing the MCP app or the search app runs or serves changes.\n",
+        "in_reply_to_id": 4738786061
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/git/matching-refs/heads/main": [
+      {
+        "ref": "refs/heads/main",
+        "node_id": "REF_kwDOPUA_4K9yZWZzL2hlYWRzL21haW4",
+        "object": {
+          "sha": "8f7e6fbb8fef88c18eeb0376e3ed3daaaf8c20fa"
+        }
+      }
+    ]
+  },
+  "diffs": {
+    "3206e6d05c739f7dce9a20b911cb84c541e984a9^..3206e6d05c739f7dce9a20b911cb84c541e984a9": {
+      "lines": 555,
+      "files": [
+        ".agent/plans/delivery/push-guard-where-a-bot-is-configured.plan.md",
+        ".agent/plans/delivery/rules-and-skills-system-design.plan.md",
+        ".agent/plans/delivery/skill-and-rule-authoring-standards.plan.md",
+        ".agent/plans/delivery/user-collaboration-directive-structure.plan.md"
+      ],
+      "sync": false
+    },
+    "3206e6d05c739f7dce9a20b911cb84c541e984a9..4ca7a18c54d553813756029b5784d2f87b933ea4": {
+      "lines": 5792,
+      "files": [
+        ".agent/memory/active/archive/napkin-2026-11-29.md",
+        ".agent/memory/active/napkin.md",
+        ".agent/memory/executive/artefact-inventory.md",
+        ".agent/memory/executive/invoke-code-experts.md",
+        ".agent/memory/executive/owner-signal-interpretation.md",
+        ".agent/memory/operational/archive/continuity-memory-and-knowledge-flow-thread-2026-11-29.md",
+        ".agent/memory/operational/archive/repo-continuity-2026-11-29.md",
+        ".agent/memory/operational/director-rulings-ledger.md",
+        ".agent/memory/operational/frictions-register.md",
+        ".agent/memory/operational/repo-continuity.md",
+        ".agent/memory/operational/review-cost-ledger.md",
+        ".agent/memory/operational/threads/continuity-memory-and-knowledge-flow.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/agentic-engineering-enhancements.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/agentic-mechanisms-discovery.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/attendant-workflow.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/codex-dialogues.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/data-sources-governance.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/design-system-integration.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/eslint-no-throw-result-migration.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/estate-coordination.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/oak-slack-assistants.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/oce-rearchitecting-programme.next-session.md",
+        ".agent/memory/operational/threads/{ => paused}/open-surface-zero.next-session.md",
+        ".agent/memory/operational/threads/paused/statusline-enhancements.next-session.md",
+        ".agent/memory/operational/threads/{paused => retired}/codex-to-codex-hook-review-experiment.next-session.md",
+        ".agent/plans-backlog-2026-07/agent-tooling/future/cspell-quality-gate.plan.md",
+        ".agent/plans-backlog-2026-07/agent-tooling/future/hook-policy-typescript-and-schema-unification.plan.md",
+        ".agent/plans-backlog-2026-07/agentic-engineering-enhancements/current/plan-index-reachability-remediation.plan.md",
+        ".agent/plans-backlog-2026-07/agentic-engineering-enhancements/current/token-remediation-p8-parallel-program.plan.md",
+        ".agent/plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md",
+        ".agent/plans-backlog-2026-07/curriculum-hub-demo/future/curriculum-hub-enhancements.plan.md",
+        ".agent/plans-backlog-2026-07/sdk-and-mcp-enhancements/active/upstream-api-alignment.plan.md",
+        ".agent/plans-backlog-2026-07/slack-assistants/README.md",
+        ".agent/plans/{delivery => archive}/skill-and-rule-authoring-standards.plan.md",
+        ".agent/plans/delivery/attendant-research.plan.md",
+        ".agent/plans/delivery/oak-open-curriculum-mcp-extraction.plan.md",
+        ".agent/plans/delivery/push-guard-where-a-bot-is-configured.plan.md",
+        ".agent/plans/delivery/rules-and-skills-system-design.plan.md",
+        ".agent/plans/delivery/user-collaboration-directive-structure.plan.md",
+        ".agent/practice-core/CHANGELOG.md",
+        ".agent/practice-core/practice-bootstrap.md",
+        ".agent/practice-index.md",
+        ".agent/prompts/agentic-engineering/attendant-mechanism-step.prompt.md",
+        ".agent/prompts/agentic-engineering/corpus-generalisation-review-session.md",
+        ".agent/skills/change-custody/cross-fork-integration/SKILL-CANONICAL.md",
+        ".agent/skills/coordination-fold/SKILL-CANONICAL.md",
+        ".agent/skills/knowledge/consolidate-docs/SKILL-CANONICAL.md",
+        ".agent/skills/knowledge/consolidate-until-done/SKILL-CANONICAL.md",
+        ".agent/skills/lever-authoring/author-rules/SKILL-CANONICAL.md",
+        ".agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md",
+        ".agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md",
+        ".agent/skills/session-handoff/SKILL-CANONICAL.md",
+        ".agent/skills/sif/SKILL-CANONICAL.md",
+        ".agent/skills/start-right-thorough/shared/start-right-thorough.md",
+        ".agent/skills/update-dependencies/SKILL-CANONICAL.md",
+        ".agents/skills/oak-author-rules/SKILL.md",
+        ".agents/skills/oak-author-skills/SKILL.md",
+        ".agents/skills/oak-consolidate-until-done/SKILL.md",
+        ".agents/skills/oak-cross-fork-integration/SKILL.md",
+        ".agents/skills/oak-sif/SKILL.md",
+        ".agents/skills/oak-update-dependencies/SKILL.md",
+        ".claude/settings.json",
+        ".claude/skills/oak-author-rules/SKILL.md",
+        ".claude/skills/oak-author-skills/SKILL.md",
+        ".claude/skills/oak-consolidate-until-done/SKILL.md",
+        ".claude/skills/oak-cross-fork-integration/SKILL.md",
+        ".claude/skills/oak-sif/SKILL.md",
+        ".claude/skills/oak-update-dependencies/SKILL.md",
+        "CHANGELOG.md",
+        "agent-tools/package.json",
+        "agent-tools/src/skills-adapter-generate/adapter-render.ts",
+        "agent-tools/src/skills-adapter-generate/canonical-frontmatter.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-estate.integration.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-estate.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-evals.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-finding.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-finding.unit.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-name.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-readings.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-standards.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-standards.unit.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-text-fields.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-verdict.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form-verdict.unit.test.ts",
+        "agent-tools/src/validators/skill-form/validate-skill-form.ts",
+        "docs/engineering/working-with-this-repo-for-devs.md",
+        "knip.config.ts",
+        "package.json",
+        "packages/sdks/oak-curriculum-sdk/package.json"
+      ],
+      "sync": false
+    }
+  }
+}

@@ -331,10 +331,9 @@ under the fallback ruling above.
 - **GitHub's GraphQL API is refused in Claude Code cloud sessions (2026-10-22).** A plain
   `git push` ran the pre-push hook; its review-cost gate died at
   `gh repo view --json nameWithOwner`, answered with HTTP 403: "GitHub GraphQL is not available
-  from Claude Code sessions; use the REST API". The cure belongs at the tool (a REST read of the
-  repository name), never a narrowing of the gate. Until then the push goes out under the
-  `HUSKY=0` ruling above with its substitute checks run first. `agent-tools review-cost
-  survey` fails the same way.
+  from Claude Code sessions; use the REST API". The cure was made at the tool, never a
+  narrowing of the gate: review-cost reads GitHub's REST API (2026-12-10), so the gate and
+  `agent-tools review-cost survey` run in a cloud session.
 - **The container's first process does not reap orphans (2026-12-10).** PID 1 of a Claude
   cloud container leaves exited orphans as zombies, so a gate whose process group held one is
   reported uncleared ("a dead one its parent has not reaped"):

@@ -1,0 +1,272 @@
+{
+  "requests": {
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1207": {
+      "id": 5717273804,
+      "node_id": "PR_kwDOPUA_4M8AAAABVMaszA",
+      "number": 1207,
+      "state": "closed",
+      "user": {
+        "login": "jimbot-oakington-iii[bot]",
+        "id": 307435217,
+        "node_id": "BOT_kgDOElMW0Q"
+      },
+      "body": "## What this is\n\nA ratified plan, corrections to the `start-right` skill and to the records that cite it, and this session's closing records.\n\n**The plan node**, `.agent/plans/delivery/start-right-improvement.plan.md`. The owner ratified it in session on 2026-12-08 and set its order: a dedicated consolidation pass on the continuity index and the field notes first, in a fresh session, then one pull request that changes the skill. The node records the five decisions its first draft put to the owner, each taken through the decision lenses in `principles.md`; none needed him.\n\n**Corrections to the skill**, each an error and not an improvement:\n\n- The core and `references/thorough.md` named another repository's entity graph, and two archived decision records, as this repository's Cardinal Rule. They now name the Open Curriculum OpenAPI schema, `pnpm sdk-codegen`, and ADR-029, ADR-030 and ADR-031.\n- The core's Process section told a session to discuss its first step with the user without condition, where its Apply and Report section says to settle it where intent is unclear. The conditional form stands.\n- The thorough reference and the core's table said \"one gate at a time\", where `AGENT.md` and the `gates` skill say an agent never runs the gates by hand. The `gates` skill's own opening line said \"Run all quality gates\" and is corrected too.\n\n**Corrections to records that cite the skill.** Present-tense sentences that sent a reader to sections the skill no longer has now name where the thing lives: ADR-182, ADR-183 and ADR-186, PDR-063 and PDR-066, four rules, and the root README's reading order for agents. Dated entries keep their words; two that the join of 2026-12-06 had altered in ADR-186 are restored. ADR-186, ADR-150, PDR-077 and PDR-082 gain dated notes, and the Practice Core changelog gains the entry that join did not write.\n\n**Session records** under `.agent/memory/`, and a formation letter under `.agent/experience/`.\n\n## Checked\n\n- `validate-plan-corpus`, `skills:check` and `portability:check` pass.\n- The skill's body is 13,994 characters, inside the bound of 14,000.\n- A `docs-adr-expert` opened the destination of each re-pointed sentence before the edits were made; I spot-checked five of them.\n- An `assumptions-expert` read the plan twice, with all nine retained eval answers and the eval runner's source. Its corrections are in the node.\n\n## Not checked\n\n- The `start-right` eval was not rerun after the corrections. The plan runs it with the skill change.\n- PDR-077's Open Question 1 gained a note saying where the skill now carries the marshal's role. Whether that closes the question is left open in the note.\n- No reviewer read the final commit, which changed one passage of the plan: when the platform still refuses the continuity index, a start reads the whole file in bounded reads and not a list of sections.\n\n## Sign-off class\n\nClass A: a plan, agent-facing skill text, decision records, rules and session records. No application code, dependency, manifest or workflow changes.\n\n## Review budget\n\nTwo settlement pushes after the opening round, the default. Both were used. The first carried the corrections and the ratified plan and was reviewed at the tip; that review raised one point, which the second push cured in the plan's fallback.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "head": {
+        "ref": "docs/start-right-improvement-plan",
+        "sha": "d15dee7f7951eafa858b86f18360ff30ec8e92c7",
+        "user": {
+          "login": "oaknational",
+          "id": 63889701,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjYzODg5NzAx"
+        }
+      },
+      "base": {
+        "ref": "main",
+        "sha": "6d71eeb759894342c410b7265310b21de55e407e",
+        "user": {
+          "login": "oaknational",
+          "id": 63889701,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjYzODg5NzAx"
+        }
+      },
+      "commits": 5
+    },
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1207/commits?per_page=100&page=1": [
+      {
+        "sha": "624e0131f1de8cd0c9ab4a23fe843a1df5bf61ec",
+        "node_id": "C_kwDOPUA_4NoAKDYyNGUwMTMxZjFkZThjZDBjOWFiNGEyM2ZlODQzYTFkZjViZjYxZWM",
+        "commit": {
+          "committer": {
+            "date": "2026-12-08T16:45:10Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "ca1ca212ef07b597e063dd21e872a3129ef1c326",
+        "node_id": "C_kwDOPUA_4NoAKGNhMWNhMjEyZWYwN2I1OTdlMDYzZGQyMWU4NzJhMzEyOWVmMWMzMjY",
+        "commit": {
+          "committer": {
+            "date": "2026-12-08T16:51:03Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "be632fa98b691ba9b33280ff015ff703a7de7949",
+        "node_id": "C_kwDOPUA_4NoAKGJlNjMyZmE5OGI2OTFiYTliMzMyODBmZjAxNWZmNzAzYTdkZTc5NDk",
+        "commit": {
+          "committer": {
+            "date": "2026-12-08T17:10:56Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "e600fe1bb496073e0bd0a0203a12c10aefa4eae9",
+        "node_id": "C_kwDOPUA_4NoAKGU2MDBmZTFiYjQ5NjA3M2UwYmQwYTAyMDNhMTJjMTBhZWZhNGVhZTk",
+        "commit": {
+          "committer": {
+            "date": "2026-12-08T17:11:30Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      },
+      {
+        "sha": "d15dee7f7951eafa858b86f18360ff30ec8e92c7",
+        "node_id": "C_kwDOPUA_4NoAKGQxNWRlZTdmNzk1MWVhZmE4NThiODZmMTgzNjBmZjMwZWM4ZTkyYzc",
+        "commit": {
+          "committer": {
+            "date": "2026-12-08T17:26:06Z"
+          }
+        },
+        "committer": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        }
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1207/reviews?per_page=100&page=1": [
+      {
+        "id": 6245408989,
+        "node_id": "PRR_kwDOPUA_4M8AAAABdEFg3Q",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nThe plan lacks combined core/reference size counts needed to establish template-limit compliance and inaccurately summarizes the evaluation vote split.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Track combined size limits and correct bare-filename vote counts](https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/1207#discussion_r4844471815) · New\n</details>\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis documentation-only PR sketches an owner-led improvement session for `start-right`, pending ratification, and corrects its repository-specific grounding guidance.\n\n**Changes:**\n- Adds a sketch plan covering evidence, owner decisions and verification.\n- Corrects the Cardinal Rule references and regenerates skill adapters.\n- Updates session records and observations.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `.claude/​skills/​oak-start-right/​SKILL.md` | Updates generated core guidance. |\r\n| `.claude/​skills/​oak-start-right/​references/​thorough.md` | Updates generated source-of-truth guidance. |\r\n| `.agents/​skills/​oak-start-right/​SKILL.md` | Updates generated core guidance. |\r\n| `.agents/​skills/​oak-start-right/​references/​thorough.md` | Updates generated source-of-truth guidance. |\r\n| `.agent/​skills/​start-right/​SKILL-CANONICAL.md` | Corrects schema, codegen and ADR references. |\r\n| `.agent/​skills/​start-right/​references/​thorough.md` | Corrects generated-file guidance. |\r\n| `.agent/​plans/​delivery/​start-right-improvement.plan.md` | Adds the unratified improvement plan. |\r\n| `.agent/​memory/​operational/​threads/​skills-estate-organisation.next-session.md` | Records progress and next steps. |\r\n| `.agent/​memory/​operational/​repo-continuity.md` | Refreshes the skills-lane status. |\r\n| `.agent/​memory/​active/​field-notes.md` | Captures session lessons and planning observations. |\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+        "state": "COMMENTED",
+        "commit_id": "ca1ca212ef07b597e063dd21e872a3129ef1c326"
+      },
+      {
+        "id": 6245655663,
+        "node_id": "PRR_kwDOPUA_4M8AAAABdEUkbw",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "",
+        "state": "COMMENTED",
+        "commit_id": "e600fe1bb496073e0bd0a0203a12c10aefa4eae9"
+      },
+      {
+        "id": 6245732841,
+        "node_id": "PRR_kwDOPUA_4M8AAAABdEZR6Q",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nThe attachment-failure fallback omits the required full-file continuity read and conflicts with start-right’s prohibition on reading a smaller subset.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Preserve full continuity read when skill attachment fails](https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/1207#discussion_r4844723446) · New\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+        "state": "COMMENTED",
+        "commit_id": "e600fe1bb496073e0bd0a0203a12c10aefa4eae9"
+      },
+      {
+        "id": 6245913785,
+        "node_id": "PRR_kwDOPUA_4M8AAAABdEkUuQ",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "",
+        "state": "COMMENTED",
+        "commit_id": "e600fe1bb496073e0bd0a0203a12c10aefa4eae9"
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/pulls/1207/comments?per_page=100&page=1": [
+      {
+        "pull_request_review_id": 6245408989,
+        "id": 4844471815,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABIMDGBw",
+        "commit_id": "ca1ca212ef07b597e063dd21e872a3129ef1c326",
+        "user": {
+          "login": "Copilot",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "Observation: Criterion 3 relies on `validate-skill-form`, whose size check excludes mandatory references, although `.agent/skills/skill-canonical-template.md:190–193` counts them towards both limits. Include a recorded combined core/reference line and character count, since a green build alone cannot prove compliance. Also correct lines 66–68: `evals/results/2026-12-07T17-11-13Z/result-cases.json:345–355` records one unanimous pass, so only three of the four bare-filename answers had two-to-one votes; the pass/fail totals remain unchanged."
+      },
+      {
+        "pull_request_review_id": 6245655663,
+        "id": 4844662771,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABIMOv8w",
+        "commit_id": "ca1ca212ef07b597e063dd21e872a3129ef1c326",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "Both parts taken, in the push that ends at the current tip.\n\n**The size check.** Criterion 3 now says what the build's check proves and what it does not: `validate-skill-form` counts the canonical file alone. By the template's wider measure, which counts every reference a use is told to read in full, a solo start in the primary checkout reads about 42,800 characters and the skill is over. The node says so, says it does not change that figure by more than its own edits, and asks the pull request that changes the skill to state the count before and after by `wc -c` over the core and the six references.\n\n**The votes.** Corrected: of the four answers that write the bare file name, two failed, each by two votes to one, and two passed, one by two to one and one unanimously. A second reviewer also found that an answer writing the full path drew a failing vote, so the node now says the assertion draws split votes whatever the answer writes.\n\n— Crucible rides Firelight (9f2382)\n",
+        "in_reply_to_id": 4844471815
+      },
+      {
+        "pull_request_review_id": 6245732841,
+        "id": 4844723446,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABIMSc9g",
+        "commit_id": "e600fe1bb496073e0bd0a0203a12c10aefa4eae9",
+        "user": {
+          "login": "Copilot",
+          "id": 175728472,
+          "node_id": "BOT_kgDOCnlnWA"
+        },
+        "body": "Observation: `.agent/memory/operational/threads/README.md:211–213` requires an end-to-end read; its “especially” list does not authorise reading only those sections. This fallback would omit required continuity content and conflict with `start-right`’s prohibition on a smaller reading subset. At skill-change pickup, retain an explicit full-file read when attachment fails."
+      },
+      {
+        "pull_request_review_id": 6245913785,
+        "id": 4844870223,
+        "node_id": "PRRC_kwDOPUA_4M8AAAABIMbaTw",
+        "commit_id": "e600fe1bb496073e0bd0a0203a12c10aefa4eae9",
+        "user": {
+          "login": "jimbot-oakington-iii[bot]",
+          "id": 307435217,
+          "node_id": "BOT_kgDOElMW0Q"
+        },
+        "body": "Taken. The fallback no longer names sections. When the platform still refuses the continuity index after the consolidation pass, the core's line becomes a plain path with the instruction to read the file end to end in bounded reads, as the threads guide requires; the node says that no section list stands in for the whole file, because the core forbids a smaller reading subset. That also brings the fallback in line with the node's own first verdict.\n\n— Crucible rides Firelight (9f2382)\n",
+        "in_reply_to_id": 4844723446
+      }
+    ],
+    "repos/oaknational/oak-open-curriculum-ecosystem/git/matching-refs/heads/main": [
+      {
+        "ref": "refs/heads/main",
+        "node_id": "REF_kwDOPUA_4K9yZWZzL2hlYWRzL21haW4",
+        "object": {
+          "sha": "8f7e6fbb8fef88c18eeb0376e3ed3daaaf8c20fa"
+        }
+      }
+    ]
+  },
+  "diffs": {
+    "624e0131f1de8cd0c9ab4a23fe843a1df5bf61ec^..ca1ca212ef07b597e063dd21e872a3129ef1c326": {
+      "lines": 324,
+      "files": [
+        ".agent/memory/active/field-notes.md",
+        ".agent/memory/operational/repo-continuity.md",
+        ".agent/memory/operational/threads/skills-estate-organisation.next-session.md",
+        ".agent/plans/delivery/start-right-improvement.plan.md",
+        ".agent/skills/start-right/SKILL-CANONICAL.md",
+        ".agent/skills/start-right/references/thorough.md",
+        ".agents/skills/oak-start-right/SKILL.md",
+        ".agents/skills/oak-start-right/references/thorough.md",
+        ".claude/skills/oak-start-right/SKILL.md",
+        ".claude/skills/oak-start-right/references/thorough.md"
+      ],
+      "sync": false
+    },
+    "ca1ca212ef07b597e063dd21e872a3129ef1c326..e600fe1bb496073e0bd0a0203a12c10aefa4eae9": {
+      "lines": 642,
+      "files": [
+        ".agent/experience/2026-12-08-crucible-the-questions-that-were-mine.md",
+        ".agent/memory/active/field-notes.md",
+        ".agent/memory/operational/repo-continuity.md",
+        ".agent/memory/operational/review-cost-ledger.md",
+        ".agent/memory/operational/threads/skills-estate-organisation.next-session.md",
+        ".agent/plans/delivery/start-right-improvement.plan.md",
+        ".agent/practice-core/CHANGELOG.md",
+        ".agent/practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md",
+        ".agent/practice-core/decision-records/PDR-066-comms-events-as-failure-mode-channel.md",
+        ".agent/practice-core/decision-records/PDR-077-marshal-as-cycle-discipline.md",
+        ".agent/practice-core/decision-records/PDR-082-n2-collaboration-mode.md",
+        ".agent/rules/comms-all-channels-watcher.md",
+        ".agent/rules/liveness-heartbeat-cron.md",
+        ".agent/rules/pre-execution-code-expert-review-per-loop-cycle.md",
+        ".agent/rules/use-monitor-for-event-driven-wake.md",
+        ".agent/skills/change-custody/gates/SKILL-CANONICAL.md",
+        ".agent/skills/start-right/SKILL-CANONICAL.md",
+        ".agent/skills/start-right/references/thorough.md",
+        ".agents/skills/oak-gates/SKILL.md",
+        ".agents/skills/oak-start-right/SKILL.md",
+        ".agents/skills/oak-start-right/references/thorough.md",
+        ".claude/skills/oak-gates/SKILL.md",
+        ".claude/skills/oak-start-right/SKILL.md",
+        ".claude/skills/oak-start-right/references/thorough.md",
+        "README.md",
+        "docs/architecture/architectural-decisions/150-continuity-surfaces-session-handoff-and-surprise-pipeline.md",
+        "docs/architecture/architectural-decisions/182-mid-cycle-handoff-record-substrate.md",
+        "docs/architecture/architectural-decisions/183-comms-event-tag-namespace-substrate.md",
+        "docs/architecture/architectural-decisions/186-comms-event-heartbeat-lifecycle-substrate.md",
+        "docs/architecture/architectural-decisions/README.md"
+      ],
+      "sync": false
+    }
+  }
+}
