@@ -153,6 +153,30 @@ describe('readLiveHarvest', () => {
     ]);
   });
 
+  it('reads the review comments before the reviews, so a review submitted between the reads is still listed', () => {
+    const seen: string[] = [];
+    const run: GhCommandExecutor = (file, args, options) => {
+      seen.push(requestKey(args));
+      return gh(answersWith([]))(file, args, options);
+    };
+
+    readLiveHarvest({ number: 1023, repo: REPO, run });
+
+    expect(seen.indexOf(`${PR}/comments?${page(1)}`)).toBeLessThan(
+      seen.indexOf(`${PR}/reviews?${page(1)}`),
+    );
+  });
+
+  it('refuses a review comment whose review GitHub did not list, rather than price its thread as unbound', () => {
+    expect(() =>
+      read(
+        answersWith([
+          [`${PR}/comments?${page(1)}`, [{ id: 80, pull_request_review_id: 8, body: 'finding' }]],
+        ]),
+      ),
+    ).toThrow(/review 8/u);
+  });
+
   it('reads the base branch tip by its exact name, and none when the base is gone', () => {
     expect(read(answersWith([])).baseRefOid).toBe('base-tip');
     expect(
@@ -162,18 +186,19 @@ describe('readLiveHarvest', () => {
 });
 
 describe('the pull request listings', () => {
-  it('finds the open pull request whose head is the branch in the repository', () => {
+  it('finds the open pull request whose head is the branch, whoever owns the head (a fork’s too)', () => {
     const seen: string[] = [];
     const run: GhCommandExecutor = (_file, args) => {
       seen.push(requestKey(args));
-      return JSON.stringify([{ number: 1218 }]);
+      return JSON.stringify([
+        { number: 5, head: { ref: 'other' } },
+        { number: 1218, head: { ref: 'feat/x' } },
+      ]);
     };
 
     expect(openPullRequestFor('feat/x', REPO, run)).toBe(1218);
-    expect(seen).toStrictEqual([
-      `repos/${REPO}/pulls?state=open&head=oaknational:feat/x&per_page=1`,
-    ]);
-    expect(openPullRequestFor('feat/x', REPO, () => '[]')).toBeNull();
+    expect(seen).toStrictEqual([`repos/${REPO}/pulls?state=open&per_page=100&page=1`]);
+    expect(openPullRequestFor('feat/y', REPO, run)).toBeNull();
   });
 
   it('lists pull requests updated since a day, a merged one as MERGED', () => {

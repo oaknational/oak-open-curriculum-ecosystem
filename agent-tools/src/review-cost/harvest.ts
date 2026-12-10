@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { GH_EXEC_OPTIONS, type GhCommandExecutor } from '../pr-watch/gh.js';
 import type { PricingHarvest } from './measure.js';
+import { readPages, restGet } from './rest.js';
 
 /**
  * The live inputs the gate reads, through GitHub's REST API, which every
@@ -18,11 +19,6 @@ import type { PricingHarvest } from './measure.js';
  * windowed (fewer commits served than the pull request holds); the gate
  * refuses a windowed list that loses a reviewed head.
  */
-
-const PER_PAGE = 100;
-
-/** Ten pages (a thousand items) is the most read; GitHub serves at most 250 commits. */
-const MAX_PAGES = 10;
 
 /** GitHub's REST API names an app's account `<slug>[bot]`; GraphQL and the declared reviewers name it `<slug>`. */
 const BOT_SUFFIX = '[bot]';
@@ -86,46 +82,27 @@ export interface ListedPullRequest {
   readonly mergedAt: string | null;
 }
 
-/** One `gh api` GET of a REST path, its parameters sent as the query string. */
-function restGet(
-  run: GhCommandExecutor,
-  path: string,
-  params: readonly (readonly [string, string])[] = [],
-): unknown {
-  const fields = params.flatMap(([key, value]) => ['-f', `${key}=${value}`]);
-  return JSON.parse(run('gh', ['api', '-X', 'GET', path, ...fields], GH_EXEC_OPTIONS));
-}
-
-/** Every item of a paged REST list: page after page until a short one. */
-function readPages<T extends z.ZodType>(
-  run: GhCommandExecutor,
-  path: string,
-  item: T,
-): z.infer<T>[] {
-  const items: z.infer<T>[] = [];
-  for (let page = 1; page <= MAX_PAGES; page += 1) {
-    const batch = z.array(item).parse(
-      restGet(run, path, [
-        ['per_page', String(PER_PAGE)],
-        ['page', String(page)],
-      ]),
-    );
-    items.push(...batch);
-    if (batch.length < PER_PAGE) {
-      return items;
-    }
-  }
-  throw new Error(
-    `${path} runs past ${String(MAX_PAGES)} pages of ${String(PER_PAGE)}; refused rather than counted short`,
-  );
-}
-
 const loginOf = (user: z.infer<typeof USER>): string => {
   if (user === null) {
     return '';
   }
   return user.login.endsWith(BOT_SUFFIX) ? user.login.slice(0, -BOT_SUFFIX.length) : user.login;
 };
+
+/** A thread's round: the review its first comment belongs to, and that review's commit. */
+function bindingOf(
+  reviewId: number | null,
+  reviewById: ReadonlyMap<number, Review>,
+): { reviewId: string | null; reviewCommitOid: string | null } {
+  if (reviewId === null) {
+    return { reviewId: null, reviewCommitOid: null };
+  }
+  const review = reviewById.get(reviewId);
+  if (review === undefined) {
+    throw new Error(`a review comment names review ${String(reviewId)}, which GitHub did not list`);
+  }
+  return { reviewId: review.node_id, reviewCommitOid: review.commit_id };
+}
 
 /**
  * The review threads: GitHub lists review comments in ascending id order, and a
@@ -142,15 +119,10 @@ function threadsOf(
     const root = comment.in_reply_to_id ?? comment.id;
     threads.set(root, [...(threads.get(root) ?? []), comment]);
   }
-  return [...threads.values()].map((thread) => {
-    const reviewId = thread[0]?.pull_request_review_id ?? null;
-    const review = reviewId === null ? undefined : reviewById.get(reviewId);
-    return {
-      reviewId: review?.node_id ?? null,
-      reviewCommitOid: review?.commit_id ?? null,
-      comments: thread.map((comment) => ({ body: comment.body })),
-    };
-  });
+  return [...threads.values()].map((thread) => ({
+    ...bindingOf(thread[0]?.pull_request_review_id ?? null, reviewById),
+    comments: thread.map((comment) => ({ body: comment.body })),
+  }));
 }
 
 /** The tip of a branch, or undefined when the repository no longer holds it. */
@@ -164,9 +136,10 @@ export function readLiveHarvest(options: HarvestOptions): LiveHarvest {
   const run = options.run ?? execFileSync;
   const path = `repos/${options.repo}/pulls/${String(options.number)}`;
   const pull = PULL.parse(restGet(run, path));
-  const commits = readPages(run, `${path}/commits`, COMMIT);
-  const reviews = readPages(run, `${path}/reviews`, REVIEW);
-  const comments = readPages(run, `${path}/comments`, REVIEW_COMMENT);
+  const commits = readPages(run, { path: `${path}/commits`, item: COMMIT });
+  // Comments before reviews: a review only grows the list, so every comment's review is read.
+  const comments = readPages(run, { path: `${path}/comments`, item: REVIEW_COMMENT });
+  const reviews = readPages(run, { path: `${path}/reviews`, item: REVIEW });
   return {
     harvest: {
       headRefOid: pull.head.sha,
@@ -189,23 +162,26 @@ export function readLiveHarvest(options: HarvestOptions): LiveHarvest {
   };
 }
 
-const OPEN_PULL_REQUESTS = z.array(z.object({ number: z.number().int().positive() }));
+const OPEN_PULL_REQUEST = z.object({
+  number: z.number().int().positive(),
+  head: z.object({ ref: z.string().min(1) }),
+});
 
-/** The open pull request whose head is the given branch of the repository, or null when none is open. */
+/**
+ * The open pull request whose head is the given branch, from the repository
+ * or a fork of it, or null when none is open.
+ */
 export function openPullRequestFor(
   branch: string,
   repo: string,
   run: GhCommandExecutor = execFileSync,
 ): number | null {
-  const [owner] = repo.split('/');
-  const open = OPEN_PULL_REQUESTS.parse(
-    restGet(run, `repos/${repo}/pulls`, [
-      ['state', 'open'],
-      ['head', `${owner ?? ''}:${branch}`],
-      ['per_page', '1'],
-    ]),
-  );
-  return open[0]?.number ?? null;
+  const open = readPages(run, {
+    path: `repos/${repo}/pulls`,
+    item: OPEN_PULL_REQUEST,
+    params: [['state', 'open']],
+  });
+  return open.find((pull) => pull.head.ref === branch)?.number ?? null;
 }
 
 const SEARCHED_PULL_REQUESTS = z.object({
