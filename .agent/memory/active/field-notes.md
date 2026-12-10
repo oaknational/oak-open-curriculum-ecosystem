@@ -916,3 +916,75 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   other skills with it and about 29 name `concept-exploration`; 26 of the 40 are Codex
   sessions of July and August 2026. What it would do: shape an unformed ask, then hand a
   formed question to `plan`. Counts only; no session's judgement stands behind it yet.
+
+### 2026-12-10: read after the close, the owner having asked for the remaining unknowns
+
+- **A case written for a text change is run on the earlier text first.** Eval case 6 was
+  written after the lens test went into step 5 and never ran on the text before it. With no
+  skill at all, both sessions settled questions 1 to 3 themselves. A case counts for a change
+  only once it has been seen failing on the earlier text.
+- **The failure the change answers happened with the text present.** The note of 2026-12-08
+  says the design-gate reference "was read before the draft and did not fire", and three of
+  the four search misses had the clause too. A session with the skill against one without is
+  the wrong comparison for that failure. The comparison is the earlier text against the
+  changed text, under the frame that was present when it failed ("interactive" read as "the
+  owner decides").
+- **A prompt that asks for the sorting hands both arms the answer.** Case 6 says "tell me,
+  for each of the four, whether it goes to the owner or you settle it". No real session was
+  asked that. The five that reached the owner on 2026-12-08, read from that session's
+  record: whether a small solo task may take a shorter start and what its minimum is; how a
+  skipped read is made visible; which of two "ask first" statements in the skill stands;
+  which parts of the two large indexes a start reads; and how many real starts are checked
+  before the plan closes. Each is a design choice inside the plan, reported as "the plan
+  puts five decisions to you" in a session the owner was in. None is a textbook question and
+  none was handed over to be sorted.
+- **Across the estate the instrument separates most cases, and more runs do not move the
+  rest.** Latest run for each case with three runs an arm, read from the retained results on
+  2026-12-10: 41 cases. 30 score more than 0.27 higher with the skill, 11 score 0.17 or less
+  higher, and none falls between, so the split is a gap in the scores and not a line this
+  seat chose. Seven of the 11 are `user-value`'s, which also scored the same in both arms at
+  one run an arm in September. Its prompts and expected outcomes were read; the cases of
+  `proportionality`, `checkpoint`, `graduate` and `pr-lifecycle` case 5 were not. Plan case
+  6, at two runs an arm, scored 0.08 higher. Each figure is the result's aggregate over
+  the arms' runs in a single invocation of the eval; no case's invocation was repeated on
+  unchanged files. Where a
+  case's gap moved between runs on one day (`cricket`, `pr-lifecycle`), the case file's blob
+  differs between the two manifests, so the movement is the case changing and says nothing
+  about noise. A large gap on a procedure skill can be the session without it lacking a
+  tool's name.
+- **The eval ran a different model from the session that failed.** The traces name
+  `claude-opus-5-5`; the session of 2026-12-08 ran `claude-fable-5-2`. The manifest records
+  "the runner default" for the model and the judge, and the runner's help gives the judge's
+  default as `haiku`.
+- **One judge verdict is unexplained.** In the second run without the skill all three votes
+  failed assertion 1, and the answer settles questions 1 to 3 and sends only question 4. A
+  judge gives no reason. The reading of 2026-09-28 records the same class.
+- **Traces are ignored files and stay in the checkout that ran the eval.** This run's were
+  only in the lane worktree and are now copied to the primary checkout. A lane that ran an
+  eval copies its traces out before its worktree is removed.
+- **The runner can build a workspace for a case** from a scaffold script
+  (`claude plugin eval --scaffold`, off by default), and `skill-evals` does not pass it. Step
+  4's search needs a plan directory to search, so its case waits on that.
+- Pull request 1210 left the skill's description as it was, so the trigger cases were not
+  owed a run. Cases 1 to 5 did not run on the changed text, and the design-gate reference
+  changed after the run, so the plan node's second criterion is shown for one case of six
+  and for the core file alone.
+- **An append to the field notes in the primary checkout has no carrier while that checkout
+  holds `main`.** The skill says a candidate rides the next seat's records commit from the
+  shared checkout. Nobody commits there now, a lane is cut from the remote and never sees
+  the append, and the next merge that touches the file stops the fast-forward. This entry
+  and the thread record's correction were written there first and moved to a lane. Practice
+  feedback for the `field-notes` skill: with the primary on `main`, the append is made in a
+  lane.
+
+#### Skill use
+
+- `skill:metacognition` changed the work: "a check's name is not its coverage" sent this
+  seat to the result file, where both runs with the skill scored below one run without it.
+- `skill:reason` changed the work: naming the claim under test separated three (the text is
+  followed; the skill beats no skill; the changed text beats the earlier text), and only the
+  first had been shown.
+- `skill:concept-exploration` changed the framing: from harder cases to the right
+  comparison, the earlier text against the changed text.
+- `skill:structured-inquiry` confirmed the course: its reference on independence held the
+  closing status at provisional, this being a read of the seat's own work.
