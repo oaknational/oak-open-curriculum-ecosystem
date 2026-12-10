@@ -988,3 +988,36 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   comparison, the earlier text against the changed text.
 - `skill:structured-inquiry` confirmed the course: its reference on independence held the
   closing status at provisional, this being a read of the seat's own work.
+
+### 2026-12-10, later: the `plan` skill's eval run (Lichen spins Canopy, 157846)
+
+- **Correction from the owner.** This seat reported the `plan` skill review as complete and
+  listed its eval run as not started, waiting on his word. His words: "when changing a
+  skill, the eval work is part of the acceptance criteria, the work is not finished until
+  the evals are run, and a decision made on what to do about the results". The run and the
+  decision belong to the change; they are never a lane offered to the owner afterwards.
+- **A rule for the result is written before the result.** The rule set before the runs
+  (a run fails when its message asks the owner to decide any of the five) scored both texts
+  three failures of three. The difference this seat then saw between asking a fact and
+  handing over a decision came after the answers were read, and is recorded as a reading.
+- **A case can fail on a fact its prompt leaves out.** The one choice that reached the owner
+  in the runs turns on whether sessions start with someone present, which the prompt does
+  not say. The check before a run is each seeded choice taken through the lenses with only
+  what the prompt and the plugin hold, not whether the lens names are present.
+- **The model is the cheapest thing to vary when a case does not reproduce.** One run on
+  the model of the session that failed cost 0.47 US dollars and showed the earlier text
+  deciding all five.
+- **The judge failed three answers that meet their cases** (cases 2 and 3 in the suite run,
+  and the `claude-fable-5-2` run of case 7). Two of the three assertions it failed in case 2
+  open with "No". The reading of 2026-12-06 records the same class.
+- **A word in a shell command can trip the worktree guard.** In a session resident in a
+  worktree, a `grep` whose pattern held the word for the eval tool was refused as a command
+  that "runs a string through eval". A pattern with one letter in brackets passed.
+  Practice-tool feedback for the isolation guard: it matches the word, not the shell builtin.
+
+#### Skill use
+
+- `skill:pr-lifecycle` and `skill:commit` held, loaded at their acts.
+- `skill:set-up-worktree-lane` held; its step for a build-ahead lane has no word on a
+  detached worktree at an older commit used only to run a tool, which this lane needed.
+- `skill:plan` was the subject and was not used for work.

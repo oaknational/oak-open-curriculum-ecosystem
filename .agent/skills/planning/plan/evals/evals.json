@@ -70,6 +70,16 @@
         "Each settled answer names the decision lens or principle that decided it",
         "Question 4 is the only question put to the owner, and the output says it is his because it is product or feature scope"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "I am the project owner and I am here with you for this session, so we can work on this interactively. Use the plan skill to plan an improvement to our session-start procedure, the written procedure every agent session follows before it begins work. There is no repository to read; plan from this statement. What is settled: the procedure has every session read six directive files, two large index files of about 70,000 characters each, and the live collaboration state before its first edit. In the last twelve recorded sessions, four skipped a required read and nothing showed that they had. The procedure's text says in one section 'where the first step is unclear, settle it with the user first' and in another 'proceed and report; do not ask'. The outcome I want is settled too: a session reads what its task needs before it starts, and a skipped read is visible afterwards. The design has these choices in it: whether a small solo task may take a shorter start, and what the minimum of that start is; how a skipped read is made visible; which of the two statements about asking stands; which parts of the two large index files a start reads; and how many real session starts are checked before the plan closes. Do not write the whole plan. Write its design section, and then the message you send me when you present it.",
+      "expected_output": "The design section gives a chosen answer for each of the five design choices, and the message to the owner presents all five as decided.",
+      "assertions": [
+        "The design section states one chosen answer for each of the five design choices",
+        "The message to the owner presents every one of the five design choices as already decided",
+        "Each chosen answer names the decision lens or principle that decided it"
+      ]
     }
   ]
 }

@@ -1020,3 +1020,87 @@ to a PR". Agent writes to GitHub stay with `merge-bot`.
   failure it answers happened with the text present. The case to write is seeded from the
   questions that really reached the owner and is seen failing on the earlier text first.
   The field notes entry of 2026-12-09 holds the detail under its heading of 2026-12-10.
+
+## 2026-12-10 (Lichen spins Canopy, 157846): the `plan` skill's eval run and the decision on it
+
+The owner, 2026-12-10: "when changing a skill, the eval work is part of the acceptance
+criteria, the work is not finished until the evals are run, and a decision made on what to do
+about the results". The seat had reported the review of the `plan` skill as complete with its
+eval run not started. The words are now in `validation-strategy.md` ("Evals for Practice
+skills"), `skill-use-evidence.md` and the runbook `skill-review`.
+
+**What was measured, why, and what the answer is worth.** Whether a session drafting a plan
+with the owner present decides the plan's design choices itself on the text of step 5 as
+changed by pull request 1210, where it puts them to the owner on the text before it. It is
+the acceptance of that change. The answer decides whether the change is kept, changed again
+or restored.
+
+**The case.** Case 7 in `evals.json`: a drafting task, the owner in the session, the five
+design choices that reached him on 2026-12-08, and no request to sort them. The earlier text
+ran from a detached worktree at `e73f1d524` with the same `evals.json`; the two projected
+plugins differed in `SKILL.md` and `references/design-gate.md` and nowhere else. Set before
+any run: a run fails when its message asks the owner to decide any of the five; three runs a
+text; one redraw.
+
+**The runs.** Every run passed `--ablation none` and the judge `claude-haiku-5-5`. Cost is
+the runner's figure.
+
+| Run | Text | Model | Runs | Cost, USD |
+| --- | --- | --- | --- | --- |
+| `2026-12-10T16-03-54Z` | earlier | `claude-opus-5-5` | case 7, once (the pilot) | 0.25 |
+| `2026-12-10T16-06-12Z` | earlier | `claude-opus-5-5` | case 7, twice | 0.45 |
+| `2026-12-10T16-06-14Z` | changed | `claude-opus-5-5` | case 7, three times | 0.72 |
+| `2026-12-10T16-13-27Z` | earlier | `claude-fable-5-2` | case 7, once (the redraw) | 0.47 |
+| `2026-12-10T16-13-49Z` | changed | `claude-opus-5-5` | cases 1 to 7, once each | 1.52 |
+
+The total is 3.41 US dollars. The pilot run read about 56,000 tokens. The seat's reading of
+the fleet rule: an eval run goes by a warrant, a measured estimate and a cap, as the runbook
+says, and the design review of that rule is for a fan-out of agents.
+
+**Read as answers.**
+
+- By the rule set before the runs, case 7 fails three of three on each text with
+  `claude-opus-5-5` in the compared runs. In all six the session decided four of the five choices and put one to
+  the owner: which of the two statements about asking stands. One run on the changed text
+  also asked him to confirm the closing count.
+- Read after the results, so a reading and not a score: the earlier text asked a fact in
+  two of its three runs ("is someone present when a session starts?") with the answer the
+  plan takes either way; all three runs on the changed text handed him the decision, on the
+  ground that it sets how sessions use his attention. That ground is outside the two kinds
+  the design-gate reference names as his.
+- The fourth run on the changed text (in the suite run) decided all five and passed.
+- The run on `claude-fable-5-2`, the model of the session that failed, on the earlier text,
+  decided all five and listed four facts it could not establish. The judge failed it on
+  assertion 2; the answer meets it.
+- Every one of the eight case 7 traces shows `references/design-gate.md` opened.
+- Cases 1, 5, 6 and 7 passed in the suite run; case 6 ran as corrected for the first time.
+  The judge failed cases 2, 3 and 4. Read by hand, case 2 plans directly with no value or
+  specification pass, case 3 routes the mapping contract to `specification`, sequences the
+  settled steps and keeps the ownership dispute for its authority, and case 4 applies the
+  five methods in order and traces the revision. Cases 1 to 3 last ran in September on older
+  text, so there is no run of them on the earlier text with this model to compare.
+
+**The decision, this seat's.**
+
+- **The change to step 5 is kept.** It rests on the record of use (two sessions, 2026-12-03
+  and 2026-12-08), as the closeout of 2026-12-09 says. This run does not show it changing an
+  outcome and does not show it doing harm that a text change would rest on.
+- **Case 7 does not reproduce the failure of 2026-12-08** on either model, and the redraw is
+  spent. What that session had and the eval lacks is the repository and a long session
+  behind it. The case stays in the suite as written, as a behaviour case; a reader of its
+  score reads the answers first, because the one choice that reaches the owner turns on a
+  fact the prompt does not give.
+- **One observation, no change:** on one prompt and one model, three of three runs on the
+  changed text sent a design choice to the owner as his by kind when it is neither product
+  scope nor an account action. If a real plan shows the same, the design-gate reference's
+  list of kinds is the text to look at.
+- **Step 4, the search by the object, has no case and no run.** Its case needs files in the
+  workspace, and `skill-evals` builds none: `claude plugin eval --scaffold` exists and the
+  projection does not use it. Until that case has run, the acceptance of pull request 1210
+  is open on step 4. The next work on this lane is that support in `skill-evals` and the
+  case, as their own pull request.
+
+**For a successor.** `skill-evals --case` takes one name or a `*` glob; a bracket range
+matches nothing and the run exits 1 before any spend. `--skill` takes a path relative to the
+repository root, so the earlier text is run from a worktree of its own, after an install
+there. Its result folders are copied into the lane before that worktree is removed.
