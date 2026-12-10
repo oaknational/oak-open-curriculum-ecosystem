@@ -32,8 +32,10 @@ export type AdjudicationStep =
 
 /**
  * The three diverse lenses of the Tier-2 ensemble. Distinct lenses do not make the votes
- * independent: their votes still correlate. Measured mean pairwise phi was 0.548 (Sonnet) and
- * 0.544 (banked Opus), an estimated 1.4 effective votes of 3 (`.agent/reports/agentic-engineering/large-corpus-analysis-tooling/data/lens-correlation-measurement-2026-07-03.json`).
+ * independent: their votes still correlate. Over these three lenses the measured mean pairwise
+ * phi was 0.548 on Sonnet, an estimated 1.4 effective votes of 3, and about 0.50 on banked Opus,
+ * about 1.5 (`.agent/reports/agentic-engineering/large-corpus-analysis-tooling/data/lens-correlation-measurement-2026-07-03.json`;
+ * its banked Opus mean of 0.544 also counts a fourth, `plain` lens).
  */
 const TIER_2_LENSES: readonly AdversaryLens[] = [
   'correctness-grounding',

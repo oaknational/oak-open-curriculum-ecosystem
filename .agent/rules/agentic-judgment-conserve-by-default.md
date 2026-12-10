@@ -30,9 +30,8 @@ a loader to hook.
    withdrawal is the irreversible, silent error class: a false keep is visible
    and prunable; a false kill vanishes and silently drops recall. A discard
    requires a **diverse-lens quorum** (distinct lenses, whose votes still
-   correlate: an estimated 1.4 effective votes of 3); absent that quorum,
-   **conserve** — keep, or hold for review and surface for human judgment.
-   Never silently drop.
+   correlate); absent that quorum, **conserve** — keep, or hold for review
+   and surface for human judgment. Never silently drop.
 2. **An LLM never computes the aggregate it is judging inside.** Per-item
    judgments come from the model; every count, fraction, threshold, verdict,
    and routing decision is deterministic code over those judgments
