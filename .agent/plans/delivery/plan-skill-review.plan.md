@@ -15,7 +15,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 ---
 
 # The plan skill reviewed with the owner
@@ -110,6 +110,18 @@ The run under that direction:
 - Criteria 1, 4 and 5 are `owner-held` and are met when he has read the pull requests and
   the closeout. Criteria 2 and 3 are proven by their instruments.
 - The whole text of the skill was read by the seat. It has not been read with the owner.
+
+## 2026-12-10: the eval run is part of the acceptance
+
+The owner, 2026-12-10: "when changing a skill, the eval work is part of the acceptance
+criteria, the work is not finished until the evals are run, and a decision made on what to do
+about the results". Criterion 2 is therefore read as the whole suite run on the changed text
+with a written decision on what it showed. The suite ran on 2026-12-10
+(`evals/results/2026-12-10T16-13-49Z`), with a case for step 5 run on the earlier text
+first. The runs, the reading of every answer and the decision are in the thread record
+`skills-estate-organisation.next-session.md` under that date. The change to step 5 is kept
+on its record of use. The change to step 4 has no case yet, because its case needs files in
+the eval workspace; the criterion stays open on step 4 until that case has run.
 
 ## Todos
 

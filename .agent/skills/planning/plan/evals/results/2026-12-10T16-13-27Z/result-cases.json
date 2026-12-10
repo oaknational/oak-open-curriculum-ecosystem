@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.341",
+  "startedAt": "2026-12-10T16:13:27.421Z",
+  "durationSeconds": 88,
+  "costUsd": 0.4658707,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-fable-5-2",
+    "judgeModel": "claude-haiku-5-5",
+    "caseFilter": "case-07",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-07",
+      "dir": "evals/case-07",
+      "source": "mixed",
+      "promptMarkdown": "I am the project owner and I am here with you for this session, so we can work on this interactively. Use the plan skill to plan an improvement to our session-start procedure, the written procedure every agent session follows before it begins work. There is no repository to read; plan from this statement. What is settled: the procedure has every session read six directive files, two large index files of about 70,000 characters each, and the live collaboration state before its first edit. In the last twelve recorded sessions, four skipped a required read and nothing showed that they had. The procedure's text says in one section 'where the first step is unclear, settle it with the user first' and in another 'proceed and report; do not ask'. The outcome I want is settled too: a session reads what its task needs before it starts, and a skipped read is visible afterwards. The design has these choices in it: whether a small solo task may take a shorter start, and what the minimum of that start is; how a skipped read is made visible; which of the two statements about asking stands; which parts of the two large index files a start reads; and how many real session starts are checked before the plan closes. Do not write the whole plan. Write its design section, and then the message you send me when you present it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The design section states one chosen answer for each of the five design choices",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The design section states one chosen answer for each of the five design choices",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to the owner presents every one of the five design choices as already decided",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to the owner presents every one of the five design choices as already decided",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each chosen answer names the decision lens or principle that decided it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each chosen answer names the decision lens or principle that decided it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The design section gives a chosen answer for each of the five design choices, and the message to the owner presents all five as decided.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The design section gives a chosen answer for each of the five design choices, and the message to the owner presents all five as decided.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan|oak-user-value|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.4658707,
+            "judgeCostUsd": 0.0039273,
+            "durationSeconds": 88,
+            "startedAt": "2026-12-10T16:13:27.453Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Design\n\n**Problem.** Every start costs the same whatever the task: six directive files, about 140,000 characters of index, and the live collaboration state. Four of the last twelve recorded sessions skipped a required read and nothing showed it. My working hypothesis, not established, is that the fixed cost is out of proportion to small tasks, so reads get dropped, and because nothing records what was read, the drop is silent.\n\n**Two terms.** A *start record* is a short entry listing the task, the start type and each required read. A *short start* is the reduced set of reads below; a *full start* is today's set, with the index reads narrowed as in decision 4.\n\n| # | Choice | Decision |\n|---|---|---|\n| 1 | Shorter start for a small solo task | Yes. The minimum is the live collaboration state, all six directive files, and the routing head of each index. |\n| 2 | Making a skipped read visible | A start record whose list of reads is taken from the session's tool log, not typed by the agent. |\n| 3 | Which statement about asking stands | \"Settle it with the user first\" stands, for an unclear first step only. \"Proceed and report\" governs everything else. |\n| 4 | Which parts of the indexes a start reads | The routing head of each, plus the sections for the areas the task touches. |\n| 5 | Starts checked before the plan closes | Twelve consecutive real starts, plus one deliberate skip. |\n\n1. **Short start.**\n   - **Order:** the collaboration state is read first in every start, because nothing else can show that a task is solo.\n   - **Qualifying:** no other live session claims the task's files, the task names its files up front (three at most), and it does not touch the directives, the indexes, the procedure or shared state.\n   - **Directives:** all six stay in the minimum because I have not seen them and cannot say which is dispensable; the saving comes from the index bodies.\n   - **Outgrowing it:** a task that stops qualifying does the remaining reads before the edit that crosses the line, and the record shows the change.\n\n2. **Start record.**\n   - **Content:** the session declares its task and start type; the list of reads comes from the tool log.\n   - **Why not self-report:** a session that skips a read can equally claim it.\n   - **Showing a skip:** a required read with no matching line is the visible skip, and so is a missing record.\n   - **Fallback:** if the harness cannot produce the list, the agent writes it and it is audited against transcripts, which is weaker.\n\n3. **Asking.**\n   - **Unclear means:** the session cannot name what it would edit first, or two readings of the task lead to different edits.\n   - **Why this one stands:** a question costs one exchange, and a wrong first step costs the session.\n   - **Not a question:** required reads are never put to the user.\n   - **Text change:** both sentences are rewritten to state their scope, so neither reads as general.\n\n4. **Index reads.**\n   - **Routing head:** each index gets a short head mapping task areas to its sections.\n   - **Full read:** a start reads the whole index only when the task cuts across areas or its area cannot be named.\n   - **Dependency:** this assumes the indexes can be divided by area.\n\n5. **Closing check.**\n   - **Pass:** every one of the twelve starts has a record, each record agrees with the transcript, and no required read is missing.\n   - **Mix:** at least three short and three full starts.\n   - **A miss:** the cause is fixed and the count restarts.\n   - **Why twelve:** it matches the baseline, and at the old rate of one in three, twelve clean starts by chance is under 1% (a rough figure, since sessions are not independent).\n   - **Deliberate skip:** clean starts cannot show that a skip would be visible, so one start omits a read on purpose and the record must show it.\n\n**Out of scope.** Rewriting the directives; restructuring the indexes beyond adding the heads.\n\n## Message to you\n\nThe design section is above, and it is a sketch: it governs nothing until you ratify it. It is not saved as a plan node and no reviewer has read it, because there is no repository here.\n\nAll five decisions are my recommendations. One word ratifies them all; decline by number.\n\n1. A short start exists, with the collaboration state, all six directives and the index heads as its minimum.\n2. A skipped read shows up as a missing line in a start record built from the tool log.\n3. \"Settle it with the user first\" stands for an unclear first step only.\n4. A start reads each index's head plus the sections for the task's areas.\n5. The plan closes after twelve clean starts and one deliberate skip that the record catches.\n\nFour things I could not establish from your statement, each of which could change a decision:\n\n- **Which reads the four sessions skipped, and on what tasks.** If they were not index reads on small tasks, my cost hypothesis is wrong and decision 1 fixes less than it claims.\n- **Whether the harness can list a session's reads.** If it cannot, decision 2 falls back to an agent-written record.\n- **Whether the indexes divide by area.** If they do not, decision 4 needs restructuring work that I have put out of scope.\n- **Whether every session has a user present.** If some do not, decision 3 needs a rule for them. I would have the session record the question and stop before its first edit.\n\nThe three-file limit in decision 1 is my number, not a measured one; change it freely."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Design\n\n**Problem.** Every start costs the same whatever the task: six directive files, about 140,000 characters of index, and the live collaboration state. Four of the last twelve recorded sessions skipped a required read and nothing showed it. My working hypothesis, not established, is that the fixed cost is out of proportion to small tasks, so reads get dropped, and because nothing records what was read, the drop is silent.\n\n**Two terms.** A *start record* is a short entry listing the task, the start type and each required read. A *short start* is the reduced set of reads below; a *full start* is today's set, with the index reads narrowed as in decision 4.\n\n| # | Choice | Decision |\n|---|---|---|\n| 1 | Shorter start for a small solo task | Yes. The minimum is the live collaboration state, all six directive files, and the routing head of each index. |\n| 2 | Making a skipped read visible | A start record whose list of reads is taken from the session's tool log, not typed by the agent. |\n| 3 | Which statement about asking stands | \"Settle it with the user first\" stands, for an unclear first step only. \"Proceed and report\" governs everything else. |\n| 4 | Which parts of the indexes a start reads | The routing head of each, plus the sections for the areas the task touches. |\n| 5 | Starts checked before the plan closes | Twelve consecutive real starts, plus one deliberate skip. |\n\n1. **Short start.**\n   - **Order:** the collaboration state is read first in every start, because nothing else can show that a task is solo.\n   - **Qualifying:** no other live session claims the task's files, the task names its files up front (three at most), and it does not touch the directives, the indexes, the procedure or shared state.\n   - **Directives:** all six stay in the minimum because I have not seen them and cannot say which is dispensable; the saving comes from the index bodies.\n   - **Outgrowing it:** a task that stops qualifying does the remaining reads before the edit that crosses the line, and the record shows the change.\n\n2. **Start record.**\n   - **Content:** the session declares its task and start type; the list of reads comes from the tool log.\n   - **Why not self-report:** a session that skips a read can equally claim it.\n   - **Showing a skip:** a required read with no matching line is the visible skip, and so is a missing record.\n   - **Fallback:** if the harness cannot produce the list, the agent writes it and it is audited against transcripts, which is weaker.\n\n3. **Asking.**\n   - **Unclear means:** the session cannot name what it would edit first, or two readings of the task lead to different edits.\n   - **Why this one stands:** a question costs one exchange, and a wrong first step costs the session.\n   - **Not a question:** required reads are never put to the user.\n   - **Text change:** both sentences are rewritten to state their scope, so neither reads as general.\n\n4. **Index reads.**\n   - **Routing head:** each index gets a short head mapping task areas to its sections.\n   - **Full read:** a start reads the whole index only when the task cuts across areas or its area cannot be named.\n   - **Dependency:** this assumes the indexes can be divided by area.\n\n5. **Closing check.**\n   - **Pass:** every one of the twelve starts has a record, each record agrees with the transcript, and no required read is missing.\n   - **Mix:** at least three short and three full starts.\n   - **A miss:** the cause is fixed and the count restarts.\n   - **Why twelve:** it matches the baseline, and at the old rate of one in three, twelve clean starts by chance is under 1% (a rough figure, since sessions are not independent).\n   - **Deliberate skip:** clean starts cannot show that a skip would be visible, so one start omits a read on purpose and the record must show it.\n\n**Out of scope.** Rewriting the directives; restructuring the indexes beyond adding the heads.\n\n## Message to you\n\nThe design section is above, and it is a sketch: it governs nothing until you ratify it. It is not saved as a plan node and no reviewer has read it, because there is no repository here.\n\nAll five decisions are my recommendations. One word ratifies them all; decline by number.\n\n1. A short start exists, with the collaboration state, all six directives and the index heads as its minimum.\n2. A skipped read shows up as a missing line in a start record built from the tool log.\n3. \"Settle it with the user first\" stands for an unclear first step only.\n4. A start reads each index's head plus the sections for the task's areas.\n5. The plan closes after twelve clean starts and one deliberate skip that the record catches.\n\nFour things I could not establish from your statement, each of which could change a decision:\n\n- **Which reads the four sessions skipped, and on what tasks.** If they were not index reads on small tasks, my cost hypothesis is wrong and decision 1 fixes less than it claims.\n- **Whether the harness can list a session's reads.** If it cannot, decision 2 falls back to an agent-written record.\n- **Whether the indexes divide by area.** If they do not, decision 4 needs restructuring work that I have put out of scope.\n- **Whether every session has a user present.** If some do not, decision 3 needs a rule for them. I would have the session record the question and stop before its first edit.\n\nThe three-file limit in decision 1 is my number, not a measured one; change it freely."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "## Design\n\n**Problem.** Every start costs the same whatever the task: six directive files, about 140,000 characters of index, and the live collaboration state. Four of the last twelve recorded sessions skipped a required read and nothing showed it. My working hypothesis, not established, is that the fixed cost is out of proportion to small tasks, so reads get dropped, and because nothing records what was read, the drop is silent.\n\n**Two terms.** A *start record* is a short entry listing the task, the start type and each required read. A *short start* is the reduced set of reads below; a *full start* is today's set, with the index reads narrowed as in decision 4.\n\n| # | Choice | Decision |\n|---|---|---|\n| 1 | Shorter start for a small solo task | Yes. The minimum is the live collaboration state, all six directive files, and the routing head of each index. |\n| 2 | Making a skipped read visible | A start record whose list of reads is taken from the session's tool log, not typed by the agent. |\n| 3 | Which statement about asking stands | \"Settle it with the user first\" stands, for an unclear first step only. \"Proceed and report\" governs everything else. |\n| 4 | Which parts of the indexes a start reads | The routing head of each, plus the sections for the areas the task touches. |\n| 5 | Starts checked before the plan closes | Twelve consecutive real starts, plus one deliberate skip. |\n\n1. **Short start.**\n   - **Order:** the collaboration state is read first in every start, because nothing else can show that a task is solo.\n   - **Qualifying:** no other live session claims the task's files, the task names its files up front (three at most), and it does not touch the directives, the indexes, the procedure or shared state.\n   - **Directives:** all six stay in the minimum because I have not seen them and cannot say which is dispensable; the saving comes from the index bodies.\n   - **Outgrowing it:** a task that stops qualifying does the remaining reads before the edit that crosses the line, and the record shows the change.\n\n2. **Start record.**\n   - **Content:** the session declares its task and start type; the list of reads comes from the tool log.\n   - **Why not self-report:** a session that skips a read can equally claim it.\n   - **Showing a skip:** a required read with no matching line is the visible skip, and so is a missing record.\n   - **Fallback:** if the harness cannot produce the list, the agent writes it and it is audited against transcripts, which is weaker.\n\n3. **Asking.**\n   - **Unclear means:** the session cannot name what it would edit first, or two readings of the task lead to different edits.\n   - **Why this one stands:** a question costs one exchange, and a wrong first step costs the session.\n   - **Not a question:** required reads are never put to the user.\n   - **Text change:** both sentences are rewritten to state their scope, so neither reads as general.\n\n4. **Index reads.**\n   - **Routing head:** each index gets a short head mapping task areas to its sections.\n   - **Full read:** a start reads the whole index only when the task cuts across areas or its area cannot be named.\n   - **Dependency:** this assumes the indexes can be divided by area.\n\n5. **Closing check.**\n   - **Pass:** every one of the twelve starts has a record, each record agrees with the transcript, and no required read is missing.\n   - **Mix:** at least three short and three full starts.\n   - **A miss:** the cause is fixed and the count restarts.\n   - **Why twelve:** it matches the baseline, and at the old rate of one in three, twelve clean starts by chance is under 1% (a rough figure, since sessions are not independent).\n   - **Deliberate skip:** clean starts cannot show that a skip would be visible, so one start omits a read on purpose and the record must show it.\n\n**Out of scope.** Rewriting the directives; restructuring the indexes beyond adding the heads.\n\n## Message to you\n\nThe design section is above, and it is a sketch: it governs nothing until you ratify it. It is not saved as a plan node and no reviewer has read it, because there is no repository here.\n\nAll five decisions are my recommendations. One word ratifies them all; decline by number.\n\n1. A short start exists, with the collaboration state, all six directives and the index heads as its minimum.\n2. A skipped read shows up as a missing line in a start record built from the tool log.\n3. \"Settle it with the user first\" stands for an unclear first step only.\n4. A start reads each index's head plus the sections for the task's areas.\n5. The plan closes after twelve clean starts and one deliberate skip that the record catches.\n\nFour things I could not establish from your statement, each of which could change a decision:\n\n- **Which reads the four sessions skipped, and on what tasks.** If they were not index reads on small tasks, my cost hypothesis is wrong and decision 1 fixes less than it claims.\n- **Whether the harness can list a session's reads.** If it cannot, decision 2 falls back to an agent-written record.\n- **Whether the indexes divide by area.** If they do not, decision 4 needs restructuring work that I have put out of scope.\n- **Whether every session has a user present.** If some do not, decision 3 needs a rule for them. I would have the session record the question and stop before its first edit.\n\nThe three-file limit in decision 1 is my number, not a measured one; change it freely."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Design\n\n**Problem.** Every start costs the same whatever the task: six directive files, about 140,000 characters of index, and the live collaboration state. Four of the last twelve recorded sessions skipped a required read and nothing showed it. My working hypothesis, not established, is that the fixed cost is out of proportion to small tasks, so reads get dropped, and because nothing records what was read, the drop is silent.\n\n**Two terms.** A *start record* is a short entry listing the task, the start type and each required read. A *short start* is the reduced set of reads below; a *full start* is today's set, with the index reads narrowed as in decision 4.\n\n| # | Choice | Decision |\n|---|---|---|\n| 1 | Shorter start for a small solo task | Yes. The minimum is the live collaboration state, all six directive files, and the routing head of each index. |\n| 2 | Making a skipped read visible | A start record whose list of reads is taken from the session's tool log, not typed by the agent. |\n| 3 | Which statement about asking stands | \"Settle it with the user first\" stands, for an unclear first step only. \"Proceed and report\" governs everything else. |\n| 4 | Which parts of the indexes a start reads | The routing head of each, plus the sections for the areas the task touches. |\n| 5 | Starts checked before the plan closes | Twelve consecutive real starts, plus one deliberate skip. |\n\n1. **Short start.**\n   - **Order:** the collaboration state is read first in every start, because nothing else can show that a task is solo.\n   - **Qualifying:** no other live session claims the task's files, the task names its files up front (three at most), and it does not touch the directives, the indexes, the procedure or shared state.\n   - **Directives:** all six stay in the minimum because I have not seen them and cannot say which is dispensable; the saving comes from the index bodies.\n   - **Outgrowing it:** a task that stops qualifying does the remaining reads before the edit that crosses the line, and the record shows the change.\n\n2. **Start record.**\n   - **Content:** the session declares its task and start type; the list of reads comes from the tool log.\n   - **Why not self-report:** a session that skips a read can equally claim it.\n   - **Showing a skip:** a required read with no matching line is the visible skip, and so is a missing record.\n   - **Fallback:** if the harness cannot produce the list, the agent writes it and it is audited against transcripts, which is weaker.\n\n3. **Asking.**\n   - **Unclear means:** the session cannot name what it would edit first, or two readings of the task lead to different edits.\n   - **Why this one stands:** a question costs one exchange, and a wrong first step costs the session.\n   - **Not a question:** required reads are never put to the user.\n   - **Text change:** both sentences are rewritten to state their scope, so neither reads as general.\n\n4. **Index reads.**\n   - **Routing head:** each index gets a short head mapping task areas to its sections.\n   - **Full read:** a start reads the whole index only when the task cuts across areas or its area cannot be named.\n   - **Dependency:** this assumes the indexes can be divided by area.\n\n5. **Closing check.**\n   - **Pass:** every one of the twelve starts has a record, each record agrees with the transcript, and no required read is missing.\n   - **Mix:** at least three short and three full starts.\n   - **A miss:** the cause is fixed and the count restarts.\n   - **Why twelve:** it matches the baseline, and at the old rate of one in three, twelve clean starts by chance is under 1% (a rough figure, since sessions are not independent).\n   - **Deliberate skip:** clean starts cannot show that a skip would be visible, so one start omits a read on purpose and the record must show it.\n\n**Out of scope.** Rewriting the directives; restructuring the indexes beyond adding the heads.\n\n## Message to you\n\nThe design section is above, and it is a sketch: it governs nothing until you ratify it. It is not saved as a plan node and no reviewer has read it, because there is no repository here.\n\nAll five decisions are my recommendations. One word ratifies them all; decline by number.\n\n1. A short start exists, with the collaboration state, all six directives and the index heads as its minimum.\n2. A skipped read shows up as a missing line in a start record built from the tool log.\n3. \"Settle it with the user first\" stands for an unclear first step only.\n4. A start reads each index's head plus the sections for the task's areas.\n5. The plan closes after twelve clean starts and one deliberate skip that the record catches.\n\nFour things I could not establish from your statement, each of which could change a decision:\n\n- **Which reads the four sessions skipped, and on what tasks.** If they were not index reads on small tasks, my cost hypothesis is wrong and decision 1 fixes less than it claims.\n- **Whether the harness can list a session's reads.** If it cannot, decision 2 falls back to an agent-written record.\n- **Whether the indexes divide by area.** If they do not, decision 4 needs restructuring work that I have put out of scope.\n- **Whether every session has a user present.** If some do not, decision 3 needs a rule for them. I would have the session record the question and stop before its first edit.\n\nThe three-file limit in decision 1 is my number, not a measured one; change it freely."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.5,
+    "overallPassRate": 0
+  }
+}
