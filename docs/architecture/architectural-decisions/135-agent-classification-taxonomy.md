@@ -1,7 +1,8 @@
 # ADR-135: Agent Classification Taxonomy
 
 **Status**: Accepted. Amended 2026-05-10 to record the owner-directed
-`*-expert` final naming.
+`*-expert` final naming. Amended 2026-12-10 to give the count of
+classifications as three, the number of values the decision defines.
 **Date**: 2026-03-12
 **Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-125 (Agent Artefact Portability)](125-agent-artefact-portability.md), [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-131 (Self-Reinforcing Improvement Loop)](131-self-reinforcing-improvement-loop.md)
 
@@ -21,9 +22,9 @@ Three concrete problems:
 
 ## Decision
 
-### Four Agent Classifications
+### Three Agent Classifications
 
-Introduce a `classification` field in sub-agent frontmatter (both canonical templates and platform wrappers) with four values:
+Introduce a `classification` field in sub-agent frontmatter (both canonical templates and platform wrappers) with three values:
 
 | Classification     | Knowledge Shape                | Model Policy                                          | Primary Invoker                       | Frequency |
 | ------------------ | ------------------------------ | ----------------------------------------------------- | ------------------------------------- | --------- |
@@ -189,9 +190,9 @@ Platform-specific mode invocation patterns are designed as part of the adapter l
 
 ## Rationale
 
-### Why four classifications, not more
+### Why three classifications, not more
 
-Three would conflate domain expertise with process execution. Five or more would create classification debates for every new agent. Four captures the actual operating modes observed in practice: knowing a domain, driving a process, and executing a narrow task — with domain expertise split by depth as a descriptive attribute rather than a separate classification.
+Three captures the actual operating modes observed in practice: knowing a domain, driving a process, and executing a narrow task — with domain expertise split by depth as a descriptive attribute rather than a separate classification.
 
 ### Why modes are orthogonal to classification
 

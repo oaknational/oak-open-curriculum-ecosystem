@@ -86,9 +86,9 @@ that surprised us." Mechanisms adopted:
 
 ## Day-2 lessons (added at the 1b launch, same date — measured, not speculative)
 
-- **Fleet budget estimates run ~2× under, twice measured.** 1a: ~3.5M
-  actual vs ≤1.1M estimated (3.2×). 1b: 6.14M measured subagent tokens
-  at the first run's end vs the 3.25M cap presented — with read
+- **Fleet budget estimates run 1.9× to 3.2× under, twice measured.** 1a:
+  ~3.5M actual vs ≤1.1M estimated (3.2×). 1b: 6.14M measured subagent
+  tokens at the first run's end vs the 3.25M cap presented (1.9×) — with read
   traffic and CLI fixed overhead explicitly priced this time. The
   surviving mechanism: estimates price walker OUTPUT plus named
   overheads, while measured totals count per-agent system prompts,

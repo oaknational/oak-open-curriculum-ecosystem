@@ -30,7 +30,11 @@ export type AdjudicationStep =
       readonly lenses?: readonly AdversaryLens[];
     };
 
-/** The three diverse lenses of the Tier-2 ensemble — distinct so the votes are uncorrelated. */
+/**
+ * The three diverse lenses of the Tier-2 ensemble. Distinct lenses do not make the votes
+ * independent: their votes still correlate. Measured mean pairwise phi was 0.548 (Sonnet) and
+ * 0.544 (banked Opus), an estimated 1.4 effective votes of 3 (`.agent/reports/agentic-engineering/large-corpus-analysis-tooling/data/lens-correlation-measurement-2026-07-03.json`).
+ */
 const TIER_2_LENSES: readonly AdversaryLens[] = [
   'correctness-grounding',
   'base-rate',
@@ -87,9 +91,9 @@ function tallyDispositions(
  * The Tier-2 quorum over the adjudicated diverse-lens voters. Order matters:
  * 1. Fewer than two adjudicated voters → held for review (`retry-cap`); an availability
  *    failure can never flip a keep.
- * 2. The adjudicated verdicts must carry DISTINCT lenses — the property that licenses a
- *    simple majority (uncorrelated votes). A missing or duplicated lens → held
- *    (`lens-collision`), never a keep, because correlated votes would carry a false keep.
+ * 2. The adjudicated verdicts must carry DISTINCT lenses — the property the quorum requires;
+ *    the votes still correlate (see TIER_2_LENSES). A missing or duplicated lens → held
+ *    (`lens-collision`), never a keep, because a duplicated lens is one vote counted twice.
  * 3. Keep iff a strict majority of keep votes; a dead tie → held (`quorum-tie`).
  * 4. Otherwise reroute iff reroute support exists and is not outweighed by outright kills;
  *    else kill.
