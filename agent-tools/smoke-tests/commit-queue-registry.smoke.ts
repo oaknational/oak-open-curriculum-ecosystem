@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -37,8 +37,8 @@ import {
  * liveness on the wall clock whatever view clock a read carries, and an
  * enqueue whose store write dies leaves the claims file byte-unchanged.
  * Schema-gate and migration proofs live in commit-queue-store.smoke.ts.
- * Real filesystem IO (and a read-only directory the crash-window proof
- * needs, which only a host-coupled tier may assume) makes this a smoke;
+ * Real filesystem IO (and a symbolic link the crash-window proof needs,
+ * which only a host-coupled tier may assume) makes this a smoke;
  * `test:e2e` gates it.
  */
 
@@ -176,36 +176,34 @@ async function proveLegacyMigrationJudgesLivenessOnTheWallClock(): Promise<void>
 
 async function proveFailedStoreWriteLeavesClaimsFileByteUnchanged(): Promise<void> {
   await withTempRegistry([], async ({ registryPath, queueDir }) => {
-    // A real but READ-ONLY store directory: every store READ succeeds (the
-    // pre-transaction composed read must pass) and only the intent-file
-    // WRITE fails, landing the failure inside the split-write window.
-    await mkdir(queueDir, { recursive: true });
-    await chmod(queueDir, 0o555);
-    try {
-      const draft: CommitIntentDraft = {
-        intent_id: INTENT_ID,
-        claim_id: LEGACY_CLAIM.claim_id,
-        agent_id: {
-          ...VALID_INTENT_AGENT_ID,
-          id: uuidV5Schema.parse(VALID_INTENT_AGENT_ID.id),
-        },
-        files: ['agent-tools/src/commit-queue/index.ts'],
-        commit_subject: 'feat(queue): crash-window fixture',
-        queued_at: '2026-08-18T12:00:00.000Z',
-        updated_at: '2026-08-18T12:00:00.000Z',
-        expires_at: '2026-08-18T13:00:00.000Z',
-        phase: 'queued',
-      };
-      await assert.rejects(
-        updateRegistry(registryPath, (registry) => enqueueCommitIntent({ registry, draft })),
-        /EACCES.*commit-queue/,
-      );
-      // No claims-file residue may reference the intent whose store file was
-      // never created: the enqueue either lands whole or leaves no trace.
-      assert.equal(await readFile(registryPath, 'utf8'), claimsFileText());
-    } finally {
-      await chmod(queueDir, 0o755);
-    }
+    // A dangling symbolic link at the intent's own filename: every store READ
+    // treats it as an absent file (the pre-transaction composed read must
+    // pass), and only the intent file's exclusive-create publish fails,
+    // landing the failure inside the split-write window. A link refuses an
+    // occupied name whoever runs it, so the proof holds for root too, where a
+    // read-only directory would not refuse the write.
+    await symlink(join(queueDir, 'absent-target'), join(queueDir, `${INTENT_ID}.json`));
+    const draft: CommitIntentDraft = {
+      intent_id: INTENT_ID,
+      claim_id: LEGACY_CLAIM.claim_id,
+      agent_id: {
+        ...VALID_INTENT_AGENT_ID,
+        id: uuidV5Schema.parse(VALID_INTENT_AGENT_ID.id),
+      },
+      files: ['agent-tools/src/commit-queue/index.ts'],
+      commit_subject: 'feat(queue): crash-window fixture',
+      queued_at: '2026-08-18T12:00:00.000Z',
+      updated_at: '2026-08-18T12:00:00.000Z',
+      expires_at: '2026-08-18T13:00:00.000Z',
+      phase: 'queued',
+    };
+    await assert.rejects(
+      updateRegistry(registryPath, (registry) => enqueueCommitIntent({ registry, draft })),
+      /commit-queue intent 33333333-3333-4333-8333-333333333333 cannot be created/,
+    );
+    // No claims-file residue may reference the intent whose store file was
+    // never created: the enqueue either lands whole or leaves no trace.
+    assert.equal(await readFile(registryPath, 'utf8'), claimsFileText());
   });
 }
 
