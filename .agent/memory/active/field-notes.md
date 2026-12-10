@@ -1049,3 +1049,21 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   twice, the second time from a session resident in a worktree, where it must go in the
   scratch folder.
 - `skill:plan` was the subject and was not used for work.
+
+#### After pull request 1222 merged
+
+- **The final head merged with no review of it.** The cure for the review's two findings
+  was one commit; the automatic review of that head never arrived, and no expert had read
+  it. A reviewer read it after the merge and found the cure rested on an unverified reading
+  of how the runner matches a glob, which became a follow-up pull request. A cure commit
+  gets the same expert read as the commit it cures, before the merge.
+- **The removed-lines sweep ran after the merge, not before.** The merge tool's own output
+  says the sweep is not discharged by the merge command; this seat ran a list of deleted
+  files in its place and read the lifecycle text only afterwards. All 65 removed lines were
+  the lane's own.
+- **The watch and the state tool disagreed on whether a review was owed.** The watch
+  script showed one review request outstanding on the final head throughout; `pr state`
+  called the reviewer's leg unowed on that tip and reported settle-ready. Practice-tool
+  feedback for `pr state`: an outstanding request for the head is not read as owed.
+- **After a merge that changes a tool, the primary's built copy is stale** until it is
+  reinstalled and rebuilt; the fast-forward alone leaves the old tool reading the new files.

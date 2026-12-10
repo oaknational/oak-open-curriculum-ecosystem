@@ -527,16 +527,45 @@ describe('runSkillEvals with workspace files', () => {
     expect(h.runs).toHaveLength(1);
     expect(h.runs[0]?.args).not.toContain('--scaffold');
   });
+});
 
+describe('runSkillEvals keeps each run to the cases planned for it', () => {
   it.each(['all', 'cases', 'triggers'] as const)(
     'refuses a --case glob that would make the %s run reach the other kind of case, and runs nothing',
     (suite) => {
       const h = harness();
       const error = unwrapErr(runSkillEvals({ ...options, suite, caseGlob: '*' }, h.seams));
-      expect(error.message).toContain("--case '*'");
-      expect(error.message).toContain('case-01');
-      expect(error.message).toContain('trigger-');
+      expect(error.message).toContain("--case '*' matches both case-01 and trigger-01-fires");
       expect(h.runs).toEqual([]);
     },
   );
+
+  it('runs a glob that matches every name when the skill declares no trigger examples', () => {
+    const h = harness();
+    h.files.delete(`${REPO}/.agent/skills/planning/user-value/evals/trigger-validation.json`);
+    const summary = unwrapOrThrow(runSkillEvals({ ...options, caseGlob: '*' }, h.seams));
+    expect(summary.suites.map((suite) => [suite.suite, suite.cases])).toEqual([
+      ['cases', ['case-01']],
+    ]);
+  });
+
+  it('says a glob matched only the other kind when the chosen suite leaves those cases out', () => {
+    const h = harness();
+    const error = unwrapErr(
+      runSkillEvals({ ...options, suite: 'cases', caseGlob: 'trigger-*' }, h.seams),
+    );
+    expect(error.message).toContain("--case 'trigger-*' matches only trigger-01-fires");
+    expect(error.message).toContain('--suite cases');
+    expect(h.runs).toEqual([]);
+  });
+
+  it('fails a suite whose result names a case it was not asked for, before the next suite is paid for', () => {
+    const h = harness(0, [], null, ['trigger-01-fires']);
+    const error = unwrapErr(runSkillEvals(options, h.seams));
+    expect(error.message).toContain('the cases suite ran trigger-01-fires');
+    expect(error.message).toContain(PLUGIN);
+    expect(h.runs).toHaveLength(1);
+    expect(h.removed).not.toContain(PLUGIN);
+    expect([...h.files.keys()].filter((path) => path.startsWith(`${OUT}/`))).toEqual([]);
+  });
 });

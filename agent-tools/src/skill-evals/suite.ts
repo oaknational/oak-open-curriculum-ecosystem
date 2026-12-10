@@ -14,6 +14,7 @@ import {
 } from './evidence.js';
 import type { SuiteRecord } from './manifest.js';
 import type { SkillEvalsSeams } from './seams.js';
+import { plannedOnly } from './unplanned.js';
 import { runFailures, runNotes } from './verdicts.js';
 
 /**
@@ -179,11 +180,13 @@ function invokeRunner(input: SuiteRun, args: readonly string[]): Result<number, 
   return ok(ran.value.exitCode);
 }
 
+/** The runner's result for the suite, refused when it names a case the suite was not asked for. */
 function readResult(
-  path: string,
-  seams: SkillEvalsSeams,
+  input: SuiteRun,
+  resultFile: string,
 ): Result<{ readonly text: string; readonly parsed: RunnerResult }, Error> {
-  const text = seams.readText(path);
+  const path = posix.join(input.pluginDir, resultFile);
+  const text = input.seams.readText(path);
   if (!text.ok) {
     return text;
   }
@@ -191,7 +194,7 @@ function readResult(
     return err(new Error(`the runner wrote no result at ${path}`));
   }
   const parsed = parseRunnerResult(text.value);
-  return parsed.ok ? ok({ text: text.value, parsed: parsed.value }) : parsed;
+  return parsed.ok ? plannedOnly(input, ok({ text: text.value, parsed: parsed.value })) : parsed;
 }
 
 /** Run one suite, retain its evidence under `outDir`, and describe it for the manifest. */
@@ -208,7 +211,7 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
   if (!exitCode.ok) {
     return exitCode;
   }
-  const result = readResult(posix.join(input.pluginDir, resultFile), input.seams);
+  const result = readResult(input, resultFile);
   if (!result.ok) {
     return result;
   }
