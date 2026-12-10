@@ -1,3 +1,10 @@
+## [1.210.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.0...v1.210.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **agent-tools:** fail an eval suite that ran a case it was not asked for ([ec69b4a](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ec69b4ae0830e47604818a2682ad3e5a797dc97c))
+
 # [1.210.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.209.1...v1.210.0) (2026-12-10)
 
 
