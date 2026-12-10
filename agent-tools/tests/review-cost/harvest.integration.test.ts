@@ -66,11 +66,15 @@ const review = (id: number, login: string | null, oid: string | null) => ({
   body: null,
 });
 
+const FULL_REVIEW_PAGE = Array.from({ length: 100 }, (_unused, id) => review(id, null, null));
+
 /** A gh whose reviews never end: every page is full. */
-const endless: GhCommandExecutor = (file, args, options) =>
-  requestKey(args).startsWith(`${PR}/reviews?`)
-    ? JSON.stringify(Array.from({ length: 100 }, (_unused, id) => review(id, null, null)))
-    : gh(answersWith([]))(file, args, options);
+const endless: GhCommandExecutor = (_file, args) => {
+  const key = requestKey(args);
+  return JSON.stringify(
+    key.startsWith(`${PR}/reviews?`) ? FULL_REVIEW_PAGE : (answersWith([]).get(key) ?? []),
+  );
+};
 
 const item = (number: number, state: string, mergedAt: string | null) => ({
   number,
