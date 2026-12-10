@@ -124,6 +124,22 @@ harness phenotype of the tool — the died-agent check, the stall diagnosis
 and the resume path — is
 [`workflow-tool-operations.md`](../claude-harness-integrations/workflow-tool-operations.md).
 
+## Nested dispatch is a harness fact, proven before launch
+
+Whether a sub-agent can start sub-agents depends on the harness and the
+agent type, and the estate's record of it is an observation of March 2026.
+A design that relies on nested dispatch, or on its absence, proves it with
+a one-call canary on the harness it will run on, before launch, and names
+the harness version in the launch record.
+
+## Workers that change files share one brief shape
+
+A fan-out of workers that change files takes one brief, disjoint paths, no
+wiring edits by workers, a hand-back as a table, and a time box. The shape
+worked twice
+(`.agent/reports/agentic-engineering/2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`,
+proposal 5).
+
 ## The review's first question is the warrant, never the instrument
 
 Owner, 2026-08-17, closing the landscape-survey post-mortem: "the more we
@@ -172,6 +188,16 @@ The 2026-08-06 lift of the top-tier subagent embargo removed the
 prohibition, not the economy: a heavyweight sweep can be warranted ("in
 this case it may well be warranted, I do not trust the state we were
 handed"), and that warrant is the owner's to price case by case.
+
+A definition's `model` and a dispatch's model are separate choices.
+ADR-125 lets a sub-agent definition leave `model` out so that the invoking
+agent's model is inherited; that is the definition's default, and a
+fleet's dispatch still names each leg's model, as PDR-015's model floor
+does for reviewers, and its effort. Effort inherits too: the v1 corpus run
+left it out on its 14 map agents, which inherited xhigh, and cost about
+4.4M tokens against a 1.3M estimate
+(`.agent/reports/agentic-engineering/large-corpus-analysis-runbook-v2-design-2026-06-29.md`).
+Inherit only for a single leg that does the main loop's own judgement.
 
 ## Lower-tier readers and a top-tier writer: the writer opens the source
 
@@ -240,6 +266,9 @@ leg on a cheaper tier with a twelve-call cap):
    reduce, verify, synthesis), measured from its run record, times that phase's
    fan-out, summed across phases in the launch record beside the estimate; abort
    when the sum crosses the budget (a single-phase fleet reduces to pilot × N). A resume by run id is a launch: the pilot and yield are re-decided.
+   A phase added after launch (a gap sweep, a re-read, a repair) is priced
+   the same way before it starts, and every leg's brief carries its own
+   estimate, so that the leg and its lead can see when the leg has passed it.
 3. **Sample the yield by hand first.** Three to five units read at the seat show
    what fraction would move — four fifths of the 2026-09-07 napkin was already
    homed or pure state, a fact a twenty-minute sample would have set before an
@@ -266,6 +295,18 @@ leg on a cheaper tier with a twelve-call cap):
    review with its verdict. Runs report tokens, calls, mean and max per phase
    from the run record when they end (a tally row, as the Cricket tally does per
    leg).
+
+The launch record names two figures. The budget (point 6) is the ceiling:
+the run aborts at it, and an unattended pipeline stops only on it, checked
+in code before the spend it guards (the corpus pipeline's post-reduce
+hard-abort in `agent-tools/src/corpus-analysis/run-orchestration.ts`,
+before the validate spend). The estimate is, for an attended fleet, a
+tripwire with a named watcher, usually the lead: when the measured total
+reaches it, no further agent starts until the lead has written a step back
+(what the spend has bought, what the rest would cost) and the owner, or
+whoever priced the run, has decided whether it goes on. Round 1b had 6.14M
+subagent tokens at its first run's end against the 3.25M cap presented
+(`.agent/research/fleet-design-lessons-2026-08-17.md`, day-2 lessons).
 
 The measured 2026-09-07 fleet failures share one generator: "instruments about the object instead of
 contact with it; a mechanism modelled instead of measured", recorded with "thirteen fleet-design
