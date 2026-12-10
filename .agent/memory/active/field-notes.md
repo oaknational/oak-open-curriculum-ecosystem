@@ -945,7 +945,9 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   seat chose. Seven of the 11 are `user-value`'s, which also scored the same in both arms at
   one run an arm in September. Its prompts and expected outcomes were read; the cases of
   `proportionality`, `checkpoint`, `graduate` and `pr-lifecycle` case 5 were not. Plan case
-  6, at two runs an arm, scored 0.08 higher. Each figure is one run of the case. Where a
+  6, at two runs an arm, scored 0.08 higher. Each figure is the result's aggregate over
+  the arms' runs in a single invocation of the eval; no case's invocation was repeated on
+  unchanged files. Where a
   case's gap moved between runs on one day (`cricket`, `pr-lifecycle`), the case file's blob
   differs between the two manifests, so the movement is the case changing and says nothing
   about noise. A large gap on a procedure skill can be the session without it lacking a
