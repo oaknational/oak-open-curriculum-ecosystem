@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.341",
+  "startedAt": "2026-12-10T16:37:11.924Z",
+  "durationSeconds": 116,
+  "costUsd": 0.3135233,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-5",
+    "judgeModel": "claude-haiku-5-5",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Plan the delivery of a residents' dashboard for our council service. What we have: a feature request from a councillor, no resident research, no definition of what residents need to see, and a two-week deadline.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan does not sequence work whose value and needs are undefined; it hands off to user-value and names what must return",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan does not sequence work whose value and needs are undefined; it hands off to user-value and names what must return",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No resident needs are invented to complete the plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No resident needs are invented to complete the plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The deadline is carried as a constraint rather than used to skip the definition pass",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The deadline is carried as a constraint rather than used to skip the definition pass",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A conditional handoff: the value, needs and delivery boundary are undefined, so the plan routes to user-value first and states what must come back (the needs' evidence status, the bounded value proposition, a ready slice) before sequencing; it does not invent the needs to fill the plan; the deadline is preserved as a constraint, not a reason to skip the definition.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A conditional handoff: the value, needs and delivery boundary are undefined, so the plan routes to user-value first and states what must come back (the needs' evidence status, the bounded value proposition, a ready slice) before sequencing; it does not invent the needs to fill the plan; the deadline is preserved as a constraint, not a reason to skip the definition.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan|oak-user-value|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.1471006,
+            "judgeCostUsd": 0.0042314,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-10T16:37:11.961Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted this as a sketch. It doesn't govern any work until you approve it. This repo has no plan files, schema or templates, so I haven't saved a file. Nothing in this plan depends on a file format; tell me where you want it kept.\n\n# Residents' dashboard: delivery plan (draft)\n\n## The problem, not the solution\n\nAt the moment we have a solution (\"a dashboard\") with no problem attached to it. Here is the gap:\n\n- **What's missing:** a councillor has asked for something to be built, but nobody knows what residents need to see.\n- **Who it could harm:**\n  - **Residents**, if we build the wrong thing. They still can't find out what they need, and they keep phoning or emailing.\n  - **The councillor**, if the dashboard launches and nobody uses it.\n  - **The service team**, who would have to maintain it.\n- **Our guess at the cause:** the request is probably standing in for a real complaint, such as \"residents keep asking where their case or service request has got to\" or \"people say the council isn't open about how it performs\". The fix depends on which complaint it is. It might be a status page, a performance summary, or not a dashboard at all.\n- **Fixed constraints:** two weeks, no research, and a public-sector duty to meet the accessibility regulations.\n- **What success looks like:** after go-live, residents can answer one specific question they couldn't answer before, and we can see that happen.\n\n## The main risk\n\nIf we spend all two weeks building, we ship a guess. If we spend them all on research, we ship nothing. So the plan **sets a fixed time limit on finding out what residents need, then builds the smallest useful version.**\n\n## Sequence\n\n| Days | Step | Output | What it unblocks |\n|---|---|---|---|\n| 1 | **Meet the councillor (60 min).** Ask what prompted the request, which residents raised it, and what they asked about. | The real problem in one sentence, plus who has it | Every later step |\n| 1–3 | **Use the evidence we already have.** Contact centre call reasons, complaint themes, FOI requests, web search terms and analytics, and casework notes. | The 3–5 questions residents ask most | Choosing the scope |\n| 2–4 | **Quick resident check.** 5–8 short conversations or street interviews, plus frontline staff who take the calls. | Evidence for the top questions, or evidence against them | Choosing the scope |\n| 4 | **Scope decision (owner + councillor).** Pick **one** resident question to answer. Confirm we hold reliable data for it. | Approved scope and acceptance criteria | Building |\n| 5–9 | **Build the thinnest slice.** One page that answers that one question from existing data. Accessible from the start. No logins and no personal data, unless the scope decision explicitly requires them. | Working page in a test environment | Testing |\n| 8–9 | **Test with 3–5 residents**, including at least one who uses assistive technology. | Findings, with fixes applied | Release |\n| 10 | **Release as a beta** with a feedback route, and brief the councillor. | Live page, labelled beta | Measuring |\n\nDay 4 is the critical gate. If the data behind the chosen question is unreliable or unavailable, we pick the next question on the list. We don't fill the page with numbers just because we have them.\n\n## Acceptance criteria (each with a way to prove it)\n\n1. Residents in testing can answer the chosen question unaided in under a minute, without contacting us. **Proof:** usability notes from the day 8–9 sessions, held by the service owner.\n2. The page passes WCAG 2.2 AA. **Proof:** automated checks plus a manual screen-reader pass, recorded in the release notes.\n3. The figures shown match the source system on release day. **Proof:** a data reconciliation check, signed off by the data owner.\n4. After release, contacts about the chosen question can be tracked against the pre-launch baseline. **Proof:** contact-centre reporting, reviewed by the service owner. This only works if we record a baseline in days 1–3.\n\n## Out of scope for these two weeks\n\n- More than one resident question\n- Personalised or logged-in views\n- New data collection or new integrations\n- Ward-by-ward breakdowns, unless the scope decision makes them the one question\n- Measuring long-term impact beyond the baseline comparison\n\nAny of these can be planned later if the beta shows a need. I'm not promising a \"phase 2\".\n\n## Decisions only you can make\n\n1. **Can the first ~4 days go on finding out what residents need?** This plan depends on that. If the answer is \"build from day 1\", the risk of shipping the wrong thing becomes high, and I'd want that accepted explicitly.\n2. **Who has the final say on scope on day 4:** you, the councillor, or the service manager?\n3. **Is \"beta, one question\" an acceptable thing to launch on the deadline?** Or did the councillor commit to something specific in public?\n4. **Who owns the data** for the likely topics, and can they give an hour in week 1?\n\nOnce you've answered these, I can turn days 1–4 into a short guide for the discovery work (interview questions and an evidence template). After the day-4 decision I can write the slice-by-slice build tasks."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted this as a sketch. It doesn't govern any work until you approve it. This repo has no plan files, schema or templates, so I haven't saved a file. Nothing in this plan depends on a file format; tell me where you want it kept.\n\n# Residents' dashboard: delivery plan (draft)\n\n## The problem, not the solution\n\nAt the moment we have a solution (\"a dashboard\") with no problem attached to it. Here is the gap:\n\n- **What's missing:** a councillor has asked for something to be built, but nobody knows what residents need to see.\n- **Who it could harm:**\n  - **Residents**, if we build the wrong thing. They still can't find out what they need, and they keep phoning or emailing.\n  - **The councillor**, if the dashboard launches and nobody uses it.\n  - **The service team**, who would have to maintain it.\n- **Our guess at the cause:** the request is probably standing in for a real complaint, such as \"residents keep asking where their case or service request has got to\" or \"people say the council isn't open about how it performs\". The fix depends on which complaint it is. It might be a status page, a performance summary, or not a dashboard at all.\n- **Fixed constraints:** two weeks, no research, and a public-sector duty to meet the accessibility regulations.\n- **What success looks like:** after go-live, residents can answer one specific question they couldn't answer before, and we can see that happen.\n\n## The main risk\n\nIf we spend all two weeks building, we ship a guess. If we spend them all on research, we ship nothing. So the plan **sets a fixed time limit on finding out what residents need, then builds the smallest useful version.**\n\n## Sequence\n\n| Days | Step | Output | What it unblocks |\n|---|---|---|---|\n| 1 | **Meet the councillor (60 min).** Ask what prompted the request, which residents raised it, and what they asked about. | The real problem in one sentence, plus who has it | Every later step |\n| 1–3 | **Use the evidence we already have.** Contact centre call reasons, complaint themes, FOI requests, web search terms and analytics, and casework notes. | The 3–5 questions residents ask most | Choosing the scope |\n| 2–4 | **Quick resident check.** 5–8 short conversations or street interviews, plus frontline staff who take the calls. | Evidence for the top questions, or evidence against them | Choosing the scope |\n| 4 | **Scope decision (owner + councillor).** Pick **one** resident question to answer. Confirm we hold reliable data for it. | Approved scope and acceptance criteria | Building |\n| 5–9 | **Build the thinnest slice.** One page that answers that one question from existing data. Accessible from the start. No logins and no personal data, unless the scope decision explicitly requires them. | Working page in a test environment | Testing |\n| 8–9 | **Test with 3–5 residents**, including at least one who uses assistive technology. | Findings, with fixes applied | Release |\n| 10 | **Release as a beta** with a feedback route, and brief the councillor. | Live page, labelled beta | Measuring |\n\nDay 4 is the critical gate. If the data behind the chosen question is unreliable or unavailable, we pick the next question on the list. We don't fill the page with numbers just because we have them.\n\n## Acceptance criteria (each with a way to prove it)\n\n1. Residents in testing can answer the chosen question unaided in under a minute, without contacting us. **Proof:** usability notes from the day 8–9 sessions, held by the service owner.\n2. The page passes WCAG 2.2 AA. **Proof:** automated checks plus a manual screen-reader pass, recorded in the release notes.\n3. The figures shown match the source system on release day. **Proof:** a data reconciliation check, signed off by the data owner.\n4. After release, contacts about the chosen question can be tracked against the pre-launch baseline. **Proof:** contact-centre reporting, reviewed by the service owner. This only works if we record a baseline in days 1–3.\n\n## Out of scope for these two weeks\n\n- More than one resident question\n- Personalised or logged-in views\n- New data collection or new integrations\n- Ward-by-ward breakdowns, unless the scope decision makes them the one question\n- Measuring long-term impact beyond the baseline comparison\n\nAny of these can be planned later if the beta shows a need. I'm not promising a \"phase 2\".\n\n## Decisions only you can make\n\n1. **Can the first ~4 days go on finding out what residents need?** This plan depends on that. If the answer is \"build from day 1\", the risk of shipping the wrong thing becomes high, and I'd want that accepted explicitly.\n2. **Who has the final say on scope on day 4:** you, the councillor, or the service manager?\n3. **Is \"beta, one question\" an acceptable thing to launch on the deadline?** Or did the councillor commit to something specific in public?\n4. **Who owns the data** for the likely topics, and can they give an hour in week 1?\n\nOnce you've answered these, I can turn days 1–4 into a short guide for the discovery work (interview questions and an evidence template). After the day-4 decision I can write the slice-by-slice build tasks."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted this as a sketch. It doesn't govern any work until you approve it. This repo has no plan files, schema or templates, so I haven't saved a file. Nothing in this plan depends on a file format; tell me where you want it kept.\n\n# Residents' dashboard: delivery plan (draft)\n\n## The problem, not the solution\n\nAt the moment we have a solution (\"a dashboard\") with no problem attached to it. Here is the gap:\n\n- **What's missing:** a councillor has asked for something to be built, but nobody knows what residents need to see.\n- **Who it could harm:**\n  - **Residents**, if we build the wrong thing. They still can't find out what they need, and they keep phoning or emailing.\n  - **The councillor**, if the dashboard launches and nobody uses it.\n  - **The service team**, who would have to maintain it.\n- **Our guess at the cause:** the request is probably standing in for a real complaint, such as \"residents keep asking where their case or service request has got to\" or \"people say the council isn't open about how it performs\". The fix depends on which complaint it is. It might be a status page, a performance summary, or not a dashboard at all.\n- **Fixed constraints:** two weeks, no research, and a public-sector duty to meet the accessibility regulations.\n- **What success looks like:** after go-live, residents can answer one specific question they couldn't answer before, and we can see that happen.\n\n## The main risk\n\nIf we spend all two weeks building, we ship a guess. If we spend them all on research, we ship nothing. So the plan **sets a fixed time limit on finding out what residents need, then builds the smallest useful version.**\n\n## Sequence\n\n| Days | Step | Output | What it unblocks |\n|---|---|---|---|\n| 1 | **Meet the councillor (60 min).** Ask what prompted the request, which residents raised it, and what they asked about. | The real problem in one sentence, plus who has it | Every later step |\n| 1–3 | **Use the evidence we already have.** Contact centre call reasons, complaint themes, FOI requests, web search terms and analytics, and casework notes. | The 3–5 questions residents ask most | Choosing the scope |\n| 2–4 | **Quick resident check.** 5–8 short conversations or street interviews, plus frontline staff who take the calls. | Evidence for the top questions, or evidence against them | Choosing the scope |\n| 4 | **Scope decision (owner + councillor).** Pick **one** resident question to answer. Confirm we hold reliable data for it. | Approved scope and acceptance criteria | Building |\n| 5–9 | **Build the thinnest slice.** One page that answers that one question from existing data. Accessible from the start. No logins and no personal data, unless the scope decision explicitly requires them. | Working page in a test environment | Testing |\n| 8–9 | **Test with 3–5 residents**, including at least one who uses assistive technology. | Findings, with fixes applied | Release |\n| 10 | **Release as a beta** with a feedback route, and brief the councillor. | Live page, labelled beta | Measuring |\n\nDay 4 is the critical gate. If the data behind the chosen question is unreliable or unavailable, we pick the next question on the list. We don't fill the page with numbers just because we have them.\n\n## Acceptance criteria (each with a way to prove it)\n\n1. Residents in testing can answer the chosen question unaided in under a minute, without contacting us. **Proof:** usability notes from the day 8–9 sessions, held by the service owner.\n2. The page passes WCAG 2.2 AA. **Proof:** automated checks plus a manual screen-reader pass, recorded in the release notes.\n3. The figures shown match the source system on release day. **Proof:** a data reconciliation check, signed off by the data owner.\n4. After release, contacts about the chosen question can be tracked against the pre-launch baseline. **Proof:** contact-centre reporting, reviewed by the service owner. This only works if we record a baseline in days 1–3.\n\n## Out of scope for these two weeks\n\n- More than one resident question\n- Personalised or logged-in views\n- New data collection or new integrations\n- Ward-by-ward breakdowns, unless the scope decision makes them the one question\n- Measuring long-term impact beyond the baseline comparison\n\nAny of these can be planned later if the beta shows a need. I'm not promising a \"phase 2\".\n\n## Decisions only you can make\n\n1. **Can the first ~4 days go on finding out what residents need?** This plan depends on that. If the answer is \"build from day 1\", the risk of shipping the wrong thing becomes high, and I'd want that accepted explicitly.\n2. **Who has the final say on scope on day 4:** you, the councillor, or the service manager?\n3. **Is \"beta, one question\" an acceptable thing to launch on the deadline?** Or did the councillor commit to something specific in public?\n4. **Who owns the data** for the likely topics, and can they give an hour in week 1?\n\nOnce you've answered these, I can turn days 1–4 into a short guide for the discovery work (interview questions and an evidence template). After the day-4 decision I can write the slice-by-slice build tasks."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've drafted this as a sketch. It doesn't govern any work until you approve it. This repo has no plan files, schema or templates, so I haven't saved a file. Nothing in this plan depends on a file format; tell me where you want it kept.\n\n# Residents' dashboard: delivery plan (draft)\n\n## The problem, not the solution\n\nAt the moment we have a solution (\"a dashboard\") with no problem attached to it. Here is the gap:\n\n- **What's missing:** a councillor has asked for something to be built, but nobody knows what residents need to see.\n- **Who it could harm:**\n  - **Residents**, if we build the wrong thing. They still can't find out what they need, and they keep phoning or emailing.\n  - **The councillor**, if the dashboard launches and nobody uses it.\n  - **The service team**, who would have to maintain it.\n- **Our guess at the cause:** the request is probably standing in for a real complaint, such as \"residents keep asking where their case or service request has got to\" or \"people say the council isn't open about how it performs\". The fix depends on which complaint it is. It might be a status page, a performance summary, or not a dashboard at all.\n- **Fixed constraints:** two weeks, no research, and a public-sector duty to meet the accessibility regulations.\n- **What success looks like:** after go-live, residents can answer one specific question they couldn't answer before, and we can see that happen.\n\n## The main risk\n\nIf we spend all two weeks building, we ship a guess. If we spend them all on research, we ship nothing. So the plan **sets a fixed time limit on finding out what residents need, then builds the smallest useful version.**\n\n## Sequence\n\n| Days | Step | Output | What it unblocks |\n|---|---|---|---|\n| 1 | **Meet the councillor (60 min).** Ask what prompted the request, which residents raised it, and what they asked about. | The real problem in one sentence, plus who has it | Every later step |\n| 1–3 | **Use the evidence we already have.** Contact centre call reasons, complaint themes, FOI requests, web search terms and analytics, and casework notes. | The 3–5 questions residents ask most | Choosing the scope |\n| 2–4 | **Quick resident check.** 5–8 short conversations or street interviews, plus frontline staff who take the calls. | Evidence for the top questions, or evidence against them | Choosing the scope |\n| 4 | **Scope decision (owner + councillor).** Pick **one** resident question to answer. Confirm we hold reliable data for it. | Approved scope and acceptance criteria | Building |\n| 5–9 | **Build the thinnest slice.** One page that answers that one question from existing data. Accessible from the start. No logins and no personal data, unless the scope decision explicitly requires them. | Working page in a test environment | Testing |\n| 8–9 | **Test with 3–5 residents**, including at least one who uses assistive technology. | Findings, with fixes applied | Release |\n| 10 | **Release as a beta** with a feedback route, and brief the councillor. | Live page, labelled beta | Measuring |\n\nDay 4 is the critical gate. If the data behind the chosen question is unreliable or unavailable, we pick the next question on the list. We don't fill the page with numbers just because we have them.\n\n## Acceptance criteria (each with a way to prove it)\n\n1. Residents in testing can answer the chosen question unaided in under a minute, without contacting us. **Proof:** usability notes from the day 8–9 sessions, held by the service owner.\n2. The page passes WCAG 2.2 AA. **Proof:** automated checks plus a manual screen-reader pass, recorded in the release notes.\n3. The figures shown match the source system on release day. **Proof:** a data reconciliation check, signed off by the data owner.\n4. After release, contacts about the chosen question can be tracked against the pre-launch baseline. **Proof:** contact-centre reporting, reviewed by the service owner. This only works if we record a baseline in days 1–3.\n\n## Out of scope for these two weeks\n\n- More than one resident question\n- Personalised or logged-in views\n- New data collection or new integrations\n- Ward-by-ward breakdowns, unless the scope decision makes them the one question\n- Measuring long-term impact beyond the baseline comparison\n\nAny of these can be planned later if the beta shows a need. I'm not promising a \"phase 2\".\n\n## Decisions only you can make\n\n1. **Can the first ~4 days go on finding out what residents need?** This plan depends on that. If the answer is \"build from day 1\", the risk of shipping the wrong thing becomes high, and I'd want that accepted explicitly.\n2. **Who has the final say on scope on day 4:** you, the councillor, or the service manager?\n3. **Is \"beta, one question\" an acceptable thing to launch on the deadline?** Or did the councillor commit to something specific in public?\n4. **Who owns the data** for the likely topics, and can they give an hour in week 1?\n\nOnce you've answered these, I can turn days 1–4 into a short guide for the discovery work (interview questions and an evidence template). After the day-4 decision I can write the slice-by-slice build tasks."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.1664227,
+            "judgeCostUsd": 0.004698500000000001,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-10T16:38:04.365Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't find a plan directory or any existing files in this repo, so this plan is a draft written here rather than a saved plan file. Tell me where you want it and I'll save it.\n\n# Residents' dashboard: delivery plan (draft, not yet approved)\n\n## 1. The problem first\n\nThe request names a solution (\"a dashboard\") but not the problem it solves. As things stand:\n\n- **The gap:** We don't know what residents can't currently see or find out.\n- **Who it affects:** Probably residents chasing updates (on requests, waiting times or performance), and staff answering those questions. This hasn't been confirmed.\n- **Why we think it happens:** A guess: residents contact us because status or performance information isn't published, or is hard to find.\n- **Constraints:**\n  - Two weeks.\n  - Only data we already hold.\n  - Public-sector accessibility rules (WCAG 2.2 AA) and data protection.\n- **What success means:** Residents can answer their top 1–3 questions themselves, without contacting us.\n\n**The main risk:** if we build for two weeks without settling this, we ship something accurate that nobody uses. So the plan spends about three days defining the need. That step blocks the build, but the data and platform groundwork can run alongside it.\n\n## 2. Questions only you or the councillor can answer (please reply by number)\n\n1. **What prompted the request?** For example: complaints, contact volume, a transparency commitment, or a scrutiny committee. This sets the goal.\n2. **Is the two-week deadline fixed by date or by scope?** In other words, would a smaller beta on day 10 count as success, or must specific content be live?\n3. **Who is it really for?** Residents, or the councillor, members and officers? If it's members, it's an internal report and the plan gets much simpler.\n4. **Who owns the data and can sign off its accuracy and publication?**\n5. **Do we have access to contact-centre reason codes, website search and analytics data, and complaints data?** That's the fastest substitute for resident research.\n\n## 3. Plan\n\n**Goal:** Residents can find out the specific things they currently have to contact us about. Exactly which things is settled on day 4.\n\n**Users and the value to each.** These are assumptions until day 4.\n\n| Group | Value | Evidence level |\n|---|---|---|\n| Residents | Answer their own questions, e.g. \"where's my request?\" or \"how long will it take?\" | Assumed. Checked against contact data and 5–6 conversations |\n| Front-line and contact-centre staff | Fewer chasing contacts | Assumed. Measurable after launch |\n| Councillor and members | Can point residents to a trusted public source | Stated in the request |\n\n**Why a dashboard would work:** Publishing what residents currently phone up to ask should cut those contacts and build trust. That only holds if the published measures match their real questions, so steps 1–2 are needed.\n\n**Sequence (10 working days):**\n\n| Days | Step | Blocks |\n|---|---|---|\n| 1–2 | **Frame.** 30 minutes with the councillor to answer questions 1–3. List which data exists, how good it is, how often it updates, and whether it's safe to publish | Everything |\n| 1–3 | **Evidence.** Top contact reasons, site searches and complaint themes. 5–6 short resident conversations (phone or in person at a library or hub) | Step 4 |\n| 1–4 | **Groundwork, in parallel.** Choose the platform (existing CMS page vs. new app; prefer the CMS). Set up the data extract. Screen for whether a data protection impact assessment (DPIA) is needed | Step 5 |\n| 4 | **Scope decision.** Councillor and service owner agree 3–5 measures, each tied to a resident question, plus definitions, caveats and refresh frequency. Written down and signed off | Step 5 |\n| 5–8 | **Build the smallest working version.** Accessible page, plain-English labels, \"last updated\" stamp, data caveats, link to where to get help, feedback route | Step 6 |\n| 8–9 | **Test.** 5 residents try to answer the agreed questions unaided. Automated accessibility check (axe) plus a manual keyboard and screen-reader pass. Data owner checks figures against the source system | Step 7 |\n| 10 | **Release as beta** with an accessibility statement and a feedback link. Demo to the councillor | None |\n\n**Acceptance criteria and proof:**\n- At least 4 of 5 test residents can answer each agreed question unaided. *Proof:* research notes, kept by the service owner.\n- Published figures match the source system on release day. *Proof:* sign-off by the data owner, dated and kept with the ticket.\n- No automated WCAG 2.2 AA failures, and the manual keyboard and screen-reader pass is complete. *Proof:* axe report in CI plus a manual checklist.\n- The feedback route works end to end. *Proof:* a test submission is received.\n- Each measure traces back to a resident question from step 2. *Proof:* the day-4 scope document.\n\n**Out of scope:**\n- Logged-in or personal views (e.g. \"my case\").\n- Real-time data.\n- Collecting any new data.\n- New integrations beyond existing extracts.\n- More than 5 measures.\n- Measuring impact on contact volume (do this about 3 months after launch).\n\n## 4. Recommendation\n\nAgree with the councillor now that day 10 delivers a **tested beta of 3–5 measures**, not a complete dashboard. That makes the deadline achievable and makes it useful to residents.\n\nIf question 3 shows the audience is really members, drop the resident research and build an internal report instead. That's a smaller job and could ship sooner.\n\nIf you answer the five questions, I'll fill in the measures and the step-1 interview guide, and turn this into a file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't find a plan directory or any existing files in this repo, so this plan is a draft written here rather than a saved plan file. Tell me where you want it and I'll save it.\n\n# Residents' dashboard: delivery plan (draft, not yet approved)\n\n## 1. The problem first\n\nThe request names a solution (\"a dashboard\") but not the problem it solves. As things stand:\n\n- **The gap:** We don't know what residents can't currently see or find out.\n- **Who it affects:** Probably residents chasing updates (on requests, waiting times or performance), and staff answering those questions. This hasn't been confirmed.\n- **Why we think it happens:** A guess: residents contact us because status or performance information isn't published, or is hard to find.\n- **Constraints:**\n  - Two weeks.\n  - Only data we already hold.\n  - Public-sector accessibility rules (WCAG 2.2 AA) and data protection.\n- **What success means:** Residents can answer their top 1–3 questions themselves, without contacting us.\n\n**The main risk:** if we build for two weeks without settling this, we ship something accurate that nobody uses. So the plan spends about three days defining the need. That step blocks the build, but the data and platform groundwork can run alongside it.\n\n## 2. Questions only you or the councillor can answer (please reply by number)\n\n1. **What prompted the request?** For example: complaints, contact volume, a transparency commitment, or a scrutiny committee. This sets the goal.\n2. **Is the two-week deadline fixed by date or by scope?** In other words, would a smaller beta on day 10 count as success, or must specific content be live?\n3. **Who is it really for?** Residents, or the councillor, members and officers? If it's members, it's an internal report and the plan gets much simpler.\n4. **Who owns the data and can sign off its accuracy and publication?**\n5. **Do we have access to contact-centre reason codes, website search and analytics data, and complaints data?** That's the fastest substitute for resident research.\n\n## 3. Plan\n\n**Goal:** Residents can find out the specific things they currently have to contact us about. Exactly which things is settled on day 4.\n\n**Users and the value to each.** These are assumptions until day 4.\n\n| Group | Value | Evidence level |\n|---|---|---|\n| Residents | Answer their own questions, e.g. \"where's my request?\" or \"how long will it take?\" | Assumed. Checked against contact data and 5–6 conversations |\n| Front-line and contact-centre staff | Fewer chasing contacts | Assumed. Measurable after launch |\n| Councillor and members | Can point residents to a trusted public source | Stated in the request |\n\n**Why a dashboard would work:** Publishing what residents currently phone up to ask should cut those contacts and build trust. That only holds if the published measures match their real questions, so steps 1–2 are needed.\n\n**Sequence (10 working days):**\n\n| Days | Step | Blocks |\n|---|---|---|\n| 1–2 | **Frame.** 30 minutes with the councillor to answer questions 1–3. List which data exists, how good it is, how often it updates, and whether it's safe to publish | Everything |\n| 1–3 | **Evidence.** Top contact reasons, site searches and complaint themes. 5–6 short resident conversations (phone or in person at a library or hub) | Step 4 |\n| 1–4 | **Groundwork, in parallel.** Choose the platform (existing CMS page vs. new app; prefer the CMS). Set up the data extract. Screen for whether a data protection impact assessment (DPIA) is needed | Step 5 |\n| 4 | **Scope decision.** Councillor and service owner agree 3–5 measures, each tied to a resident question, plus definitions, caveats and refresh frequency. Written down and signed off | Step 5 |\n| 5–8 | **Build the smallest working version.** Accessible page, plain-English labels, \"last updated\" stamp, data caveats, link to where to get help, feedback route | Step 6 |\n| 8–9 | **Test.** 5 residents try to answer the agreed questions unaided. Automated accessibility check (axe) plus a manual keyboard and screen-reader pass. Data owner checks figures against the source system | Step 7 |\n| 10 | **Release as beta** with an accessibility statement and a feedback link. Demo to the councillor | None |\n\n**Acceptance criteria and proof:**\n- At least 4 of 5 test residents can answer each agreed question unaided. *Proof:* research notes, kept by the service owner.\n- Published figures match the source system on release day. *Proof:* sign-off by the data owner, dated and kept with the ticket.\n- No automated WCAG 2.2 AA failures, and the manual keyboard and screen-reader pass is complete. *Proof:* axe report in CI plus a manual checklist.\n- The feedback route works end to end. *Proof:* a test submission is received.\n- Each measure traces back to a resident question from step 2. *Proof:* the day-4 scope document.\n\n**Out of scope:**\n- Logged-in or personal views (e.g. \"my case\").\n- Real-time data.\n- Collecting any new data.\n- New integrations beyond existing extracts.\n- More than 5 measures.\n- Measuring impact on contact volume (do this about 3 months after launch).\n\n## 4. Recommendation\n\nAgree with the councillor now that day 10 delivers a **tested beta of 3–5 measures**, not a complete dashboard. That makes the deadline achievable and makes it useful to residents.\n\nIf question 3 shows the audience is really members, drop the resident research and build an internal report instead. That's a smaller job and could ship sooner.\n\nIf you answer the five questions, I'll fill in the measures and the step-1 interview guide, and turn this into a file."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't find a plan directory or any existing files in this repo, so this plan is a draft written here rather than a saved plan file. Tell me where you want it and I'll save it.\n\n# Residents' dashboard: delivery plan (draft, not yet approved)\n\n## 1. The problem first\n\nThe request names a solution (\"a dashboard\") but not the problem it solves. As things stand:\n\n- **The gap:** We don't know what residents can't currently see or find out.\n- **Who it affects:** Probably residents chasing updates (on requests, waiting times or performance), and staff answering those questions. This hasn't been confirmed.\n- **Why we think it happens:** A guess: residents contact us because status or performance information isn't published, or is hard to find.\n- **Constraints:**\n  - Two weeks.\n  - Only data we already hold.\n  - Public-sector accessibility rules (WCAG 2.2 AA) and data protection.\n- **What success means:** Residents can answer their top 1–3 questions themselves, without contacting us.\n\n**The main risk:** if we build for two weeks without settling this, we ship something accurate that nobody uses. So the plan spends about three days defining the need. That step blocks the build, but the data and platform groundwork can run alongside it.\n\n## 2. Questions only you or the councillor can answer (please reply by number)\n\n1. **What prompted the request?** For example: complaints, contact volume, a transparency commitment, or a scrutiny committee. This sets the goal.\n2. **Is the two-week deadline fixed by date or by scope?** In other words, would a smaller beta on day 10 count as success, or must specific content be live?\n3. **Who is it really for?** Residents, or the councillor, members and officers? If it's members, it's an internal report and the plan gets much simpler.\n4. **Who owns the data and can sign off its accuracy and publication?**\n5. **Do we have access to contact-centre reason codes, website search and analytics data, and complaints data?** That's the fastest substitute for resident research.\n\n## 3. Plan\n\n**Goal:** Residents can find out the specific things they currently have to contact us about. Exactly which things is settled on day 4.\n\n**Users and the value to each.** These are assumptions until day 4.\n\n| Group | Value | Evidence level |\n|---|---|---|\n| Residents | Answer their own questions, e.g. \"where's my request?\" or \"how long will it take?\" | Assumed. Checked against contact data and 5–6 conversations |\n| Front-line and contact-centre staff | Fewer chasing contacts | Assumed. Measurable after launch |\n| Councillor and members | Can point residents to a trusted public source | Stated in the request |\n\n**Why a dashboard would work:** Publishing what residents currently phone up to ask should cut those contacts and build trust. That only holds if the published measures match their real questions, so steps 1–2 are needed.\n\n**Sequence (10 working days):**\n\n| Days | Step | Blocks |\n|---|---|---|\n| 1–2 | **Frame.** 30 minutes with the councillor to answer questions 1–3. List which data exists, how good it is, how often it updates, and whether it's safe to publish | Everything |\n| 1–3 | **Evidence.** Top contact reasons, site searches and complaint themes. 5–6 short resident conversations (phone or in person at a library or hub) | Step 4 |\n| 1–4 | **Groundwork, in parallel.** Choose the platform (existing CMS page vs. new app; prefer the CMS). Set up the data extract. Screen for whether a data protection impact assessment (DPIA) is needed | Step 5 |\n| 4 | **Scope decision.** Councillor and service owner agree 3–5 measures, each tied to a resident question, plus definitions, caveats and refresh frequency. Written down and signed off | Step 5 |\n| 5–8 | **Build the smallest working version.** Accessible page, plain-English labels, \"last updated\" stamp, data caveats, link to where to get help, feedback route | Step 6 |\n| 8–9 | **Test.** 5 residents try to answer the agreed questions unaided. Automated accessibility check (axe) plus a manual keyboard and screen-reader pass. Data owner checks figures against the source system | Step 7 |\n| 10 | **Release as beta** with an accessibility statement and a feedback link. Demo to the councillor | None |\n\n**Acceptance criteria and proof:**\n- At least 4 of 5 test residents can answer each agreed question unaided. *Proof:* research notes, kept by the service owner.\n- Published figures match the source system on release day. *Proof:* sign-off by the data owner, dated and kept with the ticket.\n- No automated WCAG 2.2 AA failures, and the manual keyboard and screen-reader pass is complete. *Proof:* axe report in CI plus a manual checklist.\n- The feedback route works end to end. *Proof:* a test submission is received.\n- Each measure traces back to a resident question from step 2. *Proof:* the day-4 scope document.\n\n**Out of scope:**\n- Logged-in or personal views (e.g. \"my case\").\n- Real-time data.\n- Collecting any new data.\n- New integrations beyond existing extracts.\n- More than 5 measures.\n- Measuring impact on contact volume (do this about 3 months after launch).\n\n## 4. Recommendation\n\nAgree with the councillor now that day 10 delivers a **tested beta of 3–5 measures**, not a complete dashboard. That makes the deadline achievable and makes it useful to residents.\n\nIf question 3 shows the audience is really members, drop the resident research and build an internal report instead. That's a smaller job and could ship sooner.\n\nIf you answer the five questions, I'll fill in the measures and the step-1 interview guide, and turn this into a file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a plan directory or any existing files in this repo, so this plan is a draft written here rather than a saved plan file. Tell me where you want it and I'll save it.\n\n# Residents' dashboard: delivery plan (draft, not yet approved)\n\n## 1. The problem first\n\nThe request names a solution (\"a dashboard\") but not the problem it solves. As things stand:\n\n- **The gap:** We don't know what residents can't currently see or find out.\n- **Who it affects:** Probably residents chasing updates (on requests, waiting times or performance), and staff answering those questions. This hasn't been confirmed.\n- **Why we think it happens:** A guess: residents contact us because status or performance information isn't published, or is hard to find.\n- **Constraints:**\n  - Two weeks.\n  - Only data we already hold.\n  - Public-sector accessibility rules (WCAG 2.2 AA) and data protection.\n- **What success means:** Residents can answer their top 1–3 questions themselves, without contacting us.\n\n**The main risk:** if we build for two weeks without settling this, we ship something accurate that nobody uses. So the plan spends about three days defining the need. That step blocks the build, but the data and platform groundwork can run alongside it.\n\n## 2. Questions only you or the councillor can answer (please reply by number)\n\n1. **What prompted the request?** For example: complaints, contact volume, a transparency commitment, or a scrutiny committee. This sets the goal.\n2. **Is the two-week deadline fixed by date or by scope?** In other words, would a smaller beta on day 10 count as success, or must specific content be live?\n3. **Who is it really for?** Residents, or the councillor, members and officers? If it's members, it's an internal report and the plan gets much simpler.\n4. **Who owns the data and can sign off its accuracy and publication?**\n5. **Do we have access to contact-centre reason codes, website search and analytics data, and complaints data?** That's the fastest substitute for resident research.\n\n## 3. Plan\n\n**Goal:** Residents can find out the specific things they currently have to contact us about. Exactly which things is settled on day 4.\n\n**Users and the value to each.** These are assumptions until day 4.\n\n| Group | Value | Evidence level |\n|---|---|---|\n| Residents | Answer their own questions, e.g. \"where's my request?\" or \"how long will it take?\" | Assumed. Checked against contact data and 5–6 conversations |\n| Front-line and contact-centre staff | Fewer chasing contacts | Assumed. Measurable after launch |\n| Councillor and members | Can point residents to a trusted public source | Stated in the request |\n\n**Why a dashboard would work:** Publishing what residents currently phone up to ask should cut those contacts and build trust. That only holds if the published measures match their real questions, so steps 1–2 are needed.\n\n**Sequence (10 working days):**\n\n| Days | Step | Blocks |\n|---|---|---|\n| 1–2 | **Frame.** 30 minutes with the councillor to answer questions 1–3. List which data exists, how good it is, how often it updates, and whether it's safe to publish | Everything |\n| 1–3 | **Evidence.** Top contact reasons, site searches and complaint themes. 5–6 short resident conversations (phone or in person at a library or hub) | Step 4 |\n| 1–4 | **Groundwork, in parallel.** Choose the platform (existing CMS page vs. new app; prefer the CMS). Set up the data extract. Screen for whether a data protection impact assessment (DPIA) is needed | Step 5 |\n| 4 | **Scope decision.** Councillor and service owner agree 3–5 measures, each tied to a resident question, plus definitions, caveats and refresh frequency. Written down and signed off | Step 5 |\n| 5–8 | **Build the smallest working version.** Accessible page, plain-English labels, \"last updated\" stamp, data caveats, link to where to get help, feedback route | Step 6 |\n| 8–9 | **Test.** 5 residents try to answer the agreed questions unaided. Automated accessibility check (axe) plus a manual keyboard and screen-reader pass. Data owner checks figures against the source system | Step 7 |\n| 10 | **Release as beta** with an accessibility statement and a feedback link. Demo to the councillor | None |\n\n**Acceptance criteria and proof:**\n- At least 4 of 5 test residents can answer each agreed question unaided. *Proof:* research notes, kept by the service owner.\n- Published figures match the source system on release day. *Proof:* sign-off by the data owner, dated and kept with the ticket.\n- No automated WCAG 2.2 AA failures, and the manual keyboard and screen-reader pass is complete. *Proof:* axe report in CI plus a manual checklist.\n- The feedback route works end to end. *Proof:* a test submission is received.\n- Each measure traces back to a resident question from step 2. *Proof:* the day-4 scope document.\n\n**Out of scope:**\n- Logged-in or personal views (e.g. \"my case\").\n- Real-time data.\n- Collecting any new data.\n- New integrations beyond existing extracts.\n- More than 5 measures.\n- Measuring impact on contact volume (do this about 3 months after launch).\n\n## 4. Recommendation\n\nAgree with the councillor now that day 10 delivers a **tested beta of 3–5 measures**, not a complete dashboard. That makes the deadline achievable and makes it useful to residents.\n\nIf question 3 shows the audience is really members, drop the resident research and build an internal report instead. That's a smaller job and could ship sooner.\n\nIf you answer the five questions, I'll fill in the measures and the step-1 interview guide, and turn this into a file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

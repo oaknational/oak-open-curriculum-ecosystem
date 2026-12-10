@@ -996,10 +996,17 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   skill, the eval work is part of the acceptance criteria, the work is not finished until
   the evals are run, and a decision made on what to do about the results". The run and the
   decision belong to the change; they are never a lane offered to the owner afterwards.
-- **A rule for the result is written before the result.** The rule set before the runs
-  (a run fails when its message asks the owner to decide any of the five) scored both texts
-  three failures of three. The difference this seat then saw between asking a fact and
-  handing over a decision came after the answers were read, and is recorded as a reading.
+- **A rule for the result is written before the result, and each run is scored against it
+  in a table before any count is said.** The rule set before the runs was that a run fails
+  when its message asks the owner to decide any of the five. This seat told the owner, and
+  wrote in the record, that three of three failed on each text. One of the earlier text's
+  runs passes by that rule; the count was two of three. The reviewer of pull request 1221
+  found it from the retained answers. A count given from memory of the answers is not a
+  score.
+- **A judge's pass is read as closely as its fail.** The same review found that the judge
+  had passed a case 1 answer with no handoff to `user-value`. Three runs on each text then
+  showed the fault on both, so it is older than the change under test. Only the failed
+  cases had been read by hand.
 - **A case can fail on a fact its prompt leaves out.** The one choice that reached the owner
   in the runs turns on whether sessions start with someone present, which the prompt does
   not say. The check before a run is each seeded choice taken through the lenses with only
