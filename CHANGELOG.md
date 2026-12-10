@@ -1,3 +1,15 @@
+# [1.209.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.18...v1.209.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **agent-tools:** review-cost finds fork heads and reads comments before reviews ([158b963](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/158b96390f9d57ac8cb5f7e6699ece7f8bc00dbc))
+
+
+### Features
+
+* **agent-tools:** review-cost reads GitHub's REST API ([6d3291d](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/6d3291de9260dcb890ac72a40f9db6f28f11bc3a)), closes [oaknational#1112](https://github.com/oaknational/issues/1112) [#1199](https://github.com/oaknational/oak-open-curriculum-ecosystem/issues/1199) [#1207](https://github.com/oaknational/oak-open-curriculum-ecosystem/issues/1207)
+
 ## [1.208.18](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.17...v1.208.18) (2026-12-10)
 
 ## [1.208.17](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.16...v1.208.17) (2026-12-10)
