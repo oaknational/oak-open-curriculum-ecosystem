@@ -1,3 +1,15 @@
+# [1.210.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.209.1...v1.210.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **agent-tools:** refuse a case glob that reaches both kinds of eval case ([5b31c8f](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/5b31c8fd8a61d35088b244561f7a480a6532a556))
+
+
+### Features
+
+* **agent-tools:** let an eval case declare workspace files ([01c9082](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/01c908201de6b00701425a3c09a478162d337791))
+
 ## [1.209.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.209.0...v1.209.1) (2026-12-10)
 
 # [1.209.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.208.18...v1.209.0) (2026-12-10)
