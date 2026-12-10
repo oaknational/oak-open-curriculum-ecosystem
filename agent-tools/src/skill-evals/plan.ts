@@ -97,8 +97,16 @@ export function planSuites(
       return { suite, cases, scaffold: cases.some((name) => scaffolded.has(name)) };
     })
     .filter((plan) => plan.cases.length > 0);
-  if (planned.length === 0) {
-    return err(new Error(`no case of ${input.skill} matches --case '${input.caseGlob ?? ''}'`));
+  if (planned.length > 0) {
+    return ok(planned);
   }
-  return ok(planned);
+  const glob = input.caseGlob ?? '';
+  const [other] = matched.value;
+  return err(
+    new Error(
+      other === undefined
+        ? `no case of ${input.skill} matches --case '${glob}'`
+        : `--case '${glob}' matches only ${other} and its kind, which --suite ${input.suite} does not run; choose the suite that holds it`,
+    ),
+  );
 }

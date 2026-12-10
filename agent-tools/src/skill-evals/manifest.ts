@@ -65,7 +65,7 @@ export interface SuiteRecord {
   readonly runs: number;
   /** The cases the runner was asked for. */
   readonly cases: readonly string[];
-  /** The cases the runner's result names; a difference from `cases` is a finding. */
+  /** The cases the runner's result names; a run that names one outside `cases` is refused, so a recorded difference is a case asked for that did not run. */
   readonly ran: readonly string[];
   /** The runner's argv, the plugin directory as `<plugin>`. */
   readonly command: readonly string[];
