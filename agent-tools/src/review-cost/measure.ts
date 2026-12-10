@@ -10,6 +10,27 @@ import type { RoundMeasure } from './cost.js';
  * previous reviewed head (the base ref for the opening round).
  */
 
+type RecordedReview = RecordedHarvest['reviews'][number];
+type RecordedThread = RecordedHarvest['reviewThreads'][number];
+
+/**
+ * What the pricing reads of a pull request: its head, its commits in branch
+ * order, its reviews, and each review thread's round binding and comment
+ * bodies. A pr-tally recording carries all of it; the live REST harvest reads
+ * no more.
+ */
+export interface PricingHarvest {
+  readonly headRefOid: string;
+  readonly commits: RecordedHarvest['commits'];
+  readonly reviews: readonly Pick<
+    RecordedReview,
+    'id' | 'author' | 'state' | 'commitOid' | 'body'
+  >[];
+  readonly reviewThreads: readonly (Pick<RecordedThread, 'reviewId' | 'reviewCommitOid'> & {
+    readonly comments: readonly Pick<RecordedThread['comments'][number], 'body'>[];
+  })[];
+}
+
 export interface DiffStat {
   readonly lines: number;
   readonly files: readonly string[];
@@ -18,14 +39,14 @@ export interface DiffStat {
 }
 
 interface MeasureInput {
-  readonly harvest: RecordedHarvest;
+  readonly harvest: PricingHarvest;
   readonly expectedReviewers: readonly string[];
   /** The base ref the opening round's push is measured against. */
   readonly baseRef: string;
   readonly diff: (from: string, to: string) => DiffStat;
 }
 
-type Review = RecordedHarvest['reviews'][number];
+type Review = PricingHarvest['reviews'][number];
 
 const sameLogin = (left: string, right: string): boolean =>
   left.toLowerCase() === right.toLowerCase();
@@ -50,13 +71,13 @@ function reviewedHeads(input: MeasureInput): { oid: string; committedDate: strin
 
 /**
  * The heads a declared reviewer's landed review binds that the commit list does
- * not hold. GitHub serves at most a pull request's newest 250 commits, so on a
+ * not hold. GitHub serves at most 250 of a pull request's commits, so on a
  * longer history an older reviewed head can fall outside the list; its round
  * would vanish and the loop would price short. The gate refuses a windowed list
  * that loses one, rather than count the loop short.
  */
 export function reviewedHeadsMissingFromList(
-  harvest: RecordedHarvest,
+  harvest: PricingHarvest,
   expectedReviewers: readonly string[],
 ): string[] {
   const listed = new Set(harvest.commits.map((commit) => commit.oid));
@@ -70,10 +91,10 @@ export function reviewedHeadsMissingFromList(
   return [...new Set(missing)];
 }
 
-type Thread = RecordedHarvest['reviewThreads'][number];
+type Thread = PricingHarvest['reviewThreads'][number];
 
 // The threads of a head whose originating review landed (an unbound thread counts).
-function threadsOn(head: string, harvest: RecordedHarvest, bound: readonly Review[]): Thread[] {
+function threadsOn(head: string, harvest: PricingHarvest, bound: readonly Review[]): Thread[] {
   const ids = new Set(bound.map((review) => review.id));
   return harvest.reviewThreads.filter(
     (thread) =>

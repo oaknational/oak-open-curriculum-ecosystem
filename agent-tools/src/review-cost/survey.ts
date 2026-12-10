@@ -17,7 +17,7 @@ export interface SurveyInput {
   readonly expectedReviewers: readonly string[];
   readonly json: boolean;
   readonly stdout: Pick<NodeJS.WriteStream, 'write'>;
-  /** The listing seam (defaults to `gh pr list`). */
+  /** The listing seam (defaults to a search over GitHub's REST API). */
   readonly list?: (since: string, repo: string) => ListedPullRequest[];
   /** The pricing seam (defaults to the gate's pricing over the live recording and local git). */
   readonly price?: (input: PricingInput) => CostReport;

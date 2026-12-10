@@ -3,99 +3,73 @@ import { execFileSync } from 'node:child_process';
 import { z } from 'zod';
 
 import { GH_EXEC_OPTIONS, type GhCommandExecutor } from '../pr-watch/gh.js';
-import { parseRecordedHarvest, type RecordedHarvest } from '../pr-tally/harvest.js';
+import type { PricingHarvest } from './measure.js';
 
 /**
- * The live inputs the gate reads: the pull request's recording (the pr-tally
- * recording query, every connection with its page info — a truncated read is
- * refused, never counted short), its description, and a diff reader over the
- * local repository. Everything else in the gate is pure.
+ * The live inputs the gate reads, through GitHub's REST API, which every
+ * session class reaches (a Claude cloud session is refused GraphQL): the pull
+ * request with its description, its commits in branch order, its reviews, its
+ * review comments gathered into threads, and the tip of its base branch.
+ * Everything else in the gate is pure.
  *
- * The commits connection is read page by page, since a pull request's history
- * can outgrow one page (a fork's merge back carries thousands of commits).
- * GitHub serves at most a pull request's newest 250 commits and then reports
- * no further page, so the harvest also says when the list is windowed (fewer
- * commits served than the pull request holds); the gate refuses a windowed
- * list that loses a reviewed head. Every other connection is read once, and
- * any connection still truncated is refused by the parser.
+ * Every list is read page by page until a short page, so nothing is counted
+ * short; a list that runs past {@link MAX_PAGES} is refused. GitHub serves at
+ * most a pull request's 250 commits, so the harvest also says when the list is
+ * windowed (fewer commits served than the pull request holds); the gate
+ * refuses a windowed list that loses a reviewed head.
  */
 
-/** The commits selection both queries read, so a field added reaches both. */
-const COMMITS_SELECTION =
-  'pageInfo { hasNextPage endCursor } totalCount nodes { commit { oid committedDate } }';
+const PER_PAGE = 100;
 
-const RECORDING_QUERY = `query($owner: String!, $name: String!, $number: Int!) {
-  repository(owner: $owner, name: $name) {
-    pullRequest(number: $number) {
-      number headRefOid baseRefName body
-      baseRef { target { oid } }
-      mergeCommit { oid }
-      commits(first: 100) { ${COMMITS_SELECTION} }
-      reviewThreads(first: 100) { pageInfo { hasNextPage endCursor } nodes {
-        id isResolved isOutdated path line originalLine startLine originalStartLine
-        comments(first: 50) { pageInfo { hasNextPage endCursor } nodes {
-          databaseId author { login } createdAt body pullRequestReview { id commit { oid } } } } } }
-      reviews(first: 100) { pageInfo { hasNextPage endCursor } nodes {
-        id databaseId author { login } state commit { oid } submittedAt body } }
-      comments(first: 100) { pageInfo { hasNextPage endCursor } nodes { databaseId author { login } createdAt body } }
-    }
-  }
-}`;
+/** Ten pages (a thousand items) is the most read; GitHub serves at most 250 commits. */
+const MAX_PAGES = 10;
 
-/** One further page of the commits connection, after a cursor. */
-const COMMIT_PAGE_QUERY = `query($owner: String!, $name: String!, $number: Int!, $after: String!) {
-  repository(owner: $owner, name: $name) {
-    pullRequest(number: $number) {
-      commits(first: 100, after: $after) { ${COMMITS_SELECTION} }
-    }
-  }
-}`;
+/** GitHub's REST API names an app's account `<slug>[bot]`; GraphQL and the declared reviewers name it `<slug>`. */
+const BOT_SUFFIX = '[bot]';
 
-/**
- * Pages read after the first: GitHub serves at most 250 commits (100, 100,
- * 50), so two further pages hold all it serves. A further page past these is
- * left to the parser to refuse, which is the prompt to revisit if GitHub ever
- * serves more.
- */
-const MAX_FURTHER_COMMIT_PAGES = 2;
+const USER = z.object({ login: z.string().min(1) }).nullable();
 
-const COMMITS = z.object({
-  pageInfo: z.object({ hasNextPage: z.boolean(), endCursor: z.string().nullable() }),
-  totalCount: z.number().int().nonnegative(),
-  nodes: z.array(z.unknown()),
+const PULL = z.object({
+  head: z.object({ sha: z.string().min(1) }),
+  base: z.object({ ref: z.string().min(1) }),
+  body: z.string().nullable(),
+  commits: z.number().int().nonnegative(),
 });
 
-type Commits = z.infer<typeof COMMITS>;
-
-const COMMIT_PAGE = z.object({
-  data: z.object({ repository: z.object({ pullRequest: z.object({ commits: COMMITS }) }) }),
+const COMMIT = z.object({
+  sha: z.string().min(1),
+  commit: z.object({ committer: z.object({ date: z.string().min(1) }) }),
 });
 
-/**
- * The whole commits connection: the first page, then each further page while
- * GitHub says there is one, up to the cap. A cursorless "next page", or one
- * past the cap, leaves `hasNextPage` true, so the parser refuses it.
- */
-function readAllCommits(first: Commits, readPage: (after: string) => Commits): Commits {
-  const nodes = [...first.nodes];
-  let pageInfo = first.pageInfo;
-  for (let read = 0; read < MAX_FURTHER_COMMIT_PAGES; read += 1) {
-    if (!pageInfo.hasNextPage || pageInfo.endCursor === null) {
-      break;
-    }
-    const next = readPage(pageInfo.endCursor);
-    nodes.push(...next.nodes);
-    pageInfo = next.pageInfo;
-  }
-  return { pageInfo, totalCount: first.totalCount, nodes };
-}
+const REVIEW = z.object({
+  id: z.number().int().nonnegative(),
+  node_id: z.string().min(1),
+  user: USER,
+  state: z.string().min(1),
+  commit_id: z.string().min(1).nullable(),
+  body: z.string().nullable(),
+});
 
-interface LiveHarvest {
-  readonly harvest: RecordedHarvest;
+const REVIEW_COMMENT = z.object({
+  id: z.number().int().nonnegative(),
+  pull_request_review_id: z.number().int().nonnegative().nullable(),
+  in_reply_to_id: z.number().int().nonnegative().optional(),
+  body: z.string(),
+});
+
+const MATCHING_REFS = z.array(
+  z.object({ ref: z.string().min(1), object: z.object({ sha: z.string().min(1) }) }),
+);
+
+type Review = z.infer<typeof REVIEW>;
+type ReviewComment = z.infer<typeof REVIEW_COMMENT>;
+
+export interface LiveHarvest {
+  readonly harvest: PricingHarvest;
   readonly body: string;
   /** The tip of the pull request's base branch as GitHub holds it; undefined when the base is gone. */
   readonly baseRefOid: string | undefined;
-  /** True when GitHub served fewer commits than the pull request holds: its newest 250 only. */
+  /** True when GitHub served fewer commits than the pull request holds: it serves at most 250. */
   readonly commitsWindowed: boolean;
 }
 
@@ -105,136 +79,169 @@ interface HarvestOptions {
   readonly run?: GhCommandExecutor;
 }
 
-// The GraphQL envelope around the recording; the recording itself is parsed by pr-tally.
-const ENVELOPE = z.object({
-  data: z.object({
-    repository: z.object({
-      pullRequest: z.looseObject({
-        body: z.string().nullable(),
-        baseRef: z.object({ target: z.object({ oid: z.string().min(1) }) }).nullable(),
-        commits: COMMITS,
-      }),
-    }),
-  }),
-});
+export interface ListedPullRequest {
+  readonly number: number;
+  readonly state: string; // OPEN, CLOSED or MERGED
+  readonly title: string;
+  readonly mergedAt: string | null;
+}
 
-const OPEN_PULL_REQUESTS = z.array(z.object({ number: z.number().int().positive() }));
+/** One `gh api` GET of a REST path, its parameters sent as the query string. */
+function restGet(
+  run: GhCommandExecutor,
+  path: string,
+  params: readonly (readonly [string, string])[] = [],
+): unknown {
+  const fields = params.flatMap(([key, value]) => ['-f', `${key}=${value}`]);
+  return JSON.parse(run('gh', ['api', '-X', 'GET', path, ...fields], GH_EXEC_OPTIONS));
+}
 
-const PULL_REQUEST_LIST = z.array(
-  z.object({
-    number: z.number().int().positive(),
-    state: z.string(),
-    title: z.string(),
-    mergedAt: z.string().nullable(),
-  }),
-);
+/** Every item of a paged REST list: page after page until a short one. */
+function readPages<T extends z.ZodType>(
+  run: GhCommandExecutor,
+  path: string,
+  item: T,
+): z.infer<T>[] {
+  const items: z.infer<T>[] = [];
+  for (let page = 1; page <= MAX_PAGES; page += 1) {
+    const batch = z.array(item).parse(
+      restGet(run, path, [
+        ['per_page', String(PER_PAGE)],
+        ['page', String(page)],
+      ]),
+    );
+    items.push(...batch);
+    if (batch.length < PER_PAGE) {
+      return items;
+    }
+  }
+  throw new Error(
+    `${path} runs past ${String(MAX_PAGES)} pages of ${String(PER_PAGE)}; refused rather than counted short`,
+  );
+}
 
-export type ListedPullRequest = z.infer<typeof PULL_REQUEST_LIST>[number];
+const loginOf = (user: z.infer<typeof USER>): string => {
+  if (user === null) {
+    return '';
+  }
+  return user.login.endsWith(BOT_SUFFIX) ? user.login.slice(0, -BOT_SUFFIX.length) : user.login;
+};
 
-/** Read the pull request's recording and description through `gh`. */
+/**
+ * The review threads: GitHub lists review comments in ascending id order, and a
+ * reply names the thread's first comment in `in_reply_to_id`. The thread's
+ * round is the review its first comment belongs to, and that review's commit.
+ */
+function threadsOf(
+  comments: readonly ReviewComment[],
+  reviews: readonly Review[],
+): PricingHarvest['reviewThreads'] {
+  const reviewById = new Map(reviews.map((review) => [review.id, review]));
+  const threads = new Map<number, ReviewComment[]>();
+  for (const comment of comments) {
+    const root = comment.in_reply_to_id ?? comment.id;
+    threads.set(root, [...(threads.get(root) ?? []), comment]);
+  }
+  return [...threads.values()].map((thread) => {
+    const reviewId = thread[0]?.pull_request_review_id ?? null;
+    const review = reviewId === null ? undefined : reviewById.get(reviewId);
+    return {
+      reviewId: review?.node_id ?? null,
+      reviewCommitOid: review?.commit_id ?? null,
+      comments: thread.map((comment) => ({ body: comment.body })),
+    };
+  });
+}
+
+/** The tip of a branch, or undefined when the repository no longer holds it. */
+function branchTip(run: GhCommandExecutor, repo: string, branch: string): string | undefined {
+  const refs = MATCHING_REFS.parse(restGet(run, `repos/${repo}/git/matching-refs/heads/${branch}`));
+  return refs.find((ref) => ref.ref === `refs/heads/${branch}`)?.object.sha;
+}
+
+/** Read the pull request's harvest and description through GitHub's REST API. */
 export function readLiveHarvest(options: HarvestOptions): LiveHarvest {
   const run = options.run ?? execFileSync;
-  const [owner, name] = options.repo.split('/');
-  const graphql = (fields: readonly string[]): unknown =>
-    JSON.parse(
-      run(
-        'gh',
-        [
-          'api',
-          'graphql',
-          ...fields,
-          '-F',
-          `owner=${owner ?? ''}`,
-          '-F',
-          `name=${name ?? ''}`,
-          '-F',
-          `number=${String(options.number)}`,
-        ],
-        GH_EXEC_OPTIONS,
-      ),
-    );
-  const envelope = ENVELOPE.parse(graphql(['-f', `query=${RECORDING_QUERY}`]));
-  const pullRequest = envelope.data.repository.pullRequest;
-  const commits = readAllCommits(
-    pullRequest.commits,
-    (after) =>
-      COMMIT_PAGE.parse(graphql(['-f', `query=${COMMIT_PAGE_QUERY}`, '-f', `after=${after}`])).data
-        .repository.pullRequest.commits,
-  );
+  const path = `repos/${options.repo}/pulls/${String(options.number)}`;
+  const pull = PULL.parse(restGet(run, path));
+  const commits = readPages(run, `${path}/commits`, COMMIT);
+  const reviews = readPages(run, `${path}/reviews`, REVIEW);
+  const comments = readPages(run, `${path}/comments`, REVIEW_COMMENT);
   return {
-    harvest: parseRecordedHarvest({ ...pullRequest, commits }),
-    body: pullRequest.body ?? '',
-    baseRefOid: pullRequest.baseRef?.target.oid,
-    commitsWindowed: commits.nodes.length < commits.totalCount,
+    harvest: {
+      headRefOid: pull.head.sha,
+      commits: commits.map((commit) => ({
+        oid: commit.sha,
+        committedDate: commit.commit.committer.date,
+      })),
+      reviews: reviews.map((review) => ({
+        id: review.node_id,
+        author: loginOf(review.user),
+        state: review.state,
+        commitOid: review.commit_id,
+        body: review.body ?? '',
+      })),
+      reviewThreads: threadsOf(comments, reviews),
+    },
+    body: pull.body ?? '',
+    baseRefOid: branchTip(run, options.repo, pull.base.ref),
+    commitsWindowed: commits.length < pull.commits,
   };
 }
 
-/** The open pull request whose head is the given branch, or null when none is open. */
+const OPEN_PULL_REQUESTS = z.array(z.object({ number: z.number().int().positive() }));
+
+/** The open pull request whose head is the given branch of the repository, or null when none is open. */
 export function openPullRequestFor(
   branch: string,
   repo: string,
   run: GhCommandExecutor = execFileSync,
 ): number | null {
+  const [owner] = repo.split('/');
   const open = OPEN_PULL_REQUESTS.parse(
-    JSON.parse(
-      run(
-        'gh',
-        [
-          'pr',
-          'list',
-          '--repo',
-          repo,
-          '--head',
-          branch,
-          '--state',
-          'open',
-          '--json',
-          'number',
-          '--limit',
-          '1',
-        ],
-        GH_EXEC_OPTIONS,
-      ),
-    ),
+    restGet(run, `repos/${repo}/pulls`, [
+      ['state', 'open'],
+      ['head', `${owner ?? ''}:${branch}`],
+      ['per_page', '1'],
+    ]),
   );
   return open[0]?.number ?? null;
 }
 
-/** Every pull request updated on or after the date (ISO day), newest first, any state. */
+const SEARCHED_PULL_REQUESTS = z.object({
+  items: z.array(
+    z.object({
+      number: z.number().int().positive(),
+      state: z.enum(['open', 'closed']),
+      title: z.string(),
+      pull_request: z.object({ merged_at: z.string().nullable() }),
+    }),
+  ),
+});
+
+/** Every pull request updated on or after the date (ISO day), newest first, any state; at most 100. */
 export function pullRequestsSince(
   since: string,
   repo: string,
   run: GhCommandExecutor = execFileSync,
 ): ListedPullRequest[] {
-  return PULL_REQUEST_LIST.parse(
-    JSON.parse(
-      run(
-        'gh',
-        [
-          'pr',
-          'list',
-          '--repo',
-          repo,
-          '--state',
-          'all',
-          '--search',
-          `updated:>=${since}`,
-          '--json',
-          'number,state,title,mergedAt',
-          '--limit',
-          '100',
-        ],
-        GH_EXEC_OPTIONS,
-      ),
-    ),
+  const found = SEARCHED_PULL_REQUESTS.parse(
+    restGet(run, 'search/issues', [
+      ['q', `repo:${repo} is:pr updated:>=${since}`],
+      ['sort', 'created'],
+      ['order', 'desc'],
+      ['per_page', '100'],
+    ]),
   );
+  return found.items.map((item) => ({
+    number: item.number,
+    state: item.pull_request.merged_at === null ? item.state.toUpperCase() : 'MERGED',
+    title: item.title,
+    mergedAt: item.pull_request.merged_at,
+  }));
 }
 
-/** The repository's `owner/repo` from `gh`, when the caller does not name it. */
+/** The repository's `owner/repo`, from the checkout's GitHub remote, when the caller does not name it. */
 export function currentRepo(run: GhCommandExecutor = execFileSync): string {
-  return run(
-    'gh',
-    ['repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner'],
-    GH_EXEC_OPTIONS,
-  ).trim();
+  return run('gh', ['api', 'repos/{owner}/{repo}', '--jq', '.full_name'], GH_EXEC_OPTIONS).trim();
 }

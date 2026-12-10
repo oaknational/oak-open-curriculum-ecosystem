@@ -18,7 +18,7 @@ export const landed = (review: Review): boolean =>
 // A skip marker declares that no review occurred: it satisfies no leg and
 // carries no finding prose. A structured review whose FINDING quotes the
 // phrase is not a skip marker — its items prove a review occurred.
-export const skipOnly = (review: Review): boolean =>
+export const skipOnly = (review: Pick<Review, 'author' | 'body'>): boolean =>
   isSkipMarker(review.body) && extractBodyFindings(review).items.length === 0;
 
 // GitHub logins are case-insensitive (the reviewer-leg comparison does the same).
