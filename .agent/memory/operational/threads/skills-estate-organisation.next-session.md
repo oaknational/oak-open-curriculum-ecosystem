@@ -1008,5 +1008,12 @@ to a PR". Agent writes to GitHub stay with `merge-bot`.
 - `route-blocks-and-questions-to-director` names "genuine irreversibility" as the
   owner's by kind and `owner-attention-at-action-moments` says it is not. One of the two
   is to be corrected; this seat changed neither.
-- The settings change was not seen working: the plugin's server connects only in a
-  session started after the change.
+- Pull request 1212 merged on 2026-12-09 as `44f9abece`, after this record was written. On
+  2026-12-10 `claude mcp list` in the primary checkout reported the plugin's server
+  connected. A session resumed that day held no GitHub plugin tools; the tools in a session
+  started after the merge are not yet seen.
+- Read on 2026-12-10, the owner having asked for the remaining unknowns: case 6 never ran
+  on the text before the change, its prompt asks both arms to sort the questions, and the
+  failure it answers happened with the text present. The case to write is seeded from the
+  questions that really reached the owner and is seen failing on the earlier text first.
+  The field notes entry of 2026-12-09 holds the detail under its heading of 2026-12-10.
