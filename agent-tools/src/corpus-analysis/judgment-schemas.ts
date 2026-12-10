@@ -108,8 +108,8 @@ export type TestJudgment = z.infer<typeof testJudgmentSchema>;
 
 /**
  * Tier-2 diverse-lens identity. The three lenses are different (not three identical
- * refuters), so their votes are uncorrelated — the property that licenses the simple
- * majority quorum.
+ * refuters), and their votes still correlate (see TIER_2_LENSES in aggregation-adjudication.ts
+ * for the estimate), so a simple majority of the three is not a quorum of independent votes.
  */
 export const adversaryLensSchema = z.enum([
   'correctness-grounding',

@@ -11,6 +11,8 @@ extension, from the 2026-07-01/02 napkin-corpus discovery-run worked instances.
 **Amended**: 2026-07-03 — invariant-1 tiered-evidence-reporting extension (headline numbers
 tier match strength, never fold; evidence inputs fail fast), from the ws1g probe-containment
 proof review.
+**Amended**: 2026-12-10 — invariant 2 no longer says that distinct lenses make votes
+uncorrelated; the lens-correlation measurement of 2026-07-03 found that they still correlate.
 **Related**:
 [PDR-035](PDR-035-agent-work-capabilities-belong-to-the-practice.md)
 (agent-work capabilities are Practice substance — this is the construction doctrine for one
@@ -64,8 +66,8 @@ Pipelines of this shape are built to six invariants.
 
 2. **Conserve by default; corroborate the irreversible disposition.** No high-stakes irreversible
    disposition (a discard / kill / withdrawal) rests on a single voter. A discard requires a
-   **diverse-lens quorum** — votes from distinct lenses so they are uncorrelated, which is what
-   licenses a simple majority. Absent a quorum that confirms the discard, **conserve**: keep, or
+   **diverse-lens quorum** — votes from distinct lenses; their votes still correlate, so the
+   quorum is not a majority of independent votes. Absent a quorum that confirms the discard, **conserve**: keep, or
    hold for review and surface for human judgment — never silently drop. Rigour is placed where
    the harm is irreversible (the discard), not on the reversible action. This is the host
    `principles.md` §Agentic Quality risk-tiering applied correctly: *highest rigour where harm is

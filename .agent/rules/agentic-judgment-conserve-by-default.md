@@ -29,8 +29,8 @@ a loader to hook.
 1. **No irreversible disposition rests on a single voter.** A discard / kill /
    withdrawal is the irreversible, silent error class: a false keep is visible
    and prunable; a false kill vanishes and silently drops recall. A discard
-   requires a **diverse-lens quorum** (distinct lenses, so votes are
-   uncorrelated); absent that quorum, **conserve** — keep, or hold for review
+   requires a **diverse-lens quorum** (distinct lenses, whose votes still
+   correlate); absent that quorum, **conserve** — keep, or hold for review
    and surface for human judgment. Never silently drop.
 2. **An LLM never computes the aggregate it is judging inside.** Per-item
    judgments come from the model; every count, fraction, threshold, verdict,
