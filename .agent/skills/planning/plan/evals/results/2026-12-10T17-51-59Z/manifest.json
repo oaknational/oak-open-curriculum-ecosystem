@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-10T17:51:59.525Z",
+  "repo_head": "11b5b56f9804f99ea285ef1a934e75ad91ccc51c",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-plan",
+  "canonical_dir": ".agent/skills/planning/plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "1e7c56cb8a84fef6ee7698603ca056c987cf028e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "d9edb1353b1bdd32f19612d76bb97c98c2b96143"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "80883ed9b35763cb47edd530399ba6cbdc63875a"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "2880d50316038ed2136768c6edc635cc6f8cc655"
+    },
+    {
+      "path": "references/data-pages-rulings.md",
+      "blob": "03abeab464e84e1164102a0ec51d042e087a5685"
+    },
+    {
+      "path": "references/design-gate.md",
+      "blob": "75f78a7224845ebad6de680937f749af4390664b"
+    },
+    {
+      "path": "references/frontmatter.md",
+      "blob": "e5ed3046a0602db372d195c721955b9486b3c146"
+    },
+    {
+      "path": "references/ledger-runbook.md",
+      "blob": "cdd1a2324536802c78c1745fd5aeeabccde3e2bd"
+    },
+    {
+      "path": "references/readiness.md",
+      "blob": "4294c05bda9f5658f3da23e68d1abe40859a679d"
+    },
+    {
+      "path": "references/vendor-shape.md",
+      "blob": "3d3ac5fadbed6d2529e03447f44c562afa8ccd87"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "20db9482753d588fd8fcd963bdac5a52ccd80a84"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "9608ce84ca557ea5552cdbe99eaa0ea731d9d6a2"
+    },
+    {
+      "path": "references/data-pages-rulings.md",
+      "blob": "4d8dfad74b98b3fd3d8b4359dd07ad3a6a288596"
+    },
+    {
+      "path": "references/design-gate.md",
+      "blob": "d980d62f261cb172a42796f2b6682ddafc997af6"
+    },
+    {
+      "path": "references/frontmatter.md",
+      "blob": "1e3464c7a8b9f265dbf91747b78065d4336c5211"
+    },
+    {
+      "path": "references/ledger-runbook.md",
+      "blob": "9771689df019c0e6a2367f03b709bf55a40b35cf"
+    },
+    {
+      "path": "references/readiness.md",
+      "blob": "11a887f81a5fc73cecb3035e10741e97cc92fd49"
+    },
+    {
+      "path": "references/vendor-shape.md",
+      "blob": "d80312fa1132f3913d0f51e305efd3dd8f130af3"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [
+    {
+      "host_skill": "oak-user-value",
+      "canonical_dir": ".agent/skills/planning/user-value",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "7f9d5bbd17b00e6ba5706e6463ec513f0303d365"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "116bbb9bf76f86a61c29caebe78440b6fcc06de5"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "d5189f7edb8014f47c991e126cafbe65781c00ce"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "85107e92d20f00ac125c216d574ad8fe3dab62ec"
+        },
+        {
+          "path": "references/journeys-and-stories.md",
+          "blob": "6d05603c0d45bab711536a52cbac52a7bd2bb079"
+        },
+        {
+          "path": "references/levels-and-implementation.md",
+          "blob": "fe51adc61ed53a9c874218042a664b88380e6e26"
+        },
+        {
+          "path": "references/value-model.md",
+          "blob": "9f3f4f754a63cab96f688cec846adbeba37f3101"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-specification",
+      "canonical_dir": ".agent/skills/specification",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "d943732f7b1442881e021e64e1eecb9c929a3203"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "ef539f9be361e1916fa5f94212e9aef75fd052c2"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a9ff82ca2141f448ba5f94cc8e226359ef0efd1c"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "shared_reference_files": []
+    }
+  ],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-5",
+    "judge_model": "claude-haiku-5-5"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-08"
+      ],
+      "ran": [
+        "case-08"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-08",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.5",
+        "--judge-model",
+        "claude-haiku-5-5",
+        "--model",
+        "claude-opus-5-5",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6004214000000001,
+      "claudeVersion": "2.1.341",
+      "partial": false,
+      "failures": [],
+      "notes": []
+    }
+  ]
+}

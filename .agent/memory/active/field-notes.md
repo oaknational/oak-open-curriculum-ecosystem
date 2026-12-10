@@ -1022,9 +1022,30 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   that "runs a string through eval". A pattern with one letter in brackets passed.
   Practice-tool feedback for the isolation guard: it matches the word, not the shell builtin.
 
+- **The merge call answered 500 with an empty body three times in about twenty minutes**
+  on pull request 1221, with the status page showing no incident and the pull request open
+  and settled after each. A fourth call fifteen minutes later merged. No cause was found on
+  this side. Practice-tool feedback for `merge-bot merge`: its message says to read the
+  pull request again before retrying, which was the right act each time.
+- **A cheap trial on the real runner settled a design the documents left open.** Whether a
+  scaffold script runs in the agent's working directory, and once per arm, cost under one
+  cent to observe and chose between two designs. The same check run then showed the first
+  fixture was too small to test a search before any scored run was spent on it.
+- **A small workspace cannot test a search.** Case 8 passes on both texts because a session
+  lists twenty files whole. The behaviour the step was written for needs a repository too
+  large to list.
+- **Three reviewers before the first commit each found what the others did not:** colliding
+  paths (code), a second case hidden in workspace data because the runner finds every
+  `case.yaml` below the eval directory (security), and a test that pinned a script's text
+  where the property was that the text never varies (tests).
+- **`git worktree remove` on a worktree with copies still in it is cured by moving the
+  copies out,** not by force; the hook refuses the forced form and says so.
+
 #### Skill use
 
 - `skill:pr-lifecycle` and `skill:commit` held, loaded at their acts.
 - `skill:set-up-worktree-lane` held; its step for a build-ahead lane has no word on a
-  detached worktree at an older commit used only to run a tool, which this lane needed.
+  detached worktree at an older commit used only to run a tool, which this lane needed
+  twice, the second time from a session resident in a worktree, where it must go in the
+  scratch folder.
 - `skill:plan` was the subject and was not used for work.
