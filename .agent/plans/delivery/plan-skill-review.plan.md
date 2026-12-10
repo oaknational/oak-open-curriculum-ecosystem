@@ -120,8 +120,12 @@ with a written decision on what it showed. The suite ran on 2026-12-10
 (`evals/results/2026-12-10T16-13-49Z`), with a case for step 5 run on the earlier text
 first. The runs, the reading of every answer and the decision are in the thread record
 `skills-estate-organisation.next-session.md` under that date. The change to step 5 is kept
-on its record of use. The change to step 4 has no case yet, because its case needs files in
-the eval workspace; the criterion stays open on step 4 until that case has run.
+on its record of use. The change to step 4 has its case, case 8, which needed files in the
+eval workspace and so waited on that support in `skill-evals`. It ran three times on each
+text (`evals/results/2026-12-10T17-49-03Z` and `2026-12-10T17-51-59Z`) and both texts pass
+every run, so the change to step 4 is kept on its reasoning and is not shown to alter an
+outcome. Criterion 2 is met: each changed step has a case, runs on both texts and a written
+decision.
 
 ## Todos
 

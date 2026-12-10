@@ -7,6 +7,9 @@ import {
   skillFiredGrader,
   skillSilentGrader,
 } from './graders.js';
+import type { ProjectedFile } from './projected-file.js';
+import { skillRefusal } from './skill-refusal.js';
+import { hasWorkspace, scaffoldContextLines, workspaceFiles } from './workspace.js';
 
 /**
  * The deterministic projection of a skill's declared evals into the case
@@ -15,13 +18,14 @@ import {
  * @remarks
  * The runner (`claude plugin eval`) reads `evals/<case>/prompt.md` (a
  * frontmatter of run limits and the prompt), `case.yaml` and
- * `graders/*.md`. The agent under test runs in an empty temporary workspace
- * and may read nothing outside it except the plugin's own files (read
- * first-hand from the runner's traces on 2026-09-27), so the method reaches
- * it through the plugin's skill file alone, which the plugin module builds
- * from the canonical body; nothing is placed in the workspace, and the
- * without-arm, which has no plugin, has no route to the method. The graders
- * are paired by construction in the graders module.
+ * `graders/*.md`. The agent under test runs in a temporary workspace and may
+ * read nothing outside it except the plugin's own files (read first-hand
+ * from the runner's traces on 2026-09-27), so the method reaches it through
+ * the plugin's skill file alone, which the plugin module builds from the
+ * canonical body; the without-arm, which has no plugin, has no route to the
+ * method. The workspace is empty unless the case declares workspace files,
+ * which both arms then find. The graders are paired by construction in the
+ * graders module.
  *
  * Pure: the same inputs project the same files in the same order.
  *
@@ -51,14 +55,7 @@ export interface ProjectionInput {
   readonly triggerMaxTurns: number;
 }
 
-/** One file of the projected suite, relative to the plugin root. */
-export interface ProjectedFile {
-  readonly path: string;
-  readonly content: string;
-  readonly executable: boolean;
-}
-
-const HOST_SKILL = /^[a-z0-9][a-z0-9-]*$/u;
+export type { ProjectedFile } from './projected-file.js';
 
 const file = (path: string, content: string): ProjectedFile => ({
   path,
@@ -96,16 +93,21 @@ function promptFile(name: string, maxTurns: number, timeoutSeconds: number, body
   ].join('\n');
 }
 
-/** The runner's case context: nothing beyond the name; the workspace stays empty. */
-function caseYaml(name: string): string {
-  return ['schema_version: "1.1"', `name: ${name}`, ''].join('\n');
+/** The runner's case context: the name, and whatever lines the case's workspace adds. */
+function caseYaml(name: string, contextLines: readonly string[]): string {
+  return ['schema_version: "1.1"', `name: ${name}`, ...contextLines, ''].join('\n');
 }
 
 /** The files every case carries: its context and the check that the plugin's skill files were readable. */
-function commonFiles(dir: string, name: string, input: ProjectionInput): readonly ProjectedFile[] {
+function commonFiles(
+  dir: string,
+  name: string,
+  input: ProjectionInput,
+  contextLines: readonly string[] = [],
+): readonly ProjectedFile[] {
   const hosts = allSkills(input).map((skill) => skill.hostSkill);
   return [
-    file(`${dir}/case.yaml`, caseYaml(name)),
+    file(`${dir}/case.yaml`, caseYaml(name, contextLines)),
     file(`${dir}/graders/skill-files-readable.md`, skillFilesReadableGrader(hosts)),
   ];
 }
@@ -138,7 +140,8 @@ function projectCase(input: ProjectionInput, evalCase: EvalCase): readonly Proje
       `${dir}/prompt.md`,
       promptFile(name, input.maxTurns, input.timeoutSeconds, evalCase.prompt),
     ),
-    ...commonFiles(dir, name, input),
+    ...commonFiles(dir, name, input, scaffoldContextLines(evalCase)),
+    ...workspaceFiles(dir, name, evalCase),
     file(`${dir}/graders/skill-fired.md`, skillFiredGrader(input.skill.hostSkill)),
     ...expectedSkillGraders(dir, input, evalCase),
     ...judgeGraders(evalCase.expected_output, evalCase.assertions).map((judge) =>
@@ -166,26 +169,6 @@ function projectTrigger(
     ...commonFiles(dir, name, input),
     grader,
   ];
-}
-
-/** Whether `dir` is a normalised path relative to the repository root: no leading `/` or `./`, no trailing `/`, no `..`. */
-function isNormalisedRelative(dir: string): boolean {
-  const segments = dir.split('/');
-  return (
-    dir.length > 0 &&
-    segments.every((segment) => segment.length > 0 && segment !== '.' && segment !== '..')
-  );
-}
-
-/** Why one carried skill cannot be projected, or undefined when it can. */
-export function skillRefusal(skill: PluginSkill): string | undefined {
-  if (!HOST_SKILL.test(skill.hostSkill)) {
-    return `host skill name '${skill.hostSkill}' is not lower-case letters, digits and hyphens`;
-  }
-  if (!isNormalisedRelative(skill.canonicalRelativeDir)) {
-    return `canonical directory '${skill.canonicalRelativeDir}' must be a normalised path relative to the repository root`;
-  }
-  return undefined;
 }
 
 /** The first expected skill no plugin skill answers to, as a refusal naming the case. */
@@ -243,4 +226,12 @@ export function projectedCaseNames(input: ProjectionInput): readonly string[] {
     triggerName(index, example.should_trigger),
   );
   return [...cases, ...triggers].toSorted(byNumericName);
+}
+
+/** The names of the cases that declare workspace files: the ones the runner must scaffold. */
+export function scaffoldedCaseNames(input: ProjectionInput): readonly string[] {
+  return input.fixture.evals
+    .filter(hasWorkspace)
+    .map((evalCase) => caseName(evalCase.id))
+    .toSorted(byNumericName);
 }

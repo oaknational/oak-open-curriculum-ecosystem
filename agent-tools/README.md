@@ -592,19 +592,29 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   that ran) under `<canonical dir>/evals/results/<started-at>/`, every machine-local path scrubbed
 - `--also <canonical dir>=<name>` (repeatable) — carry another skill in the plugin, so a case that declares
   `skills_expected` (canonical names) can exercise a handoff to it; each expected skill gets its own fired indicator
+- A case in `evals.json` may declare `workspace`, a list of `{ "path", "content" }` files the agent finds in its
+  working directory when the case starts, for a method that reads a repository. Each path is relative, in letters,
+  digits, `.`, `_` and `-`, with no dot segment, and names no session configuration (`.claude`, `.git`, `.mcp.json`,
+  `CLAUDE.md`, `CLAUDE.local.md`, at any depth, in any case); two paths of one case that are the same, differ only by
+  case, or are a file and a directory of it are refused. The files are projected as data under
+  `workspaces/<case>/` at the plugin root, outside the eval directory (the runner takes every `case.yaml` below that
+  directory for a case), and each such case gets one `scaffold.sh` whose text is the same for every case and copies
+  the directory named after its own; no path or content is ever written into shell. The runner is passed `--scaffold`
+  only for a suite whose selected cases declare a workspace, and runs the script as the operator in the agent's
+  working directory, once per arm, so both arms find the same files (observed on the runner on 2026-12-10)
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
-- `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked),
+- `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused),
   `--ablation with-without|none`, `--runs <n>`, `--max-cost-usd <usd>` (the runner's ceiling; a run cut by it is
   recorded PARTIAL), `--judge-model <m>`, `--model <m>`, `--max-turns <n>`, `--trigger-max-turns <n>`,
   `--timeout-seconds <n>`, `--keep-plugin`, `--json`
 - Exit 0 done; exit 1 a named operational refusal (the kept plugin directory is named); exit 2 usage
 
 Four facts of the runner shape the projection, read first-hand from its traces and its binary on 2026-09-27. The agent
-under test runs in an empty temporary workspace and may read nothing outside it except the plugin's own files, so the
-method reaches it through the plugin's skill file alone and nothing is placed in the workspace: the without-arm, which
-has no plugin, has no route to the method (a workspace copy would have given the baseline the text, which the first
-form of this tool did). A `tool_used` grader counts the call, not its outcome, so the skill-fired indicator is paired
+under test runs in a temporary workspace, empty unless the case declares workspace files, and may read nothing outside
+it except the plugin's own files, so the method reaches it through the plugin's skill file alone and is never placed
+in the workspace: the without-arm, which has no plugin, has no route to the method (a workspace copy would have given
+the baseline the text, which the first form of this tool did). A `tool_used` grader counts the call, not its outcome, so the skill-fired indicator is paired
 with a trace check that no read under the plugin's `skills/` was refused. Its `input_match` is a regular expression
 over the serialised input, and the Skill tool names a plugin skill `<plugin>:<skill>`, so the indicator is anchored
 with a negative lookahead: `oak-specify` never counts `oak-specify-connection`. And the judge reads only the rubric,

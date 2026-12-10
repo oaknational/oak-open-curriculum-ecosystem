@@ -9,11 +9,11 @@ import { parseSkillEvalsFixture, parseTriggerValidation } from './fixture.js';
 import type { ManifestFile } from './manifest.js';
 import {
   projectSuite,
-  skillRefusal,
   type PluginSkill,
   type ProjectedFile,
   type ProjectionInput,
 } from './project.js';
+import { skillRefusal } from './skill-refusal.js';
 import type { SkillEvalsSeams } from './seams.js';
 
 /**

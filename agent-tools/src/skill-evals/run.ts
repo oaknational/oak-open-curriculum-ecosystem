@@ -138,6 +138,7 @@ function executeSuites(
       outDir,
       suite: plan.suite,
       cases: plan.cases,
+      scaffold: plan.scaffold,
       replacements,
     };
     const record = executeSuite(suiteRun);

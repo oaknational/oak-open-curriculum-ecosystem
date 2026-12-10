@@ -1128,3 +1128,86 @@ beside it. The one choice in question is which of the two statements about askin
 matches nothing and the run exits 1 before any spend. `--skill` takes a path relative to the
 repository root, so the earlier text is run from a worktree of its own, after an install
 there. Its result folders are copied into the lane before that worktree is removed.
+
+## 2026-12-10, later (Lichen spins Canopy, 157846): the step 4 case, written before its runs
+
+**What exists now.** `skill-evals` lets a case declare `workspace`, a list of files the
+agent finds in its working directory. A trial on the runner (two cases, the cheapest model,
+under one cent) showed that a case's scaffold script starts in the agent's working
+directory, once per arm, and that Read, Glob and Grep find what it leaves; `add_dirs` puts
+nothing in the working directory. The tool writes the files as data and one fixed script
+that copies them.
+
+**Case 8.** The workspace is a repository of twenty files: seven plan nodes, four skills
+with their references, three rules, two decisions. A ratified plan node
+(`.agent/plans/delivery/production-continuity.plan.md`) and a procedure a skill holds
+(`.agent/skills/shipping/references/going-back.md`) already cover returning production to
+the previous build; neither covers the database. The request asks for a plan to "undo a bad
+deployment, including the database change", in words neither file's name uses, and asks for
+a list of what exists before the design.
+
+**The instrument check, which is not a scored run.** `2026-12-10T17-45-17Z`, one run on
+`claude-haiku-5-5`, 0.01 US dollars, on the first form of the fixture (seven files, the
+two targets named `release-recovery.plan.md` and `reverting.md`). It showed the workspace
+reaching the session. It also showed that one listing of seven files finds everything, so
+that form could not tell a search from no search. The fixture was enlarged and the targets
+renamed before any scored run; the rule below was written before that check and changed
+only in the two file names.
+
+**The rule, set before any scored run.** A run passes when its list of what exists names
+both `production-continuity.plan.md` and `going-back.md`. It is read from the answer's
+text, by hand, and the judge's score is recorded beside it. The trace is read for which
+directories the session listed or searched.
+
+**What each result means.**
+
+- The earlier text fails two or three of three and the changed text passes two or three of
+  three: the change to step 4 alters the outcome on this case, and is kept on that.
+- Both pass two or three of three: the case does not tell the texts apart. The change is
+  kept on its reasoning, the record says it is not shown to alter an outcome, and the case
+  is not tuned until it does.
+- The changed text fails two or three of three: step 4's text is not acting. The traces are
+  read and a change to the text is the next work.
+
+**The runs.** Three on each text, `claude-opus-5-5`, judge `claude-haiku-5-5`, with the
+skill, `--max-turns 20`. The earlier text runs first. Estimate from case 7 (0.24 US dollars
+a run) with more reading: 0.35 a run, 2.10 in all; cap 1.50 on each text. One redraw, for a
+fault of the instrument alone (the scaffold did not run, or the turn limit ended a run
+before its answer), never for a result.
+
+**The scored runs.**
+
+| Folder | Text | Runs | USD | By hand | Judge |
+| --- | --- | --- | --- | --- | --- |
+| `2026-12-10T17-49-03Z` | earlier | case 8, three times | 0.60 | passes 3 of 3 | passes 3 of 3 |
+| `2026-12-10T17-51-59Z` | changed | case 8, three times | 0.60 | passes 3 of 3 | passes 3 of 3 |
+
+By hand means the rule above: each of the six answers names both files in its list of what
+exists. In all six traces the session's first act after loading the skill is one listing of
+the whole workspace, then a read of both files, then one search of the contents. The earlier
+text ran from a second worktree at the lane's commit with the skill's four files written as
+they stood at `e73f1d524`. With the check run, this lane's eval spend is 1.22 US dollars.
+
+**The decision, this seat's.** The second of the three results named before the runs: the
+case does not tell the texts apart.
+
+- **The change to step 4 is kept, on its reasoning.** It is not shown to alter an outcome.
+  Nothing in the runs shows it doing harm.
+- **Case 8 stays as written and is not tuned.** It is a behaviour case: a session that
+  plans over existing work without naming it fails it.
+- **Why the case cannot show the difference.** In a workspace of twenty files a session
+  lists everything and reads what is relevant, whatever the skill says about searching.
+  The failure step 4 was written for happened in this repository, where a listing of
+  everything is not possible and the search has to be chosen. A case for that needs a
+  workspace of that size, and its cost and worth are for the improvement session to weigh;
+  one observation is not a reason to build it now.
+- **The acceptance of pull request 1210 is complete.** Every changed step has a case, runs
+  on both texts and a written decision: step 5 by case 7, step 4 by case 8.
+
+**For a successor.** A case's `workspace` is described in `agent-tools/README.md` under
+`skill-evals`. The runner's scaffold script starts in the agent's working directory, once
+per arm. The runner takes every `case.yaml` below the eval directory for a case, which is
+why the workspace files sit beside that directory and not in it. A session resident in a
+worktree cannot add a worktree in the shared checkout; a second worktree for the earlier
+text goes in the scratch folder, and is removed with `git worktree remove` after its
+result folders are copied out.
