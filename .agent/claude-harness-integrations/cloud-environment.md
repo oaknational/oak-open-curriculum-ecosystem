@@ -346,12 +346,14 @@ under the fallback ruling above.
   fails here and nowhere else. The commit-queue registry smoke provoked its failed store write
   with a read-only directory, which root may write; pull request 1218 mended it at the proof,
   with a refusal no user can pass. A proof that fails only as root is a defect in the proof.
-- **One showcase browser test fails in a cloud container and its cause is not yet found
+- **One showcase browser test fails in some cloud containers and its cause is not yet found
   (2026-12-10).** `demos/oak-design-showcase/tests/fluid-type.spec.ts`, "creature: the longest
-  hero word fits a 320px line": the headline measures 313 pixels against a 288-pixel line, with
-  the font hosts in `NO_PROXY` as the proxy-CA entry above prescribes, while the other 15 tests
-  of the file pass. The font hosts answer from the shell both direct and through the proxy, so
-  this is not that entry's mismatch. CI is the verdict for this test.
+  hero word fits a 320px line", failed in two containers that day (313 pixels against a
+  288-pixel line in both), with the font hosts in `NO_PROXY` as the proxy-CA entry above
+  prescribes and the other 15 tests of the file passing, and passed in a third, where the whole
+  pre-push hook ran. The font hosts answer from the shell both direct and through the proxy,
+  which says nothing of what the browser does with them; the mechanism, the proxy-CA mismatch
+  included, is open. CI is the verdict for this test.
 - **What a cloud session can reach (2026-11-06 to 2026-11-12).** The hosted GitHub proxy sends
   every write under the owner's token. The REST `users/{login}` path is refused ("sessions are
   bound to their configured repositories") while the search routes answer. Of 22 research
