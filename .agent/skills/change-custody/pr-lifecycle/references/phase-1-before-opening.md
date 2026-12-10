@@ -28,9 +28,10 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    do not re-run gates just to re-confirm it. A push made with `HUSKY=0` runs
    no local gate and proves nothing local: the ChatGPT Work cloud profile
    pushes that way (its routing directive names the static checks it reports
-   instead), and so do Claude cloud sessions by the owner's 2026-08-31 ruling
-   (`.agent/claude-harness-integrations/cloud-environment.md`, which relies on
-   CI as the gate and names the in-session validation it keeps). The identity route for a push is
+   instead), and so does a Claude cloud push made under the fallback the
+   owner's 2026-08-31 ruling now is
+   (`.agent/claude-harness-integrations/cloud-environment.md`, which scopes it,
+   relies on CI as the gate and names the in-session validation it keeps). The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
