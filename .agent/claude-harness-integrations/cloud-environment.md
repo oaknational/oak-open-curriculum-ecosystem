@@ -19,7 +19,8 @@ path (owner word 2026-08-24).
    that repo declares — Node at the major named by its `engines` field,
    the exact pnpm its `packageManager` pin selects (via Corepack shims that
    `PATH` resolves first, so every pnpm in a chain runs under corepack),
-   git ≥ 2.45, and a checksum-verified gitleaks
+   git ≥ 2.45, `tini` (the subreaper the gates run under), and a
+   checksum-verified gitleaks
    (version and sha value-synced with castr's supply-chain single source,
    `.claude/hooks/_lib/gitleaks-pin.env`) — then runs `pnpm install` and
    delegates to the repo's own hook. The script itself pins no version a
@@ -131,9 +132,17 @@ Re-add an entry only when a setup-time card implicates a host.
 
 ## Git-hook policy for Claude cloud sessions (HUSKY=0)
 
+A Claude cloud container is provisioned to run every hook, and its commits and
+pushes run them. Owner word, 2026-12-10: the environment "should be able to
+run the checks"; where it cannot, "push without the hooks but to not do
+further work until the checks on the PR pass, this is slow, so it is much
+better to have a working environment". The ruling below is therefore the
+fallback for a hook step the container cannot yet run, named in the dated
+defects list further down.
+
 Owner ruling, 2026-08-31 (trialled the same session, then adopted with a
-companion profiling commission): **Claude cloud sessions commit and push with
-`HUSKY=0`**, relying on GitHub CI as the quality gate. This relocates the
+companion profiling commission): Claude cloud sessions may commit and push with
+`HUSKY=0`, relying on GitHub CI as the quality gate. This relocates the
 checks, it does not remove them — the adoption was conditional on CI being
 comprehensive, and that premise was verified first-hand against `ci.yml`
 (secret-scan; format, markdownlint, runtime and shell lint, subagents,
@@ -141,13 +150,15 @@ portability, repo-validators, skills, encoding; build with schema-drift
 check; type-check, lint, test; knip and dependency-cruiser; browser suites;
 a `run-quality-gates` rollup). That comprehensiveness covers **tree-state**
 gates only — CI runs no commit-message-class checks, which is why the
-in-session validation below is non-optional. Measured effect at adoption:
-seconds per commit-push cycle against ~15 minutes with local hooks.
+in-session validation below is non-optional.
 
 Conditions that keep the policy honest:
 
-- Scope is **Claude cloud sessions**; local human development keeps hooks. The
-  canonical [`no-verify-requires-fresh-authorisation`](../rules/no-verify-requires-fresh-authorisation.md)
+- Scope is **Claude cloud sessions**, as `bash .agent/setup/is-claude-cloud.sh`
+  detects them (tri-state: 0 is this class, 1 only "not this class", any
+  other exit a detector error and a blocker), and within them only a hook
+  step that a defect below keeps from running; local human development keeps
+  hooks. The canonical [`no-verify-requires-fresh-authorisation`](../rules/no-verify-requires-fresh-authorisation.md)
   rule carries this standing ruling as a scoped narrowing — outside this
   scope its per-invocation requirement is unchanged.
 - **The blocking in-session substitute set** — the skipped hooks' checks are
@@ -225,6 +236,10 @@ Conditions that keep the policy honest:
 - If CI's coverage narrows relative to the local suite, the premise fails
   and the policy is re-decided — the comprehensiveness check above is the
   revalidation instrument.
+- **After a `HUSKY=0` push, no further work on the change starts** until the
+  pull request's `run-quality-gates` reaches a successful conclusion on that
+  head (owner word 2026-12-10, quoted above); an in-session full `pnpm check`
+  spaces pushes but does not lift this.
 - `HUSKY=0` is the mechanism; `--no-verify` remains blocked and separately
   governed by `no-verify-requires-fresh-authorisation`.
 
@@ -237,12 +252,13 @@ cold full suite, minutes warm, dominated by the turbo build/test legs.
 
 ## Known provisioning defects and in-session cures (dated)
 
-Recorded first-hand by cloud seats between 2026-08-24 and 2026-09-01. Each
+Recorded first-hand by cloud seats, each entry dated. Each
 is a defect of the image or the sandbox, never a gate to narrow (owner
 re-confirmed 2026-08-26, verbatim: "We NEVER disabled checks, don't ask
 again"). **A deterministic local-only failure with a green CI twin is an
 environment defect with a findable mechanism — fix it at the environment;
-never ask to route around it.**
+never ask to route around it.** While its mechanism is sought, a push goes out
+under the fallback ruling above.
 
 - **Image git 2.43** lacks `--no-lazy-fetch` (needs ≥ 2.45), on which
   `agent-tools test:e2e` dies. A shallow clone also lacks the
@@ -312,20 +328,31 @@ never ask to route around it.**
   is the first fresh provisioning after that change lands, and that run is
   the refactor's falsifier.
 
-Two operating rulings pair with the list. **Cloud sessions set their own
-session name from the Practice identity** via the remote session-title
-tool (`<agent name> - <intent>`; owner ruling 2026-08-31). **One
-environment definition serves both estates**: castr's copy of this document
-is the definition of record for the shared script (owner ruling
-2026-08-25); at the time of writing this document still carries a parallel
-definition rather than a reference to that copy.
-
 - **GitHub's GraphQL API is refused in Claude Code cloud sessions (2026-10-22).** A plain
   `git push` ran the pre-push hook; its review-cost gate died at
   `gh repo view --json nameWithOwner`, answered with HTTP 403: "GitHub GraphQL is not available
   from Claude Code sessions; use the REST API". The cure was made at the tool, never a
   narrowing of the gate: review-cost reads GitHub's REST API (2026-12-10), so the gate and
   `agent-tools review-cost survey` run in a cloud session.
+- **The container's first process does not reap orphans (2026-12-10).** PID 1 of a Claude
+  cloud container leaves exited orphans as zombies, so a gate whose process group held one is
+  reported uncleared ("a dead one its parent has not reaped"):
+  `agent-tools/smoke-tests/gate-slot-wrapper.smoke.ts` fails, and with it `agent-tools`
+  `test:e2e`, `pnpm check` and the pre-push hook. The setup script installs `tini`, and the
+  session runs the gates under it as a child subreaper: `tini -s -- git push`,
+  `tini -s -- pnpm check`. Measured: the smoke fails without it and passes 12 of 12 under it.
+- **The session runs as root (2026-12-10)**, so a proof whose verdict depends on the user
+  fails here and nowhere else. The commit-queue registry smoke provoked its failed store write
+  with a read-only directory, which root may write; pull request 1218 mended it at the proof,
+  with a refusal no user can pass. A proof that fails only as root is a defect in the proof.
+- **One showcase browser test fails in some cloud containers and its cause is not yet found
+  (2026-12-10).** `demos/oak-design-showcase/tests/fluid-type.spec.ts`, "creature: the longest
+  hero word fits a 320px line", failed in two containers that day (313 pixels against a
+  288-pixel line in both), with the font hosts in `NO_PROXY` as the proxy-CA entry above
+  prescribes and the other 15 tests of the file passing, and passed in a third, where the whole
+  pre-push hook ran. The font hosts answer from the shell both direct and through the proxy,
+  which says nothing of what the browser does with them; the mechanism, the proxy-CA mismatch
+  included, is open. CI is the verdict for this test.
 - **What a cloud session can reach (2026-11-06 to 2026-11-12).** The hosted GitHub proxy sends
   every write under the owner's token. The REST `users/{login}` path is refused ("sessions are
   bound to their configured repositories") while the search routes answer. Of 22 research
@@ -341,6 +368,14 @@ definition rather than a reference to that copy.
 - **Two cloud sessions can share a six-character session-id prefix (2026-11-08).** Read a
   shared prefix as a possible collision before reading it as tooling drift; the full session id
   in the commit trailers settles it.
+
+Two operating rulings pair with the list. **Cloud sessions set their own
+session name from the Practice identity** via the remote session-title
+tool (`<agent name> - <intent>`; owner ruling 2026-08-31). **One
+environment definition serves both estates**: castr's copy of this document
+is the definition of record for the shared script (owner ruling
+2026-08-25); at the time of writing this document still carries a parallel
+definition rather than a reference to that copy.
 
 ## Fail-fast contract
 

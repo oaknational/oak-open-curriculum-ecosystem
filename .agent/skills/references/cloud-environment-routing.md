@@ -78,8 +78,11 @@ canonical gates, this routing decision reopens.
 
 ## Other profiles
 
-- A Claude cloud session uses the separately provisioned, setup-capable route in
-  [the Claude cloud environment document](../../claude-harness-integrations/cloud-environment.md).
+- A Claude cloud session, which `bash .agent/setup/is-claude-cloud.sh` detects
+  (`CLAUDE_CODE_REMOTE=true` and a `cloud` environment type; read tri-state like
+  the Work detector), uses the separately provisioned, setup-capable route in
+  [the Claude cloud environment document](../../claude-harness-integrations/cloud-environment.md):
+  every hook runs, and `HUSKY=0` is only the fallback that document scopes.
 - Every other environment follows the normal worktree, identity, hook and local
   execution procedures. A not-Work result does not imply Claude or any other
   cloud profile.

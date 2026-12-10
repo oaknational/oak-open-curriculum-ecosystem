@@ -154,6 +154,14 @@ apt-get update -qq
 apt-get install -y -qq git
 git --version
 
+phase "tini (the base image's apt hosts)"
+# the container's PID 1 does not reap orphans, so a gate whose process group
+# held an exited orphan reads as uncleared (gate-slot-wrapper smoke); the
+# session runs its gates under `tini -s` as a child subreaper
+# (cloud-environment.md, the dated defects list)
+apt-get install -y -qq tini
+tini --version
+
 phase "gitleaks (github.com release asset)"
 # gitleaks for pre-push secret scans — checksum-verified before install
 curl -fsSL --proto "$HTTPS_ONLY" --proto-redir "$HTTPS_ONLY" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \

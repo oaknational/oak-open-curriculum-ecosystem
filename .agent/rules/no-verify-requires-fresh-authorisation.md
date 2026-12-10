@@ -54,6 +54,19 @@ and draft-PR route, and do not attempt bot provisioning. This ruling authorises
 only `HUSKY=0`; `--no-verify`, alternate environment variables and hook-path
 manipulation still require fresh owner initiation.
 
+**Standing owner ruling — Claude cloud, 31 August and 10 December 2026.**
+When and only when `bash .agent/setup/is-claude-cloud.sh` exits zero **and** a
+hook step cannot run there for a provisioning defect recorded in the
+operational surface,
+`HUSKY=0` is authorised for that session's commits and pushes, with the
+substitute checks that surface names run first. The detector is tri-state,
+read as the ChatGPT Work cloud detector is read. The ruling, its substitute
+checks, its push cadence and the defects that invoke it live in
+[`cloud-environment.md`](../claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0).
+The decision re-opens when CI's coverage narrows relative to the local gates.
+This ruling authorises only `HUSKY=0`; `--no-verify`, alternate environment
+variables and hook-path manipulation still require fresh owner initiation.
+
 If a hook is failing:
 
 1. **Fix the cause.** The hook is failing because something is wrong. Find what.

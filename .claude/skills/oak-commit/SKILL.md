@@ -30,7 +30,8 @@ rollup on a superseded head is never reported. See the
 [ChatGPT Work route](../../../.agent/skills/references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
 or the
 [Claude cloud route](../../../.agent/claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0),
-whichever the environment classification selected.
+whichever the environment classification selected (Claude cloud: only
+under its recorded fallback).
 
 ## Before You Draft — Load the Live Constraints
 
