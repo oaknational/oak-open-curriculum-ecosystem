@@ -23,6 +23,47 @@ import { parseWithSchema } from '../core/schema-parse.js';
 
 const nonEmptyString = z.string().min(1);
 
+/**
+ * A workspace file's path: POSIX-separated segments of letters, digits, `.`,
+ * `_` and `-`, relative to the workspace root. A segment that is all dots is
+ * refused, so no path is absolute, climbs out of the workspace or names a
+ * directory.
+ */
+const WORKSPACE_PATH = /^(?!\.+(?:\/|$))[\w.-]+(?:\/(?!\.+(?:\/|$))[\w.-]+)*$/u;
+
+/**
+ * Path segments no workspace file may have, compared without case. Each
+ * configures the agent's session (settings, hooks, skills, memory, servers)
+ * or its repository state; a workspace file is material for the agent to read.
+ */
+const RESERVED_SEGMENTS = new Set(['.claude', '.git', '.mcp.json', 'claude.md', 'claude.local.md']);
+
+const workspaceFileSchema = z
+  .object({
+    path: z
+      .string()
+      .regex(WORKSPACE_PATH, 'workspace path must be relative, with no dot segment')
+      .refine(
+        (path) => !path.split('/').some((segment) => RESERVED_SEGMENTS.has(segment.toLowerCase())),
+        'workspace path must not name session configuration (.claude, .git, .mcp.json, CLAUDE.md, CLAUDE.local.md)',
+      ),
+    content: z.string(),
+  })
+  .strict();
+
+/**
+ * The pairs of a case's workspace paths that cannot both be written: the same
+ * path, two that differ only by case, or one that is a directory of the other.
+ */
+function workspaceCollisions(paths: readonly string[]): readonly (readonly [string, string])[] {
+  return paths.flatMap((later, index) =>
+    paths.slice(0, index).flatMap((earlier): (readonly [string, string])[] => {
+      const [a, b] = [earlier.toLowerCase(), later.toLowerCase()];
+      return a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`) ? [[earlier, later]] : [];
+    }),
+  );
+}
+
 const evalCaseSchema = z
   .object({
     id: z.number().int().positive(),
@@ -35,6 +76,12 @@ const evalCaseSchema = z
      * evaluation; each must be that skill or one carried beside it.
      */
     skills_expected: z.array(nonEmptyString).min(1).optional(),
+    /**
+     * The files the agent finds in its working directory when the case
+     * starts, for a case whose method reads a repository. Without it the
+     * workspace is empty.
+     */
+    workspace: z.array(workspaceFileSchema).min(1).optional(),
   })
   .strict();
 
@@ -54,6 +101,13 @@ const fixtureSchema = z
         context.addIssue({ code: 'custom', message: `duplicate case id ${evalCase.id}` });
       }
       seen.add(evalCase.id);
+      const paths = (evalCase.workspace ?? []).map((workspaceFile) => workspaceFile.path);
+      for (const [earlier, later] of workspaceCollisions(paths)) {
+        context.addIssue({
+          code: 'custom',
+          message: `case ${evalCase.id} declares workspace files '${earlier}' and '${later}', which cannot both exist`,
+        });
+      }
     }
   });
 

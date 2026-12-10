@@ -25,6 +25,14 @@ const conformingFixture = JSON.stringify({
   ],
 });
 
+/** The text of a one-case fixture whose case declares the given workspace. */
+function withWorkspace(workspace: readonly object[]): string {
+  return JSON.stringify({
+    skill_name: 'plan',
+    evals: [{ id: 1, prompt: 'p', expected_output: 'e', assertions: ['a'], workspace }],
+  });
+}
+
 describe('parseSkillEvalsFixture', () => {
   it('parses a conforming fixture to its cases', () => {
     const fixture = unwrapOrThrow(parseSkillEvalsFixture(conformingFixture));
@@ -56,6 +64,71 @@ describe('parseSkillEvalsFixture', () => {
     ]);
     const empty = JSON.stringify({ skill_name: 'plan', evals: [{ ...one, skills_expected: [] }] });
     expect(unwrapErr(parseSkillEvalsFixture(empty)).message).toContain('skills_expected');
+  });
+
+  it('parses the workspace files a case declares, a dot-leading directory and file name among them', () => {
+    const workspace = [
+      { path: '.agent/plans/active/intake.plan.md', content: '# Intake\n' },
+      { path: '.gitignore', content: '' },
+      { path: 'notes/a..b.md', content: 'x' },
+    ];
+    expect(
+      unwrapOrThrow(parseSkillEvalsFixture(withWorkspace(workspace))).evals[0]?.workspace,
+    ).toEqual(workspace);
+  });
+
+  it.each([
+    { why: 'an absolute path', path: '/etc/hosts' },
+    { why: 'a path that climbs out', path: 'plans/../../outside.md' },
+    { why: 'a path with a dot segment', path: './plans/a.md' },
+    { why: 'a path with a backslash', path: String.raw`plans\a.md` },
+    { why: 'a path with a trailing slash', path: 'plans/' },
+    { why: 'a path with a space', path: 'plans/a b.md' },
+    { why: 'a path with a shell character', path: 'plans/$(x).md' },
+    { why: 'an empty path', path: '' },
+  ])('refuses a workspace file at $why', ({ path }) => {
+    const text = withWorkspace([{ path, content: 'x' }]);
+    expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(
+      'workspace path must be relative, with no dot segment',
+    );
+  });
+
+  it.each([
+    { path: '.claude/settings.json' },
+    { path: '.CLAUDE/skills/plan/SKILL.md' },
+    { path: '.mcp.json' },
+    { path: 'CLAUDE.md' },
+    { path: 'docs/claude.md' },
+    { path: 'CLAUDE.local.md' },
+    { path: '.git/hooks/pre-commit' },
+  ])('refuses the workspace path $path, which would configure the session', ({ path }) => {
+    const text = withWorkspace([{ path, content: 'x' }]);
+    expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(
+      'workspace path must not name session configuration',
+    );
+  });
+
+  it('refuses an empty workspace list', () => {
+    expect(unwrapErr(parseSkillEvalsFixture(withWorkspace([]))).message).toContain('workspace');
+  });
+
+  it('refuses an unknown key on a workspace file', () => {
+    const text = withWorkspace([{ path: 'a.md', content: 'x', mode: '755' }]);
+    expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('mode');
+  });
+
+  it.each([
+    { why: 'the same path twice', first: 'a.md', second: 'a.md' },
+    { why: 'two paths that differ only by case', first: 'README.md', second: 'readme.md' },
+    { why: 'a file that is also a directory of another', first: 'a', second: 'a/b.md' },
+  ])('refuses $why in one case, naming the case and both paths', ({ first, second }) => {
+    const text = withWorkspace([
+      { path: first, content: 'x' },
+      { path: second, content: 'y' },
+    ]);
+    expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(
+      `case 1 declares workspace files '${first}' and '${second}', which cannot both exist`,
+    );
   });
 
   it('refuses duplicate case ids', () => {

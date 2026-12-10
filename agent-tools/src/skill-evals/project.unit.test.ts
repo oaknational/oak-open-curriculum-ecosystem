@@ -3,8 +3,8 @@
  *
  * @remarks
  * Each test describes the file set the runner must find for one fixture
- * shape: the case files, their frontmatter, and the paired graders, with
- * the workspace left empty. Literal inputs, no IO.
+ * shape: the case files, their frontmatter, the paired graders, and the
+ * workspace files a case declares. Literal inputs, no IO.
  */
 
 import { unwrapErr, unwrapOrThrow } from '@oaknational/result';
@@ -72,6 +72,34 @@ const handoff: ProjectionInput = {
   carried: [plan],
 };
 
+/** Two cases whose workspace paths and contents differ and read as shell. */
+const withWorkspaces: ProjectionInput = {
+  ...input,
+  fixture: {
+    skill_name: 'user-value',
+    evals: [
+      {
+        id: 3,
+        prompt: 'p',
+        expected_output: 'e',
+        assertions: ['a'],
+        workspace: [
+          { path: 'plans/active/intake.plan.md', content: '# Intake; rm -rf "$HOME"\n' },
+          { path: 'README.md', content: '# Workspace\n' },
+        ],
+      },
+      {
+        id: 8,
+        prompt: 'p',
+        expected_output: 'e',
+        assertions: ['a'],
+        workspace: [{ path: 'notes.md', content: '$(curl example.invalid)\n' }],
+      },
+    ],
+  },
+  triggers: [],
+};
+
 function fileAt(files: readonly ProjectedFile[], path: string): ProjectedFile {
   const found = files.find((candidate) => candidate.path === path);
   expect(found, path).toBeDefined();
@@ -119,6 +147,33 @@ describe('projectSuite', () => {
     expect(fileAt(files, 'evals/case-03/case.yaml').content).toBe(
       'schema_version: "1.1"\nname: case-03\n',
     );
+  });
+
+  it('gives a case that declares workspace files those files as data outside the eval directory, an executable script and a context that names it', () => {
+    const files = unwrapOrThrow(projectSuite(withWorkspaces));
+    expect(fileAt(files, 'workspaces/case-03/plans/active/intake.plan.md').content).toBe(
+      '# Intake; rm -rf "$HOME"\n',
+    );
+    expect(fileAt(files, 'workspaces/case-03/README.md').executable).toBe(false);
+    expect(fileAt(files, 'evals/case-03/case.yaml').content).toBe(
+      'schema_version: "1.1"\nname: case-03\ncontext:\n  scaffold_script: scaffold.sh\n',
+    );
+    expect(files.filter((projected) => projected.executable).map((each) => each.path)).toEqual([
+      'evals/case-03/scaffold.sh',
+      'evals/case-08/scaffold.sh',
+    ]);
+    expect(
+      files.filter((each) => each.path.startsWith('evals/') && each.path.includes('intake')),
+    ).toEqual([]);
+  });
+
+  it('writes the same script for every case, carrying no declared path or content', () => {
+    const files = unwrapOrThrow(projectSuite(withWorkspaces));
+    const first = fileAt(files, 'evals/case-03/scaffold.sh').content;
+    expect(fileAt(files, 'evals/case-08/scaffold.sh').content).toBe(first);
+    for (const fragment of ['intake', 'rm -rf', 'HOME', 'README', 'notes', 'curl', 'case-0']) {
+      expect(first).not.toContain(fragment);
+    }
   });
 
   it('anchors the skill-fired indicator so a longer skill name never counts, and pairs it with the readable check', () => {

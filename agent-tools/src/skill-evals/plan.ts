@@ -2,7 +2,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { SuiteSelection } from './args.js';
 import type { LoadedSuite } from './plugin.js';
-import { projectedCaseNames } from './project.js';
+import { projectedCaseNames, scaffoldedCaseNames } from './project.js';
 import type { SuiteName } from './suite.js';
 
 /**
@@ -20,6 +20,8 @@ import type { SuiteName } from './suite.js';
 export interface PlannedSuite {
   readonly suite: SuiteName;
   readonly cases: readonly string[];
+  /** Whether any of those cases declares workspace files, so the runner must run their scaffold scripts. */
+  readonly scaffold: boolean;
 }
 
 /** What planning needs. */
@@ -59,15 +61,16 @@ export function planSuites(
   const wanted: readonly SuiteName[] =
     input.suite === 'all' ? ['cases', 'triggers'] : [input.suite];
   const names = projectedCaseNames(loaded.projection);
+  const scaffolded = new Set(scaffoldedCaseNames(loaded.projection));
   const planned = wanted
-    .map((suite) => ({
-      suite,
-      cases: names.filter(
+    .map((suite) => {
+      const cases = names.filter(
         (name) =>
           name.startsWith(suite === 'cases' ? 'case-' : 'trigger-') &&
           (input.caseGlob === undefined || matchesGlob(name, input.caseGlob)),
-      ),
-    }))
+      );
+      return { suite, cases, scaffold: cases.some((name) => scaffolded.has(name)) };
+    })
     .filter((plan) => plan.cases.length > 0);
   if (planned.length === 0) {
     return err(new Error(`no case of ${input.skill} matches --case '${input.caseGlob ?? ''}'`));

@@ -101,7 +101,7 @@ export interface ManifestInput {
  * did not.
  */
 const PLUGIN_SKILL_FORM =
-  "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; nothing placed in the workspace";
+  "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace";
 
 function skillRecord(skill: ManifestSkill) {
   return {

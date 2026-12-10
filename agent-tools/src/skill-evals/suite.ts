@@ -60,13 +60,15 @@ function ablationFor(options: SuiteOptions, suite: SuiteName): Ablation {
   return suite === 'cases' ? options.ablation : 'none';
 }
 
-/** The runner's argv for one suite. */
+/** The runner's argv for one suite; `--scaffold` only when its selected cases declare workspace files. */
 function runnerArgs(
   options: SuiteOptions,
   pluginDir: string,
   suite: SuiteName,
   resultPath: string,
+  scaffold: boolean,
 ): readonly string[] {
+  const scaffoldFlag = scaffold ? ['--scaffold'] : [];
   const ceiling =
     options.maxCostUsd === undefined ? [] : ['--max-cost-usd', String(options.maxCostUsd)];
   const judge = options.judgeModel === undefined ? [] : ['--judge-model', options.judgeModel];
@@ -91,6 +93,7 @@ function runnerArgs(
     ...ceiling,
     ...judge,
     ...model,
+    ...scaffoldFlag,
   ];
 }
 
@@ -156,6 +159,8 @@ export interface SuiteRun {
   readonly outDir: string;
   readonly suite: SuiteName;
   readonly cases: readonly string[];
+  /** Whether the runner is asked to run the cases' scaffold scripts. */
+  readonly scaffold: boolean;
   readonly replacements: readonly PathReplacement[];
 }
 
@@ -197,6 +202,7 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
     input.pluginDir,
     input.suite,
     posix.join(input.pluginDir, resultFile),
+    input.scaffold,
   );
   const exitCode = invokeRunner(input, args);
   if (!exitCode.ok) {

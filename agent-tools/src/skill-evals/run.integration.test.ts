@@ -476,3 +476,55 @@ describe('runSkillEvals: the sibling references a skill links', () => {
     ]);
   });
 });
+
+describe('runSkillEvals with workspace files', () => {
+  it("writes a case's workspace files and its executable scaffold, and asks the runner to scaffold the cases suite alone", () => {
+    const h = harness();
+    h.files.set(
+      `${REPO}/.agent/skills/planning/user-value/evals/evals.json`,
+      JSON.stringify({
+        skill_name: 'user-value',
+        evals: [
+          {
+            id: 1,
+            prompt: 'Rework the backlog.',
+            expected_output: 'A provisional model.',
+            assertions: ['No quotations are invented'],
+            workspace: [{ path: 'plans/intake.plan.md', content: '# Intake\n' }],
+          },
+        ],
+      }),
+    );
+    unwrapOrThrow(runSkillEvals(options, h.seams));
+    expect(h.files.get(`${PLUGIN}/workspaces/case-01/plans/intake.plan.md`)).toBe('# Intake\n');
+    expect(h.modes.get(`${PLUGIN}/evals/case-01/scaffold.sh`)).toBe(true);
+    expect(h.modes.get(`${PLUGIN}/workspaces/case-01/plans/intake.plan.md`)).toBe(false);
+    expect(h.runs).toHaveLength(2);
+    const [cases, triggerRun] = h.runs;
+    expect(cases?.args).toContain('--scaffold');
+    expect(triggerRun?.args).not.toContain('--scaffold');
+  });
+
+  it('asks for no scaffold when the selected cases declare no workspace files', () => {
+    const h = harness();
+    h.files.set(
+      `${REPO}/.agent/skills/planning/user-value/evals/evals.json`,
+      JSON.stringify({
+        skill_name: 'user-value',
+        evals: [
+          { id: 1, prompt: 'Rework the backlog.', expected_output: 'e', assertions: ['a'] },
+          {
+            id: 2,
+            prompt: 'p',
+            expected_output: 'e',
+            assertions: ['a'],
+            workspace: [{ path: 'a.md', content: 'x' }],
+          },
+        ],
+      }),
+    );
+    unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases', caseGlob: 'case-01' }, h.seams));
+    expect(h.runs).toHaveLength(1);
+    expect(h.runs[0]?.args).not.toContain('--scaffold');
+  });
+});
