@@ -61,6 +61,39 @@ never under the owner's own `gh` credential. Commits carry the author the estate
 identity rule sets (`.agent/skills/change-custody/commit/references/worktree.md`). Every wait
 on a pull request runs under the Monitor tool, never a shell sleep loop (the owner's word).
 
+### Raise these with the owner first
+
+Put these four points to the owner before anything else in this section.
+
+1. **The merge tool's quiet window.** `merge-bot merge` holds every merge for ten minutes after
+   the last push on a fixed timer; it does not read whether a review is running. On pull
+   request 1224 (2026-12-11) every check was green, no thread was open, no review was running
+   and the owner had approved, and the door still held. The owner's words that day: "there is
+   no good reason not to merge, no reviews are running and that can and must be measured from
+   the page"; "waiting for the sake of waiting is literally a waste of time"; "we just said
+   that the timer is a bad mechanism, stop waiting on it"; and, of noting the defect again,
+   "it's been added many times". The cure is a change to the merge tool (read review activity
+   on the head instead of a timer), one bounded pull request. The next session puts it to the
+   owner to do or decline; it is not to be noted again. Who will do it: nobody yet.
+2. **Check the reason for a blocked merge.** The owner also said that day: "merging is blocked
+   for a reason, check the reason, always check the reason". A seat that sees a blocked merge
+   reads the reason from the page and the ruleset before reporting anything; the seat had
+   first guessed at a GitHub fault from four failed API reads.
+3. **No checkpoint ran.** The session of 2026-12-09 to 2026-12-11 (Lichen spins Canopy,
+   157846) ran no checkpoint: the owner's instruction to stop, then to land only this handoff,
+   superseded it. Unwritten as a result:
+   - review-cost ledger rows for pull requests 1212 (after merge), 1213, 1214, 1217, 1221,
+     1222, 1223 and 1224. The survey command is
+     `pnpm --silent agent-tools review-cost survey --since 2026-12-09`; at the time all read
+     within budget except 1213, at warn (12.08 of 20, two rounds);
+   - the skill-use judgements of `checkpoint` step 6a;
+   - the formation letter.
+
+   Who will do them: nobody; the owner decides whether they are wanted.
+4. **A subagent cannot hold a wait on a pull request.** Twice on 2026-12-11 the harness
+   returned a subagent while checks were running. The wait and the merge stay with the
+   coordinating seat; subagents do bounded acts and return.
+
 ### Who does each open thing
 
 - Present (a) to (f) to the owner and decide next steps with him: the next seat that opens
