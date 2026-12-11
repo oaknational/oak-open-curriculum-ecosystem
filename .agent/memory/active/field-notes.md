@@ -1086,3 +1086,120 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   session with no plan node is not a destination. The handoff of 2026-12-11 at the top of
   `threads/skills-estate-organisation.next-session.md` holds the owner's seven points and
   the evidence for deciding the single plan with him.
+
+## 2026-12-11 — Ganymede mends Ether (e8dd43): a stage 0 rework, the smoke ruling, a tidy
+
+Implementer seat, Claude Code on Opus 5.5, taking work from the coordinator seat by native
+cross-session messages, the owner away for the evening. Pull requests: 1228 (stage 0
+`BinaryTreeIndices`, draft), 1229 (proof means tests; smokes prove behaviour, merged as
+`b88b7da6e`), 1230 (test fixture names, a rule glob and three docs, draft).
+
+### Mistakes Made
+
+- **A regime amendment was drafted from a directive the owner then overturned.** For 1228 the
+  seat proposed that the packed-form smoke "holds no behaviour", citing the then-live
+  testing-strategy §Smoke Checks ("Smoke checks are validators, never tests"). The owner,
+  relayed: "all tests prove behaviour, smoke tests are allowed to define that as behaviour as
+  broad user interface interactions, but to say that a smoke test is not allowed to prove
+  behaviour is just grossly incorrect". The rework's round 2 followed, and 1229 corrected the
+  directives. Putting the two amendments that gave up assurance to the owner before building
+  the cure would have merged rounds 1 and 2.
+- **A guard-bites validator passed its own mutants and missed half the rule.** 1228's
+  `scripts/check-import-boundary.ts` proves the unit applies its `no-restricted-imports` entry.
+  Its first fixtures were all refused by the pattern's first alternative; the code-expert found
+  the `..`-segment alternative untested, so a weakened entry would have passed. Fixed with `..`
+  fixtures, a recursive walk and a third mutant. A guard-bites check has one fixture per
+  alternative of the guarded pattern, and one mutant per alternative proves the fixtures.
+- **A BLOCKED reason was stated before it was read.** For 1229 the seat first said the
+  required checks were still running, then that a code-owner review was required, then after
+  the merge both. Its own reads showed every required context green, and the two rulesets read
+  disagreed on the code-owner and thread-resolution requirements. The reason was never read
+  from the page. Same shape as the coordinator seat's 1225 entry below.
+- **Copilot reviews of drafts went unharvested.** Copilot reviews drafts here
+  (`review_draft_pull_requests: true`). 1228's review (16:17Z, one thread on
+  `tree-walk.integration.test.ts:97`: the child multiset does not prove reachability, use
+  `descendTo`) was never read and is open; 1229's (17:34Z) was read about three hours later,
+  after the pull request was marked ready. The seat's monitors watched checks, not reviews.
+- **A family-conformance refusal cost a pre-push run.** `validate-family-conformance` refused
+  1228's first push after 241 s: `check` must run the family gate leg between its head and
+  tail. Running that validator before pushing would have saved the round.
+- **Plain `cd` moved the session's working directory five times**, once into another
+  repository's worktree; a later `EnterWorktree` then became a cross-repository move, raised a
+  permission prompt, and stalled the seat for 2 h 48 min with the owner away. `EnterWorktree`
+  passes without a prompt only for paths under the current repository's `.claude/worktrees/`.
+  Other repositories are reached in `( cd … && … )` subshells.
+
+### Surprises and frictions
+
+- **The WIP limit is the seat's to state and the owner's to relax.** `merge-bot pull-request
+  open` refused 1228 at `--wip-limit 2` with two lanes open; the seat did not raise it, and
+  the owner approved 3 for that one pull request. For 1229 the owner approved 4, which turned
+  out unneeded once 1225 merged. For 1230 the open refused with "--wip-limit is required": the
+  flag has no default, though the brief had said "the default of 3 should do". Two of these
+  refusals were hidden, one by `| tail -6` and one by chaining the open after the push
+  (`exit-codes-in-band-never-piped`).
+- **merge-bot has no verb for editing a pull request's description.** The
+  `bot-identity-on-third-party-systems` rule forbids an owner-credential fallback without his
+  permission. The owner first said "No, comment instead", then allowed `gh pr edit` under his
+  sign-in for the descriptions of the pull requests this seat and its fellow implementers open
+  here, with OCE's agent trailer on the text, and no other edit under his credential.
+  Practice-tool feedback for merge-bot: a body-edit verb would remove the fallback.
+- **Typed ESLint does not lint stdin outside the tsconfig project** ("parserOptions.project has
+  been provided"), and stdin under a real source path crashed `tsdoc/syntax` ("TextRange.end
+  cannot exceed the associated text buffer length"). Resolving the unit's config with
+  `calculateConfigForFile` and running the one rule with `Linter.verify` in memory avoids both.
+- **Knip**: an explicit workspace `entry` replaces the default entries, so `src/index.ts` must
+  be listed with it.
+- **The worktree-isolated session cannot run git in the primary checkout**, read-only status
+  included; `git worktree add ../<name>` from inside the worktree, then `EnterWorktree`, works.
+  The coordination branch's first cut went to the coordinator seat for that reason.
+- **The commit-message check** refused an unwrapped body (`body-max-line-length`, 100) and
+  warned `footer-leading-blank` on body lines opening `word:`.
+- **zsh**: a loop variable named `path` clobbers `PATH`; an unquoted `$P` holding paths is not
+  word-split, so pathspecs go by `--pathspec-from-file`.
+
+### The owner's ruling on the coordination branch, 2026-12-11
+
+The owner, about 22:40 by the coordinator seat's relay, verbatim: "The primary checkout stays on
+main and is kept up to date, the coordination branch can sit in a coordination worktree". On
+this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
+worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
+"the coordination branch shouldn't be a worktree, it should be the branch in the primary
+checkout, always", as the rule `coordination-branch-rotation` (Action 5) and the
+repo-continuity block of 2026-12-01 carry it, and supersedes them for this host. Owed: an OCE
+pull request correcting the rule's text and that block, for the owner's card; not made on
+2026-12-11.
+
+### Skill use
+
+The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lists
+`start-right` (2 asks, 3 reads), `checkpoint` (1 ask, asked later, prompted), `gates` (5 shell,
+2 subagent), `commit` (2 shell), `pr-lifecycle` and `coordination-fold` (1 shell each).
+
+- `start-right` mattered: re-grounding after two compactions kept the lane's constraints.
+- `checkpoint` ran once before a compaction, at the owner's word; it carried the promises
+  across.
+- `pr-lifecycle` was not read before the 1229 merge, and its review harvest would have caught
+  the unread Copilot reviews of drafts; the seat read it only for the deletion sweep. A gap in
+  the seat, not in the skill.
+- `coordination-fold`'s cut recipe was read and was right; the cut itself could not be run from
+  a worktree-isolated session.
+- Wanted and absent: nothing beyond the merge-bot body-edit verb above.
+
+### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), in its words
+
+- **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
+  owner his approval had been dismissed and needed renewing. That was wrong: the ruleset
+  required no approval and no code-owner review for that path, and the holds were the open
+  Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
+  path before saying what blocks (the owner's "check the reason, always").
+- **1225: Copilot's thread was right.** The record claimed the merge tool does not read review
+  activity; `merge-no-review.ts` and `live-run-verdict.ts` show it does. A defect claim is
+  checked against the code before it is recorded.
+- **commitlint's `body-max-line-length` (100)** refused an unwrapped body; bodies wrap at 72.
+- **The PreToolUse push guard** refused one shell line that chained commit, push and
+  `gh pr create --base main`; they run as separate calls.
+- **The wildcard-staging guard** refused `git add -A`, correctly (`stage-by-explicit-pathspec`);
+  its refusal also stopped the whole compound command, including an unrelated edit in it.
+- **Skill use** for session `aeb9d339`: `checkpoint` (2 asks, both asked later, prompted),
+  `start-right` (1 ask, 2 reads, 2 shell), `coordination-fold` (1 shell, the cut).
