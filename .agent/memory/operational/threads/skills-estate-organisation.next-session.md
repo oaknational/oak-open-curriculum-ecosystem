@@ -9,6 +9,638 @@ merge_class: index-narrative-tables
 ---
 # Next-Session Record - `skills-estate-organisation` thread
 
+## Handoff, 2026-12-11: what the next session opens with
+
+Written at the owner's word of 2026-12-11 for the seat Lichen spins Canopy (157846,
+claude-code / claude-fable-5-2), by an Opus sub-agent that seat directed, from the session's
+transcript and three researchers' reports.
+
+This record is over its declared limits (1,213 lines, 87,718 characters at `590b60d8f`;
+limits 1,100 and 70,000); this section adds to it and nothing was trimmed to fit.
+
+**The next session's first act.** Present the points in this section to the owner again,
+discuss them with him, and decide the next steps with him. His words, 2026-12-11: "The
+beginning of the next session will be to present those points again and to discuss them with
+me and decide next steps."
+
+**What stands.**
+
+- Nothing in this section is decided. Its lists are evidence for that discussion, not
+  commitments, and none of them is a plan.
+- In answer to the owner's seven points no plan node was written and none was deleted. The
+  single plan (point 2), the deletions (point 2), the bound on the skill work (point 4) and
+  the design of the consolidation session (point 6) are not started.
+- Every `file:line` citation and every size below is as at `main` `590b60d8f`, before this
+  section was inserted. A citation of this record (`T`, `TR`) points at that commit's copy:
+  read it with
+  `git show 590b60d8f:.agent/memory/operational/threads/skills-estate-organisation.next-session.md`.
+- The researchers' citations were not spot-checked by the seat or by the writer of this
+  section. Each report is carried as a researcher's reading, unverified.
+- Lane, branch and pull-request state is recomputed from `git`, `gh pr list` and
+  `pnpm --silent agent-tools pr state <n>` before any act rests on it. This section says
+  where to look, not what will be found.
+
+**State at the writing (first-hand from the seat; recompute before relying on it).**
+
+- One seat, solo. No open claim on the lane; no comms events.
+- Thirty skills, each with at least one eval case and at least one retained run; 22 of them
+  have exactly one case. A skill absent from list (b) is not shown to be sound.
+- The remote has no coordination branch, while `checkpoint` step 2 and `session-handoff`
+  step 2 send records to one. This lane lands its records by pull request; the owner,
+  2026-12-09: a pull request that changes only documents is ordinary work here.
+- The lane's last pull requests: 1210 (the review of the `plan` skill), 1221
+  (`docs/plan-skill-evals`, merged `6c117e7e0`), 1222 (a case's `workspace` in
+  `skill-evals`, merged `470074463`), 1223 (an eval suite that ran a case it was not asked
+  for fails, merged `c7fa6a885`). This section landed by its own pull request from
+  `docs/skills-lane-handoff`; `git log` holds its number and merge.
+
+**Credential route for every write named below.** Pushes, pull requests, replies, thread
+resolutions, merges and branch retirement go through `pnpm --silent agent-tools merge-bot`
+(`push`, `pull-request open`, `pull-request ready`, `reply`, `resolve`, `merge`, `retire`),
+never under the owner's own `gh` credential. Commits carry the author the estate's committer
+identity rule sets (`.agent/skills/change-custody/commit/references/worktree.md`). Every wait
+on a pull request runs under the Monitor tool, never a shell sleep loop (the owner's word).
+
+### Who does each open thing
+
+- Present (a) to (f) to the owner and decide next steps with him: the next seat that opens
+  on this thread, as its first act after `start-right`.
+- One single, bounded plan for the skill improvement work, replacing the undefined
+  "improvement session" (points 1, 2 and 4): nobody until the owner decides it in that
+  discussion. Writing it uses the `plan` skill; landing it uses the credential route above.
+- Deleting the other plan nodes (point 2): nobody. Where a deletion would lose information
+  or planned work, the owner is asked what and why first (his words: "ask what and _why_").
+  List (d) names what lives only in each node.
+- Making the rule improvement work one cohesive plan (point 5): nobody.
+- Deciding how the dedicated consolidation session is invoked, after reflecting on the
+  knowledge loop's parts, which skills serve which stage and when each runs (point 6):
+  nobody. The owner says it needs deep thought. Map (e) is the evidence.
+- The consolidation pass that `start-right-improvement` todo 1 names (the continuity index
+  and the field notes): nobody.
+- The `plan` skill's case 1 fault (no handoff to `user-value` when value is undefined):
+  nobody; it belongs in the single plan once that exists.
+
+### (a) The owner's messages, verbatim
+
+The question that preceded them, 2026-12-11:
+
+> > case 1's missing user-value handoff
+>
+> What does this mean? And does the improvement session have a plan?
+
+The seven points, 2026-12-11 09:56 UTC:
+
+> 1. It's not ever okay to create a bucket of later, and that's exactly what deferring to an
+>    undefined, unscheduled "improvement session" is
+> 2. Yes, we need a single plan for that session, and we need all the other disparate plans
+>    deleted. If that means losing useful information or planned work then ask what and
+>    _why_.
+> 3. Before doing anything else, list the skills that need improvement work.
+> 4. ALL work must be bounded, the skill work in general is not currently bounded.
+> 5. There is rule improvement work planned, is that in a single, cohesive plan?
+> 6. Yes a dedicated consolidation session is due, but first we need to decide how to invoke
+>    it, and to reflect on the parts of the knowledge loop, and which skills pertain to which
+>    stages and when they should run... this will require deep thought
+> 7. This session is low on context, we need to pass the work to a fresh session, so prepare
+>    a full handoff, and identify assumptions, beliefs, errors, framings etc as you go
+>
+> Ultrathink /oak-start-right /oak-metacognition /oak-free-play /oak-concept-exploration
+> /oak-reason /oak-plan /oak-checkpoint
+
+While the researchers ran, 10:14 UTC: "once that is done, please stop". The seat presented
+list (b) and the answer to point 5, and stopped.
+
+The instruction for this record, 10:20 UTC: "Make sure that all of that is explicitly and
+clearly recorded in a handoff. The beginning of the next session will be to present those
+points again and to discuss them with me and decide next steps. Coordinate that work in this
+thread but have Opus do all the actual work. Once that PR is merged this session is
+complete. Keep this thread to an absolute minimum, minimal coordination only, all serious
+token consuming work is to be run in Opus threads"
+
+### (b) Skills with recorded improvement work
+
+**The seat's answer to point 3, as given to the owner (10:15 UTC).** It opened: "Eighteen of
+the 30 skills have improvement work recorded against them, and the rule improvement work is
+not in one plan." The table names nineteen skills (counted for this section: `plan`,
+`start-right`, `pr-lifecycle`, `graduate`, `checkpoint`, `coordination-fold`,
+`update-dependencies`, `under-the-hood`, `structured-inquiry`, `specification`,
+`user-value`, `proportionality`, `commit`, `set-up-worktree-lane`, `field-notes`, `gates`,
+`inter-practice-collaboration`, `semantic-merge`, `cricket`); the researcher's list names the
+same nineteen. The seat's "eighteen" is a miscount. The list covers recorded work only.
+
+- `plan`: does not hand undefined-value work to `user-value` (six of six runs; one answer
+  read, five searched). The judge passed all six wrongly. The changed step 5 sent a design
+  choice to the owner in three of four runs. Cases 7 and 8 do not tell the texts apart. Four
+  unchecked errors from the restructure. Owned by a plan: no.
+- `start-right`: an eval assertion fails one run in three. The pattern index is attached at
+  every start while the continuity index is refused for size. One reference lacks the solo
+  test. Owned by a plan: yes, `start-right-improvement` (ratified; neither todo done).
+- `pr-lifecycle`: text and merge tool disagree in three places, marked "to be ticketed" and
+  never ticketed. Merges on a head no reviewer read, on four dates. The watch was run as a
+  shell loop twice; the sweep ran after a merge. Owned by a plan: no.
+- `graduate`: rotation mark is 500 lines in the skill and 400 in the field notes header.
+  Eight unchecked errors. One eval outcome is judged unreliably. Owned by a plan: no.
+- `checkpoint`: four unchecked contradictions. Its text sends records to a coordination
+  branch that does not exist (seen this session). Owned by a plan: no.
+- `coordination-fold`: two items numbered 3, plus three unchecked errors. Owned by a plan:
+  no.
+- `update-dependencies`: three uncorrected statements, plus two unchecked. Owned by a plan:
+  no.
+- `under-the-hood`: three served lines are false of the skill's files. Its should-not-load
+  trigger cases never ran. Owned by a plan: no.
+- `structured-inquiry`: envelope fields undefined and template slots missing. The stored
+  trigger result is not a reading of the description. Owned by a plan: no.
+- `specification`: the nineteen behaviour cases have never run as a set; cases 1 and 4
+  fail. Owned by a plan: recorded as owed in `skills-estate-organisation`.
+- `user-value`, `proportionality`: eval cases do not separate with-skill from without. Owned
+  by a plan: named in `skills-within-the-standard`, cure excluded.
+- `commit`: the merge path describes a claim the guard refuses. Owned by a plan: no.
+- `set-up-worktree-lane`: no word on a detached worktree at an older commit (needed twice).
+  Owned by a plan: no.
+- `field-notes`: an append made in the primary checkout has no route to a commit. Owned by a
+  plan: no.
+- `gates`: not opened at push refusals. Owned by a plan: no.
+- `inter-practice-collaboration`, `semantic-merge`, `cricket`: one to three unchecked errors
+  or undefined terms each. Owned by a plan: no.
+
+The seat's further words: "Across skills, four more have an eval assertion that passes with
+or without the skill: `gates`, `free-play`, `concept-exploration` and `metacognition`.
+Delivery on Codex is unobserved for every skill." "About fifteen further items target tools
+rather than skills (the eval judge, `merge-bot`, the guards, the generators). They would need
+their own home, not the skills plan." "Many of the "unchecked errors" are single reports from
+the restructure's builders that nobody has verified. Under your fix-as-found ruling they
+should have been checked and fixed at the time, not carried."
+
+**The researcher's list, in full (a researcher's reading, unverified).** Changes from the
+report: re-wrapped to 100 characters; nothing else.
+
+Key. T = `.agent/memory/operational/threads/skills-estate-organisation.next-session.md`;
+F = `.agent/memory/active/field-notes.md`; MR, EF, CR = `manifest-reviews.md`,
+`errors-found.md`, `pr-lifecycle-contradictions-resolved.md` in
+`.agent/research/agentic-engineering/skills-within-the-standard-2026-12/`; SWS, SEO, SRI =
+delivery nodes `skills-within-the-standard`, `skills-estate-organisation`,
+`start-right-improvement`; FR = `.agent/memory/operational/frictions-register.md`. Kinds: E
+error, B behaviour, J eval case or judge, C conformance, W wording. [v] = seen in main's text;
+unmarked = carried from the record. Evidence: one observation unless stated; an EF line is
+one builder's report, unchecked (EF:6-7). Skill path = `.agent/skills/<dir>/SKILL-CANONICAL.md`;
+`<dir>` is the name where none is given. Owning plan node: none found unless stated.
+
+- **plan** (`planning/plan`). `plan-skill-review` (ratified) is open only on the owner's
+  reading.
+  - B: on `claude-opus-5-5`, hands no undefined-value work to `user-value`; 6 of 6 runs;
+    T:1096-1100, 1116-1118.
+  - J: case 1 assertion 1 joins two facts with "and"; judge passed it wrongly 6 times;
+    T:1118-1120 [v].
+  - B: changed step 5 sent a design choice to the owner in 3 of 4 runs; T:1079-1084,
+    1112-1115.
+  - J: case 7 does not reproduce the real failure; case 8 passes on both texts; judge failed
+    cases 2 and 3, whose answers meet them; T:1089-1095, 1107-1111, 1191-1203.
+  - E: four errors unchecked; EF:48.
+  - W: seven one-session observations of missing text, five closed "no change"; T:934-941;
+    F:750-764.
+  - W: "one contract in both estates"; T:947-948 [v core:16].
+- **start-right**. SRI (ratified) owns the first two; neither todo is on main [v].
+  - J: the `principles.md` assertion fails one run in three; two retained results;
+    T:730-740; SRI:77-82 [v].
+  - E: pattern index attached at every start; continuity index refused; SRI:63-68 [v].
+  - E: `references/thorough.md` solo fast path lacks the three-read test; T:479-480
+    [v :78-81]. The other two listed are gone [v; README inferred].
+  - C: over the template's "what counts" measure; T:536-537; SRI:157-163.
+- **pr-lifecycle** (`change-custody/pr-lifecycle`). The 17 fixes are applied (SWS:163-167,
+  211-213; five stale phrases absent [v]).
+  - E: text and merge tool differ on quota skip, posted subagent review and quiet window; "to
+    be ticketed", unticketed; T:93-96, 227-230; CR:47-53. Recorded, no todo seen, in
+    `command-guards-and-merge-review-reading`:145-149 and `agent-tools-watch-commands`:240.
+  - B: merged on a tip no reviewer read; four dates; F:390-392, 719-723, 1055-1059;
+    T:592-594.
+  - B: phase 5 watch run as a shell loop twice; harvest skipped; sweep run after the merge;
+    F:857-881, 531-536, 1060-1063.
+  - W: no tool provides the watch loop, so each seat rewrites it; F:882-885 [v]; unratified
+    candidate slice, `agent-tools-watch-commands`:241.
+  - J: case 1 assertion 3 judged unreliably; `evals/README.md`:43-45. Case 5 does not
+    separate the arms (inferred from F:941-948).
+- **graduate** (`knowledge/graduate`)
+  - E: step 6 rotates at about 500 lines, the field notes header at 400; "seen and left";
+    T:889-890 [v].
+  - E: eight errors unchecked, and step 3a's row omits the pre-archive gate; EF:61, 64
+    [v three].
+  - J: expected outcome judged unreliably; MR:258-263.
+- **checkpoint**: E, four contradictions unchecked; EF:57 [v one]. J, new expected outcome
+  not run without the skill; MR:188-191.
+- **coordination-fold**: E, two items numbered 3, "for the improvement session";
+  MR:120-122 [v core:85]. Three more unchecked; EF:20-22.
+- **update-dependencies**: E, three left uncorrected (Dependabot wording, "two outcomes", a
+  verbless sentence); MR:147-149 [v two]. Two more unchecked; EF:33-34.
+- **under-the-hood** (`orientation/under-the-hood`): E, three served lines false of the
+  skill's files, "the owner's to choose"; MR:95-101 [v two]. Three more unchecked;
+  EF:11-13. J, should-not-load trigger cases never ran; T:36-38.
+- **structured-inquiry** (`cognition/structured-inquiry`): W, envelope fields undefined and
+  template slots missing; two runs, unchecked against the corpus; T:102-110. J, stored
+  trigger result is not a reading of the description; T:111-117.
+- **specification**. SEO records it as owed. J, the nineteen behaviour cases not run as a
+  set; cases 1 and 4 fail; SEO:518-527; T:118. Trigger suite not run on the present
+  description; SEO:677.
+- **user-value** (`planning/user-value`), **proportionality** (`cognition/proportionality`).
+  SWS names both and excludes the cure. J, cases do not separate the arms; MR:294-297,
+  45-56; SWS:219-222; F:945-946.
+- **commit** (`change-custody/commit`): E, merge path describes a claim the guard refuses;
+  lock premise fitted none of three instances; FR:4647-4664, 3786-3807 [v both].
+- `set-up-worktree-lane`: W, no word on a detached worktree at an older commit; needed
+  twice; F:1047-1050 [v].
+- `field-notes` (`knowledge/field-notes`): E, an append in the primary checkout has no
+  carrier; F:972-978 [v core:115-117].
+- `gates` (`change-custody/gates`): B, unopened at push refusals; F:339-340; F:628-631
+  (inferred).
+- `inter-practice-collaboration`: E, three unchecked; EF:27-28 [v core:19].
+- `semantic-merge` (`change-custody/semantic-merge`): E, cherry-pick triggers it and step 6
+  excludes it, unchecked; EF:41 [v].
+- `cricket` (`cognition/cricket`): W, "reduced suite" undefined; EF:16 [v core:192].
+- **Across skills**
+  - C: Codex delivery unobserved; SWS criterion 7, set aside by the owner; T:749-752,
+    847-848.
+  - C: `commit`, `coordination-fold`, `update-dependencies`, `plan`, `graduate` over by the
+    counting rule, on the seat's judgement; T:289-293.
+  - C: no template-component check found in the build (inferred); SWS:84, 181-182.
+  - J: an assertion both arms pass in `gates`, `free-play`, `concept-exploration`,
+    `metacognition`; `update-upstream-api-spec` assertions 1 and 4 weak; MR:60-66, 273, 325.
+  - August, unverified: three routing edges (`reason`, `concept-exploration`,
+    `proportionality`); T:237-240.
+- **Not a skill**
+  - `merge-bot`: no description-edit verb (F:648-654); `pr state` (F:1064-1067);
+    `docs/engineering/merge-bot.md` stale (T:119-120).
+  - `skill-evals` and its judge: misreads negation, condition and "and" (T:84-86, 331-332);
+    keeps votes, no reasons (T:735); `--case` projects every case (F:852-853); no large
+    workspace (T:1198-1203); result file name repeated (T:481).
+  - Guards and generators: isolation guard matches a word (F:1020-1023; out of scope in
+    `command-guards-and-merge-review-reading`:123); review-cost gate (F:591-595, 194-199);
+    generator parser gaps (T:385-396); link reader's home, "for the owner to choose"
+    (T:324-326).
+  - `skill-use` log names no reference file (T:97-100). Skill loader shows a stale copy
+    after compaction (F:656-662).
+  - Records: dead links where the link check does not read (T:474-476); ADR-186:13, 388
+    cite `start-right-team` §0.5 [v]; `plan-node-schema.md` "Status: sketch" (T:946); field
+    notes unrotated (SRI todo 1); runbook `skill-review` is a sketch.
+- **Coverage**
+  - Whole: T; F; `distilled.md`, `pending-graduations.md` (no skill item in either); SWS;
+    SRI; `plan-skill-review`; `runbooks/skill-review.plan.md`; MR; EF; CR;
+    `skill-use-evidence.md`; `pr-lifecycle/evals/README.md`.
+  - Searched: SEO (455-690 read); `rules-and-skills-system-design`;
+    `skill-classes-and-validation-jurisdiction`; `validation-strategy.md` (400-460 read); FR
+    (not exhaustive); for owners, the two nodes cited and
+    `landing-instruments-read-the-evidence`, `pr-tally`, `commit-queue-local-ephemera`,
+    `worktree-entry-hooks`, both `consolidation-*`.
+  - Not read: other live plan nodes, `pr-lifecycle-requirements.md`, eval answers, use
+    logs, comms archive, backlog plans, other thread records, open pull requests.
+  - Paths: `skill-review.plan.md` is under `plans/runbooks/`; `validation-strategy.md`
+    under `.agent/directives/`.
+
+### (c) Rule improvement plans (point 5)
+
+**The seat's answer, as given to the owner.** "It is spread across at least six places, and
+no node holds it."
+
+- `rules-and-skills-system-design` (ratified): holds the owner's ruling that "the vast
+  majority of our rules need replacing and all need reworking". The spike is held at his
+  word, and it says of the rule form check "No plan holds building them".
+- `rules-operationalises-line-enforcement`: an unratified sketch with two open todos.
+- `skills-estate-organisation`: workstreams 3 and 4 touch rules.
+- The rule survey plan: sits in the research folder, outside the plan estate. The pilot
+  ran, the main read did not, and three points are open for the owner.
+- The thread record and the pending-graduations register: one line and two rows.
+
+**The seat's answer on the skill work as a whole (point 4), as given.** "Seven plan nodes
+plus the thread record make it up, and no document states when it is finished.
+`skills-estate-organisation` has nine workstreams and no end. The "improvement session" has
+no node; fifteen mentions of it sit across the records." "The phrase and the instruction to
+hold improvements for it are yours, from 4 and 5 December. My error was adding to it for six
+days without saying it had no plan, date or bound, and reporting those deferrals to you as
+decisions."
+
+The researcher's citations for both answers are in (d), answers 1 and 2.
+
+### (d) The plan inventory, and what lives only in each node
+
+**The researcher's report, in full (a researcher's reading, unverified).** Changes from the
+report: re-wrapped to 100 characters; the key's machine paths made repo-relative; one quoted
+word of the record that this file's write hook refuses is given by its meaning (T:89-90 says
+the rules survey's main read waits behind the plan's todos); a pull request number written as
+"pull request 865".
+
+Key. P = `.agent/plans`, D = `P/delivery`, M = `.agent/memory/operational`, R =
+`.agent/research/agentic-engineering`, T = `M/threads/skills-estate-organisation.next-session.md`,
+F = `.agent/memory/active/field-notes.md`.
+
+**Coverage.** Read whole: nodes 1-8 and 10-12, T, `M/pending-graduations.md`, the plans
+README and schema. In part: nodes 9 and 13-15, three strategic nodes, `M/repo-continuity.md`,
+the continuity thread record. Search only: all else, including `M/director-handoff.md`, three
+registers and `docs/`. Unread: paused and retired thread records; `P/archive/` and
+`D/archive/` (both exist).
+
+Inventory. Delivery nodes unless said. Dates: ratified, then last_updated. Depends on nothing
+unless said. Open counts are read from prose.
+
+- **Skills**
+  - **1.** `D/skills-estate-organisation.plan.md`; 2026-08-08, 2026-12-04. Goal: every skill,
+    rule and sub-agent template carries its classification (27). Unbounded: WS0-WS8 plus
+    amendments to 2026-12-03, no finish. Recorded complete: WS0, WS6. Open: two draft
+    compositions (996-1002), operating-procedure options (238-256), cognition and
+    collaboration overhauls (441-442), two candidate WS9s. Overlap: node 6 on WS4 and WS8
+    (1249).
+  - **2.** `D/skills-within-the-standard.plan.md`; 2026-12-04, 2026-12-06. Goal: every skill
+    inside the limits, on the template, with evals. Bounded: seven criteria; three pull
+    requests merged. Open 1: criterion 7 unobserved on Codex (237-238). Depends: node 1
+    (blocking), node 6 (beneficial). Overlap: carries node 1's WS8 evals (39-44).
+  - **3.** `D/start-right-improvement.plan.md`; 2026-12-08, 2026-12-09. Goal: a start receives
+    every file it must read whole (41-43). Bounded: three criteria, two todos (169-176).
+    Both open: a consolidation pass on the continuity index (71,275 bytes today, limit
+    35,000) and field notes; then the skill change (inferred open: no later commit).
+    Depends: node 2 (beneficial). Overlap: todo 1 is knowledge-loop work.
+  - **4.** `D/plan-skill-review.plan.md`; 2026-12-09, 2026-12-10. Goal: `plan` reviewed against
+    its record of use. Bounded: five criteria; both todos landed. Open: criteria 1, 4 and 5
+    await the owner's reading (110-112). Overlap: produced node 5.
+  - **5.** `P/runbooks/skill-review.plan.md` (not in `delivery/`); runbook; sketch, unratified;
+    2026-12-10. Goal: the order of work for reviewing one skill. Bounded per run (13
+    steps); names no list of skills. Overlap: `graduate` step 5a runs the same pass
+    estate-wide (29-30).
+  - **6.** `D/rules-and-skills-system-design.plan.md`; 2026-11-12, 2026-11-30. Goal: a ratified
+    design for the system that carries guidance to agents (32-34). Bounded: five criteria,
+    four todos. Open 2: the spike, held at the owner's word (182-187); todo 4 (188-189).
+    Overlap: node 1.
+  - **7.** `D/skill-classes-and-validation-jurisdiction.plan.md`; 2026-08-12, 2026-11-16. Goal:
+    three skill classes, each with its validation. Bounded: one pull request, five
+    criteria. Completion unrecorded (inferred done: it cites pull request 865).
+- **Rules**
+  - **8.** `D/rules-operationalises-line-enforcement.plan.md`; sketch, unratified; 2026-11-16.
+    Goal: every rule opens with its Operationalises line (31-33). Bounded: three criteria.
+    Open 2: validator; sweep (79-83). Overlap: node 6 (98).
+  - **9.** `R/steering-intent-and-impact-2026-12/survey-plan.md`; outside the estate. Goal: a
+    counted table of what the 126 rules ask (7). Bounded: seven criteria (270-280). Pilot
+    run; main read not run (327); three points open for the owner (295-299).
+  - Adjacent, by name: `remove-instance-state-and-personal-names-from-tracked-files` (two
+    rules and one skill "Not decided", 199-203); `exemption-removal`;
+    `agent-estate-alignment`; `statusline-saves-account-allowance`.
+- **Knowledge loop**
+  - **10-12.** `D/consolidation-ledger.plan.md`, `D/consolidation-signal.plan.md`,
+    `D/consolidation-induction.plan.md`; each 2026-09-08, 2026-09-08. Goals: one
+    disposition per captured item; consolidation pressure visible; a one-action start.
+    Bounded by 4, 4 and 3 criteria; todos "sliced at pickup"; no start recorded. Signal
+    depends on ledger (blocking), induction on signal (beneficial).
+  - **13.** `D/platform-memory-consolidation.plan.md`; 2026-08-11, 2026-08-11. Goal:
+    per-user platform memory processed with `graduate`. Bounded: four slices; execution
+    unrecorded (inferred: later drains ran outside it). Depends: an archived node.
+  - **14.** `D/director-continuity-surface-redesign.plan.md`; 2026-09-08, 2026-10-02. Goal:
+    Director handover from one snapshot and a rulings ledger. Bounded: six criteria,
+    seven todos; completion unrecorded.
+  - **15.** `D/write-list-residue-and-notebook-close.plan.md`; sketch, unratified;
+    2026-10-02. Goal: 97 write-list items homed. Bounded: five criteria, seven todos.
+    Presumes a "sibling estate" (inferred stale).
+- Strategic, no todos: `planning-and-intent-estate` (2026-07-31, 2026-11-01);
+  `outcome-informed-practice-learning` (2026-08-01, 2026-08-02);
+  `self-starting-practice-refinement` (2026-11-12, 2026-11-12; steps 3 and 4 open,
+  204-211); `agent-platform-citizenship`; `best-of-each-practice`.
+- Outside the estate: T (lists at 101-120, 235-247, 385-396, 473-481, 756-757,
+  999-1022); `M/pending-graduations.md:134-135` (two rows awaiting review);
+  `M/threads/continuity-memory-and-knowledge-flow.next-session.md:95-127`.
+
+Answers.
+
+1. **Rule improvement work: spread; no node holds it.** Node 6: 182-189 (spike held),
+   209-212 (rule form check, "No plan holds building them"), 230-250 (scoping note, five
+   owner questions), 251-261 (owner: "the vast majority of our rules need replacing and all
+   need reworking"). Node 8: 79-83. Node 1: 1067-1079 (WS3, WS4), 1248 (adapter
+   generator), 1009 ("rules, which can take the same loop later"). Node 9: 295-299, 327.
+   T:89-90 (the main read waits behind the plan's todos).
+   `R/rules-and-skills-system-design-2026-11/open-items.md:63-71`.
+   `M/pending-graduations.md:134-135`.
+2. **The skill work as a whole.** Nodes 1-7 plus T, which `M/repo-continuity.md:257` names
+   as holding "What is left". They serve three strategic parents; no strategic node names
+   any of them (search, zero hits). The one whole-work statement is the owner's of
+   2026-08-17: "finish the skill work first, including getting to the point where all
+   Practice skills have evals" (node 1:219-224; `M/director-rulings-ledger.md:121`), a
+   priority with one waypoint. T:139-141 calls the first brief "not the lane's extent". The
+   improvement session has no node of its own. No document states a finish for the whole.
+3. **What lives only in each node** (by fixed-string search, unless marked).
+   - 1: the owner's knowledge-loop words (268-281); operating-procedure options (238-256).
+     Workstream definitions (1042-1204) not searched.
+   - 2: measured estate table (72-85); detail of the 14,000 ruling (110-120).
+   - 3: size figures (63-68); the todos' detail.
+   - 4: the run's account (99-112). The owner's 2026-12-09 direction is also in F.
+   - 5: the ordered procedure. 7: the class table (88-92). Neither searched.
+   - 6: the owner's rework ruling (253). Scoping figures are also in
+     `R/steering-intent-and-impact-2026-12/reflection.md`; the spike words also in
+     archives.
+   - 8: the seventy-one count's live home; both todos.
+4. **"Improvement session": fifteen hits, all under `.agent/`;** none in `docs/`, none
+   hyphenated, none split across lines in markdown.
+   - Node 2:298 and node 3:30: the owner's two uses.
+   - F:432 (ruling quoted), 747 ("where the improvement session was already defined").
+   - `R/skills-within-the-standard-2026-12/manifest-reviews.md:56` (an arm-separating
+     case), 122 (step renumbering), 149 (three uncorrected statements).
+   - T:270 (ruling quoted), 473 ("Left as found"), 535 (its first act), 739 (start-right
+     assertion 3), 756 (list heading), 889 (rotation threshold), 1118 (`plan` case 1), 1202
+     (large-workspace case).
+
+### (e) The knowledge-loop map
+
+**The researcher's report, in full (a researcher's reading, unverified).** Changes from the
+report: re-wrapped to 100 characters; its two tables given as nested lists; its machine
+paths made repo-relative.
+
+State as at local `main` = `origin/main` `590b60d8f`, not fetched; one worktree; no
+`origin` coordination branch. Paths hang off `.agent/`.
+
+Keys: G `skills/knowledge/graduate/SKILL-CANONICAL.md`; UD, S6, S7, BUF its `references/`
+files `until-done.md`, `step-6.md`, `step-7.md`, `buffers.md`; CP
+`skills/checkpoint/SKILL-CANONICAL.md`; SH its `references/session-handoff.md`; FN
+`skills/knowledge/field-notes/SKILL-CANONICAL.md`; CO `skills/start-right/references/closeout.md`;
+P `practice-core/practice.md`; CD `directives/continuity-practice.md`; RC
+`memory/operational/repo-continuity.md`; TR and KF
+`memory/operational/threads/skills-estate-organisation.next-session.md` and
+`…/continuity-memory-and-knowledge-flow.next-session.md`; SRI
+`plans/delivery/start-right-improvement.plan.md`.
+
+**1. Definition.** Named "knowledge loop" by owner ruling (PDR-014:696-711). Four stage
+vocabularies coexist:
+
+- capture → distil → graduate → enforce (PDR-011:608; CD:299)
+- "three acts, each with one skill": field notes, checkpoint, graduation (P:186-196)
+- Capture, Refine, Graduate, Enforce, Inform, Explore (P:220-227)
+- PDR-046 Layers 0–3 (:48-53), and UD:425-428 "sources → field notes → distilled →
+  pending-graduations → permanent homes", walked bottom-up
+
+**2–4. Stages** (files under `memory/active/` or `memory/operational/`).
+
+- Continuous capture.
+  - Reads → writes: `distilled.md`, `field-notes.md` → `field-notes.md` (FN:24-30,
+    94-101).
+  - Skill, stated trigger: `field-notes`, passive: "Use in every session, from the first
+    action" (FN:4).
+  - Rules: `field-notes-always-active`; `capture-practice-tool-feedback`;
+    `executive-memory-drift-capture`; `knowledge-preservation-over-fitness-warnings` (every
+    stage).
+- Invoked capture.
+  - Reads → writes: → RC, thread records, `field-notes.md`, `distilled.md`,
+    `pending-graduations.md`, `open-questions.md` (SH:218-226, 307-322, 420-441); comms,
+    platform plans, per-user memory mirrored into field notes (SH:330-384).
+  - Skill, stated trigger: `checkpoint`: "Use at every session or seat end; or, seat live,
+    as a safety sweep at compaction risk, before a risky operation or at the owner's word"
+    (CP:4).
+  - Rules: `per-user-memory-is-a-buffer`; `important-state-not-in-temp-files` (placement
+    inferred).
+- Distil.
+  - Reads → writes: `field-notes.md` → `distilled.md`, then `archive/` or `unconsolidated/`
+    (S6:5-26).
+  - Skill: `graduate` step 6.
+  - Rules: none.
+- Graduate.
+  - Reads → writes: `distilled.md`, `field-notes.md`, `pending-graduations.md`,
+    `open-questions.md` (S7:13-16) → principles, ADRs, PDRs, `patterns/`, rules, READMEs
+    (S7:57-64); finished continuity history → `archive/` (step 6b, `steps-6a-6b.md:58-77`).
+  - Skill, stated trigger: `graduate`: "Use when a session close's gate fires, or for a
+    dedicated pass run until done" (G:4).
+  - Rules: `permanent-doc-is-the-consolidation-record`; `no-moving-targets-in-permanent-docs`
+    (inferred); `directive-file-context-budget` (`ceremony:consolidation`,
+    `RULES_INDEX.md:46`).
+
+No skill owns the gate (SH:774-790; CP:118-121; checklist G:60-76) or enforce (P:225; S7:5
+calls step 7 the "enforce" edge).
+
+Also: `start-right` reads both notes files, the pattern index, per-user memory, RC and thread
+records (`skills/start-right/SKILL-CANONICAL.md:108-132`). `retrospective` ("Use at the
+owner's word after a significant arc closes, or when an arc's cost or shape surprised
+everyone", `skills/cognition/retrospective/SKILL-CANONICAL.md:4`) is offered at CP:122-125.
+`semantic-merge` merges these files across branches; `free-play` seeds the field notes;
+`coordination-fold`, `concept-exploration`: no stage named (searched only). Not loaded:
+`skills-under-assessment/knowledge/curator-pass/SKILL-CANONICAL.md`, whose triggers overlap
+`graduate`'s.
+
+Two skills on one act: reading the notes at start (FN:24; start-right:110); writing
+`distilled.md` (SH:312; S6); sweeping per-user memory
+(`rules/per-user-memory-is-a-buffer.md:25-28`).
+
+**5. The dedicated pass today.** One skill, `graduate`, mode
+`dedicated-knowledge-curation`.
+
+- G:107-109: "This is the mode when the owner sets a curation goal, mentions buffers, asks for
+  a curation pass, or names fitness pressure as work to process."
+- G:129-130: "When the owner starts or resumes a dedicated pass ("graduate until done",
+  "consolidate until done", "drain the buffers", "finish the consolidation")". The seat is
+  whichever "the owner gives it to" (G:42-43). Launch line:
+  "`/goal ultrathink /oak-graduate until done`" (UD:26).
+- What fires `graduate`: the close gate or the owner winding down (`session-completion`,
+  G:101-104); the Director at every closeout (CO:17, 35); the owner's word (dedicated). Size
+  fires nothing: the checker "only surfaces a signal… it takes no action" (CD:63-64), though
+  `steps-9-10.md:59-60` says critical means "Stop routine work and open a remediation lane".
+  `plans/strategic/self-starting-practice-refinement.plan.md:59`: "Nothing in the repository
+  starts a refinement step and does its work." Hooks not searched.
+- Until done: "The owner's measure sets the scope… Where the owner has stated none, the scope
+  is every live drainable buffer" (UD:250-252). Exit: six conditions (UD:258-321); "Anything
+  else is `pending`, not complete" (UD:323); "The pass has ended when every piece is
+  completed or closed" (UD:393).
+
+**6. Limits and state** (`wc`; zones inferred from P:252-253).
+
+- `field-notes.md`: 1,069 lines / 81,177 characters; target 220, limit 300, character
+  limit 18,000; critical.
+- `distilled.md`: 42 / 2,275; 120 / 180 / 12,000; healthy; "empty at rest" (:42).
+- RC: 690 / 71,275; 400 / 525 / 35,000; hard (lines), critical (characters).
+- `pending-graduations.md`: 149 / 11,943; 1,100 / 1,467; items 0; no fast-lane entry
+  (:121-123).
+- TR: 1,213 / 87,718; 700 / 1,100 / 70,000; hard.
+- `open-questions.md` holds no entry; `patterns/README.md` (91,574 characters) declares no
+  limit.
+
+**7. Not done.**
+
+- The undone pass: TR:534-535 (2026-12-06), "A graduate pass is due… It was not run at this
+  pause"; TR:742, it ran in `session-completion` mode; TR:753-755, rotation left to a pass
+  with "no session adding to it"; SRI:122-125 (ratified 2026-12-08), "A dedicated
+  consolidation pass comes first", scope "the continuity index and the field notes", "in a
+  session that opens for it" (also TR:819-829, RC:257).
+- Not run since: TR:871-1213 (2026-12-09 and 10) record the `plan` skill review; no commit
+  after 2026-12-03 touches either archive directory (`git log`); RC:304-401 (Next Safe
+  Steps) does not name it.
+- KF:55-56: "The comms rotation, the Practice Core review and the curation of four large
+  records are closed without being done"; detail KF:197-217.
+- `pending-graduations.md:134-135`: slow-lane reviews at the first consolidation on or after
+  2026-12-15 and 2026-12-20.
+- Ratified 2026-09-08, todos unsliced: `plans/delivery/consolidation-induction.plan.md`,
+  `consolidation-ledger.plan.md`, `consolidation-signal.plan.md`.
+
+**8. Contradictions and gaps (seen first-hand by the researcher).**
+
+1. A due gate has no home: SH:777-790, CD:241 and PDR-011:494 name `Deep consolidation
+   status`; SH:229-232 and `rules/permanent-doc-is-the-consolidation-record.md:64-66`
+   forbid it; RC lacks it. SH:786-788 leaves it for "the next session", mode unnamed.
+2. Rotation mark: 220/300 (frontmatter), ~400 (`field-notes.md:16`), ~500 (FN:240; S6:5).
+   Who rotates: "Do not distil mid-session" (S6:34-35); TR:753-755; graduate's eval case
+   rotates with peers live (`evals/evals.json:6`).
+3. Dispositions: four (BUF:51-54) or three (UD:449-452). Ledger: required (BUF:28;
+   S6:13-14) or forbidden (BUF:56-59; UD:457).
+4. `knowledge-preservation…` excludes buffers (:71-75) yet lists both notes files
+   (:61-63), whose frontmatter says `drainable-buffer`. RC says `reference`; UD's contract
+   speaks of buffers.
+5. The induction plan has an agent dispatch a sub-agent (:24-27); G:42 and UD:82-89 name the
+   owner and one agent (owner's word of 2026-10-11, later).
+6. "Daily fold" (UD:32) against 72 hours (RC:319-322).
+7. CO:20 answers "Not applicable" for a dedicated session's checkpoint.
+8. TR:822-824 says the pass brings RC "inside its own declared limit"; SRI:128-129 says
+   not.
+9. Dead name: `consolidate-docs` (KF:118-119; `memory/active/unconsolidated/README.md:4`).
+
+**Coverage.** Read whole: G, UD, CP, FN, S6, S7, BUF, SRI, `memory/README.md`,
+`distilled.md`, `open-questions.md`, the induction plan, two rules. In part: SH, P, CD, RC,
+TR, KF, CO, PDR-011, PDR-014. Searched only: other rules, skills, PDRs, plans; "owed" (17
+plan files) and "graduat" (about 90 files) located, not read. Fitness command not run.
+
+### (f) The session's assumptions, beliefs, errors and framings
+
+Inherited as written; nothing in the tree recomputes them.
+
+- **Error and framing: "the improvement session" treated as a real destination.** The phrase
+  and the instruction to hold improvements for it are the owner's own, of 2026-12-04 and
+  2026-12-05 (node 2:298, node 3:30; his ruling quoted at F:432 and T:270). The seat added
+  items to it for six days without saying it had no plan, no date and no bound, and reported
+  those deferrals to the owner as decisions. The only plan near it is
+  `start-right-improvement`, for one skill. The items sent there are scattered through at
+  least six dated sections of this record; list (d) answer 4 locates fifteen mentions.
+- **Framing: the chain of pull requests 1210, 1221, 1222 and 1223 was bounded per pull
+  request and never as a lane.** Each had its own criteria; nothing stated when the skill
+  work as a whole is finished (point 4).
+- **Tension to resolve with the owner, not assume.** His ruling of 2026-12-05 ("improvements
+  should be kept until the improvement session, errors and bugs should be fixed as found")
+  against point 1 of 2026-12-11. The single plan has to make that session defined, scheduled
+  and bounded, or replace it.
+- **Error: unchecked errors were carried, not fixed.** Many "unchecked errors" in list (b)
+  are single reports from the restructure's builders that nobody verified. Under the
+  fix-as-found ruling they were to be checked and fixed when found.
+- **Error: a miscount presented to the owner.** The seat's answer said eighteen skills; its
+  own table names nineteen.
+- **Not verified: the researchers' line citations.** Neither the seat nor the writer of this
+  section spot-checked them.
+- **Belief not verified: case 1's fault is "improvement, not error".** Not verified whether
+  the `plan` skill's "Before Writing" text ("define them with a use-value pass") causes the
+  missing handoff to `user-value`; if it does, the fault is a defect in the text. One answer
+  was read whole; five were checked only by searching answers and traces for `user-value`.
+- **Belief not verified: the judge misreads assertions that join two facts with "and".** It
+  rests on the reading of 2026-12-06, case 1's six runs and three other mis-scored answers;
+  no controlled check was run.
+- **Assumption: how `claude plugin eval` matches a `--case` glob** (whole name) is
+  undocumented and untested; pull request 1223 makes it immaterial to correctness.
+- **Not verified: whether step 4's change to `plan` alters behaviour in a large
+  repository.** Case 8 cannot show it (twenty files are listed whole).
+- **Not verified: whether the runner honours session configuration placed by a
+  workspace.** Made moot by refusing those paths.
+- **Not checked by the seat before the owner's question:** which skills need improvement
+  work, whether rule work is in one plan, and the knowledge loop's stages. The three
+  researchers' reports above are the first reading of each.
+- **Process lessons already in the field notes** (2026-12-10 entries): a cure commit takes
+  the same expert read as what it cures before the merge; the removed-lines sweep runs
+  before the merge; the primary's tools are rebuilt after a merge that changes a tool.
+- **The close.** `checkpoint` was not run as a whole skill at this close. This section, the
+  continuity row and the field-notes entry of 2026-12-11 are the session's records, landed
+  by pull request at the owner's word.
+
 ## Where the current state is
 
 - Active since 2026-12-01, at the owner's word; one seat, solo. Sequencing authority is the
@@ -260,7 +892,7 @@ merge_class: index-narrative-tables
 | `Jackal seeks Dreamscape` | `claude-code` | `claude-fable-5-2` | `3c800c` | skills-lane implementer, solo — the December arc above | 2026-12-01 | 2026-12-05 |
 | `Crucible rides Firelight` | `claude-code` | `claude-fable-5-2` | `9f2382` | skills-lane implementer, solo; adopted the lane's claim at the owner's word that all claims were stale | 2026-12-06 | 2026-12-08 |
 | `Falcon weaves Leeward` | `claude-code` | `claude-fable-5-2` | `c1eb93` | skills-lane implementer, solo; the same conversation as Crucible rides Firelight, continued under the name the identity command gave on 2026-12-09 | 2026-12-09 | 2026-12-09 |
-| `Lichen spins Canopy` | `claude-code` | `claude-fable-5-2` | `157846` | skills-lane implementer, solo, the owner absent; ran the review of the `plan` skill | 2026-12-09 | 2026-12-09 |
+| `Lichen spins Canopy` | `claude-code` | `claude-fable-5-2` | `157846` | skills-lane implementer, solo, the owner absent; ran the review of the `plan` skill | 2026-12-09 | 2026-12-11 |
 
 ## State at the second checkpoint of 2026-12-05 (the seat stays live; the owner asked for it, then a pause)
 

@@ -1067,3 +1067,22 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   feedback for `pr state`: an outstanding request for the head is not read as owed.
 - **After a merge that changes a tool, the primary's built copy is stale** until it is
   reinstalled and rebuilt; the fast-forward alone leaves the old tool reading the new files.
+
+## 2026-12-11 — Lichen spins Canopy (157846): a deferral to an undefined session
+
+<!-- fitness exceeded: this file was 1,069 lines against a limit of 300; needs consolidation -->
+
+### Mistakes Made
+
+- **The owner's correction, 2026-12-11:** "It's not ever okay to create a bucket of later,
+  and that's exactly what deferring to an undefined, unscheduled "improvement session" is",
+  and "ALL work must be bounded, the skill work in general is not currently bounded."
+- **What this seat did.** From 2026-12-05 to 2026-12-10 it sent items to "the improvement
+  session" (the owner's phrase of 2026-12-04 and 2026-12-05) though that session had no
+  plan, no date and no bound, and it reported those deferrals to the owner as decisions.
+  Its pull requests 1210, 1221, 1222 and 1223 were each bounded; the lane never was.
+- **Behaviour change.** An item a seat carries ends in one of three states: done; declined,
+  with the reason; or placed in a named plan node with a position and an exit condition. A
+  session with no plan node is not a destination. The handoff of 2026-12-11 at the top of
+  `threads/skills-estate-organisation.next-session.md` holds the owner's seven points and
+  the evidence for deciding the single plan with him.
