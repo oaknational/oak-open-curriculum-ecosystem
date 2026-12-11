@@ -16,6 +16,7 @@ packages:
   - packages/core/result
   - packages/core/safe-path
   - packages/core/type-helpers
+  - packages/core/event-log-append
   - packages/core/workspace-config
   - packages/design/*
   # Identity-pack tier: data-only identity workspaces (no scripts; shape

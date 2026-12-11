@@ -1,0 +1,94 @@
+$ pnpm exec stryker run stryker.nochecker.config.mjs
+14:04:30 (94768) INFO ProjectReader Found 3 of 38 file(s) to be mutated.
+14:04:30 (94768) INFO ProjectReader Found 3 test file(s) matching --testFiles patterns.
+14:04:30 (94768) INFO Instrumenter Instrumented 3 source file(s) with 122 mutant(s)
+14:04:31 (94768) INFO ConcurrencyTokenProvider Creating 4 test runner process(es).
+14:04:31 (94768) INFO BroadcastReporter Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+14:04:32 (94768) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:04:32 (94768) INFO DryRunExecutor Initial test run succeeded. Ran 69 tests in 0 seconds (net 15.229915999998411 ms, overhead 540.7700840000016 ms).
+
+All tests
+  behaviour.integration.test.ts
+    ~ a log built by successive decisions > holds its events in the order they were sent, the version rising by one per append [line 19] (covered 90)
+    ~ a log built by successive decisions > never appends a retried command twice, and tells the sender it was a duplicate [line 32] (covered 95)
+    ~ a log built by successive decisions > refuses a command formed against an old version, leaving the log as it was [line 44] (covered 95)
+    ~ a log built by successive decisions > emits effects exactly when the state changes [line 52] (covered 105)
+    ~ a log built by successive decisions > answers an out-of-domain version with a declared outcome, never a throw [line 72] (covered 80)
+    ~ a state loaded from outside the type system > is admitted as a state only when a run of decisions could have reached it [line 85] (covered 90)
+  decide.unit.test.ts
+    ✓ decide: an append > appends a current, new command, raising the version by one [line 14] (killed 48)
+    ✓ decide: an append > appends to an empty log at version 0, giving the first event version 1 [line 26] (killed 3)
+    ✓ decide: an append > forgets the oldest command id once the window is full [line 32] (killed 1)
+    ~ decide: an append > carries the payload into the event as the same value [line 40] (covered 90)
+    ~ decide: an append > appends the last event the safe integers allow [line 48] (covered 90)
+    ~ decide: an append > changes neither input [line 57] (covered 90)
+    ✓ decide: a retry > is a duplicate when it resends the applied command with its old version, leaving the state the same object [line 73] (killed 8)
+    ~ decide: a retry > is a duplicate when it carries the log’s current version [line 80] (covered 80)
+    ~ decide: a retry > is recognised while its id is in the window, after later appends [line 86] (covered 80)
+    ✓ decide: a retry > is stale, never appended, once its id has left the window [line 94] (killed 5)
+    ~ decide: a retry > appends again when an id that has left the window comes with the current version [line 102] (covered 90)
+    ~ decide: a stale command > is refused when its expected version is behind the log, with the state unchanged and no effect [line 117] (covered 83)
+    ~ decide: a stale command > is refused when its expected version is ahead of the log, with the state unchanged and no effect [line 117] (covered 83)
+    ✓ decide: an exhausted log > refuses a current, new command at the top of the safe integers [line 131] (killed 5)
+    ~ decide: an exhausted log > reports a stale command as stale, not exhausted [line 141] (covered 83)
+    ✓ decide: a command outside the domain > refuses an empty command id [line 149] (killed 13)
+    ✓ decide: a command outside the domain > refuses an expected version that is negative [line 162] (killed 6)
+    ~ decide: a command outside the domain > refuses an expected version that is fractional [line 162] (covered 80)
+    ~ decide: a command outside the domain > refuses an expected version that is NaN [line 162] (covered 80)
+    ~ decide: a command outside the domain > refuses an expected version that is Infinity [line 162] (covered 80)
+    ~ decide: a command outside the domain > refuses an expected version that is -Infinity [line 162] (covered 80)
+    ~ decide: a command outside the domain > refuses an expected version that is past Number.MAX_SAFE_INTEGER [line 162] (covered 80)
+    ~ decide: a command outside the domain > refuses a malformed retry as invalid, not as a duplicate [line 173] (covered 80)
+    ~ decide: a command outside the domain > judges the command id before the expected version [line 181] (covered 77)
+    ✓ decide: a state outside the domain > refuses a state with a negative version, before judging the command [line 226] (killed 7)
+    ✓ decide: a state outside the domain > refuses a state with a fractional version, before judging the command [line 226] (killed 3)
+    ~ decide: a state outside the domain > refuses a state with a NaN version, before judging the command [line 226] (covered 33)
+    ~ decide: a state outside the domain > refuses a state with an infinite version, before judging the command [line 226] (covered 33)
+    ~ decide: a state outside the domain > refuses a state with a version past the safe integers, before judging the command [line 226] (covered 33)
+    ✓ decide: a state outside the domain > refuses a state with a window of 0, before judging the command [line 226] (killed 3)
+    ~ decide: a state outside the domain > refuses a state with a negative window, before judging the command [line 226] (covered 43)
+    ~ decide: a state outside the domain > refuses a state with a fractional window, before judging the command [line 226] (covered 40)
+    ~ decide: a state outside the domain > refuses a state with a NaN window, before judging the command [line 226] (covered 40)
+    ~ decide: a state outside the domain > refuses a state with an infinite window, before judging the command [line 226] (covered 40)
+    ✓ decide: a state outside the domain > refuses a state with more recent ids than the window, before judging the command [line 226] (killed 6)
+    ~ decide: a state outside the domain > refuses a state with more recent ids than events, before judging the command [line 226] (covered 56)
+    ✓ decide: a state outside the domain > refuses a state with a repeated recent id, before judging the command [line 226] (killed 1)
+    ~ decide: a state outside the domain > refuses a state with an empty recent id, before judging the command [line 226] (covered 67)
+    ✓ decide: a state outside the domain > refuses a state with a hole among the recent ids, before judging the command [line 226] (killed 1)
+    ✓ decide: a state outside the domain > accepts a window of 1 [line 232] (killed 1)
+    ~ isLogState: a value from outside the type system > admits an empty log [line 245] (covered 45)
+    ~ isLogState: a value from outside the type system > admits a full window [line 245] (covered 55)
+    ✓ isLogState: a value from outside the type system > refuses null [line 272] (killed 3)
+    ✓ isLogState: a value from outside the type system > refuses undefined, as a read that found nothing [line 272] (killed 1)
+    ~ isLogState: a value from outside the type system > refuses a string [line 272] (covered 17)
+    ~ isLogState: a value from outside the type system > refuses a version that is a numeric string [line 272] (covered 19)
+    ~ isLogState: a value from outside the type system > refuses a window that is a numeric string [line 272] (covered 26)
+    ✓ isLogState: a value from outside the type system > refuses recent ids that are not an array [line 272] (killed 3)
+    ~ isLogState: a value from outside the type system > refuses a recent id that is not a string [line 272] (covered 50)
+    ~ isLogState: a value from outside the type system > refuses no version [line 272] (covered 19)
+    ~ isLogState: a value from outside the type system > refuses no window [line 272] (covered 26)
+    ~ isLogState: a value from outside the type system > refuses no recent ids [line 272] (covered 36)
+    ✓ isAppendCommand: a value from outside the type system > admits a command whose payload is of any type [line 278] (killed 3)
+    ✓ isAppendCommand: a value from outside the type system > refuses null [line 294] (killed 1)
+    ~ isAppendCommand: a value from outside the type system > refuses undefined [line 294] (covered 24)
+    ~ isAppendCommand: a value from outside the type system > refuses a string [line 294] (covered 24)
+    ~ isAppendCommand: a value from outside the type system > refuses a command id that is a number [line 294] (covered 26)
+    ~ isAppendCommand: a value from outside the type system > refuses no command id [line 294] (covered 26)
+    ~ isAppendCommand: a value from outside the type system > refuses an expected version that is a numeric s… [line 294] (covered 36)
+    ~ isAppendCommand: a value from outside the type system > refuses no expected version [line 294] (covered 36)
+    ~ isAppendCommand: a value from outside the type system > refuses a negative expected version [line 294] (covered 39)
+  examples.integration.test.ts
+    ~ decide examples > Right use: an append, then its retry [line 15] (covered 95)
+    ~ decide examples > Misuse: reusing a command id for a new command [line 30] (covered 95)
+
+Ran 7.77 tests per mutant on average.
+-----------|------------------|----------|-----------|------------|----------|----------|
+           | % Mutation score |          |           |            |          |          |
+File       |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+All files  | 100.00 |  100.00 |      122 |         0 |          0 |        0 |        0 |
+ decide.ts | 100.00 |  100.00 |       50 |         0 |          0 |        0 |        0 |
+ domain.ts | 100.00 |  100.00 |       72 |         0 |          0 |        0 |        0 |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+14:04:36 (94768) INFO JsonReporter Your report can be found at: file://<repo-root>/packages/core/event-log-append/mutation-evidence/report-without-checker.json
+14:04:36 (94768) INFO MutationTestExecutor Done in 6 seconds.
