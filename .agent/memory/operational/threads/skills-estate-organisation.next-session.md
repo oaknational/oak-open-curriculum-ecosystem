@@ -32,7 +32,8 @@ me and decide next steps."
   the design of the consolidation session (point 6) are not started.
 - Every `file:line` citation and every size below is as at `main` `590b60d8f`, before this
   section was inserted. A citation of this record (`T`, `TR`) points at that commit's copy:
-  read it with `git show 590b60d8f:.agent/memory/operational/threads/<this file>`.
+  read it with
+  `git show 590b60d8f:.agent/memory/operational/threads/skills-estate-organisation.next-session.md`.
 - The researchers' citations were not spot-checked by the seat or by the writer of this
   section. Each report is carried as a researcher's reading, unverified.
 - Lane, branch and pull-request state is recomputed from `git`, `gh pr list` and
