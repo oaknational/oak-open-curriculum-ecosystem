@@ -1270,3 +1270,32 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   (`structured-inquiry` 395, `specification` 400). For the skills work: a description is cut only
   after those questions are answered for it, and B4 is his number of 2026-12-01, not a reason in
   itself.
+
+### Ganymede mends Ether (e8dd43), closing, 2026-12-11
+
+- **Spend by turns was wrong by about forty times.** The seat reported about 3.2M for three
+  steps of work. Measured from the session's own record, it had spent about 132M since that work
+  began, nearly all cache reads: each turn of a long session rereads its whole context, and
+  subagents read again on top. A turn count is not a spend; read the record.
+- **A cold reader caught a wrong mechanism.** A cold read of 12 claims, each paired with its
+  source lines, found that one claim had misread how derived values are kept current, which
+  narrowed a failure the record had named. A sample cold read of claims paired with source lines
+  found what the author's own pass did not.
+- **A plain `cd` in a compound command moved the session out of its worktree, the sixth time.**
+  The owner: "worktrees should work", and routing writes through another seat is "a hack
+  workaround". Another repository is reached only in a `( cd … && … )` subshell. A guard that
+  refuses a plain `cd` is noted in the host's records as a possible solution, to explore with
+  care.
+- **merge-bot `pull-request open` counted three lanes against `--wip-limit 3` before a
+  coordination draft.** The draft opened at four, by the owner's word for that one draft.
+
+#### Skill use (session e8dd4394)
+
+- `checkpoint`: asked once and run as the programme at the close. It shows "asked later" because
+  the owner's word came after the work it governs.
+- `gates`: five shell uses and two sub-agent uses. The records gate and OCE's pre-push hook both
+  ran green before every push.
+- `start-right`: two asks and three reads, at the open and after a compaction.
+- Wanted and not used: `proportionality` before the stable-identifiers lane. Sizing it would
+  have priced three steps of reading at the session's real cost per turn, before the tripwire was
+  passed.
