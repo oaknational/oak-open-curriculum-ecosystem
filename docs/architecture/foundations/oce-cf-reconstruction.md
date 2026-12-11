@@ -310,21 +310,23 @@ following.
    example's behaviour is in the unit's tests, and a misuse the types refuse
    is shown, not tested. A README states what the unit is for, who uses it,
    what it does not do, and its misuse register.
-6. **High-level behavioural tests.** Tests, in process, through the unit's
-   public entry only, of what a user of the unit sees, run against the
-   source. The packed form is proven by a smoke that installs the packed
-   package outside the monorepo and imports every key of its exports map
-   under plain `node`; the smoke holds no behaviour. For the geometry: for every tree size up to a bound, walking
-   from the root by the child relations reaches every index once, and every
+6. **High-level behavioural tests.** Tests of what a user of the unit sees,
+   in process through the unit's public entry against the source, and as
+   broad user-interface interactions against the packed package: a smoke
+   installs it outside the monorepo, imports every key of its exports map
+   under plain `node`, and exercises what a user does, asserting the
+   outcomes, including each documented example's call with its stated
+   result. For the geometry: for every tree size up to a bound, walking from
+   the root by the child relations reaches every index once, and every
    parent chain ends at the root. For 0c: the five behaviours its stage row
    names.
 7. **Boundary controls.** The unit's imports and exposure are enforced in the
    gate by the repository's automatic boundary rules, ESLint and
-   dependency-cruiser. That a rule refuses a forbidden import is shown once
-   by a recorded negative control, not by a test of the lint configuration,
-   and the packed form is consumed cleanly.
+   dependency-cruiser, and a standing automated check in the gate proves
+   that the boundary rule refuses a forbidden import and admits a lawful
+   one; the packed form is consumed cleanly.
 
-The tests exercise the production source and the smoke the packed form, so
+The tests exercise the production source and the packed form themselves, so
 production correspondence is direct; the compiler and runtime remain trusted
 premises. A machine-checked proof route remains the long-term aim. Adopting
 one is an explicit decision that names the obligations it discharges and

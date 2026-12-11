@@ -1,6 +1,7 @@
 /**
  * Packed-consumer smoke for `@oaknational/binary-tree-indices`: the
- * published-package truth-set, against the package as it would ship.
+ * published-package truth-set and the unit's behaviour, as a user sees it,
+ * against the package as it would ship.
  *
  * 1. `pnpm pack` the built workspace. The build is a separate, earlier step
  *    (turbo's `test:e2e` depends on `build`); this script builds nothing
@@ -12,12 +13,19 @@
  *    resolves inside the consumer, so the import proven is the shipped form
  *    and not the workspace.
  *
- * It holds no behaviour: the unit and integration tests prove that against
- * the source. Run it with `pnpm test:e2e`, which CI runs.
+ * 4. Copy `consumer/behaviour.ts` into the consumer beside a `unit.js` that
+ *    re-exports the installed package, and run it under plain `node`: each
+ *    documented example's call with its stated result, and whole trees
+ *    walked from the root and climbed back to it.
+ *
+ * The in-process tests prove the same behaviour, in depth, against the
+ * source; this proves it holds in the shipped form. Run it with
+ * `pnpm test:e2e`, which CI runs.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
+  copyFileSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -107,12 +115,23 @@ function importUnderPlainNode(consumer: string, exportsKey: string): void {
   report(`plain node import of '${exportsKey}' resolved inside the consumer`);
 }
 
+/** Run the user-level behaviour against the installed package. */
+function behaviourUnderPlainNode(consumer: string): void {
+  copyFileSync(
+    join(import.meta.dirname, 'consumer', 'behaviour.ts'),
+    join(consumer, 'behaviour.ts'),
+  );
+  writeFileSync(join(consumer, 'unit.js'), `export * from '${PACKAGE_NAME}';\n`);
+  report(run(process.execPath, ['behaviour.ts'], consumer).trim());
+}
+
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'binary-tree-indices-packed-')));
 try {
   const consumer = packAndInstall(scratch);
   for (const exportsKey of installedExportsKeys(consumer)) {
     importUnderPlainNode(consumer, exportsKey);
   }
+  behaviourUnderPlainNode(consumer);
   report('packed-consumer smoke: passed');
 } finally {
   rmSync(scratch, { recursive: true, force: true });

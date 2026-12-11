@@ -4,8 +4,9 @@
  * parent function climbs back to it through the right ancestors.
  *
  * It runs against the source, through the unit's public entry,
- * `../src/index.js`, in `pnpm test`. The packed form is proven separately by
- * the smoke in `smoke-tests/`, which holds no behaviour.
+ * `../src/index.js`, in `pnpm test`. The smoke in `smoke-tests/` walks whole
+ * trees from the root and climbs back, as a user would, against the packed
+ * and installed package.
  *
  * The oracle is independent of the arithmetic under test: position `i` is
  * node `i + 1` in level order, and the binary digits of `i + 1` after the

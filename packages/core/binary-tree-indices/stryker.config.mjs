@@ -43,7 +43,7 @@ const config = {
   // choice: the tree walk (`tests/`), whose 2000-odd per-size tests would
   // multiply the run for no path they alone reach; the exhaustion check
   // (`exhaustion/`), which takes about forty seconds a run; and the smoke
-  // (`smoke-tests/`), which needs a build and holds no behaviour.
+  // (`smoke-tests/`), which needs a build and runs against the packed install.
   testFiles: ['src/**/*.{unit,integration}.test.ts'],
 
   // A bad glob fails loudly, never reports a false success.

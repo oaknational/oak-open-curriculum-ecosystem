@@ -15,6 +15,7 @@ export {
   appBoundaryRules,
   appArchitectureRules,
 } from './rules/boundary.js';
+export { selfContainedPrimitiveImportRules } from './rules/primitive-boundary.js';
 
 export type { NoRealIoInTestsOptions } from './rules/no-real-io-in-tests.js';
 export { oakRuleModules as rules } from './plugin.js';

@@ -268,6 +268,15 @@ const config: KnipConfig = {
         'eslint-plugin-prettier',
       ],
     },
+    'packages/core/binary-tree-indices': {
+      // An explicit entry list replaces knip's defaults, so the public source
+      // entry is named (the exports map points at the gitignored dist/). The
+      // packed-consumer smoke copies smoke-tests/consumer/behaviour.ts into a
+      // consumer outside the monorepo and runs it there under plain node, so
+      // no import names it; it is an entry so what it imports, the re-export
+      // in smoke-tests/consumer/unit.ts, is traced.
+      entry: ['src/index.ts', 'smoke-tests/consumer/behaviour.ts'],
+    },
     'packages/core/openapi-zod-client-adapter': {
       project: ['src/**/*.{ts,css}'],
     },

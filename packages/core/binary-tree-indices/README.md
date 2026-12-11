@@ -61,7 +61,8 @@ parent(4, 4); // { kind: 'rejected', reason: 'index-out-of-range' }
   in at most 31 steps.
 
 Each export's TSDoc states its contract with an example of right use and of
-misuse. The behaviour each example shows has a named unit test. The
+misuse. The behaviour each example shows has a named unit test, and the packed-consumer
+smoke runs each example's call against the installed package. The
 examples are documentation and are not compiled: a misuse the types refuse
 is shown with `@ts-expect-error`, and the types themselves are held by the
 source under the workspace's `type-check`.
@@ -83,9 +84,11 @@ The package has no runtime dependencies, not even the repository's
 `@oaknational/result`. It is a Primitive in the Capability Foundations sense
 (`docs/architecture/foundations/oce-cf-reconstruction.md` §1): a minimal local
 outcome that belongs only to this contract keeps it independent, and its
-packed form installs and runs with nothing else. The import boundary in
-[`eslint.config.ts`](eslint.config.ts) holds that line: the source may
-import only from its own directory.
+packed form installs and runs with nothing else. The import boundary holds
+that line: [`eslint.config.ts`](eslint.config.ts) applies the ESLint plugin's
+`selfContainedPrimitiveImportRules` to `src/`, so the source may import only
+from its own directory, and the plugin's own tests prove the rule refuses
+every other import.
 
 ## Misuse register
 
@@ -107,16 +110,18 @@ enough that every path is named in a test, every mutant killed or given a
 written disposition, documented where a user reads it, and shown from
 outside. [`EVIDENCE.md`](EVIDENCE.md) quotes the runs.
 
-| Check                                                                    | Command                | Where it runs                                 |
-| ------------------------------------------------------------------------ | ---------------------- | --------------------------------------------- |
-| Unit tests (`src/`) and the tree walk (`tests/`)                         | `pnpm test`            | `pnpm check`, CI                              |
-| Packed package: one smoke importing every exports key under plain `node` | `pnpm test:e2e`        | `pnpm check`, CI                              |
-| Lint, with the import boundary                                           | `pnpm lint`            | `pnpm check`, CI                              |
-| Exhaustion of `parent` over every position (`exhaustion/`)               | `pnpm test:exhaustion` | `pnpm check`, CI (its own turbo task, cached) |
-| Mutation testing                                                         | `pnpm mutate`          | by hand; log in `mutation-evidence/`          |
+| Check                                                                                                       | Command                | Where it runs                                 |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------------- |
+| Unit tests (`src/`) and the tree walk (`tests/`)                                                            | `pnpm test`            | `pnpm check`, CI                              |
+| Packed package: a smoke importing every exports key and running the user-level behaviour under plain `node` | `pnpm test:e2e`        | `pnpm check`, CI                              |
+| Lint, with the import boundary; the boundary rule's refusals are pinned in the ESLint plugin's tests        | `pnpm lint`            | `pnpm check`, CI                              |
+| Exhaustion of `parent` over every position (`exhaustion/`)                                                  | `pnpm test:exhaustion` | `pnpm check`, CI (its own turbo task, cached) |
+| Mutation testing                                                                                            | `pnpm mutate`          | by hand; log in `mutation-evidence/`          |
 
 Seeded faults were applied once by a throwaway driver and are not a
-standing check; their log is in `mutation-evidence/`. The type contract
+standing check; the log of the faults seeded in the source is in
+`mutation-evidence/`, and the faults seeded in the built file and the
+boundary rule's mutants are quoted in `EVIDENCE.md`. The type contract
 (which cases carry an `index`, and that a misused type fails to compile) is
 the compiler's to prove: the workspace's `type-check` covers the source,
 and nothing tests types.

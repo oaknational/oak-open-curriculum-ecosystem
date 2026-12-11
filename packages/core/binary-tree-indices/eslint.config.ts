@@ -10,45 +10,13 @@ import {
   createImportResolverSettings,
   defineConfigArray,
   ignores as globalIgnores,
+  selfContainedPrimitiveImportRules,
   testRules,
 } from '@oaknational/eslint-plugin-standards';
-import type { Linter } from 'eslint';
 import globals from 'globals';
 
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
-
-/**
- * The import boundary of BinaryTreeIndices, applied to its production
- * source (`src/`, test files excepted).
- *
- * @remarks
- * The unit is a Primitive with no runtime dependencies: its source may
- * import only from its own directory, by a `./` path. A package specifier
- * (`@oaknational/result`, `node:fs`, any npm package) or a path with a `..`
- * segment is an error. A dynamic `import()` is outside this rule entry; the
- * repository's `@oaknational/no-dynamic-import` rule, on in the same config,
- * refuses every one. The repository's `coreBoundaryRules` forbid imports
- * from libraries, SDKs, apps and tooling, but not from other core packages,
- * so this narrower rule is the one that keeps the unit independent. That it
- * refuses a forbidden import was shown once by a negative control, recorded
- * in `EVIDENCE.md`; the gate's lint run enforces it from then on.
- */
-const primitiveImportRules = {
-  'no-restricted-imports': [
-    'error',
-    {
-      patterns: [
-        {
-          // Anything that does not start with './', and any '..' segment.
-          regex: '^(?!\\./)|/\\.\\.(?:/|$)',
-          message:
-            'BinaryTreeIndices is a Primitive with no runtime dependencies: its source imports only from its own directory, by a ./ path.',
-        },
-      ],
-    },
-  ],
-} satisfies Linter.RulesRecord;
 
 const thisDir = dirname(fileURLToPath(import.meta.url));
 const wsTsProject = fileURLToPath(new URL('./tsconfig.lint.json', import.meta.url));
@@ -88,9 +56,12 @@ const config = defineConfigArray(
     rules: coreBoundaryRules,
   },
   {
+    // BinaryTreeIndices is a self-contained Primitive: its production source
+    // imports only from its own directory. The plugin's integration test pins
+    // that this entry refuses every other import.
     files: ['src/**/*.ts'],
     ignores: ['src/**/*.test.ts'],
-    rules: primitiveImportRules,
+    rules: selfContainedPrimitiveImportRules,
   },
   {
     files: ['**/*.test.ts', '**/*.spec.ts', '**/__tests__/**/*.ts'],

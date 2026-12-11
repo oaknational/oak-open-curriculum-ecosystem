@@ -128,24 +128,33 @@ Every path, and a test in `src/index.unit.test.ts` that names it:
 | the 32-bit edge                | `leftChild`, `rightChild` and `parent` at 2^31 - 2, 2^31 - 1, 2^31, 2^31 + 1, 2^32 - 2 in the largest tree                 |
 | the inverse law                | `inverse laws > the parent of each child of %i, as the child functions give it, is that index`                             |
 
-The import boundary (source may import only from its own directory) is an
-ESLint rule entry in `eslint.config.ts`, applied to `src/` by `pnpm lint`,
-which the gate runs. That it refuses a forbidden import was shown once by a
-negative control and is not a standing test: a throwaway
-`src/negative-control.ts` importing `node:fs`, a `..` path and `./index.js`
-was linted, then removed. The lawful `./index.js` import passed, and:
+The import boundary (source may import only from its own directory) is the
+ESLint plugin's `selfContainedPrimitiveImportRules`, which `eslint.config.ts`
+applies to `src/` and `pnpm lint` enforces in the gate. That it refuses a
+forbidden import is a standing check: the plugin's
+`src/rules/primitive-boundary.integration.test.ts` lints fixtures through the
+real strict config in process and is run by the plugin's `test` task, which
+`pnpm check` and CI run. In import declarations, type-only imports and
+re-exports it refuses a Node built-in, a workspace package, an npm package, a
+`..` path and a nested `..` path, and admits two `./` paths; it also pins that
+`require`, `import x = require()`, a type-import query and a dynamic
+`import()` are each refused, whatever the specifier, by a named rule of the
+strict config (`vitest run src/rules/primitive-boundary.integration.test.ts`
+in `packages/core/oak-eslint`):
 
 ```text
-<workspace>/src/negative-control.ts
-  2:1   error  'node:fs' import is restricted from being used by a pattern. BinaryTreeIndices is a Primitive with no runtime dependencies: its source imports only from its own directory, by a ./ path                              no-restricted-imports
-  3:1   error  '../binary-tree-indices/src/index.js' import is restricted from being used by a pattern. BinaryTreeIndices is a Primitive with no runtime dependencies: its source imports only from its own directory, by a ./ path  no-restricted-imports
-  3:32  error  Unable to resolve path to module '../binary-tree-indices/src/index.js'                                                                                                                                                import-x/no-unresolved
-
-✖ 3 problems (3 errors, 0 warnings)
-eslint exit=1
+      Tests  56 passed (56)
 ```
 
-## 3. Behaviour against the source, and the packed form: not failed
+Shown to bite, by two mutants of the rule's pattern applied once by a
+throwaway driver and restored:
+
+```text
+package-specifiers-admitted KILLED   Tests  16 failed | 40 passed (56)
+dotdot-admitted             KILLED   Tests  4 failed | 52 passed (56)
+```
+
+## 3. Behaviour against the source and against the packed form: not failed
 
 The behavioural test, `tests/tree-walk.integration.test.ts`, runs against
 the source in `pnpm test`, through the unit's public entry only
@@ -157,23 +166,34 @@ the source in `pnpm test`, through the unit's public entry only
    Duration  1.84s (tests 99%, import 1%)
 ```
 
-The packed form is proven by one smoke, `pnpm test:e2e`, which packs the
-built workspace (a separate build step makes it), installs the tarball
-offline into a consumer outside the monorepo, reads the installed exports
-map and imports every key under plain `node`, checking that each resolves
-inside the consumer. It holds no behaviour:
+The smoke, `pnpm test:e2e`, proves the behaviour against the package as it
+ships. It packs the built workspace (a separate build step makes it),
+installs the tarball offline into a consumer outside the monorepo, reads the
+installed exports map and imports every key under plain `node`, checking
+that each resolves inside the consumer. It then runs
+`smoke-tests/consumer/behaviour.ts` under plain `node` against the installed
+package: each documented example's call with its stated result (15 calls
+from 12 examples), and every
+tree size to 64, then 100, 255, 256 and 1000, walked from the root to every
+position once, each child's parent checked, and climbed back from each to
+the root:
 
 ```text
 $ node smoke-tests/packed-consumer.smoke.ts
 installed oaknational-binary-tree-indices-0.0.0-development.tgz into the consumer
 plain node import of '.' resolved inside the consumer
+behaviour: 15 documented example calls held; 68 trees walked from the root and climbed back
 packed-consumer smoke: passed
 ```
 
-Shown to bite, with `dist/index.js` removed before packing:
+Shown to bite, each fault applied once to the built `dist/index.js` before
+packing by a throwaway driver, then rebuilt:
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<path> imported from <path>
+dist/index.js removed        ERR_MODULE_NOT_FOUND
+parent unfloored             CAUGHT (AssertionError)
+parent by signed shift       CAUGHT (AssertionError)
+left child off by one        CAUGHT (AssertionError)
 ```
 
 ## 4. Only the stated boundary is faked: not applicable
@@ -204,7 +224,7 @@ average about 4):
 pnpm test        real 2.03   (Test Files 2 passed, Tests 2117 passed)
 pnpm lint        real 3.75
 pnpm type-check  real 0.63
-pnpm test:e2e    real 0.27   (the smoke, after a separate build)
+pnpm test:e2e    real 0.33   (the smoke, after a separate build)
 ```
 
 `pnpm check` wall time and CI times are in the pull request body.
