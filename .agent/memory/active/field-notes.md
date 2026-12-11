@@ -1160,7 +1160,7 @@ cross-session messages, the owner away for the evening. Pull requests: 1228 (sta
 
 ### The owner's ruling on the coordination branch, 2026-12-11
 
-The owner, about 22:40 by the coordinator seat's relay, verbatim: "The primary checkout stays on
+The owner, at 21:53 UK by the session transcript, verbatim: "The primary checkout stays on
 main and is kept up to date, the coordination branch can sit in a coordination worktree". On
 this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
 worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
@@ -1203,3 +1203,37 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   its refusal also stopped the whole compound command, including an unrelated edit in it.
 - **Skill use** for session `aeb9d339`: `checkpoint` (2 asks, both asked later, prompted),
   `start-right` (1 ask, 2 reads, 2 shell), `coordination-fold` (1 shell, the cut).
+- **Times of the owner's words were estimated, not read.** Records written that evening gave the
+  owner's words times up to an hour late ("about 22:55" for a word given at 21:55). The session
+  transcript's timestamps are the clock: a word's time is read there, never from the seat's
+  sense of the hour. A correction made from the transcript also missed one time on a branch cut
+  before it; the search for estimated times runs again on every open branch.
+- **A single-line measure of skill descriptions missed a folded one.** Measured against the
+  250-character budget with a one-line pattern, one description was over (`specification`, 400);
+  read with its continuation lines, two were (`structured-inquiry`, 395, folded). Frontmatter is
+  measured with a parser or the estate's own validator.
+- **A coordinator that starts read-only readers.** To answer four of the owner's questions the
+  seat started two read-only locating readers. `team-responsibilities.md` calls a coordinator's
+  own dispatch a step into the implementer role; PDR-117's amendment of 6 July allows a read-only
+  sub-agent. The two texts disagree, and the role's revision settles which.
+- **The stall of 2 h 48 min had a cure already written.** `unattended-seats-never-prompt` turns
+  an ask into a deny, and `fleet-design-review-before-expensive-fleets` has a brief name the
+  classes of command that need approval. A seat started in its own worktree, with its settings,
+  needs no approval inside its lane.
+- **Skill use, the session's second part, judged:**
+  - `start-right` (asked by the owner, with five skills named): grounding applied before the
+    compaction; after it the seat resumed from the summary and did not read
+    `references/regrounding.md`. A miss.
+  - `free-play`: one pass, a capture file, six seeds kept and three discarded visibly. Two seeds
+    changed the framing of the question that followed.
+  - `concept-exploration`: four movements; three framings changed; a placement test with a
+    falsifier came out of it. It bit.
+  - `reason`: the warrants and falsifiers of eight role proposals.
+  - `plan`: not used, rightly. The owner asked for a record of intent, explicitly not a plan, and
+    it lives outside this estate.
+  - `metacognition`: the external bound held. An advisor's review found two faults the seat's own
+    pass did not: a wrong time carried onto a new branch, and an allowance cited to the wrong
+    text. Both are the error signatures the checkpoint names: relayed numbers and attributions
+    that favour the seat.
+  - `checkpoint`: this entry. No pull request on this estate was touched after the compaction,
+    so no review-cost row is owed for it.
