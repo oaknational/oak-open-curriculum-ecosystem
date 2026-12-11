@@ -268,7 +268,7 @@ markdownlint-staged`, `repo-validators:check`, `lint:shell`, Turbo
 - Pre-push runs: `secrets:scan`, `format-check:root`,
   `markdownlint-check:root`, `subagents:check`, `portability:check`,
   `skills:check`, `repo-validators:check`, `lint:shell`, Turbo (`sdk-codegen build
-type-check lint test test:exhaustion test:e2e test:ui`), then `depcruise`,
+type-check lint test test:e2e test:exhaustion test:ui`), then `depcruise`,
   `knip:gate` (after the build, for the same dist-resolution reason as
   pre-commit), and `encoding:check`.
 - CI runs as parallel jobs gated by a `run-quality-gates` fan-in (the single

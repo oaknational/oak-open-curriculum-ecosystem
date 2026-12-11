@@ -415,7 +415,7 @@ pnpm test:field-integrity
 
 Each hook's turbo step runs under a host gate slot (`no-unbounded-host-load`
 item 6): the pre-commit's `build type-check lint test` run and the pre-push's
-`sdk-codegen build type-check lint test test:exhaustion test:e2e test:ui` run. At most two full
+`sdk-codegen build type-check lint test test:e2e test:exhaustion test:ui` run. At most two full
 gates hold a slot on the host at once, counted across every estate that uses the
 slot's ports, and one at a time in a working tree. A blocked commit or push waits
 and names the gates it waits for, and `pnpm agent-tools:gate-slot status` lists

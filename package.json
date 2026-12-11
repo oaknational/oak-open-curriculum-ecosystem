@@ -90,7 +90,7 @@
     "make": "pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm portability:check && pnpm practice:fitness:informational && pnpm markdownlint:root && pnpm format:root",
     "re-build": "pnpm clean && pnpm install && turbo run build",
     "fix": "pnpm format:root && pnpm markdownlint:root && pnpm lint:fix",
-    "check": "pnpm secrets:scan && pnpm format-check:root && pnpm markdownlint-check:root && pnpm lint:shell && pnpm lint:runtime-only && turbo run --continue sdk-codegen && turbo run --continue build type-check lint test test:exhaustion test:e2e && turbo run --continue test:ui test:widget test:a11y test:widget:ui test:widget:a11y && pnpm knip:gate && pnpm depcruise && pnpm portability:check && pnpm subagents:check && pnpm skills:check && pnpm encoding:check && pnpm repo-validators:check && pnpm docs-validators:check",
+    "check": "pnpm secrets:scan && pnpm format-check:root && pnpm markdownlint-check:root && pnpm lint:shell && pnpm lint:runtime-only && turbo run --continue sdk-codegen && turbo run --continue build type-check lint test test:e2e && turbo run --continue test:exhaustion test:ui test:widget test:a11y test:widget:ui test:widget:a11y && pnpm knip:gate && pnpm depcruise && pnpm portability:check && pnpm subagents:check && pnpm skills:check && pnpm encoding:check && pnpm repo-validators:check && pnpm docs-validators:check",
     "check:docs": "pnpm format-check:root && pnpm markdownlint-check:root && pnpm docs-validators:check",
     "fix:docs": "pnpm format:root && pnpm markdownlint:root && pnpm docs-validators:check",
     "check:profile": "pnpm agent-tools:repo-check profile",
