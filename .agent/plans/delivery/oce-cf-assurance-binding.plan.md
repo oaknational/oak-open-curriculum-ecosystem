@@ -16,7 +16,7 @@ tickets: []
 depends_on:
   - plan: reliable-atoms-workspace-shape
     kind: beneficial
-last_updated: 2026-10-10
+last_updated: 2026-12-11
 ---
 
 # Bind the first CF construction and assurance profile
@@ -41,13 +41,13 @@ Foundation builders receive a startable bounded construction; downstream capabil
 
 ## Mechanism
 
-Use the retained CF reconstruction specification and the geometry-to-heap contract. Bind the inherited exact finite domain (length zero through `2^32 - 1`, with no 32-bit narrowing); do not reopen it without explicit authority. Select the outcome algebra, grade and substrate; map every operation and rejection to laws. Decide proof/verification method, trusted transformations, native-source and packed execution profiles, and exhaustive dependency/exposure enforcement. Classify the unratified definite-architecture proposals separately. The decision owns this first unit, not a universal proof platform.
+Use the retained CF reconstruction specification and the geometry-to-heap contract. Bind the inherited exact finite domain (length zero through `2^32 - 1`, with no 32-bit narrowing); do not reopen it without explicit authority. Select the outcome algebra, grade and substrate; map every operation and rejection to laws. Bind the assurance method: for the units stage 0 builds, for now, the stage 0 assurance regime AC2 names, with a machine-checked proof route the long-term aim. Decide trusted transformations, native-source and packed execution profiles, and exhaustive dependency/exposure enforcement. Classify the unratified definite-architecture proposals separately. The decision owns this first unit, not a universal proof platform.
 
 ## Acceptance criteria
 
 - **AC1** — repo-safe — A reviewed contract fixture specifies finite domains, arithmetic bounds, successes and every invalid input, independently of candidate implementation; review checks totality and a minimal counterexample.
 
-- **AC2** — repo-safe — An assurance allocation names proof/model technique, production correspondence, exact source/toolchain identity, source and emitted closure, boundary-negative probes, consumed forms and invalidation triggers. No sampled test is counted as universal proof.
+- **AC2** — repo-safe — An assurance allocation names the assurance technique, production correspondence, exact source/toolchain identity, source and emitted closure, boundary-negative probes, consumed forms and invalidation triggers. For the units stage 0 builds, the technique is, for now, the [stage 0 assurance regime](../../../docs/architecture/foundations/oce-cf-reconstruction.md#stage-0-assurance-regime) (owner ruling 2026-12-10, quoted there), and each unit meets every item of it. The regime's tests exercise the production source and the packed form, so production correspondence is direct. For a qualification obligation, no sampled test is counted as universal proof unless the owner, before stage 1 qualification, rules that the regime discharges it.
 
 - **AC3** — owner-held — The foundation and repository contract owners record the binding and any ratification needed for the first unit in the plan review; unaccepted N01–N12 choices remain explicitly unadopted.
 

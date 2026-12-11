@@ -5,7 +5,7 @@ name: "Capability Foundations first delivery — geometry through composed heap"
 overview: >-
   Finish BinaryTreeIndices, admission, storage and order contracts, then two
   public-contract repair mechanisms and a composed BinaryHeap, with bounded
-  proof and architectural-enforcement bindings before qualification.
+  assurance and architectural-enforcement bindings before qualification.
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -19,7 +19,7 @@ depends_on:
     kind: blocking
   - plan: reliable-atoms-workspace-shape
     kind: beneficial
-last_updated: 2026-10-10
+last_updated: 2026-12-11
 ---
 
 # Capability Foundations first delivery
@@ -30,6 +30,8 @@ Finish **BinaryTreeIndices** as the first delivery target and a composed
 **BinaryHeap** as the first useful endpoint. Each completed constituent supplies
 public guarantees the next composition can use without reopening its mechanism.
 The first stateful repair is the early check that meaningful composition works.
+Stage 0 also builds one unit with state and effects (0c), to test whether the stage 0
+assurance regime reaches a service.
 A register entry with a failed gate records incomplete work, not delivery success.
 
 The [adoption profile](../../../docs/architecture/foundations/capability-foundations-adoption.md)
@@ -77,8 +79,9 @@ the selected capability. Preserve the complete assurance bar at every stage.
 
 | Stage                  | Work                                                                                                                                                                 | Completion gate                                                                                                                                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0a — bind execution    | Bind exact source/exports, canonical outcomes, compiler/runtime matrix, proof method, production correspondence, classified entities and permitted imports/exposure. | A repository-bound contract/profile with actual commands and evidence obligations; resolve Primitive independence versus canonical Result honestly.                                                        |
-| 0b — connect assurance | Demonstrate one geometry proof reaching production operations, plus positive/negative architectural controls and native/packed consumption routes.                   | Blocking automatic checks cover the whole governed source and emitted surface; forbidden imports, type exposure and unknown classification are rejected. A model-only proof or hand-check is insufficient. |
+| 0a — bind execution    | Bind exact source/exports, canonical outcomes, compiler/runtime matrix, assurance regime (for now the stage 0 regime below), production correspondence, classified entities and permitted imports/exposure. | A repository-bound contract/profile with actual commands and evidence obligations; resolve Primitive independence versus canonical Result honestly.                                                        |
+| 0b — connect assurance | Build BinaryTreeIndices in `packages/core/binary-tree-indices` under the stage 0 regime, its tests reaching production operations, plus positive/negative architectural controls and native/packed consumption routes.                   | Blocking automatic checks cover the whole governed source and emitted surface; forbidden imports, type exposure and unknown classification are rejected. The regime's evidence runs against the production source and the packed package; a hand-check is insufficient. |
+| 0c — state and effects | Build a versioned, idempotent append to an event log in `packages/core/event-log-append` under the stage 0 regime: a pure decision `decide(state, command) -> (state, effects)` whose stated boundary is the store's atomic compare-and-set. It carries no domain semantics. | Named tests, run against the source and the packed package, show that a retried command never appends twice; a stale version is rejected and leaves state unchanged with no effect; effects are emitted exactly when state changes; the version rises by one per append; events keep their order. The five behaviours are tested on the pure decision with no test double; a shell that calls the compare-and-set is tested with constant fakes of that port alone. Stage 0c claims no qualification. |
 | 1 — geometry           | Finish exact bounded tree-index relations under the chosen outcome binding.                                                                                          | Applicable R requirements and C01–C08 if composed, with independent laws, production correspondence and public consumption.                                                                                |
 | 2 — admission          | Close finite-number and bounded-count/capacity admission, failure precedence and their call sites.                                                                   | Every domain decision has one owner; actual runtime/type/semantic dependencies determine grade.                                                                                                            |
 | 3 — storage and order  | Finish DenseOwnedBuffer and FiniteNumberOrder as separately owned contracts.                                                                                         | One selected growth/allocation/failure/lifetime policy; exact density/length/cleanup and cost evidence; lawful finite order with signed-zero equivalence.                                                  |
@@ -94,7 +97,14 @@ stage-0 contract and completed before geometry is called Qualified. Stage 2 clos
 the remaining storage/order admission responsibilities, not a retrospective repair
 of an already-qualified geometry contract.
 
-The `beneficial` workspace-shape edge permits contract and proof design to proceed
+For now, the units stage 0 builds meet stage 0's assurance bar by the
+[stage 0 assurance regime](../../../docs/architecture/foundations/oce-cf-reconstruction.md#stage-0-assurance-regime), which applies the owner's ruling of 2026-12-10 (quoted
+there); a machine-checked proof route remains the long-term aim. Stage 0's construction
+homes are `packages/core/binary-tree-indices` (0b) and `packages/core/event-log-append`
+(0c), and stage 0 claims no qualification. Stage 0c (owner agreement 2026-12-10) tests
+whether the regime reaches a unit with state and effects.
+
+The `beneficial` workspace-shape edge permits contract and assurance design to proceed
 independently. Its applicable automatic enforcement and stricter class profile
 are blocking before a governed unit is Qualified. Qualification also requires the
 full dependency/exposure/ownership controls in the CF reconstruction account;
@@ -109,9 +119,12 @@ the wider CF catalogue and unrelated graph families do not automatically block i
 
 ## Acceptance criteria (each with a proof — required)
 
-1. The stage-0 profile is closed and its production-correspondence and boundary
-   probes discriminate the named forbidden cases. Proof: `repo-safe` — exact
-   source/config identities, proof receipts, positive/negative check results and
+1. The stage-0 profile is closed for both stage 0 units (0b geometry, 0c
+   event-log append) and its production-correspondence and boundary probes
+   discriminate the named forbidden cases. Proof: `repo-safe` — exact
+   source/config identities, the stage 0 regime's receipts (named tests,
+   exhaustion check where the regime calls for one, mutation campaign with every
+   survivor dispositioned, executed examples), positive/negative check results and
    native-source/packed-consumer validation records.
 2. Every selected constituent satisfies its whole contract and applicable common
    and composition requirements before downstream reliance. Proof: `repo-safe` —
@@ -138,9 +151,12 @@ The smallest missing instrument must serve a named geometry obligation.
   mutation/fault campaigns establish their declared evidence scopes. Stryker's
   existing `packages/core/type-helpers/stryker.config.mjs` is a reuse candidate,
   not evidence that a new unit's campaign has run or covers its whole contract.
-- Stage 0a selects the proof route and production correspondence; stage 0b
+- Stage 0a binds the assurance regime and production correspondence; stage 0b
   demonstrates its connection to actual operations, including supported rejection
-  paths. Sampled law tests, hashes and test names are not the mathematical proof.
+  paths. For stage 0 units the tests exercise the production source and the packed
+  form, so correspondence is direct, and a hash or a test name alone establishes no
+  law. What discharges the proof obligation at qualification is the owner's decision
+  before stage 1, as the CF reconstruction account's §4 records.
 - Boundary evidence binds the full governed source and emitted surface. Extend
   existing `validate-boundaries` mechanisms only as required by that profile;
   lawful and forbidden fixtures discriminate enforcement but do not replace
@@ -162,13 +178,12 @@ The smallest missing instrument must serve a named geometry obligation.
 
 ## Bounded size and completion record
 
-The ten todos below are bounded stories, not estimates or a commitment to ten
-packages. Author implementation slices at pickup under the current small-PR and
+The todos below are bounded stories, not estimates or a package count. Author implementation slices at pickup under the current small-PR and
 review rules. Duration and waiting are unknown; no team timing, throughput,
 workload collection or measurement study is commissioned. Ordinary software
 assurance and review limits remain applicable.
 
-Contract/proof authoring can start before the workspace-shape work completes.
+Contract/assurance authoring can start before the workspace-shape work completes.
 Qualification waits for its applicable validator/tier outputs and all other
 required evidence. Track each completed stage by exact revision, evidence and
 remaining obligations. The implementer and reviewer use this record to decide
@@ -176,8 +191,9 @@ whether downstream reliance is permitted.
 
 | Todo | Stage | Implementation revision | Evidence / outstanding obligations |
 | --- | --- | --- | --- |
-| 1 | 0a: bind contract/profile/proof | — | — |
-| 2 | 0b: enforcement and consumed forms | — | — |
+| 1 | 0a: bind contract/profile/assurance | — | — |
+| 2 | 0b: geometry unit, enforcement and consumed forms | — | — |
+| 11 | 0c: event-log append unit | — | — |
 | 3 | 1: finish geometry | — | — |
 | 4 | 2: remaining admission | — | — |
 | 5 | 3a: storage | — | — |
@@ -198,25 +214,27 @@ repository workflow. Its change description names the stage, complete supported
 responsibility, applicable assurance requirements and actual evidence. Preserve
 historical owner directions without inferring new implementation authorisation
 from this documentary update. The first design tranche binds stage 0a once. The first construction tranche
-consumes that receipt, demonstrates 0b and finishes geometry, stopping at any unresolved proof or
-enforcement obligation before qualification.
+consumes that receipt, builds the 0b and 0c units and finishes geometry, stopping at any unresolved
+assurance or enforcement obligation before qualification.
 
 1. **Receive the bound contract** (stage 0a). The
    [CF assurance binding](oce-cf-assurance-binding.plan.md) node is the sole
    design writer for this retained stage. Consume its accepted finite geometry
-   domain, outcome/grade, responsibility location, toolchain, proof route and
-   qualification allocation. Verify receipt consistency; do not repeat or invent
+   domain, outcome/grade, responsibility location, toolchain, assurance regime (for now
+   the stage 0 regime above) and qualification allocation. Verify receipt consistency; do not repeat or invent
    a competing binding. No workspace construction or Qualified claim follows
-   merely from accepting the receipt. The next construction action is stage 0b.
-2. **Connect proof, enforcement and consumed forms** (stage 0b). Execute the
-   bounded geometry correspondence probe selected in 0a, reaching production
-   arithmetic, guards and supported rejection paths. Connect the declared whole
+   merely from accepting the receipt. The next construction actions are stages 0b and 0c.
+2. **Connect assurance, enforcement and consumed forms** (stage 0b). Build
+   BinaryTreeIndices in `packages/core/binary-tree-indices` under the stage 0
+   regime, its tests reaching production arithmetic, guards and supported
+   rejection paths. Connect the declared whole
    source/emitted boundary analysis and ownership controls with positive and
    negative cases for private imports, outward types, unclassified entities,
    stale/failed analysis and permitted composition. Reuse or supply one shared
    native-source/packed-form checking route; declarations and runtime exports
-   must resolve without a monorepo checkout. Acceptance: exact proof/checker,
-   source/profile and artifact receipts, lawful success and expected rejection,
+   must resolve without a monorepo checkout. Acceptance: the regime's receipts
+   (named tests, exhaustion check, mutation campaign with every survivor
+   dispositioned, executed examples), source/profile and artifact receipts, lawful success and expected rejection,
    including a broken export/type fixture. Required unknown or insufficient
    evidence blocks qualification; this is not a universal proof-platform build.
 
@@ -230,7 +248,7 @@ enforcement obligation before qualification.
    (bar item 3); a mutation run with every surviving mutant dispositioned. Proof:
    every law, supported outcome and implementation obligation maps to its exact
    proof or executable evidence; the production-correspondence route covers the
-   complete qualified scope, not only the stage-0 sample. Record the full mutation
+   complete qualified scope. Record the full mutation
    campaign with resolved dispositions, verified examples and static/native/packed
    receipts. A test name or a green score cannot substitute for a missing obligation.
 4. **Admission** (stage 2). FiniteNumberAdmission and BoundedCountAdmission as
@@ -291,6 +309,14 @@ enforcement obligation before qualification.
     contract-level connecting argument without consumer changes; the completion
     record identifies exact revisions and sufficient evidence. This observes one
     substitution, not long-term maintenance savings. Stop before stable-queue work.
+11. **State-and-effects unit** (stage 0c, beside 0b). Build the versioned,
+    idempotent event-log append in `packages/core/event-log-append` under the
+    stage 0 regime, as the stage table's 0c row states. Acceptance: the
+    regime's receipts and the five named behaviours of the 0c row passing against
+    the source and the packed package, tested on the pure decision with no test
+    double and with constant fakes of the compare-and-set port alone for any
+    shell. If the five behaviours cannot be shown that way, that is reported to
+    the owner.
 
 ## Out of scope, with homes
 
@@ -327,7 +353,7 @@ its affected mappings, not a prerequisite for completing this heap delivery.
   discovery under ADR-233. Existing scripts are reuse candidates, not a claim
   that an uncreated workspace is already covered by every gate.
 - **Vendor literal.** The adoption profile owns source/runtime requirements;
-  exact compiler and proof/consumption tool interfaces are verified at pickup.
+  exact compiler and assurance/consumption tool interfaces are verified at pickup.
 - **Dependencies.** Workspace-shape work is beneficial to design and its applicable
   enforcement is blocking to qualification. No whole-CF or heap gate is imposed
   on unrelated extraction. Supported publication gates external consumption.
