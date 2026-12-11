@@ -40,11 +40,10 @@ const config = {
   mutate: ['src/**/*.ts', '!src/**/*.test.ts'],
 
   // The unit tests in `src/`, which name every path and edge. Left out by
-  // choice: the tree walk and the import-boundary cases (`tests/`), whose
-  // 2000-odd per-size tests would multiply the run for no path they alone
-  // reach (the seeded faults exercise them instead); the exhaustion check
-  // (`exhaustion/`), which takes minutes per run; and the packed-package
-  // E2E test and smoke (`e2e-tests/`, `smoke-tests/`), which need a build.
+  // choice: the tree walk (`tests/`), whose 2000-odd per-size tests would
+  // multiply the run for no path they alone reach; the exhaustion check
+  // (`exhaustion/`), which takes about forty seconds a run; and the smoke
+  // (`smoke-tests/`), which needs a build and holds no behaviour.
   testFiles: ['src/**/*.{unit,integration}.test.ts'],
 
   // A bad glob fails loudly, never reports a false success.

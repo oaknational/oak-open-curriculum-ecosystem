@@ -108,15 +108,15 @@ function child(candidate: number, length: number): ChildOutcome {
  * ```
  *
  * @example
- * Misuse: a position given as a string is rejected at runtime, and the
- * types refuse it at compile time.
+ * Misuse: a `NaN` length is rejected, not read as an empty tree.
  * ```ts
  * import assert from 'node:assert/strict';
  * import { leftChild } from '@oaknational/binary-tree-indices';
  *
- * // @ts-expect-error a position is a number
- * const outcome = leftChild('3', 10);
- * assert.deepEqual(outcome, { kind: 'rejected', reason: 'index-not-integer' });
+ * assert.deepEqual(leftChild(0, Number.NaN), {
+ *   kind: 'rejected',
+ *   reason: 'length-not-integer',
+ * });
  * ```
  */
 export function leftChild(index: number, length: number): ChildOutcome {

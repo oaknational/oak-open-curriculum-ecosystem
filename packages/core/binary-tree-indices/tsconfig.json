@@ -4,11 +4,8 @@
   "include": [
     "src/**/*.ts",
     "tests/**/*.ts",
-    "e2e-tests/**/*.ts",
     "exhaustion/**/*.ts",
     "smoke-tests/**/*.ts",
-    "scripts/**/*.ts",
-    "import-boundary.ts",
     "*.config.ts"
   ],
   "exclude": ["node_modules", "dist"]

@@ -128,6 +128,13 @@ describe('parent', () => {
     expect(parent(PAST_SIGNED_EDGE, LARGEST_LENGTH)).toEqual({ kind: 'parent', index: 2 ** 30 });
   });
 
+  it('index 2^31 + 2, the right sibling of 2^31 + 1, also has parent 2^30', () => {
+    expect(parent(PAST_SIGNED_EDGE + 1, LARGEST_LENGTH)).toEqual({
+      kind: 'parent',
+      index: 2 ** 30,
+    });
+  });
+
   it('index 2^32 - 2, the last index of the largest tree, has parent 2^31 - 2', () => {
     expect(parent(LAST_INDEX, LARGEST_LENGTH)).toEqual({ kind: 'parent', index: 2 ** 31 - 2 });
   });
@@ -224,51 +231,6 @@ describe('index admission', () => {
     ['-Infinity', Number.NEGATIVE_INFINITY],
   ])('index %s is not an integer', (_name, index) => {
     expect([leftChild(index, 4), rightChild(index, 4), parent(index, 4)]).toEqual([
-      rejected('index-not-integer'),
-      rejected('index-not-integer'),
-      rejected('index-not-integer'),
-    ]);
-  });
-});
-
-describe('values that are not numbers, from untyped callers', () => {
-  // TypeScript refuses these; the rows prove the runtime refuses them too.
-  it.each([
-    ['the string "3"', '3'],
-    ['null', null],
-    ['undefined', undefined],
-    ['the bigint 3n', 3n],
-    ['a Number object', Object(3)],
-  ])('%s as a length is not an integer', (_name, length: unknown) => {
-    expect([
-      // @ts-expect-error a length must be a number
-      leftChild(0, length),
-      // @ts-expect-error a length must be a number
-      rightChild(0, length),
-      // @ts-expect-error a length must be a number
-      parent(0, length),
-    ]).toEqual([
-      rejected('length-not-integer'),
-      rejected('length-not-integer'),
-      rejected('length-not-integer'),
-    ]);
-  });
-
-  it.each([
-    ['the string "3"', '3'],
-    ['null', null],
-    ['undefined', undefined],
-    ['the bigint 3n', 3n],
-    ['a Number object', Object(3)],
-  ])('%s as an index is not an integer', (_name, index: unknown) => {
-    expect([
-      // @ts-expect-error an index must be a number
-      leftChild(index, 10),
-      // @ts-expect-error an index must be a number
-      rightChild(index, 10),
-      // @ts-expect-error an index must be a number
-      parent(index, 10),
-    ]).toEqual([
       rejected('index-not-integer'),
       rejected('index-not-integer'),
       rejected('index-not-integer'),

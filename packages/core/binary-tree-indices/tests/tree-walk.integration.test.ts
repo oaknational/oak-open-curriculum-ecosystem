@@ -3,11 +3,9 @@
  * together: the child functions walk a whole tree from its root, and the
  * parent function climbs back to it through the right ancestors.
  *
- * The same file runs twice. `pnpm test` runs it against the source. The
- * packed-package E2E test (`e2e-tests/packed-package.e2e.test.ts`) runs it
- * against the package as packed and installed outside the monorepo, where
- * this file's one import, `../src/index.js`, is a file that re-exports the
- * installed package; nothing else in the file changes.
+ * It runs against the source, through the unit's public entry,
+ * `../src/index.js`, in `pnpm test`. The packed form is proven separately by
+ * the smoke in `smoke-tests/`, which holds no behaviour.
  *
  * The oracle is independent of the arithmetic under test: position `i` is
  * node `i + 1` in level order, and the binary digits of `i + 1` after the

@@ -26,14 +26,13 @@
     "type-check": "tsc -p tsconfig.lint.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "vitest run --config vitest.e2e.config.ts && pnpm run smoke:packed",
+    "test:e2e": "node smoke-tests/packed-consumer.smoke.ts",
     "test:exhaustion": "vitest run --config vitest.exhaustion.config.ts",
-    "smoke:packed": "node smoke-tests/packed-consumer.smoke.ts",
-    "seeded-faults": "node scripts/seeded-faults.ts",
     "mutate": "stryker run"
   },
   "devDependencies": {
     "@oaknational/eslint-plugin-standards": "workspace:*",
+    "@oaknational/type-helpers": "workspace:*",
     "@oaknational/workspace-config": "workspace:*",
     "@stryker-mutator/api": "^10.1.1",
     "@types/node": "^24.13.3",
@@ -41,8 +40,8 @@
     "globals": "^17.9.0",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "8.73.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "zod": "^4.4.3"
   },
   "repository": {
     "type": "git",

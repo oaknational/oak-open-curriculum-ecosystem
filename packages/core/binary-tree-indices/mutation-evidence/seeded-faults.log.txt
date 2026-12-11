@@ -1,9 +1,9 @@
-$ node scripts/seeded-faults.ts
-control (no fault): 0 of 2134 tests failed
+$ node scripts/seeded-faults.ts   # a throwaway driver, run once and not kept
+control (no fault): 0 of 2117 tests failed
 
 fault left-or-zero: left child narrowed to signed 32 bits: (2 * i + 1) | 0
   replaced: child(2 * index + 1, length)  ->  child((2 * index + 1) | 0, length)
-  CAUGHT: 14 of 2134 tests failed
+  CAUGHT: 14 of 2117 tests failed
     - src/index.unit.test.ts > leftChild index 2^31 - 2 of the largest tree has left child 2^32 - 3, past every 32-bit signed value
     - src/index.unit.test.ts > leftChild index 2^31 - 1 of the largest tree has no left child: 2^32 - 1 is the length itself
     - src/index.unit.test.ts > leftChild index 2^31 of the largest tree has no left child: 2^32 + 1 is past the length
@@ -21,7 +21,7 @@ fault left-or-zero: left child narrowed to signed 32 bits: (2 * i + 1) | 0
 
 fault left-unsigned-shift: left child narrowed to unsigned 32 bits: (2 * i + 1) >>> 0
   replaced: child(2 * index + 1, length)  ->  child((2 * index + 1) >>> 0, length)
-  CAUGHT: 6 of 2134 tests failed
+  CAUGHT: 6 of 2117 tests failed
     - src/index.unit.test.ts > leftChild index 2^31 of the largest tree has no left child: 2^32 + 1 is past the length
     - src/index.unit.test.ts > leftChild index 2^31 + 1 of the largest tree has no left child
     - src/index.unit.test.ts > leftChild index 2^32 - 2, the last index of the largest tree, has no left child
@@ -31,7 +31,7 @@ fault left-unsigned-shift: left child narrowed to unsigned 32 bits: (2 * i + 1) 
 
 fault left-off-by-one: left child off by one: 2 * i
   replaced: child(2 * index + 1, length)  ->  child(2 * index, length)
-  CAUGHT: 1040 of 2134 tests failed
+  CAUGHT: 1040 of 2117 tests failed
     - src/index.unit.test.ts > leftChild index 0 in a tree of 2 has left child 1
     - src/index.unit.test.ts > leftChild index 0 in a tree of 1 has no left child: 1 is not below the length
     - src/index.unit.test.ts > leftChild index 1 in a tree of 4 has left child 3, the last index
@@ -43,20 +43,20 @@ fault left-off-by-one: left child off by one: 2 * i
     - src/index.unit.test.ts > inverse laws the parent of each child of 5, as the child functions give it, is that index
     - src/index.unit.test.ts > inverse laws the parent of each child of 1073741824, as the child functions give it, is that index
     - src/index.unit.test.ts > inverse laws the parent of each child of 2147483646, as the child functions give it, is that index
-    - tests/tree-walk.integration.test.ts > a tree of 1 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 2 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 3 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 4 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 5 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 6 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 7 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 8 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 9 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
+    - tests/tree-walk.integration.test.ts > a tree of 1 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 2 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 3 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 4 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 5 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 6 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 7 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 8 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 9 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
     ... and 1020 more
 
 fault right-or-zero: right child narrowed to signed 32 bits: (2 * i + 2) | 0
   replaced: child(2 * index + 2, length)  ->  child((2 * index + 2) | 0, length)
-  CAUGHT: 15 of 2134 tests failed
+  CAUGHT: 15 of 2117 tests failed
     - src/index.unit.test.ts > rightChild index 2^31 - 2 of the largest tree has right child 2^32 - 2, the last index
     - src/index.unit.test.ts > rightChild index 2^31 - 1 of the largest tree has no right child: 2^32 is past the length
     - src/index.unit.test.ts > rightChild index 2^31 of the largest tree has no right child
@@ -75,7 +75,7 @@ fault right-or-zero: right child narrowed to signed 32 bits: (2 * i + 2) | 0
 
 fault right-unsigned-shift: right child narrowed to unsigned 32 bits: (2 * i + 2) >>> 0
   replaced: child(2 * index + 2, length)  ->  child((2 * index + 2) >>> 0, length)
-  CAUGHT: 8 of 2134 tests failed
+  CAUGHT: 8 of 2117 tests failed
     - src/index.unit.test.ts > rightChild index 2^31 - 1 of the largest tree has no right child: 2^32 is past the length
     - src/index.unit.test.ts > rightChild index 2^31 of the largest tree has no right child
     - src/index.unit.test.ts > rightChild index 2^31 + 1 of the largest tree has no right child
@@ -87,33 +87,34 @@ fault right-unsigned-shift: right child narrowed to unsigned 32 bits: (2 * i + 2
 
 fault right-is-left: right child gives the left child: 2 * i + 1
   replaced: child(2 * index + 2, length)  ->  child(2 * index + 1, length)
-  CAUGHT: 1032 of 2134 tests failed
+  CAUGHT: 1032 of 2117 tests failed
     - src/index.unit.test.ts > rightChild index 0 in a tree of 3 has right child 2
     - src/index.unit.test.ts > rightChild index 0 in a tree of 2 has no right child: 2 is not below the length
     - src/index.unit.test.ts > rightChild index 1 in a tree of 5 has right child 4, the last index
     - src/index.unit.test.ts > rightChild index 2^31 - 2 of the largest tree has right child 2^32 - 2, the last index
-    - tests/tree-walk.integration.test.ts > a tree of 2 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 3 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 4 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 5 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 6 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 7 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 8 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 9 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 10 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 11 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 12 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 13 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 14 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 15 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 16 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 17 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
+    - tests/tree-walk.integration.test.ts > a tree of 2 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 3 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 4 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 5 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 6 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 7 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 8 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 9 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 10 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 11 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 12 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 13 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 14 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 15 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 16 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 17 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
     ... and 1012 more
 
 fault parent-signed-shift: parent by signed shift: (i - 1) >> 1
   replaced: Math.floor((index - 1) / 2)  ->  (index - 1) >> 1
-  CAUGHT: 6 of 2134 tests failed
+  CAUGHT: 7 of 2117 tests failed
     - src/index.unit.test.ts > parent index 2^31 + 1 of the largest tree has parent 2^30
+    - src/index.unit.test.ts > parent index 2^31 + 2, the right sibling of 2^31 + 1, also has parent 2^30
     - src/index.unit.test.ts > parent index 2^32 - 2, the last index of the largest tree, has parent 2^31 - 2
     - src/index.unit.test.ts > inverse laws the parent of each child of 1073741824, as the child functions give it, is that index
     - src/index.unit.test.ts > inverse laws the parent of each child of 2147483646, as the child functions give it, is that index
@@ -122,10 +123,11 @@ fault parent-signed-shift: parent by signed shift: (i - 1) >> 1
 
 fault parent-half-floor: parent as half the position: Math.floor(i / 2)
   replaced: Math.floor((index - 1) / 2)  ->  Math.floor(index / 2)
-  CAUGHT: 1036 of 2134 tests failed
+  CAUGHT: 1037 of 2117 tests failed
     - src/index.unit.test.ts > parent index 2, a right child, has parent 0
     - src/index.unit.test.ts > parent index 6, a right child, has parent 2
     - src/index.unit.test.ts > parent index 2^31 of the largest tree has parent 2^30 - 1
+    - src/index.unit.test.ts > parent index 2^31 + 2, the right sibling of 2^31 + 1, also has parent 2^30
     - src/index.unit.test.ts > parent index 2^32 - 2, the last index of the largest tree, has parent 2^31 - 2
     - src/index.unit.test.ts > inverse laws the parent of each child of 0, as the child functions give it, is that index
     - src/index.unit.test.ts > inverse laws the parent of each child of 1, as the child functions give it, is that index
@@ -142,15 +144,15 @@ fault parent-half-floor: parent as half the position: Math.floor(i / 2)
     - tests/tree-walk.integration.test.ts > a tree of 10 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
     - tests/tree-walk.integration.test.ts > a tree of 11 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
     - tests/tree-walk.integration.test.ts > a tree of 12 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
-    - tests/tree-walk.integration.test.ts > a tree of 13 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
-    ... and 1016 more
+    ... and 1017 more
 
 fault parent-no-floor: parent with no floor: (i - 1) / 2
   replaced: Math.floor((index - 1) / 2)  ->  (index - 1) / 2
-  CAUGHT: 1036 of 2134 tests failed
+  CAUGHT: 1037 of 2117 tests failed
     - src/index.unit.test.ts > parent index 2, a right child, has parent 0
     - src/index.unit.test.ts > parent index 6, a right child, has parent 2
     - src/index.unit.test.ts > parent index 2^31 of the largest tree has parent 2^30 - 1
+    - src/index.unit.test.ts > parent index 2^31 + 2, the right sibling of 2^31 + 1, also has parent 2^30
     - src/index.unit.test.ts > parent index 2^32 - 2, the last index of the largest tree, has parent 2^31 - 2
     - src/index.unit.test.ts > inverse laws the parent of each child of 0, as the child functions give it, is that index
     - src/index.unit.test.ts > inverse laws the parent of each child of 1, as the child functions give it, is that index
@@ -167,28 +169,19 @@ fault parent-no-floor: parent with no floor: (i - 1) / 2
     - tests/tree-walk.integration.test.ts > a tree of 10 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
     - tests/tree-walk.integration.test.ts > a tree of 11 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
     - tests/tree-walk.integration.test.ts > a tree of 12 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
-    - tests/tree-walk.integration.test.ts > a tree of 13 nodes climbing by the parent function from every position passes through its ancestors and ends at the root
-    ... and 1016 more
+    ... and 1017 more
 
 fault index-coerced: a non-number position is coerced before the integer check: Number(i)
   replaced: Number.isInteger(index)  ->  Number.isInteger(Number(index))
-  CAUGHT: 4 of 2134 tests failed
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers the string "3" as an index is not an integer
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers null as an index is not an integer
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers the bigint 3n as an index is not an integer
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers a Number object as an index is not an integer
+  ESCAPED: 0 of 2117 tests failed
 
 fault length-coerced: a non-number length is coerced before the integer check: Number(n)
   replaced: Number.isInteger(length)  ->  Number.isInteger(Number(length))
-  CAUGHT: 4 of 2134 tests failed
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers the string "3" as a length is not an integer
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers null as a length is not an integer
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers the bigint 3n as a length is not an integer
-    - src/index.unit.test.ts > values that are not numbers, from untyped callers a Number object as a length is not an integer
+  ESCAPED: 0 of 2117 tests failed
 
 fault child-bound-removed: bound check removed: a child is never absent
   replaced: candidate < length ?  ->  true ?
-  CAUGHT: 1040 of 2134 tests failed
+  CAUGHT: 1040 of 2117 tests failed
     - src/index.unit.test.ts > leftChild index 0 in a tree of 1 has no left child: 1 is not below the length
     - src/index.unit.test.ts > leftChild a left child equal to the length is absent
     - src/index.unit.test.ts > leftChild index 2^31 - 1 of the largest tree has no left child: 2^32 - 1 is the length itself
@@ -200,37 +193,35 @@ fault child-bound-removed: bound check removed: a child is never absent
     - src/index.unit.test.ts > rightChild index 2^31 of the largest tree has no right child
     - src/index.unit.test.ts > rightChild index 2^31 + 1 of the largest tree has no right child
     - src/index.unit.test.ts > rightChild index 2^32 - 2, the last index of the largest tree, has no right child
-    - tests/tree-walk.integration.test.ts > a tree of 1 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 2 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 3 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 4 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 5 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 6 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 7 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 8 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
-    - tests/tree-walk.integration.test.ts > a tree of 9 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
+    - tests/tree-walk.integration.test.ts > a tree of 1 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 2 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 3 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 4 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 5 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 6 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 7 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 8 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
+    - tests/tree-walk.integration.test.ts > a tree of 9 nodes every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected
     ... and 1020 more
 
 fault length-bound-removed: bound check removed: a length past 2^32 - 1 is admitted
   replaced: length < 0 || length > MAXIMUM_LENGTH  ->  length < 0
-  CAUGHT: 2 of 2134 tests failed
+  CAUGHT: 2 of 2117 tests failed
     - src/index.unit.test.ts > length admission length 2^32, one past the bound is out of range
     - src/index.unit.test.ts > length admission length 2^53, far past the bound is out of range
 
 fault index-bound-removed: bound check removed: a position not below the length is admitted
   replaced: index < 0 || index >= length  ->  index < 0
-  CAUGHT: 5 of 2134 tests failed
+  CAUGHT: 4 of 2117 tests failed
     - src/index.unit.test.ts > length admission length 0 is admitted: it holds no index, so every index is out of range
     - src/index.unit.test.ts > index admission index equal to the length in a tree of 4 is out of range
     - src/index.unit.test.ts > index admission index past the length in a tree of 4 is out of range
     - src/index.unit.test.ts > index admission index 2^32 - 1 is not below the largest length, so it is out of range
-    - tests/tree-walk.integration.test.ts > a tree of 0 nodes walking from the root by the child functions reaches every position exactly once, and reports each missing child as absent
 
 fault negative-index-admitted: bound check removed: a negative position is admitted
   replaced: index < 0 || index >= length  ->  index >= length
-  CAUGHT: 1 of 2134 tests failed
+  CAUGHT: 1 of 2117 tests failed
     - src/index.unit.test.ts > index admission index -1 in a tree of 4 is out of range
 
-15 of 15 seeded faults caught
-escaped: none
-pnpm seeded-faults  60.30s user 3.35s system 112% cpu 56.700 total
+13 of 15 seeded faults caught
+escaped: index-coerced, length-coerced

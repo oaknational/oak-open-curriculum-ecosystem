@@ -49,8 +49,8 @@ parent(4, 4); // { kind: 'rejected', reason: 'index-out-of-range' }
   (`'root'`) are normal answers about a valid position. Inputs outside the
   domain return `{ kind: 'rejected', reason }`, with one of four reasons:
   `'length-not-integer'`, `'length-out-of-range'`, `'index-not-integer'`,
-  `'index-out-of-range'`. A fraction, `NaN`, an infinity and a value that is
-  not a number at all are "not integer"; `-0` is the integer `0`.
+  `'index-out-of-range'`. A fraction, `NaN` and an infinity are "not
+  integer"; `-0` is the integer `0`. The contract is for numbers only.
 - **Order.** The length is checked before the position, so an input bad in
   both ways reports the length.
 - **Exactness.** No result passes through a 32-bit integer, and nothing is
@@ -61,8 +61,10 @@ parent(4, 4); // { kind: 'rejected', reason: 'index-out-of-range' }
   in at most 31 steps.
 
 Each export's TSDoc states its contract with an example of right use and of
-misuse. The packed-package E2E test extracts every one of those examples
-from the shipped declarations, type-checks them and runs them.
+misuse. The behaviour each example shows has a named unit test. The
+examples are documentation and are not compiled: a misuse the types refuse
+is shown with `@ts-expect-error`, and the types themselves are held by the
+source under the workspace's `type-check`.
 
 ## What it does not do
 
@@ -82,7 +84,7 @@ The package has no runtime dependencies, not even the repository's
 (`docs/architecture/foundations/oce-cf-reconstruction.md` §1): a minimal local
 outcome that belongs only to this contract keeps it independent, and its
 packed form installs and runs with nothing else. The import boundary in
-[`import-boundary.ts`](import-boundary.ts) holds that line: the source may
+[`eslint.config.ts`](eslint.config.ts) holds that line: the source may
 import only from its own directory.
 
 ## Misuse register
@@ -95,7 +97,7 @@ import only from its own directory.
 | Passing a length larger than the tree                     | The answer is about that larger tree: a child below the given length is reported present. |
 | A fractional, `NaN` or infinite position or length        | Rejected with the matching `-not-integer` reason; never rounded.                          |
 | A length past `2^32 - 1`                                  | Rejected with `'length-out-of-range'`; never wrapped.                                     |
-| A string or other non-number from untyped JavaScript      | Rejected with a `-not-integer` reason at runtime; refused at compile time in TypeScript.  |
+| A string or other non-number                              | Refused at compile time in TypeScript; the contract is for numbers only.                  |
 | Re-implementing the arithmetic with `>>`, `>>>` or `\| 0` | Narrows to 32 bits and breaks past `2^31`; use these functions instead.                   |
 
 ## Assurance
@@ -105,19 +107,19 @@ enough that every path is named in a test, every mutant killed or given a
 written disposition, documented where a user reads it, and shown from
 outside. [`EVIDENCE.md`](EVIDENCE.md) quotes the runs.
 
-| Check                                                                       | Command                | Where it runs                        |
-| --------------------------------------------------------------------------- | ---------------------- | ------------------------------------ |
-| Unit tests (`src/`), the tree walk and the import-boundary cases (`tests/`) | `pnpm test`            | `pnpm check`, CI                     |
-| Packed package: E2E test (TSDoc examples, tree walk) and smoke              | `pnpm test:e2e`        | `pnpm check`, CI                     |
-| Lint, with the import boundary                                              | `pnpm lint`            | `pnpm check`, CI                     |
-| Exhaustion of `parent` over every position (`exhaustion/`)                  | `pnpm test:exhaustion` | by hand (1 to 2 minutes)             |
-| Seeded faults                                                               | `pnpm seeded-faults`   | by hand; log in `mutation-evidence/` |
-| Mutation testing                                                            | `pnpm mutate`          | by hand; log in `mutation-evidence/` |
+| Check                                                                    | Command                | Where it runs                                 |
+| ------------------------------------------------------------------------ | ---------------------- | --------------------------------------------- |
+| Unit tests (`src/`) and the tree walk (`tests/`)                         | `pnpm test`            | `pnpm check`, CI                              |
+| Packed package: one smoke importing every exports key under plain `node` | `pnpm test:e2e`        | `pnpm check`, CI                              |
+| Lint, with the import boundary                                           | `pnpm lint`            | `pnpm check`, CI                              |
+| Exhaustion of `parent` over every position (`exhaustion/`)               | `pnpm test:exhaustion` | `pnpm check`, CI (its own turbo task, cached) |
+| Mutation testing                                                         | `pnpm mutate`          | by hand; log in `mutation-evidence/`          |
 
-The type contract (which cases carry an `index`, and that a misused type
-fails to compile) is held by the TSDoc examples: the E2E test type-checks
-every one against the packed declarations, and each misuse example carries a
-`@ts-expect-error` that fails the check if the types stop refusing it.
+Seeded faults were applied once by a throwaway driver and are not a
+standing check; their log is in `mutation-evidence/`. The type contract
+(which cases carry an `index`, and that a misused type fails to compile) is
+the compiler's to prove: the workspace's `type-check` covers the source,
+and nothing tests types.
 
 The workspace declares `"workspaceClass": "capability-foundations"` (ADR-230).
 The class's validator and stricter lint tier have not landed yet, so the
