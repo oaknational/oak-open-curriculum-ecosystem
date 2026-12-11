@@ -348,6 +348,8 @@ are FORBIDDEN from altering the code or triggering builds".
   "If it uses Vitest, it's a test, custom validators use scripts and should be kept to a
   minimum, only used when a properly isolated test cannot make the proof we require, which is
   basically never"). A file under the test runner is a test and is held to the test rules.
+  The IO and process bans bind tests run by the test runner; a smoke check is a test of broad
+  user behaviour, bounded as a script by this section.
 - **In-process tests** use no IO other than stdio and start no process, with no exception;
   **out-of-process tests** run against a test instance of one of our systems
   ([testing-strategy.md](testing-strategy.md) §Philosophy).

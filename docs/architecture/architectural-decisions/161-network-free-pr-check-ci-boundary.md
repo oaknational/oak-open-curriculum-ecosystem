@@ -27,6 +27,7 @@ integration tests (no IO) and the validation checks it is configured to run; its
 network-free boundary is unchanged. Amended 2026-09-28, in lockstep with
 ADR-121, to record that provisioning the tools the checks run is outside the
 boundary when the tool is pinned by content (see §Provisioning is not a check).
+Amended 2026-12-11 for the owner's ruling on smoke checks: a smoke check is a test of broad user behaviour, proving the shipped form's behaviour as broad user-interface interactions, run as a CI-run script under plain `node`, never by the test runner ([`testing-strategy.md`](../../../.agent/directives/testing-strategy.md) §Smoke Checks); where this ADR calls smoke checks validation surfaces outside the test suites, read that they sit outside the in-process test suites.
 **Date**: 2026-04-17
 **Related**: [ADR-078](078-dependency-injection-for-testability.md) — the DI
 discipline that makes in-process tests deterministic;

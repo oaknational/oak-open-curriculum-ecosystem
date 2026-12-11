@@ -69,7 +69,9 @@ would falsify the guard, prove the test bites) is in
   done. A validation script exists only for a check that cannot be a test; it
   runs the built artefact, alters no code (no repair mode, formatter write,
   install or build) and is counted; a smoke that alters code is misfiled and
-  comes out. Every CI task runs through Turbo with declared inputs, and each
+  comes out. The IO and process bans bind tests run by the test runner; a
+  smoke check is a test of broad user behaviour, bounded as a script by
+  [validation-strategy.md](validation-strategy.md) §Validators. Every CI task runs through Turbo with declared inputs, and each
   gate run records its total and per-task time before a cure is chosen.
 - Prefer pure functions and unit tests
 - Always use TDD at ALL levels (unit and integration tests; an E2E check is
@@ -590,7 +592,8 @@ moment as the difference between the built binary entries a workspace
 emits and the truth-set smokes reachable from its CI-run tasks — and
 it is tracked in the work-management system as a bounded retrofit
 obligation whose contract is stated here self-contained: every existing built
-binary gains its truth-set smoke; the smoke-suffix convention is
+binary gains its truth-set smoke, and an existing smoke that proves form
+without behaviour gains its behaviour step; the smoke-suffix convention is
 unified estate-wide; and pre-doctrine "smoke" suites that are
 scope-axis tests or checks under this definition are reclassified into
 the scope taxonomy with their docs and runner config.
@@ -601,11 +604,12 @@ Minimum truth-sets by artefact class:
   carries its shebang; a cold start under plain `node` (no loader, no
   test runner) resolves the full module graph; `--help` exits 0 with
   usage on stdout; an unknown flag or invalid arguments exit non-zero
-  with guidance on stderr and no stack trace; one trivial happy-path
-  invocation exits 0.
+  with guidance on stderr and no stack trace; what a user does with the
+  command, as broad interactions, exits 0 with the outcomes asserted.
 - **Long-running server**: a cold start from the built artefact
-  reports ready; the health or initialize surface responds; SIGTERM
-  produces a clean exit.
+  reports ready; the health or initialize surface responds; what a
+  user does over its protocol, as broad interactions, returns the
+  asserted outcomes; SIGTERM produces a clean exit.
 - **Published package**: the PACKED form is the shipped form — `pnpm
 pack` (or the registry-equivalent) installed into a clean consumer
   workspace, then imported under plain `node`: every STATIC
