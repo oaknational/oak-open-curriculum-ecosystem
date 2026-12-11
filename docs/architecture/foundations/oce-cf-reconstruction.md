@@ -3,7 +3,7 @@ boundary: B2-Architecture
 doc_role: reference
 authority: oce-cf-reconstruction
 status: programme-design
-last_reviewed: 2026-10-10
+last_reviewed: 2026-12-11
 ---
 
 # Capability Foundations reconstruction within the OCE programme
@@ -167,26 +167,29 @@ outside this version, not forgotten required behaviour.
 
 ### Construction and dependency gates
 
-| Step                            | Owned output                                                                                                                                                         | Actual gate                                                                                                                                                                                                                          |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0a: bind execution              | Repository-bound contract, outcome/grade decision, exact compiler/runtime/source/exports profile, finite proof-to-production route and boundary-enforcement profile. | A concrete first-geometry law and all supported rejection paths can be mapped to actual production operations; commands and evidence requirements have real homes. No universal proof platform or estate-wide catalogue is required. |
-| 0b: connect assurance           | Smallest discriminating proof/enforcement and native/packed-consumption connection.                                                                                  | Actual production correspondence and lawful/forbidden controls work under the declared profile. A model-only proof, sampled law test or manual inspection of imports cannot qualify the implementation.                              |
-| 1: finish geometry              | Complete BinaryTreeIndices with its own admission outcomes.                                                                                                          | Applicable R requirements, and C01–C08 if the chosen outcome/dependency binding makes it composed, with exact evidence and public consumption.                                                                                       |
-| 2: close remaining admission    | Finite-number and bounded-count/capacity domains, failure precedence and ownership.                                                                                  | Every remaining admission decision has an owner before storage/order relies on it. Geometry's own admission was already completed, not deferred here.                                                                                |
-| 3a/3b: finish storage and order | DenseOwnedBuffer and FiniteNumberOrder as separately complete contracts.                                                                                             | Density, length, indexing, append/removal, aliasing, cleanup, growth/allocation/failure and costs; finite-number order laws and domain. Neither borrows the future heap's evidence as its own qualification.                         |
-| 4: append repair                | Preserve occurrences and restore order after appending one leaf to a previously valid heap.                                                                          | Public geometry/storage/order contracts suffice; ownership, termination and premises are closed. It does not repair an arbitrary bad edge.                                                                                           |
-| 5: root-subtree repair          | Restore order at a subtree root whose child subtrees are already ordered.                                                                                            | Preserve occurrences within that subtree and establish termination; no unsupported claim about an external parent.                                                                                                                   |
-| 6: finish heap                  | Owned state and complete construct/insert/peek/take/size histories.                                                                                                  | The heap establishes every repair premise, preserves its invariant and valid supported-failure states, and satisfies R02–R10/C01–C08.                                                                                                |
-| 7: consumed form/substitution   | Independent packed consumer and one compatible lower implementation substitution.                                                                                    | Consumer source and the contract-level connecting argument remain unchanged; rerun applicable evidence. Stop before stable-queue policy.                                                                                             |
+| Step                            | Owned output                                                                                                                                                                                              | Actual gate                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0a: bind execution              | Repository-bound contract, outcome/grade decision, exact compiler/runtime/source/exports profile, the §4 stage 0 assurance regime bound to production operations, and boundary-enforcement profile.       | A concrete first-geometry law and all supported rejection paths can be mapped to actual production operations; commands and evidence requirements have real homes. No universal proof platform or estate-wide catalogue is required.                                                                                                                                                                                                                                                                                                |
+| 0b: connect assurance           | BinaryTreeIndices built under the §4 stage 0 assurance regime, with the smallest discriminating enforcement and native/packed-consumption connection.                                                     | The regime's evidence runs against the production source and the packed package, and lawful/forbidden boundary controls work automatically under the declared profile; manual inspection of imports supplies none of that enforcement. Stage 0 claims no qualification.                                                                                                                                                                                                                                                             |
+| 0c: state and effects           | A versioned, idempotent append to an event log: a pure decision `decide(state, command) -> (state, effects)` whose stated boundary is the store's atomic compare-and-set. It carries no domain semantics. | Under the §4 regime, named tests show that a retried command never appends twice; a stale version is rejected and leaves state unchanged with no effect; effects are emitted exactly when state changes; the version rises by one per append; events keep their order. The behaviours are tested on the pure decision with no test double; a shell that calls the compare-and-set is tested with constant fakes of that port alone. It shows whether the regime reaches a unit with state and effects, and claims no qualification. |
+| 1: finish geometry              | Complete BinaryTreeIndices with its own admission outcomes.                                                                                                                                               | Applicable R requirements, and C01–C08 if the chosen outcome/dependency binding makes it composed, with exact evidence and public consumption.                                                                                                                                                                                                                                                                                                                                                                                      |
+| 2: close remaining admission    | Finite-number and bounded-count/capacity domains, failure precedence and ownership.                                                                                                                       | Every remaining admission decision has an owner before storage/order relies on it. Geometry's own admission was already completed, not deferred here.                                                                                                                                                                                                                                                                                                                                                                               |
+| 3a/3b: finish storage and order | DenseOwnedBuffer and FiniteNumberOrder as separately complete contracts.                                                                                                                                  | Density, length, indexing, append/removal, aliasing, cleanup, growth/allocation/failure and costs; finite-number order laws and domain. Neither borrows the future heap's evidence as its own qualification.                                                                                                                                                                                                                                                                                                                        |
+| 4: append repair                | Preserve occurrences and restore order after appending one leaf to a previously valid heap.                                                                                                               | Public geometry/storage/order contracts suffice; ownership, termination and premises are closed. It does not repair an arbitrary bad edge.                                                                                                                                                                                                                                                                                                                                                                                          |
+| 5: root-subtree repair          | Restore order at a subtree root whose child subtrees are already ordered.                                                                                                                                 | Preserve occurrences within that subtree and establish termination; no unsupported claim about an external parent.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 6: finish heap                  | Owned state and complete construct/insert/peek/take/size histories.                                                                                                                                       | The heap establishes every repair premise, preserves its invariant and valid supported-failure states, and satisfies R02–R10/C01–C08.                                                                                                                                                                                                                                                                                                                                                                                               |
+| 7: consumed form/substitution   | Independent packed consumer and one compatible lower implementation substitution.                                                                                                                         | Consumer source and the contract-level connecting argument remain unchanged; rerun applicable evidence. Stop before stable-queue policy.                                                                                                                                                                                                                                                                                                                                                                                            |
 
-The first startable implementation tranche is 0a, 0b and geometry, with an
-explicit stop at any unestablished proof or enforcement requirement. Its
-consumer is the subsequent repair author; its accountable role is the CF
-capability maintainer, with a separate contract/assurance reviewer. Stage 0a
-must select the smallest adequate proof route and declare trusted semantics,
-tooling and correspondence; it cannot silently select Lean or another system
-just because it proves the abstract integer formula. Qualified geometry is
-the value outcome, not a filled register. Later stages are deliberately
+The first startable implementation tranche is stage 0 (0a, 0b and 0c) and
+geometry, with an explicit stop at any unestablished assurance or enforcement
+requirement. Its consumer is the subsequent repair author; its accountable role
+is the CF capability maintainer, with a separate contract/assurance reviewer.
+Stage 0a binds the stage 0 assurance regime §4 states and declares its trusted
+semantics (the compiler and runtime), tooling and correspondence; a
+machine-checked proof system is adopted only by an explicit decision naming the
+obligations it discharges. Stage 0c (owner agreement 2026-12-10) tests whether
+the regime reaches a unit with state and effects. Qualified geometry
+is the value outcome, not a filled register. Later stages are deliberately
 separate bounded increments.
 
 CF-first is preferred sequencing. Contract work, consumer/dependency mapping,
@@ -222,9 +225,13 @@ view is derived from applicable evidence, never a manually enduring Boolean.
 Required evidence covers definition adequacy, mathematical validity and
 production correspondence separately. State exact propositions, representation
 relations, actual source, guards, error paths, trusted transformations and
-which proof steps are machine-checked or reviewed. Tests, source hashes,
-schema-valid records and an agreeing reviewer cannot substitute for the
-required proof. A trusted compiler/runtime remains an explicit premise.
+which proof steps are machine-checked or reviewed. For a Qualified claim, tests,
+source hashes, schema-valid records and an agreeing reviewer cannot substitute
+for the required proof; the owner decides, before stage 1 qualification,
+whether the [stage 0 assurance regime](#stage-0-assurance-regime) below
+discharges it. Stage 0 units claim no qualification and meet stage 0's
+assurance bar by that regime. A trusted compiler/runtime remains an explicit
+premise.
 
 Use an independent occurrence-list/history oracle for the heap, preserving
 payload identities and duplicate occurrences while admitting any least member
@@ -264,6 +271,59 @@ not establish native source execution. Installing raw `.ts` under
 source/artifact identities, compiler/configuration/input inventory, package
 metadata, dependency closure and runtime invocation. Include lawful and
 expected-rejection controls.
+
+### Stage 0 assurance regime
+
+For now, the units stage 0 builds (0b and 0c) meet stage 0's assurance bar by
+the following regime, which applies the owner's ruling (owner ruling
+2026-12-10, verbatim: "For now, as far as proofs go, I am happy with
+comprehensive unit tests of small units, comprehensive mutation testing, clear
+documentation, and high-level tests for behavioural correctness rather than
+engineering correctness. The completeness criterion can be met by keeping the
+actual unit as small as reasonable"). Each stage 0 unit meets all of the
+following.
+
+1. **Small.** One responsibility and a few exported functions, each short
+   enough that every path is named in a test. Completeness rests on that
+   smallness: a unit that grows past it is split before it is finished, or
+   the obstacle is reported to the owner.
+2. **Comprehensive unit tests.** Every law and every rejection has a named
+   test. Boundaries are tested at their edges; for the geometry, zero, one,
+   `2^31 - 1`, `2^31`, `2^31 + 1`, `2^32 - 2` and `2^32 - 1`, an absent
+   child and the root's parent. Inputs outside the domain (negative,
+   fractional, `NaN`, infinite, past the bound, and non-number values the
+   types admit at runtime) are rejected as declared outcomes; every outcome a
+   unit can produce is named in its contract.
+3. **Exhaustion where the domain allows.** Where a relation's whole domain is
+   small enough to enumerate, such as the geometry's parent relation over
+   every index of the maximum length, its stated law is checked on every
+   input, as its own named check outside the fast unit run.
+4. **Comprehensive mutation testing.** A mutation campaign over the unit's
+   whole source, with type-checked mutants. Every surviving or uncovered
+   mutant is killed by a new test or given a written disposition (an
+   equivalent mutant, with why), and timeouts and errors are resolved as the
+   mutation paragraph above requires. Manually seeded faults each fail the
+   tests: for the geometry, narrowing arithmetic, a wrong child or parent
+   formula, an unfloored parent and a removed bound check.
+5. **Clear documentation.** TSDoc on every export states the contract, the
+   domain, each outcome, and examples of right use and of misuse; the
+   examples run as tests. A README states what the unit is for, who uses it,
+   what it does not do, and its misuse register.
+6. **High-level behavioural tests.** Tests of what a user of the unit sees,
+   run against the source and against the packed package installed outside
+   the monorepo. For the geometry: for every tree size up to a bound, walking
+   from the root by the child relations reaches every index once, and every
+   parent chain ends at the root. For 0c: the five behaviours its stage row
+   names.
+7. **Boundary controls.** The unit's imports and exposure are checked by the
+   repository's automatic boundary rules, with a lawful and a forbidden case
+   that the gate runs, and the packed form is consumed cleanly.
+
+The tests exercise the production source and the packed form themselves, so
+production correspondence is direct; the compiler and runtime remain trusted
+premises. A machine-checked proof route remains the long-term aim. Adopting
+one is an explicit decision that names the obligations it discharges and
+reopens the affected evidence.
 
 ## 5. Exhaustive architectural-boundary implementation contract
 
@@ -389,7 +449,7 @@ as ratified repository doctrine.
 | N12  | Reject flat bands, a universal state tier or graph-alone sufficiency; preserve the local-contract counterframe.                                                                   | Architecture owner decides the proposed disposition. Contract obligations must be complete whether represented locally or with shared labels.                                                                                  |
 
 Further slice decisions remain precise and bounded: geometry's outcome/grade
-and proof route (stage 0a); source/packed/toolchain profile and enforcement
+and assurance route (stage 0a); source/packed/toolchain profile and enforcement
 mechanism (0a/0b); complete storage policy (before 3a); path-safety containment
 versus write-authority scope (path slice); standalone JSON/telemetry and SemVer
 scope (diagnostics/release slices); RDF-processing guarantee and remote-load
