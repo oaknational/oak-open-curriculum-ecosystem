@@ -85,7 +85,7 @@ function edgeSamples(length: number): number[] {
 // One test per size, so that a failure names the size and its difference
 // stays small enough to print.
 describe.each(range(0, LARGEST_SMALL_TREE + 1))('a tree of %i nodes', (length) => {
-  it('every position but the root is the child of exactly one position, so walking from the root by the child functions reaches every position once; a missing child is absent, never rejected', () => {
+  it("the root is no position's child and every other position is the child of exactly one; a missing child is absent, never rejected", () => {
     const outcomes = range(0, length).flatMap((index) => [
       leftChild(index, length),
       rightChild(index, length),
@@ -96,6 +96,18 @@ describe.each(range(0, LARGEST_SMALL_TREE + 1))('a tree of %i nodes', (length) =
 
     expect(children.toSorted((a, b) => a - b)).toEqual(range(1, length));
     expect(outcomes.filter((outcome) => outcome.kind === 'rejected')).toEqual([]);
+  });
+
+  // Each position being someone's child once does not make it reachable: two
+  // positions could swap children and leave a cycle cut off from the root. So
+  // every position is also reached by descent, following the turns the
+  // oracle reads from its level-order number.
+  it('walking down from the root by the child functions reaches every position by the turns that name it', () => {
+    // One expectation per position, as for the climb below.
+    expect.assertions(length);
+    for (const index of range(0, length)) {
+      expect(descendTo(index, length), `descent to ${String(index)}`).toBe(index);
+    }
   });
 
   it('climbing by the parent function from every position passes through its ancestors and ends at the root', () => {
