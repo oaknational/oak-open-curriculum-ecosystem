@@ -828,6 +828,39 @@ importers:
         specifier: ^4.4.3
         version: 4.6.7
 
+  packages/core/binary-tree-indices:
+    devDependencies:
+      '@oaknational/eslint-plugin-standards':
+        specifier: workspace:*
+        version: link:../oak-eslint
+      '@oaknational/workspace-config':
+        specifier: workspace:*
+        version: link:../workspace-config
+      '@stryker-mutator/api':
+        specifier: ^10.1.1
+        version: 10.1.1
+      '@types/node':
+        specifier: ^24.13.3
+        version: 24.19.4
+      eslint:
+        specifier: ^10.8.1
+        version: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
+      globals:
+        specifier: ^17.9.0
+        version: 17.15.0
+      tsup:
+        specifier: ^9.0.0
+        version: 9.0.0(jiti@2.7.0)(postcss@8.5.34)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 8.73.0
+        version: 8.73.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      vitest:
+        specifier: ^5.0.5
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.4)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
   packages/core/build-metadata:
     dependencies:
       '@oaknational/env':
@@ -6904,6 +6937,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 

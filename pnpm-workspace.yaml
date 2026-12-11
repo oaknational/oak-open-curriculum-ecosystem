@@ -7,6 +7,7 @@ packages:
   - demos/oak-curriculum-hub
   # Demo: one-page design-system showcase (plain-CSS kit consumption).
   - demos/oak-design-showcase
+  - packages/core/binary-tree-indices
   - packages/core/oak-eslint
   - packages/core/observability
   - packages/core/openapi-zod-client-adapter

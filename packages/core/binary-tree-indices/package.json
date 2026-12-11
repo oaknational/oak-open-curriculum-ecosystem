@@ -1,0 +1,67 @@
+{
+  "name": "@oaknational/binary-tree-indices",
+  "version": "0.0.0-development",
+  "private": true,
+  "workspaceClass": "capability-foundations",
+  "description": "Exact parent and child index relations of a binary tree held in an array, over every length from 0 to 2^32 - 1",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "src/**/*",
+    "!**/*.test.ts"
+  ],
+  "scripts": {
+    "build": "tsup && tsc --emitDeclarationOnly --project tsconfig.build.json",
+    "clean": "rm -rf dist .turbo",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "type-check": "tsc -p tsconfig.lint.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts && pnpm run smoke:packed",
+    "test:exhaustion": "vitest run --config vitest.exhaustion.config.ts",
+    "smoke:packed": "node smoke-tests/packed-consumer.smoke.ts",
+    "seeded-faults": "node scripts/seeded-faults.ts",
+    "mutate": "stryker run"
+  },
+  "devDependencies": {
+    "@oaknational/eslint-plugin-standards": "workspace:*",
+    "@oaknational/workspace-config": "workspace:*",
+    "@stryker-mutator/api": "^10.1.1",
+    "@types/node": "^24.13.3",
+    "eslint": "^10.8.1",
+    "globals": "^17.9.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "^5.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oaknational/oak-open-curriculum-ecosystem.git",
+    "directory": "packages/core/binary-tree-indices"
+  },
+  "bugs": {
+    "url": "https://github.com/oaknational/oak-open-curriculum-ecosystem/issues"
+  },
+  "homepage": "https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/main/packages/core/binary-tree-indices#readme",
+  "keywords": [
+    "binary-tree",
+    "heap",
+    "array-indices"
+  ],
+  "author": {
+    "name": "Oak National Academy",
+    "email": "help@thenational.academy",
+    "url": "https://www.thenational.academy"
+  },
+  "license": "MIT"
+}
