@@ -249,7 +249,9 @@ erased type-only responsibility instead needs its complete type/misuse
 evidence; there is no invented runtime population. Reuse unchanged dependency
 evidence and add the composition's own interaction evidence.
 
-All tests and test helpers remain free of I/O. Compiler,
+All tests run by the test runner, and their helpers, remain free of I/O; a
+smoke check is a test of broad user behaviour, bounded as a script by
+`validation-strategy.md` §Validators. Compiler,
 packaging and environment profiling records retain their actual acquisition
 conditions; an I/O test cannot be disguised as a script. Source inspection
 can expose violations but is not itself exhaustive no-I/O enforcement.

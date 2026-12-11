@@ -142,9 +142,10 @@ closed within the selected source profile. Positive and negative controls establ
 that allowed use works and forbidden imports/exposure fail. File counts and a
 successful entry-point load do not establish these boundaries.
 
-Tests and every helper they import perform no I/O. Pure laws and compositions use
-deterministic in-process evidence. Provider, native-loading and packed-artifact
-observations use the repository's appropriate validation surfaces, with their real
+Tests run by the test runner, and every helper they import, perform no I/O. Pure laws
+and compositions use deterministic in-process evidence. Provider and native-loading
+observations use the repository's appropriate validation surfaces, and packed-artifact
+behaviour its smoke checks, with their real
 scope declared; relabelling an I/O test does not satisfy the invariant. Missing
 provider evidence leaves the corresponding service claim open.
 

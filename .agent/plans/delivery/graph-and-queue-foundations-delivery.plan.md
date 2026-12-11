@@ -134,8 +134,9 @@ the wider CF catalogue and unrelated graph families do not automatically block i
    heap preserves occurrences and valid state over its full supported histories.
    Proof: `repo-safe` — composition review, independent occurrence-model traces and
    a compatible lower-implementation substitution through public surfaces.
-4. Tests and imported helpers perform no I/O; provider/runtime observations use
-   their appropriate validation surfaces with explicit scope. Proof: `repo-safe` —
+4. Tests run by the test runner, and their imported helpers, perform no I/O;
+   provider/runtime observations use their appropriate validation surfaces, and
+   packed-form behaviour its smoke checks, with explicit scope. Proof: `repo-safe` —
    classified-source and dependency/exposure checks plus the relevant evidence.
 5. Status claims in the register and documentation match exact implementation,
    contract and evidence revisions. Proof: `repo-safe` — recomputed qualification
