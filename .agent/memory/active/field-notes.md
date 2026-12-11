@@ -1160,7 +1160,7 @@ cross-session messages, the owner away for the evening. Pull requests: 1228 (sta
 
 ### The owner's ruling on the coordination branch, 2026-12-11
 
-The owner, at 21:53 UK by the session transcript, verbatim: "The primary checkout stays on
+The owner, at 21:47 UK when he sent it (the transcript's queue line), verbatim: "The primary checkout stays on
 main and is kept up to date, the coordination branch can sit in a coordination worktree". On
 this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
 worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
@@ -1199,7 +1199,7 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   lane. Opening the draft then needs a limit only the owner can relax. The guard could skip the
   lane count when the head being opened is a `coordination/` branch.
 - **Practice-tool feedback for merge-bot: `push` writes only under HEAD's own branch name.** With
-  the coordination branch checked out in a coordination worktree (the owner's ruling of 21:53),
+  the coordination branch checked out in a coordination worktree (the owner's ruling of 21:47),
   the bot cannot push a records commit made in another worktree to it. The coordinator seat
   fast-forwarded the coordination worktree and pushed from there.
 - **A plain `cd` moved the session's working directory into another repository a sixth time**;
@@ -1225,7 +1225,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   `start-right` (1 ask, 2 reads, 2 shell), `coordination-fold` (1 shell, the cut).
 - **Times of the owner's words were estimated, not read.** Records written that evening gave the
   owner's words times up to an hour late ("about 22:55" for a word given at 21:55). The session
-  transcript's timestamps are the clock: a word's time is read there, never from the seat's
+  transcript is the clock: a word's time is when the owner sent it, which for a message sent
+  while the seat was mid-turn is its queue line ("enqueue"), not its delivery; never the seat's
   sense of the hour. A correction made from the transcript also missed one time on a branch cut
   before it; the search for estimated times runs again on every open branch.
 - **A single-line measure of skill descriptions missed a folded one.** Measured against the
@@ -1262,7 +1263,7 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
     `free-play` and `concept-exploration` were read in full by shell after a `cd` into
     `.agent/skills/cognition/`, with relative paths, and `plan` was read before the compaction.
     Practice-tool feedback: the harvest counts no shell read made by a relative path.
-- **The owner on shortening skill descriptions, 2026-12-11, 22:42 UK, verbatim:** "Be careful with
+- **The owner on shortening skill descriptions, 2026-12-11, 22:33 to 22:35 UK, verbatim:** "Be careful with
   shortening skill descriptions, ask what the function of a skill description is, what is the
   value, for whom, when. What is the skill description audience and when do they care? In what
   circumstances". Said when two descriptions were measured over B4's 250 characters
