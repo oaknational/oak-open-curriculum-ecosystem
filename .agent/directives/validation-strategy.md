@@ -35,7 +35,8 @@ suites in this repository produce real experience to write from.
   reproducible; unit of truth is the assertion. An in-process test uses no IO
   other than stdio; an out-of-process test (an E2E check) runs against a test
   instance of one of our systems and may. [testing-strategy.md](testing-strategy.md)
-  defines both tiers, and the smoke checks beside them, which are validators.
+  defines both tiers, and the smoke checks beside them, tests of broad user
+  behaviour run as scripts.
   Mutation checks (§Prove the guard bites, below) are the meta-quality layer that
   makes test coverage meaningful.
 - **Evaluate** — _probabilistic_. Measures the value and reliability of a
@@ -241,7 +242,8 @@ canonical run order lives in the
    you should do_; static analysis detects _what you forgot to clean up_.
 5. **Testing and checks** — the in-process suites prove product behaviour with
    no IO other than stdio; the out-of-process E2E tests prove a test instance of
-   the running system; the smoke checks are validators of its shipped form.
+   the running system; the smoke checks prove its shipped form's behaviour as
+  broad user-interface interactions.
 6. **Mutation checks** (§Prove the guard bites) — test-suite effectiveness: proves
    tests detect real faults, not merely exercise code paths.
 7. **Build** — every derived surface compiles from its one authority.

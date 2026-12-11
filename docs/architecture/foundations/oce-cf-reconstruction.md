@@ -185,9 +185,7 @@ geometry, with an explicit stop at any unestablished assurance or enforcement
 requirement. Its consumer is the subsequent repair author; its accountable role
 is the CF capability maintainer, with a separate contract/assurance reviewer.
 Stage 0a binds the stage 0 assurance regime §4 states and declares its trusted
-semantics (the compiler and runtime), tooling and correspondence; a
-machine-checked proof system is adopted only by an explicit decision naming the
-obligations it discharges. Stage 0c (owner agreement 2026-12-10) tests whether
+semantics (the compiler and runtime), tooling and correspondence. Stage 0c (owner agreement 2026-12-10) tests whether
 the regime reaches a unit with state and effects. Qualified geometry
 is the value outcome, not a filled register. Later stages are deliberately
 separate bounded increments.
@@ -224,13 +222,12 @@ view is derived from applicable evidence, never a manually enduring Boolean.
 
 Required evidence covers definition adequacy, mathematical validity and
 production correspondence separately. State exact propositions, representation
-relations, actual source, guards, error paths, trusted transformations and
-which proof steps are machine-checked or reviewed. For a Qualified claim, tests,
-source hashes, schema-valid records and an agreeing reviewer do not substitute
-for the required proof unless the owner, before stage 1 qualification, rules
-that the [stage 0 assurance regime](#stage-0-assurance-regime) below
-discharges it. Stage 0 units claim no qualification and meet stage 0's
-assurance bar by that regime. A trusted compiler/runtime remains an explicit
+relations, actual source, guards, error paths and trusted transformations.
+Proof, at every stage, means comprehensive tests and other automated checks
+(owner ruling 2026-12-11); a Qualified claim rests on that proof, and source hashes,
+schema-valid records and an agreeing reviewer do not stand in for it. Stage 0
+units claim no qualification and meet stage 0's assurance bar by the
+[stage 0 assurance regime](#stage-0-assurance-regime) below. A trusted compiler/runtime remains an explicit
 premise.
 
 Use an independent occurrence-list/history oracle for the heap, preserving
@@ -252,7 +249,7 @@ erased type-only responsibility instead needs its complete type/misuse
 evidence; there is no invented runtime population. Reuse unchanged dependency
 evidence and add the composition's own interaction evidence.
 
-All tests and test helpers remain free of I/O. Compiler, proof-checker,
+All tests and test helpers remain free of I/O. Compiler,
 packaging and environment profiling records retain their actual acquisition
 conditions; an I/O test cannot be disguised as a script. Source inspection
 can expose violations but is not itself exhaustive no-I/O enforcement.
@@ -321,9 +318,7 @@ following.
 
 The tests exercise the production source and the packed form themselves, so
 production correspondence is direct; the compiler and runtime remain trusted
-premises. A machine-checked proof route remains the long-term aim. Adopting
-one is an explicit decision that names the obligations it discharges and
-reopens the affected evidence.
+premises.
 
 ## 5. Exhaustive architectural-boundary implementation contract
 

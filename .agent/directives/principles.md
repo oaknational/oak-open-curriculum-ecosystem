@@ -826,10 +826,10 @@ Universal testing principles:
   ([testing-strategy.md](testing-strategy.md) §Philosophy;
   [validation-strategy.md](validation-strategy.md));
 - E2E checks prove running-system behaviour, as out-of-process tests;
-- smoke checks prove the built artefact is viable in its shipped form (invoked as
-  production invokes it, no loaders), as validators reachable from a CI-gated
-  task; every built binary carries at least one — new ones at landing, the
-  pre-existing gap as recorded debt;
+- smoke checks prove the built artefact's behaviour in its shipped form (invoked
+  as production invokes it, no loaders) as broad user-interface interactions, run
+  as scripts reachable from a CI-gated task; every built binary carries at least
+  one — new ones at landing, the pre-existing gap as recorded debt;
 - tests must never read or mutate `process.env`, global objects, module cache,
   ambient env files, or `process.cwd()`; a validation check's composition root
   may read ambient env and inject it;

@@ -26,7 +26,7 @@ qualification, publication or retention criterion.
 
 Finish the selected scope permanently: later functionality has a new contract or
 profile; a defect reopens the affected claim. Preserve valid evidence for unchanged
-lower contracts. The initial investment includes definition, proof correspondence,
+lower contracts. The initial investment includes definition, production correspondence,
 implementation, exhaustive interface evidence, mutation, performance and docs.
 Savings over the lifetime of the system remain an empirical hypothesis.
 
@@ -128,9 +128,10 @@ and [TypeScript compiler options](https://www.typescriptlang.org/tsconfig/).
 
 Bind the selected contract/profile first, then demonstrate the minimum executable
 assurance and enforcement connection for geometry; for now stage 0 meets that by the
-[stage 0 assurance regime](oce-cf-reconstruction.md#stage-0-assurance-regime). A
-model-only proof does not qualify production arithmetic. Reuse existing instruments; the first build does not require
-a general proof platform.
+[stage 0 assurance regime](oce-cf-reconstruction.md#stage-0-assurance-regime). Proof
+means comprehensive tests and other automated checks at every stage, as the
+[CF reconstruction account's §4](oce-cf-reconstruction.md#4-qualification-and-the-real-public-form)
+records. Reuse existing instruments.
 
 Automatic blocking checks cover all governed entities, source and emitted surfaces:
 capabilities, grades, roles, layers, packages, public values/types, tooling and
