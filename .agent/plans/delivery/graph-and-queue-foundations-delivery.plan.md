@@ -99,7 +99,7 @@ of an already-qualified geometry contract.
 
 For now, the units stage 0 builds meet stage 0's assurance bar by the
 [stage 0 assurance regime](../../../docs/architecture/foundations/oce-cf-reconstruction.md#stage-0-assurance-regime), which applies the owner's ruling of 2026-12-10 (quoted
-there); a machine-checked proof route remains the long-term aim. Stage 0's construction
+there). Stage 0's construction
 homes are `packages/core/binary-tree-indices` (0b) and `packages/core/event-log-append`
 (0c), and stage 0 claims no qualification. Stage 0c (owner agreement 2026-12-10) tests
 whether the regime reaches a unit with state and effects.
@@ -134,8 +134,9 @@ the wider CF catalogue and unrelated graph families do not automatically block i
    heap preserves occurrences and valid state over its full supported histories.
    Proof: `repo-safe` — composition review, independent occurrence-model traces and
    a compatible lower-implementation substitution through public surfaces.
-4. Tests and imported helpers perform no I/O; provider/runtime observations use
-   their appropriate validation surfaces with explicit scope. Proof: `repo-safe` —
+4. Tests run by the test runner, and their imported helpers, perform no I/O;
+   provider/runtime observations use their appropriate validation surfaces, and
+   packed-form behaviour its smoke checks, with explicit scope. Proof: `repo-safe` —
    classified-source and dependency/exposure checks plus the relevant evidence.
 5. Status claims in the register and documentation match exact implementation,
    contract and evidence revisions. Proof: `repo-safe` — recomputed qualification
@@ -155,8 +156,8 @@ The smallest missing instrument must serve a named geometry obligation.
   demonstrates its connection to actual operations, including supported rejection
   paths. For stage 0 units the tests exercise the production source and the packed
   form, so correspondence is direct, and a hash or a test name alone establishes no
-  law. What discharges the proof obligation at qualification is the owner's decision
-  before stage 1, as the CF reconstruction account's §4 records.
+  law. At qualification, as at every stage, proof means comprehensive tests and other
+  automated checks, as the CF reconstruction account's §4 records.
 - Boundary evidence binds the full governed source and emitted surface. Extend
   existing `validate-boundaries` mechanisms only as required by that profile;
   lawful and forbidden fixtures discriminate enforcement but do not replace
@@ -246,9 +247,8 @@ assurance or enforcement obligation before qualification.
    the supported behavioural examples using shared OCE machinery; the
    misuse register as a README section (bar item 2); type tests for the contract
    (bar item 3); a mutation run with every surviving mutant dispositioned. Proof:
-   every law, supported outcome and implementation obligation maps to its exact
-   proof or executable evidence; the production-correspondence route covers the
-   complete qualified scope. Record the full mutation
+   every law, supported outcome and implementation obligation maps to the tests and
+   automated checks that prove it, across the complete qualified scope. Record the full mutation
    campaign with resolved dispositions, verified examples and static/native/packed
    receipts. A test name or a green score cannot substitute for a missing obligation.
 4. **Admission** (stage 2). FiniteNumberAdmission and BoundedCountAdmission as
@@ -273,11 +273,10 @@ assurance or enforcement obligation before qualification.
    zeros equivalent; the comparison defines a total order on those equivalence
    classes (a total preorder on raw representations, not antisymmetry under
    `Object.is`). State reflexivity, transitivity, totality and antisymmetry modulo
-   that equivalence. The selected proof route establishes those laws over the
-   complete declared domain with production correspondence. Property tests over
-   signed zeros and extreme magnitudes are supporting observations, not universal
-   proof; a negative fixture comparing `Number.MAX_VALUE` and its negation
-   distinguishes an overflow-prone subtraction implementation.
+   that equivalence. Comprehensive tests against the production source prove those
+   laws, property tests over signed zeros and extreme magnitudes among them; a
+   negative fixture comparing `Number.MAX_VALUE` and its negation distinguishes an
+   overflow-prone subtraction implementation.
 7. **Append-leaf repair** (stage 4). Compose the public geometry, storage and
    order contracts to restore order after one appended leaf, preserving
    occurrences and terminating. Proof: the composition test imports only the
@@ -346,8 +345,8 @@ its affected mappings, not a prerequisite for completing this heap delivery.
 
 ## Plan-body first-principles check
 
-- **Shape.** Complete owned laws and histories are the value. Proof, tests,
-  fault sensitivity, static boundaries and consumed-form evidence have distinct
+- **Shape.** Complete owned laws and histories are the value. Tests, fault
+  sensitivity, static boundaries and consumed-form evidence have distinct
   warrants; no single green instrument establishes all obligations.
 - **Landing path.** Stage 0a binds a responsibility-owned home and actual workspace
   discovery under ADR-233. Existing scripts are reuse candidates, not a claim

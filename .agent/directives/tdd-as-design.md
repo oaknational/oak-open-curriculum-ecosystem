@@ -181,7 +181,8 @@ refactoring. They should be deleted or rewritten as descriptions.
 - `principles.md` §Code Quality — TDD is named there as a non-negotiable;
   this directive is the foundational definition that "TDD" expands to.
 - `testing-strategy.md` — defines the taxonomy (unit and integration
-  tests; E2E and smoke as validation checks); this directive defines *why* tests
+  tests; E2E checks as out-of-process tests; smoke checks as tests of
+  broad user behaviour, run as scripts); this directive defines *why* tests
   exist and *how* they relate to product code. The two are
   complementary; in cases of conflict, this directive's
   foundational definition is authoritative on intent and the

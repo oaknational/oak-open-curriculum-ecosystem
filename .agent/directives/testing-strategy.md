@@ -69,7 +69,9 @@ would falsify the guard, prove the test bites) is in
   done. A validation script exists only for a check that cannot be a test; it
   runs the built artefact, alters no code (no repair mode, formatter write,
   install or build) and is counted; a smoke that alters code is misfiled and
-  comes out. Every CI task runs through Turbo with declared inputs, and each
+  comes out. The IO and process bans bind tests run by the test runner; a
+  smoke check is a test of broad user behaviour, bounded as a script by
+  [validation-strategy.md](validation-strategy.md) §Validators. Every CI task runs through Turbo with declared inputs, and each
   gate run records its total and per-task time before a cure is chosen.
 - Prefer pure functions and unit tests
 - Always use TDD at ALL levels (unit and integration tests; an E2E check is
@@ -445,8 +447,9 @@ in-process test run. An **E2E check is an out-of-process test**: it runs
 under the test runner against a test instance of one of our systems
 (owner, 2026-11-01: if it uses Vitest, it is a test), is held to every
 standard an in-process test is, and uses fakes where they are the better
-instrument. A **smoke check is a validator**: a script with its own
-minimal self-proof, reachable from a CI-gated task
+instrument. A **smoke check is a test of broad user behaviour run as a
+script**: it has its own minimal self-proof, is reachable from a CI-gated
+task and is never run by the test runner
 ([validation-strategy.md](validation-strategy.md)). Both are slower and
 less specific in the causes of issues than in-process tests, and cast a
 wider net. The scope words stay, because the questions they name stay:
@@ -469,12 +472,14 @@ wider net. The scope words stay, because the questions they name stay:
   in the test process is an integration test under the wrong name
   (`test-immediate-fails` item 20), whatever its suffix or directory.
 
-- **Smoke check**: proves the SHIPPED FORM of a system is viable — the
-  built artefact, invoked exactly as production invokes it (plain
-  `node dist/...`, the installed binary, the deployed URL), never
-  source through a test-runner loader. Minimum behaviour scope,
-  maximum execution-surface fidelity. A smoke check is a validator,
-  never a test. Full definition, the per-artefact-class minimum
+- **Smoke check**: proves the behaviour of a system's SHIPPED FORM, as
+  broad user-interface interactions — the built artefact, invoked
+  exactly as production invokes it (plain `node dist/...`, the
+  installed binary, the deployed URL), never source through a
+  test-runner loader. Broad user-interface behaviour, maximum
+  execution-surface fidelity. A smoke check is a test of broad user
+  behaviour, run as a CI-run script under plain `node`, never by the
+  test runner. Full definition, the per-artefact-class minimum
   truth-sets, and the new-binary requirement:
   [§Smoke Checks — Artefact Viability](#smoke-checks--artefact-viability).
 
@@ -551,10 +556,11 @@ infrastructure.
 
 ### Smoke Checks — Artefact Viability
 
-Smoke checks are validators, never tests: they are scripts, run by a
-CI-gated task and never by the test runner, and they prove the shipped
-artefact's form rather than a system's behaviour. The files and
-directories still named "smoke tests" are history. As validators they start the fewest
+Smoke checks are tests of broad user behaviour, run as scripts by a
+CI-gated task and never by the test runner: they prove the shipped
+artefact's behaviour as broad user-interface interactions (owner ruling
+2026-12-11, verbatim: "smoke tests are allowed to define that as
+behaviour as broad user interface interactions"). As scripts they start the fewest
 processes, never alter the code and never build: a smoke reads the artefact
 a separate step built ([validation-strategy.md](validation-strategy.md)
 §Validators).
@@ -568,7 +574,7 @@ surface fidelity. An E2E check MAY boot the built artefact (OCE's CLI contract E
 its built binary), but
 that coverage is incidental to its scope classification.
 Smoke checks own the surface axis and make artefact fidelity MANDATORY:
-minimum behaviour scope, maximum surface fidelity. Defects that exist
+broad user-interface behaviour, maximum surface fidelity. Defects that exist
 only in the built form — extensionless ESM import specifiers in
 `dist`, lost executable bits, files missing from the build output,
 broken package `exports` maps — evade any suite that happens to run
@@ -586,7 +592,8 @@ moment as the difference between the built binary entries a workspace
 emits and the truth-set smokes reachable from its CI-run tasks — and
 it is tracked in the work-management system as a bounded retrofit
 obligation whose contract is stated here self-contained: every existing built
-binary gains its truth-set smoke; the smoke-suffix convention is
+binary gains its truth-set smoke, and an existing smoke that proves form
+without behaviour gains its behaviour step; the smoke-suffix convention is
 unified estate-wide; and pre-doctrine "smoke" suites that are
 scope-axis tests or checks under this definition are reclassified into
 the scope taxonomy with their docs and runner config.
@@ -597,17 +604,20 @@ Minimum truth-sets by artefact class:
   carries its shebang; a cold start under plain `node` (no loader, no
   test runner) resolves the full module graph; `--help` exits 0 with
   usage on stdout; an unknown flag or invalid arguments exit non-zero
-  with guidance on stderr and no stack trace; one trivial happy-path
-  invocation exits 0.
+  with guidance on stderr and no stack trace; what a user does with the
+  command, as broad interactions, exits 0 with the outcomes asserted.
 - **Long-running server**: a cold start from the built artefact
-  reports ready; the health or initialize surface responds; SIGTERM
-  produces a clean exit.
+  reports ready; the health or initialize surface responds; what a
+  user does over its protocol, as broad interactions, returns the
+  asserted outcomes; SIGTERM produces a clean exit.
 - **Published package**: the PACKED form is the shipped form — `pnpm
 pack` (or the registry-equivalent) installed into a clean consumer
   workspace, then imported under plain `node`: every STATIC
   `exports`-map key is imported directly, and every wildcard subpath
   pattern (e.g. `./client/*`) is proven by importing at least one
-  concrete subpath it matches. Importing from the workspace `dist`
+  concrete subpath it matches; then what a consumer does with the
+  package is exercised through those imports, with the outcomes
+  asserted. Importing from the workspace `dist`
   directly proves the build, not the publish: files, permissions, and
   manifest fields can be lost when the tarball is assembled.
 
@@ -617,8 +627,7 @@ Constraints:
   line, a response), never by wall-clock assertions — the
   no-wall-clock rule applies to smoke checks unchanged. Harness
   timeouts are mechanics, not assertions.
-- Smoke files live in the workspace's `smoke-tests/` directory (the
-  name is history), and each MUST be reachable from a script that a
+- Smoke files live in the workspace's `smoke-tests/` directory, and each MUST be reachable from a script that a
   CI-gated task runs (a local-only smoke check re-opens the exact gap
   this section closes).
   The check↔CI parity validator keeps the aggregate honest; wiring
@@ -630,10 +639,10 @@ Constraints:
   retrofit obligation above) converges; adopting it workspace-by-
   workspace is done by changing the runner glob and the files in one
   landing, never by authoring a file the current glob cannot see.
-- Smoke checks exercise the artefact boundary, not features: feature
-  behaviour belongs to the scope axis (unit/integration/E2E). A smoke
-  check that grows feature assertions is misfiled — move the assertions
-  down the taxonomy.
+- Smoke checks exercise broad user-interface behaviour through the
+  artefact boundary; detailed feature behaviour and every law stay on
+  the scope axis (unit/integration/E2E), and a smoke check that grows
+  detailed assertions moves them down the taxonomy.
 
 ### Design Approaches
 
