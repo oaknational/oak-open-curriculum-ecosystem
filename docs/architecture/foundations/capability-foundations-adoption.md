@@ -127,8 +127,9 @@ and [TypeScript compiler options](https://www.typescriptlang.org/tsconfig/).
 ## Proof and architectural enforcement
 
 Bind the selected contract/profile first, then demonstrate the minimum executable
-proof and enforcement connection for geometry. A model-only proof does not qualify
-production arithmetic. Reuse existing instruments; the first build does not require
+assurance and enforcement connection for geometry; for now stage 0 meets that by the
+[stage 0 assurance regime](oce-cf-reconstruction.md#stage-0-assurance-regime). A
+model-only proof does not qualify production arithmetic. Reuse existing instruments; the first build does not require
 a general proof platform.
 
 Automatic blocking checks cover all governed entities, source and emitted surfaces:

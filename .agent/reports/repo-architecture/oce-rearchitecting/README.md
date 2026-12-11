@@ -137,8 +137,8 @@ source/artefact identity. Software assurance can measure behaviour, complexity o
 resource bounds where the contract requires it; it cannot be repurposed into
 team timing, throughput, roster or workload studies.
 
-The first **construction** tranche, following those bindings, is stage 0b through
-qualified geometry. Design-tranche completion is not a geometry qualification.
+The first **construction** tranche, following those bindings, is stage 0b (with
+stage 0c beside it) through qualified geometry. Design-tranche completion is not a geometry qualification.
 The first explicit current-core construction is
 [honest object-key/entry access](../../../plans/delivery/oce-core-value-reconstruction.plan.md).
 The remaining ten-workspace responsibilities have these native receivers; a
@@ -173,7 +173,7 @@ blocks the specified action, not the already authorised documentary commission.
 
 | Decision | Proposed direction / alternatives to resolve | Responsible role and home | Blocks |
 | --- | --- | --- | --- |
-| D01 First CF grade/outcome and production proof | Finite geometry contract; canonical Result means composition, not Primitive. Select finite formal/reviewed proof with exact production correspondence rather than call sampled tests proof | CF and repository contract owners; `oce-cf-assurance-binding` and existing first-delivery stage 0a | First construction binding/qualification |
+| D01 First CF grade/outcome and production proof | Finite geometry contract; canonical Result means composition, not Primitive. Select finite formal/reviewed proof with exact production correspondence rather than call sampled tests proof. For stage 0, the owner ruled on 2026-12-10 for the [stage 0 assurance regime](../../../../docs/architecture/foundations/oce-cf-reconstruction.md#stage-0-assurance-regime) | CF and repository contract owners; `oce-cf-assurance-binding` and existing first-delivery stage 0a | First construction binding/qualification |
 | D02 CF source/exposure/consumed-form instruments | Complete reconciled source and emitted closure, exhaustive finite policy and negative probes; choose smallest real instrument serving the first unit | Foundation/tooling owner; workspace-shape supplies class controls, first-delivery stage 0b supplies complete dependency/exposure and consumed-form instruments | Affected qualified claim; not contract authoring |
 | D03 N01–N12 definite CF proposals | Preserve exact itemised dispositions in CF reconstruction; adopt each only under its source authority. No blanket adoption of the research addendum | CF architecture owner; binding node for needed first-unit items, later bounded CF nodes for the remainder | Only work relying on an unaccepted proposal |
 | D04 Public package responsibilities and profile format | Small typed product-specific contract families first; bounded composition only when required. Physical package/location follows cohesive guarantee and closure | Capability/instance contract owners; `oce-reusable-core-contracts` | Configured slice, final package set |
