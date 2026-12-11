@@ -65,15 +65,19 @@ on a pull request runs under the Monitor tool, never a shell sleep loop (the own
 
 Put these four points to the owner before anything else in this section.
 
-1. **The merge tool's quiet window.** `merge-bot merge` holds every merge for ten minutes after
-   the last push on a fixed timer; it does not read whether a review is running. On pull
+1. **The merge tool's quiet window.** `merge-bot merge` reads review activity: it waits while a
+   review run is live and refuses when it cannot read the runs
+   (`agent-tools/src/merge-bot/merge-no-review.ts`, `agent-tools/src/pr-watch/live-run-verdict.ts`).
+   Separately, it holds a merge with no review for one quiet window of ten minutes after the
+   pull request was last marked ready or its checks went green, on a fixed timer that finding no
+   live run does not end. On pull
    request 1224 (2026-12-11) every check was green, no thread was open, no review was running
    and the owner had approved, and the door still held. The owner's words that day: "there is
    no good reason not to merge, no reviews are running and that can and must be measured from
    the page"; "waiting for the sake of waiting is literally a waste of time"; "we just said
    that the timer is a bad mechanism, stop waiting on it"; and, of noting the defect again,
-   "it's been added many times". The cure is a change to the merge tool (read review activity
-   on the head instead of a timer), one bounded pull request. The next session puts it to the
+   "it's been added many times". The cure is a change to the merge tool (replace the residual
+   timer with the review activity it already measures), one bounded pull request. The next session puts it to the
    owner to do or decline; it is not to be noted again. Who will do it: nobody yet.
 2. **Check the reason for a blocked merge.** The owner also said that day: "merging is blocked
    for a reason, check the reason, always check the reason". A seat that sees a blocked merge
