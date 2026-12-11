@@ -13,7 +13,7 @@ const SCRIPTS = {
   'format-check:root': 'pnpm agent-tools:repo-check prettier-tracked',
   lint: 'turbo run lint',
   knip: 'knip',
-  depcruise: 'depcruise agent-tools tooling jcdotnet',
+  depcruise: 'depcruise agent-tools tooling demos',
 };
 
 const CHECK_ECHO = `$ ${SCRIPTS.check}`;
@@ -36,7 +36,7 @@ describe('readCheckLegs', () => {
       },
       { name: 'lint', startLine: '$ turbo run lint', turboTasks: ['lint'] },
       { name: 'knip', startLine: '$ knip', turboTasks: [] },
-      { name: 'depcruise', startLine: '$ depcruise agent-tools tooling jcdotnet', turboTasks: [] },
+      { name: 'depcruise', startLine: '$ depcruise agent-tools tooling demos', turboTasks: [] },
     ]);
   });
 
@@ -106,7 +106,7 @@ describe('startedLegs', () => {
   });
 
   it('reads start lines from interleaved stdout and stderr, in chain order', () => {
-    const output = ['$ depcruise agent-tools tooling jcdotnet', '$ turbo run lint', '$ knip'].join(
+    const output = ['$ depcruise agent-tools tooling demos', '$ turbo run lint', '$ knip'].join(
       '\n',
     );
 

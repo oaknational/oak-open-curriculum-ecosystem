@@ -45,7 +45,7 @@ ratified first-class. Do not let that frame in the door.
 
 **And visual first** (owner directive, 2026-08-10): every comparison
 against the reference includes a rendered-image pair at the matched
-harness viewport, looked at with eyes — computed-style probes corroborate and
+canonical width, looked at with eyes — computed-style probes corroborate and
 localise but never substitute (the probe-said-match-while-pixels-differed
 incident is recorded in the reference-first rule).
 
@@ -57,11 +57,9 @@ this pipeline's work; this section is its application here):
    thing is the specification, and no amount of reading its source
    substitutes for seeing it.
 2. Capture the reference set with Playwright — full-page and fold, per
-   identity — at the harness viewport (OCE's design decision
-   "measurement happens at canonical widths"; here that is the single fixed
-   viewport the visual-regression harness owns, `HARNESS_VIEWPORT` in
-   `jcdotnet/visual-regression-harness/shared.ts`). Nothing mechanical pins a
-   reference capture to that viewport, so hold it by hand.
+   identity — at the canonical widths (OCE's design decision
+   "measurement happens at canonical widths"). Nothing mechanical pins a
+   reference capture to those widths, so hold it by hand.
 3. Every fidelity claim thereafter cites the captured reference, and the
    reference-vs-rebuild comparison runs from the first buildable slice —
    never only at the end.

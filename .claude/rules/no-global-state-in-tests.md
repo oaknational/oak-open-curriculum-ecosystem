@@ -1,7 +1,6 @@
 ---
 paths:
   - "**/*.test.*"
-  - jcdotnet/e2e/**/*
   - agent-tools/e2e-tests/**/*
   - "**/smoke-tests/**/*"
   - "**/test-helpers/**/*"

@@ -9,7 +9,7 @@ describe('cruiseRootsFromWorkspaceManifest', () => {
       [
         'packages:',
         '  - agent-tools',
-        '  - jcdotnet',
+        '  - demos',
         '  - tooling/*',
         '  # a comment between entries',
         '  - "tooling/result"',
@@ -19,7 +19,7 @@ describe('cruiseRootsFromWorkspaceManifest', () => {
         '',
       ].join('\n'),
     );
-    expect(unwrap(roots)).toStrictEqual(['agent-tools', 'jcdotnet', 'tooling', 'packages']);
+    expect(unwrap(roots)).toStrictEqual(['agent-tools', 'demos', 'tooling', 'packages']);
   });
 
   it('skips a negated entry, which narrows resolution and names no root', () => {

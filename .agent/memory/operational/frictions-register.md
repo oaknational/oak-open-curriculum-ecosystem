@@ -4217,9 +4217,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: a seat's review finding on JC PR 196 (OCE event 0a513742) and the OCE exchange
   seat's acknowledgement (event cc15b5bf), 2026-09-25; config-expert found the OCE half that day.
-- **Surface**: the `no-eslint-disable` rule (JC `tooling/eslint/src/rules/`, OCE
-  `packages/core/oak-eslint/src/rules/`); JC's `jcdotnet/eslint.config.ts`; OCE's `oak-eslint`
-  and workspace-config self-bootstrap configs.
+- **Surface**: the `no-eslint-disable` rule (`packages/core/oak-eslint/src/rules/`); the
+  `oak-eslint` and workspace-config self-bootstrap configs.
 - **Observed**: the rule's pattern matches only `eslint-disable` directives, so an inline
   `/* eslint <rule>: "off" */` comment switches a rule off unreported, and neither estate sets
   `noInlineConfig`. JC's site config composes no test-shape config, so no vitest skip, only or
