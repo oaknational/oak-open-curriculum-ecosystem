@@ -110,13 +110,13 @@ enough that every path is named in a test, every mutant killed or given a
 written disposition, documented where a user reads it, and shown from
 outside. [`EVIDENCE.md`](EVIDENCE.md) quotes the runs.
 
-| Check                                                                                                       | Command                | Where it runs                                 |
-| ----------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------------- |
-| Unit tests (`src/`) and the tree walk (`tests/`)                                                            | `pnpm test`            | `pnpm check`, CI                              |
-| Packed package: a smoke importing every exports key and running the user-level behaviour under plain `node` | `pnpm test:e2e`        | `pnpm check`, CI                              |
-| Lint, with the import boundary; the boundary rule's refusals are pinned in the ESLint plugin's tests        | `pnpm lint`            | `pnpm check`, CI                              |
-| Exhaustion of `parent` over every position (`exhaustion/`)                                                  | `pnpm test:exhaustion` | `pnpm check`, CI (its own turbo task, cached) |
-| Mutation testing                                                                                            | `pnpm mutate`          | by hand; log in `mutation-evidence/`          |
+| Check                                                                                                                                             | Command                | Where it runs                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------------- |
+| Unit tests (`src/`) and the tree walk (`tests/`)                                                                                                  | `pnpm test`            | `pnpm check`, CI                              |
+| Packed package: a smoke importing every exports key and running the user-level behaviour under plain `node`                                       | `pnpm test:e2e`        | `pnpm check`, CI                              |
+| Lint, then `scripts/check-import-boundary.ts`: this workspace's config applies a boundary that refuses forbidden imports to every production file | `pnpm lint`            | `pnpm check`, CI                              |
+| Exhaustion of `parent` over every position (`exhaustion/`)                                                                                        | `pnpm test:exhaustion` | `pnpm check`, CI (its own turbo task, cached) |
+| Mutation testing                                                                                                                                  | `pnpm mutate`          | by hand; log in `mutation-evidence/`          |
 
 Seeded faults were applied once by a throwaway driver and are not a
 standing check; the log of the faults seeded in the source is in

@@ -58,7 +58,9 @@ const config = defineConfigArray(
   {
     // BinaryTreeIndices is a self-contained Primitive: its production source
     // imports only from its own directory. The plugin's integration test pins
-    // that this entry refuses every other import.
+    // that this entry refuses every other import, and
+    // scripts/check-import-boundary.ts, run by `pnpm lint`, proves this config
+    // applies it to every production file.
     files: ['src/**/*.ts'],
     ignores: ['src/**/*.test.ts'],
     rules: selfContainedPrimitiveImportRules,

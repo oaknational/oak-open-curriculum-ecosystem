@@ -154,6 +154,30 @@ package-specifiers-admitted KILLED   Tests  16 failed | 40 passed (56)
 dotdot-admitted             KILLED   Tests  4 failed | 52 passed (56)
 ```
 
+That this workspace is protected by the rule is a standing validator,
+`scripts/check-import-boundary.ts`, which `pnpm lint` runs after ESLint, so
+`pnpm check` and CI reach it. For each production file in `src/` it asks
+ESLint, through the workspace's own `eslint.config.ts`, which
+`no-restricted-imports` entry applies, then runs exactly that entry on
+in-memory fixtures: `node:fs`, `@oaknational/result`, `../outside.js`,
+`./../outside.js` and `./nested/../../outside.js` must be refused and `./outcomes.js` admitted. It starts no process and
+writes nothing:
+
+```text
+$ node scripts/check-import-boundary.ts
+import boundary applied and biting: src/index.ts
+import boundary applied and biting: src/outcomes.ts
+```
+
+Shown to bite, by three mutants of `eslint.config.ts` applied once by a
+throwaway driver and restored:
+
+```text
+entry deleted      CAUGHT  src/index.ts: the import boundary entry is applied
+glob narrowed      CAUGHT  src/outcomes.ts: the import boundary entry is applied
+pattern weakened   CAUGHT  src/index.ts: './../outside.js' is refused
+```
+
 ## 3. Behaviour against the source and against the packed form: not failed
 
 The behavioural test, `tests/tree-walk.integration.test.ts`, runs against
