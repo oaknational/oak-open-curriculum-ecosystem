@@ -1257,3 +1257,15 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
     that favour the seat.
   - `checkpoint`: this entry. No pull request on this estate was touched after the compaction,
     so no review-cost row is owed for it.
+  - The report (`skill-use report --session aeb9d339`) shows `text not read` for five skills the
+    owner named. `metacognition` and `reason` were applied from familiarity, not read: a miss.
+    `free-play` and `concept-exploration` were read in full by shell after a `cd` into
+    `.agent/skills/cognition/`, with relative paths, and `plan` was read before the compaction.
+    Practice-tool feedback: the harvest counts no shell read made by a relative path.
+- **The owner on shortening skill descriptions, 2026-12-11, 22:42 UK, verbatim:** "Be careful with
+  shortening skill descriptions, ask what the function of a skill description is, what is the
+  value, for whom, when. What is the skill description audience and when do they care? In what
+  circumstances". Said when two descriptions were measured over B4's 250 characters
+  (`structured-inquiry` 395, `specification` 400). For the skills work: a description is cut only
+  after those questions are answered for it, and B4 is his number of 2026-12-01, not a reason in
+  itself.
