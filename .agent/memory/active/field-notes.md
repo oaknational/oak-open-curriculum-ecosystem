@@ -1186,6 +1186,26 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   a worktree-isolated session.
 - Wanted and absent: nothing beyond the merge-bot body-edit verb above.
 
+### Later, 2026-12-11 (Ganymede mends Ether, e8dd43, relayed by the coordinator seat)
+
+- **The unharvested Copilot thread on 1228 was right, and the cure was a test.** The child
+  multiset still passes when two indices swap children, which cuts a cycle off the root. A test
+  now reaches every index of every tree up to 1024 nodes by descent, following the turns that
+  name each index. With the swap applied to `leftChild`, the multiset and climb tests passed and
+  the new test failed for every length from 4. The reply and the resolve went through merge-bot.
+- **Practice-tool feedback for merge-bot: the WIP guard counts lanes before it opens a
+  coordination draft.** `pull-request open --branch coordination/2026-12-11-25ccfd --wip-limit 3`
+  refused with three lanes open, though merge-bot's own help says a `coordination/` head is not a
+  lane. Opening the draft then needs a limit only the owner can relax. The guard could skip the
+  lane count when the head being opened is a `coordination/` branch.
+- **Practice-tool feedback for merge-bot: `push` writes only under HEAD's own branch name.** With
+  the coordination branch checked out in a coordination worktree (the owner's ruling of 21:53),
+  the bot cannot push a records commit made in another worktree to it. The coordinator seat
+  fast-forwarded the coordination worktree and pushed from there.
+- **A plain `cd` moved the session's working directory into another repository a sixth time**;
+  git isolation and `EnterWorktree` then both refused the OCE worktrees until the session moved
+  back into its own worktree.
+
 ### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), in its words
 
 - **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
