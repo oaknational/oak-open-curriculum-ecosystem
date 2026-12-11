@@ -226,9 +226,9 @@ Required evidence covers definition adequacy, mathematical validity and
 production correspondence separately. State exact propositions, representation
 relations, actual source, guards, error paths, trusted transformations and
 which proof steps are machine-checked or reviewed. For a Qualified claim, tests,
-source hashes, schema-valid records and an agreeing reviewer cannot substitute
-for the required proof; the owner decides, before stage 1 qualification,
-whether the [stage 0 assurance regime](#stage-0-assurance-regime) below
+source hashes, schema-valid records and an agreeing reviewer do not substitute
+for the required proof unless the owner, before stage 1 qualification, rules
+that the [stage 0 assurance regime](#stage-0-assurance-regime) below
 discharges it. Stage 0 units claim no qualification and meet stage 0's
 assurance bar by that regime. A trusted compiler/runtime remains an explicit
 premise.

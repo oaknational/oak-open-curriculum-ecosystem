@@ -137,8 +137,8 @@ source/artefact identity. Software assurance can measure behaviour, complexity o
 resource bounds where the contract requires it; it cannot be repurposed into
 team timing, throughput, roster or workload studies.
 
-The first **construction** tranche, following those bindings, is stage 0b through
-qualified geometry. Design-tranche completion is not a geometry qualification.
+The first **construction** tranche, following those bindings, is stage 0b (with
+stage 0c beside it) through qualified geometry. Design-tranche completion is not a geometry qualification.
 The first explicit current-core construction is
 [honest object-key/entry access](../../../plans/delivery/oce-core-value-reconstruction.plan.md).
 The remaining ten-workspace responsibilities have these native receivers; a
