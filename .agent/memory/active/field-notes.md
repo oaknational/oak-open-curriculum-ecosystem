@@ -1359,13 +1359,14 @@ coordinator's, relayed, unless an entry says it is the implementer's.
 
 ### The implementer's own observations
 
-- **A resume gave the session a new id, and the derived name changed with it.** The seat
-  opened as session `ad1d8029` and registered as Buzzard spins Headwind (ad1d80); a resume at
-  11:06Z gave the record id `7057fd9c`, from which `agent-identity` derives another name. The
-  seat kept its opening name. One instance: a seat's records use the identity it registered at
-  its open, and its skill-use report needs every record id the seat ran under.
-- **Practice-tool feedback for `skill-use report`:** `--session` takes one id, so a seat that
-  resumed is reported in parts (here two runs, one per record). Accepting several ids, or
+- **A fork of the session gave it a new id, and the derived name changed with it.** The seat
+  opened as session `ad1d8029` and registered as Buzzard spins Headwind (ad1d80); at 11:06Z the
+  session continued in a new record, `7057fd9c` (the identity hook ran as
+  `SessionStart:fork`), from which `agent-identity` derives another name. The seat kept its
+  opening name. One instance: a seat's records use the identity it registered at its open, and
+  its skill-use report needs every record id the seat ran under.
+- **Practice-tool feedback for `skill-use report`:** `--session` takes one id, so a seat whose
+  session forked is reported in parts (here two runs, one per record). Accepting several ids, or
   following a resume's link between records, would report the seat whole.
 - **An empty search was not trusted, and was wrong.** The first duplicate search over the
   estate returned nothing because zsh does not word-split an unquoted variable holding paths
@@ -1381,9 +1382,9 @@ each, four sub-agent reads in the second); `checkpoint` 2 shell, 8 sub-agent;
 `coordination-fold` 2 sub-agent; `field-notes` 2 sub-agent; no count under `text not read`. The
 sub-agent columns include the implementer's own reads made writing this entry.
 
-- `skill:checkpoint` changed: the seat ran its own loss scan and briefed the programme's
-  writing, searching, commit and passes to an implementer, as its rules require; this entry is
-  the result.
+- `skill:checkpoint` changed (written from the seat's brief, not from its memory): the seat
+  briefed the programme's searching, writing, commit and passes to an implementer, as its rules
+  require, with its loss-scan candidates in the brief; this entry is the result.
 - Candidate, wanted and absent: a close for a seat whose rules bar it from implementing, for a
   session whose work spanned several repositories. `start-right` `references/closeout.md` has no
   row for a seat that briefs its checkpoint out, and `session-handoff` 6e.2 says the loss scan
@@ -1391,3 +1392,23 @@ sub-agent columns include the implementer's own reads made writing this entry.
   its candidates in the brief; the implementer searches the estate, writes, commits and runs
   the passes over what it wrote. The formation letter stays with the context-holder, since the
   implementer holds none of the session's story.
+
+### Metaloss passes and the fixed point
+
+- **Bounds.** The loss scan was the closing seat's, run from its own context; the implementer's
+  passes covered only the candidates in the brief and the text the implementer wrote, and
+  cannot see what the brief left out. The duplicate search was by wording, so a lesson recorded
+  here in other words may have been missed.
+- **Dropped candidates.** The owner's times read from the queue's enqueue line: recorded on
+  2026-12-11 above. The permission-layer refusals (an amend of a pushed commit, a forced branch
+  delete, a non-interactive reword of a merge message): mostly recorded, in the
+  permission-denial bullet of `patterns/harness-shell-and-commit-edge-cases.md` and the
+  archived field notes; the safe forms (`git branch -d` after a fetch, a new commit in place of
+  an amend) are in no live surface, and are left to the next consolidation with this line as
+  their pointer.
+- **Promises carried, each with its owner.** The formation letter is the closing seat's to
+  write, since the implementer holds none of the session's story. The deep consolidation the
+  continuity index marks due is a bounded `graduate` pass for the next seat that works here.
+  The draft #1232 folds by the coordination-fold ceremony, at the next folding seat's decision.
+- **Fixed point.** A further pass over this entry would only re-find the bounds above; the
+  recursion closes here.
