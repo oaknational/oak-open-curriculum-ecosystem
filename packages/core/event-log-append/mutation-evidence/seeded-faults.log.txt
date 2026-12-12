@@ -1,0 +1,45 @@
+Seeded faults, one at a time, each restored before the next; run 2026-12-11 with: pnpm exec vitest run src
+The faults, the script that seeds them and the loop that runs them: mutation-evidence/seeded-faults.md
+
+### seeded fault 1-stale-before-duplicate
+FAIL  src/behaviour.integration.test.ts > a log built by successive decisions > never appends a retried command twice, and tells the sender it was a duplicate
+FAIL  src/decide.unit.test.ts > decide: a retry > is a duplicate when it resends the applied command with its old version, leaving the state the same object
+FAIL  src/decide.unit.test.ts > decide: a retry > is recognised while its id is in the window, after later appends
+FAIL  src/examples.integration.test.ts > decide examples > Right use: an append, then its retry
+Tests  4 failed | 65 passed (69)
+### seeded fault 2-no-idempotency-check
+FAIL  src/behaviour.integration.test.ts > a log built by successive decisions > never appends a retried command twice, and tells the sender it was a duplicate
+FAIL  src/decide.unit.test.ts > decide: a retry > is a duplicate when it carries the log’s current version
+FAIL  src/decide.unit.test.ts > decide: a retry > is a duplicate when it resends the applied command with its old version, leaving the state the same object
+FAIL  src/decide.unit.test.ts > decide: a retry > is recognised while its id is in the window, after later appends
+FAIL  src/examples.integration.test.ts > decide examples > Misuse: reusing a command id for a new command
+FAIL  src/examples.integration.test.ts > decide examples > Right use: an append, then its retry
+Tests  6 failed | 63 passed (69)
+### seeded fault 3-window-keeps-one-too-many
+FAIL  src/decide.unit.test.ts > decide: an append > forgets the oldest command id once the window is full
+Tests  1 failed | 68 passed (69)
+### seeded fault 4-version-check-removed
+FAIL  src/behaviour.integration.test.ts > a log built by successive decisions > emits effects exactly when the state changes
+FAIL  src/behaviour.integration.test.ts > a log built by successive decisions > refuses a command formed against an old version, leaving the log as it was
+FAIL  src/decide.unit.test.ts > decide: a retry > is stale, never appended, once its id has left the window
+FAIL  src/decide.unit.test.ts > decide: a stale command > is refused when its expected version is ahead of the log, with the state unchanged and no effect
+FAIL  src/decide.unit.test.ts > decide: a stale command > is refused when its expected version is behind the log, with the state unchanged and no effect
+FAIL  src/decide.unit.test.ts > decide: an exhausted log > reports a stale command as stale, not exhausted
+Tests  6 failed | 63 passed (69)
+### seeded fault 5-exhaustion-check-removed
+FAIL  src/decide.unit.test.ts > decide: an exhausted log > refuses a current, new command at the top of the safe integers
+Tests  1 failed | 68 passed (69)
+### seeded fault 6-version-check-only-behind
+FAIL  src/decide.unit.test.ts > decide: a stale command > is refused when its expected version is ahead of the log, with the state unchanged and no effect
+Tests  1 failed | 68 passed (69)
+### seeded fault 7-validation-accepts-fractions
+FAIL  src/decide.unit.test.ts > decide: a command outside the domain > refuses an expected version that is fractional
+FAIL  src/decide.unit.test.ts > decide: a state outside the domain > refuses a state with a fractional version, before judging the command
+Tests  2 failed | 67 passed (69)
+### seeded fault 8-admission-accepts-repeated-ids
+FAIL  src/decide.unit.test.ts > decide: a state outside the domain > refuses a state with a repeated recent id, before judging the command
+Tests  1 failed | 68 passed (69)
+### seeded fault 9-admission-ignores-version-bound
+FAIL  src/behaviour.integration.test.ts > a state loaded from outside the type system > is admitted as a state only when a run of decisions could have reached it
+FAIL  src/decide.unit.test.ts > decide: a state outside the domain > refuses a state with more recent ids than events, before judging the command
+Tests  2 failed | 67 passed (69)

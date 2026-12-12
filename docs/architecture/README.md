@@ -61,13 +61,14 @@ block in the ADR index:
 
 **Core packages:**
 
-| Workspace                                                      | Purpose                                                               |
-| -------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [`result`](../../packages/core/result/README.md)               | `Result<T, E>` type for explicit error handling without exceptions    |
-| [`env`](../../packages/core/env/README.md)                     | Env schema contracts — Zod-based validation for environment variables |
-| [`observability`](../../packages/core/observability/README.md) | Provider-neutral redaction and active-span helpers                    |
-| [`type-helpers`](../../packages/core/type-helpers/README.md)   | Shared type-level utilities                                           |
-| [`oak-eslint`](../../packages/core/oak-eslint/README.md)       | Custom ESLint rules enforcing architectural boundaries                |
+| Workspace                                                            | Purpose                                                               |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [`result`](../../packages/core/result/README.md)                     | `Result<T, E>` type for explicit error handling without exceptions    |
+| [`env`](../../packages/core/env/README.md)                           | Env schema contracts — Zod-based validation for environment variables |
+| [`observability`](../../packages/core/observability/README.md)       | Provider-neutral redaction and active-span helpers                    |
+| [`type-helpers`](../../packages/core/type-helpers/README.md)         | Shared type-level utilities                                           |
+| [`event-log-append`](../../packages/core/event-log-append/README.md) | A versioned, idempotent append to an event log                        |
+| [`oak-eslint`](../../packages/core/oak-eslint/README.md)             | Custom ESLint rules enforcing architectural boundaries                |
 
 **Libraries:**
 

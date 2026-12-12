@@ -11,11 +11,6 @@ const config: KnipConfig = {
     // @latest once floated; 3.15.2 pins that dep exactly (2.0.0-beta.4), and
     // the "scoped pnpm override" a prior comment cited no longer exists.
     '@mcpjam/cli',
-    // Stryker mutation testing: core and vitest-runner are now referenced by
-    // packages/core/type-helpers/stryker.config.mjs (knip's stryker plugin
-    // resolves them), so only the checker — installed for future typed
-    // mutation runs, referenced by no config yet — still needs the ignore.
-    '@stryker-mutator/typescript-checker',
     // ESLint ecosystem: consumed transitively via typescript-eslint flat config
     '@typescript-eslint/eslint-plugin',
     'eslint-config-prettier',
@@ -297,6 +292,9 @@ const config: KnipConfig = {
       project: ['src/**/*.{ts,css}'],
     },
     'packages/core/type-helpers': {
+      project: ['src/**/*.{ts,css}'],
+    },
+    'packages/core/event-log-append': {
       project: ['src/**/*.{ts,css}'],
     },
     'packages/design/oak-design-system': {
