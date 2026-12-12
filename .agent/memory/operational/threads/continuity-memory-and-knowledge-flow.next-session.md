@@ -17,6 +17,60 @@ economy, and the session-open context budget. Distinct from
 owns the *memory/context substrate* lane it spawned from the 2026-07-03
 "exploring context usage" session.
 
+## The graduation pass of 2026-12-12: the plan
+
+The owner's words to Supernova wakes Dusk (835e41) on 2026-12-12, verbatim, with the times read
+from the session transcript (UTC, which is UK time in December):
+
+- 17:30:12: "this is a graduation session, previously called a dedicated consolidation
+  session. Operate in a worktree." The same line named this seat's Coordinator, Hedgehog seeks
+  Catacomb (28a23a).
+- 17:35:37: "you will also need to look in /Users/jim/code/oak/oak-open-curriculum-ecosystem",
+  the earlier checkout on this laptop.
+- 17:37:57, answering the seat's question on that checkout: "Include the whole comms stream".
+  The question had named its 5,525 comms events and its handoff records (380 files).
+- 17:38:20: "use the project fleet design guidance to design a fleet for reviewing the comms
+  events".
+
+Between sessions on this laptop the channel is SendMessage, never the comms log (the owner's
+word of 11 December). The mode is `dedicated-knowledge-curation`; the scope is every live
+drainable buffer, the earlier checkout's comms stream and handoff records included. The work is
+in worktree `graduation-2026-12-12` on branch `records/graduation-2026-12-12`, cut from
+`origin/main` at `674ae4a4b`; it lands by pull request. Claim `e7cbf77e`.
+
+The pieces, each with the route by which it lands:
+
+1. **The field notes, 2026-11-30 to 2026-12-12.** The seat reads every entry itself, in pieces
+   split at the dated sections. It gives each a verdict (graduated, duplicate or rejected) and
+   lands each home on this branch. Open.
+2. **The one pending graduation**, the fold that cuts no successor. It goes to the
+   `coordination-fold` skill's ceremony reference, steps 9 and 10. Open.
+3. **The per-user platform memory.** For the Claude store under the earlier checkout's path:
+   each index line added since the drain of 2026-11-29. Also the Codex store. Each line is
+   decided and its OCE substance is homed. Open.
+4. **The earlier checkout's comms stream and handoff records**, reviewed by a fleet at the
+   owner's word of 17:38:20. The word overrides, for this stream, `consolidate-until-done`'s
+   rule that a consolidation is one agent reading first-hand (the owner, 2026-10-11).
+   - The fleet's rows are an index, never the reading. The seat reads every row and opens the
+     source of each row it homes.
+   - The design is reviewed and priced by the owner before any agent starts.
+   - Measured before the design, by the seat's own read: of 40 events drawn at random from the
+     1,020 post-watermark events that are directed, closeouts, owner words or over 1,500
+     characters, none held a lesson without a home.
+   - The step 3a gates then apply to the archive move on that checkout: the watermark, the
+     provenance check and the class windows. Open.
+5. **The rotation of the field notes.** This is the last piece, made only once piece 1 is done.
+   The archive is byte-identical, and the Coordinator is told its path, because two of his
+   lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. Open.
+6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
+   context (`directive-file-context-budget`); otherwise they are queued here for the next
+   context.
+
+Not in scope, named to the owner: the frictions register, the review-cost ledger and
+`repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
+register are empty. The slow-lane rows are not due: their reviews fall on 2026-12-15 and
+2026-12-20.
+
 ## State
 
 The dedicated consolidation that Leopard seeks Whisper (89d5c1) began on 2026-11-28 is closed,
@@ -655,6 +709,7 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter and JC.net's Siren herds Rudder live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source; the owner's word via the Director at 11:35Z: this seat takes the exchange seat at the consolidation's close | 2026-09-25 | 2026-09-25 |
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
 | Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the finish of 2026-11-29 and the close of 2026-11-30 at the owner's word, in §State (claim 5a2e2dea for the close) | 2026-11-28 | 2026-11-30 |
+| Supernova wakes Dusk | claude-code | claude-opus-5-5 | 835e41 | implementer (claim e7cbf77e; Coordinator Hedgehog seeks Catacomb 28a23a, by SendMessage) — the owner-launched graduation pass of 2026-12-12, mode dedicated-knowledge-curation, on lane `records/graduation-2026-12-12` | 2026-12-12 | 2026-12-12 |
 | Sardine spins Estuary | claude-code | fable-5 | 69af8c | curator | 2026-07-03 | 2026-07-03 |
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |
