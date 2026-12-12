@@ -125,9 +125,10 @@ debt register, 2026-07-08).
   `[captured: 2026-12-12 | source: field notes of 2026-12-12 (the coordinator seat, Sequoia wakes
   Topsoil, aeb9d3), from the fold of oaknational#1231 at the owner's word "don't cut another one";
   the first instance is the fold of oaknational#1113 (repo-continuity §Next Safe Steps, the block
-  of 2026-11-30) | target: coordination-fold references/ceremony.md, steps 9 and 10 | trigger:
-  settled by two instances; author at the next consolidation | size: one paragraph | status:
-  pending]`
+  of 2026-11-30); further instances are the folds of oaknational#1232 and oaknational#1233
+  (2026-12-12, the same block of that day) | target: coordination-fold references/ceremony.md, steps 9 and 10 | trigger:
+  settled by two instances, four now; author at the next consolidation | size: one paragraph |
+  status: pending]`
 
 ## Slow lane (PDR-130 — constitutional-class concepts, decided at their review date)
 

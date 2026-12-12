@@ -1428,9 +1428,165 @@ sub-agent columns include the implementer's own reads made writing this entry.
   archived field notes; the safe forms (`git branch -d` after a fetch, a new commit in place of
   an amend) are in no live surface, and are left to the next consolidation with this line as
   their pointer.
-- **Promises carried, each with its owner.** The formation letter is the closing seat's to
-  write, since the implementer holds none of the session's story. The deep consolidation the
-  continuity index marks due is a bounded `graduate` pass for the next seat that works here.
-  The draft #1232 folds by the coordination-fold ceremony, at the next folding seat's decision.
+- **Promises carried, each with its owner.** The formation letter is the closing seat's, since
+  the implementer holds none of the session's story; it is
+  `.agent/experience/2026-12-12-buzzard-spins-headwind-the-clock-was-one-command-away.md`.
+  The deep consolidation the continuity index marks due is a bounded `graduate` pass for the
+  next seat that works here. #1232 folded with no successor, merge `41940305f`.
 - **Fixed point.** A further pass over this entry would only re-find the bounds above; the
   recursion closes here.
+
+## 2026-12-12 — Buzzard spins Headwind (ad1d80), afternoon: the owner's foundation layers
+
+<!-- fitness exceeded: this file was 1,436 lines against a limit of 300; needs consolidation -->
+
+The coordinator seat of the entry above, after the fold of #1232. It changed no file here this
+afternoon. An implementer wrote this entry from the seat's brief and checked each of the owner's
+words against the session record (`7057fd9c`): every time of an owner's word below is the send
+time of his message there, and every other time is a reply's own timestamp. Readings marked as
+the seat's are relayed, not re-derived.
+
+### Mistakes Made: corrections from the owner
+
+- **The question.** On draft #1228 (`packages/core/binary-tree-indices`), the owner, sent
+  12:24:21 UK, verbatim: "But then we need to discuss what the first few layers from the bottom
+  up, in the foundations should be called, and what the dependency rules for them are", and "if
+  we split out the admission check, what is the other part of the binary tree, and is that also
+  a foundation capability, and is the binary tree then one level above both of those, combinding
+  them?"
+- **A foundation needs no second use to be split.** The same message, verbatim: "the
+  foundations are design to be completed, they do NOT NEED a second use case for a split to be
+  valid." The seat had judged the admission check in #1228 a lower unit "due at its second
+  user". A Capability Foundations unit is designed to be complete; a second consumer does not
+  gate its split.
+- **Five answers on the layers, each corrected.**
+  1. The seat proposed three groups: Admissions, Relations, Compositions. The owner, sent
+     12:31:18 UK, verbatim: "those seem like classes of thing rather layers of composable
+     abstractions, with higher levels composed from lower levels, so those types are a separate
+     dimension from the layers, and the layers need names".
+  2. The seat began numbering layers by what a unit uses (one above the highest unit it uses),
+     and withdrew that in its reply of 12:48:59Z because an agent-written document gives that
+     number another name, dependency depth.
+  3. In the same reply it reported that the layers were already named per family in the
+     agent-written architecture documents and that no ladder common to all foundations was
+     required; in its reply of 12:53:10Z it advised no new ladder until a second family showed
+     the same transitions.
+  4. The owner, sent 13:01:41 UK, verbatim: "The layers names. What structure are you
+     proposing? Is that a good structure?" The seat proposed three labels per unit (layer,
+     kind, home), with the rules "A higher layer may use any lower one directly" and "Nothing
+     is read from the folder" (its reply of 13:08:05Z).
+  5. The owner then stated the design (quoted whole below, sent 14:18:21 UK) and asked: "I
+     would like you to release your assumptions, step back, and immerse yourself those
+     concepts, reflect, and reflect again. Identify the frames that were holding you back, and
+     actively challenged them, and then step back again." The seat went to read how the
+     estate's present package tiers are enforced, to support his statement. The owner, sent
+     14:23:36 UK, verbatim: "It doesn't matter what the estate does, we are designing a change
+     and an improvement and innovation".
+- **What the five share, the seat's reading.** Each answer measured the owner's design against
+  something that exists (a record of his earlier words, an agent-written document, a textbook
+  distinction, the estate's package tiers) before standing inside it. The frames the seat named
+  in its reply of 14:25:20Z:
+  - precedent taken as warrant, when the owner is designing something new;
+  - a layer read as a permission on imports, where the owner means what a unit is written in;
+  - answering his design from the auditor's seat, with weaknesses and falsifiers, before
+    standing inside it;
+  - arranging the work by family (vertical slices such as the heap route), where his axis runs
+    across every family;
+  - "strict layers force pass-through code", held as fact and never tested.
+- **Counted.** Five corrections in one afternoon, one seat, none self-caught: n = 1 seat-day by
+  `one-instance-is-an-observation`. The strongest alternative explanation is one frame held
+  through one conversation rather than five independent occurrences. An observation, not a
+  class.
+- **Loaded rules did not fire.** Two core rules already state the cure, and both were loaded:
+  `precedence-is-not-approval` ("Precedence is a prompt to re-derive, not a warrant") and
+  `design-from-impact-not-the-cowpath` ("Never build inside, around, or in order to preserve
+  the existing system's shape *because it exists*"). The owner's sentence of 14:23:36 is the
+  cowpath rule in his words. This is an instance of
+  `patterns/passive-guidance-loses-to-artefact-gravity.md`, with the agent-written documents as
+  the gravity. Asked at 14:18:21 to name its frames, the seat entered `metacognition` for that,
+  and its next act, before it wrote the reflection, was the move the owner then stopped:
+  "Reading OCE's own package tiers to check my new understanding against what the estate already
+  does, then I'll write the reflection."
+- **The documents hand the old answer back, the seat's reading.** The agent-written documents
+  under `docs/architecture/foundations/` render layers as optional and family-local (the
+  sentences are quoted below). A seat that reads them before the owner's word hands that back to
+  him as his decision. The numbering the seat withdrew to agree with a document was nearer his
+  statement than what replaced it.
+- **Behaviour change.** When the owner states a design, his words are the source. Stand inside
+  the design and say what it implies before weighing it against any record, document or the
+  estate's present arrangement. A document that differs from his new statement is a document to
+  bring to it, never a warrant against it.
+
+### The owner's statement of 14:18:21 UK, and what it leaves for OCE
+
+- **Verbatim:** "Capability Foundations is going to grow. There are multiple layers. The lowest
+  layer is fundamental, complete, completable, completed, the smallest useful parts. The next
+  layer up is composed of the last layer down only. A typical algorithm or data structure of
+  moderate complexity I expect would be no lower than the third layer. Something involving
+  several algorithms and data structures and domain logic would likely be a fifth layer item.
+  After that we are probably moving out of capability foundations and into libs, after that
+  SDKs and similarly complex things, after that apps. Each layer is composed from the layer
+  below it. Completeness is total at the lowest level, least complete at the highest level. The
+  lowest levels are the most abstract, applicable in many contexts. The highest levels are the
+  most specific to a given domain or intent. Perpendicular to that are some other classes of
+  things, possibly they only apply to the lowest three or four levels."
+- **Where the architecture documents differ from it**, each read at source for this entry:
+  - `docs/architecture/foundations/reliable-atoms-and-composition-architecture-2026-09-08.md`
+    §3: "Their number and names follow the system’s responsibilities, rather than a prescribed
+    universal stack." and "An upper composition may use any suitable lower capability
+    directly."
+  - `docs/architecture/foundations/oce-cf-reconstruction.md`: "No empty forwarding layer or
+    compulsory adjacent-grade hop is required."; its rows N11 ("Reject mandatory stratum
+    names/placement; retain optional explanatory views.") and N12 ("Reject flat bands, a
+    universal state tier or graph-alone sufficiency; preserve the local-contract
+    counterframe."); and stage 1's row, "Complete BinaryTreeIndices with its own admission
+    outcomes."
+- **The seat's placement on paper** (its reply of 14:25:20Z, not checked against the code):
+  admission and the tree-index arithmetic are lowest-layer parts, and BinaryTreeIndices
+  combines them one layer up, with a law of its own: the bounds and the arithmetic close. Two
+  points it left open for the design: what domain the lowest-layer arithmetic has, so that it
+  is complete without admission; and what BinaryHeap's reach to storage two layers down shows
+  is missing between.
+- The named next steps, and what #1228 owes, are in the continuity index §Next Safe Steps.
+
+### Skill use
+
+The report (`skill-use report --session 7057fd9c-210c-4fe8-a7d6-b47cff75f3a4`, harvested at
+this checkpoint) gives `checkpoint` 1 ask, 1 prompted call, 3 shell and 14 sub-agent;
+`metacognition`, `reason` and `structured-inquiry` 3 asks each; `concept-exploration` 3;
+`free-play` and `plan` 1 each; no count under `text not read`. The sub-agent columns include
+implementers' reads. The judgements are the seat's, relayed:
+
+- `skill:metacognition` did not change the frame: three passes after corrections produced a
+  changed proposal and left the frame intact. Its text names the tripwire (a fluent move is the
+  trigger to re-ground); "the estate already does this" arrived fluently and was acted on.
+- `skill:reason` changed the answer: its move to surface the warrant did the work once the
+  question was put as "what is each proposal resting on". Every proposal rested on precedent.
+- `skill:structured-inquiry` was right and unused: an earlier pass weighted the agent-written
+  documents as dependent on one another, so counting once; the seat then took them as the
+  verdict.
+- `skill:free-play` gave a seed that matured unused: "fields that have this structure number
+  their levels", kept in the reply of 12:48:59Z and marked an association. The owner numbered
+  his layers at 14:18:21.
+- `skill:concept-exploration` and `skill:plan` framed the close's handoff for the next
+  coordinator. No plan node was authored here: the design a plan would sequence does not exist
+  yet, and the seat that picks the route up amends the programme plan then.
+- Candidate, wanted and absent: a move for reading an owner's statement of a new design for
+  what it is for, before measuring it against anything that exists.
+
+### Loss scan and metaloss passes (the implementer's)
+
+- **The entry above, corrected in place.** Its promises bullet said the formation letter was
+  the closing seat's to write and that #1232 would fold at the next folding seat's decision;
+  both were done, and the bullet now says so.
+- **The fold of #1232 took 22.0 minutes** from its ready-mark (`coordination fold-clock`:
+  checks green at +11.3, one Copilot round of 2.5), past the owner's ten-minute bound for a
+  fold. Its ledger row now carries the line.
+- **Bounds.** The loss scan of the afternoon is the seat's, run from its own context and put in
+  its brief; the implementer's passes cover that brief, the session record's owner messages and
+  the seat's replies from 12:20Z, and the text written here. The record's thinking is empty, so
+  a claim about what the seat thought is the seat's own: one such claim in its brief (that its
+  pass after 14:18:21 had named the frame) is replaced above by the act the record shows. The
+  fence sweep searched by wording.
+- **Fixed point.** A third pass would only re-find the bounds above and the two items already
+  homed; the recursion closes here.
