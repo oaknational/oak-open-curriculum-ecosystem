@@ -48,6 +48,7 @@ describe('checkFoundationsComposition: lawful imports are admitted', () => {
 describe('checkFoundationsComposition: forbidden imports are refused', () => {
   it.each([
     ['a parent path', 'bottom', 1, '../other/a.js'],
+    ['the parent folder itself', 'bottom', 1, './..'],
     ['a nested path', 'bottom', 1, './deeper/a.js'],
     ['a runtime built-in', 'bottom', 1, 'node:fs'],
     ['a package outside the foundations', 'bottom', 1, '@oaknational/result'],
@@ -72,10 +73,13 @@ describe('checkFoundationsComposition: forbidden imports are refused', () => {
   });
 
   it('refuses a public entry importing outside its declared units', () => {
-    const entry = workspace('bottom', 1, [file('index.ts', './stray/a.js', '@oaknational/x')]);
+    const entry = workspace('bottom', 1, [
+      file('index.ts', './stray/a.js', '@oaknational/x', './../unit/a.js'),
+    ]);
     expect(failuresFor(entry)).toEqual([
       expect.stringContaining("imports './stray/a.js'"),
       expect.stringContaining("imports '@oaknational/x'"),
+      expect.stringContaining("imports './../unit/a.js'"),
     ]);
   });
 });

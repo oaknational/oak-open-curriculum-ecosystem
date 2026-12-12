@@ -22,10 +22,10 @@
  */
 
 /** The kinds a unit may state. Provisional words; nothing is enforced from a kind yet. */
-export const FOUNDATION_UNIT_KINDS: readonly string[] = ['admission', 'relation', 'composition'];
+const FOUNDATION_UNIT_KINDS: readonly string[] = ['admission', 'relation', 'composition'];
 
 /** The most TypeScript files, and the most files of any kind, one directory under `src/` holds. */
-export const FOUNDATION_DIRECTORY_LIMITS = { typeScriptFiles: 5, files: 7 } as const;
+const FOUNDATION_DIRECTORY_LIMITS = { typeScriptFiles: 5, files: 7 } as const;
 
 /** One production source file: its path under `src/`, `/`-separated, and every module it names. */
 export interface FoundationsSourceFile {
@@ -57,8 +57,9 @@ export interface FoundationsReading {
 }
 
 const ENTRY_FILE = 'index.ts';
-const OWN_FOLDER_SPECIFIER = /^\.\/[^/]+$/u;
-const ENTRY_SPECIFIER = /^\.\/([^/]+)\/[^/]+$/u;
+/** A `./name` path whose name is never `.` or `..`. */
+const OWN_FOLDER_SPECIFIER = /^\.\/[^/.][^/]*$/u;
+const ENTRY_SPECIFIER = /^\.\/([^/.][^/]*)\/[^/.][^/]*$/u;
 
 function lawfulPackages(
   workspace: FoundationsWorkspace,
