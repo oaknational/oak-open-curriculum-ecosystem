@@ -1360,11 +1360,11 @@ coordinator's, relayed, unless an entry says it is the implementer's.
 ### The implementer's own observations
 
 - **A fork of the session gave it a new id, and the derived name changed with it.** The seat
-  opened as session `ad1d8029` and registered as Buzzard spins Headwind (ad1d80); at 11:06Z the
-  session continued in a new record, `7057fd9c` (the identity hook ran as
-  `SessionStart:fork`), from which `agent-identity` derives another name. The seat kept its
-  opening name. One instance: a seat's records use the identity it registered at its open, and
-  its skill-use report needs every record id the seat ran under.
+  opened as session `ad1d8029` and registered as Buzzard spins Headwind (ad1d80); at
+  11:06:36Z (the record's timestamp) the session continued in a new record, `7057fd9c` (the
+  identity hook ran as `SessionStart:fork`), from which `agent-identity` derives another
+  name. The seat kept its opening name. One instance: a seat's records use the identity it
+  registered at its open, and its skill-use report needs every record id the seat ran under.
 - **Practice-tool feedback for `skill-use report`:** `--session` takes one id, so a seat whose
   session forked is reported in parts (here two runs, one per record). Accepting several ids, or
   following a resume's link between records, would report the seat whole.
@@ -1392,6 +1392,28 @@ sub-agent columns include the implementer's own reads made writing this entry.
   its candidates in the brief; the implementer searches the estate, writes, commits and runs
   the passes over what it wrote. The formation letter stays with the context-holder, since the
   implementer holds none of the session's story.
+
+### Mistakes Made: a correction from the owner
+
+- **The owner's correction, 2026-12-12, sent 11:47:44 UK (the time the coordinator
+  seat relayed with it), verbatim:** "Stop guessing times, why are you doing that?
+  Everything about your nature and substrate is a kind of clock. You have countless ways to know
+  what the accurate time is, use them".
+- **What happened.** A seat wrote "about" times for its own acts and for an owner's word while
+  the exact time was one command away: the system clock (`date -u`), the session transcript's
+  timestamps (a queued message's enqueue line for an owner's word), git's commit times, and a
+  service's own timestamps (an API's `submitted_at`, a check's completion time).
+- **Behaviour change.** No agent states a time it has not read from a clock, in a record, a
+  commit, a report or chat; a seat that cannot read a time gives none, and never an "about".
+  The time is quoted from the instrument that holds it, never worked out from memory or from
+  arithmetic over other times.
+- **Its home.** The rule `records-are-technical-not-emotional` already says "A record's time
+  comes from the clock, never from memory", for records. The 2026-12-11 entry above ("Times of
+  the owner's words were estimated, not read") is an earlier instance. Candidate amendment to
+  that rule's bullet: widen it from records to every time an agent states, chat and reports
+  included, and add that a time that cannot be read is not given.
+- **This entry, checked against it.** Its one time of day (11:06:36Z) is the session record's
+  own timestamp; it first stood cut to the minute, and is now given as read.
 
 ### Metaloss passes and the fixed point
 
