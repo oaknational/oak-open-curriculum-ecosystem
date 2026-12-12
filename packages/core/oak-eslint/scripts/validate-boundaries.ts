@@ -13,6 +13,8 @@ import {
   diffInventory,
 } from '../src/rules/boundary-inventory.js';
 import { readIdentityPackTier, type TierFileSystem } from '../src/rules/boundary-tier-reader.js';
+import { checkFoundationsComposition } from '../src/rules/foundations-composition.js';
+import { readFoundations } from '../src/rules/foundations-reader.js';
 
 const repoRoot = resolve(import.meta.dirname, '../../../..');
 
@@ -95,9 +97,14 @@ function main(): void {
   ];
 
   const tierReading = readIdentityPackTier(nodeTierFileSystem, resolve(repoRoot, TIER_PATH));
+  const foundationsReading = readFoundations(
+    nodeTierFileSystem,
+    resolve(repoRoot, 'packages/foundations'),
+  );
   const failures: readonly string[] = [
     ...inventoryLegs.flat(),
     ...checkIdentityPackTier(tierReading),
+    ...checkFoundationsComposition(foundationsReading),
   ];
 
   if (failures.length > 0) {
@@ -111,7 +118,8 @@ function main(): void {
 
   console.log(
     `validate-boundaries: OK (${String(inventoryLegs.length)} inventories in sync; ` +
-      `identity-pack tier: ${String(tierReading.entries.length)} pack(s) well-shaped).`,
+      `identity-pack tier: ${String(tierReading.entries.length)} pack(s) well-shaped; ` +
+      `foundations: ${String(foundationsReading.workspaces.length)} workspace(s) keep the rule of composition).`,
   );
 }
 
