@@ -48,17 +48,23 @@ The pieces, each with the route by which it lands:
 3. **The per-user platform memory.** For the Claude store under the earlier checkout's path:
    each index line added since the drain of 2026-11-29. Also the Codex store. Each line is
    decided and its OCE substance is homed. Open.
-4. **The earlier checkout's comms stream and handoff records**, reviewed by a fleet at the
-   owner's word of 17:38:20. The word overrides, for this stream, `consolidate-until-done`'s
-   rule that a consolidation is one agent reading first-hand (the owner, 2026-10-11).
-   - The fleet's rows are an index, never the reading. The seat reads every row and opens the
-     source of each row it homes.
-   - The design is reviewed and priced by the owner before any agent starts.
-   - Measured before the design, by the seat's own read: of 40 events drawn at random from the
-     1,020 post-watermark events that are directed, closeouts, owner words or over 1,500
-     characters, none held a lesson without a home.
-   - The step 3a gates then apply to the archive move on that checkout: the watermark, the
-     provenance check and the class windows. Open.
+4. **The earlier checkout's comms stream and handoff records.** A fleet was designed at the
+   owner's word of 17:38:20 and checked; the owner then chose, at 19:45:24, a first-hand
+   reading, which keeps `consolidate-until-done`'s single-agent rule (his word of 2026-10-11).
+   - 1,395 of the 1,800 non-heartbeat events after the watermark 2026-09-25T11:17:35Z were
+     bundled for mappers by the two-estate consolidation of 2026-10-01 (its working folder,
+     `comms-analysis-2026-10-01/`, is the earlier checkout's untracked state); that reading
+     counts as their sweep.
+   - The seat reads the other 405 first-hand under step 3a: 261 of 2026-10-01 to 10-03, 10 of
+     10-04 to 10-13, 93 of 10-14 to 11-28, and 41 from 11-29.
+   - It re-reads that consolidation's decision-table rows marked homed on a phrase match (104)
+     and owed (47), which the retrospective of 2026-09-30 names as where a lesson is most
+     likely dropped.
+   - It body-reads the 18 heartbeat-end events and a sample of the other heartbeats.
+   - It reads three to five handoff records by hand; their disposition is a question to the
+     owner.
+   - Then step 3a's gates and the move by hand (`comms-archive-move` moves only heartbeats
+     until MCP-185). Open.
 5. **The rotation of the field notes.** This is the last piece, made only once piece 1 is done.
    The archive is byte-identical, and the Coordinator is told its path, because two of his
    lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. Open.
