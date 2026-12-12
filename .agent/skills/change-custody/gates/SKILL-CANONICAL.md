@@ -59,7 +59,7 @@ pnpm lint:shell               # shellcheck over every tracked shell script
 pnpm lint:runtime-only
 turbo run --continue sdk-codegen                            # host slot: regenerates the SDK
 turbo run --continue build type-check lint test test:e2e   # the family's gate leg, every workspace
-turbo run --continue test:ui test:widget test:a11y test:widget:ui test:widget:a11y   # host slot
+turbo run --continue test:exhaustion test:ui test:widget test:a11y test:widget:ui test:widget:a11y   # host slot
 pnpm knip:gate
 pnpm depcruise
 pnpm portability:check

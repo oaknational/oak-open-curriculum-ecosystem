@@ -1,0 +1,77 @@
+$ stryker run
+$ stryker run
+15:55:20 (26662) INFO ProjectReader Found 2 of 32 file(s) to be mutated.
+15:55:20 (26662) INFO ProjectReader Found 1 test file(s) matching --testFiles patterns.
+15:55:20 (26662) INFO Instrumenter Instrumented 2 source file(s) with 64 mutant(s)
+15:55:20 (26662) INFO ConcurrencyTokenProvider Creating 2 checker process(es) and 2 test runner process(es).
+15:55:21 (26662) INFO BroadcastReporter Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+15:55:21 (26662) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+15:55:22 (26662) INFO DryRunExecutor Initial test run succeeded. Ran 52 tests in 0 seconds (net 3.3189539999999056 ms, overhead 81.6810460000001 ms).
+Mutation testing 54% (elapsed: <1m, remaining: <1m) 28/64 tested (0 survived, 0 timed out)
+Mutation testing 98% (elapsed: <1m, remaining: n/a) 58/64 tested (0 survived, 0 timed out)
+
+All tests/index.unit.test.ts
+  ✓ leftChild > index 0 in a tree of 2 has left child 1 [line 21] (killed 15)
+  ✓ leftChild > index 0 in a tree of 1 has no left child: 1 is not below the length [line 25] (killed 2)
+  ~ leftChild > index 1 in a tree of 4 has left child 3, the last index [line 29] (covered 36)
+  ~ leftChild > a left child equal to the length is absent [line 33] (covered 36)
+  ✓ leftChild > index 2^31 - 2 of the largest tree has left child 2^32 - 3, past every 32-bit signed value [line 37] (killed 1)
+  ~ leftChild > index 2^31 - 1 of the largest tree has no left child: 2^32 - 1 is the length itself [line 44] (covered 36)
+  ~ leftChild > index 2^31 of the largest tree has no left child: 2^32 + 1 is past the length [line 48] (covered 36)
+  ~ leftChild > index 2^31 + 1 of the largest tree has no left child [line 52] (covered 36)
+  ~ leftChild > index 2^32 - 2, the last index of the largest tree, has no left child [line 56] (covered 36)
+  ✓ rightChild > index 0 in a tree of 3 has right child 2 [line 62] (killed 2)
+  ~ rightChild > index 0 in a tree of 2 has no right child: 2 is not below the length [line 66] (covered 36)
+  ~ rightChild > index 1 in a tree of 5 has right child 4, the last index [line 70] (covered 36)
+  ~ rightChild > index 2^31 - 2 of the largest tree has right child 2^32 - 2, the last index [line 74] (covered 36)
+  ~ rightChild > index 2^31 - 1 of the largest tree has no right child: 2^32 is past the length [line 81] (covered 36)
+  ~ rightChild > index 2^31 of the largest tree has no right child [line 85] (covered 36)
+  ~ rightChild > index 2^31 + 1 of the largest tree has no right child [line 89] (covered 36)
+  ~ rightChild > index 2^32 - 2, the last index of the largest tree, has no right child [line 93] (covered 36)
+  ✓ parent > the root, index 0, has no parent [line 99] (killed 2)
+  ~ parent > negative zero is the root [line 103] (covered 32)
+  ✓ parent > index 1, a left child, has parent 0 [line 107] (killed 2)
+  ✓ parent > index 2, a right child, has parent 0 [line 111] (killed 1)
+  ~ parent > index 6, a right child, has parent 2 [line 115] (covered 34)
+  ~ parent > index 2^31 - 1 of the largest tree has parent 2^30 - 1 [line 119] (covered 34)
+  ~ parent > index 2^31 of the largest tree has parent 2^30 - 1 [line 123] (covered 34)
+  ~ parent > index 2^31 + 1 of the largest tree has parent 2^30 [line 127] (covered 34)
+  ~ parent > index 2^31 + 2, the right sibling of 2^31 + 1, also has parent 2^30 [line 131] (covered 34)
+  ~ parent > index 2^32 - 2, the last index of the largest tree, has parent 2^31 - 2 [line 138] (covered 34)
+  ~ inverse laws > the parent of each child of 0, as the child functions give it, is that index [line 146] (covered 49)
+  ~ inverse laws > the parent of each child of 1, as the child functions give it, is that index [line 146] (covered 49)
+  ~ inverse laws > the parent of each child of 5, as the child functions give it, is that index [line 146] (covered 49)
+  ~ inverse laws > the parent of each child of 1073741824, as the child functions give it, is that index [line 146] (covered 49)
+  ~ inverse laws > the parent of each child of 2147483646, as the child functions give it, is that index [line 146] (covered 49)
+  ✓ length admission > length 0 is admitted: it holds no index, so every index is out of range [line 164] (killed 6)
+  ~ length admission > length 2^32 - 1 is admitted [line 172] (covered 32)
+  ✓ length admission > length 2^32, one past the bound is out of range [line 180] (killed 4)
+  ~ length admission > length 2^53, far past the bound is out of range [line 180] (covered 24)
+  ✓ length admission > length -1 is out of range [line 180] (killed 1)
+  ✓ length admission > length fractional 1.5 is not an integer [line 193] (killed 2)
+  ~ length admission > length NaN is not an integer [line 193] (covered 15)
+  ~ length admission > length Infinity is not an integer [line 193] (covered 15)
+  ~ length admission > length -Infinity is not an integer [line 193] (covered 15)
+  ✓ index admission > index -1 in a tree of 4 is out of range [line 207] (killed 1)
+  ~ index admission > index equal to the length in a tree of 4 is out of range [line 207] (covered 36)
+  ~ index admission > index past the length in a tree of 4 is out of range [line 207] (covered 36)
+  ~ index admission > index 2^32 - 1 is not below the largest length, so it is out of range [line 215] (covered 36)
+  ✓ index admission > index fractional 0.5 is not an integer [line 232] (killed 2)
+  ~ index admission > index NaN is not an integer [line 232] (covered 27)
+  ~ index admission > index Infinity is not an integer [line 232] (covered 27)
+  ~ index admission > index -Infinity is not an integer [line 232] (covered 27)
+  ~ admission order > a length that is not an integer is reported before a bad index [line 242] (covered 15)
+  ~ admission order > a length out of range is reported before a bad index [line 252] (covered 21)
+  ~ admission order > an index that is not an integer is reported before its range is checked [line 260] (covered 27)
+
+Ran 7.14 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files | 100.00 |  100.00 |       41 |         0 |          0 |        0 |       23 |
+ index.ts | 100.00 |  100.00 |       41 |         0 |          0 |        0 |       23 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+15:55:43 (26662) INFO HtmlReporter Your report can be found at: file://<repo-root>/packages/core/binary-tree-indices/mutation-evidence/report.html
+15:55:43 (26662) INFO JsonReporter Your report can be found at: file://<repo-root>/packages/core/binary-tree-indices/mutation-evidence/report.json
+15:55:43 (26662) INFO MutationTestExecutor Done in 23 seconds.

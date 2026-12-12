@@ -360,8 +360,8 @@ jobs:
           To share a cache, configure an optional remote Turbo cache: a TURBO_TEAM
           repository variable and a Vercel OIDC policy for this repository
           (docs/engineering/build-system.md, Caching)."
-      - name: Type-check, lint, unit tests
-        run: pnpm exec turbo run type-check lint test --continue --log-order=grouped --summarize
+      - name: Type-check, lint, unit and exhaustion tests
+        run: pnpm exec turbo run type-check lint test test:exhaustion --continue --log-order=grouped --summarize
       - name: Report Turbo summary
         if: always()
         run: pnpm --filter @oaknational/agent-tools ci-turbo-report >> "$GITHUB_STEP_SUMMARY"

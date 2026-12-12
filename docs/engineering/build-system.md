@@ -396,7 +396,7 @@ as a product failure, and rerun outside the sandbox first (F-20, settled 2026-06
 ### `pnpm test:all` - All test suites
 
 Runs all test surfaces declared in the root `package.json` script. The script
-currently covers `test`, `test:widget`, `test:e2e`, `test:ui`, `test:a11y`,
+currently covers `test`, `test:exhaustion`, `test:widget`, `test:e2e`, `test:ui`, `test:a11y`,
 `test:widget:ui`, and `test:widget:a11y`.
 
 ```bash
@@ -415,7 +415,7 @@ pnpm test:field-integrity
 
 Each hook's turbo step runs under a host gate slot (`no-unbounded-host-load`
 item 6): the pre-commit's `build type-check lint test` run and the pre-push's
-`sdk-codegen build type-check lint test test:e2e test:ui` run. At most two full
+`sdk-codegen build type-check lint test test:e2e test:exhaustion test:ui` run. At most two full
 gates hold a slot on the host at once, counted across every estate that uses the
 slot's ports, and one at a time in a working tree. A blocked commit or push waits
 and names the gates it waits for, and `pnpm agent-tools:gate-slot status` lists
@@ -456,16 +456,17 @@ sdk-codegen ──┐ (package-specific override on sdk-codegen#build only)
                ↘ test:e2e, test:ui  (via same-package build)
 ```
 
-| Task                | Depends On            | Why                                                   |
-| ------------------- | --------------------- | ----------------------------------------------------- |
-| `sdk-codegen`       | `^build`              | Core adapter must be built before SDK type generation |
-| `build` (generic)   | `^build`              | Dependencies build first; generated code is committed |
-| `sdk-codegen#build` | `^build`, sdk-codegen | Only this package regenerates types before building   |
-| `type-check`        | `^build`              | Upstream `.d.ts` files must exist for type checking   |
-| `lint` / `lint:fix` | `^build`              | ESLint plugin must be built before linting            |
-| `test`              | `^build`              | SDK must be built before tests run                    |
-| `test:e2e`          | `build`               | Same-package build needed for built-server tests      |
-| `test:ui`           | `build`               | Same-package build needed for Playwright tests        |
+| Task                | Depends On            | Why                                                     |
+| ------------------- | --------------------- | ------------------------------------------------------- |
+| `sdk-codegen`       | `^build`              | Core adapter must be built before SDK type generation   |
+| `build` (generic)   | `^build`              | Dependencies build first; generated code is committed   |
+| `sdk-codegen#build` | `^build`, sdk-codegen | Only this package regenerates types before building     |
+| `type-check`        | `^build`              | Upstream `.d.ts` files must exist for type checking     |
+| `lint` / `lint:fix` | `^build`              | ESLint plugin must be built before linting              |
+| `test`              | `^build`              | SDK must be built before tests run                      |
+| `test:exhaustion`   | `^build`              | As `test`; a whole-domain test kept out of the fast run |
+| `test:e2e`          | `build`               | Same-package build needed for built-server tests        |
+| `test:ui`           | `build`               | Same-package build needed for Playwright tests          |
 
 **Undeclared dependencies present as race-shaped failures — never mask them
 with concurrency clamps.** A `--concurrency=N` flag added to "stabilise" a
@@ -479,15 +480,16 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task          | Cached | Notes                                           |
-| ------------- | ------ | ----------------------------------------------- |
-| `build`       | ✅     | Rebuilds only when inputs change                |
-| `sdk-codegen` | ✅     | Regenerates only when _committed_ inputs change |
-| `type-check`  | ✅     | Re-checks only when source changes              |
-| `lint`        | ✅     | Re-lints only when source changes               |
-| `test`        | ✅     | Re-runs only when source/tests change           |
-| `test:e2e`    | ✅     | Re-runs only when e2e tests change              |
-| `test:ui`     | ✅     | Re-runs only when UI tests change               |
+| Task              | Cached | Notes                                             |
+| ----------------- | ------ | ------------------------------------------------- |
+| `build`           | ✅     | Rebuilds only when inputs change                  |
+| `sdk-codegen`     | ✅     | Regenerates only when _committed_ inputs change   |
+| `type-check`      | ✅     | Re-checks only when source changes                |
+| `lint`            | ✅     | Re-lints only when source changes                 |
+| `test`            | ✅     | Re-runs only when source/tests change             |
+| `test:exhaustion` | ✅     | Re-runs only when the declaring workspace changes |
+| `test:e2e`        | ✅     | Re-runs only when e2e tests change                |
+| `test:ui`         | ✅     | Re-runs only when UI tests change                 |
 
 ### A task's declared outputs must cover its full write-set
 

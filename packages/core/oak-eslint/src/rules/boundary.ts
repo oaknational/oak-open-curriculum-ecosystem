@@ -493,6 +493,7 @@ export function createDesignBoundaryRules(designName: DesignPackage): Partial<Li
         ),
         ...createPackageSpecifierPatterns(
           [
+            '@oaknational/binary-tree-indices',
             '@oaknational/build-metadata',
             '@oaknational/env',
             '@oaknational/eslint-plugin-standards',

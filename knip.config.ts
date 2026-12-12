@@ -11,11 +11,6 @@ const config: KnipConfig = {
     // @latest once floated; 3.15.2 pins that dep exactly (2.0.0-beta.4), and
     // the "scoped pnpm override" a prior comment cited no longer exists.
     '@mcpjam/cli',
-    // Stryker mutation testing: core and vitest-runner are now referenced by
-    // packages/core/type-helpers/stryker.config.mjs (knip's stryker plugin
-    // resolves them), so only the checker — installed for future typed
-    // mutation runs, referenced by no config yet — still needs the ignore.
-    '@stryker-mutator/typescript-checker',
     // ESLint ecosystem: consumed transitively via typescript-eslint flat config
     '@typescript-eslint/eslint-plugin',
     'eslint-config-prettier',
@@ -272,6 +267,15 @@ const config: KnipConfig = {
         // ESLint plugins are peer dependencies used at runtime
         'eslint-plugin-prettier',
       ],
+    },
+    'packages/core/binary-tree-indices': {
+      // An explicit entry list replaces knip's defaults, so the public source
+      // entry is named (the exports map points at the gitignored dist/). The
+      // packed-consumer smoke copies smoke-tests/consumer/behaviour.ts into a
+      // consumer outside the monorepo and runs it there under plain node, so
+      // no import names it; it is an entry so what it imports, the re-export
+      // in smoke-tests/consumer/unit.ts, is traced.
+      entry: ['src/index.ts', 'smoke-tests/consumer/behaviour.ts'],
     },
     'packages/core/openapi-zod-client-adapter': {
       project: ['src/**/*.{ts,css}'],

@@ -414,6 +414,15 @@
       "outputs": [],
       "inputs": ["$TURBO_DEFAULT$", "**/*.ts", "vitest.config.ts"]
     },
+    // An in-process test over a whole domain (every index a function accepts),
+    // too slow for the fast unit run and so its own task. Cached on its inputs,
+    // it runs again only when the workspace that declares it changes.
+    "test:exhaustion": {
+      "dependsOn": ["^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": ["$TURBO_DEFAULT$", "**/*.ts", "vitest.exhaustion.config.ts"]
+    },
     "@oaknational/agent-tools#lint": {
       // smoke-tests consume this package's own dist by design (built-form smokes), and lint is type-aware over the tsconfig that includes them.
       "dependsOn": ["build", "^build"],
