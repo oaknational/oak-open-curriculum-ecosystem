@@ -440,14 +440,14 @@ describe('repo-check profile artifact helpers', () => {
     'format-check:root': 'pnpm agent-tools:repo-check prettier-tracked',
     lint: 'turbo run lint',
     knip: 'knip',
-    depcruise: 'depcruise agent-tools tooling jcdotnet',
+    depcruise: 'depcruise agent-tools tooling demos',
   };
   const legs = legsOf(scripts);
   const checkEcho = `$ ${scripts.check}`;
   const formatStart = '$ pnpm agent-tools:repo-check prettier-tracked';
   const lintStart = '$ turbo run lint';
   const knipStart = '$ knip';
-  const depcruiseStart = '$ depcruise agent-tools tooling jcdotnet';
+  const depcruiseStart = '$ depcruise agent-tools tooling demos';
 
   it('reads the fixture legs', () => {
     expect(legs.map((leg) => leg.name)).toStrictEqual([

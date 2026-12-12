@@ -34,10 +34,10 @@ const GATE_PREFIX = 'repo-check depcruise-gate: ';
  * fewer roots is a silent partial cruise that exits clean, which the gate
  * running cannot catch.
  */
-const WORKSPACE_ROOTS = ['agent-tools', 'jcdotnet', 'tooling'];
+const WORKSPACE_ROOTS = ['agent-tools', 'demos', 'tooling'];
 
 /** The manifest text the fake runtime serves: the three roots, one as a glob. */
-const WORKSPACE_MANIFEST = 'packages:\n  - agent-tools\n  - jcdotnet\n  - tooling/*\n';
+const WORKSPACE_MANIFEST = 'packages:\n  - agent-tools\n  - demos\n  - tooling/*\n';
 
 /** The reporter the gate's printed report comes from: `err`, as the gate's docblock states. */
 const ERR_REPORTER: IFormatOptions = { outputType: 'err' };
@@ -51,7 +51,7 @@ const CONFIGURED_OPTIONS: ICruiseOptions = {
 /** A parsed tsconfig, as the extractor returns it. */
 const PARSED_TSCONFIG = {
   options: { baseUrl: '.' },
-  fileNames: ['jcdotnet/app/page.tsx'],
+  fileNames: ['demos/app/page.tsx'],
   errors: [],
 };
 
@@ -87,7 +87,7 @@ const MISSING_TYPESCRIPT_ISSUE: IEnvironmentIssue = {
 
 const VIOLATION: IViolation = {
   from: 'agent-tools/src/a.ts',
-  to: 'jcdotnet/app/b.ts',
+  to: 'demos/app/b.ts',
   rule: { name: 'no-cross-workspace-imports', severity: 'error' },
 };
 
