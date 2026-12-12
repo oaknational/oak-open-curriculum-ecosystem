@@ -1196,20 +1196,19 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **Practice-tool feedback for merge-bot: the WIP guard counts lanes before it opens a
   coordination draft.** `pull-request open --branch coordination/2026-12-11-25ccfd --wip-limit 3`
   refused with three lanes open, though merge-bot's own help says a `coordination/` head is not a
-  lane. Opening the draft then needs a limit only the owner can relax. The guard could skip the
-  lane count when the head being opened is a `coordination/` branch.
+  lane. Opening the draft then needs a limit only the owner can relax; it opened at four, by
+  the owner's word for that one draft. The guard could skip the lane count when the head being
+  opened is a `coordination/` branch.
 - **Practice-tool feedback for merge-bot: `push` writes only under HEAD's own branch name.** With
   the coordination branch checked out in a coordination worktree (the owner's ruling of 21:47),
   the bot cannot push a records commit made in another worktree to it. The coordinator seat
   fast-forwarded the coordination worktree and pushed from there.
-- **A plain `cd` moved the session's working directory into another repository a sixth time**;
-  git isolation and `EnterWorktree` then both refused the OCE worktrees until the session moved
-  back into its own worktree.
 
 ### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), in its words
 
 - **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
-  owner his approval had been dismissed and needed renewing. That was wrong: the ruleset
+  owner his approval had been dismissed, which was true (dismissed at 16:23:59Z), and that it
+  needed renewing, which was wrong: the ruleset
   required no approval and no code-owner review for that path, and the holds were the open
   Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
   path before saying what blocks (the owner's "check the reason, always").
@@ -1232,7 +1231,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **A single-line measure of skill descriptions missed a folded one.** Measured against the
   250-character budget with a one-line pattern, one description was over (`specification`, 400);
   read with its continuation lines, two were (`structured-inquiry`, 395, folded). Frontmatter is
-  measured with a parser or the estate's own validator.
+  measured with a parser or the estate's own validator. Neither is over its bound: both declare
+  `metadata.modes`, and `skill-naming-and-description-quality` allows such a skill 400 characters.
 - **A coordinator that starts read-only readers.** To answer four of the owner's questions the
   seat started two read-only locating readers. `team-responsibilities.md` calls a coordinator's
   own dispatch a step into the implementer role; PDR-117's amendment of 6 July allows a read-only
@@ -1250,8 +1250,7 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   - `concept-exploration`: four movements; three framings changed; a placement test with a
     falsifier came out of it. It bit.
   - `reason`: the warrants and falsifiers of eight role proposals.
-  - `plan`: not used, rightly. The owner asked for a record of intent, explicitly not a plan, and
-    it lives outside this estate.
+  - `plan`: not used, rightly. The owner asked for a record of intent, explicitly not a plan.
   - `metacognition`: the external bound held. An advisor's review found two faults the seat's own
     pass did not: a wrong time carried onto a new branch, and an allowance cited to the wrong
     text. Both are the error signatures the checkpoint names: relayed numbers and attributions
@@ -1267,7 +1266,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   shortening skill descriptions, ask what the function of a skill description is, what is the
   value, for whom, when. What is the skill description audience and when do they care? In what
   circumstances". Said when two descriptions were measured over B4's 250 characters
-  (`structured-inquiry` 395, `specification` 400). For the skills work: a description is cut only
+  (`structured-inquiry` 395, `specification` 400); both declare modes, so the rule's bound for
+  each is 400 and neither is over. For the skills work: a description is cut only
   after those questions are answered for it, and B4 is his number of 2026-12-01, not a reason in
   itself.
 
@@ -1283,11 +1283,10 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   found what the author's own pass did not.
 - **A plain `cd` in a compound command moved the session out of its worktree, the sixth time.**
   The owner: "worktrees should work", and routing writes through another seat is "a hack
-  workaround". Another repository is reached only in a `( cd … && … )` subshell. A guard that
-  refuses a plain `cd` is noted in the host's records as a possible solution, to explore with
-  care.
-- **merge-bot `pull-request open` counted three lanes against `--wip-limit 3` before a
-  coordination draft.** The draft opened at four, by the owner's word for that one draft.
+  workaround". Git isolation and `EnterWorktree` both refused the OCE worktrees until the
+  session moved back into its own worktree. Another repository is reached only in a
+  `( cd … && … )` subshell. A guard that refuses a plain `cd` is a possible solution, to explore
+  with care.
 
 #### Skill use (session e8dd4394)
 
@@ -1299,3 +1298,23 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - Wanted and not used: `proportionality` before the stable-identifiers lane. Sizing it would
   have priced three steps of reading at the session's real cost per turn, before the tripwire was
   passed.
+
+### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), 2026-12-12
+
+- **The owner on this branch, 2026-12-12, 06:58 UK, verbatim:** "Update and merge the OCE
+  coordination branch, don't cut another one." The fold entry is the dated block of 2026-12-12 in
+  `repo-continuity.md` §Next Safe Steps.
+- **A fold with no successor is not in the skill's text.** Steps 9 and 10 of `coordination-fold`
+  assume a successor is cut; this fold follows the precedent block of 2026-11-30 instead.
+  Candidate for the skill: say what a fold without a successor does at steps 9 and 10.
+- **The records pass before the ready-mark found six slips.** It ran beside the push's gate and
+  was bounded to the fold's diff (precondition 3). It found: two descriptions called over a bound
+  that the rule sets higher for skills with modes; a dismissal called wrong when only its
+  consequence was; two notes recorded twice; a round count that contradicted itself; and slips in
+  this seat's own first draft of this entry. All were cured in one push before the ready-mark. In
+  that draft, one sentence about what a guard does was written without the guard open, and it
+  named the wrong estate: the seventh finding class of the 2026-10-03 fold, firing on the seat
+  that briefed the pass.
+- **Skill use, judged** (`skill-use report --session aeb9d339`, harvested 2026-12-12):
+  `checkpoint` and `coordination-fold` ran for this fold, at the owner's word. Its records pass
+  bit (above). The fold's step-9 gap is the candidate above.

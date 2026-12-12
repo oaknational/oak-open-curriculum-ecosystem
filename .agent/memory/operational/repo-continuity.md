@@ -332,6 +332,19 @@ the branch it starts from. The draft opens at the first records commit, as step 
 words of 2026-12-01: "The next session will look at feature work, I have not decided what yet"),
 and the STATE block of 2026-10-19 below holds his ordering for it.
 
+Coordination branches, 2026-12-12. The owner, at 06:58 UK, verbatim: "Update and merge the OCE
+coordination branch, don't cut another one." The branch `coordination/2026-12-11-25ccfd` folds by
+its draft 1231 and no successor is cut, so this block stands as the fold entry that step 10 asks
+for. moved for teachers: nothing directly; moved for the Practice: an evening's lessons on
+harvesting reviews of drafts, guard-bites fixtures, spend read from the record rather than turns,
+the owner's times read from the transcript, and a fold that cuts no successor.
+On this host the primary checkout stays on `main` and a coordination branch sits in a worktree
+(the owner's word of 2026-12-11, 21:47 UK, in that day's field notes); the rule's text and the
+block above still say the primary holds it, and the pull request correcting them is owed for the
+owner's card. A seat that next needs a records home cuts one by the cut recipe. Deep consolidation is due:
+the field notes run to about 1,300 lines against their rotation limit of 300, so the next seat
+that works here runs `graduate`, bounded, before other records work.
+
 Two sketch plan nodes start nothing until the owner ratifies them:
 `statusline-saves-account-allowance` (2026-11-30: each session's status line saves its allowance
 figures where its seat can read them) and `skills-within-the-standard` (2026-12-04: every skill
