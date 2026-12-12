@@ -5158,3 +5158,44 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: the CI workflow's change-scope; `merge-bot merge`.
 - **Status**: open (two folds measured).
 - **Owner direction status**: the bound is the owner's; the cure is unsolicited.
+
+### F-315 — the worktree guard refuses a search whose pattern is the word for shell evaluation (2026-11-30)
+
+- **Source**: field notes of 2026-11-30 (Leopard seeks Whisper, 89d5c1).
+- **Surface**: the hook policy's command guard, in a session resident in a worktree.
+- **Observed**: a `grep` whose pattern was the bare word for shell evaluation was refused as
+  "runs a string through eval". The same search through the file-reading tool passed.
+- **Expected**: a word inside a quoted search pattern is data, not a command.
+- **Candidate cure**: not chosen; the guard's matcher reads the argument as a command word.
+  `hook-policy-substring-discipline` names the class.
+- **Target surface**: the hook policy's command matcher.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-316 — `validate-no-machine-local-paths` fails on a tracked file deleted from the tree but not from the index (2026-11-30)
+
+- **Source**: field notes of 2026-11-30; pull request 1118.
+- **Surface**: `agent-tools/src/core/tracked-file-scan.ts`, read 2026-12-12 (the message is
+  still there).
+- **Observed**: with a tracked file removed from the tree and the removal not staged, the
+  validator failed with "cannot read tracked file". Staging the removal cured it.
+- **Expected**: a file missing from the tree is reported as a pending deletion, not as an
+  unreadable file.
+- **Candidate cure**: not chosen.
+- **Target surface**: the tracked-file scan.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-317 — `merge-bot pull-request` has no verb that edits a description (2026-11-30)
+
+- **Source**: field notes of 2026-11-30; pull request 1118, whose description correction went
+  in a reply on its thread.
+- **Surface**: `merge-bot pull-request`; its help text, read 2026-12-12, lists `open`,
+  `comment` and `reply`, and no edit of the body.
+- **Observed**: a correction to a pull request's description could not be made as the bot.
+- **Expected**: the description, the pull request's permanent account, can be corrected in
+  place by the identity that opened it.
+- **Candidate cure**: not chosen.
+- **Target surface**: `merge-bot pull-request`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.

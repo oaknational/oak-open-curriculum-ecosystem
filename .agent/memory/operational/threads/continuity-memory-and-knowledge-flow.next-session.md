@@ -65,6 +65,16 @@ The pieces, each with the route by which it lands:
 6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
    context (`directive-file-context-budget`); otherwise they are queued here for the next
    context.
+   Queued for the first act of the next context, from the field notes of 2026-11-30:
+   - a rule: a sentence that cites the owner keeps his words, and a seat's reconciling
+     sentence goes after the citation, never inside it (pull request 1120);
+   - a rule: a rule is read whole before it is removed (a 147-line rule removed after 25
+     lines read held lessons no other file held);
+   - `user-collaboration.md`: remaining work is reported in terms of what it does for the
+     owner, with his words of 2026-11-30, "I don't know what any of that means, I do know
+     it sounds like ceremony and machinery rather than real value".
+   Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
+   plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions

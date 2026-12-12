@@ -356,7 +356,11 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   counts and labels are checked first-hand and its framing is tested against
   the owner's stated intent before the note is acted on or repeated (the
   owner, 2026-11-08: "the sideagent feedback is always to be carefully and
-  critically analysed before being acted on").
+  critically analysed before being acted on"). A reviewer's finding is the same: the
+  owner, 2026-11-30, "Code reviews don't have any power. They are suggestions to be
+  critically analysed and considered, they do not have agency." Its claim is checked on
+  record before a cure is built, and the cure is recorded as the seat's decision, never as
+  the review's doing.
 - **Stop a returned agent in the turn its findings are acted on.** A returned
   in-process agent stays alive until it is stopped.
 
