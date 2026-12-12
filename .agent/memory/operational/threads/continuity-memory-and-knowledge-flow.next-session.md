@@ -78,7 +78,12 @@ The pieces, each with the route by which it lands:
      lines read held lessons no other file held);
    - `user-collaboration.md`: remaining work is reported in terms of what it does for the
      owner, with his words of 2026-11-30, "I don't know what any of that means, I do know
-     it sounds like ceremony and machinery rather than real value".
+     it sounds like ceremony and machinery rather than real value";
+   - `documentation-hygiene.md`, the superseded-names grep: a rename's inventory searches every
+     form a name takes (its path, its adapter name, the bare name in any case, the slash and
+     dollar command forms), folders excluded as history whose README is a live index, and the
+     owner's saved prompts (the earlier checkout's comms, 2026-12-02, skill renames 1147 to
+     1150: reader inventories missed all three kinds).
    Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
    plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
 
