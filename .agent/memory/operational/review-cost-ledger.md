@@ -380,6 +380,7 @@ budget, and #146 exempted syncs only. No weight changes; the CI-cure reading wai
 | 2026-12-11 | oaknational#1229 | 1 | 0 / 40 | within | merged; the Copilot round should have been the last and was | agreed | docs: proof means tests; smokes prove behaviour. One docs-adr-expert round and three owner answers before it; Copilot's one finding, read three hours late, fixed in one commit. |
 | 2026-12-11 | oaknational#1230 | 1 | 0 / 40 | within | open when written; the opening round should be the last | not yet read | chore: test fixture names, a rule glob, three docs. One code-expert round before opening (two prose fixes); Copilot recommended approval with no threads. |
 | 2026-12-11 | oaknational#1231 | 1 | 0 / 40 | within | open when written; the coordination draft, opened at `--wip-limit 4` at the owner's word of 22:08 UK, folds only on his card | not yet read | memory-only changeset; the opening round should be the last. |
+| 2026-12-12 | oaknational#1232 | 1 | 0 / 20 | within | open when written; the coordination draft of `coordination/2026-12-12-d01e54`, opened at `--wip-limit 3` with two lanes open; the opening round is Copilot's review of `d53fc6e65` (submitted 11:45:08Z), approval recommended with no threads | not yet read | memory-only changeset, written by an implementer for Buzzard spins Headwind (ad1d80); the opening round should be the last. |
 
 ## Weight changes
 

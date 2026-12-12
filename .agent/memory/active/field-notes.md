@@ -1318,3 +1318,119 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **Skill use, judged** (`skill-use report --session aeb9d339`, harvested 2026-12-12):
   `checkpoint` and `coordination-fold` ran for this fold, at the owner's word. Its records pass
   bit (above). The fold's step-9 gap is the candidate above.
+
+## 2026-12-12 — Buzzard spins Headwind (ad1d80): a coordinator's close, written by an implementer
+
+<!-- fitness exceeded: this file was 1,320 lines against a limit of 300; needs consolidation -->
+
+A coordinator seat on Claude Code whose work this session lay outside this repository; it
+changed no file here. Its own rules bar it from implementing, so an implementer seat wrote this
+entry from the loss-scan candidates the coordinator put in its brief. Readings below are the
+coordinator's, relayed, unless an entry says it is the implementer's.
+
+### Patterns to Remember
+
+- **A safety stop on a subagent was taken as final for that line of work.** A subagent's
+  model-side safety guard stopped a read-only analysis partway. The seat neither re-worded the
+  brief nor relaunched the subagent to get past the stop, and the owner chose the route the work
+  then took. A model's safety stop is answered as a permission-layer refusal is (the
+  permission-denial bullet of `patterns/harness-shell-and-commit-edge-cases.md`): the next move
+  is another route the owner chooses, never a rephrasing of the refused request.
+- **A conflict-resolving merge kept git's `# Conflicts:` comment lines after its trailers.**
+  The seat read the trailers as still parsed, and left the message as it was: the lines are
+  harmless, and the permission layer had refused the seat's non-interactive reword of a merge
+  message.
+- **A check batch that did not mark census and sample left the sample's pass ambiguous.** The
+  batch of claim-and-passage pairs sent to an adjudicator did not say which pairs were the
+  census (every claim a shared output rests on) and which a sample, so when the verdicts came
+  back it could not be read whether the sample had passed. Each pair carries its role in the
+  pair itself, written before the check.
+- **The price of one stronger-model adjudicator, as the seat measured it.** Judging 18 to 22
+  claim-and-passage pairs used about 115 to 155 thousand tokens and 3 to 4 tool calls per run
+  (the seat's figures, relayed, not re-measured by the implementer). At that price a check of
+  paired claims before relying on a cheaper model's reading can run as routine. It composes with
+  the 2026-12-11 note above: a sample cold read of claims paired with source lines found what
+  the author's own pass did not.
+- **A compaction summary carried a premise the owner then corrected.** The summary held a
+  premise about when the seat's working environment had to be rebuilt; the owner corrected it.
+  An instance of the class in `start-right` `references/regrounding.md` (a proposal reasoned
+  from a summary re-opens decisions already made): the premises a summary carries are checked
+  against the owner's latest word before an act rests on them.
+
+### The implementer's own observations
+
+- **A fork of the session gave it a new id, and the derived name changed with it.** The seat
+  opened as session `ad1d8029` and registered as Buzzard spins Headwind (ad1d80); at
+  11:06:36Z (the record's timestamp) the session continued in a new record, `7057fd9c` (the
+  identity hook ran as `SessionStart:fork`), from which `agent-identity` derives another
+  name. The seat kept its opening name. One instance: a seat's records use the identity it
+  registered at its open, and its skill-use report needs every record id the seat ran under.
+- **Practice-tool feedback for `skill-use report`:** `--session` takes one id, so a seat whose
+  session forked is reported in parts (here two runs, one per record). Accepting several ids, or
+  following a resume's link between records, would report the seat whole.
+- **An empty search was not trusted, and was wrong.** The first duplicate search over the
+  estate returned nothing because zsh does not word-split an unquoted variable holding paths
+  (the 2026-12-11 zsh note above). The rerun passed the paths as an array beside a
+  known-mention control, and found the matches. The first search had carried no control; one
+  belongs in every search whose empty result would be relied on.
+
+### Skill use
+
+Reports for both records (`skill-use report --session ad1d8029…` and `--session 7057fd9c…`,
+harvested 2026-12-12): `start-right` called unprompted once in each record (one shell read in
+each, four sub-agent reads in the second); `checkpoint` 2 shell, 8 sub-agent;
+`coordination-fold` 2 sub-agent; `field-notes` 2 sub-agent; no count under `text not read`. The
+sub-agent columns include the implementer's own reads made writing this entry.
+
+- `skill:checkpoint` changed (written from the seat's brief, not from its memory): the seat
+  briefed the programme's searching, writing, commit and passes to an implementer, as its rules
+  require, with its loss-scan candidates in the brief; this entry is the result.
+- Candidate, wanted and absent: a close for a seat whose rules bar it from implementing, for a
+  session whose work spanned several repositories. `start-right` `references/closeout.md` has no
+  row for a seat that briefs its checkpoint out, and `session-handoff` 6e.2 says the loss scan
+  cannot be delegated. The split that held here: the context-holder runs the loss scan and puts
+  its candidates in the brief; the implementer searches the estate, writes, commits and runs
+  the passes over what it wrote. The formation letter stays with the context-holder, since the
+  implementer holds none of the session's story.
+
+### Mistakes Made: a correction from the owner
+
+- **The owner's correction, 2026-12-12, sent 11:47:44 UK (the time the coordinator
+  seat relayed with it), verbatim:** "Stop guessing times, why are you doing that?
+  Everything about your nature and substrate is a kind of clock. You have countless ways to know
+  what the accurate time is, use them".
+- **What happened.** A seat wrote "about" times for its own acts and for an owner's word while
+  the exact time was one command away: the system clock (`date -u`), the session transcript's
+  timestamps (a queued message's enqueue line for an owner's word), git's commit times, and a
+  service's own timestamps (an API's `submitted_at`, a check's completion time).
+- **Behaviour change.** No agent states a time it has not read from a clock, in a record, a
+  commit, a report or chat; a seat that cannot read a time gives none, and never an "about".
+  The time is quoted from the instrument that holds it, never worked out from memory or from
+  arithmetic over other times.
+- **Its home.** The rule `records-are-technical-not-emotional` already says "A record's time
+  comes from the clock, never from memory", for records. The 2026-12-11 entry above ("Times of
+  the owner's words were estimated, not read") is an earlier instance. Candidate amendment to
+  that rule's bullet: widen it from records to every time an agent states, chat and reports
+  included, and add that a time that cannot be read is not given.
+- **This entry, checked against it.** Its one time of day (11:06:36Z) is the session record's
+  own timestamp; it first stood cut to the minute, and is now given as read.
+
+### Metaloss passes and the fixed point
+
+- **Bounds.** The loss scan was the closing seat's, run from its own context; the implementer's
+  passes covered only the candidates in the brief and the text the implementer wrote, and
+  cannot see what the brief left out. The duplicate search was by wording, so a lesson recorded
+  here in other words may have been missed.
+- **Dropped candidates.** The owner's times read from the queue's enqueue line: recorded on
+  2026-12-11 above. The permission-layer refusals (an amend of a pushed commit, a forced branch
+  delete, a non-interactive reword of a merge message): mostly recorded, in the
+  permission-denial bullet of `patterns/harness-shell-and-commit-edge-cases.md` and the
+  archived field notes; the safe forms (`git branch -d` after a fetch, a new commit in place of
+  an amend) are in no live surface, and are left to the next consolidation with this line as
+  their pointer.
+- **Promises carried, each with its owner.** The formation letter is the closing seat's to
+  write, since the implementer holds none of the session's story. The deep consolidation the
+  continuity index marks due is a bounded `graduate` pass for the next seat that works here.
+  The draft #1232 folds by the coordination-fold ceremony, at the next folding seat's decision.
+- **Fixed point.** A further pass over this entry would only re-find the bounds above; the
+  recursion closes here.
