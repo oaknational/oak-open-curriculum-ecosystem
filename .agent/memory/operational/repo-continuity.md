@@ -342,8 +342,15 @@ On this host the primary checkout stays on `main` and a coordination branch sits
 (the owner's word of 2026-12-11, 21:47 UK, in that day's field notes); the rule's text and the
 block above still say the primary holds it, and the pull request correcting them is owed for the
 owner's card. A seat that next needs a records home cuts one by the cut recipe. Deep consolidation is due:
-the field notes run to about 1,300 lines against their rotation limit of 300, so the next seat
-that works here runs `graduate`, bounded, before other records work.
+the field notes run to 1,436 lines (read with `wc -l` on 2026-12-12) against their rotation
+limit of 300, so the next seat that works here runs `graduate`, bounded, before other records
+work.
+The branch `coordination/2026-12-12-d01e54`, cut by the cut recipe from `d01e54e43` for one
+closing seat's records (Buzzard spins Headwind, ad1d80), folds by #1232 with no successor, under
+the owner's word of 06:58 above and his word on this fold, sent 11:51:21 UK, verbatim: "fold
+1232 to main, that's fine"; this paragraph is its fold entry. moved for teachers: nothing
+directly; moved for the Practice: a coordinator seat's closing lessons, the owner's correction
+of 2026-12-12 on reading times from a clock, and a formation letter.
 
 Two sketch plan nodes start nothing until the owner ratifies them:
 `statusline-saves-account-allowance` (2026-11-30: each session's status line saves its allowance
