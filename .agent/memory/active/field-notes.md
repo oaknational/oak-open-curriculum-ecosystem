@@ -1086,3 +1086,235 @@ plan's history in git (`a17634de5`, then `18c03d79f`) agrees with both.
   session with no plan node is not a destination. The handoff of 2026-12-11 at the top of
   `threads/skills-estate-organisation.next-session.md` holds the owner's seven points and
   the evidence for deciding the single plan with him.
+
+## 2026-12-11 — Ganymede mends Ether (e8dd43): a stage 0 rework, the smoke ruling, a tidy
+
+Implementer seat, Claude Code on Opus 5.5, taking work from the coordinator seat by native
+cross-session messages, the owner away for the evening. Pull requests: 1228 (stage 0
+`BinaryTreeIndices`, draft), 1229 (proof means tests; smokes prove behaviour, merged as
+`b88b7da6e`), 1230 (test fixture names, a rule glob and three docs, draft).
+
+### Mistakes Made
+
+- **A regime amendment was drafted from a directive the owner then overturned.** For 1228 the
+  seat proposed that the packed-form smoke "holds no behaviour", citing the then-live
+  testing-strategy §Smoke Checks ("Smoke checks are validators, never tests"). The owner,
+  relayed: "all tests prove behaviour, smoke tests are allowed to define that as behaviour as
+  broad user interface interactions, but to say that a smoke test is not allowed to prove
+  behaviour is just grossly incorrect". The rework's round 2 followed, and 1229 corrected the
+  directives. Putting the two amendments that gave up assurance to the owner before building
+  the cure would have merged rounds 1 and 2.
+- **A guard-bites validator passed its own mutants and missed half the rule.** 1228's
+  `scripts/check-import-boundary.ts` proves the unit applies its `no-restricted-imports` entry.
+  Its first fixtures were all refused by the pattern's first alternative; the code-expert found
+  the `..`-segment alternative untested, so a weakened entry would have passed. Fixed with `..`
+  fixtures, a recursive walk and a third mutant. A guard-bites check has one fixture per
+  alternative of the guarded pattern, and one mutant per alternative proves the fixtures.
+- **A BLOCKED reason was stated before it was read.** For 1229 the seat first said the
+  required checks were still running, then that a code-owner review was required, then after
+  the merge both. Its own reads showed every required context green, and the two rulesets read
+  disagreed on the code-owner and thread-resolution requirements. The reason was never read
+  from the page. Same shape as the coordinator seat's 1225 entry below.
+- **Copilot reviews of drafts went unharvested.** Copilot reviews drafts here
+  (`review_draft_pull_requests: true`). 1228's review (16:17Z, one thread on
+  `tree-walk.integration.test.ts:97`: the child multiset does not prove reachability, use
+  `descendTo`) was never read and is open; 1229's (17:34Z) was read about three hours later,
+  after the pull request was marked ready. The seat's monitors watched checks, not reviews.
+- **A family-conformance refusal cost a pre-push run.** `validate-family-conformance` refused
+  1228's first push after 241 s: `check` must run the family gate leg between its head and
+  tail. Running that validator before pushing would have saved the round.
+- **Plain `cd` moved the session's working directory five times**, once into another
+  repository's worktree; a later `EnterWorktree` then became a cross-repository move, raised a
+  permission prompt, and stalled the seat for 2 h 48 min with the owner away. `EnterWorktree`
+  passes without a prompt only for paths under the current repository's `.claude/worktrees/`.
+  Other repositories are reached in `( cd … && … )` subshells.
+
+### Surprises and frictions
+
+- **The WIP limit is the seat's to state and the owner's to relax.** `merge-bot pull-request
+  open` refused 1228 at `--wip-limit 2` with two lanes open; the seat did not raise it, and
+  the owner approved 3 for that one pull request. For 1229 the owner approved 4, which turned
+  out unneeded once 1225 merged. For 1230 the open refused with "--wip-limit is required": the
+  flag has no default, though the brief had said "the default of 3 should do". Two of these
+  refusals were hidden, one by `| tail -6` and one by chaining the open after the push
+  (`exit-codes-in-band-never-piped`).
+- **merge-bot has no verb for editing a pull request's description.** The
+  `bot-identity-on-third-party-systems` rule forbids an owner-credential fallback without his
+  permission. The owner first said "No, comment instead", then allowed `gh pr edit` under his
+  sign-in for the descriptions of the pull requests this seat and its fellow implementers open
+  here, with OCE's agent trailer on the text, and no other edit under his credential.
+  Practice-tool feedback for merge-bot: a body-edit verb would remove the fallback.
+- **Typed ESLint does not lint stdin outside the tsconfig project** ("parserOptions.project has
+  been provided"), and stdin under a real source path crashed `tsdoc/syntax` ("TextRange.end
+  cannot exceed the associated text buffer length"). Resolving the unit's config with
+  `calculateConfigForFile` and running the one rule with `Linter.verify` in memory avoids both.
+- **Knip**: an explicit workspace `entry` replaces the default entries, so `src/index.ts` must
+  be listed with it.
+- **The worktree-isolated session cannot run git in the primary checkout**, read-only status
+  included; `git worktree add ../<name>` from inside the worktree, then `EnterWorktree`, works.
+  The coordination branch's first cut went to the coordinator seat for that reason.
+- **The commit-message check** refused an unwrapped body (`body-max-line-length`, 100) and
+  warned `footer-leading-blank` on body lines opening `word:`.
+- **zsh**: a loop variable named `path` clobbers `PATH`; an unquoted `$P` holding paths is not
+  word-split, so pathspecs go by `--pathspec-from-file`.
+
+### The owner's ruling on the coordination branch, 2026-12-11
+
+The owner, at 21:47 UK when he sent it (the transcript's queue line), verbatim: "The primary checkout stays on
+main and is kept up to date, the coordination branch can sit in a coordination worktree". On
+this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
+worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
+"the coordination branch shouldn't be a worktree, it should be the branch in the primary
+checkout, always", as the rule `coordination-branch-rotation` (Action 5) and the
+repo-continuity block of 2026-12-01 carry it, and supersedes them for this host. Owed: an OCE
+pull request correcting the rule's text and that block, for the owner's card; not made on
+2026-12-11.
+
+### Skill use
+
+The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lists
+`start-right` (2 asks, 3 reads), `checkpoint` (1 ask, asked later, prompted), `gates` (5 shell,
+2 subagent), `commit` (2 shell), `pr-lifecycle` and `coordination-fold` (1 shell each).
+
+- `start-right` mattered: re-grounding after two compactions kept the lane's constraints.
+- `checkpoint` ran once before a compaction, at the owner's word; it carried the promises
+  across.
+- `pr-lifecycle` was not read before the 1229 merge, and its review harvest would have caught
+  the unread Copilot reviews of drafts; the seat read it only for the deletion sweep. A gap in
+  the seat, not in the skill.
+- `coordination-fold`'s cut recipe was read and was right; the cut itself could not be run from
+  a worktree-isolated session.
+- Wanted and absent: nothing beyond the merge-bot body-edit verb above.
+
+### Later, 2026-12-11 (Ganymede mends Ether, e8dd43, relayed by the coordinator seat)
+
+- **The unharvested Copilot thread on 1228 was right, and the cure was a test.** The child
+  multiset still passes when two indices swap children, which cuts a cycle off the root. A test
+  now reaches every index of every tree up to 1024 nodes by descent, following the turns that
+  name each index. With the swap applied to `leftChild`, the multiset and climb tests passed and
+  the new test failed for every length from 4. The reply and the resolve went through merge-bot.
+- **Practice-tool feedback for merge-bot: the WIP guard counts lanes before it opens a
+  coordination draft.** `pull-request open --branch coordination/2026-12-11-25ccfd --wip-limit 3`
+  refused with three lanes open, though merge-bot's own help says a `coordination/` head is not a
+  lane. Opening the draft then needs a limit only the owner can relax; it opened at four, by
+  the owner's word for that one draft. The guard could skip the lane count when the head being
+  opened is a `coordination/` branch.
+- **Practice-tool feedback for merge-bot: `push` writes only under HEAD's own branch name.** With
+  the coordination branch checked out in a coordination worktree (the owner's ruling of 21:47),
+  the bot cannot push a records commit made in another worktree to it. The coordinator seat
+  fast-forwarded the coordination worktree and pushed from there.
+
+### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), in its words
+
+- **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
+  owner his approval had been dismissed, which was true (dismissed at 16:23:59Z), and that it
+  needed renewing, which was wrong: the ruleset
+  required no approval and no code-owner review for that path, and the holds were the open
+  Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
+  path before saying what blocks (the owner's "check the reason, always").
+- **1225: Copilot's thread was right.** The record claimed the merge tool does not read review
+  activity; `merge-no-review.ts` and `live-run-verdict.ts` show it does. A defect claim is
+  checked against the code before it is recorded.
+- **commitlint's `body-max-line-length` (100)** refused an unwrapped body; bodies wrap at 72.
+- **The PreToolUse push guard** refused one shell line that chained commit, push and
+  `gh pr create --base main`; they run as separate calls.
+- **The wildcard-staging guard** refused `git add -A`, correctly (`stage-by-explicit-pathspec`);
+  its refusal also stopped the whole compound command, including an unrelated edit in it.
+- **Skill use** for session `aeb9d339`: `checkpoint` (2 asks, both asked later, prompted),
+  `start-right` (1 ask, 2 reads, 2 shell), `coordination-fold` (1 shell, the cut).
+- **Times of the owner's words were estimated, not read.** Records written that evening gave the
+  owner's words times up to an hour late ("about 22:55" for a word given at 21:55). The session
+  transcript is the clock: a word's time is when the owner sent it, which for a message sent
+  while the seat was mid-turn is its queue line ("enqueue"), not its delivery; never the seat's
+  sense of the hour. A correction made from the transcript also missed one time on a branch cut
+  before it; the search for estimated times runs again on every open branch.
+- **A single-line measure of skill descriptions missed a folded one.** Measured against the
+  250-character budget with a one-line pattern, one description was over (`specification`, 400);
+  read with its continuation lines, two were (`structured-inquiry`, 395, folded). Frontmatter is
+  measured with a parser or the estate's own validator. Neither is over its bound: both declare
+  `metadata.modes`, and `skill-naming-and-description-quality` allows such a skill 400 characters.
+- **A coordinator that starts read-only readers.** To answer four of the owner's questions the
+  seat started two read-only locating readers. `team-responsibilities.md` calls a coordinator's
+  own dispatch a step into the implementer role; PDR-117's amendment of 6 July allows a read-only
+  sub-agent. The two texts disagree, and the role's revision settles which.
+- **The stall of 2 h 48 min had a cure already written.** `unattended-seats-never-prompt` turns
+  an ask into a deny, and `fleet-design-review-before-expensive-fleets` has a brief name the
+  classes of command that need approval. A seat started in its own worktree, with its settings,
+  needs no approval inside its lane.
+- **Skill use, the session's second part, judged:**
+  - `start-right` (asked by the owner, with five skills named): grounding applied before the
+    compaction; after it the seat resumed from the summary and did not read
+    `references/regrounding.md`. A miss.
+  - `free-play`: one pass, a capture file, six seeds kept and three discarded visibly. Two seeds
+    changed the framing of the question that followed.
+  - `concept-exploration`: four movements; three framings changed; a placement test with a
+    falsifier came out of it. It bit.
+  - `reason`: the warrants and falsifiers of eight role proposals.
+  - `plan`: not used, rightly. The owner asked for a record of intent, explicitly not a plan.
+  - `metacognition`: the external bound held. An advisor's review found two faults the seat's own
+    pass did not: a wrong time carried onto a new branch, and an allowance cited to the wrong
+    text. Both are the error signatures the checkpoint names: relayed numbers and attributions
+    that favour the seat.
+  - `checkpoint`: this entry. No pull request on this estate was touched after the compaction,
+    so no review-cost row is owed for it.
+  - The report (`skill-use report --session aeb9d339`) shows `text not read` for five skills the
+    owner named. `metacognition` and `reason` were applied from familiarity, not read: a miss.
+    `free-play` and `concept-exploration` were read in full by shell after a `cd` into
+    `.agent/skills/cognition/`, with relative paths, and `plan` was read before the compaction.
+    Practice-tool feedback: the harvest counts no shell read made by a relative path.
+- **The owner on shortening skill descriptions, 2026-12-11, 22:33 to 22:35 UK, verbatim:** "Be careful with
+  shortening skill descriptions, ask what the function of a skill description is, what is the
+  value, for whom, when. What is the skill description audience and when do they care? In what
+  circumstances". Said when two descriptions were measured over B4's 250 characters
+  (`structured-inquiry` 395, `specification` 400); both declare modes, so the rule's bound for
+  each is 400 and neither is over. For the skills work: a description is cut only
+  after those questions are answered for it, and B4 is his number of 2026-12-01, not a reason in
+  itself.
+
+### Ganymede mends Ether (e8dd43), closing, 2026-12-11
+
+- **Spend by turns was wrong by about forty times.** The seat reported about 3.2M for three
+  steps of work. Measured from the session's own record, it had spent about 132M since that work
+  began, nearly all cache reads: each turn of a long session rereads its whole context, and
+  subagents read again on top. A turn count is not a spend; read the record.
+- **A cold reader caught a wrong mechanism.** A cold read of 12 claims, each paired with its
+  source lines, found that one claim had misread how derived values are kept current, which
+  narrowed a failure the record had named. A sample cold read of claims paired with source lines
+  found what the author's own pass did not.
+- **A plain `cd` in a compound command moved the session out of its worktree, the sixth time.**
+  The owner: "worktrees should work", and routing writes through another seat is "a hack
+  workaround". Git isolation and `EnterWorktree` both refused the OCE worktrees until the
+  session moved back into its own worktree. Another repository is reached only in a
+  `( cd … && … )` subshell. A guard that refuses a plain `cd` is a possible solution, to explore
+  with care.
+
+#### Skill use (session e8dd4394)
+
+- `checkpoint`: asked once and run as the programme at the close. It shows "asked later" because
+  the owner's word came after the work it governs.
+- `gates`: five shell uses and two sub-agent uses. The records gate and OCE's pre-push hook both
+  ran green before every push.
+- `start-right`: two asks and three reads, at the open and after a compaction.
+- Wanted and not used: `proportionality` before the stable-identifiers lane. Sizing it would
+  have priced three steps of reading at the session's real cost per turn, before the tripwire was
+  passed.
+
+### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), 2026-12-12
+
+- **The owner on this branch, 2026-12-12, 06:58 UK, verbatim:** "Update and merge the OCE
+  coordination branch, don't cut another one." The fold entry is the dated block of 2026-12-12 in
+  `repo-continuity.md` §Next Safe Steps.
+- **A fold with no successor is not in the skill's text.** Steps 9 and 10 of `coordination-fold`
+  assume a successor is cut; this fold follows the precedent block of 2026-11-30 instead.
+  Candidate for the skill: say what a fold without a successor does at steps 9 and 10.
+- **The records pass before the ready-mark found six slips.** It ran beside the push's gate and
+  was bounded to the fold's diff (precondition 3). It found: two descriptions called over a bound
+  that the rule sets higher for skills with modes; a dismissal called wrong when only its
+  consequence was; two notes recorded twice; a round count that contradicted itself; and slips in
+  this seat's own first draft of this entry. All were cured in one push before the ready-mark. In
+  that draft, one sentence about what a guard does was written without the guard open, and it
+  named the wrong estate: the seventh finding class of the 2026-10-03 fold, firing on the seat
+  that briefed the pass.
+- **Skill use, judged** (`skill-use report --session aeb9d339`, harvested 2026-12-12):
+  `checkpoint` and `coordination-fold` ran for this fold, at the owner's word. Its records pass
+  bit (above). The fold's step-9 gap is the candidate above.
