@@ -342,7 +342,7 @@ On this host the primary checkout stays on `main` and a coordination branch sits
 (the owner's word of 2026-12-11, 21:47 UK, in that day's field notes); the rule's text and the
 block above still say the primary holds it, and the pull request correcting them is owed for the
 owner's card. A seat that next needs a records home cuts one by the cut recipe. Deep consolidation is due:
-the field notes run to 1,436 lines (read with `wc -l` on 2026-12-12) against their rotation
+the field notes run to 1,591 lines (read with `wc -l` on 2026-12-12) against their rotation
 limit of 300, so the next seat that works here runs `graduate`, bounded, before other records
 work.
 The branch `coordination/2026-12-12-d01e54`, cut by the cut recipe from `d01e54e43` for one
@@ -351,6 +351,39 @@ the owner's word of 06:58 above and his word on this fold, sent 11:51:21 UK, ver
 1232 to main, that's fine"; this paragraph is its fold entry. moved for teachers: nothing
 directly; moved for the Practice: a coordinator seat's closing lessons, the owner's correction
 of 2026-12-12 on reading times from a clock, and a formation letter.
+
+Capability Foundations layers, 2026-12-12. On draft #1228 the owner asked, sent 11:58:39 UK,
+verbatim: "please move the code from packages/core to packages/foundations, a new folder where
+each subfolder is a separate workspace containing only the very lowest level capability
+foundations", and at 12:00:28 UK: "should foundations be a collection of workspace, or one
+workspace". At 14:18:21 UK he stated the layers: the lowest layer the smallest complete
+parts, each layer composed only from the layer below, a typical algorithm or data structure no
+lower than the third layer, libs, SDKs and apps above, and other classes of thing perpendicular
+(verbatim in the field notes of 2026-12-12, the afternoon entry for Buzzard spins Headwind). His
+statement differs from
+`docs/architecture/foundations/reliable-atoms-and-composition-architecture-2026-09-08.md` §3 and
+from `docs/architecture/foundations/oce-cf-reconstruction.md` (rows N11 and N12, and stage 1's
+row); the entry quotes each sentence. Next safe step, by a later seat, for his verdict: a
+design that places the first route, from BinaryTreeIndices up, on his layers and proposes their
+names, worked from his words with the code open. The documents and the delivery plan
+`graph-and-queue-foundations-delivery` are brought to his statement after that verdict. #1228 is
+not changed until he decides. What it then owes: the move; a split of the admission check from
+the tree-index arithmetic, BinaryTreeIndices combining them one layer up (his question of
+12:24:21 UK, and his ruling in the same message, verbatim: "the foundations are design to be
+completed, they do NOT NEED a second use case for a split to be valid."); Sonar's open note at
+`packages/core/oak-eslint/src/rules/primitive-boundary.ts` line 30 (rule S7780: "`String.raw`
+should be used to avoid escaping `\`."); and the removal of the four `// @ts-expect-error`
+comments in the documentation examples of `src/outcomes.ts`, with the README line that names
+them (his word of 12:25:52 UK, verbatim: "disabling checks is not allowed, including by comments,
+including ts-expect-error -- this is possibly the oldest class of rule in OCE").
+
+The branch `coordination/2026-12-12-402838`, cut by the cut recipe from `402838e5b` for the
+same seat's second close (its afternoon after #1232), folds by #1233 with no successor, under
+the owner's word of 06:58 above and `pr-lifecycle`'s standing merge doctrine for a green and
+clean pull request; this paragraph is its fold entry. moved for teachers: nothing directly;
+moved for the Practice: the owner's statement of the layers of Capability Foundations, what PR
+1228 owes once he decides, the observation that two loaded rules against precedent taken as
+warrant did not fire, and a formation letter.
 
 Two sketch plan nodes start nothing until the owner ratifies them:
 `statusline-saves-account-allowance` (2026-11-30: each session's status line saves its allowance

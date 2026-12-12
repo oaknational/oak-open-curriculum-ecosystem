@@ -1436,7 +1436,7 @@ sub-agent columns include the implementer's own reads made writing this entry.
 - **Fixed point.** A further pass over this entry would only re-find the bounds above; the
   recursion closes here.
 
-## 2026-12-12 — Buzzard spins Headwind (ad1d80), afternoon: the owner's layers for Capability Foundations, and five answers that measured his design against what exists
+## 2026-12-12 — Buzzard spins Headwind (ad1d80), afternoon: the owner's foundation layers
 
 <!-- fitness exceeded: this file was 1,436 lines against a limit of 300; needs consolidation -->
 
@@ -1468,8 +1468,9 @@ the seat's are relayed, not re-derived.
      and withdrew that in its reply of 12:48:59Z because an agent-written document gives that
      number another name, dependency depth.
   3. In the same reply it reported that the layers were already named per family in the
-     agent-written architecture documents, that no ladder common to all foundations was
-     required, and advised no new ladder until a second family showed the same transitions.
+     agent-written architecture documents and that no ladder common to all foundations was
+     required; in its reply of 12:53:10Z it advised no new ladder until a second family showed
+     the same transitions.
   4. The owner, sent 13:01:41 UK, verbatim: "The layers names. What structure are you
      proposing? Is that a good structure?" The seat proposed three labels per unit (layer,
      kind, home), with the rules "A higher layer may use any lower one directly" and "Nothing
