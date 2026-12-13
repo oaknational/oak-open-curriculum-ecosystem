@@ -1645,3 +1645,14 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
   until-done contract kept the pass from closing at piece 1. The miss: its text was cut by the
   compaction and read whole again only after the advisor's prompt, the case `regrounding.md` now
   names.
+- **Metaloss: a promise carried as a label loses its substance at a compaction.** The seat told
+  the Coordinator on 2026-12-12 that four items were owed at closeout, by label only. The
+  compaction summary kept the labels; the checkpoint's promises sweep, read from the
+  transcript, recovered three from their working files and could not recover the fourth (a set of
+  per-user memory entries), whose substance had lived only in the seat's context, and reasoning
+  is not searchable in the transcript. Lesson: a thing promised for later is written down with
+  its substance when it is promised, in a file the promise names. One instance.
+- **Metaloss: a count given once and not re-derivable is withdrawn, not repeated.** The seat's
+  earlier figure of twenty passages on a topic could not be re-derived; the measured figures
+  replaced it in the message, and the earlier one was named as withdrawn. The recursion closes
+  here: a third pass would only re-find the label-without-substance loss already named.
