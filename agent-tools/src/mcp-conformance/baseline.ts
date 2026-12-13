@@ -9,7 +9,7 @@
 import { typeSafeHasOwn, typeSafeKeys } from '@oaknational/type-helpers';
 
 import { compareReportLevel } from './baseline-report-level.js';
-import { type Baseline, type ExpectedCheck } from './baseline-schema.js';
+import { describeExpectedFailure, type Baseline, type ExpectedCheck } from './baseline-schema.js';
 import { type McpjamCase, type McpjamReport, type McpjamSkipReason } from './report-schema.js';
 import { type CheckDivergence, type Divergence } from './types.js';
 
@@ -53,14 +53,15 @@ function compareFailedCase(
       message: `check "${observed.id}" failed but the baseline expects ${expected.status}: ${observed.error ?? '(no error text)'}`,
     };
   }
-  if (!(observed.error ?? '').includes(expected.errorIncludes)) {
-    return {
-      kind: 'failure-shape-mismatch',
-      checkId: observed.id,
-      message: `check "${observed.id}" failed as expected but the error no longer contains "${expected.errorIncludes}": ${observed.error ?? '(no error text)'}`,
-    };
+  // An unpinned expected failure matches any failure: its text is a third party's.
+  if ('errorUnpinned' in expected || (observed.error ?? '').includes(expected.errorIncludes)) {
+    return undefined;
   }
-  return undefined;
+  return {
+    kind: 'failure-shape-mismatch',
+    checkId: observed.id,
+    message: `check "${observed.id}" failed as expected but the error no longer contains "${expected.errorIncludes}": ${observed.error ?? '(no error text)'}`,
+  };
 }
 
 function compareSkipReason(
@@ -120,7 +121,7 @@ function comparePassedCase(
     return {
       kind: 'unexpected-pass',
       checkId: observed.id,
-      message: `check "${observed.id}" passed but the baseline expects a failure containing "${expected.errorIncludes}" — the expected terminal state moved`,
+      message: `check "${observed.id}" passed but the baseline expects a failure ${describeExpectedFailure(expected)} — the expected terminal state moved`,
     };
   }
   return undefined;

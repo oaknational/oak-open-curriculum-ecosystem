@@ -94,7 +94,9 @@ export type ConformanceOperation = 'verdict' | 'seed';
  *
  * - `unexpected-failure` — expected pass or skip, observed failed.
  * - `failure-shape-mismatch` — expected fail, observed fail, but the error
- *   text no longer contains the pinned `errorIncludes` fragment.
+ *   text no longer contains the pinned `errorIncludes` fragment. A failure
+ *   baselined with `errorUnpinned` (its text a third party's, the reason
+ *   stated) pins no text, so it never reports this.
  * - `unexpected-pass` — expected fail, observed passed (a "healed" check is
  *   loud: e.g. the consent boundary suddenly passing headless would mean
  *   auto-consent appeared on the deployed surface).

@@ -16,10 +16,16 @@ import {
 } from './types.js';
 
 /**
- * Expected terminal state for one check id. `errorIncludes` is required
- * exactly when a failure is expected — an expected failure without a pinned
- * shape would let any failure pass, which is exactly the masking that the
- * ticket's "named verdicts" bar exists to prevent. `reasonIncludes` is the
+ * Expected terminal state for one check id. An expected failure states
+ * exactly one of two things. `errorIncludes` pins a fragment of the error
+ * text, so a failure of another shape diverges: an expected failure with
+ * nothing stated would let any failure pass, which is exactly the masking
+ * that the ticket's "named verdicts" bar exists to prevent. `errorUnpinned`
+ * instead states why the failure's text is not the target's to pin (it
+ * comes from a third party, such as an identity provider's hosted sign-in
+ * page or the network edge in front of it): any failure of that check then
+ * matches, and the exception is named and reasoned in the baseline, never
+ * silent. A pass or a skip of that check still diverges. `reasonIncludes` is the
  * skip arm's twin: an expected skip without a pinned reason would let a
  * broken-prerequisite skip read as the applicability skip that was
  * baselined — the same masking, on the skip axis. The skip arm also pins
@@ -38,7 +44,9 @@ const pinnedFragment = (label: string) =>
 
 const pendingMark = z.literal(true).optional();
 
-const expectedCheckSchema = z.discriminatedUnion('status', [
+// A plain union, not a discriminated one: the two `fail` shapes share the
+// status value, and each object is strict, so exactly one shape matches.
+const expectedCheckSchema = z.union([
   z.object({ status: z.literal('pass'), pending: pendingMark }).strict(),
   z
     .object({
@@ -52,6 +60,13 @@ const expectedCheckSchema = z.discriminatedUnion('status', [
     .object({
       status: z.literal('fail'),
       errorIncludes: pinnedFragment('errorIncludes'),
+      pending: pendingMark,
+    })
+    .strict(),
+  z
+    .object({
+      status: z.literal('fail'),
+      errorUnpinned: pinnedFragment('errorUnpinned'),
       pending: pendingMark,
     })
     .strict(),
@@ -114,5 +129,14 @@ export const baselineSchema = z
   .strict();
 
 export type ExpectedCheck = z.infer<typeof expectedCheckSchema>;
+
+/** What an expected failure pins: a fragment of its text, or the reason it pins none. */
+export function describeExpectedFailure(
+  expected: Extract<ExpectedCheck, { status: 'fail' }>,
+): string {
+  return 'errorUnpinned' in expected
+    ? `with its text unpinned (${expected.errorUnpinned})`
+    : `containing "${expected.errorIncludes}"`;
+}
 export type Baseline = z.infer<typeof baselineSchema>;
 export type ProfilePin = z.infer<typeof profilePinSchema>;

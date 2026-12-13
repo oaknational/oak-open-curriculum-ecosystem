@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { compareRunToBaseline } from '../../src/mcp-conformance/baseline.js';
+import { baselineSchema } from '../../src/mcp-conformance/baseline-schema.js';
 import { type McpjamCase, type McpjamReport } from '../../src/mcp-conformance/report-schema.js';
 import {
   cloneBaseline,
@@ -16,7 +17,7 @@ import { requireDefined } from './test-helpers/guards.js';
 function withCase(
   report: McpjamReport,
   checkId: string,
-  change: Partial<Pick<McpjamCase, 'status' | 'skipReason' | 'pending'>>,
+  change: Partial<Pick<McpjamCase, 'status' | 'skipReason' | 'pending' | 'error'>>,
 ): McpjamReport {
   return {
     ...report,
@@ -403,5 +404,71 @@ describe('compareRunToBaseline — a pending mark on one side only is a hard fai
       expect.objectContaining({ kind: 'pending-mismatch', checkId: 'ping' }),
     ]);
     expect(outcome.divergences[0]?.message).toContain('skipped (could-not-run)');
+  });
+});
+
+/**
+ * An expected failure whose text belongs to a third party (an identity
+ * provider's hosted page, a network edge) is baselined as unpinned, with the
+ * reason stated, never as silence.
+ */
+describe('an expected failure that pins no error text, with a stated reason', () => {
+  const report = loadFixture(PROTOCOL_FIXTURE);
+  const baseline = loadBaseline('protocol-2025-11-25-unattended.json');
+  const REASON = "the failure text comes from the identity provider's hosted page, not the server";
+
+  function withExpected(check: unknown): unknown {
+    return { ...baseline, expected: { ...baseline.expected, 'server-initialize': check } };
+  }
+
+  it('the schema admits a pinned failure and an unpinned failure with a reason', () => {
+    expect(
+      baselineSchema.safeParse(withExpected({ status: 'fail', errorIncludes: 'Failed' })).success,
+    ).toBe(true);
+    expect(
+      baselineSchema.safeParse(withExpected({ status: 'fail', errorUnpinned: REASON })).success,
+    ).toBe(true);
+  });
+
+  it.each([
+    ['both keys', { status: 'fail', errorIncludes: 'Failed', errorUnpinned: REASON }],
+    ['neither key', { status: 'fail' }],
+    ['a whitespace-only reason', { status: 'fail', errorUnpinned: '   ' }],
+  ])('the schema refuses an expected failure with %s', (_label, check) => {
+    expect(baselineSchema.safeParse(withExpected(check)).success).toBe(false);
+  });
+
+  it('an unpinned expected failure matches an observed failure whatever its text', () => {
+    const unpinned = cloneBaseline(baseline);
+    unpinned.expected['server-initialize'] = { status: 'fail', errorUnpinned: REASON };
+    for (const error of ['Failed to connect to MCP server', 'Sign-in page returned 403']) {
+      const outcome = compareRunToBaseline(
+        withCase(report, 'server-initialize', { error }),
+        unpinned,
+      );
+      expect(outcome.divergences).toEqual([]);
+      expect(outcome.verdict).toBe('pass');
+    }
+  });
+
+  it('an unpinned expected failure that passed is still unexpected-pass, giving the reason', () => {
+    const unpinned = cloneBaseline(baseline);
+    unpinned.expected['server-initialize'] = { status: 'fail', errorUnpinned: REASON };
+    const healed = withCase(report, 'server-initialize', { status: 'passed' });
+    const outcome = compareRunToBaseline(healed, unpinned);
+    expect(outcome.divergences).toEqual([
+      expect.objectContaining({ kind: 'unexpected-pass', checkId: 'server-initialize' }),
+    ]);
+    expect(outcome.divergences[0]?.message).toContain('expects a failure');
+    expect(outcome.divergences[0]?.message).toContain(REASON);
+  });
+
+  it('an unpinned expected failure that skipped is still new-skip', () => {
+    const unpinned = cloneBaseline(baseline);
+    unpinned.expected['ping'] = { status: 'fail', errorUnpinned: REASON };
+    const outcome = compareRunToBaseline(report, unpinned);
+    expect(outcome.divergences).toEqual([
+      expect.objectContaining({ kind: 'new-skip', checkId: 'ping' }),
+    ]);
   });
 });
