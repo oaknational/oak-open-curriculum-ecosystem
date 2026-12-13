@@ -55,7 +55,7 @@ const mcpjamGroupSchema = z
   .object({
     id: z.string().min(1),
     title: z.string(),
-    target: z.string().optional(),
+    target: z.string(),
     passed: z.boolean(),
     durationMs: z.number(),
     summary: z.string().optional(),
@@ -170,8 +170,10 @@ export type McpjamReportAdvisory = z.infer<typeof mcpjamReportAdvisorySchema>;
 
 /**
  * A report's outcome by the vendor's documented rule: the stated `outcome`,
- * or — for a report from before the field existed — `passed` when the
- * report passed and `failed` otherwise.
+ * or — when the report carries none — `passed` when the report passed and
+ * `failed` otherwise. A report carries no `outcome` when it predates the
+ * field, or when it is a single OAuth flow that was not applicable (a server
+ * that needs no sign-in); `passed` is read only in that case.
  */
 export function reportOutcome(report: McpjamReport): McpjamOutcome {
   return report.outcome ?? (report.passed ? 'passed' : 'failed');

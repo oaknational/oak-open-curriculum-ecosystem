@@ -73,18 +73,22 @@ jobs:
       # triaged — a CI annotation is one of the named forms. Annotated
       # rather than made fatal because this is the vendor's boundary, not
       # one this repo owns; but a field in an uploaded artefact is not a
-      # signal anybody reads, and an annotation is.
-      - name: Annotate vendor warnings
+      # signal anybody reads, and an annotation is. Drift on a check that
+      # both the baseline and the run mark pending rides each suite outcome
+      # as `pendingDivergences`: it never fails the verdict, so it is
+      # annotated here for the same reason.
+      - name: Annotate vendor warnings and pending drift
         if: always()
         run: |
           summary=tmp/mcp-conformance/ci/summary.json
           if [ ! -f "$summary" ]; then
-            echo "no summary.json to scan for vendor warnings"
+            echo "no summary.json to scan for vendor warnings or pending drift"
             exit 0
           fi
           node --input-type=module -e '
             import { readFileSync } from "node:fs";
-            // mcpjamStderr is live-network-derived UNTRUSTED text, and GitHub
+            // mcpjamStderr and each pending divergence message carry
+            // live-network-derived UNTRUSTED text, and GitHub
             // parses %, CR and LF inside workflow commands. A bare CR
             // TERMINATES this command and lets whatever follows be read as a
             // fresh one — command injection, not merely a mangled message.
@@ -104,6 +108,12 @@ jobs:
                 const title = escapeProperty(String(suite.suite));
                 console.log(
                   `::warning title=mcpjam vendor warning (${title})::${escapeData(stderr)}`,
+                );
+              }
+              for (const drift of suite.pendingDivergences ?? []) {
+                const title = escapeProperty(String(suite.suite));
+                console.log(
+                  `::warning title=pending check drift (${title})::${escapeData(String(drift.message))}`,
                 );
               }
             }

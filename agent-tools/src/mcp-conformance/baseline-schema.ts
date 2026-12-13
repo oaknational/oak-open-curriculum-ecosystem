@@ -21,7 +21,8 @@ import { conformanceModeSchema, conformanceSuiteSchema } from './types.js';
  * baselined — the same masking, on the skip axis. The skip arm also pins
  * the vendor's structured `skipReason`, so that masking is refused by type
  * and not only by a text fragment. `pending: true` marks a check the
- * vendor runs but does not score: its drift is reported, never failed.
+ * vendor runs but does not score: while the run marks it pending too, its
+ * drift is reported, never failed; a mark on one side only fails.
  */
 // Trimmed-non-empty, not just non-empty: `" "` pins no shape, and
 // `observed.includes(" ")` matches nearly any message — the same masking a

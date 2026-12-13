@@ -291,6 +291,14 @@ describe('compareRunToBaseline — the conformance profile is pinned where one e
     expect(outcome.divergences[0]?.message).toContain('re-seed');
   });
 
+  it('a different profile id is a profile-mismatch', () => {
+    const profile = requireDefined(report.profile, 'fixture profile');
+    const moved = reparse({ ...report, profile: { ...profile, profileId: 'mcp-tasks' } });
+    const outcome = compareRunToBaseline(moved, baseline);
+    expect(outcome.verdict).toBe('fail');
+    expect(outcome.divergences).toEqual([expect.objectContaining({ kind: 'profile-mismatch' })]);
+  });
+
   it('a different manifest digest under the same version is a profile-mismatch', () => {
     const pinned = cloneBaseline(baseline);
     const profile = requireDefined(pinned.profile ?? undefined, 'baseline profile');
@@ -312,11 +320,11 @@ describe('compareRunToBaseline — the conformance profile is pinned where one e
   });
 });
 
-describe('compareRunToBaseline — pending checks are compared, and their drift is reported without failing', () => {
+describe('compareRunToBaseline — drift on a check both sides mark pending is reported without failing', () => {
   const report = loadFixture(PROTOCOL_FIXTURE);
   const baseline = loadBaseline('protocol-unattended.json');
 
-  it('a pending check that newly fails is reported as pending drift and the verdict stays pass', () => {
+  it('a check pending on both sides that newly fails is reported as pending drift and the verdict stays pass', () => {
     const drifted = withCase(report, 'meta-key-prefix-label-chars', {
       status: 'failed',
       skipReason: undefined,
@@ -331,26 +339,50 @@ describe('compareRunToBaseline — pending checks are compared, and their drift 
       }),
     ]);
   });
+});
 
-  it('a novel check that arrives pending is reported as pending drift, not a failure', () => {
+describe('compareRunToBaseline — a pending mark on one side only is a hard failure', () => {
+  const report = loadFixture(PROTOCOL_FIXTURE);
+  const baseline = loadBaseline('protocol-unattended.json');
+
+  it('a novel check that arrives pending is a hard novel-check', () => {
     const outcome = compareRunToBaseline(
       withExtraCase(report, 'ping', { id: 'newly-pooled-check', pending: true }),
       baseline,
     );
-    expect(outcome.verdict).toBe('pass');
-    expect(outcome.pendingDivergences).toEqual([
+    expect(outcome.verdict).toBe('fail');
+    expect(outcome.divergences).toEqual([
       expect.objectContaining({ kind: 'novel-check', checkId: 'newly-pooled-check' }),
     ]);
+    expect(outcome.pendingDivergences).toEqual([]);
   });
 
-  it('a pending baseline check absent from the run is reported as pending drift', () => {
+  it('a novel FAILED check marked pending does not pass (the OAuth capture)', () => {
+    const oauthReport = loadFixture(OAUTH_FIXTURE);
+    const outcome = compareRunToBaseline(
+      withExtraCase(oauthReport, 'request_without_token', {
+        id: 'novel-failing-check',
+        pending: true,
+      }),
+      loadBaseline('oauth-dcr-unattended.json'),
+    );
+    expect(outcome.verdict).toBe('fail');
+    expect(outcome.divergences).toEqual([
+      expect.objectContaining({ kind: 'novel-check', checkId: 'novel-failing-check' }),
+    ]);
+    expect(outcome.divergences[0]?.message).toContain('failed, pending');
+    expect(outcome.pendingDivergences).toEqual([]);
+  });
+
+  it('a baseline check marked pending that is absent from the run is a hard missing-check', () => {
     const withPendingPhantom = cloneBaseline(baseline);
     withPendingPhantom.expected['pending-phantom'] = { status: 'pass', pending: true };
     const outcome = compareRunToBaseline(report, withPendingPhantom);
-    expect(outcome.verdict).toBe('pass');
-    expect(outcome.pendingDivergences).toEqual([
+    expect(outcome.verdict).toBe('fail');
+    expect(outcome.divergences).toEqual([
       expect.objectContaining({ kind: 'missing-check', checkId: 'pending-phantom' }),
     ]);
+    expect(outcome.pendingDivergences).toEqual([]);
   });
 
   it('a check the run scores but the baseline marks pending is a hard pending-mismatch', () => {
@@ -370,5 +402,6 @@ describe('compareRunToBaseline — pending checks are compared, and their drift 
     expect(outcome.divergences).toEqual([
       expect.objectContaining({ kind: 'pending-mismatch', checkId: 'ping' }),
     ]);
+    expect(outcome.divergences[0]?.message).toContain('skipped (could-not-run)');
   });
 });

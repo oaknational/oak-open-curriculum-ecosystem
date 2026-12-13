@@ -143,10 +143,17 @@ function compareStatus(observed: McpjamCase, expected: ExpectedCheck): CheckDive
   }
 }
 
-/** One check's divergence, and whether it belongs to the pending list. */
+/** One check's divergence, and whether both sides mark the check pending. */
 interface CheckFinding {
   readonly divergence: CheckDivergence;
   readonly pending: boolean;
+}
+
+/** The observed status with its structured skip reason, when it has one. */
+function observedStatus(observed: McpjamCase): string {
+  return observed.skipReason === undefined
+    ? observed.status
+    : `${observed.status} (${observed.skipReason})`;
 }
 
 function compareObservedCase(observed: McpjamCase, baseline: Baseline): CheckFinding | undefined {
@@ -158,8 +165,10 @@ function compareObservedCase(observed: McpjamCase, baseline: Baseline): CheckFin
     ? baseline.expected[observed.id]
     : undefined;
   if (expected === undefined) {
+    // A pending mark from the run alone never softens a novel check: the
+    // baseline has not seen it, so nothing vouches that it is unscored drift.
     return {
-      pending: observedPending,
+      pending: false,
       divergence: {
         kind: 'novel-check',
         checkId: observed.id,
@@ -174,31 +183,32 @@ function compareObservedCase(observed: McpjamCase, baseline: Baseline): CheckFin
       divergence: {
         kind: 'pending-mismatch',
         checkId: observed.id,
-        message: `check "${observed.id}" is ${observedPending ? 'pending (unscored)' : 'scored'} in the run but ${expectedPending ? 'pending' : 'scored'} in the baseline — its scoring status moved; adjudicate and re-seed deliberately`,
+        message: `check "${observed.id}" (${observedStatus(observed)}) is ${observedPending ? 'pending (unscored)' : 'scored'} in the run but ${expectedPending ? 'pending' : 'scored'} in the baseline — its scoring status moved; adjudicate and re-seed deliberately`,
       },
     };
   }
+  // Both sides agree on the pending mark here, so a pending finding is drift
+  // on a check both sides mark pending.
   const divergence = compareStatus(observed, expected);
   return divergence === undefined ? undefined : { divergence, pending: observedPending };
 }
 
-/** Baseline checks absent from the run, each routed by its pending mark. */
+/** Baseline checks absent from the run: each is hard, pending or not (a removed or renamed check). */
 function missingChecks(
   baseline: Baseline,
   observed: ReadonlyMap<string, McpjamCase>,
-): readonly CheckFinding[] {
+): readonly CheckDivergence[] {
   return typeSafeKeys(baseline.expected)
     .filter((expectedId) => !observed.has(expectedId))
     .map((expectedId) => {
-      const pending = baseline.expected[expectedId]?.pending === true;
-      const label = pending ? `"${expectedId}" (pending)` : `"${expectedId}"`;
+      const label =
+        baseline.expected[expectedId]?.pending === true
+          ? `"${expectedId}" (pending)`
+          : `"${expectedId}"`;
       return {
-        pending,
-        divergence: {
-          kind: 'missing-check',
-          checkId: expectedId,
-          message: `baseline check ${label} is absent from the run — tool drift (a removed or renamed check); adjudicate and re-seed deliberately`,
-        },
+        kind: 'missing-check',
+        checkId: expectedId,
+        message: `baseline check ${label} is absent from the run — tool drift (a removed or renamed check); adjudicate and re-seed deliberately`,
       };
     });
 }
@@ -215,8 +225,10 @@ interface BaselineComparison {
  * divergence list is empty: zero unexpected failures, the observed skip/fail
  * sets exactly matching the baseline (the MCP-189 bar — a new or vanished
  * skip is a loud failure, never silent drift), and the vendor outcome and
- * profile matching their pins. Drift on checks both sides mark pending is
- * reported in `pendingDivergences` and never fails the verdict.
+ * profile matching their pins. Drift on a check both sides mark pending is
+ * reported in `pendingDivergences` and never fails the verdict; a pending
+ * mark on one side only (a novel check, a missing check, a moved mark) is a
+ * hard divergence.
  */
 export function compareRunToBaseline(report: McpjamReport, baseline: Baseline): BaselineComparison {
   const observed = casesById(report);
@@ -228,9 +240,9 @@ export function compareRunToBaseline(report: McpjamReport, baseline: Baseline): 
       (finding.pending ? pendingDivergences : divergences).push(finding.divergence);
     }
   }
-  for (const finding of missingChecks(baseline, observed.byId)) {
-    (finding.pending ? pendingDivergences : divergences).push(finding.divergence);
-  }
-  divergences.push(...compareReportLevel(report, baseline));
+  divergences.push(
+    ...missingChecks(baseline, observed.byId),
+    ...compareReportLevel(report, baseline),
+  );
   return { verdict: divergences.length === 0 ? 'pass' : 'fail', divergences, pendingDivergences };
 }

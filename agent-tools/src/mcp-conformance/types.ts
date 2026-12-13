@@ -15,12 +15,14 @@
  * name — a novel or vanished check id, a new or vanished skip, a failure
  * whose shape moved — never absorbed silently.
  *
- * Vendor call shapes verified first-hand 2026-07-26 against the installed
- * `@mcpjam/cli` 3.15.2 (resolving `@mcpjam/sdk` 2.0.1): a failing suite
- * exits 1 while still writing the full json-summary document to stdout
- * (observed on the protocol, oauth, and apps suites against the deployed
- * alpha); the `--conformance-checks` OAuth negative probes are gated on a
- * fully-successful ATTENDED main flow and cannot run headless against a
+ * Vendor call shapes verified first-hand against the installed
+ * `@mcpjam/cli` 7.2.0 (resolving `@mcpjam/sdk` 12.4.0) on 2026-12-13,
+ * against a closed localhost port: a failing suite exits 1 while still
+ * writing the full json-summary document to stdout (observed on the
+ * protocol, oauth, and apps suites). The same shape was observed on 3.15.2
+ * against the deployed alpha on 2026-07-26, where the
+ * `--conformance-checks` OAuth negative probes were gated on a
+ * fully-successful ATTENDED main flow and could not run headless against a
  * consent-requiring server. The wrapper never reads exit codes 0 or 1 as a
  * verdict — those are the vendor's operational normal (a failing suite
  * exits 1 while still writing the full report), and verdicts come from
@@ -89,6 +91,9 @@ export type ConformanceOperation = 'verdict' | 'seed';
  * A divergence on a check both sides mark pending is reported in the
  * suite's `pendingDivergences` and never fails the verdict: the vendor's
  * own rule is that a check arriving in the pool must not re-grade a server.
+ * A pending mark on one side only is hard: a novel check the run marks
+ * pending, a baseline check marked pending that is absent from the run, and
+ * a `pending-mismatch` all fail the verdict.
  */
 export interface CheckDivergence {
   readonly kind:

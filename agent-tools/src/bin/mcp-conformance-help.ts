@@ -26,11 +26,12 @@ duplicate check ids, zero unexpected failures, the observed skip/fail
 sets exactly matching the baseline (each skip's structured reason
 included), the vendor's run outcome (passed/failed/incomplete) matching
 the baseline's expected_outcome, and the conformance profile matching
-its pin (a profile change says to re-seed). Drift on checks the vendor
-runs but does not score (pending) is reported under pendingDivergences
-and never fails the verdict. Each suite also carries the vendor's report
-data (outcome, score, profile, advisories, every skip with its reason)
-as data, never as verdict input. Baselines are validated UP FRONT: a
+its pin (a profile change says to re-seed). Drift on a check that both
+the baseline and the run mark pending (run but not scored by the
+vendor) is reported under pendingDivergences, never failing the verdict;
+a pending mark on one side only fails it. Each suite also carries the
+vendor's report data (outcome, score, profile, advisories, every skip
+with its reason) as data, never as verdict input. Baselines are validated UP FRONT: a
 missing or unusable baseline fails the run immediately, with no network
 contact, naming the --seed path.
 

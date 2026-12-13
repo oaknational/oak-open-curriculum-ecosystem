@@ -223,7 +223,7 @@ describe('runMcpConformance — verdict operation', () => {
       name: 'protocol',
       passed: true,
       durationMs: 1,
-      groups: [{ id: 'g', title: 't', passed: true, durationMs: 1, cases: [] }],
+      groups: [{ id: 'g', title: 't', target: TARGET, passed: true, durationMs: 1, cases: [] }],
     });
     const io = fakeIo({
       runResults: { protocol: ok({ exitCode: 0, stdout: emptyRun, stderr: '' }) },
@@ -486,13 +486,21 @@ describe('round-5 review cures — an empty group cannot hide behind a populated
         {
           id: 'populated',
           title: 'populated',
+          target: TARGET,
           passed: true,
           durationMs: 1,
           cases: [
             { id: 'check_one', title: 'one', category: 'posture', status: 'passed', durationMs: 1 },
           ],
         },
-        { id: 'setup-failed', title: 'setup', passed: false, durationMs: 1, cases: [] },
+        {
+          id: 'setup-failed',
+          title: 'setup',
+          target: TARGET,
+          passed: false,
+          durationMs: 1,
+          cases: [],
+        },
       ],
     });
     const io = fakeIo({

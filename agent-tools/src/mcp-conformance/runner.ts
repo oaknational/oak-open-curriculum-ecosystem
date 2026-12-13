@@ -40,7 +40,8 @@ export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oaut
 
 /**
  * The `kind` each suite's json-summary report declares, observed first-hand
- * from MCPJam 3.15.2 captures against the deployed surface.
+ * from MCPJam 3.15.2 captures against the deployed surface and again from
+ * 7.2.0 captures against a closed localhost port (2026-12-13).
  *
  * Lives beside `composeSuiteArgs` because both express the same concern: how
  * a requested suite maps onto a vendor subcommand and what that subcommand is
@@ -64,21 +65,19 @@ export const SUITE_REPORT_KIND: Readonly<Record<ConformanceSuite, string>> = {
  * CALLER asked for, never against the baseline, so one baseline still verdicts
  * alpha and production alike.
  *
- * An ABSENT `target` is unverifiable, not a mismatch: the vendor types the
- * field optional, and refusing a report it is entitled to emit would be a
- * self-inflicted outage. A PRESENT value naming a different endpoint is the
- * loud case — baseline comparison would otherwise pass and the aggregate would
- * label another deployment's result with the requested target. That is false
- * assurance about a live surface, the worst answer this tool can give.
+ * Every group names its target (the report schema requires it, as the vendor
+ * types it). A value naming a different endpoint is the loud case — baseline
+ * comparison would otherwise pass and the aggregate would label another
+ * deployment's result with the requested target. That is false assurance
+ * about a live surface, the worst answer this tool can give.
  */
 export function findTargetMismatch(
-  report: { readonly groups: readonly { readonly target?: string }[] },
+  report: { readonly groups: readonly { readonly target: string }[] },
   requestedTarget: string,
 ): string | undefined {
   const wanted = canonicalTarget(requestedTarget);
   const mismatched = report.groups
     .map((group) => group.target)
-    .filter((target): target is string => target !== undefined)
     .find((target) => canonicalTarget(target) !== wanted);
   if (mismatched === undefined) {
     return undefined;

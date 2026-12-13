@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mcpjamReportSchema } from '../../src/mcp-conformance/report-schema.js';
+import { mcpjamReportSchema, reportOutcome } from '../../src/mcp-conformance/report-schema.js';
 import { requireDefined } from './test-helpers/guards.js';
 import {
   loadFixture,
@@ -13,6 +13,35 @@ const PROTOCOL_RAW = loadFixtureRaw('protocol-closed-port-7.2.0-2026-12-13.json'
 const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
 
 const PROTOCOL = parseReport(PROTOCOL_RAW);
+const PROTOCOL_GROUP = requireDefined(PROTOCOL.groups[0], 'first group');
+const PROTOCOL_SCORE = requireDefined(PROTOCOL.score, 'protocol score');
+
+const ADVISORY = {
+  id: 'tools-have-titles',
+  title: 'Tools declare a title',
+  group: 'tools',
+  kind: 'should',
+  status: 'warning',
+  message: '2 tools have no title',
+  details: { tools: ['a', 'b'] },
+};
+const PASSED_ADVISORY = {
+  id: 'ping-fast',
+  title: 'Ping is fast',
+  group: 'lifecycle',
+  status: 'passed',
+};
+const SCORE_ADVISORY = { id: 'tools-have-titles', tier: 'should' };
+
+/** The protocol report with its score's advisory entries replaced. */
+function withScoreAdvisories(entries: readonly unknown[]) {
+  return { ...PROTOCOL, score: { ...PROTOCOL_SCORE, advisories: entries } };
+}
+
+/** The protocol report with its one group replaced. */
+function withGroup(group: unknown) {
+  return { ...PROTOCOL, groups: [group] };
+}
 
 function refused(value: unknown): boolean {
   return !mcpjamReportSchema.safeParse(value).success;
@@ -56,6 +85,36 @@ describe('the json-summary report schema admits every field mcpjam 7.2.0 writes'
     expect(report.groups[0]?.cases.map((c) => c.id)).toContain('ui-tools-present');
   });
 
+  it('the retained 2026-07-26 alpha OAuth report parses with its passed steps', () => {
+    const report = loadFixture('oauth-dcr-headless-alpha-2026-07-26.json');
+    const statuses = report.groups.flatMap((group) => group.cases.map((c) => c.status));
+    expect(statuses.filter((status) => status === 'passed')).toHaveLength(10);
+    expect(statuses.filter((status) => status === 'failed')).toHaveLength(1);
+  });
+
+  it('the retained 2026-07-26 alpha protocol report parses, and without an outcome reads as failed', () => {
+    const report = loadFixture('protocol-unauth-alpha-2026-07-26.json');
+    expect(report.outcome).toBeUndefined();
+    expect(report.passed).toBe(false);
+    expect(reportOutcome(report)).toBe('failed');
+  });
+
+  it('a report without an outcome that passed reads as passed', () => {
+    const report = reparse({ ...PROTOCOL, outcome: undefined, passed: true });
+    expect(reportOutcome(report)).toBe('passed');
+  });
+
+  it('a report advisory, a passed advisory and a score advisory entry are admitted', () => {
+    const report = reparse({
+      ...withScoreAdvisories([SCORE_ADVISORY]),
+      advisories: [ADVISORY],
+      passedAdvisories: [PASSED_ADVISORY],
+    });
+    expect(report.advisories?.[0]?.details).toEqual({ tools: ['a', 'b'] });
+    expect(report.passedAdvisories?.[0]?.id).toBe('ping-fast');
+    expect(report.score?.advisories).toEqual([SCORE_ADVISORY]);
+  });
+
   it('an incomplete report with its reason parses', () => {
     const report = reparse({
       ...parseReport(OAUTH_RAW),
@@ -89,5 +148,31 @@ describe('the json-summary report schema stays strict: an unnamed field is refus
 
   it('a skip reason outside not-applicable and could-not-run is refused', () => {
     expect(refused(withFirstCaseField('skipReason', 'deferred'))).toBe(true);
+  });
+
+  it('a report advisory field the schema does not name is refused', () => {
+    expect(refused({ ...PROTOCOL, advisories: [{ ...ADVISORY, severity: 'high' }] })).toBe(true);
+  });
+
+  it('a passed advisory field the schema does not name is refused', () => {
+    expect(refused({ ...PROTOCOL, passedAdvisories: [{ ...PASSED_ADVISORY, score: 1 }] })).toBe(
+      true,
+    );
+  });
+
+  it('a score advisory field the schema does not name is refused', () => {
+    expect(refused(withScoreAdvisories([{ ...SCORE_ADVISORY, points: 2 }]))).toBe(true);
+  });
+
+  it('a score advisory tier outside should and may is refused', () => {
+    expect(refused(withScoreAdvisories([{ ...SCORE_ADVISORY, tier: 'must' }]))).toBe(true);
+  });
+
+  it('a group field the schema does not name is refused', () => {
+    expect(refused(withGroup({ ...PROTOCOL_GROUP, region: 'eu' }))).toBe(true);
+  });
+
+  it('a group without a target is refused, so every report names the endpoint it ran against', () => {
+    expect(refused(withGroup({ ...PROTOCOL_GROUP, target: undefined }))).toBe(true);
   });
 });
