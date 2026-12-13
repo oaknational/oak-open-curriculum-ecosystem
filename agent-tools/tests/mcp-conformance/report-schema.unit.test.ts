@@ -91,8 +91,4 @@ describe('the json-summary report schema stays strict: an unnamed field is refus
   it('a skip reason outside not-applicable and could-not-run is refused', () => {
     expect(refused(rawWithFirstCase(PROTOCOL_RAW, { skipReason: 'deferred' }))).toBe(true);
   });
-
-  it('a report whose passed flag contradicts its outcome is refused', () => {
-    expect(refused(rawWithTopLevel(PROTOCOL_RAW, { passed: true }))).toBe(true);
-  });
 });

@@ -204,7 +204,7 @@ function missingChecks(
 }
 
 /** The comparison result: the verdict, its divergences, and the reported pending drift. */
-export interface BaselineComparison {
+interface BaselineComparison {
   readonly verdict: 'pass' | 'fail';
   readonly divergences: readonly Divergence[];
   readonly pendingDivergences: readonly Divergence[];

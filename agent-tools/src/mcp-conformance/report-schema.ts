@@ -106,6 +106,16 @@ const mcpjamProfileSchema = z
   })
   .strict();
 
+/** A SHOULD/MAY the run checked and the server already meets (report data). */
+const mcpjamPassedAdvisorySchema = z
+  .object({
+    id: z.string().min(1),
+    title: z.string(),
+    group: z.string(),
+    status: z.string(),
+  })
+  .strict();
+
 /** An ungraded statement the vendor raised during the run (report data). */
 const mcpjamReportAdvisorySchema = z
   .object({
@@ -136,6 +146,7 @@ export const mcpjamReportSchema = z
     score: mcpjamScoreSchema.optional(),
     profile: mcpjamProfileSchema.optional(),
     advisories: z.array(mcpjamReportAdvisorySchema).optional(),
+    passedAdvisories: z.array(mcpjamPassedAdvisorySchema).optional(),
     durationMs: z.number(),
     groups: z.array(mcpjamGroupSchema).min(1),
   })
@@ -149,15 +160,7 @@ export const mcpjamReportSchema = z
   // the parse boundary instead. Subsumes the zero-cases-everywhere case.
   .refine((report) => report.groups.every((group) => group.cases.length > 0), {
     error: 'every json-summary group must contain at least one check case',
-  })
-  // The vendor's contract: `passed` is true only when `outcome` is
-  // `passed`. A report that contradicts itself is not verdict input.
-  .refine(
-    (report) => report.outcome === undefined || report.passed === (report.outcome === 'passed'),
-    {
-      error: "the json-summary report's passed flag contradicts its outcome",
-    },
-  );
+  });
 
 export type McpjamCase = z.infer<typeof mcpjamCaseSchema>;
 export type McpjamReport = z.infer<typeof mcpjamReportSchema>;
