@@ -105,19 +105,46 @@ export function writeRunSummary(
 /** How long the version read waits for the target's response. */
 const VERSION_READ_TIMEOUT_MS = 15_000;
 
+/** The request the version read sends: its method, redirect handling and timeout. */
+interface VersionRequestInit {
+  readonly method: 'HEAD';
+  readonly redirect: 'manual';
+  readonly signal: AbortSignal;
+}
+
+/**
+ * The part of `fetch` the version read uses: the global `fetch` is one, and
+ * a test passes its own to see the request.
+ */
+export type VersionFetch = (
+  url: string,
+  init: VersionRequestInit,
+) => Promise<{
+  readonly status: number;
+  readonly headers: { get(name: string): string | null };
+}>;
+
 /**
  * The network edge of the version read: one HEAD request to the target,
  * redirects not followed, bounded by a timeout. No body is sent and none is
- * read.
+ * read. `timeoutSignal` makes the signal that aborts the request after the
+ * given milliseconds.
  */
-const nodeVersionHeadRequest: VersionHeadRequest = async (target) => {
-  const response = await fetch(target, {
-    method: 'HEAD',
-    redirect: 'manual',
-    signal: AbortSignal.timeout(VERSION_READ_TIMEOUT_MS),
-  });
-  return { status: response.status, header: response.headers.get(SERVER_VERSION_HEADER) };
-};
+export function versionHeadRequest(
+  send: VersionFetch,
+  timeoutSignal: (ms: number) => AbortSignal,
+): VersionHeadRequest {
+  return async (target) => {
+    const response = await send(target, {
+      method: 'HEAD',
+      redirect: 'manual',
+      signal: timeoutSignal(VERSION_READ_TIMEOUT_MS),
+    });
+    return { status: response.status, header: response.headers.get(SERVER_VERSION_HEADER) };
+  };
+}
+
+const nodeVersionHeadRequest = versionHeadRequest(fetch, (ms) => AbortSignal.timeout(ms));
 
 /**
  * Build the real IO seam.

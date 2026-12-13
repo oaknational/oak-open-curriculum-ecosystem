@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest';
 import {
   buildMcpConformanceNodeIo,
   retainOwnerOnlyAt,
+  versionHeadRequest,
   writeRunSummary,
   writeUnder,
+  type VersionFetch,
 } from '../../src/mcp-conformance/node-io.js';
 import { type OwnerOnlyWriteOps } from '../../src/mcp-conformance/owner-only-write-ops.js';
 import {
@@ -400,5 +402,36 @@ describe('readServerVersion — the version read through the injected request', 
       version: '1.210.9',
     });
     expect(asked).toEqual(['https://example.test/mcp']);
+  });
+});
+
+describe('versionHeadRequest — the request the version read sends', () => {
+  it('sends one HEAD to the target, follows no redirect, and waits at most 15 seconds', async () => {
+    // The request is the version read's whole contact with a production
+    // target: a GET would carry other semantics, a followed redirect would
+    // read another URL's version, and no timeout would let a run hang.
+    const requests: { readonly url: string; readonly init: Parameters<VersionFetch>[1] }[] = [];
+    const timeouts: number[] = [];
+    const signal = new AbortController().signal;
+    const fetchSpy: VersionFetch = (url, init) => {
+      requests.push({ url, init });
+      return Promise.resolve({
+        status: 406,
+        headers: { get: (name) => (name === 'x-app-version' ? '1.210.9' : null) },
+      });
+    };
+    const head = versionHeadRequest(fetchSpy, (ms) => {
+      timeouts.push(ms);
+      return signal;
+    });
+
+    const response = await head('https://example.test/mcp');
+
+    expect(response).toEqual({ status: 406, header: '1.210.9' });
+    expect(requests).toEqual([
+      { url: 'https://example.test/mcp', init: { method: 'HEAD', redirect: 'manual', signal } },
+    ]);
+    expect(requests[0]?.init.signal).toBe(signal);
+    expect(timeouts).toEqual([15_000]);
   });
 });
