@@ -318,7 +318,7 @@ weight-training pipeline that the study did not read.
 | 2026-09-09 | `.agent/research/agent-capacities-2026-09-09/report.md` | A 310 KB research record on adaptive capacities; opens by separating remembering, learning and improving |
 | 2026-08-02 | `.agent/plans/strategic/outcome-informed-practice-learning.plan.md` | A strategic plan whose kernel is that "The system's missing centre is outcome-informed human learning" |
 | 2026-09-02 | `.agent/research/agentic-engineering/continuity-memory-and-knowledge-flow/historical-napkin-synthesis-2026-09-02.md` | An archive-scale synthesis of the capture buffer's history |
-| 2026-10-02 | `.agent/reports/agentic-engineering/2026-09-30-two-estate-consolidation-retrospective.md` | Asks whether a consolidation curated knowledge or chased numbers |
+| 2026-10-02 | `.agent/reports/agentic-engineering/2026-09-30-consolidation-knowledge-or-numbers-retrospective.md` | Asks whether a consolidation curated knowledge or chased numbers |
 | 2026-09-24 | `.agent/reports/agentic-engineering/2026-09-24-records-that-outrun-their-evidence-retrospective.md` | A retrospective on records that claimed more than their evidence |
 | 2026-08-05 | `.agent/reports/vendor-memory-graduation-audit-2026-08-05.md` | An audit of per-user platform memory for learning not yet in the repository |
 | 2026-11-06 | `.agent/research/team-of-one-agentic-sdlc-and-the-practice-2026-11-06.md` | A recent comparison of another system with the Practice; a precedent for form |
