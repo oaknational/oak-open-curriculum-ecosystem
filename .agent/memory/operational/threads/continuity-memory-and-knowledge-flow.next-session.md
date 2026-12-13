@@ -17,6 +17,346 @@ economy, and the session-open context budget. Distinct from
 owns the *memory/context substrate* lane it spawned from the 2026-07-03
 "exploring context usage" session.
 
+## The graduation pass of 2026-12-12: the plan
+
+The owner's words to Supernova wakes Dusk (835e41) on 2026-12-12, verbatim, with the times read
+from the session transcript (UTC, which is UK time in December):
+
+- 17:30:12: "this is a graduation session, previously called a dedicated consolidation
+  session. Operate in a worktree." The same line named this seat's Coordinator, Hedgehog seeks
+  Catacomb (28a23a).
+- 17:35:37: the owner named the earlier checkout on this laptop,
+  `~/code/oak/oak-open-curriculum-ecosystem`, as a place the pass must also look (his path,
+  written here with the tilde the machine-local-path check asks for).
+- 17:37:57, answering the seat's question on that checkout: "Include the whole comms stream".
+  The question had named its 5,525 comms events and its handoff records (380 files).
+- 17:38:20: "use the project fleet design guidance to design a fleet for reviewing the comms
+  events".
+
+Between sessions on this laptop the channel is SendMessage, never the comms log (the owner's
+word of 11 December). The mode is `dedicated-knowledge-curation`; the scope is every live
+drainable buffer, the earlier checkout's comms stream and handoff records included. The work is
+in worktree `graduation-2026-12-12` on branch `records/graduation-2026-12-12`, cut from
+`origin/main` at `674ae4a4b`; it lands by pull request. Claim `e7cbf77e`.
+
+The pieces, each with the route by which it lands:
+
+1. **The field notes, 2026-11-30 to 2026-12-12.** The seat reads every entry itself, in pieces
+   split at the dated sections. It gives each a verdict (graduated, duplicate or rejected) and
+   lands each home on this branch. Open.
+2. **The one pending graduation**, the fold that cuts no successor. It goes to the
+   `coordination-fold` skill's ceremony reference, steps 9 and 10. Open.
+3. **The per-user platform memory.** For the Claude store under the earlier checkout's path:
+   each index line added since the drain of 2026-11-29. Also the Codex store. Each line is
+   decided and its OCE substance is homed. Done, 2026-12-13. Of the 29 entry files changed since
+   then, 12 are about OCE: 6 are duplicates by meaning (`owner-signal-interpretation.md`
+   §Owner-Attributed Text, §Direction Scope and §A Hedged Owner Statement; `validation-strategy.md`
+   on skill evals; `start-right` checkouts; the status-line plan), 2 are new gotchas (Codex reviews
+   only when tagged; GitHub's status first), and 4 are queued under piece 6. The rest belong to
+   the education research library or another repository, or are owner-private or machine-local,
+   and are not OCE's. The Codex store changed on 2026-12-03 only by regeneration from notes of
+   May and June 2026, each already homed.
+4. **The earlier checkout's comms stream and handoff records.** A fleet was designed at the
+   owner's word of 17:38:20 and checked; the owner then chose, at 19:45:24, a first-hand
+   reading, which keeps `consolidate-until-done`'s single-agent rule (his word of 2026-10-11).
+   - 1,395 of the 1,800 non-heartbeat events after the watermark 2026-09-25T11:17:35Z were
+     bundled for mappers by the two-estate consolidation of 2026-10-01 (its working folder,
+     `comms-analysis-2026-10-01/`, is the earlier checkout's untracked state); that reading
+     counts as their sweep.
+   - The seat reads the other 405 first-hand under step 3a: 261 of 2026-10-01 to 10-03, 10 of
+     10-04 to 10-13, 93 of 10-14 to 11-28, and 41 from 11-29.
+   - It re-reads that consolidation's decision-table rows marked homed on a phrase match (104)
+     and owed (47), which the retrospective of 2026-09-30 names as where a lesson is most
+     likely dropped.
+   - It body-reads the 18 heartbeat-end events and a sample of the other heartbeats.
+   - Handoff records: the owner chose, after seven were read, to read the other seven written
+     after that consolidation's indexes; its indexes count as the sweep of the 202 they list.
+   - Done, 2026-12-13. The 405 were read; the homed rows, the 51 owed rows, the heartbeats and
+     all 14 newer handoff records were read. Two of the owner's rulings had no home: the one on
+     naming in ADRs (queued under piece 6) and that of 2026-11-16 on the mcpjam CLI, "a cli tool,
+     not a dev dependency or prod dependency … please use latest", which is a code change and
+     went to the Coordinator. Heartbeat aggregate: 3,399 lifecycle events, all heartbeats, 487
+     distinct cycle texts; the 18 heartbeat-end events, the 10 longest and a sample of 25 were
+     body-read, and they carry lane state only.
+   - Gates: the provenance check, run over the earlier checkout's events with this branch's
+     permanent docs and digest, found 35 cited events uncovered (23 already archived by earlier
+     passes); the digest now covers all 35, and the check reads 0 violations before and after the
+     move. The earlier checkout's comms are swept through 2026-12-03T18:44:17.986Z, its last
+     event: all 5,525 live events moved by hand to its archive on 2026-12-13 (archive 21,105),
+     with no claim or watcher live there; the file list is kept outside the repository for the
+     reverse move.
+5. **The rotation of the field notes.** This is the last piece, made only once piece 1 is done.
+   The archive is byte-identical, and the Coordinator is told its path, because two of his
+   lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. The archive
+   holds the file as this pass read it, through 2026-12-12; the sections this seat wrote on
+   2026-12-13 (the Coordinator's items, and the checkpoint's findings) were never dispositioned,
+   so they are cut before the `cmp` and carried whole into the fresh file. Before rotating,
+   the seat reads the field-notes file on `origin/main` and confirms that no section was
+   added there after this pass's window, other than ones this pass carries; the first slice of
+   the pass merges before the rotation, so the base is the merged state, not the pass's first
+   base. Open.
+6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
+   context (`directive-file-context-budget`); otherwise they are queued here for the next
+   context.
+   Queued for the first act of the next context, from the field notes of 2026-11-30:
+   - a rule: a sentence that cites the owner keeps his words, and a seat's reconciling
+     sentence goes after the citation, never inside it (pull request 1120);
+   - a rule: a rule is read whole before it is removed (a 147-line rule removed after 25
+     lines read held lessons no other file held);
+   - `user-collaboration.md`: remaining work is reported in terms of what it does for the
+     owner, with his words of 2026-11-30, "I don't know what any of that means, I do know
+     it sounds like ceremony and machinery rather than real value";
+   - `documentation-hygiene.md`, the superseded-names grep: a rename's inventory searches every
+     form a name takes (its path, its adapter name, the bare name in any case, the slash and
+     dollar command forms), folders excluded as history whose README is a live index, and the
+     owner's saved prompts (the earlier checkout's comms, 2026-12-02, skill renames 1147 to
+     1150: reader inventories missed all three kinds);
+   - `documentation-hygiene.md`, beside the attribution clause: the owner's words of 2026-11-15,
+     "Nothing should explicitly reference Engraph, tangential mentions are fine, but it should
+     not be in an ADR" (held until now only in a thread record and a handoff record).
+   From the Coordinator's items (piece 7), the owner's words with their times as the
+   Coordinator read them from its transcript (UK time, which is UTC in December):
+   - `user-collaboration.md`, the answer-first clause: understanding is shown in words before
+     any act, because work already under way cannot be checked; 2026-12-12 19:49:46, "Stop
+     jumping to fixes, I need you to talk with me, now, otherwise I have no idea if you have
+     understood why your choices and behaviour are problematic, or whether you have simply
+     jumped into the next convenient excuse to seem busy";
+   - `design-from-impact-not-the-cowpath.md`: a design fitted to the owner's words or numbers is
+     appeasement; 2026-12-12 18:43:35, "Stop trying to appease me and defer and start asking
+     what we need to create the impact we intend through the right value in the right context";
+   - `user-collaboration.md`: an agreement with the owner decays when his steering stops unless
+     the next plan reads it from where it is recorded; 2026-12-12 22:45:57, "I have three times
+     today had to spend an hour telling you what I want, each time you agreed, but I soon as I
+     stopped steering you drifted back to reactive "build what is needed" and ignored our
+     agreements and the plans we defined multiple times". Each is checked for an existing home by
+     meaning before it is written.
+   From the field notes of 2026-12-03 (piece 1):
+   - `compute-dont-hope.md`: a count given to the owner states its counting rule, is made by two
+     methods, and is provisional until a reviewer who did not write the counter has read it
+     (2026-12-04: three figures in one day, each given as settled);
+   - `confident-seats-proceed-and-report.md`: an item the seat can do under authority it
+     already holds is done, never listed for the owner to overrule; the owner, 2026-12-03,
+     "The first three are just a list of incomplete work. Please complete the work";
+   - with the `user-collaboration.md` item on value above, his words of 2026-12-03, "we do not
+     want to fall into the habit of machinery and ceremony over creating value";
+   - `route-blocks-and-questions-to-director.md`, beside the 2026-09-23 restatement: the owner,
+     2026-12-03, "If you don't ask them as user questions then I do not get a notification to
+     tell me you have questions".
+   From the field notes of 2026-12-11 (piece 1):
+   - `coordination-branch-rotation.md` Action 5 still says the coordination branch is the
+     primary checkout's own branch, always (the owner, 2026-08-06), and the repo-continuity
+     block of 2026-12-01 repeats it. The owner superseded both on 2026-12-11 at 21:47 UK, read
+     from that session's queue line: "The primary checkout stays on main and is kept up to
+     date, the coordination branch can sit in a coordination worktree". A superseded
+     statement, corrected first;
+   - `skill-naming-and-description-quality.md`: the owner, 2026-12-11, 22:33 to 22:35 UK, "Be
+     careful with shortening skill descriptions, ask what the function of a skill description
+     is, what is the value, for whom, when. What is the skill description audience and when do
+     they care? In what circumstances";
+   - with the 2026-12-05 improvements item above, the owner, 2026-12-11: "It's not ever okay
+     to create a bucket of later, and that's exactly what deferring to an undefined,
+     unscheduled "improvement session" is", and "ALL work must be bounded, the skill work in
+     general is not currently bounded"; an item a seat carries ends done, declined with its
+     reason, or placed in a named plan node with a position and an exit condition.
+   From the Coordinator (2026-12-13): `consolidate-at-second-consumer` is neither widened nor
+   narrowed for Capability Foundations in this pass.
+   From the field notes of 2026-12-12 (piece 1):
+   - `records-are-technical-not-emotional.md`, the bullet "A record's time comes from the
+     clock, never from memory": widen it from records to every time an agent states, chat and
+     reports included, and say a time that cannot be read is not given; the owner, 2026-12-12,
+     sent 11:47:44 UK, "Stop guessing times, why are you doing that? Everything about your
+     nature and substrate is a kind of clock. You have countless ways to know what the
+     accurate time is, use them";
+   - `design-from-impact-not-the-cowpath.md`, with the 18:43:35 words above: the owner,
+     2026-12-12, sent 14:23:36 UK, "It doesn't matter what the estate does, we are designing
+     a change and an improvement and innovation".
+   From the per-user memory (piece 3), the owner's words verbatim from those entries:
+   - `user-collaboration.md`: 2026-12-08, "Can I request that if you ever feel my criticism is
+     innapropriate, misguided, or just grumpy, that you pull me up on it? I want to improve too";
+   - `design-work-for-small-prs.md` or `one-pr-per-leaf-issue.md`: 2026-12-04, "pull requests take
+     a long time in this repo, so please strike a balance between smallness or PR (smaller is
+     good) and number of PRs (fewer is good)";
+   - `user-collaboration.md` or `rules-have-no-exceptions.md`: 2026-12-05, "improvements should be
+     kept until the improvement session, errors and bugs should be fixed as found", read
+     against the owner's words of 2026-11-30 against any bucket for later;
+   - `bot-identity-on-third-party-systems.md`: 2026-12-02, both code owners' bots are treated
+     alike wherever the GitHub configuration names one (its ruleset bypass lists), and access
+     detail goes by Linear, never GitHub; his exact words are in the entry
+     `bots-get-equal-github-treatment` of the earlier checkout's per-user store.
+   Done in this context, not directive-bound: `pr-lifecycle`'s landing requirements read the
+   plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
+7. **The Coordinator's Capability Foundations items** (Hedgehog seeks Catacomb, 28a23a, by
+   message on 2026-12-13): the builder report of pull request 1234 with four field notes, a
+   Cricket suite of eight legs on the Coordinator's plan, three of the seat's own corrections
+   with the owner's words and their times, and a review-cost and a skill-use reading. They go
+   into the field notes before the rotation, each as a lesson about the Practice and none of the
+   design in the owner's words; those that meet the bar are homed in this pass. Done, 2026-12-13:
+   a fourth instance in `owner-signal-interpretation.md` (a summary of the owner's words is
+   checked sentence by sentence), the owner's words on design before build in the plan skill's
+   `readiness.md`, two tooling gotchas, the tally and readings in the field notes, and three
+   items queued under piece 6.
+
+8. **Step 5a, the skills read against their recorded use**, which the pass's first plan left
+   out: `skill-use harvest`, then `skill-use report --since 2026-11-30`; each skill with new
+   lines, or a `skill:` line in the field notes, gets the pass in `skill-use-evidence.md` and
+   ends in a change or a stated no-change. Then the evals of every skill this pass changed,
+   run on the text each slice merges (`checkpoint`, `coordination-fold`, `field-notes`,
+   `graduate`, `plan`, `pr-lifecycle`, `start-right`, any skill piece 6 touches, and the skills that read
+   the shared `skill-use-evidence` reference), each with every skill its cases expect carried
+   by `--also`, since a skill change is not finished until its evals are run and a decision is
+   made on the results (the owner, 2026-12-10, in `validation-strategy.md`). The spend is put
+   to the Coordinator first with a measured estimate, under
+   `fleet-design-review-before-expensive-fleets`. The owner said yes on 2026-12-13 (sent at
+   09:43:21 UK, relayed by the Coordinator): run once, `pr-lifecycle` in full. That run is the
+   first slice's (#1236), at its merge; the second run, of the skills piece 6 changes again
+   (`coordination-fold`, `start-right` and any other), is priced and put to the Coordinator
+   before it is spent.
+   The estimate, in US dollars, from the retained results' cost per case and run, times the
+   cases, times three runs: `checkpoint` 2.55, `coordination-fold` 1.33, `field-notes` 0.73,
+   `graduate` 1.04, `plan` 6.43, `pr-lifecycle` 12.07, `start-right` 1.06; 25.21 in all, before
+   any skill piece 6 adds. The input for the skill reading is fifteen skill-use entries of the
+   field notes, by date and label: 12-04 the skill-use block (7 lines) and a second block (8
+   lines); 12-05 the skill lines (6) and "proportionality held"; 12-06 "skill: pr-lifecycle
+   changed"; 12-07 "skill use, judged" and the second checkpoint's skill use; 12-08 the
+   plan-skill observations (11, read with the plan review of 12-09) and the skill use at close;
+   12-09 the skill use, relayed and own; 12-10 the skill use, and the `set-up-worktree-lane` gap;
+   12-11 the skill use of both seats (the harvest misses shell reads by a relative path); 12-12
+   the skill use and the close of a coordinator-only seat, and the last skill use. They stay in
+   `field-notes.md` until the rotation and in its archive after. The run: a first start on
+   2026-12-13 at 10:24:11Z was stopped before any result was retained; the successor seat ran
+   it whole from 10:39:34Z to 12:45:42Z on head `7142b39a7`, the commands below
+   unchanged. Its commands, from the checkout root, each
+   with `--runs 3 --json`: `node agent-tools/dist/src/bin/agent-tools.js skill-evals run` with
+   `--skill .agent/skills/checkpoint --host-skill oak-checkpoint --max-cost-usd 6`;
+   `--skill .agent/skills/coordination-fold --host-skill oak-coordination-fold --max-cost-usd 3`;
+   `--skill .agent/skills/knowledge/field-notes --host-skill oak-field-notes --max-cost-usd 2`;
+   `--skill .agent/skills/knowledge/graduate --host-skill oak-graduate --max-cost-usd 3`;
+   `--skill .agent/skills/start-right --host-skill oak-start-right --max-cost-usd 3`;
+   `--skill .agent/skills/planning/plan --host-skill oak-plan --also
+   .agent/skills/planning/user-value=oak-user-value --also
+   .agent/skills/specification=oak-specification --max-cost-usd 13`;
+   `--skill .agent/skills/change-custody/pr-lifecycle --host-skill oak-pr-lifecycle
+   --max-cost-usd 25`. The cost caps are about twice each estimate. The results are retained
+   under each skill's `evals/results/<started-at>/`; each is read (passes and fails), the
+   decision (keep, change again, or restore) is written in the pull request body's Validation
+   section, and the results are committed with it. Done for the first slice, 2026-12-13: the
+   results are under each skill's `evals/results/2026-12-13T*`, and the decision for all seven
+   is keep; the body's Validation section holds the scoring rule written before the runs, the
+   table and each failure's reading. Measured cost 31.68 USD against the estimate of 25.21:
+   the runner applies `--max-cost-usd` to each suite, and the trigger suites of `checkpoint`
+   (4.31) and `plan` (2.38) were not in the estimate, so `checkpoint` cost 7.14 against its cap
+   of 6. A keep means no regression on the existing cases: none of them is aimed at a passage
+   this slice changed. Owed, not started: cases written for the changed passages, which run on
+   the earlier text first; `checkpoint` case-01, which its without-arm passes 3 of 3, so it
+   does not tell the skill apart; the second run for the skills the next slice changes; and
+   `pr-lifecycle` case-02, whose expected outcome opens the pull request after the push, which
+   conflicts with `phase-7-merge-ready.md` ("a pushed branch with no PR is unfinished work"):
+   two answers of this run (with-arm runs 1 and 3) opened a draft first by that rule and were
+   failed on the expected outcome.
+9. **The graduate steps the first plan did not name**, found by reading the skill and
+   `until-done.md` whole on 2026-12-13: step 3's sweep of the ephemeral surfaces beyond the
+   memory stores (entry points, the period's thread records and plans), step 4's experience
+   audit (letters written since 2026-11-30), steps 6b, 7c and 7d (finished continuity history,
+   the thread register, collaboration state), step 8 (the Practice Core against current
+   practice), step 9 (fitness, read as a signal) and step 10 (the practice exchange). Each is
+   run or closed with its reason before the rotation. Progress on 2026-12-13:
+   - step 3, entry points: `AGENTS.md`, `CLAUDE.md`, `AGENT.md` and `RULES_INDEX.md` carry no
+     name this period renamed or retired; done;
+   - step 4: the six letters of 2026-12-03 to 2026-12-12 hold no technical drift and no
+     stranded insight; read together, their shared mechanisms (a pointer or summary taken as
+     the read; the seat's own instruments confident and wrong; "for the owner to decide" as
+     unfinished working) are homed, the second by this pass in `claim-before-check`; done;
+   - step 9, read: critical are the field notes (piece 5 cures it), the frictions register
+     (385,048 characters), `repo-continuity.md` (75,834), the review-cost ledger,
+     `collaboration-state-conventions.md`, and the thread records
+     `open-pull-requests-to-zero` (233,167), `skills-estate-organisation` (131,583) and this
+     one. A signal only; it routes step 6b;
+   - step 6b: each continuity surface above is read for finished history in a context of its
+     own after piece 6, split at section boundaries (`until-done.md` step 7, pricing), and
+     graduated then archived only where a section is finished; the two large thread records
+     belong to lanes whose seats may be live, so their claims are read first;
+   - step 7c: the three active threads have records and filled identity tables, this seat's
+     row included; done;
+   - step 7d, read in the primary checkout on 2026-12-13: two claims, both past their
+     freshness; this seat's was refreshed, and Ganymede mends Ether's (`80e4c666`, of
+     2026-12-11) goes to the Coordinator, since it is another seat's; one real conversation,
+     closed; two example files; no escalations; done;
+   - step 10: the incoming box holds only its `.gitkeep` and the outgoing folder only its
+     README; done;
+   - step 8, two refinements found, made with piece 6 because they are Practice Core edits
+     with a `CHANGELOG.md` entry: PDR-027 cites events `f4dd1e59` and `8525f1ad`, both of
+     2026-09-23, under the dates 2026-09-09 and 2026-09-28; PDR-140 cites `a847fc35` and
+     `a3b0f6bd`, both of 2026-09-24, as "a Director prepared on 2026-09-28". Each date is read
+     from the digest (`.agent/reference/comms-cited-events.md`) before it is corrected. The
+     rest of the Core was not read against the period: open.
+   - step 3, the platform plan surface: `~/.claude/plans/` holds two plans of other sessions
+     inside the window, of 2026-12-07 (`virtual-spinning-hummingbird-of-9f238234…`) and
+     2026-12-09 (`breezy-conjuring-fern-of-c1eb9333…`), not yet read for un-homed substance; the
+     file of 2026-12-13 is the live Coordinator's. The Codex memories (dated 2026-05 and 2026-06)
+     are read: all homed;
+   Open: step 6b, the two plans and the rest of step 8.
+10. **Before the ready-mark** of pull request 1236: three texts the advisor named are settled
+   (the build-system sentence on local Node enforcement is observed or cut; the body-limit
+   gotcha is reconciled with the owner's 2026-09-14 ruling against running gate legs by hand;
+   the regrounding duplicates, rows 98 and 108, are checked against `regrounding.md` read
+   whole), every graduation of this pass carries its PDR-130 line or the pass states once why
+   tooling facts do not, one independent reviewer reads the diff for contradictions, and a
+   reader who did not write the diff derives the body. Done on 2026-12-13: the build-system
+   sentence was cut, not observed; the gotcha now leaves the measure to the push gate; rows 98
+   and 108 became a graduation into `regrounding.md`; every graduation into a rule, skill,
+   pattern or executive memory carries its prediction and falsifier. The tooling facts in the
+   gotchas, the frictions register's rows and the engineering docs carry none: PDR-130 binds
+   graduations of behaviour, and a fact about a tool is checked by the next use of the tool,
+   not by a prediction. Open still: the independent reviewer and the derived body, with the table of each rule
+   or skill change and the source it rests on that the Coordinator asked for, so that its
+   Fable review can read each changed line against its source. The owner's word (sent
+   2026-12-13 at 10:04:43 UK, relayed by the Coordinator): pull requests that are green and
+   clean merge; so that review follows the merge of each slice. Its depth, as the Coordinator
+   set it: every changed line of a rule, directive, skill or PDR read in full
+   against the field note or owner word it rests on; the dispositions of field notes by a
+   sample; the archive moves and the digest entries by a spot check. Done on 2026-12-13: an
+   independent read of the full diff found ten passages at odds with their homes or the rules
+   they cite and two commands written unrun; the seat checked each against its source and cured
+   all twelve in `115a1863e`, whose message lists them, with the skill core of
+   `coordination-fold` given its no-successor clauses at steps 3 and 11. Not cured, for the
+   next graduation: the falsifier of the executive entry on review findings has fired on this
+   pass (field notes, 2026-12-13); the gotchas this pass added that the read could not verify
+   (the command guard's refusal of a chained commit, send and open line, which may be the
+   harness's; the plugin install scope; the Stryker, Knip and ESLint facts); and whether the
+   folds of #1231 and #1232 cut no successor, which the read left unsettled. A writer who did
+   not write the diff derived the description and the change-to-source table; it is the body
+   of #1236, with six rows marked "not found" where no source was found. The pull request was
+   marked ready at `115a1863e`. The one mandatory review is Copilot's of `76c9f079b`; no
+   further review is requested without a stated reason (`phase-2-description.md`). The evals
+   (piece 8) ran and their result is in the body. #1236 merged on 2026-12-13 at 13:15:15Z, as
+   `946e13acc`.
+11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
+   evals run (piece 8); `7e5fad14a`, a wording correction to one frictions-register entry,
+   stands. The pass is merged in slices: #1236 merges once green and clean, and the rest of
+   the pass (pieces 5, 6, 8, the rest of 9, and 10 for the next slice) goes in a pull request
+   of its own. Work owed from before this pass is not started (the owner, the same message:
+   "Do not start old owed work. Note it for later review, not now"). The owner, sent
+   2026-12-13 at 10:20:44 UK, relayed by the Coordinator: "Supernova can end their session once
+   all context is safe, and you will then start an Opus Implemented subagent to carry it on".
+   The successor takes this worktree and branch for #1236, and claim `e7cbf77e`, retained
+   because #1236 is open (`start-right` closeout: an open pull request's claim stays active,
+   named with its next step and the seat that takes it); at pickup it says on its channel
+   whether it continues, closes or replaces that claim. After #1236 merges, the next slice is
+   cut from `main` in a lane of its own.
+   Pickup, 2026-12-13 at 10:39:02Z: an Opus implementer subagent of the Coordinator took this
+   worktree and branch. Its shell carries the Coordinator's session id, so OCE's identity tool
+   derives Hedgehog seeks Catacomb (28a23a) for it, and PDR-027's subagent clause makes its
+   collaboration writes the parent's. It continued claim `e7cbf77e`, adopted under that
+   identity by `claims adopt` (`start-right` closeout: an open pull request's claim stays
+   active until it merges). It ran the evals and recorded them, carried #1236 through
+   merge-bot to its merge at 13:15:15Z, and closed claim `e7cbf77e` at 13:15:49Z. A copy of
+   the untracked working table of its worktree is held outside the repository.
+
+Not in scope, named to the owner: the frictions register, the review-cost ledger and
+`repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
+register are empty. The slow-lane rows are not due: their reviews fall on 2026-12-15 and
+2026-12-20.
+
 ## State
 
 The dedicated consolidation that Leopard seeks Whisper (89d5c1) began on 2026-11-28 is closed,
@@ -655,6 +995,8 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter and JC.net's Siren herds Rudder live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source; the owner's word via the Director at 11:35Z: this seat takes the exchange seat at the consolidation's close | 2026-09-25 | 2026-09-25 |
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
 | Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the finish of 2026-11-29 and the close of 2026-11-30 at the owner's word, in §State (claim 5a2e2dea for the close) | 2026-11-28 | 2026-11-30 |
+| Supernova wakes Dusk | claude-code | claude-opus-5-5 | 835e41 | implementer (claim e7cbf77e; Coordinator Hedgehog seeks Catacomb 28a23a, by SendMessage) — the owner-launched graduation pass of 2026-12-12, mode dedicated-knowledge-curation, on lane `records/graduation-2026-12-12` | 2026-12-12 | 2026-12-13 |
+| Hedgehog seeks Catacomb | claude-code | claude-opus-5-5 | 28a23a | implementer subagent of the Coordinator, writing under its identity (PDR-027's subagent clause; claim e7cbf77e adopted) — #1236's skill evals and their record, on lane `records/graduation-2026-12-12` | 2026-12-13 | 2026-12-13 |
 | Sardine spins Estuary | claude-code | fable-5 | 69af8c | curator | 2026-07-03 | 2026-07-03 |
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |

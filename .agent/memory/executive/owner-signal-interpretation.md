@@ -167,6 +167,25 @@ An owner sentence is quoted whole or not at all: a spliced quote changed
 the owner's subject (2026-09-25), and a copied quote drifts ("throughput"
 written 26 times for the owner's typed "throughout", 2026-09-29), so quote
 from the transcript or the first record, never from a later copy.
+A summary of the owner's words is the same class at length: a seat's short
+statement of the owner's vision for a body of work, written across two days
+of his corrections, was read afterwards as his, and a census of it
+(2026-12-13) found 3 of its 28 sentences his, 2 faithful to him, 22 the
+seat's reading and 1 not a claim of his. Before a summary is called the owner's, each sentence is checked against his words: a
+sentence of his is quoted as his, and every other sentence, a faithful one included, carries
+the seat-reading mark this section's first paragraph requires; the census's "faithful" is a
+diagnosis, not a third mark. Prediction: a summary called the owner's
+passes his reading without a correction of attribution; falsifier: a later
+census of a summary marked his finds sentences that are the seat's.
+
+The time given with the owner's words is when he sent them, read from the
+session transcript: for a message sent while the seat was mid-turn that is
+its queue line ("enqueue"), not its delivery, and never the seat's sense of
+the hour. Records of 2026-12-11 gave his words times up to an hour late, and
+a correction made from the transcript missed one time on a branch cut before
+it, so the search for estimated times runs on every open branch. Prediction:
+no time attributed to the owner is found wrong against the transcript;
+falsifier: one such time found in a record written after this entry.
 
 The scope corollary sits with §Direction Scope above: the bound of a
 direction is the SITUATION it addressed, which can be narrower than the

@@ -167,7 +167,7 @@ describe('decideRetirement refusals decided before the tips', () => {
   it.each([
     { field: 'symbolic', value: 'refs/heads/feat/x' },
     { field: 'caseCollisions', value: 'refs/heads/Feat/X' },
-    { field: 'inUseBy', value: 'jcnet-wt-x' },
+    { field: 'inUseBy', value: 'lane-wt-x' },
   ] as const)('refuses on $field, naming $value', ({ field, value }) => {
     expect(reasonOf(decideRetirement({ ...merged, [field]: [value] }))).toContain(value);
   });
