@@ -177,6 +177,15 @@ faithful, or the seat's reading. Prediction: a summary called the owner's
 passes his reading without a correction of attribution; falsifier: a later
 census of a summary marked his finds sentences that are the seat's.
 
+The time given with the owner's words is when he sent them, read from the
+session transcript: for a message sent while the seat was mid-turn that is
+its queue line ("enqueue"), not its delivery, and never the seat's sense of
+the hour. Records of 2026-12-11 gave his words times up to an hour late, and
+a correction made from the transcript missed one time on a branch cut before
+it, so the search for estimated times runs on every open branch. Prediction:
+no time attributed to the owner is found wrong against the transcript;
+falsifier: one such time found in a record written after this entry.
+
 The scope corollary sits with §Direction Scope above: the bound of a
 direction is the SITUATION it addressed, which can be narrower than the
 session. A quota limit set for one day's situation was refused when a later

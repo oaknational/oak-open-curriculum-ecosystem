@@ -1138,3 +1138,20 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **After a merge that changes a tool, the primary's built copy is stale** until it is
   reinstalled and rebuilt; the fast-forward alone leaves the old build reading the new files
   (2026-12-10).
+- **Copilot reviews draft pull requests here** (the ruleset's `copilot_code_review` carries
+  `review_draft_pull_requests: true`). A monitor that watches checks does not see a review, so a
+  draft's reviews are harvested like a ready pull request's: one Copilot thread on a draft went
+  unread and was right (2026-12-11).
+- **Knip: an explicit workspace `entry` replaces the default entries,** so `src/index.ts` is
+  listed with it (2026-12-11).
+- **Typed ESLint does not lint stdin outside the tsconfig project**, and stdin under a real
+  source path crashed `tsdoc/syntax`. Resolve the file's config with `calculateConfigForFile`
+  and run the one rule with `Linter.verify` in memory (2026-12-11).
+- **A session isolated in a worktree cannot run git in the primary checkout**, read-only status
+  included. `git worktree add ../<name>` from inside the worktree, then `EnterWorktree`, works
+  (2026-12-11).
+- **`merge-bot push` writes only under HEAD's own branch name**, so a records commit made in one
+  worktree cannot be sent to a branch checked out in another; fast-forward that worktree and
+  send from it (2026-12-11).
+- **The command guard refuses one shell line that chains a commit, the send to the remote and
+  the opening of a pull request**; they run as separate calls (2026-12-11).

@@ -135,6 +135,22 @@ The pieces, each with the route by which it lands:
    - `route-blocks-and-questions-to-director.md`, beside the 2026-09-23 restatement: the owner,
      2026-12-03, "If you don't ask them as user questions then I do not get a notification to
      tell me you have questions".
+   From the field notes of 2026-12-11 (piece 1):
+   - `coordination-branch-rotation.md` Action 5 still says the coordination branch is the
+     primary checkout's own branch, always (the owner, 2026-08-06), and the repo-continuity
+     block of 2026-12-01 repeats it. The owner superseded both on 2026-12-11 at 21:47 UK, read
+     from that session's queue line: "The primary checkout stays on main and is kept up to
+     date, the coordination branch can sit in a coordination worktree". A superseded
+     statement, corrected first;
+   - `skill-naming-and-description-quality.md`: the owner, 2026-12-11, 22:33 to 22:35 UK, "Be
+     careful with shortening skill descriptions, ask what the function of a skill description
+     is, what is the value, for whom, when. What is the skill description audience and when do
+     they care? In what circumstances";
+   - with the 2026-12-05 improvements item above, the owner, 2026-12-11: "It's not ever okay
+     to create a bucket of later, and that's exactly what deferring to an undefined,
+     unscheduled "improvement session" is", and "ALL work must be bounded, the skill work in
+     general is not currently bounded"; an item a seat carries ends done, declined with its
+     reason, or placed in a named plan node with a position and an exit condition.
    From the per-user memory (piece 3), the owner's words verbatim from those entries:
    - `user-collaboration.md`: 2026-12-08, "Can I request that if you ever feel my criticism is
      innapropriate, misguided, or just grumpy, that you pull me up on it? I want to improve too";

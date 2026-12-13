@@ -73,7 +73,11 @@ posted, then fired within the minute — fully auditable). Then:
   conjunction of ITS OWN merge requirements satisfied — it does NOT include
   the state machine's round-owed leg, so a CLEAN read with an OWED reviewer
   leg is still not merge-ready; `BLOCKED`/`UNSTABLE`/`BEHIND` name what
-  GitHub sees as unsatisfied. Every readiness read in this phase — the
+  GitHub sees as unsatisfied. What a `BLOCKED` waits on is read from the
+  ruleset's requirements for the changed paths and from the open threads,
+  never inferred: two seats on 2026-12-11 named a dismissed approval and
+  running checks, where the ruleset required neither, and the holds were an
+  open thread and the merge tool's quiet window (1225, 1229). Every readiness read in this phase — the
   declaration-instant recompute, the "why isn't it merging" diagnosis — queries
   `mergeStateStatus`, never `mergeable`. Worked instance (2026-07-08,
   PR #325): a seat recomputed `mergeable: MERGEABLE` three times as its

@@ -5219,3 +5219,17 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: `pr state`'s leg reading.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited.
+
+### F-319 — `pull-request open` counts lanes before opening a coordination draft (2026-12-11)
+
+- **Source**: field notes of 2026-12-11 (Ganymede mends Ether, `e8dd43`).
+- **Surface**: `agent-tools merge-bot pull-request open`.
+- **Observed**: `pull-request open --branch coordination/2026-12-11-25ccfd --wip-limit 3` refused
+  with three lanes open, though a `coordination/` head is not a lane by merge-bot's own
+  definition. The draft opened at a limit of four, on the owner's word for that one draft.
+- **Expected**: opening a coordination draft does not depend on the lane count.
+- **Candidate cure**: skip the lane count when the head being opened is a `coordination/`
+  branch.
+- **Target surface**: `merge-bot pull-request open`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
