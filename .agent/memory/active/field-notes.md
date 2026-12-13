@@ -1620,3 +1620,28 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
   the no-throw rule with Sonar's constructor rule shaped a runtime mechanism the owner's word of
   2026-12-13 removed; the CI job that hit its ten-minute limit once has no cause found; where the
   exhaustive checks run is an open design decision of that work, not a lesson.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the checkpoint's loss scan
+
+- **Surprise: a mend of one line, instructed before the extent was measured, was a decision of
+  the owner's.** Expected: correcting one frictions-register line that named a fenced repository
+  was a wording fix. Actual: the same reference stood on 1,722 lines in 42 tracked files, and the
+  Coordinator withdrew the instruction once the figure reached it; the owner then ruled the
+  estate-wide clearing a planned job of its own. Lesson: before mending one instance of a fence
+  breach, count every instance with a search; the count decides who owns the cure. One instance.
+- **Tooling: `claims heartbeat` wants the full claim id.** The eight-character prefix fails, and
+  through the `pnpm` wrapper the failure prints only `ELIFECYCLE`; running
+  `node agent-tools/dist/src/bin/agent-tools.js collaboration-state -- ...` prints the tool's own
+  message.
+- **Tooling: on this laptop the primary checkout had no `closed-claims.archive.json`** until it
+  was seeded; `claims archive-stale` refuses with a message that names the seed content and says
+  to check the path is the primary's first. Step 7d of a pass run from a worktree reads and writes
+  the claims in the primary's `.agent/state/`, never the worktree's.
+- **Permission: moving a commit off a branch (`git branch` then `git reset --keep`) was refused**
+  by the permission layer; the seat held every push instead and said so to the Coordinator, and
+  the owner's answer made the move unneeded. One instance.
+- **skill: `graduate` was run this session from its canonical text and references (seven reads,
+  thirty-one shell lines, never an ask), started by `start-right`'s arguments.** It worked: the
+  until-done contract kept the pass from closing at piece 1. The miss: its text was cut by the
+  compaction and read whole again only after the advisor's prompt, the case `regrounding.md` now
+  names.

@@ -87,7 +87,10 @@ The pieces, each with the route by which it lands:
      reverse move.
 5. **The rotation of the field notes.** This is the last piece, made only once piece 1 is done.
    The archive is byte-identical, and the Coordinator is told its path, because two of his
-   lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. Open.
+   lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. The archive
+   holds the file as this pass read it, through 2026-12-12; the sections this seat wrote on
+   2026-12-13 (the Coordinator's items, and the checkpoint's findings) were never dispositioned,
+   so they are cut before the `cmp` and carried whole into the fresh file. Open.
 6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
    context (`directive-file-context-budget`); otherwise they are queued here for the next
    context.
@@ -151,6 +154,8 @@ The pieces, each with the route by which it lands:
      unscheduled "improvement session" is", and "ALL work must be bounded, the skill work in
      general is not currently bounded"; an item a seat carries ends done, declined with its
      reason, or placed in a named plan node with a position and an exit condition.
+   From the Coordinator (2026-12-13): `consolidate-at-second-consumer` is neither widened nor
+   narrowed for Capability Foundations in this pass.
    From the field notes of 2026-12-12 (piece 1):
    - `records-are-technical-not-emotional.md`, the bullet "A record's time comes from the
      clock, never from memory": widen it from records to every time an agent states, chat and
@@ -197,7 +202,15 @@ The pieces, each with the route by which it lands:
    by `--also`, since a skill change is not finished until its evals are run and a decision is
    made on the results (the owner, 2026-12-10, in `validation-strategy.md`). The spend is put
    to the Coordinator first with a measured estimate, under
-   `fleet-design-review-before-expensive-fleets`. Open.
+   `fleet-design-review-before-expensive-fleets`. The owner said yes on 2026-12-13 (sent at
+   09:43:21 UK, relayed by the Coordinator): run once on the final text, `pr-lifecycle` in full.
+   The estimate, in US dollars, from the retained results' cost per case and run, times the
+   cases, times three runs: `checkpoint` 2.55, `coordination-fold` 1.33, `field-notes` 0.73,
+   `graduate` 1.04, `plan` 6.43, `pr-lifecycle` 12.07, `start-right` 1.06; 25.21 in all, before
+   any skill piece 6 adds. The input for the skill reading is the rows marked "step 5a input"
+   in `.agent/state/graduation-working-table.md`, an untracked file that exists only in this
+   pass's worktree (`.claude/worktrees/graduation-2026-12-12`), so the worktree is not removed
+   before this piece has read it. Open.
 9. **The graduate steps the first plan did not name**, found by reading the skill and
    `until-done.md` whole on 2026-12-13: step 3's sweep of the ephemeral surfaces beyond the
    memory stores (entry points, the period's thread records and plans), step 4's experience
@@ -234,7 +247,12 @@ The pieces, each with the route by which it lands:
      `a3b0f6bd`, both of 2026-09-24, as "a Director prepared on 2026-09-28". Each date is read
      from the digest (`.agent/reference/comms-cited-events.md`) before it is corrected. The
      rest of the Core was not read against the period: open.
-   Open: step 6b and the rest of step 8.
+   - step 3, the platform plan surface: `~/.claude/plans/` holds two plans of other sessions
+     inside the window, of 2026-12-07 (`virtual-spinning-hummingbird-of-9f238234…`) and
+     2026-12-09 (`breezy-conjuring-fern-of-c1eb9333…`), not yet read for un-homed substance; the
+     file of 2026-12-13 is the live Coordinator's. The Codex memories (dated 2026-05 and 2026-06)
+     are read: all homed;
+   Open: step 6b, the two plans and the rest of step 8.
 10. **Before the ready-mark** of pull request 1236: three texts the advisor named are settled
    (the build-system sentence on local Node enforcement is observed or cut; the body-limit
    gotcha is reconciled with the owner's 2026-09-14 ruling against running gate legs by hand;
@@ -249,14 +267,19 @@ The pieces, each with the route by which it lands:
    graduations of behaviour, and a fact about a tool is checked by the next use of the tool,
    not by a prediction. Open still: the independent reviewer and the derived body, with the table of each rule
    or skill change and the source it rests on that the Coordinator asked for, so that its
-   Fable review can read each changed line against its source.
-11. **Held on the owner's word, through the Coordinator (2026-12-13):** the eval run (25.21 US
-   dollars measured from the retained results), the merge of #1236 (it waits for a Fable
-   review launched when the text is final), and every push: the local tip `7e5fad14a`
-   corrects the wording of one frictions-register instance, the same reference stands on 1,722
-   lines in 42 tracked files, and the owner decides whether that commit rides. The
-   permission layer refused moving it off the branch, so nothing is pushed until the
-   Coordinator relays his answer. The remote branch stands at `03180b958`.
+   Fable review can read each changed line against its source. That review's depth, as the
+   Coordinator set it: every changed line of a rule, directive, skill or PDR read in full
+   against the field note or owner word it rests on; the dispositions of field notes by a
+   sample; the archive moves and the digest entries by a spot check.
+11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
+   evals run (piece 8); `7e5fad14a`, which corrects the wording of one frictions-register
+   instance, stands and is pushed with the rest. The owner asked that a set of names be cleared
+   from the estate; that clearing is its own job, planned on Fable by the Coordinator, and
+   this pass makes no wider change for it: new text written by this pass names none of them,
+   and a line of this record that carries one is left for that job unless its sentence is
+   rewritten anyway. This branch touches two of the files that job reads: the frictions
+   register and this record; the Coordinator sends its plan so that the two do not collide.
+   The merge of #1236 waits for the Fable review of piece 10.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
@@ -901,7 +924,7 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter and JC.net's Siren herds Rudder live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source; the owner's word via the Director at 11:35Z: this seat takes the exchange seat at the consolidation's close | 2026-09-25 | 2026-09-25 |
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
 | Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the finish of 2026-11-29 and the close of 2026-11-30 at the owner's word, in §State (claim 5a2e2dea for the close) | 2026-11-28 | 2026-11-30 |
-| Supernova wakes Dusk | claude-code | claude-opus-5-5 | 835e41 | implementer (claim e7cbf77e; Coordinator Hedgehog seeks Catacomb 28a23a, by SendMessage) — the owner-launched graduation pass of 2026-12-12, mode dedicated-knowledge-curation, on lane `records/graduation-2026-12-12` | 2026-12-12 | 2026-12-12 |
+| Supernova wakes Dusk | claude-code | claude-opus-5-5 | 835e41 | implementer (claim e7cbf77e; Coordinator Hedgehog seeks Catacomb 28a23a, by SendMessage) — the owner-launched graduation pass of 2026-12-12, mode dedicated-knowledge-curation, on lane `records/graduation-2026-12-12` | 2026-12-12 | 2026-12-13 |
 | Sardine spins Estuary | claude-code | fable-5 | 69af8c | curator | 2026-07-03 | 2026-07-03 |
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |
