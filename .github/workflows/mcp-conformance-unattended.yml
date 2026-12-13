@@ -76,9 +76,11 @@ jobs:
       # signal anybody reads, and an annotation is. Drift on a check that
       # both the baseline and the run mark pending rides each suite outcome
       # as `pendingDivergences`: it never fails the verdict, so it is
-      # annotated here for the same reason, as is `serverVersionDrift`: a
-      # verdict against another server build than the baseline's passes when
-      # the checks match, and the annotation keeps the difference in view.
+      # annotated as a warning here for the same reason.
+      # `serverVersionDrift` is printed as a notice, not a warning: it is
+      # data, not a fault. A verdict against a later server build than the
+      # baseline's is what the baseline is for; the checks decide the
+      # verdict, and the notice records which build was measured.
       - name: Annotate vendor warnings and drift
         if: always()
         run: |
@@ -118,7 +120,7 @@ jobs:
               const versionDrift = suite.serverVersionDrift;
               if (versionDrift !== undefined) {
                 console.log(
-                  `::warning title=server version drift (${title})::${escapeData(String(versionDrift.message))}`,
+                  `::notice title=server version drift (${title})::${escapeData(String(versionDrift.message))}`,
                 );
               }
               for (const drift of suite.pendingDivergences ?? []) {
