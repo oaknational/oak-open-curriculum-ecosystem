@@ -37,7 +37,7 @@ ships. The correction is always external: a reviewer, a peer, a validator, the
 owner's browser. No instance in the five-window corpus was self-caught at the
 moment of composition.
 
-## Three variants the basic tripwire does not catch
+## Four variants the basic tripwire does not catch
 
 - **Target versus actual.** The seat probes whether a value *would be accepted*
   and reports that as what the system *sends* — the probe answered a different
@@ -56,6 +56,14 @@ moment of composition.
   owner's word that was itself the wrong move (2026-09-03). Intending harder
   does not catch it; the tool call goes before the sentence, or the sentence
   is not written.
+- **The seat's own record of its work says more than was read.** A close-out
+  called six criteria "proven" when two had been read that day; a failed eval
+  was given a cause the runner never records; a description cited a preview
+  as proof though nobody had called the tool there; a count changed three
+  times in a day, each given as settled (2026-12-04, 2026-12-07). Outside
+  readers caught four of six. A record states what was read on the day, marks
+  the rest as carried forward, and writes an unobserved cause as the seat's
+  reading.
 
 ## Why it survives its own cure
 
