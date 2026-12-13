@@ -16,22 +16,30 @@ const PROTOCOL = parseReport(PROTOCOL_RAW);
 const PROTOCOL_GROUP = requireDefined(PROTOCOL.groups[0], 'first group');
 const PROTOCOL_SCORE = requireDefined(PROTOCOL.score, 'protocol score');
 
+/**
+ * Advisory samples in the shape `@mcpjam/sdk` 12.4.0 writes them
+ * (`readinessAdvisoryFields`): `group` is the group's id, `kind` is
+ * `readiness`, and `status` is the advice's spec strength (`SHOULD`, `MAY`
+ * or `Deprecation Notice`), on a passed advisory as on a raised one. The ids,
+ * titles and message are the vendor's own protocol readiness advice.
+ */
 const ADVISORY = {
-  id: 'tools-have-titles',
-  title: 'Tools declare a title',
-  group: 'tools',
-  kind: 'should',
-  status: 'warning',
-  message: '2 tools have no title',
-  details: { tools: ['a', 'b'] },
+  id: 'readiness-tool-order-deterministic',
+  title: 'Deterministic Tool Order',
+  group: PROTOCOL_GROUP.id,
+  kind: 'readiness',
+  status: 'SHOULD',
+  message:
+    'tools/list returned the tools in a different order on a repeated call; a stable order keeps client-side caches, diffs, and model prompts stable across calls',
+  details: { firstListing: ['a', 'b'], secondListing: ['b', 'a'] },
 };
 const PASSED_ADVISORY = {
-  id: 'ping-fast',
-  title: 'Ping is fast',
-  group: 'lifecycle',
-  status: 'passed',
+  id: 'readiness-deprecated-feature-use',
+  title: 'Deprecated Feature Use',
+  group: PROTOCOL_GROUP.id,
+  status: 'Deprecation Notice',
 };
-const SCORE_ADVISORY = { id: 'tools-have-titles', tier: 'should' };
+const SCORE_ADVISORY = { id: 'readiness-tool-order-deterministic', tier: 'should' };
 
 /** The protocol report with its score's advisory entries replaced. */
 function withScoreAdvisories(entries: readonly unknown[]) {
@@ -110,8 +118,8 @@ describe('the json-summary report schema admits every field mcpjam 7.2.0 writes'
       advisories: [ADVISORY],
       passedAdvisories: [PASSED_ADVISORY],
     });
-    expect(report.advisories?.[0]?.details).toEqual({ tools: ['a', 'b'] });
-    expect(report.passedAdvisories?.[0]?.id).toBe('ping-fast');
+    expect(report.advisories).toEqual([ADVISORY]);
+    expect(report.passedAdvisories).toEqual([PASSED_ADVISORY]);
     expect(report.score?.advisories).toEqual([SCORE_ADVISORY]);
   });
 

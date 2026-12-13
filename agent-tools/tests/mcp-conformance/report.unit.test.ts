@@ -95,7 +95,7 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
     ]);
   });
 
-  it('unattended oauth pins headless DCR at spec 2025-11-25 and omits --conformance-checks (attended-gated upstream)', () => {
+  it('unattended oauth pins headless DCR at spec 2025-11-25', () => {
     expect(composeSuiteArgs({ suite: 'oauth', mode: 'unattended', target: TARGET })).toEqual([
       'oauth',
       'conformance',
@@ -112,10 +112,21 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
     ]);
   });
 
-  it('attended oauth is interactive and requests the negative probes', () => {
-    const args = composeSuiteArgs({ suite: 'oauth', mode: 'attended', target: TARGET });
-    expect(args).toContain('--conformance-checks');
-    expect(args).toContain('interactive');
+  it('attended oauth is interactive DCR at spec 2025-11-25, with no flag the vendor ignores', () => {
+    expect(composeSuiteArgs({ suite: 'oauth', mode: 'attended', target: TARGET })).toEqual([
+      'oauth',
+      'conformance',
+      '--url',
+      TARGET,
+      '--protocol-version',
+      '2025-11-25',
+      '--registration',
+      'dcr',
+      '--auth-mode',
+      'interactive',
+      '--reporter',
+      'json-summary',
+    ]);
   });
 
   it('credentialed suites pass the credentials file through', () => {

@@ -136,7 +136,6 @@ const SUITE_ARG_BUILDERS: Readonly<
     'dcr',
     '--auth-mode',
     input.mode === 'unattended' ? 'headless' : 'interactive',
-    ...(input.mode === 'attended' ? ['--conformance-checks'] : []),
     '--reporter',
     'json-summary',
   ],
@@ -149,11 +148,11 @@ function credentialArgs(input: SuiteArgsInput): readonly string[] {
 /**
  * Compose the mcpjam argv for one suite run.
  *
- * Unattended oauth pins `--auth-mode headless` and omits
- * `--conformance-checks`: the negative probes are gated upstream on a
- * fully-successful attended flow (verified in the resolved SDK source,
- * 2026-07-26), so requesting them headless is dead weight that misstates
- * intent. Attended oauth requests them (`--auth-mode interactive`).
+ * Unattended oauth runs `--auth-mode headless`; attended oauth runs
+ * `--auth-mode interactive`. Neither passes `--conformance-checks`: in
+ * `@mcpjam/cli` 7.2.0 the OAuth negative checks always run and the flag is
+ * deprecated, accepted and ignored. A headless flow that stops before
+ * sign-in completes reports those checks as skipped, could-not-run.
  */
 export function composeSuiteArgs(input: SuiteArgsInput): readonly string[] {
   return SUITE_ARG_BUILDERS[input.suite](input);
