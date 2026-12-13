@@ -54,6 +54,16 @@ describe('serverVersionFromResponse', () => {
 });
 
 describe('readServerVersion', () => {
+  it('a failed request names its cause, which Node keeps behind "fetch failed"', async () => {
+    const read = await readServerVersion(TARGET, () =>
+      Promise.reject(new Error('fetch failed', { cause: new Error('bad port') })),
+    );
+    expect(read).toEqual({
+      kind: 'unavailable',
+      reason: 'the HEAD request to the target failed: fetch failed (bad port)',
+    });
+  });
+
   it('a request that gets no response gives no version, naming the failure', async () => {
     const read = await readServerVersion(TARGET, () =>
       Promise.reject(new Error('connect ECONNREFUSED')),

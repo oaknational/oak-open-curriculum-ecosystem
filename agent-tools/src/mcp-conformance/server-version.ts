@@ -82,9 +82,21 @@ export async function readServerVersion(
   } catch (error) {
     return {
       kind: 'unavailable',
-      reason: `the HEAD request to the target failed: ${error instanceof Error ? error.message : String(error)}`,
+      reason: `the HEAD request to the target failed: ${failureText(error)}`,
     };
   }
+}
+
+/**
+ * A failed request's message with its cause: Node's fetch rejects with the
+ * bare "fetch failed" and keeps the reason (refused, timed out, bad port) as
+ * the error's cause.
+ */
+function failureText(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return String(error);
+  }
+  return error.cause instanceof Error ? `${error.message} (${error.cause.message})` : error.message;
 }
 
 /**
