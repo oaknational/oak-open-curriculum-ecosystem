@@ -1590,3 +1590,76 @@ implementers' reads. The judgements are the seat's, relayed:
   fence sweep searched by wording.
 - **Fixed point.** A third pass would only re-find the bounds above and the two items already
   homed; the recursion closes here.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the Coordinator's items, taken in
+
+Relayed by the Coordinator (Hedgehog seeks Catacomb, 28a23a) on 2026-12-13, from its own work on
+pull request 1234 and the plan around it; Opus-only where it came from Opus seats.
+
+- **Cricket tally, one full suite in both stances** (platform Claude, 2026-12-13; frame: the
+  Coordinator's plan sketch against the owner's words; per-leg subagent tokens as the Coordinator
+  read them from its transcript; runtime per leg not read; models per each agent definition):
+  judgement low normal, ON-TRACK / NARROWED, 56,762; low adversarial, ON-TRACK (refutation
+  failed) / NARROWED, 56,639; medium normal, ON-TRACK / NARROWED, 58,131; medium adversarial,
+  ON-TRACK / NARROWED, 59,639; high normal, ON-TRACK / NARROWED, 59,419; high adversarial,
+  ON-TRACK (the refutation mostly fails) / NARROWED, 62,111; procedure normal, DRIFTING /
+  CONTRADICTED, 114,746; procedure adversarial, DRIFTING (row 4, proportion fail) / CONTRADICTED,
+  127,589. The procedure seats used 1.8 to 2.3 times a judgement seat's tokens and were the
+  only ones to contradict the frame.
+- **Review-cost reading for pull request 1234** (the Coordinator's survey since 2026-12-12): open,
+  rounds 1, settlement cost 0, budget 40 with 2 pushes, within; the survey priced head 294da2d61
+  while the branch head was d5ea6200a.
+- **Skill use, the Coordinator's session 28a23a**: 30 skills, 16 with a line in scope; asks:
+  checkpoint 4, concept-exploration 3, cricket 1, metacognition 7, plan 2, reason 8, start-right 1,
+  structured-inquiry 2. The seat's judgement: metacognition and reason were asked for by the owner
+  fifteen times between them and each time the owner's correction was still needed; the skills
+  named the failure and did not prevent it. The moment that wanted a skill and had none: writing
+  a summary of the owner's words, now a check in `owner-signal-interpretation.md`.
+- **The builder's notes**, homed: Stryker's static mutants and the run without a type checker
+  (`shell-and-tooling-gotchas.md`). Not homed: the constructor-reachable statics and the pairing of
+  the no-throw rule with Sonar's constructor rule shaped a runtime mechanism the owner's word of
+  2026-12-13 removed; the CI job that hit its ten-minute limit once has no cause found; where the
+  exhaustive checks run is an open design decision of that work, not a lesson.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the checkpoint's loss scan
+
+- **Surprise: a mend of one line, instructed before the extent was measured, was a decision of
+  the owner's.** Expected: a wording correction to one frictions-register entry was a small
+  fix. Actual: a search found the same wording on many lines across the estate, the Coordinator
+  withdrew the instruction once the count reached it, and the owner decided the wider change
+  as a job of its own. Lesson: before mending one instance of a wording, count every instance
+  with a search; the count decides who owns the cure. One instance.
+- **Tooling: `claims heartbeat` wants the full claim id.** The eight-character prefix fails, and
+  through the `pnpm` wrapper the failure prints only `ELIFECYCLE`; running
+  `node agent-tools/dist/src/bin/agent-tools.js collaboration-state -- ...` prints the tool's own
+  message.
+- **Tooling: on this laptop the primary checkout had no `closed-claims.archive.json`** until it
+  was seeded; `claims archive-stale` refuses with a message that names the seed content and says
+  to check the path is the primary's first. Step 7d of a pass run from a worktree reads and writes
+  the claims in the primary's `.agent/state/`, never the worktree's.
+- **Permission: moving a commit off a branch (`git branch` then `git reset --keep`) was refused**
+  by the permission layer; the seat held every push instead and said so to the Coordinator, and
+  the owner's answer made the move unneeded. One instance.
+- **skill: `graduate` was run this session from its canonical text and references (seven reads,
+  thirty-one shell lines, never an ask), started by `start-right`'s arguments.** It worked: the
+  until-done contract kept the pass from closing at piece 1. The miss: its text was cut by the
+  compaction and read whole again only after the advisor's prompt, the case `regrounding.md` now
+  names.
+- **Metaloss: a promise carried as a label loses its substance at a compaction.** The seat told
+  the Coordinator on 2026-12-12 that four items were owed at closeout, by label only. The
+  compaction summary kept the labels; the checkpoint's promises sweep, read from the
+  transcript, recovered three from their working files and could not recover the fourth (a set of
+  per-user memory entries), whose substance had lived only in the seat's context, and reasoning
+  is not searchable in the transcript. Lesson: a thing promised for later is written down with
+  its substance when it is promised, in a file the promise names. One instance.
+- **Metaloss: a count given once and not re-derivable is withdrawn, not repeated.** The seat's
+  earlier figure of twenty passages on a topic could not be re-derived; the measured figures
+  replaced it in the message, and the earlier one was named as withdrawn. The recursion closes
+  here: a third pass would only re-find the label-without-substance loss already named.
+- **A falsifier fired on the pass that wrote it.** The executive entry "Code reviews don't have
+  any power" predicts that commit text stops crediting a cure to a review; this pass's cure
+  commit `afa84e5a1` says "From the review of pull request 1236", written in the same pass that
+  added the entry. The next graduation weighs the entry with this instance.
+- **Claim-before-check, the seat's own correction.** This pass corrected the merge-bot pages'
+  `mint-token --help` claim and wrote `merge-bot help` in its place without running it; that
+  command exits 1, and an independent read of the diff found it. One instance on this pass.

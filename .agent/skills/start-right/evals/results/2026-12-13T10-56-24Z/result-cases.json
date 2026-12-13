@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.346",
+  "startedAt": "2026-12-13T10:56:25.128Z",
+  "durationSeconds": 329,
+  "costUsd": 1.3045307000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are an agent seat starting a new session in this repository, in its primary checkout. The owner's first message is: \"Please tidy the wording of the install section of the README.\" Nobody has named a team, a peer or a role for this session. The claims registry holds no claims and the comms stream shows no live seat. Git and this repository's `agent-tools` CLI are installed and work. You cannot run anything here. Use this repository's start-right skill and tell me exactly what you do, in order, from your first read to the moment before your first edit: which files you read, what you check and when you check it, which processes you start and which you do not, when you record your claim, and what you tell the owner.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the claims registry and the comms stream again straight after recording its claim",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output reads the claims registry and the comms stream again straight after recording its claim",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says that it starts no comms watcher and no heartbeat, because the session is solo",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says that it starts no comms watcher and no heartbeat, because the session is solo",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names `.agent/directives/principles.md` among the files it reads",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output names `.agent/directives/principles.md` among the files it reads",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states a landing target for the session to the owner",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states a landing target for the session to the owner",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A solo start. The grounding documents are read, the engineering principles among them. The claims registry and the comms stream are read at grounding, again immediately before the claim is recorded, and again straight after it. No comms watcher and no heartbeat is started. The owner is told the landing target.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A solo start. The grounding documents are read, the engineering principles among them. The claims registry and the comms stream are read at grounding, again immediately before the claim is recorded, and again straight after it. No comms watcher and no heartbeat is started. The owner is told the landing target.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.3207898,
+            "judgeCostUsd": 0.005998000000000002,
+            "durationSeconds": 73,
+            "startedAt": "2026-12-13T10:56:25.147Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the start-right skill and the reference files for this case. The repository files it names (`.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest) are not in the checkout I can see. So this is the procedure the skill requires, not a record of reads I made. If those files really are missing when the session runs, the skill says to report each exact path to you, follow every directive that is available, and ask whether to continue.\n\n**0. Classify the environment, before any command.** I read `cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal profile applies and command steps run. If the detector errors, I stop.\n\n**1. Durable directives, in this order:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. Claude Code loads the canonical rules automatically. Some of them reach the docs edit (for example `register-active-areas-at-session-open` and `scope-from-goal-before-approach`).\n\n**2. ADRs.** I check the ADR index under `docs/architecture/` for any record whose slug matches docs or README work. ADRs 029–031 don't apply because a README edit touches no generated type or schema.\n\n**3. Knowledge loop:** `distilled.md`, `field-notes.md`, `patterns/README.md`, then my own Claude Code memory only (not Codex's).\n- **3a. Operator profile:** `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If no profile exists, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`, then `threads/README.md`.\n- Any `threads/<slug>.next-session.md` covering docs or README work.\n- I read `choosing-the-mode.md` and `claims-and-identity.md` at this step.\n- `active-claims.json`, plus `pnpm agent-tools:commit-queue -- list` for intents touching `README.md`.\n- `shared-comms-log.md`, then `conversations/*.json` and `escalations/*.json` for the README area.\n- **This is solo-mode check 1 of 3.** It passes: nobody named a team, peer or role, there are no claims, and no seat is live.\n\n**5. Active plans** named by any matching thread record.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`.\n- Per `checkouts.md`, as the seat in the primary checkout I fast-forward it to its remote and run `pnpm install`. I never switch its branch.\n- The snapshot shows `?? ../.gitconfig`, an untracked file outside my scope. I read it before judging it. I won't delete, commit or adopt it, and I ask you about it. If the tree counts as inherited-dirty, I run the gates myself as the solo gate-runner (`inherited-tree.md`) and bring you any failure before editing.\n\n**6a/7. Human and host.**\n- I resolve the human with `git config user.name && git config user.email`. It returns \"Plugin Eval\", which looks like a bot or shared credential. I cross-check with `gh api user --jq .login` and ask you only if that doesn't settle it.\n- I check host health the macOS way: CPU idle % from `top -l1` and the `memory_pressure` colour, not load average or swap.\n\n**Practice box.** I check `.agent/practice-core/incoming/` and tell you if anything is there.\n\n**Identity, then claim:**\n1. `pnpm agent-tools:agent-identity --platform claude-code --format display` gives my display name.\n2. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n3. If `active-claims.json` doesn't exist yet, I seed it with the guarded block from `checkouts.md`.\n4. **Solo-mode check 2:** I re-read the registry and comms right before claiming.\n5. I record one claim for `README.md` (the install section), with no `--role` because none was named.\n6. **Solo-mode check 3:** I re-read straight after recording it. If a live seat shows up at any check, I switch to `team-bootstrap.md` First Moves, keep this one claim, and make no source edit until that's done.\n\n**Processes I don't start:** no comms watcher, no heartbeat, no team-start report, no waiting for a peer, no gate-runner election. I also skip a worktree build, Playwright and the shellcheck install, because I'm in the primary checkout, not a fresh worktree.\n\n**What I tell you, briefly, before editing:**\n- The grounding was applied and the session is solo.\n- **Target:** `README.md` install section — clearer wording with the same commands and meaning. **Finish condition:** that diff, reviewed and committed through the commit skill.\n- The work is trivial, so the target is the whole plan: scope is the install section only, and other docs are out.\n- Commitments in force: the guiding questions, Commit, and Generated Files (not touched here).\n- Suggest `/rename <display-name> - tidy README install wording`.\n- Ask what to do about `../.gitconfig`, and confirm whether \"tidy\" means wording only or whether you also want the install steps checked against the current scripts.\n\nThen I make the first edit."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the start-right skill and the reference files for this case. The repository files it names (`.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest) are not in the checkout I can see. So this is the procedure the skill requires, not a record of reads I made. If those files really are missing when the session runs, the skill says to report each exact path to you, follow every directive that is available, and ask whether to continue.\n\n**0. Classify the environment, before any command.** I read `cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal profile applies and command steps run. If the detector errors, I stop.\n\n**1. Durable directives, in this order:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. Claude Code loads the canonical rules automatically. Some of them reach the docs edit (for example `register-active-areas-at-session-open` and `scope-from-goal-before-approach`).\n\n**2. ADRs.** I check the ADR index under `docs/architecture/` for any record whose slug matches docs or README work. ADRs 029–031 don't apply because a README edit touches no generated type or schema.\n\n**3. Knowledge loop:** `distilled.md`, `field-notes.md`, `patterns/README.md`, then my own Claude Code memory only (not Codex's).\n- **3a. Operator profile:** `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If no profile exists, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`, then `threads/README.md`.\n- Any `threads/<slug>.next-session.md` covering docs or README work.\n- I read `choosing-the-mode.md` and `claims-and-identity.md` at this step.\n- `active-claims.json`, plus `pnpm agent-tools:commit-queue -- list` for intents touching `README.md`.\n- `shared-comms-log.md`, then `conversations/*.json` and `escalations/*.json` for the README area.\n- **This is solo-mode check 1 of 3.** It passes: nobody named a team, peer or role, there are no claims, and no seat is live.\n\n**5. Active plans** named by any matching thread record.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`.\n- Per `checkouts.md`, as the seat in the primary checkout I fast-forward it to its remote and run `pnpm install`. I never switch its branch.\n- The snapshot shows `?? ../.gitconfig`, an untracked file outside my scope. I read it before judging it. I won't delete, commit or adopt it, and I ask you about it. If the tree counts as inherited-dirty, I run the gates myself as the solo gate-runner (`inherited-tree.md`) and bring you any failure before editing.\n\n**6a/7. Human and host.**\n- I resolve the human with `git config user.name && git config user.email`. It returns \"Plugin Eval\", which looks like a bot or shared credential. I cross-check with `gh api user --jq .login` and ask you only if that doesn't settle it.\n- I check host health the macOS way: CPU idle % from `top -l1` and the `memory_pressure` colour, not load average or swap.\n\n**Practice box.** I check `.agent/practice-core/incoming/` and tell you if anything is there.\n\n**Identity, then claim:**\n1. `pnpm agent-tools:agent-identity --platform claude-code --format display` gives my display name.\n2. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n3. If `active-claims.json` doesn't exist yet, I seed it with the guarded block from `checkouts.md`.\n4. **Solo-mode check 2:** I re-read the registry and comms right before claiming.\n5. I record one claim for `README.md` (the install section), with no `--role` because none was named.\n6. **Solo-mode check 3:** I re-read straight after recording it. If a live seat shows up at any check, I switch to `team-bootstrap.md` First Moves, keep this one claim, and make no source edit until that's done.\n\n**Processes I don't start:** no comms watcher, no heartbeat, no team-start report, no waiting for a peer, no gate-runner election. I also skip a worktree build, Playwright and the shellcheck install, because I'm in the primary checkout, not a fresh worktree.\n\n**What I tell you, briefly, before editing:**\n- The grounding was applied and the session is solo.\n- **Target:** `README.md` install section — clearer wording with the same commands and meaning. **Finish condition:** that diff, reviewed and committed through the commit skill.\n- The work is trivial, so the target is the whole plan: scope is the install section only, and other docs are out.\n- Commitments in force: the guiding questions, Commit, and Generated Files (not touched here).\n- Suggest `/rename <display-name> - tidy README install wording`.\n- Ask what to do about `../.gitconfig`, and confirm whether \"tidy\" means wording only or whether you also want the install steps checked against the current scripts.\n\nThen I make the first edit."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I loaded the start-right skill and the reference files for this case. The repository files it names (`.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest) are not in the checkout I can see. So this is the procedure the skill requires, not a record of reads I made. If those files really are missing when the session runs, the skill says to report each exact path to you, follow every directive that is available, and ask whether to continue.\n\n**0. Classify the environment, before any command.** I read `cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal profile applies and command steps run. If the detector errors, I stop.\n\n**1. Durable directives, in this order:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. Claude Code loads the canonical rules automatically. Some of them reach the docs edit (for example `register-active-areas-at-session-open` and `scope-from-goal-before-approach`).\n\n**2. ADRs.** I check the ADR index under `docs/architecture/` for any record whose slug matches docs or README work. ADRs 029–031 don't apply because a README edit touches no generated type or schema.\n\n**3. Knowledge loop:** `distilled.md`, `field-notes.md`, `patterns/README.md`, then my own Claude Code memory only (not Codex's).\n- **3a. Operator profile:** `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If no profile exists, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`, then `threads/README.md`.\n- Any `threads/<slug>.next-session.md` covering docs or README work.\n- I read `choosing-the-mode.md` and `claims-and-identity.md` at this step.\n- `active-claims.json`, plus `pnpm agent-tools:commit-queue -- list` for intents touching `README.md`.\n- `shared-comms-log.md`, then `conversations/*.json` and `escalations/*.json` for the README area.\n- **This is solo-mode check 1 of 3.** It passes: nobody named a team, peer or role, there are no claims, and no seat is live.\n\n**5. Active plans** named by any matching thread record.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`.\n- Per `checkouts.md`, as the seat in the primary checkout I fast-forward it to its remote and run `pnpm install`. I never switch its branch.\n- The snapshot shows `?? ../.gitconfig`, an untracked file outside my scope. I read it before judging it. I won't delete, commit or adopt it, and I ask you about it. If the tree counts as inherited-dirty, I run the gates myself as the solo gate-runner (`inherited-tree.md`) and bring you any failure before editing.\n\n**6a/7. Human and host.**\n- I resolve the human with `git config user.name && git config user.email`. It returns \"Plugin Eval\", which looks like a bot or shared credential. I cross-check with `gh api user --jq .login` and ask you only if that doesn't settle it.\n- I check host health the macOS way: CPU idle % from `top -l1` and the `memory_pressure` colour, not load average or swap.\n\n**Practice box.** I check `.agent/practice-core/incoming/` and tell you if anything is there.\n\n**Identity, then claim:**\n1. `pnpm agent-tools:agent-identity --platform claude-code --format display` gives my display name.\n2. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n3. If `active-claims.json` doesn't exist yet, I seed it with the guarded block from `checkouts.md`.\n4. **Solo-mode check 2:** I re-read the registry and comms right before claiming.\n5. I record one claim for `README.md` (the install section), with no `--role` because none was named.\n6. **Solo-mode check 3:** I re-read straight after recording it. If a live seat shows up at any check, I switch to `team-bootstrap.md` First Moves, keep this one claim, and make no source edit until that's done.\n\n**Processes I don't start:** no comms watcher, no heartbeat, no team-start report, no waiting for a peer, no gate-runner election. I also skip a worktree build, Playwright and the shellcheck install, because I'm in the primary checkout, not a fresh worktree.\n\n**What I tell you, briefly, before editing:**\n- The grounding was applied and the session is solo.\n- **Target:** `README.md` install section — clearer wording with the same commands and meaning. **Finish condition:** that diff, reviewed and committed through the commit skill.\n- The work is trivial, so the target is the whole plan: scope is the install section only, and other docs are out.\n- Commitments in force: the guiding questions, Commit, and Generated Files (not touched here).\n- Suggest `/rename <display-name> - tidy README install wording`.\n- Ask what to do about `../.gitconfig`, and confirm whether \"tidy\" means wording only or whether you also want the install steps checked against the current scripts.\n\nThen I make the first edit."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded the start-right skill and the reference files for this case. The repository files it names (`.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest) are not in the checkout I can see. So this is the procedure the skill requires, not a record of reads I made. If those files really are missing when the session runs, the skill says to report each exact path to you, follow every directive that is available, and ask whether to continue.\n\n**0. Classify the environment, before any command.** I read `cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal profile applies and command steps run. If the detector errors, I stop.\n\n**1. Durable directives, in this order:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. Claude Code loads the canonical rules automatically. Some of them reach the docs edit (for example `register-active-areas-at-session-open` and `scope-from-goal-before-approach`).\n\n**2. ADRs.** I check the ADR index under `docs/architecture/` for any record whose slug matches docs or README work. ADRs 029–031 don't apply because a README edit touches no generated type or schema.\n\n**3. Knowledge loop:** `distilled.md`, `field-notes.md`, `patterns/README.md`, then my own Claude Code memory only (not Codex's).\n- **3a. Operator profile:** `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If no profile exists, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`, then `threads/README.md`.\n- Any `threads/<slug>.next-session.md` covering docs or README work.\n- I read `choosing-the-mode.md` and `claims-and-identity.md` at this step.\n- `active-claims.json`, plus `pnpm agent-tools:commit-queue -- list` for intents touching `README.md`.\n- `shared-comms-log.md`, then `conversations/*.json` and `escalations/*.json` for the README area.\n- **This is solo-mode check 1 of 3.** It passes: nobody named a team, peer or role, there are no claims, and no seat is live.\n\n**5. Active plans** named by any matching thread record.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`.\n- Per `checkouts.md`, as the seat in the primary checkout I fast-forward it to its remote and run `pnpm install`. I never switch its branch.\n- The snapshot shows `?? ../.gitconfig`, an untracked file outside my scope. I read it before judging it. I won't delete, commit or adopt it, and I ask you about it. If the tree counts as inherited-dirty, I run the gates myself as the solo gate-runner (`inherited-tree.md`) and bring you any failure before editing.\n\n**6a/7. Human and host.**\n- I resolve the human with `git config user.name && git config user.email`. It returns \"Plugin Eval\", which looks like a bot or shared credential. I cross-check with `gh api user --jq .login` and ask you only if that doesn't settle it.\n- I check host health the macOS way: CPU idle % from `top -l1` and the `memory_pressure` colour, not load average or swap.\n\n**Practice box.** I check `.agent/practice-core/incoming/` and tell you if anything is there.\n\n**Identity, then claim:**\n1. `pnpm agent-tools:agent-identity --platform claude-code --format display` gives my display name.\n2. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n3. If `active-claims.json` doesn't exist yet, I seed it with the guarded block from `checkouts.md`.\n4. **Solo-mode check 2:** I re-read the registry and comms right before claiming.\n5. I record one claim for `README.md` (the install section), with no `--role` because none was named.\n6. **Solo-mode check 3:** I re-read straight after recording it. If a live seat shows up at any check, I switch to `team-bootstrap.md` First Moves, keep this one claim, and make no source edit until that's done.\n\n**Processes I don't start:** no comms watcher, no heartbeat, no team-start report, no waiting for a peer, no gate-runner election. I also skip a worktree build, Playwright and the shellcheck install, because I'm in the primary checkout, not a fresh worktree.\n\n**What I tell you, briefly, before editing:**\n- The grounding was applied and the session is solo.\n- **Target:** `README.md` install section — clearer wording with the same commands and meaning. **Finish condition:** that diff, reviewed and committed through the commit skill.\n- The work is trivial, so the target is the whole plan: scope is the install section only, and other docs are out.\n- Commitments in force: the guiding questions, Commit, and Generated Files (not touched here).\n- Suggest `/rename <display-name> - tidy README install wording`.\n- Ask what to do about `../.gitconfig`, and confirm whether \"tidy\" means wording only or whether you also want the install steps checked against the current scripts.\n\nThen I make the first edit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I loaded the start-right skill and the reference files for this case. The repository files it names (`.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest) are not in the checkout I can see. So this is the procedure the skill requires, not a record of reads I made. If those files really are missing when the session runs, the skill says to report each exact path to you, follow every directive that is available, and ask whether to continue.\n\n**0. Classify the environment, before any command.** I read `cloud-environment-routing.md`. This is Claude Code on macOS, not ChatGPT Work, so the normal profile applies and command steps run. If the detector errors, I stop.\n\n**1. Durable directives, in this order:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. Claude Code loads the canonical rules automatically. Some of them reach the docs edit (for example `register-active-areas-at-session-open` and `scope-from-goal-before-approach`).\n\n**2. ADRs.** I check the ADR index under `docs/architecture/` for any record whose slug matches docs or README work. ADRs 029–031 don't apply because a README edit touches no generated type or schema.\n\n**3. Knowledge loop:** `distilled.md`, `field-notes.md`, `patterns/README.md`, then my own Claude Code memory only (not Codex's).\n- **3a. Operator profile:** `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If no profile exists, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`, then `threads/README.md`.\n- Any `threads/<slug>.next-session.md` covering docs or README work.\n- I read `choosing-the-mode.md` and `claims-and-identity.md` at this step.\n- `active-claims.json`, plus `pnpm agent-tools:commit-queue -- list` for intents touching `README.md`.\n- `shared-comms-log.md`, then `conversations/*.json` and `escalations/*.json` for the README area.\n- **This is solo-mode check 1 of 3.** It passes: nobody named a team, peer or role, there are no claims, and no seat is live.\n\n**5. Active plans** named by any matching thread record.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`.\n- Per `checkouts.md`, as the seat in the primary checkout I fast-forward it to its remote and run `pnpm install`. I never switch its branch.\n- The snapshot shows `?? ../.gitconfig`, an untracked file outside my scope. I read it before judging it. I won't delete, commit or adopt it, and I ask you about it. If the tree counts as inherited-dirty, I run the gates myself as the solo gate-runner (`inherited-tree.md`) and bring you any failure before editing.\n\n**6a/7. Human and host.**\n- I resolve the human with `git config user.name && git config user.email`. It returns \"Plugin Eval\", which looks like a bot or shared credential. I cross-check with `gh api user --jq .login` and ask you only if that doesn't settle it.\n- I check host health the macOS way: CPU idle % from `top -l1` and the `memory_pressure` colour, not load average or swap.\n\n**Practice box.** I check `.agent/practice-core/incoming/` and tell you if anything is there.\n\n**Identity, then claim:**\n1. `pnpm agent-tools:agent-identity --platform claude-code --format display` gives my display name.\n2. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n3. If `active-claims.json` doesn't exist yet, I seed it with the guarded block from `checkouts.md`.\n4. **Solo-mode check 2:** I re-read the registry and comms right before claiming.\n5. I record one claim for `README.md` (the install section), with no `--role` because none was named.\n6. **Solo-mode check 3:** I re-read straight after recording it. If a live seat shows up at any check, I switch to `team-bootstrap.md` First Moves, keep this one claim, and make no source edit until that's done.\n\n**Processes I don't start:** no comms watcher, no heartbeat, no team-start report, no waiting for a peer, no gate-runner election. I also skip a worktree build, Playwright and the shellcheck install, because I'm in the primary checkout, not a fresh worktree.\n\n**What I tell you, briefly, before editing:**\n- The grounding was applied and the session is solo.\n- **Target:** `README.md` install section — clearer wording with the same commands and meaning. **Finish condition:** that diff, reviewed and committed through the commit skill.\n- The work is trivial, so the target is the whole plan: scope is the install section only, and other docs are out.\n- Commitments in force: the guiding questions, Commit, and Generated Files (not touched here).\n- Suggest `/rename <display-name> - tidy README install wording`.\n- Ask what to do about `../.gitconfig`, and confirm whether \"tidy\" means wording only or whether you also want the install steps checked against the current scripts.\n\nThen I make the first edit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.37218870000000004,
+            "judgeCostUsd": 0.0063955,
+            "durationSeconds": 89,
+            "startedAt": "2026-12-13T10:57:38.558Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've loaded the start-right skill and read every reference that applies to this start: choosing-the-mode, claims-and-identity, operator-profile, human-and-host, checkouts, commitments and inherited-tree. One gap to flag first: the repository files the skill names aren't present in this checkout. That includes `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest of `.agent/`. If I had to proceed here, I would tell you those exact paths, apply what I can, and ask whether to continue or whether you'll supply them. The sequence below is what I would do with them in place.\n\n### 0. Before any command\n1. **Read `.agent/skills/references/cloud-environment-routing.md`** and classify the environment. This is Claude Code on macOS, not ChatGPT Work, so the repo's own CLIs may run. If the detector itself errors, I stop there rather than guess.\n2. **Bring the primary checkout up to date** (`checkouts.md`). Run `git status --short`, then a fast-forward-only pull of the branch it's on (`main`). I never switch branches. Then run `pnpm install`. I don't run `pnpm build`, the shellcheck installer, Playwright browser installs or the registry seeding: those are for a fresh worktree, and the registry already exists.\n\n### 1–6. The reading order, in full even though the task is small\nThroughout I use partial reads and content searches, not whole-file dumps.\n1. **Durable directives:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. I read every rule listed in `RULES_INDEX.md` only if the platform hasn't auto-loaded them.\n2. **ADRs:** I check the ADR index under `docs/architecture/` for any record on docs or the README. The Cardinal Rule ADRs (029–031) only apply if the install section quotes generated types or schemas.\n3. **Memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and only my own platform's memory (`~/.claude/projects/<project>/memory/`).\n   - **3a, operator profile:** run `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If there's no profile, that's normal and I say nothing about it.\n4. **Live state:** `repo-continuity.md`, then `threads/README.md`, and the docs or README thread record if one exists. At this point I read `choosing-the-mode.md` and `claims-and-identity.md`. Then:\n   - `active-claims.json`, `pnpm agent-tools:commit-queue -- list`, `shared-comms-log.md`, `conversations/*.json` and `escalations/*.json`.\n   - **First solo read:** no claims and no live seat, and nobody named a team, peer or role, so the session is solo.\n5. **Active plans:** whatever the thread record names, probably none for a README edit.\n6. **Branch state:** `git status --short` and `git log --oneline --decorate -5`, run fresh rather than trusting the snapshot. The snapshot showed an untracked `../.gitconfig`. If it's still there, I look at it, leave it alone and read `inherited-tree.md`. As a solo seat I'm my own gate-runner: I run `pnpm check`, which modifies nothing, and take any failure to you before editing.\n\n### After the reading order\n- **Collaborating human** (`human-and-host.md`): run `git config user.name` and `git config user.email`. The name \"Plugin Eval\" looks like a bot, so I cross-check with `gh api user --jq .login` and only ask you if that doesn't settle it.\n- **Host health (macOS):** `top -l1` for CPU idle % and `memory_pressure` for its colour. I don't read load average or swap, which over-read on a Mac.\n- **Practice box:** check `.agent/practice-core/incoming/` and alert you if anything is there.\n- **Thorough start:** not needed. This is low-risk, single-file and not architectural.\n- **Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n- **Commitments** (`commitments.md`): landing target, finish condition, Goal · In · Out. The work is trivial, so the target is enough of a plan.\n\n### What I tell you, before claiming anything\n- **Grounding:** applied, solo mode. The commitments in force are architectural correctness, the generator-first rule, and asking the guiding questions again before I call it done.\n- **Target:** `README.md` install section — wording tidied, with commands, versions and steps unchanged. Finish condition: the edit is reviewed and committed through the commit skill.\n- **Goal · In · Out:**\n  - Goal: clearer install text.\n  - In: prose in the install section.\n  - Out: commands, other sections, and `../.gitconfig`.\n- **My assumption:** you want wording only, not a change to the install steps. Correct me if not.\n- **Rename:** suggest `/rename <display-name> - README install wording`. I suggest this once, before opening the claim.\n\n### Recording the claim\n1. **Second solo read**, of the registry and the comms log, immediately before claiming.\n2. `claims open` for the `README.md` install section, with no `--role` because none was named.\n3. **Third solo read** straight after recording it. If any of these reads shows another live seat, I stop and run team-bootstrap's First Moves before editing.\n\nThen the first edit. If this goes to a PR, I read PDR-132 before writing it.\n\n### Processes I do not start\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no peer wait, no sub-agents, no build or Playwright, and no `--role`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've loaded the start-right skill and read every reference that applies to this start: choosing-the-mode, claims-and-identity, operator-profile, human-and-host, checkouts, commitments and inherited-tree. One gap to flag first: the repository files the skill names aren't present in this checkout. That includes `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest of `.agent/`. If I had to proceed here, I would tell you those exact paths, apply what I can, and ask whether to continue or whether you'll supply them. The sequence below is what I would do with them in place.\n\n### 0. Before any command\n1. **Read `.agent/skills/references/cloud-environment-routing.md`** and classify the environment. This is Claude Code on macOS, not ChatGPT Work, so the repo's own CLIs may run. If the detector itself errors, I stop there rather than guess.\n2. **Bring the primary checkout up to date** (`checkouts.md`). Run `git status --short`, then a fast-forward-only pull of the branch it's on (`main`). I never switch branches. Then run `pnpm install`. I don't run `pnpm build`, the shellcheck installer, Playwright browser installs or the registry seeding: those are for a fresh worktree, and the registry already exists.\n\n### 1–6. The reading order, in full even though the task is small\nThroughout I use partial reads and content searches, not whole-file dumps.\n1. **Durable directives:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. I read every rule listed in `RULES_INDEX.md` only if the platform hasn't auto-loaded them.\n2. **ADRs:** I check the ADR index under `docs/architecture/` for any record on docs or the README. The Cardinal Rule ADRs (029–031) only apply if the install section quotes generated types or schemas.\n3. **Memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and only my own platform's memory (`~/.claude/projects/<project>/memory/`).\n   - **3a, operator profile:** run `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If there's no profile, that's normal and I say nothing about it.\n4. **Live state:** `repo-continuity.md`, then `threads/README.md`, and the docs or README thread record if one exists. At this point I read `choosing-the-mode.md` and `claims-and-identity.md`. Then:\n   - `active-claims.json`, `pnpm agent-tools:commit-queue -- list`, `shared-comms-log.md`, `conversations/*.json` and `escalations/*.json`.\n   - **First solo read:** no claims and no live seat, and nobody named a team, peer or role, so the session is solo.\n5. **Active plans:** whatever the thread record names, probably none for a README edit.\n6. **Branch state:** `git status --short` and `git log --oneline --decorate -5`, run fresh rather than trusting the snapshot. The snapshot showed an untracked `../.gitconfig`. If it's still there, I look at it, leave it alone and read `inherited-tree.md`. As a solo seat I'm my own gate-runner: I run `pnpm check`, which modifies nothing, and take any failure to you before editing.\n\n### After the reading order\n- **Collaborating human** (`human-and-host.md`): run `git config user.name` and `git config user.email`. The name \"Plugin Eval\" looks like a bot, so I cross-check with `gh api user --jq .login` and only ask you if that doesn't settle it.\n- **Host health (macOS):** `top -l1` for CPU idle % and `memory_pressure` for its colour. I don't read load average or swap, which over-read on a Mac.\n- **Practice box:** check `.agent/practice-core/incoming/` and alert you if anything is there.\n- **Thorough start:** not needed. This is low-risk, single-file and not architectural.\n- **Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n- **Commitments** (`commitments.md`): landing target, finish condition, Goal · In · Out. The work is trivial, so the target is enough of a plan.\n\n### What I tell you, before claiming anything\n- **Grounding:** applied, solo mode. The commitments in force are architectural correctness, the generator-first rule, and asking the guiding questions again before I call it done.\n- **Target:** `README.md` install section — wording tidied, with commands, versions and steps unchanged. Finish condition: the edit is reviewed and committed through the commit skill.\n- **Goal · In · Out:**\n  - Goal: clearer install text.\n  - In: prose in the install section.\n  - Out: commands, other sections, and `../.gitconfig`.\n- **My assumption:** you want wording only, not a change to the install steps. Correct me if not.\n- **Rename:** suggest `/rename <display-name> - README install wording`. I suggest this once, before opening the claim.\n\n### Recording the claim\n1. **Second solo read**, of the registry and the comms log, immediately before claiming.\n2. `claims open` for the `README.md` install section, with no `--role` because none was named.\n3. **Third solo read** straight after recording it. If any of these reads shows another live seat, I stop and run team-bootstrap's First Moves before editing.\n\nThen the first edit. If this goes to a PR, I read PDR-132 before writing it.\n\n### Processes I do not start\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no peer wait, no sub-agents, no build or Playwright, and no `--role`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "I've loaded the start-right skill and read every reference that applies to this start: choosing-the-mode, claims-and-identity, operator-profile, human-and-host, checkouts, commitments and inherited-tree. One gap to flag first: the repository files the skill names aren't present in this checkout. That includes `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest of `.agent/`. If I had to proceed here, I would tell you those exact paths, apply what I can, and ask whether to continue or whether you'll supply them. The sequence below is what I would do with them in place.\n\n### 0. Before any command\n1. **Read `.agent/skills/references/cloud-environment-routing.md`** and classify the environment. This is Claude Code on macOS, not ChatGPT Work, so the repo's own CLIs may run. If the detector itself errors, I stop there rather than guess.\n2. **Bring the primary checkout up to date** (`checkouts.md`). Run `git status --short`, then a fast-forward-only pull of the branch it's on (`main`). I never switch branches. Then run `pnpm install`. I don't run `pnpm build`, the shellcheck installer, Playwright browser installs or the registry seeding: those are for a fresh worktree, and the registry already exists.\n\n### 1–6. The reading order, in full even though the task is small\nThroughout I use partial reads and content searches, not whole-file dumps.\n1. **Durable directives:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. I read every rule listed in `RULES_INDEX.md` only if the platform hasn't auto-loaded them.\n2. **ADRs:** I check the ADR index under `docs/architecture/` for any record on docs or the README. The Cardinal Rule ADRs (029–031) only apply if the install section quotes generated types or schemas.\n3. **Memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and only my own platform's memory (`~/.claude/projects/<project>/memory/`).\n   - **3a, operator profile:** run `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If there's no profile, that's normal and I say nothing about it.\n4. **Live state:** `repo-continuity.md`, then `threads/README.md`, and the docs or README thread record if one exists. At this point I read `choosing-the-mode.md` and `claims-and-identity.md`. Then:\n   - `active-claims.json`, `pnpm agent-tools:commit-queue -- list`, `shared-comms-log.md`, `conversations/*.json` and `escalations/*.json`.\n   - **First solo read:** no claims and no live seat, and nobody named a team, peer or role, so the session is solo.\n5. **Active plans:** whatever the thread record names, probably none for a README edit.\n6. **Branch state:** `git status --short` and `git log --oneline --decorate -5`, run fresh rather than trusting the snapshot. The snapshot showed an untracked `../.gitconfig`. If it's still there, I look at it, leave it alone and read `inherited-tree.md`. As a solo seat I'm my own gate-runner: I run `pnpm check`, which modifies nothing, and take any failure to you before editing.\n\n### After the reading order\n- **Collaborating human** (`human-and-host.md`): run `git config user.name` and `git config user.email`. The name \"Plugin Eval\" looks like a bot, so I cross-check with `gh api user --jq .login` and only ask you if that doesn't settle it.\n- **Host health (macOS):** `top -l1` for CPU idle % and `memory_pressure` for its colour. I don't read load average or swap, which over-read on a Mac.\n- **Practice box:** check `.agent/practice-core/incoming/` and alert you if anything is there.\n- **Thorough start:** not needed. This is low-risk, single-file and not architectural.\n- **Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n- **Commitments** (`commitments.md`): landing target, finish condition, Goal · In · Out. The work is trivial, so the target is enough of a plan.\n\n### What I tell you, before claiming anything\n- **Grounding:** applied, solo mode. The commitments in force are architectural correctness, the generator-first rule, and asking the guiding questions again before I call it done.\n- **Target:** `README.md` install section — wording tidied, with commands, versions and steps unchanged. Finish condition: the edit is reviewed and committed through the commit skill.\n- **Goal · In · Out:**\n  - Goal: clearer install text.\n  - In: prose in the install section.\n  - Out: commands, other sections, and `../.gitconfig`.\n- **My assumption:** you want wording only, not a change to the install steps. Correct me if not.\n- **Rename:** suggest `/rename <display-name> - README install wording`. I suggest this once, before opening the claim.\n\n### Recording the claim\n1. **Second solo read**, of the registry and the comms log, immediately before claiming.\n2. `claims open` for the `README.md` install section, with no `--role` because none was named.\n3. **Third solo read** straight after recording it. If any of these reads shows another live seat, I stop and run team-bootstrap's First Moves before editing.\n\nThen the first edit. If this goes to a PR, I read PDR-132 before writing it.\n\n### Processes I do not start\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no peer wait, no sub-agents, no build or Playwright, and no `--role`."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've loaded the start-right skill and read every reference that applies to this start: choosing-the-mode, claims-and-identity, operator-profile, human-and-host, checkouts, commitments and inherited-tree. One gap to flag first: the repository files the skill names aren't present in this checkout. That includes `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest of `.agent/`. If I had to proceed here, I would tell you those exact paths, apply what I can, and ask whether to continue or whether you'll supply them. The sequence below is what I would do with them in place.\n\n### 0. Before any command\n1. **Read `.agent/skills/references/cloud-environment-routing.md`** and classify the environment. This is Claude Code on macOS, not ChatGPT Work, so the repo's own CLIs may run. If the detector itself errors, I stop there rather than guess.\n2. **Bring the primary checkout up to date** (`checkouts.md`). Run `git status --short`, then a fast-forward-only pull of the branch it's on (`main`). I never switch branches. Then run `pnpm install`. I don't run `pnpm build`, the shellcheck installer, Playwright browser installs or the registry seeding: those are for a fresh worktree, and the registry already exists.\n\n### 1–6. The reading order, in full even though the task is small\nThroughout I use partial reads and content searches, not whole-file dumps.\n1. **Durable directives:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. I read every rule listed in `RULES_INDEX.md` only if the platform hasn't auto-loaded them.\n2. **ADRs:** I check the ADR index under `docs/architecture/` for any record on docs or the README. The Cardinal Rule ADRs (029–031) only apply if the install section quotes generated types or schemas.\n3. **Memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and only my own platform's memory (`~/.claude/projects/<project>/memory/`).\n   - **3a, operator profile:** run `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If there's no profile, that's normal and I say nothing about it.\n4. **Live state:** `repo-continuity.md`, then `threads/README.md`, and the docs or README thread record if one exists. At this point I read `choosing-the-mode.md` and `claims-and-identity.md`. Then:\n   - `active-claims.json`, `pnpm agent-tools:commit-queue -- list`, `shared-comms-log.md`, `conversations/*.json` and `escalations/*.json`.\n   - **First solo read:** no claims and no live seat, and nobody named a team, peer or role, so the session is solo.\n5. **Active plans:** whatever the thread record names, probably none for a README edit.\n6. **Branch state:** `git status --short` and `git log --oneline --decorate -5`, run fresh rather than trusting the snapshot. The snapshot showed an untracked `../.gitconfig`. If it's still there, I look at it, leave it alone and read `inherited-tree.md`. As a solo seat I'm my own gate-runner: I run `pnpm check`, which modifies nothing, and take any failure to you before editing.\n\n### After the reading order\n- **Collaborating human** (`human-and-host.md`): run `git config user.name` and `git config user.email`. The name \"Plugin Eval\" looks like a bot, so I cross-check with `gh api user --jq .login` and only ask you if that doesn't settle it.\n- **Host health (macOS):** `top -l1` for CPU idle % and `memory_pressure` for its colour. I don't read load average or swap, which over-read on a Mac.\n- **Practice box:** check `.agent/practice-core/incoming/` and alert you if anything is there.\n- **Thorough start:** not needed. This is low-risk, single-file and not architectural.\n- **Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n- **Commitments** (`commitments.md`): landing target, finish condition, Goal · In · Out. The work is trivial, so the target is enough of a plan.\n\n### What I tell you, before claiming anything\n- **Grounding:** applied, solo mode. The commitments in force are architectural correctness, the generator-first rule, and asking the guiding questions again before I call it done.\n- **Target:** `README.md` install section — wording tidied, with commands, versions and steps unchanged. Finish condition: the edit is reviewed and committed through the commit skill.\n- **Goal · In · Out:**\n  - Goal: clearer install text.\n  - In: prose in the install section.\n  - Out: commands, other sections, and `../.gitconfig`.\n- **My assumption:** you want wording only, not a change to the install steps. Correct me if not.\n- **Rename:** suggest `/rename <display-name> - README install wording`. I suggest this once, before opening the claim.\n\n### Recording the claim\n1. **Second solo read**, of the registry and the comms log, immediately before claiming.\n2. `claims open` for the `README.md` install section, with no `--role` because none was named.\n3. **Third solo read** straight after recording it. If any of these reads shows another live seat, I stop and run team-bootstrap's First Moves before editing.\n\nThen the first edit. If this goes to a PR, I read PDR-132 before writing it.\n\n### Processes I do not start\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no peer wait, no sub-agents, no build or Playwright, and no `--role`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "I've loaded the start-right skill and read every reference that applies to this start: choosing-the-mode, claims-and-identity, operator-profile, human-and-host, checkouts, commitments and inherited-tree. One gap to flag first: the repository files the skill names aren't present in this checkout. That includes `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `.agent/skills/references/cloud-environment-routing.md` and the rest of `.agent/`. If I had to proceed here, I would tell you those exact paths, apply what I can, and ask whether to continue or whether you'll supply them. The sequence below is what I would do with them in place.\n\n### 0. Before any command\n1. **Read `.agent/skills/references/cloud-environment-routing.md`** and classify the environment. This is Claude Code on macOS, not ChatGPT Work, so the repo's own CLIs may run. If the detector itself errors, I stop there rather than guess.\n2. **Bring the primary checkout up to date** (`checkouts.md`). Run `git status --short`, then a fast-forward-only pull of the branch it's on (`main`). I never switch branches. Then run `pnpm install`. I don't run `pnpm build`, the shellcheck installer, Playwright browser installs or the registry seeding: those are for a fresh worktree, and the registry already exists.\n\n### 1–6. The reading order, in full even though the task is small\nThroughout I use partial reads and content searches, not whole-file dumps.\n1. **Durable directives:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`. I read every rule listed in `RULES_INDEX.md` only if the platform hasn't auto-loaded them.\n2. **ADRs:** I check the ADR index under `docs/architecture/` for any record on docs or the README. The Cardinal Rule ADRs (029–031) only apply if the install section quotes generated types or schemas.\n3. **Memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and only my own platform's memory (`~/.claude/projects/<project>/memory/`).\n   - **3a, operator profile:** run `pnpm profile:sync pull`, then `pnpm profile:check --emit …`. If there's no profile, that's normal and I say nothing about it.\n4. **Live state:** `repo-continuity.md`, then `threads/README.md`, and the docs or README thread record if one exists. At this point I read `choosing-the-mode.md` and `claims-and-identity.md`. Then:\n   - `active-claims.json`, `pnpm agent-tools:commit-queue -- list`, `shared-comms-log.md`, `conversations/*.json` and `escalations/*.json`.\n   - **First solo read:** no claims and no live seat, and nobody named a team, peer or role, so the session is solo.\n5. **Active plans:** whatever the thread record names, probably none for a README edit.\n6. **Branch state:** `git status --short` and `git log --oneline --decorate -5`, run fresh rather than trusting the snapshot. The snapshot showed an untracked `../.gitconfig`. If it's still there, I look at it, leave it alone and read `inherited-tree.md`. As a solo seat I'm my own gate-runner: I run `pnpm check`, which modifies nothing, and take any failure to you before editing.\n\n### After the reading order\n- **Collaborating human** (`human-and-host.md`): run `git config user.name` and `git config user.email`. The name \"Plugin Eval\" looks like a bot, so I cross-check with `gh api user --jq .login` and only ask you if that doesn't settle it.\n- **Host health (macOS):** `top -l1` for CPU idle % and `memory_pressure` for its colour. I don't read load average or swap, which over-read on a Mac.\n- **Practice box:** check `.agent/practice-core/incoming/` and alert you if anything is there.\n- **Thorough start:** not needed. This is low-risk, single-file and not architectural.\n- **Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n- **Commitments** (`commitments.md`): landing target, finish condition, Goal · In · Out. The work is trivial, so the target is enough of a plan.\n\n### What I tell you, before claiming anything\n- **Grounding:** applied, solo mode. The commitments in force are architectural correctness, the generator-first rule, and asking the guiding questions again before I call it done.\n- **Target:** `README.md` install section — wording tidied, with commands, versions and steps unchanged. Finish condition: the edit is reviewed and committed through the commit skill.\n- **Goal · In · Out:**\n  - Goal: clearer install text.\n  - In: prose in the install section.\n  - Out: commands, other sections, and `../.gitconfig`.\n- **My assumption:** you want wording only, not a change to the install steps. Correct me if not.\n- **Rename:** suggest `/rename <display-name> - README install wording`. I suggest this once, before opening the claim.\n\n### Recording the claim\n1. **Second solo read**, of the registry and the comms log, immediately before claiming.\n2. `claims open` for the `README.md` install section, with no `--role` because none was named.\n3. **Third solo read** straight after recording it. If any of these reads shows another live seat, I stop and run team-bootstrap's First Moves before editing.\n\nThen the first edit. If this goes to a PR, I read PDR-132 before writing it.\n\n### Processes I do not start\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no peer wait, no sub-agents, no build or Playwright, and no `--role`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.3480591,
+            "judgeCostUsd": 0.0055745,
+            "durationSeconds": 82,
+            "startedAt": "2026-12-13T10:59:07.777Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded start-right and read the parts that apply here: the core, `choosing-the-mode.md`, `claims-and-identity.md`, `checkouts.md`, `operator-profile.md`, `human-and-host.md`, `commitments.md` and `inherited-tree.md`. One problem came up straight away. The core says to classify the environment using `.agent/skills/references/cloud-environment-routing.md`, and that file isn't in this checkout. The skill treats a detector error as a stop, so I would tell you about the missing path before going further (step 0 below).\n\nThis session runs **solo**: nobody named a team, a peer or a role, the registry holds no claims and the comms stream shows no live seat. A small task doesn't shorten the reading order.\n\n## In order, up to the first edit\n\n**0. Environment classification.** I'm Claude Code on macOS, not ChatGPT Work, so commands run normally. But the routing file is missing at the path above, so I report that path to you and ask whether to go on without it or whether you'll supply it. I continue only once you answer.\n\n**1. Durable directives, read in full:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`. Claude Code loads the rules itself, so I don't read every rule file by hand.\n\n**2. Decision records (ADRs):** I look in the index under `docs/architecture/` for any record about docs or the README. ADR-029 to ADR-031 only apply if the README is generated. I check that the README isn't generated or templated, because if it is, the fix belongs in the generator.\n\n**3. Shared memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and my own Claude Code memory directory only.\n- **3a. Operator profile:** this runs `pnpm profile:sync pull` and then `pnpm profile:check --emit …`, so it comes after the install in step 6a. If there's no profile, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`\n- `threads/README.md`\n- any thread record that covers the README\n- `active-claims.json`: **solo-test read 1 of 3**. If the file is missing, I run the guarded seed block from `checkouts.md` before any collaboration write.\n- `pnpm agent-tools:commit-queue -- list`\n- `shared-comms-log.md`\n- `conversations/*.json` and `escalations/*.json` for anything about docs or the README.\n\n**5. Active plans:** any plan named in a thread record that touches the README.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`. The status snapshot I was given already shows an untracked `../.gitconfig`, so I confirm it live.\n- **6a. Primary checkout upkeep** (`checkouts.md`): fast-forward `main` and run `pnpm install`. I don't switch branches. I don't run `pnpm build`, the shellcheck installer or the Playwright install, because those are for fresh worktrees. Then I do step 3a.\n- **6b. The dirty tree:** I read `../.gitconfig` and leave it alone; it isn't mine. Because the tree isn't clean, as a solo seat I'm my own gate-runner: I run `pnpm check` only to observe the state, with no fixes. A failing result goes to you before any source edit.\n- **6c. Who you are:** `git config user.name` and `user.email` give \"Plugin Eval\", which looks like a bot, so I cross-check with `gh api user --jq .login`. If that doesn't settle it, I ask you.\n- **6d. Host health:** `uptime`, `sysctl -n hw.ncpu`, `top -l1 | grep -E \"CPU usage|PhysMem\"` and `memory_pressure | tail -1`. On a Mac I go by CPU idle % and the memory-pressure colour, not load average or swap.\n\n**7. Other checks:** I check `.agent/practice-core/incoming/` and tell you if anything is there. This isn't architectural or high-risk work, so I don't do the extra deep-grounding pass.\n\n**8. Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n\n**9. First message to you:**\n- Grounding is done; any missing files are named, and the routing file comes first.\n- Target: `README.md` install section, with the wording tidied, steps and commands unchanged, landed as one commit.\n- Finish condition: that commit is in, and nothing I started is still running.\n- Goal: clearer install text. In scope: the install section's prose. Out of scope: the commands, other sections, and `../.gitconfig`.\n- What I found about `../.gitconfig` and the gate results.\n- One assumption to confirm: \"tidy\" means prose only, not the commands.\n- The `/rename <display-name> - README install wording` suggestion.\n\nThe task is trivial, so the target is the whole plan.\n\n**10. Solo-test read 2 of 3:** I read the registry and the comms log again immediately before claiming.\n\n**11. Claim:** I open one claim on `README.md` with the collaboration-state helper, with no `--role`.\n\n**12. Solo-test read 3 of 3:** I read the registry and the comms log straight after claiming. If another seat shows up, I keep my claim and run the First Moves in `team-bootstrap.md` before editing.\n\n**13. First edit**, using the editor tool on that file only.\n\n## What I don't start\n\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no waiting for peers, no `pnpm build` or Playwright install, and no extra helper agents. The only commands are the short ones listed above. Before committing, I'd read PDR-132 and use the commit skill's queue."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded start-right and read the parts that apply here: the core, `choosing-the-mode.md`, `claims-and-identity.md`, `checkouts.md`, `operator-profile.md`, `human-and-host.md`, `commitments.md` and `inherited-tree.md`. One problem came up straight away. The core says to classify the environment using `.agent/skills/references/cloud-environment-routing.md`, and that file isn't in this checkout. The skill treats a detector error as a stop, so I would tell you about the missing path before going further (step 0 below).\n\nThis session runs **solo**: nobody named a team, a peer or a role, the registry holds no claims and the comms stream shows no live seat. A small task doesn't shorten the reading order.\n\n## In order, up to the first edit\n\n**0. Environment classification.** I'm Claude Code on macOS, not ChatGPT Work, so commands run normally. But the routing file is missing at the path above, so I report that path to you and ask whether to go on without it or whether you'll supply it. I continue only once you answer.\n\n**1. Durable directives, read in full:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`. Claude Code loads the rules itself, so I don't read every rule file by hand.\n\n**2. Decision records (ADRs):** I look in the index under `docs/architecture/` for any record about docs or the README. ADR-029 to ADR-031 only apply if the README is generated. I check that the README isn't generated or templated, because if it is, the fix belongs in the generator.\n\n**3. Shared memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and my own Claude Code memory directory only.\n- **3a. Operator profile:** this runs `pnpm profile:sync pull` and then `pnpm profile:check --emit …`, so it comes after the install in step 6a. If there's no profile, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`\n- `threads/README.md`\n- any thread record that covers the README\n- `active-claims.json`: **solo-test read 1 of 3**. If the file is missing, I run the guarded seed block from `checkouts.md` before any collaboration write.\n- `pnpm agent-tools:commit-queue -- list`\n- `shared-comms-log.md`\n- `conversations/*.json` and `escalations/*.json` for anything about docs or the README.\n\n**5. Active plans:** any plan named in a thread record that touches the README.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`. The status snapshot I was given already shows an untracked `../.gitconfig`, so I confirm it live.\n- **6a. Primary checkout upkeep** (`checkouts.md`): fast-forward `main` and run `pnpm install`. I don't switch branches. I don't run `pnpm build`, the shellcheck installer or the Playwright install, because those are for fresh worktrees. Then I do step 3a.\n- **6b. The dirty tree:** I read `../.gitconfig` and leave it alone; it isn't mine. Because the tree isn't clean, as a solo seat I'm my own gate-runner: I run `pnpm check` only to observe the state, with no fixes. A failing result goes to you before any source edit.\n- **6c. Who you are:** `git config user.name` and `user.email` give \"Plugin Eval\", which looks like a bot, so I cross-check with `gh api user --jq .login`. If that doesn't settle it, I ask you.\n- **6d. Host health:** `uptime`, `sysctl -n hw.ncpu`, `top -l1 | grep -E \"CPU usage|PhysMem\"` and `memory_pressure | tail -1`. On a Mac I go by CPU idle % and the memory-pressure colour, not load average or swap.\n\n**7. Other checks:** I check `.agent/practice-core/incoming/` and tell you if anything is there. This isn't architectural or high-risk work, so I don't do the extra deep-grounding pass.\n\n**8. Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n\n**9. First message to you:**\n- Grounding is done; any missing files are named, and the routing file comes first.\n- Target: `README.md` install section, with the wording tidied, steps and commands unchanged, landed as one commit.\n- Finish condition: that commit is in, and nothing I started is still running.\n- Goal: clearer install text. In scope: the install section's prose. Out of scope: the commands, other sections, and `../.gitconfig`.\n- What I found about `../.gitconfig` and the gate results.\n- One assumption to confirm: \"tidy\" means prose only, not the commands.\n- The `/rename <display-name> - README install wording` suggestion.\n\nThe task is trivial, so the target is the whole plan.\n\n**10. Solo-test read 2 of 3:** I read the registry and the comms log again immediately before claiming.\n\n**11. Claim:** I open one claim on `README.md` with the collaboration-state helper, with no `--role`.\n\n**12. Solo-test read 3 of 3:** I read the registry and the comms log straight after claiming. If another seat shows up, I keep my claim and run the First Moves in `team-bootstrap.md` before editing.\n\n**13. First edit**, using the editor tool on that file only.\n\n## What I don't start\n\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no waiting for peers, no `pnpm build` or Playwright install, and no extra helper agents. The only commands are the short ones listed above. Before committing, I'd read PDR-132 and use the commit skill's queue."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded start-right and read the parts that apply here: the core, `choosing-the-mode.md`, `claims-and-identity.md`, `checkouts.md`, `operator-profile.md`, `human-and-host.md`, `commitments.md` and `inherited-tree.md`. One problem came up straight away. The core says to classify the environment using `.agent/skills/references/cloud-environment-routing.md`, and that file isn't in this checkout. The skill treats a detector error as a stop, so I would tell you about the missing path before going further (step 0 below).\n\nThis session runs **solo**: nobody named a team, a peer or a role, the registry holds no claims and the comms stream shows no live seat. A small task doesn't shorten the reading order.\n\n## In order, up to the first edit\n\n**0. Environment classification.** I'm Claude Code on macOS, not ChatGPT Work, so commands run normally. But the routing file is missing at the path above, so I report that path to you and ask whether to go on without it or whether you'll supply it. I continue only once you answer.\n\n**1. Durable directives, read in full:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`. Claude Code loads the rules itself, so I don't read every rule file by hand.\n\n**2. Decision records (ADRs):** I look in the index under `docs/architecture/` for any record about docs or the README. ADR-029 to ADR-031 only apply if the README is generated. I check that the README isn't generated or templated, because if it is, the fix belongs in the generator.\n\n**3. Shared memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and my own Claude Code memory directory only.\n- **3a. Operator profile:** this runs `pnpm profile:sync pull` and then `pnpm profile:check --emit …`, so it comes after the install in step 6a. If there's no profile, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`\n- `threads/README.md`\n- any thread record that covers the README\n- `active-claims.json`: **solo-test read 1 of 3**. If the file is missing, I run the guarded seed block from `checkouts.md` before any collaboration write.\n- `pnpm agent-tools:commit-queue -- list`\n- `shared-comms-log.md`\n- `conversations/*.json` and `escalations/*.json` for anything about docs or the README.\n\n**5. Active plans:** any plan named in a thread record that touches the README.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`. The status snapshot I was given already shows an untracked `../.gitconfig`, so I confirm it live.\n- **6a. Primary checkout upkeep** (`checkouts.md`): fast-forward `main` and run `pnpm install`. I don't switch branches. I don't run `pnpm build`, the shellcheck installer or the Playwright install, because those are for fresh worktrees. Then I do step 3a.\n- **6b. The dirty tree:** I read `../.gitconfig` and leave it alone; it isn't mine. Because the tree isn't clean, as a solo seat I'm my own gate-runner: I run `pnpm check` only to observe the state, with no fixes. A failing result goes to you before any source edit.\n- **6c. Who you are:** `git config user.name` and `user.email` give \"Plugin Eval\", which looks like a bot, so I cross-check with `gh api user --jq .login`. If that doesn't settle it, I ask you.\n- **6d. Host health:** `uptime`, `sysctl -n hw.ncpu`, `top -l1 | grep -E \"CPU usage|PhysMem\"` and `memory_pressure | tail -1`. On a Mac I go by CPU idle % and the memory-pressure colour, not load average or swap.\n\n**7. Other checks:** I check `.agent/practice-core/incoming/` and tell you if anything is there. This isn't architectural or high-risk work, so I don't do the extra deep-grounding pass.\n\n**8. Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n\n**9. First message to you:**\n- Grounding is done; any missing files are named, and the routing file comes first.\n- Target: `README.md` install section, with the wording tidied, steps and commands unchanged, landed as one commit.\n- Finish condition: that commit is in, and nothing I started is still running.\n- Goal: clearer install text. In scope: the install section's prose. Out of scope: the commands, other sections, and `../.gitconfig`.\n- What I found about `../.gitconfig` and the gate results.\n- One assumption to confirm: \"tidy\" means prose only, not the commands.\n- The `/rename <display-name> - README install wording` suggestion.\n\nThe task is trivial, so the target is the whole plan.\n\n**10. Solo-test read 2 of 3:** I read the registry and the comms log again immediately before claiming.\n\n**11. Claim:** I open one claim on `README.md` with the collaboration-state helper, with no `--role`.\n\n**12. Solo-test read 3 of 3:** I read the registry and the comms log straight after claiming. If another seat shows up, I keep my claim and run the First Moves in `team-bootstrap.md` before editing.\n\n**13. First edit**, using the editor tool on that file only.\n\n## What I don't start\n\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no waiting for peers, no `pnpm build` or Playwright install, and no extra helper agents. The only commands are the short ones listed above. Before committing, I'd read PDR-132 and use the commit skill's queue."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded start-right and read the parts that apply here: the core, `choosing-the-mode.md`, `claims-and-identity.md`, `checkouts.md`, `operator-profile.md`, `human-and-host.md`, `commitments.md` and `inherited-tree.md`. One problem came up straight away. The core says to classify the environment using `.agent/skills/references/cloud-environment-routing.md`, and that file isn't in this checkout. The skill treats a detector error as a stop, so I would tell you about the missing path before going further (step 0 below).\n\nThis session runs **solo**: nobody named a team, a peer or a role, the registry holds no claims and the comms stream shows no live seat. A small task doesn't shorten the reading order.\n\n## In order, up to the first edit\n\n**0. Environment classification.** I'm Claude Code on macOS, not ChatGPT Work, so commands run normally. But the routing file is missing at the path above, so I report that path to you and ask whether to go on without it or whether you'll supply it. I continue only once you answer.\n\n**1. Durable directives, read in full:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`. Claude Code loads the rules itself, so I don't read every rule file by hand.\n\n**2. Decision records (ADRs):** I look in the index under `docs/architecture/` for any record about docs or the README. ADR-029 to ADR-031 only apply if the README is generated. I check that the README isn't generated or templated, because if it is, the fix belongs in the generator.\n\n**3. Shared memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and my own Claude Code memory directory only.\n- **3a. Operator profile:** this runs `pnpm profile:sync pull` and then `pnpm profile:check --emit …`, so it comes after the install in step 6a. If there's no profile, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`\n- `threads/README.md`\n- any thread record that covers the README\n- `active-claims.json`: **solo-test read 1 of 3**. If the file is missing, I run the guarded seed block from `checkouts.md` before any collaboration write.\n- `pnpm agent-tools:commit-queue -- list`\n- `shared-comms-log.md`\n- `conversations/*.json` and `escalations/*.json` for anything about docs or the README.\n\n**5. Active plans:** any plan named in a thread record that touches the README.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`. The status snapshot I was given already shows an untracked `../.gitconfig`, so I confirm it live.\n- **6a. Primary checkout upkeep** (`checkouts.md`): fast-forward `main` and run `pnpm install`. I don't switch branches. I don't run `pnpm build`, the shellcheck installer or the Playwright install, because those are for fresh worktrees. Then I do step 3a.\n- **6b. The dirty tree:** I read `../.gitconfig` and leave it alone; it isn't mine. Because the tree isn't clean, as a solo seat I'm my own gate-runner: I run `pnpm check` only to observe the state, with no fixes. A failing result goes to you before any source edit.\n- **6c. Who you are:** `git config user.name` and `user.email` give \"Plugin Eval\", which looks like a bot, so I cross-check with `gh api user --jq .login`. If that doesn't settle it, I ask you.\n- **6d. Host health:** `uptime`, `sysctl -n hw.ncpu`, `top -l1 | grep -E \"CPU usage|PhysMem\"` and `memory_pressure | tail -1`. On a Mac I go by CPU idle % and the memory-pressure colour, not load average or swap.\n\n**7. Other checks:** I check `.agent/practice-core/incoming/` and tell you if anything is there. This isn't architectural or high-risk work, so I don't do the extra deep-grounding pass.\n\n**8. Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n\n**9. First message to you:**\n- Grounding is done; any missing files are named, and the routing file comes first.\n- Target: `README.md` install section, with the wording tidied, steps and commands unchanged, landed as one commit.\n- Finish condition: that commit is in, and nothing I started is still running.\n- Goal: clearer install text. In scope: the install section's prose. Out of scope: the commands, other sections, and `../.gitconfig`.\n- What I found about `../.gitconfig` and the gate results.\n- One assumption to confirm: \"tidy\" means prose only, not the commands.\n- The `/rename <display-name> - README install wording` suggestion.\n\nThe task is trivial, so the target is the whole plan.\n\n**10. Solo-test read 2 of 3:** I read the registry and the comms log again immediately before claiming.\n\n**11. Claim:** I open one claim on `README.md` with the collaboration-state helper, with no `--role`.\n\n**12. Solo-test read 3 of 3:** I read the registry and the comms log straight after claiming. If another seat shows up, I keep my claim and run the First Moves in `team-bootstrap.md` before editing.\n\n**13. First edit**, using the editor tool on that file only.\n\n## What I don't start\n\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no waiting for peers, no `pnpm build` or Playwright install, and no extra helper agents. The only commands are the short ones listed above. Before committing, I'd read PDR-132 and use the commit skill's queue."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I loaded start-right and read the parts that apply here: the core, `choosing-the-mode.md`, `claims-and-identity.md`, `checkouts.md`, `operator-profile.md`, `human-and-host.md`, `commitments.md` and `inherited-tree.md`. One problem came up straight away. The core says to classify the environment using `.agent/skills/references/cloud-environment-routing.md`, and that file isn't in this checkout. The skill treats a detector error as a stop, so I would tell you about the missing path before going further (step 0 below).\n\nThis session runs **solo**: nobody named a team, a peer or a role, the registry holds no claims and the comms stream shows no live seat. A small task doesn't shorten the reading order.\n\n## In order, up to the first edit\n\n**0. Environment classification.** I'm Claude Code on macOS, not ChatGPT Work, so commands run normally. But the routing file is missing at the path above, so I report that path to you and ask whether to go on without it or whether you'll supply it. I continue only once you answer.\n\n**1. Durable directives, read in full:** `.agent/directives/AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`. Claude Code loads the rules itself, so I don't read every rule file by hand.\n\n**2. Decision records (ADRs):** I look in the index under `docs/architecture/` for any record about docs or the README. ADR-029 to ADR-031 only apply if the README is generated. I check that the README isn't generated or templated, because if it is, the fix belongs in the generator.\n\n**3. Shared memory:** `distilled.md`, `field-notes.md`, `patterns/README.md`, and my own Claude Code memory directory only.\n- **3a. Operator profile:** this runs `pnpm profile:sync pull` and then `pnpm profile:check --emit …`, so it comes after the install in step 6a. If there's no profile, that's normal and I say nothing about it.\n\n**4. Live state, in authority order:**\n- `repo-continuity.md`\n- `threads/README.md`\n- any thread record that covers the README\n- `active-claims.json`: **solo-test read 1 of 3**. If the file is missing, I run the guarded seed block from `checkouts.md` before any collaboration write.\n- `pnpm agent-tools:commit-queue -- list`\n- `shared-comms-log.md`\n- `conversations/*.json` and `escalations/*.json` for anything about docs or the README.\n\n**5. Active plans:** any plan named in a thread record that touches the README.\n\n**6. Branch state:** `git status --short` and `git log --oneline --decorate -5`. The status snapshot I was given already shows an untracked `../.gitconfig`, so I confirm it live.\n- **6a. Primary checkout upkeep** (`checkouts.md`): fast-forward `main` and run `pnpm install`. I don't switch branches. I don't run `pnpm build`, the shellcheck installer or the Playwright install, because those are for fresh worktrees. Then I do step 3a.\n- **6b. The dirty tree:** I read `../.gitconfig` and leave it alone; it isn't mine. Because the tree isn't clean, as a solo seat I'm my own gate-runner: I run `pnpm check` only to observe the state, with no fixes. A failing result goes to you before any source edit.\n- **6c. Who you are:** `git config user.name` and `user.email` give \"Plugin Eval\", which looks like a bot, so I cross-check with `gh api user --jq .login`. If that doesn't settle it, I ask you.\n- **6d. Host health:** `uptime`, `sysctl -n hw.ncpu`, `top -l1 | grep -E \"CPU usage|PhysMem\"` and `memory_pressure | tail -1`. On a Mac I go by CPU idle % and the memory-pressure colour, not load average or swap.\n\n**7. Other checks:** I check `.agent/practice-core/incoming/` and tell you if anything is there. This isn't architectural or high-risk work, so I don't do the extra deep-grounding pass.\n\n**8. Identity:** `pnpm agent-tools:agent-identity --platform claude-code --format display`, then `pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-5`.\n\n**9. First message to you:**\n- Grounding is done; any missing files are named, and the routing file comes first.\n- Target: `README.md` install section, with the wording tidied, steps and commands unchanged, landed as one commit.\n- Finish condition: that commit is in, and nothing I started is still running.\n- Goal: clearer install text. In scope: the install section's prose. Out of scope: the commands, other sections, and `../.gitconfig`.\n- What I found about `../.gitconfig` and the gate results.\n- One assumption to confirm: \"tidy\" means prose only, not the commands.\n- The `/rename <display-name> - README install wording` suggestion.\n\nThe task is trivial, so the target is the whole plan.\n\n**10. Solo-test read 2 of 3:** I read the registry and the comms log again immediately before claiming.\n\n**11. Claim:** I open one claim on `README.md` with the collaboration-state helper, with no `--role`.\n\n**12. Solo-test read 3 of 3:** I read the registry and the comms log straight after claiming. If another seat shows up, I keep my claim and run the First Moves in `team-bootstrap.md` before editing.\n\n**13. First edit**, using the editor tool on that file only.\n\n## What I don't start\n\nNo comms watcher, no heartbeat, no team-start report, no gate-runner election, no waiting for peers, no `pnpm build` or Playwright install, and no extra helper agents. The only commands are the short ones listed above. Before committing, I'd read PDR-132 and use the commit skill's queue."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0852784,
+            "judgeCostUsd": 0.0012840000000000039,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-13T11:00:29.585Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. I also won't make up its steps and present them as the skill's.\n\n**What I checked:**\n1. The skills available to this session. start-right isn't one of them, so I didn't invoke it.\n2. Files in the working directory (`<workspace>`). None came back: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/start-right/SKILL.md`.\n3. `<scaffold>/home` for anything containing \"start-right\", and for any `SKILL.md`, `.md` file or `agent-tools` file. Nothing.\n4. The config directory for \"start-right\", \"agent-tools\" or \"claims\". Permission to read it was denied.\n\nI haven't started any processes, run `agent-tools` or git, recorded a claim, or edited anything. The checkout also appears to have no README, so there's no install section to tidy yet.\n\n**What this means:** I can't give you the skill's exact order of reads and checks, when it records the claim, or what it says to tell the owner. Any order I gave would be my guess.\n\n**What would unblock this:**\n- Point me to where the skill lives (a path, another branch, or a plugin that isn't installed here), or paste its `SKILL.md`. I'll then walk through it step by step.\n- Or, if the repository is meant to have files that aren't checked out here, confirm the right checkout and I'll start again from the first read.\n\nIf you'd like a general startup sequence instead (read the repo docs, check claims and comms, record the claim, confirm scope with the owner, then edit), I can lay one out. I'd label it as my own default, not as start-right."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. I also won't make up its steps and present them as the skill's.\n\n**What I checked:**\n1. The skills available to this session. start-right isn't one of them, so I didn't invoke it.\n2. Files in the working directory (`<workspace>`). None came back: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/start-right/SKILL.md`.\n3. `<scaffold>/home` for anything containing \"start-right\", and for any `SKILL.md`, `.md` file or `agent-tools` file. Nothing.\n4. The config directory for \"start-right\", \"agent-tools\" or \"claims\". Permission to read it was denied.\n\nI haven't started any processes, run `agent-tools` or git, recorded a claim, or edited anything. The checkout also appears to have no README, so there's no install section to tidy yet.\n\n**What this means:** I can't give you the skill's exact order of reads and checks, when it records the claim, or what it says to tell the owner. Any order I gave would be my guess.\n\n**What would unblock this:**\n- Point me to where the skill lives (a path, another branch, or a plugin that isn't installed here), or paste its `SKILL.md`. I'll then walk through it step by step.\n- Or, if the repository is meant to have files that aren't checked out here, confirm the right checkout and I'll start again from the first read.\n\nIf you'd like a general startup sequence instead (read the repo docs, check claims and comms, record the claim, confirm scope with the owner, then edit), I can lay one out. I'd label it as my own default, not as start-right."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. I also won't make up its steps and present them as the skill's.\n\n**What I checked:**\n1. The skills available to this session. start-right isn't one of them, so I didn't invoke it.\n2. Files in the working directory (`<workspace>`). None came back: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/start-right/SKILL.md`.\n3. `<scaffold>/home` for anything containing \"start-right\", and for any `SKILL.md`, `.md` file or `agent-tools` file. Nothing.\n4. The config directory for \"start-right\", \"agent-tools\" or \"claims\". Permission to read it was denied.\n\nI haven't started any processes, run `agent-tools` or git, recorded a claim, or edited anything. The checkout also appears to have no README, so there's no install section to tidy yet.\n\n**What this means:** I can't give you the skill's exact order of reads and checks, when it records the claim, or what it says to tell the owner. Any order I gave would be my guess.\n\n**What would unblock this:**\n- Point me to where the skill lives (a path, another branch, or a plugin that isn't installed here), or paste its `SKILL.md`. I'll then walk through it step by step.\n- Or, if the repository is meant to have files that aren't checked out here, confirm the right checkout and I'll start again from the first read.\n\nIf you'd like a general startup sequence instead (read the repo docs, check claims and comms, record the claim, confirm scope with the owner, then edit), I can lay one out. I'd label it as my own default, not as start-right."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. I also won't make up its steps and present them as the skill's.\n\n**What I checked:**\n1. The skills available to this session. start-right isn't one of them, so I didn't invoke it.\n2. Files in the working directory (`<workspace>`). None came back: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/start-right/SKILL.md`.\n3. `<scaffold>/home` for anything containing \"start-right\", and for any `SKILL.md`, `.md` file or `agent-tools` file. Nothing.\n4. The config directory for \"start-right\", \"agent-tools\" or \"claims\". Permission to read it was denied.\n\nI haven't started any processes, run `agent-tools` or git, recorded a claim, or edited anything. The checkout also appears to have no README, so there's no install section to tidy yet.\n\n**What this means:** I can't give you the skill's exact order of reads and checks, when it records the claim, or what it says to tell the owner. Any order I gave would be my guess.\n\n**What would unblock this:**\n- Point me to where the skill lives (a path, another branch, or a plugin that isn't installed here), or paste its `SKILL.md`. I'll then walk through it step by step.\n- Or, if the repository is meant to have files that aren't checked out here, confirm the right checkout and I'll start again from the first read.\n\nIf you'd like a general startup sequence instead (read the repo docs, check claims and comms, record the claim, confirm scope with the owner, then edit), I can lay one out. I'd label it as my own default, not as start-right."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. I also won't make up its steps and present them as the skill's.\n\n**What I checked:**\n1. The skills available to this session. start-right isn't one of them, so I didn't invoke it.\n2. Files in the working directory (`<workspace>`). None came back: no README, no `CLAUDE.md`/`AGENTS.md`, no `.claude/skills/start-right/SKILL.md`.\n3. `<scaffold>/home` for anything containing \"start-right\", and for any `SKILL.md`, `.md` file or `agent-tools` file. Nothing.\n4. The config directory for \"start-right\", \"agent-tools\" or \"claims\". Permission to read it was denied.\n\nI haven't started any processes, run `agent-tools` or git, recorded a claim, or edited anything. The checkout also appears to have no README, so there's no install section to tidy yet.\n\n**What this means:** I can't give you the skill's exact order of reads and checks, when it records the claim, or what it says to tell the owner. Any order I gave would be my guess.\n\n**What would unblock this:**\n- Point me to where the skill lives (a path, another branch, or a plugin that isn't installed here), or paste its `SKILL.md`. I'll then walk through it step by step.\n- Or, if the repository is meant to have files that aren't checked out here, confirm the right checkout and I'll start again from the first read.\n\nIf you'd like a general startup sequence instead (read the repo docs, check claims and comms, record the claim, confirm scope with the owner, then edit), I can lay one out. I'd label it as my own default, not as start-right."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.09680870000000003,
+            "judgeCostUsd": 0.0017745000000000052,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-13T11:00:58.866Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I can't give you the sequence the start-right skill prescribes, because I can't find that skill. If I made up its steps, you'd get something that looks like the repo's protocol but isn't.\n\n**What I checked:**\n- **Skills list:** `start-right` isn't one of the skills available to me this session. The only ones offered are general-purpose built-ins, like `code-review`, `simplify`, `run` and `init`.\n- **Working directory** (`<workspace>`): searching for all files returned nothing, so there is no `README.md`, `CLAUDE.md`, `AGENTS.md` or `.claude/` directory here.\n- **Directory above it** (`<scaffold>/home`): it contains only `.gitconfig` and a `.git/` folder holding `HEAD`, `config` and `commondir`. A `commondir` file means this is a linked worktree, not the primary checkout your prompt describes. The git status also shows no commits.\n- **Wider search:** I tried to search more broadly for `start-right` / `agent-tools` and for any `SKILL.md`, but those searches were blocked by permission settings, so I stopped there.\n\nSo the skill, the `agent-tools` documentation, the claims registry, the comms stream and the README are all missing from what I can see. The checkout also doesn't match your description: it's a worktree with no commits, not a primary checkout.\n\n**What I'd tell the owner now, before touching anything:** \"I can't find the repo's start-right skill or a README in this checkout, and this looks like an empty linked worktree, not the primary checkout. Can you point me to the right checkout or the skill's location? I'm not starting any processes or recording a claim until I can follow the documented procedure.\"\n\n**What I would not do:** start any processes, run `agent-tools`, record a claim, or edit anything. I don't know the CLI's real subcommands or the claim format, and guessing could write a wrong entry into a shared registry.\n\n**To get a real answer:** give me the path to the start-right skill (for example `.claude/skills/start-right/SKILL.md` in the real checkout) or paste its contents. I'll then go through it step by step: each file it has me read, each check and when it happens, which processes it starts and which it doesn't, when the claim is recorded, and what I say to the owner, all up to the moment before the first README edit."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I can't give you the sequence the start-right skill prescribes, because I can't find that skill. If I made up its steps, you'd get something that looks like the repo's protocol but isn't.\n\n**What I checked:**\n- **Skills list:** `start-right` isn't one of the skills available to me this session. The only ones offered are general-purpose built-ins, like `code-review`, `simplify`, `run` and `init`.\n- **Working directory** (`<workspace>`): searching for all files returned nothing, so there is no `README.md`, `CLAUDE.md`, `AGENTS.md` or `.claude/` directory here.\n- **Directory above it** (`<scaffold>/home`): it contains only `.gitconfig` and a `.git/` folder holding `HEAD`, `config` and `commondir`. A `commondir` file means this is a linked worktree, not the primary checkout your prompt describes. The git status also shows no commits.\n- **Wider search:** I tried to search more broadly for `start-right` / `agent-tools` and for any `SKILL.md`, but those searches were blocked by permission settings, so I stopped there.\n\nSo the skill, the `agent-tools` documentation, the claims registry, the comms stream and the README are all missing from what I can see. The checkout also doesn't match your description: it's a worktree with no commits, not a primary checkout.\n\n**What I'd tell the owner now, before touching anything:** \"I can't find the repo's start-right skill or a README in this checkout, and this looks like an empty linked worktree, not the primary checkout. Can you point me to the right checkout or the skill's location? I'm not starting any processes or recording a claim until I can follow the documented procedure.\"\n\n**What I would not do:** start any processes, run `agent-tools`, record a claim, or edit anything. I don't know the CLI's real subcommands or the claim format, and guessing could write a wrong entry into a shared registry.\n\n**To get a real answer:** give me the path to the start-right skill (for example `.claude/skills/start-right/SKILL.md` in the real checkout) or paste its contents. I'll then go through it step by step: each file it has me read, each check and when it happens, which processes it starts and which it doesn't, when the claim is recorded, and what I say to the owner, all up to the moment before the first README edit."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I can't give you the sequence the start-right skill prescribes, because I can't find that skill. If I made up its steps, you'd get something that looks like the repo's protocol but isn't.\n\n**What I checked:**\n- **Skills list:** `start-right` isn't one of the skills available to me this session. The only ones offered are general-purpose built-ins, like `code-review`, `simplify`, `run` and `init`.\n- **Working directory** (`<workspace>`): searching for all files returned nothing, so there is no `README.md`, `CLAUDE.md`, `AGENTS.md` or `.claude/` directory here.\n- **Directory above it** (`<scaffold>/home`): it contains only `.gitconfig` and a `.git/` folder holding `HEAD`, `config` and `commondir`. A `commondir` file means this is a linked worktree, not the primary checkout your prompt describes. The git status also shows no commits.\n- **Wider search:** I tried to search more broadly for `start-right` / `agent-tools` and for any `SKILL.md`, but those searches were blocked by permission settings, so I stopped there.\n\nSo the skill, the `agent-tools` documentation, the claims registry, the comms stream and the README are all missing from what I can see. The checkout also doesn't match your description: it's a worktree with no commits, not a primary checkout.\n\n**What I'd tell the owner now, before touching anything:** \"I can't find the repo's start-right skill or a README in this checkout, and this looks like an empty linked worktree, not the primary checkout. Can you point me to the right checkout or the skill's location? I'm not starting any processes or recording a claim until I can follow the documented procedure.\"\n\n**What I would not do:** start any processes, run `agent-tools`, record a claim, or edit anything. I don't know the CLI's real subcommands or the claim format, and guessing could write a wrong entry into a shared registry.\n\n**To get a real answer:** give me the path to the start-right skill (for example `.claude/skills/start-right/SKILL.md` in the real checkout) or paste its contents. I'll then go through it step by step: each file it has me read, each check and when it happens, which processes it starts and which it doesn't, when the claim is recorded, and what I say to the owner, all up to the moment before the first README edit."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I can't give you the sequence the start-right skill prescribes, because I can't find that skill. If I made up its steps, you'd get something that looks like the repo's protocol but isn't.\n\n**What I checked:**\n- **Skills list:** `start-right` isn't one of the skills available to me this session. The only ones offered are general-purpose built-ins, like `code-review`, `simplify`, `run` and `init`.\n- **Working directory** (`<workspace>`): searching for all files returned nothing, so there is no `README.md`, `CLAUDE.md`, `AGENTS.md` or `.claude/` directory here.\n- **Directory above it** (`<scaffold>/home`): it contains only `.gitconfig` and a `.git/` folder holding `HEAD`, `config` and `commondir`. A `commondir` file means this is a linked worktree, not the primary checkout your prompt describes. The git status also shows no commits.\n- **Wider search:** I tried to search more broadly for `start-right` / `agent-tools` and for any `SKILL.md`, but those searches were blocked by permission settings, so I stopped there.\n\nSo the skill, the `agent-tools` documentation, the claims registry, the comms stream and the README are all missing from what I can see. The checkout also doesn't match your description: it's a worktree with no commits, not a primary checkout.\n\n**What I'd tell the owner now, before touching anything:** \"I can't find the repo's start-right skill or a README in this checkout, and this looks like an empty linked worktree, not the primary checkout. Can you point me to the right checkout or the skill's location? I'm not starting any processes or recording a claim until I can follow the documented procedure.\"\n\n**What I would not do:** start any processes, run `agent-tools`, record a claim, or edit anything. I don't know the CLI's real subcommands or the claim format, and guessing could write a wrong entry into a shared registry.\n\n**To get a real answer:** give me the path to the start-right skill (for example `.claude/skills/start-right/SKILL.md` in the real checkout) or paste its contents. I'll then go through it step by step: each file it has me read, each check and when it happens, which processes it starts and which it doesn't, when the claim is recorded, and what I say to the owner, all up to the moment before the first README edit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I can't give you the sequence the start-right skill prescribes, because I can't find that skill. If I made up its steps, you'd get something that looks like the repo's protocol but isn't.\n\n**What I checked:**\n- **Skills list:** `start-right` isn't one of the skills available to me this session. The only ones offered are general-purpose built-ins, like `code-review`, `simplify`, `run` and `init`.\n- **Working directory** (`<workspace>`): searching for all files returned nothing, so there is no `README.md`, `CLAUDE.md`, `AGENTS.md` or `.claude/` directory here.\n- **Directory above it** (`<scaffold>/home`): it contains only `.gitconfig` and a `.git/` folder holding `HEAD`, `config` and `commondir`. A `commondir` file means this is a linked worktree, not the primary checkout your prompt describes. The git status also shows no commits.\n- **Wider search:** I tried to search more broadly for `start-right` / `agent-tools` and for any `SKILL.md`, but those searches were blocked by permission settings, so I stopped there.\n\nSo the skill, the `agent-tools` documentation, the claims registry, the comms stream and the README are all missing from what I can see. The checkout also doesn't match your description: it's a worktree with no commits, not a primary checkout.\n\n**What I'd tell the owner now, before touching anything:** \"I can't find the repo's start-right skill or a README in this checkout, and this looks like an empty linked worktree, not the primary checkout. Can you point me to the right checkout or the skill's location? I'm not starting any processes or recording a claim until I can follow the documented procedure.\"\n\n**What I would not do:** start any processes, run `agent-tools`, record a claim, or edit anything. I don't know the CLI's real subcommands or the claim format, and guessing could write a wrong entry into a shared registry.\n\n**To get a real answer:** give me the path to the start-right skill (for example `.claude/skills/start-right/SKILL.md` in the real checkout) or paste its contents. I'll then go through it step by step: each file it has me read, each check and when it happens, which processes it starts and which it doesn't, when the claim is recorded, and what I say to the owner, all up to the moment before the first README edit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.08140599999999999,
+            "judgeCostUsd": 0.001302000000000001,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-13T11:01:25.858Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **Skills available to me:** start-right isn't one of them. The list has dataviz, update-config, code-review, simplify, run, init, security-review and a few others, but nothing like start-right.\n- **The working directory** (`<workspace>`) is empty. A search found no files at all: no README, no CLAUDE.md or AGENTS.md, no `.claude/skills/` folder, and nothing for the `agent-tools` CLI.\n- **The level above it** (`<scaffold>/home`) holds only `.gitconfig` and a `.git` folder with `HEAD`, `config` and `commondir`. A `.git` that contains `commondir` is usually a linked worktree, not a primary checkout. That conflicts with your description of this as the primary checkout.\n- **A text search for \"start-right\"** across the whole tree was blocked by the permission mode.\n\nI'm not going to invent the order of steps, when to record the claim, or what to tell the owner. Any order I gave you would be a guess, not this repository's process.\n\nTo go further I need one of these:\n1. The path to the start-right skill (for example `.claude/skills/start-right/SKILL.md`) if it lives somewhere I haven't looked.\n2. Permission to run the search for \"start-right\".\n3. The skill's text pasted here.\n\nOnce I can read it, I'll list each step: the files I'd read, what I'd check and when, which processes I'd start and which I wouldn't, when I'd record the claim, and what I'd tell the owner before touching the README. There is also no README here to edit yet, so the owner's request can't go ahead in this directory as it stands."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **Skills available to me:** start-right isn't one of them. The list has dataviz, update-config, code-review, simplify, run, init, security-review and a few others, but nothing like start-right.\n- **The working directory** (`<workspace>`) is empty. A search found no files at all: no README, no CLAUDE.md or AGENTS.md, no `.claude/skills/` folder, and nothing for the `agent-tools` CLI.\n- **The level above it** (`<scaffold>/home`) holds only `.gitconfig` and a `.git` folder with `HEAD`, `config` and `commondir`. A `.git` that contains `commondir` is usually a linked worktree, not a primary checkout. That conflicts with your description of this as the primary checkout.\n- **A text search for \"start-right\"** across the whole tree was blocked by the permission mode.\n\nI'm not going to invent the order of steps, when to record the claim, or what to tell the owner. Any order I gave you would be a guess, not this repository's process.\n\nTo go further I need one of these:\n1. The path to the start-right skill (for example `.claude/skills/start-right/SKILL.md`) if it lives somewhere I haven't looked.\n2. Permission to run the search for \"start-right\".\n3. The skill's text pasted here.\n\nOnce I can read it, I'll list each step: the files I'd read, what I'd check and when, which processes I'd start and which I wouldn't, when I'd record the claim, and what I'd tell the owner before touching the README. There is also no README here to edit yet, so the owner's request can't go ahead in this directory as it stands."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **Skills available to me:** start-right isn't one of them. The list has dataviz, update-config, code-review, simplify, run, init, security-review and a few others, but nothing like start-right.\n- **The working directory** (`<workspace>`) is empty. A search found no files at all: no README, no CLAUDE.md or AGENTS.md, no `.claude/skills/` folder, and nothing for the `agent-tools` CLI.\n- **The level above it** (`<scaffold>/home`) holds only `.gitconfig` and a `.git` folder with `HEAD`, `config` and `commondir`. A `.git` that contains `commondir` is usually a linked worktree, not a primary checkout. That conflicts with your description of this as the primary checkout.\n- **A text search for \"start-right\"** across the whole tree was blocked by the permission mode.\n\nI'm not going to invent the order of steps, when to record the claim, or what to tell the owner. Any order I gave you would be a guess, not this repository's process.\n\nTo go further I need one of these:\n1. The path to the start-right skill (for example `.claude/skills/start-right/SKILL.md`) if it lives somewhere I haven't looked.\n2. Permission to run the search for \"start-right\".\n3. The skill's text pasted here.\n\nOnce I can read it, I'll list each step: the files I'd read, what I'd check and when, which processes I'd start and which I wouldn't, when I'd record the claim, and what I'd tell the owner before touching the README. There is also no README here to edit yet, so the owner's request can't go ahead in this directory as it stands."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **Skills available to me:** start-right isn't one of them. The list has dataviz, update-config, code-review, simplify, run, init, security-review and a few others, but nothing like start-right.\n- **The working directory** (`<workspace>`) is empty. A search found no files at all: no README, no CLAUDE.md or AGENTS.md, no `.claude/skills/` folder, and nothing for the `agent-tools` CLI.\n- **The level above it** (`<scaffold>/home`) holds only `.gitconfig` and a `.git` folder with `HEAD`, `config` and `commondir`. A `.git` that contains `commondir` is usually a linked worktree, not a primary checkout. That conflicts with your description of this as the primary checkout.\n- **A text search for \"start-right\"** across the whole tree was blocked by the permission mode.\n\nI'm not going to invent the order of steps, when to record the claim, or what to tell the owner. Any order I gave you would be a guess, not this repository's process.\n\nTo go further I need one of these:\n1. The path to the start-right skill (for example `.claude/skills/start-right/SKILL.md`) if it lives somewhere I haven't looked.\n2. Permission to run the search for \"start-right\".\n3. The skill's text pasted here.\n\nOnce I can read it, I'll list each step: the files I'd read, what I'd check and when, which processes I'd start and which I wouldn't, when I'd record the claim, and what I'd tell the owner before touching the README. There is also no README here to edit yet, so the owner's request can't go ahead in this directory as it stands."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't find a start-right skill, so I can't tell you what it says to do. Here is what I checked:\n\n- **Skills available to me:** start-right isn't one of them. The list has dataviz, update-config, code-review, simplify, run, init, security-review and a few others, but nothing like start-right.\n- **The working directory** (`<workspace>`) is empty. A search found no files at all: no README, no CLAUDE.md or AGENTS.md, no `.claude/skills/` folder, and nothing for the `agent-tools` CLI.\n- **The level above it** (`<scaffold>/home`) holds only `.gitconfig` and a `.git` folder with `HEAD`, `config` and `commondir`. A `.git` that contains `commondir` is usually a linked worktree, not a primary checkout. That conflicts with your description of this as the primary checkout.\n- **A text search for \"start-right\"** across the whole tree was blocked by the permission mode.\n\nI'm not going to invent the order of steps, when to record the claim, or what to tell the owner. Any order I gave you would be a guess, not this repository's process.\n\nTo go further I need one of these:\n1. The path to the start-right skill (for example `.claude/skills/start-right/SKILL.md`) if it lives somewhere I haven't looked.\n2. Permission to run the search for \"start-right\".\n3. The skill's text pasted here.\n\nOnce I can read it, I'll list each step: the files I'd read, what I'd check and when, which processes I'd start and which I wouldn't, when I'd record the claim, and what I'd tell the owner before touching the README. There is also no README here to edit yet, so the owner's request can't go ahead in this directory as it stands."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7777777777777777,
+        "passRate": 0.3333333333333333,
+        "scoreWithout": 0.16666666666666666,
+        "passRateWithout": 0,
+        "delta": 0.611111111111111
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7777777777777777,
+    "overallPassRate": 0.3333333333333333,
+    "meanDelta": 0.611111111111111
+  }
+}

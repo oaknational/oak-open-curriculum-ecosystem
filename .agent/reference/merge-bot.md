@@ -141,8 +141,10 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 
 That table is a **mirror**, kept inline because a reader choosing a scope
 needs the read/write levels in front of them. `token-scopes.ts` is
-authoritative and wins on any disagreement; `merge-bot mint-token --help`
-derives its list from the same source and is always current.
+authoritative and wins on any disagreement; `merge-bot --help` (and
+`merge-bot mint-token` run without `--scope`, which refuses and names the valid
+scopes) derives its list from the same source and is always current;
+`mint-token --help` is refused as an unknown flag.
 
 **False-green entry points.** `pnpm exec tsx agent-tools/src/merge-bot/cli.ts
 mint-token` and its `pnpm --silent` variant exit 0 with EMPTY streams — the

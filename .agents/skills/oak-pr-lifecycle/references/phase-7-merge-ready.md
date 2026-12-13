@@ -73,7 +73,15 @@ posted, then fired within the minute — fully auditable). Then:
   conjunction of ITS OWN merge requirements satisfied — it does NOT include
   the state machine's round-owed leg, so a CLEAN read with an OWED reviewer
   leg is still not merge-ready; `BLOCKED`/`UNSTABLE`/`BEHIND` name what
-  GitHub sees as unsatisfied. Every readiness read in this phase — the
+  GitHub sees as unsatisfied. What a `BLOCKED` waits on is read from the
+  ruleset's requirements for the changed paths and from the open threads,
+  never inferred: on 2026-12-11 a seat told the owner his dismissed approval needed renewing,
+  where the ruleset required no approval for the changed path and GitHub's hold was the open
+  review thread (1225), and a seat gave three causes for 1229's `BLOCKED` without reading any of
+  them from the page. Merge-bot's quiet window is merge-bot's own hold, read from its output,
+  never reported as a cause of `BLOCKED`. Prediction: a
+  reported cause of `BLOCKED` names the requirement it was read from;
+  falsifier: one reported cause the ruleset does not hold. Every readiness read in this phase — the
   declaration-instant recompute, the "why isn't it merging" diagnosis — queries
   `mergeStateStatus`, never `mergeable`. Worked instance (2026-07-08,
   PR #325): a seat recomputed `mergeable: MERGEABLE` three times as its
@@ -170,7 +178,13 @@ posted, then fired within the minute — fully auditable). Then:
   first-hand read that the change is what it says, safe where it touches
   configuration, and belongs where it lands — one signed paragraph on the landing
   premises comment, never a gate for the owner (first instance PR 66, landed by
-  the Director as the bot the same day).
+  the Director as the bot the same day). Where a plan node owns the pull request,
+  sensible includes reading the node's acceptance criteria against the proofs
+  taken: two pull requests merged before the documentation reader their node's
+  criteria name had read them, and that read, taken after, found a rule sentence
+  whose remedy could reverse a claim (1116, 1118, cured in 1121, 2026-11-30).
+  Prediction: no merged pull request is later found short of its node's
+  criteria; falsifier: one such finding on a pull request merged after this.
 - **A green and clean PR merges without waiting on the owner** (owner
   ruling 2026-09-03, verbatim: "green and clean PRs get merged, they don't
   wait on me unless I explicitly say so" — the 2026-07-26/29 standing
@@ -365,7 +379,12 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     "work is not safe until merged into the default branch. That is one of
     the reasons for maintaining strict WIP limits, and strict PR limits.
     With two Implementers the limits are one coordination and one
-    in-progress feature/fix PR per estate"). While the count is full a seat
+    in-progress feature/fix PR per estate"). Safety has a lower floor as
+    well: "uncommitted work is not safe. We do not consider work safe until
+    it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed branch with no pull request is not safe either, and a branch held back by the
+    limit stays unpushed until a slot frees, then is pushed with its draft opened at once.
+    Prediction: no pushed branch is found without a pull request; falsifier: one found at a
+    checkpoint. While the count is full a seat
     prepares its next slice as local commits on an unpublished branch, so
     the work is git-durable, and opens no pull request until a slot is free
     (the reading that forbade local commits left 66 applied lessons

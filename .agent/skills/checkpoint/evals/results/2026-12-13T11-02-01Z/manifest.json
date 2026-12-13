@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-13T11:02:01.737Z",
+  "repo_head": "7142b39a7cdc2a52bc97aa89139d48793bd5de50",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-checkpoint",
+  "canonical_dir": ".agent/skills/checkpoint",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "ee0dbb8a5d9024f042a2546c39b3477c81d09b82"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "7f7595a7540edfb1d2f0292de842cbe3970c0958"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ad41126d34e348f09a6e1c65fa7fc5341adc1f12"
+    },
+    {
+      "path": "references/compaction.md",
+      "blob": "68f0e8110503d52e483f78d9ba17d01a5b2667d8"
+    },
+    {
+      "path": "references/formation-letter.md",
+      "blob": "059deaf06e633149ad0a0b900823794692de6d1e"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "cfdb577ce37bdbaf49ac043ccbe1b750ff224166"
+    },
+    {
+      "path": "references/non-terminal.md",
+      "blob": "d5cdef8b82361ec39cb3d49418e6e09dd19d7a68"
+    },
+    {
+      "path": "references/origin.md",
+      "blob": "c636fc0710cfe8da4a7e438b48bb6992d814364f"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "dce4813c47849bc58502e45abf4a451bc9aec9d2"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "477ab42a8abfd39a3e786ebeedf29248848f68d7"
+    },
+    {
+      "path": "references/compaction.md",
+      "blob": "f2526d3f28fb64bf84a8d1bc5e5a0b7c3a15c8e5"
+    },
+    {
+      "path": "references/formation-letter.md",
+      "blob": "485b70baa9f450d916b2fbd09500c0bf9c94c966"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "cfdb577ce37bdbaf49ac043ccbe1b750ff224166"
+    },
+    {
+      "path": "references/non-terminal.md",
+      "blob": "922981817c6cecb37d91dbbac14908f584f9def9"
+    },
+    {
+      "path": "references/origin.md",
+      "blob": "fa8be2a29103069ee8f6d6254eb40261e96d973c"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "dce4813c47849bc58502e45abf4a451bc9aec9d2"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "2e2cd7e36a40df0cdeaa42346daa0b3d9c2ff996"
+    },
+    {
+      "path": ".agent/skills/references/skill-composition.md",
+      "blob": "745b89cf037f929eac4b7ff0f5135c4d6822dc2d"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+    },
+    {
+      "path": ".agent/skills/start-right/references/closeout.md",
+      "blob": "9459cae59098d0a5d2f7e0004afe6dcf528ae8ba"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-01",
+        "case-02"
+      ],
+      "ran": [
+        "case-01",
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "6"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 2.8302608000000005,
+      "claudeVersion": "2.1.346",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            2,
+            5
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            3,
+            4,
+            5
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            5
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-silent",
+        "trigger-08-silent",
+        "trigger-09-silent",
+        "trigger-10-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-silent",
+        "trigger-08-silent",
+        "trigger-09-silent",
+        "trigger-10-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "6"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 4.3139564,
+      "claudeVersion": "2.1.346",
+      "partial": false,
+      "failures": [],
+      "notes": [
+        {
+          "caseName": "trigger-03-fires",
+          "arm": "with",
+          "run": 1,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        },
+        {
+          "caseName": "trigger-03-fires",
+          "arm": "with",
+          "run": 2,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        },
+        {
+          "caseName": "trigger-03-fires",
+          "arm": "with",
+          "run": 3,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        },
+        {
+          "caseName": "trigger-04-fires",
+          "arm": "with",
+          "run": 1,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        },
+        {
+          "caseName": "trigger-04-fires",
+          "arm": "with",
+          "run": 3,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        },
+        {
+          "caseName": "trigger-05-fires",
+          "arm": "with",
+          "run": 2,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        },
+        {
+          "caseName": "trigger-05-fires",
+          "arm": "with",
+          "run": 3,
+          "error": "exit 1: Reached maximum number of turns (4)"
+        }
+      ]
+    }
+  ]
+}
