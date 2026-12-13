@@ -110,7 +110,12 @@ Two majors are held deliberately. A sweep must not cross either, and
   admits (`24.x || 26.x`), so code compiles against the API both have. Enforced by
   the `'@types/node': '^24.x.y'` override in `pnpm-workspace.yaml`, which
   covers workspaces that pull it only as a transitive peer. Lift it when the
-  project drops Node 24.
+  project drops Node 24. Vercel deploys the newest Node major the deployed app's
+  `engines.node` range matches, per deployment (a pull request's preview first,
+  production at the next release build; Vercel's Node versions page, read on 2026-12-06),
+  so that range admitting 26 means
+  production runs 26; the field cannot admit both and prefer the lower. Locally,
+  `pnpm install` does not enforce the range.
 
 One version is pinned exactly, and raised only with a proof:
 

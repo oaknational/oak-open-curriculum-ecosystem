@@ -1107,4 +1107,20 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **No file is moved while a commit or push gate reads the same worktree.** A push was refused
   because a skill's core was tracked and its references untracked at the moment the gate read
   them (2026-12-05).
+- **After a join or a move of sections, search for section pointers by number and by name.**
+  Joining three files gave a core new steps 1 to 6, so every bare "§3" in a rule or record
+  pointed at a different section with no link broken; and seven pointers named a section that
+  had moved to a reference file while their link still went to the core. The link check
+  passes both. Grep every link to the changed file for text naming a section (2026-12-06).
+- **The link check is in `docs-validators:check`, not `repo-validators:check`.** It reads the
+  records folders too: a push was refused on 18 dead links in reports, the plans backlog,
+  patterns and research after a pass of the repository validators was taken for it
+  (2026-12-06).
+- **Copilot reviews a draft's first push.** A draft opened on a commit holding only scripts
+  and records drew a first round about those, and no reviewer read the change until a review
+  of the tip was requested. Open the draft on the head that carries the change, or request a
+  review of the tip (2026-12-06).
+- **Appending to a markdown file from a script can leave two blank lines at its end**, which
+  markdownlint refuses after the whole gate has run: a triple-quoted string already ending in a
+  newline, plus one more. Strip the file's end and add one newline (2026-12-06, three times).
 

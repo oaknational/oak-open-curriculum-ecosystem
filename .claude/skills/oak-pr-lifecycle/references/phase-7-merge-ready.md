@@ -365,7 +365,11 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     "work is not safe until merged into the default branch. That is one of
     the reasons for maintaining strict WIP limits, and strict PR limits.
     With two Implementers the limits are one coordination and one
-    in-progress feature/fix PR per estate"). While the count is full a seat
+    in-progress feature/fix PR per estate"). Safety has a lower floor as
+    well: "uncommitted work is not safe. We do not consider work safe until
+    it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed
+    branch with no pull request is not safe either, and a branch held back
+    by the limit opens its draft the moment a slot frees. While the count is full a seat
     prepares its next slice as local commits on an unpublished branch, so
     the work is git-durable, and opens no pull request until a slot is free
     (the reading that forbade local commits left 66 applied lessons
