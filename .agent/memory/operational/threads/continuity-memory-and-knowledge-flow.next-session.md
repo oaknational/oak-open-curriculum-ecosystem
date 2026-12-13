@@ -124,6 +124,9 @@ The pieces, each with the route by which it lands:
      agreements and the plans we defined multiple times". Each is checked for an existing home by
      meaning before it is written.
    From the field notes of 2026-12-03 (piece 1):
+   - `compute-dont-hope.md`: a count given to the owner states its counting rule, is made by two
+     methods, and is provisional until a reviewer who did not write the counter has read it
+     (2026-12-04: three figures in one day, each given as settled);
    - `confident-seats-proceed-and-report.md`: an item the seat can do under authority it
      already holds is done, never listed for the owner to overrule; the owner, 2026-12-03,
      "The first three are just a list of incomplete work. Please complete the work";
@@ -157,6 +160,14 @@ The pieces, each with the route by which it lands:
    checked sentence by sentence), the owner's words on design before build in the plan skill's
    `readiness.md`, two tooling gotchas, the tally and readings in the field notes, and three
    items queued under piece 6.
+
+8. **Step 5a, the skills read against their recorded use**, which the pass's first plan left
+   out: `skill-use harvest`, then `skill-use report --since 2026-11-30`; each skill with new
+   lines, or a `skill:` line in the field notes, gets the pass in `skill-use-evidence.md` and
+   ends in a change or a stated no-change. Then the evals of every skill this pass changed
+   (`coordination-fold`, `graduate`, `plan`, and the shared `skill-use-evidence` reference),
+   since a skill change is not finished until its evals are run and a decision is made on the
+   results (the owner, 2026-12-10, in `validation-strategy.md`). Open.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
