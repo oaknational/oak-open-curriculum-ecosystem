@@ -37,7 +37,9 @@ a heap.
   admission made. A count or position is a frozen object of a class that is
   not exported, carrying a private mark that is true only when admission made
   it with a key no other module holds; the constructor reached through an
-  admitted value makes nothing these recognise. A number, a lookalike object
+  admitted value makes nothing these recognise. They hold the class's
+  recogniser as it was when the module loaded, so a property set later on
+  that class changes nothing. A number, a lookalike object
   or a structured copy is not recognised, and does not compile where a
   `Count` or `Position` is asked for.
 

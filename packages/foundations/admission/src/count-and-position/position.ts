@@ -38,7 +38,11 @@ class Position {
     Object.freeze(this);
   }
 
-  /** Whether `candidate` is a position that admission passed. */
+  /**
+   * Whether `candidate` is a position that admission passed. `isPosition` holds this
+   * function as it was when the module loaded, so a property set later on
+   * the class, which is reachable from any admitted value, changes nothing.
+   */
   static recognises(candidate: unknown): candidate is Position {
     return (
       typeof candidate === 'object' &&
@@ -124,6 +128,4 @@ export function admitPosition(raw: unknown, count: Count): Position | PositionRe
  * assert.equal(isPosition({ kind: 'position', index: 1 }), false);
  * ```
  */
-export function isPosition(candidate: unknown): candidate is Position {
-  return Position.recognises(candidate);
-}
+export const isPosition: (candidate: unknown) => candidate is Position = Position.recognises;

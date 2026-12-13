@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 
 import { admitCount, type Count } from './count.js';
 import { admitPosition, isPosition } from './position.js';
@@ -105,6 +105,17 @@ describe('isPosition: only admission makes a position', () => {
     assert.ok(admitted.kind === 'position');
     const forged: unknown = Reflect.construct(admitted.constructor, [0, admitted.count, undefined]);
     expect(isPosition(forged)).toBe(false);
+  });
+
+  it('keeps refusing a lookalike after the recogniser on the class is replaced', () => {
+    const { constructor } = admitPosition(0, count(1));
+    const original = Object.getOwnPropertyDescriptor(constructor, 'recognises');
+    assert.ok(original);
+    onTestFinished(() => {
+      Object.defineProperty(constructor, 'recognises', original);
+    });
+    Object.defineProperty(constructor, 'recognises', { value: () => true });
+    expect(isPosition({ kind: 'position', index: 0, count: count(1) })).toBe(false);
   });
 
   it('is frozen', () => {

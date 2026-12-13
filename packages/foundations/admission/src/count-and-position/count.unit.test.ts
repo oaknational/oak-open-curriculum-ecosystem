@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import assert from 'node:assert/strict';
+
+import { describe, expect, it, onTestFinished } from 'vitest';
 
 import { admitCount, isCount } from './count.js';
 
@@ -69,6 +71,17 @@ describe('isCount: only admission makes a count', () => {
     const admitted = admitCount(3);
     const forged: unknown = Reflect.construct(admitted.constructor, [99, undefined]);
     expect(isCount(forged)).toBe(false);
+  });
+
+  it('keeps refusing a lookalike after the recogniser on the class is replaced', () => {
+    const { constructor } = admitCount(3);
+    const original = Object.getOwnPropertyDescriptor(constructor, 'recognises');
+    assert.ok(original);
+    onTestFinished(() => {
+      Object.defineProperty(constructor, 'recognises', original);
+    });
+    Object.defineProperty(constructor, 'recognises', { value: () => true });
+    expect(isCount({ kind: 'count', value: 3 })).toBe(false);
   });
 
   it('is frozen', () => {

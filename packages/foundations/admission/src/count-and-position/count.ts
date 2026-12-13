@@ -38,7 +38,11 @@ class Count {
     Object.freeze(this);
   }
 
-  /** Whether `candidate` is a count that admission passed. */
+  /**
+   * Whether `candidate` is a count that admission passed. `isCount` holds this
+   * function as it was when the module loaded, so a property set later on
+   * the class, which is reachable from any admitted value, changes nothing.
+   */
   static recognises(candidate: unknown): candidate is Count {
     return (
       typeof candidate === 'object' &&
@@ -114,6 +118,4 @@ export function admitCount(raw: unknown): Count | CountRefusal {
  * assert.equal(isCount({ kind: 'count', value: 3 }), false);
  * ```
  */
-export function isCount(candidate: unknown): candidate is Count {
-  return Count.recognises(candidate);
-}
+export const isCount: (candidate: unknown) => candidate is Count = Count.recognises;

@@ -35,4 +35,11 @@ assert.deepEqual(
   [0, 1, 2, 3],
 );
 
+// The class is reachable from any admitted value; replacing its recogniser
+// changes nothing, because the package's recognisers were bound at load.
+Object.defineProperty(four.constructor, 'recognises', { value: () => true });
+Object.defineProperty(last.constructor, 'recognises', { value: () => true });
+assert.equal(isCount({ kind: 'count', value: 4 }), false);
+assert.equal(isPosition({ kind: 'position', index: 1, count: four }), false);
+
 process.stdout.write('behaviour: every documented example holds against the installed package\n');
