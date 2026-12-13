@@ -34,7 +34,8 @@ is installed inside WSL, never in PowerShell.
 - **MCPJam** (optional, for MCP server development and validation only) —
   inspects, runs conformance checks, and authors/runs evals against the MCP
   server; backs the optional `mcpjam` entry in `.mcp.json`. Installed
-  by `pnpm install`; run commands with `pnpm exec mcpjam <command>`, the inspector
+  by `pnpm install`, and needs Node 24.22.1 or later on the 24 line, or
+  26.12.1 or later on the 26 line; run commands with `pnpm exec mcpjam <command>`, the inspector
   GUI with `pnpm dlx @mcpjam/inspector@latest`, and authenticate for the hosted
   eval and project features with `pnpm exec mcpjam cloud login`. The companion
   `mcp-inspector` skill installs at the machine level via
