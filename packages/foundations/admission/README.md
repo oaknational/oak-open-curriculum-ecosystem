@@ -34,12 +34,12 @@ a heap.
   `position-out-of-range`. Otherwise it admits the position, which keeps the
   count it was admitted within.
 - `isCount` and `isPosition` recognise, at runtime, exactly the values
-  admission made. A count or position is a frozen plain object carrying a
-  private mark (a class's private field) that only admission installs; the
-  classes that install it are not exported, and no constructor of theirs is
-  reachable from a value. A number, a lookalike object or a structured copy
-  is not recognised, and does not compile where a `Count` or `Position` is
-  asked for.
+  admission made. A count or position is a frozen object of a class that is
+  not exported, carrying a private mark that is true only when admission made
+  it with a key no other module holds; the constructor reached through an
+  admitted value makes nothing these recognise. A number, a lookalike object
+  or a structured copy is not recognised, and does not compile where a
+  `Count` or `Position` is asked for.
 
 ## What it does not do
 

@@ -2,7 +2,7 @@
  * Admission of a position within a count: a whole number below an admitted
  * count, so a place in a row of that many items.
  */
-import { Carrier, isCount, isWholeNumber, type Count } from './count.js';
+import { isCount, isWholeNumber, type Count } from './count.js';
 
 /** Why a raw value is not a position within the count given. */
 export type PositionRefusalReason =
@@ -14,25 +14,38 @@ export interface PositionRefusal {
   readonly reason: PositionRefusalReason;
 }
 
+/** Held by this module alone, so only `admitPosition` can make a position. */
+const ADMISSION: unique symbol = Symbol();
+
 /**
  * A position that admission passed, within the count it was admitted under:
- * a frozen plain object carrying a private mark that only `admitPosition`
- * installs, as a count carries one that only `admitCount` installs.
+ * a frozen object of a class that is not exported, carrying a private mark
+ * that `isPosition` tests, and made only by `admitPosition`, as a count is
+ * made only by `admitCount`.
  */
-class Position extends Carrier<{
-  readonly kind: 'position';
-  readonly index: number;
-  readonly count: Count;
-}> {
+class Position {
+  readonly kind = 'position';
   /** The whole number admitted: at least 0 and below `count.value`. */
-  declare readonly index: number;
+  readonly index: number;
   /** The count the position was admitted within. */
-  declare readonly count: Count;
-  readonly #admitted: undefined;
+  readonly count: Count;
+  readonly #admitted: boolean;
+
+  constructor(index: number, count: Count, key: typeof ADMISSION) {
+    this.#admitted = key === ADMISSION;
+    this.index = index;
+    this.count = count;
+    Object.freeze(this);
+  }
 
   /** Whether `candidate` is a position that admission passed. */
   static recognises(candidate: unknown): candidate is Position {
-    return typeof candidate === 'object' && candidate !== null && #admitted in candidate;
+    return (
+      typeof candidate === 'object' &&
+      candidate !== null &&
+      #admitted in candidate &&
+      candidate.#admitted
+    );
   }
 }
 
@@ -93,9 +106,7 @@ export function admitPosition(raw: unknown, count: Count): Position | PositionRe
   if (raw < 0 || raw >= count.value) {
     return refusal('position-out-of-range');
   }
-  const position = new Position({ kind: 'position', index: raw === 0 ? 0 : raw, count });
-  Object.freeze(position);
-  return position;
+  return new Position(raw === 0 ? 0 : raw, count, ADMISSION);
 }
 
 /**

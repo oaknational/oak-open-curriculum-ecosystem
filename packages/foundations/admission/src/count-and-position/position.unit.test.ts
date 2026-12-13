@@ -100,8 +100,11 @@ describe('isPosition: only admission makes a position', () => {
     expect(isPosition(structuredClone(admitPosition(0, count(1))))).toBe(false);
   });
 
-  it("gives no constructor of admission's through an admitted position", () => {
-    expect(admitPosition(0, count(1)).constructor).toBe(Object);
+  it('does not recognise a position made by the constructor of an admitted one', () => {
+    const admitted = admitPosition(0, count(1));
+    assert.ok(admitted.kind === 'position');
+    const forged: unknown = Reflect.construct(admitted.constructor, [0, admitted.count, undefined]);
+    expect(isPosition(forged)).toBe(false);
   });
 
   it('is frozen', () => {

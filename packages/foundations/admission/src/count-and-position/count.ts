@@ -15,35 +15,37 @@ export interface CountRefusal {
   readonly reason: CountRefusalReason;
 }
 
-/**
- * The base that lets admission mark a plain object as its own: its
- * constructor returns the object it is given, so a subclass's private field
- * is installed on that object. The object keeps `Object.prototype`, so no
- * constructor of admission's is reachable from it.
- */
-export class Carrier<Fields extends { readonly kind: string }> {
-  /** What the admitted value is. */
-  declare readonly kind: Fields['kind'];
-
-  constructor(target: Fields) {
-    return target;
-  }
-}
+/** Held by this module alone, so only `admitCount` can make a count. */
+const ADMISSION: unique symbol = Symbol();
 
 /**
- * A count that admission passed: a frozen plain object carrying a private
- * mark that only `admitCount` installs. Its type is nominal, so a number or a
- * lookalike object does not compile where a `Count` is asked for, and at
- * runtime `isCount` recognises only what `admitCount` made.
+ * A count that admission passed: a frozen object of a class that is not
+ * exported, carrying a private mark that `isCount` tests. The mark is true
+ * only for a count made with admission's key, so the constructor reached
+ * through an admitted count makes nothing `isCount` recognises. Its type is
+ * nominal, so a number or a lookalike object does not compile where a `Count`
+ * is asked for.
  */
-class Count extends Carrier<{ readonly kind: 'count'; readonly value: number }> {
+class Count {
+  readonly kind = 'count';
   /** The whole number admitted, from 0 to 2^32 − 1; negative zero is admitted as 0. */
-  declare readonly value: number;
-  readonly #admitted: undefined;
+  readonly value: number;
+  readonly #admitted: boolean;
+
+  constructor(value: number, key: typeof ADMISSION) {
+    this.#admitted = key === ADMISSION;
+    this.value = value;
+    Object.freeze(this);
+  }
 
   /** Whether `candidate` is a count that admission passed. */
   static recognises(candidate: unknown): candidate is Count {
-    return typeof candidate === 'object' && candidate !== null && #admitted in candidate;
+    return (
+      typeof candidate === 'object' &&
+      candidate !== null &&
+      #admitted in candidate &&
+      candidate.#admitted
+    );
   }
 }
 
@@ -96,9 +98,7 @@ export function admitCount(raw: unknown): Count | CountRefusal {
   if (raw < 0 || raw > MAXIMUM_COUNT) {
     return refusal('count-out-of-range');
   }
-  const count = new Count({ kind: 'count', value: raw === 0 ? 0 : raw });
-  Object.freeze(count);
-  return count;
+  return new Count(raw === 0 ? 0 : raw, ADMISSION);
 }
 
 /**

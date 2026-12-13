@@ -16,19 +16,19 @@ the test it answers and whether that test failed.
 
 Every path, and the tests that name it:
 
-| Path                                   | Tests                                                                                                                                        |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| a count admitted, at both bounds       | `admitCount: what is admitted > admits %i and keeps its value` (0 to 2^32−1, across the 32-bit edge)                                         |
-| negative zero admitted as 0            | `admits negative zero as zero`; `admits negative zero as position zero`                                                                      |
-| a count not whole                      | `refuses %s as not a whole number` (fractions, NaN, infinities, a string, a bigint, a boolean, null, undefined, a boxed number, a lookalike) |
-| a count out of range                   | `refuses %s as out of range` (−1, −(2^32), 2^32, 2^53)                                                                                       |
-| a position within a count              | `admits %i within a count of %i, keeping both`, across the 32-bit edge                                                                       |
-| a count admission did not make         | `refuses a copy of a count as not admitted`                                                                                                  |
-| a position not whole, or out of range  | `refuses %s as not a whole number`; `refuses %s as out of range`                                                                             |
-| the order of the refusals              | `tests the count before the position`                                                                                                        |
-| only admission makes a count, position | `isCount` / `isPosition`: lookalike objects, structured copies, refusals                                                                     |
-| an admitted value cannot be changed    | `is frozen` (count and position)                                                                                                             |
-| no constructor of admission's reached  | `gives no constructor of admission's through an admitted count` (and position)                                                               |
+| Path                                    | Tests                                                                                                                                        |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| a count admitted, at both bounds        | `admitCount: what is admitted > admits %i and keeps its value` (0 to 2^32−1, across the 32-bit edge)                                         |
+| negative zero admitted as 0             | `admits negative zero as zero`; `admits negative zero as position zero`                                                                      |
+| a count not whole                       | `refuses %s as not a whole number` (fractions, NaN, infinities, a string, a bigint, a boolean, null, undefined, a boxed number, a lookalike) |
+| a count out of range                    | `refuses %s as out of range` (−1, −(2^32), 2^32, 2^53)                                                                                       |
+| a position within a count               | `admits %i within a count of %i, keeping both`, across the 32-bit edge                                                                       |
+| a count admission did not make          | `refuses a copy of a count as not admitted`                                                                                                  |
+| a position not whole, or out of range   | `refuses %s as not a whole number`; `refuses %s as out of range`                                                                             |
+| the order of the refusals               | `tests the count before the position`                                                                                                        |
+| only admission makes a count, position  | `isCount` / `isPosition`: lookalike objects, structured copies, refusals                                                                     |
+| an admitted value cannot be changed     | `is frozen` (count and position)                                                                                                             |
+| the constructor reached through a value | `does not recognise a count made by the constructor of an admitted one` (and position)                                                       |
 
 ## 2. Mutation testing: not failed
 
@@ -38,20 +38,21 @@ because the compiler would refuse it.
 
 ```text
 File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
-All files    | 100.00 |  100.00 |       83 |         0 |          0 |        0 |        0 |
- count.ts    | 100.00 |  100.00 |       40 |         0 |          0 |        0 |        0 |
- position.ts | 100.00 |  100.00 |       43 |         0 |          0 |        0 |        0 |
+All files    | 100.00 |  100.00 |       92 |         0 |          0 |        0 |        0 |
+ count.ts    | 100.00 |  100.00 |       44 |         0 |          0 |        0 |        0 |
+ position.ts | 100.00 |  100.00 |       48 |         0 |          0 |        0 |        0 |
 ```
 
-Nothing in the unit runs when the module loads: every outcome is made where
-it is returned, and an admitted value is a frozen plain object carrying a
-private mark. Wholeness is one test, `isWholeNumber`, which is
+Nothing in the unit runs when the module loads but the making of two keys:
+every outcome is made where it is returned, and an admitted value is a
+frozen instance of a class whose private mark records whether admission's
+key made it. Wholeness is one test, `isWholeNumber`, which is
 `Number.isInteger` (false for anything that is not a number) narrowing the
 type.
 
 ## 3. Seeded faults: not failed
 
-Thirteen faults were applied once each to the source by a throwaway driver,
+Fifteen faults were applied once each to the source by a throwaway driver,
 the default suite run on each, and the source restored. A fault counts as
 caught only when tests fail.
 
@@ -68,7 +69,9 @@ fault count-negative-admitted: a negative count is admitted
 fault negative-zero-kept: negative zero is kept, not admitted as 0
   CAUGHT: 1 of 64 tests failed
 fault count-recognised-by-shape: a count is recognised by its shape, not its mark
-  CAUGHT: 4 of 64 tests failed
+  CAUGHT: 5 of 64 tests failed
+fault count-mark-without-key: a count made without admission's key is marked as admitted
+  CAUGHT: 1 of 64 tests failed
 fault count-not-frozen: an admitted count is left unfrozen
   CAUGHT: 1 of 64 tests failed
 fault position-count-unchecked: a position is admitted within a count admission did not pass
@@ -80,10 +83,12 @@ fault position-bound-off-by-one: a position equal to the count is admitted
 fault position-negative-admitted: a negative position is admitted
   CAUGHT: 1 of 64 tests failed
 fault position-recognised-by-shape: a position is recognised by its shape, not its mark
-  CAUGHT: 2 of 64 tests failed
+  CAUGHT: 3 of 64 tests failed
+fault position-mark-without-key: a position made without admission's key is marked as admitted
+  CAUGHT: 1 of 64 tests failed
 fault refusal-order-swapped: the wholeness of the position is tested before the count
   CAUGHT: 1 of 64 tests failed
-admission: 13 of 13 seeded faults caught
+admission: 15 of 15 seeded faults caught
 ```
 
 No fault is recorded as equivalent. The coerced input, which the types
@@ -94,11 +99,14 @@ forbid, is caught at runtime by the refusal tables.
 `pnpm test:exhaustion` admits every whole number from 0 to 2^32 − 2 as a
 count and as a position of the largest count, and checks that each is kept
 as itself; 2^32 − 1 is the largest count itself. It is run by hand; no gate
-runs it. Its last run, through turbo (load average about 3):
+runs it. Its last run,
+`pnpm test:exhaustion` started at 2026-12-13 00:43:29 GMT, was on a host loaded
+by other work (load averages at its end: 14.82 15.68 12.38):
 
 ```text
-@oaknational/foundations-admission:test:exhaustion:       Tests  1 passed (1)
-@oaknational/foundations-admission:test:exhaustion:    Duration  264.41s (tests 100%)
+      Tests  1 passed (1)
+   Duration  283.61s (tests 100%)
+real 283.82
 ```
 
 ## 5. The packed form, and the wrong kind in plain JavaScript: not failed
@@ -124,6 +132,7 @@ with both workspaces rebuilt before each:
 admission              control (no fault)                                   exit 0  passed
 admission              dist/index.js removed                                exit 1  CAUGHT (ERR_MODULE_NOT_FOUND in import.meta.resolve)
 admission              a count recognised by its shape                      exit 1  CAUGHT (AssertionError in node behaviour.ts)
+admission              a count made without admission's key is marked       exit 1  CAUGHT (AssertionError in node behaviour.ts)
 admission              a non-number coerced before the whole-number test    exit 1  CAUGHT (AssertionError in node behaviour.ts)
 admission              a position equal to the count admitted               exit 1  CAUGHT (AssertionError in node behaviour.ts)
 ```

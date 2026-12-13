@@ -26,6 +26,8 @@ assert.equal(isCount(four), true);
 assert.equal(isPosition(last), true);
 assert.equal(isCount(structuredClone(four)), false);
 assert.equal(isPosition(structuredClone(last)), false);
+const forged: unknown = Reflect.construct(four.constructor, [9]);
+assert.equal(isCount(forged), false);
 
 const row = Array.from({ length: 4 }, (_unused, index) => admitPosition(index, four));
 assert.deepEqual(

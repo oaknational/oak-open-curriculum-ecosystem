@@ -73,10 +73,10 @@ function pack(workspaceDir: string, destination: string): string {
 
 function packAndInstall(options: PackedSmokeOptions, scratch: string): string {
   const overrides = Object.fromEntries(
-    Object.entries(options.dependencies).map(([name, dir], index) => [
-      name,
-      `file:${pack(dir, join(scratch, `dependency-${String(index)}`))}`,
-    ]),
+    Object.entries(options.dependencies).map(([name, dir], index) => {
+      const folder = join(scratch, `dependency-${String(index)}`);
+      return [name, `file:${pack(dir, folder)}`];
+    }),
   );
   const tarball = pack(options.workspaceDir, join(scratch, 'package'));
   const consumer = join(scratch, 'consumer');

@@ -22,7 +22,11 @@
  */
 
 /** The kinds a unit may state. Provisional words; nothing is enforced from a kind yet. */
-const FOUNDATION_UNIT_KINDS: readonly string[] = ['admission', 'relation', 'composition'];
+const FOUNDATION_UNIT_KINDS: ReadonlySet<string> = new Set([
+  'admission',
+  'relation',
+  'composition',
+]);
 
 /** The most TypeScript files, and the most files of any kind, one directory under `src/` holds. */
 const FOUNDATION_DIRECTORY_LIMITS = { typeScriptFiles: 5, files: 7 } as const;
@@ -118,7 +122,7 @@ function checkDeclaration(workspace: FoundationsWorkspace): string[] {
     failures.push(`${workspace.folder}: the stated level must be a whole number from 1`);
   }
   for (const [unit, kind] of Object.entries(workspace.units)) {
-    if (!FOUNDATION_UNIT_KINDS.includes(kind)) {
+    if (!FOUNDATION_UNIT_KINDS.has(kind)) {
       failures.push(
         `${workspace.folder}: unit '${unit}' states the kind '${kind}', which is not known`,
       );
@@ -143,7 +147,8 @@ function checkDirectory(
   directory: FoundationsDirectory,
 ): string[] {
   const typeScriptFiles = directory.fileNames.filter((name) => name.endsWith('.ts')).length;
-  const where = `${workspace.folder}/src${directory.path === '' ? '' : `/${directory.path}`}`;
+  const subfolder = directory.path === '' ? '' : `/${directory.path}`;
+  const where = `${workspace.folder}/src${subfolder}`;
   const failures: string[] = [];
   if (typeScriptFiles > FOUNDATION_DIRECTORY_LIMITS.typeScriptFiles) {
     failures.push(`${where}: ${String(typeScriptFiles)} TypeScript files; at most 5`);

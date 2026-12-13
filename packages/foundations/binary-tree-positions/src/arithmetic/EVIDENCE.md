@@ -81,12 +81,14 @@ No fault is recorded as equivalent.
 
 `pnpm test:exhaustion` checks, for every position from 1 to 2^32 − 2 of the
 largest row, that the position is one or two past twice its parent. It is
-run by hand; no gate runs it. Its last run, through turbo (load average about
-3):
+run by hand; no gate runs it. Its last run,
+`pnpm test:exhaustion` started at 2026-12-13 00:48:13 GMT, was on a host loaded
+by other work (load averages at its end: 10.92 15.60 14.20):
 
 ```text
-@oaknational/foundations-binary-tree-positions:test:exhaustion:       Tests  1 passed (1)
-@oaknational/foundations-binary-tree-positions:test:exhaustion:    Duration  542.27s (tests 100%)
+      Tests  1 passed (1)
+   Duration  634.23s (tests 100%)
+real 634.44
 ```
 
 ## 5. The packed form, and the wrong kind in plain JavaScript: not failed
@@ -124,8 +126,10 @@ binary-tree-positions  child off by one                                     exit
 
 The runtime refusal costs one `#mark in value` test per call, in admission's
 recogniser, and every move makes a new frozen position through admission.
-The exhaustive run above takes 542.27 s; the same check on bare numbers, in
-pull request 1228, took 38.48 s. In throwaway spikes, freezing each admitted
+The exhaustive run above took 634.23 s on a loaded host (542.27 s on an
+earlier form of admission, a frozen plain object with the same mark, under a
+load average about 3); the same check on bare numbers, in pull request 1228,
+took 38.48 s. In throwaway spikes, freezing each admitted
 value was most of the difference.
 
 ## 6. Composition: not failed

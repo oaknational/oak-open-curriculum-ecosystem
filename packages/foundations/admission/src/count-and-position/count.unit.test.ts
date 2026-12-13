@@ -65,8 +65,10 @@ describe('isCount: only admission makes a count', () => {
     expect(isCount(structuredClone(admitCount(3)))).toBe(false);
   });
 
-  it("gives no constructor of admission's through an admitted count", () => {
-    expect(admitCount(3).constructor).toBe(Object);
+  it('does not recognise a count made by the constructor of an admitted one', () => {
+    const admitted = admitCount(3);
+    const forged: unknown = Reflect.construct(admitted.constructor, [99, undefined]);
+    expect(isCount(forged)).toBe(false);
   });
 
   it('is frozen', () => {
