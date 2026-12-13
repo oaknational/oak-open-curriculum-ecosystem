@@ -1,26 +1,65 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "suite": "oauth",
+  "protocol_version": "2025-11-25",
   "mode": "unattended",
   "seeded": {
-    "date": "2026-07-26",
-    "mcpjam_version": "3.15.2"
+    "date": "2026-12-13",
+    "mcpjam_version": "7.2.0",
+    "server_version": "1.210.12"
   },
-  "residual_masking": "The consent-boundary expected failure matches on the consent-shaped error text; a regression where the target's own /oauth/authorize serves an HTTP 200 error page is indistinguishable from the healthy consent redirect chain at this level. Cover: the attended oauth suite (MCP-184 / the Director's authed re-runs) exercises the full authorize chain.",
+  "expected_outcome": "failed",
+  "profile": null,
   "expected": {
-    "request_without_token": { "status": "pass" },
-    "received_401_unauthorized": { "status": "pass" },
-    "request_resource_metadata": { "status": "pass" },
-    "received_resource_metadata": { "status": "pass" },
-    "request_authorization_server_metadata": { "status": "pass" },
-    "received_authorization_server_metadata": { "status": "pass" },
-    "request_client_registration": { "status": "pass" },
-    "received_client_credentials": { "status": "pass" },
-    "generate_pkce_parameters": { "status": "pass" },
-    "authorization_request": { "status": "pass" },
+    "request_without_token": {
+      "status": "pass"
+    },
+    "received_401_unauthorized": {
+      "status": "pass"
+    },
+    "request_resource_metadata": {
+      "status": "pass"
+    },
+    "received_resource_metadata": {
+      "status": "pass"
+    },
+    "request_authorization_server_metadata": {
+      "status": "pass"
+    },
+    "received_authorization_server_metadata": {
+      "status": "pass"
+    },
+    "request_client_registration": {
+      "status": "pass"
+    },
+    "received_client_credentials": {
+      "status": "pass"
+    },
+    "generate_pkce_parameters": {
+      "status": "pass"
+    },
+    "authorization_request": {
+      "status": "pass"
+    },
     "received_authorization_code": {
       "status": "fail",
-      "errorIncludes": "Headless authorization requires auto-consent"
+      "errorUnpinned": "The headless run cannot complete sign-in: this step ends on the identity provider's hosted sign-in page or the network edge in front of it, and the text it fails with is theirs, not the MCP server's."
+    },
+    "oauth_as_endpoints_https": {
+      "status": "pass",
+      "pending": true
+    },
+    "oauth_token_validated_before_processing": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Sign-in did not complete, so token valid",
+      "pending": true
+    },
+    "oauth_refresh_token_rotation": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "An earlier step failed, so this check di"
     }
-  }
+  },
+  "residual_masking": "The unattended run validates the MCP server's own part of the OAuth flow: the 401 challenge, the protected-resource and authorisation-server metadata, and dynamic client registration. It ends where hosted sign-in begins, so received_authorization_code is expected to fail whatever its text, and a regression in the authorise chain beyond the server's redirect is not visible at this level. Cover: an attended OAuth run that completes sign-in."
 }
