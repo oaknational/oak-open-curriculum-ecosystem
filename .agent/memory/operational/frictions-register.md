@@ -3784,8 +3784,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open; nine instances. F-209 covers commitlint in CI, not this order.
 - **Owner direction status**: standing
 - **Further instance, 2026-10-01** (Hazel tracks Trunk): one message body with a line opening
-  "rule: re-arm" passed JC.net's `check-commit-message` and was refused by OCE's as a footer
-  with no leading blank line; the same day a commit chained after the check with `;` ran on a
+  "rule: re-arm" was refused by OCE's `check-commit-message` as a footer with no leading
+  blank line; the same day a commit chained after the check with `;` ran on a
   refused header. Ten and eleven.
 
 ### F-235 — a stale `.git/index.lock` from a seat's own interrupted git child blocks the primary (2026-09-25)
