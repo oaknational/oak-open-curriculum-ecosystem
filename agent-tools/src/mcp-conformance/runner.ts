@@ -8,8 +8,9 @@
  *
  * Exit-code contract (vendor shape verified first-hand 2026-07-26 on 3.15.2,
  * and on 7.2.0 on 2026-12-13 against a closed localhost port for the
- * protocol, oauth and apps suites): a failing suite exits 1 while writing
- * the full json-summary document to stdout, so a non-zero child exit is DATA, not an error. The seam returns
+ * protocol, oauth and apps suites, and in the 7.2.0 code): a failing suite
+ * exits 1 and an incomplete one exits 3, each writing the full json-summary
+ * document to stdout, so a non-zero child exit is DATA, not an error. The seam returns
  * `err` only when the child could not be launched or died without producing
  * a result (spawn error, signal, timeout); the wrapper's own verdict derives
  * solely from parse + baseline comparison.

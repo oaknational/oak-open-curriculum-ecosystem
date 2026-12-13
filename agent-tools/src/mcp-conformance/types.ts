@@ -23,13 +23,14 @@
  * against the deployed alpha on 2026-07-26, where the
  * `--conformance-checks` OAuth negative probes were gated on a
  * fully-successful ATTENDED main flow and could not run headless against a
- * consent-requiring server. The wrapper never reads exit codes 0 or 1 as a
- * verdict — those are the vendor's operational normal (a failing suite
- * exits 1 while still writing the full report), and verdicts come from
- * parse + baseline comparison only. An exit outside 0 and 1 is the tool
- * itself failing (usage error, crash) and fails the suite as an
- * operational failure; the observed exit code is retained as report data
- * on every path.
+ * consent-requiring server. The vendor exits 0 for a passed run, 1 for a
+ * failed one and 3 for an incomplete one, each with the full report on
+ * stdout. The wrapper never reads an exit code as a verdict: verdicts come
+ * from parse + baseline comparison only. Exit 3 is admitted only when the
+ * parsed report states the outcome `incomplete`. Any other exit, and an
+ * exit 3 without that report, is the tool itself failing (usage error,
+ * crash) and fails the suite as an operational failure; the observed exit
+ * code is retained as report data on every path.
  */
 import { z } from 'zod';
 
@@ -193,10 +194,10 @@ export interface SuiteOutcome {
    */
   readonly rawReportPath?: string;
   /**
-   * The child process exit code. 0 and 1 are the vendor's verdict-neutral
-   * operational normal and never feed the verdict; any other code fails the
-   * suite as an operational failure (module header, `operational-exit`).
-   * Retained as report data on every path.
+   * The child process exit code. It never feeds the verdict: 0 and 1, and
+   * 3 with a report stating `incomplete`, pass to the parse; any other code
+   * fails the suite as an operational failure (module header,
+   * `operational-exit`). Retained as report data on every path.
    */
   readonly mcpjamExitCode?: number;
   /**

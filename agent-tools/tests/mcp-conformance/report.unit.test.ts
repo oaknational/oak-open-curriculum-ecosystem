@@ -16,7 +16,13 @@ import {
   TARGET,
   UNATTENDED_BASELINES,
 } from './test-helpers/conformance-fakes.js';
-import { parseReport, rawWithSchemaVersion } from './test-helpers/fixture-loader.js';
+import { type BaselineLoadOutcome } from '../../src/mcp-conformance/io-port.js';
+import {
+  cloneBaseline,
+  loadBaseline,
+  parseReport,
+  rawWithSchemaVersion,
+} from './test-helpers/fixture-loader.js';
 import { requireDefined } from './test-helpers/guards.js';
 
 describe('runMcpConformance — verdict operation', () => {
@@ -81,7 +87,7 @@ describe('runMcpConformance — verdict operation', () => {
     expect(reasonsOf(protocol)).toContain('states no protocol revision');
   });
 
-  it('an exit code outside {0, 1} is an operational failure naming the code, never a verdict', async () => {
+  it("an exit code other than 0, 1 or an incomplete run's 3 is an operational failure naming the code, never a verdict", async () => {
     const io = fakeIo({
       runResults: {
         [PROTOCOL]: ok({ exitCode: 2, stdout: PROTOCOL_RAW, stderr: 'usage: mcpjam …' }),
@@ -94,6 +100,76 @@ describe('runMcpConformance — verdict operation', () => {
     expect(reasonsOf(protocol)).toContain('exited operationally (exit 2)');
     // Retention ran before the operational verdict: the raw stdout survives.
     expect(io.retained.get(PROTOCOL)).toBe(PROTOCOL_RAW);
+  });
+
+  it('exit 3 with a report whose outcome is not incomplete is an operational failure, never a verdict', async () => {
+    // The vendor exits 3 only for an incomplete run; the closed-port capture's
+    // outcome is "failed", so this pair is the tool failing, not a verdict.
+    const io = fakeIo({
+      runResults: { [OAUTH]: ok({ exitCode: 3, stdout: OAUTH_RAW, stderr: '' }) },
+    });
+    const { report, exitCode } = await runMcpConformance(io, verdictInput);
+    expect(exitCode).toBe(1);
+    const oauth = outcomeOf(report, OAUTH);
+    expect(oauth?.verdict).toBe('fail');
+    expect(reasonsOf(oauth)).toContain('exited operationally (exit 3)');
+    expect(reasonsOf(oauth)).toContain('the report\'s outcome is "failed"');
+    expect(oauth?.divergences).toEqual([]);
+    expect(io.retained.get(OAUTH)).toBe(OAUTH_RAW);
+  });
+
+  it('exit 3 with stdout that is not a report is an operational failure, never a verdict', async () => {
+    const io = fakeIo({
+      runResults: { [OAUTH]: ok({ exitCode: 3, stdout: 'not json', stderr: '' }) },
+    });
+    const { report, exitCode } = await runMcpConformance(io, verdictInput);
+    expect(exitCode).toBe(1);
+    const oauth = outcomeOf(report, OAUTH);
+    expect(oauth?.verdict).toBe('fail');
+    expect(reasonsOf(oauth)).toContain('exited operationally (exit 3)');
+    expect(reasonsOf(oauth)).toContain('was not JSON');
+  });
+
+  it('exit 3 with a report that states no outcome is an operational failure, never a verdict', async () => {
+    // Only a stated "incomplete" admits exit 3: a report without an outcome
+    // is read as passed or failed, never as incomplete.
+    const unstated = JSON.stringify({ ...parseReport(OAUTH_RAW), outcome: undefined });
+    const io = fakeIo({
+      runResults: { [OAUTH]: ok({ exitCode: 3, stdout: unstated, stderr: '' }) },
+    });
+    const { report } = await runMcpConformance(io, verdictInput);
+    const oauth = outcomeOf(report, OAUTH);
+    expect(oauth?.verdict).toBe('fail');
+    expect(reasonsOf(oauth)).toContain('exited operationally (exit 3)');
+  });
+
+  it('an expected incomplete outcome stays green through the exit-3 gate', async () => {
+    // The vendor exits 3 for an incomplete run; a baseline that pins the
+    // outcome as incomplete passes while the run stays incomplete.
+    const incomplete = JSON.stringify({
+      ...parseReport(OAUTH_RAW),
+      outcome: 'incomplete',
+      incompleteReason: '2 of 4 selected check(s) could not run',
+    });
+    const expectsIncomplete: BaselineLoadOutcome = {
+      kind: 'loaded',
+      baseline: {
+        ...cloneBaseline(loadBaseline('oauth-dcr-2025-11-25-unattended.json')),
+        expected_outcome: 'incomplete',
+      },
+    };
+    const io = fakeIo({
+      runResults: { [OAUTH]: ok({ exitCode: 3, stdout: incomplete, stderr: '' }) },
+    });
+    const { report, exitCode } = await runMcpConformance(io, {
+      ...verdictInput,
+      baselines: { ...UNATTENDED_BASELINES, [OAUTH]: expectsIncomplete },
+    });
+    expect(exitCode).toBe(0);
+    const oauth = outcomeOf(report, OAUTH);
+    expect(oauth?.verdict).toBe('pass');
+    expect(oauth?.mcpjamExitCode).toBe(3);
+    expect(oauth?.reportData?.outcome).toBe('incomplete');
   });
 
   it('a launch failure fails that suite by name without aborting the rest', async () => {
@@ -265,9 +341,9 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
   });
 
   it('an unparseable capture fails the seed run with the syntax cause and stderr diagnostic', async () => {
-    // exitCode 1 is the vendor's verdict-neutral normal: the run reaches the
-    // parse boundary. An exit OUTSIDE {0, 1} now fails earlier as
-    // operational-exit — that path has its own test in the verdict describe.
+    // exitCode 1 is a vendor verdict code: the run reaches the parse
+    // boundary. Any other exit but an incomplete run's 3 fails earlier as
+    // operational-exit — that path has its own tests in the verdict describe.
     const io = fakeIo({
       runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: 'not json', stderr: 'boom detail' }) },
     });
@@ -277,6 +353,23 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('was not JSON');
     expect(reasonsOf(protocol)).toContain('mcpjam stderr: boom detail');
+  });
+
+  it('an incomplete run that exits 3 is captured and passes the seed', async () => {
+    const incomplete = JSON.stringify({
+      ...parseReport(OAUTH_RAW),
+      outcome: 'incomplete',
+      incompleteReason: '2 of 4 selected check(s) could not run',
+    });
+    const io = fakeIo({
+      runResults: { [OAUTH]: ok({ exitCode: 3, stdout: incomplete, stderr: '' }) },
+    });
+    const { report, exitCode } = await runMcpConformance(io, seedInput);
+    expect(exitCode).toBe(0);
+    const oauth = outcomeOf(report, OAUTH);
+    expect(oauth?.verdict).toBe('pass');
+    expect(oauth?.reportData?.outcome).toBe('incomplete');
+    expect(io.retained.get(OAUTH)).toBe(incomplete);
   });
 
   it('a retention failure fails the seed run — capture IS the operation', async () => {
@@ -486,7 +579,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
       incompleteReason: '2 of 4 selected check(s) could not run',
     });
     const io = fakeIo({
-      runResults: { [OAUTH]: ok({ exitCode: 1, stdout: incomplete, stderr: '' }) },
+      runResults: { [OAUTH]: ok({ exitCode: 3, stdout: incomplete, stderr: '' }) },
     });
     const { report } = await runMcpConformance(io, verdictInput);
     const oauth = outcomeOf(report, OAUTH);
