@@ -8,7 +8,7 @@ import {
   loadFixture,
   loadFixtureRaw,
   parseReport,
-  rawWithTopLevel,
+  reparse,
 } from './test-helpers/fixture-loader.js';
 import { requireDefined } from './test-helpers/guards.js';
 
@@ -243,11 +243,12 @@ describe('compareRunToBaseline — the vendor outcome is pinned, never the verdi
 
   /** The oauth capture with its failing first step passed: no failures, unrun checks remain. */
   function incompleteOauthRun(): McpjamReport {
-    const raw = rawWithTopLevel(oauthRaw, {
+    const incomplete = reparse({
+      ...parseReport(oauthRaw),
       outcome: 'incomplete',
       incompleteReason: 'checks could not run',
     });
-    return withCase(parseReport(raw), 'request_without_token', { status: 'passed' });
+    return withCase(incomplete, 'request_without_token', { status: 'passed' });
   }
 
   it('an unexpected incomplete outcome fails as outcome-mismatch even when every check matches', () => {
@@ -269,7 +270,7 @@ describe('compareRunToBaseline — the vendor outcome is pinned, never the verdi
   });
 
   it('a report without an outcome field is judged by the vendor rule: not passed reads as failed', () => {
-    const report = parseReport(rawWithTopLevel(oauthRaw, { outcome: undefined }));
+    const report = reparse({ ...parseReport(oauthRaw), outcome: undefined });
     const outcome = compareRunToBaseline(report, oauthBaseline);
     expect(outcome.divergences).toEqual([]);
     expect(outcome.verdict).toBe('pass');
@@ -283,9 +284,7 @@ describe('compareRunToBaseline — the conformance profile is pinned where one e
 
   it('a different profile version is a profile-mismatch that says to re-seed', () => {
     const profile = requireDefined(report.profile, 'fixture profile');
-    const moved = parseReport(
-      rawWithTopLevel(protocolRaw, { profile: { ...profile, profileVersion: '2027-01-01.1' } }),
-    );
+    const moved = reparse({ ...report, profile: { ...profile, profileVersion: '2027-01-01.1' } });
     const outcome = compareRunToBaseline(moved, baseline);
     expect(outcome.verdict).toBe('fail');
     expect(outcome.divergences).toEqual([expect.objectContaining({ kind: 'profile-mismatch' })]);
@@ -308,10 +307,7 @@ describe('compareRunToBaseline — the conformance profile is pinned where one e
   });
 
   it('a profile vanishing from a suite whose baseline pins one is a profile-mismatch', () => {
-    const outcome = compareRunToBaseline(
-      parseReport(rawWithTopLevel(protocolRaw, { profile: undefined })),
-      baseline,
-    );
+    const outcome = compareRunToBaseline(reparse({ ...report, profile: undefined }), baseline);
     expect(outcome.divergences).toEqual([expect.objectContaining({ kind: 'profile-mismatch' })]);
   });
 });

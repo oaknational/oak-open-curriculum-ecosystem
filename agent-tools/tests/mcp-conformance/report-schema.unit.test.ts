@@ -6,24 +6,26 @@ import {
   loadFixture,
   loadFixtureRaw,
   parseReport,
-  rawWithTopLevel,
+  reparse,
 } from './test-helpers/fixture-loader.js';
 
 const PROTOCOL_RAW = loadFixtureRaw('protocol-closed-port-7.2.0-2026-12-13.json');
 const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
 
-function refused(raw: string): boolean {
-  return !mcpjamReportSchema.safeParse(JSON.parse(raw)).success;
+const PROTOCOL = parseReport(PROTOCOL_RAW);
+
+function refused(value: unknown): boolean {
+  return !mcpjamReportSchema.safeParse(value).success;
 }
 
-/** Patch the first case of the first group of a raw report. */
-function rawWithFirstCase<P>(raw: string, patch: P): string {
-  const report = parseReport(raw);
-  const group = requireDefined(report.groups[0], 'first group');
+/** The protocol report with one field set on its first case. */
+function withFirstCaseField(key: string, value: string) {
+  const group = requireDefined(PROTOCOL.groups[0], 'first group');
   const first = requireDefined(group.cases[0], 'first case');
-  return rawWithTopLevel(raw, {
-    groups: [{ ...group, cases: [Object.assign({}, first, patch), ...group.cases.slice(1)] }],
-  });
+  return {
+    ...PROTOCOL,
+    groups: [{ ...group, cases: [{ ...first, [key]: value }, ...group.cases.slice(1)] }],
+  };
 }
 
 describe('the json-summary report schema admits every field mcpjam 7.2.0 writes', () => {
@@ -55,40 +57,37 @@ describe('the json-summary report schema admits every field mcpjam 7.2.0 writes'
   });
 
   it('an incomplete report with its reason parses', () => {
-    const raw = rawWithTopLevel(OAUTH_RAW, {
+    const report = reparse({
+      ...parseReport(OAUTH_RAW),
       outcome: 'incomplete',
       incompleteReason: '2 of 4 selected check(s) could not run',
     });
-    expect(parseReport(raw).incompleteReason).toContain('could not run');
+    expect(report.incompleteReason).toContain('could not run');
   });
 });
 
 describe('the json-summary report schema stays strict: an unnamed field is refused', () => {
   it('a report-level field the schema does not name is refused', () => {
-    expect(refused(rawWithTopLevel(PROTOCOL_RAW, { verdictHint: 'green' }))).toBe(true);
+    expect(refused({ ...PROTOCOL, verdictHint: 'green' })).toBe(true);
   });
 
   it('a case-level field the schema does not name is refused', () => {
-    expect(refused(rawWithFirstCase(PROTOCOL_RAW, { severity: 'high' }))).toBe(true);
+    expect(refused(withFirstCaseField('severity', 'high'))).toBe(true);
   });
 
   it('a score field the schema does not name is refused', () => {
-    const report = parseReport(PROTOCOL_RAW);
-    const raw = rawWithTopLevel(PROTOCOL_RAW, { score: { ...report.score, bonus: 1 } });
-    expect(refused(raw)).toBe(true);
+    expect(refused({ ...PROTOCOL, score: { ...PROTOCOL.score, bonus: 1 } })).toBe(true);
   });
 
   it('a profile field the schema does not name is refused', () => {
-    const report = parseReport(PROTOCOL_RAW);
-    const raw = rawWithTopLevel(PROTOCOL_RAW, { profile: { ...report.profile, channel: 'beta' } });
-    expect(refused(raw)).toBe(true);
+    expect(refused({ ...PROTOCOL, profile: { ...PROTOCOL.profile, channel: 'beta' } })).toBe(true);
   });
 
   it('an outcome outside passed, failed and incomplete is refused', () => {
-    expect(refused(rawWithTopLevel(PROTOCOL_RAW, { outcome: 'partial' }))).toBe(true);
+    expect(refused({ ...PROTOCOL, outcome: 'partial' })).toBe(true);
   });
 
   it('a skip reason outside not-applicable and could-not-run is refused', () => {
-    expect(refused(rawWithFirstCase(PROTOCOL_RAW, { skipReason: 'deferred' }))).toBe(true);
+    expect(refused(withFirstCaseField('skipReason', 'deferred'))).toBe(true);
   });
 });

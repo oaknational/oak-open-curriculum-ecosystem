@@ -55,20 +55,15 @@ export function rawWithSchemaVersion(raw: string, version: number): string {
 }
 
 /**
- * Re-serialise a raw fixture with top-level fields patched (a field patched
- * to `undefined` is dropped by serialisation): the boundary schema is
- * exercised on the vendor's own bytes plus one named change, never on a
- * hand-built twin of the report.
+ * Re-validate a report value built in a test from a parsed fixture plus one
+ * named change: the boundary schema is exercised on the vendor's own data,
+ * never on a hand-built twin of the report.
  */
-export function rawWithTopLevel<P>(raw: string, patch: P): string {
-  const doc: unknown = JSON.parse(raw);
-  if (!isJsonObject(doc)) {
-    throw new Error('rawWithTopLevel: fixture root is not a JSON object');
-  }
-  return JSON.stringify(Object.assign({}, doc, patch));
+export function reparse(value: unknown): McpjamReport {
+  return mcpjamReportSchema.parse(value);
 }
 
-/** Parse a raw (possibly patched) fixture through the strict report schema. */
+/** Parse a raw fixture through the strict report schema. */
 export function parseReport(raw: string): McpjamReport {
   return mcpjamReportSchema.parse(JSON.parse(raw));
 }
