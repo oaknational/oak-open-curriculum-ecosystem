@@ -1663,3 +1663,24 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 - **Claim-before-check, the seat's own correction.** This pass corrected the merge-bot pages'
   `mint-token --help` claim and wrote `merge-bot help` in its place without running it; that
   command exits 1, and an independent read of the diff found it. One instance on this pass.
+
+## 2026-12-13 — an implementer lane: two October reports removed (`docs/retire-alignment-reports`)
+
+- **Removed: `practice-system-review-2026-10.md` and
+  `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`**, under
+  `.agent/reports/agentic-engineering/`. Their framing does not describe this repository, and the
+  work they record has ended. Each statement in them that stays true already had a home before the
+  removal: PDR-143 and `practice.md` (the five layers), the `plan` readiness reference (twice the
+  guide), `pr-lifecycle` triage (cure the class), `lint-after-edit` (render the comms model before
+  a push), `shell-and-tooling-gotchas.md` (the tracked-tree check), the fleet-design rule (the
+  fan-out brief) and the `cricket` skill (the sketch read by two Crickets). The owner's verbatim
+  words of 2026-10-04 on the six placements had no other home and go into PDR-143's amendment entry.
+- **A phrase search missed a pointer that wrapped across lines.** PDR-143's status line names "the
+  review that / is its evidence" over a line break; `git grep` for the report's name found two
+  pointers in that record and the third came from reading the record whole. One instance.
+- **The scratchpad is shared with the session that started the lane.** A `commit.log` under the
+  same scratch path held another worktree's commit output when this lane's chained `git add`
+  failed and its commit never ran. Lane files go in a folder named for the lane. One instance.
+- **`git add` refuses a path already removed by `git rm`**, so a chain that adds every pathspec
+  stops before the commit. Add only the modified paths; name the deleted ones in the commit's
+  pathspec. One instance.
