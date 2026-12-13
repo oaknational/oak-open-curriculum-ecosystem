@@ -200,7 +200,10 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
 
 **A fold that cuts no successor.** Where the owner's word is that no successor is cut, step 9
 ends at the folded branch's merge proof and deletion: no name is minted, no branch is cut and
-no draft opens. Step 10 keeps one act, the fold entry. It is a dated block under Next Safe Steps
+no draft opens. The cut is what moves a checkout off the folded branch, and git refuses to
+delete a branch still checked out, so the checkout that holds it detaches first, at the tip
+step 9 resolves (`git switch --detach "$BASE"`, with `FOLDED` and `BASE` read as there); the
+detach carries uncommitted files across as the cut does, and refuses rather than overwrite one. Step 10 keeps one act, the fold entry. It is a dated block under Next Safe Steps
 in `repo-continuity.md`, saying that no successor is cut and on whose word. It is committed on
 the folding branch before the ready-mark, because no successor exists to carry it, and that
 block is the fold entry. The fold clock is read without `--successor`. Until a coordination
