@@ -1,3 +1,11 @@
+## [1.210.11](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.10...v1.210.11) (2026-12-13)
+
+
+### Bug Fixes
+
+* **practice:** detach before deleting a folded branch with no successor ([afa84e5](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/afa84e5a11933191894ae69df3286d00222811e2))
+* **practice:** keep the checkpoint skill's body within its limit ([05f6c72](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/05f6c7243766baeaca36328aab3a53b00b3fb976))
+
 ## [1.210.10](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.9...v1.210.10) (2026-12-13)
 
 ## [1.210.9](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.8...v1.210.9) (2026-12-12)
