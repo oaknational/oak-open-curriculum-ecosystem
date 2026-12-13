@@ -61,10 +61,22 @@ The pieces, each with the route by which it lands:
      and owed (47), which the retrospective of 2026-09-30 names as where a lesson is most
      likely dropped.
    - It body-reads the 18 heartbeat-end events and a sample of the other heartbeats.
-   - It reads three to five handoff records by hand; their disposition is a question to the
-     owner.
-   - Then step 3a's gates and the move by hand (`comms-archive-move` moves only heartbeats
-     until MCP-185). Open.
+   - Handoff records: the owner chose, after seven were read, to read the other seven written
+     after that consolidation's indexes; its indexes count as the sweep of the 202 they list.
+   - Done, 2026-12-13. The 405 were read; the homed rows, the 51 owed rows, the heartbeats and
+     all 14 newer handoff records were read. Two of the owner's rulings had no home: the one on
+     naming in ADRs (queued under piece 6) and that of 2026-11-16 on the mcpjam CLI, "a cli tool,
+     not a dev dependency or prod dependency … please use latest", which is a code change and
+     went to the Coordinator. Heartbeat aggregate: 3,399 lifecycle events, all heartbeats, 487
+     distinct cycle texts; the 18 heartbeat-end events, the 10 longest and a sample of 25 were
+     body-read, and they carry lane state only.
+   - Gates: the provenance check, run over the earlier checkout's events with this branch's
+     permanent docs and digest, found 35 cited events uncovered (23 already archived by earlier
+     passes); the digest now covers all 35, and the check reads 0 violations before and after the
+     move. The earlier checkout's comms are swept through 2026-12-03T18:44:17.986Z, its last
+     event: all 5,525 live events moved by hand to its archive on 2026-12-13 (archive 21,105),
+     with no claim or watcher live there; the file list is kept outside the repository for the
+     reverse move.
 5. **The rotation of the field notes.** This is the last piece, made only once piece 1 is done.
    The archive is byte-identical, and the Coordinator is told its path, because two of his
    lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. Open.
@@ -89,6 +101,12 @@ The pieces, each with the route by which it lands:
      not be in an ADR" (held until now only in a thread record and a handoff record).
    Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
    plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
+7. **The Coordinator's Capability Foundations items** (Hedgehog seeks Catacomb, 28a23a, by
+   message on 2026-12-13): the builder report of pull request 1234 with four field notes, a
+   Cricket suite of eight legs on the Coordinator's plan, three of the seat's own corrections
+   with the owner's words and their times, and a review-cost and a skill-use reading. They go
+   into the field notes before the rotation, each as a lesson about the Practice and none of the
+   design in the owner's words; those that meet the bar are homed in this pass. Open.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
