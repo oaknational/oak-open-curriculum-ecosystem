@@ -248,7 +248,11 @@ The pieces, each with the route by which it lands:
    of 6. A keep means no regression on the existing cases: none of them is aimed at a passage
    this slice changed. Owed, not started: cases written for the changed passages, which run on
    the earlier text first; `checkpoint` case-01, which its without-arm passes 3 of 3, so it
-   does not tell the skill apart; and the second run for the skills the next slice changes.
+   does not tell the skill apart; the second run for the skills the next slice changes; and
+   `pr-lifecycle` case-02, whose expected outcome opens the pull request after the push, which
+   conflicts with `phase-7-merge-ready.md` ("a pushed branch with no PR is unfinished work"):
+   two answers of this run (with-arm runs 1 and 3) opened a draft first by that rule and were
+   failed on the expected outcome.
 9. **The graduate steps the first plan did not name**, found by reading the skill and
    `until-done.md` whole on 2026-12-13: step 3's sweep of the ephemeral surfaces beyond the
    memory stores (entry points, the period's thread records and plans), step 4's experience
@@ -324,7 +328,8 @@ The pieces, each with the route by which it lands:
    of #1236, with six rows marked "not found" where no source was found. The pull request was
    marked ready at `115a1863e`. The one mandatory review is Copilot's of `76c9f079b`; no
    further review is requested without a stated reason (`phase-2-description.md`). The evals
-   (piece 8) ran and their result is in the body. Open: the merge once green and clean.
+   (piece 8) ran and their result is in the body. #1236 merged on 2026-12-13 at 13:15:15Z, as
+   `946e13acc`.
 11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
    evals run (piece 8); `7e5fad14a`, a wording correction to one frictions-register entry,
    stands. The pass is merged in slices: #1236 merges once green and clean, and the rest of
@@ -341,13 +346,11 @@ The pieces, each with the route by which it lands:
    Pickup, 2026-12-13 at 10:39:02Z: an Opus implementer subagent of the Coordinator took this
    worktree and branch. Its shell carries the Coordinator's session id, so OCE's identity tool
    derives Hedgehog seeks Catacomb (28a23a) for it, and PDR-027's subagent clause makes its
-   collaboration writes the parent's. It continues claim `e7cbf77e`, adopted under that
+   collaboration writes the parent's. It continued claim `e7cbf77e`, adopted under that
    identity by `claims adopt` (`start-right` closeout: an open pull request's claim stays
-   active until it merges). It ran the evals and recorded them, and stopped at a pause point
-   at the Coordinator's word; the next step is the merge of
-   #1236 through merge-bot once green and clean on the head that carries this entry, and the
-   claim closes at that merge. The worktree and branch stay until then: the untracked working
-   table in it is kept, and a copy is held outside the repository.
+   active until it merges). It ran the evals and recorded them, carried #1236 through
+   merge-bot to its merge at 13:15:15Z, and closed claim `e7cbf77e` at 13:15:49Z. A copy of
+   the untracked working table of its worktree is held outside the repository.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
