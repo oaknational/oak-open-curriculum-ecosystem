@@ -431,7 +431,7 @@ a dated supersession note in
   event 9a2943d9)** — `worktree-residency.md`'s Claude Code
   version-and-date probe evidence (2.1.206 to 2.1.263) moves into a dated
   reference record under this node's freshness metadata, leaving the rule
-  naming behaviours, not versions, in both estates.
+  naming behaviours, not versions.
 
 ## Out of scope
 

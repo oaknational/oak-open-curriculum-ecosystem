@@ -356,9 +356,6 @@ Each slice is one story, within the default round budget.
      It also has the seat read the companion's status at start.
    - A sender clause: a routing meant to wake a Codex seat goes by `comms direct`.
 
-   Citizenship text is shared Practice text, so this slice's doctrine lands as the same bytes in
-   the second estate, carried as an exchange row.
-
 ## Out of scope
 
 - The pinned native extension and its broker and canary apparatus. The owner ruled it out on
@@ -404,8 +401,7 @@ Each slice is one story, within the default round budget.
   seat's app-server was spawned by a `codex` TUI in an editor's integrated terminal. Todo 1 and
   the acceptance criterion now name the Codex CLI only: the TUI in a terminal, in the mode seats
   run it with the managed app-server it spawns, and `codex exec`. The desktop legs are out of
-  scope and are not run. This is shared citizenship text, so the same bytes are owed to the
-  second estate as an exchange row.
+  scope and are not run.
 - **2026-09-25, slice 2's pre-execution review** (code-expert, then Swallow holds Drift, 516619,
   reading the codex-cli 0.157.0 source), sent to the Director as `dbb48c46` and absorbed at
   15:58:13Z. The Director asked the owner.

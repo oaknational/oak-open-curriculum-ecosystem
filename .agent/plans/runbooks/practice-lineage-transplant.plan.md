@@ -21,17 +21,14 @@ last_updated: 2026-09-27
 
 # Practice lineage transplant
 
-Brought from the second estate through the two-way exchange (register row J11). The second
-estate wrote it from the first instance, this estate's Practice into the second estate on
-2026-09-12, and ratified it there the same day. It was born `sketch` here. The review of this
-copy found fourteen cures, both copies carry them, and the owner ratified the two copies together
-on 2026-09-27 ("Ratify both", answer 10 to the Director's card; recorded verbatim on this estate
-in `.agent/memory/active/field-notes.md`, the block "The owner's thirteen answers of 09:1xZ, recorded
-on the lineage for the runbook stamps", commit 98796ef88). The same day, the review of this
-copy's convergence found the rollback unsafe for a path's type and mode; its cure, a procedure
-change, returned both copies to `sketch` until the owner ratifies again. The next instance, in
-either estate, tests every step and fills the timing table; a step that fails there returns this
-runbook to sketch for re-ratification. PDR-005 covers transplantation into a Practice-free
+It was born `sketch` here on 2026-09-26. Its review found fourteen cures, and the owner ratified
+it on 2026-09-27 (answer 10 to the Director's card; recorded verbatim in
+`.agent/memory/active/field-notes.md`, the block "The owner's thirteen answers of 09:1xZ, recorded
+on the lineage for the runbook stamps", commit 98796ef88). The same day, the review of its
+convergence found the rollback unsafe for a path's type and mode; its cure, a procedure change,
+returned it to `sketch` until the owner ratifies again. The next instance tests every step and
+fills the timing table; a step that fails there returns this runbook to sketch for
+re-ratification. PDR-005 covers transplantation into a Practice-free
 repository. This runbook covers the other case: the destination already has a Practice, an older
 generation of the same lineage plus its own local divergence.
 
@@ -44,7 +41,7 @@ when its owner decides the delta is worth the rulings it will cost.
 ## User groups and value
 
 - **The owner** rules once per genuinely host-specific question and never
-  again on a question instance 1 already settled.
+  again on a question an earlier run already settled.
 - **The transplanting seat** runs instruments instead of writing them, and
   spends its judgement only on the paths the classification marks as
   contested.
@@ -92,7 +89,7 @@ Each item is checkable; the check is named.
    transplanting checkout with the host checkout's path as its argument.
    Check: each is a `package.json` script that runs. A transplant that
    starts without them writes them first and lands them before anything
-   else (instance 1 lost two generators to context end).
+   else (an earlier run lost two generators to context end).
 6. **The instance inputs are readable**:
    `.agent/reports/practice-transplant/inputs/` (rules verdicts, drop list
    by subject class, script keep/retire, record-number-to-home map,
@@ -117,8 +114,8 @@ taking one word, declines by item number.
    (new upstream: subject to the drop verdicts); **ours-only** (host-local:
    keep, untouched); **both-changed** (judgement); **upstream-deleted**
    (drop unless the host changed it). The output is the manifest's RED
-   rows (PDR-005 phase 1). Content-novelty scoring (the 8-gram set
-   difference of instance 1) is the fallback when the host reformatted files
+   rows (PDR-005 phase 1). Content-novelty scoring (an 8-gram set
+   difference) is the fallback when the host reformatted files
    en masse and byte comparison over-reports change.
 3. **Name the preserve set** (`agent`, then `owner-held`). From ours-only
    and both-changed: host rules, host skills, host PDRs, host templates,
@@ -136,8 +133,8 @@ taking one word, declines by item number.
    the statusline mark. One list, one word.
 5. **Apply the mechanical set** (`agent`). First converge the host's script
    names on the lineage's as practised, read from the lineage's root
-   `package.json` at the pin rather than from its naming record (instance 1
-   found the record and the scripts disagreed), and surface the choice as one
+   `package.json` at the pin rather than from its naming record (an earlier
+   run found the record and the scripts disagreed), and surface the choice as one
    ruling. Every caller of a renamed script (hooks, gates, CI, skills,
    adapters) moves in the same change (`replace-dont-bridge`); never keep
    both conventions side by side, because every transplanted skill cites
@@ -208,7 +205,7 @@ taking one word, declines by item number.
     cohesion is reference-direction green plus the directives read against
     the retained ADRs; manifest-closure is no row in an unknown state.
     The completeness audit's frame is a definition of the Practice by
-    function (the second estate's names nine): the audit closes when every
+    function: the audit closes when every
     function's row reads present with a cited proof, and the closure record
     names the pull request that closed each residue row.
 
@@ -258,9 +255,8 @@ sequence in order. Records written in step 12 are never rolled back.
 
 ## Measured per instance
 
-Agent time with instruments, one column per instance. The first instance's measurements are the
-second estate's record, kept on its copy of this runbook. This estate's column is empty until
-the next instance runs here.
+Agent time with instruments, one column per instance. The column is empty until the next
+instance runs here.
 
 | Step                              | Next instance |
 | --------------------------------- | ------------- |

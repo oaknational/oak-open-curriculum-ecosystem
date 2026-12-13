@@ -45,8 +45,8 @@ Each moves onto the shared module, and its private copy is deleted in the same c
 
 ## Out of scope
 
-New gates. The cited-path and cited-script validators from the second estate's J2 build on the
-shared module when they land, and add no copy of their own.
+New gates. The cited-path and cited-script validators build on the shared module when they land,
+and add no copy of their own.
 
 ## Todos
 
