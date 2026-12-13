@@ -729,8 +729,7 @@ delegation of implementation is the consequence of that purpose, not a
 separate preference. A Director that executes spends the continuity it exists
 to hold; a Director that shares strategic decisions and routes the rest keeps
 the team cohesive while seats rotate. Recorded by the third dedicated
-consolidation from the comms stream of that day; the same bytes are carried to
-the sibling estate at its stage of the pass.
+consolidation from the comms stream of that day.
 
 ## Amendment (2026-08-07) — Detecting productive-looking rabbit holes (Director craft)
 
@@ -881,7 +880,7 @@ acknowledgement a route asks for, and nothing else.
 ## Amendment (2026-10-01) — Two Director rulings of 2026-09-07, recorded with their decider
 
 Both rulings below were made by the Director seat of 2026-09-07 and relayed through OCE's comms
-stream (events 56ff8be5, dc3df033 and 2d3aef84, read 2026-09-30 by the two-estate consolidation).
+stream (events 56ff8be5, dc3df033 and 2d3aef84, read 2026-09-30 by that day's consolidation).
 They are recorded here in the Director's voice, dated, as one instance each; the owner overrules at
 will. This record is Proposed, so the recording asks no card (owner's reading of 2026-10-01: only
 owner-ratified text changes on the owner's word).

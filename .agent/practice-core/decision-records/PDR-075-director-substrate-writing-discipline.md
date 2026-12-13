@@ -42,7 +42,7 @@ below, agents cited PDR-075 as Candidate doctrine with useful evidence; from
 that review they cite it as Proposed.
 
 **2026-10-01 — Proposed.** Decided at this record's slow-lane review
-(PDR-130) by the curating seat of the second two-estate consolidation. The
+(PDR-130) by the curating seat of that day's consolidation. The
 trigger below asks for worked instances in sessions distinct from 2026-05-23:
 one (its "fourth") moves the record to Proposed, a second (its "fifth") to
 Accepted. The instances headed sixth and seventh under §Worked Instances are
@@ -58,7 +58,7 @@ discipline held, and an event of another class carries none. Both new
 instances show emission. The
 fifth instance says ratification hinges on a successor's bootstrap from the
 stream alone being repeatable, and none has been recorded since 2026-05-23 (a
-search of both estates' comms stores at this review found none). The record
+search of the comms store at this review found none). The record
 therefore moves to Proposed and no further: Accepted waits for a recorded
 successor bootstrap or the owner's ratification. Prediction (PDR-130): a
 Director's successor finds the window's rulings on the stream without opening

@@ -491,10 +491,8 @@ A review of the corpus-analysis adapters found the thin-wrapper rule
 silent on two cases: a role with no file access, and a role whose
 bounded turns belong to its task. A pointer to its template is an
 instruction the first cannot follow and the second would spend its
-turns on, so both estates' adapters for those roles already carried
-the prompt inline: one set generated, one
-kept by hand under a "keep both in sync" note. The inline-prompt role
-above, joint set K2, is signed by both estates' exchange seats. It names the
+turns on, so the adapters for those roles already carried the prompt
+inline. The inline-prompt role above names the
 case and keeps the canonical-first decision: the template stays the
 prompt's one home, and a check (a generator, or a comparison of each
 hand-kept copy with its template) keeps every copy true.

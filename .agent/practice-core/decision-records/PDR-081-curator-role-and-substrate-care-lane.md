@@ -38,7 +38,7 @@ operationalises).
   references the superseded surface and aligns to a commit-plus-broadcast record on next
   use). If pass-coverage tracking ever
   proves needed in use, it is a substrate state/fitness concern, not a disposition ledger.
-- **2026-10-02** (two-estate consolidation): the body is made to agree with the amendment
+- **2026-10-02** (consolidation): the body is made to agree with the amendment
   above. Rationale, Cascade, Consequences, Forbids and Falsifiability still described the
   superseded per-pass log as live; they now state the operative record, the commit plus the
   homed substance. No decision changes.
