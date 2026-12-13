@@ -15,7 +15,11 @@ import {
 import { composeSuiteArgs, planRuns, runName } from '../../../src/mcp-conformance/runner.js';
 import { type Baseline } from '../../../src/mcp-conformance/baseline-schema.js';
 import { type ServerVersionRead } from '../../../src/mcp-conformance/server-version.js';
-import { type ConformanceRunName, type SuiteOutcome } from '../../../src/mcp-conformance/types.js';
+import {
+  type ConformanceRunName,
+  type ConformanceSuite,
+  type SuiteOutcome,
+} from '../../../src/mcp-conformance/types.js';
 import { loadBaseline, loadFixtureRaw } from './fixture-loader.js';
 
 export const LATEST_RAW = loadFixtureRaw('protocol-2026-07-28-closed-port-7.2.0-2026-12-13.json');
@@ -42,7 +46,14 @@ export const OAUTH_LATEST_RAW = OAUTH_RAW.replaceAll('2025-11-25', '2026-07-28')
  */
 export const OAUTH_CLIENT_ID = 'test-preregistered-client';
 
-/** The unattended plan's four runs, by name. */
+/**
+ * A headless plan with the oauth suite asked for (`--suite protocol` and
+ * `--suite oauth`): the four runs the fake answers. The default unattended
+ * plan is the protocol suite alone.
+ */
+export const PROTOCOL_AND_OAUTH: readonly ConformanceSuite[] = ['protocol', 'oauth'];
+
+/** The four headless runs, by name. */
 export const LATEST = 'protocol-2026-07-28' satisfies ConformanceRunName;
 export const PROTOCOL = 'protocol-2025-11-25' satisfies ConformanceRunName;
 export const OAUTH_LATEST = 'oauth-2026-07-28' satisfies ConformanceRunName;

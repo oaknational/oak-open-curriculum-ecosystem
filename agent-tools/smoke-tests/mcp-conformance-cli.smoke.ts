@@ -11,8 +11,8 @@
  * binary rather than an omission: every non-`--help` invocation runs
  * conformance suites against a live MCP target, and testing-strategy forbids
  * network in gated tests. The real happy path is exercised end-to-end by the
- * scheduled `mcp-conformance-unattended` workflow against the deployed alpha
- * on every run, which is where a happy-path regression surfaces. Recorded
+ * `mcp-conformance-unattended` workflow, dispatched by hand, against the
+ * production server, which is where a happy-path regression surfaces. Recorded
  * rather than silently skipped, so the gap is a stated decision with a named
  * home.
  *

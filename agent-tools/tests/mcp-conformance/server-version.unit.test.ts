@@ -6,7 +6,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { runMcpConformance } from '../../src/mcp-conformance/report.js';
-import { UNATTENDED_SUITES } from '../../src/mcp-conformance/runner.js';
 import {
   readServerVersion,
   serverVersionFromResponse,
@@ -22,6 +21,7 @@ import {
   TARGET,
   UNATTENDED_BASELINES,
   OAUTH_CLIENT_ID,
+  PROTOCOL_AND_OAUTH,
 } from './test-helpers/conformance-fakes.js';
 
 describe('serverVersionFromResponse', () => {
@@ -83,7 +83,7 @@ describe('runMcpConformance — the server version', () => {
     operation: 'verdict' as const,
     mode: 'unattended' as const,
     oauthClientId: OAUTH_CLIENT_ID,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: UNATTENDED_BASELINES,
   };
   const seedInput = { ...verdictInput, operation: 'seed' as const, baselines: {} };

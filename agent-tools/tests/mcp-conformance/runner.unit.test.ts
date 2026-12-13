@@ -5,10 +5,19 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { composeSuiteArgs, planRuns } from '../../src/mcp-conformance/runner.js';
+import { composeSuiteArgs, planRuns, UNATTENDED_SUITES } from '../../src/mcp-conformance/runner.js';
 
 /** The closed localhost port the fixtures were captured against. */
 const TARGET = 'http://127.0.0.1:9/mcp';
+
+describe('the default unattended plan', () => {
+  it('is the protocol suite at both revisions and nothing else', () => {
+    expect(planRuns(UNATTENDED_SUITES)).toEqual([
+      { suite: 'protocol', protocolVersion: '2026-07-28' },
+      { suite: 'protocol', protocolVersion: '2025-11-25' },
+    ]);
+  });
+});
 
 describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
   it('the protocol suite is planned once at each of the latest two MCP protocol revisions', () => {

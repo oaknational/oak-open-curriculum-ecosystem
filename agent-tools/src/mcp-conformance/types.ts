@@ -74,7 +74,7 @@ export interface ConformanceRun {
  */
 export type ConformanceRunName = ConformanceSuite | `${ConformanceSuite}-${McpProtocolVersion}`;
 
-/** Run mode: unattended (headless, no credentials) or attended/credentialed. */
+/** Run mode: unattended (headless, no credentials; protocol by default) or attended. */
 export const conformanceModeSchema = z.enum(['unattended', 'attended']);
 export type ConformanceMode = z.infer<typeof conformanceModeSchema>;
 

@@ -87,7 +87,8 @@ function validateOauthClientIdUsage(state: CliState): string | undefined {
   if (state.drive || !state.unattended) {
     return '--oauth-client-id is used only by --unattended oauth runs (attended oauth registers a dynamic client) — drop the flag';
   }
-  if (state.suites.length > 0 && !state.suites.includes('oauth')) {
+  // The default unattended plan runs no oauth, so the flag needs --suite oauth.
+  if (!state.suites.includes('oauth')) {
     return '--oauth-client-id is used only by the oauth suite — drop the flag, or include --suite oauth';
   }
   return undefined;

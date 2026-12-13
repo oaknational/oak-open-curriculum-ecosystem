@@ -1,9 +1,9 @@
 name: MCP conformance (unattended)
 
 # MCP-189: the unattended MCPJam conformance subset against the deployed
-# production endpoint — the headless, credential-free plan (the protocol
-# suite and the oauth suite with a pre-registered public client, each at
-# MCP 2026-07-28 and 2025-11-25), verdicted BY NAME against the committed
+# production endpoint — the headless, credential-free plan (one version
+# read, then the protocol suite at MCP 2026-07-28 and 2025-11-25), verdicted
+# BY NAME against the committed
 # baselines in agent-tools/src/mcp-conformance/baselines/. A new or
 # vanished check or skip fails this job loudly; adjudicate and re-seed the
 # baseline deliberately, never by refreshing it to whatever the run said.
@@ -17,16 +17,6 @@ name: MCP conformance (unattended)
 # - Triggers stay workflow_dispatch only. NEVER add pull_request: fork PRs
 #   would run modified suite code against the production endpoint. There is
 #   no schedule: trigger; adding one is the owner's decision.
-# - The unattended oauth runs register no OAuth client. They use the
-#   pre-registered public client named by the repository variable
-#   MCP_CONFORMANCE_OAUTH_CLIENT_ID: a public client id, not a secret. The
-#   runner passes it to the vendor and replaces it with <oauth-client-id> in
-#   everything the vendor returns, so the raw reports, summary.json, the
-#   annotations and the job log's runner output do not hold it. The MCP
-#   server's own part of the
-#   OAuth flow is the 401 challenge and the protected-resource metadata; the
-#   authorisation-server metadata, registration and sign-in belong to the
-#   identity provider.
 # - Raw report content is live-network-derived UNTRUSTED data: never
 #   interpolate it into run steps or step summaries via expression syntax;
 #   parse from file. Artifact names are fixed, never content-derived.
@@ -68,18 +58,11 @@ jobs:
         # end; the plain alias keeps `-s` for stdout consumers who need pure
         # JSON. This gate's verdict reads the exit code and the uploaded report
         # dir, never stdout, so it gives up nothing by being loud.
-        env:
-          OAUTH_CLIENT_ID: ${{ vars.MCP_CONFORMANCE_OAUTH_CLIENT_ID }}
-        run: |
-          if [ -z "$OAUTH_CLIENT_ID" ]; then
-            echo "::error title=MCP_CONFORMANCE_OAUTH_CLIENT_ID unset::The unattended oauth runs need the repository variable MCP_CONFORMANCE_OAUTH_CLIENT_ID, the pre-registered public OAuth client id."
-            exit 1
-          fi
-          pnpm mcp:conformance:ci \
-            --target https://mcp.thenational.academy/mcp \
-            --unattended \
-            --oauth-client-id "$OAUTH_CLIENT_ID" \
-            --report-dir tmp/mcp-conformance/ci
+        run: >-
+          pnpm mcp:conformance:ci
+          --target https://mcp.thenational.academy/mcp
+          --unattended
+          --report-dir tmp/mcp-conformance/ci
 
       # Vendor warnings ride each suite outcome as `mcpjamStderr`. Per
       # `no-warning-toleration` clause 3, a third-party warning the repo
@@ -150,8 +133,8 @@ jobs:
       # nothing: it ran AFTER the command had already written report-derived
       # content to the job log, so a credential could be published before the
       # scan blocked the artefact; and its key-shaped regexes could not see a
-      # registration body embedded as escaped text inside an `output`, `error`
-      # or stderr string, which is the most likely way one would actually
+      # credential embedded as escaped text inside an `output`, `error` or
+      # stderr string, which is the most likely way one would actually
       # arrive. A scanner that misses the realistic representation and runs
       # after the leak buys false confidence — the exact failure MCP-217 was
       # raised to avoid, applied to my own guard.

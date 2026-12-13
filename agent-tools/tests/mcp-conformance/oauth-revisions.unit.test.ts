@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest';
 
 import { REDACTED_CLIENT_ID } from '../../src/mcp-conformance/redact.js';
 import { runMcpConformance } from '../../src/mcp-conformance/report.js';
-import { UNATTENDED_SUITES } from '../../src/mcp-conformance/runner.js';
 import {
   fakeIo,
   OAUTH,
@@ -18,6 +17,7 @@ import {
   UNATTENDED_BASELINES,
   OAUTH_CLIENT_ID,
   OAUTH_RAW,
+  PROTOCOL_AND_OAUTH,
 } from './test-helpers/conformance-fakes.js';
 import { cloneBaseline, loadBaseline } from './test-helpers/fixture-loader.js';
 
@@ -27,7 +27,7 @@ describe('runMcpConformance — the oauth suite at both pinned revisions', () =>
     operation: 'verdict' as const,
     mode: 'unattended' as const,
     oauthClientId: OAUTH_CLIENT_ID,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: UNATTENDED_BASELINES,
   };
 
@@ -101,7 +101,7 @@ describe('runMcpConformance — the unattended oauth runs use a pre-registered c
     target: TARGET,
     operation: 'verdict' as const,
     mode: 'unattended' as const,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: UNATTENDED_BASELINES,
   };
 

@@ -27,8 +27,12 @@ import {
   type McpProtocolVersion,
 } from './types.js';
 
-/** The suites the unattended (headless, credential-free) plan runs. */
-export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oauth'];
+/**
+ * The suites the default unattended (headless, credential-free) plan runs:
+ * the protocol suite alone. The oauth suite runs headless only when asked
+ * for with `--suite oauth`, with a pre-registered client.
+ */
+export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol'];
 
 /**
  * The protocol revisions each suite runs at, one run per revision.
@@ -37,8 +41,9 @@ export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oaut
  *   revision and the one before it, so drift in either is caught by name.
  *   The MCP server's own part of the OAuth flow is the 401 challenge and the
  *   protected-resource metadata; the authorisation-server metadata, client
- *   registration and sign-in belong to the identity provider. Unattended
- *   OAuth runs use a pre-registered public client and register nothing.
+ *   registration and sign-in belong to the identity provider. An unattended
+ *   OAuth run, when asked for, uses a pre-registered public client and
+ *   registers nothing.
  * - Apps runs at the vendor's default negotiation, as it always has.
  */
 const SUITE_PROTOCOL_VERSIONS: Readonly<

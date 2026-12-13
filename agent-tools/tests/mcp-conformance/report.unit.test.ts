@@ -2,7 +2,6 @@ import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { runMcpConformance } from '../../src/mcp-conformance/report.js';
-import { UNATTENDED_SUITES } from '../../src/mcp-conformance/runner.js';
 import {
   fakeIo,
   LATEST,
@@ -18,6 +17,7 @@ import {
   TARGET,
   UNATTENDED_BASELINES,
   OAUTH_CLIENT_ID,
+  PROTOCOL_AND_OAUTH,
 } from './test-helpers/conformance-fakes.js';
 import { type BaselineLoadOutcome } from '../../src/mcp-conformance/io-port.js';
 import {
@@ -34,7 +34,7 @@ describe('runMcpConformance — verdict operation', () => {
     operation: 'verdict' as const,
     mode: 'unattended' as const,
     oauthClientId: OAUTH_CLIENT_ID,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: UNATTENDED_BASELINES,
   };
 
@@ -329,7 +329,7 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
     operation: 'seed' as const,
     mode: 'unattended' as const,
     oauthClientId: OAUTH_CLIENT_ID,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: {},
   };
 
@@ -400,7 +400,7 @@ describe('round-3 review cures — vendor-dispatch identity and warning preserva
     operation: 'verdict' as const,
     mode: 'unattended' as const,
     oauthClientId: OAUTH_CLIENT_ID,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: UNATTENDED_BASELINES,
   };
 
@@ -569,7 +569,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
     operation: 'verdict' as const,
     mode: 'unattended' as const,
     oauthClientId: OAUTH_CLIENT_ID,
-    suites: UNATTENDED_SUITES,
+    suites: PROTOCOL_AND_OAUTH,
     baselines: UNATTENDED_BASELINES,
   };
 
@@ -641,7 +641,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
       operation: 'seed',
       mode: 'unattended',
       oauthClientId: OAUTH_CLIENT_ID,
-      suites: UNATTENDED_SUITES,
+      suites: PROTOCOL_AND_OAUTH,
       baselines: {},
     });
     const oauth = outcomeOf(report, OAUTH);
