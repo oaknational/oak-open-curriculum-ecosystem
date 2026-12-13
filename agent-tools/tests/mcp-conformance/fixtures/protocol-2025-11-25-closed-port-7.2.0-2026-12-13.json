@@ -14,13 +14,15 @@
     "notApplicable": 31,
     "pending": 10,
     "advisories": [],
-    "advicePointsLost": 0
+    "advicePointsLost": 0,
+    "protocolVersion": "2025-11-25"
   },
   "profile": {
     "profileId": "mcp-protocol",
     "profileVersion": "2026-12-08.5",
     "manifestDigest": "e7f5184f91572b7ea13929ff85b7011e0ec6d19b1345417f03dd7793658ab739",
     "checkerVersion": "12.4.0",
+    "protocolVersion": "2025-11-25",
     "pendingCheckIds": [
       "completions-capability-declared",
       "late-cancellation-tolerated",
@@ -34,14 +36,14 @@
       "progress-token-from-active-request"
     ]
   },
-  "durationMs": 14,
+  "durationMs": 16,
   "groups": [
     {
       "id": "mcp-1",
       "title": "MCP Protocol Conformance",
       "target": "http://127.0.0.1:9/mcp",
       "passed": false,
-      "durationMs": 14,
+      "durationMs": 16,
       "summary": "0/65 checks passed, 3 failed, 31 could not run, 31 not applicable, 10 pending (unscored by profile mcp-protocol@2026-12-08.5)",
       "cases": [
         {
@@ -49,13 +51,13 @@
           "title": "Server Initialize",
           "category": "core",
           "status": "failed",
-          "durationMs": 9,
+          "durationMs": 11,
           "description": "Server responds to initialize and reports capabilities.",
-          "error": "Failed to connect to MCP server \"127.0.0.1:9\" using HTTP transports. Streamable HTTP error: Version negotiation probe failed: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
+          "error": "Failed to connect to MCP server \"127.0.0.1:9\" using HTTP transports. Streamable HTTP error: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
           "details": {
             "errorDetails": {
               "name": "Error",
-              "message": "Failed to connect to MCP server \"127.0.0.1:9\" using HTTP transports. Streamable HTTP error: Version negotiation probe failed: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
+              "message": "Failed to connect to MCP server \"127.0.0.1:9\" using HTTP transports. Streamable HTTP error: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
               "cause": {
                 "name": "Error",
                 "message": "SSE error: TypeError: fetch failed: bad port",
@@ -173,7 +175,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "The official client negotiates the modern revision and receives the server's capabilities.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "capabilities-consistent",
@@ -194,7 +196,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A server that declares tools, prompts or resources answers that list call with the list.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "messages-utf8-encoded",
@@ -488,7 +490,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "server/discover returns the supported protocol versions, capabilities, and server identity.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-result-type-present",
@@ -498,7 +500,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Every modern result carries the wire member resultType. Tool results the run already got are read too.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-result-type-known",
@@ -508,7 +510,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Every modern resultType is a value the server supports: complete or input_required, plus task when it advertises the tasks extension. Tool results the run already got are read too.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-input-required-only-on-mrtr-methods",
@@ -518,7 +520,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Only prompts/get, resources/read and tools/call are answered with input_required. Results the run already got are read too.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-no-server-requests-on-stream",
@@ -529,7 +531,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "An SSE stream answering a request carries only notifications and the final response, never a request from the server. SSE answers the run already got are read too.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-cacheable-result-hints",
@@ -539,7 +541,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Cacheable modern results carry ttlMs and cacheScope.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-protocol-version-header-mismatch",
@@ -549,7 +551,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A MCP-Protocol-Version header disagreeing with the request envelope is rejected with HTTP 400 and JSON-RPC -32020.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-method-header-mismatch",
@@ -559,7 +561,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "An Mcp-Method header disagreeing with the body method is rejected with HTTP 400 and JSON-RPC -32020.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-name-header-mismatch",
@@ -569,7 +571,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "An Mcp-Name header disagreeing with the body target is rejected with HTTP 400 and JSON-RPC -32020.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-param-header-base64-decoded",
@@ -579,7 +581,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A Base64 Mcp-Param header (=?base64?…?=) is decoded before the server compares it with the body, so a correctly encoded value is accepted.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-param-header-mismatch",
@@ -589,7 +591,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "An Mcp-Param header disagreeing with the body argument is rejected with HTTP 400 and JSON-RPC -32020.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-param-header-missing-rejected",
@@ -599,7 +601,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A tools/call whose Mcp-Param header is missing while the body has the value is rejected with HTTP 400 and JSON-RPC -32020.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-param-header-not-expected-when-absent",
@@ -610,7 +612,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "The server does not reject a tool call for omitting an Mcp-Param header when its argument is omitted or null.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-missing-method-header-rejected",
@@ -620,7 +622,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A request that omits the required Mcp-Method header is rejected with HTTP 400 and JSON-RPC -32020.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-missing-version-header-rejected",
@@ -630,7 +632,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A request with no MCP-Protocol-Version header is refused with HTTP 400 and the HeaderMismatch error (-32020), unless the server still serves clients older than 2025-06-18.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-header-names-case-insensitive",
@@ -640,7 +642,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "The SEP-2243 standard headers are accepted under any case, as RFC 9110 field names require.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-unsupported-version-error",
@@ -650,7 +652,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "An unsupported envelope protocol version is rejected with HTTP 400 and JSON-RPC -32022, whose data names the supported versions and the requested one.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-undeclared-capability-error",
@@ -660,7 +662,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A server that needs an undeclared client capability for input_required answers JSON-RPC -32021.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-input-requests-known-kinds",
@@ -670,7 +672,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Each inputRequests value in an input_required answer is an elicitation/create, sampling/createMessage or roots/list request.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-server-requests-use-mrtr",
@@ -681,7 +683,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "When a tool needs input, the server asks inside an input_required answer and never sends its own request while answering.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-input-request-keys-unique",
@@ -691,7 +693,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "When a tool needs input, each question in the server's input_required answer has its own key, never one used twice.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-cache-hint-coverage",
@@ -701,7 +703,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "All six operations the caching utility names — server/discover, tools/list, prompts/list, resources/list, resources/templates/list, resources/read — carry ttlMs and cacheScope on a complete result.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-cache-hint-values-valid",
@@ -711,7 +713,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "ttlMs is an integer >= 0 and cacheScope is exactly \"public\" or \"private\".",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-cache-scope-stable-across-pages",
@@ -721,7 +723,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Every page of a paginated list response carries the same cacheScope as the first.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-resource-read-no-empty-contents",
@@ -731,7 +733,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Reading a non-existent resource never answers with an empty contents array, which cannot be told apart from an existing but empty resource.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-removed-methods-not-found",
@@ -741,7 +743,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Methods removed by the 2026 revision answer JSON-RPC -32601 with HTTP 404.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-resource-not-found-invalid-params",
@@ -751,7 +753,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Reading an unknown resource answers with JSON-RPC error -32602.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-logs-require-log-level",
@@ -761,7 +763,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "No log notifications are emitted for a request that carried no modern log level.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-stream-notifications-relate-to-request",
@@ -771,7 +773,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "While answering a request over a stream, the server does not send notifications that belong elsewhere: a tool, prompt or resource list change, a resource update, or progress for another request.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-subscription-ack-precedes-notifications",
@@ -781,7 +783,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A subscriptions/listen stream acknowledges before it emits any notification.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-subscription-filter-and-tagging",
@@ -791,7 +793,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A subscription emits only the requested notification types and tags every message with the subscription id.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "modern-no-requests-on-listen-stream",
@@ -802,7 +804,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "A subscriptions/listen stream carries notifications and its closing result, never a request from the server.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "tools-x-mcp-header-declarations-valid",
@@ -812,7 +814,7 @@
           "skipReason": "not-applicable",
           "durationMs": 0,
           "description": "Every published tool's SEP-2243 x-mcp-header declarations satisfy the spec's constraints: statically reachable through a chain of `properties`, an RFC 9110 token name, a primitive type, and case-insensitively unique.",
-          "error": "Not applicable to the legacy era (run pinned to default)"
+          "error": "Not applicable to the legacy era (run pinned to 2025-11-25)"
         },
         {
           "id": "progress-values-increase",
@@ -867,8 +869,7 @@
           "skipReason": "could-not-run",
           "durationMs": 0,
           "description": "Every JSON-RPC message the run observed validates against the protocol revision's published JSON Schema, with responses graded against their method's result definition.",
-          "error": "Skipped because \"Server Initialize\" failed first.",
-          "details": { "details": { "blockedBy": "server-initialize" } }
+          "error": "No JSON-RPC message was observed on the wire, so there was nothing to validate"
         }
       ]
     }

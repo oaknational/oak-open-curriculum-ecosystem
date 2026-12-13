@@ -1,6 +1,7 @@
 {
   "schema_version": "2.0.0",
   "suite": "protocol",
+  "protocol_version": "2025-11-25",
   "mode": "unattended",
   "seeded": {
     "date": "2026-12-13",
@@ -393,7 +394,7 @@
     "wire-schema-valid": {
       "status": "skip",
       "skipReason": "could-not-run",
-      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+      "reasonIncludes": "No JSON-RPC message was observed on the "
     }
   }
 }

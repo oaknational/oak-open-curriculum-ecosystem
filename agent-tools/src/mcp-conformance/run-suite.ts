@@ -16,48 +16,50 @@ import {
 } from './suite-outcome.js';
 import { type Baseline } from './baseline-schema.js';
 import { type McpjamReport } from './report-schema.js';
-import { type ConformanceSuite, type SuiteOutcome } from './types.js';
+import { planRuns, runName } from './runner.js';
+import { type ConformanceRun, type SuiteOutcome } from './types.js';
 
 const SEED_HINT =
   'no verdict was attempted — run the same invocation with --seed to capture observation reports for authoring the missing baseline';
 
 const ENTRY_ABORT =
-  'not run: entry validation failed for another suite in this verdict run — fix the named baseline problem and rerun';
+  'not run: entry validation failed for another run of this verdict — fix the named baseline problem and rerun';
 
 function resolveBaseline(
   input: McpConformanceRunInput,
-  suite: ConformanceSuite,
+  run: ConformanceRun,
 ): Result<Baseline, string> {
-  const loadOutcome = input.baselines[suite];
+  const name = runName(run);
+  const loadOutcome = input.baselines[name];
   if (loadOutcome === undefined) {
     return err(
-      `no ${input.mode} baseline is available for the "${suite}" suite — a run without a baseline has no verdict semantics`,
+      `no ${input.mode} baseline is available for the "${name}" run — a run without a baseline has no verdict semantics`,
     );
   }
   if (loadOutcome.kind === 'invalid') {
     return err(
-      `the ${input.mode} baseline for the "${suite}" suite is unusable: ${loadOutcome.reason}`,
+      `the ${input.mode} baseline for the "${name}" run is unusable: ${loadOutcome.reason}`,
     );
   }
   return ok(loadOutcome.baseline);
 }
 
-/** One launched suite under either operation; `onParsed` supplies the operation's parsed arm. */
+/** One launched run under either operation; `onParsed` supplies the operation's parsed arm. */
 function runLaunchedSuite(
   io: McpConformanceIo,
   input: McpConformanceRunInput,
-  suite: ConformanceSuite,
+  run: ConformanceRun,
   onParsed: (gathered: {
     readonly report: McpjamReport;
     readonly retentionReasons: readonly string[];
     readonly evidence: EvidenceFields;
   }) => SuiteOutcome,
 ): SuiteOutcome {
-  const gathered = gatherSuiteEvidence(io, input, suite);
+  const gathered = gatherSuiteEvidence(io, input, run);
   switch (gathered.kind) {
     case 'launch-failure':
       return buildSuiteOutcome({
-        suite,
+        run,
         operation: input.operation,
         failureReasons: [gathered.reason],
         divergences: [],
@@ -67,7 +69,7 @@ function runLaunchedSuite(
     case 'operational-exit':
     case 'unparseable':
       return buildSuiteOutcome({
-        suite,
+        run,
         operation: input.operation,
         failureReasons: [gathered.reason, ...gathered.retentionReasons],
         divergences: [],
@@ -88,15 +90,15 @@ export function runVerdictSuites(
   io: McpConformanceIo,
   input: McpConformanceRunInput,
 ): readonly SuiteOutcome[] {
-  const resolved = input.suites.map((suite) => ({
-    suite,
-    baseline: resolveBaseline(input, suite),
+  const resolved = planRuns(input.suites).map((run) => ({
+    run,
+    baseline: resolveBaseline(input, run),
   }));
   const anyBroken = resolved.some(({ baseline }) => isErr(baseline));
-  return resolved.map(({ suite, baseline }) => {
+  return resolved.map(({ run, baseline }) => {
     if (isErr(baseline)) {
       return buildSuiteOutcome({
-        suite,
+        run,
         operation: 'verdict',
         failureReasons: [baseline.error, SEED_HINT],
         divergences: [],
@@ -104,15 +106,15 @@ export function runVerdictSuites(
     }
     if (anyBroken) {
       return buildSuiteOutcome({
-        suite,
+        run,
         operation: 'verdict',
         failureReasons: [ENTRY_ABORT],
         divergences: [],
       });
     }
-    return runLaunchedSuite(io, input, suite, (gathered) =>
+    return runLaunchedSuite(io, input, run, (gathered) =>
       compareAndCompose({
-        suite,
+        run,
         baseline: baseline.value,
         report: gathered.report,
         retentionReasons: gathered.retentionReasons,
@@ -127,10 +129,10 @@ export function runSeedSuites(
   io: McpConformanceIo,
   input: McpConformanceRunInput,
 ): readonly SuiteOutcome[] {
-  return input.suites.map((suite) =>
-    runLaunchedSuite(io, input, suite, (gathered) =>
+  return planRuns(input.suites).map((run) =>
+    runLaunchedSuite(io, input, run, (gathered) =>
       buildSuiteOutcome({
-        suite,
+        run,
         operation: 'seed',
         failureReasons: gathered.retentionReasons,
         divergences: [],

@@ -45,6 +45,33 @@ import {
 export const conformanceSuiteSchema = z.enum(['protocol', 'apps', 'oauth']);
 export type ConformanceSuite = z.infer<typeof conformanceSuiteSchema>;
 
+/**
+ * The MCP specification's dated revisions a run can pin: the current one
+ * (2026-07-28) and the one before it (2025-11-25), as the specification's
+ * versioning page and the installed `@mcpjam/sdk` 12.4.0's
+ * `MCP_PROTOCOL_VERSIONS` both give them (read 2026-12-13).
+ */
+export const mcpProtocolVersionSchema = z.enum(['2025-11-25', '2026-07-28']);
+export type McpProtocolVersion = z.infer<typeof mcpProtocolVersionSchema>;
+
+/**
+ * One planned vendor run: a suite at a pinned protocol revision, or at the
+ * vendor's default negotiation (`null`). The protocol suite is planned once
+ * per revision it runs at, so a run, not a suite, is what is spawned,
+ * retained, baselined and verdicted.
+ */
+export interface ConformanceRun {
+  readonly suite: ConformanceSuite;
+  readonly protocolVersion: McpProtocolVersion | null;
+}
+
+/**
+ * A run's name: the suite, with the pinned revision when there is one
+ * (`protocol-2026-07-28`, `oauth-2025-11-25`, `apps`). It names the
+ * retained raw report and keys the run's baseline.
+ */
+export type ConformanceRunName = ConformanceSuite | `${ConformanceSuite}-${McpProtocolVersion}`;
+
 /** Run mode: unattended (headless, no credentials) or attended/credentialed. */
 export const conformanceModeSchema = z.enum(['unattended', 'attended']);
 export type ConformanceMode = z.infer<typeof conformanceModeSchema>;
@@ -152,9 +179,11 @@ export interface SuiteReportData {
   readonly skips: readonly ObservedSkip[];
 }
 
-/** Per-suite outcome in the wrapper's own report. */
+/** Per-run outcome in the wrapper's own report. */
 export interface SuiteOutcome {
   readonly suite: ConformanceSuite;
+  /** The protocol revision the run pinned, or `null` for the vendor's default. */
+  readonly protocolVersion: McpProtocolVersion | null;
   readonly verdict: 'pass' | 'fail';
   /**
    * Path of the retained raw mcpjam stdout: repo-root-relative when the

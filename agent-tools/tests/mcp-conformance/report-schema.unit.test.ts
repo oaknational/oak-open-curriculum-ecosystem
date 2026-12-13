@@ -9,7 +9,7 @@ import {
   reparse,
 } from './test-helpers/fixture-loader.js';
 
-const PROTOCOL_RAW = loadFixtureRaw('protocol-closed-port-7.2.0-2026-12-13.json');
+const PROTOCOL_RAW = loadFixtureRaw('protocol-2025-11-25-closed-port-7.2.0-2026-12-13.json');
 const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
 
 const PROTOCOL = parseReport(PROTOCOL_RAW);
@@ -67,7 +67,7 @@ function withFirstCaseField(key: string, value: string) {
 
 describe('the json-summary report schema admits every field mcpjam 7.2.0 writes', () => {
   it('a 7.2.0 protocol report parses with its outcome, score, profile, skip reasons and pending marks', () => {
-    const report = loadFixture('protocol-closed-port-7.2.0-2026-12-13.json');
+    const report = loadFixture('protocol-2025-11-25-closed-port-7.2.0-2026-12-13.json');
     expect(report.outcome).toBe('failed');
     expect(report.score?.couldNotRun).toBe(31);
     expect(report.profile?.profileId).toBe('mcp-protocol');

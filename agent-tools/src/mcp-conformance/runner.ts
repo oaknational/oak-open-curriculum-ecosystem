@@ -16,7 +16,13 @@
  */
 import { type Result } from '@oaknational/result';
 
-import { type ConformanceMode, type ConformanceSuite } from './types.js';
+import {
+  type ConformanceMode,
+  type ConformanceRun,
+  type ConformanceRunName,
+  type ConformanceSuite,
+  type McpProtocolVersion,
+} from './types.js';
 
 /** What a completed child run yields, whatever its exit code. */
 export interface McpjamSpawnResult {
@@ -32,11 +38,38 @@ export interface McpjamSpawnResult {
  */
 export type McpjamRunner = (args: readonly string[]) => Result<McpjamSpawnResult, Error>;
 
-/** The MCP protocol revision the conformance runs pin (spec 2025-11-25). */
-const MCP_PROTOCOL_VERSION = '2025-11-25';
-
 /** The suites the unattended (headless, credential-free) plan runs. */
 export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oauth'];
+
+/**
+ * The protocol revisions each suite runs at, one run per revision.
+ *
+ * - The protocol suite runs at the specification's current revision and the
+ *   one before it, so drift in either is caught by name.
+ * - OAuth runs at 2025-11-25 alone: every OAuth run registers one dynamic
+ *   client with the target's identity provider, so each further revision
+ *   would add a registration to every run.
+ * - Apps runs at the vendor's default negotiation, as it always has.
+ */
+const SUITE_PROTOCOL_VERSIONS: Readonly<
+  Record<ConformanceSuite, readonly (McpProtocolVersion | null)[]>
+> = {
+  protocol: ['2026-07-28', '2025-11-25'],
+  apps: [null],
+  oauth: ['2025-11-25'],
+};
+
+/** The runs a suite plan makes, in plan order, one per suite and revision. */
+export function planRuns(suites: readonly ConformanceSuite[]): readonly ConformanceRun[] {
+  return suites.flatMap((suite) =>
+    SUITE_PROTOCOL_VERSIONS[suite].map((protocolVersion) => ({ suite, protocolVersion })),
+  );
+}
+
+/** A run's name: the suite, with its pinned revision when it has one. */
+export function runName(run: ConformanceRun): ConformanceRunName {
+  return run.protocolVersion === null ? run.suite : `${run.suite}-${run.protocolVersion}`;
+}
 
 /**
  * The `kind` each suite's json-summary report declares, observed first-hand
@@ -86,6 +119,38 @@ export function findTargetMismatch(
 }
 
 /**
+ * Report-vs-REQUEST protocol revision, the sibling of
+ * {@link findTargetMismatch}. A run that pins a revision must get a report of
+ * that revision: mcpjam 7.2.0 states it in `score.protocolVersion` and, on a
+ * suite with a profile, in `profile.protocolVersion` (observed on the
+ * closed-port captures of 2026-12-13). A pinned run whose report states no
+ * revision, or another one, would be verdicted against the wrong baseline, so
+ * it is refused. A run at the vendor's default pins nothing to compare.
+ */
+export function findProtocolVersionMismatch(
+  report: {
+    readonly score?: { readonly protocolVersion?: string };
+    readonly profile?: { readonly protocolVersion?: string };
+  },
+  requested: McpProtocolVersion | null,
+): string | undefined {
+  if (requested === null) {
+    return undefined;
+  }
+  const stated = [report.score?.protocolVersion, report.profile?.protocolVersion].filter(
+    (version) => version !== undefined,
+  );
+  if (stated.length === 0) {
+    return `the run pinned MCP protocol ${requested} but mcpjam's report states no protocol revision — do not verdict it or author a baseline from it`;
+  }
+  const other = stated.find((version) => version !== requested);
+  if (other === undefined) {
+    return undefined;
+  }
+  return `mcpjam reported MCP protocol ${JSON.stringify(other)} but the run pinned ${requested} — this capture is of a different revision; do not verdict it or author a baseline from it`;
+}
+
+/**
  * URL-normalised comparison: scheme/host case and a trailing slash are not
  * differences. An unparseable value falls back to a trimmed literal compare
  * rather than throwing — a malformed target must surface as a mismatch, never
@@ -96,9 +161,9 @@ function canonicalTarget(value: string): string {
   return parsed === null ? value.trim() : parsed.href.replace(/\/$/u, '');
 }
 
-/** Inputs to one suite's argv composition. */
+/** Inputs to one run's argv composition. */
 export interface SuiteArgsInput {
-  readonly suite: ConformanceSuite;
+  readonly run: ConformanceRun;
   readonly mode: ConformanceMode;
   readonly target: string;
   readonly credentialsFile?: string;
@@ -112,6 +177,7 @@ const SUITE_ARG_BUILDERS: Readonly<
     'conformance',
     '--url',
     input.target,
+    ...protocolVersionArgs(input.run),
     ...credentialArgs(input),
     '--reporter',
     'json-summary',
@@ -121,6 +187,7 @@ const SUITE_ARG_BUILDERS: Readonly<
     'conformance',
     '--url',
     input.target,
+    ...protocolVersionArgs(input.run),
     ...credentialArgs(input),
     '--reporter',
     'json-summary',
@@ -130,8 +197,7 @@ const SUITE_ARG_BUILDERS: Readonly<
     'conformance',
     '--url',
     input.target,
-    '--protocol-version',
-    MCP_PROTOCOL_VERSION,
+    ...protocolVersionArgs(input.run),
     '--registration',
     'dcr',
     '--auth-mode',
@@ -141,12 +207,17 @@ const SUITE_ARG_BUILDERS: Readonly<
   ],
 };
 
+function protocolVersionArgs(run: ConformanceRun): readonly string[] {
+  return run.protocolVersion === null ? [] : ['--protocol-version', run.protocolVersion];
+}
+
 function credentialArgs(input: SuiteArgsInput): readonly string[] {
   return input.credentialsFile === undefined ? [] : ['--credentials-file', input.credentialsFile];
 }
 
 /**
- * Compose the mcpjam argv for one suite run.
+ * Compose the mcpjam argv for one run. A run that pins a protocol revision
+ * passes it as `--protocol-version`; the vendor requires one for oauth.
  *
  * Unattended oauth runs `--auth-mode headless`; attended oauth runs
  * `--auth-mode interactive`. Neither passes `--conformance-checks`: in
@@ -155,5 +226,5 @@ function credentialArgs(input: SuiteArgsInput): readonly string[] {
  * sign-in completes reports those checks as skipped, could-not-run.
  */
 export function composeSuiteArgs(input: SuiteArgsInput): readonly string[] {
-  return SUITE_ARG_BUILDERS[input.suite](input);
+  return SUITE_ARG_BUILDERS[input.run.suite](input);
 }

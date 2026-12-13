@@ -9,7 +9,11 @@ import { typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
 import { mcpjamOutcomeSchema, mcpjamSkipReasonSchema } from './report-schema.js';
-import { conformanceModeSchema, conformanceSuiteSchema } from './types.js';
+import {
+  conformanceModeSchema,
+  conformanceSuiteSchema,
+  mcpProtocolVersionSchema,
+} from './types.js';
 
 /**
  * Expected terminal state for one check id. `errorIncludes` is required
@@ -68,8 +72,9 @@ const profilePinSchema = z
   .nullable();
 
 /**
- * A committed baseline: the exact expected outcome of one (suite, mode)
- * run. Self-describing so a future drift adjudication can see what the
+ * A committed baseline: the exact expected outcome of one (suite, protocol
+ * revision, mode) run, the revision `null` for a run at the vendor's default.
+ * Self-describing so a future drift adjudication can see what the
  * baseline was true OF: the baseline format version, the mcpjam version
  * and date observed at seeding, and any named residual masking window the
  * expectations cannot close (with its cover). It pins the vendor's run
@@ -81,6 +86,7 @@ export const baselineSchema = z
   .object({
     schema_version: z.literal('2.0.0'),
     suite: conformanceSuiteSchema,
+    protocol_version: mcpProtocolVersionSchema.nullable(),
     mode: conformanceModeSchema,
     seeded: z
       .object({

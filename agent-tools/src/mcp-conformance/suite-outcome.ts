@@ -18,7 +18,7 @@ import { type McpjamSpawnResult } from './runner.js';
 import { reportOutcome, type McpjamCase, type McpjamReport } from './report-schema.js';
 import {
   type ConformanceOperation,
-  type ConformanceSuite,
+  type ConformanceRun,
   type Divergence,
   type ObservedSkip,
   type SuiteOutcome,
@@ -58,9 +58,9 @@ export function composeEvidence(
   };
 }
 
-/** Everything a suite outcome is composed from. */
+/** Everything a run's outcome is composed from. */
 export interface SuiteOutcomeParts {
-  readonly suite: ConformanceSuite;
+  readonly run: ConformanceRun;
   readonly operation: ConformanceOperation;
   /** Every applicable failure reason; empty means the operation's bar was met. */
   readonly failureReasons: readonly string[];
@@ -128,7 +128,8 @@ export function reportDataOf(report: McpjamReport): SuiteReportData {
 export function buildSuiteOutcome(parts: SuiteOutcomeParts): SuiteOutcome {
   const verdict = verdictOf(parts);
   return {
-    suite: parts.suite,
+    suite: parts.run.suite,
+    protocolVersion: parts.run.protocolVersion,
     verdict,
     ...(parts.rawReportPath === undefined ? {} : { rawReportPath: parts.rawReportPath }),
     ...(parts.mcpjamExitCode === undefined ? {} : { mcpjamExitCode: parts.mcpjamExitCode }),
@@ -148,7 +149,7 @@ export function buildSuiteOutcome(parts: SuiteOutcomeParts): SuiteOutcome {
  * baseline and compose the verdict-operation outcome.
  */
 export function compareAndCompose(input: {
-  readonly suite: ConformanceSuite;
+  readonly run: ConformanceRun;
   readonly baseline: Baseline;
   readonly report: McpjamReport;
   readonly retentionReasons: readonly string[];
@@ -156,7 +157,7 @@ export function compareAndCompose(input: {
 }): SuiteOutcome {
   const comparison = compareRunToBaseline(input.report, input.baseline);
   return buildSuiteOutcome({
-    suite: input.suite,
+    run: input.run,
     operation: 'verdict',
     failureReasons: input.retentionReasons,
     divergences: comparison.divergences,

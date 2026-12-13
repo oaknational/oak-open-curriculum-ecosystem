@@ -42,7 +42,7 @@ function withExtraCase(report: McpjamReport, fromId: string, extra: Partial<Mcpj
   };
 }
 
-const PROTOCOL_FIXTURE = 'protocol-closed-port-7.2.0-2026-12-13.json';
+const PROTOCOL_FIXTURE = 'protocol-2025-11-25-closed-port-7.2.0-2026-12-13.json';
 const OAUTH_FIXTURE = 'oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json';
 
 // The test baselines are seeded from the closed-port captures: a run that
@@ -51,7 +51,7 @@ describe('compareRunToBaseline — seeded baselines match their own captures', (
   it('protocol unattended: the closed-port capture passes its baseline', () => {
     const outcome = compareRunToBaseline(
       loadFixture(PROTOCOL_FIXTURE),
-      loadBaseline('protocol-unattended.json'),
+      loadBaseline('protocol-2025-11-25-unattended.json'),
     );
     expect(outcome.divergences).toEqual([]);
     expect(outcome.pendingDivergences).toEqual([]);
@@ -61,7 +61,7 @@ describe('compareRunToBaseline — seeded baselines match their own captures', (
   it('oauth unattended: the closed-port headless DCR capture passes its baseline', () => {
     const outcome = compareRunToBaseline(
       loadFixture(OAUTH_FIXTURE),
-      loadBaseline('oauth-dcr-unattended.json'),
+      loadBaseline('oauth-dcr-2025-11-25-unattended.json'),
     );
     expect(outcome.divergences).toEqual([]);
     expect(outcome.verdict).toBe('pass');
@@ -70,7 +70,7 @@ describe('compareRunToBaseline — seeded baselines match their own captures', (
 
 describe('compareRunToBaseline — every check divergence class is a named, loud failure', () => {
   const report = loadFixture(PROTOCOL_FIXTURE);
-  const baseline = loadBaseline('protocol-unattended.json');
+  const baseline = loadBaseline('protocol-2025-11-25-unattended.json');
 
   it('a removed expected skip fails loudly as novel-check, naming the check', () => {
     const broken = cloneBaseline(baseline);
@@ -239,7 +239,7 @@ describe('compareRunToBaseline — every check divergence class is a named, loud
 
 describe('compareRunToBaseline — the vendor outcome is pinned, never the verdict', () => {
   const oauthRaw = loadFixtureRaw(OAUTH_FIXTURE);
-  const oauthBaseline = loadBaseline('oauth-dcr-unattended.json');
+  const oauthBaseline = loadBaseline('oauth-dcr-2025-11-25-unattended.json');
 
   /** The oauth capture with its failing first step passed: no failures, unrun checks remain. */
   function incompleteOauthRun(): McpjamReport {
@@ -280,7 +280,7 @@ describe('compareRunToBaseline — the vendor outcome is pinned, never the verdi
 describe('compareRunToBaseline — the conformance profile is pinned where one exists', () => {
   const protocolRaw = loadFixtureRaw(PROTOCOL_FIXTURE);
   const report = parseReport(protocolRaw);
-  const baseline = loadBaseline('protocol-unattended.json');
+  const baseline = loadBaseline('protocol-2025-11-25-unattended.json');
 
   it('a different profile version is a profile-mismatch that says to re-seed', () => {
     const profile = requireDefined(report.profile, 'fixture profile');
@@ -322,7 +322,7 @@ describe('compareRunToBaseline — the conformance profile is pinned where one e
 
 describe('compareRunToBaseline — drift on a check both sides mark pending is reported without failing', () => {
   const report = loadFixture(PROTOCOL_FIXTURE);
-  const baseline = loadBaseline('protocol-unattended.json');
+  const baseline = loadBaseline('protocol-2025-11-25-unattended.json');
 
   it('a check pending on both sides that newly fails is reported as pending drift and the verdict stays pass', () => {
     const drifted = withCase(report, 'meta-key-prefix-label-chars', {
@@ -343,7 +343,7 @@ describe('compareRunToBaseline — drift on a check both sides mark pending is r
 
 describe('compareRunToBaseline — a pending mark on one side only is a hard failure', () => {
   const report = loadFixture(PROTOCOL_FIXTURE);
-  const baseline = loadBaseline('protocol-unattended.json');
+  const baseline = loadBaseline('protocol-2025-11-25-unattended.json');
 
   it('a novel check that arrives pending is a hard novel-check', () => {
     const outcome = compareRunToBaseline(
@@ -364,7 +364,7 @@ describe('compareRunToBaseline — a pending mark on one side only is a hard fai
         id: 'novel-failing-check',
         pending: true,
       }),
-      loadBaseline('oauth-dcr-unattended.json'),
+      loadBaseline('oauth-dcr-2025-11-25-unattended.json'),
     );
     expect(outcome.verdict).toBe('fail');
     expect(outcome.divergences).toEqual([

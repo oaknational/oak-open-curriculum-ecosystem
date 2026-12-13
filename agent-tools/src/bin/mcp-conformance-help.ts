@@ -18,10 +18,16 @@ export const HELP_TEXT = `Usage: pnpm -s mcp:conformance --target <url> [options
 appends to stdout when a failing run exits 1)
 
 Runs MCPJam conformance suites (lockfile-installed @mcpjam/cli) against a
-deployed MCP surface. Three operations:
+deployed MCP surface. Each suite runs once per MCP protocol revision it is
+pinned to: protocol at 2026-07-28 and 2025-11-25 (the specification's
+latest two), oauth at 2025-11-25, apps at the vendor's default. A run is
+named for its suite and revision (protocol-2026-07-28, oauth-2025-11-25,
+apps), and its raw report and baseline carry that name. Three operations:
 
-VERDICT (default): each suite is compared BY NAME against its committed
-baseline — pass requires a usable baseline, retained raw evidence, no
+VERDICT (default): each run is compared BY NAME against its committed
+baseline (e.g. protocol-2026-07-28-unattended.json,
+oauth-dcr-2025-11-25-unattended.json) — pass requires a report of the
+pinned revision, a usable baseline, retained raw evidence, no
 duplicate check ids, zero unexpected failures, the observed skip/fail
 sets exactly matching the baseline (each skip's structured reason
 included), the vendor's run outcome (passed/failed/incomplete) matching
@@ -35,8 +41,8 @@ with its reason) as data, never as verdict input. Baselines are validated UP FRO
 missing or unusable baseline fails the run immediately, with no network
 contact, naming the --seed path.
 
-SEED (--seed): capture-only. Runs the suites live, retains each raw
-json-summary report verbatim (the observation seed for authoring
+SEED (--seed): capture-only. Runs the suites live, retains each run's raw
+json-summary report verbatim as <report-dir>/<run>.json (the observation seed for authoring
 baselines), performs no comparison, and exits 0 iff every capture
 succeeded. Without --unattended, the plan drives all three suites LIVE
 against the target (the oauth leg is interactive), bounded at 120s/suite.

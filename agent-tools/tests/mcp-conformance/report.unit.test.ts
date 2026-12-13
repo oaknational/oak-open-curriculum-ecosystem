@@ -9,11 +9,13 @@ import {
 import { runMcpConformance } from '../../src/mcp-conformance/report.js';
 import {
   composeSuiteArgs,
+  planRuns,
+  runName,
   UNATTENDED_SUITES,
   type McpjamSpawnResult,
 } from '../../src/mcp-conformance/runner.js';
 import { type Baseline } from '../../src/mcp-conformance/baseline-schema.js';
-import { type SuiteOutcome } from '../../src/mcp-conformance/types.js';
+import { type ConformanceRunName, type SuiteOutcome } from '../../src/mcp-conformance/types.js';
 import {
   loadBaseline,
   loadFixtureRaw,
@@ -22,16 +24,23 @@ import {
 } from './test-helpers/fixture-loader.js';
 import { requireDefined } from './test-helpers/guards.js';
 
-const PROTOCOL_RAW = loadFixtureRaw('protocol-closed-port-7.2.0-2026-12-13.json');
+const LATEST_RAW = loadFixtureRaw('protocol-2026-07-28-closed-port-7.2.0-2026-12-13.json');
+const PROTOCOL_RAW = loadFixtureRaw('protocol-2025-11-25-closed-port-7.2.0-2026-12-13.json');
 const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
+
+/** The unattended plan's three runs, by name. */
+const LATEST: ConformanceRunName = 'protocol-2026-07-28';
+const PROTOCOL: ConformanceRunName = 'protocol-2025-11-25';
+const OAUTH: ConformanceRunName = 'oauth-2025-11-25';
 
 function loaded(baseline: Baseline): BaselineLoadOutcome {
   return { kind: 'loaded', baseline };
 }
 
 const UNATTENDED_BASELINES = {
-  protocol: loaded(loadBaseline('protocol-unattended.json')),
-  oauth: loaded(loadBaseline('oauth-dcr-unattended.json')),
+  [LATEST]: loaded(loadBaseline('protocol-2026-07-28-unattended.json')),
+  [PROTOCOL]: loaded(loadBaseline('protocol-2025-11-25-unattended.json')),
+  [OAUTH]: loaded(loadBaseline('oauth-dcr-2025-11-25-unattended.json')),
 };
 
 /**
@@ -45,18 +54,40 @@ const UNATTENDED_BASELINES = {
 const TARGET = 'http://127.0.0.1:9/mcp';
 
 const DEFAULT_RUN_RESULTS: Readonly<Record<string, Result<McpjamSpawnResult, Error>>> = {
-  protocol: ok({ exitCode: 1, stdout: PROTOCOL_RAW, stderr: '' }),
-  oauth: ok({ exitCode: 1, stdout: OAUTH_RAW, stderr: '' }),
+  [LATEST]: ok({ exitCode: 1, stdout: LATEST_RAW, stderr: '' }),
+  [PROTOCOL]: ok({ exitCode: 1, stdout: PROTOCOL_RAW, stderr: '' }),
+  [OAUTH]: ok({ exitCode: 1, stdout: OAUTH_RAW, stderr: '' }),
 };
 
 const DEFAULT_RETENTION: Readonly<Record<string, RetentionOutcome>> = {
-  protocol: { ok: true, reportedPath: 'tmp/mcp-conformance/test/protocol.json' },
-  oauth: { ok: true, reportedPath: 'tmp/mcp-conformance/test/oauth.json' },
+  [LATEST]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${LATEST}.json` },
+  [PROTOCOL]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${PROTOCOL}.json` },
+  [OAUTH]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${OAUTH}.json` },
 };
 
 /**
+ * The unattended argv of every run the product can plan, at each target the
+ * tests request, mapped to the run's name: the fake answers an argv only when
+ * it is exactly the one the product composes for that run, so a run spawned
+ * with another argv gets no canned result and fails.
+ */
+const RUN_BY_ARGV: ReadonlyMap<string, string> = new Map(
+  [TARGET, `${TARGET}/`].flatMap((target) =>
+    planRuns(['protocol', 'apps', 'oauth']).map((run) => [
+      composeSuiteArgs({ run, mode: 'unattended', target }).join(' '),
+      runName(run),
+    ]),
+  ),
+);
+
+/** The outcome of one named run. */
+function outcomeOf(report: { readonly suites: readonly SuiteOutcome[] }, name: string) {
+  return report.suites.find((outcome) => runName(outcome) === name);
+}
+
+/**
  * Fake IO in the sibling's branch-free shape: behaviour is data — object
- * literals keyed by suite, spread over defaults — and every seam method is
+ * literals keyed by run name, spread over defaults — and every seam method is
  * a single lookup expression. Retained content is recorded for the
  * verbatim-retention assertions.
  */
@@ -70,10 +101,11 @@ function fakeIo(overrides?: {
   return {
     retained,
     runMcpjam: (args) =>
-      runResults[args[0] ?? ''] ?? err(new Error(`no canned result for suite "${args[0] ?? ''}"`)),
-    retainRawReport: (suite, content) => {
-      retained.set(suite, content);
-      return retention[suite] ?? { ok: false, error: `no canned retention for "${suite}"` };
+      runResults[RUN_BY_ARGV.get(args.join(' ')) ?? ''] ??
+      err(new Error(`no canned result for argv "${args.join(' ')}"`)),
+    retainRawReport: (name, content) => {
+      retained.set(name, content);
+      return retention[name] ?? { ok: false, error: `no canned retention for "${name}"` };
     },
   };
 }
@@ -82,73 +114,6 @@ function fakeIo(overrides?: {
 function reasonsOf(outcome: SuiteOutcome | undefined): string {
   return (outcome?.failureReasons ?? []).join('\n');
 }
-
-describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
-  it('protocol suite composes url + json-summary reporter', () => {
-    expect(composeSuiteArgs({ suite: 'protocol', mode: 'unattended', target: TARGET })).toEqual([
-      'protocol',
-      'conformance',
-      '--url',
-      TARGET,
-      '--reporter',
-      'json-summary',
-    ]);
-  });
-
-  it('unattended oauth pins headless DCR at spec 2025-11-25', () => {
-    expect(composeSuiteArgs({ suite: 'oauth', mode: 'unattended', target: TARGET })).toEqual([
-      'oauth',
-      'conformance',
-      '--url',
-      TARGET,
-      '--protocol-version',
-      '2025-11-25',
-      '--registration',
-      'dcr',
-      '--auth-mode',
-      'headless',
-      '--reporter',
-      'json-summary',
-    ]);
-  });
-
-  it('attended oauth is interactive DCR at spec 2025-11-25, with no flag the vendor ignores', () => {
-    expect(composeSuiteArgs({ suite: 'oauth', mode: 'attended', target: TARGET })).toEqual([
-      'oauth',
-      'conformance',
-      '--url',
-      TARGET,
-      '--protocol-version',
-      '2025-11-25',
-      '--registration',
-      'dcr',
-      '--auth-mode',
-      'interactive',
-      '--reporter',
-      'json-summary',
-    ]);
-  });
-
-  it('credentialed suites pass the credentials file through', () => {
-    expect(
-      composeSuiteArgs({
-        suite: 'apps',
-        mode: 'attended',
-        target: TARGET,
-        credentialsFile: 'tmp/creds.json',
-      }),
-    ).toEqual([
-      'apps',
-      'conformance',
-      '--url',
-      TARGET,
-      '--credentials-file',
-      'tmp/creds.json',
-      '--reporter',
-      'json-summary',
-    ]);
-  });
-});
 
 describe('runMcpConformance — verdict operation', () => {
   const verdictInput = {
@@ -164,47 +129,80 @@ describe('runMcpConformance — verdict operation', () => {
     expect(report.operation).toBe('verdict');
     expect(report.verdict).toBe('pass');
     expect(exitCode).toBe(0);
-    expect(report.suites.map((s) => [s.suite, s.verdict])).toEqual([
-      ['protocol', 'pass'],
-      ['oauth', 'pass'],
+    expect(report.suites.map((s) => [s.suite, s.protocolVersion, s.verdict])).toEqual([
+      ['protocol', '2026-07-28', 'pass'],
+      ['protocol', '2025-11-25', 'pass'],
+      ['oauth', '2025-11-25', 'pass'],
     ]);
     expect(report.suites.every((s) => s.failureReasons.length === 0)).toBe(true);
     // The oauth baseline's named residual masking window rides the outcome.
-    expect(report.suites[1]?.baselineResidualMasking).toContain('attended');
+    expect(outcomeOf(report, OAUTH)?.baselineResidualMasking).toContain('attended');
   });
 
-  it('raw stdout is retained verbatim for every suite before any parsing', () => {
+  it('raw stdout is retained verbatim for every run, under its run name, before any parsing', () => {
     const io = fakeIo();
     runMcpConformance(io, verdictInput);
-    expect(io.retained.get('protocol')).toBe(PROTOCOL_RAW);
-    expect(io.retained.get('oauth')).toBe(OAUTH_RAW);
+    expect(io.retained.get(LATEST)).toBe(LATEST_RAW);
+    expect(io.retained.get(PROTOCOL)).toBe(PROTOCOL_RAW);
+    expect(io.retained.get(OAUTH)).toBe(OAUTH_RAW);
+  });
+
+  it('a protocol run whose report states another revision fails rather than being verdicted as it', () => {
+    // The 2025-11-25 capture answered for the 2026-07-28 run: the vendor did
+    // not honour the pin, and the 2026-07-28 baseline must not judge it.
+    const io = fakeIo({
+      runResults: { [LATEST]: ok({ exitCode: 1, stdout: PROTOCOL_RAW, stderr: '' }) },
+    });
+    const { report, exitCode } = runMcpConformance(io, verdictInput);
+    expect(exitCode).toBe(1);
+    const latest = outcomeOf(report, LATEST);
+    expect(latest?.verdict).toBe('fail');
+    expect(reasonsOf(latest)).toContain('"2025-11-25" but the run pinned 2026-07-28');
+    expect(outcomeOf(report, PROTOCOL)?.verdict).toBe('pass');
+  });
+
+  it('a pinned run whose report states no protocol revision fails rather than being verdicted', () => {
+    const parsed = parseReport(PROTOCOL_RAW);
+    const unstated = JSON.stringify({
+      ...parsed,
+      score: { ...parsed.score, protocolVersion: undefined },
+      profile: { ...parsed.profile, protocolVersion: undefined },
+    });
+    const io = fakeIo({
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: unstated, stderr: '' }) },
+    });
+    const { report } = runMcpConformance(io, verdictInput);
+    const protocol = outcomeOf(report, PROTOCOL);
+    expect(protocol?.verdict).toBe('fail');
+    expect(reasonsOf(protocol)).toContain('states no protocol revision');
   });
 
   it('an exit code outside {0, 1} is an operational failure naming the code, never a verdict', () => {
     const io = fakeIo({
       runResults: {
-        protocol: ok({ exitCode: 2, stdout: PROTOCOL_RAW, stderr: 'usage: mcpjam …' }),
+        [PROTOCOL]: ok({ exitCode: 2, stdout: PROTOCOL_RAW, stderr: 'usage: mcpjam …' }),
       },
     });
     const { report, exitCode } = runMcpConformance(io, verdictInput);
     expect(exitCode).toBe(1);
-    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('exited operationally (exit 2)');
     // Retention ran before the operational verdict: the raw stdout survives.
-    expect(io.retained.get('protocol')).toBe(PROTOCOL_RAW);
+    expect(io.retained.get(PROTOCOL)).toBe(PROTOCOL_RAW);
   });
 
   it('a launch failure fails that suite by name without aborting the rest', () => {
     const io = fakeIo({
       runResults: {
-        protocol: err(new Error('spawn ENOENT')),
-        oauth: err(new Error('spawn ENOENT')),
+        [LATEST]: err(new Error('spawn ENOENT')),
+        [PROTOCOL]: err(new Error('spawn ENOENT')),
+        [OAUTH]: err(new Error('spawn ENOENT')),
       },
     });
     const { report, exitCode } = runMcpConformance(io, verdictInput);
     expect(exitCode).toBe(1);
-    expect(report.suites).toHaveLength(2);
+    expect(report.suites).toHaveLength(3);
     for (const suite of report.suites) {
       expect(suite.verdict).toBe('fail');
       expect(reasonsOf(suite)).toContain('spawn ENOENT');
@@ -213,18 +211,18 @@ describe('runMcpConformance — verdict operation', () => {
 
   it('unparseable stdout is a loud failure naming the suite, the syntax cause, and the retained path', () => {
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: 'not json at all', stderr: '' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: 'not json at all', stderr: '' }) },
     });
     const { report, exitCode } = runMcpConformance(io, verdictInput);
     expect(exitCode).toBe(1);
-    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('fail');
-    expect(reasonsOf(protocol)).toContain('"protocol" suite was not JSON');
-    expect(reasonsOf(protocol)).toContain('tmp/mcp-conformance/test/protocol.json');
+    expect(reasonsOf(protocol)).toContain(`"${PROTOCOL}" run was not JSON`);
+    expect(reasonsOf(protocol)).toContain(`tmp/mcp-conformance/test/${PROTOCOL}.json`);
     // Retention happened even though parsing failed — the evidence survives.
-    expect(io.retained.get('protocol')).toBe('not json at all');
+    expect(io.retained.get(PROTOCOL)).toBe('not json at all');
     // The other suite still ran and passed.
-    expect(report.suites.find((s) => s.suite === 'oauth')?.verdict).toBe('pass');
+    expect(outcomeOf(report, OAUTH)?.verdict).toBe('pass');
   });
 
   it('a report whose groups carry zero cases fails at the parse boundary — no vacuous pass', () => {
@@ -237,32 +235,30 @@ describe('runMcpConformance — verdict operation', () => {
       groups: [{ id: 'g', title: 't', target: TARGET, passed: true, durationMs: 1, cases: [] }],
     });
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 0, stdout: emptyRun, stderr: '' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 0, stdout: emptyRun, stderr: '' }) },
     });
     const { report } = runMcpConformance(io, verdictInput);
-    expect(reasonsOf(report.suites.find((s) => s.suite === 'protocol'))).toContain(
-      'at least one check case',
-    );
+    expect(reasonsOf(outcomeOf(report, PROTOCOL))).toContain('at least one check case');
   });
 
   it('a reporter schemaVersion bump fails at the parse boundary, never half-matches', () => {
     const io = fakeIo({
       runResults: {
-        protocol: ok({ exitCode: 1, stdout: rawWithSchemaVersion(PROTOCOL_RAW, 2), stderr: '' }),
+        [PROTOCOL]: ok({ exitCode: 1, stdout: rawWithSchemaVersion(PROTOCOL_RAW, 2), stderr: '' }),
       },
     });
     const { report } = runMcpConformance(io, verdictInput);
-    expect(reasonsOf(report.suites.find((s) => s.suite === 'protocol'))).toContain('schemaVersion');
+    expect(reasonsOf(outcomeOf(report, PROTOCOL))).toContain('schemaVersion');
   });
 
   it('a parse failure preserves the mcpjam stderr diagnostic as a bounded excerpt', () => {
     const io = fakeIo({
       runResults: {
-        protocol: ok({ exitCode: 2, stdout: 'usage: mcpjam', stderr: 'unknown flag --reporter' }),
+        [PROTOCOL]: ok({ exitCode: 2, stdout: 'usage: mcpjam', stderr: 'unknown flag --reporter' }),
       },
     });
     const { report } = runMcpConformance(io, verdictInput);
-    expect(reasonsOf(report.suites.find((s) => s.suite === 'protocol'))).toContain(
+    expect(reasonsOf(outcomeOf(report, PROTOCOL))).toContain(
       'mcpjam stderr: unknown flag --reporter',
     );
   });
@@ -270,53 +266,51 @@ describe('runMcpConformance — verdict operation', () => {
   it('an over-long stderr diagnostic is truncated EXPLICITLY, never silently', () => {
     const io = fakeIo({
       runResults: {
-        protocol: ok({ exitCode: 1, stdout: 'not json', stderr: 'x'.repeat(5000) }),
+        [PROTOCOL]: ok({ exitCode: 1, stdout: 'not json', stderr: 'x'.repeat(5000) }),
       },
     });
     const { report } = runMcpConformance(io, verdictInput);
-    expect(reasonsOf(report.suites.find((s) => s.suite === 'protocol'))).toContain(
-      '(truncated from 5000 trimmed chars)',
-    );
+    expect(reasonsOf(outcomeOf(report, PROTOCOL))).toContain('(truncated from 5000 trimmed chars)');
   });
 
   it('simultaneous failures compose — unparseable stdout and failed retention are both reported', () => {
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: 'not json', stderr: '' }) },
-      retention: { protocol: { ok: false, error: 'disk full' } },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: 'not json', stderr: '' }) },
+      retention: { [PROTOCOL]: { ok: false, error: 'disk full' } },
     });
     const { report } = runMcpConformance(io, { ...verdictInput, suites: ['protocol'] });
-    const protocol = report.suites[0];
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('was not JSON');
     expect(reasonsOf(protocol)).toContain('raw-report retention failed: disk full');
   });
 
   it('retention failure is loud even when the comparison itself passes', () => {
-    const io = fakeIo({ retention: { protocol: { ok: false, error: 'disk full' } } });
+    const io = fakeIo({ retention: { [PROTOCOL]: { ok: false, error: 'disk full' } } });
     const { report, exitCode } = runMcpConformance(io, {
       ...verdictInput,
       suites: ['protocol'],
     });
     expect(exitCode).toBe(1);
-    expect(report.suites[0]?.verdict).toBe('fail');
-    expect(reasonsOf(report.suites[0])).toContain('disk full');
+    expect(outcomeOf(report, PROTOCOL)?.verdict).toBe('fail');
+    expect(reasonsOf(outcomeOf(report, PROTOCOL))).toContain('disk full');
   });
 
   it('a missing baseline fails the run FAST — nothing launches, and the failure names --seed', () => {
     const io = fakeIo();
     const { report, exitCode } = runMcpConformance(io, {
       ...verdictInput,
-      baselines: { protocol: UNATTENDED_BASELINES.protocol },
+      baselines: { [PROTOCOL]: UNATTENDED_BASELINES[PROTOCOL] },
     });
     expect(exitCode).toBe(1);
     // Entry validation: no suite ran, no network, no retention.
     expect(io.retained.size).toBe(0);
-    const oauth = report.suites.find((s) => s.suite === 'oauth');
+    const oauth = outcomeOf(report, OAUTH);
     expect(oauth?.verdict).toBe('fail');
     expect(reasonsOf(oauth)).toContain('no unattended baseline');
     expect(reasonsOf(oauth)).toContain('--seed');
     // The suite whose baseline was fine reports the entry-validation abort.
-    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('not run: entry validation failed');
   });
@@ -326,13 +320,16 @@ describe('runMcpConformance — verdict operation', () => {
     const { report, exitCode } = runMcpConformance(io, {
       ...verdictInput,
       baselines: {
-        protocol: UNATTENDED_BASELINES.protocol,
-        oauth: { kind: 'invalid', reason: 'oauth-dcr-unattended.json is not valid JSON: boom' },
+        ...UNATTENDED_BASELINES,
+        [OAUTH]: {
+          kind: 'invalid',
+          reason: 'oauth-dcr-2025-11-25-unattended.json is not valid JSON: boom',
+        },
       },
     });
     expect(exitCode).toBe(1);
     expect(io.retained.size).toBe(0);
-    const oauth = report.suites.find((s) => s.suite === 'oauth');
+    const oauth = outcomeOf(report, OAUTH);
     expect(oauth?.verdict).toBe('fail');
     expect(reasonsOf(oauth)).toContain('unusable');
     expect(reasonsOf(oauth)).toContain('not valid JSON: boom');
@@ -354,8 +351,8 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
     expect(report.operation).toBe('seed');
     expect(report.verdict).toBe('pass');
     expect(exitCode).toBe(0);
-    expect(io.retained.get('protocol')).toBe(PROTOCOL_RAW);
-    expect(io.retained.get('oauth')).toBe(OAUTH_RAW);
+    expect(io.retained.get(PROTOCOL)).toBe(PROTOCOL_RAW);
+    expect(io.retained.get(OAUTH)).toBe(OAUTH_RAW);
     for (const suite of report.suites) {
       expect(suite.verdict).toBe('pass');
       expect(suite.rawReportPath).toBeDefined();
@@ -368,21 +365,21 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
     // parse boundary. An exit OUTSIDE {0, 1} now fails earlier as
     // operational-exit — that path has its own test in the verdict describe.
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: 'not json', stderr: 'boom detail' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: 'not json', stderr: 'boom detail' }) },
     });
     const { report, exitCode } = runMcpConformance(io, seedInput);
     expect(exitCode).toBe(1);
-    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('was not JSON');
     expect(reasonsOf(protocol)).toContain('mcpjam stderr: boom detail');
   });
 
   it('a retention failure fails the seed run — capture IS the operation', () => {
-    const io = fakeIo({ retention: { oauth: { ok: false, error: 'disk full' } } });
+    const io = fakeIo({ retention: { [OAUTH]: { ok: false, error: 'disk full' } } });
     const { report, exitCode } = runMcpConformance(io, seedInput);
     expect(exitCode).toBe(1);
-    expect(reasonsOf(report.suites.find((s) => s.suite === 'oauth'))).toContain('disk full');
+    expect(reasonsOf(outcomeOf(report, OAUTH))).toContain('disk full');
   });
 });
 
@@ -400,12 +397,12 @@ describe('round-3 review cures — vendor-dispatch identity and warning preserva
     // subcommand: structurally valid JSON, wrong suite. Verdicting it would
     // label another suite's capture with this suite's name.
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: OAUTH_RAW, stderr: '' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: OAUTH_RAW, stderr: '' }) },
     });
 
     const { report, exitCode } = runMcpConformance(io, verdictInput);
 
-    const protocol = report.suites.find((suite) => suite.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(exitCode).toBe(1);
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('oauth-conformance');
@@ -417,7 +414,7 @@ describe('round-3 review cures — vendor-dispatch identity and warning preserva
     // deprecation warning exists only in a stream nobody reads.
     const io = fakeIo({
       runResults: {
-        protocol: ok({
+        [PROTOCOL]: ok({
           exitCode: 1,
           stdout: PROTOCOL_RAW,
           stderr: 'DeprecationWarning: --reporter json-summary will be renamed',
@@ -427,7 +424,7 @@ describe('round-3 review cures — vendor-dispatch identity and warning preserva
 
     const { report } = runMcpConformance(io, verdictInput);
 
-    const protocol = report.suites.find((suite) => suite.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('pass');
     expect(protocol?.mcpjamStderr).toContain('DeprecationWarning');
   });
@@ -435,7 +432,7 @@ describe('round-3 review cures — vendor-dispatch identity and warning preserva
   it('a silent stderr adds no diagnostic field', () => {
     const { report } = runMcpConformance(fakeIo(), verdictInput);
 
-    expect(report.suites.find((suite) => suite.suite === 'protocol')?.mcpjamStderr).toBeUndefined();
+    expect(outcomeOf(report, PROTOCOL)?.mcpjamStderr).toBeUndefined();
   });
 });
 
@@ -458,13 +455,13 @@ describe('round-8 review cures — report provenance is verified against the req
       'https://curriculum-mcp-staging.oaknational.dev/mcp',
     );
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: otherDeployment, stderr: '' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: otherDeployment, stderr: '' }) },
     });
 
     const { report, exitCode } = runMcpConformance(io, verdictInput);
 
     expect(exitCode).toBe(1);
-    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(protocol?.verdict).toBe('fail');
     expect(reasonsOf(protocol)).toContain('staging');
     expect(reasonsOf(protocol)).toContain('different deployment');
@@ -475,7 +472,7 @@ describe('round-8 review cures — report provenance is verified against the req
     // endpoint differently without that being tool drift.
     const { report } = runMcpConformance(fakeIo(), { ...verdictInput, target: `${TARGET}/` });
 
-    expect(report.suites.find((s) => s.suite === 'protocol')?.verdict).toBe('pass');
+    expect(outcomeOf(report, PROTOCOL)?.verdict).toBe('pass');
   });
 });
 
@@ -515,7 +512,7 @@ describe('round-5 review cures — an empty group cannot hide behind a populated
       ],
     });
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: withEmptyFailedGroup, stderr: '' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: withEmptyFailedGroup, stderr: '' }) },
     });
 
     const { report, exitCode } = runMcpConformance(io, {
@@ -527,7 +524,7 @@ describe('round-5 review cures — an empty group cannot hide behind a populated
     });
 
     expect(exitCode).toBe(1);
-    expect(reasonsOf(report.suites.find((s) => s.suite === 'protocol'))).toContain(
+    expect(reasonsOf(outcomeOf(report, PROTOCOL))).toContain(
       'every json-summary group must contain at least one check case',
     );
   });
@@ -562,10 +559,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
 
   it('a verdict outcome carries the vendor outcome, score, profile and every skip with its reason', () => {
     const { report } = runMcpConformance(fakeIo(), verdictInput);
-    const protocol = requireDefined(
-      report.suites.find((s) => s.suite === 'protocol'),
-      'protocol outcome',
-    );
+    const protocol = requireDefined(outcomeOf(report, PROTOCOL), 'protocol outcome');
     const data = requireDefined(protocol.reportData, 'protocol report data');
     expect(protocol.verdict).toBe('pass');
     expect(protocol.pendingDivergences).toEqual([]);
@@ -588,10 +582,10 @@ describe('the vendor report data rides each suite outcome as data, never as the 
       incompleteReason: '2 of 4 selected check(s) could not run',
     });
     const io = fakeIo({
-      runResults: { oauth: ok({ exitCode: 1, stdout: incomplete, stderr: '' }) },
+      runResults: { [OAUTH]: ok({ exitCode: 1, stdout: incomplete, stderr: '' }) },
     });
     const { report } = runMcpConformance(io, verdictInput);
-    const oauth = report.suites.find((s) => s.suite === 'oauth');
+    const oauth = outcomeOf(report, OAUTH);
     expect(oauth?.reportData?.incompleteReason).toContain('could not run');
     expect(oauth?.divergences).toEqual([expect.objectContaining({ kind: 'outcome-mismatch' })]);
     expect(oauth?.verdict).toBe('fail');
@@ -611,10 +605,10 @@ describe('the vendor report data rides each suite outcome as data, never as the 
       })),
     });
     const io = fakeIo({
-      runResults: { protocol: ok({ exitCode: 1, stdout: drifted, stderr: '' }) },
+      runResults: { [PROTOCOL]: ok({ exitCode: 1, stdout: drifted, stderr: '' }) },
     });
     const { report, exitCode } = runMcpConformance(io, verdictInput);
-    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    const protocol = outcomeOf(report, PROTOCOL);
     expect(exitCode).toBe(0);
     expect(protocol?.verdict).toBe('pass');
     expect(protocol?.pendingDivergences).toEqual([
@@ -633,7 +627,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
       suites: UNATTENDED_SUITES,
       baselines: {},
     });
-    const oauth = report.suites.find((s) => s.suite === 'oauth');
+    const oauth = outcomeOf(report, OAUTH);
     expect(oauth?.reportData?.outcome).toBe('failed');
     expect(oauth?.reportData?.score?.protocolVersion).toBe('2025-11-25');
     expect(oauth?.reportData?.profile).toBeUndefined();

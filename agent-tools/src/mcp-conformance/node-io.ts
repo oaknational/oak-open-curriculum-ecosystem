@@ -13,7 +13,7 @@ import { type McpConformanceIo, type RetentionOutcome } from './io-port.js';
 import { resolveMcpjamBin, spawnMcpjam, type McpjamBinResolver } from './mcpjam-runner.js';
 import { nodeOwnerOnlyWriteOps, type OwnerOnlyWriteOps } from './owner-only-write-ops.js';
 import { assertOwnerOnlyEstablishable, writeOwnerOnly } from './owner-only-write.js';
-import { type ConformanceSuite } from './types.js';
+import { type ConformanceRunName } from './types.js';
 
 /**
  * Owner-only write of one file under a directory (created if absent).
@@ -64,8 +64,8 @@ function retainUnder(
   ops?: OwnerOnlyWriteOps,
   platform?: NodeJS.Platform,
 ) {
-  return (suite: ConformanceSuite, content: string): RetentionOutcome =>
-    writeUnder(repoRoot, reportDir, `${suite}.json`, content, ops, platform);
+  return (run: ConformanceRunName, content: string): RetentionOutcome =>
+    writeUnder(repoRoot, reportDir, `${run}.json`, content, ops, platform);
 }
 
 /**

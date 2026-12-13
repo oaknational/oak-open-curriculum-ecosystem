@@ -6,7 +6,12 @@
  */
 import { type Baseline } from './baseline-schema.js';
 import { type McpjamRunner } from './runner.js';
-import { type ConformanceMode, type ConformanceOperation, type ConformanceSuite } from './types.js';
+import {
+  type ConformanceMode,
+  type ConformanceOperation,
+  type ConformanceRunName,
+  type ConformanceSuite,
+} from './types.js';
 
 /**
  * How a baseline arrived for one suite: loaded and valid, or present but
@@ -27,19 +32,20 @@ export type RetentionOutcome =
 export interface McpConformanceIo {
   readonly runMcpjam: McpjamRunner;
   /**
-   * Persist one suite's raw stdout verbatim. A retention failure is loud in
+   * Persist one run's raw stdout verbatim, as `<run name>.json`. A retention failure is loud in
    * the outcome but does not abort the suite — the parse still proceeds
    * from the in-memory stdout so the operator sees both problems at once.
    */
-  readonly retainRawReport: (suite: ConformanceSuite, content: string) => RetentionOutcome;
+  readonly retainRawReport: (run: ConformanceRunName, content: string) => RetentionOutcome;
 }
 
 export interface McpConformanceRunInput {
   readonly target: string;
   readonly operation: ConformanceOperation;
   readonly mode: ConformanceMode;
+  /** The suites asked for; each is planned as one run per protocol revision. */
   readonly suites: readonly ConformanceSuite[];
-  /** Per-suite baseline load outcomes; an absent entry means no baseline file. */
-  readonly baselines: Readonly<Partial<Record<ConformanceSuite, BaselineLoadOutcome>>>;
+  /** Per-run baseline load outcomes; an absent entry means no baseline file. */
+  readonly baselines: Readonly<Partial<Record<ConformanceRunName, BaselineLoadOutcome>>>;
   readonly credentialsFile?: string;
 }

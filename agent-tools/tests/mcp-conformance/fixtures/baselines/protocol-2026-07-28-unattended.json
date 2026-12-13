@@ -1,0 +1,389 @@
+{
+  "schema_version": "2.0.0",
+  "suite": "protocol",
+  "protocol_version": "2026-07-28",
+  "mode": "unattended",
+  "seeded": {
+    "date": "2026-12-13",
+    "mcpjam_version": "7.2.0"
+  },
+  "expected_outcome": "failed",
+  "profile": {
+    "profileId": "mcp-protocol",
+    "profileVersion": "2026-12-08.5",
+    "manifestDigest": "e7f5184f91572b7ea13929ff85b7011e0ec6d19b1345417f03dd7793658ab739"
+  },
+  "expected": {
+    "server-initialize": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "ping": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "meta-key-prefix-format": {
+      "status": "fail",
+      "errorIncludes": "Failed to connect to MCP server \"127.0.0"
+    },
+    "meta-key-prefix-label-edges": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "meta-key-prefix-label-chars": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For",
+      "pending": true
+    },
+    "meta-key-name-edges": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "logging-set-level": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "logging-capability-declared": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "completion-complete": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "completions-capability-declared": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For",
+      "pending": true
+    },
+    "modern-client-handshake": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "capabilities-consistent": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "modern-declared-list-answered": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "messages-utf8-encoded": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For",
+      "pending": true
+    },
+    "tools-list": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "tools-input-schemas-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompts-list": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-embedded-resource-uri-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-embedded-resource-mime-type": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-embedded-resource-text-or-blob": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-image-data-base64": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-audio-data-base64": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-image-mime-type-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "prompt-audio-mime-type-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "resources-list": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "resource-uri-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "resource-custom-uri-scheme-rfc3986": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Metadata Key Prefix For"
+    },
+    "late-cancellation-tolerated": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi",
+      "pending": true
+    },
+    "protocol-invalid-method-error": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "error-response-echoes-request-id": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The unknown-method request got no answer"
+    },
+    "localhost-host-rebinding-rejected": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Origin validation is inconclusive becaus"
+    },
+    "server-sse-polling-session": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "server-sse-streams-functional": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "notification-post-accepted": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "get-stream-or-405": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "session-id-visible-ascii": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the modern era (run pi"
+    },
+    "post-response-content-type": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "tools/list request failed: fetch failed"
+    },
+    "modern-server-discover": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-result-type-present": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The server could not be reached, so no r"
+    },
+    "modern-result-type-known": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The server could not be reached, so no r"
+    },
+    "modern-input-required-only-on-mrtr-methods": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "A request could not reach the server, so"
+    },
+    "modern-no-server-requests-on-stream": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The server could not be reached: fetch f",
+      "pending": true
+    },
+    "modern-cacheable-result-hints": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-protocol-version-header-mismatch": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-method-header-mismatch": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-name-header-mismatch": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-param-header-base64-decoded": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-param-header-mismatch": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-param-header-missing-rejected": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-param-header-not-expected-when-absent": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa",
+      "pending": true
+    },
+    "progress-values-increase": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No progressProbe was given, so MCPJam ha"
+    },
+    "progress-token-from-active-request": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No progressProbe was given, so MCPJam ha",
+      "pending": true
+    },
+    "progress-only-while-in-progress": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No progressProbe was given, so MCPJam ha",
+      "pending": true
+    },
+    "modern-missing-method-header-rejected": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-missing-version-header-rejected": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The server could not be reached: fetch f"
+    },
+    "modern-header-names-case-insensitive": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-unsupported-version-error": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The request did not complete (fetch fail"
+    },
+    "modern-undeclared-capability-error": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No inputRequiredProbe configured: set in"
+    },
+    "modern-input-requests-known-kinds": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No inputRequiredProbe was given, so no t"
+    },
+    "modern-server-requests-use-mrtr": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No inputRequiredProbe was given, so no t",
+      "pending": true
+    },
+    "modern-input-request-keys-unique": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No inputRequiredProbe was given, so no t"
+    },
+    "modern-cache-hint-coverage": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-cache-hint-values-valid": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-cache-scope-stable-across-pages": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-resource-read-no-empty-contents": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-tool-output-schema-conformant": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-removed-methods-not-found": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "modern-resource-not-found-invalid-params": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-logs-require-log-level": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Could not complete the logging probe: fe"
+    },
+    "modern-stream-notifications-relate-to-request": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No logging tool was given, so no request"
+    },
+    "modern-subscription-ack-precedes-notifications": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-subscription-filter-and-tagging": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "modern-no-requests-on-listen-stream": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa",
+      "pending": true
+    },
+    "tools-x-mcp-header-declarations-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "server/discover request failed: fetch fa"
+    },
+    "wire-schema-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No JSON-RPC message was observed on the "
+    }
+  }
+}
