@@ -1056,7 +1056,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   way (2026-11-24).
 
 
-## 2026-12-13 graduation batch (from the builder's report on pull request 1234, relayed by the Coordinator)
+## 2026-12-13 graduation batch (from the field notes of 2026-11-30 to 2026-12-13, the earlier checkout's records and a builder's report; each searched for in this file and the rules first)
 
 - **Stryker's Vitest runner leaves load-time code's mutants alive.** Code that runs once when a
   module loads (a binding made at load, a module constant, a frozen prototype) is mutated before
@@ -1079,3 +1079,10 @@ Director's landing record of 2026-09-06, event f05a54da).
   `curl -s https://www.githubstatus.com/api/v2/summary.json` before reading a missing check, a
   silent reviewer or a stuck door as the repository's fault, and wait out an incident rather than
   re-running jobs (2026-12-02).
+- **A clean `git status` can hide stale tracked files after a move.** Adapter files left
+  behind by a move stayed tracked and unchanged, so status showed nothing; `git ls-files` on the
+  old path showed them (2026-12-03).
+- **Running a skill's Python tests writes bytecode caches that the adapter generator copies**,
+  and the pre-push check then refuses the projection. Run them with
+  `PYTHONDONTWRITEBYTECODE=1`. After a rename, run the formatter before the commit: a longer
+  name pushes test lines past its width (2026-12-03).

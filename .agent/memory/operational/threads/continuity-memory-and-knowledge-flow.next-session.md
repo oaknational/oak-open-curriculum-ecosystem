@@ -123,6 +123,15 @@ The pieces, each with the route by which it lands:
      stopped steering you drifted back to reactive "build what is needed" and ignored our
      agreements and the plans we defined multiple times". Each is checked for an existing home by
      meaning before it is written.
+   From the field notes of 2026-12-03 (piece 1):
+   - `confident-seats-proceed-and-report.md`: an item the seat can do under authority it
+     already holds is done, never listed for the owner to overrule; the owner, 2026-12-03,
+     "The first three are just a list of incomplete work. Please complete the work";
+   - with the `user-collaboration.md` item on value above, his words of 2026-12-03, "we do not
+     want to fall into the habit of machinery and ceremony over creating value";
+   - `route-blocks-and-questions-to-director.md`, beside the 2026-09-23 restatement: the owner,
+     2026-12-03, "If you don't ask them as user questions then I do not get a notification to
+     tell me you have questions".
    From the per-user memory (piece 3), the owner's words verbatim from those entries:
    - `user-collaboration.md`: 2026-12-08, "Can I request that if you ever feel my criticism is
      innapropriate, misguided, or just grumpy, that you pull me up on it? I want to improve too";

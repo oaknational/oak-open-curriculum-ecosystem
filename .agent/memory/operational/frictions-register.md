@@ -3106,6 +3106,11 @@ commit SHA and the closing plan reference.
   heads only.
 - **Expected**: the gate counts pushes to the pull request after open, not only
   reviewed heads.
+- **Second instance**: 2026-12-03 (Jackal seeks Dreamscape, `3c800c`): the survey priced
+  49 of one lane's 54 pull requests at one round and no settlement cost, though 43 of them
+  took a commit after their first review; on 1178 the later commits were the larger part of
+  the change. "Within budget" said the reviewers were not asked again, not that the tip was
+  read.
 - **Route**: the review-cost gate (agent-tools review-cost); the ledger rows for #197
   to #210 carry the readings. One session.
 
