@@ -81,7 +81,7 @@ interface OpenApiZodAdapter {
 }
 ```
 
-If we ever replace `openapi-zod-client` (and `openapi3-ts`), the replacement must satisfy this interface. Castr (`@engraph/castr`) is the planned replacement for both libraries — see [ADR-108](108-sdk-workspace-decomposition.md). The adapter can remain in place initially while Castr output is validated side-by-side.
+If we ever replace `openapi-zod-client` (and `openapi3-ts`), the replacement must satisfy this interface. Castr is the planned replacement for both libraries — see [ADR-108](108-sdk-workspace-decomposition.md). The adapter can remain in place initially while Castr output is validated side-by-side.
 
 ### Boundary Rules
 
