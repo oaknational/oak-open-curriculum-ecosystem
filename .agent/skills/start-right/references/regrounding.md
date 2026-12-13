@@ -27,7 +27,15 @@ apart, before anything is priced on it (its first read after a compaction
 described another moment, twice, 2026-10-02). The seat's own claims and its
 comms watcher are read at the same resume: a claim on work that has since
 merged is closed, and a watcher that died with the compaction is re-armed
-only where the session still has a peer to hear.
+only where the session still has a peer to hear. A skill whose text the
+compaction cut is invoked again, and the references it names read, before the
+first act it governs: a remembered form arrives first and is wrong (a merge-bot
+verb, a decision file's checkout, a flag, 2026-12-07), and a reloaded copy can
+be an earlier day's text (2026-12-07, 2026-12-08); the same miss recurred on
+2026-12-04, 2026-12-05 and 2026-12-11, where this file was not read at the
+resume. Prediction: the skill-use report shows no "text not read" ask after a
+compaction; falsifier: one such ask in a session that resumed with this file
+read.
 
 ## Continuation Pointer Contract
 

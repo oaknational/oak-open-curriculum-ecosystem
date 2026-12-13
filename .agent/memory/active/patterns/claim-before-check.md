@@ -63,7 +63,9 @@ moment of composition.
   times in a day, each given as settled (2026-12-04, 2026-12-07). Outside
   readers caught four of six. A record states what was read on the day, marks
   the rest as carried forward, and writes an unobserved cause as the seat's
-  reading.
+  reading. Prediction: outside readers stop finding overstatements in a seat's
+  own records; falsifier: one found in a record written with this variant
+  loaded.
 
 ## Why it survives its own cure
 

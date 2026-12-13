@@ -51,7 +51,9 @@ mechanical, where a script is the honest instrument.
    `[[ … ]]` sweep that re-converted its own output and mangled `[: ]`
    character classes, 2026-09-01). Read the list of files it touched first: a
    rename sweep whose exclude pattern covered nested changelogs only rewrote the
-   root `CHANGELOG.md`, a release record (2026-12-06).
+   root `CHANGELOG.md`, a release record (2026-12-06). Prediction: no sweep
+   rewrites a file outside its intended set; falsifier: one found after the
+   commit.
 
 ## The tell
 

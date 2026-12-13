@@ -77,7 +77,9 @@ posted, then fired within the minute — fully auditable). Then:
   ruleset's requirements for the changed paths and from the open threads,
   never inferred: two seats on 2026-12-11 named a dismissed approval and
   running checks, where the ruleset required neither, and the holds were an
-  open thread and the merge tool's quiet window (1225, 1229). Every readiness read in this phase — the
+  open thread and the merge tool's quiet window (1225, 1229). Prediction: a
+  reported cause of `BLOCKED` names the requirement it was read from;
+  falsifier: one reported cause the ruleset does not hold. Every readiness read in this phase — the
   declaration-instant recompute, the "why isn't it merging" diagnosis — queries
   `mergeStateStatus`, never `mergeable`. Worked instance (2026-07-08,
   PR #325): a seat recomputed `mergeable: MERGEABLE` three times as its
@@ -379,7 +381,9 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     well: "uncommitted work is not safe. We do not consider work safe until
     it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed
     branch with no pull request is not safe either, and a branch held back
-    by the limit opens its draft the moment a slot frees. While the count is full a seat
+    by the limit opens its draft the moment a slot frees. Prediction: no
+    pushed branch waits without a pull request once a slot is free;
+    falsifier: one found at a checkpoint. While the count is full a seat
     prepares its next slice as local commits on an unpublished branch, so
     the work is git-durable, and opens no pull request until a slot is free
     (the reading that forbade local commits left 66 applied lessons

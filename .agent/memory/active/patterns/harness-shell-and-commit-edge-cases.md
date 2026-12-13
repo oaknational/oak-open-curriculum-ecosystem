@@ -113,7 +113,8 @@ barrier:
   commit, and `git branch -d` after a fetch in place of a forced delete
   (2026-12-12). A model's safety stop on a subagent is answered the same way:
   another route the owner chooses, never a rephrasing of the refused request
-  (2026-12-12).
+  (2026-12-12). Prediction: no refused operation is retried in another
+  wording; falsifier: one such retry on record.
 - **git's file-system monitor prints `error: could not read IPC response`** on
   `git fetch` and `git worktree remove`, among others, while the command
   completes normally (2026-09-16). `git -c core.fsmonitor=false`

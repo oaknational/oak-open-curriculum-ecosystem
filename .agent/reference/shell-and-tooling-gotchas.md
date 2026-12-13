@@ -1125,8 +1125,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   newline, plus one more. Strip the file's end and add one newline (2026-12-06, three times).
 - **A skill at its body limit moves text out before any goes in.** The `plan` core was three
   characters inside 14,000 (2026-12-09), and a one-line note took `checkpoint` 39 over
-  (2026-12-13, refused at the push). Measure with
-  `pnpm exec tsx agent-tools/src/validators/skill-form/validate-skill-form.ts` after the edit.
+  (2026-12-13, refused at the push, whose gate measures it).
 - **`skill-evals run --case` still projects every case,** so a run of one case refuses until
   every skill any case expects is carried with `--also` (2026-12-09).
 - **`claude plugin install --scope project` run in a worktree writes that worktree's tracked

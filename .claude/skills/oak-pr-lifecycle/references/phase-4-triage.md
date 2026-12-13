@@ -92,7 +92,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      in the local note `.agent/state/collaboration/review-rebudgets.md`
      of the worktree that pushes (the file is ignored by git, so a lane
      worktree has its own; a line written in the primary checkout's copy left
-     the next push held at a count of zero, 2026-12-07)
+     the next push held at a count of zero, 2026-12-07; prediction: no push
+     is held on a line written in the wrong checkout; falsifier: one such
+     hold)
      (`<pull request> — <date> — <reason>`, one per push past the budget;
      the owner, 2026-10-24: the check makes the seat think, and costs no
      comment, no further push and never the owner's word), and the reviewer

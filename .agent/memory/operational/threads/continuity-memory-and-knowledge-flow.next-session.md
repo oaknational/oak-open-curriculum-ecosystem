@@ -190,10 +190,34 @@ The pieces, each with the route by which it lands:
 8. **Step 5a, the skills read against their recorded use**, which the pass's first plan left
    out: `skill-use harvest`, then `skill-use report --since 2026-11-30`; each skill with new
    lines, or a `skill:` line in the field notes, gets the pass in `skill-use-evidence.md` and
-   ends in a change or a stated no-change. Then the evals of every skill this pass changed
-   (`coordination-fold`, `graduate`, `plan`, and the shared `skill-use-evidence` reference),
-   since a skill change is not finished until its evals are run and a decision is made on the
-   results (the owner, 2026-12-10, in `validation-strategy.md`). Open.
+   ends in a change or a stated no-change. Then the evals of every skill this pass changed,
+   run once on the final text after piece 6 (`checkpoint`, `coordination-fold`, `field-notes`,
+   `graduate`, `plan`, `pr-lifecycle`, `start-right`, any skill piece 6 touches, and the skills that read
+   the shared `skill-use-evidence` reference), each with every skill its cases expect carried
+   by `--also`, since a skill change is not finished until its evals are run and a decision is
+   made on the results (the owner, 2026-12-10, in `validation-strategy.md`). The spend is put
+   to the Coordinator first with a measured estimate, under
+   `fleet-design-review-before-expensive-fleets`. Open.
+9. **The graduate steps the first plan did not name**, found by reading the skill and
+   `until-done.md` whole on 2026-12-13: step 3's sweep of the ephemeral surfaces beyond the
+   memory stores (entry points, the period's thread records and plans), step 4's experience
+   audit (letters written since 2026-11-30), steps 6b, 7c and 7d (finished continuity history,
+   the thread register, collaboration state), step 8 (the Practice Core against current
+   practice), step 9 (fitness, read as a signal) and step 10 (the practice exchange). Each is
+   run or closed with its reason before the rotation. Open.
+10. **Before the ready-mark** of pull request 1236: three texts the advisor named are settled
+   (the build-system sentence on local Node enforcement is observed or cut; the body-limit
+   gotcha is reconciled with the owner's 2026-09-14 ruling against running gate legs by hand;
+   the regrounding duplicates, rows 98 and 108, are checked against `regrounding.md` read
+   whole), every graduation of this pass carries its PDR-130 line or the pass states once why
+   tooling facts do not, one independent reviewer reads the diff for contradictions, and a
+   reader who did not write the diff derives the body. Done on 2026-12-13: the build-system
+   sentence was cut, not observed; the gotcha now leaves the measure to the push gate; rows 98
+   and 108 became a graduation into `regrounding.md`; every graduation into a rule, skill,
+   pattern or executive memory carries its prediction and falsifier. The tooling facts in the
+   gotchas, the frictions register's rows and the engineering docs carry none: PDR-130 binds
+   graduations of behaviour, and a fact about a tool is checked by the next use of the tool,
+   not by a prediction. Open still: the independent reviewer and the derived body.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions

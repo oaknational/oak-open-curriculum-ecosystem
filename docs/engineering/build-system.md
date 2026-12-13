@@ -114,8 +114,7 @@ Two majors are held deliberately. A sweep must not cross either, and
   `engines.node` range matches, per deployment (a pull request's preview first,
   production at the next release build; Vercel's Node versions page, read on 2026-12-06),
   so that range admitting 26 means
-  production runs 26; the field cannot admit both and prefer the lower. Locally,
-  `pnpm install` does not enforce the range.
+  production runs 26; the field cannot admit both and prefer the lower.
 
 One version is pinned exactly, and raised only with a proof:
 
