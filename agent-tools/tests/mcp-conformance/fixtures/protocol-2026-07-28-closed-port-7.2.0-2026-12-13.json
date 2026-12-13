@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "kind": "protocol-conformance",
+  "name": "MCP Protocol Conformance",
+  "passed": false,
+  "outcome": "failed",
+  "score": {
+    "score": 0,
+    "outcome": "failed",
+    "applicable": 52,
+    "passed": 0,
+    "failed": 14,
+    "couldNotRun": 43,
+    "notApplicable": 8,
+    "pending": 10,
+    "advisories": [],
+    "advicePointsLost": 0,
+    "protocolVersion": "2026-07-28"
+  },
+  "profile": {
+    "profileId": "mcp-protocol",
+    "profileVersion": "2026-12-08.5",
+    "manifestDigest": "e7f5184f91572b7ea13929ff85b7011e0ec6d19b1345417f03dd7793658ab739",
+    "checkerVersion": "12.4.0",
+    "protocolVersion": "2026-07-28",
+    "pendingCheckIds": [
+      "completions-capability-declared",
+      "late-cancellation-tolerated",
+      "messages-utf8-encoded",
+      "meta-key-prefix-label-chars",
+      "modern-no-requests-on-listen-stream",
+      "modern-no-server-requests-on-stream",
+      "modern-param-header-not-expected-when-absent",
+      "modern-server-requests-use-mrtr",
+      "progress-only-while-in-progress",
+      "progress-token-from-active-request"
+    ]
+  },
+  "durationMs": 19,
+  "groups": [
+    {
+      "id": "mcp-1",
+      "title": "MCP Protocol Conformance",
+      "target": "http://127.0.0.1:9/mcp",
+      "passed": false,
+      "durationMs": 19,
+      "summary": "0/65 checks passed, 14 failed, 43 could not run, 8 not applicable, 10 pending (unscored by profile mcp-protocol@2026-12-08.5)",
+      "cases": [
+        {
+          "id": "server-initialize",
+          "title": "Server Initialize",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "Server responds to initialize and reports capabilities.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "ping",
+          "title": "Ping",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "Server responds to ping requests.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "meta-key-prefix-format",
+          "title": "Metadata Key Prefix Format",
+          "category": "core",
+          "status": "failed",
+          "durationMs": 11,
+          "description": "The server uses dot-separated labels followed by a slash for each _meta key prefix.",
+          "error": "Failed to connect to MCP server \"127.0.0.1:9\" using HTTP transports. Streamable HTTP error: Version negotiation probe failed: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
+          "details": {
+            "errorDetails": {
+              "name": "Error",
+              "message": "Failed to connect to MCP server \"127.0.0.1:9\" using HTTP transports. Streamable HTTP error: Version negotiation probe failed: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
+              "cause": {
+                "name": "Error",
+                "message": "SSE error: TypeError: fetch failed: bad port",
+                "event": { "message": "TypeError: fetch failed: bad port" }
+              }
+            }
+          }
+        },
+        {
+          "id": "meta-key-prefix-label-edges",
+          "title": "Metadata Prefix Labels",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "In each _meta key, every part of the prefix separated by dots starts with a letter and ends with a letter or digit.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "meta-key-prefix-label-chars",
+          "title": "Metadata Prefix Label Characters",
+          "category": "core",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Between the first and last characters of each label in a _meta key prefix, the server uses only letters, digits and hyphens.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "meta-key-name-edges",
+          "title": "Metadata Key Names",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "The server starts and ends each nonempty name in a _meta key with a letter (A–Z or a–z) or a digit (0–9).",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "logging-set-level",
+          "title": "Logging Set Level",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "Server accepts logging/setLevel requests.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "logging-capability-declared",
+          "title": "Logging capability declared",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Servers that send log messages must declare the logging capability.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "completion-complete",
+          "title": "Completion Complete",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Server responds to completion/complete requests.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "completions-capability-declared",
+          "title": "Completions Capability Declared",
+          "category": "core",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Servers that support completions must declare the completions capability.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "modern-client-handshake",
+          "title": "Modern Client Handshake",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "The official client negotiates the modern revision and receives the server's capabilities.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "capabilities-consistent",
+          "title": "Capabilities Consistent",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Advertised server capabilities match the features actually exposed: a tools, prompts or resources listing the server did not declare is asked for and returns nothing.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "modern-declared-list-answered",
+          "title": "Declared Lists Answered",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A server that declares tools, prompts or resources answers that list call with the list.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "messages-utf8-encoded",
+          "title": "UTF-8 Message Encoding",
+          "category": "core",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "The server sends every JSON-RPC message in UTF-8.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "tools-list",
+          "title": "Tools List",
+          "category": "tools",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Server lists tools with name, description, and input schema.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "tools-input-schemas-valid",
+          "title": "Tool Input Schemas Valid",
+          "category": "tools",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Checks tool input schema shape and, from MCP 2025-11-25, validity in its JSON Schema dialect.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompts-list",
+          "title": "Prompts List",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Server lists prompts with name and description.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-embedded-resource-uri-valid",
+          "title": "Prompt Embedded Resource URI Valid",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Embedded prompt resources include a valid URI.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-embedded-resource-mime-type",
+          "title": "Prompt Embedded Resource MIME Type Present",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each embedded resource has a nonblank MIME type.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-embedded-resource-text-or-blob",
+          "title": "Prompt Embedded Resource Text Or Blob",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Embedded prompt resources include text or Base64 blob data.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-image-data-base64",
+          "title": "Prompt Image Data Base64",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Prompt image data uses standard Base64 encoding.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-audio-data-base64",
+          "title": "Prompt Audio Data Base64",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Prompt audio data uses standard Base64 encoding.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-image-mime-type-valid",
+          "title": "Prompt Image MIME Type Valid",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each prompt image has a valid MIME type.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "prompt-audio-mime-type-valid",
+          "title": "Prompt Audio MIME Type Valid",
+          "category": "prompts",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each prompt audio block has a valid MIME type.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "resources-list",
+          "title": "Resources List",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Server lists resources with uri and name.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "resource-uri-valid",
+          "title": "Resource URI Valid",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Listed resources include a valid URI.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "resource-custom-uri-scheme-rfc3986",
+          "title": "Resource URI Scheme",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Resource URI schemes and literal resource-template scheme prefixes conform to RFC 3986.",
+          "error": "Skipped because \"Metadata Key Prefix Format\" failed first.",
+          "details": { "details": { "blockedBy": "meta-key-prefix-format" } }
+        },
+        {
+          "id": "late-cancellation-tolerated",
+          "title": "Late Cancellation Tolerated",
+          "category": "protocol",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "Checks whether the server still answers requests after receiving a cancellation for a request it already answered.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "protocol-invalid-method-error",
+          "title": "Invalid Method Error",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 1,
+          "description": "Server answers an unrecognized method name with the JSON-RPC Method not found error (-32601), and with HTTP 404 on 2026-07-28.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "error-response-echoes-request-id",
+          "title": "Error Response Echoes Request ID",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Server's error response to a readable request carries that request's id, not null or another value.",
+          "error": "The unknown-method request got no answer, so there is no error response whose id to check: fetch failed"
+        },
+        {
+          "id": "localhost-host-rebinding-rejected",
+          "title": "Reject Invalid Origin",
+          "category": "security",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Checks whether the server rejects an untrusted Origin.",
+          "error": "Origin validation is inconclusive because the probe could not complete.",
+          "details": { "details": { "probeError": "connect ECONNREFUSED 127.0.0.1:9" } }
+        },
+        {
+          "id": "server-sse-polling-session",
+          "title": "SSE Polling Session",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "Server provides a streamable HTTP session id.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "server-sse-streams-functional",
+          "title": "Functional SSE Streams",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "Concurrent SSE streams remain readable.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "notification-post-accepted",
+          "title": "Notification POST Accepted",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "An accepted notification-only POST returns HTTP 202 Accepted with no body. An HTTP error leaves acceptance unverified.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "get-stream-or-405",
+          "title": "GET Opens SSE Or Returns 405",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "A GET to the MCP endpoint either opens a text/event-stream response or returns HTTP 405 Method Not Allowed.",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "session-id-visible-ascii",
+          "title": "Session Id Visible ASCII",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "not-applicable",
+          "durationMs": 0,
+          "description": "A minted session id contains only visible ASCII characters (0x21 to 0x7E).",
+          "error": "Not applicable to the modern era (run pinned to 2026-07-28)"
+        },
+        {
+          "id": "post-response-content-type",
+          "title": "POST Response Content-Type",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "The response to a JSON-RPC request carries Content-Type application/json or text/event-stream.",
+          "error": "tools/list request failed: fetch failed"
+        },
+        {
+          "id": "modern-server-discover",
+          "title": "Modern Server Discovery",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 2,
+          "description": "server/discover returns the supported protocol versions, capabilities, and server identity.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-result-type-present",
+          "title": "Modern Result Type",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every modern result carries the wire member resultType. Tool results the run already got are read too.",
+          "error": "The server could not be reached, so no result was seen: fetch failed"
+        },
+        {
+          "id": "modern-result-type-known",
+          "title": "Known Result Types",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every modern resultType is a value the server supports: complete or input_required, plus task when it advertises the tasks extension. Tool results the run already got are read too.",
+          "error": "The server could not be reached, so no result was seen: fetch failed"
+        },
+        {
+          "id": "modern-input-required-only-on-mrtr-methods",
+          "title": "Input Required Only On Supported Requests",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Only prompts/get, resources/read and tools/call are answered with input_required. Results the run already got are read too.",
+          "error": "A request could not reach the server, so its result is unknown: fetch failed",
+          "details": { "details": { "resultTypes": {} } }
+        },
+        {
+          "id": "modern-no-server-requests-on-stream",
+          "title": "No Server Requests On Answer Streams",
+          "category": "protocol",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "An SSE stream answering a request carries only notifications and the final response, never a request from the server. SSE answers the run already got are read too.",
+          "error": "The server could not be reached: fetch failed"
+        },
+        {
+          "id": "modern-cacheable-result-hints",
+          "title": "Cacheable Result Hints",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "Cacheable modern results carry ttlMs and cacheScope.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-protocol-version-header-mismatch",
+          "title": "Protocol Version Header Mismatch",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "A MCP-Protocol-Version header disagreeing with the request envelope is rejected with HTTP 400 and JSON-RPC -32020.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-method-header-mismatch",
+          "title": "Mcp-Method Header Mismatch",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "An Mcp-Method header disagreeing with the body method is rejected with HTTP 400 and JSON-RPC -32020.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-name-header-mismatch",
+          "title": "Mcp-Name Header Mismatch",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 1,
+          "description": "An Mcp-Name header disagreeing with the body target is rejected with HTTP 400 and JSON-RPC -32020.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-param-header-base64-decoded",
+          "title": "Base64 Mcp-Param Header Decoded",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A Base64 Mcp-Param header (=?base64?…?=) is decoded before the server compares it with the body, so a correctly encoded value is accepted.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-param-header-mismatch",
+          "title": "Mcp-Param Header Mismatch",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "An Mcp-Param header disagreeing with the body argument is rejected with HTTP 400 and JSON-RPC -32020.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-param-header-missing-rejected",
+          "title": "Missing Mcp-Param Header Rejected",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A tools/call whose Mcp-Param header is missing while the body has the value is rejected with HTTP 400 and JSON-RPC -32020.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-param-header-not-expected-when-absent",
+          "title": "No Mcp-Param Header for Absent Arguments",
+          "category": "protocol",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "The server does not reject a tool call for omitting an Mcp-Param header when its argument is omitted or null.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "progress-values-increase",
+          "title": "Progress Values Increase",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each progress notification for a request carries a higher progress value than the one before.",
+          "error": "No progressProbe was given, so MCPJam has no request to ask progress for. To run this check, set progressProbe.toolName to a tool that reports progress while it works.",
+          "details": { "details": { "missingInput": "progressProbe" } }
+        },
+        {
+          "id": "progress-token-from-active-request",
+          "title": "Progress Token From Active Request",
+          "category": "protocol",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every progress notification uses a progress token that an open request gave.",
+          "error": "No progressProbe was given, so MCPJam has no request to ask progress for. To run this check, set progressProbe.toolName to a tool that reports progress while it works.",
+          "details": { "details": { "missingInput": "progressProbe" } }
+        },
+        {
+          "id": "progress-only-while-in-progress",
+          "title": "Progress Only While In Progress",
+          "category": "protocol",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Progress notifications for a tool call stop once the server answers it.",
+          "error": "No progressProbe was given, so MCPJam has no request to ask progress for. To run this check, set progressProbe.toolName to a tool that reports progress while it works.",
+          "details": { "details": { "missingInput": "progressProbe" } }
+        },
+        {
+          "id": "modern-missing-method-header-rejected",
+          "title": "Missing Mcp-Method Header Rejected",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "A request that omits the required Mcp-Method header is rejected with HTTP 400 and JSON-RPC -32020.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-missing-version-header-rejected",
+          "title": "Missing MCP-Protocol-Version Header Rejected",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A request with no MCP-Protocol-Version header is refused with HTTP 400 and the HeaderMismatch error (-32020), unless the server still serves clients older than 2025-06-18.",
+          "error": "The server could not be reached: fetch failed"
+        },
+        {
+          "id": "modern-header-names-case-insensitive",
+          "title": "Header Names Are Case-Insensitive",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "The SEP-2243 standard headers are accepted under any case, as RFC 9110 field names require.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-unsupported-version-error",
+          "title": "Unsupported Envelope Version",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "An unsupported envelope protocol version is rejected with HTTP 400 and JSON-RPC -32022, whose data names the supported versions and the requested one.",
+          "error": "The request did not complete (fetch failed), so no answer to an unsupported version was observed to judge"
+        },
+        {
+          "id": "modern-undeclared-capability-error",
+          "title": "Undeclared Client Capability",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A server that needs an undeclared client capability for input_required answers JSON-RPC -32021.",
+          "error": "No inputRequiredProbe configured: set inputRequiredProbe.toolName to a tool that requests input so the check can prove the -32021 rejection",
+          "details": { "details": { "missingInput": "inputRequiredProbe" } }
+        },
+        {
+          "id": "modern-input-requests-known-kinds",
+          "title": "Input Requests Known Kinds",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each inputRequests value in an input_required answer is an elicitation/create, sampling/createMessage or roots/list request.",
+          "error": "No inputRequiredProbe was given, so no tool was called that asks for input. To run this check, set inputRequiredProbe.toolName to a tool that asks the user for input.",
+          "details": {
+            "details": {
+              "missingInput": "inputRequiredProbe",
+              "missingInputMessage": "Select a tool that asks for input in setup, then run again."
+            }
+          }
+        },
+        {
+          "id": "modern-server-requests-use-mrtr",
+          "title": "Server Asks For Input Inside Its Answer",
+          "category": "protocol",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "When a tool needs input, the server asks inside an input_required answer and never sends its own request while answering.",
+          "error": "No inputRequiredProbe was given, so no tool was called that asks for input. To run this check, set inputRequiredProbe.toolName to a tool that asks the user for input.",
+          "details": {
+            "details": {
+              "missingInput": "inputRequiredProbe",
+              "missingInputMessage": "Select a tool that asks for input in setup, then run again."
+            }
+          }
+        },
+        {
+          "id": "modern-input-request-keys-unique",
+          "title": "Input Request Keys Are Unique",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "When a tool needs input, each question in the server's input_required answer has its own key, never one used twice.",
+          "error": "No inputRequiredProbe was given, so no tool was called that asks for input. To run this check, set inputRequiredProbe.toolName to a tool that asks the user for input.",
+          "details": {
+            "details": {
+              "missingInput": "inputRequiredProbe",
+              "missingInputMessage": "Select a tool that asks for input in setup, then run again."
+            }
+          }
+        },
+        {
+          "id": "modern-cache-hint-coverage",
+          "title": "Cache Hints On Every Cacheable Operation",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "All six operations the caching utility names — server/discover, tools/list, prompts/list, resources/list, resources/templates/list, resources/read — carry ttlMs and cacheScope on a complete result.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-cache-hint-values-valid",
+          "title": "Cache Hint Values Valid",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "ttlMs is an integer >= 0 and cacheScope is exactly \"public\" or \"private\".",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-cache-scope-stable-across-pages",
+          "title": "Cache Scope Stable Across Pages",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every page of a paginated list response carries the same cacheScope as the first.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-resource-read-no-empty-contents",
+          "title": "No Empty Contents For A Missing Resource",
+          "category": "resources",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "Reading a non-existent resource never answers with an empty contents array, which cannot be told apart from an existing but empty resource.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-tool-output-schema-conformant",
+          "title": "Tool Output Schema Honored",
+          "category": "tools",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "For every operator-supplied fixture call whose tool declares an outputSchema, the result's structuredContent validates against that schema.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-removed-methods-not-found",
+          "title": "Removed Methods Rejected",
+          "category": "protocol",
+          "status": "failed",
+          "durationMs": 0,
+          "description": "Methods removed by the 2026 revision answer JSON-RPC -32601 with HTTP 404.",
+          "error": "fetch failed",
+          "details": {
+            "errorDetails": {
+              "name": "TypeError",
+              "message": "fetch failed",
+              "cause": { "name": "Error", "message": "bad port" }
+            }
+          }
+        },
+        {
+          "id": "modern-resource-not-found-invalid-params",
+          "title": "Resource Not Found",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Reading an unknown resource answers with JSON-RPC error -32602.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-logs-require-log-level",
+          "title": "Logs Require A Log Level",
+          "category": "core",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "No log notifications are emitted for a request that carried no modern log level.",
+          "error": "Could not complete the logging probe: fetch failed",
+          "details": { "details": {} }
+        },
+        {
+          "id": "modern-stream-notifications-relate-to-request",
+          "title": "Stream Notifications Belong To The Request",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "While answering a request over a stream, the server does not send notifications that belong elsewhere: a tool, prompt or resource list change, a resource update, or progress for another request.",
+          "error": "No logging tool was given, so no request was sent that the server streams notifications for. To run this check, pick a tool that sends logs when asked.",
+          "details": {
+            "details": {
+              "missingInput": "logProbe",
+              "missingInputMessage": "Select a tool that sends logs in setup, then run again."
+            }
+          }
+        },
+        {
+          "id": "modern-subscription-ack-precedes-notifications",
+          "title": "Subscription Acknowledgement Ordering",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A subscriptions/listen stream acknowledges before it emits any notification.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-subscription-filter-and-tagging",
+          "title": "Subscription Filtering And Tagging",
+          "category": "transport",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A subscription emits only the requested notification types and tags every message with the subscription id.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "modern-no-requests-on-listen-stream",
+          "title": "No Server Requests On Subscription Streams",
+          "category": "transport",
+          "status": "skipped",
+          "pending": true,
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "A subscriptions/listen stream carries notifications and its closing result, never a request from the server.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "tools-x-mcp-header-declarations-valid",
+          "title": "x-mcp-header Declarations Valid",
+          "category": "tools",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every published tool's SEP-2243 x-mcp-header declarations satisfy the spec's constraints: statically reachable through a chain of `properties`, an RFC 9110 token name, a primitive type, and case-insensitively unique.",
+          "error": "server/discover request failed: fetch failed"
+        },
+        {
+          "id": "wire-schema-valid",
+          "title": "Wire Schema Valid",
+          "category": "protocol",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every JSON-RPC message the run observed validates against the protocol revision's published JSON Schema, with responses graded against their method's result definition.",
+          "error": "No JSON-RPC message was observed on the wire, so there was nothing to validate"
+        }
+      ]
+    }
+  ]
+}

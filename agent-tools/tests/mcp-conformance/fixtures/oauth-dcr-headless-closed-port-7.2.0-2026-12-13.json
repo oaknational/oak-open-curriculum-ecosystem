@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "kind": "oauth-conformance",
+  "name": "OAuth Conformance",
+  "passed": false,
+  "outcome": "failed",
+  "score": {
+    "score": 0,
+    "outcome": "failed",
+    "applicable": 2,
+    "passed": 0,
+    "failed": 1,
+    "couldNotRun": 1,
+    "notApplicable": 0,
+    "pending": 1,
+    "advisories": [],
+    "advicePointsLost": 0,
+    "protocolVersion": "2025-11-25"
+  },
+  "durationMs": 5,
+  "groups": [
+    {
+      "id": "oauth-1",
+      "title": "2025-11-25/dcr",
+      "target": "http://127.0.0.1:9/mcp",
+      "passed": false,
+      "durationMs": 5,
+      "summary": "OAuth conformance failed at Initial MCP Request: Failed to request MCP server: fetch failed",
+      "cases": [
+        {
+          "id": "request_without_token",
+          "title": "Initial MCP Request",
+          "category": "oauth",
+          "status": "failed",
+          "durationMs": 3,
+          "description": "The client sends an unauthenticated initialize request to discover whether OAuth is required.",
+          "error": "Failed to request MCP server: fetch failed",
+          "details": {
+            "teachableMoments": [
+              "OAuth flows usually begin with a protected resource request that deliberately lacks credentials.",
+              "The response determines which discovery path the client must follow."
+            ]
+          },
+          "output": "POST http://127.0.0.1:9/mcp → No response\nPOST http://127.0.0.1:9/mcp → No response"
+        },
+        {
+          "id": "oauth_as_endpoints_https",
+          "title": "OAuth Check: Authorization Server Endpoints Use HTTPS",
+          "category": "oauth",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Check that the authorization server metadata URL and every endpoint it advertises use HTTPS.",
+          "error": "Could not verify HTTPS because no authorization server metadata document was obtained.",
+          "details": {
+            "teachableMoments": [
+              "Serve authorization server metadata and all advertised authorization server endpoints over HTTPS."
+            ]
+          }
+        },
+        {
+          "id": "oauth_token_validated_before_processing",
+          "title": "OAuth Check: Validate Access Tokens Before Processing",
+          "category": "oauth",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "pending": true,
+          "durationMs": 0,
+          "description": "Check whether the server refuses a protected request with an invalid access token instead of returning a result.",
+          "error": "Sign-in did not complete, so token validation could not be checked.",
+          "details": {
+            "teachableMoments": ["Validate the access token before processing protected requests."]
+          }
+        },
+        {
+          "id": "oauth_refresh_token_rotation",
+          "title": "OAuth Check: Refresh Token Rotation",
+          "category": "oauth",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each time your server renews a sign-in, it gives a new refresh token.",
+          "error": "An earlier step failed, so this check did not run. Fix that step and run again.",
+          "details": {
+            "teachableMoments": [
+              "For public clients, authorization servers must rotate refresh tokens (OAuth 2.1 §4.3.1): every refresh returns a new refresh token, so a stolen one stops working once either side uses it.",
+              "MCPJam checks that a new refresh token comes back. It doesn't test that the old one stops working, because reusing it can make the server cancel the new one too."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

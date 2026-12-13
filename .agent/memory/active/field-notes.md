@@ -1663,3 +1663,39 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 - **Claim-before-check, the seat's own correction.** This pass corrected the merge-bot pages'
   `mint-token --help` claim and wrote `merge-bot help` in its place without running it; that
   command exits 1, and an independent read of the diff found it. One instance on this pass.
+
+## 2026-12-13 — Efreet lifts Smoke (652916): the MCPJam move to 7.2.0 and the attended re-seed (#1238)
+
+### Mistakes Made: corrections from the owner
+
+- **A statement of priority read as a request for work.** The owner said the high-priority
+  targets are Claude and ChatGPT, then general conformance. The seat read a new piece of work
+  into it and told another seat so. The owner: "This was always the case, it does not require
+  extra work, it simply informs which versions of things we test". A priority states which
+  options existing work chooses between; it is asked what it selects before it is given a task.
+- **A baseline pinned what the target does not own.** The unattended OAuth run's last step,
+  `received_authorization_code`, fails on the identity provider's hosted sign-in page. Its text
+  had changed since the baseline of 2026-07-26, and the seat asked the owner to pin the new
+  text. The owner: "What are we trying to measure? ... we are here to validate the behaviour of
+  the MCP server". The format now carries `errorUnpinned` with a stated reason for a failure
+  whose text is a third party's. Before pinning an observation, ask whose behaviour it is.
+- **A separate reviewer proposed where a brief read would do.** The owner: "check it yourself,
+  briefly, and make sure that this work is proportionate and valuable". The seat read the diffs
+  and the commands it was about to run, which is what the run rested on.
+
+### What worked
+
+- Each step against production went to the owner as its own card, with the command word for
+  word, what production receives, and what nobody had yet checked. Four cards, four steps.
+- An unexplained result was followed to its cause before it was pinned: the report's own
+  `output` field held the redirect chain, and one pass along it named the hop.
+- A hazard an Implementer found in a script (a failed read still reaching a move) was removed,
+  not described: every read writes its own file and every move comes after the last read.
+
+### Friction
+
+- An Implementer's first lane commit was authored by the bot: the worktree's `user.*` is the
+  bot, and `--author` is needed on every lane commit. The brief said to match earlier commits
+  and did not name the flag; a brief names it.
+- A commit attempt met a transient `index.lock` in the worktree's git directory; no git process
+  held it a moment later, and the retry went through.

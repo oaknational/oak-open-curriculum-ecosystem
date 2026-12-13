@@ -13,6 +13,7 @@ export interface CliState {
   target: string | undefined;
   suites: ConformanceSuite[];
   credentialsFile: string | undefined;
+  oauthClientId: string | undefined;
   reportDir: string | undefined;
   baselineDir: string | undefined;
   packOut: string | undefined;
@@ -55,7 +56,7 @@ function validateDriveUsage(state: CliState): string | undefined {
  * The credentials-file rules, separated from the structural checks: the
  * unattended plan is credential-free, and the oauth suite never consumes
  * credentials (its argv carries no --credentials-file; the suite drives
- * its own DCR flow), so an oauth-only invocation with the flag would
+ * its own OAuth flow), so an oauth-only invocation with the flag would
  * silently drop it — refuse loudly instead. Mixed suite sets keep the
  * flag: protocol/apps consume it.
  */
@@ -73,6 +74,27 @@ function validateCredentialsUsage(state: CliState): string | undefined {
 }
 
 /**
+ * The pre-registered client id is used only by unattended oauth runs; any
+ * other invocation would drop it silently, so it is refused.
+ */
+function validateOauthClientIdUsage(state: CliState): string | undefined {
+  if (state.oauthClientId === undefined) {
+    return undefined;
+  }
+  if (state.oauthClientId.trim() === '') {
+    return '--oauth-client-id needs a non-empty id';
+  }
+  if (state.drive || !state.unattended) {
+    return '--oauth-client-id is used only by --unattended oauth runs (attended oauth registers a dynamic client) — drop the flag';
+  }
+  // The default unattended plan runs no oauth, so the flag needs --suite oauth.
+  if (!state.suites.includes('oauth')) {
+    return '--oauth-client-id is used only by the oauth suite — drop the flag, or include --suite oauth';
+  }
+  return undefined;
+}
+
+/**
  * Validates the scanned CLI state, returning the bare refusal reason (no
  * usage text — the bin appends its help text at the print site) or
  * undefined when the state is runnable.
@@ -83,7 +105,7 @@ export function validateCliState(state: CliState): string | undefined {
   }
   const duplicates = [...new Set(state.suites.filter((s, i) => state.suites.indexOf(s) !== i))];
   if (duplicates.length > 0) {
-    return `duplicate --suite value(s): ${duplicates.join(', ')} — each suite runs once and writes one <suite>.json raw report`;
+    return `duplicate --suite value(s): ${duplicates.join(', ')} — each suite runs once per protocol revision it is pinned to, and each run writes one <run>.json raw report (e.g. protocol-2026-07-28.json, apps.json)`;
   }
   if (state.target === undefined || state.target.trim() === '') {
     return '--target is required';
@@ -91,6 +113,10 @@ export function validateCliState(state: CliState): string | undefined {
   const driveRefusal = validateDriveUsage(state);
   if (driveRefusal !== undefined) {
     return driveRefusal;
+  }
+  const clientIdRefusal = validateOauthClientIdUsage(state);
+  if (clientIdRefusal !== undefined) {
+    return clientIdRefusal;
   }
   // Drive consumes credentials directly on every call; the suites' rules
   // (unattended-forbids, oauth-only-drops) are not its rules.
