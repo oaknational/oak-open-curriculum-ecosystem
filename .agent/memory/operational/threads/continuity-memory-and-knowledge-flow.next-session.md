@@ -83,7 +83,10 @@ The pieces, each with the route by which it lands:
      form a name takes (its path, its adapter name, the bare name in any case, the slash and
      dollar command forms), folders excluded as history whose README is a live index, and the
      owner's saved prompts (the earlier checkout's comms, 2026-12-02, skill renames 1147 to
-     1150: reader inventories missed all three kinds).
+     1150: reader inventories missed all three kinds);
+   - `documentation-hygiene.md`, beside the attribution clause: the owner's words of 2026-11-15,
+     "Nothing should explicitly reference Engraph, tangential mentions are fine, but it should
+     not be in an ADR" (held until now only in a thread record and a handoff record).
    Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
    plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
 
