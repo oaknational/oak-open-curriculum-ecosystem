@@ -550,10 +550,10 @@ nothing running, and Hermes itself measures none of it.
 - **Claims of absence.** P-5, P-7 and P-8 each rest on a search with a stated scope. The first
   draft made two such claims that were wrong (section 8); these three were re-checked by the
   reviewer and stand.
-- **Not read.** PDR-011, PDR-014 beyond its headings, the 2026-08-07 synthesis, the
-  practice-system review, two September retrospectives and the vendor-memory audit, all listed
-  in the brief. The trial-window telemetry the node names as serving work. The sibling estate.
-  The Cursor and Codex rule adapters.
+- **Not read.** PDR-011, PDR-014 beyond its headings, the 2026-08-07 synthesis, two September
+  retrospectives and the vendor-memory audit, all listed in the brief. The trial-window
+  telemetry the node names as serving work. The sibling estate. The Cursor and Codex rule
+  adapters.
 - **Not decided here.** Whether the first slow-lane row's prediction held on pull request 375.
   That is a consolidation's decision, and this document only records that the test case exists.
 - **Quotation check.** The row file holds every quoted Practice phrase and seven from the
