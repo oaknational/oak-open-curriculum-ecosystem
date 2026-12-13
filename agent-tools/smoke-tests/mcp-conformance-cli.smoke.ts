@@ -158,11 +158,11 @@ check(
   driveWithSeed.stderr.slice(0, 200),
 );
 
-// --oauth-client-id wiring: the refusals prove the value-option entry reaches
-// the state, and the two runs below prove the bin passes it into the run
-// input. Neither sends a request: an unattended plan with oauth and no id fails
-// before anything else, and with an id the verdict stops at the empty baseline
-// directory, before the version read.
+// --oauth-client-id wiring and the bare --unattended plan: the refusals prove
+// the value-option entry reaches the state, and the runs below prove the bin
+// passes it and the default plan into the run input. None sends a request: an
+// oauth plan with no id fails first, and otherwise the verdict stops at the
+// empty baseline directory, before the version read.
 const emptyClientId = spawnSync(
   process.execPath,
   [BIN, '--target', 'https://x.test/mcp', '--unattended', '--oauth-client-id', ''],
@@ -198,7 +198,7 @@ check(
 const scratch = mkdtempSync(join(tmpdir(), 'mcp-conformance-smoke-'));
 const emptyBaselines = join(scratch, 'baselines');
 mkdirSync(emptyBaselines);
-function unattendedOauth(extra: readonly string[], reportDir: string) {
+function unattendedRun(extra: readonly string[], reportDir: string) {
   return spawnSync(
     process.execPath,
     [
@@ -206,30 +206,39 @@ function unattendedOauth(extra: readonly string[], reportDir: string) {
       '--target',
       'https://x.test/mcp',
       '--unattended',
-      '--suite',
-      'oauth',
       '--baseline-dir',
       emptyBaselines,
-      '--report-dir',
-      join(scratch, reportDir),
-      ...extra,
-    ],
+    ].concat(['--report-dir', join(scratch, reportDir)], extra),
     { cwd: REPO_ROOT, encoding: 'utf8' },
   );
 }
-const withoutClientId = unattendedOauth([], 'without');
+const withoutClientId = unattendedRun(['--suite', 'oauth'], 'without');
 check(
   'unattended oauth without an id names the flag',
   withoutClientId.status === 1 && withoutClientId.stdout.includes('needs --oauth-client-id <id>'),
   `${String(withoutClientId.status)} ${withoutClientId.stdout.slice(0, 300)}`,
 );
-const withClientId = unattendedOauth(['--oauth-client-id', 'smoke-client'], 'with');
+const withClientId = unattendedRun(
+  ['--suite', 'oauth', '--oauth-client-id', 'smoke-client'],
+  'with',
+);
 check(
   'unattended oauth with an id passes the id check and stops at the missing baseline',
   withClientId.status === 1 &&
     !withClientId.stdout.includes('needs --oauth-client-id') &&
     withClientId.stdout.includes('--seed'),
   `${String(withClientId.status)} ${withClientId.stdout.slice(0, 300)}`,
+);
+const defaultPlan = unattendedRun([], 'default-plan');
+check(
+  'bare --unattended plans the protocol suite at both revisions and no oauth, stopping before any request',
+  defaultPlan.status === 1 &&
+    defaultPlan.stdout.includes('"protocolVersion": "2026-07-28"') &&
+    defaultPlan.stdout.includes('"protocolVersion": "2025-11-25"') &&
+    !defaultPlan.stdout.includes('"suite": "oauth"') &&
+    !defaultPlan.stdout.includes('"serverVersion"') &&
+    defaultPlan.stdout.includes('--seed'),
+  `${String(defaultPlan.status)} ${defaultPlan.stdout.slice(0, 300)}`,
 );
 
 if (failures.length > 0) {
