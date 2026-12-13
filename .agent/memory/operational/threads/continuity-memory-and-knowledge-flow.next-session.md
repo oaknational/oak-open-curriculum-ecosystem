@@ -220,8 +220,21 @@ The pieces, each with the route by which it lands:
      own after piece 6, split at section boundaries (`until-done.md` step 7, pricing), and
      graduated then archived only where a section is finished; the two large thread records
      belong to lanes whose seats may be live, so their claims are read first;
-   - steps 7c, 7d, 8 and 10: not yet run.
-   Open.
+   - step 7c: the three active threads have records and filled identity tables, this seat's
+     row included; done;
+   - step 7d, read in the primary checkout on 2026-12-13: two claims, both past their
+     freshness; this seat's was refreshed, and Ganymede mends Ether's (`80e4c666`, of
+     2026-12-11) goes to the Coordinator, since it is another seat's; one real conversation,
+     closed; two example files; no escalations; done;
+   - step 10: the incoming box holds only its `.gitkeep` and the outgoing folder only its
+     README; done;
+   - step 8, two refinements found, made with piece 6 because they are Practice Core edits
+     with a `CHANGELOG.md` entry: PDR-027 cites events `f4dd1e59` and `8525f1ad`, both of
+     2026-09-23, under the dates 2026-09-09 and 2026-09-28; PDR-140 cites `a847fc35` and
+     `a3b0f6bd`, both of 2026-09-24, as "a Director prepared on 2026-09-28". Each date is read
+     from the digest (`.agent/reference/comms-cited-events.md`) before it is corrected. The
+     rest of the Core was not read against the period: open.
+   Open: step 6b and the rest of step 8.
 10. **Before the ready-mark** of pull request 1236: three texts the advisor named are settled
    (the build-system sentence on local Node enforcement is observed or cut; the body-limit
    gotcha is reconciled with the owner's 2026-09-14 ruling against running gate legs by hand;
