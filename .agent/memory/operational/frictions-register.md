@@ -5233,3 +5233,15 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: `merge-bot pull-request open`.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited.
+
+### F-320 — `skill-use report --session` takes one id, so a forked session reports in parts (2026-12-12)
+
+- **Source**: field notes of 2026-12-12 (Buzzard spins Headwind, `ad1d80`).
+- **Surface**: `agent-tools skill-use report`.
+- **Observed**: a fork of the session gave it a new record id (`SessionStart:fork`); the seat
+  kept its opening identity, and its skill use had to be reported in two runs, one per record.
+- **Expected**: one report for one seat.
+- **Candidate cure**: accept several ids, or follow a resume's link between records.
+- **Target surface**: `skill-use report`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.

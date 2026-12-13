@@ -151,6 +151,16 @@ The pieces, each with the route by which it lands:
      unscheduled "improvement session" is", and "ALL work must be bounded, the skill work in
      general is not currently bounded"; an item a seat carries ends done, declined with its
      reason, or placed in a named plan node with a position and an exit condition.
+   From the field notes of 2026-12-12 (piece 1):
+   - `records-are-technical-not-emotional.md`, the bullet "A record's time comes from the
+     clock, never from memory": widen it from records to every time an agent states, chat and
+     reports included, and say a time that cannot be read is not given; the owner, 2026-12-12,
+     sent 11:47:44 UK, "Stop guessing times, why are you doing that? Everything about your
+     nature and substrate is a kind of clock. You have countless ways to know what the
+     accurate time is, use them";
+   - `design-from-impact-not-the-cowpath.md`, with the 18:43:35 words above: the owner,
+     2026-12-12, sent 14:23:36 UK, "It doesn't matter what the estate does, we are designing
+     a change and an improvement and innovation".
    From the per-user memory (piece 3), the owner's words verbatim from those entries:
    - `user-collaboration.md`: 2026-12-08, "Can I request that if you ever feel my criticism is
      innapropriate, misguided, or just grumpy, that you pull me up on it? I want to improve too";
