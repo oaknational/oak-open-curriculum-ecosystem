@@ -457,7 +457,8 @@ the seat worked in. Then repeat this loop until the pass has ended:
    found by reading the target's section by meaning, never only by searching it for
    the item's own phrases: a search for a patch's words missed the same requirement
    written in other words ("nobody" against "unassigned", pull request 1118,
-   2026-11-30).
+   2026-11-30). Prediction: an item graduated as new is no longer found already homed in
+   other words; falsifier: a later reader finds one such item from a pass that read by meaning.
    Do not write the dispositions into a ledger — see the Pre-Archive Verification
    Gate and `permanent-doc-is-the-consolidation-record`.
 6. **Repair structural fitness honestly.** If a file is worse than soft because

@@ -1086,3 +1086,25 @@ Director's landing record of 2026-09-06, event f05a54da).
   and the pre-push check then refuses the projection. Run them with
   `PYTHONDONTWRITEBYTECODE=1`. After a rename, run the formatter before the commit: a longer
   name pushes test lines past its width (2026-12-03).
+- **A merge door run inside a Monitor dies when the Monitor expires.** The door for pull
+  request 1190 ended with its 30-minute watch, and the pull request sat green and blocked until
+  the door was armed again. Re-arm the door, not only the watch, at each expiry (2026-12-04).
+- **The claims registry is read in the primary checkout.** A seat searched its lane worktree
+  for the lane's claim, found none and reported it missing; the registry it wanted was the
+  primary checkout's (2026-12-05).
+- **A chained eval run prints its own result folder beside its exit code.** Two baselines
+  exited 2 on a quoting slip, and the chain's summary printed an older run's figures as theirs;
+  the stale folder date was the only tell (2026-12-05).
+- **A skill's canonical file can be a product source.** The MCP server serves a digest
+  generated from `under-the-hood`, each heading classified as served or excluded, so a move of
+  that skill's text, or a pointer corrected inside a served section, changes what the server
+  sends. Before a skill's text is moved, search the code for readers of its canonical file; the
+  adapters are not the only consumer (2026-12-05).
+- **A frozen record is left out of a check on live text, never edited to pass it.** The link
+  check refused a push on a retained eval answer in which the model had written a placeholder
+  link; the retained results were already outside markdownlint and the cited-scripts check, and
+  the link check now leaves them out too (2026-12-05).
+- **No file is moved while a commit or push gate reads the same worktree.** A push was refused
+  because a skill's core was tracked and its references untracked at the moment the gate read
+  them (2026-12-05).
+

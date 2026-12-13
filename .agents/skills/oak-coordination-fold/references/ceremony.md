@@ -206,4 +206,6 @@ the folding branch before the ready-mark, because no successor exists to carry i
 block is the fold entry. The fold clock is read without `--successor`. Until a coordination
 branch is cut again, records go to a lane branch by pull request. Four instances: the folds of
 oaknational#1113 (2026-11-30), and #1231, #1232 and #1233 (2026-12-12). The second of these was
-at the owner's word: "Update and merge the OCE coordination branch, don't cut another one".
+at the owner's word: "Update and merge the OCE coordination branch, don't cut another one". Prediction: the next fold
+that cuts no successor follows these steps without improvising; falsifier: such a fold again
+invents where its fold entry goes.

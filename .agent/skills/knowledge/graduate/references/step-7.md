@@ -52,7 +52,8 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
      Read the new passage against the home's other sections and against every rule it
      cites before it lands: two slices of 2026-10-02 drew nine review findings, each a
      contradiction between an added passage and a contract the same file or a cited rule
-     already stated.
+     already stated. Prediction: a graduation pull request draws no such finding;
+     falsifier: two on one graduation pull request whose passages were read this way.
    - **Stable but no natural home** — do not leave it in distilled.md indefinitely. Raise this with the user: the content may justify *creating* a new permanent home (a new doc section, a new ADR, a new governance page). The conversation is the point — stable knowledge without a home is a signal that the documentation structure has a gap.
    - **Not yet stable** — leave in distilled.md for further validation.
 

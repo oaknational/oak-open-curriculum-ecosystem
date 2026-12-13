@@ -127,6 +127,8 @@ miss, and cannot show effect. End each skill in exactly one of:
   fail for want of the material its request names: on 2026-12-03, 22 of 61 should-trigger cases
   loaded nothing in either shape compared, because the session asked for that material first.
   Read what each miss looked like before reporting the count as a verdict on the description.
+  Prediction: a trigger count reaches the owner only with its misses read; falsifier: one
+  count reported as a verdict on a description and then found to be the workspace's lack.
 - **A change to another instrument,** a rule, a plan or a record, where the skill's use shows the
   defect sits there and not in the skill.
 - **A proposal to merge or retire it,** through the capability-landing procedure.

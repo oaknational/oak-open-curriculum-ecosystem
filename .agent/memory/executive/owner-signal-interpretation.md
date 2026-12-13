@@ -173,7 +173,9 @@ of his corrections, was read afterwards as his, and a census of it
 (2026-12-13) found 3 of its 28 sentences his, 2 faithful to him, 22 the
 seat's reading and 1 not a claim of his. Before a summary is called the
 owner's, each sentence is checked against his words and marked his,
-faithful, or the seat's reading.
+faithful, or the seat's reading. Prediction: a summary called the owner's
+passes his reading without a correction of attribution; falsifier: a later
+census of a summary marked his finds sentences that are the seat's.
 
 The scope corollary sits with §Direction Scope above: the bound of a
 direction is the SITUATION it addressed, which can be narrower than the

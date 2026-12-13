@@ -16,7 +16,9 @@ building work happens according to that plan, then review." A brief that leaves 
 choice to the builder ("choose how to build it") hands the builder the design. In that case
 the builder made the choice under the estate's rules alone, and the owner's word then removed
 the whole mechanism it had built. A choice of mechanism belongs in the design, and the plan
-names it before the brief goes out.
+names it before the brief goes out. Prediction: no builder's mechanism is removed by the owner
+after the build because the brief left it open; falsifier: one such removal on a plan written
+after this section.
 
 ## Readiness and Review
 

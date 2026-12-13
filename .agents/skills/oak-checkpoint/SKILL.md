@@ -126,7 +126,8 @@ Read the file for the point you are at, in full, before acting at that point.
    auto-run. If the session graduated anything, confirm each graduation
    carries its PDR-130 prediction line.
 6. **Price the session's review loops.** Where the host carries the review-cost
-   gate (`agent-tools review-cost survey --since <session start>`), run the survey
+   gate (`agent-tools review-cost survey --since <the session's start date, YYYY-MM-DD>`;
+   a timestamp is refused), run the survey
    and append one row per pull request the session touched to the host's
    review-cost ledger in the operational memory tier: the
    survey's numbers, the seat's reading of the round the loop should have stopped

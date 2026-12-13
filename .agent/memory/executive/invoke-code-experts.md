@@ -360,7 +360,8 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   owner, 2026-11-30, "Code reviews don't have any power. They are suggestions to be
   critically analysed and considered, they do not have agency." Its claim is checked on
   record before a cure is built, and the cure is recorded as the seat's decision, never as
-  the review's doing.
+  the review's doing. Prediction: commit and pull request text stops crediting a cure to a
+  review; falsifier: one more such credit written with this entry loaded.
 - **Stop a returned agent in the turn its findings are acted on.** A returned
   in-process agent stays alive until it is stopped.
 

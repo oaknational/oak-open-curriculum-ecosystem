@@ -343,7 +343,9 @@ settles the experiment question. On metacognition: "it's not a
 list of constraints or guides, it's a practice that creates fundamental
 changes in the structure of thought in vector based minds (and biological
 ones)", and "metacognition need not stay as a directive, it can become a
-resource in that skill".
+resource in that skill". On 2026-12-05 he corrected a seat that had filed the move as
+later work: it is decided, and his reason for care in making it is that "it is not a list of
+instructions, it is a journey that must be experienced".
 
 **Shared references.** "The .agent/skills/ directory should have a shared
 references folder, and some material currently in directives should move
