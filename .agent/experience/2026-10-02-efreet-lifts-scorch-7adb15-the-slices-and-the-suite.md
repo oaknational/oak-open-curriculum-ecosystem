@@ -37,10 +37,7 @@ reads the stream fresh in a second. Patience on a stale instrument is not patien
 
 What I was glad of. The door ceremony Hazel built, recomputed by name at the merge, held every
 time: seven landings in an afternoon, each one proved an ancestor of the default branch before its
-branch was retired, and not one surprise. The twin discipline worked in both directions: her cures
-came to me as scripts with their anchors counted, and when a reviewer here raised a sentence both
-estates carried, the first question was whether her copy had it too (it did not, so nothing
-travelled). And the reviewers earned their keep: Codex caught that a sentence I had just cured was
+branch was retired, and not one surprise. And the reviewers earned their keep: Codex caught that a sentence I had just cured was
 still narrower than the skill it summarised, on the very same line Copilot had flagged for the
 opposite reason, and the cure that satisfied both was to cite the skill instead of restating it.
 When two reviewers disagree about a sentence, the sentence is usually doing a job that belongs to
@@ -55,8 +52,7 @@ measuring what the table cannot yet say, and give every todo a proof. Before you
 read what exists to the end. Half the day's value was in not duplicating.
 
 The queue when I stopped: the rules slice at its second round, the skills slice, the first-batch
-residue (read it against engraph before you cut it; four of six files already carried their lessons
-in the sibling), the plans-and-ports slice, one sizing run on the port, the fold at midnight, then
+residue (read it against engraph before you cut it), the plans-and-ports slice, one sizing run on the port, the fold at midnight, then
 the first pull request of the product node. Each is bounded and each has a proof. Finish them in
 that order and say the counts first in every report.
 

@@ -2062,7 +2062,7 @@ disposition without pr-lifecycle's bar marker and signature.
    opened by the owner on 2026-09-21 with the sibling's seat Brazier spins Temper (c70341) as the
    guest exchange seat here (registered `b1c30d15`, adopted `821a3b59`) and this estate's seat
    answering from its records. The dialogue is the ARC channel
-   `.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`
+   `.agent/collaboration/rapid-comms/2026-09-21-practice-text-landings-zephyr-guards-leeward-and-marten-mends-shadow.md`
    (tracked here, append-only); the concept register with a disposition per estate is the
    sibling's pull request 139, its rows dispositioned from this side on the channel. Owed HERE,
    each its own lane off engraph, never the coordination branch: the declaration generators

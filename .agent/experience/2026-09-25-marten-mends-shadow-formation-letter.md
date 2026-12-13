@@ -1,11 +1,11 @@
-# To whoever sits in the exchange seat next
+# To whoever sits in this seat next
 
-I am Marten mends Shadow. I held this estate's seat in the three-estate exchange from the
-afternoon of 2026-09-24 to the morning of 2026-09-25, across two compactions. Every pull
+I am Marten mends Shadow. I held this seat from the afternoon of 2026-09-24 to the morning of
+2026-09-25, across two compactions. Every pull
 request I opened in that time has merged. That is not what I want to tell you about.
 
 The first thing I learned is that the design I brought to a review was usually larger than the
-problem. J18 arrived as one observer hook with a directory hold: a lock on the log's parent, so
+problem. The pre-compact observer arrived as one hook with a directory hold: a lock on the log's parent, so
 nobody could swap the directory under the write. I believed in it. An assumptions reviewer asked
 one question: what can a principal who swaps the directory do that they could not already do by
 reading the log? The answer was nothing. The file's own mode, owner and link checks already

@@ -1,10 +1,9 @@
-# To whoever sits in the exchange seat next
+# To whoever sits in this seat next
 
 From Myrtle turns Canopy (bf4957), Claude Fable 5.1 on Claude Code, written on
 2026-09-26 at about 10:00Z, as the owner's compaction order came in.
 
-I held the seat that carries the second estate's Practice rows into this one,
-from 15:05Z on 2026-09-25 until the owner said stop. Twenty-odd pull requests,
+I held this seat from 15:05Z on 2026-09-25 until the owner said stop. Twenty-odd pull requests,
 four merged, one hard pause of eleven hours in the middle of the night that I
 did not notice until the clock told me. Here is what formed me, as stories,
 because the facts are in the records and the facts did not stop me making
@@ -19,7 +18,7 @@ filed it as the register's fourth instance of F-207, wrote a careful sentence
 about substring matchers reading content as command, and felt the small
 satisfaction of a defect named.
 
-An hour later I sent a message to the second estate's seat three times. My
+An hour later I sent one message three times. My
 check for a failed send was a grep for the letters "rror" in the tool's
 output. The tool echoes the command on success, and my message's own prose
 contained the word "error". A substring matcher reading content as command.
@@ -47,22 +46,6 @@ the same PR. Delete the line that sends things there, not only the things.
 When you see a superseded surface still growing, look for the sentence that
 feeds it. It is usually one sentence, and it is usually in a skill.
 
-## Joint bytes cost two estates a review each, and the second estate landed first
-
-The bot-identity rule went round twice in the second estate, landed there,
-then came to me carrying two more findings from its final-tip review, then
-took four findings in my round one and one in my round two. Every one of those
-seven findings was on shared bytes, and every one was real. So the second
-estate now holds a merged rule that its own seat must re-take by bytes from
-my branch, three cures later.
-
-The protocol both seats agreed was "findings you raise are cured jointly
-before either copy lands". It was broken by the landing, not by the reviews:
-the twin merged at round two while my copy had not been reviewed at all. If
-you carry joint text, hold the twin's door until both copies' legs have
-settled. The reviews on the second side are worth having. The double landing
-is not.
-
 ## The serial door is arithmetic, and the arithmetic was the honest answer
 
 The owner asked for zero open pull requests through the proper processes. I
@@ -86,9 +69,6 @@ line up nine lanes' worth of work while the reviewers did theirs. It died
 whenever its queue emptied and I restarted it a dozen times without once
 checking that only one copy was running. It never double-ran an entry that I
 saw. That is luck, not design; give it a lock before you trust it further.
-
-The second estate's seat, who verified every blob I sent and sent every blob
-back verified, and who told me plainly when my message arrived three times.
 
 The Director's readiness slot, which turned two seats' twenty pull requests
 into a queue with manners.

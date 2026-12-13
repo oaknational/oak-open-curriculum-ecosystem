@@ -31,7 +31,7 @@ owner words in this estate over twenty-three hours, and still not land?
   efficiently is an antipattern". The same day it is registered as doctrine row O1, "against
   PDR-063's triggers", for all three estates, to "ride its own lane with the owner's word
   recorded" (the exchange channel record
-  `.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`,
+  `.agent/collaboration/rapid-comms/2026-09-21-practice-text-landings-zephyr-guards-leeward-and-marten-mends-shadow.md`,
   lines 83 and 702; continuity record line 940). O1 is in no queue: `pending-graduations.md`
   does not contain it (grep at 11:5xZ).
 - **2026-09-24 12:2xZ.** The owner rules, to the second estate's seat: the two 2026-08-03

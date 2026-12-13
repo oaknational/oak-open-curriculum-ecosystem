@@ -67,7 +67,7 @@ read `origin/engraph`; those reads are marked.
 | `codex-dialogues record` | `.agent/memory/operational/threads/codex-dialogues.next-session.md` |
 | `node` | `.agent/plans/delivery/the-codex-dialogues-exec-binding.plan.md` |
 | `wake-bridge plan` | `.agent/plans/delivery/codex-queue-wake-bridge.plan.md` |
-| `channel 09-21` | `.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md` |
+| `channel 09-21` | `.agent/collaboration/rapid-comms/2026-09-21-practice-text-landings-zephyr-guards-leeward-and-marten-mends-shadow.md` |
 | `ARC protocol` | `.agent/reference/arc-rapid-communication.md` |
 | `retrospective 09-24` | `.agent/reports/agentic-engineering/2026-09-24-records-that-outrun-their-evidence-retrospective.md` |
 | `seat-instruments report` | `.agent/reports/agentic-engineering/seat-instruments-zephyr-guards-leeward-2026-09-23.md` |
@@ -232,7 +232,7 @@ read `origin/engraph`; those reads are marked.
 | B28 | 287-290 | owner-word | Rebudget count; owner's question | ledger rows present at `.agent/memory/operational/review-cost-ledger.md:83`, `:84`, `:46`. There is no 2026-09-21 row for #173 (E.2). | a3 |
 | B29 | 290-294 | mistake | Bar markers unused on replies | present at `.agent/practice-core/decision-records/PDR-140-review-response-pricing.md:211-214`; `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:725-731` | a3 |
 | B30 | 296-299 | observation | Clause 9(b) decided the case | present at `PDR-140-review-response-pricing.md:218-225` | a3 |
-| B31 | 306-311 | correction | markdown-it repository advisory missed | present at `.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md:366`, `:378-384`, `:388`. The estate still resolves 15.0.0. | a3 |
+| B31 | 306-311 | correction | markdown-it repository advisory missed | present at `.agent/collaboration/rapid-comms/2026-09-21-practice-text-landings-zephyr-guards-leeward-and-marten-mends-shadow.md:96-102`. The estate still resolves 15.0.0. | a3 |
 | B32 | 323-327 | observation | Fold findings counted | present at `.agent/memory/operational/review-cost-ledger.md:83`, `:85` | a3 |
 | B33 | 333-336 | mistake | Generator question over full set | present at `PDR-140-review-response-pricing.md:154-155`; `pr-lifecycle/SKILL-CANONICAL.md:707-709` | a3 |
 | B34 | 340-346 | correction | Spent rebudget was wrong verdict | present at `.agent/memory/operational/review-cost-ledger.md:86` | a3 |
@@ -747,7 +747,7 @@ plausible home. Handoff-state and metaloss items are excluded.
 | report `2026-09-24-records-that-outrun-their-evidence-retrospective` | 6 |
 | rule `comms-all-channels-watcher` | 6 |
 | skill `cricket` | 6 |
-| channel `2026-09-21-three-estate-practice-exchange` | 5 |
+| channel `2026-09-21-practice-text-landings` | 5 |
 | directive `metacognition.md` | 5 |
 | rule `hook-policy-substring-discipline` | 5 |
 | skill `comms-channels` | 5 |

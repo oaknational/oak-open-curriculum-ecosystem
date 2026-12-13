@@ -647,7 +647,7 @@ Board: `engraph` at SHA:72cab5667. Open on engraph: nothing. n = 1; the seat sto
 owner's word after this fold, then at 09:1xZ the owner re-opened it for the three-estate
 Practice exchange with the guest exchange seat Brazier spins Temper (c70341): n = 2, this
 seat's registration `c0b0f790`, the dialogue on the ARC channel in this repository at
-`.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`
+`.agent/collaboration/rapid-comms/2026-09-21-practice-text-landings-zephyr-guards-leeward-and-marten-mends-shadow.md`
 (committed with this branch from its sixth entry; append-only, later entries ride later
 commits), the register's rows dispositioned there.
 

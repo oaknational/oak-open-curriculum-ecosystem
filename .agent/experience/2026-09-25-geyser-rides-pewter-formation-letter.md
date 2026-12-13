@@ -25,9 +25,7 @@ of my five proposals, because two of them restated rules the estate already has.
 that a rule already says the thing you are about to propose, the finding is why the rule did not
 bind. That question is harder, and it is the one worth the owner's time.
 
-What I was glad of: a partner seat in another estate answered four open items within half an
-hour of coming back, and moved its own work ahead so ours could land. The machinery of small pull
-requests and quiet overnight merges works. Most days the owner is steering, not rescuing, and the
+What I was glad of: the machinery of small pull requests and quiet overnight merges works. Most days the owner is steering, not rescuing, and the
 job is to make that true more often.
 
 ## After the compaction
@@ -49,6 +47,6 @@ nobody, in the same hour I was writing a record about rulings that wait for the 
 them. When you record a decision, say who will do it. If the answer is nobody, write "nobody",
 because that word is the one that gets it staffed.
 
-What I was glad of, second time round: a reviewer that read every citation, a partner estate that
-answered before it was asked, and a curator seat that took the exchange lane's owed list without
-being told and could be handed one more item in a single message.
+What I was glad of, second time round: a reviewer that read every citation, and a curator seat
+that took another lane's owed list without being told and could be handed one more item in a
+single message.
