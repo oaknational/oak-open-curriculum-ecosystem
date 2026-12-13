@@ -58,7 +58,7 @@ Lenses do not resolve locally, or the impulse to ask the owner anything.
    questions that survive that"). With the
    owner away, the same order holds and the channel is a push
    notification through the Director (one instance, 2026-09-25, the
-   owner's word relayed by the Director to both estates: "All questions
+   owner's word relayed by the Director: "All questions
    go to you first, and any that genuinely survive the decision matrix
    can come to me via push notification").
 3. Never ask the owner for in-session intervention ("one word in <seat>'s

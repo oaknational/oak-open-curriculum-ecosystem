@@ -178,7 +178,7 @@ notification on a seat with no active work is not a re-arm cue either: the
 owner's standing word of 2026-08-14, "any agent that has no active work for
 an hour should go into cold pause. This is to prevent the monitors draining
 tokens for no value", outranks the re-arm clause, so an idle seat's expiry
-is the hour-of-no-work tripwire (a seat in the sibling estate re-armed
+is the hour-of-no-work tripwire (a seat re-armed
 fourteen times over seven idle hours, 2026-10-13, and the owner asked what
 useful had happened; the cure was the cold pause, the resume re-arming).
 `--supervisor-pid` is MANDATORY, not a hardening option: without it AND
