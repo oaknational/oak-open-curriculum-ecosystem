@@ -88,7 +88,7 @@ export function defaultReportDir(): string {
 
 /**
  * Persist the wrapper's own aggregate report as `<report-dir>/summary.json`
- * so the report directory (and any CI artifact built from it) carries the
+ * so the report directory carries the
  * verdict document — divergences and failure reasons — alongside the raw
  * per-suite evidence, and stdout purity is never load-bearing.
  */

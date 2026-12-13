@@ -10,11 +10,10 @@
  * 0" — is NOT satisfiable here network-free, and that is a property of this
  * binary rather than an omission: every non-`--help` invocation runs
  * conformance suites against a live MCP target, and testing-strategy forbids
- * network in gated tests. The real happy path is exercised end-to-end by the
- * `mcp-conformance-unattended` workflow, dispatched by hand, against the
- * production server, which is where a happy-path regression surfaces. Recorded
- * rather than silently skipped, so the gap is a stated decision with a named
- * home.
+ * network in gated tests. The real happy path is exercised end-to-end when a
+ * person runs the unattended or attended command against a server, which is
+ * where a happy-path regression surfaces. Recorded rather than silently
+ * skipped, so the gap is a stated decision with a named home.
  *
  * Requires the workspace to be built (the turbo `test:e2e` task depends on
  * `build`, so the pipeline guarantees it); a missing dist fails loudly naming

@@ -22,8 +22,7 @@ import { type McpjamSpawnResult } from './io-port.js';
  * `--validate-response --expect-success` flags (a CallToolResult with
  * `isError: true` exits non-zero). That delegation is exercised nowhere
  * in-suite — testing-strategy forbids spawning the vendor from tests — its
- * contract home is the owner-gated live drive run and the scheduled
- * unattended conformance workflow.
+ * contract home is the owner-gated live drive run.
  */
 
 /** Vendor `tools list --format json` output — observed shape, loose at the edges. */

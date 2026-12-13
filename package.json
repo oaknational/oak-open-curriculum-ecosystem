@@ -58,7 +58,6 @@
     "practice:substrate:check": "pnpm --filter @oaknational/agent-tools practice-substrate check",
     "protocol:conformance": "pnpm --filter @oaknational/agent-tools protocol-conformance",
     "mcp:conformance": "pnpm --silent --filter @oaknational/agent-tools mcp-conformance",
-    "mcp:conformance:ci": "pnpm --filter @oaknational/agent-tools mcp-conformance:ci",
     "type-check": "turbo run --continue type-check",
     "format:root": "pnpm agent-tools:repo-check prettier-tracked --write",
     "format-check:root": "pnpm agent-tools:repo-check prettier-tracked",

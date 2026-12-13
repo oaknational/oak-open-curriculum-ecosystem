@@ -2,7 +2,7 @@
  * Redaction of the configured OAuth client id from vendor output. The vendor
  * writes the id into its own report (the authorisation request's output and
  * its credentials log) and can quote it in stderr or error text, and that text
- * reaches the raw reports, the run summary and the workflow's annotations.
+ * reaches the raw reports, the run summary and the printed output.
  * `runMcpConformance` wraps the IO once with {@link redactingIo}, so every
  * vendor-derived string the runner writes or prints carries the marker in
  * place of the id.

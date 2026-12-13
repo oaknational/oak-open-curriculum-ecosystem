@@ -22,7 +22,7 @@ import { type McpjamSpawnResult } from './io-port.js';
 /**
  * Generous per-suite ceiling: observed suite durations against the deployed
  * alpha are 1–4 s (2026-07-26); the ceiling exists so a hung SSE stream
- * cannot hold a CI job to the runner's own timeout.
+ * cannot hold a run to the runner's own timeout.
  */
 const SUITE_TIMEOUT_MS = 120_000;
 

@@ -358,8 +358,8 @@ const absentMcpjamResolver = (): string => {
 
 // The resolve-and-spawn happy path is deliberately NOT proven here: test code
 // must not spawn child processes (testing-strategy §Rules), and the real bin
-// under the real install is exercised live by the scheduled unattended CI
-// workflow on every run. This block describes OUR half of the seam only —
+// under the real install is exercised live when a person runs the command
+// against a server. This block describes OUR half of the seam only —
 // the spawn-free resolution-failure branch.
 describe('runMcpjam — bin-resolution failure is loud and spawn-free', () => {
   it('a root without the dependency yields a launch error naming pnpm install', () => {
