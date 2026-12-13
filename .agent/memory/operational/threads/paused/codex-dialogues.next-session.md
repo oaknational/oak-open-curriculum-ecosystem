@@ -747,8 +747,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     sync re-requests nothing; a code PR on the merge bot's readiness reading); then wake 2b and 2c,
     todo 3, the exec-binding slices, and the landing toolkit (`merge-bot commit` first, to the
     design in the boundary block below; its first PR also tracks the 38 exec-policy cases and their
-    runner, which today live only in PR 241's body). The fourth membership measure (cold Codex start to first
-    landed PR) went to the Director for the wake-bridge node's owner.
+    runner, which today live only in PR 241's body). The fourth membership measure (cold Codex
+    start to first landed PR) went to the Director for the wake-bridge node's owner.
   - **Re-arm on resume, verifying by id first:** the heartbeat loop over the scratchpad's
     `heartbeat-claims.txt` and `heartbeat-label.txt` (`comms send --tag heartbeat` with
     `--claim-id`, `--intent-id codex-peer-wake`, `--branch`, `--current-cycle-label`, `--platform
