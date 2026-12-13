@@ -15,6 +15,7 @@ import { compareRunToBaseline } from './baseline.js';
 import { boundedExcerpt } from './bounded-excerpt.js';
 import { type RetentionOutcome } from './io-port.js';
 import { type McpjamSpawnResult } from './runner.js';
+import { serverVersionDrift, type ServerVersionDrift } from './server-version.js';
 import { reportOutcome, type McpjamCase, type McpjamReport } from './report-schema.js';
 import {
   type ConformanceOperation,
@@ -75,6 +76,7 @@ export interface SuiteOutcomeParts {
   readonly mcpjamExitCode?: number;
   readonly mcpjamStderr?: string;
   readonly baselineResidualMasking?: string;
+  readonly serverVersionDrift?: ServerVersionDrift;
 }
 
 /**
@@ -141,12 +143,16 @@ export function buildSuiteOutcome(parts: SuiteOutcomeParts): SuiteOutcome {
     ...(parts.baselineResidualMasking === undefined
       ? {}
       : { baselineResidualMasking: parts.baselineResidualMasking }),
+    ...(parts.serverVersionDrift === undefined
+      ? {}
+      : { serverVersionDrift: parts.serverVersionDrift }),
   };
 }
 
 /**
  * Compare a parsed report against its (entry-validated, guaranteed usable)
- * baseline and compose the verdict-operation outcome.
+ * baseline and compose the verdict-operation outcome, with the server
+ * version drift when the run measured another build than the baseline's.
  */
 export function compareAndCompose(input: {
   readonly run: ConformanceRun;
@@ -154,8 +160,10 @@ export function compareAndCompose(input: {
   readonly report: McpjamReport;
   readonly retentionReasons: readonly string[];
   readonly evidence: EvidenceFields;
+  readonly serverVersion: string;
 }): SuiteOutcome {
   const comparison = compareRunToBaseline(input.report, input.baseline);
+  const drift = serverVersionDrift(input.baseline.seeded.server_version, input.serverVersion);
   return buildSuiteOutcome({
     run: input.run,
     operation: 'verdict',
@@ -168,5 +176,6 @@ export function compareAndCompose(input: {
     ...(input.baseline.residual_masking === undefined
       ? {}
       : { baselineResidualMasking: input.baseline.residual_masking }),
+    ...(drift === undefined ? {} : { serverVersionDrift: drift }),
   });
 }

@@ -1,9 +1,9 @@
 name: MCP conformance (unattended)
 
 # MCP-189: the unattended MCPJam conformance subset against the deployed
-# production endpoint — the headless, credential-free plan (protocol
-# 401-posture shape +
-# oauth DCR discovery legs), verdicted BY NAME against the committed
+# production endpoint — the headless, credential-free plan (the protocol
+# suite at MCP 2026-07-28 and 2025-11-25 + the oauth DCR discovery legs at
+# 2025-11-25), verdicted BY NAME against the committed
 # baselines in agent-tools/src/mcp-conformance/baselines/. A new or
 # vanished check or skip fails this job loudly; adjudicate and re-seed the
 # baseline deliberately, never by refreshing it to whatever the run said.
@@ -76,13 +76,15 @@ jobs:
       # signal anybody reads, and an annotation is. Drift on a check that
       # both the baseline and the run mark pending rides each suite outcome
       # as `pendingDivergences`: it never fails the verdict, so it is
-      # annotated here for the same reason.
-      - name: Annotate vendor warnings and pending drift
+      # annotated here for the same reason, as is `serverVersionDrift`: a
+      # verdict against another server build than the baseline's passes when
+      # the checks match, and the annotation keeps the difference in view.
+      - name: Annotate vendor warnings and drift
         if: always()
         run: |
           summary=tmp/mcp-conformance/ci/summary.json
           if [ ! -f "$summary" ]; then
-            echo "no summary.json to scan for vendor warnings or pending drift"
+            echo "no summary.json to scan for vendor warnings or drift"
             exit 0
           fi
           node --input-type=module -e '
@@ -111,6 +113,12 @@ jobs:
               if (typeof stderr === "string" && stderr !== "") {
                 console.log(
                   `::warning title=mcpjam vendor warning (${title})::${escapeData(stderr)}`,
+                );
+              }
+              const versionDrift = suite.serverVersionDrift;
+              if (versionDrift !== undefined) {
+                console.log(
+                  `::warning title=server version drift (${title})::${escapeData(String(versionDrift.message))}`,
                 );
               }
               for (const drift of suite.pendingDivergences ?? []) {

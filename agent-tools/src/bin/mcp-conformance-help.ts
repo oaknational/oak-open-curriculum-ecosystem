@@ -22,7 +22,13 @@ deployed MCP surface. Each suite runs once per MCP protocol revision it is
 pinned to: protocol at 2026-07-28 and 2025-11-25 (the specification's
 latest two), oauth at 2025-11-25, apps at the vendor's default. A run is
 named for its suite and revision (protocol-2026-07-28, oauth-2025-11-25,
-apps), and its raw report and baseline carry that name. Three operations:
+apps), and its raw report and baseline carry that name.
+
+Before the first vendor run, the wrapper reads the server's build version
+from the x-app-version header of one HEAD request to the target (no
+redirect followed). The run report states it as serverVersion; a
+baseline records it as seeded.server_version. If it cannot be read, no
+vendor run starts and every run fails, naming why. Three operations:
 
 VERDICT (default): each run is compared BY NAME against its committed
 baseline (e.g. protocol-2026-07-28-unattended.json,
@@ -37,9 +43,12 @@ the baseline and the run mark pending (run but not scored by the
 vendor) is reported under pendingDivergences, never failing the verdict;
 a pending mark on one side only fails it. Each suite also carries the
 vendor's report data (outcome, score, profile, advisories, every skip
-with its reason) as data, never as verdict input. Baselines are validated UP FRONT: a
-missing or unusable baseline fails the run immediately, with no network
-contact, naming the --seed path.
+with its reason) as data, never as verdict input. A run against another
+server version than its baseline's carries serverVersionDrift: the
+checks decide the verdict, and the drift is reported beside it.
+Baselines are validated UP FRONT: a missing or unusable baseline fails
+the run immediately, with no network contact (the version read
+included), naming the --seed path.
 
 SEED (--seed): capture-only. Runs the suites live, retains each run's raw
 json-summary report verbatim as <report-dir>/<run>.json (the observation seed for authoring

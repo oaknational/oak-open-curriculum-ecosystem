@@ -132,12 +132,15 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { madeDirs, renames, written, ops } = recordingOps();
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', '{"raw":"bytes"}');
+    const outcome = io.retainRawReport('protocol-2025-11-25', '{"raw":"bytes"}');
 
-    expect(outcome).toEqual({ ok: true, reportedPath: join('tmp', 'reports', 'protocol.json') });
+    expect(outcome).toEqual({
+      ok: true,
+      reportedPath: join('tmp', 'reports', 'protocol-2025-11-25.json'),
+    });
     expect(madeDirs).toEqual([resolve('/repo', join('tmp', 'reports'))]);
     expect(renames.map((move) => move.to)).toEqual([
-      join(resolve('/repo', join('tmp', 'reports')), 'protocol.json'),
+      join(resolve('/repo', join('tmp', 'reports')), 'protocol-2025-11-25.json'),
     ]);
     expect(written).toEqual(['{"raw":"bytes"}']);
   });
@@ -147,11 +150,11 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { madeDirs, renames, written, ops } = recordingOps();
     const io = buildMcpConformanceNodeIo('/repo', elsewhere, ops, POSIX);
 
-    const outcome = io.retainRawReport('oauth', 'verbatim');
+    const outcome = io.retainRawReport('oauth-2025-11-25', 'verbatim');
 
-    expect(outcome).toEqual({ ok: true, reportedPath: join(elsewhere, 'oauth.json') });
+    expect(outcome).toEqual({ ok: true, reportedPath: join(elsewhere, 'oauth-2025-11-25.json') });
     expect(madeDirs).toEqual([elsewhere]);
-    expect(renames.map((move) => move.to)).toEqual([join(elsewhere, 'oauth.json')]);
+    expect(renames.map((move) => move.to)).toEqual([join(elsewhere, 'oauth-2025-11-25.json')]);
     expect(written).toEqual(['verbatim']);
   });
 
@@ -165,7 +168,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     };
     const io = buildMcpConformanceNodeIo('/repo', 'blocked', blocked, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'content');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'content');
 
     expect(outcome).toEqual({ ok: false, error: 'ENOTDIR: a file where a directory must go' });
     expect(calls).not.toContain('open:wx:600');
@@ -197,7 +200,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { calls, ops } = recordingOps();
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', '{"raw":"bytes"}');
+    const outcome = io.retainRawReport('protocol-2025-11-25', '{"raw":"bytes"}');
 
     expect(outcome.ok).toBe(true);
     expect(calls).toEqual(ORDERED_OWNER_ONLY_WRITE);
@@ -231,7 +234,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     };
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), failing, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'secret');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'secret');
 
     expect(outcome).toEqual({ ok: false, error: 'EPERM: fchmod refused' });
     expect(calls).not.toContain('write:17');
@@ -251,7 +254,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     );
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'secret');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'secret');
 
     expect(outcome.ok).toBe(false);
     expect(!outcome.ok && outcome.error).toContain('0644');
@@ -280,7 +283,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { calls, written, ops } = recordingOps(reportingConstant(0o600));
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'secret');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'secret');
 
     expect(outcome.ok).toBe(false);
     expect(!outcome.ok && outcome.error).toContain('synthetic');
@@ -374,5 +377,28 @@ describe('runMcpjam — bin-resolution failure is loud and spawn-free', () => {
 
     expect(error.message).toContain('pnpm install');
     expect(error.message).toContain('@mcpjam/cli');
+  });
+});
+
+describe('readServerVersion — the version read through the injected request', () => {
+  it('reads the header the target answers with, from the target the run asked for', async () => {
+    const asked: string[] = [];
+    const io = buildMcpConformanceNodeIo(
+      '/repo',
+      'tmp/unused',
+      undefined,
+      POSIX,
+      undefined,
+      (target) => {
+        asked.push(target);
+        return Promise.resolve({ status: 401, header: '1.210.9' });
+      },
+    );
+
+    expect(await io.readServerVersion('https://example.test/mcp')).toEqual({
+      kind: 'read',
+      version: '1.210.9',
+    });
+    expect(asked).toEqual(['https://example.test/mcp']);
   });
 });

@@ -76,7 +76,7 @@ const profilePinSchema = z
  * revision, mode) run, the revision `null` for a run at the vendor's default.
  * Self-describing so a future drift adjudication can see what the
  * baseline was true OF: the baseline format version, the mcpjam version
- * and date observed at seeding, and any named residual masking window the
+ * and date observed at seeding, the server version it was seeded against, and any named residual masking window the
  * expectations cannot close (with its cover). It pins the vendor's run
  * outcome and conformance profile as well as each check. Baselines are
  * target-agnostic — they never embed a deployment URL, and comparison
@@ -92,6 +92,8 @@ export const baselineSchema = z
       .object({
         date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
         mcpjam_version: z.string().min(1),
+        // The server build the baseline is true of, as the seed run read it.
+        server_version: z.string().min(1),
       })
       .strict(),
     residual_masking: z.string().optional(),

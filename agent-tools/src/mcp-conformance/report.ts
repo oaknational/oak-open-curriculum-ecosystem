@@ -20,17 +20,55 @@
  * verdict is `pass`. The per-suite pipelines live in `run-suite.ts`; the
  * IO ports in `io-port.ts`; outcome composition in `suite-outcome.ts`.
  */
-import { type McpConformanceIo, type McpConformanceRunInput } from './io-port.js';
-import { runSeedSuites, runVerdictSuites } from './run-suite.js';
-import { type ConformanceRunReport } from './types.js';
+import { isErr } from '@oaknational/result';
 
-/** Run every requested suite under the input's operation and aggregate. */
-export function runMcpConformance(
+import { type McpConformanceIo, type McpConformanceRunInput } from './io-port.js';
+import {
+  resolveVerdictEntries,
+  runSeedSuites,
+  runVerdictSuites,
+  versionUnreadOutcomes,
+} from './run-suite.js';
+import { type ServerVersionRead } from './server-version.js';
+import { type ConformanceRunReport, type SuiteOutcome } from './types.js';
+
+/** The run's outcome: the aggregate report and its exit code. */
+export interface McpConformanceResult {
+  readonly report: ConformanceRunReport;
+  readonly exitCode: 0 | 1;
+}
+
+/**
+ * Run every requested suite under the input's operation and aggregate. A
+ * verdict validates every baseline first; then the server version is read,
+ * once; then the runs start. A step that fails ends the run with nothing
+ * after it begun, so a broken baseline sends no request and an unread
+ * version starts no vendor process.
+ */
+export async function runMcpConformance(
   io: McpConformanceIo,
   input: McpConformanceRunInput,
-): { readonly report: ConformanceRunReport; readonly exitCode: 0 | 1 } {
+): Promise<McpConformanceResult> {
+  const entries = input.operation === 'verdict' ? resolveVerdictEntries(input) : undefined;
+  if (entries !== undefined && isErr(entries)) {
+    return aggregate(input, entries.error);
+  }
+  const serverVersion = await io.readServerVersion(input.target);
+  if (serverVersion.kind === 'unavailable') {
+    return aggregate(input, versionUnreadOutcomes(input, serverVersion.reason), serverVersion);
+  }
   const suites =
-    input.operation === 'seed' ? runSeedSuites(io, input) : runVerdictSuites(io, input);
+    entries === undefined
+      ? runSeedSuites(io, input)
+      : runVerdictSuites(io, input, entries.value, serverVersion.version);
+  return aggregate(input, suites, serverVersion);
+}
+
+function aggregate(
+  input: McpConformanceRunInput,
+  suites: readonly SuiteOutcome[],
+  serverVersion?: ServerVersionRead,
+): McpConformanceResult {
   // `every` over an empty plan is vacuously true: a run that launched nothing
   // would report pass and exit 0. This is the same vacuous-success bar the
   // module already applies to zero-case reports and empty expectation sets.
@@ -42,6 +80,7 @@ export function runMcpConformance(
       operation: input.operation,
       target: input.target,
       mode: input.mode,
+      ...(serverVersion === undefined ? {} : { serverVersion }),
       suites,
       verdict,
     },

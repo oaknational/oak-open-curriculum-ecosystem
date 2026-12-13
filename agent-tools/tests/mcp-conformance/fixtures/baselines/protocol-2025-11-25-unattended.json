@@ -5,7 +5,8 @@
   "mode": "unattended",
   "seeded": {
     "date": "2026-12-13",
-    "mcpjam_version": "7.2.0"
+    "mcpjam_version": "7.2.0",
+    "server_version": "0.0.0-test"
   },
   "expected_outcome": "failed",
   "profile": {

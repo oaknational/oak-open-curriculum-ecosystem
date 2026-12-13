@@ -13,6 +13,11 @@ import { type McpConformanceIo, type RetentionOutcome } from './io-port.js';
 import { resolveMcpjamBin, spawnMcpjam, type McpjamBinResolver } from './mcpjam-runner.js';
 import { nodeOwnerOnlyWriteOps, type OwnerOnlyWriteOps } from './owner-only-write-ops.js';
 import { assertOwnerOnlyEstablishable, writeOwnerOnly } from './owner-only-write.js';
+import {
+  readServerVersion,
+  SERVER_VERSION_HEADER,
+  type VersionHeadRequest,
+} from './server-version.js';
 import { type ConformanceRunName } from './types.js';
 
 /**
@@ -97,6 +102,23 @@ export function writeRunSummary(
   return writeUnder(repoRoot, reportDir, 'summary.json', reportJson, ops, platform);
 }
 
+/** How long the version read waits for the target's response. */
+const VERSION_READ_TIMEOUT_MS = 15_000;
+
+/**
+ * The network edge of the version read: one HEAD request to the target,
+ * redirects not followed, bounded by a timeout. No body is sent and none is
+ * read.
+ */
+const nodeVersionHeadRequest: VersionHeadRequest = async (target) => {
+  const response = await fetch(target, {
+    method: 'HEAD',
+    redirect: 'manual',
+    signal: AbortSignal.timeout(VERSION_READ_TIMEOUT_MS),
+  });
+  return { status: response.status, header: response.headers.get(SERVER_VERSION_HEADER) };
+};
+
 /**
  * Build the real IO seam.
  *
@@ -110,6 +132,8 @@ export function writeRunSummary(
  * @param resolveBin - Module-resolution edge; production callers omit it. It is
  *   injectable for the same reason `ops` is: `resolve` walks `node_modules` on
  *   disk, so the resolution-failure branch is only describable through a seam.
+ * @param head - The version read's network edge; production callers omit it
+ *   and get {@link nodeVersionHeadRequest}.
  */
 export function buildMcpConformanceNodeIo(
   repoRoot: string,
@@ -117,8 +141,10 @@ export function buildMcpConformanceNodeIo(
   ops?: OwnerOnlyWriteOps,
   platform?: NodeJS.Platform,
   resolveBin?: McpjamBinResolver,
+  head?: VersionHeadRequest,
 ): McpConformanceIo {
   return {
+    readServerVersion: (target) => readServerVersion(target, head ?? nodeVersionHeadRequest),
     runMcpjam: (args) => {
       const bin = resolveMcpjamBin(repoRoot, resolveBin);
       if (bin.ok) {

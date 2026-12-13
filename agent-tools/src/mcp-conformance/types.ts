@@ -40,6 +40,7 @@ import {
   type McpjamScore,
   type McpjamSkipReason,
 } from './report-schema.js';
+import { type ServerVersionDrift, type ServerVersionRead } from './server-version.js';
 
 /** The suites the wrapper can drive. */
 export const conformanceSuiteSchema = z.enum(['protocol', 'apps', 'oauth']);
@@ -226,6 +227,8 @@ export interface SuiteOutcome {
   /** The vendor's report data, present whenever the suite's report parsed. */
   readonly reportData?: SuiteReportData;
   readonly baselineResidualMasking?: string;
+  /** Present when a verdict run measured another server build than its baseline's. */
+  readonly serverVersionDrift?: ServerVersionDrift;
 }
 
 /** The wrapper's aggregate report: `{ report, exitCode }` per house shape. */
@@ -234,6 +237,11 @@ export interface ConformanceRunReport {
   readonly operation: ConformanceOperation;
   readonly target: string;
   readonly mode: ConformanceMode;
+  /**
+   * The server version the run measured, or why it could not be read. Absent
+   * when the run stopped at baseline entry validation, before any request.
+   */
+  readonly serverVersion?: ServerVersionRead;
   readonly suites: readonly SuiteOutcome[];
   readonly verdict: 'pass' | 'fail';
 }

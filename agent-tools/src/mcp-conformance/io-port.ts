@@ -12,6 +12,7 @@ import {
   type ConformanceRunName,
   type ConformanceSuite,
 } from './types.js';
+import { type ServerVersionRead } from './server-version.js';
 
 /**
  * How a baseline arrived for one suite: loaded and valid, or present but
@@ -28,8 +29,13 @@ export type RetentionOutcome =
   | { readonly ok: true; readonly reportedPath: string }
   | { readonly ok: false; readonly error: string };
 
-/** IO seam for the orchestration: spawn + raw-report retention only. */
+/** IO seam for the orchestration: the version read, spawn and raw-report retention. */
 export interface McpConformanceIo {
+  /**
+   * Read the target's server version (`server-version.ts`). Called once, after
+   * baseline entry validation and before the first vendor run.
+   */
+  readonly readServerVersion: (target: string) => Promise<ServerVersionRead>;
   readonly runMcpjam: McpjamRunner;
   /**
    * Persist one run's raw stdout verbatim, as `<run name>.json`. A retention failure is loud in
