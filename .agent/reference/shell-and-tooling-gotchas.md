@@ -1123,4 +1123,18 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **Appending to a markdown file from a script can leave two blank lines at its end**, which
   markdownlint refuses after the whole gate has run: a triple-quoted string already ending in a
   newline, plus one more. Strip the file's end and add one newline (2026-12-06, three times).
-
+- **A skill at its body limit moves text out before any goes in.** The `plan` core was three
+  characters inside 14,000 (2026-12-09), and a one-line note took `checkpoint` 39 over
+  (2026-12-13, refused at the push). Measure with
+  `pnpm exec tsx agent-tools/src/validators/skill-form/validate-skill-form.ts` after the edit.
+- **`skill-evals run --case` still projects every case,** so a run of one case refuses until
+  every skill any case expects is carried with `--also` (2026-12-09).
+- **`claude plugin install --scope project` run in a worktree writes that worktree's tracked
+  settings file** and records the worktree's path as the project (2026-12-09).
+- **Eval traces are ignored files and stay in the checkout that ran the eval.** A lane that ran
+  an eval copies its traces out before its worktree is removed; a worktree with copies still in
+  it is cured by moving them out, never by forced removal, which the hook refuses
+  (2026-12-10).
+- **After a merge that changes a tool, the primary's built copy is stale** until it is
+  reinstalled and rebuilt; the fast-forward alone leaves the old build reading the new files
+  (2026-12-10).

@@ -5174,6 +5174,8 @@ consolidating seat has not reproduced any of them.
 - **Candidate cure**: not chosen; the guard's matcher reads the argument as a command word.
   `hook-policy-substring-discipline` names the class.
 - **Target surface**: the hook policy's command matcher.
+- **Second instance**: 2026-12-10 (Lichen spins Canopy, `157846`): the same refusal of a
+  `grep` for the eval tool's name; a pattern with one letter in brackets passed.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited.
 
@@ -5202,5 +5204,18 @@ consolidating seat has not reproduced any of them.
   place by the identity that opened it.
 - **Candidate cure**: not chosen.
 - **Target surface**: `merge-bot pull-request`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-318 — `pr state` reads an outstanding review request on the head as unowed (2026-12-10)
+
+- **Source**: field notes of 2026-12-10 (Lichen spins Canopy, `157846`), pull request 1222.
+- **Surface**: `agent-tools pr state`.
+- **Observed**: the watch showed one review request outstanding on the final head throughout;
+  `pr state` called that reviewer's leg unowed on the tip and reported settle-ready. The head
+  merged with no review of it.
+- **Expected**: a request outstanding on the head reads as a round in flight.
+- **Candidate cure**: not chosen.
+- **Target surface**: `pr state`'s leg reading.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited.

@@ -362,6 +362,13 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   record before a cure is built, and the cure is recorded as the seat's decision, never as
   the review's doing. Prediction: commit and pull request text stops crediting a cure to a
   review; falsifier: one more such credit written with this entry loaded.
+- **A cure commit gets the same expert read as the commit it cures, before the merge.** The
+  review request policy does not re-request a review of each tip, so a cure pushed after a
+  round can merge with no reader. Three pull requests merged on tips no reviewer had read
+  after cure commits (2026-12-04); 1205 merged with its cure, records and default-branch merge
+  unread (2026-12-08); on 1222 a reviewer read the cure after the merge and found it rested
+  on an unverified reading of the runner's glob matching (2026-12-10). Prediction: no cure
+  merges unread by an expert; falsifier: a post-merge read finds a defect in an unread cure.
 - **Stop a returned agent in the turn its findings are acted on.** A returned
   in-process agent stays alive until it is stopped.
 

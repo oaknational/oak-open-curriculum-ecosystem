@@ -137,7 +137,15 @@ miss, and cannot show effect. End each skill in exactly one of:
 Run the evals of each skill the pass changed, and write down what is done about the results: keep
 the change, change it again, or restore the earlier text. The change is finished when both exist
 (`validation-strategy.md`, "Evals for Practice skills"). A case written for a change to the text
-runs on the earlier text first: it counts for the change once it has been seen failing there. An
+runs on the earlier text first: it counts for the change once it has been seen failing there. Run
+it on the model of the session that failed (the manifest records only "the runner default", and
+the model is the cheapest thing to vary when a case does not reproduce). Its prompt neither asks
+for the sorting the failure was about nor leaves out the fact a choice turns on; a search is
+tested only in a workspace too large to list. Score each run against a rule written before the
+runs, in a table, and read a judge's passes as closely as its fails: the judge has failed answers
+that meet their cases (2026-09-28, 2026-12-06, 2026-12-10) and passed one that missed (2026-12-10).
+Prediction: a reported eval result survives a reviewer's read of the retained answers; falsifier:
+a count given from the answers that a reviewer finds wrong. An
 eval run is a paid run, governed by
 `.agent/rules/fleet-design-review-before-expensive-fleets.md`: a warrant, a measured estimate and
 tiers. Report what each run cost in the closeout.
