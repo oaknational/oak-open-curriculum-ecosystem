@@ -22,9 +22,11 @@ deployed MCP surface. Each suite runs once per MCP protocol revision it is
 pinned to: protocol and oauth each at 2026-07-28 and 2025-11-25 (the
 specification's latest two), apps at the vendor's default. A run is named
 for its suite and revision (protocol-2026-07-28, oauth-2025-11-25, apps),
-and its raw report and baseline carry that name. Every oauth run registers
-one dynamic client with the target's identity provider, so a plan that
-includes oauth registers two.
+and its raw report and baseline carry that name. Every unattended oauth
+run registers one dynamic client with the target's identity provider, so
+an unattended plan that includes oauth registers two. An attended oauth
+run that completes sign-in also sends the vendor's redirect-URI
+registration check, one more registration.
 
 Before the first vendor run, the wrapper reads the server's build version
 from the x-app-version header of one HEAD request to the target (no
@@ -56,7 +58,8 @@ SEED (--seed): capture-only. Runs the suites live, retains each run's raw
 json-summary report verbatim as <report-dir>/<run>.json (the observation seed for authoring
 baselines), performs no comparison, and exits 0 iff every capture
 succeeded. Without --unattended, the plan drives all three suites LIVE
-against the target (the oauth leg is interactive), bounded at 120s/suite.
+against the target (both oauth runs are interactive), each run bounded
+at 120s.
 
 DRIVE (--drive, MCP-303): enumerates every tool the server advertises,
 invokes each once with its ADVERTISED example inputs (derived from the

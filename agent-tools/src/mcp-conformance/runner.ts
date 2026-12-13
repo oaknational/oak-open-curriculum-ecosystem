@@ -47,8 +47,10 @@ export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oaut
  *
  * - The protocol and OAuth suites each run at the specification's current
  *   revision and the one before it, so drift in either is caught by name.
- *   Every OAuth run registers one dynamic client with the target's identity
- *   provider, so each plan that includes OAuth registers two.
+ *   Every unattended OAuth run registers one dynamic client with the target's
+ *   identity provider, so each unattended plan that includes OAuth registers
+ *   two. An attended run that completes sign-in also sends the vendor's
+ *   redirect-URI registration check, one more registration.
  * - Apps runs at the vendor's default negotiation, as it always has.
  */
 const SUITE_PROTOCOL_VERSIONS: Readonly<

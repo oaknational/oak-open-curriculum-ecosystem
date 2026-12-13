@@ -4,8 +4,11 @@
  * than copied into test files: json-summary reports from the installed
  * mcpjam run against a closed localhost port (no server contact, every
  * vendor field present), the retained 2026-07-26 alpha observations, and
- * baselines in the current format seeded from the closed-port captures
- * under `fixtures/baselines/`.
+ * baselines in the current format under `fixtures/baselines/`. Each baseline
+ * is seeded from a closed-port capture, apart from the oauth one at
+ * 2026-07-28: there is no capture at that revision, so that baseline is the
+ * 2025-11-25 one with its revision changed, and the report it is compared
+ * with is derived the same way (`conformance-fakes.ts`).
  * Lives in `test-helpers/` per the no-real-io-in-tests structural allowlist:
  * real IO performed on behalf of tests belongs on a helper surface, not on
  * the `.test.ts` import surface.
