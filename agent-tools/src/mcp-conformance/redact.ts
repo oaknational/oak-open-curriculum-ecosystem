@@ -18,7 +18,7 @@ export const REDACTED_CLIENT_ID = '<oauth-client-id>';
  * Replace every form the id can take in vendor text: as given, escaped inside
  * a JSON string, and percent-encoded inside a URL.
  */
-export function redactClientId(text: string, clientId: string): string {
+function redactClientId(text: string, clientId: string): string {
   const forms = new Set([
     clientId,
     JSON.stringify(clientId).slice(1, -1),

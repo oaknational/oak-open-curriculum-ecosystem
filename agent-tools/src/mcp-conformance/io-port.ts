@@ -37,7 +37,7 @@ export interface McpjamSpawnResult {
  * `err` means launch failure (ENOENT, signal, timeout) — never a failing
  * suite, which completes with `exitCode: 1` and full stdout.
  */
-export type McpjamRunner = (args: readonly string[]) => Result<McpjamSpawnResult, Error>;
+type McpjamRunner = (args: readonly string[]) => Result<McpjamSpawnResult, Error>;
 
 /** Outcome of one raw-report retention attempt. */
 export type RetentionOutcome =
