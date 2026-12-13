@@ -81,6 +81,9 @@ function validateOauthClientIdUsage(state: CliState): string | undefined {
   if (state.oauthClientId === undefined) {
     return undefined;
   }
+  if (state.oauthClientId.trim() === '') {
+    return '--oauth-client-id needs a non-empty id';
+  }
   if (state.drive || !state.unattended) {
     return '--oauth-client-id is used only by --unattended oauth runs (attended oauth registers a dynamic client) — drop the flag';
   }

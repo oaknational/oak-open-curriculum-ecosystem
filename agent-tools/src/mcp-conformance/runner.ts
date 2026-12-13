@@ -15,29 +15,17 @@
  * a result (spawn error, signal, timeout); the wrapper's own verdict derives
  * solely from parse + baseline comparison.
  */
-import { type Result } from '@oaknational/result';
+import { err, isErr, ok, type Result } from '@oaknational/result';
+
+import { type McpConformanceRunInput } from './io-port.js';
+import { oauthRegistration, registrationArgs } from './oauth-registration.js';
 
 import {
-  type ConformanceMode,
   type ConformanceRun,
   type ConformanceRunName,
   type ConformanceSuite,
   type McpProtocolVersion,
 } from './types.js';
-
-/** What a completed child run yields, whatever its exit code. */
-export interface McpjamSpawnResult {
-  readonly exitCode: number | undefined;
-  readonly stdout: string;
-  readonly stderr: string;
-}
-
-/**
- * The spawn seam: run the lockfile-installed mcpjam bin with `args`.
- * `err` means launch failure (ENOENT, signal, timeout) — never a failing
- * suite, which completes with `exitCode: 1` and full stdout.
- */
-export type McpjamRunner = (args: readonly string[]) => Result<McpjamSpawnResult, Error>;
 
 /** The suites the unattended (headless, credential-free) plan runs. */
 export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oauth'];
@@ -163,71 +151,62 @@ function canonicalTarget(value: string): string {
   return parsed === null ? value.trim() : parsed.href.replace(/\/$/u, '');
 }
 
-/** Inputs to one run's argv composition. */
-export interface SuiteArgsInput {
-  readonly run: ConformanceRun;
-  readonly mode: ConformanceMode;
-  readonly target: string;
-  readonly credentialsFile?: string;
-  /** The pre-registered public OAuth client an unattended oauth run uses. */
-  readonly oauthClientId?: string;
-}
-
-/** Each mode's OAuth registration: unattended runs register nothing. */
-export const OAUTH_REGISTRATION: Readonly<Record<ConformanceMode, 'preregistered' | 'dcr'>> = {
-  unattended: 'preregistered',
-  attended: 'dcr',
-};
+/**
+ * Inputs to one run's argv composition: the run, and the run input's fields
+ * the argv reads, taken from its type so a rename there cannot drop one.
+ */
+export type SuiteArgsInput = Pick<
+  McpConformanceRunInput,
+  'mode' | 'target' | 'credentialsFile' | 'oauthClientId'
+> & { readonly run: ConformanceRun };
 
 const SUITE_ARG_BUILDERS: Readonly<
-  Record<ConformanceSuite, (input: SuiteArgsInput) => readonly string[]>
+  Record<ConformanceSuite, (input: SuiteArgsInput) => Result<readonly string[], Error>>
 > = {
-  protocol: (input) => [
-    'protocol',
-    'conformance',
-    '--url',
-    input.target,
-    ...protocolVersionArgs(input.run),
-    ...credentialArgs(input),
-    '--reporter',
-    'json-summary',
-  ],
-  apps: (input) => [
-    'apps',
-    'conformance',
-    '--url',
-    input.target,
-    ...protocolVersionArgs(input.run),
-    ...credentialArgs(input),
-    '--reporter',
-    'json-summary',
-  ],
-  oauth: (input) => [
-    'oauth',
-    'conformance',
-    '--url',
-    input.target,
-    ...protocolVersionArgs(input.run),
-    ...registrationArgs(input),
-    '--auth-mode',
-    input.mode === 'unattended' ? 'headless' : 'interactive',
-    '--reporter',
-    'json-summary',
-  ],
+  protocol: (input) =>
+    ok([
+      'protocol',
+      'conformance',
+      '--url',
+      input.target,
+      ...protocolVersionArgs(input.run),
+      ...credentialArgs(input),
+      '--reporter',
+      'json-summary',
+    ]),
+  apps: (input) =>
+    ok([
+      'apps',
+      'conformance',
+      '--url',
+      input.target,
+      ...protocolVersionArgs(input.run),
+      ...credentialArgs(input),
+      '--reporter',
+      'json-summary',
+    ]),
+  oauth: (input) => {
+    const registration = oauthRegistration(input.mode, input.oauthClientId);
+    if (isErr(registration)) {
+      return err(registration.error);
+    }
+    return ok([
+      'oauth',
+      'conformance',
+      '--url',
+      input.target,
+      ...protocolVersionArgs(input.run),
+      ...registrationArgs(registration.value),
+      '--auth-mode',
+      input.mode === 'unattended' ? 'headless' : 'interactive',
+      '--reporter',
+      'json-summary',
+    ]);
+  },
 };
 
 function protocolVersionArgs(run: ConformanceRun): readonly string[] {
   return run.protocolVersion === null ? [] : ['--protocol-version', run.protocolVersion];
-}
-
-/** The registration strategy and, for a pre-registered run, the client id. */
-function registrationArgs(input: SuiteArgsInput): readonly string[] {
-  const strategy = OAUTH_REGISTRATION[input.mode];
-  const clientIdArgs =
-    strategy === 'preregistered' && input.oauthClientId !== undefined
-      ? ['--client-id', input.oauthClientId]
-      : [];
-  return ['--registration', strategy, ...clientIdArgs];
 }
 
 function credentialArgs(input: SuiteArgsInput): readonly string[] {
@@ -239,8 +218,10 @@ function credentialArgs(input: SuiteArgsInput): readonly string[] {
  * `--protocol-version`; the vendor requires one for oauth. Unattended oauth
  * runs headless with a pre-registered client, attended oauth interactive
  * with DCR. Neither passes `--conformance-checks`: in `@mcpjam/cli` 7.2.0
- * the OAuth negative checks always run and the flag is ignored.
+ * the OAuth negative checks always run and the flag is ignored. An
+ * unattended oauth run without a non-blank client id composes no argv: the
+ * result is an error naming `--oauth-client-id`.
  */
-export function composeSuiteArgs(input: SuiteArgsInput): readonly string[] {
+export function composeSuiteArgs(input: SuiteArgsInput): Result<readonly string[], Error> {
   return SUITE_ARG_BUILDERS[input.run.suite](input);
 }

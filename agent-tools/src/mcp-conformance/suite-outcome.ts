@@ -13,8 +13,7 @@
 import { type Baseline } from './baseline-schema.js';
 import { compareRunToBaseline } from './baseline.js';
 import { boundedExcerpt } from './bounded-excerpt.js';
-import { type RetentionOutcome } from './io-port.js';
-import { type McpjamSpawnResult } from './runner.js';
+import { type McpjamSpawnResult, type RetentionOutcome } from './io-port.js';
 import { serverVersionDrift, type ServerVersionDrift } from './server-version.js';
 import { reportOutcome, type McpjamCase, type McpjamReport } from './report-schema.js';
 import {

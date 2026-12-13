@@ -6,7 +6,8 @@
  * missing or unusable baseline fails the whole run in milliseconds with no
  * network contact (fail-fast entry validation; the failure names the
  * `--seed` path). With baselines validated, each suite runs through the
- * spawn seam, retains its raw stdout VERBATIM before any parsing (a schema
+ * spawn seam, retains its raw stdout VERBATIM (the OAuth client id replaced by
+ * a marker, `redact.ts`) before any parsing (a schema
  * rejection must never destroy the evidence), parses at the strict
  * boundary, and compares against its baseline.
  *
@@ -23,6 +24,7 @@
 import { isErr } from '@oaknational/result';
 
 import { type McpConformanceIo, type McpConformanceRunInput } from './io-port.js';
+import { redactingIo } from './redact.js';
 import {
   missingOauthClientIdOutcomes,
   resolveVerdictEntries,
@@ -48,9 +50,11 @@ export interface McpConformanceResult {
  * version starts no vendor process.
  */
 export async function runMcpConformance(
-  io: McpConformanceIo,
+  vendorIo: McpConformanceIo,
   input: McpConformanceRunInput,
 ): Promise<McpConformanceResult> {
+  // The one place the client id is redacted from vendor output.
+  const io = redactingIo(vendorIo, input.oauthClientId);
   const clientIdMissing = missingOauthClientIdOutcomes(input);
   if (clientIdMissing !== undefined) {
     return aggregate(input, clientIdMissing);

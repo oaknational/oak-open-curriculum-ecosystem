@@ -16,6 +16,7 @@ import { boundedExcerpt } from './bounded-excerpt.js';
 import {
   type McpConformanceIo,
   type McpConformanceRunInput,
+  type McpjamSpawnResult,
   type RetentionOutcome,
 } from './io-port.js';
 import {
@@ -24,7 +25,6 @@ import {
   findTargetMismatch,
   runName,
   SUITE_REPORT_KIND,
-  type McpjamSpawnResult,
 } from './runner.js';
 import { composeEvidence, type EvidenceFields } from './suite-outcome.js';
 import { mcpjamReportSchema, type McpjamReport } from './report-schema.js';
@@ -184,11 +184,8 @@ export function gatherSuiteEvidence(
   run: ConformanceRun,
 ): SuiteEvidence {
   const name = runName(run);
-  const spawn = io.runMcpjam(
-    // The run input carries the mode, target and optional credentials and
-    // client id the argv reads; composeSuiteArgs reads nothing else.
-    composeSuiteArgs({ ...input, run }),
-  );
+  const args = composeSuiteArgs({ ...input, run });
+  const spawn = isErr(args) ? args : io.runMcpjam(args.value);
   if (isErr(spawn)) {
     return {
       kind: 'launch-failure',

@@ -19,9 +19,11 @@ name: MCP conformance (unattended)
 #   no schedule: trigger; adding one is the owner's decision.
 # - The unattended oauth runs register no OAuth client. They use the
 #   pre-registered public client named by the repository variable
-#   MCP_CONFORMANCE_OAUTH_CLIENT_ID: a public client id, not a secret. No
-#   baseline or summary field holds it; the vendor's raw reports in the
-#   uploaded artefact carry it. The MCP server's own part of the
+#   MCP_CONFORMANCE_OAUTH_CLIENT_ID: a public client id, not a secret. The
+#   runner passes it to the vendor and replaces it with <oauth-client-id> in
+#   everything the vendor returns, so the raw reports, summary.json, the
+#   annotations and the job log's runner output do not hold it. The MCP
+#   server's own part of the
 #   OAuth flow is the 401 challenge and the protected-resource metadata; the
 #   authorisation-server metadata, registration and sign-in belong to the
 #   identity provider.

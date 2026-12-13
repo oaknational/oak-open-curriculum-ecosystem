@@ -82,8 +82,8 @@ export type ConformanceMode = z.infer<typeof conformanceModeSchema>;
  * The wrapper's two operations. `verdict` (default) compares each suite
  * against its committed baseline and validates every baseline UP FRONT —
  * a missing or unusable baseline fails in milliseconds with no network
- * contact. `seed` is capture-only: run live, retain raw reports verbatim
- * (the observation seed for authoring baselines), no comparison, pass iff
+ * contact. `seed` is capture-only: run live, retain raw reports verbatim,
+ * the OAuth client id apart (the observation seed for authoring baselines), no comparison, pass iff
  * every capture succeeded.
  */
 export type ConformanceOperation = 'verdict' | 'seed';

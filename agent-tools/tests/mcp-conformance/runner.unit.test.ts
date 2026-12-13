@@ -2,6 +2,7 @@
  * The run plan and the vendor argv each run composes: the source's
  * `planRuns` and `composeSuiteArgs`, read through their return values.
  */
+import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { composeSuiteArgs, planRuns } from '../../src/mcp-conformance/runner.js';
@@ -26,16 +27,18 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
           mode: 'unattended',
           target: TARGET,
         }),
-      ).toEqual([
-        'protocol',
-        'conformance',
-        '--url',
-        TARGET,
-        '--protocol-version',
-        protocolVersion,
-        '--reporter',
-        'json-summary',
-      ]);
+      ).toEqual(
+        ok([
+          'protocol',
+          'conformance',
+          '--url',
+          TARGET,
+          '--protocol-version',
+          protocolVersion,
+          '--reporter',
+          'json-summary',
+        ]),
+      );
     },
   );
 
@@ -56,22 +59,24 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
           target: TARGET,
           oauthClientId: 'test-preregistered-client',
         }),
-      ).toEqual([
-        'oauth',
-        'conformance',
-        '--url',
-        TARGET,
-        '--protocol-version',
-        protocolVersion,
-        '--registration',
-        'preregistered',
-        '--client-id',
-        'test-preregistered-client',
-        '--auth-mode',
-        'headless',
-        '--reporter',
-        'json-summary',
-      ]);
+      ).toEqual(
+        ok([
+          'oauth',
+          'conformance',
+          '--url',
+          TARGET,
+          '--protocol-version',
+          protocolVersion,
+          '--registration',
+          'preregistered',
+          '--client-id',
+          'test-preregistered-client',
+          '--auth-mode',
+          'headless',
+          '--reporter',
+          'json-summary',
+        ]),
+      );
     },
   );
 
@@ -84,20 +89,22 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
           mode: 'attended',
           target: TARGET,
         }),
-      ).toEqual([
-        'oauth',
-        'conformance',
-        '--url',
-        TARGET,
-        '--protocol-version',
-        protocolVersion,
-        '--registration',
-        'dcr',
-        '--auth-mode',
-        'interactive',
-        '--reporter',
-        'json-summary',
-      ]);
+      ).toEqual(
+        ok([
+          'oauth',
+          'conformance',
+          '--url',
+          TARGET,
+          '--protocol-version',
+          protocolVersion,
+          '--registration',
+          'dcr',
+          '--auth-mode',
+          'interactive',
+          '--reporter',
+          'json-summary',
+        ]),
+      );
     },
   );
 
@@ -109,15 +116,51 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
         target: TARGET,
         credentialsFile: 'tmp/creds.json',
       }),
-    ).toEqual([
-      'apps',
-      'conformance',
-      '--url',
-      TARGET,
-      '--credentials-file',
-      'tmp/creds.json',
-      '--reporter',
-      'json-summary',
-    ]);
+    ).toEqual(
+      ok([
+        'apps',
+        'conformance',
+        '--url',
+        TARGET,
+        '--credentials-file',
+        'tmp/creds.json',
+        '--reporter',
+        'json-summary',
+      ]),
+    );
+  });
+
+  it.each([
+    ['no client id', undefined],
+    ['a blank client id', '  '],
+  ] as const)(
+    'an unattended oauth run with %s composes no argv: --registration preregistered never goes without --client-id',
+    (_label, oauthClientId) => {
+      expect(
+        composeSuiteArgs({
+          run: { suite: 'oauth', protocolVersion: '2025-11-25' },
+          mode: 'unattended',
+          target: TARGET,
+          ...(oauthClientId === undefined ? {} : { oauthClientId }),
+        }),
+      ).toEqual(
+        err(
+          new Error(
+            'an unattended oauth run uses a pre-registered OAuth client and needs --oauth-client-id <id>',
+          ),
+        ),
+      );
+    },
+  );
+
+  it('the client id reaches the vendor trimmed', () => {
+    const args = composeSuiteArgs({
+      run: { suite: 'oauth', protocolVersion: '2025-11-25' },
+      mode: 'unattended',
+      target: TARGET,
+      oauthClientId: '  test-preregistered-client\t',
+    });
+    expect(args).toEqual(ok(expect.arrayContaining(['--client-id', 'test-preregistered-client'])));
+    expect(JSON.stringify(args)).not.toContain('  test-preregistered-client');
   });
 });

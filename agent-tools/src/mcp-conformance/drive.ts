@@ -5,7 +5,7 @@ import { parseJsonText } from '../core/json.js';
 import { parseWithSchema } from '../core/schema-parse.js';
 import { boundedExcerpt } from './bounded-excerpt.js';
 import { deriveExampleArgs, type ExampleToolArgs } from './derive-example-args.js';
-import { type McpjamSpawnResult } from './runner.js';
+import { type McpjamSpawnResult } from './io-port.js';
 
 /**
  * The reviewer-pack drive leg (MCP-303): list every advertised tool, invoke

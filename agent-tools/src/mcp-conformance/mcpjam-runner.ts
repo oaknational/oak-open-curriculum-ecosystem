@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { boundedExcerpt } from './bounded-excerpt.js';
-import { type McpjamSpawnResult } from './runner.js';
+import { type McpjamSpawnResult } from './io-port.js';
 
 /**
  * Generous per-suite ceiling: observed suite durations against the deployed

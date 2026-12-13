@@ -5,6 +5,7 @@
 import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import { REDACTED_CLIENT_ID } from '../../src/mcp-conformance/redact.js';
 import { runMcpConformance } from '../../src/mcp-conformance/report.js';
 import { UNATTENDED_SUITES } from '../../src/mcp-conformance/runner.js';
 import {
@@ -16,7 +17,6 @@ import {
   TARGET,
   UNATTENDED_BASELINES,
   OAUTH_CLIENT_ID,
-  OAUTH_LATEST_RAW,
   OAUTH_RAW,
 } from './test-helpers/conformance-fakes.js';
 import { cloneBaseline, loadBaseline } from './test-helpers/fixture-loader.js';
@@ -91,6 +91,11 @@ describe('runMcpConformance — the oauth suite at both pinned revisions', () =>
   });
 });
 
+/** The run's printed output and summary.json are this serialisation of the report. */
+function printed(report: unknown): string {
+  return `${JSON.stringify(report, null, 2)}\n`;
+}
+
 describe('runMcpConformance — the unattended oauth runs use a pre-registered client', () => {
   const unattendedInput = {
     target: TARGET,
@@ -131,21 +136,49 @@ describe('runMcpConformance — the unattended oauth runs use a pre-registered c
     expect(io.versionReads).toEqual([TARGET]);
   });
 
-  it('the client id the vendor writes into its raw report reaches no field of the run report', async () => {
-    // The vendor's authorise URL and credentials log carry the client id.
-    const withId = (raw: string) => raw.replace('No response', `No response ${OAUTH_CLIENT_ID}`);
+  it('a client id in vendor stderr is replaced by the marker in the summary and the raw report', async () => {
     const io = fakeIo({
       runResults: {
-        [OAUTH]: ok({ exitCode: 1, stdout: withId(OAUTH_RAW), stderr: '' }),
-        [OAUTH_LATEST]: ok({ exitCode: 1, stdout: withId(OAUTH_LATEST_RAW), stderr: '' }),
+        [OAUTH]: ok({ exitCode: 1, stdout: OAUTH_RAW, stderr: `warn: client ${OAUTH_CLIENT_ID}` }),
       },
     });
     const { report } = await runMcpConformance(io, {
       ...unattendedInput,
       oauthClientId: OAUTH_CLIENT_ID,
     });
-    expect(io.retained.get(OAUTH)).toContain(OAUTH_CLIENT_ID);
-    expect(report.verdict).toBe('pass');
-    expect(JSON.stringify(report)).not.toContain(OAUTH_CLIENT_ID);
+    expect(outcomeOf(report, OAUTH)?.mcpjamStderr).toContain(REDACTED_CLIENT_ID);
+    expect(printed(report)).not.toContain(OAUTH_CLIENT_ID);
+  });
+
+  it('a client id in a failure reason is replaced by the marker', async () => {
+    const io = fakeIo({
+      runResults: {
+        [OAUTH]: ok({ exitCode: 2, stdout: '', stderr: `unknown client ${OAUTH_CLIENT_ID}` }),
+      },
+    });
+    const { report } = await runMcpConformance(io, {
+      ...unattendedInput,
+      oauthClientId: OAUTH_CLIENT_ID,
+    });
+    expect(reasonsOf(outcomeOf(report, OAUTH))).toContain(REDACTED_CLIENT_ID);
+    expect(printed(report)).not.toContain(OAUTH_CLIENT_ID);
+  });
+
+  it('a client id in a divergence message, and in the retained raw report, is replaced by the marker', async () => {
+    const stdout = OAUTH_RAW.replace(
+      '"error": "Failed to request MCP server: fetch failed"',
+      `"error": "Refused client ${OAUTH_CLIENT_ID}"`,
+    );
+    expect(stdout).toContain(OAUTH_CLIENT_ID);
+    const io = fakeIo({ runResults: { [OAUTH]: ok({ exitCode: 1, stdout, stderr: '' }) } });
+    const { report } = await runMcpConformance(io, {
+      ...unattendedInput,
+      oauthClientId: OAUTH_CLIENT_ID,
+    });
+    const divergence = outcomeOf(report, OAUTH)?.divergences[0];
+    expect(divergence?.kind).toBe('failure-shape-mismatch');
+    expect(divergence?.message).toContain(`Refused client ${REDACTED_CLIENT_ID}`);
+    expect(printed(report)).not.toContain(OAUTH_CLIENT_ID);
+    expect(io.retained.get(OAUTH)).not.toContain(OAUTH_CLIENT_ID);
   });
 });

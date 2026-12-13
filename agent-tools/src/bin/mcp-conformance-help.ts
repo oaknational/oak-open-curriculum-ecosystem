@@ -57,8 +57,8 @@ the run immediately, with no network contact (the version read
 included), naming the --seed path.
 
 SEED (--seed): capture-only. Runs the suites live, retains each run's raw
-json-summary report verbatim as <report-dir>/<run>.json (the observation seed for authoring
-baselines), performs no comparison, and exits 0 iff every capture
+json-summary report verbatim (the OAuth client id apart) as <report-dir>/<run>.json (the
+observation seed for authoring baselines), performs no comparison, and exits 0 iff every capture
 succeeded. Without --unattended, the plan drives all three suites LIVE
 against the target (both oauth runs are interactive), each run bounded
 at 120s.
@@ -87,8 +87,8 @@ Options:
                              a pre-registered client); forbids --credentials-file
   --oauth-client-id <id>     Pre-registered public OAuth client for unattended
                              oauth runs (required when the plan includes oauth;
-                             a public id, absent from baselines and the summary;
-                             the vendor's raw report carries it)
+                             a public id, replaced by <oauth-client-id> in every
+                             raw report, the summary and the printed output)
   --seed                     Capture-only operation (no baseline verdicts)
   --suite <name>             protocol | apps | oauth (repeatable, no duplicates;
                              default: the mode's full plan)

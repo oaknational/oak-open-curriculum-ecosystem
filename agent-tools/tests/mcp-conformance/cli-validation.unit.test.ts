@@ -123,4 +123,10 @@ describe('validateCliState — --oauth-client-id is used only by unattended oaut
       }),
     ).toContain('include --suite oauth');
   });
+
+  it.each(['', '   '])('an explicitly empty id (%j) is refused', (oauthClientId) => {
+    expect(
+      validateCliState({ ...RUNNABLE, suites: [], unattended: true, oauthClientId }),
+    ).toContain('--oauth-client-id needs a non-empty id');
+  });
 });

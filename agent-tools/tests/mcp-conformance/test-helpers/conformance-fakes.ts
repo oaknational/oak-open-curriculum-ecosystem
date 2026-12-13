@@ -4,19 +4,15 @@
  * over defaults, and every seam method is a single lookup expression.
  * Lives in `test-helpers/` because it loads the committed fixtures.
  */
-import { err, ok, type Result } from '@oaknational/result';
+import { err, isOk, ok, type Result } from '@oaknational/result';
 
 import {
   type BaselineLoadOutcome,
   type McpConformanceIo,
+  type McpjamSpawnResult,
   type RetentionOutcome,
 } from '../../../src/mcp-conformance/io-port.js';
-import {
-  composeSuiteArgs,
-  planRuns,
-  runName,
-  type McpjamSpawnResult,
-} from '../../../src/mcp-conformance/runner.js';
+import { composeSuiteArgs, planRuns, runName } from '../../../src/mcp-conformance/runner.js';
 import { type Baseline } from '../../../src/mcp-conformance/baseline-schema.js';
 import { type ServerVersionRead } from '../../../src/mcp-conformance/server-version.js';
 import { type ConformanceRunName, type SuiteOutcome } from '../../../src/mcp-conformance/types.js';
@@ -98,12 +94,15 @@ const DEFAULT_RETENTION: Readonly<Record<string, RetentionOutcome>> = {
  */
 const RUN_BY_ARGV: ReadonlyMap<string, string> = new Map(
   [TARGET, `${TARGET}/`].flatMap((target) =>
-    planRuns(['protocol', 'apps', 'oauth']).map((run) => [
-      composeSuiteArgs({ run, mode: 'unattended', target, oauthClientId: OAUTH_CLIENT_ID }).join(
-        ' ',
-      ),
-      runName(run),
-    ]),
+    planRuns(['protocol', 'apps', 'oauth']).flatMap((run): [string, string][] => {
+      const args = composeSuiteArgs({
+        run,
+        mode: 'unattended',
+        target,
+        oauthClientId: OAUTH_CLIENT_ID,
+      });
+      return isOk(args) ? [[args.value.join(' '), runName(run)]] : [];
+    }),
   ),
 );
 

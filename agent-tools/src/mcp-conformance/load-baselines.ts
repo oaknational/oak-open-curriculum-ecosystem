@@ -14,7 +14,8 @@ import { isErr } from '@oaknational/result';
 import { parseWithSchema } from '../core/schema-parse.js';
 import { baselineSchema, type Baseline } from './baseline-schema.js';
 import { type BaselineLoadOutcome } from './io-port.js';
-import { OAUTH_REGISTRATION, planRuns, runName } from './runner.js';
+import { OAUTH_REGISTRATION } from './oauth-registration.js';
+import { planRuns, runName } from './runner.js';
 import {
   type ConformanceMode,
   type ConformanceRun,
