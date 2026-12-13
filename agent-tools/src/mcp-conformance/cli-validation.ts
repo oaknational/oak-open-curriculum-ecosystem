@@ -83,7 +83,7 @@ export function validateCliState(state: CliState): string | undefined {
   }
   const duplicates = [...new Set(state.suites.filter((s, i) => state.suites.indexOf(s) !== i))];
   if (duplicates.length > 0) {
-    return `duplicate --suite value(s): ${duplicates.join(', ')} — each suite runs once and writes one <suite>.json raw report`;
+    return `duplicate --suite value(s): ${duplicates.join(', ')} — each suite runs once per protocol revision it is pinned to, and each run writes one <run>.json raw report (e.g. protocol-2026-07-28.json, apps.json)`;
   }
   if (state.target === undefined || state.target.trim() === '') {
     return '--target is required';
