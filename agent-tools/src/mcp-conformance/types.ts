@@ -2,9 +2,10 @@
  * MCP-189 — `agent-tools mcp-conformance` (MCPJam suite wrapper).
  *
  * Schema-first boundary for the wrapper: every shape that crosses an
- * external boundary — the MCPJam `--reporter json-summary` report and the
- * committed baseline files — is a zod schema here with its type as
- * `z.infer`, never a hand-declared twin. The wrapper's own OUTPUT shapes
+ * external boundary — the MCPJam `--reporter json-summary` report
+ * (`report-schema.ts`) and the committed baseline files
+ * (`baseline-schema.ts`) — is a zod schema with its type as `z.infer`,
+ * never a hand-declared twin. The wrapper's own OUTPUT shapes
  * (`Divergence`, `SuiteOutcome`, `ConformanceRunReport`) are deliberately
  * hand-declared interfaces: they are synthesized by this module and never
  * re-parsed from unknown input, so a schema would be ceremony.
@@ -30,70 +31,13 @@
  */
 import { z } from 'zod';
 
-/** The check/step statuses MCPJam's json-summary reporter emits. */
-const mcpjamCaseStatusSchema = z.enum(['passed', 'failed', 'skipped']);
-
-/**
- * One check (protocol/apps suites) or flow step (oauth suite) in a
- * json-summary report. `details` stays `unknown`: the wrapper never
- * consumes it, and pinning vendor-internal diagnostics would make the
- * boundary brittle for no verdict value.
- */
-const mcpjamCaseSchema = z
-  .object({
-    id: z.string().min(1),
-    title: z.string(),
-    category: z.string(),
-    status: mcpjamCaseStatusSchema,
-    durationMs: z.number(),
-    description: z.string().optional(),
-    error: z.string().optional(),
-    details: z.unknown().optional(),
-    output: z.string().optional(),
-  })
-  .strict();
-
-/** One suite group in a json-summary report. */
-const mcpjamGroupSchema = z
-  .object({
-    id: z.string().min(1),
-    title: z.string(),
-    target: z.string().optional(),
-    passed: z.boolean(),
-    durationMs: z.number(),
-    summary: z.string().optional(),
-    cases: z.array(mcpjamCaseSchema),
-  })
-  .strict();
-
-/**
- * The MCPJam `--reporter json-summary` document. `schemaVersion` is pinned
- * as a literal: a reporter schema bump must fail loudly at the parse
- * boundary, never half-match (strict validation at the boundary).
- */
-export const mcpjamReportSchema = z
-  .object({
-    schemaVersion: z.literal(1),
-    kind: z.string().min(1),
-    name: z.string(),
-    passed: z.boolean(),
-    durationMs: z.number(),
-    groups: z.array(mcpjamGroupSchema).min(1),
-  })
-  .strict()
-  // EVERY group must carry a case, not merely some group. Comparison flattens
-  // groups into an id-keyed case map and never reads `group.passed`, so a
-  // group that failed at setup and emitted zero cases would vanish from the
-  // verdict entirely — while the SAME group emitting even one case would fire
-  // `novel-check` loudly. That asymmetry puts the hole in the drift tripwire
-  // exactly where the vendor fails hardest, so an empty group fails here at
-  // the parse boundary instead. Subsumes the zero-cases-everywhere case.
-  .refine((report) => report.groups.every((group) => group.cases.length > 0), {
-    error: 'every json-summary group must contain at least one check case',
-  });
-
-export type McpjamCase = z.infer<typeof mcpjamCaseSchema>;
-export type McpjamReport = z.infer<typeof mcpjamReportSchema>;
+import {
+  type McpjamOutcome,
+  type McpjamProfile,
+  type McpjamReportAdvisory,
+  type McpjamScore,
+  type McpjamSkipReason,
+} from './report-schema.js';
 
 /** The suites the wrapper can drive. */
 export const conformanceSuiteSchema = z.enum(['protocol', 'apps', 'oauth']);
@@ -136,8 +80,17 @@ export type ConformanceOperation = 'verdict' | 'seed';
  * - `duplicate-check` — one check id observed more than once in a run:
  *   ambiguous verdict input as the vendor moves, surfaced loudly and
  *   never resolved last-wins.
+ * - `pending-mismatch` — the baseline and the run disagree on whether a
+ *   check is pending (run but not scored by the vendor): its scoring status
+ *   moved, which is a baseline event.
+ *
+ * `skip-reason-mismatch` covers the structured skip reason
+ * (`not-applicable` / `could-not-run`) as well as the pinned text fragment.
+ * A divergence on a check both sides mark pending is reported in the
+ * suite's `pendingDivergences` and never fails the verdict: the vendor's
+ * own rule is that a check arriving in the pool must not re-grade a server.
  */
-export interface Divergence {
+export interface CheckDivergence {
   readonly kind:
     | 'unexpected-failure'
     | 'failure-shape-mismatch'
@@ -147,9 +100,51 @@ export interface Divergence {
     | 'vanished-skip'
     | 'missing-check'
     | 'novel-check'
-    | 'duplicate-check';
+    | 'duplicate-check'
+    | 'pending-mismatch';
   readonly checkId: string;
   readonly message: string;
+}
+
+/**
+ * Report-level divergences:
+ *
+ * - `outcome-mismatch` — the vendor's run outcome differs from the
+ *   baseline's `expected_outcome` (an unexpected `incomplete` fails here
+ *   even when every check matches; an expected one stays green).
+ * - `profile-mismatch` — the run's conformance profile (id, version or
+ *   manifest digest) differs from the baseline's pin, or one appeared or
+ *   vanished: scores across profiles are not the same measurement, so the
+ *   baseline must be re-seeded deliberately.
+ */
+export interface ReportDivergence {
+  readonly kind: 'outcome-mismatch' | 'profile-mismatch';
+  readonly message: string;
+}
+
+export type Divergence = CheckDivergence | ReportDivergence;
+
+/** One skipped check as the run reported it, carried into the output. */
+export interface ObservedSkip {
+  readonly checkId: string;
+  readonly skipReason?: McpjamSkipReason;
+  /** The vendor's prose reason (the case's `error` text). */
+  readonly reason?: string;
+  readonly pending?: true;
+}
+
+/**
+ * The vendor's own report data for one parsed suite: carried into the
+ * output for the reader, never a verdict input.
+ */
+export interface SuiteReportData {
+  /** The vendor outcome, by the documented rule for reports without one. */
+  readonly outcome: McpjamOutcome;
+  readonly incompleteReason?: string;
+  readonly score?: McpjamScore;
+  readonly profile?: McpjamProfile;
+  readonly advisories?: readonly McpjamReportAdvisory[];
+  readonly skips: readonly ObservedSkip[];
 }
 
 /** Per-suite outcome in the wrapper's own report. */
@@ -189,6 +184,13 @@ export interface SuiteOutcome {
    */
   readonly failureReasons: readonly string[];
   readonly divergences: readonly Divergence[];
+  /**
+   * Drift on checks the baseline and the run both mark pending: reported,
+   * never a verdict input. Empty when comparison did not run.
+   */
+  readonly pendingDivergences: readonly Divergence[];
+  /** The vendor's report data, present whenever the suite's report parsed. */
+  readonly reportData?: SuiteReportData;
   readonly baselineResidualMasking?: string;
 }
 

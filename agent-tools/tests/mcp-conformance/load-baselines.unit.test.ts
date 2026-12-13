@@ -70,6 +70,39 @@ describe('loadBaselines — absent, invalid, and loaded are never conflated', ()
     );
   });
 
+  it('a baseline in the 1.0.0 format, without an expected outcome or profile pin, is invalid until re-seeded', () => {
+    const previousFormat = JSON.stringify({
+      schema_version: '1.0.0',
+      suite: 'protocol',
+      mode: 'unattended',
+      seeded: { date: '2026-07-28', mcpjam_version: '3.15.2' },
+      expected: { ping: { status: 'pass' } },
+    });
+    const outcomes = loadBaselines({
+      reader: readerOf({ 'protocol-unattended.json': { kind: 'ok', content: previousFormat } }),
+      suites: ['protocol'],
+      mode: 'unattended',
+    });
+    expect(outcomes.protocol?.kind).toBe('invalid');
+    expect(outcomes.protocol?.kind === 'invalid' && outcomes.protocol.reason).toContain(
+      'schema_version',
+    );
+  });
+
+  it('a skip expectation without its structured skip reason is invalid', () => {
+    const unreasoned = cloneBaseline(loadBaseline('protocol-unattended.json'));
+    const withoutReason = JSON.stringify({
+      ...unreasoned,
+      expected: { ping: { status: 'skip', reasonIncludes: 'Skipped because' } },
+    });
+    const outcomes = loadBaselines({
+      reader: readerOf({ 'protocol-unattended.json': { kind: 'ok', content: withoutReason } }),
+      suites: ['protocol'],
+      mode: 'unattended',
+    });
+    expect(outcomes.protocol?.kind).toBe('invalid');
+  });
+
   it('an empty expectation set is invalid — a zero-check baseline has no verdict semantics', () => {
     const empty = cloneBaseline(loadBaseline('protocol-unattended.json'));
     empty.expected = {};

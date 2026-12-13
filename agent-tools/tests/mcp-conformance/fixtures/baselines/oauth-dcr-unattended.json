@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.0.0",
+  "suite": "oauth",
+  "mode": "unattended",
+  "seeded": {
+    "date": "2026-12-13",
+    "mcpjam_version": "7.2.0"
+  },
+  "residual_masking": "Test baseline seeded from a closed-port capture: the attended oauth run closes the window this unattended headless run leaves open.",
+  "expected_outcome": "failed",
+  "profile": null,
+  "expected": {
+    "request_without_token": {
+      "status": "fail",
+      "errorIncludes": "Failed to request MCP server: fetch fail"
+    },
+    "oauth_as_endpoints_https": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Could not verify HTTPS because no author"
+    },
+    "oauth_token_validated_before_processing": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Sign-in did not complete, so token valid",
+      "pending": true
+    },
+    "oauth_refresh_token_rotation": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "An earlier step failed, so this check di"
+    }
+  }
+}

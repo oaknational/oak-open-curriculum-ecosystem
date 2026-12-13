@@ -8,9 +8,15 @@ import { err, isErr, ok, type Result } from '@oaknational/result';
 
 import { type McpConformanceIo, type McpConformanceRunInput } from './io-port.js';
 import { gatherSuiteEvidence } from './suite-evidence.js';
-import { buildSuiteOutcome, compareAndCompose, type EvidenceFields } from './suite-outcome.js';
+import {
+  buildSuiteOutcome,
+  compareAndCompose,
+  reportDataOf,
+  type EvidenceFields,
+} from './suite-outcome.js';
 import { type Baseline } from './baseline-schema.js';
-import { type ConformanceSuite, type McpjamReport, type SuiteOutcome } from './types.js';
+import { type McpjamReport } from './report-schema.js';
+import { type ConformanceSuite, type SuiteOutcome } from './types.js';
 
 const SEED_HINT =
   'no verdict was attempted — run the same invocation with --seed to capture observation reports for authoring the missing baseline';
@@ -128,6 +134,7 @@ export function runSeedSuites(
         operation: 'seed',
         failureReasons: gathered.retentionReasons,
         divergences: [],
+        reportData: reportDataOf(gathered.report),
         ...gathered.evidence,
       }),
     ),

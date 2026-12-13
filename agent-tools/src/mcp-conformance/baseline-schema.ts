@@ -8,6 +8,7 @@
 import { typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
+import { mcpjamOutcomeSchema, mcpjamSkipReasonSchema } from './report-schema.js';
 import { conformanceModeSchema, conformanceSuiteSchema } from './types.js';
 
 /**
@@ -17,7 +18,10 @@ import { conformanceModeSchema, conformanceSuiteSchema } from './types.js';
  * ticket's "named verdicts" bar exists to prevent. `reasonIncludes` is the
  * skip arm's twin: an expected skip without a pinned reason would let a
  * broken-prerequisite skip read as the applicability skip that was
- * baselined — the same masking, on the skip axis.
+ * baselined — the same masking, on the skip axis. The skip arm also pins
+ * the vendor's structured `skipReason`, so that masking is refused by type
+ * and not only by a text fragment. `pending: true` marks a check the
+ * vendor runs but does not score: its drift is reported, never failed.
  */
 // Trimmed-non-empty, not just non-empty: `" "` pins no shape, and
 // `observed.includes(" ")` matches nearly any message — the same masking a
@@ -27,34 +31,54 @@ const pinnedFragment = (label: string) =>
     error: `${label} must contain a non-whitespace fragment`,
   });
 
+const pendingMark = z.literal(true).optional();
+
 const expectedCheckSchema = z.discriminatedUnion('status', [
-  z.object({ status: z.literal('pass') }).strict(),
+  z.object({ status: z.literal('pass'), pending: pendingMark }).strict(),
   z
     .object({
       status: z.literal('skip'),
+      skipReason: mcpjamSkipReasonSchema,
       reasonIncludes: pinnedFragment('reasonIncludes'),
+      pending: pendingMark,
     })
     .strict(),
   z
     .object({
       status: z.literal('fail'),
       errorIncludes: pinnedFragment('errorIncludes'),
+      pending: pendingMark,
     })
     .strict(),
 ]);
+
+/**
+ * The conformance profile a baseline was seeded under. `null` states that
+ * the suite carries no profile (oauth and apps at the time of writing), so
+ * a profile arriving is drift too.
+ */
+const profilePinSchema = z
+  .object({
+    profileId: z.string().min(1),
+    profileVersion: z.string().min(1),
+    manifestDigest: z.string().min(1),
+  })
+  .strict()
+  .nullable();
 
 /**
  * A committed baseline: the exact expected outcome of one (suite, mode)
  * run. Self-describing so a future drift adjudication can see what the
  * baseline was true OF: the baseline format version, the mcpjam version
  * and date observed at seeding, and any named residual masking window the
- * expectations cannot close (with its cover). Baselines are
+ * expectations cannot close (with its cover). It pins the vendor's run
+ * outcome and conformance profile as well as each check. Baselines are
  * target-agnostic — they never embed a deployment URL, and comparison
  * ignores environment-varying report fields (`target`, durations).
  */
 export const baselineSchema = z
   .object({
-    schema_version: z.literal('1.0.0'),
+    schema_version: z.literal('2.0.0'),
     suite: conformanceSuiteSchema,
     mode: conformanceModeSchema,
     seeded: z
@@ -64,6 +88,8 @@ export const baselineSchema = z
       })
       .strict(),
     residual_masking: z.string().optional(),
+    expected_outcome: mcpjamOutcomeSchema,
+    profile: profilePinSchema,
     // partialRecord: statically Partial<Record<...>> — most check-id strings
     // are NOT keys, and the comparator's absent-key guard must be justified
     // by the type, not merely tolerated. Runtime-identical to z.record for a
@@ -80,3 +106,4 @@ export const baselineSchema = z
 
 export type ExpectedCheck = z.infer<typeof expectedCheckSchema>;
 export type Baseline = z.infer<typeof baselineSchema>;
+export type ProfilePin = z.infer<typeof profilePinSchema>;

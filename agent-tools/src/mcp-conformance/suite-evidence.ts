@@ -16,7 +16,8 @@ import { boundedExcerpt } from './bounded-excerpt.js';
 import { type McpConformanceIo, type McpConformanceRunInput } from './io-port.js';
 import { composeSuiteArgs, findTargetMismatch, SUITE_REPORT_KIND } from './runner.js';
 import { composeEvidence, type EvidenceFields } from './suite-outcome.js';
-import { mcpjamReportSchema, type ConformanceSuite, type McpjamReport } from './types.js';
+import { mcpjamReportSchema, type McpjamReport } from './report-schema.js';
+import { type ConformanceSuite } from './types.js';
 
 /**
  * The evidence phase's terminal states: launch failed, exited outside the

@@ -17,11 +17,13 @@ import { type SuiteOutcome } from '../../src/mcp-conformance/types.js';
 import {
   loadBaseline,
   loadFixtureRaw,
+  parseReport,
   rawWithSchemaVersion,
 } from './test-helpers/fixture-loader.js';
+import { requireDefined } from './test-helpers/guards.js';
 
-const PROTOCOL_RAW = loadFixtureRaw('protocol-unauth-alpha-2026-07-26.json');
-const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-alpha-2026-07-26.json');
+const PROTOCOL_RAW = loadFixtureRaw('protocol-closed-port-7.2.0-2026-12-13.json');
+const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
 
 function loaded(baseline: Baseline): BaselineLoadOutcome {
   return { kind: 'loaded', baseline };
@@ -33,13 +35,14 @@ const UNATTENDED_BASELINES = {
 };
 
 /**
- * The fixtures are real captures against the deployed alpha, and the parse
- * boundary now verifies the report's `groups[].target` against the REQUESTED
- * target. The tests therefore have to request the endpoint the fixtures were
- * captured from — a synthetic target here would make every fixture-based case
- * a provenance mismatch, which is exactly the check working.
+ * The fixtures are real captures of the installed mcpjam against a closed
+ * localhost port, and the parse boundary verifies the report's
+ * `groups[].target` against the REQUESTED target. The tests therefore request
+ * the endpoint the fixtures were captured from — any other target here would
+ * make every fixture-based case a provenance mismatch, which is exactly the
+ * check working.
  */
-const TARGET = 'https://curriculum-mcp-alpha.oaknational.dev/mcp';
+const TARGET = 'http://127.0.0.1:9/mcp';
 
 const DEFAULT_RUN_RESULTS: Readonly<Record<string, Result<McpjamSpawnResult, Error>>> = {
   protocol: ok({ exitCode: 1, stdout: PROTOCOL_RAW, stderr: '' }),
@@ -145,7 +148,7 @@ describe('runMcpConformance — verdict operation', () => {
     baselines: UNATTENDED_BASELINES,
   };
 
-  it('the unattended plan against the observed alpha shapes verdicts pass with exit 0', () => {
+  it('the unattended plan against the closed-port captures verdicts pass with exit 0', () => {
     const { report, exitCode } = runMcpConformance(fakeIo(), verdictInput);
     expect(report.operation).toBe('verdict');
     expect(report.verdict).toBe('pass');
@@ -440,7 +443,7 @@ describe('round-8 review cures — report provenance is verified against the req
     // pass and the aggregate would label another deployment's result with the
     // requested target — false assurance about a live surface.
     const otherDeployment = PROTOCOL_RAW.replaceAll(
-      'https://curriculum-mcp-alpha.oaknational.dev/mcp',
+      TARGET,
       'https://curriculum-mcp-staging.oaknational.dev/mcp',
     );
     const io = fakeIo({
@@ -526,5 +529,94 @@ describe('round-4 review cures — vacuous-plan and whitespace failure fragments
     expect(exitCode).toBe(1);
     expect(report.verdict).toBe('fail');
     expect(report.suites).toEqual([]);
+  });
+});
+
+describe('the vendor report data rides each suite outcome as data, never as the verdict', () => {
+  const verdictInput = {
+    target: TARGET,
+    operation: 'verdict' as const,
+    mode: 'unattended' as const,
+    suites: UNATTENDED_SUITES,
+    baselines: UNATTENDED_BASELINES,
+  };
+
+  it('a verdict outcome carries the vendor outcome, score, profile and every skip with its reason', () => {
+    const { report } = runMcpConformance(fakeIo(), verdictInput);
+    const protocol = requireDefined(
+      report.suites.find((s) => s.suite === 'protocol'),
+      'protocol outcome',
+    );
+    const data = requireDefined(protocol.reportData, 'protocol report data');
+    expect(protocol.verdict).toBe('pass');
+    expect(protocol.pendingDivergences).toEqual([]);
+    expect(data.outcome).toBe('failed');
+    expect(data.score?.couldNotRun).toBe(31);
+    expect(data.profile?.profileId).toBe('mcp-protocol');
+    expect(data.skips).toHaveLength(72);
+    const ping = requireDefined(
+      data.skips.find((skip) => skip.checkId === 'ping'),
+      'ping skip',
+    );
+    expect(ping.skipReason).toBe('could-not-run');
+    expect(ping.reason).toContain('Server Initialize');
+  });
+
+  it('an incomplete run carries its reason as data', () => {
+    const incomplete = JSON.stringify({
+      ...parseReport(OAUTH_RAW),
+      outcome: 'incomplete',
+      incompleteReason: '2 of 4 selected check(s) could not run',
+    });
+    const io = fakeIo({
+      runResults: { oauth: ok({ exitCode: 1, stdout: incomplete, stderr: '' }) },
+    });
+    const { report } = runMcpConformance(io, verdictInput);
+    const oauth = report.suites.find((s) => s.suite === 'oauth');
+    expect(oauth?.reportData?.incompleteReason).toContain('could not run');
+    expect(oauth?.divergences).toEqual([expect.objectContaining({ kind: 'outcome-mismatch' })]);
+    expect(oauth?.verdict).toBe('fail');
+  });
+
+  it('pending drift rides the outcome in its own list and the suite still passes', () => {
+    const parsed = parseReport(PROTOCOL_RAW);
+    const drifted = JSON.stringify({
+      ...parsed,
+      groups: parsed.groups.map((group) => ({
+        ...group,
+        cases: group.cases.map((c) =>
+          c.id === 'meta-key-prefix-label-chars'
+            ? { ...c, status: 'failed', skipReason: undefined }
+            : c,
+        ),
+      })),
+    });
+    const io = fakeIo({
+      runResults: { protocol: ok({ exitCode: 1, stdout: drifted, stderr: '' }) },
+    });
+    const { report, exitCode } = runMcpConformance(io, verdictInput);
+    const protocol = report.suites.find((s) => s.suite === 'protocol');
+    expect(exitCode).toBe(0);
+    expect(protocol?.verdict).toBe('pass');
+    expect(protocol?.pendingDivergences).toEqual([
+      expect.objectContaining({
+        kind: 'unexpected-failure',
+        checkId: 'meta-key-prefix-label-chars',
+      }),
+    ]);
+  });
+
+  it('a seed capture carries the same report data for authoring the baseline', () => {
+    const { report } = runMcpConformance(fakeIo(), {
+      target: TARGET,
+      operation: 'seed',
+      mode: 'unattended',
+      suites: UNATTENDED_SUITES,
+      baselines: {},
+    });
+    const oauth = report.suites.find((s) => s.suite === 'oauth');
+    expect(oauth?.reportData?.outcome).toBe('failed');
+    expect(oauth?.reportData?.score?.protocolVersion).toBe('2025-11-25');
+    expect(oauth?.reportData?.profile).toBeUndefined();
   });
 });

@@ -2,13 +2,16 @@
  * Pure named-verdict comparison of one parsed MCPJam json-summary report
  * against one committed baseline (MCP-189). No IO — callers hand in parsed,
  * boundary-validated values; the comparison is deterministic and
- * target-agnostic (it reads check ids, statuses, and error text only, never
- * the report's `target` or duration fields).
+ * target-agnostic (it reads check ids, statuses, skip reasons, pending
+ * marks, error text, the vendor outcome and the profile stamp, never the
+ * report's `target`, duration or score fields).
  */
 import { typeSafeHasOwn, typeSafeKeys } from '@oaknational/type-helpers';
 
+import { compareReportLevel } from './baseline-report-level.js';
 import { type Baseline, type ExpectedCheck } from './baseline-schema.js';
-import { type Divergence, type McpjamCase, type McpjamReport } from './types.js';
+import { type McpjamCase, type McpjamReport, type McpjamSkipReason } from './report-schema.js';
+import { type CheckDivergence, type Divergence } from './types.js';
 
 /**
  * Flatten every group's cases into one id-keyed map. Duplicate ids across
@@ -22,7 +25,7 @@ function casesById(report: McpjamReport): {
   readonly duplicates: readonly Divergence[];
 } {
   const byId = new Map<string, McpjamCase>();
-  const duplicates: Divergence[] = [];
+  const duplicates: CheckDivergence[] = [];
   for (const group of report.groups) {
     for (const oneCase of group.cases) {
       if (byId.has(oneCase.id)) {
@@ -39,7 +42,10 @@ function casesById(report: McpjamReport): {
   return { byId, duplicates };
 }
 
-function compareFailedCase(observed: McpjamCase, expected: ExpectedCheck): Divergence | undefined {
+function compareFailedCase(
+  observed: McpjamCase,
+  expected: ExpectedCheck,
+): CheckDivergence | undefined {
   if (expected.status !== 'fail') {
     return {
       kind: 'unexpected-failure',
@@ -57,7 +63,24 @@ function compareFailedCase(observed: McpjamCase, expected: ExpectedCheck): Diver
   return undefined;
 }
 
-function compareSkippedCase(observed: McpjamCase, expected: ExpectedCheck): Divergence | undefined {
+function compareSkipReason(
+  observed: McpjamCase,
+  expectedReason: McpjamSkipReason,
+): CheckDivergence | undefined {
+  if (observed.skipReason === expectedReason) {
+    return undefined;
+  }
+  return {
+    kind: 'skip-reason-mismatch',
+    checkId: observed.id,
+    message: `check "${observed.id}" skipped as ${observed.skipReason ?? '(no structured reason)'} but the baseline expects ${expectedReason}: ${observed.error ?? '(no skip reason)'}`,
+  };
+}
+
+function compareSkippedCase(
+  observed: McpjamCase,
+  expected: ExpectedCheck,
+): CheckDivergence | undefined {
   if (expected.status !== 'skip') {
     return {
       kind: 'new-skip',
@@ -67,7 +90,11 @@ function compareSkippedCase(observed: McpjamCase, expected: ExpectedCheck): Dive
   }
   // The REASON is part of the pin: an expected skip matched on status alone
   // would let a broken-prerequisite skip read as the applicability skip that
-  // was baselined.
+  // was baselined. The structured reason is compared first, then the text.
+  const structured = compareSkipReason(observed, expected.skipReason);
+  if (structured !== undefined) {
+    return structured;
+  }
   if (!(observed.error ?? '').includes(expected.reasonIncludes)) {
     return {
       kind: 'skip-reason-mismatch',
@@ -78,7 +105,10 @@ function compareSkippedCase(observed: McpjamCase, expected: ExpectedCheck): Dive
   return undefined;
 }
 
-function comparePassedCase(observed: McpjamCase, expected: ExpectedCheck): Divergence | undefined {
+function comparePassedCase(
+  observed: McpjamCase,
+  expected: ExpectedCheck,
+): CheckDivergence | undefined {
   if (expected.status === 'skip') {
     return {
       kind: 'vanished-skip',
@@ -96,20 +126,7 @@ function comparePassedCase(observed: McpjamCase, expected: ExpectedCheck): Diver
   return undefined;
 }
 
-function compareObservedCase(observed: McpjamCase, baseline: Baseline): Divergence | undefined {
-  // Own-property guard: `expected` is a plain object, so a bare index for a
-  // novel check named `toString`/`constructor` would resolve an inherited
-  // prototype member and silently skip the novel-check branch.
-  const expected = typeSafeHasOwn(baseline.expected, observed.id)
-    ? baseline.expected[observed.id]
-    : undefined;
-  if (expected === undefined) {
-    return {
-      kind: 'novel-check',
-      checkId: observed.id,
-      message: `check "${observed.id}" (${observed.status}) is not in the ${baseline.suite}/${baseline.mode} baseline — tool drift or a baseline edit; adjudicate and re-seed deliberately`,
-    };
-  }
+function compareStatus(observed: McpjamCase, expected: ExpectedCheck): CheckDivergence | undefined {
   switch (observed.status) {
     case 'failed':
       return compareFailedCase(observed, expected);
@@ -126,35 +143,94 @@ function compareObservedCase(observed: McpjamCase, baseline: Baseline): Divergen
   }
 }
 
+/** One check's divergence, and whether it belongs to the pending list. */
+interface CheckFinding {
+  readonly divergence: CheckDivergence;
+  readonly pending: boolean;
+}
+
+function compareObservedCase(observed: McpjamCase, baseline: Baseline): CheckFinding | undefined {
+  const observedPending = observed.pending === true;
+  // Own-property guard: `expected` is a plain object, so a bare index for a
+  // novel check named `toString`/`constructor` would resolve an inherited
+  // prototype member and silently skip the novel-check branch.
+  const expected = typeSafeHasOwn(baseline.expected, observed.id)
+    ? baseline.expected[observed.id]
+    : undefined;
+  if (expected === undefined) {
+    return {
+      pending: observedPending,
+      divergence: {
+        kind: 'novel-check',
+        checkId: observed.id,
+        message: `check "${observed.id}" (${observed.status}${observedPending ? ', pending' : ''}) is not in the ${baseline.suite}/${baseline.mode} baseline — tool drift or a baseline edit; adjudicate and re-seed deliberately`,
+      },
+    };
+  }
+  const expectedPending = expected.pending === true;
+  if (observedPending !== expectedPending) {
+    return {
+      pending: false,
+      divergence: {
+        kind: 'pending-mismatch',
+        checkId: observed.id,
+        message: `check "${observed.id}" is ${observedPending ? 'pending (unscored)' : 'scored'} in the run but ${expectedPending ? 'pending' : 'scored'} in the baseline — its scoring status moved; adjudicate and re-seed deliberately`,
+      },
+    };
+  }
+  const divergence = compareStatus(observed, expected);
+  return divergence === undefined ? undefined : { divergence, pending: observedPending };
+}
+
+/** Baseline checks absent from the run, each routed by its pending mark. */
+function missingChecks(
+  baseline: Baseline,
+  observed: ReadonlyMap<string, McpjamCase>,
+): readonly CheckFinding[] {
+  return typeSafeKeys(baseline.expected)
+    .filter((expectedId) => !observed.has(expectedId))
+    .map((expectedId) => {
+      const pending = baseline.expected[expectedId]?.pending === true;
+      const label = pending ? `"${expectedId}" (pending)` : `"${expectedId}"`;
+      return {
+        pending,
+        divergence: {
+          kind: 'missing-check',
+          checkId: expectedId,
+          message: `baseline check ${label} is absent from the run — tool drift (a removed or renamed check); adjudicate and re-seed deliberately`,
+        },
+      };
+    });
+}
+
+/** The comparison result: the verdict, its divergences, and the reported pending drift. */
+export interface BaselineComparison {
+  readonly verdict: 'pass' | 'fail';
+  readonly divergences: readonly Divergence[];
+  readonly pendingDivergences: readonly Divergence[];
+}
+
 /**
  * Compare a parsed report against a baseline. The verdict is `pass` iff the
- * divergence list is empty: zero unexpected failures AND the observed
- * skip/fail sets exactly matching the baseline (the MCP-189 bar — a new or
- * vanished skip is a loud failure, never silent drift).
+ * divergence list is empty: zero unexpected failures, the observed skip/fail
+ * sets exactly matching the baseline (the MCP-189 bar — a new or vanished
+ * skip is a loud failure, never silent drift), and the vendor outcome and
+ * profile matching their pins. Drift on checks both sides mark pending is
+ * reported in `pendingDivergences` and never fails the verdict.
  */
-export function compareRunToBaseline(
-  report: McpjamReport,
-  baseline: Baseline,
-): { readonly verdict: 'pass' | 'fail'; readonly divergences: readonly Divergence[] } {
+export function compareRunToBaseline(report: McpjamReport, baseline: Baseline): BaselineComparison {
   const observed = casesById(report);
   const divergences: Divergence[] = [...observed.duplicates];
-
+  const pendingDivergences: Divergence[] = [];
   for (const oneCase of observed.byId.values()) {
-    const divergence = compareObservedCase(oneCase, baseline);
-    if (divergence !== undefined) {
-      divergences.push(divergence);
+    const finding = compareObservedCase(oneCase, baseline);
+    if (finding !== undefined) {
+      (finding.pending ? pendingDivergences : divergences).push(finding.divergence);
     }
   }
-
-  for (const expectedId of typeSafeKeys(baseline.expected)) {
-    if (!observed.byId.has(expectedId)) {
-      divergences.push({
-        kind: 'missing-check',
-        checkId: expectedId,
-        message: `baseline check "${expectedId}" is absent from the run — tool drift (a removed or renamed check); adjudicate and re-seed deliberately`,
-      });
-    }
+  for (const finding of missingChecks(baseline, observed.byId)) {
+    (finding.pending ? pendingDivergences : divergences).push(finding.divergence);
   }
-
-  return { verdict: divergences.length === 0 ? 'pass' : 'fail', divergences };
+  divergences.push(...compareReportLevel(report, baseline));
+  return { verdict: divergences.length === 0 ? 'pass' : 'fail', divergences, pendingDivergences };
 }

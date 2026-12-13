@@ -15,12 +15,14 @@ import { compareRunToBaseline } from './baseline.js';
 import { boundedExcerpt } from './bounded-excerpt.js';
 import { type RetentionOutcome } from './io-port.js';
 import { type McpjamSpawnResult } from './runner.js';
+import { reportOutcome, type McpjamCase, type McpjamReport } from './report-schema.js';
 import {
   type ConformanceOperation,
   type ConformanceSuite,
   type Divergence,
-  type McpjamReport,
+  type ObservedSkip,
   type SuiteOutcome,
+  type SuiteReportData,
 } from './types.js';
 
 /** Evidence fields every launched suite carries into its outcome. */
@@ -63,6 +65,10 @@ export interface SuiteOutcomeParts {
   /** Every applicable failure reason; empty means the operation's bar was met. */
   readonly failureReasons: readonly string[];
   readonly divergences: readonly Divergence[];
+  /** Reported pending drift, when comparison ran; never a verdict input. */
+  readonly pendingDivergences?: readonly Divergence[];
+  /** The vendor's report data, when the suite's report parsed. */
+  readonly reportData?: SuiteReportData;
   /** The baseline-comparison verdict, when comparison ran (verdict operation only). */
   readonly comparisonVerdict?: 'pass' | 'fail';
   readonly rawReportPath?: string;
@@ -89,6 +95,35 @@ function verdictOf(parts: SuiteOutcomeParts): 'pass' | 'fail' {
   return parts.comparisonVerdict ?? 'fail';
 }
 
+function observedSkip(oneCase: McpjamCase): ObservedSkip {
+  return {
+    checkId: oneCase.id,
+    ...(oneCase.skipReason === undefined ? {} : { skipReason: oneCase.skipReason }),
+    ...(oneCase.error === undefined ? {} : { reason: oneCase.error }),
+    ...(oneCase.pending === true ? { pending: true } : {}),
+  };
+}
+
+/**
+ * The vendor's own report data for the output: outcome (by the documented
+ * rule when absent), incomplete reason, score, profile, advisories, and
+ * every skipped check with its reason. Data for the reader, never a
+ * verdict input.
+ */
+export function reportDataOf(report: McpjamReport): SuiteReportData {
+  return {
+    outcome: reportOutcome(report),
+    ...(report.incompleteReason === undefined ? {} : { incompleteReason: report.incompleteReason }),
+    ...(report.score === undefined ? {} : { score: report.score }),
+    ...(report.profile === undefined ? {} : { profile: report.profile }),
+    ...(report.advisories === undefined ? {} : { advisories: report.advisories }),
+    skips: report.groups
+      .flatMap((group) => group.cases)
+      .filter((oneCase) => oneCase.status === 'skipped')
+      .map(observedSkip),
+  };
+}
+
 /** Build the outcome; the verdict comes from the decision table above. */
 export function buildSuiteOutcome(parts: SuiteOutcomeParts): SuiteOutcome {
   const verdict = verdictOf(parts);
@@ -100,6 +135,8 @@ export function buildSuiteOutcome(parts: SuiteOutcomeParts): SuiteOutcome {
     ...(parts.mcpjamStderr === undefined ? {} : { mcpjamStderr: parts.mcpjamStderr }),
     failureReasons: parts.failureReasons,
     divergences: parts.divergences,
+    pendingDivergences: parts.pendingDivergences ?? [],
+    ...(parts.reportData === undefined ? {} : { reportData: parts.reportData }),
     ...(parts.baselineResidualMasking === undefined
       ? {}
       : { baselineResidualMasking: parts.baselineResidualMasking }),
@@ -123,6 +160,8 @@ export function compareAndCompose(input: {
     operation: 'verdict',
     failureReasons: input.retentionReasons,
     divergences: comparison.divergences,
+    pendingDivergences: comparison.pendingDivergences,
+    reportData: reportDataOf(input.report),
     comparisonVerdict: comparison.verdict,
     ...input.evidence,
     ...(input.baseline.residual_masking === undefined
