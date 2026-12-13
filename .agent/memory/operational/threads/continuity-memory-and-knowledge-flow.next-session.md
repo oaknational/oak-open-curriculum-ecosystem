@@ -90,7 +90,11 @@ The pieces, each with the route by which it lands:
    lanes read the entries of 2026-12-11 and 2026-12-12 on Capability Foundations. The archive
    holds the file as this pass read it, through 2026-12-12; the sections this seat wrote on
    2026-12-13 (the Coordinator's items, and the checkpoint's findings) were never dispositioned,
-   so they are cut before the `cmp` and carried whole into the fresh file. Open.
+   so they are cut before the `cmp` and carried whole into the fresh file. Before rotating,
+   the seat reads the field-notes file on `origin/main` and confirms that no section was
+   added there after this pass's window, other than ones this pass carries; the first slice of
+   the pass merges before the rotation, so the base is the merged state, not the pass's first
+   base. Open.
 6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
    context (`directive-file-context-budget`); otherwise they are queued here for the next
    context.
@@ -196,14 +200,17 @@ The pieces, each with the route by which it lands:
    out: `skill-use harvest`, then `skill-use report --since 2026-11-30`; each skill with new
    lines, or a `skill:` line in the field notes, gets the pass in `skill-use-evidence.md` and
    ends in a change or a stated no-change. Then the evals of every skill this pass changed,
-   run once on the final text after piece 6 (`checkpoint`, `coordination-fold`, `field-notes`,
+   run on the text each slice merges (`checkpoint`, `coordination-fold`, `field-notes`,
    `graduate`, `plan`, `pr-lifecycle`, `start-right`, any skill piece 6 touches, and the skills that read
    the shared `skill-use-evidence` reference), each with every skill its cases expect carried
    by `--also`, since a skill change is not finished until its evals are run and a decision is
    made on the results (the owner, 2026-12-10, in `validation-strategy.md`). The spend is put
    to the Coordinator first with a measured estimate, under
    `fleet-design-review-before-expensive-fleets`. The owner said yes on 2026-12-13 (sent at
-   09:43:21 UK, relayed by the Coordinator): run once on the final text, `pr-lifecycle` in full.
+   09:43:21 UK, relayed by the Coordinator): run once, `pr-lifecycle` in full. That run is the
+   first slice's (#1236), at its merge; the second run, of the skills piece 6 changes again
+   (`coordination-fold`, `start-right` and any other), is priced and put to the Coordinator
+   before it is spent.
    The estimate, in US dollars, from the retained results' cost per case and run, times the
    cases, times three runs: `checkpoint` 2.55, `coordination-fold` 1.33, `field-notes` 0.73,
    `graduate` 1.04, `plan` 6.43, `pr-lifecycle` 12.07, `start-right` 1.06; 25.21 in all, before
@@ -267,19 +274,18 @@ The pieces, each with the route by which it lands:
    graduations of behaviour, and a fact about a tool is checked by the next use of the tool,
    not by a prediction. Open still: the independent reviewer and the derived body, with the table of each rule
    or skill change and the source it rests on that the Coordinator asked for, so that its
-   Fable review can read each changed line against its source. That review's depth, as the
-   Coordinator set it: every changed line of a rule, directive, skill or PDR read in full
+   Fable review can read each changed line against its source. The owner's word (sent
+   2026-12-13 at 10:04:43 UK, relayed by the Coordinator): pull requests that are green and
+   clean merge; so that review follows the merge of each slice. Its depth, as the Coordinator
+   set it: every changed line of a rule, directive, skill or PDR read in full
    against the field note or owner word it rests on; the dispositions of field notes by a
    sample; the archive moves and the digest entries by a spot check.
 11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
-   evals run (piece 8); `7e5fad14a`, which corrects the wording of one frictions-register
-   instance, stands and is pushed with the rest. The owner asked that a set of names be cleared
-   from the estate; that clearing is its own job, planned on Fable by the Coordinator, and
-   this pass makes no wider change for it: new text written by this pass names none of them,
-   and a line of this record that carries one is left for that job unless its sentence is
-   rewritten anyway. This branch touches two of the files that job reads: the frictions
-   register and this record; the Coordinator sends its plan so that the two do not collide.
-   The merge of #1236 waits for the Fable review of piece 10.
+   evals run (piece 8); `7e5fad14a`, a wording correction to one frictions-register entry,
+   stands. The pass is merged in slices: #1236 merges once green and clean, and the rest of
+   the pass (pieces 5, 6, 8, the rest of 9, and 10 for the next slice) goes in a pull request
+   of its own. Work owed from before this pass is not started (the owner, the same message:
+   "Do not start old owed work. Note it for later review, not now").
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions

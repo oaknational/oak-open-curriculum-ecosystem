@@ -1624,11 +1624,11 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 ## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the checkpoint's loss scan
 
 - **Surprise: a mend of one line, instructed before the extent was measured, was a decision of
-  the owner's.** Expected: correcting one frictions-register line that named a fenced repository
-  was a wording fix. Actual: the same reference stood on 1,722 lines in 42 tracked files, and the
-  Coordinator withdrew the instruction once the figure reached it; the owner then ruled the
-  estate-wide clearing a planned job of its own. Lesson: before mending one instance of a fence
-  breach, count every instance with a search; the count decides who owns the cure. One instance.
+  the owner's.** Expected: a wording correction to one frictions-register entry was a small
+  fix. Actual: a search found the same wording on many lines across the estate, the Coordinator
+  withdrew the instruction once the count reached it, and the owner decided the wider change
+  as a job of its own. Lesson: before mending one instance of a wording, count every instance
+  with a search; the count decides who owns the cure. One instance.
 - **Tooling: `claims heartbeat` wants the full claim id.** The eight-character prefix fails, and
   through the `pnpm` wrapper the failure prints only `ELIFECYCLE`; running
   `node agent-tools/dist/src/bin/agent-tools.js collaboration-state -- ...` prints the tool's own
