@@ -135,7 +135,7 @@
     "@commitlint/cli": "^21.2.1",
     "@commitlint/config-conventional": "^21.2.0",
     "@eslint/js": "^10.0.1",
-    "@mcpjam/cli": "3.19.0",
+    "@mcpjam/cli": "7.2.0",
     "@oaknational/eslint-plugin-standards": "workspace:*",
     "@playwright/test": "^1.62.1",
     "@semantic-release/changelog": "^7.0.0",

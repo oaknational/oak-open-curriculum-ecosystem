@@ -36,7 +36,7 @@ is installed inside WSL, never in PowerShell.
   server; backs the optional `mcpjam` entry in `.mcp.json`. Installed
   by `pnpm install`; run commands with `pnpm exec mcpjam <command>`, the inspector
   GUI with `pnpm dlx @mcpjam/inspector@latest`, and authenticate for the hosted
-  eval and project features with `pnpm exec mcpjam login`. The companion
+  eval and project features with `pnpm exec mcpjam cloud login`. The companion
   `mcp-inspector` skill installs at the machine level via
   `pnpm dlx skills add mcpjam/inspector --skill mcp-inspector`.
 

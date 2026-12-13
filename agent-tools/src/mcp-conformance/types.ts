@@ -10,7 +10,7 @@
  * re-parsed from unknown input, so a schema would be ceremony.
  *
  * The baseline is the behaviour pin (the ticket's design): the `@mcpjam/cli`
- * dependency floats on a compatible range, and drift is caught loudly by
+ * dev dependency is kept at its latest release, and drift is caught loudly by
  * name — a novel or vanished check id, a new or vanished skip, a failure
  * whose shape moved — never absorbed silently.
  *
@@ -132,9 +132,9 @@ export type ConformanceOperation = 'verdict' | 'seed';
  *   drift: a skip silently becoming a pass is a baseline event, not a win).
  * - `missing-check` — in the baseline, absent from the run.
  * - `novel-check` — in the run, absent from the baseline (the
- *   version-drift tripwire that lets the dependency range float safely).
+ *   version-drift tripwire that lets the dependency move safely).
  * - `duplicate-check` — one check id observed more than once in a run:
- *   ambiguous verdict input under the floating range, surfaced loudly and
+ *   ambiguous verdict input as the vendor moves, surfaced loudly and
  *   never resolved last-wins.
  */
 export interface Divergence {

@@ -12,8 +12,8 @@ import { type Divergence, type McpjamCase, type McpjamReport } from './types.js'
 
 /**
  * Flatten every group's cases into one id-keyed map. Duplicate ids across
- * groups are surfaced as divergences, never last-wins — under the floating
- * dependency range a future mcpjam could emit one id twice (a failed then a
+ * groups are surfaced as divergences, never last-wins — as the dependency
+ * moves, a future mcpjam could emit one id twice (a failed then a
  * passed instance), and silent last-wins would mask exactly the failure
  * this module exists to expose.
  */
