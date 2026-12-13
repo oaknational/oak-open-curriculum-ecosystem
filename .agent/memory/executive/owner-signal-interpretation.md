@@ -167,6 +167,13 @@ An owner sentence is quoted whole or not at all: a spliced quote changed
 the owner's subject (2026-09-25), and a copied quote drifts ("throughput"
 written 26 times for the owner's typed "throughout", 2026-09-29), so quote
 from the transcript or the first record, never from a later copy.
+A summary of the owner's words is the same class at length: a seat's short
+statement of the owner's vision for a body of work, written across two days
+of his corrections, was read afterwards as his, and a census of it
+(2026-12-13) found 3 of its 28 sentences his, 2 faithful to him, 22 the
+seat's reading and 1 not a claim of his. Before a summary is called the
+owner's, each sentence is checked against his words and marked his,
+faithful, or the seat's reading.
 
 The scope corollary sits with §Direction Scope above: the bound of a
 direction is the SITUATION it addressed, which can be narrower than the

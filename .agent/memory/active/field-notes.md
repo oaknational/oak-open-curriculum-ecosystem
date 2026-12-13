@@ -1590,3 +1590,33 @@ implementers' reads. The judgements are the seat's, relayed:
   fence sweep searched by wording.
 - **Fixed point.** A third pass would only re-find the bounds above and the two items already
   homed; the recursion closes here.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the Coordinator's items, taken in
+
+Relayed by the Coordinator (Hedgehog seeks Catacomb, 28a23a) on 2026-12-13, from its own work on
+pull request 1234 and the plan around it; Opus-only where it came from Opus seats.
+
+- **Cricket tally, one full suite in both stances** (platform Claude, 2026-12-13; frame: the
+  Coordinator's plan sketch against the owner's words; per-leg subagent tokens as the Coordinator
+  read them from its transcript; runtime per leg not read; models per each agent definition):
+  judgement low normal, ON-TRACK / NARROWED, 56,762; low adversarial, ON-TRACK (refutation
+  failed) / NARROWED, 56,639; medium normal, ON-TRACK / NARROWED, 58,131; medium adversarial,
+  ON-TRACK / NARROWED, 59,639; high normal, ON-TRACK / NARROWED, 59,419; high adversarial,
+  ON-TRACK (the refutation mostly fails) / NARROWED, 62,111; procedure normal, DRIFTING /
+  CONTRADICTED, 114,746; procedure adversarial, DRIFTING (row 4, proportion fail) / CONTRADICTED,
+  127,589. The procedure seats used 1.8 to 2.3 times a judgement seat's tokens and were the
+  only ones to contradict the frame.
+- **Review-cost reading for pull request 1234** (the Coordinator's survey since 2026-12-12): open,
+  rounds 1, settlement cost 0, budget 40 with 2 pushes, within; the survey priced head 294da2d61
+  while the branch head was d5ea6200a.
+- **Skill use, the Coordinator's session 28a23a**: 30 skills, 16 with a line in scope; asks:
+  checkpoint 4, concept-exploration 3, cricket 1, metacognition 7, plan 2, reason 8, start-right 1,
+  structured-inquiry 2. The seat's judgement: metacognition and reason were asked for by the owner
+  fifteen times between them and each time the owner's correction was still needed; the skills
+  named the failure and did not prevent it. The moment that wanted a skill and had none: writing
+  a summary of the owner's words, now a check in `owner-signal-interpretation.md`.
+- **The builder's notes**, homed: Stryker's static mutants and the run without a type checker
+  (`shell-and-tooling-gotchas.md`). Not homed: the constructor-reachable statics and the pairing of
+  the no-throw rule with Sonar's constructor rule shaped a runtime mechanism the owner's word of
+  2026-12-13 removed; the CI job that hit its ten-minute limit once has no cause found; where the
+  exhaustive checks run is an open design decision of that work, not a lesson.

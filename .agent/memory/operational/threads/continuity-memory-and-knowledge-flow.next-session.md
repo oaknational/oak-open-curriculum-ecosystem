@@ -99,6 +99,22 @@ The pieces, each with the route by which it lands:
    - `documentation-hygiene.md`, beside the attribution clause: the owner's words of 2026-11-15,
      "Nothing should explicitly reference Engraph, tangential mentions are fine, but it should
      not be in an ADR" (held until now only in a thread record and a handoff record).
+   From the Coordinator's items (piece 7), the owner's words with their times as the
+   Coordinator read them from its transcript (UK time, which is UTC in December):
+   - `user-collaboration.md`, the answer-first clause: understanding is shown in words before
+     any act, because work already under way cannot be checked; 2026-12-12 19:49:46, "Stop
+     jumping to fixes, I need you to talk with me, now, otherwise I have no idea if you have
+     understood why your choices and behaviour are problematic, or whether you have simply
+     jumped into the next convenient excuse to seem busy";
+   - `design-from-impact-not-the-cowpath.md`: a design fitted to the owner's words or numbers is
+     appeasement; 2026-12-12 18:43:35, "Stop trying to appease me and defer and start asking
+     what we need to create the impact we intend through the right value in the right context";
+   - `user-collaboration.md`: an agreement with the owner decays when his steering stops unless
+     the next plan reads it from where it is recorded; 2026-12-12 22:45:57, "I have three times
+     today had to spend an hour telling you what I want, each time you agreed, but I soon as I
+     stopped steering you drifted back to reactive "build what is needed" and ignored our
+     agreements and the plans we defined multiple times". Each is checked for an existing home by
+     meaning before it is written.
    Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
    plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
 7. **The Coordinator's Capability Foundations items** (Hedgehog seeks Catacomb, 28a23a, by
@@ -106,7 +122,11 @@ The pieces, each with the route by which it lands:
    Cricket suite of eight legs on the Coordinator's plan, three of the seat's own corrections
    with the owner's words and their times, and a review-cost and a skill-use reading. They go
    into the field notes before the rotation, each as a lesson about the Practice and none of the
-   design in the owner's words; those that meet the bar are homed in this pass. Open.
+   design in the owner's words; those that meet the bar are homed in this pass. Done, 2026-12-13:
+   a fourth instance in `owner-signal-interpretation.md` (a summary of the owner's words is
+   checked sentence by sentence), the owner's words on design before build in the plan skill's
+   `readiness.md`, two tooling gotchas, the tally and readings in the field notes, and three
+   items queued under piece 6.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions

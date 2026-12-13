@@ -1055,3 +1055,14 @@ Director's landing record of 2026-09-06, event f05a54da).
   a crash can never read as permission. The push hook's deletions-only waiver is written this
   way (2026-11-24).
 
+
+## 2026-12-13 graduation batch (from the builder's report on pull request 1234, relayed by the Coordinator)
+
+- **Stryker's Vitest runner leaves load-time code's mutants alive.** Code that runs once when a
+  module loads (a binding made at load, a module constant, a frozen prototype) is mutated before
+  any test runs, and in pull request 1234 three such designs left survivors no test could kill.
+  Keep work at module load to what must run there (2026-12-13).
+- **Without Stryker's TypeScript checker, every mutant meets the runtime tests**, those the
+  compiler would refuse included, so a suite run that way has to test what the types already
+  prove. With the checker, mutants the compiler refuses are set aside as compile errors
+  (2026-12-13).
