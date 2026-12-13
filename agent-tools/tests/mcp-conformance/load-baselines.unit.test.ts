@@ -66,6 +66,21 @@ describe('loadBaselines — absent, invalid, and loaded are never conflated', ()
     expect(outcomes[PROTOCOL_PREVIOUS]?.kind).toBe('loaded');
   });
 
+  it('the oauth suite loads one baseline per revision it runs at, each from its own file', () => {
+    const latest = loadBaseline('oauth-dcr-2026-07-28-unattended.json');
+    const previous = loadBaseline('oauth-dcr-2025-11-25-unattended.json');
+    const outcomes = loadBaselines({
+      reader: readerOf({
+        'oauth-dcr-2026-07-28-unattended.json': { kind: 'ok', content: JSON.stringify(latest) },
+        'oauth-dcr-2025-11-25-unattended.json': { kind: 'ok', content: JSON.stringify(previous) },
+      }),
+      suites: ['oauth'],
+      mode: 'unattended',
+    });
+    expect(outcomes['oauth-2026-07-28']).toEqual({ kind: 'loaded', baseline: latest });
+    expect(outcomes['oauth-2025-11-25']).toEqual({ kind: 'loaded', baseline: previous });
+  });
+
   it('a baseline declaring another protocol revision is invalid, never trusted', () => {
     const outcomes = loadBaselines({
       reader: readerOf({

@@ -19,10 +19,12 @@ appends to stdout when a failing run exits 1)
 
 Runs MCPJam conformance suites (lockfile-installed @mcpjam/cli) against a
 deployed MCP surface. Each suite runs once per MCP protocol revision it is
-pinned to: protocol at 2026-07-28 and 2025-11-25 (the specification's
-latest two), oauth at 2025-11-25, apps at the vendor's default. A run is
-named for its suite and revision (protocol-2026-07-28, oauth-2025-11-25,
-apps), and its raw report and baseline carry that name.
+pinned to: protocol and oauth each at 2026-07-28 and 2025-11-25 (the
+specification's latest two), apps at the vendor's default. A run is named
+for its suite and revision (protocol-2026-07-28, oauth-2025-11-25, apps),
+and its raw report and baseline carry that name. Every oauth run registers
+one dynamic client with the target's identity provider, so a plan that
+includes oauth registers two.
 
 Before the first vendor run, the wrapper reads the server's build version
 from the x-app-version header of one HEAD request to the target (no

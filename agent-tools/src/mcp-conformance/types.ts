@@ -58,8 +58,8 @@ export type McpProtocolVersion = z.infer<typeof mcpProtocolVersionSchema>;
 
 /**
  * One planned vendor run: a suite at a pinned protocol revision, or at the
- * vendor's default negotiation (`null`). The protocol suite is planned once
- * per revision it runs at, so a run, not a suite, is what is spawned,
+ * vendor's default negotiation (`null`). The protocol and OAuth suites are
+ * each planned once per revision they run at, so a run, not a suite, is what is spawned,
  * retained, baselined and verdicted.
  */
 export interface ConformanceRun {
@@ -69,7 +69,7 @@ export interface ConformanceRun {
 
 /**
  * A run's name: the suite, with the pinned revision when there is one
- * (`protocol-2026-07-28`, `oauth-2025-11-25`, `apps`). It names the
+ * (`protocol-2026-07-28`, `oauth-2026-07-28`, `apps`). It names the
  * retained raw report and keys the run's baseline.
  */
 export type ConformanceRunName = ConformanceSuite | `${ConformanceSuite}-${McpProtocolVersion}`;

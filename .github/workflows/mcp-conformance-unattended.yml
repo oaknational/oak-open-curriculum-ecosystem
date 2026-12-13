@@ -2,7 +2,7 @@ name: MCP conformance (unattended)
 
 # MCP-189: the unattended MCPJam conformance subset against the deployed
 # production endpoint — the headless, credential-free plan (the protocol
-# suite at MCP 2026-07-28 and 2025-11-25 + the oauth DCR discovery legs at
+# suite and the oauth DCR discovery legs, each at MCP 2026-07-28 and
 # 2025-11-25), verdicted BY NAME against the committed
 # baselines in agent-tools/src/mcp-conformance/baselines/. A new or
 # vanished check or skip fails this job loudly; adjudicate and re-seed the
@@ -20,6 +20,8 @@ name: MCP conformance (unattended)
 #   dropped by owner ruling (2026-07-27, MCP-189): each unattended oauth run
 #   registers a fresh DCR client, so a daily cron created one abandoned
 #   Clerk OAuth client per day — untenable on the production Clerk instance.
+#   The oauth suite runs at two protocol revisions, so each dispatch
+#   registers two clients.
 # - Raw report content is live-network-derived UNTRUSTED data: never
 #   interpolate it into run steps or step summaries via expression syntax;
 #   parse from file. Artifact names are fixed, never content-derived.

@@ -26,9 +26,18 @@ export const LATEST_RAW = loadFixtureRaw('protocol-2026-07-28-closed-port-7.2.0-
 export const PROTOCOL_RAW = loadFixtureRaw('protocol-2025-11-25-closed-port-7.2.0-2026-12-13.json');
 export const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
 
-/** The unattended plan's three runs, by name. */
+/**
+ * The OAuth report for the run at 2026-07-28 is DERIVED, not captured: it is
+ * the 2025-11-25 closed-port capture with its revision fields (the score's
+ * `protocolVersion` and the group title) changed to 2026-07-28, and nothing
+ * else. No vendor run was made to produce it.
+ */
+export const OAUTH_LATEST_RAW = OAUTH_RAW.replaceAll('2025-11-25', '2026-07-28');
+
+/** The unattended plan's four runs, by name. */
 export const LATEST = 'protocol-2026-07-28' satisfies ConformanceRunName;
 export const PROTOCOL = 'protocol-2025-11-25' satisfies ConformanceRunName;
+export const OAUTH_LATEST = 'oauth-2026-07-28' satisfies ConformanceRunName;
 export const OAUTH = 'oauth-2025-11-25' satisfies ConformanceRunName;
 
 function loaded(baseline: Baseline): BaselineLoadOutcome {
@@ -41,6 +50,7 @@ const SEEDED_SERVER_VERSION: ServerVersionRead = { kind: 'read', version: '0.0.0
 export const UNATTENDED_BASELINES = {
   [LATEST]: loaded(loadBaseline('protocol-2026-07-28-unattended.json')),
   [PROTOCOL]: loaded(loadBaseline('protocol-2025-11-25-unattended.json')),
+  [OAUTH_LATEST]: loaded(loadBaseline('oauth-dcr-2026-07-28-unattended.json')),
   [OAUTH]: loaded(loadBaseline('oauth-dcr-2025-11-25-unattended.json')),
 };
 
@@ -57,12 +67,14 @@ export const TARGET = 'http://127.0.0.1:9/mcp';
 const DEFAULT_RUN_RESULTS: Readonly<Record<string, Result<McpjamSpawnResult, Error>>> = {
   [LATEST]: ok({ exitCode: 1, stdout: LATEST_RAW, stderr: '' }),
   [PROTOCOL]: ok({ exitCode: 1, stdout: PROTOCOL_RAW, stderr: '' }),
+  [OAUTH_LATEST]: ok({ exitCode: 1, stdout: OAUTH_LATEST_RAW, stderr: '' }),
   [OAUTH]: ok({ exitCode: 1, stdout: OAUTH_RAW, stderr: '' }),
 };
 
 const DEFAULT_RETENTION: Readonly<Record<string, RetentionOutcome>> = {
   [LATEST]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${LATEST}.json` },
   [PROTOCOL]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${PROTOCOL}.json` },
+  [OAUTH_LATEST]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${OAUTH_LATEST}.json` },
   [OAUTH]: { ok: true, reportedPath: `tmp/mcp-conformance/test/${OAUTH}.json` },
 };
 

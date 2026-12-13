@@ -8,6 +8,8 @@ import {
   LATEST,
   LATEST_RAW,
   OAUTH,
+  OAUTH_LATEST,
+  OAUTH_LATEST_RAW,
   OAUTH_RAW,
   outcomeOf,
   PROTOCOL,
@@ -42,6 +44,7 @@ describe('runMcpConformance — verdict operation', () => {
     expect(report.suites.map((s) => [s.suite, s.protocolVersion, s.verdict])).toEqual([
       ['protocol', '2026-07-28', 'pass'],
       ['protocol', '2025-11-25', 'pass'],
+      ['oauth', '2026-07-28', 'pass'],
       ['oauth', '2025-11-25', 'pass'],
     ]);
     expect(report.suites.every((s) => s.failureReasons.length === 0)).toBe(true);
@@ -54,6 +57,7 @@ describe('runMcpConformance — verdict operation', () => {
     await runMcpConformance(io, verdictInput);
     expect(io.retained.get(LATEST)).toBe(LATEST_RAW);
     expect(io.retained.get(PROTOCOL)).toBe(PROTOCOL_RAW);
+    expect(io.retained.get(OAUTH_LATEST)).toBe(OAUTH_LATEST_RAW);
     expect(io.retained.get(OAUTH)).toBe(OAUTH_RAW);
   });
 
@@ -177,12 +181,13 @@ describe('runMcpConformance — verdict operation', () => {
       runResults: {
         [LATEST]: err(new Error('spawn ENOENT')),
         [PROTOCOL]: err(new Error('spawn ENOENT')),
+        [OAUTH_LATEST]: err(new Error('spawn ENOENT')),
         [OAUTH]: err(new Error('spawn ENOENT')),
       },
     });
     const { report, exitCode } = await runMcpConformance(io, verdictInput);
     expect(exitCode).toBe(1);
-    expect(report.suites).toHaveLength(3);
+    expect(report.suites).toHaveLength(4);
     for (const suite of report.suites) {
       expect(suite.verdict).toBe('fail');
       expect(reasonsOf(suite)).toContain('spawn ENOENT');
@@ -332,7 +337,13 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
     expect(report.verdict).toBe('pass');
     expect(exitCode).toBe(0);
     expect(io.retained.get(PROTOCOL)).toBe(PROTOCOL_RAW);
+    expect(io.retained.get(OAUTH_LATEST)).toBe(OAUTH_LATEST_RAW);
     expect(io.retained.get(OAUTH)).toBe(OAUTH_RAW);
+    expect(report.suites.map((suite) => suite.rawReportPath)).toEqual(
+      [LATEST, PROTOCOL, OAUTH_LATEST, OAUTH].map(
+        (name) => `tmp/mcp-conformance/test/${name}.json`,
+      ),
+    );
     for (const suite of report.suites) {
       expect(suite.verdict).toBe('pass');
       expect(suite.rawReportPath).toBeDefined();

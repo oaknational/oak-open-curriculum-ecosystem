@@ -45,11 +45,10 @@ export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oaut
 /**
  * The protocol revisions each suite runs at, one run per revision.
  *
- * - The protocol suite runs at the specification's current revision and the
- *   one before it, so drift in either is caught by name.
- * - OAuth runs at 2025-11-25 alone: every OAuth run registers one dynamic
- *   client with the target's identity provider, so each further revision
- *   would add a registration to every run.
+ * - The protocol and OAuth suites each run at the specification's current
+ *   revision and the one before it, so drift in either is caught by name.
+ *   Every OAuth run registers one dynamic client with the target's identity
+ *   provider, so each plan that includes OAuth registers two.
  * - Apps runs at the vendor's default negotiation, as it always has.
  */
 const SUITE_PROTOCOL_VERSIONS: Readonly<
@@ -57,7 +56,7 @@ const SUITE_PROTOCOL_VERSIONS: Readonly<
 > = {
   protocol: ['2026-07-28', '2025-11-25'],
   apps: [null],
-  oauth: ['2025-11-25'],
+  oauth: ['2026-07-28', '2025-11-25'],
 };
 
 /** The runs a suite plan makes, in plan order, one per suite and revision. */

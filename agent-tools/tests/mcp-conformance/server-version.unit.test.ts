@@ -15,6 +15,7 @@ import {
   fakeIo,
   LATEST,
   OAUTH,
+  OAUTH_LATEST,
   outcomeOf,
   PROTOCOL,
   reasonsOf,
@@ -121,7 +122,7 @@ describe('runMcpConformance — the server version', () => {
         kind: 'unavailable',
         reason: 'no x-app-version header',
       });
-      expect(report.suites).toHaveLength(3);
+      expect(report.suites).toHaveLength(4);
       for (const outcome of report.suites) {
         expect(outcome.verdict).toBe('fail');
         expect(reasonsOf(outcome)).toContain('the server version could not be read');
@@ -137,6 +138,7 @@ describe('runMcpConformance — the server version', () => {
       undefined,
       undefined,
       undefined,
+      undefined,
     ]);
   });
 
@@ -144,7 +146,7 @@ describe('runMcpConformance — the server version', () => {
     const io = fakeIo({ serverVersion: { kind: 'read', version: '1.210.9' } });
     const { report, exitCode } = await runMcpConformance(io, verdictInput);
     expect(exitCode).toBe(0);
-    for (const name of [LATEST, PROTOCOL, OAUTH]) {
+    for (const name of [LATEST, PROTOCOL, OAUTH_LATEST, OAUTH]) {
       const drift = outcomeOf(report, name)?.serverVersionDrift;
       expect(drift?.seeded).toBe('0.0.0-test');
       expect(drift?.observed).toBe('1.210.9');
