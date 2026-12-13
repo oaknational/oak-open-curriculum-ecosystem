@@ -24,6 +24,7 @@ import { isErr } from '@oaknational/result';
 
 import { type McpConformanceIo, type McpConformanceRunInput } from './io-port.js';
 import {
+  missingOauthClientIdOutcomes,
   resolveVerdictEntries,
   runSeedSuites,
   runVerdictSuites,
@@ -39,8 +40,9 @@ export interface McpConformanceResult {
 }
 
 /**
- * Run every requested suite under the input's operation and aggregate. A
- * verdict validates every baseline first; then the server version is read,
+ * Run every requested suite under the input's operation and aggregate. An
+ * unattended plan with oauth and no pre-registered client id fails first; a
+ * verdict validates every baseline next; then the server version is read,
  * once; then the runs start. A step that fails ends the run with nothing
  * after it begun, so a broken baseline sends no request and an unread
  * version starts no vendor process.
@@ -49,6 +51,10 @@ export async function runMcpConformance(
   io: McpConformanceIo,
   input: McpConformanceRunInput,
 ): Promise<McpConformanceResult> {
+  const clientIdMissing = missingOauthClientIdOutcomes(input);
+  if (clientIdMissing !== undefined) {
+    return aggregate(input, clientIdMissing);
+  }
   const entries = input.operation === 'verdict' ? resolveVerdictEntries(input) : undefined;
   if (entries !== undefined && isErr(entries)) {
     return aggregate(input, entries.error);

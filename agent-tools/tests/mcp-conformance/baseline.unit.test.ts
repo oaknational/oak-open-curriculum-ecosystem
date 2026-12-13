@@ -62,7 +62,7 @@ describe('compareRunToBaseline — seeded baselines match their own captures', (
   it('oauth unattended: the closed-port headless DCR capture passes its baseline', () => {
     const outcome = compareRunToBaseline(
       loadFixture(OAUTH_FIXTURE),
-      loadBaseline('oauth-dcr-2025-11-25-unattended.json'),
+      loadBaseline('oauth-preregistered-2025-11-25-unattended.json'),
     );
     expect(outcome.divergences).toEqual([]);
     expect(outcome.verdict).toBe('pass');
@@ -240,7 +240,7 @@ describe('compareRunToBaseline — every check divergence class is a named, loud
 
 describe('compareRunToBaseline — the vendor outcome is pinned, never the verdict', () => {
   const oauthRaw = loadFixtureRaw(OAUTH_FIXTURE);
-  const oauthBaseline = loadBaseline('oauth-dcr-2025-11-25-unattended.json');
+  const oauthBaseline = loadBaseline('oauth-preregistered-2025-11-25-unattended.json');
 
   /** The oauth capture with its failing first step passed: no failures, unrun checks remain. */
   function incompleteOauthRun(): McpjamReport {
@@ -365,7 +365,7 @@ describe('compareRunToBaseline — a pending mark on one side only is a hard fai
         id: 'novel-failing-check',
         pending: true,
       }),
-      loadBaseline('oauth-dcr-2025-11-25-unattended.json'),
+      loadBaseline('oauth-preregistered-2025-11-25-unattended.json'),
     );
     expect(outcome.verdict).toBe('fail');
     expect(outcome.divergences).toEqual([

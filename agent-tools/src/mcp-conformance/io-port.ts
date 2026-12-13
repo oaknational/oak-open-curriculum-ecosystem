@@ -54,4 +54,10 @@ export interface McpConformanceRunInput {
   /** Per-run baseline load outcomes; an absent entry means no baseline file. */
   readonly baselines: Readonly<Partial<Record<ConformanceRunName, BaselineLoadOutcome>>>;
   readonly credentialsFile?: string;
+  /**
+   * The pre-registered public OAuth client an unattended plan with oauth
+   * uses. Required for such a plan. The wrapper writes it to no baseline and
+   * no summary field; the vendor's raw report carries it.
+   */
+  readonly oauthClientId?: string;
 }

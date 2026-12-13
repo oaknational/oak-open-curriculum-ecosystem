@@ -17,6 +17,7 @@ import {
   reasonsOf,
   TARGET,
   UNATTENDED_BASELINES,
+  OAUTH_CLIENT_ID,
 } from './test-helpers/conformance-fakes.js';
 import { type BaselineLoadOutcome } from '../../src/mcp-conformance/io-port.js';
 import {
@@ -32,6 +33,7 @@ describe('runMcpConformance — verdict operation', () => {
     target: TARGET,
     operation: 'verdict' as const,
     mode: 'unattended' as const,
+    oauthClientId: OAUTH_CLIENT_ID,
     suites: UNATTENDED_SUITES,
     baselines: UNATTENDED_BASELINES,
   };
@@ -158,7 +160,7 @@ describe('runMcpConformance — verdict operation', () => {
     const expectsIncomplete: BaselineLoadOutcome = {
       kind: 'loaded',
       baseline: {
-        ...cloneBaseline(loadBaseline('oauth-dcr-2025-11-25-unattended.json')),
+        ...cloneBaseline(loadBaseline('oauth-preregistered-2025-11-25-unattended.json')),
         expected_outcome: 'incomplete',
       },
     };
@@ -308,7 +310,7 @@ describe('runMcpConformance — verdict operation', () => {
         ...UNATTENDED_BASELINES,
         [OAUTH]: {
           kind: 'invalid',
-          reason: 'oauth-dcr-2025-11-25-unattended.json is not valid JSON: boom',
+          reason: 'oauth-preregistered-2025-11-25-unattended.json is not valid JSON: boom',
         },
       },
     });
@@ -326,6 +328,7 @@ describe('runMcpConformance — seed operation (capture-only)', () => {
     target: TARGET,
     operation: 'seed' as const,
     mode: 'unattended' as const,
+    oauthClientId: OAUTH_CLIENT_ID,
     suites: UNATTENDED_SUITES,
     baselines: {},
   };
@@ -396,6 +399,7 @@ describe('round-3 review cures — vendor-dispatch identity and warning preserva
     target: TARGET,
     operation: 'verdict' as const,
     mode: 'unattended' as const,
+    oauthClientId: OAUTH_CLIENT_ID,
     suites: UNATTENDED_SUITES,
     baselines: UNATTENDED_BASELINES,
   };
@@ -449,6 +453,7 @@ describe('round-8 review cures — report provenance is verified against the req
     target: TARGET,
     operation: 'verdict' as const,
     mode: 'unattended' as const,
+    oauthClientId: OAUTH_CLIENT_ID,
     suites: ['protocol' as const],
     baselines: UNATTENDED_BASELINES,
   };
@@ -527,6 +532,7 @@ describe('round-5 review cures — an empty group cannot hide behind a populated
       target: TARGET,
       operation: 'verdict' as const,
       mode: 'unattended' as const,
+      oauthClientId: OAUTH_CLIENT_ID,
       suites: ['protocol'],
       baselines: UNATTENDED_BASELINES,
     });
@@ -546,6 +552,7 @@ describe('round-4 review cures — vacuous-plan and whitespace failure fragments
       target: TARGET,
       operation: 'verdict' as const,
       mode: 'unattended' as const,
+      oauthClientId: OAUTH_CLIENT_ID,
       suites: [],
       baselines: UNATTENDED_BASELINES,
     });
@@ -561,6 +568,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
     target: TARGET,
     operation: 'verdict' as const,
     mode: 'unattended' as const,
+    oauthClientId: OAUTH_CLIENT_ID,
     suites: UNATTENDED_SUITES,
     baselines: UNATTENDED_BASELINES,
   };
@@ -632,6 +640,7 @@ describe('the vendor report data rides each suite outcome as data, never as the 
       target: TARGET,
       operation: 'seed',
       mode: 'unattended',
+      oauthClientId: OAUTH_CLIENT_ID,
       suites: UNATTENDED_SUITES,
       baselines: {},
     });

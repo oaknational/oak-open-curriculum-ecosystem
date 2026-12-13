@@ -14,7 +14,7 @@ import { isErr } from '@oaknational/result';
 import { parseWithSchema } from '../core/schema-parse.js';
 import { baselineSchema, type Baseline } from './baseline-schema.js';
 import { type BaselineLoadOutcome } from './io-port.js';
-import { planRuns, runName } from './runner.js';
+import { OAUTH_REGISTRATION, planRuns, runName } from './runner.js';
 import {
   type ConformanceMode,
   type ConformanceRun,
@@ -33,11 +33,13 @@ export type BaselineReader = (fileName: string) => BaselineRead;
 
 /**
  * Baseline file naming: the run name and the mode, and oauth baselines carry
- * the pinned DCR strategy after the suite (`protocol-2026-07-28-unattended.json`,
- * `oauth-dcr-2025-11-25-unattended.json`, `apps-attended.json`).
+ * the mode's registration strategy after the suite
+ * (`protocol-2026-07-28-unattended.json`,
+ * `oauth-preregistered-2025-11-25-unattended.json`,
+ * `oauth-dcr-2025-11-25-attended.json`, `apps-attended.json`).
  */
 export function baselineFileName(run: ConformanceRun, mode: ConformanceMode): string {
-  const suitePart = run.suite === 'oauth' ? 'oauth-dcr' : run.suite;
+  const suitePart = run.suite === 'oauth' ? `oauth-${OAUTH_REGISTRATION[mode]}` : run.suite;
   const revisionPart = run.protocolVersion === null ? '' : `-${run.protocolVersion}`;
   return `${suitePart}${revisionPart}-${mode}.json`;
 }

@@ -144,7 +144,7 @@ export function runVerdictSuites(
 
 /**
  * Every planned run, not run because the server version could not be read:
- * no vendor process starts, so no OAuth client is registered.
+ * no vendor process starts.
  */
 export function versionUnreadOutcomes(
   input: McpConformanceRunInput,
@@ -156,6 +156,30 @@ export function versionUnreadOutcomes(
       operation: input.operation,
       failureReasons: [
         `not run: the server version could not be read (${reason}); a baseline records the server version it is true of, so no run starts without one, and mcpjam was not started`,
+      ],
+      divergences: [],
+    }),
+  );
+}
+
+/**
+ * An unattended plan that includes oauth runs with a pre-registered client,
+ * so it needs `--oauth-client-id`. Without one, every planned run fails with
+ * the flag named, before the version read and before any vendor process.
+ */
+export function missingOauthClientIdOutcomes(
+  input: McpConformanceRunInput,
+): readonly SuiteOutcome[] | undefined {
+  const needsClientId = input.mode === 'unattended' && input.suites.includes('oauth');
+  if (!needsClientId || (input.oauthClientId ?? '').trim() !== '') {
+    return undefined;
+  }
+  return planRuns(input.suites).map((run) =>
+    buildSuiteOutcome({
+      run,
+      operation: input.operation,
+      failureReasons: [
+        'not run: an unattended plan with the oauth suite uses a pre-registered OAuth client and needs --oauth-client-id <id>; no request was sent and mcpjam was not started',
       ],
       divergences: [],
     }),

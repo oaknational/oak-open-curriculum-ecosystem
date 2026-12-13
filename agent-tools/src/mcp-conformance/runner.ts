@@ -47,10 +47,10 @@ export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oaut
  *
  * - The protocol and OAuth suites each run at the specification's current
  *   revision and the one before it, so drift in either is caught by name.
- *   Every unattended OAuth run registers one dynamic client with the target's
- *   identity provider, so each unattended plan that includes OAuth registers
- *   two. An attended run that completes sign-in also sends the vendor's
- *   redirect-URI registration check, one more registration.
+ *   The MCP server's own part of the OAuth flow is the 401 challenge and the
+ *   protected-resource metadata; the authorisation-server metadata, client
+ *   registration and sign-in belong to the identity provider. Unattended
+ *   OAuth runs use a pre-registered public client and register nothing.
  * - Apps runs at the vendor's default negotiation, as it always has.
  */
 const SUITE_PROTOCOL_VERSIONS: Readonly<
@@ -169,7 +169,15 @@ export interface SuiteArgsInput {
   readonly mode: ConformanceMode;
   readonly target: string;
   readonly credentialsFile?: string;
+  /** The pre-registered public OAuth client an unattended oauth run uses. */
+  readonly oauthClientId?: string;
 }
+
+/** Each mode's OAuth registration: unattended runs register nothing. */
+export const OAUTH_REGISTRATION: Readonly<Record<ConformanceMode, 'preregistered' | 'dcr'>> = {
+  unattended: 'preregistered',
+  attended: 'dcr',
+};
 
 const SUITE_ARG_BUILDERS: Readonly<
   Record<ConformanceSuite, (input: SuiteArgsInput) => readonly string[]>
@@ -200,8 +208,7 @@ const SUITE_ARG_BUILDERS: Readonly<
     '--url',
     input.target,
     ...protocolVersionArgs(input.run),
-    '--registration',
-    'dcr',
+    ...registrationArgs(input),
     '--auth-mode',
     input.mode === 'unattended' ? 'headless' : 'interactive',
     '--reporter',
@@ -213,19 +220,26 @@ function protocolVersionArgs(run: ConformanceRun): readonly string[] {
   return run.protocolVersion === null ? [] : ['--protocol-version', run.protocolVersion];
 }
 
+/** The registration strategy and, for a pre-registered run, the client id. */
+function registrationArgs(input: SuiteArgsInput): readonly string[] {
+  const strategy = OAUTH_REGISTRATION[input.mode];
+  const clientIdArgs =
+    strategy === 'preregistered' && input.oauthClientId !== undefined
+      ? ['--client-id', input.oauthClientId]
+      : [];
+  return ['--registration', strategy, ...clientIdArgs];
+}
+
 function credentialArgs(input: SuiteArgsInput): readonly string[] {
   return input.credentialsFile === undefined ? [] : ['--credentials-file', input.credentialsFile];
 }
 
 /**
- * Compose the mcpjam argv for one run. A run that pins a protocol revision
- * passes it as `--protocol-version`; the vendor requires one for oauth.
- *
- * Unattended oauth runs `--auth-mode headless`; attended oauth runs
- * `--auth-mode interactive`. Neither passes `--conformance-checks`: in
- * `@mcpjam/cli` 7.2.0 the OAuth negative checks always run and the flag is
- * deprecated, accepted and ignored. A headless flow that stops before
- * sign-in completes reports those checks as skipped, could-not-run.
+ * Compose the mcpjam argv for one run. A pinned revision is passed as
+ * `--protocol-version`; the vendor requires one for oauth. Unattended oauth
+ * runs headless with a pre-registered client, attended oauth interactive
+ * with DCR. Neither passes `--conformance-checks`: in `@mcpjam/cli` 7.2.0
+ * the OAuth negative checks always run and the flag is ignored.
  */
 export function composeSuiteArgs(input: SuiteArgsInput): readonly string[] {
   return SUITE_ARG_BUILDERS[input.run.suite](input);

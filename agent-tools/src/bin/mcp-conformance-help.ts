@@ -22,11 +22,13 @@ deployed MCP surface. Each suite runs once per MCP protocol revision it is
 pinned to: protocol and oauth each at 2026-07-28 and 2025-11-25 (the
 specification's latest two), apps at the vendor's default. A run is named
 for its suite and revision (protocol-2026-07-28, oauth-2025-11-25, apps),
-and its raw report and baseline carry that name. Every unattended oauth
-run registers one dynamic client with the target's identity provider, so
-an unattended plan that includes oauth registers two. An attended oauth
-run that completes sign-in also sends the vendor's redirect-URI
-registration check, one more registration.
+and its raw report and baseline carry that name. The MCP server's own
+part of the OAuth flow is the 401 challenge and the protected-resource
+metadata; the authorisation-server metadata, client registration and
+sign-in belong to the identity provider. Unattended oauth runs use a
+pre-registered public client (--oauth-client-id) and register nothing;
+an unattended plan with oauth and no client id fails before any request.
+Attended oauth runs register a dynamic client.
 
 Before the first vendor run, the wrapper reads the server's build version
 from the x-app-version header of one HEAD request to the target (no
@@ -36,7 +38,7 @@ vendor run starts and every run fails, naming why. Three operations:
 
 VERDICT (default): each run is compared BY NAME against its committed
 baseline (e.g. protocol-2026-07-28-unattended.json,
-oauth-dcr-2025-11-25-unattended.json) — pass requires a report of the
+oauth-preregistered-2025-11-25-unattended.json) — pass requires a report of the
 pinned revision, a usable baseline, retained raw evidence, no
 duplicate check ids, zero unexpected failures, the observed skip/fail
 sets exactly matching the baseline (each skip's structured reason
@@ -75,14 +77,18 @@ no --suite/--unattended (it enumerates from the server); needs
 The wrapper's aggregate report goes to stdout AND <report-dir>/summary.json.
 
 Examples (verdict, seed, then drive):
-  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --unattended
-  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --unattended --seed
+  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --unattended --oauth-client-id <id>
+  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --unattended --oauth-client-id <id> --seed
   pnpm -s mcp:conformance --target https://mcp.example.test/mcp --drive --credentials-file tmp/creds.json
 
 Options:
   --target <url>             MCP server URL (required), e.g. https://<host>/mcp
-  --unattended               Headless credential-free plan (protocol + oauth DCR
-                             discovery legs); forbids --credentials-file
+  --unattended               Headless credential-free plan (protocol + oauth with
+                             a pre-registered client); forbids --credentials-file
+  --oauth-client-id <id>     Pre-registered public OAuth client for unattended
+                             oauth runs (required when the plan includes oauth;
+                             a public id, absent from baselines and the summary;
+                             the vendor's raw report carries it)
   --seed                     Capture-only operation (no baseline verdicts)
   --suite <name>             protocol | apps | oauth (repeatable, no duplicates;
                              default: the mode's full plan)

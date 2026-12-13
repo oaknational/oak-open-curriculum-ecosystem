@@ -47,13 +47,14 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
   });
 
   it.each(['2026-07-28', '2025-11-25'] as const)(
-    'unattended oauth pins headless DCR at spec %s',
+    'unattended oauth is headless with the pre-registered client at spec %s, registering nothing',
     (protocolVersion) => {
       expect(
         composeSuiteArgs({
           run: { suite: 'oauth', protocolVersion },
           mode: 'unattended',
           target: TARGET,
+          oauthClientId: 'test-preregistered-client',
         }),
       ).toEqual([
         'oauth',
@@ -63,7 +64,9 @@ describe('composeSuiteArgs — reproducible lockfile-run invocations', () => {
         '--protocol-version',
         protocolVersion,
         '--registration',
-        'dcr',
+        'preregistered',
+        '--client-id',
+        'test-preregistered-client',
         '--auth-mode',
         'headless',
         '--reporter',

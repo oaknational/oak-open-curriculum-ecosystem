@@ -29,9 +29,6 @@
     "received_authorization_server_metadata": {
       "status": "pass"
     },
-    "request_client_registration": {
-      "status": "pass"
-    },
     "received_client_credentials": {
       "status": "pass"
     },
@@ -61,5 +58,5 @@
       "reasonIncludes": "An earlier step failed, so this check di"
     }
   },
-  "residual_masking": "The unattended run validates the MCP server's own part of the OAuth flow: the 401 challenge, the protected-resource and authorisation-server metadata, and dynamic client registration. It ends where hosted sign-in begins, so received_authorization_code is expected to fail whatever its text, and a regression in the authorise chain beyond the server's redirect is not visible at this level. Cover: an attended OAuth run that completes sign-in."
+  "residual_masking": "The unattended run validates the MCP server's own part of the OAuth flow: the 401 challenge and the protected-resource metadata. The authorisation-server metadata, client registration and sign-in belong to the identity provider, which the server's protected-resource metadata names; the run uses a pre-registered public client, so it registers nothing, and received_client_credentials records that client without a request. It ends where hosted sign-in begins, so received_authorization_code is expected to fail whatever its text, and a regression in the authorise chain beyond the server's redirect is not visible at this level. The expected set is the 2026-12-13 seed's, which ran dynamic client registration, without request_client_registration, which a pre-registered run does not reach. Cover: an attended OAuth run that completes sign-in."
 }

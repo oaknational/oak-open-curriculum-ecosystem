@@ -21,6 +21,7 @@ import {
   reasonsOf,
   TARGET,
   UNATTENDED_BASELINES,
+  OAUTH_CLIENT_ID,
 } from './test-helpers/conformance-fakes.js';
 
 describe('serverVersionFromResponse', () => {
@@ -81,6 +82,7 @@ describe('runMcpConformance — the server version', () => {
     target: TARGET,
     operation: 'verdict' as const,
     mode: 'unattended' as const,
+    oauthClientId: OAUTH_CLIENT_ID,
     suites: UNATTENDED_SUITES,
     baselines: UNATTENDED_BASELINES,
   };

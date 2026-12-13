@@ -13,6 +13,7 @@ export interface CliState {
   target: string | undefined;
   suites: ConformanceSuite[];
   credentialsFile: string | undefined;
+  oauthClientId: string | undefined;
   reportDir: string | undefined;
   baselineDir: string | undefined;
   packOut: string | undefined;
@@ -55,7 +56,7 @@ function validateDriveUsage(state: CliState): string | undefined {
  * The credentials-file rules, separated from the structural checks: the
  * unattended plan is credential-free, and the oauth suite never consumes
  * credentials (its argv carries no --credentials-file; the suite drives
- * its own DCR flow), so an oauth-only invocation with the flag would
+ * its own OAuth flow), so an oauth-only invocation with the flag would
  * silently drop it — refuse loudly instead. Mixed suite sets keep the
  * flag: protocol/apps consume it.
  */
@@ -68,6 +69,23 @@ function validateCredentialsUsage(state: CliState): string | undefined {
   }
   if (state.suites.length > 0 && state.suites.every((suite) => suite === 'oauth')) {
     return '--credentials-file is not consumed by the oauth suite — drop the flag, or include a suite that uses it (protocol | apps)';
+  }
+  return undefined;
+}
+
+/**
+ * The pre-registered client id is used only by unattended oauth runs; any
+ * other invocation would drop it silently, so it is refused.
+ */
+function validateOauthClientIdUsage(state: CliState): string | undefined {
+  if (state.oauthClientId === undefined) {
+    return undefined;
+  }
+  if (state.drive || !state.unattended) {
+    return '--oauth-client-id is used only by --unattended oauth runs (attended oauth registers a dynamic client) — drop the flag';
+  }
+  if (state.suites.length > 0 && !state.suites.includes('oauth')) {
+    return '--oauth-client-id is used only by the oauth suite — drop the flag, or include --suite oauth';
   }
   return undefined;
 }
@@ -91,6 +109,10 @@ export function validateCliState(state: CliState): string | undefined {
   const driveRefusal = validateDriveUsage(state);
   if (driveRefusal !== undefined) {
     return driveRefusal;
+  }
+  const clientIdRefusal = validateOauthClientIdUsage(state);
+  if (clientIdRefusal !== undefined) {
+    return clientIdRefusal;
   }
   // Drive consumes credentials directly on every call; the suites' rules
   // (unattended-forbids, oauth-only-drops) are not its rules.

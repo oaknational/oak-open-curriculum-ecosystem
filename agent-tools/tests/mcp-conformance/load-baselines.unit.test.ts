@@ -17,10 +17,13 @@ function readerOf(reads: Readonly<Record<string, BaselineRead>>) {
   return (fileName: string): BaselineRead => reads[fileName] ?? { kind: 'absent' };
 }
 
-describe('baselineFileName — the run name and mode, oauth carrying the DCR strategy', () => {
+describe('baselineFileName — the run name and mode, oauth carrying its registration strategy', () => {
   it('names each run by suite, pinned revision and mode', () => {
     expect(baselineFileName({ suite: 'oauth', protocolVersion: '2025-11-25' }, 'unattended')).toBe(
-      'oauth-dcr-2025-11-25-unattended.json',
+      'oauth-preregistered-2025-11-25-unattended.json',
+    );
+    expect(baselineFileName({ suite: 'oauth', protocolVersion: '2025-11-25' }, 'attended')).toBe(
+      'oauth-dcr-2025-11-25-attended.json',
     );
     expect(
       baselineFileName({ suite: 'protocol', protocolVersion: '2026-07-28' }, 'unattended'),
@@ -67,12 +70,18 @@ describe('loadBaselines — absent, invalid, and loaded are never conflated', ()
   });
 
   it('the oauth suite loads one baseline per revision it runs at, each from its own file', () => {
-    const latest = loadBaseline('oauth-dcr-2026-07-28-unattended.json');
-    const previous = loadBaseline('oauth-dcr-2025-11-25-unattended.json');
+    const latest = loadBaseline('oauth-preregistered-2026-07-28-unattended.json');
+    const previous = loadBaseline('oauth-preregistered-2025-11-25-unattended.json');
     const outcomes = loadBaselines({
       reader: readerOf({
-        'oauth-dcr-2026-07-28-unattended.json': { kind: 'ok', content: JSON.stringify(latest) },
-        'oauth-dcr-2025-11-25-unattended.json': { kind: 'ok', content: JSON.stringify(previous) },
+        'oauth-preregistered-2026-07-28-unattended.json': {
+          kind: 'ok',
+          content: JSON.stringify(latest),
+        },
+        'oauth-preregistered-2025-11-25-unattended.json': {
+          kind: 'ok',
+          content: JSON.stringify(previous),
+        },
       }),
       suites: ['oauth'],
       mode: 'unattended',

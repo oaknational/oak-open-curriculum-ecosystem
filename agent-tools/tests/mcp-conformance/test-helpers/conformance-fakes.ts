@@ -24,6 +24,12 @@ import { loadBaseline, loadFixtureRaw } from './fixture-loader.js';
 
 export const LATEST_RAW = loadFixtureRaw('protocol-2026-07-28-closed-port-7.2.0-2026-12-13.json');
 export const PROTOCOL_RAW = loadFixtureRaw('protocol-2025-11-25-closed-port-7.2.0-2026-12-13.json');
+/**
+ * The OAuth report the fake answers the unattended oauth argv with is a
+ * capture of a DCR run: no closed-port capture of a pre-registered run
+ * exists. Its four checks the test baselines pin are the server's own and
+ * are the same under either strategy.
+ */
 export const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-2026-12-13.json');
 
 /**
@@ -33,6 +39,12 @@ export const OAUTH_RAW = loadFixtureRaw('oauth-dcr-headless-closed-port-7.2.0-20
  * else. No vendor run was made to produce it.
  */
 export const OAUTH_LATEST_RAW = OAUTH_RAW.replaceAll('2025-11-25', '2026-07-28');
+
+/**
+ * The pre-registered public OAuth client the unattended oauth runs use. A test
+ * value: the real id comes from the operator, never from a committed file.
+ */
+export const OAUTH_CLIENT_ID = 'test-preregistered-client';
 
 /** The unattended plan's four runs, by name. */
 export const LATEST = 'protocol-2026-07-28' satisfies ConformanceRunName;
@@ -50,8 +62,8 @@ const SEEDED_SERVER_VERSION: ServerVersionRead = { kind: 'read', version: '0.0.0
 export const UNATTENDED_BASELINES = {
   [LATEST]: loaded(loadBaseline('protocol-2026-07-28-unattended.json')),
   [PROTOCOL]: loaded(loadBaseline('protocol-2025-11-25-unattended.json')),
-  [OAUTH_LATEST]: loaded(loadBaseline('oauth-dcr-2026-07-28-unattended.json')),
-  [OAUTH]: loaded(loadBaseline('oauth-dcr-2025-11-25-unattended.json')),
+  [OAUTH_LATEST]: loaded(loadBaseline('oauth-preregistered-2026-07-28-unattended.json')),
+  [OAUTH]: loaded(loadBaseline('oauth-preregistered-2025-11-25-unattended.json')),
 };
 
 /**
@@ -87,7 +99,9 @@ const DEFAULT_RETENTION: Readonly<Record<string, RetentionOutcome>> = {
 const RUN_BY_ARGV: ReadonlyMap<string, string> = new Map(
   [TARGET, `${TARGET}/`].flatMap((target) =>
     planRuns(['protocol', 'apps', 'oauth']).map((run) => [
-      composeSuiteArgs({ run, mode: 'unattended', target }).join(' '),
+      composeSuiteArgs({ run, mode: 'unattended', target, oauthClientId: OAUTH_CLIENT_ID }).join(
+        ' ',
+      ),
       runName(run),
     ]),
   ),

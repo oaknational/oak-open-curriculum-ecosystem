@@ -185,12 +185,9 @@ export function gatherSuiteEvidence(
 ): SuiteEvidence {
   const name = runName(run);
   const spawn = io.runMcpjam(
-    composeSuiteArgs({
-      run,
-      mode: input.mode,
-      target: input.target,
-      ...(input.credentialsFile === undefined ? {} : { credentialsFile: input.credentialsFile }),
-    }),
+    // The run input carries the mode, target and optional credentials and
+    // client id the argv reads; composeSuiteArgs reads nothing else.
+    composeSuiteArgs({ ...input, run }),
   );
   if (isErr(spawn)) {
     return {
