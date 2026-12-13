@@ -1,0 +1,71 @@
+{
+  "name": "@oaknational/foundations-binary-tree-positions",
+  "version": "0.0.0-development",
+  "private": true,
+  "workspaceClass": "capability-foundations",
+  "capabilityFoundations": {
+    "level": 2,
+    "units": {
+      "arithmetic": {
+        "kind": "relation"
+      }
+    }
+  },
+  "description": "The left child, right child and parent of a binary tree's positions held in a row, on positions that admission passed",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist .turbo",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --exclude '**/*.exhaustion.test.ts'",
+    "test:watch": "vitest --exclude '**/*.exhaustion.test.ts'",
+    "test:e2e": "node smoke-tests/packed-consumer.smoke.ts",
+    "test:exhaustion": "vitest run --testTimeout 3600000 exhaustion",
+    "mutate": "stryker run"
+  },
+  "dependencies": {
+    "@oaknational/foundations-admission": "workspace:*"
+  },
+  "devDependencies": {
+    "@oaknational/eslint-plugin-standards": "workspace:*",
+    "@oaknational/workspace-config": "workspace:*",
+    "@types/node": "^24.13.3",
+    "eslint": "^10.8.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oaknational/oak-open-curriculum-ecosystem.git",
+    "directory": "packages/foundations/binary-tree-positions"
+  },
+  "bugs": {
+    "url": "https://github.com/oaknational/oak-open-curriculum-ecosystem/issues"
+  },
+  "homepage": "https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/main/packages/foundations/binary-tree-positions#readme",
+  "keywords": [
+    "capability-foundations",
+    "binary-tree",
+    "heap"
+  ],
+  "author": {
+    "name": "Oak National Academy",
+    "email": "help@thenational.academy",
+    "url": "https://www.thenational.academy"
+  },
+  "license": "MIT"
+}

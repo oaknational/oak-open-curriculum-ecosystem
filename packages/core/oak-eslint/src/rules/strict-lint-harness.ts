@@ -1,15 +1,16 @@
-import { Linter } from '@typescript-eslint/utils/ts-eslint';
+import { Linter, type FlatConfig } from '@typescript-eslint/utils/ts-eslint';
 
 import { strict } from '../configs/strict.js';
 
 /**
- * Shared engine harness for the vendor-boundary integration pins.
+ * Shared engine harness for the boundary integration pins.
  *
- * Lints a fixture through the REAL strict config with a later
- * `no-restricted-imports` override layered on, proving a dedicated fence
- * survives flat-config replacement semantics. Homed once for the
- * vendor-fence family (consolidate-at-second-consumer; extracted when the
- * `@vercel/functions` fence became the family's second member).
+ * Lints a fixture through the REAL strict config with rules layered on after
+ * it. The vendor-fence pins layer a later `no-restricted-imports` override,
+ * proving a dedicated fence survives flat-config replacement semantics; the
+ * self-contained Primitive pin layers the rule set under test. Homed once for
+ * the boundary family (consolidate-at-second-consumer; extracted when the
+ * `@vercel/functions` fence became the vendor family's second member).
  */
 
 /**
@@ -44,27 +45,27 @@ const STRICT_FIXTURE_RULES_OFF = {
 
 const linter = new Linter({ configType: 'flat' });
 
+/**
+ * Lints a fixture through the real strict config with `rules` layered on
+ * after it, and the fixture noise above silenced.
+ */
+export function lintStrictFixture(source: string, filename: string, rules: FlatConfig.Rules) {
+  return linter.verify(source, [...strict, { rules }, { rules: STRICT_FIXTURE_RULES_OFF }], {
+    filename,
+  });
+}
+
 export function lintStrictVendorImport(
   specifier: string,
   filename: string,
   source = `import vendorDefault from '${specifier}';\nvoid vendorDefault;`,
 ) {
-  return linter.verify(
-    source,
-    [
-      ...strict,
+  return lintStrictFixture(source, filename, {
+    '@typescript-eslint/no-restricted-imports': [
+      'error',
       {
-        rules: {
-          '@typescript-eslint/no-restricted-imports': [
-            'error',
-            {
-              paths: [{ name: 'zod', message: "Import from 'zod/v4' instead." }],
-            },
-          ],
-        },
+        paths: [{ name: 'zod', message: "Import from 'zod/v4' instead." }],
       },
-      { rules: STRICT_FIXTURE_RULES_OFF },
     ],
-    { filename },
-  );
+  });
 }

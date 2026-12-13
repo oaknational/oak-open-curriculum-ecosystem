@@ -414,6 +414,13 @@
       "outputs": [],
       "inputs": ["$TURBO_DEFAULT$", "**/*.ts", "vitest.config.ts"]
     },
+    // The packed-consumer smoke packs the workspace below as well, so it needs
+    // that workspace built.
+    "@oaknational/foundations-binary-tree-positions#test:e2e": {
+      "dependsOn": ["build", "^build"],
+      "outputs": [],
+      "cache": true
+    },
     "@oaknational/agent-tools#lint": {
       // smoke-tests consume this package's own dist by design (built-form smokes), and lint is type-aware over the tsconfig that includes them.
       "dependsOn": ["build", "^build"],

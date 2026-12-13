@@ -45,6 +45,18 @@ layer separation:
 | `appBoundaryRules`          | `apps/`            | Baseline cross-app boundary helper for relative-package and package-specifier imports                     |
 | `appArchitectureRules`      | `apps/` internals  | Cross-app boundaries plus tools/integrations separation and private-module bans                           |
 
+`createFoundationsWorkspaceConfig({ dir, level })` is the whole lint config of
+a workspace of `packages/foundations`, held once for every such workspace. Its
+import rules (`foundationsUnitImportRules(level)`, `foundationsEntryImportRules`)
+are the editor's first word on the rule of composition: a unit's production
+file imports only from its own folder by a `./name` path and, above level 1,
+from a package's public entry with no subpath; the public entry imports only
+`./unit/name` paths. The gate's word is the computed check in
+`scripts/validate-boundaries.ts`, which reads every workspace's stated level
+and admits a package only when it is exactly one level below. These are
+separate from the `foundation` tier of `packages/libs`, which
+`createLibBoundaryRules` names.
+
 #### `createSdkBoundaryRules(role)`
 
 Factory function that returns boundary rules for SDK workspaces. The `role`

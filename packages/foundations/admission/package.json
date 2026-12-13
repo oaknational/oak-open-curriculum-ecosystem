@@ -1,0 +1,67 @@
+{
+  "name": "@oaknational/foundations-admission",
+  "version": "0.0.0-development",
+  "private": true,
+  "workspaceClass": "capability-foundations",
+  "capabilityFoundations": {
+    "level": 1,
+    "units": {
+      "count-and-position": {
+        "kind": "admission"
+      }
+    }
+  },
+  "description": "Admission of a count from 0 to 2^32 - 1 and of a position below an admitted count, as values only admission can make",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist .turbo",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --exclude '**/*.exhaustion.test.ts'",
+    "test:watch": "vitest --exclude '**/*.exhaustion.test.ts'",
+    "test:e2e": "node smoke-tests/packed-consumer.smoke.ts",
+    "test:exhaustion": "vitest run --testTimeout 3600000 exhaustion",
+    "mutate": "stryker run"
+  },
+  "devDependencies": {
+    "@oaknational/eslint-plugin-standards": "workspace:*",
+    "@oaknational/workspace-config": "workspace:*",
+    "@types/node": "^24.13.3",
+    "eslint": "^10.8.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oaknational/oak-open-curriculum-ecosystem.git",
+    "directory": "packages/foundations/admission"
+  },
+  "bugs": {
+    "url": "https://github.com/oaknational/oak-open-curriculum-ecosystem/issues"
+  },
+  "homepage": "https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/main/packages/foundations/admission#readme",
+  "keywords": [
+    "capability-foundations",
+    "admission"
+  ],
+  "author": {
+    "name": "Oak National Academy",
+    "email": "help@thenational.academy",
+    "url": "https://www.thenational.academy"
+  },
+  "license": "MIT"
+}

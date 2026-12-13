@@ -90,6 +90,19 @@ export default {
       },
     },
     {
+      name: 'no-foundations-to-outside',
+      severity: 'error',
+      comment:
+        'Production source of a packages/foundations workspace reaches nothing outside packages/foundations: no estate package, npm package or Node built-in. The rule of composition within the folder (exactly one level below) is computed from the stated levels by validate-boundaries.',
+      from: {
+        path: '^packages/foundations/[^/]+/src/',
+        pathNot: '[.]test[.][jt]s$',
+      },
+      to: {
+        pathNot: '^packages/foundations/',
+      },
+    },
+    {
       name: 'no-core-to-libs',
       severity: 'error',
       comment:

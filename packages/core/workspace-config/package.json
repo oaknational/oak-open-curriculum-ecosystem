@@ -23,6 +23,11 @@
       "import": "./dist/tsup.config.base.js",
       "default": "./dist/tsup.config.base.js"
     },
+    "./packed-smoke": {
+      "types": "./dist/packed-smoke.d.ts",
+      "import": "./dist/packed-smoke.js",
+      "default": "./dist/packed-smoke.js"
+    },
     "./no-network-setup": {
       "types": "./dist/no-network.setup.d.ts",
       "import": "./dist/no-network.setup.js",

@@ -16,6 +16,7 @@ export default createLibConfig({
     'src/vitest.e2e.config.base.ts',
     'src/tsup.config.base.ts',
     'src/no-network.setup.ts',
+    'src/packed-smoke.ts',
   ],
   external: ['tsup', 'vitest', 'vitest/config'],
 });

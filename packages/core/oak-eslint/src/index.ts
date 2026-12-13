@@ -16,6 +16,13 @@ export {
   appArchitectureRules,
 } from './rules/boundary.js';
 
+export {
+  createFoundationsWorkspaceConfig,
+  foundationsEntryImportRules,
+  foundationsUnitImportRules,
+} from './configs/foundations.js';
+export type { FoundationsWorkspaceConfigOptions } from './configs/foundations.js';
+
 export type { NoRealIoInTestsOptions } from './rules/no-real-io-in-tests.js';
 export { oakRuleModules as rules } from './plugin.js';
 

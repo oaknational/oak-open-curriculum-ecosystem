@@ -261,6 +261,14 @@ const config: KnipConfig = {
         'prettier',
       ],
     },
+    'packages/foundations/*': {
+      // An explicit entry list replaces knip's defaults, so the public source
+      // entry is named (the exports map points at the gitignored dist/). The
+      // packed-consumer smoke copies smoke-tests/consumer/behaviour.ts into a
+      // consumer outside the monorepo and runs it there under plain node, so
+      // no import names it; it is an entry so what it imports is traced.
+      entry: ['src/index.ts', 'smoke-tests/consumer/behaviour.ts'],
+    },
     'packages/core/oak-eslint': {
       // Compiled package: the exports map points at dist/, so the source entry
       // behind it is declared explicitly (exports-map auto-detection resolved
