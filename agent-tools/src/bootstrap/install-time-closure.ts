@@ -20,8 +20,8 @@
  * ESLint plugin every lint config imports, so a worktree could not load its
  * lint config after `pnpm install` alone. Two cold-install failures came from
  * the same class in oaknational/oak-open-curriculum-ecosystem (PR #393,
- * 2026-07-16, and PR #836, 2026-08-09), and a third in the second estate's own
- * repository (2026-09-13), where this derivation was first written.
+ * 2026-07-16, and PR #836, 2026-08-09), and a third on 2026-09-13, for which
+ * this derivation was first written.
  *
  * This module runs before any workspace package is built, so it imports none
  * of them: the result shape is local (`ClosureResult`, ADR-088's shape), and

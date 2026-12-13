@@ -14,7 +14,7 @@ import { parseReviewConfiguration, type ReviewConfiguration } from './review-con
  */
 
 // A base ref the rules API can be asked about: a branch name, never a flag,
-// a traversal or a range (the same grammar the sibling estate's required-checks reader holds).
+// a traversal or a range.
 const BRANCH_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/u;
 
 function isBranchName(ref: string): boolean {

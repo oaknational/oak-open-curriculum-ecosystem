@@ -90,9 +90,8 @@ export const testRules = {
         'vi.stubGlobal mutates global state. Use dependency injection or explicit parameter passing. See .agent/rules/test-immediate-fails.md.',
     },
   ],
-  // Host-local (the sibling estate's product modules): the general text above is
-  // shared with the sibling Practice instance; this block names this estate's
-  // production factories and lives only here.
+  // Host-local: this block names this estate's production factories and lives
+  // only here.
   // Production-factory ceremony: tests must not import factories that
   // route through runtime disk/env resolution or real SDK initialisation.
   // Applies at `error`. Workspaces carrying existing violations add a
