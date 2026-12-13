@@ -214,10 +214,31 @@ The pieces, each with the route by which it lands:
    The estimate, in US dollars, from the retained results' cost per case and run, times the
    cases, times three runs: `checkpoint` 2.55, `coordination-fold` 1.33, `field-notes` 0.73,
    `graduate` 1.04, `plan` 6.43, `pr-lifecycle` 12.07, `start-right` 1.06; 25.21 in all, before
-   any skill piece 6 adds. The input for the skill reading is the rows marked "step 5a input"
-   in `.agent/state/graduation-working-table.md`, an untracked file that exists only in this
-   pass's worktree (`.claude/worktrees/graduation-2026-12-12`), so the worktree is not removed
-   before this piece has read it. Open.
+   any skill piece 6 adds. The input for the skill reading is fifteen skill-use entries of the
+   field notes, by date and label: 12-04 the skill-use block (7 lines) and a second block (8
+   lines); 12-05 the skill lines (6) and "proportionality held"; 12-06 "skill: pr-lifecycle
+   changed"; 12-07 "skill use, judged" and the second checkpoint's skill use; 12-08 the
+   plan-skill observations (11, read with the plan review of 12-09) and the skill use at close;
+   12-09 the skill use, relayed and own; 12-10 the skill use, and the `set-up-worktree-lane` gap;
+   12-11 the skill use of both seats (the harvest misses shell reads by a relative path); 12-12
+   the skill use and the close of a coordinator-only seat, and the last skill use. They stay in
+   `field-notes.md` until the rotation and in its archive after. The run: the first slice's
+   run started on 2026-12-13 at 10:24:11Z and was stopped by this seat before any result was
+   retained, so that its successor runs it whole. Its commands, from the checkout root, each
+   with `--runs 3 --json`: `node agent-tools/dist/src/bin/agent-tools.js skill-evals run` with
+   `--skill .agent/skills/checkpoint --host-skill oak-checkpoint --max-cost-usd 6`;
+   `--skill .agent/skills/coordination-fold --host-skill oak-coordination-fold --max-cost-usd 3`;
+   `--skill .agent/skills/knowledge/field-notes --host-skill oak-field-notes --max-cost-usd 2`;
+   `--skill .agent/skills/knowledge/graduate --host-skill oak-graduate --max-cost-usd 3`;
+   `--skill .agent/skills/start-right --host-skill oak-start-right --max-cost-usd 3`;
+   `--skill .agent/skills/planning/plan --host-skill oak-plan --also
+   .agent/skills/planning/user-value=oak-user-value --also
+   .agent/skills/specification=oak-specification --max-cost-usd 13`;
+   `--skill .agent/skills/change-custody/pr-lifecycle --host-skill oak-pr-lifecycle
+   --max-cost-usd 25`. The cost caps are about twice each estimate. The results are retained
+   under each skill's `evals/results/<started-at>/`; each is read (passes and fails), the
+   decision (keep, change again, or restore) is written in the pull request body's Validation
+   section, and the results are committed with it. Open.
 9. **The graduate steps the first plan did not name**, found by reading the skill and
    `until-done.md` whole on 2026-12-13: step 3's sweep of the ephemeral surfaces beyond the
    memory stores (entry points, the period's thread records and plans), step 4's experience
@@ -279,13 +300,34 @@ The pieces, each with the route by which it lands:
    clean merge; so that review follows the merge of each slice. Its depth, as the Coordinator
    set it: every changed line of a rule, directive, skill or PDR read in full
    against the field note or owner word it rests on; the dispositions of field notes by a
-   sample; the archive moves and the digest entries by a spot check.
+   sample; the archive moves and the digest entries by a spot check. Done on 2026-12-13: an
+   independent read of the full diff found ten passages at odds with their homes or the rules
+   they cite and two commands written unrun; the seat checked each against its source and cured
+   all twelve in `115a1863e`, whose message lists them, with the skill core of
+   `coordination-fold` given its no-successor clauses at steps 3 and 11. Not cured, for the
+   next graduation: the falsifier of the executive entry on review findings has fired on this
+   pass (field notes, 2026-12-13); the gotchas this pass added that the read could not verify
+   (the command guard's refusal of a chained commit, send and open line, which may be the
+   harness's; the plugin install scope; the Stryker, Knip and ESLint facts); and whether the
+   folds of #1231 and #1232 cut no successor, which the read left unsettled. A writer who did
+   not write the diff derived the description and the change-to-source table; it is the body
+   of #1236, with six rows marked "not found" where no source was found. The pull request was
+   marked ready at `115a1863e`. The one mandatory review is Copilot's of `76c9f079b`; no
+   further review is requested without a stated reason (`phase-2-description.md`). Open: the
+   evals (piece 8), their result in the body, then the merge once green and clean.
 11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
    evals run (piece 8); `7e5fad14a`, a wording correction to one frictions-register entry,
    stands. The pass is merged in slices: #1236 merges once green and clean, and the rest of
    the pass (pieces 5, 6, 8, the rest of 9, and 10 for the next slice) goes in a pull request
    of its own. Work owed from before this pass is not started (the owner, the same message:
-   "Do not start old owed work. Note it for later review, not now").
+   "Do not start old owed work. Note it for later review, not now"). The owner, sent
+   2026-12-13 at 10:20:44 UK, relayed by the Coordinator: "Supernova can end their session once
+   all context is safe, and you will then start an Opus Implemented subagent to carry it on".
+   The successor takes this worktree and branch for #1236, and claim `e7cbf77e`, retained
+   because #1236 is open (`start-right` closeout: an open pull request's claim stays active,
+   named with its next step and the seat that takes it); at pickup it says on its channel
+   whether it continues, closes or replaces that claim. After #1236 merges, the next slice is
+   cut from `main` in a lane of its own.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
