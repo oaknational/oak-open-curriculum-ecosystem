@@ -101,9 +101,8 @@ reviews say 0 new and carry fifteen and eight). The
 cure-worthy count reads the marker and nothing else (a below-bar finding
 and a build-changing one can both be routed to a home); signed replies and
 comments are excluded from the raised count (item 2). The recorded corpus
-that fixed this format is OCE's harvest of its pull request #135 (a fixture with a README in that
-estate: that repository's review data, never carried); each estate's own
-corpus is recorded at its first tallied pull request.
+that fixed this format is OCE's harvest of its pull request #135 (a fixture
+with a README).
 
 1. **The compound read.** One GraphQL selection is the BASELINE compound
    state — it answers most PR-state questions, but two inputs come from

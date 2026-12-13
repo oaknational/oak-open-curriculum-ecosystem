@@ -8,7 +8,7 @@ The hooks are the gates. The pre-commit hook runs the light gate (the staged
 formatting and markdown checks, then the lint of the workspaces the commit
 changes); the pre-push hook runs the full aggregate, `pnpm check`, under a
 host gate slot, then the host's product legs; CI composes the same legs
-(owner, 2026-10-04: light commit, full push, in both estates). So never run
+(owner, 2026-10-04: light commit, full push). So never run
 these gates before, beside or after a commit or push (owner, 2026-09-14,
 verbatim: "the commit triggers the gates, there is no point and a fair amount
 of cost running the gates separately as well, never, ever do that"). Running

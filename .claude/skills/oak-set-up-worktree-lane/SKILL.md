@@ -98,7 +98,7 @@ detected ChatGPT Work cloud session, step 0 replaces it completely.
 
 The identity lives once in the clone's shared local config and every worktree
 inherits it. The estate's committer identity rule sets who is author and who
-is committer, on the owner's word in each estate (OCE, 2026-08-04: "we need
+is committer, on the owner's word (OCE, 2026-08-04: "we need
 to tell Vercel on whose authority this work was done"; "keep the bot identity
 locally shared, not in version control": the team bot the clone's merge-bot
 config names is the committer and the push transport, and the human on whose
