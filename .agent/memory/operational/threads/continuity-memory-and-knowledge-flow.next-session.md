@@ -48,7 +48,14 @@ The pieces, each with the route by which it lands:
    `coordination-fold` skill's ceremony reference, steps 9 and 10. Open.
 3. **The per-user platform memory.** For the Claude store under the earlier checkout's path:
    each index line added since the drain of 2026-11-29. Also the Codex store. Each line is
-   decided and its OCE substance is homed. Open.
+   decided and its OCE substance is homed. Done, 2026-12-13. Of the 29 entry files changed since
+   then, 12 are about OCE: 6 are duplicates by meaning (`owner-signal-interpretation.md`
+   §Owner-Attributed Text, §Direction Scope and §A Hedged Owner Statement; `validation-strategy.md`
+   on skill evals; `start-right` checkouts; the status-line plan), 2 are new gotchas (Codex reviews
+   only when tagged; GitHub's status first), and 4 are queued under piece 6. The rest belong to
+   the education research library or another repository, or are owner-private or machine-local,
+   and are not OCE's. The Codex store changed on 2026-12-03 only by regeneration from notes of
+   May and June 2026, each already homed.
 4. **The earlier checkout's comms stream and handoff records.** A fleet was designed at the
    owner's word of 17:38:20 and checked; the owner then chose, at 19:45:24, a first-hand
    reading, which keeps `consolidate-until-done`'s single-agent rule (his word of 2026-10-11).
@@ -116,6 +123,19 @@ The pieces, each with the route by which it lands:
      stopped steering you drifted back to reactive "build what is needed" and ignored our
      agreements and the plans we defined multiple times". Each is checked for an existing home by
      meaning before it is written.
+   From the per-user memory (piece 3), the owner's words verbatim from those entries:
+   - `user-collaboration.md`: 2026-12-08, "Can I request that if you ever feel my criticism is
+     innapropriate, misguided, or just grumpy, that you pull me up on it? I want to improve too";
+   - `design-work-for-small-prs.md` or `one-pr-per-leaf-issue.md`: 2026-12-04, "pull requests take
+     a long time in this repo, so please strike a balance between smallness or PR (smaller is
+     good) and number of PRs (fewer is good)";
+   - `user-collaboration.md` or `rules-have-no-exceptions.md`: 2026-12-05, "improvements should be
+     kept until the improvement session, errors and bugs should be fixed as found", read
+     against the owner's words of 2026-11-30 against any bucket for later;
+   - `bot-identity-on-third-party-systems.md`: 2026-12-02, both code owners' bots are treated
+     alike wherever the GitHub configuration names one (its ruleset bypass lists), and access
+     detail goes by Linear, never GitHub; his exact words are in the entry
+     `bots-get-equal-github-treatment` of the earlier checkout's per-user store.
    Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
    plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
 7. **The Coordinator's Capability Foundations items** (Hedgehog seeks Catacomb, 28a23a, by

@@ -1066,3 +1066,16 @@ Director's landing record of 2026-09-06, event f05a54da).
   compiler would refuse included, so a suite run that way has to test what the types already
   prove. With the checker, mutants the compiler refuses are set aside as compile errors
   (2026-12-13).
+- **Codex reviews a pull request only when tagged, and a tag makes the merge door wait.** The
+  owner, 2026-12-02: "I have reduced automatic code review in Codex, if you want a Codex review
+  you will likely now need to tag codex in a comment". On pull request 1160 that day an
+  `@codex review` comment posted by the bot drew no reaction, comment or review in 50 minutes,
+  and the door counted Codex as owing a round. Codex's silence is never a clean round; tag it
+  only when a Codex read is wanted (2026-12-02).
+- **Read GitHub's status before diagnosing the repository.** The owner, 2026-12-02:
+  "https://www.githubstatus.com/ always check the status first, GitHub is undergoing an
+  incident". Four checks and no Copilot review on pull request 1163 that day were an Actions and
+  Webhooks incident, not a changed workflow. Run
+  `curl -s https://www.githubstatus.com/api/v2/summary.json` before reading a missing check, a
+  silent reviewer or a stuck door as the repository's fault, and wait out an incident rather than
+  re-running jobs (2026-12-02).
