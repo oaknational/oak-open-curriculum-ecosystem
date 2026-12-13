@@ -174,7 +174,7 @@ The pieces, each with the route by which it lands:
      alike wherever the GitHub configuration names one (its ruleset bypass lists), and access
      detail goes by Linear, never GitHub; his exact words are in the entry
      `bots-get-equal-github-treatment` of the earlier checkout's per-user store.
-   Also open from that day, not directive-bound: the merge gate in `pr-lifecycle` reads the
+   Done in this context, not directive-bound: `pr-lifecycle`'s landing requirements read the
    plan node's criteria against the proofs before the merge (pull requests 1116 and 1118).
 7. **The Coordinator's Capability Foundations items** (Hedgehog seeks Catacomb, 28a23a, by
    message on 2026-12-13): the builder report of pull request 1234 with four field notes, a

@@ -174,7 +174,13 @@ posted, then fired within the minute — fully auditable). Then:
   first-hand read that the change is what it says, safe where it touches
   configuration, and belongs where it lands — one signed paragraph on the landing
   premises comment, never a gate for the owner (first instance PR 66, landed by
-  the Director as the bot the same day).
+  the Director as the bot the same day). Where a plan node owns the pull request,
+  sensible includes reading the node's acceptance criteria against the proofs
+  taken: two pull requests merged before the documentation reader their node's
+  criteria name had read them, and that read, taken after, found a rule sentence
+  whose remedy could reverse a claim (1116, 1118, cured in 1121, 2026-11-30).
+  Prediction: no merged pull request is later found short of its node's
+  criteria; falsifier: one such finding on a pull request merged after this.
 - **A green and clean PR merges without waiting on the owner** (owner
   ruling 2026-09-03, verbatim: "green and clean PRs get merged, they don't
   wait on me unless I explicitly say so" — the 2026-07-26/29 standing
