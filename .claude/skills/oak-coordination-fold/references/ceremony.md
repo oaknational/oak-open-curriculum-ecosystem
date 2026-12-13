@@ -197,3 +197,13 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
     before posting, not only at its placeholders; a template keeps every
     sentence that was true when it was written ("one review round" survived
     into a fold that took three, caught before posting, 2026-09-17).
+
+**A fold that cuts no successor.** Where the owner's word is that no successor is cut, step 9
+ends at the folded branch's merge proof and deletion: no name is minted, no branch is cut and
+no draft opens. Step 10 keeps one act, the fold entry. It is a dated block under Next Safe Steps
+in `repo-continuity.md`, saying that no successor is cut and on whose word. It is committed on
+the folding branch before the ready-mark, because no successor exists to carry it, and that
+block is the fold entry. The fold clock is read without `--successor`. Until a coordination
+branch is cut again, records go to a lane branch by pull request. Four instances: the folds of
+oaknational#1113 (2026-11-30), and #1231, #1232 and #1233 (2026-12-12). The second of these was
+at the owner's word: "Update and merge the OCE coordination branch, don't cut another one".

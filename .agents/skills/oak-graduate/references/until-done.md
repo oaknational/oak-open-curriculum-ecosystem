@@ -453,7 +453,11 @@ the seat worked in. Then repeat this loop until the pass has ended:
    and leave-if-live answer the lifecycle question of a record or a continuity
    file, never of a buffer item, and are not dispositions either.
    The classification is reasoning, not a record to persist: home the substance,
-   confirm a duplicate's home, or reject it with the reason.
+   confirm a duplicate's home, or reject it with the reason. A duplicate's home is
+   found by reading the target's section by meaning, never only by searching it for
+   the item's own phrases: a search for a patch's words missed the same requirement
+   written in other words ("nobody" against "unassigned", pull request 1118,
+   2026-11-30).
    Do not write the dispositions into a ledger — see the Pre-Archive Verification
    Gate and `permanent-doc-is-the-consolidation-record`.
 6. **Repair structural fitness honestly.** If a file is worse than soft because
