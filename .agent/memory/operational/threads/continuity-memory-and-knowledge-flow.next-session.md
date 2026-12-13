@@ -222,9 +222,10 @@ The pieces, each with the route by which it lands:
    12-09 the skill use, relayed and own; 12-10 the skill use, and the `set-up-worktree-lane` gap;
    12-11 the skill use of both seats (the harvest misses shell reads by a relative path); 12-12
    the skill use and the close of a coordinator-only seat, and the last skill use. They stay in
-   `field-notes.md` until the rotation and in its archive after. The run: the first slice's
-   run started on 2026-12-13 at 10:24:11Z and was stopped by this seat before any result was
-   retained, so that its successor runs it whole. Its commands, from the checkout root, each
+   `field-notes.md` until the rotation and in its archive after. The run: a first start on
+   2026-12-13 at 10:24:11Z was stopped before any result was retained; the successor seat ran
+   it whole from 10:39:34Z to 12:45:42Z on head `7142b39a7`, the commands below
+   unchanged. Its commands, from the checkout root, each
    with `--runs 3 --json`: `node agent-tools/dist/src/bin/agent-tools.js skill-evals run` with
    `--skill .agent/skills/checkpoint --host-skill oak-checkpoint --max-cost-usd 6`;
    `--skill .agent/skills/coordination-fold --host-skill oak-coordination-fold --max-cost-usd 3`;
@@ -238,7 +239,16 @@ The pieces, each with the route by which it lands:
    --max-cost-usd 25`. The cost caps are about twice each estimate. The results are retained
    under each skill's `evals/results/<started-at>/`; each is read (passes and fails), the
    decision (keep, change again, or restore) is written in the pull request body's Validation
-   section, and the results are committed with it. Open.
+   section, and the results are committed with it. Done for the first slice, 2026-12-13: the
+   results are under each skill's `evals/results/2026-12-13T*`, and the decision for all seven
+   is keep; the body's Validation section holds the scoring rule written before the runs, the
+   table and each failure's reading. Measured cost 31.68 USD against the estimate of 25.21:
+   the runner applies `--max-cost-usd` to each suite, and the trigger suites of `checkpoint`
+   (4.31) and `plan` (2.38) were not in the estimate, so `checkpoint` cost 7.14 against its cap
+   of 6. A keep means no regression on the existing cases: none of them is aimed at a passage
+   this slice changed. Owed, not started: cases written for the changed passages, which run on
+   the earlier text first; `checkpoint` case-01, which its without-arm passes 3 of 3, so it
+   does not tell the skill apart; and the second run for the skills the next slice changes.
 9. **The graduate steps the first plan did not name**, found by reading the skill and
    `until-done.md` whole on 2026-12-13: step 3's sweep of the ephemeral surfaces beyond the
    memory stores (entry points, the period's thread records and plans), step 4's experience
@@ -313,8 +323,8 @@ The pieces, each with the route by which it lands:
    not write the diff derived the description and the change-to-source table; it is the body
    of #1236, with six rows marked "not found" where no source was found. The pull request was
    marked ready at `115a1863e`. The one mandatory review is Copilot's of `76c9f079b`; no
-   further review is requested without a stated reason (`phase-2-description.md`). Open: the
-   evals (piece 8), their result in the body, then the merge once green and clean.
+   further review is requested without a stated reason (`phase-2-description.md`). The evals
+   (piece 8) ran and their result is in the body. Open: the merge once green and clean.
 11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
    evals run (piece 8); `7e5fad14a`, a wording correction to one frictions-register entry,
    stands. The pass is merged in slices: #1236 merges once green and clean, and the rest of
@@ -328,6 +338,16 @@ The pieces, each with the route by which it lands:
    named with its next step and the seat that takes it); at pickup it says on its channel
    whether it continues, closes or replaces that claim. After #1236 merges, the next slice is
    cut from `main` in a lane of its own.
+   Pickup, 2026-12-13 at 10:39:02Z: an Opus implementer subagent of the Coordinator took this
+   worktree and branch. Its shell carries the Coordinator's session id, so OCE's identity tool
+   derives Hedgehog seeks Catacomb (28a23a) for it, and PDR-027's subagent clause makes its
+   collaboration writes the parent's. It continues claim `e7cbf77e`, adopted under that
+   identity by `claims adopt` (`start-right` closeout: an open pull request's claim stays
+   active until it merges). It ran the evals and recorded them, and stopped at a pause point
+   at the Coordinator's word; the next step is the merge of
+   #1236 through merge-bot once green and clean on the head that carries this entry, and the
+   claim closes at that merge. The worktree and branch stay until then: the untracked working
+   table in it is kept, and a copy is held outside the repository.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
@@ -973,6 +993,7 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
 | Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the finish of 2026-11-29 and the close of 2026-11-30 at the owner's word, in §State (claim 5a2e2dea for the close) | 2026-11-28 | 2026-11-30 |
 | Supernova wakes Dusk | claude-code | claude-opus-5-5 | 835e41 | implementer (claim e7cbf77e; Coordinator Hedgehog seeks Catacomb 28a23a, by SendMessage) — the owner-launched graduation pass of 2026-12-12, mode dedicated-knowledge-curation, on lane `records/graduation-2026-12-12` | 2026-12-12 | 2026-12-13 |
+| Hedgehog seeks Catacomb | claude-code | claude-opus-5-5 | 28a23a | implementer subagent of the Coordinator, writing under its identity (PDR-027's subagent clause; claim e7cbf77e adopted) — #1236's skill evals and their record, on lane `records/graduation-2026-12-12` | 2026-12-13 | 2026-12-13 |
 | Sardine spins Estuary | claude-code | fable-5 | 69af8c | curator | 2026-07-03 | 2026-07-03 |
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |

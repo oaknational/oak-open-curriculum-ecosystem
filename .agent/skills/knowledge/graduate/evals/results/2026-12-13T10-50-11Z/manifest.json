@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-13T10:50:11.843Z",
+  "repo_head": "7142b39a7cdc2a52bc97aa89139d48793bd5de50",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-graduate",
+  "canonical_dir": ".agent/skills/knowledge/graduate",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "baafdac23c06d142d5b8f2fcb41540bb967ed208"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "94c4bed76417b92afeb15ff275cf3ac2a7cf6a9c"
+    },
+    {
+      "path": "references/buffers.md",
+      "blob": "944f2b2c0bfe25d0e6917f20c04b3e5beb5e588d"
+    },
+    {
+      "path": "references/step-3a.md",
+      "blob": "86d97fc30264679b1b28d29efcc5130f71025fe0"
+    },
+    {
+      "path": "references/step-6.md",
+      "blob": "2574bcf3a1bc969c144bd0197e16ba65cbc3551c"
+    },
+    {
+      "path": "references/step-7.md",
+      "blob": "549078a8dee3bea2c7865acc0581330e9a9ce9e9"
+    },
+    {
+      "path": "references/step-8.md",
+      "blob": "81dd4f5c8fa90d38ad925f12bf9d7cae18c346e3"
+    },
+    {
+      "path": "references/steps-1-3.md",
+      "blob": "849351e3a7ae94fe1e49bd17b6f07e746745dac4"
+    },
+    {
+      "path": "references/steps-4-5a.md",
+      "blob": "99b837d810600b6aa21b28b1a1e80944f741450c"
+    },
+    {
+      "path": "references/steps-6a-6b.md",
+      "blob": "c034d05f0d8eb582eb0a2f41e7d5c6b999e80199"
+    },
+    {
+      "path": "references/steps-7c-7d.md",
+      "blob": "f6febf41ec5c4f2ea24bbe0965b9eb27a64ab97a"
+    },
+    {
+      "path": "references/steps-9-10.md",
+      "blob": "9f815f0a4a9f84bf4cbe75cdf4fcbdad396cc96e"
+    },
+    {
+      "path": "references/until-done.md",
+      "blob": "2d5776c517bca555bc15a038b98fef1c247ef9a0"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "813c92a52b07dacc3c5b283c9412ca4bac15cc8d"
+    },
+    {
+      "path": "references/buffers.md",
+      "blob": "3080fde3b9508baf46c92aa51939a1b66b38e14a"
+    },
+    {
+      "path": "references/step-3a.md",
+      "blob": "72e8da2c6e0b54a3309ab7ccff10936d331f5a1e"
+    },
+    {
+      "path": "references/step-6.md",
+      "blob": "fd5d02183cae1f10d898986c9eb2ffca24b85727"
+    },
+    {
+      "path": "references/step-7.md",
+      "blob": "1735e0c228327684f77dd1292d9575f7acd90323"
+    },
+    {
+      "path": "references/step-8.md",
+      "blob": "2d4c51074dc1cc4c34c094ca5ada45b1801c1e2d"
+    },
+    {
+      "path": "references/steps-1-3.md",
+      "blob": "1a89cb2f1bef0c1a203b4cbe61c4fb6408a8a208"
+    },
+    {
+      "path": "references/steps-4-5a.md",
+      "blob": "1ef4711ea01e794bd7c1374ed7ba1b1512cf8c07"
+    },
+    {
+      "path": "references/steps-6a-6b.md",
+      "blob": "042abd106d7d39801279bc07e7e5870dd13f8b2e"
+    },
+    {
+      "path": "references/steps-7c-7d.md",
+      "blob": "ae51e166da619c1d864234cc21a94fabc57d49f1"
+    },
+    {
+      "path": "references/steps-9-10.md",
+      "blob": "763ceecb10fd455c01893c053c756ae4e787943b"
+    },
+    {
+      "path": "references/until-done.md",
+      "blob": "2d5776c517bca555bc15a038b98fef1c247ef9a0"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/checkpoint/references/session-handoff.md",
+      "blob": "dce4813c47849bc58502e45abf4a451bc9aec9d2"
+    },
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "2e2cd7e36a40df0cdeaa42346daa0b3d9c2ff996"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.0722281,
+      "claudeVersion": "2.1.346",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            3,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            2,
+            3,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}
