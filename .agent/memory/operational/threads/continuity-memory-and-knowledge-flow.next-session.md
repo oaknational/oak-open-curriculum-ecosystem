@@ -25,8 +25,9 @@ from the session transcript (UTC, which is UK time in December):
 - 17:30:12: "this is a graduation session, previously called a dedicated consolidation
   session. Operate in a worktree." The same line named this seat's Coordinator, Hedgehog seeks
   Catacomb (28a23a).
-- 17:35:37: "you will also need to look in /Users/jim/code/oak/oak-open-curriculum-ecosystem",
-  the earlier checkout on this laptop.
+- 17:35:37: the owner named the earlier checkout on this laptop,
+  `~/code/oak/oak-open-curriculum-ecosystem`, as a place the pass must also look (his path,
+  written here with the tilde the machine-local-path check asks for).
 - 17:37:57, answering the seat's question on that checkout: "Include the whole comms stream".
   The question had named its 5,525 comms events and its handoff records (380 files).
 - 17:38:20: "use the project fleet design guidance to design a fleet for reviewing the comms
