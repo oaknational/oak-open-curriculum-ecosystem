@@ -204,7 +204,24 @@ The pieces, each with the route by which it lands:
    audit (letters written since 2026-11-30), steps 6b, 7c and 7d (finished continuity history,
    the thread register, collaboration state), step 8 (the Practice Core against current
    practice), step 9 (fitness, read as a signal) and step 10 (the practice exchange). Each is
-   run or closed with its reason before the rotation. Open.
+   run or closed with its reason before the rotation. Progress on 2026-12-13:
+   - step 3, entry points: `AGENTS.md`, `CLAUDE.md`, `AGENT.md` and `RULES_INDEX.md` carry no
+     name this period renamed or retired; done;
+   - step 4: the six letters of 2026-12-03 to 2026-12-12 hold no technical drift and no
+     stranded insight; read together, their shared mechanisms (a pointer or summary taken as
+     the read; the seat's own instruments confident and wrong; "for the owner to decide" as
+     unfinished working) are homed, the second by this pass in `claim-before-check`; done;
+   - step 9, read: critical are the field notes (piece 5 cures it), the frictions register
+     (385,048 characters), `repo-continuity.md` (75,834), the review-cost ledger,
+     `collaboration-state-conventions.md`, and the thread records
+     `open-pull-requests-to-zero` (233,167), `skills-estate-organisation` (131,583) and this
+     one. A signal only; it routes step 6b;
+   - step 6b: each continuity surface above is read for finished history in a context of its
+     own after piece 6, split at section boundaries (`until-done.md` step 7, pricing), and
+     graduated then archived only where a section is finished; the two large thread records
+     belong to lanes whose seats may be live, so their claims are read first;
+   - steps 7c, 7d, 8 and 10: not yet run.
+   Open.
 10. **Before the ready-mark** of pull request 1236: three texts the advisor named are settled
    (the build-system sentence on local Node enforcement is observed or cut; the body-limit
    gotcha is reconciled with the owner's 2026-09-14 ruling against running gate legs by hand;
@@ -217,7 +234,16 @@ The pieces, each with the route by which it lands:
    pattern or executive memory carries its prediction and falsifier. The tooling facts in the
    gotchas, the frictions register's rows and the engineering docs carry none: PDR-130 binds
    graduations of behaviour, and a fact about a tool is checked by the next use of the tool,
-   not by a prediction. Open still: the independent reviewer and the derived body.
+   not by a prediction. Open still: the independent reviewer and the derived body, with the table of each rule
+   or skill change and the source it rests on that the Coordinator asked for, so that its
+   Fable review can read each changed line against its source.
+11. **Held on the owner's word, through the Coordinator (2026-12-13):** the eval run (25.21 US
+   dollars measured from the retained results), the merge of #1236 (it waits for a Fable
+   review launched when the text is final), and every push: the local tip `7e5fad14a`
+   corrects the wording of one frictions-register instance, the same reference stands on 1,722
+   lines in 42 tracked files, and the owner decides whether that commit rides. The
+   permission layer refused moving it off the branch, so nothing is pushed until the
+   Coordinator relays his answer. The remote branch stands at `03180b958`.
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
