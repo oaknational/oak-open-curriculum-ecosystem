@@ -1656,3 +1656,10 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
   earlier figure of twenty passages on a topic could not be re-derived; the measured figures
   replaced it in the message, and the earlier one was named as withdrawn. The recursion closes
   here: a third pass would only re-find the label-without-substance loss already named.
+- **A falsifier fired on the pass that wrote it.** The executive entry "Code reviews don't have
+  any power" predicts that commit text stops crediting a cure to a review; this pass's cure
+  commit `afa84e5a1` says "From the review of pull request 1236", written in the same pass that
+  added the entry. The next graduation weighs the entry with this instance.
+- **Claim-before-check, the seat's own correction.** This pass corrected the merge-bot pages'
+  `mint-token --help` claim and wrote `merge-bot help` in its place without running it; that
+  command exits 1, and an independent read of the diff found it. One instance on this pass.

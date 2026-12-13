@@ -85,7 +85,8 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    cured and folded with its authorship named.
 3. **A records pass before the ready-mark.** Once the fold PR is under
    review, a seat's records commit waits for the successor branch cut after
-   the merge: "a push now would move the verdicted tip and restart the round"
+   the merge (with no successor cut, the records go as the ceremony's
+   no-successor passage says): "a push now would move the verdicted tip and restart the round"
    (a Director's ruling, 2026-09-25; one instance). Every finding of the 2026-09-28
    rollover fold's review was a records slip; before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
@@ -149,7 +150,7 @@ Steps 3 to 10 of the ceremony are in one reference file. Read it in full at the 
 
 11. The ceremony doubles as the durability checkpoint at a NON-terminal
     boundary: finish with a loss scan — `git status` clean, no unpushed
-    refs, the successor's draft PR open, field notes and seated block current —
+    refs, the successor's draft PR open (where one is cut), field notes and seated block current —
     with monitors up and the
     seat live. A terminal boundary (seat or session ending) is
     [`checkpoint`](../../../.agent/skills/checkpoint/SKILL-CANONICAL.md)'s moment instead, which this

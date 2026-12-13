@@ -125,7 +125,8 @@ miss, and cannot show effect. End each skill in exactly one of:
   Rewrite each so it stands alone and carries no private detail. Every Practice skill is to have
   evals: for a skill with none, these are its first. A trigger case run in a bare session can
   fail for want of the material its request names: on 2026-12-03, 22 of 61 should-trigger cases
-  loaded nothing in either shape compared, because the session asked for that material first.
+  loaded nothing in either shape compared; the session had asked for that material first,
+  which the seat that read them took as the cause.
   Read what each miss looked like before reporting the count as a verdict on the description.
   Prediction: a trigger count reaches the owner only with its misses read; falsifier: one
   count reported as a verdict on a description and then found to be the workspace's lack.
@@ -138,7 +139,7 @@ Run the evals of each skill the pass changed, and write down what is done about 
 the change, change it again, or restore the earlier text. The change is finished when both exist
 (`validation-strategy.md`, "Evals for Practice skills"). A case written for a change to the text
 runs on the earlier text first: it counts for the change once it has been seen failing there. Run
-it on the model of the session that failed (the manifest records only "the runner default", and
+it on the model of the session that failed (a run given no `--model` records only "the runner default", and
 the model is the cheapest thing to vary when a case does not reproduce). Its prompt neither asks
 for the sorting the failure was about nor leaves out the fact a choice turns on; a search is
 tested only in a workspace too large to list. Score each run against a rule written before the

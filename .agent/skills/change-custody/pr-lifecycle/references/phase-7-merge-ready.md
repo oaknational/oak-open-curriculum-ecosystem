@@ -75,9 +75,11 @@ posted, then fired within the minute — fully auditable). Then:
   leg is still not merge-ready; `BLOCKED`/`UNSTABLE`/`BEHIND` name what
   GitHub sees as unsatisfied. What a `BLOCKED` waits on is read from the
   ruleset's requirements for the changed paths and from the open threads,
-  never inferred: two seats on 2026-12-11 named a dismissed approval and
-  running checks, where the ruleset required neither, and the holds were an
-  open thread and the merge tool's quiet window (1225, 1229). Prediction: a
+  never inferred: on 2026-12-11 a seat told the owner his dismissed approval needed renewing,
+  where the ruleset required no approval for the changed path and GitHub's hold was the open
+  review thread (1225), and a seat gave three causes for 1229's `BLOCKED` without reading any of
+  them from the page. Merge-bot's quiet window is merge-bot's own hold, read from its output,
+  never reported as a cause of `BLOCKED`. Prediction: a
   reported cause of `BLOCKED` names the requirement it was read from;
   falsifier: one reported cause the ruleset does not hold. Every readiness read in this phase — the
   declaration-instant recompute, the "why isn't it merging" diagnosis — queries
@@ -379,11 +381,10 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     With two Implementers the limits are one coordination and one
     in-progress feature/fix PR per estate"). Safety has a lower floor as
     well: "uncommitted work is not safe. We do not consider work safe until
-    it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed
-    branch with no pull request is not safe either, and a branch held back
-    by the limit opens its draft the moment a slot frees. Prediction: no
-    pushed branch waits without a pull request once a slot is free;
-    falsifier: one found at a checkpoint. While the count is full a seat
+    it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed branch with no pull request is not safe either, and a branch held back by the
+    limit stays unpushed until a slot frees, then is pushed with its draft opened at once.
+    Prediction: no pushed branch is found without a pull request; falsifier: one found at a
+    checkpoint. While the count is full a seat
     prepares its next slice as local commits on an unpublished branch, so
     the work is git-durable, and opens no pull request until a slot is free
     (the reading that forbade local commits left 66 applied lessons

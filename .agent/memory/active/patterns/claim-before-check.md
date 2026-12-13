@@ -60,12 +60,12 @@ moment of composition.
   called six criteria "proven" when two had been read that day; a failed eval
   was given a cause the runner never records; a description cited a preview
   as proof though nobody had called the tool there; a count changed three
-  times in a day, each given as settled (2026-12-04, 2026-12-07). Outside
-  readers caught four of six. A record states what was read on the day, marks
+  times in a day, each given as settled (2026-12-04, 2026-12-07). A record states what was read on the day, marks
   the rest as carried forward, and writes an unobserved cause as the seat's
-  reading. Prediction: outside readers stop finding overstatements in a seat's
-  own records; falsifier: one found in a record written with this variant
-  loaded.
+  reading. Prediction: the variant does not lower the rate, since prose cures do not move it (below);
+  it tells an outside reader where to look, so such an overstatement is found at the first
+  outside read; falsifier: one found only after an outside read that was pointed at this
+  variant.
 
 ## Why it survives its own cure
 

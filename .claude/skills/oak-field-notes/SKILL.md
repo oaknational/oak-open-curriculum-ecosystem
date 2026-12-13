@@ -118,10 +118,8 @@ On a primary checkout that several seats share, capture stays immediate
 whichever seat's records commit next stages the file by pathspec, and
 that commit's message names the blocks it carries with their authors,
 the committing seat's own and its peers' alike. Lint the append before a
-push (one unlinted append stopped a fold's push, 2026-09-27). While the
-primary holds `main`, no seat commits there, so an append made there has no
-carrier and stops the next fast-forward: make the append in a lane
-(2026-12-10). Prediction: no fast-forward of the primary stops on an append;
+push (one unlinted append stopped a fold's push, 2026-09-27). While the primary holds `main`, no seat commits there, so an append made there has no
+carrier and stops the next fast-forward: the capture is still made, in a lane (2026-12-10). Prediction: no fast-forward of the primary stops on an append;
 falsifier: one such stop.
 
 ## What to Log
