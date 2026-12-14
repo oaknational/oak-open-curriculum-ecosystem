@@ -44,7 +44,7 @@ SKILL names the protocol shape and points at it):
    sections — _current edit state_, _in-flight reasoning_, _decisions
    made_, _decisions deferred_. The record is a first-class artefact,
    content-addressed by `claim_id`, retained until the claim closes. The
-   directory is gitignored in both estates, so the file stays on the machine
+   directory is gitignored, so the file stays on the machine
    that wrote it: a Director absorbing a closeout homes the record's text on
    the thread record beside its boundary entry (done for three seats'
    handoffs, 2026-09-29; one instance).

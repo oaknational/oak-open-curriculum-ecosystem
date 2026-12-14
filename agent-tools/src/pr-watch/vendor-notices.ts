@@ -12,9 +12,8 @@
  * 2026-10-27T15:01:16Z, each posted seconds after the connector rewrote its
  * summary's Code Review row to Failed (`completion-summary.ts`).
  *
- * This module imports nothing, so both estates carry the same bytes; the
- * whitespace collapse is therefore its own, as `vendor-error-reviews.ts`
- * carries its own.
+ * This module imports nothing, so the whitespace collapse is its own, as
+ * `vendor-error-reviews.ts` carries its own.
  *
  * @packageDocumentation
  */

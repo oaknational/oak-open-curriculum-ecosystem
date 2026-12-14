@@ -1,3 +1,43 @@
+## [1.211.2](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.211.1...v1.211.2) (2026-12-14)
+
+## [1.211.1](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.211.0...v1.211.1) (2026-12-14)
+
+# [1.211.0](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.12...v1.211.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* **agent-tools:** admit passedAdvisories and drop the passed/outcome refusal ([7b257e9](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/7b257e92b1372957fb9a9278c297e6117ea9fd9e))
+* **agent-tools:** admit the vendor's exit 3 for an incomplete conformance run ([2aad0b9](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/2aad0b9a528d565cda51465880afbd0b93cbc810))
+* **agent-tools:** drop two conformance exports nothing imports ([f02be42](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/f02be42586c35dd7887c81ede493114e3ffdef8b))
+* **agent-tools:** fail one-sided pending marks and require group target ([f144f6f](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/f144f6ffa730051946a74bd4e4f2f9d748b49ee8))
+* **agent-tools:** name why the server version read failed ([04006e7](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/04006e7f6a65175d586afa914fb6c5d7277ba9ad))
+* **agent-tools:** redact the oauth client id and tie the argv to the run input ([57a185a](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/57a185a569d1c2494ecb6d2ca3374942af3945cd))
+* **agent-tools:** say a suite runs once per pinned revision in the duplicate refusal ([ebdd073](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ebdd073166c4258406fdf44981f94e71fe4eeb6c))
+* **agent-tools:** stop passing the oauth flag 7.2.0 ignores ([68cc2f1](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/68cc2f1de24fb75d7b23911af262e9a81d19ebe0))
+
+
+### Features
+
+* **agent-tools:** let a baseline expect a failure whose text is not the target's to pin ([ac24d5f](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ac24d5feb28765df90e8eeec47f618243924ca87))
+* **agent-tools:** record the server version a conformance baseline is true of ([d0f1aa6](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/d0f1aa65aa3d300a45033104dd7dfa99150d3585))
+* **agent-tools:** run the oauth conformance suite at both pinned protocol revisions ([fddada8](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/fddada81777c330ea5565049efd1560d1dc450f9))
+* **agent-tools:** run the protocol suite alone in the unattended plan ([80c7dd4](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/80c7dd4d2e20aeb2ea195cf090fc7c38a9b59450))
+* **agent-tools:** run the protocol suite at the latest two MCP revisions ([ababe59](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ababe59e97dc026eeccd5612e87cf5159f861212))
+* **agent-tools:** run unattended oauth conformance with a pre-registered client ([ab9ed68](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/ab9ed6837fbac419b9de1613446b43a15b387b90))
+* **agent-tools:** seed the 2.0.0 conformance baselines from production ([bab4120](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/bab412047f032ff61a5b8bd9f1dee58e6fde9486))
+* **agent-tools:** verdict on mcpjam 7.2.0's outcome, profile, skip reasons and pending checks ([4b0e9ec](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/4b0e9ecc4867946caae0be3e6379b37abfcad988))
+
+## [1.210.12](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.11...v1.210.12) (2026-12-13)
+
+## [1.210.11](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.10...v1.210.11) (2026-12-13)
+
+
+### Bug Fixes
+
+* **practice:** detach before deleting a folded branch with no successor ([afa84e5](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/afa84e5a11933191894ae69df3286d00222811e2))
+* **practice:** keep the checkpoint skill's body within its limit ([05f6c72](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/05f6c7243766baeaca36328aab3a53b00b3fb976))
+
 ## [1.210.10](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.9...v1.210.10) (2026-12-13)
 
 ## [1.210.9](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.210.8...v1.210.9) (2026-12-12)

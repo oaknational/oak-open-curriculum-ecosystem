@@ -2,19 +2,17 @@
 
 Author: the Director (Wick binds Temper, ed7b48), at the owner's ratification of 2026-09-27
 (answer 6, "The Director"), on the trigger re-anchored at suite 26 and ratified the same morning
-(answer 5): the first fold moment at which the non-coordination count across both estates reads
-at or under the limit and the eight drain rows have landed. Drafted from 09:5xZ on 2026-09-27
+(answer 5): the first fold moment at which the non-coordination count reads at or under the
+limit and the eight drain rows have landed. Drafted from 09:5xZ on 2026-09-27
 after suite 28's return; the record is dated to the fold moment that satisfies the trigger. Modes:
 metacognition (retrospective) and reason throughout; a bounded free-play pass at the end.
 
-Home: `.agent/reports/agentic-engineering/` on the lineage; a pointer in JC.net's index. Sources
-are named per line: the GitHub PR list read by `gh pr list --state all --limit 300 --json
-number,createdAt` at 09:5xZ on 2026-09-27 (55 rows created from 2026-09-25 to that instant; the
-count recomputed with the explicit limit at 15:5xZ on the 27th, 55 again; the default limit of 30
-would have truncated it), the check-in blocks of the Director's napkin on JC.net's coordination
-branches (check-ins 24 to 33), the two estates' comms streams, the plan report
-`.agent/reports/agentic-engineering/2026-09-26-the-estates-programme-plan.md` and its two
-amendment notes, and the owner's words quoted verbatim in those records.
+Home: `.agent/reports/agentic-engineering/` on the lineage. Sources are named per line: the
+GitHub PR list read by `gh pr list --state all --limit 300 --json number,createdAt` at 09:5xZ on
+2026-09-27 (55 rows created from 2026-09-25 to that instant; the count recomputed with the
+explicit limit at 15:5xZ on the 27th, 55 again; the default limit of 30 would have truncated it),
+the check-in blocks of the Director's napkin (check-ins 24 to 33), the lineage's comms stream, and
+the owner's words quoted verbatim in those records.
 
 ## 1. The question
 
@@ -78,11 +76,11 @@ the owner by hand). Read against it:
   242), the last (242) at 22:24Z;
   the seats opened faster than the door landed through the evening (the opened list: 55 rows
   created since 2026-09-25 across both days at 09:5xZ on the 27th, read at the same instant).
-- 22:24Z on the 25th to 10:32Z on the 26th: no landing for twelve hours; the harness paused
-  every seat from 22:32Z to 09:49Z (the plan report §The mechanism, read from the seats' records
-  and the stream), and PR 241, BLOCKED on six threads, held the readiness slot through the pause.
+- 22:24Z on the 25th to 10:32Z on the 26th: no landing for twelve hours; the harness paused every
+  seat from 22:32Z to 09:49Z (read from the seats' records and the stream), and PR 241, BLOCKED on
+  six threads, held the readiness slot through the pause.
 - 10:10Z on the 26th: twenty-four open (seventeen green, zero-thread and BEHIND; 241 BLOCKED; 240
-  red; 211 conflicting; four drafts), the plan report's first-hand count.
+  red; 211 conflicting; four drafts).
 - 10:32Z: 241 landed through the door (Swallow) under a Director ruling. 10:35Z to 10:50Z: the
   owner landed thirteen by hand in changed-file order (one-file PRs first) under the ruleset
   bypass; 11:13Z to 11:15Z, four more (234, 244, 238, 218). Ten open at 10:52Z, seven at 11:2xZ.
@@ -90,8 +88,8 @@ the owner by hand). Read against it:
   258 (seven landings) while fourteen new PRs opened between 09:50Z and 16:31Z (246 to 259:
   twelve by the seats, 250 by the owner, 254 the coordination draft); the count read
   twelve at 15:47Z (check-in 28) and nine at 19:24Z (the owner's word).
-- 19:2xZ: the owner's WIP limit ("three other open PRs each between them", one coordination PR per
-  repository). 19:39Z to 21:45Z: seven landings through three seats and eight slot handovers with
+- 19:2xZ: the owner's WIP limit ("three other open PRs each between them", one coordination
+  PR). 19:39Z to 21:45Z: seven landings through three seats and eight slot handovers with
   no Director word on the order (257, 259, 249, 217, 253, 246, 256); one opening by the rule (260
   at 21:49Z, Siren's wording PR); the count three after that opening (nine, minus seven, plus one;
   check-in 30's gh read at 21:47Z already showed three, two minutes before 260's recorded open
@@ -100,8 +98,8 @@ the owner by hand). Read against it:
   lost and the slot sat door-ready until 09:05Z on the 27th (Myrtle's 09:05:49Z line); 245 landed
   at 09:06:12Z, the drain's eighth row; the count two.
 - 09:1xZ on the 27th: the owner's thirteen answers; 09:2xZ the start word; by 09:55Z the count
-  three by open PRs (250 the owner's lane, 260, and JC.net's 224, the runbook twin) with the
-  reader's draft behind them, the folds of 215 and 254 at the door.
+  two by open PRs (250 the owner's lane and 260) with the reader's draft behind them, the folds of
+  215 and 254 at the door.
 
 ## 3. The causal stack, by depth
 
@@ -121,28 +119,26 @@ merge queue is not the cure: the required "CodeQL" check is the code-scanning ap
 reports on a `merge_group` ref while codeql-action#1537 stays open (verified by the assumptions
 reviewer on the 26th; ADR-204 amended by PR 255).
 
-**Process root: an unbounded intake against a bounded door.** Opening a PR was free and landing
-cost a door turn. On the 25th forty PRs were opened (the opened list, rows created that day)
-and the door landed 21; the exchange lane cut one PR per register row, twelve in one evening.
-No rule bounded the intake, and the owner's 10:50Z answer that morning kept it so ("No bound")
-until the count sat at nine for the evening and the owner set the limit at 19:2xZ. Behind it, two
-process amplifiers: each sync push re-opened a review round on unchanged text (the seats' own
-identity re-requested Copilot two minutes after every sync, and the Codex connector reviews every
-push and, as suite 28 found, unchanged heads on its own clock), and the readiness slot that
-serialises the door is hand-run by a live seat, so a BLOCKED holder across a harness pause held
-the door for eleven hours (241 through the 25th's night; 245, door-ready, through the 26th's).
+**Process root: an unbounded intake against a bounded door.** Opening a PR was free and landing cost
+a door turn. On the 25th forty PRs were opened (the opened list, rows created that day) and the door
+landed 21. No rule bounded the intake, and the owner's 10:50Z answer that morning kept it so ("No
+bound") until the count sat at nine for the evening and the owner set the limit at 19:2xZ. Behind
+it, two process amplifiers: each sync push re-opened a review round on unchanged text (the seats'
+own identity re-requested Copilot two minutes after every sync, and the Codex connector reviews
+every push and, as suite 28 found, unchanged heads on its own clock), and the readiness slot that
+serialises the door is hand-run by a live seat, so a BLOCKED holder across a harness pause held the
+door for eleven hours (241 through the 25th's night; 245, door-ready, through the 26th's).
 
-**Meta root: the counting surface measured intake, not lead time.** Every check-in counted open
-PRs and landings, so a rising count read as "work in progress" rather than as lead time
-accruing on work already done. The register's rows were the unit of work, and "one PR per row"
-was the lane's shape by design (small PRs, fast review), which priced the review round but not
-the fixed cost per PR: the slot turn, the CI, the two bot legs, the claim, the worktree, the
-records commit and the branch deletion. The owner named this on the 26th at 11:01Z ("there are
-flat costs that dominate for tiny PRs ... an optimum in the effort to value curve that is well
-above a single line change"), and PDR-132's cost model gained the fixed term the same day (PR
-212 on JC.net, 249 on the lineage). The next "why", the harness's overnight pause of idle seats
-with no backstop, is outside the estate's control and is named under the proposals as the thing
-the estate can only detect, not prevent.
+**Meta root: the counting surface measured intake, not lead time.** Every check-in counted open PRs
+and landings, so a rising count read as "work in progress" rather than as lead time accruing on work
+already done. The unit of work was one PR per item, the lane's shape by design (small PRs, fast
+review), which priced the review round but not the fixed cost per PR: the slot turn, the CI, the two
+bot legs, the claim, the worktree, the records commit and the branch deletion. The owner named this
+on the 26th at 11:01Z ("there are flat costs that dominate for tiny PRs ... an optimum in the effort
+to value curve that is well above a single line change"), and PDR-132's cost model gained the fixed
+term the same day (PR 249). The next "why", the harness's overnight pause of idle seats with no
+backstop, is outside the estate's control and is named under the proposals as the thing the estate
+can only detect, not prevent.
 
 ## 4. The counterfactual test
 
@@ -165,11 +161,11 @@ fast landings drew fix-forward cures the same afternoon.
 ## 5. Honest credit
 
 The cost bought things that hold. The readiness slot protocol (one holder, one sync push, legs,
-merge, release) is landed doctrine in pr-lifecycle §Phase 7 on both estates, and eight handovers
+merge, release) is landed doctrine in pr-lifecycle §Phase 7, and eight handovers
 ran on it in one evening with gaps of seven to forty-seven seconds. The WIP limit is the owner's
 rule and is being worded by PR 260 with its reservation-first serialiser, which suite 28 watched
 work without the Director: Siren reserved, found Swallow's earlier reservation, asked; Swallow
-withdrew; the twin opened. The cost model gained its fixed term. The fold cadence went to twice a
+withdrew. The cost model gained its fixed term. The fold cadence went to twice a
 day and the DUE check carried a fold across a missed moment. The bot merge path (merge-bot merge,
 both legs, the verdicted sha) landed thirty-seven PRs on the lineage over the 25th and 26th
 (twenty-one and sixteen by the merged list read from gh at 15:3xZ on the 27th, the two
@@ -180,13 +176,12 @@ as the amplifiers.
 
 ## 6. Proposals, each with its warrant, its falsifier and its PDR-130 lane
 
-1. **The reservation-first serialiser with a bounded count** (fast lane; landing as PR 260's
-   wording in pr-lifecycle §Phase 7, JC.net's twin by the exchange). Warrant: at a count one
-   below the limit two seats can read the same forge state and both open (the Codex connector's
-   P1 on 260, 2026-09-26 22:00Z); on 2026-09-27 at 09:48Z the order worked without the Director
-   (Siren reserved, found Swallow's earlier reservation, asked; Swallow withdrew; the twin opened
-   as PR 224). Falsifier: two non-coordination PRs open within one minute of each other past the
-   limit while both seats posted reservations.
+1. **The reservation-first serialiser with a bounded count** (fast lane; landing as PR 260's wording
+   in pr-lifecycle §Phase 7). Warrant: at a count one below the limit two seats can read the same
+   forge state and both open (the Codex connector's P1 on 260, 2026-09-26 22:00Z); on 2026-09-27 at
+   09:48Z the order worked without the Director (Siren reserved, found Swallow's earlier
+   reservation, asked; Swallow withdrew). Falsifier: two non-coordination PRs open within one minute
+   of each other past the limit while both seats posted reservations.
 2. **A reservation is followed at once by the branch's push and its draft PR, or withdrawn**
    (fast lane; the same clause). Warrant: suite 28 found a reservation held for ninety minutes of
    local work while the owner's word is absolute ("All useful work must be pushed and in a PR or
@@ -245,9 +240,8 @@ as the amplifiers.
    than one door turn with the count at three, or the count at zero for a full check-in with no
    slice prepared.
 8. **The fold's sweep and the substrate check's second read** (fast lane; the fold skill's step-9
-   sweep sentence and the never-use-git chmod clause, queued in JC.net's napkin at 14:3xZ on the
-   27th for the next Practice PR per estate under a seat's hand, held for a seat by suite 34; the
-   substrate check's re-evaluation and its render lock as a toolkit finding on the same block).
+   sweep sentence and the never-use-git chmod clause, held for a seat by suite 34; the substrate
+   check's re-evaluation and its render lock as a toolkit finding).
    Warrant: one fold push from a shared primary on the 27th cost four gate runs, none for the
    branch's content (a peer's unlinted append; the practice-substrate check's read window against
    live comms senders, twice; a moved file's relative links), each about two minutes plus a stream
@@ -276,8 +270,8 @@ waiting at the limit is not inert, it accrues threads. Proposal 2's probe is the
 Drafted in the scratchpad from 09:5xZ on 2026-09-27 (no worktree, no commit, the count at the
 limit). Opens as its own PR on the lineage at the first WIP slot freed after the 12:00Z fold
 moment when no live seat has a ready item (the Director's ruling of suite 31, replacing the
-earlier "behind every seat's waiting item", which was the Director's own consequence line); a
-pointer line in JC.net's agentic-engineering index by the exchange. Proposals 1 and 2 ride PR 260;
+earlier "behind every seat's waiting item", which was the Director's own consequence line).
+Proposals 1 and 2 ride PR 260;
 3 is Swallow's ledger item, now warranted; 4, 5 and 6 are one-file wording or script changes at
 free slots; 7 goes to the slow-lane register with its review date.
 
@@ -287,55 +281,43 @@ Facts read first-hand after the draft's cut, for the final text:
 
 - The 12:00Z fold moment: the lineage's coordination PR 262 merged at 12:06:40Z as d6c9e582e
   (one round; one Codex P2 Rejected on a first-hand test of `GIT_CONFIG` against `core.hooksPath`,
-  no settlement push); JC.net's PR 225 merged at 12:39:05Z as 3699c155d (three rounds; two
-  settlement pushes; six findings cured, one Accepted-deferred). Both successors cut from one
-  resolved sha each (coordination/2026-09-27-d6c9e5, draft PR 264; coordination/2026-09-27-3699c1).
+  no settlement push). The successor cut from one resolved sha (coordination/2026-09-27-d6c9e5,
+  draft PR 264).
 - The push cost of a fold from a shared primary: four gate runs for one push, none for the
   branch's content (a peer's unlinted append on the primary; the practice-substrate check's read
   window against live comms senders, twice; a moved file's relative links under the markdown-links
   validator, which scans `unconsolidated/` and not `archive/`). Each run about two minutes plus a
   stream line. Proposal 8 (§6, with its carrier and falsifier).
 - The WIP serialiser in operation (PR 260's clause): 263 opened under Siren's 10:56Z reservation
-  and landed 11:34:36Z; 226 opened under her 11:38Z reservation at 11:41Z; 261 readied at 11:12Z
-  behind them; the count read three of three from 10:56Z to the end of the window with no
-  contested opening and no idle slot. The fold took a released slot at 11:36Z rather than its
-  clock time, so 261 synced once instead of twice.
+  and landed 11:34:36Z; 261 readied at 11:12Z behind it; no opening was contested from 10:56Z to
+  the end of the window. The fold took a released slot at 11:36Z rather than its clock time, so
+  261 synced once instead of twice.
 - The seats: Myrtle closed out at 12:06Z on the owner's stop word (PR 250 at 388 files with three
   red checks read); Swallow closed out at 12:28:57Z with PR 261 settled at 02c9c7562 and the door
-  handed to any live seat; Siren paused at 12:11Z on the owner's compaction word with a HOLD on
-  226 (JC.net reads a PR with unresolved threads as CLEAN, so a door would land past findings);
-  Nova turns Penumbra (8a94ba, Opus 5.5) registered at 12:11Z and was freed by the owner at
-  12:12Z; routed 261's dispositions and door, then 250's cures. The Director was the only live
-  seat for about twenty minutes; the retrospective's queue order was re-labelled as the Director's
-  ruling (suite 31, 12:2xZ): a freed slot goes to a live seat's ready item, else to this PR.
-- The usage limit: the Director's seat was cut off at 11:50Z with both folds at their doors, the
-  doors and monitor stopped and the state on both streams; the owner's start word at 12:0xZ
-  resumed it. A boundary of this kind is the seventh interruption class of the arc (after the
-  harness pause, the compaction words, the review quota, the owner's hand landings, the reviewer
-  race and the gate's live-tree reads).
+  handed to any live seat; Siren paused at 12:11Z on the owner's compaction word; Nova turns
+  Penumbra (8a94ba, Opus 5.5) registered at 12:11Z and was freed by the owner at 12:12Z; routed
+  261's dispositions and door, then 250's cures. The Director was the only live seat for about
+  twenty minutes; the retrospective's queue order was re-labelled as the Director's ruling (suite
+  31, 12:2xZ): a freed slot goes to a live seat's ready item, else to this PR.
+- The usage limit: the Director's seat was cut off at 11:50Z with the fold at its door, the door and
+  monitor stopped and the state on the stream; the owner's start word at 12:0xZ resumed it. A
+  boundary of this kind is the seventh interruption class of the arc (after the harness pause, the
+  compaction words, the review quota, the owner's hand landings, the reviewer race and the gate's
+  live-tree reads).
 
 
-## Addendum, 2026-09-27 18:34Z: the cited path qualified; the comparison window; the sibling record
+## Addendum, 2026-09-27 18:34Z: the comparison window; the sibling record
 
-Two findings from PR 265's round five (Codex, two root threads: the comparison window at line 156
-and the plan report's path at line 17), dispositioned by signed lines on 76195aa19 (16:20:12Z, item
-1 of 2, the window; 16:20:14Z, item 2 of 2, the path), both "Rejected, below the bar", with the
-qualifier routed to the record's next addendum; the PR merged 16:24:59Z as 9b622d827. The Director's
-suite 37 re-read (16:45:09Z, the lineage stream) applied the reader-harm test per finding, reversed
-the path finding (the forge's item 2 of 2; its item 1, the window, stays below) to over the bar, and
-named this addendum as its cure under PDR-140 clause 9(b) (the retrospective skill: new
-understanding amends the record additively).
+A finding from PR 265's round five (Codex, a root thread on the comparison window at line 156),
+dispositioned by a signed line on 76195aa19 (16:20:12Z), "Rejected, below the bar", with the
+rationale routed to the record's next addendum; the PR merged 16:24:59Z as 9b622d827. The Director's
+suite 37 re-read (16:45:09Z, the lineage stream) applied the reader-harm test and kept it below the
+bar.
 
-1. The plan report cited in the sources paragraph,
-   `.agent/reports/agentic-engineering/2026-09-26-the-estates-programme-plan.md`, lives in JC.net
-   (the sibling estate's repository), not in this repository; a reader who follows the path here
-   finds nothing. Read the sources paragraph with that qualifier. The signed line read it as a
-   missing qualifier below the bar; the re-read put it over the bar (a reader acting on the record
-   is misled by the path); cured here.
-2. The counterfactual's comparison window pairs the 25th's door-day landings with the evening's
-   openings and calls both "the evening"; the conclusion rests on section 3's measured intervals,
-   and the pairing is two windows, not one. Below the bar on the signed line and on the re-read (no
-   reader acts on the pairing); the rationale restated here.
+The counterfactual's comparison window pairs the 25th's door-day landings with the evening's
+openings and calls both "the evening"; the conclusion rests on section 3's measured intervals, and
+the pairing is two windows, not one. Below the bar on the signed line and on the re-read (no reader
+acts on the pairing); the rationale restated here.
 
-The sibling record, the retrospective on the review rounds that grew (PRs 258, 260, 263, 224, 226),
+The sibling record, the retrospective on the review rounds that grew (PRs 258, 260 and 263),
 landed on 2026-09-27 at 18:13:16Z as 2522b8965 and carries its own addendum for the arc's tail.

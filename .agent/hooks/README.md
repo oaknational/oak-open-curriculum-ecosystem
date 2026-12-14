@@ -42,7 +42,7 @@ narrow.
 - `preCommit` — documented policy only; quality-gate reminders already
   live in the workflow and review surfaces
 
-**Activation order** (learned 2026-09-12, at the transplant): land
+**Activation order** (learned 2026-09-12): land
 `.agent/hooks/policy.json` first, make sure `agent-tools/dist` is built
 (the `postinstall` bootstrap does it), and only then wire `hooks` into
 `.claude/settings.json`. The guard fails closed and reloads the moment the
@@ -409,17 +409,11 @@ decides. It records the harness's compaction contract (what Claude Code sends a
   every wrapper entry does; [Quoted wrapper paths](#quoted-wrapper-paths)
   gives the reasons and the residual caveat. Here, an exit 2 would block the
   compaction.
-- **Departures from the concept note.** The observer came from a concept
-  note from the second estate's Practice, and departs from it in three ways.
-  It runs from the built `dist`, like the `PreToolUse` dispatcher, not from
-  TypeScript source. It writes to its own subdirectory,
-  `.claude/logs/pre-compact-observe/`, not to a file directly under
-  `.claude/logs/`. And its smoke drops the note's unparseable-stdin case,
-  because the parse result is feature behaviour, proven in
-  `agent-tools/src/claude/pre-compact-observe/payload.unit.test.ts`.
 - **Proof.** `agent-tools/smoke-tests/pre-compact-observe.smoke.ts` runs the
   registered command through `/bin/sh -c`, as the harness does, against a
-  throwaway project whose name holds a space, under plain Node.
+  throwaway project whose name holds a space, under plain Node. The parse of
+  the payload is feature behaviour, proven in
+  `agent-tools/src/claude/pre-compact-observe/payload.unit.test.ts`.
 - **Retirement.** Its `systemMessage` shows on every compaction it answers,
   so it retires when a `PreCompact` gate replaces it.
 

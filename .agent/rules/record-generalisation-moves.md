@@ -14,8 +14,8 @@ globs:
 
 # Record Generalisation Moves
 
-Owner direction (2026-09-13, verbatim; given in a transplanted estate, so "OCE" names the
-lineage): "where we take action to make an element of the Practice more general, more
+Owner direction (2026-09-13, verbatim; "OCE" in it names the lineage): "where we take action
+to make an element of the Practice more general, more
 portable, make a note, that will be important in future work when we 1. send these
 improvements back to OCE 2. update our Practice with the enhancements from OCE 3. transplant
 the Practice to more repos 4. In a later and separate thread, not necessarily in this repo,

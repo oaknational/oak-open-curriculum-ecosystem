@@ -91,32 +91,6 @@ peerDependencyRules:
     '@typescript-eslint/utils@8.56>typescript': '6'
     openapi-typescript@7.13>typescript: '6'
 overrides:
-  # Security floor, added 2026-08-11 (MCP-549 wave): three HIGH undici
-  # WebSocket-client advisories — invalid server_max_window_bits unhandled
-  # exception and permessage-deflate unbounded memory (both patched in
-  # 6.24.0), fragment-count DoS (patched in 6.27.0) — with NO patched 5.x
-  # release. The @ai-sdk provider fleet reaches undici ^5.29.0 through
-  # @ai-sdk/provider-utils 3.x/4.x under @mcpjam/sdk (dev-only MCP
-  # debugging instrument; the resolution entered with @mcpjam/cli 3.19.0
-  # in this wave). Demonstrated necessity: no version move escapes —
-  # cli 3.15.2→3.20.0 and sdk 2.3.0→3.0.0 all pin the provider fleet on
-  # provider-utils 3.x, and provider-utils 3.0.31 AND 4.0.42 both declare
-  # undici ^5.29.0 (provider-utils 5.x rides undici ^7.28.0, but the
-  # fleet declares ^3 and does not admit it). Parent-scoped so ONLY the
-  # provider-utils consumers cross to 6.x — the @actions and @elastic
-  # chains keep their own already-patched lines — and bounded <7 at the
-  # nearest patched major. The cross beyond the declared ^5 is verified
-  # by booting the mcpjam instrument on the new resolution (MCP-381
-  # prior art: a forced version in this chain broke that boot). Remove
-  # when the @ai-sdk provider fleet reaches provider-utils >=5.
-  # Parent-qualified per consumed line (provider-utils 3.x and 4.x both
-  # declare undici ^5.29.0): an unqualified parent selector would bind
-  # EVERY provider-utils generation — including a future v5, whose
-  # patched undici ^7.28.0 the <7 bound would force DOWN to 6.x
-  # mid-transition. Qualified floors leave a v5 arrival untouched.
-  # Raised 2026-11-02: further undici 6.x advisories are patched in 6.29.1.
-  '@ai-sdk/provider-utils@3>undici': '>=6.29.1 <7'
-  '@ai-sdk/provider-utils@4>undici': '>=6.29.1 <7'
   # Security floors, added 2026-11-02: undici advisories patched per line in
   # 6.29.1 and 7.30.1. Version-scoped so each consumed line moves within
   # its own major (6.x: @actions/http-client, @digitalbazaar/http-client,
@@ -257,10 +231,9 @@ overrides:
   # the next major arrives reviewed. Remove when every dependent declares
   # >=15.0.3.
   markdown-it: '>=15.0.3 <16'
-  # Security floors, added 2026-11-02: MCP server and client 2.x advisories
-  # patched in 2.3.0, via @mcpjam/cli, @mcpjam/sdk and @posthog/mcp. Bounded
-  # below 3. Remove when those dependents declare >=2.3.0.
-  '@modelcontextprotocol/client': '>=2.3.0 <3'
+  # Security floor, added 2026-11-02: MCP server 2.x advisories patched in
+  # 2.3.0, via @posthog/mcp, which declares >=2.0.0. Bounded below 3. Remove
+  # when @posthog/mcp declares >=2.3.0.
   '@modelcontextprotocol/server': '>=2.3.0 <3'
   # Security floor, added 2026-08-11 (MCP-549): infinite loop on a zero-size
   # generator (high; patched in 3.3.17 on the 3.x line). Reached via postcss

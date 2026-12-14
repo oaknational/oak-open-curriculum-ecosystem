@@ -2,9 +2,9 @@
  * Pure aggregation of one session transcript into the arc's cost measures.
  *
  * @remarks
- * The measures exist because an arc's cost was reconstructed by hand at the
- * second estate's transplant retrospective (2026-09-15) and three counting
- * errors were made on the way; each is closed here by a rule applied once:
+ * The measures exist because an arc's cost was reconstructed by hand at a
+ * retrospective (2026-09-15) and three counting errors were made on the way;
+ * each is closed here by a rule applied once:
  *
  * - **Model calls and tokens are counted per API message id.** One response is
  *   recorded across several entries repeating the same `usage` block, so

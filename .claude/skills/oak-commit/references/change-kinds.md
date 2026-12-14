@@ -23,8 +23,7 @@ form now also works (its script anchors at the repo root and pins the
 prefix; the 2026-07-02 wrong-cwd failure is cured at the script). Any edit to
 a canonical skill needs a render, since the rendered adapters carry the
 description, the path and the body: run `pnpm skills:generate` then
-`pnpm skills:check` before the commit (a description change that skipped the
-render failed the push in the sibling estate, 2026-10-02).
+`pnpm skills:check` before the commit.
 
 5. **Surface any repo-specific extra hooks** flagged by `.husky/commit-msg`. In
    this repo at the time of writing, `pnpm agent-tools:prevent-accidental-major-version`

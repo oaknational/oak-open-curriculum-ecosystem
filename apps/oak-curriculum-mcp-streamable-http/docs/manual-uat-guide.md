@@ -63,11 +63,11 @@ visual review of the widget surface. To call **without** a host, see
 [Appendix B: calling with curl](#appendix-b-calling-with-curl).
 
 **Programmatic validation (MCPJam CLI).** Beyond the GUI host, the MCPJam CLI
-(`pnpm dlx @mcpjam/cli@latest …`; install and `login` per the repo README's
-Prerequisites section) drives this runbook from the terminal or CI:
+(`pnpm exec mcpjam …`, installed by `pnpm install`; sign-in per the
+[setup guide](../../../docs/engineering/setup.md)) drives this runbook from the terminal or CI:
 `protocol conformance` (MCP-spec conformance), `apps conformance` / `apps render`
-(MCP Apps / widget — §13), and `eval` (hosted, cross-LLM tool-behaviour evals —
-needs `mcpjam login`). It exposes the full response envelope, so the dual-shape
+(MCP Apps / widget — §13), and `cloud eval` (hosted, cross-LLM tool-behaviour evals —
+needs `mcpjam cloud login`). It exposes the full response envelope, so the dual-shape
 `content[1]` block is directly checkable — which a `structuredContent`-only
 host cannot show (prompt enumeration returns none: the app serves zero
 prompts, §11). Caveats: `apps conformance`

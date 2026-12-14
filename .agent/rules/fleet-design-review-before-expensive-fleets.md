@@ -136,9 +136,7 @@ the harness version in the launch record.
 
 A fan-out of workers that change files takes one brief, disjoint paths, no
 wiring edits by workers, a hand-back as a table, and a time box. The shape
-worked twice
-(`.agent/reports/agentic-engineering/2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`,
-proposal 5).
+worked on two fan-outs.
 
 ## The review's first question is the warrant, never the instrument
 

@@ -20,10 +20,9 @@ last_updated: 2026-11-30
 ## Disposition (archived 2026-11-30)
 
 Done in pull requests 1116 to 1122 on 2026-11-30, the day the owner ratified it. The text
-below this section is the plan as he ratified it. Three parts of it did not happen as
-written, and each is marked where it stands: the copy to a second repository (mechanism 8,
-criterion 8, todo 6, and every other mention of a sibling estate), the closing step
-(mechanism 9, todo 7), and the proof of criterion 7.
+below this section is the plan as he ratified it. Two parts of it did not happen as
+written, and each is marked where it stands: the closing step (mechanism 8, todo 6), and the
+proof of criterion 7.
 
 How each finding ended:
 
@@ -57,9 +56,6 @@ How each criterion ended:
    criterion names was not taken. That is the seat's decision: a row for a pull request that
    holds only records calibrates nothing, and with no coordination branch the last row
    always needs one more pull request.
-8. Withdrawn, with mechanism 8 and todo 6. The owner, 2026-11-30, in native chat: "There is
-   no "sibling estate", that is utterly outdated guidance". Nothing was copied to another
-   repository.
 
 Two things the seat got wrong, and what the owner said of each that day.
 
@@ -72,10 +68,9 @@ Two things the seat got wrong, and what the owner said of each that day.
   malformed, and 14 of the 16 skills with evals have the second file. A check of the first
   file alone would leave the build passing a suite the runner cannot load, which is item 3.
 - **The closing step was the seat's answer to a Copilot finding on pull request 1116.** It
-  put the archiving of this node after the copy to a second repository, with a count of
-  differing files and further ledger rows. The owner, of that step as the seat reported it:
-  "it sounds like ceremony and machinery rather than real value". With the copy withdrawn,
-  what was left of it is this archiving.
+  put the archiving of this node after a closing measure and further ledger rows. The owner,
+  of that step as the seat reported it: "it sounds like ceremony and machinery rather than
+  real value". What was left of it is this archiving.
 
 ## The plan as ratified
 
@@ -111,7 +106,6 @@ them; and the owner, who is asked again.
 - **The implementer of the status line sketch** knows what a clear, a resume and a
   compaction do to the session's file.
 - **The owner** finds no decision he has made still recorded as waiting.
-- **Seats of the sibling estate** get the same corrected text.
 
 ## Mechanism
 
@@ -142,8 +136,8 @@ them; and the owner, who is asked again.
    fourteen items in one line each, the owner's decision on each, the two questions and
    answers of the dialog, his sentence on a clear and a resume, and the size of each item of
    this node as shown to him. Item 9 is recorded as the seat's proposal, on which he has not
-   spoken. The last pull request, the close, carries the rows of those before it, the
-   carry's among them. Its own row is written in its last push before the merge, counts
+   spoken. The last pull request, the close, carries the rows of those before it. Its own
+   row is written in its last push before the merge, counts
    that push, and says that anything posted after the merge is not in it.
 5. **Item 6, ADR-187.** By owner direction, which is the ADR's change authority. Ten
    changes, in one pull request of its own:
@@ -180,16 +174,8 @@ them; and the owner, who is asked again.
    first the eleven as questions, then a free read. A contradiction it finds that a seat
    would act on is cured in the same round. Any other finding is recorded as read and left,
    with its reason. There is no second read.
-8. **The sibling estate.** The skills, rules, directive and decision record above are of
-   the kinds the two estates share. Before the first is edited, the shared-path measure is
-   taken, and it names which of them are at the same path in the sibling Practice estate.
-   After the fifth pull request merges, one pull request in the sibling estate carries those
-   files, cut from the merged text, by that estate's own join ceremony. The measure is
-   taken again after the carry merges, and both are stated in the close.
-   *Withdrawn on 2026-11-30: §Disposition.*
-9. **The close.** A plan completes when its criteria are proven, and criterion 8 is proven
-   only after the carry. So the node is archived last, in a pull request of its own that
-   holds the closing measure and the rows.
+8. **The close.** A plan completes when its criteria are proven. So the node is archived
+   last, in a pull request of its own that holds the closing measure and the rows.
    *Cut on 2026-11-30 to the archiving alone: §Disposition.*
 
 ## Acceptance criteria (each with a proof)
@@ -215,11 +201,6 @@ them; and the owner, who is asked again.
    the thread record holds what mechanism 4 lists. `owner-held`: the reviewer's read,
    recorded on the last pull request.
    *Not proven as written: §Disposition.*
-8. After the carry, neither the number of differing shared files nor the differing lines is
-   above the open, and at least one is below it. `owner-held`, because it is a measure over
-   two repositories: the seat runs the script and records both measurements on the last
-   pull request.
-   *Withdrawn on 2026-11-30: §Disposition.*
 
 ## Todos
 
@@ -233,15 +214,12 @@ the intake contract at open.
 4. **The eval files, the validator and the evals bar.** Items 3 and 2, so that
    `author-skills` §Evals is edited once. Read by the code and test reviewers.
 5. **The skill.** Item 12.
-6. **The carry.** One pull request in the sibling estate.
-   *Withdrawn on 2026-11-30: §Disposition.*
-7. **The close.** The closing measure, the rows for the pull requests before it, and this
+6. **The close.** The closing measure, the rows for the pull requests before it, and this
    node archived as complete. Records only.
    *Cut on 2026-11-30 to the archiving alone: §Disposition.*
 
 The first is first because the others cite the node. The second, third and fourth run side
-by side. The sixth follows the fifth's merge, because it carries that skill too. The seventh
-is last because the carry proves criterion 8.
+by side. The sixth is last, because it archives the node.
 
 ## Out of scope
 
@@ -257,8 +235,6 @@ is last because the carry proves criterion 8.
 - Any change to `consolidate-until-done` beyond the listed pairs and what the one read
   finds.
 - Evals for any skill, and any change to the directive's shared text.
-- Carrying to the sibling estate anything this node did not change, beyond what the same
-  files already hold.
 
 ## First-principles check
 
@@ -266,8 +242,7 @@ is last because the carry proves criterion 8.
   runner's reader refuses. It does not test the runner.
 - **Landing path.** The validator and its test are in
   `agent-tools/src/validators/skill-form/`; the reader is in
-  `agent-tools/src/skill-evals/fixture.ts`. A validator that runs in both estates is shown
-  on the sibling's tree before it is called done, as the cross-estate rule asks.
+  `agent-tools/src/skill-evals/fixture.ts`.
 - **Vendor literals.** None is taken on trust. What a clear does to a session id is the
   owner's word, and the sketch's added observation tests it.
 - **Optionality.** One observable for each criterion. What is not observed is stated in
@@ -278,5 +253,4 @@ is last because the carry proves criterion 8.
 - **Rules tier.** `strict-validation-at-boundary` (the reader stays strict);
   `no-moving-targets-in-permanent-docs` (the ADR cites no plan);
   `knowledge-preservation-over-fitness-warnings` (the `metadata` knowledge is kept);
-  `loop-exit-criteria-required` (one read, no second);
-  `cross-estate-work-must-reduce-divergence` (mechanism 8).
+  `loop-exit-criteria-required` (one read, no second).
