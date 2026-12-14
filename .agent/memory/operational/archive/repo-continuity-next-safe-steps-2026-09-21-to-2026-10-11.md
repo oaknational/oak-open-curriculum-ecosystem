@@ -87,7 +87,6 @@ census are routed by the Director as slots free; none opens while a pull request
 pending.
 
 STATE, 2026-10-02T11:1xZ (Crucible binds Slag, 7b999c, the Director seat): the pickup block below
-STATE, 2026-10-02T11:1xZ (Crucible binds Slag, 7b999c, the Director seat): the pickup block below
 stands, with these changes. PDR-143 records the extraction's direction (§Current State); until the
 entity exists PDR-142 governs, and nothing is delayed or avoided because of the future extraction
 (the owner's ratified word in PDR-142). The owner's limit of 2026-10-02, verbatim: "work is not safe
