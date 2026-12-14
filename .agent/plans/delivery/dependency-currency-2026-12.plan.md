@@ -155,13 +155,15 @@ Then the ticket is updated, and the pull request for the held set is opened last
   workspace's `posthog-node` are unchanged. A full build on `tsup` 9 writes 4,463 files
   under `dist`, byte-identical to the build on `tsup` 8 but for two reports that carry a
   timestamp.
-- **Three majors listed for this step are not taken, and go on the ticket.**
+- **Two majors listed for this step are not taken, and go on the ticket.**
   `semantic-release` 26 requires Node 26.13 or later, which excludes Node 24, and depends
-  on beta versions of its own plugins. `@mcpjam/cli` 7 is the instrument of the MCP
-  conformance tool, whose baselines record the version they were true of (3.15.2); four
-  majors on it is a re-baseline, and it adds a second `posthog-node` and new majors of the
-  AI SDK packages. `@sentry/cli` 4 is the source-map uploader of the Sentry build path and
-  moves with the held set.
+  on beta versions of its own plugins. `@sentry/cli` 4 is the source-map uploader of the
+  Sentry build path and moves with the held set.
+- **`@mcpjam/cli` moves to its latest release in its own pull request.** It is a dev
+  dependency run as the installed tool, kept at latest (the owner, 2026-11-16). It is the
+  instrument of the MCP conformance tool, whose baselines record the version they were
+  true of (3.15.2), so the move carries an attended re-seed of those baselines. That
+  pull request is 1238; its baselines record MCPJam 7.2.0 and server 1.210.12.
 - **The Vite family, in range by name:** `vite` 8.3.8 to 8.4.1, `vitest` and
   `@vitest/coverage-v8` 5.1.1 to 5.1.2, `@vitejs/plugin-react` 6.3.0 to 6.3.1, with
   `rolldown` 1.2.19 to 1.3.4 beneath them. The widget's built `oak-banner.html` differs on
@@ -191,8 +193,8 @@ Then the ticket is updated, and the pull request for the held set is opened last
   page: `typescript`, `@types/node`, `@opentelemetry/api`, the `typescript-eslint` family,
   `eslint-plugin-sonarjs`, `knip`. On the ticket: `@sentry/node`, `@sentry/esbuild-plugin`,
   `@sentry/cli`, `posthog-node` 6, `@posthog/mcp` 1, `@clerk/mcp-tools` 1,
-  `@modelcontextprotocol/ext-apps` 2, `dotenv` 18, `cross-spawn` 8, `semantic-release` 26,
-  `@mcpjam/cli` 7. For the second pull request: `@clerk/backend`, `@clerk/express`,
+  `@modelcontextprotocol/ext-apps` 2, `dotenv` 18, `cross-spawn` 8, `semantic-release` 26.
+  In its own pull request: `@mcpjam/cli` 7. For the second pull request: `@clerk/backend`, `@clerk/express`,
   `@vercel/functions`. Exact pins that a range update does not move, left as they are and
   added to the ticket: `next` and `@next/eslint-plugin-next` 16.4.6 (16.5.0 exists) in the
   two demos and the lint package, and the `pnpm` package-manager pin 12.17.0 (12.26.0

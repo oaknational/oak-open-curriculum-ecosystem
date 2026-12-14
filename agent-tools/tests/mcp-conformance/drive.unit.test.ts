@@ -8,7 +8,7 @@ import {
   runDrive,
   type DriveIo,
 } from '../../src/mcp-conformance/drive.js';
-import { type McpjamSpawnResult } from '../../src/mcp-conformance/runner.js';
+import { type McpjamSpawnResult } from '../../src/mcp-conformance/io-port.js';
 import { loadFixtureRaw } from './test-helpers/fixture-loader.js';
 
 // Stub-observed vendor outputs (2026-07-28): tools list --format json and

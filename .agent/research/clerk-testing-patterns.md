@@ -91,86 +91,9 @@ This keeps E2E realistic without redoing OAuth each time.
 
 ---
 
-## 3) API/integration tests (no browser): get a **valid session token** via Backend API
+## 3) API/integration tests (no browser): the MCP endpoint takes an OAuth access token
 
-For automation that needs a _real_ session (server-side calls to your app), follow Clerk’s test-only Backend API flow:
-
-1. **Create a test user** (Backend API)
-2. **Create a session** for that user (Backend API; test/dev instances)
-3. **Create a session token** (short-lived, ~60s)
-4. Call your protected endpoints with `Authorization: Bearer <session_token>`
-
-> Because tokens are short-lived, fetch one **per test** or refresh on an interval.
-
-**Example (Node test helper):**
-
-```ts
-// test/utils/clerkSession.ts
-import fetch from 'node-fetch';
-
-const CLERK_API = process.env.CLERK_API_URL ?? 'https://api.clerk.com';
-const SECRET = process.env.CLERK_SECRET_KEY!;
-
-export async function getSessionTokenFor(email: string) {
-  // 1) Ensure user exists (idempotent)
-  let userId = await findUserIdByEmail(email);
-  if (!userId) userId = await createUser(email);
-
-  // 2) Create session
-  const session = await req(`/v1/sessions`, {
-    method: 'POST',
-    body: { user_id: userId },
-  });
-
-  // 3) Create short-lived session token (~60s)
-  const token = await req(`/v1/sessions/${session.id}/tokens`, { method: 'POST' });
-  return token.token; // use as Bearer below
-
-  async function req(path: string, init: any) {
-    const res = await fetch(`${CLERK_API}${path}`, {
-      ...init,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${SECRET}`,
-      },
-      body: init.body ? JSON.stringify(init.body) : undefined,
-    });
-    if (!res.ok) throw new Error(`${init.method ?? 'GET'} ${path} -> ${res.status}`);
-    return res.json();
-  }
-
-  async function findUserIdByEmail(email: string) {
-    const data = await req(`/v1/users?email_address=${encodeURIComponent(email)}`, {});
-    return data?.data?.[0]?.id;
-  }
-
-  async function createUser(email: string) {
-    const user = await req(`/v1/users`, {
-      method: 'POST',
-      body: { email_address: [email] },
-    });
-    return user.id;
-  }
-}
-```
-
-**Use it in an integration test:**
-
-```ts
-// tests/api.spec.ts
-import { expect } from 'vitest';
-import { getSessionTokenFor } from './utils/clerkSession';
-
-it('hits a protected API with a valid Clerk session', async () => {
-  const token = await getSessionTokenFor('dev+test@example.com');
-  const res = await fetch('http://localhost:3000/api/protected', {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  expect(res.status).toBe(200);
-});
-```
-
-> If you don’t need a “real” session, prefer a **dev-only mock token** path (below) for maximum speed.
+The MCP endpoint accepts only Clerk OAuth access tokens (`acceptsToken: 'oauth_token'`) and refuses a Clerk session token. An integration test of `/mcp` uses an access token from a completed OAuth flow (section 1) or the dev-only mock issuer (section 4).
 
 ---
 
@@ -254,15 +177,14 @@ export async function handleMcp(req: IncomingMessage) {
 | --------------- | ---------------------------------------------- | ------------------------------- |
 | `@auth-smoke`   | Real browser OAuth + Testing Token             | Nightly; on auth config changes |
 | E2E (feature)   | Reused browser storage state                   | Every PR                        |
-| Integration/API | Backend API session token **or** dev-only mock | Every PR                        |
+| Integration/API | OAuth access token from a completed flow **or** dev-only mock | Every PR |
 | Unit            | Injected fake context                          | Every PR / local                |
 
 ---
 
 ## Notes & limits
 
-- Clerk **session tokens are short-lived (~60s)** → refresh each test or run a refresh helper on an interval.
 - Testing Tokens now work in **production** too (with limits); use them to bypass bot-protection in E2E.
-- If you prefer **not** to mint session tokens, use the **dev-only mock issuer** for speed, but keep it fenced to `NODE_ENV=test`.
+- For speed, use the **dev-only mock issuer**, fenced to `NODE_ENV=test`.
 
 ---

@@ -93,8 +93,7 @@ source record does not state are staging choices.
 - **Stepping back.** Before the owner reads it, the plan is read against the impact it was meant
   to have, by a reader given the owner's words and not the draft's own summary.
 - **Carrying on.** The plan goes to the owner as written.
-- **Source.** `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md` and
-  the `cricket` skill, the instance of 2026-10-04.
+- **Source.** The `cricket` skill, the instance of 2026-10-04.
 
 ## H8 (class 7). A diagnosis by catalogue
 

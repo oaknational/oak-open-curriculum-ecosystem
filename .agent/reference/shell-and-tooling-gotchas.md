@@ -1055,3 +1055,102 @@ Director's landing record of 2026-09-06, event f05a54da).
   a crash can never read as permission. The push hook's deletions-only waiver is written this
   way (2026-11-24).
 
+
+## 2026-12-13 graduation batch (from the field notes of 2026-11-30 to 2026-12-13, the earlier checkout's records and a builder's report; each searched for in this file and the rules first)
+
+- **Stryker's Vitest runner leaves load-time code's mutants alive.** Code that runs once when a
+  module loads (a binding made at load, a module constant, a frozen prototype) is mutated before
+  any test runs, and in pull request 1234 three such designs left survivors no test could kill.
+  Keep work at module load to what must run there (2026-12-13).
+- **Without Stryker's TypeScript checker, every mutant meets the runtime tests**, those the
+  compiler would refuse included, so a suite run that way has to test what the types already
+  prove. With the checker, mutants the compiler refuses are set aside as compile errors
+  (2026-12-13).
+- **Codex reviews a pull request only when tagged, and a tag makes the merge door wait.** The
+  owner, 2026-12-02: "I have reduced automatic code review in Codex, if you want a Codex review
+  you will likely now need to tag codex in a comment". On pull request 1160 that day an
+  `@codex review` comment posted by the bot drew no reaction, comment or review in 50 minutes,
+  and the door counted Codex as owing a round. Codex's silence is never a clean round; tag it
+  only when a Codex read is wanted (2026-12-02).
+- **Read GitHub's status before diagnosing the repository.** The owner, 2026-12-02:
+  "https://www.githubstatus.com/ always check the status first, GitHub is undergoing an
+  incident". Four checks and no Copilot review on pull request 1163 that day were an Actions and
+  Webhooks incident, not a changed workflow. Run
+  `curl -s https://www.githubstatus.com/api/v2/summary.json` before reading a missing check, a
+  silent reviewer or a stuck door as the repository's fault, and wait out an incident rather than
+  re-running jobs (2026-12-02).
+- **A clean `git status` can hide stale tracked files after a move.** Adapter files left
+  behind by a move stayed tracked and unchanged, so status showed nothing; `git ls-files` on the
+  old path showed them (2026-12-03).
+- **Running a skill's Python tests writes bytecode caches that the adapter generator copies**,
+  and the pre-push check then refuses the projection. Run them with
+  `PYTHONDONTWRITEBYTECODE=1`. After a rename, run the formatter before the commit: a longer
+  name pushes test lines past its width (2026-12-03).
+- **A merge door run inside a Monitor dies when the Monitor expires.** The door for pull
+  request 1190 ended with its 30-minute watch, and the pull request sat green and blocked until
+  the door was armed again. Re-arm the door, not only the watch, at each expiry (2026-12-04).
+- **The claims registry is read in the primary checkout.** A seat searched its lane worktree
+  for the lane's claim, found none and reported it missing; the registry it wanted was the
+  primary checkout's (2026-12-05).
+- **A chained eval run prints its own result folder beside its exit code.** Two baselines
+  exited 2 on a quoting slip, and the chain's summary printed an older run's figures as theirs;
+  the stale folder date was the only tell (2026-12-05).
+- **A skill's canonical file can be a product source.** The MCP server serves a digest
+  generated from `under-the-hood`, each heading classified as served or excluded, so a move of
+  that skill's text, or a pointer corrected inside a served section, changes what the server
+  sends. Before a skill's text is moved, search the code for readers of its canonical file; the
+  adapters are not the only consumer (2026-12-05).
+- **A frozen record is left out of a check on live text, never edited to pass it.** The link
+  check refused a push on a retained eval answer in which the model had written a placeholder
+  link; the retained results were already outside markdownlint and the cited-scripts check, and
+  the link check now leaves them out too (2026-12-05).
+- **No file is moved while a commit or push gate reads the same worktree.** A push was refused
+  because a skill's core was tracked and its references untracked at the moment the gate read
+  them (2026-12-05).
+- **After a join or a move of sections, search for section pointers by number and by name.**
+  Joining three files gave a core new steps 1 to 6, so every bare "§3" in a rule or record
+  pointed at a different section with no link broken; and seven pointers named a section that
+  had moved to a reference file while their link still went to the core. The link check
+  passes both. Grep every link to the changed file for text naming a section (2026-12-06).
+- **The link check is in `docs-validators:check`, not `repo-validators:check`.** It reads the
+  records folders too: a push was refused on 18 dead links in reports, the plans backlog,
+  patterns and research after a pass of the repository validators was taken for it
+  (2026-12-06).
+- **Copilot reviews a draft's first push.** A draft opened on a commit holding only scripts
+  and records drew a first round about those, and no reviewer read the change until a review
+  of the tip was requested. Open the draft on the head that carries the change, or request a
+  review of the tip (2026-12-06).
+- **Appending to a markdown file from a script can leave two blank lines at its end**, which
+  markdownlint refuses after the whole gate has run: a triple-quoted string already ending in a
+  newline, plus one more. Strip the file's end and add one newline (2026-12-06, three times).
+- **A skill at its body limit moves text out before any goes in.** The `plan` core was three
+  characters inside 14,000 (2026-12-09), and a one-line note took `checkpoint` 39 over
+  (2026-12-13, refused at the push, whose gate measures it).
+- **`skill-evals run --case` still projects every case,** so a run of one case refuses until
+  every skill any case expects is carried with `--also` (2026-12-09).
+- **`claude plugin install --scope project` run in a worktree writes that worktree's tracked
+  settings file** and records the worktree's path as the project (2026-12-09).
+- **Eval traces are ignored files and stay in the checkout that ran the eval.** A lane that ran
+  an eval copies its traces out before its worktree is removed; a worktree with copies still in
+  it is cured by moving them out, never by forced removal, which the hook refuses
+  (2026-12-10).
+- **After a merge that changes a tool, the primary's built copy is stale** until it is
+  reinstalled and rebuilt; the fast-forward alone leaves the old build reading the new files
+  (2026-12-10).
+- **Copilot reviews draft pull requests here** (the ruleset's `copilot_code_review` carries
+  `review_draft_pull_requests: true`). A monitor that watches checks does not see a review, so a
+  draft's reviews are harvested like a ready pull request's: one Copilot thread on a draft went
+  unread and was right (2026-12-11).
+- **Knip: an explicit workspace `entry` replaces the default entries,** so `src/index.ts` is
+  listed with it (2026-12-11).
+- **Typed ESLint does not lint stdin outside the tsconfig project**, and stdin under a real
+  source path crashed `tsdoc/syntax`. Resolve the file's config with `calculateConfigForFile`
+  and run the one rule with `Linter.verify` in memory (2026-12-11).
+- **A session isolated in a worktree cannot run git in the primary checkout**, read-only status
+  included. `git worktree add ../<name>` from inside the worktree, then `EnterWorktree`, works
+  (2026-12-11).
+- **`merge-bot push` writes only under HEAD's own branch name**, so a records commit made in one
+  worktree cannot be sent to a branch checked out in another; fast-forward that worktree and
+  send from it (2026-12-11).
+- **The command guard refuses one shell line that chains a commit, the send to the remote and
+  the opening of a pull request**; they run as separate calls (2026-12-11).

@@ -7,8 +7,8 @@ pdr_kind: governance
 **Status**: Accepted (the owner's direction, stated 2026-10-02 and recorded verbatim below, is
 standing; the definition in §Decision was ratified by the owner on 2026-10-04 as the canonical
 definition of the Practice, by card answer to the Director seat Crucible binds Slag, "Ratify as
-canonical"; the Amendment Log entry of that date carries the ratified text and the review that
-is its evidence)
+canonical"; the Amendment Log entry of that date carries the ratified text, the review it rests
+on and the owner's words on each placement)
 **Date**: 2026-10-02
 **Related**: [PDR-142](PDR-142-the-best-of-each-practice.md) (the exchange that defines excellent;
 its §Two axes names the scopes this record uses, and its §Boundaries reserves the package's shape
@@ -306,22 +306,32 @@ reading; on 2026-10-04 the owner added the family layer ("between the general Pr
 contextual instance in a repo, there is the repo tooling family, e.g. Typescript, Python, Rust,
 each family has conventions, for instance I would expect all Typescript family repos to have the
 same package.json scripts, at least for Practice operations, which includes all quality gates")
-and a Python-family instance confirmed it. The review's evidence is each estate's own report
-of that month on the Practice system, an estate record cited here as evidence and never carried
-by this Core.
+and a Python-family instance confirmed it.
 
 **Decision.** The definition in §Decision is the owner's, ratified 2026-10-04 by card answer
 ("Ratify as canonical"); the status reads Accepted. The seven scopes of §1 stand, read as the five
-layers. Six placements the review found are decided with the owner's words recorded in the
-report: patterns are general-layer content and a core part of the memory loop, each to be placed
-in a layer, with their reachability from rules, directives, skills and records the measure of
-their value; the Core changelog is Core text, its two copies merged; the fourteen
-reviewer-invocation rules become one rule and a roster table in every instance; one CI shape
-(the fan-in) per family; the implementation of the Practice's own runtime across families is the
-extraction's first design question, under the direction quoted in §Decision; the family layer's
-falsifier was met. The open question the owner named for another day stands as §3's successor:
-how learning feeds from a repository's operations into its local Practice and then the central
-one.
+layers. Six placements the review found are decided, with the owner's words of 2026-10-04,
+verbatim. Patterns are general-layer content and a core part of the memory loop, each to be
+placed in a layer, with their reachability from rules, directives, skills and records the measure
+of their value: "agreed, patterns are a core part of the memory loop. Although, an observation,
+unless they are linked to from strategy or architecture or rules or some other known source of
+information or process, I am not sure if they are providing value, and I am not sure how best to
+improve their ability to provide value. Patterns likely fall into the same layers as the
+Practice, some will always apply, some are tooling family, some may be specific to a repo". The
+Core changelog is Core text, handled under the owner's word: "I don't mind what happens to the
+changelog, if you think we have redundant information without the redundancy being valuable then
+please handle it." The fourteen reviewer-invocation rules become one rule and a roster table in
+every instance: "Agreed on turning the 14 rules in to 1 rule and a table". One CI shape (the
+fan-in) per family: "Agreed." The implementation of the
+Practice's own runtime across families is the extraction's first design question, under the
+direction quoted in §Decision: "This is a question for the extraction, and I was thinking about
+it, I suspect that there will be general Practice files, markdown, json etc that are universal,
+and then tooling family specific adapters which adhere to strict and comprehensive universal
+contracts and schemas." The family layer's falsifier was met: "Agreed." The open question the
+owner named for another day stands as §3's successor, how learning feeds from a repository's
+operations into its local Practice and then the central one: "There is also the open question of
+how we feed learning from the repo operations back into the local Practice and then the central
+Practice, but those are questions for another day, important questions."
 
 **Falsifier.** A mechanism both estates rely on that fits no layer or two, found by a seat
 applying the definition and not placed by a decision within the next review; or a repository of

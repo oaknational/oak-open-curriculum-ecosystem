@@ -49,7 +49,11 @@ mechanical, where a script is the honest instrument.
 4. **Read the result as a first-time reader** before the commit — a regex
    that over-reaches converts lines it inserted itself (the `[ … ]` to
    `[[ … ]]` sweep that re-converted its own output and mangled `[: ]`
-   character classes, 2026-09-01).
+   character classes, 2026-09-01). Read the list of files it touched first: a
+   rename sweep whose exclude pattern covered nested changelogs only rewrote the
+   root `CHANGELOG.md`, a release record (2026-12-06). Prediction: no sweep
+   rewrites a file outside its intended set; falsifier: one found after the
+   commit.
 
 ## The tell
 

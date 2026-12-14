@@ -18,6 +18,10 @@ Director's track. The owner, 2026-09-24: the two use cases "are not necessarily 
 Opened 2026-09-24 at the handover from Blazar lifts Corona to Swallow holds Drift. Before this
 record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex dialogues lane".
 
+The pull-request numbers of this record's September entries are those of
+`EngraphCode/open-curriculum-ecosystem`, where this repository's work was then merged; the last
+such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
+
 ## Participating agent identities
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
@@ -50,21 +54,19 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
 - **RESUMED 14:37Z, 2026-09-25, after the owner's compaction** (claim `372ac08b` kept,
   watcher and heartbeat re-armed). While this seat was paused, the Director routed Titan turns
   Ether the daemon leg, the config split and the wake sink (c540e862, 12:49Z). On this seat's
-  proposal `dbb83f6d`, the Director moved the lineage twin of JC.net PR 190 (the watcher polls
-  on a plain timer; Siren's plan 09f9a852) to this seat (14:45:14Z). The twin unblocks every
+  proposal `dbb83f6d`, the Director moved the watcher pull request (the watcher polls on a plain
+  timer; Siren's plan 09f9a852) to this seat (14:45:14Z). The watcher pull request unblocks every
   push from the primary, the fold (PR 187) included. Titan keeps PR 211, the config split and
   the sink; a Codex seat landing the sink is goal two's own evidence. This seat's pre-execution
-  review of the sink resumes after the twin lands. The twin's claim is `d8773fd8`, in the
-  worktree `oce-wt-watcher-twin` on `fix/comms-watch-poll-only-twin`. The Cricket clause
-  landed as `f67bd1f06`; its exchange row went to JC.net as `bfc686cf` and landed there as
-  JC.net PR 191 (`251cd984`).
-- **PR 214, the watcher twin, LANDED** about 15:35Z as `0a816621e` (head `d07e33df5`; both legs
-  SATISFIED; 1 round, 0 findings; branch, worktree and claim `d8773fd8` closed). The deletion
-  sweep ran after the merge instead of before it (napkin, 15:38Z). Four reviews before opening
-  (code, test, docs-adr, onboarding): none blocking. Their prose findings in shared text are one
-  joint-cure row (`c17c34d7`), accepted by Siren (JC.net drafts it) and by Myrtle turns Canopy,
-  this estate's exchange seat from 14:53Z (it takes the bytes after the twin lands). The fold
-  (PR 187) was pushed at `bdb4b49c6`, and it carries this seat's four records commits.
+  review of the sink resumes after the watcher pull request lands. Its claim is `d8773fd8`. The
+  Cricket clause landed as `f67bd1f06`.
+- **PR 214, the watcher pull request, LANDED** about 15:35Z as `0a816621e` (head `d07e33df5`;
+  both legs SATISFIED; 1 round, 0 findings; branch, worktree and claim `d8773fd8` closed). The
+  deletion sweep ran after the merge instead of before it (napkin, 15:38Z). Four reviews before
+  opening (code, test, docs-adr, onboarding): none blocking. Their prose findings are one cure
+  row (`c17c34d7`), accepted by Myrtle turns Canopy (it takes the bytes after the watcher pull
+  request lands). The fold (PR 187) was pushed at `bdb4b49c6`, and it carries this seat's four
+  records commits.
 - **The wake bridge's slice 2 gate fired (15:57Z), and the owner RELEASED it at about 17:2xZ**
   (verbatim "1. Approve", relayed by the Director as `281b584b`). code-expert's
   pre-execution review and a read of codex-cli 0.157.0 source found three things:
@@ -186,8 +188,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   (`b2cebe38`). **PR 261, the reader, is OPEN and READY at `a9e006557`** (41 files, level with
   engraph `71988aaa6`), both legs requested 11:12Z; the door at this seat's slot turn after the legs
   and CI. The segment, in order:
-  - **The slot**: reserved 09:35Z; withdrawn 09:5xZ at suite 28's amendment (Siren's twin, JC.net
-    224, first); reserved again 10:19Z after 224 merged; the draft opened 10:22Z (check-in 33's
+  - **The slot**: reserved 09:35Z; withdrawn 09:5xZ at suite 28's amendment; reserved again
+    10:19Z; the draft opened 10:22Z (check-in 33's
     order: the "WIP slot reserved" line precedes the count; a seat with no slot prepares without a
     worktree or a commit).
   - **Cycle 3's owed code review** (REVISE): two musts (harness text was read after the last
@@ -257,10 +259,10 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     redirect is missed), a `#` comment running to the end of its line (an honest comment naming a
     shape over-flags under `--strict`), the module header naming the unlifted forms (`$'…'`,
     `xargs`, `find -exec`, a git alias, an abbreviated long option); (c) one owner-authored sync
-    merge of `origin/engraph`; (d) the opening at a WIP slot after the runbook twin (check-in 32's
-    order), with "WIP slot taken: N of 3" after a first-hand count on both estates, the body from
-    the scratchpad draft `pr-command-records-body.md` with its two placeholders filled, both legs,
-    the ADR amendment named for the owner's ratification. The consolidation validator for the
+    merge of `origin/engraph`; (d) the opening at a WIP slot (check-in 32's order), with "WIP
+    slot taken: N of 3" after a first-hand count in this repository, the body from the scratchpad
+    draft `pr-command-records-body.md` with its two placeholders filled, both legs, the ADR
+    amendment named for the owner's ratification. The consolidation validator for the
     rules' patterns is a separate lane. Condition 5's second indicator is read with this reader on
     the owner's next Codex seat after it lands.
   - **Landed this segment:** PR 246 as `b332041ba` (21:23Z) through this seat's door after Siren's
@@ -271,21 +273,20 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     and Codex on the synced head, confirmed first-hand: a host with no git under `/usr/bin` or
     `/bin` fails the smoke's pass cases closed); the guard fails closed when
     `refs/remotes/origin/HEAD` names a ref without the `refs/remotes/origin/` prefix, with the
-    smoke case (round 3). The JC.net twin of the guard fix is routed to Siren (received 21:23:56Z,
-    on Siren's waiting list with both follow-ups).
+    smoke case (round 3).
   - **PR 250 is Myrtle's lane** (the owner's Appendix E; the Director's ruling 20:44Z). This seat's
     two intake commits (`52a377a25`, `f41ad8e78`) stand on its branch; the worktree
     `oce-wt-user-value` is untouched and one behind (the owner's `9a7ffdbaa`); nothing is owed.
   - **Standing order absorbed (Suite 27, `20ccca33`, ACK `6baa9449`):** goal one's code rows (J6,
     J7, J8, J16, J20, J18's compare half) come to this seat after the reader lands, one PR per row
     at a free slot, or to Myrtle after 250, whichever seat frees first; the owner reverses by a
-    word. Check-in 32's slot order after 245 lands: the runbook twin, the reader, the guard twin,
-    the register PR, J2, J3, the code rows; the retrospective's PR behind all of them.
+    word. Check-in 32's slot order after 245 lands: the reader, the register PR, J2, J3, the
+    code rows; the retrospective's PR behind all of them.
   - **WIP state at the boundary:** two of three after 245 landed as `a0996ac6b` at 09:06Z on the
     27th (Myrtle, on waking): 250 the lane and Siren's PR 260 (the WIP-limit clause, opened 21:46Z
     on the 26th at the slot 256 freed). The door slot is free and Siren said 260 does not take it
-    before the owner's carry-on. By check-in 32's order the free WIP slot goes to the JC.net
-    runbook twin first, then the reader. Landings by others in this segment: 253 (`3377a3b1c`),
+    before the owner's carry-on. By check-in 32's order the free WIP slot goes to the reader.
+    Landings by others in this segment: 253 (`3377a3b1c`),
     256 (`d5838af37`), 245 (`a0996ac6b`); Myrtle's records `5b4acabec` (09:11Z, 27th).
   - **On this machine, not this seat's:** worktree `oce-wt-wip-limit` (Siren's
     `docs/pr-lifecycle-wip-limit`); three `codex app-server` processes of the Codex desktop app.
@@ -307,8 +308,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     `heartbeat-claims.txt` (one claim, `f7d8f0de`), `heartbeat-label.txt` and
     `heartbeat-branch.txt` (`coordination/2026-09-26-b84321`); the comms watcher (`comms watch
     --platform claude --model claude-fable-5-1 --supervisor-pid <this session's pid>`);
-    `comms assert-watcher-live`; then the live WIP count on both estates and the slot before any
-    write, and a sweep of the stream between every read and the write that acts on it.
+    `comms assert-watcher-live`; then the live WIP count in this repository and the slot before
+    any write, and a sweep of the stream between every read and the write that acts on it.
 - **RESUMED (about 19:17Z, 2026-09-26) at the owner's start-right word, after compaction 4.** Read
   live first: nothing had moved on the stream during the pause; the slot was free (Siren's release
   at 16:39Z named 257 next); PR 257 CLEAN at 4 files; PR 246 carried one new Copilot thread on its
@@ -338,11 +339,11 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     test-expert). Claim `f7d8f0de`; worktree `oce-wt-command-records` on
     `feat/codex-rollout-command-records` at `95518f880`. The dialogue reader is untouched.
   - **OWNER WORD 19:2xZ (relayed by the Director as `65181d0e`, verbatim in the event):** a WIP
-    limit: one coordination PR per repo, and three other open PRs across both estates together (the
-    number of implementer seats); the goal stays zero with value merging; external PRs count and the
-    Director schedules them. Nine open, so no PR opens and no branch pushes without its PR; the
-    reader item waits for a slot, prepared locally only ("WIP slot taken: N of 3" before opening,
-    at the opener's own first-hand read of both estates). The 19:2xZ opening routings withdrawn.
+    limit: one coordination PR, and three other open PRs (the number of implementer seats); the
+    goal stays zero with value merging; external PRs count and the Director schedules them. Nine
+    open, so no PR opens and no branch pushes without its PR; the reader item waits for a slot,
+    prepared locally only ("WIP slot taken: N of 3" before opening, at the opener's own
+    first-hand read). The 19:2xZ opening routings withdrawn.
     This seat's finishing order (the Director by s2s): 246's door at its size turn; the offer to
     Myrtle on 245 or 217 (answered on the stream 19:28Z, not needed); PR 250's cure.
   - **PR 250, the owner's draft, readied:** the Director's analysis (`6c3d7736`) named the cure
@@ -357,7 +358,7 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     claim `25181dfb` closed; worktree removed; local branch deleted (merged into origin/engraph); the
     remote branch read back as deleted (Myrtle's deletion); ledger row written (3 heads, 10.58/40
     within). Copilot's synced-head follow-up (stale tracking refs after a remote URL rewrite can
-    enter the scoped exclusion) is this lane's. JC.net takes the code by the next carrier.
+    enter the scoped exclusion) is this lane's.
   - **OWNER WORD 19:3xZ (relayed as `1448df04`, item 9):** a PR from a non-executing host is team
     intake: checked out, gated on its head, its own completion list worked as the todo, evaluated as
     a peer's PR, cured within the round budget or Rejected with reasons, then legs, ready-mark and
@@ -452,8 +453,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     rules' patterns verbatim, flagged entries, allowlist redaction), cycle 3 (harness text, the
     call-id join on `TurnState`, refused and unaccounted accounts, shared `readPreamble`), each
     under post-execution review; ADR-180 §2 "one tested subcommand" goes stale at landing. The PR
-    opens at a WIP slot only, after a first-hand count on both estates. The consolidation validator
-    for the rules' patterns is a separate lane.
+    opens at a WIP slot only, after a first-hand count in this repository. The consolidation
+    validator for the rules' patterns is a separate lane.
   - **PR 246's door (21:0xZ), at its turn after Siren's 253 (`3377a3b1c`, released 20:59Z):**
     slot taken (`78332e80`; the line said 3 files, the PR changes 20). Owner-authored sync merge
     of `origin/engraph` in `oce-wt-branch-guard`, no conflicts, head `0aa24d1d7`, gates green in
@@ -473,17 +474,18 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     `refs/remotes/origin/HEAD` names a ref without the `refs/remotes/origin/` prefix, with the
     smoke case. Survey before landing: four heads 8.4 / 9.96 / 8.02 / 0, 17.98 / 40 within.
     Merged `b332041ba` at 21:23:06Z through merge-bot, both legs satisfied on the synced head, CI
-    green; slot released (`ce286fb0`) with the count read at three (245, 250 the lane, 256) and the
-    guard twin routed to Siren, received at 21:23:56Z as Siren took 256's slot. Remote branch
-    deleted as the bot (read-back 404); worktree `oce-wt-branch-guard` and the local branch
-    removed; claims `d66f85da`, `56e5f0c5`, `8af60aaa` closed. Ledger row written at the landing.
+    green; slot released (`ce286fb0`) with the count read at three (245, 250 the lane, 256).
+    Remote branch deleted as the bot (read-back 404); worktree `oce-wt-branch-guard` and the local
+    branch removed; claims `d66f85da`, `56e5f0c5`, `8af60aaa` closed. Ledger row written at the
+    landing.
   - **Lane state at 21:2xZ.** Open, this seat's: none. The reader (claim `f7d8f0de`): cycle 1
     `fd3518646` and cycle 2 (uncommitted, 374 tests green, under post-execution code-expert and
     test-expert review) local in `oce-wt-command-records`; cycle 3 next; the PR opens at a WIP slot
-    after a first-hand count on both estates (three held: 245, 250 the lane, 256 at Siren's door).
-    PR 250 is Myrtle's lane. Follow-ups owed by this seat: the guard's next change (two items, one
-    PR); the reader's consolidation validator lane; the P1 pure-sync item's timing (goal-two
-    ledger); ADR-180 §2 "one tested subcommand" stale at the reader's landing. Retired: 246, 257.
+    after a first-hand count in this repository (three held: 245, 250 the lane, 256 at Siren's
+    door). PR 250 is Myrtle's lane. Follow-ups owed by this seat: the guard's next change (two
+    items, one PR); the reader's consolidation validator lane; the P1 pure-sync item's timing
+    (goal-two ledger); ADR-180 §2 "one tested subcommand" stale at the reader's landing. Retired:
+    246, 257.
 - **COMPACTION BOUNDARY 4 (about 16:35Z, 2026-09-26), at the owner's word "prepare for compaction,
   and then stop all processes, allow subagents to finish and make their work safe, then stop them".**
   The five review agents of this segment had all returned their verdicts (nothing in flight) and are
@@ -503,16 +505,14 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
       copilot-pull-request-reviewer --expect chatgpt-codex-connector --json`, slot released, the
       remote branch deleted as the bot with read-back, the worktree removed, claim `25181dfb`
       closed, a ledger row from `review-cost survey`. Two settlement pushes used (`18df9cfc0`,
-      `b93e59971`); findings on a synced head get signed lines only. JC.net takes the same code by
-      the next carrier (Siren's lane).
+      `b93e59971`); findings on a synced head get signed lines only.
     - **PR 246** (the branch guard; `fix/branch-guard-reads-default-branch`, worktree
       `oce-wt-branch-guard`, 20 files, final tip `2f3c8a4c2`): both settlement pushes spent
       (`75c655504`, `2f3c8a4c2`); at 16:33Z CI pending, both legs re-requested at 16:29Z, zero
       unresolved threads. Findings on this tip get signed lines only (body, blank line, then the last
       line `— Swallow holds Drift, an agent, through the repository's bot (516619)`; another seat
-      signs as itself). Joins the ready list when CLEAN; its door as for 257; on landing, route the
-      JC.net twin of the guard fix to Siren herds Rudder (this seat's promise to the Director,
-      2026-09-25), deletions with read-back, claims `d66f85da`, `56e5f0c5`, `8af60aaa` closed, a
+      signs as itself). Joins the ready list when CLEAN; its door as for 257; on landing,
+      deletions with read-back, claims `d66f85da`, `56e5f0c5`, `8af60aaa` closed, a
       ledger row.
   - **Landed this segment:** PR 255 by Phobos wakes Void (`af49326dd`, 15:38:20Z), condition 5's
     first clean landing; records `5883cc5c6` (16:02Z) and this commit. Deletions of check-in 28 done
@@ -659,7 +659,7 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     cure in `merge-bot push` (it pushes to a URL, so the pre-push secret scan loses its destination
     scope on every bot push; push to the configured remote by name, or pass the remote name to the
     scan's range computation; one test: a bot push against a configured remote yields a scoped scan
-    and no DEGRADED line; JC.net takes the code by the next carrier); then the sync-lineage cure (P1)
+    and no DEGRADED line); then the sync-lineage cure (P1)
     only when the survey shows sync-only tip moves costing rounds. Its revised design is
     `.agent/reports/agentic-engineering/2026-09-26-sync-lineage-binding-design.md`.
   - **Records this segment:** `93f1cd0f0` (the cures promised on PR 223, the fold, three napkin
@@ -751,9 +751,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     sync re-requests nothing; a code PR on the merge bot's readiness reading); then wake 2b and 2c,
     todo 3, the exec-binding slices, and the landing toolkit (`merge-bot commit` first, to the
     design in the boundary block below; its first PR also tracks the 38 exec-policy cases and their
-    runner, which today live only in PR 241's body). The JC.net twin of the guard fix goes through
-    Siren herds Rudder once 246 lands. The fourth membership measure (cold Codex start to first
-    landed PR) went to the Director for the wake-bridge node's owner.
+    runner, which today live only in PR 241's body). The fourth membership measure (cold Codex
+    start to first landed PR) went to the Director for the wake-bridge node's owner.
   - **Re-arm on resume, verifying by id first:** the heartbeat loop over the scratchpad's
     `heartbeat-claims.txt` and `heartbeat-label.txt` (`comms send --tag heartbeat` with
     `--claim-id`, `--intent-id codex-peer-wake`, `--branch`, `--current-cycle-label`, `--platform
@@ -767,7 +766,7 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   owner's switch at the compaction; the eight claims were re-taken under the new tuple with
   `claims adopt`, since the comms route refused a mixed one). Monitors: watcher `bol8muoc2`,
   heartbeat `blzfdt3e7`. Every other seat was paused or ended at the read; the Director resumed at
-  10:21Z (ruling `bce7a2ea`) and the exchange seat at 10:33Z.
+  10:21Z (ruling `bce7a2ea`) and Myrtle turns Canopy at 10:33Z.
   - **PR 241 MERGED as `fc645531c` at 10:32:37Z** under the Director's ruling: the six findings
     disposed under the ruled residual (one signed reply each, then resolved), the body's round
     three added with the codex-cli 0.157.1 transcript (38 of 38; the owner's Codex moved to
@@ -790,8 +789,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     seconds after that branch update; this seat's body edit and leg requests of 10:46Z were moot.
     Custody closed; nothing further on PR 211.
   - **The Director's slot rule (10:21Z):** CLEAN takes the slot; a BLOCKED holder yields; no
-    heartbeat for 20 minutes frees it; after 241, age order among CLEAN non-drafts (217 first, the
-    exchange seat's), and the live seat at the door lands the next CLEAN PR whatever its lane.
+    heartbeat for 20 minutes frees it; after 241, age order among CLEAN non-drafts (217 first,
+    Myrtle's), and the live seat at the door lands the next CLEAN PR whatever its lane.
   - **The owner's hand (10:35Z to 10:50Z), read from the merge metadata and the Director's relay:**
     the owner landed thirteen pull requests under the ruleset bypass (240, 211, 229, 235, 243, 247,
     226, 231, 236, 220, 232, 237 and 216, the last at 10:50:00Z), among them PR 211 (`fae981877`,
@@ -821,9 +820,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   - **Next, in order:** PR 211's legs and door; PR 244 at its turn (sync if BEHIND, re-request
     Copilot, whose leg is on `62b2d41`; Codex is clean on `bf4ceb23e`); PR 246's four reviews when
     the weekly limit allows (it resets 2026-09-27 02:00 Europe/London), then ready and the door;
-    PR 247 to ready; the landing toolkit; PR B; wake 2b; todo 3; condition 7; the JC.net twin of
-    the guard fix through Siren herds Rudder once 246 lands; the merged worktrees retired after a
-    content check.
+    PR 247 to ready; the landing toolkit; PR B; wake 2b; todo 3; condition 7; the merged
+    worktrees retired after a content check.
 - **COMPACTION BOUNDARY (about 10:00Z, 2026-09-26), at the owner's word "prepare for compaction
   … then stop all processes".** The seat stopped its monitors, heartbeat and subagents. Every
   claim is retained, since each backs an open pull request.
@@ -868,7 +866,7 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   - **Next, in order:** the Director's ruling on 241's six, then its door; PR 244's slot turn;
     PR 246 to ready once its reviews run; the landing toolkit (condition 8, widened); PR B (its
     todo now carries three items routed from B0's code review); wake 2b in three PRs on
-    PR 247's design; todo 3; the credential-narrowing PR (condition 7). Once PR 246 lands, route JC.net's twin of the guard fix through Siren herds Rudder, if its hook has the same shape (this seat's promise to the Director, 2026-09-25). Retire the merged
+    PR 247's design; todo 3; the credential-narrowing PR (condition 7). Retire the merged
     worktrees (`oce-wt-codex-thread-id`, `oce-wt-merge-bot-default`, `oce-wt-codex-wake-sink`,
     `oce-wt-codex-dialogue-probe`) after a content check.
   - **Re-arm on resume, verifying by id first:** the heartbeat loop over the scratchpad's
@@ -965,10 +963,9 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
       app was an inference from a process name, and it was wrong. First-hand parentage: the
       app-server (pid 35269) was spawned by a `codex` TUI (35243) under zsh in Cursor's terminal
       pty-host. The bridge node's todo 1 and its acceptance criterion are amended to the CLI,
-      with a dated disposition. The exchange row to the second estate is owed; the exchange
-      seat is unheld until Myrtle turns Canopy takes it. Titan was asked to repeat the
-      idle-wake and active-turn legs in the mode seats run, the TUI with its managed
-      app-server, because the first legs used `--no-daemon`.
+      with a dated disposition. Titan was asked to repeat the idle-wake and active-turn legs in
+      the mode seats run, the TUI with its managed app-server, because the first legs used
+      `--no-daemon`.
     - A correction to the Director: the two watchers under supervisor pid 35269 are Titan's, not
       Luna's. The app-server started at 10:43:01Z, and the watchers at 10:47:01Z and 10:55:21Z,
       after Luna's 10:34Z closeout.
@@ -991,8 +988,6 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
     Director accepted the correction. Forge's 10:39Z ask is named as the programme's origin, and
     Luna's seat runs the live acceptance journey. Co-ownership starts with Luna's review of the
     sketch; the questions for it are on the pairing channel at 15:35:43Z.
-  - Citizenship text is shared Practice text, so its doctrine lands as the same bytes in both
-    estates, carried by Siren herds Rudder as an exchange row once ratified (the Director).
 - **Team expectation**: the lane owner is a Claude seat. A Codex seat takes code cures on
   1b-iii when one is live. Questions go to the Director (Wick binds Temper, `ed7b48`) with a
   lens verdict, question first. Do not update the Director except with a question or request.
@@ -1004,13 +999,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   - Luna stirs Radiance reviewed the wake sketch (the pairing channel, 15:54:00Z); all four points
     were accepted and folded in, uncommitted.
   - The host gate question was settled by the Director at about 16:00Z. The cure is
-    `no-unbounded-host-load` item 6's semaphore, ruled by the owner on 2026-09-07. Corrected at
-    about 16:47Z (the Director, from Siren's first-hand read): it is BUILT in the sibling estate by
-    that morning's PR 162. It gives pre-push gate slots, host bound 2 and ceiling 3, one gate per
-    worktree, and loopback slots the kernel releases on death, with tests. The pre-commit slot is
-    PR D of the ratified node `commit-as-the-full-local-gate`. This estate carries none of it at
-    `engraph` `07d80ec02`; it arrives through Siren herds Rudder's batch three. Nothing is owed
-    from this seat on it.
+    `no-unbounded-host-load` item 6's semaphore, ruled by the owner on 2026-09-07. This estate
+    carries none of it at `engraph` `07d80ec02`. Nothing is owed from this seat on it.
   - The Director's check-in 8 (16:18Z) was answered at 16:21Z. Its Cricket suite: all eight
     delivered, seven ON-TRACK and one DRIFTING (medium, adversarial). That verdict was on the
     load-average sensor, which `no-unbounded-host-load` item 4 disowns on macOS. It was accepted
@@ -1297,9 +1287,8 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
   wording under review, not a card, overturnable by the owner's word). The clause text is "the
   rule behind every hold, the sensor that will see its release, and when that sensor was last
   read". It goes into the Cricket skill's frame clause (`.agent/skills/cognition/cricket/
-  SKILL-CANONICAL.md` §Build one identical frame) as this estate's copy, in a small lane of this
-  seat's when the lane resumes. The bytes are the same in both estates, so it is also a goal-one
-  exchange row, and Siren herds Rudder (158275) carries that row.
+  SKILL-CANONICAL.md` §Build one identical frame), in a small lane of this seat's when the lane
+  resumes.
 - **The continuity commit**, owed at resume. It lands `field-notes.md` (entries from Blazar lifts
   Corona, Marten mends Shadow and this seat, all handed here), this record,
   `review-cost-ledger.md` (the 2026-09-24 rows for #189 and #190), the pairing channel file and
@@ -1330,8 +1319,6 @@ record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex 
 - The owner's permission for Codex experiments (2026-09-23, 13:13Z): run the Codex CLI, close
   every Codex process you start when finished, and never start one with unlimited permissions.
   Always run the latest CLI and record the version tested; it was 0.156.1.
-- The owner's goal, relayed by the Director: "bring the Engraph OCE Practice and JC.net Practice
-  into alignment". This lane serves it as the invocable second opinion.
 - The Director's cadence, at the owner's word (2026-09-24): every 45 minutes, a one-line status
   plus a full Cricket suite. The suite is four roles (cricket-judgement-high, -medium and -low,
   and cricket-procedure-xhigh), each run normal then adversarial on one six-field frame, with no

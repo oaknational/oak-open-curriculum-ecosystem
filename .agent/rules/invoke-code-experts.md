@@ -29,8 +29,8 @@ the lane's records when it arrives; a later search of the transcript finds the
 seat's own commands and summaries before it finds the verdict.
 
 Each test change gets a `test-expert` verdict before it is committed, and the commit message
-or the pull-request body records the verdict (both estates' practice from 2026-09-29, after
-test changes landed against the testing directive with green gates).
+or the pull-request body records the verdict (practice from 2026-09-29, after test changes
+landed against the testing directive with green gates).
 
 ## The roster
 

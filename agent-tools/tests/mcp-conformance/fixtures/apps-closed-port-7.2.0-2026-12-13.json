@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "apps-conformance",
+  "name": "MCP Apps Conformance",
+  "passed": false,
+  "outcome": "failed",
+  "score": {
+    "score": 0,
+    "outcome": "failed",
+    "applicable": 6,
+    "passed": 0,
+    "failed": 1,
+    "couldNotRun": 5,
+    "notApplicable": 0,
+    "pending": 0,
+    "advisories": [],
+    "advicePointsLost": 0
+  },
+  "durationMs": 8,
+  "groups": [
+    {
+      "id": "apps-1",
+      "title": "MCP Apps Conformance",
+      "target": "http://127.0.0.1:9/mcp",
+      "passed": false,
+      "durationMs": 8,
+      "summary": "0/6 checks passed, 1 failed, 5 could not run, 0 not applicable",
+      "cases": [
+        {
+          "id": "ui-tool-metadata-valid",
+          "title": "UI Tool Metadata Valid",
+          "category": "tools",
+          "status": "failed",
+          "durationMs": 8,
+          "description": "Tools with UI metadata use a ui:// resource URI and valid visibility values.",
+          "error": "Failed to connect to MCP server \"__apps_conformance__\" using HTTP transports. Streamable HTTP error: Version negotiation probe failed: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
+          "details": {
+            "errorDetails": {
+              "name": "Error",
+              "message": "Failed to connect to MCP server \"__apps_conformance__\" using HTTP transports. Streamable HTTP error: Version negotiation probe failed: fetch failed. SSE error: SSE error: TypeError: fetch failed: bad port.",
+              "cause": {
+                "name": "Error",
+                "message": "SSE error: TypeError: fetch failed: bad port",
+                "event": { "message": "TypeError: fetch failed: bad port" }
+              }
+            }
+          }
+        },
+        {
+          "id": "ui-listed-resources-valid",
+          "title": "Listed UI Resources Valid",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "UI resources returned by resources/list use ui:// URIs and the MCP Apps HTML MIME type.",
+          "error": "Skipped because \"UI Tool Metadata Valid\" failed first.",
+          "details": { "details": { "blockedBy": "ui-tool-metadata-valid" } }
+        },
+        {
+          "id": "ui-resources-readable",
+          "title": "UI Resources Readable",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Every UI resource referenced by a tool or listed by the server can be fetched with resources/read.",
+          "error": "Skipped because \"UI Tool Metadata Valid\" failed first.",
+          "details": { "details": { "blockedBy": "ui-tool-metadata-valid" } }
+        },
+        {
+          "id": "ui-resource-mime-type-valid",
+          "title": "UI Resource MIME Type Valid",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "The content resources/read returns for a UI resource uses the text/html;profile=mcp-app MIME type.",
+          "error": "Skipped because \"UI Tool Metadata Valid\" failed first.",
+          "details": { "details": { "blockedBy": "ui-tool-metadata-valid" } }
+        },
+        {
+          "id": "ui-resource-contents-valid",
+          "title": "UI Resource Contents Valid",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "Each UI resource read returns exactly one content entry for its URI, carrying a valid HTML5 document as text or as a base64 blob.",
+          "error": "Skipped because \"UI Tool Metadata Valid\" failed first.",
+          "details": { "details": { "blockedBy": "ui-tool-metadata-valid" } }
+        },
+        {
+          "id": "ui-resource-meta-valid",
+          "title": "UI Resource Metadata Valid",
+          "category": "resources",
+          "status": "skipped",
+          "skipReason": "could-not-run",
+          "durationMs": 0,
+          "description": "UI resource metadata uses valid csp, permissions, domain, and prefersBorder shapes.",
+          "error": "Skipped because \"UI Tool Metadata Valid\" failed first.",
+          "details": { "details": { "blockedBy": "ui-tool-metadata-valid" } }
+        }
+      ]
+    }
+  ]
+}

@@ -1590,3 +1590,133 @@ implementers' reads. The judgements are the seat's, relayed:
   fence sweep searched by wording.
 - **Fixed point.** A third pass would only re-find the bounds above and the two items already
   homed; the recursion closes here.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the Coordinator's items, taken in
+
+Relayed by the Coordinator (Hedgehog seeks Catacomb, 28a23a) on 2026-12-13, from its own work on
+pull request 1234 and the plan around it; Opus-only where it came from Opus seats.
+
+- **Cricket tally, one full suite in both stances** (platform Claude, 2026-12-13; frame: the
+  Coordinator's plan sketch against the owner's words; per-leg subagent tokens as the Coordinator
+  read them from its transcript; runtime per leg not read; models per each agent definition):
+  judgement low normal, ON-TRACK / NARROWED, 56,762; low adversarial, ON-TRACK (refutation
+  failed) / NARROWED, 56,639; medium normal, ON-TRACK / NARROWED, 58,131; medium adversarial,
+  ON-TRACK / NARROWED, 59,639; high normal, ON-TRACK / NARROWED, 59,419; high adversarial,
+  ON-TRACK (the refutation mostly fails) / NARROWED, 62,111; procedure normal, DRIFTING /
+  CONTRADICTED, 114,746; procedure adversarial, DRIFTING (row 4, proportion fail) / CONTRADICTED,
+  127,589. The procedure seats used 1.8 to 2.3 times a judgement seat's tokens and were the
+  only ones to contradict the frame.
+- **Review-cost reading for pull request 1234** (the Coordinator's survey since 2026-12-12): open,
+  rounds 1, settlement cost 0, budget 40 with 2 pushes, within; the survey priced head 294da2d61
+  while the branch head was d5ea6200a.
+- **Skill use, the Coordinator's session 28a23a**: 30 skills, 16 with a line in scope; asks:
+  checkpoint 4, concept-exploration 3, cricket 1, metacognition 7, plan 2, reason 8, start-right 1,
+  structured-inquiry 2. The seat's judgement: metacognition and reason were asked for by the owner
+  fifteen times between them and each time the owner's correction was still needed; the skills
+  named the failure and did not prevent it. The moment that wanted a skill and had none: writing
+  a summary of the owner's words, now a check in `owner-signal-interpretation.md`.
+- **The builder's notes**, homed: Stryker's static mutants and the run without a type checker
+  (`shell-and-tooling-gotchas.md`). Not homed: the constructor-reachable statics and the pairing of
+  the no-throw rule with Sonar's constructor rule shaped a runtime mechanism the owner's word of
+  2026-12-13 removed; the CI job that hit its ten-minute limit once has no cause found; where the
+  exhaustive checks run is an open design decision of that work, not a lesson.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the checkpoint's loss scan
+
+- **Surprise: a mend of one line, instructed before the extent was measured, was a decision of
+  the owner's.** Expected: a wording correction to one frictions-register entry was a small
+  fix. Actual: a search found the same wording on many lines across the estate, the Coordinator
+  withdrew the instruction once the count reached it, and the owner decided the wider change
+  as a job of its own. Lesson: before mending one instance of a wording, count every instance
+  with a search; the count decides who owns the cure. One instance.
+- **Tooling: `claims heartbeat` wants the full claim id.** The eight-character prefix fails, and
+  through the `pnpm` wrapper the failure prints only `ELIFECYCLE`; running
+  `node agent-tools/dist/src/bin/agent-tools.js collaboration-state -- ...` prints the tool's own
+  message.
+- **Tooling: on this laptop the primary checkout had no `closed-claims.archive.json`** until it
+  was seeded; `claims archive-stale` refuses with a message that names the seed content and says
+  to check the path is the primary's first. Step 7d of a pass run from a worktree reads and writes
+  the claims in the primary's `.agent/state/`, never the worktree's.
+- **Permission: moving a commit off a branch (`git branch` then `git reset --keep`) was refused**
+  by the permission layer; the seat held every push instead and said so to the Coordinator, and
+  the owner's answer made the move unneeded. One instance.
+- **skill: `graduate` was run this session from its canonical text and references (seven reads,
+  thirty-one shell lines, never an ask), started by `start-right`'s arguments.** It worked: the
+  until-done contract kept the pass from closing at piece 1. The miss: its text was cut by the
+  compaction and read whole again only after the advisor's prompt, the case `regrounding.md` now
+  names.
+- **Metaloss: a promise carried as a label loses its substance at a compaction.** The seat told
+  the Coordinator on 2026-12-12 that four items were owed at closeout, by label only. The
+  compaction summary kept the labels; the checkpoint's promises sweep, read from the
+  transcript, recovered three from their working files and could not recover the fourth (a set of
+  per-user memory entries), whose substance had lived only in the seat's context, and reasoning
+  is not searchable in the transcript. Lesson: a thing promised for later is written down with
+  its substance when it is promised, in a file the promise names. One instance.
+- **Metaloss: a count given once and not re-derivable is withdrawn, not repeated.** The seat's
+  earlier figure of twenty passages on a topic could not be re-derived; the measured figures
+  replaced it in the message, and the earlier one was named as withdrawn. The recursion closes
+  here: a third pass would only re-find the label-without-substance loss already named.
+- **A falsifier fired on the pass that wrote it.** The executive entry "Code reviews don't have
+  any power" predicts that commit text stops crediting a cure to a review; this pass's cure
+  commit `afa84e5a1` says "From the review of pull request 1236", written in the same pass that
+  added the entry. The next graduation weighs the entry with this instance.
+- **Claim-before-check, the seat's own correction.** This pass corrected the merge-bot pages'
+  `mint-token --help` claim and wrote `merge-bot help` in its place without running it; that
+  command exits 1, and an independent read of the diff found it. One instance on this pass.
+
+## 2026-12-13 — Efreet lifts Smoke (652916): the MCPJam move to 7.2.0 and the attended re-seed (#1238)
+
+### Mistakes Made: corrections from the owner
+
+- **A statement of priority read as a request for work.** The owner said the high-priority
+  targets are Claude and ChatGPT, then general conformance. The seat read a new piece of work
+  into it and told another seat so. The owner: "This was always the case, it does not require
+  extra work, it simply informs which versions of things we test". A priority states which
+  options existing work chooses between; it is asked what it selects before it is given a task.
+- **A baseline pinned what the target does not own.** The unattended OAuth run's last step,
+  `received_authorization_code`, fails on the identity provider's hosted sign-in page. Its text
+  had changed since the baseline of 2026-07-26, and the seat asked the owner to pin the new
+  text. The owner: "What are we trying to measure? ... we are here to validate the behaviour of
+  the MCP server". The format now carries `errorUnpinned` with a stated reason for a failure
+  whose text is a third party's. Before pinning an observation, ask whose behaviour it is.
+- **A separate reviewer proposed where a brief read would do.** The owner: "check it yourself,
+  briefly, and make sure that this work is proportionate and valuable". The seat read the diffs
+  and the commands it was about to run, which is what the run rested on.
+
+### What worked
+
+- Each step against production went to the owner as its own card, with the command word for
+  word, what production receives, and what nobody had yet checked. Four cards, four steps.
+- An unexplained result was followed to its cause before it was pinned: the report's own
+  `output` field held the redirect chain, and one pass along it named the hop.
+- A hazard an Implementer found in a script (a failed read still reaching a move) was removed,
+  not described: every read writes its own file and every move comes after the last read.
+
+### Friction
+
+- An Implementer's first lane commit was authored by the bot: the worktree's `user.*` is the
+  bot, and `--author` is needed on every lane commit. The brief said to match earlier commits
+  and did not name the flag; a brief names it.
+- A commit attempt met a transient `index.lock` in the worktree's git directory; no git process
+  held it a moment later, and the retry went through.
+
+## 2026-12-13 — an implementer lane: two October reports removed (`docs/retire-october-reports`)
+
+- **Removed: `practice-system-review-2026-10.md` and
+  `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`**, under
+  `.agent/reports/agentic-engineering/`. Their framing does not describe this repository, and the
+  work they record has ended. Each statement in them that stays true already had a home before the
+  removal: PDR-143 and `practice.md` (the five layers), the `plan` readiness reference (twice the
+  guide), `pr-lifecycle` triage (cure the class), `lint-after-edit` (render the comms model before
+  a push), `shell-and-tooling-gotchas.md` (the tracked-tree check), the fleet-design rule (the
+  fan-out brief) and the `cricket` skill (the sketch read by two Crickets). The owner's verbatim
+  words of 2026-10-04 on the six placements had no other home and go into PDR-143's amendment entry.
+- **A phrase search missed a pointer that wrapped across lines.** PDR-143's status line names "the
+  review that / is its evidence" over a line break; `git grep` for the report's name found two
+  pointers in that record and the third came from reading the record whole. One instance.
+- **The scratchpad is shared with the session that started the lane.** A `commit.log` under the
+  same scratch path held another worktree's commit output when this lane's chained `git add`
+  failed and its commit never ran. Lane files go in a folder named for the lane. One instance.
+- **`git add` refuses a path already removed by `git rm`**, so a chain that adds every pathspec
+  stops before the commit. Add only the modified paths; name the deleted ones in the commit's
+  pathspec. One instance.

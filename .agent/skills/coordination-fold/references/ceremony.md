@@ -197,3 +197,26 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
     before posting, not only at its placeholders; a template keeps every
     sentence that was true when it was written ("one review round" survived
     into a fold that took three, caught before posting, 2026-09-17).
+
+**A fold that cuts no successor.** Where the owner's word is that no successor is cut, step 9
+ends at the folded branch's merge proof and deletion: no name is minted, no branch is cut and
+no draft opens. The cut is what moves a checkout off the folded branch, and git refuses to
+delete a branch still checked out, so once the merge proof holds, and immediately before the
+delete, the checkout that holds the folded branch detaches at the tip step 9 resolves
+(`git switch --detach "$BASE"`, with `FOLDED` and `BASE` read as there, `FOLDED` before the
+switch). Where the primary stays on `main`, that checkout is the coordination worktree;
+where a primary shared with other seats holds it, the detach is announced on the stream
+first and made when no seat has said it is mid-commit there, as
+`coordination-branch-rotation` requires of the cut. The detach carries uncommitted files
+across as the cut does, and refuses rather than overwrite one. A tip that reads unmerged is
+surfaced and never deleted; with no successor to carry its commits, they go by a lane pull
+request. Step 10 keeps two acts, the fold entry and the fold clock. The fold entry is a dated block under Next Safe Steps
+in `repo-continuity.md`, saying that no successor is cut and on whose word. It is committed on the folding branch before the ready-mark, because no successor exists to
+carry it, and that block is the fold entry. It carries no merge sha, which does not exist when
+it is written: it names the fold's pull request and the word, both true before and after the
+merge, so it is not a sentence the merge makes false. The fold clock is read without `--successor`. Until a coordination
+branch is cut again, records go to a lane branch by pull request. Four instances: the folds of
+oaknational#1113 (2026-11-30), and #1231, #1232 and #1233 (2026-12-12). The second of these was
+at the owner's word: "Update and merge the OCE coordination branch, don't cut another one". Prediction: the next fold
+that cuts no successor follows these steps without improvising; falsifier: such a fold again
+invents where its fold entry goes.

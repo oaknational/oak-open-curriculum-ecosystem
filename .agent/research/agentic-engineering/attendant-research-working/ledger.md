@@ -344,7 +344,7 @@ look at, and what would an unfiltered read of the whole surface show?". The mome
 belongs in the classification as its own class and probably outside the stepping-back
 mechanism's remit (the estate's claim pass owns it).
 
-### `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md` (whole)
+### A retrospective of 2026-10-05: four days against a guide of hours (whole)
 
 Owner's words in the record: "We WILL finish the Practice work in the next few hours"
 (2026-10-02); "ALL of this work is bounded, ALL of it must have a known, reachable, measurable
@@ -358,8 +358,7 @@ Practice existed. 'The Practice' meant the copyable subset, so parity meant byte
 became hunks times a lifecycle". "Each estimate was re-sized with reasons rather than stopped at
 twice the guide." "a Cricket read the seat as DRIFTING at 14:00Z and the seat discounted it".
 "A plan node written at a compaction boundary reproduced the instrument it replaced ... caught
-by two Crickets". Once the owner's definition existed "the alignment became two landings by
-class with a proof, and the two landings took one day and a half".
+by two Crickets".
 
 Its adversarial read killed a proposal that "broadens authority", and found "the verdict that
 favours it".

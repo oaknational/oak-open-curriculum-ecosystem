@@ -75,8 +75,7 @@ Every pull request this skill produces reads the first file. Read the file for t
    FINDING RECONCILED on every instrument — cured, or documented as an
    explicitly owner-accepted residual with its lift condition (step 8).
    For HIGH/CRITICAL findings in production-reachable dependencies,
-   OCE's ADR-174 sets the acceptance bar above that (the same bar in
-   both estates): a TIME-BOUNDED owner
+   OCE's ADR-174 sets the acceptance bar above that: a TIME-BOUNDED owner
    disposition with named compensating controls — an event-based lift
    condition alone is below policy, and the finding stays a release
    blocker until that disposition exists.

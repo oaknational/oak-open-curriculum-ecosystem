@@ -105,7 +105,7 @@ polices it before it is repeated to anyone. Every validator the estate owns is
 the first read for a claim in its domain, and its verdict outranks any
 reader's: a claim that contradicts a green validator is wrong until the
 validator is shown to be (2026-09-12: an explorer's six "portability
-violations" reached a peer estate before the reference-direction validator's
+violations" were relayed before the reference-direction validator's
 own count, zero, was read; retracted).
 
 A failure hypothesis names the mechanism's existence at the time in question
@@ -519,7 +519,7 @@ instead of traced (two instances, 2026-09-21); **a modification time is
 evidence that something wrote, never of who** — trace, then claim (an outside
 writer inferred from an index mtime was the seat's own status read,
 2026-09-21); **a set claim is a per-member check, never a category word** —
-"byte-identical in both estates" held for one file of three (2026-09-23);
+"byte-identical" held for one file of three (2026-09-23);
 **a refusal that names two causes is two hypotheses** — each is tested before
 either is reported as the cause; **a claim about the past is tested against a
 record of the past** — a check run today (a count, a listing, a fetch) says

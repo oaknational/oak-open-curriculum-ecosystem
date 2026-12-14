@@ -433,8 +433,6 @@ treating evals as tests.
 ## This host's bindings
 
 The values the shared text above names by parameter, for this host (OCE).
-The sibling estate's copy of this file carries its own section here;
-everything above it is the same text in both.
 
 - **Assurance tier instances**: Critical — EEF evidence surfacing,
   pedagogy and curriculum advice, anything that attributes or summarises

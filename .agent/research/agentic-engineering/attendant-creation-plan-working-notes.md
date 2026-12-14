@@ -202,10 +202,10 @@ Two doubts are carried into the design rather than settled before it (§3.5).
    words as their provenance (51 of 124 by a pattern count on 2026-11-10) and so already classify
    the catches; `owner-signal-interpretation.md`; the `why-…` retrospectives (the
    two-expert-reviews record the notes cite at line 252 is outside the twelve, as are the records
-   of a ruling that took three owner words, of review arcs that hit one generator, of an alignment
-   that took four days, of review rounds that grew, of records that outran their evidence, and the
-   October practice-system review); the Cricket tallies, the estate's direct evidence on whether
-   fresh-context doubters catch frame errors; the experience files; and the operational
+   of a ruling that took three owner words, of review arcs that hit one generator, of review
+   rounds that grew, and of records that outran their evidence); the Cricket tallies, the
+   estate's direct evidence on whether fresh-context doubters catch frame errors; the experience
+   files; and the operational
    review-cost ledger, frictions register and open questions. A saturation rule over a
    pre-selected corpus saturates the selection. Correction: the research reads the graduated
    record first and fills from napkins and threads. If that does not saturate, the estate's

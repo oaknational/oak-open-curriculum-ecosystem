@@ -10,18 +10,18 @@
  * 0" — is NOT satisfiable here network-free, and that is a property of this
  * binary rather than an omission: every non-`--help` invocation runs
  * conformance suites against a live MCP target, and testing-strategy forbids
- * network in gated tests. The real happy path is exercised end-to-end by the
- * scheduled `mcp-conformance-unattended` workflow against the deployed alpha
- * on every run, which is where a happy-path regression surfaces. Recorded
- * rather than silently skipped, so the gap is a stated decision with a named
- * home.
+ * network in gated tests. The real happy path is exercised end-to-end when a
+ * person runs the unattended or attended command against a server, which is
+ * where a happy-path regression surfaces. Recorded rather than silently
+ * skipped, so the gap is a stated decision with a named home.
  *
  * Requires the workspace to be built (the turbo `test:e2e` task depends on
  * `build`, so the pipeline guarantees it); a missing dist fails loudly naming
  * the build command. The built binary runs under the current Node binary.
  */
 import { spawnSync } from 'node:child_process';
-import { accessSync, constants, existsSync, readFileSync } from 'node:fs';
+import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -155,6 +155,89 @@ check(
   'drive with seed guidance on stderr',
   driveWithSeed.stderr.includes('--drive and --seed are different operations'),
   driveWithSeed.stderr.slice(0, 200),
+);
+
+// --oauth-client-id wiring and the bare --unattended plan: the refusals prove
+// the value-option entry reaches the state, and the runs below prove the bin
+// passes it and the default plan into the run input. None sends a request: an
+// oauth plan with no id fails first, and otherwise the verdict stops at the
+// empty baseline directory, before the version read.
+const emptyClientId = spawnSync(
+  process.execPath,
+  [BIN, '--target', 'https://x.test/mcp', '--unattended', '--oauth-client-id', ''],
+  { cwd: REPO_ROOT, encoding: 'utf8' },
+);
+check(
+  'empty --oauth-client-id exit code',
+  emptyClientId.status === 2,
+  `expected 2, got ${String(emptyClientId.status)}`,
+);
+check(
+  'empty --oauth-client-id guidance on stderr',
+  emptyClientId.stderr.includes('--oauth-client-id needs a non-empty id'),
+  emptyClientId.stderr.slice(0, 200),
+);
+
+const driveWithClientId = spawnSync(
+  process.execPath,
+  [BIN, '--target', 'https://x.test/mcp', '--drive', '--oauth-client-id', 'smoke-client'],
+  { cwd: REPO_ROOT, encoding: 'utf8' },
+);
+check(
+  'drive with --oauth-client-id exit code',
+  driveWithClientId.status === 2,
+  `expected 2, got ${String(driveWithClientId.status)}`,
+);
+check(
+  'drive with --oauth-client-id guidance on stderr',
+  driveWithClientId.stderr.includes('--oauth-client-id is used only by --unattended oauth runs'),
+  driveWithClientId.stderr.slice(0, 200),
+);
+
+const scratch = mkdtempSync(join(tmpdir(), 'mcp-conformance-smoke-'));
+const emptyBaselines = join(scratch, 'baselines');
+mkdirSync(emptyBaselines);
+function unattendedRun(extra: readonly string[], reportDir: string) {
+  return spawnSync(
+    process.execPath,
+    [
+      BIN,
+      '--target',
+      'https://x.test/mcp',
+      '--unattended',
+      '--baseline-dir',
+      emptyBaselines,
+    ].concat(['--report-dir', join(scratch, reportDir)], extra),
+    { cwd: REPO_ROOT, encoding: 'utf8' },
+  );
+}
+const withoutClientId = unattendedRun(['--suite', 'oauth'], 'without');
+check(
+  'unattended oauth without an id names the flag',
+  withoutClientId.status === 1 && withoutClientId.stdout.includes('needs --oauth-client-id <id>'),
+  `${String(withoutClientId.status)} ${withoutClientId.stdout.slice(0, 300)}`,
+);
+const withClientId = unattendedRun(
+  ['--suite', 'oauth', '--oauth-client-id', 'smoke-client'],
+  'with',
+);
+check(
+  'unattended oauth with an id passes the id check and stops at the missing baseline',
+  withClientId.status === 1 &&
+    !withClientId.stdout.includes('needs --oauth-client-id') &&
+    withClientId.stdout.includes('--seed'),
+  `${String(withClientId.status)} ${withClientId.stdout.slice(0, 300)}`,
+);
+const defaultPlan = unattendedRun([], 'default-plan');
+check(
+  'bare --unattended plans the protocol suite at both revisions and no oauth, stopping before any request',
+  defaultPlan.status === 1 &&
+    defaultPlan.stdout.includes('"protocolVersion": "2026-07-28"') &&
+    defaultPlan.stdout.includes('"protocolVersion": "2025-11-25"') &&
+    !defaultPlan.stdout.includes('"suite": "oauth"') &&
+    !defaultPlan.stdout.includes('"serverVersion"') &&
+    defaultPlan.stdout.includes('--seed'),
+  `${String(defaultPlan.status)} ${defaultPlan.stdout.slice(0, 300)}`,
 );
 
 if (failures.length > 0) {

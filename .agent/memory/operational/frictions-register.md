@@ -3106,6 +3106,11 @@ commit SHA and the closing plan reference.
   heads only.
 - **Expected**: the gate counts pushes to the pull request after open, not only
   reviewed heads.
+- **Second instance**: 2026-12-03 (Jackal seeks Dreamscape, `3c800c`): the survey priced
+  49 of one lane's 54 pull requests at one round and no settlement cost, though 43 of them
+  took a commit after their first review; on 1178 the later commits were the larger part of
+  the change. "Within budget" said the reviewers were not asked again, not that the tip was
+  read.
 - **Route**: the review-cost gate (agent-tools review-cost); the ledger rows for #197
   to #210 carry the readings. One session.
 
@@ -3779,8 +3784,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open; nine instances. F-209 covers commitlint in CI, not this order.
 - **Owner direction status**: standing
 - **Further instance, 2026-10-01** (Hazel tracks Trunk): one message body with a line opening
-  "rule: re-arm" passed JC.net's `check-commit-message` and was refused by OCE's as a footer
-  with no leading blank line; the same day a commit chained after the check with `;` ran on a
+  "rule: re-arm" was refused by OCE's `check-commit-message` as a footer with no leading
+  blank line; the same day a commit chained after the check with `;` ran on a
   refused header. Ten and eleven.
 
 ### F-235 — a stale `.git/index.lock` from a seat's own interrupted git child blocks the primary (2026-09-25)
@@ -5158,3 +5163,85 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: the CI workflow's change-scope; `merge-bot merge`.
 - **Status**: open (two folds measured).
 - **Owner direction status**: the bound is the owner's; the cure is unsolicited.
+
+### F-315 — the worktree guard refuses a search whose pattern is the word for shell evaluation (2026-11-30)
+
+- **Source**: field notes of 2026-11-30 (Leopard seeks Whisper, 89d5c1).
+- **Surface**: the hook policy's command guard, in a session resident in a worktree.
+- **Observed**: a `grep` whose pattern was the bare word for shell evaluation was refused as
+  "runs a string through eval". The same search through the file-reading tool passed.
+- **Expected**: a word inside a quoted search pattern is data, not a command.
+- **Candidate cure**: not chosen; the guard's matcher reads the argument as a command word.
+  `hook-policy-substring-discipline` names the class.
+- **Target surface**: the hook policy's command matcher.
+- **Second instance**: 2026-12-10 (Lichen spins Canopy, `157846`): the same refusal of a
+  `grep` for the eval tool's name; a pattern with one letter in brackets passed.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-316 — `validate-no-machine-local-paths` fails on a tracked file deleted from the tree but not from the index (2026-11-30)
+
+- **Source**: field notes of 2026-11-30; pull request 1118.
+- **Surface**: `agent-tools/src/core/tracked-file-scan.ts`, read 2026-12-12 (the message is
+  still there).
+- **Observed**: with a tracked file removed from the tree and the removal not staged, the
+  validator failed with "cannot read tracked file". Staging the removal cured it.
+- **Expected**: a file missing from the tree is reported as a pending deletion, not as an
+  unreadable file.
+- **Candidate cure**: not chosen.
+- **Target surface**: the tracked-file scan.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-317 — `merge-bot pull-request` has no verb that edits a description (2026-11-30)
+
+- **Source**: field notes of 2026-11-30; pull request 1118, whose description correction went
+  in a reply on its thread.
+- **Surface**: `merge-bot pull-request`; its help text, read 2026-12-12, lists `open`,
+  `comment` and `reply`, and no edit of the body.
+- **Observed**: a correction to a pull request's description could not be made as the bot.
+- **Expected**: the description, the pull request's permanent account, can be corrected in
+  place by the identity that opened it.
+- **Candidate cure**: not chosen.
+- **Target surface**: `merge-bot pull-request`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-318 — `pr state` reads an outstanding review request on the head as unowed (2026-12-10)
+
+- **Source**: field notes of 2026-12-10 (Lichen spins Canopy, `157846`), pull request 1222.
+- **Surface**: `agent-tools pr state`.
+- **Observed**: the watch showed one review request outstanding on the final head throughout;
+  `pr state` called that reviewer's leg unowed on the tip and reported settle-ready. The head
+  merged with no review of it.
+- **Expected**: a request outstanding on the head reads as a round in flight.
+- **Candidate cure**: not chosen.
+- **Target surface**: `pr state`'s leg reading.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-319 — `pull-request open` counts lanes before opening a coordination draft (2026-12-11)
+
+- **Source**: field notes of 2026-12-11 (Ganymede mends Ether, `e8dd43`).
+- **Surface**: `agent-tools merge-bot pull-request open`.
+- **Observed**: `pull-request open --branch coordination/2026-12-11-25ccfd --wip-limit 3` refused
+  with three lanes open, though a `coordination/` head is not a lane by merge-bot's own
+  definition. The draft opened at a limit of four, on the owner's word for that one draft.
+- **Expected**: opening a coordination draft does not depend on the lane count.
+- **Candidate cure**: skip the lane count when the head being opened is a `coordination/`
+  branch.
+- **Target surface**: `merge-bot pull-request open`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
+
+### F-320 — `skill-use report --session` takes one id, so a forked session reports in parts (2026-12-12)
+
+- **Source**: field notes of 2026-12-12 (Buzzard spins Headwind, `ad1d80`).
+- **Surface**: `agent-tools skill-use report`.
+- **Observed**: a fork of the session gave it a new record id (`SessionStart:fork`); the seat
+  kept its opening identity, and its skill use had to be reported in two runs, one per record.
+- **Expected**: one report for one seat.
+- **Candidate cure**: accept several ids, or follow a resume's link between records.
+- **Target surface**: `skill-use report`.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.

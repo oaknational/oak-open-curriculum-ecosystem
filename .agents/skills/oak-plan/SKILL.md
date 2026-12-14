@@ -14,7 +14,7 @@ Author a plan node in the ratified plan-node estate.
 Create a plan node aligned with the foundation documents, the planning
 discipline in
 [PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md),
-and the plan-node estate (built first in OCE; one contract in both estates).
+and the plan-node estate.
 The machine-enforced contract is the
 [plan-node schema](../../../.agent/plans/plan-node-schema.md); the estate validator
 runs at the push hook and in CI.

@@ -4,7 +4,7 @@ polarity: pattern
 use_this_when: A command-line tool or hook is about to write a file whose path, name or content comes from a caller, a flag, an environment variable or another process — apply the three cells before the first pull request, not after review finds them
 category: code
 layer: general
-proven_in: "agent-tools: the atomic write in the collaboration-state writer (PR #55 round four, 2026-09-13); the link refusal in core/flag-path-resolve.ts; the two are not yet joined in one writer"
+proven_in: "agent-tools: the atomic write in the collaboration-state writer (review round four, 2026-09-13); the link refusal in core/flag-path-resolve.ts; the two are not yet joined in one writer"
 proven_date: 2026-09-13
 barrier:
   broadly_applicable: true
@@ -17,9 +17,9 @@ barrier:
 
 A writer that puts caller-supplied bytes at a caller-influenced path sits on a trust boundary,
 and three properties are decided there or never: the name is validated at the boundary, the
-write is atomic, and no link is followed. Each was found separately in review (PR #55, rounds
-four and five, 2026-09-13), so the pattern states them together for the next writer to carry in
-its first pull request.
+write is atomic, and no link is followed. Each was found separately in review (rounds four and
+five, 2026-09-13), so the pattern states them together for the next writer to carry in its first
+pull request.
 
 ## The three cells
 
@@ -38,13 +38,13 @@ its first pull request.
 
 ## Shape in agent-tools
 
-- The cells live in separate modules, read on 2026-10-01 in both estates and checked by
-  `security-expert`. The atomic write is `collaboration-state/atomic-file.ts`: a synced sibling
-  temporary file opened exclusively, then a rename (a hard link for an exclusive create), then a
-  directory sync on POSIX, behind an injectable file-system seam so the behaviour is proved in
-  process without real IO (`tests-prove-behaviour-no-io-no-spawn`). That module holds no
-  `lstat`. On POSIX its rename replaces a link planted at the target and does not write through
-  it, and its exclusive create refuses one; it follows a link in any parent directory.
+- The cells live in separate modules, read on 2026-10-01 and checked by `security-expert`. The
+  atomic write is `collaboration-state/atomic-file.ts`: a synced sibling temporary file opened
+  exclusively, then a rename (a hard link for an exclusive create), then a directory sync on
+  POSIX, behind an injectable file-system seam so the behaviour is proved in process without real
+  IO (`tests-prove-behaviour-no-io-no-spawn`). That module holds no `lstat`. On POSIX its rename
+  replaces a link planted at the target and does not write through it, and its exclusive create
+  refuses one; it follows a link in any parent directory.
 - The link refusal for a caller-supplied write path is `resolveWriteTargetWithinRepo` in
   `core/flag-path-resolve.ts`: a dangling link at the target is refused, and so is a target or
   an existing ancestor that resolves outside the repository. `resolveReadPathWithinRepo` in the
@@ -56,9 +56,9 @@ its first pull request.
 - A new CLI that writes files under a caller-supplied name cites this pattern in its TSDoc and
   ships the three cells in its first pull request; the reviewer templates check for them.
 - Before writing a seam that reads or writes the tree, search the estate for its precedents
-  (`protocol-conformance.ts`, `carriage-fs.ts`): on JC.net's PR #55 the reviewer found two defects
-  those files had already named, an environment variable taking precedence over the tree and a write
-  through a symbolic link (2026-09-13).
+  (`protocol-conformance.ts`, `carriage-fs.ts`): a reviewer found two defects those files had
+  already named, an environment variable taking precedence over the tree and a write through a
+  symbolic link (2026-09-13).
 - Outside review goes first to every `--fix` or write path and every path-resolution call. The
   three defect classes outside eyes caught in that lane were a parser re-implemented where one
   existed, an IO failure branch read as an empty result, and tree binding (2026-09-13).
