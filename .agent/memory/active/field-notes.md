@@ -1773,7 +1773,8 @@ bullet; the seat ran on Fable, the implementer on Opus. Opus-written, not yet ch
   `hook-policy-substring-discipline` records for the force-push entry chained with a `gh api`
   field flag (2026-09-03), now on the worktree-removal entries. The argv tables already list the
   removal subcommand and its force option (`gitWorktreeRemove` in `argv-tables-git.ts`), so
-  moving both entries to `match: 'argv'` would read the flag on the removal's own segment only.
+  moving both entries to the parsed-argument mode (`match: 'invocation'`, as the policy's one
+  parsed entry is written) would read the flag on the removal's own segment only.
   Until then, a removal stands alone in its own call.
 
 ### Review cost
@@ -1784,14 +1785,18 @@ bullet; the seat ran on Fable, the implementer on Opus. Opus-written, not yet ch
 
 ### Skill use
 
+The reading words are the implementer's, from the seat's account of each use; the seat's
+correction outranks them.
+
 - `skill:start-right` held: grounded the session at its start; the record marks it as an owner
   mention after the session had begun (2026-12-13T21:44:40Z) and a call prompted by it.
 - `skill:pr-lifecycle` held: phases 7 and 8 and the review-round state machine, read whole,
   carried both merges; the landing-premises and merge-base deletion-sweep steps each caught
   nothing and cost little.
-- `skill:proportionality`, `skill:reason` and `skill:metacognition` held: read whole for the
-  decision-lens run; the pre-pose viability check in the rule `present-verdicts-not-menus` did the
-  most work of the reading.
+- `skill:proportionality` held: read whole for the decision-lens run.
+- `skill:reason` held: read whole for the decision-lens run.
+- `skill:metacognition` held: read whole for the decision-lens run; of that reading, the pre-pose
+  viability check in the rule `present-verdicts-not-menus` did the most work.
 - `skill:concept-exploration` held: read whole for the same run (a shell print of the whole
   file, recorded as a shell line, not a read).
 - `skill:checkpoint` held: its knowledge safety sweep is this entry.
