@@ -1724,7 +1724,8 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 ## 2026-12-14 — Gecko tracks Shadow (7de204): two merges, a refused call and a decision-lens run
 
 Written for the seat by an implementer from the seat's account and the records named in each
-bullet; the seat ran on Fable, the implementer on Opus. Opus-written, not yet checked on Fable.
+bullet; the seat ran on Fable, the implementer on Opus. The entry was written by the implementer
+on Opus and read whole by the seat on Fable before it was pushed.
 
 ### What happened
 
