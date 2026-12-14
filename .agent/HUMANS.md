@@ -13,9 +13,8 @@ improves governance over time. It keeps agentic-first engineering knowledge in
 plain text so agents from different vendors can collaborate, learn, and adapt
 without relying on private platform memory.
 
-The same Practice runs in two repositories (this one and its sibling estate,
-OCE); the general layer is the same text in both, and the parts that bind to
-this repository are marked as this host's (§This host, below).
+The parts that bind to this repository are marked as this host's (§This host,
+below).
 
 ## Do I need to read any of this?
 
@@ -83,8 +82,7 @@ self-improving, and it works through a few loops:
   `practice-core/`) moves between repositories by copying it into a
   receiving repository's inbox (`practice-core/incoming/`); what clears the
   bar (validated by real work, prevents recurring mistakes, stable) is
-  integrated. The two estates that run it align it with each other the same
-  way, concept by concept.
+  integrated.
 - **It degrades visibly.** Bypassed gates, a silent napkin, skipped
   consolidation, ignored fitness ceilings or reviewers never invoked are the
   diagnostic signals; each has a rule or a validator pointed at it.
@@ -106,9 +104,7 @@ The most readable parts of `.agent/` for humans:
 
 ## This host
 
-The facts above that bind to this repository (OCE); the sibling estate's copy
-of this file carries its own section here, and everything above it is the same
-text in both.
+The facts above that bind to this repository (OCE).
 
 - The product is the MCP server and the apps under `apps/`; "the product"
   above means those. `.agent/` is public because the repository is public,
@@ -118,8 +114,7 @@ text in both.
   the knowledge loop that makes it self-improving is
   [ADR-131](../docs/architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md),
   and [How the Agentic Engineering System Works](../docs/foundation/agentic-engineering-system.md)
-  has a plain-language overview; the sibling estate received the lineage by
-  transplant on 2026-09-12.
+  has a plain-language overview.
 - The adapter directories rendered here are `.claude/`, `.codex/` and
   `.agents/`; the entry files are `CLAUDE.md`, `AGENTS.md`,
   `.github/copilot-instructions.md` and `skills.md` (`skills.md`

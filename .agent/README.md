@@ -4,9 +4,8 @@
 > [HUMANS.md](HUMANS.md) for where to go instead.
 
 This directory holds the canonical infrastructure for the agentic engineering
-practice that governs this repository. One Practice runs in two estates (this
-repository and its sibling, OCE): its general layer is the same text in both,
-and what binds to this repository is in §This host at the end of this file.
+practice that governs this repository. What binds to this repository is in
+§This host at the end of this file.
 
 **Practice, not product.** Everything under `.agent/` is how this repository is
 built and governed, never the product; §This host names where the product and
@@ -136,9 +135,7 @@ For the full artefact index, see [practice-index.md](practice-index.md).
 
 ## This host
 
-The facts above that bind to this repository (OCE); the sibling estate's copy
-of this file carries its own section here, and everything above it is the same
-text in both.
+The facts above that bind to this repository (OCE).
 
 - **Product and tooling.** The product — the MCP server and the apps that
   serve the open curriculum — lives in [`apps/`](../apps/) and its
@@ -154,7 +151,6 @@ text in both.
   [ADR-119](../docs/architecture/architectural-decisions/119-agentic-engineering-practice.md)
   and the three-layer model is
   [ADR-125](../docs/architecture/architectural-decisions/125-agent-artefact-portability.md).
-  The sibling estate received the lineage by transplant on 2026-09-12.
 - **Platforms rendered.** `.claude/`, `.codex/` and `.agents/`: Claude Code and
   Codex explicitly, and other standards-compliant agent harnesses, which read
   `.agents/skills/`. The entry files are `CLAUDE.md`, `AGENTS.md`,

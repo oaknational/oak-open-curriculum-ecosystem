@@ -100,9 +100,7 @@ the fork's programme notice and fork wording left the entry pages.
    skill and its served copy point at the new homes; ADR-159 and ADR-202 carry clarification notes.
    Two things did not move with it. The "Engineering Practice" section is narrative, so it moves
    with todo 2 after the owner's read, and the `#engineering-practice` link in `.agent/HUMANS.md`
-   and the "seven files" count move then. The reviewer briefs
-   (`.agent/sub-agents/templates/onboarding-expert.md`, `docs-adr-expert.md`) name paths in the
-   sibling estate's layout; that is its own observation, not a README coupling.
+   and the "seven files" count move then.
 2. **The README's opening and outline**, after the owner's answers and read. Done: the README
    is a repository README of 153 lines on the outline above, landed as fork pull request 428
    (`e9abb2a83`, 2026-11-16) and carried to Oak by the reunification merge. It names no
