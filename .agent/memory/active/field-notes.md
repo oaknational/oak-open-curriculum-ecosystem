@@ -1720,3 +1720,88 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 - **`git add` refuses a path already removed by `git rm`**, so a chain that adds every pathspec
   stops before the commit. Add only the modified paths; name the deleted ones in the commit's
   pathspec. One instance.
+
+## 2026-12-14 — Gecko tracks Shadow (7de204): two merges, a refused call and a decision-lens run
+
+Written for the seat by an implementer from the seat's account and the records named in each
+bullet; the seat ran on Fable, the implementer on Opus. The entry was written by the implementer
+on Opus and read whole by the seat on Fable before it was pushed.
+
+### What happened
+
+- **A quotation restored to cure a finding was read against `no-tombstones-for-removed-ideas`
+  first.** Pull request 1242's one review finding was cured by quoting the owner's words
+  (`93d41838c`). The first quotation ran on into words that rule refuses, and a second commit
+  (`4afd9944a`) cut it back to the words the finding needed. The practice the seat took from it:
+  before a quotation is restored to cure a finding, read it against that rule, and quote only the
+  words that carry the point. One instance.
+- **Two merges by the same door.** Pull requests 1242 (`6a25b433b`, 09:49:49Z) and 1240
+  (`22aeb5410`, 10:20:21Z) were each merged through `merge-bot` after a landing-premises comment
+  and a merge-base deletion sweep. Each had one review round with one finding. The cure of 1240's
+  finding (`4ce2cac1c`) was made by a subagent given that one job, and the seat read it before the
+  merge.
+- **The seat judged a resolver should stay from the file's own comment, and was wrong.** It read
+  the header of `agent-tools/src/core/trusted-gitleaks.ts`, which cites Sonar rule S4036, and
+  judged the absolute-path resolver should stay. A second reader read
+  `docs/governance/sonar-disposition-policy.md` whole: the owner's ruling of 2026-11-03 under
+  §S4036 says "Tooling invokes each binary it needs by name", and the amendment of 2026-11-05
+  names the absolute-path resolvers and says each "moves to by-name in its own change".
+  `trusted-shell.ts`, named in the same amendment, is still in the tree and in the same
+  position. Lesson: a file's own comment is not the policy; read the governing document
+  through its amendments before judging what stays. One instance.
+- **A decision-lens run over many open questions at once filed questions as rulings.** Several
+  verdicts were filed as "the owner's words already decide" where his words were questions. A
+  question of the owner's is answered, with the alternative, and is not a ruling; a verdict that
+  rests on a reading of how far his words reach is stated as a verdict, with the reading marked.
+  A second reader on Fable, given the twenty-two verdicts each paired with the owner's words,
+  found one wrong and twelve needing a changed ground. One instance.
+
+### Practice/tooling feedback
+
+- **Surface**: the `PreToolUse` Bash guard, `.agent/hooks/policy.json`
+- **Signal**: friction
+- **Observation**: after 1240 merged, one shell call that read the worktree's status, removed
+  the clean worktree plainly, retired the branch, pulled with fast-forward only and then read
+  the pull request through `gh api graphql` was refused as a forced worktree removal; nothing in
+  it was forced. The same plain removal, alone in its own call, passed. The cause, found by
+  replaying the call's text from the session record through the built guard: the two policy
+  entries for a forced worktree removal carry no `match` key, so they match in the default
+  token-subsequence mode across the whole call, and the short-flag entry's last token was
+  supplied by the short field flag of the later `gh api graphql` call. The same text with that
+  flag spelt in its capital form passed. The fast-forward option on the pull played no part.
+  The removal after 1242 had been chained with other commands and no `gh api` call, and passed.
+- **Behaviour change / candidate follow-up**: a further instance of the cross-command case
+  `hook-policy-substring-discipline` records for the force-push entry chained with a `gh api`
+  field flag (2026-09-03), now on the worktree-removal entries. The argv tables already list the
+  removal subcommand and its force option (`gitWorktreeRemove` in `argv-tables-git.ts`), so
+  moving both entries to the parsed-argument mode (`match: 'invocation'`, as the policy's one
+  parsed entry is written) would read the flag on the removal's own segment only.
+  Until then, a removal stands alone in its own call.
+
+### Review cost
+
+- Pull requests 1242 and 1240: the survey since 2026-12-14 gives one round each, settlement cost
+  0, verdict within; the seat's reading is that each loop should have stopped at round one, and
+  did. Rows in `review-cost-ledger.md`.
+
+### Skill use
+
+The reading words are the implementer's, from the seat's account of each use; the seat's
+correction outranks them.
+
+- `skill:start-right` held: grounded the session at its start; the record marks it as an owner
+  mention after the session had begun (2026-12-13T21:44:40Z) and a call prompted by it.
+- `skill:pr-lifecycle` held: phases 7 and 8 and the review-round state machine, read whole,
+  carried both merges; the landing-premises and merge-base deletion-sweep steps each caught
+  nothing and cost little.
+- `skill:proportionality` held: read whole for the decision-lens run.
+- `skill:reason` held: read whole for the decision-lens run.
+- `skill:metacognition` held: read whole for the decision-lens run; of that reading, the pre-pose
+  viability check in the rule `present-verdicts-not-menus` did the most work.
+- `skill:concept-exploration` held: read whole for the same run (a shell print of the whole
+  file, recorded as a shell line, not a read).
+- `skill:checkpoint` held: its knowledge safety sweep is this entry.
+- `skill-candidate:` open-questions-through-the-lenses: running many open questions through the
+  decision lenses in one sitting, pairing each verdict with the owner's words and marking
+  readings, before a second reader checks the pairs. Observation: the run above, where questions
+  were filed as rulings. One observation.
