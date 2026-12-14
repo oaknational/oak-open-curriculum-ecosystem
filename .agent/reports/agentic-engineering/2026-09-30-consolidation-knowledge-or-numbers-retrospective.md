@@ -302,7 +302,7 @@ same shape the seat ran over 99, gated on the owner's word before any archive mo
 
 ## The legs' verdicts on the next session
 
-Of the first five legs, three said no further dedicated consolidation is needed and named a bounded
+Three of the first five legs said no further dedicated consolidation is needed and named a bounded
 cure under the owner's word instead; one said yes, for a reductive pass over the rules that
 accreted, run by a seat alone without a fleet. The seat's synthesis: the owner's brief is met at its
 own test (empty pending graduations bar the owner's cards, empty buffers by the buffer rule's
@@ -347,7 +347,7 @@ that frame, this report's own findings re-sort:
 
 ## Decided 2026-10-01 — the lenses and the owner's cards
 
-The owner asked for the eight decisions to run through the decision lenses (`principles.md`
+The owner asked for the handoff's decisions to run through the decision lenses (`principles.md`
 §Decision Lenses) and for what survived to be asked at once. The decisions below were settled by a
 lens or by a word the owner had already given, and the settled moves were made in this session.
 

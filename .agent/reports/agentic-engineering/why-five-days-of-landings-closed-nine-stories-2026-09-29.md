@@ -302,8 +302,8 @@ seat takes them one at a time under the WIP limit.
     2026-10-29. Falsifier: the ratio holds.
 13. **The napkin is not loaded whole at session start.** start-right loads `distilled.md` and the
     napkin's newest block; a session close that finds the napkin over its trigger rotates it.
-    Warrant: a 415 KB napkin loaded whole into every session. Falsifier: a lesson that lived only in
-    an older block is missed and repeats. Lane: fast.
+    Warrant: at the writing the Director's 415 KB napkin was loaded whole at every session start.
+    Falsifier: a lesson that lived only in an older block is missed and repeats. Lane: fast.
 14. **n=1, measured.** The owner has moved the work to one seat. The n=1 seat reports at its first
     close: landings per hour (baseline: 2.2 an hour overnight, about 1 an hour after the go) and
     owner corrections per hour. Lane: observation.
