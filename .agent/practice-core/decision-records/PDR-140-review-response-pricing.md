@@ -369,7 +369,7 @@ written, after round two every remaining finding is dispositioned in the same sl
 push, and a round three is a call on a correctness defect only). Clause 4's rebudget by recorded
 decision therefore never adds a review round: one further settlement push may carry over-bar cures,
 and a third review round opens only for a correctness defect, by the coordinating seat's recorded
-call. Recorded 2026-10-01 by the two-estate consolidation's retrospective seat as the application of
+call. Recorded 2026-10-01 by the consolidation's retrospective seat as the application of
 the owner's own word to owner-ratified text; the draft reconciliation a Director prepared on
 2026-09-28 (OCE comms events a847fc35, a3b0f6bd) is the instance, and nothing beyond the owner's
 word is carried.

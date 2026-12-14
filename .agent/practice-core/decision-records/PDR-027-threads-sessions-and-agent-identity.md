@@ -70,14 +70,11 @@ discipline binds to this PDR's tuple format).
   assertion: the gate guards accident, not intent, and deliberate identity
   assumption stays available by design through `--seed`, `--agent-name` and a
   hand-set Practice variable. The general form, that the seeds a seat reads
-  are its platform's own, waits on a second nesting instance. A joint cure
-  with OCE (jimcresswell.net's answer of 2026-09-25), the same design
-  in both. A
+  are its platform's own, waits on a second nesting instance. A
   subagent's collaboration write is its parent's: a Claude Code subagent's
   shell carries the parent's session id and no environment signal separates
   the two, so its comms and claims writes derive the parent's identity and
-  the parent answers for them (accepted by both estates' exchange seats the
-  same day; one instance).
+  the parent answers for them (accepted 2026-09-25; one instance).
 
 - **2026-08-24 — cloud seats seed from the platform session id; hooks never
   pin a display name.** On a cloud seat two ids coexist: the harness-internal
@@ -869,7 +866,7 @@ observation.
 
 ### Decided 2026-10-01 — the harness-observed model is the fact
 
-Decided by the two-estate consolidation's retrospective seat (Hawthorn binds Bracken, b3f117) under
+Decided by the consolidation's retrospective seat (Hawthorn binds Bracken, b3f117) under
 the decision lenses, not by the owner: strictness and generated-over-authored state. The identity
 row carries the model the harness runs, observed at run time; the declared value is checked against
 it at preflight and a declaration that differs is a stale declaration to correct, never the row's

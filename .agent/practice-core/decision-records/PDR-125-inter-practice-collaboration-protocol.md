@@ -41,9 +41,8 @@ per-item dispositions in this estate's Practice-Core changelog. The
 receipt sentence, on the owner's word that "byte for byte transfer is
 never the goal, concept transfer is": identical bytes are fine where
 they carry the concept in the receiving repo's context, and a receipt
-is finished when the concept reads true there): twinned in both estates
-in one window by the two exchange seats, with the matching amendment to
-PDR-142, which carries the owner's words in full. Amended again
+is finished when the concept reads true there), with the matching
+amendment to PDR-142, which carries the owner's words in full. Amended again
 2026-09-23 on the owner's card (clause 7's format sentence: a receiver's
 convention or gate that refuses the donor's bytes is aligned across the
 estates, and a change made meanwhile is a declared debt to that
@@ -51,8 +50,7 @@ alignment), with the matching sentence in PDR-142. Amended 2026-09-24
 (clause 7's lint-before-delivery sentence: the donor runs the receiver's
 own formatting and lint configurations over every box file and delivers
 only bytes they pass, so a delivery never fails the receiver's formatting
-and lint gates): twinned in both estates by the two exchange seats as
-joint set K2.
+and lint gates).
 **Date**: 2026-07-06
 **Related**: PDR-005 (transplantation and provenance), PDR-024
 (vital integration surfaces and outbound routing), PDR-027 (identity
@@ -383,12 +381,12 @@ demand it:
 ### 2026-10-01 — two observations from the first exchange round (2026-09-24), recorded with their decider
 
 Two readings by the exchange seats of 2026-09-24, relayed through OCE's comms stream (events
-eb8f33f0 and 1b17b4be) and read by the two-estate consolidation of 2026-09-30; one instance each,
+eb8f33f0 and 1b17b4be) and read by the consolidation of 2026-09-30; one instance each,
 recorded in their authors' voice, and the owner overrules at will.
 
-1. **A receiver's rejection is itself an offer.** "A receiver's stronger or leaner form is a
-   standard both estates align to, so each rejection is also an offer for goal two"; a rejected row
-   names the form the receiver holds. This reads clause 7's lifecycle states (integrated or
+1. **A receiver's rejection is itself an offer.** A receiver's stronger or leaner form is a
+   standard both sides of an exchange align to, so each rejection is also an offer; a rejected
+   row names the form the receiver holds. This reads clause 7's lifecycle states (integrated or
    rejected) as symmetric.
 2. **A joint set is drafted whole by one session.** "K4 is one coherent text. Splitting it would
    put two sessions' words into one joint set." When part of a joint set is directive-file work past

@@ -401,17 +401,16 @@ two disciplines reinforce each other.
 
 ### 2026-09-30 — a transplant's lessons: execution method, scrub tiers, assertion audit, completeness by function
 
-**Driver**: the 2026-09-12 transplant of the Practice into jimcresswell.net
-captured seven operational lessons on its register, each ruled `graduated`
-by the owner's cards of 2026-09-14; this amendment is their home.
+**Driver**: a transplant of the Practice on 2026-09-12 captured seven
+operational lessons on its register, each ruled `graduated` by the owner's
+cards of 2026-09-14; this amendment is their home.
 
 **Changes**: §The process step 2 gains the antigen-density method choice,
 the path-exercise clause and the convention-convergence clause; the
 foreign-antigen audit gains its three-surface scrub checklist; the
 completeness audit gains judgment by function with the cited-paths check
 and the trim-ruling default; a fifth audit, the assertion audit, names
-the nominal-adoption class. Sources: the jimcresswell.net napkins of
-2026-09-12 and 2026-09-13 and its `journey-so-far.md` report.
+the nominal-adoption class.
 
 ### 2026-04-22 — Session 6 (memory-feedback): Source-side preservation and seeding
 

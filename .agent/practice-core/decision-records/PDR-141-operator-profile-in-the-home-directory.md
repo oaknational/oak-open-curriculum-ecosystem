@@ -271,8 +271,7 @@ operator's own identity, and never rewrites. Decision 3's example scope key
 is now the general form, `<owner>--<repository>`, because a host's own key is
 a fact of that host. OCE made these changes in one pull request, its
 decisions 11 and 14 sentences under the owner's card of 2026-09-23 ("Yes, one
-cure push"); the second estate took all four under the owner's card of the
-same day, where they arrived as OCE's cure.
+cure push").
 
 ## Amendment 2026-10-28 — the scope key is the package name, never the origin
 
