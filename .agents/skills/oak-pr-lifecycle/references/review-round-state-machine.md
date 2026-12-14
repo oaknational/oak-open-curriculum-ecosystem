@@ -102,7 +102,8 @@ cure-worthy count reads the marker and nothing else (a below-bar finding
 and a build-changing one can both be routed to a home); signed replies and
 comments are excluded from the raised count (item 2). The recorded corpus
 that fixed this format is OCE's harvest of its pull request #135 (a fixture
-with a README).
+with a README). An estate records its own corpus at its first tallied pull
+request.
 
 1. **The compound read.** One GraphQL selection is the BASELINE compound
    state — it answers most PR-state questions, but two inputs come from
