@@ -1,6 +1,6 @@
 {
   "name": "@oaknational/open-curriculum-ecosystem",
-  "version": "1.210.12",
+  "version": "1.211.0",
   "private": true,
   "description": "Oak National Academy open curriculum data ecosystem - tools and services for working with the Oak Open Curriculum data",
   "author": {
@@ -58,7 +58,6 @@
     "practice:substrate:check": "pnpm --filter @oaknational/agent-tools practice-substrate check",
     "protocol:conformance": "pnpm --filter @oaknational/agent-tools protocol-conformance",
     "mcp:conformance": "pnpm --silent --filter @oaknational/agent-tools mcp-conformance",
-    "mcp:conformance:ci": "pnpm --filter @oaknational/agent-tools mcp-conformance:ci",
     "type-check": "turbo run --continue type-check",
     "format:root": "pnpm agent-tools:repo-check prettier-tracked --write",
     "format-check:root": "pnpm agent-tools:repo-check prettier-tracked",
@@ -135,7 +134,7 @@
     "@commitlint/cli": "^21.2.1",
     "@commitlint/config-conventional": "^21.2.0",
     "@eslint/js": "^10.0.1",
-    "@mcpjam/cli": "3.19.0",
+    "@mcpjam/cli": "7.2.0",
     "@oaknational/eslint-plugin-standards": "workspace:*",
     "@playwright/test": "^1.62.1",
     "@semantic-release/changelog": "^7.0.0",

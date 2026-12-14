@@ -6,40 +6,70 @@
  * current Node executable — never `npx`, never a PATH lookup — so every run
  * is reproducible from the lockfile (works for any user, any machine).
  *
- * Exit-code contract (vendor shape verified first-hand 2026-07-26 on 3.15.2):
- * a failing suite exits 1 while writing the full json-summary document to
- * stdout, so a non-zero child exit is DATA, not an error. The seam returns
+ * Exit-code contract (vendor shape verified first-hand 2026-07-26 on 3.15.2,
+ * and on 7.2.0 on 2026-12-13 against a closed localhost port for the
+ * protocol, oauth and apps suites, and in the 7.2.0 code): a failing suite
+ * exits 1 and an incomplete one exits 3, each writing the full json-summary
+ * document to stdout, so a non-zero child exit is DATA, not an error. The seam returns
  * `err` only when the child could not be launched or died without producing
  * a result (spawn error, signal, timeout); the wrapper's own verdict derives
  * solely from parse + baseline comparison.
  */
-import { type Result } from '@oaknational/result';
+import { err, isErr, ok, type Result } from '@oaknational/result';
 
-import { type ConformanceMode, type ConformanceSuite } from './types.js';
+import { type McpConformanceRunInput } from './io-port.js';
+import { oauthRegistration, registrationArgs } from './oauth-registration.js';
 
-/** What a completed child run yields, whatever its exit code. */
-export interface McpjamSpawnResult {
-  readonly exitCode: number | undefined;
-  readonly stdout: string;
-  readonly stderr: string;
+import {
+  type ConformanceRun,
+  type ConformanceRunName,
+  type ConformanceSuite,
+  type McpProtocolVersion,
+} from './types.js';
+
+/**
+ * The suites the default unattended (headless, credential-free) plan runs:
+ * the protocol suite alone. The oauth suite runs headless only when asked
+ * for with `--suite oauth`, with a pre-registered client.
+ */
+export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol'];
+
+/**
+ * The protocol revisions each suite runs at, one run per revision.
+ *
+ * - The protocol and OAuth suites each run at the specification's current
+ *   revision and the one before it, so drift in either is caught by name.
+ *   The MCP server's own part of the OAuth flow is the 401 challenge and the
+ *   protected-resource metadata; the authorisation-server metadata, client
+ *   registration and sign-in belong to the identity provider. An unattended
+ *   OAuth run, when asked for, uses a pre-registered public client and
+ *   registers nothing.
+ * - Apps runs at the vendor's default negotiation, as it always has.
+ */
+const SUITE_PROTOCOL_VERSIONS: Readonly<
+  Record<ConformanceSuite, readonly (McpProtocolVersion | null)[]>
+> = {
+  protocol: ['2026-07-28', '2025-11-25'],
+  apps: [null],
+  oauth: ['2026-07-28', '2025-11-25'],
+};
+
+/** The runs a suite plan makes, in plan order, one per suite and revision. */
+export function planRuns(suites: readonly ConformanceSuite[]): readonly ConformanceRun[] {
+  return suites.flatMap((suite) =>
+    SUITE_PROTOCOL_VERSIONS[suite].map((protocolVersion) => ({ suite, protocolVersion })),
+  );
+}
+
+/** A run's name: the suite, with its pinned revision when it has one. */
+export function runName(run: ConformanceRun): ConformanceRunName {
+  return run.protocolVersion === null ? run.suite : `${run.suite}-${run.protocolVersion}`;
 }
 
 /**
- * The spawn seam: run the lockfile-installed mcpjam bin with `args`.
- * `err` means launch failure (ENOENT, signal, timeout) — never a failing
- * suite, which completes with `exitCode: 1` and full stdout.
- */
-export type McpjamRunner = (args: readonly string[]) => Result<McpjamSpawnResult, Error>;
-
-/** The MCP protocol revision the conformance runs pin (spec 2025-11-25). */
-const MCP_PROTOCOL_VERSION = '2025-11-25';
-
-/** The suites the unattended (headless, credential-free) plan runs. */
-export const UNATTENDED_SUITES: readonly ConformanceSuite[] = ['protocol', 'oauth'];
-
-/**
  * The `kind` each suite's json-summary report declares, observed first-hand
- * from MCPJam 3.15.2 captures against the deployed surface.
+ * from MCPJam 3.15.2 captures against the deployed surface and again from
+ * 7.2.0 captures against a closed localhost port (2026-12-13).
  *
  * Lives beside `composeSuiteArgs` because both express the same concern: how
  * a requested suite maps onto a vendor subcommand and what that subcommand is
@@ -63,26 +93,56 @@ export const SUITE_REPORT_KIND: Readonly<Record<ConformanceSuite, string>> = {
  * CALLER asked for, never against the baseline, so one baseline still verdicts
  * alpha and production alike.
  *
- * An ABSENT `target` is unverifiable, not a mismatch: the vendor types the
- * field optional, and refusing a report it is entitled to emit would be a
- * self-inflicted outage. A PRESENT value naming a different endpoint is the
- * loud case — baseline comparison would otherwise pass and the aggregate would
- * label another deployment's result with the requested target. That is false
- * assurance about a live surface, the worst answer this tool can give.
+ * Every group names its target (the report schema requires it, as the vendor
+ * types it). A value naming a different endpoint is the loud case — baseline
+ * comparison would otherwise pass and the aggregate would label another
+ * deployment's result with the requested target. That is false assurance
+ * about a live surface, the worst answer this tool can give.
  */
 export function findTargetMismatch(
-  report: { readonly groups: readonly { readonly target?: string }[] },
+  report: { readonly groups: readonly { readonly target: string }[] },
   requestedTarget: string,
 ): string | undefined {
   const wanted = canonicalTarget(requestedTarget);
   const mismatched = report.groups
     .map((group) => group.target)
-    .filter((target): target is string => target !== undefined)
     .find((target) => canonicalTarget(target) !== wanted);
   if (mismatched === undefined) {
     return undefined;
   }
   return `mcpjam reported target ${JSON.stringify(mismatched)} but the run requested ${JSON.stringify(requestedTarget)} — this capture is of a different deployment; do not verdict it or author a baseline from it`;
+}
+
+/**
+ * Report-vs-REQUEST protocol revision, the sibling of
+ * {@link findTargetMismatch}. A run that pins a revision must get a report of
+ * that revision: mcpjam 7.2.0 states it in `score.protocolVersion` and, on a
+ * suite with a profile, in `profile.protocolVersion` (observed on the
+ * closed-port captures of 2026-12-13). A pinned run whose report states no
+ * revision, or another one, would be verdicted against the wrong baseline, so
+ * it is refused. A run at the vendor's default pins nothing to compare.
+ */
+export function findProtocolVersionMismatch(
+  report: {
+    readonly score?: { readonly protocolVersion?: string };
+    readonly profile?: { readonly protocolVersion?: string };
+  },
+  requested: McpProtocolVersion | null,
+): string | undefined {
+  if (requested === null) {
+    return undefined;
+  }
+  const stated = [report.score?.protocolVersion, report.profile?.protocolVersion].filter(
+    (version) => version !== undefined,
+  );
+  if (stated.length === 0) {
+    return `the run pinned MCP protocol ${requested} but mcpjam's report states no protocol revision — do not verdict it or author a baseline from it`;
+  }
+  const other = stated.find((version) => version !== requested);
+  if (other === undefined) {
+    return undefined;
+  }
+  return `mcpjam reported MCP protocol ${JSON.stringify(other)} but the run pinned ${requested} — this capture is of a different revision; do not verdict it or author a baseline from it`;
 }
 
 /**
@@ -96,65 +156,77 @@ function canonicalTarget(value: string): string {
   return parsed === null ? value.trim() : parsed.href.replace(/\/$/u, '');
 }
 
-/** Inputs to one suite's argv composition. */
-export interface SuiteArgsInput {
-  readonly suite: ConformanceSuite;
-  readonly mode: ConformanceMode;
-  readonly target: string;
-  readonly credentialsFile?: string;
-}
+/**
+ * Inputs to one run's argv composition: the run, and the run input's fields
+ * the argv reads, taken from its type so a rename there cannot drop one.
+ */
+export type SuiteArgsInput = Pick<
+  McpConformanceRunInput,
+  'mode' | 'target' | 'credentialsFile' | 'oauthClientId'
+> & { readonly run: ConformanceRun };
 
 const SUITE_ARG_BUILDERS: Readonly<
-  Record<ConformanceSuite, (input: SuiteArgsInput) => readonly string[]>
+  Record<ConformanceSuite, (input: SuiteArgsInput) => Result<readonly string[], Error>>
 > = {
-  protocol: (input) => [
-    'protocol',
-    'conformance',
-    '--url',
-    input.target,
-    ...credentialArgs(input),
-    '--reporter',
-    'json-summary',
-  ],
-  apps: (input) => [
-    'apps',
-    'conformance',
-    '--url',
-    input.target,
-    ...credentialArgs(input),
-    '--reporter',
-    'json-summary',
-  ],
-  oauth: (input) => [
-    'oauth',
-    'conformance',
-    '--url',
-    input.target,
-    '--protocol-version',
-    MCP_PROTOCOL_VERSION,
-    '--registration',
-    'dcr',
-    '--auth-mode',
-    input.mode === 'unattended' ? 'headless' : 'interactive',
-    ...(input.mode === 'attended' ? ['--conformance-checks'] : []),
-    '--reporter',
-    'json-summary',
-  ],
+  protocol: (input) =>
+    ok([
+      'protocol',
+      'conformance',
+      '--url',
+      input.target,
+      ...protocolVersionArgs(input.run),
+      ...credentialArgs(input),
+      '--reporter',
+      'json-summary',
+    ]),
+  apps: (input) =>
+    ok([
+      'apps',
+      'conformance',
+      '--url',
+      input.target,
+      ...protocolVersionArgs(input.run),
+      ...credentialArgs(input),
+      '--reporter',
+      'json-summary',
+    ]),
+  oauth: (input) => {
+    const registration = oauthRegistration(input.mode, input.oauthClientId);
+    if (isErr(registration)) {
+      return err(registration.error);
+    }
+    return ok([
+      'oauth',
+      'conformance',
+      '--url',
+      input.target,
+      ...protocolVersionArgs(input.run),
+      ...registrationArgs(registration.value),
+      '--auth-mode',
+      input.mode === 'unattended' ? 'headless' : 'interactive',
+      '--reporter',
+      'json-summary',
+    ]);
+  },
 };
+
+function protocolVersionArgs(run: ConformanceRun): readonly string[] {
+  return run.protocolVersion === null ? [] : ['--protocol-version', run.protocolVersion];
+}
 
 function credentialArgs(input: SuiteArgsInput): readonly string[] {
   return input.credentialsFile === undefined ? [] : ['--credentials-file', input.credentialsFile];
 }
 
 /**
- * Compose the mcpjam argv for one suite run.
- *
- * Unattended oauth pins `--auth-mode headless` and omits
- * `--conformance-checks`: the negative probes are gated upstream on a
- * fully-successful attended flow (verified in the resolved SDK source,
- * 2026-07-26), so requesting them headless is dead weight that misstates
- * intent. Attended oauth requests them (`--auth-mode interactive`).
+ * Compose the mcpjam argv for one run. A pinned revision is passed as
+ * `--protocol-version`; the vendor requires one for oauth. Unattended oauth
+ * runs headless with a pre-registered client, attended oauth interactive
+ * with DCR. Neither passes `--conformance-checks`: in `@mcpjam/cli` 7.2.0
+ * the OAuth negative checks always run and the flag is ignored. An
+ * unattended oauth run without a non-blank client id composes no argv: the
+ * result is an error naming `--oauth-client-id`.
  */
-export function composeSuiteArgs(input: SuiteArgsInput): readonly string[] {
-  return SUITE_ARG_BUILDERS[input.suite](input);
+export function composeSuiteArgs(input: SuiteArgsInput): Result<readonly string[], Error> {
+  return SUITE_ARG_BUILDERS[input.run.suite](input);
 }

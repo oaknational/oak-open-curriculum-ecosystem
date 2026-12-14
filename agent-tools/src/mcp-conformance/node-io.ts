@@ -13,7 +13,12 @@ import { type McpConformanceIo, type RetentionOutcome } from './io-port.js';
 import { resolveMcpjamBin, spawnMcpjam, type McpjamBinResolver } from './mcpjam-runner.js';
 import { nodeOwnerOnlyWriteOps, type OwnerOnlyWriteOps } from './owner-only-write-ops.js';
 import { assertOwnerOnlyEstablishable, writeOwnerOnly } from './owner-only-write.js';
-import { type ConformanceSuite } from './types.js';
+import {
+  readServerVersion,
+  SERVER_VERSION_HEADER,
+  type VersionHeadRequest,
+} from './server-version.js';
+import { type ConformanceRunName } from './types.js';
 
 /**
  * Owner-only write of one file under a directory (created if absent).
@@ -64,8 +69,8 @@ function retainUnder(
   ops?: OwnerOnlyWriteOps,
   platform?: NodeJS.Platform,
 ) {
-  return (suite: ConformanceSuite, content: string): RetentionOutcome =>
-    writeUnder(repoRoot, reportDir, `${suite}.json`, content, ops, platform);
+  return (run: ConformanceRunName, content: string): RetentionOutcome =>
+    writeUnder(repoRoot, reportDir, `${run}.json`, content, ops, platform);
 }
 
 /**
@@ -83,7 +88,7 @@ export function defaultReportDir(): string {
 
 /**
  * Persist the wrapper's own aggregate report as `<report-dir>/summary.json`
- * so the report directory (and any CI artifact built from it) carries the
+ * so the report directory carries the
  * verdict document — divergences and failure reasons — alongside the raw
  * per-suite evidence, and stdout purity is never load-bearing.
  */
@@ -96,6 +101,50 @@ export function writeRunSummary(
 ): RetentionOutcome {
   return writeUnder(repoRoot, reportDir, 'summary.json', reportJson, ops, platform);
 }
+
+/** How long the version read waits for the target's response. */
+const VERSION_READ_TIMEOUT_MS = 15_000;
+
+/** The request the version read sends: its method, redirect handling and timeout. */
+interface VersionRequestInit {
+  readonly method: 'HEAD';
+  readonly redirect: 'manual';
+  readonly signal: AbortSignal;
+}
+
+/**
+ * The part of `fetch` the version read uses: the global `fetch` is one, and
+ * a test passes its own to see the request.
+ */
+export type VersionFetch = (
+  url: string,
+  init: VersionRequestInit,
+) => Promise<{
+  readonly status: number;
+  readonly headers: { get(name: string): string | null };
+}>;
+
+/**
+ * The network edge of the version read: one HEAD request to the target,
+ * redirects not followed, bounded by a timeout. No body is sent and none is
+ * read. `timeoutSignal` makes the signal that aborts the request after the
+ * given milliseconds.
+ */
+export function versionHeadRequest(
+  send: VersionFetch,
+  timeoutSignal: (ms: number) => AbortSignal,
+): VersionHeadRequest {
+  return async (target) => {
+    const response = await send(target, {
+      method: 'HEAD',
+      redirect: 'manual',
+      signal: timeoutSignal(VERSION_READ_TIMEOUT_MS),
+    });
+    return { status: response.status, header: response.headers.get(SERVER_VERSION_HEADER) };
+  };
+}
+
+const nodeVersionHeadRequest = versionHeadRequest(fetch, (ms) => AbortSignal.timeout(ms));
 
 /**
  * Build the real IO seam.
@@ -110,6 +159,8 @@ export function writeRunSummary(
  * @param resolveBin - Module-resolution edge; production callers omit it. It is
  *   injectable for the same reason `ops` is: `resolve` walks `node_modules` on
  *   disk, so the resolution-failure branch is only describable through a seam.
+ * @param head - The version read's network edge; production callers omit it
+ *   and get {@link nodeVersionHeadRequest}.
  */
 export function buildMcpConformanceNodeIo(
   repoRoot: string,
@@ -117,8 +168,10 @@ export function buildMcpConformanceNodeIo(
   ops?: OwnerOnlyWriteOps,
   platform?: NodeJS.Platform,
   resolveBin?: McpjamBinResolver,
+  head?: VersionHeadRequest,
 ): McpConformanceIo {
   return {
+    readServerVersion: (target) => readServerVersion(target, head ?? nodeVersionHeadRequest),
     runMcpjam: (args) => {
       const bin = resolveMcpjamBin(repoRoot, resolveBin);
       if (bin.ok) {

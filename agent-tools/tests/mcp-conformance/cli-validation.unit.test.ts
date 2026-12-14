@@ -10,6 +10,7 @@ const RUNNABLE: CliState = {
   target: 'https://mcp.thenational.academy/mcp',
   suites: ['protocol'],
   credentialsFile: undefined,
+  oauthClientId: undefined,
   reportDir: undefined,
   baselineDir: undefined,
   packOut: undefined,
@@ -96,5 +97,42 @@ describe('validateCliState — the drive operation (MCP-303)', () => {
     expect(validateCliState({ ...RUNNABLE, preambleFile: 'tmp/preamble.json' })).toContain(
       '--drive',
     );
+  });
+});
+
+describe('validateCliState — --oauth-client-id is used only by unattended oauth runs', () => {
+  it('an unattended run that asks for the oauth suite keeps the flag', () => {
+    expect(
+      validateCliState({ ...RUNNABLE, suites: ['oauth'], unattended: true, oauthClientId: 'id' }),
+    ).toBeUndefined();
+  });
+
+  it('the default unattended plan, which runs no oauth, refuses the flag', () => {
+    expect(
+      validateCliState({ ...RUNNABLE, suites: [], unattended: true, oauthClientId: 'id' }),
+    ).toContain('include --suite oauth');
+  });
+
+  it('an attended run with the flag is refused (attended oauth registers a dynamic client)', () => {
+    expect(validateCliState({ ...RUNNABLE, suites: ['oauth'], oauthClientId: 'id' })).toContain(
+      '--oauth-client-id is used only by --unattended oauth runs',
+    );
+  });
+
+  it('an unattended plan without the oauth suite is refused (the flag would be dropped)', () => {
+    expect(
+      validateCliState({
+        ...RUNNABLE,
+        suites: ['protocol'],
+        unattended: true,
+        oauthClientId: 'id',
+      }),
+    ).toContain('include --suite oauth');
+  });
+
+  it.each(['', '   '])('an explicitly empty id (%j) is refused', (oauthClientId) => {
+    expect(
+      validateCliState({ ...RUNNABLE, suites: ['oauth'], unattended: true, oauthClientId }),
+    ).toContain('--oauth-client-id needs a non-empty id');
   });
 });

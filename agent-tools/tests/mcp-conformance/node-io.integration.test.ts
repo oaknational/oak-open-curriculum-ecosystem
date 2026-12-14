@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest';
 import {
   buildMcpConformanceNodeIo,
   retainOwnerOnlyAt,
+  versionHeadRequest,
   writeRunSummary,
   writeUnder,
+  type VersionFetch,
 } from '../../src/mcp-conformance/node-io.js';
 import { type OwnerOnlyWriteOps } from '../../src/mcp-conformance/owner-only-write-ops.js';
 import {
@@ -132,12 +134,15 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { madeDirs, renames, written, ops } = recordingOps();
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', '{"raw":"bytes"}');
+    const outcome = io.retainRawReport('protocol-2025-11-25', '{"raw":"bytes"}');
 
-    expect(outcome).toEqual({ ok: true, reportedPath: join('tmp', 'reports', 'protocol.json') });
+    expect(outcome).toEqual({
+      ok: true,
+      reportedPath: join('tmp', 'reports', 'protocol-2025-11-25.json'),
+    });
     expect(madeDirs).toEqual([resolve('/repo', join('tmp', 'reports'))]);
     expect(renames.map((move) => move.to)).toEqual([
-      join(resolve('/repo', join('tmp', 'reports')), 'protocol.json'),
+      join(resolve('/repo', join('tmp', 'reports')), 'protocol-2025-11-25.json'),
     ]);
     expect(written).toEqual(['{"raw":"bytes"}']);
   });
@@ -147,11 +152,11 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { madeDirs, renames, written, ops } = recordingOps();
     const io = buildMcpConformanceNodeIo('/repo', elsewhere, ops, POSIX);
 
-    const outcome = io.retainRawReport('oauth', 'verbatim');
+    const outcome = io.retainRawReport('oauth-2025-11-25', 'verbatim');
 
-    expect(outcome).toEqual({ ok: true, reportedPath: join(elsewhere, 'oauth.json') });
+    expect(outcome).toEqual({ ok: true, reportedPath: join(elsewhere, 'oauth-2025-11-25.json') });
     expect(madeDirs).toEqual([elsewhere]);
-    expect(renames.map((move) => move.to)).toEqual([join(elsewhere, 'oauth.json')]);
+    expect(renames.map((move) => move.to)).toEqual([join(elsewhere, 'oauth-2025-11-25.json')]);
     expect(written).toEqual(['verbatim']);
   });
 
@@ -165,7 +170,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     };
     const io = buildMcpConformanceNodeIo('/repo', 'blocked', blocked, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'content');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'content');
 
     expect(outcome).toEqual({ ok: false, error: 'ENOTDIR: a file where a directory must go' });
     expect(calls).not.toContain('open:wx:600');
@@ -197,7 +202,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { calls, ops } = recordingOps();
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', '{"raw":"bytes"}');
+    const outcome = io.retainRawReport('protocol-2025-11-25', '{"raw":"bytes"}');
 
     expect(outcome.ok).toBe(true);
     expect(calls).toEqual(ORDERED_OWNER_ONLY_WRITE);
@@ -231,7 +236,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     };
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), failing, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'secret');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'secret');
 
     expect(outcome).toEqual({ ok: false, error: 'EPERM: fchmod refused' });
     expect(calls).not.toContain('write:17');
@@ -251,7 +256,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     );
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'secret');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'secret');
 
     expect(outcome.ok).toBe(false);
     expect(!outcome.ok && outcome.error).toContain('0644');
@@ -280,7 +285,7 @@ describe('retainRawReport — verbatim retention with caller-shaped paths', () =
     const { calls, written, ops } = recordingOps(reportingConstant(0o600));
     const io = buildMcpConformanceNodeIo('/repo', join('tmp', 'reports'), ops, POSIX);
 
-    const outcome = io.retainRawReport('protocol', 'secret');
+    const outcome = io.retainRawReport('protocol-2025-11-25', 'secret');
 
     expect(outcome.ok).toBe(false);
     expect(!outcome.ok && outcome.error).toContain('synthetic');
@@ -353,8 +358,8 @@ const absentMcpjamResolver = (): string => {
 
 // The resolve-and-spawn happy path is deliberately NOT proven here: test code
 // must not spawn child processes (testing-strategy §Rules), and the real bin
-// under the real install is exercised live by the scheduled unattended CI
-// workflow on every run. This block describes OUR half of the seam only —
+// under the real install is exercised live when a person runs the command
+// against a server. This block describes OUR half of the seam only —
 // the spawn-free resolution-failure branch.
 describe('runMcpjam — bin-resolution failure is loud and spawn-free', () => {
   it('a root without the dependency yields a launch error naming pnpm install', () => {
@@ -374,5 +379,59 @@ describe('runMcpjam — bin-resolution failure is loud and spawn-free', () => {
 
     expect(error.message).toContain('pnpm install');
     expect(error.message).toContain('@mcpjam/cli');
+  });
+});
+
+describe('readServerVersion — the version read through the injected request', () => {
+  it('reads the header the target answers with, from the target the run asked for', async () => {
+    const asked: string[] = [];
+    const io = buildMcpConformanceNodeIo(
+      '/repo',
+      'tmp/unused',
+      undefined,
+      POSIX,
+      undefined,
+      (target) => {
+        asked.push(target);
+        return Promise.resolve({ status: 401, header: '1.210.9' });
+      },
+    );
+
+    expect(await io.readServerVersion('https://example.test/mcp')).toEqual({
+      kind: 'read',
+      version: '1.210.9',
+    });
+    expect(asked).toEqual(['https://example.test/mcp']);
+  });
+});
+
+describe('versionHeadRequest — the request the version read sends', () => {
+  it('sends one HEAD to the target, follows no redirect, and waits at most 15 seconds', async () => {
+    // The request is the version read's whole contact with a production
+    // target: a GET would carry other semantics, a followed redirect would
+    // read another URL's version, and no timeout would let a run hang.
+    const requests: { readonly url: string; readonly init: Parameters<VersionFetch>[1] }[] = [];
+    const timeouts: number[] = [];
+    const signal = new AbortController().signal;
+    const fetchSpy: VersionFetch = (url, init) => {
+      requests.push({ url, init });
+      return Promise.resolve({
+        status: 406,
+        headers: { get: (name) => (name === 'x-app-version' ? '1.210.9' : null) },
+      });
+    };
+    const head = versionHeadRequest(fetchSpy, (ms) => {
+      timeouts.push(ms);
+      return signal;
+    });
+
+    const response = await head('https://example.test/mcp');
+
+    expect(response).toEqual({ status: 406, header: '1.210.9' });
+    expect(requests).toEqual([
+      { url: 'https://example.test/mcp', init: { method: 'HEAD', redirect: 'manual', signal } },
+    ]);
+    expect(requests[0]?.init.signal).toBe(signal);
+    expect(timeouts).toEqual([15_000]);
   });
 });

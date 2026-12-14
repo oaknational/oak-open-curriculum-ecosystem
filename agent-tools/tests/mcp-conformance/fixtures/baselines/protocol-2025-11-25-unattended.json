@@ -1,0 +1,401 @@
+{
+  "schema_version": "2.0.0",
+  "suite": "protocol",
+  "protocol_version": "2025-11-25",
+  "mode": "unattended",
+  "seeded": {
+    "date": "2026-12-13",
+    "mcpjam_version": "7.2.0",
+    "server_version": "0.0.0-test"
+  },
+  "expected_outcome": "failed",
+  "profile": {
+    "profileId": "mcp-protocol",
+    "profileVersion": "2026-12-08.5",
+    "manifestDigest": "e7f5184f91572b7ea13929ff85b7011e0ec6d19b1345417f03dd7793658ab739"
+  },
+  "expected": {
+    "server-initialize": {
+      "status": "fail",
+      "errorIncludes": "Failed to connect to MCP server \"127.0.0"
+    },
+    "ping": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "meta-key-prefix-format": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "meta-key-prefix-label-edges": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "meta-key-prefix-label-chars": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail",
+      "pending": true
+    },
+    "meta-key-name-edges": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "logging-set-level": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "logging-capability-declared": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "completion-complete": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "completions-capability-declared": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail",
+      "pending": true
+    },
+    "modern-client-handshake": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "capabilities-consistent": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "modern-declared-list-answered": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "messages-utf8-encoded": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail",
+      "pending": true
+    },
+    "tools-list": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "tools-input-schemas-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompts-list": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-embedded-resource-uri-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-embedded-resource-mime-type": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-embedded-resource-text-or-blob": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-image-data-base64": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-audio-data-base64": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-image-mime-type-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "prompt-audio-mime-type-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "resources-list": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "resource-uri-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "resource-custom-uri-scheme-rfc3986": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"Server Initialize\" fail"
+    },
+    "late-cancellation-tolerated": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The session handshake got no answer: fet",
+      "pending": true
+    },
+    "protocol-invalid-method-error": {
+      "status": "fail",
+      "errorIncludes": "fetch failed"
+    },
+    "error-response-echoes-request-id": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "The unknown-method request got no answer"
+    },
+    "localhost-host-rebinding-rejected": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Origin validation is inconclusive becaus"
+    },
+    "server-sse-polling-session": {
+      "status": "fail",
+      "errorIncludes": "Initialize request failed: fetch failed"
+    },
+    "server-sse-streams-functional": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"SSE Polling Session\" fa"
+    },
+    "notification-post-accepted": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"SSE Polling Session\" fa"
+    },
+    "get-stream-or-405": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"SSE Polling Session\" fa"
+    },
+    "session-id-visible-ascii": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"SSE Polling Session\" fa"
+    },
+    "post-response-content-type": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "Skipped because \"SSE Polling Session\" fa"
+    },
+    "modern-server-discover": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-result-type-present": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-result-type-known": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-input-required-only-on-mrtr-methods": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-no-server-requests-on-stream": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi",
+      "pending": true
+    },
+    "modern-cacheable-result-hints": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-protocol-version-header-mismatch": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-method-header-mismatch": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-name-header-mismatch": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-param-header-base64-decoded": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-param-header-mismatch": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-param-header-missing-rejected": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-param-header-not-expected-when-absent": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi",
+      "pending": true
+    },
+    "modern-missing-method-header-rejected": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-missing-version-header-rejected": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-header-names-case-insensitive": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-unsupported-version-error": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-undeclared-capability-error": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-input-requests-known-kinds": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-server-requests-use-mrtr": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi",
+      "pending": true
+    },
+    "modern-input-request-keys-unique": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-cache-hint-coverage": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-cache-hint-values-valid": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-cache-scope-stable-across-pages": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-resource-read-no-empty-contents": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-removed-methods-not-found": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-resource-not-found-invalid-params": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-logs-require-log-level": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-stream-notifications-relate-to-request": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-subscription-ack-precedes-notifications": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-subscription-filter-and-tagging": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "modern-no-requests-on-listen-stream": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi",
+      "pending": true
+    },
+    "tools-x-mcp-header-declarations-valid": {
+      "status": "skip",
+      "skipReason": "not-applicable",
+      "reasonIncludes": "Not applicable to the legacy era (run pi"
+    },
+    "progress-values-increase": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No progressProbe was given, so MCPJam ha"
+    },
+    "progress-token-from-active-request": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No progressProbe was given, so MCPJam ha",
+      "pending": true
+    },
+    "progress-only-while-in-progress": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No progressProbe was given, so MCPJam ha",
+      "pending": true
+    },
+    "modern-tool-output-schema-conformant": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "A request this check sent did not comple"
+    },
+    "wire-schema-valid": {
+      "status": "skip",
+      "skipReason": "could-not-run",
+      "reasonIncludes": "No JSON-RPC message was observed on the "
+    }
+  }
+}

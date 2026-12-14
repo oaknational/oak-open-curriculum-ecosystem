@@ -14,6 +14,7 @@ import { HELP_TEXT } from './mcp-conformance-help.js';
 import { resolveRepoRoot } from '../core/repo-root.js';
 import { validateCliState, type CliState } from '../mcp-conformance/cli-validation.js';
 import { emitRunReportJson, runDriveFromCli } from '../mcp-conformance/drive-cli.js';
+import { type McpConformanceRunInput } from '../mcp-conformance/io-port.js';
 import { loadBaselines, type BaselineRead } from '../mcp-conformance/load-baselines.js';
 import { buildMcpConformanceNodeIo, defaultReportDir } from '../mcp-conformance/node-io.js';
 import { runMcpConformance } from '../mcp-conformance/report.js';
@@ -34,6 +35,7 @@ const INITIAL_STATE: CliState = {
   target: undefined,
   suites: [],
   credentialsFile: undefined,
+  oauthClientId: undefined,
   reportDir: undefined,
   baselineDir: undefined,
   packOut: undefined,
@@ -73,6 +75,9 @@ const CLI_VALUE_OPTIONS: Readonly<Record<string, ValueHandler<CliState>>> = {
   },
   '--credentials-file': (state, value) => {
     state.credentialsFile = value;
+  },
+  '--oauth-client-id': (state, value) => {
+    state.oauthClientId = value;
   },
   '--report-dir': (state, value) => {
     state.reportDir = value;
@@ -118,7 +123,17 @@ function baselineReaderFor(baselineDirAbsolute: string) {
 
 const DEFAULT_BASELINE_DIR = 'agent-tools/src/mcp-conformance/baselines';
 
-function runFromCli(state: CliState, target: string): 0 | 1 {
+/** The run inputs a flag supplies only when given. */
+function optionalRunInputs(
+  state: CliState,
+): Pick<McpConformanceRunInput, 'credentialsFile' | 'oauthClientId'> {
+  return {
+    ...(state.credentialsFile === undefined ? {} : { credentialsFile: state.credentialsFile }),
+    ...(state.oauthClientId === undefined ? {} : { oauthClientId: state.oauthClientId }),
+  };
+}
+
+async function runFromCli(state: CliState, target: string): Promise<0 | 1> {
   const operation: ConformanceOperation = state.seed ? 'seed' : 'verdict';
   const mode: ConformanceMode = state.unattended ? 'unattended' : 'attended';
   const defaultSuites: readonly ConformanceSuite[] = state.unattended
@@ -135,18 +150,21 @@ function runFromCli(state: CliState, target: string): 0 | 1 {
 
   // `resolve` (not `join`): an absolute --baseline-dir stands as given, a
   // relative one resolves against the repo root.
-  const { report, exitCode } = runMcpConformance(buildMcpConformanceNodeIo(repoRoot, reportDir), {
-    target,
-    operation,
-    mode,
-    suites,
-    baselines: loadBaselines({
-      reader: baselineReaderFor(resolve(repoRoot, baselineDir)),
-      suites,
+  const { report, exitCode } = await runMcpConformance(
+    buildMcpConformanceNodeIo(repoRoot, reportDir),
+    {
+      target,
+      operation,
       mode,
-    }),
-    ...(state.credentialsFile === undefined ? {} : { credentialsFile: state.credentialsFile }),
-  });
+      suites,
+      baselines: loadBaselines({
+        reader: baselineReaderFor(resolve(repoRoot, baselineDir)),
+        suites,
+        mode,
+      }),
+      ...optionalRunInputs(state),
+    },
+  );
   return emitReport(repoRoot, reportDir, report, exitCode);
 }
 
@@ -162,7 +180,7 @@ function emitReport(
   return emitRunReportJson(repoRoot, reportDir, reportJson) ? exitCode : 1;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const scanned = scanCliArgs(process.argv.slice(2));
   if (!scanned.ok) {
     process.stderr.write(`${scanned.error}\n`);
@@ -182,7 +200,7 @@ function main(): void {
   }
   process.exitCode = scanned.state.drive
     ? runDriveFromCli(scanned.state, scanned.state.target)
-    : runFromCli(scanned.state, scanned.state.target);
+    : await runFromCli(scanned.state, scanned.state.target);
 }
 
-main();
+await main();

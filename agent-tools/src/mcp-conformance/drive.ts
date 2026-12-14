@@ -5,7 +5,7 @@ import { parseJsonText } from '../core/json.js';
 import { parseWithSchema } from '../core/schema-parse.js';
 import { boundedExcerpt } from './bounded-excerpt.js';
 import { deriveExampleArgs, type ExampleToolArgs } from './derive-example-args.js';
-import { type McpjamSpawnResult } from './runner.js';
+import { type McpjamSpawnResult } from './io-port.js';
 
 /**
  * The reviewer-pack drive leg (MCP-303): list every advertised tool, invoke
@@ -22,8 +22,7 @@ import { type McpjamSpawnResult } from './runner.js';
  * `--validate-response --expect-success` flags (a CallToolResult with
  * `isError: true` exits non-zero). That delegation is exercised nowhere
  * in-suite — testing-strategy forbids spawning the vendor from tests — its
- * contract home is the owner-gated live drive run and the scheduled
- * unattended conformance workflow.
+ * contract home is the owner-gated live drive run.
  */
 
 /** Vendor `tools list --format json` output — observed shape, loose at the edges. */
