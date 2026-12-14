@@ -27,7 +27,7 @@
  * as excluded, so a caller can tell "the owner said nothing" from "the filter
  * removed everything". A predicate over a filtered set that reports only its
  * survivors lets an empty set read as a satisfied predicate, which is the
- * generator behind two merge-gate defects the second estate met on 2026-09-16.
+ * generator behind two merge-gate defects met on 2026-09-16.
  *
  * @packageDocumentation
  */

@@ -20,7 +20,7 @@
  * requests 358 and 362, 2026-10-27, each beside a usage-limits notice
  * (`vendor-notices.ts`).
  *
- * This module imports nothing, so both estates carry the same bytes.
+ * This module imports nothing.
  *
  * @packageDocumentation
  */

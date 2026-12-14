@@ -26,7 +26,7 @@ import type { RepoCheckCommandResult } from './repo-check-types.js';
  * `repo-check-skills-lock.unit.test.ts`); the real edges are proved by the
  * gate running over this repository (`pnpm lint:shell`). The flags that keep
  * a `.shellcheckrc` and `SHELLCHECK_OPTS` out of the run were proved against
- * the real binary when the second estate's gate landed.
+ * the real binary.
  */
 
 const GATE_PREFIX = 'repo-check shellcheck-tracked: ';

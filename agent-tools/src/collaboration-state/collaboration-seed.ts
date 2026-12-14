@@ -18,7 +18,7 @@
  * explicit Practice seed outranks both ambient Claude ids — they are the
  * operator's stated contract.
  *
- * The platform gate (a joint cure with the second estate, 2026-09-25): the
+ * The platform gate (2026-09-25): the
  * three Claude seeds (`PRACTICE_AGENT_SESSION_ID_CLAUDE`,
  * `CLAUDE_CODE_REMOTE_SESSION_ID`, `CLAUDE_CODE_SESSION_ID`) count only when
  * the seat's platform is a Claude platform. Claude Code exports its session
