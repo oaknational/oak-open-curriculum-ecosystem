@@ -204,7 +204,7 @@ first (the core's Apply and Report, step 3).
 
 The hooks run the gates: the commit hook the light gate, the push hook the
 full aggregate `pnpm check` and then the host's product legs, CI the same
-legs (owner, 2026-10-04: light commit, full push, in both estates). Never run
+legs (owner, 2026-10-04: light commit, full push). Never run
 them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that"). The sequence is the

@@ -58,12 +58,11 @@ would falsify the guard, prove the test bites) is in
   are consistent, strict test rules in all Practice repos. There are
   validation scripts for checks that do not belong in tests. The validation
   scripts have been abused in order to avoid the strictures of the tests, this
-  is unacceptable. We have far too many "validation scripts" in both estates,
-  they take TOO LONG to run, dragging on every commit and push, and they are
-  testing things that should be in tests and tested at a lower level with no
-  IO and with DI. So stop that, and make the rules clearer, and at least for
-  local CI runs start profiling the total run times and the run times of the
-  individual tasks. ALL CI tasks should be run through Turbo."). A check that
+  is unacceptable."; the validation scripts were too many, took too long to run
+  on every commit and push, and tested what belongs in tests at a lower level
+  with no IO and with DI: "So stop that, and make the rules clearer, and at
+  least for local CI runs start profiling the total run times and the run times
+  of the individual tasks. ALL CI tasks should be run through Turbo."). A check that
   asserts behaviour is a test: in-process, no IO, dependencies injected, never
   an inspection of which calls were made, a pinned literal or a count of work
   done. A validation script exists only for a check that cannot be a test; it
@@ -240,8 +239,7 @@ would falsify the guard, prove the test bites) is in
   flags handed to git) survives because this rule is working; one that
   alters a required result (a status code, a retry limit) is a gap,
   however the value is written. Hold an assertion against this rule
-  before adding it because a mutant survives, or restoring it because a
-  sibling estate removed it (2026-10-01, two instances in one day).
+  before adding it because a mutant survives.
 - **No useless tests** - Each test must prove something useful
   about the product code. If a test is only testing the test or
   mocks, delete it.
@@ -879,8 +877,6 @@ bindings).
 ## This host's bindings
 
 The values the shared text above names by parameter, for this host (OCE).
-The sibling estate's copy of this file carries its own section here;
-everything above it is the same text in both.
 
 - **P9, the test tooling set**: HTTP E2E checks use Supertest, only against
   a separately running system; MCP protocol E2E checks use the MCP client

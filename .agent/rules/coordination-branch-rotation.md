@@ -123,7 +123,7 @@ check-in cadence reads the rotation trigger at each check-in as well.
    the fold skill's ceremony governs: it renames the primary's branch
    under every seat on it, so the folding seat announces the cut on the
    stream first and makes it when no seat has said it is mid-commit there
-   (2026-10-01, two seats on a sibling estate's primary). Two instances.
+   (2026-10-01, two seats on one primary). Two instances.
 
 ## Why This Rule Exists (Worked Instance)
 

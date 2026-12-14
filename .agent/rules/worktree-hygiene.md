@@ -51,7 +51,7 @@ or handing off a worktree; or auditing the worktree estate for hygiene.
 ### 0. Every worktree lives at `.claude/worktrees/<lane>`
 
 Owner ruling 2026-09-30: lanes are cut nested in the checkout,
-`git worktree add .claude/worktrees/<lane> -b <branch> origin/<base>`, in both estates.
+`git worktree add .claude/worktrees/<lane> -b <branch> origin/<base>`.
 `.gitignore` ignores the directory's contents (its placeholder `.gitignore` is the one
 tracked file), the platform's own `.git/info/exclude` ignores it, and every root check
 tool either reads the git index or carries the exclusion; `worktree-residency` lists

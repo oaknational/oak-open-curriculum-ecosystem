@@ -255,8 +255,8 @@ Use these links by trigger:
 ## Commands
 
 From the repo root, through Turborepo. The hooks are the gate, placed by the
-family convention "light commit, full push" (owner, 2026-09-12 and 2026-10-04,
-both estates): the commit hook runs the light gate (formatting and lint over
+family convention "light commit, full push" (owner, 2026-09-12 and 2026-10-04):
+the commit hook runs the light gate (formatting and lint over
 the staged and changed files), the push hook runs the full `pnpm check`
 aggregate, and CI composes the same legs with the pull request's checks. An
 agent never runs the gates by hand beside the hooks (owner, 2026-09-14: "the

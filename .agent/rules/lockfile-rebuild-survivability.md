@@ -35,8 +35,8 @@ Run the rebuild; do not reason about it. Reasoning cannot see an incidental
 pin. Run it cold, in an empty directory: pnpm with no lockfile seeds its
 resolution from `node_modules/.pnpm/lock.yaml`, so a rebuild beside the
 checkout's `node_modules` writes the old lockfile back when the declarations
-match the last install, and nothing was resolved (the second estate measured
-it on pnpm 12.4.2, under 30 ms, with and without `--lockfile-only`; the same
+match the last install, and nothing was resolved (measured on pnpm 12.4.2,
+under 30 ms, with and without `--lockfile-only`; the same
 declarations resolved cold picked up five in-range releases).
 
 Resolve the declarations cold, in an empty directory, never in a checkout with

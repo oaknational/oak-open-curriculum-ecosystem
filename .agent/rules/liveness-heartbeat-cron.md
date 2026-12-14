@@ -263,7 +263,7 @@ failure instance from the 2026-06-11 team window:
   owner-transport-holds (worked instance: the third detached-heartbeat
   variant in one day, 2026-06-10; owner-approved 2026-06-11). A long
   owner-held turn can outlast the seat's monitors, the heartbeat among
-  them: in three seat reports across both estates (2026-09-24 to
+  them: in three seat reports (2026-09-24 to
   2026-09-29) a seat read dark on the peer-liveness poll after its
   monitors expired inside an owner card or a plan-approval turn, one of
   sixteen hours. On leaving such a turn the seat re-arms first and reads
