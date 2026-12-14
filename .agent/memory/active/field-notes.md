@@ -1700,7 +1700,7 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 - A commit attempt met a transient `index.lock` in the worktree's git directory; no git process
   held it a moment later, and the retry went through.
 
-## 2026-12-13 — an implementer lane: two October reports removed (`docs/retire-alignment-reports`)
+## 2026-12-13 — an implementer lane: two October reports removed (`docs/retire-october-reports`)
 
 - **Removed: `practice-system-review-2026-10.md` and
   `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`**, under

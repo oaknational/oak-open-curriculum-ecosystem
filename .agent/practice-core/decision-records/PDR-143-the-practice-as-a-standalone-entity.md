@@ -321,7 +321,8 @@ Practice, some will always apply, some are tooling family, some may be specific 
 Core changelog is Core text, handled under the owner's word: "I don't mind what happens to the
 changelog, if you think we have redundant information without the redundancy being valuable then
 please handle it." The fourteen reviewer-invocation rules become one rule and a roster table in
-every instance. One CI shape (the fan-in) per family: "Agreed." The implementation of the
+every instance: "Agreed on turning the 14 rules in to 1 rule and a table, and yes that should be
+in both estates." One CI shape (the fan-in) per family: "Agreed." The implementation of the
 Practice's own runtime across families is the extraction's first design question, under the
 direction quoted in §Decision: "This is a question for the extraction, and I was thinking about
 it, I suspect that there will be general Practice files, markdown, json etc that are universal,
