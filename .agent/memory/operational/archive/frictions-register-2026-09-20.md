@@ -3195,8 +3195,8 @@ commit SHA and the closing plan reference.
 
 ### F-135 — `comms inbox` rejects `--since`; the watcher rule's mandated gap sweep has no compliant tool shape (OWNER PRIORITY)
 
-- **Source**: owner directive 2026-07-08 (comms event d84ebf3a; relayed to the resonance
-  estate the same hour — the priority covers BOTH estates).
+- **Source**: owner directive 2026-07-08 (comms event d84ebf3a; relayed to another Practice repo
+  the same hour — the priority covers BOTH estates).
 - **Observed**: the comms-all-channels-watcher rule mandates a post-arm foreground sweep
   "covering the window from BEFORE session open" via an inbox-shaped read, but
   `comms inbox` rejects `--since` (exit 2). The compliant fallbacks are a full-history
@@ -4343,7 +4343,7 @@ commit SHA and the closing plan reference.
 ### F-187 — three identity and link-validator defects a transplant seat found, verified and never cured
 
 - **Observed**: reported 2026-09-12 by Cauldron herds Lustre (880ff9) from
-  the sibling estate's transplant, verified the same day by Nettle guards
+  another Practice repo's transplant, verified the same day by Nettle guards
   Pistil (2de368), and re-verified at source on 2026-09-16 at the dedicated
   consolidation, all three still present:
   1. `agent-tools/src/claude/session-identity-hook.ts` builds

@@ -679,7 +679,7 @@ reading the prior layer's output as input). The capture → distil → graduate 
 enforce pipeline enacts the same shape at the substrate scale across
 sessions. Practice Core's portability discipline (no machine-local paths, no
 repo-specific references in Practice Core surfaces) extends the recursion
-topologically across sibling Practice instances. The aphorism names what was
+topologically across other Practice instances. The aphorism names what was
 already structurally present: Practice Core is not a passive documentation
 container; it is a recursive learning system, which is to say something
 mind-shaped. The naming of the structural property is what makes it
@@ -798,7 +798,7 @@ history.
 1. **Product code** — features for human users (gate-1a substrate floor in
    this session's case, MCP server, SDKs).
 2. **Practice Core substrate** — durable learning for future agents AND for
-   sibling Practice repos in the wider ecosystem (patterns, PDRs, ADRs,
+   other Practice repos in the wider ecosystem (patterns, PDRs, ADRs,
    rules, the comms protocol, the commit-queue ceremony, the claim lifecycle,
    the autonomy primitives we name by their absence).
 

@@ -650,7 +650,7 @@ standing requirement, 2026-06-10):
   the claim is testable); apply true ones. Reply with the verdicts on the PR
   so the adjudication is visible. Verify the flagged findings AND
   adversarially challenge the clean bills — a verification layer scoped to
-  positives leaves false-negatives untouched (a donor estate's ledger
+  positives leaves false-negatives untouched (another Practice repo's ledger
   challenge of ALL mappings, clean ones included, found zero overturns but
   33 real detail-drops the flag-scoped layer missed).
 - **Assess the finding's LENS, not only its cited facts.** A reviewer can be
@@ -726,7 +726,7 @@ standing requirement, 2026-06-10):
 ## This host's reviewers and triggers
 
 The reviewers and triggers this host adds to the general layer above, for this
-host (OCE). The sibling estate's copy of this file carries its own section
+host (OCE). Another Practice repo's copy of this file carries its own section
 here; everything above it is the same text in both. The triggers were carried
 by one `invoke-*` rule per reviewer until the rules collapsed into the one
 reviewer-invocation rule; this section is their home.

@@ -52,7 +52,7 @@ questions?"* — and the deployment is part of the code.
   artefact-only review is a collective blind spot, not redundancy.
 - **Ground in the organisation's existing practice**: for vendor
   integrations, the grounding set includes where the org already runs
-  that vendor (grep the sibling estates), not just the vendor's docs
+  that vendor (grep the organisation's other repos), not just the vendor's docs
   and the local repo.
 - **Diagnosis-time face — instrument the boundary before theorising
   about it** (owner-named disproportion, 2026-07-25 Copilot hook arc):

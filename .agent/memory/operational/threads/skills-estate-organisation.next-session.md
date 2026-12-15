@@ -430,7 +430,7 @@ unless said. Open counts are read from prose.
     seven todos; completion unrecorded.
   - **15.** `D/write-list-residue-and-notebook-close.plan.md`; sketch, unratified;
     2026-10-02. Goal: 97 write-list items homed. Bounded: five criteria, seven todos.
-    Presumes a "sibling estate" (inferred stale).
+    Presumes another Practice repo (inferred stale).
 - Strategic, no todos: `planning-and-intent-estate` (2026-07-31, 2026-11-01);
   `outcome-informed-practice-learning` (2026-08-01, 2026-08-02);
   `self-starting-practice-refinement` (2026-11-12, 2026-11-12; steps 3 and 4 open,

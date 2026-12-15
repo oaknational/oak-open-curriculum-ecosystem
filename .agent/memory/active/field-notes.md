@@ -87,13 +87,13 @@ continuity index (pull request 1112).
   check was kept. The plan's closing step had the same origin: the seat wrote it to answer a
   Copilot finding on pull request 1116.
 - **The seat planned work from a rule the owner calls outdated** (the same node). It read
-  `cross-estate-work-must-reduce-divergence` as current, put a pull request in a second
-  repository to the owner as a scope change, counted differing files between two checkouts,
+  `cross-estate-work-must-reduce-divergence` as current, put a pull request in another
+  Practice repo to the owner as a scope change, counted differing files between two checkouts,
   and reported the copy as owed. The owner: "There is no "sibling estate", that is utterly
   outdated guidance". A plan ratified on 2026-11-21 already held his answer that passages
-  about the sibling estate are removed from the rules and skills. The seat had not read that
+  about other Practice repos are removed from the rules and skills. The seat had not read that
   plan, and did not ask whether the rule still held. It found the plan only afterwards, from
-  a ledger row that named the sibling estate.
+  a ledger row that named another Practice repo.
 - **The seat removed a rule it had read 25 lines of** (the same rule, the same day). On the
   owner's sentence it deleted the 147-line file and committed. The advisor review asked for
   a whole read before the push. The read found lessons about porting code between

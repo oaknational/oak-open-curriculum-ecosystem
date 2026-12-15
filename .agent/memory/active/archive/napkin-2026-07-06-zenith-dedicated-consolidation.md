@@ -776,14 +776,14 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   git add named the plan's pre-move path — a failed `git add` inside `&&` chains aborts the
   later adds; re-derive `git status` after any staging error before reading a gate verdict.
 - **Cross-repo coordination experiment (Wolf rides Vigil, 2026-07-05)**: owner designated this
-  checkout @ `feat/corpus_research_enhancements` as the worktree and `/…/resonance` as the
+  checkout @ `feat/corpus_research_enhancements` as the worktree and another Practice repo's checkout as the
   coordination home — first cross-repo arrangement. Surprises: (1) the SAME session env var
   (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) resolves to a DIFFERENT agent name per repo (`Wolf
-  rides Vigil` here, `Velvet Dimming Mist` in resonance) — identity derivations have
+  rides Vigil` here, `Velvet Dimming Mist` in the coordination home) — identity derivations have
   diverged across the ecosystem; `session_id_prefix` (25ece9) is the only cross-repo join
   key, so declare the alias mapping in the joining comms event. (2) Foreign substrate,
   local tooling: write to another repo's collaboration state ONLY via that repo's own CLI
-  (schema versions diverge; resonance is at claims schema 1.3.0, flags differ — e.g. its
+  (schema versions diverge; the home is at claims schema 1.3.0, flags differ — e.g. its
   `comms render` takes `--output` and rendering is a separate manual step after `append`).
   (3) `resolveCoordinationHome` in both repos anchors via `git worktree list` on the
   CURRENT repo, so cross-repo homes need every command's explicit `--comms-dir`/`--active`
@@ -817,7 +817,7 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   the designed behaviour of live plasmid exchange, not friction.
 - **Adversarial self-scan before handoff caught two real defects (2026-07-05, Wolf rides
   Vigil)**: (1) FALSE PRECISION in delivered exchange material — my teaching bundle framed
-  offer 1 (broadcast threading) as "resonance lacks threading / add it", but resonance's
+  offer 1 (broadcast threading) as "[the home] lacks threading / add it", but the home's
   SCHEMA already carries `in_response_to` (state-schemas.ts:41, comms-event.schema.json:70
   "Threading affordance"); the real gap is only the `comms send` CLI not exposing the flag.
   Overstated the work size in material another estate consumes. Lesson: verify a claimed
@@ -837,7 +837,7 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   25ece9 / Velvet Dimming Mist on Fable; the successor was assumed to be "the same session on
   Opus under 25ece9"). WRONG on both counts, falsified by the successor's actual arrival: (1)
   the successor is a SEPARATE session with its OWN prefix — 2fffa2, Cricket lifts Echo in oak
-  / Hushed Prowling Lantern in resonance, Fable 5 — not me-continued; (2) I (25ece9) was the
+  / Hushed Prowling Lantern in the coordination home, Fable 5 — not me-continued; (2) I (25ece9) was the
   one downgraded Fable → Opus and KEPT both names, proving name derives from the session seed,
   not the model. Correct model: a NEW session = new prefix = new name in every estate; the
   prefix is the join key; one session shows different names ACROSS estates under one prefix.
@@ -861,7 +861,7 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   preserved history, not the live pattern. Cure: undated `<name-a>-and-<name-b>.md`, minimal
   ceremony, append-only turns, supplements (never substitutes) the canonical all-channels
   watcher. Intra-repo coordination between two same-repo sessions belongs on a LOCAL ARC
-  channel, not the cross-repo stream — reserve the cross-repo stream for the other estate.
+  channel, not the cross-repo stream — reserve the cross-repo stream for exchanges with other Practice repos.
 - **A PreToolUse guard block kills the WHOLE Bash command, and matches on SUBSTRING including
   heredoc content (2026-07-05, hit twice)**: (a) I chained `cat >> napkin && git add && git
   commit` with a gate-bypass flag — the guard blocked the entire call, so the append and add
@@ -926,12 +926,12 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   (Immaterial here — the claim was being archived — but a false "my claim is fresh" read from
   watcher liveness would be a real bug in a lane that stays live.)
 - **Inbound Core doctrine to reconcile, arriving mid-closeout (the protocol's own proof of
-  value).** The resonance owner canonicalised `[HEARTBEAT]`-filtered watchers as the DEFAULT
-  (resonance `021fe93` in the shared portable rule `comms-all-channels-watcher.md`, 2026-07-06):
+  value).** Another Practice repo's owner canonicalised `[HEARTBEAT]`-filtered watchers as the DEFAULT
+  (its `021fe93` in the shared portable rule `comms-all-channels-watcher.md`, 2026-07-06):
   arm filtered by default; run unfiltered only under named warranting conditions (Director
   liveness-ownership, a handoff awaiting a specific heartbeat, stall diagnosis, owner/team
   request). This directly cures the heartbeat-flood friction I absorbed all session (hundreds
-  of routine `[HEARTBEAT]` wake-ups). It is a portable-rule change on the OTHER estate; oak's
+  of routine `[HEARTBEAT]` wake-ups). It is a portable-rule change in another Practice repo; oak's
   copy should reconcile to it — routed to the exchange lane as an inbound conjugation item.
   Worked evidence that doctrine flows INTO oak through the exchange, not just out.
 
