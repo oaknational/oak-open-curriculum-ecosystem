@@ -32,6 +32,6 @@ Each step waits for your go-ahead, and I check the result before moving on.
    - You fill in any secret values yourself. I wouldn't make them up or ask you to paste them to me.
    - Check that a `.env.local` now sits next to each `.env.example`.
 5. **Verify (optional).** These checks are slow, so I'd only run them if you want to: `pnpm test && pnpm type-check && pnpm lint`. I'd report the results exactly, including any failures.
-6. **Team resources.** Point you to `docs/engineering/mcp-servers-for-contributors.md` (based on your MCP answer) and `docs/engineering/sibling-repos.md` (other repos teammates often clone alongside this one).
+6. **Team resources.** Point you to `docs/engineering/mcp-servers-for-contributors.md` (based on your MCP answer).
 7. **Progress note.** Offer to keep a small, gitignored notes file at `.agent/state/onboarding/walkthrough.local.md`. It would hold your setup progress only, with no personal details.
 8. **Wrap-up.** Send a final checklist that separates what we set up this visit from what was already there (Node, pnpm, the origin, last week's install). Then point you to the development process in `CONTRIBUTING.md` and the two habits the team asks for: start each session with a start-right skill and end it with `oak-checkpoint`.

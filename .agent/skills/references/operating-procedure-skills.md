@@ -80,7 +80,6 @@ went on that reading.
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
-| `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
 | `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
 | `pr-lifecycle` | rule `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right` |

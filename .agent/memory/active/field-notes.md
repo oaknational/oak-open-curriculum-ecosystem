@@ -1786,3 +1786,17 @@ correction outranks them.
   decision lenses in one sitting, pairing each verdict with the owner's words and marking
   readings, before a second reader checks the pairs. Observation: the run above, where questions
   were filed as rulings. One observation.
+
+## 2026-12-15 — Luna calls Plasma (6710e6): two owner sentences on innovation work, homed here
+
+Written by the seat on Opus 5.5; not checked on Fable.
+
+### What happened
+
+- **Two sentences of the owner's, from 2026-09-21 at 09:24Z, are kept here word for word.** The
+  owner said them as an aside, "not to be given undue weight", and the channel that held them is
+  deleted. They read: "'two instances before extraction' does apply sometimes, but it never
+  overrides innovation work"; and "the value of innovation work is discovery and knowledge
+  creation, it does not require that a 'need' be proven". A third sentence of the same aside is
+  already homed elsewhere: "any context measuring mechanism or workflow that causes the agent to
+  stop rather than to work more efficiently is an antipattern".

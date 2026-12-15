@@ -408,10 +408,6 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   one CLI throw boundary, teaching-payload refusals, fail-closed on a partial policy; widening
   the gated concept set is a governance act routed through the ADR; composes ADR-183;
   owner-ratified route, Accepted 2026-07-02, recorded 2026-07-06)
-- [ADR-211: Inter-Practice collaboration — host phenotype](211-inter-practice-collaboration-host-phenotype.md)
-  (this repo's concrete realisation of PDR-125: coordination-home declaration, join-key display,
-  collaboration-state write path, conformance self-report, shared wire schema, and the runnable
-  join ceremony; Accepted 2026-07-06, amended 2026-07-13)
 - [ADR-212: Federated visibility authority and evidence boundaries](212-federated-visibility-authority-and-evidence-boundaries.md)
   (the repository remains the durable intent authority while Notion, Linear, GitHub, PostHog, and
   Sentry each serve one audience-shaped role; execution movement, delivery performance,
@@ -712,8 +708,4 @@ which appeared only after every Superseded precedent row had been checked
 ADRs are created when a decision is significant enough to shape future
 work. The consolidation workflow checks whether completed work produced
 decisions that should be recorded. Number sequentially from the highest
-existing ADR. Add the new entry to the Index above. A fork of this
-repository numbers in the same sequence; when a sync from upstream reveals
-a collision, the fork renumbers its own record to the next free number in
-the sync's commit with every citation updated (the pre-merge analysis
-guide, §4d) — no lineage reserves a block.
+existing ADR. Add the new entry to the Index above.

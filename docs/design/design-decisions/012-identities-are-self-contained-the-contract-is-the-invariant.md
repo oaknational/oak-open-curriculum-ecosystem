@@ -71,8 +71,7 @@ colour-safe — carried in full inside every pack).
 - **Prefixes stop encoding the base.** The Oak-named primitive palette
   becomes Oak's own construction-time resource; served token names are
   the identity-neutral contract, with any identity-specific prefix a
-  pack-declared manifest field (a MAJOR: the prefix is a cross-estate
-  wire field).
+  pack-declared manifest field (a MAJOR: the prefix is a wire field).
 - **The kit base becomes value-free.** Oak ceases to be the implicit
   base and becomes an identity like the others; the kit keeps the
   unbranded contract, the default scaffold, and the layout/behaviour

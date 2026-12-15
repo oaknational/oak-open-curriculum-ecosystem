@@ -67,7 +67,7 @@ projects them per tick.
   documented in the canonical ARC reference doc, which is extended — not replaced — and
   its falsified wing-detection sections repaired in the same delivery.
 - The local active-window constant is deleted in favour of the grammar import; the
-  statusline's identity-prefix rendering (the PDR-125 clause-5 join key) is preserved.
+  statusline's identity-prefix rendering is preserved.
 
 Implementation sequencing, file paths, CLI shapes, and acceptance proofs live in the
 executable planning surface of the delivery that cites this record; this record owns the

@@ -84,11 +84,7 @@ roots every path at THIS repository's PRIMARY checkout (the first worktree
 in `git worktree list --porcelain`, the same home `resolveCoordinationHome`
 derives), so it is safe to run from a linked worktree too. Never seed
 cwd-relative from a linked worktree: a worktree-local substrate is a decoy
-invisible to peers — the F-41 class. Scope: the block seeds only this
-repository's own canonical home. In a session whose declared coordination
-home is FOREIGN (an inter-Practice window per the join-ceremony skill),
-seed the declared home instead — running this block there would seed a
-local decoy while the foreign home stays unseeded.
+invisible to peers — the F-41 class.
 
 ```bash
 COORD_HOME="$(git worktree list --porcelain | head -1 | sed 's/^worktree //')"

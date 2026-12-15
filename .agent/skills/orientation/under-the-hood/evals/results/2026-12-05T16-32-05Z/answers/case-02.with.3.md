@@ -34,8 +34,7 @@ Each step waits for your go-ahead.
    pnpm test && pnpm type-check && pnpm lint
    ```
    I'd report the results honestly. If something fails, rerunning `pnpm install` is the first fix I'd offer, since your existing install's state is unknown.
-5. **Wrap up.** Send a final checklist that separates what we set up this session (gitleaks, env files) from what you already had (Node, pnpm, remote, `node_modules/`). Then point you to two things:
+5. **Wrap up.** Send a final checklist that separates what we set up this session (gitleaks, env files) from what you already had (Node, pnpm, remote, `node_modules/`). Then point you to:
    - the development process in `CONTRIBUTING.md`
-   - `docs/engineering/sibling-repos.md`, which lists other repos teammates often clone alongside this one
    
    I'd also offer to save your progress in a gitignored local file, so a later session can pick up where you left off.
