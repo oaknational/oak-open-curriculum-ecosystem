@@ -409,8 +409,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     sentence. A pull request held at its door for the owner's reading is a
     review surface, not work in progress: it leaves the estate's one
     in-progress slot free and the next lane opens beside it (the Director's
-    ruling of 2026-10-02 under the owner's delegation, on the parity ledger's
-    twin pull requests). A guard encodes a reading of a rule and is re-read
+    ruling of 2026-10-02 under the owner's delegation). A guard encodes a reading of a rule and is re-read
     against the current ruling before a seat waits on it.
   - **The owner lands small green pull requests by hand, in changed-file
     order** (owner, 2026-09-26: "I can make judgements that allow me to merge

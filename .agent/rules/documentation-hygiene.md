@@ -53,18 +53,27 @@ original. Adaptations (rather than direct adoptions) MUST also note
 *how* the local form differs from the upstream — silent divergence
 turns a citation into a misleading doc.
 
-**Private-upstream clause** (added 2026-07-21; the worked instances are
-the imports of 2026-07-20 from castr and from another Practice repo): when the upstream is a
-private repository or estate with NO public URL, a working link cannot
-exist and is not required. The required citation is then: the upstream
-named generically ("another Practice repo" for a Practice repository; for a
-project of the owner's, the name the owner gives it), its repo-relative
-source path, the exchange vehicle (e.g. the inter-practice protocol / an
-incoming-capture note), and the adaptation note — the maximum
-reproducibility a private upstream permits (the owner's card answer of
-2026-12-15, "Rewrite both (Recommended)"). Stating "no public upstream URL exists"
-explicitly is part of the citation, so a reader knows the link's absence
-is a property of the source, not an omission. On 2026-09-27 the owner
+**Private-upstream clause** (added 2026-07-21; the worked instance is
+the import of 2026-07-20 from castr): when the upstream is a private
+repository with NO public URL, a working link cannot exist and is not
+required. The required citation is then: the upstream by the name the
+owner gives it, its repo-relative source path, the exchange vehicle (e.g.
+the inter-practice protocol / an incoming-capture note), and the
+adaptation note — the maximum reproducibility a private upstream permits.
+Stating "no public upstream URL exists" explicitly is part of the
+citation, so a reader knows the link's absence is a property of the
+source, not an omission.
+
+**Practice-exchange clause** (the owner, 2026-12-15: "OCE should not be
+referring to other Practice repos, at all", and "You can say a given
+Practice repo, or in a Practice repo, and never, ever, refer to a specific
+instance"): a concept adopted from a Practice repo through the exchange is
+cited by the exchange vehicle (the inter-practice protocol, an
+incoming-capture note) and the adaptation note, and the text speaks of the
+Practice in general, "a given Practice repo", "in a Practice repo". It
+refers to no particular Practice repo by name, label or code; a passage
+about one particular instance is restated as a truth of the Practice in
+general, or it is deleted. On 2026-09-27 the owner
 ruled, relayed by the Director on OCE pull request 250, that one such
 project's own name stays out of the repository for now and that it is
 called Student Support Experiments until the owner says otherwise (one
