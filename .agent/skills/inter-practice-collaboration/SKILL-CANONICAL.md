@@ -11,7 +11,7 @@ description: "Join another Practice estate and exchange with it safely: the join
 
 ## Applicability
 
-Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in any other Practice estate's substrate; read-only estate looks are unceremonied, and a solo write into a QUIET estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
+Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in any other Practice estate's substrate; read-only estate looks are unceremonied, and a solo write into a QUIET Practice estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
 
 **Governance**: the runnable enactment of
 [PDR-125](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
@@ -107,8 +107,8 @@ Three situations have their own file. When one applies, read its file in full be
    declared override may instead present one name everywhere); when relaying content across estates, sign
    BOTH identities in the body with the shared prefix, so each side's
    readers can resolve the author (worked instance 2026-07-08: seed
-   55b041 rendered "Pelican calls Spray" and "Lacustrine Drifting Hull",
-   one name per estate).
+   55b041 rendered "Pelican calls Spray" in one Practice estate and
+   "Lacustrine Drifting Hull" in another).
 4. **Register on the home stream**: the first comms write declares the
    FULL identity block (the home identity contract, e.g. PDR-027) —
    the home identity name, the canonical `id` disambiguator (the

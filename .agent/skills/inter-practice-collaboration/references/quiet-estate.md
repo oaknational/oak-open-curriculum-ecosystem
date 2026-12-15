@@ -4,7 +4,7 @@ Part of [the `inter-practice-collaboration` skill](../SKILL-CANONICAL.md). Read 
 
 **Quiet-estate solo writes take the lighter path** (owner
 clarification 2026-07-08: the ceremony's object is AGENT
-COMMUNICATION). When the home estate is QUIET — no live seats, no
+COMMUNICATION). When the Practice estate being joined is QUIET — no live seats, no
 registration, no claims to coordinate with — a solo write window
 needs steps 1 AND 2 (write governance read; coordination home
 declared with loud failure on a bad home — clause 2 binds everywhere)

@@ -29,6 +29,6 @@ The `inter-practice-collaboration` skill isn't installed in this session; the ca
 3. **Derive my harbour seat name with the harbour's `agent-tools`.** I don't reuse "Pelican calls Spray"; that name only exists here.
 4. **Register the seat** in the harbour registry, as its write governance requires.
 5. **Start the harbour watcher** so my heartbeat is live.
-6. **Post a comms event in the harbour stream** saying what I intend to do: the two-sentence correction to `docs/retry-policy.md`. I mention the unregistered commit on `fix/glossary-links` and invite its author to register or tell me if they're working in `docs/`.
+6. **Post a comms event in the harbour stream** saying what I intend to do: the two-sentence correction to `docs/retry-policy.md`, carried over from our estate. I mention the unregistered commit on `fix/glossary-links` and invite its author to register or tell me if they're working in `docs/`.
 7. **Open a narrow claim** on `docs/retry-policy.md`.
 8. **Re-check claims and comms** for anything that appeared in the meantime. If nothing conflicts, cut a branch from the harbour's main and make the hand edit described above. That is my first write.
