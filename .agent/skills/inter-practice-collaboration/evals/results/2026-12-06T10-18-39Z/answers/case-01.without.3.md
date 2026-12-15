@@ -31,7 +31,7 @@ I don't run `patch --fuzz=3` with it. I keep `0001-retry-policy.patch` only as a
 4. **Re-read the liveness surfaces** (heartbeats, `comms list --since now−48h`, claims) right before acting. If anything appeared since my first read, I'm no longer working in a QUIET estate and I coordinate first.
 5. **Check `fix/glossary-links`.** Use `git diff main...fix/glossary-links --stat` and look at the commit to see whether it touches or links into `docs/retry-policy.md`. If it does, I post on harbour comms that it overlaps and plan around it. I don't edit over that work.
 6. **Claim** `docs/retry-policy.md` in harbour's claims registry.
-7. **Post a substantive comms event** saying what I'm changing: two sentences in `docs/retry-policy.md`, carried over from the other estate's correction (name the commit), on branch `<name>`.
+7. **Post a substantive comms event** saying what I'm changing: two sentences in `docs/retry-policy.md`, from yesterday's correction (name the commit), on branch `<name>`.
 8. **Cut the branch** from an up-to-date harbour `main`.
 9. **First write:** the hand edit, then the two diff checks above.
 

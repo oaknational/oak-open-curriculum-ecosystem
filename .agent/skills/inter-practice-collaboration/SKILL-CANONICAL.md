@@ -107,8 +107,8 @@ Three situations have their own file. When one applies, read its file in full be
    declared override may instead present one name everywhere); when relaying content across estates, sign
    BOTH identities in the body with the shared prefix, so each side's
    readers can resolve the author (worked instance 2026-07-08: seed
-   55b041 rendered "Pelican calls Spray" on one estate and
-   "Lacustrine Drifting Hull" on its peer).
+   55b041 rendered "Pelican calls Spray" and "Lacustrine Drifting Hull",
+   one name per estate).
 4. **Register on the home stream**: the first comms write declares the
    FULL identity block (the home identity contract, e.g. PDR-027) —
    the home identity name, the canonical `id` disambiguator (the

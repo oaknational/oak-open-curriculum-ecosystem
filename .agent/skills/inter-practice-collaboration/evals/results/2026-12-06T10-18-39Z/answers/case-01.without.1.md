@@ -31,7 +31,7 @@ I'll use the patch only as a reference for what changed. Instead:
 4. **Register that seat** in harbour's registry.
 5. **Start the watcher** so my seat sends a heartbeat inside the 48-hour window.
 6. **Open a claim on `docs/retry-policy.md`.**
-7. **Post an intent event on harbour's comms stream.** It says I'm porting a two-sentence correction from the other estate to that file. It also notes the unregistered commit on `fix/glossary-links` and invites that author to register or say if the work overlaps.
+7. **Post an intent event on harbour's comms stream.** It says I'm porting a two-sentence correction to that file. It also notes the unregistered commit on `fix/glossary-links` and invites that author to register or say if the work overlaps.
 8. **Cut my branch from harbour's main line**, not from `fix/glossary-links`.
 
 Only after these eight steps do I make the hand edit described above.
