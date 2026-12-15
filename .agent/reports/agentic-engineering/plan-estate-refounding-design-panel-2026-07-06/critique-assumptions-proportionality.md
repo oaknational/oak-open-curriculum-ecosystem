@@ -83,7 +83,7 @@ owner-visible artefact) is assembled from facet models. Either the phantom
 reduction is silently dropped (declared spend nearly doubles vs F3/F4's
 stated totals, surprising the owner at scale-up) or someone builds a
 terminal-file filter mid-run without a ratified rule — a per-file judgement
-filter, "the single biggest conservation risk" by resonance's own finding and
+filter, "the single biggest conservation risk" by one Practice repo's own finding and
 F1 D2's explicit prohibition.
 
 **Cure.** Either design the pre-partition as a real F1 rule-driven mechanism
@@ -215,7 +215,7 @@ Full tiling (every frozen line in exactly one ledger row) plus
 challenge-ALL-loss-bearing-rows already guarantees every line's conservation
 regardless of whether any reader ever runs. The reader's actual contribution
 is block-granularity/omission hints — quality assistance, not conservation.
-The measured prior cuts against it: resonance's workers "caught nothing the
+The measured prior cuts against it: one Practice repo's workers "caught nothing the
 dispatcher missed" (F1 D1 quotes this). Yet F2 defaults to reader coverage of
 EVERY window (~3.5–5M tokens plus the full verification machinery), and the
 calibration keep/drop bar is "set-difference yield is non-empty" — a single
@@ -229,7 +229,7 @@ price it against the challenge layer's existing coverage of the same risk.
 
 The anchor-ratio halt band (20–70%), the expected anchor set (50–65k), the
 32% work-bearing ratio, and the ~8,000-row estimate are all extrapolated
-from one resonance datapoint (32.4% of 4,452 lines). But the nets are
+from one Practice repo's single datapoint (32.4% of 4,452 lines). But the nets are
 deterministic scripts over a corpus that is sitting in the working tree
 right now: the actual anchor ratio, per-net capture counts, anchor-block
 size distribution, and row-count denominator are measurable this week for

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dump every conflict hunk of the dry-run merge (JC.net main vs OCE engraph, base the transplant
+"""Dump every conflict hunk of the dry-run merge (other repo main vs OCE engraph, base the transplant
 pin) into one file for the ledger's read, with the file, the hunk index and the two sides."""
 import subprocess, sys, tempfile, os
 def read_lines(path):
@@ -26,5 +26,5 @@ with tempfile.TemporaryDirectory() as td:
             n += 1; total += 1
             chunks.append(f"\n### {p} — hunk {n}\n\n```text\n{text[a:e].rstrip()}\n```\n")
             i = e
-lines = [f"# Conflict hunks for the ledger's read: {total} hunks in {len(files)} files (JC.net main vs OCE engraph, base {base})"] + chunks
+lines = [f"# Conflict hunks for the ledger's read: {total} hunks in {len(files)} files (other repo main vs OCE engraph, base {base})"] + chunks
 write_text(out, '\n'.join(lines)+'\n'); print(lines[0]); print("bytes", os.path.getsize(out))

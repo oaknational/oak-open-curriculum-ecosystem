@@ -200,8 +200,8 @@ Each proposal carries a warrant and a falsifier.
    ran yet whose canonical substrate is still unseeded ⇒ bootstrap is not the owner
    or the interlock mis-resolved the home.
 
-**Unresolved evidence that could change the synthesis:** whether sibling Practice
-estates share the day-0 gap (a portability question for the inter-Practice
+**Unresolved evidence that could change the synthesis:** whether other Practice
+repos share the day-0 gap (a portability question for the inter-Practice
 lineage); a complete audit of CLI entry points that read instance-tier state — the
 set treated here is the observed set, not a proven-complete one; and an observed
 silent comms-*broadcast* failure (a broadcast that surfaced no error yet did not

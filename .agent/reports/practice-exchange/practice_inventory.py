@@ -5,8 +5,8 @@ tip, with its kind, its PDR-143 scope class by directory default (hand overrides
 §2's membership test says otherwise), and whether the two estates' copies are the same bytes.
 Generated from the two trees' blob ids; no file content is read.
 
-usage: practice_inventory.py <jc-root> <jc-ref> <oce-root> <oce-ref> <out-file>
-The report names the estates JC.net and OCE and carries no machine-local path.
+usage: practice_inventory.py <other-root> <other-ref> <oce-root> <oce-ref> <out-file>
+The report names the estates other repo and OCE and carries no machine-local path.
 """
 import re
 import subprocess
@@ -108,7 +108,7 @@ for path in sorted(set(a) | set(b)):
     if path in a and path in b:
         same = "same bytes" if a[path] == b[path] else "different bytes"
     elif path in a:
-        same = "JC.net only"
+        same = "other repo only"
     else:
         same = "OCE only"
     rows.append((path, kind, scope, same))
@@ -117,7 +117,7 @@ by_kind = Counter((k, s) for _, k, _, s in rows)
 by_scope = Counter((sc, s) for _, _, sc, s in rows)
 kinds = sorted({k for _, k, _, _ in rows})
 scopes = sorted({sc for _, _, sc, _ in rows})
-SAME = ["same bytes", "different bytes", "JC.net only", "OCE only"]
+SAME = ["same bytes", "different bytes", "other repo only", "OCE only"]
 
 lines = []
 lines.append("# The Practice inventory, 2026-10-02")
@@ -125,13 +125,13 @@ lines.append("")
 lines.append(
     "One row per artefact of the Practice present in either estate's default tip, generated from "
     "the two trees' blob ids by `practice_inventory.py` beside this report (run as `python3 "
-    "practice_inventory.py <jc-root> <jc-ref> <oce-root> <oce-ref> <out>` against the two checkouts "
+    "practice_inventory.py <other-root> <other-ref> <oce-root> <oce-ref> <out>` against the two checkouts "
     "at the two tips named below; the register is then closed against the output by "
     "`register_close.py <register> <inventory> <closure>` and the closure spliced in above the rows "
     "by `assemble_report.py <inventory> <closure> <out>`, both beside this report): kind by "
     "directory; scope class under PDR-143 §1 by directory "
     "default, with hand overrides by name where §2's membership test says an artefact names one "
-    "host (its people, its product, its platform set); sameness by blob id. Heads: JC.net main "
+    "host (its people, its product, its platform set); sameness by blob id. Heads: other repo main "
     f"SHA:{jchead}, OCE engraph SHA:{ocehead}. Rows: {len(rows)}. This report is the input the "
     "extraction plan takes (the finish node's end state 3, carried since 2026-10-02 by "
     "`practice-parity-for-extraction`, whose mechanism 3 reruns it over the whole Practice at the "
@@ -179,7 +179,7 @@ lines.append(
 lines.append("")
 lines.append("## Counts by kind")
 lines.append("")
-lines.append("| Kind | same bytes | different bytes | JC.net only | OCE only | total |")
+lines.append("| Kind | same bytes | different bytes | other repo only | OCE only | total |")
 lines.append("| --- | --- | --- | --- | --- | --- |")
 for k in kinds:
     cs = [by_kind[(k, s)] for s in SAME]
@@ -189,7 +189,7 @@ lines.append(f"| all | {tot[0]} | {tot[1]} | {tot[2]} | {tot[3]} | {sum(tot)} |"
 lines.append("")
 lines.append("## Counts by scope class")
 lines.append("")
-lines.append("| Scope (PDR-143 §1) | same bytes | different bytes | JC.net only | OCE only | total |")
+lines.append("| Scope (PDR-143 §1) | same bytes | different bytes | other repo only | OCE only | total |")
 lines.append("| --- | --- | --- | --- | --- | --- |")
 for sc in scopes:
     cs = [by_scope[(sc, s)] for s in SAME]
@@ -204,4 +204,4 @@ for path, kind, scope, same in rows:
 lines.append("")
 with open(out, "w", encoding="utf-8") as f:
     f.write("\n".join(lines))
-print(f"rows {len(rows)}; same {tot[0]}, different {tot[1]}, JC.net only {tot[2]}, OCE only {tot[3]}")
+print(f"rows {len(rows)}; same {tot[0]}, different {tot[1]}, other repo only {tot[2]}, OCE only {tot[3]}")

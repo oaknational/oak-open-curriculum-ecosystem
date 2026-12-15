@@ -1,6 +1,6 @@
-# Dry-run merge of the Practice-wide text, JC.net origin/main against OCE origin/engraph, base e477e62f7
+# Dry-run merge of the Practice-wide text, other repo origin/main against OCE origin/engraph, base e477e62f7
 
-shared 445; identical 279; differing 166; waiting (one-sided) 46 JC.net-only, 59 OCE-only
+shared 445; identical 279; differing 166; waiting (one-sided) 46 other-repo-only, 59 OCE-only
 of the differing: clean three-way merge 72; conflict 89 files, 221 hunks; no base at the pin 5
 
 ## Conflicts (file, hunks)

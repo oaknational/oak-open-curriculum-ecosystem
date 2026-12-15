@@ -1,6 +1,6 @@
 # The Practice inventory, 2026-10-02
 
-One row per artefact of the Practice present in either estate's default tip, generated from the two trees' blob ids by `practice_inventory_v2.py` beside this report (run from this report's directory as `python3 practice_inventory_v2.py <jc-root> <jc-ref> <oce-root> <oce-ref> <out>` against the two checkouts at the two tips named below; the register is then closed against the output by `python3 ../register_close.py <register> <inventory> <closure>` and the closure spliced in above the rows by `python3 ../assemble_report.py <inventory> <closure> <out>`, both in the parent reports directory, one level above this report): kind by directory; scope class under PDR-143 §1 by directory default, with hand overrides by name where §2's membership test says an artefact names one host (its people, its product, its platform set); sameness by blob id. Heads: JC.net main SHA:ba5ad39a8, OCE engraph SHA:2b25ced1b. Rows: 4580. This report is the input the extraction plan takes (the finish node's end state 3, carried since 2026-10-02 by `practice-parity-for-extraction`, whose mechanism 3 reruns it over the whole Practice at the folded tips); the exchange register closes against it.
+One row per artefact of the Practice present in either estate's default tip, generated from the two trees' blob ids by `practice_inventory_v2.py` beside this report (run from this report's directory as `python3 practice_inventory_v2.py <other-root> <other-ref> <oce-root> <oce-ref> <out>` against the two checkouts at the two tips named below; the register is then closed against the output by `python3 ../register_close.py <register> <inventory> <closure>` and the closure spliced in above the rows by `python3 ../assemble_report.py <inventory> <closure> <out>`, both in the parent reports directory, one level above this report): kind by directory; scope class under PDR-143 §1 by directory default, with hand overrides by name where §2's membership test says an artefact names one host (its people, its product, its platform set); sameness by blob id. Heads: other repo main SHA:ba5ad39a8, OCE engraph SHA:2b25ced1b. Rows: 4580. This report is the input the extraction plan takes (the finish node's end state 3, carried since 2026-10-02 by `practice-parity-for-extraction`, whose mechanism 3 reruns it over the whole Practice at the folded tips); the exchange register closes against it.
 
 The scope classes are PDR-143's (the Practice as a standalone entity; Proposed, recorded on 2026-10-02 on the coordination branch of each estate, so neither default tip holds it until the day's fold lands; its text is restated here so this report stands on its own). §1, the scopes in the owner's words: Practice-wide (principles, rules, skills, decision records, reviewer templates, hook policy, the schemas of every state and memory surface, the learning protocol, the tooling's contracts, the set of platforms the entity renders adapters for); Language-wide, today TypeScript (the binding of each Practice-wide contract to one ecosystem: gate names, test conventions, the tooling's implementation); Repo-local, the installed Practice, authored (the bridge index, the bindings the host chooses, the adoption record and its omissions, repo-local extensions); Repo-local, the installed Practice, rendered (the canonical content and the platform adapters rendered from the pinned revision and committed); Repo-local, the installed Practice, instances (every state and memory instance); Repo-local, the host (product code, content, product decision records, product docs and tests, the gates the host exposes); Machine-local (the operator profile). §2, the membership tests: PDR-079's migration test, could this record land unchanged in another repository adopting the same practice, read for every artefact kind; and for tooling the engineering principles' framework test, could another consumer use this component unchanged; an artefact that passes neither cleanly is decomposed at the tension before it is placed, and a compromise label names coupling, not a home. The hand overrides by name in this generator are the §2 tests applied to artefacts that name one host; the instances and machine-local scopes hold no inventoried artefact, since memory and the home directory are outside the directories below.
 
@@ -8,7 +8,7 @@ Reading the sameness column: a platform adapter is rendered from the canonical c
 
 ## Counts by kind
 
-| Kind | same bytes | different bytes | JC.net only | OCE only | total |
+| Kind | same bytes | different bytes | other repo only | OCE only | total |
 | --- | --- | --- | --- | --- | --- |
 | CI workflow | 0 | 3 | 0 | 5 | 8 |
 | Practice Core file | 7 | 2 | 0 | 0 | 9 |
@@ -55,7 +55,7 @@ Reading the sameness column: a platform adapter is rendered from the canonical c
 
 ## Counts by scope class
 
-| Scope (PDR-143 §1) | same bytes | different bytes | JC.net only | OCE only | total |
+| Scope (PDR-143 §1) | same bytes | different bytes | other repo only | OCE only | total |
 | --- | --- | --- | --- | --- | --- |
 | Language-wide (TypeScript) | 564 | 640 | 112 | 593 | 1909 |
 | Practice-wide | 332 | 204 | 58 | 622 | 1216 |
@@ -71,7 +71,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 
 ## Counts by capability (capabilities with a differing or one-sided file)
 
-| Capability | same bytes | different bytes | JC.net only | OCE only | total |
+| Capability | same bytes | different bytes | other repo only | OCE only | total |
 | --- | --- | --- | --- | --- | --- |
 | `.agent` | 0 | 3 | 0 | 0 | 3 |
 | `.agent/claude-harness-integrations` | 3 | 1 | 1 | 0 | 5 |
@@ -339,7 +339,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | --- | --- | --- | --- | --- |
 | `.agent/HUMANS.md` | Practice index | Practice-wide | different bytes | `.agent` |
 | `.agent/README.md` | Practice index | Practice-wide | different bytes | `.agent` |
-| `.agent/claude-harness-integrations/auto-mode-permissions.md` | harness binding | Language-wide (TypeScript) | JC.net only | `.agent/claude-harness-integrations` |
+| `.agent/claude-harness-integrations/auto-mode-permissions.md` | harness binding | Language-wide (TypeScript) | other repo only | `.agent/claude-harness-integrations` |
 | `.agent/claude-harness-integrations/cloud-environment-preflight.sh` | harness binding | Language-wide (TypeScript) | same bytes | `.agent/claude-harness-integrations` |
 | `.agent/claude-harness-integrations/cloud-environment-setup.sh` | harness binding | Language-wide (TypeScript) | same bytes | `.agent/claude-harness-integrations` |
 | `.agent/claude-harness-integrations/cloud-environment.md` | harness binding | Language-wide (TypeScript) | different bytes | `.agent/claude-harness-integrations` |
@@ -351,16 +351,16 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/directives/cloud-environment-routing.md` | directive | Practice-wide | same bytes | `.agent/directives` |
 | `.agent/directives/continuity-practice.md` | directive | Practice-wide | different bytes | `.agent/directives` |
 | `.agent/directives/definition-of-delivery.md` | directive | Practice-wide | different bytes | `.agent/directives` |
-| `.agent/directives/editorial-guidance.md` | directive | Repo-local, authored (host name, §2) | JC.net only | `.agent/directives` |
-| `.agent/directives/editorial-strategy.md` | directive | Repo-local, authored (host name, §2) | JC.net only | `.agent/directives` |
+| `.agent/directives/editorial-guidance.md` | directive | Repo-local, authored (host name, §2) | other repo only | `.agent/directives` |
+| `.agent/directives/editorial-strategy.md` | directive | Repo-local, authored (host name, §2) | other repo only | `.agent/directives` |
 | `.agent/directives/editorial-tone.md` | directive | Repo-local, authored (host name, §2) | OCE only | `.agent/directives` |
 | `.agent/directives/metacognition.md` | directive | Practice-wide | different bytes | `.agent/directives` |
 | `.agent/directives/operationalisation-contract.md` | directive | Practice-wide | different bytes | `.agent/directives` |
 | `.agent/directives/orientation.md` | directive | Practice-wide | different bytes | `.agent/directives` |
 | `.agent/directives/principles.md` | directive | Practice-wide | different bytes | `.agent/directives` |
-| `.agent/directives/privacy.md` | directive | Practice-wide | JC.net only | `.agent/directives` |
+| `.agent/directives/privacy.md` | directive | Practice-wide | other repo only | `.agent/directives` |
 | `.agent/directives/schema-first-execution.md` | directive | Practice-wide | OCE only | `.agent/directives` |
-| `.agent/directives/secops.md` | directive | Practice-wide | JC.net only | `.agent/directives` |
+| `.agent/directives/secops.md` | directive | Practice-wide | other repo only | `.agent/directives` |
 | `.agent/directives/tdd-as-design.md` | directive | Practice-wide | same bytes | `.agent/directives` |
 | `.agent/directives/testing-strategy.md` | directive | Practice-wide | different bytes | `.agent/directives` |
 | `.agent/directives/user-collaboration.md` | directive | Practice-wide | same bytes | `.agent/directives` |
@@ -388,20 +388,20 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/operator-local/README.md` | operator binding | Repo-local, authored | different bytes | `.agent/operator-local` |
 | `.agent/plans/README.md` | plan definition | Practice-wide | different bytes | `.agent/plans` |
 | `.agent/plans/delivery/archive/mcp-output-schemas-response-validation.plan.md` | plan definition | Repo-local, authored (host name, §2) | OCE only | `.agent/plans/delivery/archive` |
-| `.agent/plans/delivery/no-io-test-boundary-and-di-recovery.plan.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/delivery` |
-| `.agent/plans/delivery/practice-completion.plan.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/delivery` |
-| `.agent/plans/delivery/practice-language-separation.plan.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/delivery` |
+| `.agent/plans/delivery/no-io-test-boundary-and-di-recovery.plan.md` | plan definition | Practice-wide | other repo only | `.agent/plans/delivery` |
+| `.agent/plans/delivery/practice-completion.plan.md` | plan definition | Practice-wide | other repo only | `.agent/plans/delivery` |
+| `.agent/plans/delivery/practice-language-separation.plan.md` | plan definition | Practice-wide | other repo only | `.agent/plans/delivery` |
 | `.agent/plans/delivery/practice-two-way-exchange.plan.md` | plan definition | Practice-wide | different bytes | `.agent/plans/delivery` |
 | `.agent/plans/delivery/practice-work-finish.plan.md` | plan definition | Practice-wide | same bytes | `.agent/plans/delivery` |
 | `.agent/plans/impact-areas.md` | plan definition | Practice-wide | different bytes | `.agent/plans` |
 | `.agent/plans/plan-node-schema.md` | plan definition | Practice-wide | same bytes | `.agent/plans` |
 | `.agent/plans/runbooks/practice-lineage-transplant.plan.md` | plan definition | Practice-wide | different bytes | `.agent/plans/runbooks` |
 | `.agent/plans/strategic/best-of-each-practice.plan.md` | plan definition | Practice-wide | different bytes | `.agent/plans/strategic` |
-| `.agent/plans/strategy/README.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/strategy` |
-| `.agent/plans/strategy/stream-content.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/strategy` |
-| `.agent/plans/strategy/stream-knowledge-graph.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/strategy` |
-| `.agent/plans/strategy/stream-practice.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/strategy` |
-| `.agent/plans/strategy/stream-site.md` | plan definition | Practice-wide | JC.net only | `.agent/plans/strategy` |
+| `.agent/plans/strategy/README.md` | plan definition | Practice-wide | other repo only | `.agent/plans/strategy` |
+| `.agent/plans/strategy/stream-content.md` | plan definition | Practice-wide | other repo only | `.agent/plans/strategy` |
+| `.agent/plans/strategy/stream-knowledge-graph.md` | plan definition | Practice-wide | other repo only | `.agent/plans/strategy` |
+| `.agent/plans/strategy/stream-practice.md` | plan definition | Practice-wide | other repo only | `.agent/plans/strategy` |
+| `.agent/plans/strategy/stream-site.md` | plan definition | Practice-wide | other repo only | `.agent/plans/strategy` |
 | `.agent/plans/templates/README.md` | plan definition | Practice-wide | different bytes | `.agent/plans/templates` |
 | `.agent/plans/templates/components/adversarial-review.md` | plan definition | Practice-wide | different bytes | `.agent/plans/templates/components` |
 | `.agent/plans/templates/components/documentation-propagation.md` | plan definition | Practice-wide | different bytes | `.agent/plans/templates/components` |
@@ -598,7 +598,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/prompts/archive/codegen-error-response-implementation.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/consolidation-continuation.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/context-grounding-and-primitives-alignment.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
-| `.agent/prompts/archive/cv/tilt-retirement.prompt.md` | prompt | Practice-wide | JC.net only | `.agent/prompts/archive/cv` |
+| `.agent/prompts/archive/cv/tilt-retirement.prompt.md` | prompt | Practice-wide | other repo only | `.agent/prompts/archive/cv` |
 | `.agent/prompts/archive/first-significant-prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/gt-review.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/implement-knowledge-graph-tool.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
@@ -614,8 +614,8 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/prompts/archive/modernise-quality-and-architecture-plans.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/no-fallbacks.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/no-sep.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
-| `.agent/prompts/archive/personal-knowledge-graph/personal-knowledge-graph-track-a-cv-metadata-proof.prompt.md` | prompt | Practice-wide | JC.net only | `.agent/prompts/archive/personal-knowledge-graph` |
-| `.agent/prompts/archive/personal-knowledge-graph/personal-knowledge-graph-track-a-external-validation.prompt.md` | prompt | Practice-wide | JC.net only | `.agent/prompts/archive/personal-knowledge-graph` |
+| `.agent/prompts/archive/personal-knowledge-graph/personal-knowledge-graph-track-a-cv-metadata-proof.prompt.md` | prompt | Practice-wide | other repo only | `.agent/prompts/archive/personal-knowledge-graph` |
+| `.agent/prompts/archive/personal-knowledge-graph/personal-knowledge-graph-track-a-external-validation.prompt.md` | prompt | Practice-wide | other repo only | `.agent/prompts/archive/personal-knowledge-graph` |
 | `.agent/prompts/archive/phase-2-interactive-widget-capabilities.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/phase-8a-token-optimization-and-widget-features.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/archive/session-continuation.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
@@ -628,14 +628,14 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/prompts/archive/zod3-isolation-completion.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/archive` |
 | `.agent/prompts/connecting-oak-resources/graph-implementation-team.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/connecting-oak-resources` |
 | `.agent/prompts/daily.md` | prompt | Practice-wide | OCE only | `.agent/prompts` |
-| `.agent/prompts/dedicated-consolidation-session.md` | prompt | Practice-wide | JC.net only | `.agent/prompts` |
-| `.agent/prompts/dev-tooling/dev-tooling-hygiene.prompt.md` | prompt | Practice-wide | JC.net only | `.agent/prompts/dev-tooling` |
-| `.agent/prompts/editorial/linkedin-content-preparation.prompt.md` | prompt | Repo-local, authored (host name, §2) | JC.net only | `.agent/prompts/editorial` |
+| `.agent/prompts/dedicated-consolidation-session.md` | prompt | Practice-wide | other repo only | `.agent/prompts` |
+| `.agent/prompts/dev-tooling/dev-tooling-hygiene.prompt.md` | prompt | Practice-wide | other repo only | `.agent/prompts/dev-tooling` |
+| `.agent/prompts/editorial/linkedin-content-preparation.prompt.md` | prompt | Repo-local, authored (host name, §2) | other repo only | `.agent/prompts/editorial` |
 | `.agent/prompts/handoff-2026-05-04/README.md` | prompt | Practice-wide | OCE only | `.agent/prompts/handoff-2026-05-04` |
 | `.agent/prompts/handoff-2026-05-04/agent-plan-1-bug-fix.md` | prompt | Practice-wide | OCE only | `.agent/prompts/handoff-2026-05-04` |
 | `.agent/prompts/handoff-2026-05-04/agent-plan-2-config-rename.md` | prompt | Practice-wide | OCE only | `.agent/prompts/handoff-2026-05-04` |
 | `.agent/prompts/handoff-2026-05-04/agent-plan-3-smoke-retirement.md` | prompt | Practice-wide | OCE only | `.agent/prompts/handoff-2026-05-04` |
-| `.agent/prompts/personal-knowledge-graph/personal-knowledge-graph-track-b-source-of-truth-design.prompt.md` | prompt | Practice-wide | JC.net only | `.agent/prompts/personal-knowledge-graph` |
+| `.agent/prompts/personal-knowledge-graph/personal-knowledge-graph-track-b-source-of-truth-design.prompt.md` | prompt | Practice-wide | other repo only | `.agent/prompts/personal-knowledge-graph` |
 | `.agent/prompts/semantic-search/archive/atomic-concepts-exploration.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/semantic-search/archive` |
 | `.agent/prompts/semantic-search/archive/curriculum-vocabulary-checkpoint-RESOLVED.md` | prompt | Repo-local, authored (host name, §2) | OCE only | `.agent/prompts/semantic-search/archive` |
 | `.agent/prompts/semantic-search/archive/fix-missing-indices-COMPLETE.md` | prompt | Practice-wide | OCE only | `.agent/prompts/semantic-search/archive` |
@@ -643,44 +643,44 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/prompts/semantic-search/archive/phase-1a-complete.md` | prompt | Practice-wide | OCE only | `.agent/prompts/semantic-search/archive` |
 | `.agent/prompts/semantic-search/archive/pr-67-snagging-triage.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/semantic-search/archive` |
 | `.agent/prompts/semantic-search/archive/semantic-search.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/semantic-search/archive` |
-| `.agent/prompts/session-continuation.prompt.md` | prompt | Practice-wide | JC.net only | `.agent/prompts` |
+| `.agent/prompts/session-continuation.prompt.md` | prompt | Practice-wide | other repo only | `.agent/prompts` |
 | `.agent/prompts/strategy-and-plan-estate/define-strategy-content.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/strategy-and-plan-estate` |
 | `.agent/prompts/strategy-and-plan-estate/plan-corpus-refounding-r0-session.md` | prompt | Practice-wide | OCE only | `.agent/prompts/strategy-and-plan-estate` |
 | `.agent/prompts/strategy-and-plan-estate/strategy-and-vision-refinement.prompt.md` | prompt | Practice-wide | OCE only | `.agent/prompts/strategy-and-plan-estate` |
 | `.agent/reference-local/.gitignore` | Practice reference | Repo-local, authored | different bytes | `.agent/reference-local` |
 | `.agent/reference-local/README.md` | Practice reference | Repo-local, authored | same bytes | `.agent/reference-local` |
 | `.agent/reference/README.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
-| `.agent/reference/accessibility-practice.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
+| `.agent/reference/accessibility-practice.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
 | `.agent/reference/arc-rapid-communication.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
-| `.agent/reference/claude-design-conversion-playbook.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
+| `.agent/reference/claude-design-conversion-playbook.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
 | `.agent/reference/comms-cited-events.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/comms-heartbeat-cadence.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/comms-watch-mechanism.md` | Practice reference | Practice-wide | same bytes | `.agent/reference` |
-| `.agent/reference/cost-of-change-gradient.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
+| `.agent/reference/cost-of-change-gradient.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
 | `.agent/reference/cross-machine-collaboration.md` | Practice reference | Practice-wide | same bytes | `.agent/reference` |
 | `.agent/reference/design-token-governance-for-self-contained-ui.md` | Practice reference | Practice-wide | same bytes | `.agent/reference` |
 | `.agent/reference/grammar-of-thinking.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/health-probe-and-policy-spine.md` | Practice reference | Practice-wide | same bytes | `.agent/reference` |
-| `.agent/reference/merge-bot.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
-| `.agent/reference/pre-merge-analysis.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
+| `.agent/reference/merge-bot.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
+| `.agent/reference/pre-merge-analysis.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
 | `.agent/reference/resonance-practice-knowledge.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/resonance-research-programme-design-guide.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/shell-and-tooling-gotchas.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/skill-composition.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/starter-templates.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
-| `.agent/reference/tooling.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
-| `.agent/reference/typescript-gotchas.md` | Practice reference | Practice-wide | JC.net only | `.agent/reference` |
+| `.agent/reference/tooling.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
+| `.agent/reference/typescript-gotchas.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
 | `.agent/reports/agentic-engineering/io_census.py` | report tooling | Language-wide (TypeScript) | same bytes | `.agent/reports/agentic-engineering` |
 | `.agent/reports/design/aip-137-dtcg-probes-2026-07-19.py` | report tooling | Language-wide (TypeScript) | OCE only | `.agent/reports/design` |
 | `.agent/reports/practice-exchange/assemble_report.py` | report tooling | Language-wide (TypeScript) | OCE only | `.agent/reports/practice-exchange` |
 | `.agent/reports/practice-exchange/practice_inventory.py` | report tooling | Language-wide (TypeScript) | OCE only | `.agent/reports/practice-exchange` |
 | `.agent/reports/practice-exchange/register_close.py` | report tooling | Language-wide (TypeScript) | OCE only | `.agent/reports/practice-exchange` |
-| `.agent/reports/practice-transplant/assemble_report.py` | report tooling | Language-wide (TypeScript) | JC.net only | `.agent/reports/practice-transplant` |
-| `.agent/reports/practice-transplant/inputs/exchange-delta.sh` | report tooling | Language-wide (TypeScript) | JC.net only | `.agent/reports/practice-transplant/inputs` |
-| `.agent/reports/practice-transplant/inputs/exchange-deltas.sh` | report tooling | Language-wide (TypeScript) | JC.net only | `.agent/reports/practice-transplant/inputs` |
-| `.agent/reports/practice-transplant/inputs/loss-scan-dispositions.sh` | report tooling | Language-wide (TypeScript) | JC.net only | `.agent/reports/practice-transplant/inputs` |
-| `.agent/reports/practice-transplant/practice_inventory.py` | report tooling | Language-wide (TypeScript) | JC.net only | `.agent/reports/practice-transplant` |
-| `.agent/reports/practice-transplant/register_close.py` | report tooling | Language-wide (TypeScript) | JC.net only | `.agent/reports/practice-transplant` |
+| `.agent/reports/practice-transplant/assemble_report.py` | report tooling | Language-wide (TypeScript) | other repo only | `.agent/reports/practice-transplant` |
+| `.agent/reports/practice-transplant/inputs/exchange-delta.sh` | report tooling | Language-wide (TypeScript) | other repo only | `.agent/reports/practice-transplant/inputs` |
+| `.agent/reports/practice-transplant/inputs/exchange-deltas.sh` | report tooling | Language-wide (TypeScript) | other repo only | `.agent/reports/practice-transplant/inputs` |
+| `.agent/reports/practice-transplant/inputs/loss-scan-dispositions.sh` | report tooling | Language-wide (TypeScript) | other repo only | `.agent/reports/practice-transplant/inputs` |
+| `.agent/reports/practice-transplant/practice_inventory.py` | report tooling | Language-wide (TypeScript) | other repo only | `.agent/reports/practice-transplant` |
+| `.agent/reports/practice-transplant/register_close.py` | report tooling | Language-wide (TypeScript) | other repo only | `.agent/reports/practice-transplant` |
 | `.agent/roles/role-architectural-typescript-champion.md` | role | Practice-wide | different bytes | `.agent/roles` |
 | `.agent/rules/agent-experience-review-lens.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/agent-state-observable.md` | rule | Practice-wide | different bytes | `.agent/rules` |
@@ -690,7 +690,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/rules/bot-identity-on-third-party-systems.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/capability-landing-decision-procedure.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/capture-practice-tool-feedback.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/channel-by-audience-lifetime-and-consumer.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/channel-by-audience-lifetime-and-consumer.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/check-singleton-per-window.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/closed-shape-design-optionality.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/collaboration-is-value-contingent.md` | rule | Practice-wide | same bytes | `.agent/rules` |
@@ -724,28 +724,28 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/rules/identify-as-agent-under-shared-credentials.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/important-state-not-in-temp-files.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/invoke-accessibility-expert.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/invoke-architecture-expert-barney.md` | rule | Repo-local, authored (host name, §2) | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-architecture-expert-betty.md` | rule | Repo-local, authored (host name, §2) | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-architecture-expert-fred.md` | rule | Repo-local, authored (host name, §2) | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-architecture-expert-wilma.md` | rule | Repo-local, authored (host name, §2) | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-architecture-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/invoke-architecture-expert-barney.md` | rule | Repo-local, authored (host name, §2) | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-architecture-expert-betty.md` | rule | Repo-local, authored (host name, §2) | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-architecture-expert-fred.md` | rule | Repo-local, authored (host name, §2) | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-architecture-expert-wilma.md` | rule | Repo-local, authored (host name, §2) | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-architecture-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/invoke-assumptions-expert.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/invoke-clerk-expert.md` | rule | Practice-wide | OCE only | `.agent/rules` |
 | `.agent/rules/invoke-code-experts.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/invoke-config-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/invoke-config-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/invoke-design-system-expert.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/invoke-doc-and-onboarding-experts-on-significant-changes.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/invoke-docs-adr-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-editor.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/invoke-docs-adr-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-editor.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/invoke-elasticsearch-expert.md` | rule | Practice-wide | OCE only | `.agent/rules` |
 | `.agent/rules/invoke-mcp-expert.md` | rule | Practice-wide | OCE only | `.agent/rules` |
-| `.agent/rules/invoke-pkg-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/invoke-pkg-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/invoke-react-component-expert.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/invoke-security-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/invoke-security-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/invoke-sentry-expert.md` | rule | Practice-wide | OCE only | `.agent/rules` |
-| `.agent/rules/invoke-subagent-architect.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-test-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
-| `.agent/rules/invoke-type-expert.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/invoke-subagent-architect.md` | rule | Practice-wide | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-test-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
+| `.agent/rules/invoke-type-expert.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/knowledge-preservation-over-fitness-warnings.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/linear-mcp-team-and-project-hygiene.md` | rule | Practice-wide | OCE only | `.agent/rules` |
 | `.agent/rules/lint-after-edit.md` | rule | Practice-wide | different bytes | `.agent/rules` |
@@ -765,10 +765,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/rules/no-hedging-vocabulary.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/no-moving-targets-in-permanent-docs.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/no-parallel-long-lived-branches.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/no-skipped-tests.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/no-skipped-tests.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/no-speed-pressure.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/no-tombstones-for-removed-ideas.md` | rule | Practice-wide | same bytes | `.agent/rules` |
-| `.agent/rules/no-type-shortcuts.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/no-type-shortcuts.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/no-unbounded-host-load.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/no-verify-requires-fresh-authorisation.md` | rule | Practice-wide | same bytes | `.agent/rules` |
 | `.agent/rules/no-warning-toleration.md` | rule | Practice-wide | different bytes | `.agent/rules` |
@@ -817,7 +817,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/rules/tdd-for-refactoring.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/test-immediate-fails.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/third-party-skills-require-security-review.md` | rule | Practice-wide | different bytes | `.agent/rules` |
-| `.agent/rules/tsdoc-and-documentation-hygiene.md` | rule | Practice-wide | JC.net only | `.agent/rules` |
+| `.agent/rules/tsdoc-and-documentation-hygiene.md` | rule | Practice-wide | other repo only | `.agent/rules` |
 | `.agent/rules/unattended-seats-never-prompt.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/use-agent-comms-log.md` | rule | Practice-wide | different bytes | `.agent/rules` |
 | `.agent/rules/use-built-agent-tools-cli.md` | rule | Practice-wide | different bytes | `.agent/rules` |
@@ -837,9 +837,9 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/setup/install-shellcheck.sh` | install surface | Practice-wide | different bytes | `.agent/setup` |
 | `.agent/setup/is-chatgpt-work-cloud.sh` | install surface | Practice-wide | same bytes | `.agent/setup` |
 | `.agent/skills/README.md` | skill | Practice-wide | different bytes | `.agent/skills` |
-| `.agent/skills/accessibility/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/accessibility` |
-| `.agent/skills/architecture/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/architecture` |
-| `.agent/skills/author-skills/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/author-skills` |
+| `.agent/skills/accessibility/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/accessibility` |
+| `.agent/skills/architecture/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/architecture` |
+| `.agent/skills/author-skills/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/author-skills` |
 | `.agent/skills/change-custody/commit/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/change-custody` |
 | `.agent/skills/change-custody/complex-merge/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/change-custody` |
 | `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` | skill | Practice-wide | different bytes | `.agent/skills/change-custody` |
@@ -968,14 +968,14 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/skills/cognition/retrospective/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/cognition` |
 | `.agent/skills/comms-channels/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/comms-channels` |
 | `.agent/skills/comms-channels/references/comms-landscape.md` | skill | Practice-wide | same bytes | `.agent/skills/comms-channels` |
-| `.agent/skills/config/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/config` |
+| `.agent/skills/config/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/config` |
 | `.agent/skills/coordination-fold/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/coordination-fold` |
 | `.agent/skills/cut-coordination-branch/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/cut-coordination-branch` |
 | `.agent/skills/dependency-currency/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/dependency-currency` |
-| `.agent/skills/design-system/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/design-system` |
-| `.agent/skills/deslop/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/deslop` |
-| `.agent/skills/distillation/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/distillation` |
-| `.agent/skills/docs-adr/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/docs-adr` |
+| `.agent/skills/design-system/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/design-system` |
+| `.agent/skills/deslop/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/deslop` |
+| `.agent/skills/distillation/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/distillation` |
+| `.agent/skills/docs-adr/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/docs-adr` |
 | `.agent/skills/domain-craft/ui-design/claude-design-pipeline/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/domain-craft` |
 | `.agent/skills/domain-craft/ui-design/design-system-usage/SKILL-CANONICAL.md` | skill | Practice-wide | OCE only | `.agent/skills/domain-craft` |
 | `.agent/skills/domain-craft/ui-design/design-system-usage/evals/evals.json` | skill evals and fixtures | Practice-wide | OCE only | `.agent/skills/domain-craft` |
@@ -1006,7 +1006,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/skills/domain-craft/ui-design/ui-visual-design/references/craft-fundamentals.md` | skill | Practice-wide | same bytes | `.agent/skills/domain-craft` |
 | `.agent/skills/domain-craft/ui-design/visual-comparison/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/domain-craft` |
 | `.agent/skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/domain-craft` |
-| `.agent/skills/editorial-voice/SKILL-CANONICAL.md` | skill | Repo-local, authored (host name, §2) | JC.net only | `.agent/skills/editorial-voice` |
+| `.agent/skills/editorial-voice/SKILL-CANONICAL.md` | skill | Repo-local, authored (host name, §2) | other repo only | `.agent/skills/editorial-voice` |
 | `.agent/skills/go/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/go` |
 | `.agent/skills/go/shared/go.md` | skill | Practice-wide | different bytes | `.agent/skills/go` |
 | `.agent/skills/ground-truth-design/SKILL-CANONICAL.md` | skill | Repo-local, authored (host name, §2) | OCE only | `.agent/skills/ground-truth-design` |
@@ -1019,10 +1019,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/skills/knowledge/napkin/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/knowledge` |
 | `.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md` | skill | Repo-local, authored (host name, §2) | OCE only | `.agent/skills/orientation` |
 | `.agent/skills/orientation/working-with-agentic-ai/SKILL-CANONICAL.md` | skill | Practice-wide | same bytes | `.agent/skills/orientation` |
-| `.agent/skills/package-deps-up-to-date/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/package-deps-up-to-date` |
-| `.agent/skills/package-deps-up-to-date/references/manager-commands.md` | skill | Practice-wide | JC.net only | `.agent/skills/package-deps-up-to-date` |
-| `.agent/skills/package-deps-up-to-date/scripts/check-package-deps.py` | skill | Practice-wide | JC.net only | `.agent/skills/package-deps-up-to-date` |
-| `.agent/skills/pkg/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/pkg` |
+| `.agent/skills/package-deps-up-to-date/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/package-deps-up-to-date` |
+| `.agent/skills/package-deps-up-to-date/references/manager-commands.md` | skill | Practice-wide | other repo only | `.agent/skills/package-deps-up-to-date` |
+| `.agent/skills/package-deps-up-to-date/scripts/check-package-deps.py` | skill | Practice-wide | other repo only | `.agent/skills/package-deps-up-to-date` |
+| `.agent/skills/pkg/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/pkg` |
 | `.agent/skills/planning/plan/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/planning` |
 | `.agent/skills/planning/plan/evals/evals.json` | skill evals and fixtures | Practice-wide | OCE only | `.agent/skills/planning` |
 | `.agent/skills/planning/plan/evals/results/2026-09-27T11-36-08Z/answers/case-01.with.1.md` | skill evals and fixtures | Practice-wide | OCE only | `.agent/skills/planning` |
@@ -1221,10 +1221,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/skills/planning/user-value/references/journeys-and-stories.md` | skill | Practice-wide | OCE only | `.agent/skills/planning` |
 | `.agent/skills/planning/user-value/references/levels-and-implementation.md` | skill | Practice-wide | OCE only | `.agent/skills/planning` |
 | `.agent/skills/planning/user-value/references/value-model.md` | skill | Practice-wide | OCE only | `.agent/skills/planning` |
-| `.agent/skills/project-spec-creation/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/project-spec-creation` |
-| `.agent/skills/quality-gates/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/quality-gates` |
-| `.agent/skills/react-component/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/react-component` |
-| `.agent/skills/security/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/security` |
+| `.agent/skills/project-spec-creation/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/project-spec-creation` |
+| `.agent/skills/quality-gates/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/quality-gates` |
+| `.agent/skills/react-component/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/react-component` |
+| `.agent/skills/security/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/security` |
 | `.agent/skills/session-handoff/SKILL-CANONICAL.md` | skill | Practice-wide | same bytes | `.agent/skills/session-handoff` |
 | `.agent/skills/set-up-worktree-lane/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/set-up-worktree-lane` |
 | `.agent/skills/sif/SKILL-CANONICAL.md` | skill | Practice-wide | different bytes | `.agent/skills/sif` |
@@ -1538,7 +1538,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/skills/start-right-thorough/SKILL-CANONICAL.md` | skill | Practice-wide | same bytes | `.agent/skills/start-right-thorough` |
 | `.agent/skills/start-right-thorough/agents/openai.yaml` | skill | Practice-wide | same bytes | `.agent/skills/start-right-thorough` |
 | `.agent/skills/start-right-thorough/shared/start-right-thorough.md` | skill | Practice-wide | different bytes | `.agent/skills/start-right-thorough` |
-| `.agent/skills/subagent-architecture/SKILL-CANONICAL.md` | skill | Practice-wide | JC.net only | `.agent/skills/subagent-architecture` |
+| `.agent/skills/subagent-architecture/SKILL-CANONICAL.md` | skill | Practice-wide | other repo only | `.agent/skills/subagent-architecture` |
 | `.agent/skills/talk-to-slack-watcher/SKILL-CANONICAL.md` | skill | Practice-wide | OCE only | `.agent/skills/talk-to-slack-watcher` |
 | `.agent/skills/the-codex-dialogues/SKILL-CANONICAL.md` | skill | Practice-wide | OCE only | `.agent/skills/the-codex-dialogues` |
 | `.agent/skills/the-codex-dialogues/references/probe-record.md` | skill | Practice-wide | OCE only | `.agent/skills/the-codex-dialogues` |
@@ -1569,10 +1569,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/sub-agents/components/personas/wilma.md` | reviewer component | Practice-wide | OCE only | `.agent/sub-agents/components` |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | reviewer component | Practice-wide | same bytes | `.agent/sub-agents/components` |
 | `.agent/sub-agents/templates/accessibility-expert.md` | reviewer template | Repo-local, authored (host name, §2) | different bytes | `.agent/sub-agents/templates` |
-| `.agent/sub-agents/templates/architecture-expert-barney.md` | reviewer template | Practice-wide | JC.net only | `.agent/sub-agents/templates` |
-| `.agent/sub-agents/templates/architecture-expert-betty.md` | reviewer template | Practice-wide | JC.net only | `.agent/sub-agents/templates` |
-| `.agent/sub-agents/templates/architecture-expert-fred.md` | reviewer template | Practice-wide | JC.net only | `.agent/sub-agents/templates` |
-| `.agent/sub-agents/templates/architecture-expert-wilma.md` | reviewer template | Practice-wide | JC.net only | `.agent/sub-agents/templates` |
+| `.agent/sub-agents/templates/architecture-expert-barney.md` | reviewer template | Practice-wide | other repo only | `.agent/sub-agents/templates` |
+| `.agent/sub-agents/templates/architecture-expert-betty.md` | reviewer template | Practice-wide | other repo only | `.agent/sub-agents/templates` |
+| `.agent/sub-agents/templates/architecture-expert-fred.md` | reviewer template | Practice-wide | other repo only | `.agent/sub-agents/templates` |
+| `.agent/sub-agents/templates/architecture-expert-wilma.md` | reviewer template | Practice-wide | other repo only | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/architecture-expert.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/assumptions-expert.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/clerk-expert.md` | reviewer template | Repo-local, authored (host name, §2) | OCE only | `.agent/sub-agents/templates` |
@@ -1586,12 +1586,12 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/sub-agents/templates/cricket-procedure.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/design-system-expert.md` | reviewer template | Repo-local, authored (host name, §2) | different bytes | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/docs-adr-expert.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
-| `.agent/sub-agents/templates/editor.md` | reviewer template | Repo-local, authored (host name, §2) | JC.net only | `.agent/sub-agents/templates` |
+| `.agent/sub-agents/templates/editor.md` | reviewer template | Repo-local, authored (host name, §2) | other repo only | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/elasticsearch-expert.md` | reviewer template | Practice-wide | OCE only | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/ground-truth-designer.md` | reviewer template | Practice-wide | OCE only | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/mcp-expert.md` | reviewer template | Repo-local, authored (host name, §2) | OCE only | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/onboarding-expert.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
-| `.agent/sub-agents/templates/pkg-expert.md` | reviewer template | Repo-local, authored (host name, §2) | JC.net only | `.agent/sub-agents/templates` |
+| `.agent/sub-agents/templates/pkg-expert.md` | reviewer template | Repo-local, authored (host name, §2) | other repo only | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/prose-expert.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/react-component-expert.md` | reviewer template | Repo-local, authored (host name, §2) | different bytes | `.agent/sub-agents/templates` |
 | `.agent/sub-agents/templates/release-readiness-expert.md` | reviewer template | Practice-wide | different bytes | `.agent/sub-agents/templates` |
@@ -1610,7 +1610,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agents/rules/bot-identity-on-third-party-systems.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/capability-landing-decision-procedure.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/capture-practice-tool-feedback.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/channel-by-audience-lifetime-and-consumer.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/channel-by-audience-lifetime-and-consumer.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/check-singleton-per-window.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/closed-shape-design-optionality.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/collaboration-is-value-contingent.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
@@ -1644,28 +1644,28 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agents/rules/identify-as-agent-under-shared-credentials.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/important-state-not-in-temp-files.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/invoke-accessibility-expert.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/invoke-architecture-expert-barney.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-architecture-expert-betty.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-architecture-expert-fred.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-architecture-expert-wilma.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-architecture-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/invoke-architecture-expert-barney.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-architecture-expert-betty.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-architecture-expert-fred.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-architecture-expert-wilma.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-architecture-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/invoke-assumptions-expert.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/invoke-clerk-expert.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/rules` |
 | `.agents/rules/invoke-code-experts.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/invoke-config-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/invoke-config-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/invoke-design-system-expert.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/invoke-doc-and-onboarding-experts-on-significant-changes.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/invoke-docs-adr-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-editor.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/invoke-docs-adr-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-editor.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/invoke-elasticsearch-expert.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/rules` |
 | `.agents/rules/invoke-mcp-expert.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/rules` |
-| `.agents/rules/invoke-pkg-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/invoke-pkg-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/invoke-react-component-expert.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/invoke-security-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/invoke-security-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/invoke-sentry-expert.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/rules` |
-| `.agents/rules/invoke-subagent-architect.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-test-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
-| `.agents/rules/invoke-type-expert.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/invoke-subagent-architect.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-test-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
+| `.agents/rules/invoke-type-expert.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/knowledge-preservation-over-fitness-warnings.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/linear-mcp-team-and-project-hygiene.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/rules` |
 | `.agents/rules/lint-after-edit.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
@@ -1685,10 +1685,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agents/rules/no-hedging-vocabulary.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/no-moving-targets-in-permanent-docs.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/no-parallel-long-lived-branches.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/no-skipped-tests.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/no-skipped-tests.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/no-speed-pressure.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/no-tombstones-for-removed-ideas.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/no-type-shortcuts.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/no-type-shortcuts.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/no-unbounded-host-load.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/no-verify-requires-fresh-authorisation.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/no-warning-toleration.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
@@ -1737,7 +1737,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agents/rules/tdd-for-refactoring.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/test-immediate-fails.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/third-party-skills-require-security-review.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
-| `.agents/rules/tsdoc-and-documentation-hygiene.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/rules` |
+| `.agents/rules/tsdoc-and-documentation-hygiene.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/rules` |
 | `.agents/rules/unattended-seats-never-prompt.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/use-agent-comms-log.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
 | `.agents/rules/use-built-agent-tools-cli.md` | platform adapter (agents) | Repo-local, rendered | same bytes | `.agents/rules` |
@@ -1782,139 +1782,139 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agents/skills/clerk-webhooks/evals/evals.json` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
 | `.agents/skills/clerk-webhooks/references/frameworks.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
 | `.agents/skills/clerk/SKILL.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
-| `.agents/skills/jc-accessibility/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-architecture/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-author-skills/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-claude-design-pipeline/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-commit/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-comms-channels/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-comms-channels/references/comms-landscape.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-complex-merge/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-concept-exploration/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-config/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-consolidate-docs/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-consolidate-until-done/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-coordination-fold/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-cricket/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-cross-fork-integration/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-curator-pass/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-cut-coordination-branch/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-dependency-currency/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-design-system/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-deslop/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-distillation/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-docs-adr/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-editorial-voice/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-free-play/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-gates/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-go/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-inter-practice-collaboration/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-knowledge-safety-sweep/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-metacognition/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-napkin/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-package-deps-up-to-date/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-package-deps-up-to-date/references/manager-commands.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-package-deps-up-to-date/scripts/check-package-deps.py` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-audit/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-audit/assets/audit-report.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-audit/references/audit-protocol.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-audit/references/parallax-contract.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-decide/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-decide/assets/decision-world-return.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-decide/references/decision-method.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/assets/experiment-plan.template.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/references/composition-contract.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/references/design-selection.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/references/ethics-open-science.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/references/power-precision.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/references/practice-handoff.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/references/validity-analysis.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-experiment/scripts/validate_experiment_plan.py` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-inquiry/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-inquiry/assets/evidence-method-plan.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-inquiry/references/domain-profiles.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-design-inquiry/references/inquiry-design.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-frame/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-frame/assets/frame-set.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-frame/references/framing-method.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-learn/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-learn/assets/change-proposal.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-learn/assets/learning-review.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-learn/references/learning-protocol.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-learn/references/practice-memory-binding.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/assets/product-experiment-plan.template.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/references/assignment-integrity.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/references/composition-contract.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/references/metrics-inference.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/references/practice-handoff.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/references/rollout-outcomes.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-product-experiment/scripts/validate_product_experiment_plan.py` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-synthesise/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-synthesise/assets/synthesis-record.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax-synthesise/references/synthesis-method.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/assets/inquiry-charter.yaml` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/domain-profiles.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/CHANGELOG.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/README.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/architecture.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/artifact-protocol.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/concept-provenance.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/domain-profiles.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/evaluation-and-governance.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/experimental-design-boundaries.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/framework.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/glossary.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graph-semantics.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/capability-artifact.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/catalogue.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/inquiry-state.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/invocation.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/learning.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/provenance.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/run-template.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/graphs/scale-decomposition.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/installation.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/invocation-and-entry-points.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/manifest.json` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/multi-scale-model.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/practice-memory-and-learning.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/references.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/skill-design-meta-learning.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/family/traceability-matrix.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/references/orchestration.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/scripts/render_graph.py` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-parallax/scripts/test_render_graph.py` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-pkg/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-plan/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-pr-lifecycle/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-project-spec-creation/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-proportionality/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-quality-gates/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-react-component/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-reason/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-retrospective/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-security/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-semantic-merge/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-session-handoff/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-set-up-worktree-lane/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-sif/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-start-right-quick/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-start-right-team/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-start-right-thorough/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-subagent-architecture/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-ticket-management/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-tsdoc/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-ui-visual-design/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-ui-visual-design/references/craft-fundamentals.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-undo-change/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-visual-comparison/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-visual-verification/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-working-with-agentic-ai/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-working-with-graphs/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
-| `.agents/skills/jc-wrap/SKILL.md` | platform adapter (agents) | Repo-local, rendered | JC.net only | `.agents/skills` |
+| `.agents/skills/jc-accessibility/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-architecture/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-author-skills/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-claude-design-pipeline/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-commit/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-comms-channels/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-comms-channels/references/comms-landscape.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-complex-merge/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-concept-exploration/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-config/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-consolidate-docs/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-consolidate-until-done/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-coordination-fold/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-cricket/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-cross-fork-integration/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-curator-pass/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-cut-coordination-branch/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-dependency-currency/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-design-system/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-deslop/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-distillation/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-docs-adr/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-editorial-voice/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-free-play/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-gates/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-go/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-inter-practice-collaboration/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-knowledge-safety-sweep/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-metacognition/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-napkin/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-package-deps-up-to-date/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-package-deps-up-to-date/references/manager-commands.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-package-deps-up-to-date/scripts/check-package-deps.py` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-audit/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-audit/assets/audit-report.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-audit/references/audit-protocol.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-audit/references/parallax-contract.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-decide/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-decide/assets/decision-world-return.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-decide/references/decision-method.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/assets/experiment-plan.template.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/references/composition-contract.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/references/design-selection.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/references/ethics-open-science.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/references/power-precision.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/references/practice-handoff.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/references/validity-analysis.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-experiment/scripts/validate_experiment_plan.py` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-inquiry/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-inquiry/assets/evidence-method-plan.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-inquiry/references/domain-profiles.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-design-inquiry/references/inquiry-design.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-frame/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-frame/assets/frame-set.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-frame/references/framing-method.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-learn/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-learn/assets/change-proposal.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-learn/assets/learning-review.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-learn/references/learning-protocol.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-learn/references/practice-memory-binding.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/assets/product-experiment-plan.template.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/references/assignment-integrity.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/references/composition-contract.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/references/metrics-inference.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/references/practice-handoff.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/references/rollout-outcomes.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-product-experiment/scripts/validate_product_experiment_plan.py` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-synthesise/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-synthesise/assets/synthesis-record.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax-synthesise/references/synthesis-method.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/assets/inquiry-charter.yaml` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/domain-profiles.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/CHANGELOG.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/README.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/architecture.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/artifact-protocol.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/concept-provenance.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/domain-profiles.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/evaluation-and-governance.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/experimental-design-boundaries.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/framework.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/glossary.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graph-semantics.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/capability-artifact.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/catalogue.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/inquiry-state.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/invocation.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/learning.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/provenance.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/run-template.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/graphs/scale-decomposition.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/installation.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/invocation-and-entry-points.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/manifest.json` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/multi-scale-model.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/practice-memory-and-learning.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/references.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/skill-design-meta-learning.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/family/traceability-matrix.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/references/orchestration.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/scripts/render_graph.py` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-parallax/scripts/test_render_graph.py` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-pkg/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-plan/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-pr-lifecycle/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-project-spec-creation/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-proportionality/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-quality-gates/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-react-component/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-reason/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-retrospective/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-security/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-semantic-merge/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-session-handoff/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-set-up-worktree-lane/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-sif/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-start-right-quick/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-start-right-team/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-start-right-thorough/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-subagent-architecture/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-ticket-management/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-tsdoc/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-ui-visual-design/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-ui-visual-design/references/craft-fundamentals.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-undo-change/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-visual-comparison/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-visual-verification/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-working-with-agentic-ai/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-working-with-graphs/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
+| `.agents/skills/jc-wrap/SKILL.md` | platform adapter (agents) | Repo-local, rendered | other repo only | `.agents/skills` |
 | `.agents/skills/mcp-inspector/SKILL.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
 | `.agents/skills/mcp-inspector/references/cli-surface-notes.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
 | `.agents/skills/mcp-inspector/references/mcp-2025-11-25-interpretation.md` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
@@ -2084,13 +2084,13 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agents/skills/skill-creator/scripts/run_eval.py` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
 | `.agents/skills/skill-creator/scripts/run_loop.py` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
 | `.agents/skills/skill-creator/scripts/utils.py` | platform adapter (agents) | Repo-local, rendered | OCE only | `.agents/skills` |
-| `.claude/README.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude` |
+| `.claude/README.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude` |
 | `.claude/agents/accessibility-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/architecture-expert-barney.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/architecture-expert-betty.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/architecture-expert-fred.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/architecture-expert-wilma.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
-| `.claude/agents/architecture-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/agents` |
+| `.claude/agents/architecture-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/agents` |
 | `.claude/agents/assumptions-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/clerk-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/agents` |
 | `.claude/agents/code-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
@@ -2105,12 +2105,12 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/agents/cricket-procedure-xhigh.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/design-system-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/docs-adr-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
-| `.claude/agents/editor.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/agents` |
+| `.claude/agents/editor.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/agents` |
 | `.claude/agents/elasticsearch-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/agents` |
 | `.claude/agents/ground-truth-designer.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/agents` |
 | `.claude/agents/mcp-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/agents` |
 | `.claude/agents/onboarding-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
-| `.claude/agents/pkg-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/agents` |
+| `.claude/agents/pkg-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/agents` |
 | `.claude/agents/prose-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/react-component-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/release-readiness-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
@@ -2119,13 +2119,13 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/agents/subagent-architect.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/test-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
 | `.claude/agents/type-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/agents` |
-| `.claude/hooks/_lib/append-owner-only-log.mjs` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/hooks` |
+| `.claude/hooks/_lib/append-owner-only-log.mjs` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/hooks` |
 | `.claude/hooks/_lib/log-hook-errors.sh` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/hooks` |
 | `.claude/hooks/plan-gate-drift-alert.mjs` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/hooks` |
 | `.claude/hooks/practice-session-identity.mjs` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/hooks` |
 | `.claude/hooks/run-pretooluse-guard.mjs` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/hooks` |
-| `.claude/hooks/secrets/pretool-secrets.sh` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/hooks` |
-| `.claude/hooks/secrets/prompt-secrets.sh` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/hooks` |
+| `.claude/hooks/secrets/pretool-secrets.sh` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/hooks` |
+| `.claude/hooks/secrets/prompt-secrets.sh` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/hooks` |
 | `.claude/hooks/sonar-secrets/build-scripts/pretool-secrets.sh` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/hooks` |
 | `.claude/hooks/sonar-secrets/build-scripts/prompt-secrets.sh` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/hooks` |
 | `.claude/rules/agent-experience-review-lens.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
@@ -2136,7 +2136,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/rules/bot-identity-on-third-party-systems.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/capability-landing-decision-procedure.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/capture-practice-tool-feedback.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/channel-by-audience-lifetime-and-consumer.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/channel-by-audience-lifetime-and-consumer.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/check-singleton-per-window.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/closed-shape-design-optionality.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/collaboration-is-value-contingent.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
@@ -2170,28 +2170,28 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/rules/identify-as-agent-under-shared-credentials.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/important-state-not-in-temp-files.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/invoke-accessibility-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/rules` |
-| `.claude/rules/invoke-architecture-expert-barney.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-architecture-expert-betty.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-architecture-expert-fred.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-architecture-expert-wilma.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-architecture-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/invoke-architecture-expert-barney.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-architecture-expert-betty.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-architecture-expert-fred.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-architecture-expert-wilma.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-architecture-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/invoke-assumptions-expert.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/invoke-clerk-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/rules` |
 | `.claude/rules/invoke-code-experts.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/invoke-config-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/invoke-config-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/invoke-design-system-expert.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/rules` |
 | `.claude/rules/invoke-doc-and-onboarding-experts-on-significant-changes.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/invoke-docs-adr-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-editor.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/invoke-docs-adr-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-editor.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/invoke-elasticsearch-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/rules` |
 | `.claude/rules/invoke-mcp-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/rules` |
-| `.claude/rules/invoke-pkg-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/invoke-pkg-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/invoke-react-component-expert.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/invoke-security-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/invoke-security-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/invoke-sentry-expert.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/rules` |
-| `.claude/rules/invoke-subagent-architect.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-test-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
-| `.claude/rules/invoke-type-expert.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/invoke-subagent-architect.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-test-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
+| `.claude/rules/invoke-type-expert.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/knowledge-preservation-over-fitness-warnings.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/linear-mcp-team-and-project-hygiene.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/rules` |
 | `.claude/rules/lint-after-edit.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/rules` |
@@ -2211,10 +2211,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/rules/no-hedging-vocabulary.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/no-moving-targets-in-permanent-docs.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/no-parallel-long-lived-branches.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/no-skipped-tests.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/no-skipped-tests.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/no-speed-pressure.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/no-tombstones-for-removed-ideas.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/no-type-shortcuts.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/no-type-shortcuts.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/no-unbounded-host-load.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/no-verify-requires-fresh-authorisation.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/no-warning-toleration.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
@@ -2263,7 +2263,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/rules/tdd-for-refactoring.md` | platform adapter (Claude) | Repo-local, rendered | different bytes | `.claude/rules` |
 | `.claude/rules/test-immediate-fails.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/third-party-skills-require-security-review.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
-| `.claude/rules/tsdoc-and-documentation-hygiene.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/rules` |
+| `.claude/rules/tsdoc-and-documentation-hygiene.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/rules` |
 | `.claude/rules/unattended-seats-never-prompt.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/use-agent-comms-log.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
 | `.claude/rules/use-built-agent-tools-cli.md` | platform adapter (Claude) | Repo-local, rendered | same bytes | `.claude/rules` |
@@ -2287,139 +2287,139 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.claude/skills/clerk-setup` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/skills` |
 | `.claude/skills/clerk-testing` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/skills` |
 | `.claude/skills/clerk-webhooks` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/skills` |
-| `.claude/skills/jc-accessibility/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-architecture/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-author-skills/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-claude-design-pipeline/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-commit/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-comms-channels/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-comms-channels/references/comms-landscape.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-complex-merge/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-concept-exploration/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-config/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-consolidate-docs/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-consolidate-until-done/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-coordination-fold/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-cricket/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-cross-fork-integration/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-curator-pass/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-cut-coordination-branch/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-dependency-currency/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-design-system/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-deslop/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-distillation/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-docs-adr/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-editorial-voice/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-free-play/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-gates/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-go/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-inter-practice-collaboration/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-knowledge-safety-sweep/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-metacognition/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-napkin/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-package-deps-up-to-date/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-package-deps-up-to-date/references/manager-commands.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-package-deps-up-to-date/scripts/check-package-deps.py` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-audit/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-audit/assets/audit-report.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-audit/references/audit-protocol.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-audit/references/parallax-contract.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-decide/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-decide/assets/decision-world-return.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-decide/references/decision-method.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/assets/experiment-plan.template.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/references/composition-contract.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/references/design-selection.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/references/ethics-open-science.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/references/power-precision.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/references/practice-handoff.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/references/validity-analysis.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-experiment/scripts/validate_experiment_plan.py` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-inquiry/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-inquiry/assets/evidence-method-plan.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-inquiry/references/domain-profiles.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-design-inquiry/references/inquiry-design.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-frame/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-frame/assets/frame-set.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-frame/references/framing-method.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-learn/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-learn/assets/change-proposal.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-learn/assets/learning-review.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-learn/references/learning-protocol.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-learn/references/practice-memory-binding.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/assets/product-experiment-plan.template.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/references/assignment-integrity.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/references/composition-contract.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/references/metrics-inference.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/references/practice-handoff.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/references/rollout-outcomes.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-product-experiment/scripts/validate_product_experiment_plan.py` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-synthesise/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-synthesise/assets/synthesis-record.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax-synthesise/references/synthesis-method.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/assets/inquiry-charter.yaml` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/domain-profiles.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/CHANGELOG.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/README.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/architecture.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/artifact-protocol.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/concept-provenance.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/domain-profiles.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/evaluation-and-governance.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/experimental-design-boundaries.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/framework.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/glossary.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graph-semantics.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/capability-artifact.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/catalogue.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/inquiry-state.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/invocation.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/learning.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/provenance.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/run-template.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/graphs/scale-decomposition.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/installation.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/invocation-and-entry-points.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/manifest.json` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/multi-scale-model.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/practice-memory-and-learning.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/references.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/skill-design-meta-learning.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/family/traceability-matrix.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/references/orchestration.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/scripts/render_graph.py` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-parallax/scripts/test_render_graph.py` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-pkg/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-plan/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-pr-lifecycle/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-project-spec-creation/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-proportionality/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-quality-gates/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-react-component/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-reason/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-retrospective/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-security/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-semantic-merge/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-session-handoff/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-set-up-worktree-lane/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-sif/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-start-right-quick/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-start-right-team/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-start-right-thorough/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-subagent-architecture/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-ticket-management/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-tsdoc/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-ui-visual-design/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-ui-visual-design/references/craft-fundamentals.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-undo-change/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-visual-comparison/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-visual-verification/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-working-with-agentic-ai/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-working-with-graphs/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
-| `.claude/skills/jc-wrap/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | JC.net only | `.claude/skills` |
+| `.claude/skills/jc-accessibility/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-architecture/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-author-skills/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-claude-design-pipeline/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-commit/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-comms-channels/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-comms-channels/references/comms-landscape.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-complex-merge/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-concept-exploration/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-config/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-consolidate-docs/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-consolidate-until-done/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-coordination-fold/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-cricket/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-cross-fork-integration/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-curator-pass/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-cut-coordination-branch/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-dependency-currency/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-design-system/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-deslop/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-distillation/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-docs-adr/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-editorial-voice/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-free-play/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-gates/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-go/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-inter-practice-collaboration/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-knowledge-safety-sweep/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-metacognition/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-napkin/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-package-deps-up-to-date/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-package-deps-up-to-date/references/manager-commands.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-package-deps-up-to-date/scripts/check-package-deps.py` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-audit/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-audit/assets/audit-report.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-audit/references/audit-protocol.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-audit/references/parallax-contract.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-decide/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-decide/assets/decision-world-return.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-decide/references/decision-method.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/assets/experiment-plan.template.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/references/composition-contract.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/references/design-selection.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/references/ethics-open-science.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/references/power-precision.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/references/practice-handoff.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/references/validity-analysis.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-experiment/scripts/validate_experiment_plan.py` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-inquiry/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-inquiry/assets/evidence-method-plan.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-inquiry/references/domain-profiles.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-design-inquiry/references/inquiry-design.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-frame/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-frame/assets/frame-set.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-frame/references/framing-method.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-learn/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-learn/assets/change-proposal.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-learn/assets/learning-review.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-learn/references/learning-protocol.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-learn/references/practice-memory-binding.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/assets/product-experiment-plan.template.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/references/assignment-integrity.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/references/composition-contract.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/references/metrics-inference.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/references/practice-handoff.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/references/rollout-outcomes.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-product-experiment/scripts/validate_product_experiment_plan.py` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-synthesise/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-synthesise/assets/synthesis-record.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax-synthesise/references/synthesis-method.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/assets/inquiry-charter.yaml` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/domain-profiles.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/CHANGELOG.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/README.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/architecture.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/artifact-protocol.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/concept-provenance.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/domain-profiles.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/evaluation-and-governance.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/experimental-design-boundaries.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/framework.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/glossary.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graph-semantics.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/capability-artifact.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/catalogue.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/inquiry-state.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/invocation.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/learning.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/provenance.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/run-template.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/graphs/scale-decomposition.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/installation.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/invocation-and-entry-points.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/manifest.json` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/multi-scale-model.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/practice-memory-and-learning.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/references.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/skill-design-meta-learning.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/family/traceability-matrix.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/references/orchestration.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/scripts/render_graph.py` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-parallax/scripts/test_render_graph.py` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-pkg/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-plan/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-pr-lifecycle/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-project-spec-creation/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-proportionality/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-quality-gates/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-react-component/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-reason/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-retrospective/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-security/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-semantic-merge/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-session-handoff/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-set-up-worktree-lane/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-sif/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-start-right-quick/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-start-right-team/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-start-right-thorough/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-subagent-architecture/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-ticket-management/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-tsdoc/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-ui-visual-design/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-ui-visual-design/references/craft-fundamentals.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-undo-change/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-visual-comparison/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-visual-verification/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-working-with-agentic-ai/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-working-with-graphs/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
+| `.claude/skills/jc-wrap/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | other repo only | `.claude/skills` |
 | `.claude/skills/mcp-inspector` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/skills` |
 | `.claude/skills/oak-assess-specification/SKILL.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/skills` |
 | `.claude/skills/oak-assess-specification/references/assessment-criteria.md` | platform adapter (Claude) | Repo-local, rendered | OCE only | `.claude/skills` |
@@ -2574,7 +2574,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.codex/agents/architecture-expert-betty.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
 | `.codex/agents/architecture-expert-fred.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
 | `.codex/agents/architecture-expert-wilma.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
-| `.codex/agents/architecture-expert.toml` | platform adapter (Codex) | Repo-local, rendered | JC.net only | `.codex/agents` |
+| `.codex/agents/architecture-expert.toml` | platform adapter (Codex) | Repo-local, rendered | other repo only | `.codex/agents` |
 | `.codex/agents/assumptions-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
 | `.codex/agents/clerk-expert.toml` | platform adapter (Codex) | Repo-local, rendered | OCE only | `.codex/agents` |
 | `.codex/agents/code-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
@@ -2588,12 +2588,12 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.codex/agents/cricket-procedure-xhigh.toml` | platform adapter (Codex) | Repo-local, rendered | same bytes | `.codex/agents` |
 | `.codex/agents/design-system-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
 | `.codex/agents/docs-adr-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
-| `.codex/agents/editor.toml` | platform adapter (Codex) | Repo-local, rendered | JC.net only | `.codex/agents` |
+| `.codex/agents/editor.toml` | platform adapter (Codex) | Repo-local, rendered | other repo only | `.codex/agents` |
 | `.codex/agents/elasticsearch-expert.toml` | platform adapter (Codex) | Repo-local, rendered | OCE only | `.codex/agents` |
 | `.codex/agents/ground-truth-designer.toml` | platform adapter (Codex) | Repo-local, rendered | OCE only | `.codex/agents` |
 | `.codex/agents/mcp-expert.toml` | platform adapter (Codex) | Repo-local, rendered | OCE only | `.codex/agents` |
 | `.codex/agents/onboarding-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
-| `.codex/agents/pkg-expert.toml` | platform adapter (Codex) | Repo-local, rendered | JC.net only | `.codex/agents` |
+| `.codex/agents/pkg-expert.toml` | platform adapter (Codex) | Repo-local, rendered | other repo only | `.codex/agents` |
 | `.codex/agents/prose-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
 | `.codex/agents/react-component-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
 | `.codex/agents/release-readiness-expert.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex/agents` |
@@ -2605,13 +2605,13 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.codex/config.toml` | platform adapter (Codex) | Repo-local, rendered | different bytes | `.codex` |
 | `.codex/hooks/practice-session-identity.mjs` | platform adapter (Codex) | Repo-local, rendered | same bytes | `.codex/hooks` |
 | `.codex/rules/seat-landing.rules` | platform adapter (Codex) | Repo-local, rendered | OCE only | `.codex/rules` |
-| `.cursor/BUGBOT.md` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor` |
+| `.cursor/BUGBOT.md` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor` |
 | `.cursor/agents/accessibility-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/architecture-expert-barney.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/architecture-expert-betty.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/architecture-expert-fred.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/architecture-expert-wilma.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
-| `.cursor/agents/architecture-expert.md` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/agents` |
+| `.cursor/agents/architecture-expert.md` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/agents` |
 | `.cursor/agents/assumptions-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/clerk-expert.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/agents` |
 | `.cursor/agents/code-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
@@ -2626,12 +2626,12 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/agents/cricket-procedure-xhigh.md` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/agents` |
 | `.cursor/agents/design-system-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/docs-adr-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
-| `.cursor/agents/editor.md` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/agents` |
+| `.cursor/agents/editor.md` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/agents` |
 | `.cursor/agents/elasticsearch-expert.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/agents` |
 | `.cursor/agents/ground-truth-designer.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/agents` |
 | `.cursor/agents/mcp-expert.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/agents` |
 | `.cursor/agents/onboarding-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
-| `.cursor/agents/pkg-expert.md` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/agents` |
+| `.cursor/agents/pkg-expert.md` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/agents` |
 | `.cursor/agents/prose-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/react-component-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/agents/release-readiness-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
@@ -2642,7 +2642,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/agents/type-expert.md` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/agents` |
 | `.cursor/hooks.json` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor` |
 | `.cursor/hooks/oak-session-identity.mjs` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/hooks` |
-| `.cursor/hooks/practice-session-identity.mjs` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/hooks` |
+| `.cursor/hooks/practice-session-identity.mjs` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/hooks` |
 | `.cursor/hooks/state/continual-learning-index.json` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/hooks` |
 | `.cursor/hooks/state/continual-learning.json` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/hooks` |
 | `.cursor/mcp.json` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor` |
@@ -2663,7 +2663,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/plans/knip_phase_2.5_execution_e7e98c41.plan.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/plans` |
 | `.cursor/plans/knip_phase_2_execution_cc08d451.plan.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/plans` |
 | `.cursor/plans/memory-feedback-session-6_43c43993.plan.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/plans` |
-| `.cursor/plans/pkg_skill_and_reviewer_98b9e371.plan.md` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/plans` |
+| `.cursor/plans/pkg_skill_and_reviewer_98b9e371.plan.md` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/plans` |
 | `.cursor/plans/plan_eebb35ed.plan.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/plans` |
 | `.cursor/plans/practice-aligned_project_directions_research_ea215686.plan.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/plans` |
 | `.cursor/plans/promote_startup_boundary_2e560ad7.plan.md` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/plans` |
@@ -2681,7 +2681,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/rules/bot-identity-on-third-party-systems.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/capability-landing-decision-procedure.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/capture-practice-tool-feedback.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
-| `.cursor/rules/channel-by-audience-lifetime-and-consumer.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/channel-by-audience-lifetime-and-consumer.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/check-singleton-per-window.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/closed-shape-design-optionality.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/collaboration-is-value-contingent.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
@@ -2715,28 +2715,28 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/rules/identify-as-agent-under-shared-credentials.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/important-state-not-in-temp-files.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/invoke-accessibility-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/rules` |
-| `.cursor/rules/invoke-architecture-expert-barney.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-architecture-expert-betty.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-architecture-expert-fred.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-architecture-expert-wilma.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-architecture-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/invoke-architecture-expert-barney.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-architecture-expert-betty.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-architecture-expert-fred.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-architecture-expert-wilma.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-architecture-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/invoke-assumptions-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/rules` |
 | `.cursor/rules/invoke-clerk-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/rules` |
 | `.cursor/rules/invoke-code-experts.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
-| `.cursor/rules/invoke-config-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/invoke-config-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/invoke-design-system-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/rules` |
 | `.cursor/rules/invoke-doc-and-onboarding-experts-on-significant-changes.mdc` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/rules` |
-| `.cursor/rules/invoke-docs-adr-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-editor.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/invoke-docs-adr-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-editor.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/invoke-elasticsearch-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/rules` |
 | `.cursor/rules/invoke-mcp-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/rules` |
-| `.cursor/rules/invoke-pkg-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/invoke-pkg-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/invoke-react-component-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
-| `.cursor/rules/invoke-security-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/invoke-security-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/invoke-sentry-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/rules` |
-| `.cursor/rules/invoke-subagent-architect.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-test-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
-| `.cursor/rules/invoke-type-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/invoke-subagent-architect.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-test-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
+| `.cursor/rules/invoke-type-expert.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/knowledge-preservation-over-fitness-warnings.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/linear-mcp-team-and-project-hygiene.mdc` | platform adapter (Cursor) | Repo-local, rendered | OCE only | `.cursor/rules` |
 | `.cursor/rules/lint-after-edit.mdc` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/rules` |
@@ -2756,10 +2756,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/rules/no-hedging-vocabulary.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/no-moving-targets-in-permanent-docs.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/no-parallel-long-lived-branches.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
-| `.cursor/rules/no-skipped-tests.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/no-skipped-tests.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/no-speed-pressure.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/no-tombstones-for-removed-ideas.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
-| `.cursor/rules/no-type-shortcuts.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/no-type-shortcuts.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/no-unbounded-host-load.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/no-verify-requires-fresh-authorisation.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/no-warning-toleration.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
@@ -2808,7 +2808,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/rules/tdd-for-refactoring.mdc` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor/rules` |
 | `.cursor/rules/test-immediate-fails.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/third-party-skills-require-security-review.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
-| `.cursor/rules/tsdoc-and-documentation-hygiene.mdc` | platform adapter (Cursor) | Repo-local, rendered | JC.net only | `.cursor/rules` |
+| `.cursor/rules/tsdoc-and-documentation-hygiene.mdc` | platform adapter (Cursor) | Repo-local, rendered | other repo only | `.cursor/rules` |
 | `.cursor/rules/unattended-seats-never-prompt.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/use-agent-comms-log.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
 | `.cursor/rules/use-built-agent-tools-cli.mdc` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor/rules` |
@@ -2828,29 +2828,29 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.cursor/settings.json` | platform adapter (Cursor) | Repo-local, rendered | different bytes | `.cursor` |
 | `.cursor/statusline.cli.fragment.json` | platform adapter (Cursor) | Repo-local, rendered | same bytes | `.cursor` |
 | `.dependency-cruiser.mjs` | lint config | Language-wide (TypeScript) | different bytes | `.dependency-cruiser.mjs` |
-| `.gemini/agents/accessibility-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/architecture-expert-barney.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/architecture-expert-betty.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/architecture-expert-fred.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/architecture-expert-wilma.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/architecture-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/assumptions-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/code-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/config-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/corpus-mapper.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/corpus-meta.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/design-system-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/docs-adr-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/editor.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/onboarding-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/pkg-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/prose-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/react-component-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/release-readiness-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/security-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/subagent-architect.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/test-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
-| `.gemini/agents/type-expert.md` | platform adapter (Gemini) | Repo-local, rendered | JC.net only | `.gemini/agents` |
+| `.gemini/agents/accessibility-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/architecture-expert-barney.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/architecture-expert-betty.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/architecture-expert-fred.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/architecture-expert-wilma.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/architecture-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/assumptions-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/code-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/config-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/corpus-mapper.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/corpus-meta.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/design-system-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/docs-adr-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/editor.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/onboarding-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/pkg-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/prose-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/react-component-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/release-readiness-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/security-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/subagent-architect.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/test-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
+| `.gemini/agents/type-expert.md` | platform adapter (Gemini) | Repo-local, rendered | other repo only | `.gemini/agents` |
 | `.gemini/commands/review-accessibility.toml` | platform adapter (Gemini) | Repo-local, rendered | OCE only | `.gemini/commands` |
 | `.gemini/commands/review-architecture-barney.toml` | platform adapter (Gemini) | Repo-local, rendered | OCE only | `.gemini/commands` |
 | `.gemini/commands/review-architecture-betty.toml` | platform adapter (Gemini) | Repo-local, rendered | OCE only | `.gemini/commands` |
@@ -2906,7 +2906,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/package.json` | tooling command surface | Language-wide (TypeScript) | different bytes | `agent-tools` |
 | `agent-tools/smoke-tests/branch-guard.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/branch-guard.smoke.ts` |
 | `agent-tools/smoke-tests/build-run-artefact-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/build-run-artefact-cli.smoke.ts` |
-| `agent-tools/smoke-tests/claude-hook-command-fixture.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/claude-hook-command-fixture.ts` |
+| `agent-tools/smoke-tests/claude-hook-command-fixture.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/claude-hook-command-fixture.ts` |
 | `agent-tools/smoke-tests/codex-session-alert-bootstrap.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/codex-session-alert-bootstrap.smoke.ts` |
 | `agent-tools/smoke-tests/collaboration-tui-start.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/collaboration-tui-start.smoke.ts` |
 | `agent-tools/smoke-tests/commit-queue-git-rename.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/commit-queue-git-rename.smoke.ts` |
@@ -2919,7 +2919,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/smoke-tests/comms-watch-coordination-home.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/comms-watch-coordination-home.smoke.ts` |
 | `agent-tools/smoke-tests/corpus-drivers-tree-bound-root.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/corpus-drivers-tree-bound-root.smoke.ts` |
 | `agent-tools/smoke-tests/esm-import-extensions.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/esm-import-extensions.smoke.ts` |
-| `agent-tools/smoke-tests/exchange-register-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/exchange-register-cli.smoke.ts` |
+| `agent-tools/smoke-tests/exchange-register-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/exchange-register-cli.smoke.ts` |
 | `agent-tools/smoke-tests/gate-slot-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/gate-slot-cli.smoke.ts` |
 | `agent-tools/smoke-tests/gate-slot-fixture.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/gate-slot-fixture.ts` |
 | `agent-tools/smoke-tests/gate-slot-smoke-children.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/gate-slot-smoke-children.ts` |
@@ -2927,8 +2927,8 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/smoke-tests/gate-slot-wrapper.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/gate-slot-wrapper.smoke.ts` |
 | `agent-tools/smoke-tests/git-without-show-current.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/git-without-show-current.ts` |
 | `agent-tools/smoke-tests/hermetic-git-env.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/hermetic-git-env.ts` |
-| `agent-tools/smoke-tests/hook-error-logs-support.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-error-logs-support.ts` |
-| `agent-tools/smoke-tests/hook-error-logs.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-error-logs.smoke.ts` |
+| `agent-tools/smoke-tests/hook-error-logs-support.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/hook-error-logs-support.ts` |
+| `agent-tools/smoke-tests/hook-error-logs.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/hook-error-logs.smoke.ts` |
 | `agent-tools/smoke-tests/hook-wrapper-quoting.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/hook-wrapper-quoting.smoke.ts` |
 | `agent-tools/smoke-tests/install-version-guard.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/install-version-guard.smoke.ts` |
 | `agent-tools/smoke-tests/invalid-flags-drivers.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/invalid-flags-drivers.smoke.ts` |
@@ -2943,33 +2943,33 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/smoke-tests/merge-bot-retire-refusals.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/merge-bot-retire-refusals.smoke.ts` |
 | `agent-tools/smoke-tests/merge-bot-retire.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/merge-bot-retire.smoke.ts` |
 | `agent-tools/smoke-tests/operator-profile-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/operator-profile-cli.smoke.ts` |
-| `agent-tools/smoke-tests/operator-profile-contract.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/operator-profile-contract.smoke.ts` |
+| `agent-tools/smoke-tests/operator-profile-contract.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/operator-profile-contract.smoke.ts` |
 | `agent-tools/smoke-tests/operator-profile-read-fifo.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/operator-profile-read-fifo.smoke.ts` |
 | `agent-tools/smoke-tests/operator-profile-sync-link.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/operator-profile-sync-link.smoke.ts` |
 | `agent-tools/smoke-tests/operator-profile-sync-merge.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/operator-profile-sync-merge.smoke.ts` |
-| `agent-tools/smoke-tests/plan-gate-drift-alert-hook.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/plan-gate-drift-alert-hook.smoke.ts` |
-| `agent-tools/smoke-tests/post-run-drivers-invalid-flags.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/post-run-drivers-invalid-flags.smoke.ts` |
+| `agent-tools/smoke-tests/plan-gate-drift-alert-hook.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/plan-gate-drift-alert-hook.smoke.ts` |
+| `agent-tools/smoke-tests/post-run-drivers-invalid-flags.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/post-run-drivers-invalid-flags.smoke.ts` |
 | `agent-tools/smoke-tests/pr-watch-content-binding.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch-content-binding.smoke.ts` |
 | `agent-tools/smoke-tests/pre-compact-observe-fixture.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/pre-compact-observe-fixture.ts` |
-| `agent-tools/smoke-tests/pre-compact-observe-hook.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/pre-compact-observe-hook.smoke.ts` |
+| `agent-tools/smoke-tests/pre-compact-observe-hook.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/pre-compact-observe-hook.smoke.ts` |
 | `agent-tools/smoke-tests/pre-compact-observe.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/pre-compact-observe.smoke.ts` |
 | `agent-tools/smoke-tests/pre-tool-use-dispatch.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/pre-tool-use-dispatch.smoke.ts` |
-| `agent-tools/smoke-tests/pretool-secrets.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/pretool-secrets.smoke.ts` |
-| `agent-tools/smoke-tests/prompt-secrets-mentions.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/prompt-secrets-mentions.smoke.ts` |
-| `agent-tools/smoke-tests/prompt-secrets-support.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/prompt-secrets-support.ts` |
-| `agent-tools/smoke-tests/prompt-secrets.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/prompt-secrets.smoke.ts` |
+| `agent-tools/smoke-tests/pretool-secrets.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/pretool-secrets.smoke.ts` |
+| `agent-tools/smoke-tests/prompt-secrets-mentions.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/prompt-secrets-mentions.smoke.ts` |
+| `agent-tools/smoke-tests/prompt-secrets-support.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/prompt-secrets-support.ts` |
+| `agent-tools/smoke-tests/prompt-secrets.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/prompt-secrets.smoke.ts` |
 | `agent-tools/smoke-tests/registered-hook-command-fixture.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/registered-hook-command-fixture.ts` |
 | `agent-tools/smoke-tests/repo-check-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/repo-check-cli.smoke.ts` |
-| `agent-tools/smoke-tests/repo-check-repair.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check-repair.smoke.ts` |
+| `agent-tools/smoke-tests/repo-check-repair.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check-repair.smoke.ts` |
 | `agent-tools/smoke-tests/run-smoke-tests-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | same bytes | `agent-tools/run-smoke-tests-cli.smoke.ts` |
-| `agent-tools/smoke-tests/secrets-hooks-support.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/secrets-hooks-support.ts` |
-| `agent-tools/smoke-tests/transaction-lock.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/transaction-lock.smoke.ts` |
+| `agent-tools/smoke-tests/secrets-hooks-support.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/secrets-hooks-support.ts` |
+| `agent-tools/smoke-tests/transaction-lock.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/transaction-lock.smoke.ts` |
 | `agent-tools/smoke-tests/trusted-shell-directories.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/trusted-shell-directories.ts` |
 | `agent-tools/smoke-tests/typescript-estate-atomic-publication.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/typescript-estate-atomic-publication.smoke.ts` |
 | `agent-tools/smoke-tests/typescript-estate-classification-boundary.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/typescript-estate-classification-boundary.smoke.ts` |
 | `agent-tools/smoke-tests/typescript-estate-pinned-blob.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | OCE only | `agent-tools/typescript-estate-pinned-blob.smoke.ts` |
 | `agent-tools/smoke-tests/validate-core-adr-citations-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | different bytes | `agent-tools/validate-core-adr-citations-cli.smoke.ts` |
-| `agent-tools/smoke-tests/validate-no-lineage-names-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | JC.net only | `agent-tools/validate-no-lineage-names-cli.smoke.ts` |
+| `agent-tools/smoke-tests/validate-no-lineage-names-cli.smoke.ts` | tooling smoke test | Language-wide (TypeScript) | other repo only | `agent-tools/validate-no-lineage-names-cli.smoke.ts` |
 | `agent-tools/src/arc-metrics/aggregate.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/arc-metrics` |
 | `agent-tools/src/arc-metrics/aggregate.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/arc-metrics` |
 | `agent-tools/src/arc-metrics/cli-options.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/arc-metrics` |
@@ -3011,7 +3011,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/bin/cursor-oak-session-identity-hook.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/bin` |
 | `agent-tools/src/bin/cursor-session-from-claude-session-args.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/bin` |
 | `agent-tools/src/bin/cursor-session-from-claude-session.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/bin` |
-| `agent-tools/src/bin/cursor-session-identity-hook.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/bin` |
+| `agent-tools/src/bin/cursor-session-identity-hook.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/bin` |
 | `agent-tools/src/bin/mcp-conformance-help.ts` | tooling | Repo-local, host (product tooling, §2) | OCE only | `agent-tools/bin` |
 | `agent-tools/src/bin/mcp-conformance.ts` | tooling | Repo-local, host (product tooling, §2) | OCE only | `agent-tools/bin` |
 | `agent-tools/src/bin/merge-bot-poster.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/bin` |
@@ -3053,10 +3053,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/ci/ci-turbo-report.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/ci` |
 | `agent-tools/src/ci/ci-turbo-summary-parsing.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/ci` |
 | `agent-tools/src/claude/logo.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-env-snapshot.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-env-snapshot.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-observation.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-observation.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-env-snapshot.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-env-snapshot.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-observation.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-observation.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
 | `agent-tools/src/claude/pre-compact-observe/answers.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/claude` |
 | `agent-tools/src/claude/pre-compact-observe/answers.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/claude` |
 | `agent-tools/src/claude/pre-compact-observe/capped-read.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/claude` |
@@ -3072,10 +3072,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/claude/pre-compact-observe/payload.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/claude` |
 | `agent-tools/src/claude/pre-compact-observe/siblings.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/claude` |
 | `agent-tools/src/claude/pre-compact-observe/siblings.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-response.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-response.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-siblings.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
-| `agent-tools/src/claude/pre-compact-siblings.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-response.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-response.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-siblings.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
+| `agent-tools/src/claude/pre-compact-siblings.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/claude` |
 | `agent-tools/src/claude/session-identity-hook.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/claude` |
 | `agent-tools/src/claude/session-identity-shim-decisions.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/claude` |
 | `agent-tools/src/claude/statusline-ansi.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/claude` |
@@ -3282,10 +3282,10 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/collaboration-state/test-helpers/frontmatter.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/collaboration-state` |
 | `agent-tools/src/collaboration-state/test-helpers/repo-doc.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/collaboration-state` |
 | `agent-tools/src/collaboration-state/timestamps.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/collaboration-state` |
-| `agent-tools/src/collaboration-state/transaction-lock-create.integration.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/collaboration-state` |
-| `agent-tools/src/collaboration-state/transaction-lock-create.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/collaboration-state` |
-| `agent-tools/src/collaboration-state/transaction-lock-staleness.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/collaboration-state` |
-| `agent-tools/src/collaboration-state/transaction-lock-staleness.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/collaboration-state` |
+| `agent-tools/src/collaboration-state/transaction-lock-create.integration.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/collaboration-state` |
+| `agent-tools/src/collaboration-state/transaction-lock-create.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/collaboration-state` |
+| `agent-tools/src/collaboration-state/transaction-lock-staleness.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/collaboration-state` |
+| `agent-tools/src/collaboration-state/transaction-lock-staleness.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/collaboration-state` |
 | `agent-tools/src/collaboration-state/transaction-lock.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/collaboration-state` |
 | `agent-tools/src/collaboration-state/transaction.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/collaboration-state` |
 | `agent-tools/src/collaboration-state/tui/app.tsx` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/collaboration-state` |
@@ -3384,7 +3384,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/core/agent-ops.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/core` |
 | `agent-tools/src/core/authored-surfaces.integration.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/core` |
 | `agent-tools/src/core/authored-surfaces.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/core` |
-| `agent-tools/src/core/authored-surfaces.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/core` |
+| `agent-tools/src/core/authored-surfaces.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/core` |
 | `agent-tools/src/core/bounded-read.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/core` |
 | `agent-tools/src/core/bounded-read.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/core` |
 | `agent-tools/src/core/cli-arg-parser.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/core` |
@@ -3536,7 +3536,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/corpus-analysis/workflows/validate.meta.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/corpus-analysis` |
 | `agent-tools/src/corpus-analysis/workflows/validate.workflow.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/corpus-analysis` |
 | `agent-tools/src/cursor/oak-session-identity-hook.ts` | tooling | Repo-local, host (product tooling, §2) | OCE only | `agent-tools/cursor` |
-| `agent-tools/src/cursor/session-identity-hook.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/cursor` |
+| `agent-tools/src/cursor/session-identity-hook.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/cursor` |
 | `agent-tools/src/encoding/check-encoding-helpers.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/encoding` |
 | `agent-tools/src/encoding/check-encoding-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/encoding` |
 | `agent-tools/src/encoding/check-encoding-report.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/encoding` |
@@ -3562,7 +3562,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/gate-slot/gate-slot-schedule.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/gate-slot` |
 | `agent-tools/src/gate-slot/gate-slot-types.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/gate-slot` |
 | `agent-tools/src/gate-slot/gate-slot.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/gate-slot` |
-| `agent-tools/src/hook-policy/ansi-c-quotes.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-policy` |
+| `agent-tools/src/hook-policy/ansi-c-quotes.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/apply-patch-content.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/apply-patch-content.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/apply-patch-sections.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/hook-policy` |
@@ -3600,13 +3600,13 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/hook-policy/pre-tool-use-dispatch.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/prior-content-read.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/prior-content-read.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
-| `agent-tools/src/hook-policy/redirections.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-policy` |
+| `agent-tools/src/hook-policy/redirections.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/repository-identity.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/repository-identity.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/repository-probe.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
-| `agent-tools/src/hook-policy/shell-words.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-policy` |
-| `agent-tools/src/hook-policy/shell-words.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-policy` |
-| `agent-tools/src/hook-policy/substitution-bounds.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/hook-policy` |
+| `agent-tools/src/hook-policy/shell-words.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/hook-policy` |
+| `agent-tools/src/hook-policy/shell-words.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/hook-policy` |
+| `agent-tools/src/hook-policy/substitution-bounds.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/test-helpers/posix-path.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/hook-policy/types.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/hook-policy` |
 | `agent-tools/src/install-version-guard/validate-package-manager-version.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/install-version-guard` |
@@ -3831,8 +3831,8 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/pr-throughput/index.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-throughput` |
 | `agent-tools/src/pr-throughput/index.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-throughput` |
 | `agent-tools/src/pr-watch/agent-task-fields.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/body-tally.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/body-tally.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/body-tally.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/body-tally.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/check-reduction.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/check-rollup.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/cli.integration.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/pr-watch` |
@@ -3852,20 +3852,20 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/pr-watch/declared-stand-in-verdict.integration.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/declared-unavailable.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/declared-unavailable.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/disposition-lines.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/disposition-lines.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/disposition-lines.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/disposition-lines.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/expected-reviewers.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/expected-reviewers.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/gh.integration.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/gh.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/gh.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/harvest-bracket.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/harvest-fields.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/harvest-bracket.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/harvest-fields.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/harvests.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/index.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/index.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/issue-comments.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/issue-comments.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/issue-comments.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/issue-comments.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/logins.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/printable.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/report.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/pr-watch` |
@@ -3892,19 +3892,19 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/pr-watch/state-fields.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-gh-completion-comments.integration.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-gh-content.integration.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/state-gh-harvest-consistency.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/state-gh-requests.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/state-gh-harvest-consistency.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/state-gh-requests.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-gh.integration.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-gh.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/state-gh.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/state-gh.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-reading-fixture.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-types.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/state-view-fixture.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/states.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/states.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/suppressed-hold.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/suppressed-hold.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
-| `agent-tools/src/pr-watch/test-helpers/state-gh-payloads.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/suppressed-hold.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/suppressed-hold.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
+| `agent-tools/src/pr-watch/test-helpers/state-gh-payloads.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/unavailable-flag.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/unavailable-flag.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
 | `agent-tools/src/pr-watch/vendor-error-reviews.integration.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/pr-watch` |
@@ -3945,7 +3945,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/practice-substrate/live-collaboration-records.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/practice-substrate` |
 | `agent-tools/src/practice-substrate/live-comms-events.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/practice-substrate` |
 | `agent-tools/src/practice-substrate/live-files.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/practice-substrate` |
-| `agent-tools/src/practice-substrate/live-json-instance-tier.integration.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/practice-substrate` |
+| `agent-tools/src/practice-substrate/live-json-instance-tier.integration.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/practice-substrate` |
 | `agent-tools/src/practice-substrate/live-json-support.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/practice-substrate` |
 | `agent-tools/src/practice-substrate/live-json.integration.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/practice-substrate` |
 | `agent-tools/src/practice-substrate/live-json.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/practice-substrate` |
@@ -4081,18 +4081,18 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/refounding/refound-window-sample.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/refounding` |
 | `agent-tools/src/refounding/refounding-artefacts.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/refounding` |
 | `agent-tools/src/refounding/refounding-artefacts.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/refounding` |
-| `agent-tools/src/repo-check/repo-check-check-legs.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-check-legs.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-depcruise-verdict.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-depcruise-verdict.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-depcruise.integration.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-depcruise.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-check-legs.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-check-legs.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-depcruise-verdict.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-depcruise-verdict.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-depcruise.integration.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-depcruise.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-files.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-files.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-gates.integration.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-gates.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-lint-changed.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
-| `agent-tools/src/repo-check/repo-check-lint-changed.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-lint-changed.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
+| `agent-tools/src/repo-check/repo-check-lint-changed.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-profile.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-runner.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/repo-check` |
 | `agent-tools/src/repo-check/repo-check-runtime.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/repo-check` |
@@ -4442,24 +4442,24 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/validators/check-ci-parity/check-ci-parity-helpers.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/check-ci-parity/check-ci-parity-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/check-ci-parity/validate-check-ci-parity.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-paths/extract-path-citations.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-paths/validate-cited-paths-helpers.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-paths/validate-cited-paths-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-paths/validate-cited-paths.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/command-surface-files.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/command-surfaces.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/command-surfaces.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/extract-script-citations.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/pnpm-builtins.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/shell-command-citations.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/shell-lexer.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/substitution-end.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/validate-cited-scripts-helpers.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/validate-cited-scripts-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/validate-cited-scripts.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/workflow-surface.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/workflow-surface.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/cited-scripts/workspace-scripts.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-paths/extract-path-citations.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-paths/validate-cited-paths-helpers.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-paths/validate-cited-paths-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-paths/validate-cited-paths.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/command-surface-files.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/command-surfaces.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/command-surfaces.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/extract-script-citations.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/pnpm-builtins.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/shell-command-citations.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/shell-lexer.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/substitution-end.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/validate-cited-scripts-helpers.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/validate-cited-scripts-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/validate-cited-scripts.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/workflow-surface.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/workflow-surface.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/cited-scripts/workspace-scripts.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/claim-freshness/assess-pin.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/claim-freshness/claim-freshness-types.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/claim-freshness/validate-claim-freshness-helpers.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
@@ -4471,15 +4471,15 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/validators/core-adr-citations/validate-core-adr-citations-helpers.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/core-adr-citations/validate-core-adr-citations-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/core-adr-citations/validate-core-adr-citations.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/exchange-register-contested.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/exchange-register-counts.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/exchange-register-coverage.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/exchange-register-inputs.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/exchange-register-markers.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/exchange-register-types.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/validate-exchange-register-helpers.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/validate-exchange-register-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/exchange-register/validate-exchange-register.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/exchange-register-contested.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/exchange-register-counts.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/exchange-register-coverage.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/exchange-register-inputs.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/exchange-register-markers.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/exchange-register-types.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/validate-exchange-register-helpers.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/validate-exchange-register-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/exchange-register/validate-exchange-register.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/fitness-vocabulary/validate-fitness-vocabulary.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/fitness-vocabulary/validate-fitness-vocabulary.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/fitness-vocabulary/walk.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
@@ -4494,9 +4494,9 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/validators/lifecycle-scripts/validate-lifecycle-scripts-helpers.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/lifecycle-scripts/validate-lifecycle-scripts-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/lifecycle-scripts/validate-lifecycle-scripts.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/lineage-names/validate-no-lineage-names-helpers.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/lineage-names/validate-no-lineage-names-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/lineage-names/validate-no-lineage-names.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/lineage-names/validate-no-lineage-names-helpers.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/lineage-names/validate-no-lineage-names-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/lineage-names/validate-no-lineage-names.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/machine-local-paths/validate-no-machine-local-paths-helpers.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/machine-local-paths/validate-no-machine-local-paths-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/machine-local-paths/validate-no-machine-local-paths.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
@@ -4522,14 +4522,14 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/validators/operator-profile/operator-profile-keys.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-layout.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-read.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/operator-profile/operator-profile-root.integration.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/operator-profile/operator-profile-root.integration.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-root.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-root.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-schema.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-sync-report.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-sync-state.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/operator-profile/operator-profile-sync-target.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/operator-profile/operator-profile-sync.integration.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/operator-profile/operator-profile-sync-target.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/operator-profile/operator-profile-sync.integration.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-sync.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/operator-profile-sync.unit.test.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/validators` |
 | `agent-tools/src/validators/operator-profile/test-helpers/git-runner-fakes.ts` | tooling | Language-wide (TypeScript) | OCE only | `agent-tools/validators` |
@@ -4561,22 +4561,22 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/src/validators/policy-reappraisal/validate-policy-reappraisal-helpers.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/policy-reappraisal/validate-policy-reappraisal.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/claude-hook-detection.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/claude-hook-quoting.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/claude-hook-quoting.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/claude-hook-script-anchoring.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/claude-hook-script-anchoring.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/claude-hook-quoting.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/claude-hook-quoting.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/claude-hook-script-anchoring.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/claude-hook-script-anchoring.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/claude-hook-wiring.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/directory-listing.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/directory-listing.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/portability-constants.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/portability-fs.integration.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/portability-fs.integration.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/portability-fs.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/portability-report.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/projection-drift.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/projection-drift.unit.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/projection-issues.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/rule-glob-resolution.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
-| `agent-tools/src/validators/portability/rule-glob-resolution.unit.test.ts` | tooling | Language-wide (TypeScript) | JC.net only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/rule-glob-resolution.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
+| `agent-tools/src/validators/portability/rule-glob-resolution.unit.test.ts` | tooling | Language-wide (TypeScript) | other repo only | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/rule-projection-fs.integration.test.ts` | tooling | Language-wide (TypeScript) | same bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/rule-projection-fs.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
 | `agent-tools/src/validators/portability/rule-projection-validation.integration.test.ts` | tooling | Language-wide (TypeScript) | different bytes | `agent-tools/validators` |
@@ -4687,7 +4687,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/tests/claude/statusline-render-session-shape.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests/claude` |
 | `agent-tools/tests/claude/statusline-render.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests/claude` |
 | `agent-tools/tests/claude/statusline-session-shape.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests/claude` |
-| `agent-tools/tests/codex-exec.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | JC.net only | `agent-tools/tests` |
+| `agent-tools/tests/codex-exec.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | other repo only | `agent-tools/tests` |
 | `agent-tools/tests/codex-project-agents.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests` |
 | `agent-tools/tests/codex-reviewer-resolve.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests` |
 | `agent-tools/tests/codex/session-identity-hook.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests/codex` |
@@ -4821,7 +4821,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/tests/commit-workflow.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests` |
 | `agent-tools/tests/core.file-backed-child.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests` |
 | `agent-tools/tests/cursor/oak-session-identity-hook.unit.test.ts` | tooling config and docs | Repo-local, host (product tooling, §2) | OCE only | `agent-tools/tests/cursor` |
-| `agent-tools/tests/cursor/session-identity-hook.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | JC.net only | `agent-tools/tests/cursor` |
+| `agent-tools/tests/cursor/session-identity-hook.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | other repo only | `agent-tools/tests/cursor` |
 | `agent-tools/tests/depcruise-boundary-rules.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests` |
 | `agent-tools/tests/health-probe.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests` |
 | `agent-tools/tests/hook-policy/check-blocked-content.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests/hook-policy` |
@@ -4864,8 +4864,8 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/tests/protocol-wire/inter-practice-wire.fixture.json` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests/protocol-wire` |
 | `agent-tools/tests/protocol-wire/wire.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests/protocol-wire` |
 | `agent-tools/tests/release-config.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests` |
-| `agent-tools/tests/repo-check-lint-changed.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | JC.net only | `agent-tools/tests` |
-| `agent-tools/tests/repo-check-runtime.spawn-topology.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | JC.net only | `agent-tools/tests` |
+| `agent-tools/tests/repo-check-lint-changed.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | other repo only | `agent-tools/tests` |
+| `agent-tools/tests/repo-check-runtime.spawn-topology.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | other repo only | `agent-tools/tests` |
 | `agent-tools/tests/repo-check.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests` |
 | `agent-tools/tests/review-cost/budget.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests/review-cost` |
 | `agent-tools/tests/review-cost/cli.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests/review-cost` |
@@ -4873,7 +4873,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/tests/review-cost/git.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests/review-cost` |
 | `agent-tools/tests/review-cost/measure.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests/review-cost` |
 | `agent-tools/tests/review-cost/survey.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests/review-cost` |
-| `agent-tools/tests/rules/rules-index-classification.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | JC.net only | `agent-tools/tests/rules` |
+| `agent-tools/tests/rules/rules-index-classification.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | other repo only | `agent-tools/tests/rules` |
 | `agent-tools/tests/run-cli-bin.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests` |
 | `agent-tools/tests/runtime-agent-events.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests` |
 | `agent-tools/tests/runtime-agent-index.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests` |
@@ -4903,7 +4903,7 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `agent-tools/tests/stdout-epipe.integration.test.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests` |
 | `agent-tools/tests/test-helpers/agent-identity-doc.ts` | tooling config and docs | Language-wide (TypeScript) | same bytes | `agent-tools/tests/test-helpers` |
 | `agent-tools/tests/test-helpers/depcruise-fixture.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests/test-helpers` |
-| `agent-tools/tests/test-helpers/rules-index-classification-fixtures.ts` | tooling config and docs | Language-wide (TypeScript) | JC.net only | `agent-tools/tests/test-helpers` |
+| `agent-tools/tests/test-helpers/rules-index-classification-fixtures.ts` | tooling config and docs | Language-wide (TypeScript) | other repo only | `agent-tools/tests/test-helpers` |
 | `agent-tools/tests/test-helpers/temp-collaboration-state.ts` | tooling config and docs | Language-wide (TypeScript) | different bytes | `agent-tools/tests/test-helpers` |
 | `agent-tools/tests/workspace-census.check-parity.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests` |
 | `agent-tools/tests/workspace-census.compare.unit.test.ts` | tooling config and docs | Language-wide (TypeScript) | OCE only | `agent-tools/tests` |

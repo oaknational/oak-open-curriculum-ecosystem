@@ -8,14 +8,14 @@ designing them. Restraint by default: every mechanism must carry its warrant.
 
 Design a super efficient and provably complete and lossless protocol for
 transforming (refounding) this repo's planning corpus so it is organised by
-intent and value provision — like the Resonance repo just did, using similar
+intent and value provision — like another Practice repo just did, using similar
 methods and adopting their epistemic advances. It can and will be done, in
 appropriately sized batches, with error correction and loss checks. Use
 hyper-efficient low-context subagents that make NO judgements — "if they make
 judgements we lose information". This is an intermediate step ON THE ROAD TO
 the ADR-200 intent graph (not instead of it): stabilise part of the pipeline
 and make it immediately useful as the new plan corpus. Key difference from
-Resonance: not all Oak plans align with the current vision/strategy — that
+another Practice repo's run: not all Oak plans align with the current vision/strategy — that
 means understand them fully, identify what they express, and re-express it
 coherently in new plans in new intent-derived lanes (including newly
 identified lanes, or a safe holding lane for not-currently-strategic
@@ -46,7 +46,7 @@ material). NEVER discard contents or concepts.
   depends_on{blocking|beneficial}, thread, projects_to, realized_by,
   validated_by), migration map §3.5 from all ~30 emergent status values,
   folder collapse verdict. NOTE: V0 todos are `{id, content, status}` — NO
-  proof field; adopting proof-typed todos (resonance recomputable-state
+  proof field; adopting proof-typed todos (one Practice repo's recomputable-state
   doctrine) is an additive extension requiring owner sign-off.
 - ADR-200 (Accepted): ideas are the fundamental unit; idea-graph = SSOT;
   documents = co-equal projections via frontmatter edges. Rewrite plan
@@ -76,7 +76,7 @@ material). NEVER discard contents or concepts.
   validators-must-recompute-not-just-record; never-use-git-to-remove-work;
   no-machine-local-paths (PII); markdown-code-blocks-must-have-language.
 
-## Resonance ground truth (READ these, repo-root-relative)
+## Ground truth from another Practice repo (READ these, repo-root-relative)
 
 1. The box file (the synthesis + ten-item hyper-efficiency kit + seams):
    `.agent/practice-core/incoming/resonance-plan-estate-refounding-synthesis-2026-07-06.md`
@@ -84,10 +84,10 @@ material). NEVER discard contents or concepts.
    I1–I12 — treat these as ground-truth constraints to build on; challenge
    only with evidence):
    `.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`
-3. Oak's durable copy of resonance doctrine (worker verification, recomputable
+3. Oak's durable copy of one Practice repo's doctrine (worker verification, recomputable
    plan/team state): `.agent/reference/resonance-practice-knowledge.md`
 
-Resonance sizing prior: 15 sources / 4,452 lines / 1,443 inventory lines /
+Sizing prior from another Practice repo: 15 sources / 4,452 lines / 1,443 inventory lines /
 223 ledger rows ≈ 17h wall incl. owner gates; adversarial passes produced
 essentially all new semantic truth; mechanical waves = cheap insurance that
 twice caught worker fabrication. Oak is ~37× the line count.

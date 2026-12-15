@@ -7,7 +7,7 @@ proof-typed todo extension to V0, the six-kind proof taxonomy mapped to oak
 probes, the versioned status-mapping table, the attested-count quality
 signal, and the team-state join. Everything else is an interface.
 
-Grounding read first-hand this session: the resonance synthesis + kit
+Grounding read first-hand this session: one Practice repo's synthesis + kit
 (`.agent/practice-core/incoming/resonance-plan-estate-refounding-synthesis-2026-07-06.md`),
 the ARC channel invariants I1–I12 and Q1–Q5 answers
 (`.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`),
@@ -55,7 +55,7 @@ the expensive, permanent parts (probe executors for the six proof kinds, the
 two-direction comparator, the verdict schema, the mutation-probe harness)
 are shared and survive; only the audit adapter is disposable, and it is thin
 (mapping-table application is O(n) string lookup over F1's inventory).
-Second warrant, independent of resonance: at 618 files / ~750 census todos,
+Second warrant, independent of one Practice repo's run: at 618 files / ~750 census todos,
 a hand-run or LLM-run two-verdict audit is exactly the deterministic work
 PDR-122 and ARC I1/I3 say must be scripted — "at 618 files this is not an
 optimisation, it is feasibility" (Kiln Q1.1). Third: oak already has the
@@ -121,7 +121,7 @@ durable copy (§2 table); a closed enum is what makes the forcing function
 bite — a criterion that resists proof-typing is thereby exposed as
 under-specified: sharpen it or mark it `attested`; silence is forbidden.
 Registry-backing for executable kinds is oak doctrine (no free-text axes)
-plus the resonance worker lesson that a shell is a universal capability:
+plus one Practice repo's worker lesson that a shell is a universal capability:
 letting plan frontmatter smuggle arbitrary commands into a tool that CI runs
 is an injection surface and an audit hole.
 
@@ -339,7 +339,7 @@ Per `StateClaim`, the comparator produces one verdict:
 | any | `attested` | `ATTESTED` | pass, counted | pass, counted |
 | any | error | `UNPROBEABLE` | warn | **fail** (proof rot) |
 
-Resonance's measured asymmetry (7 pending-but-done, 0 done-but-pending)
+One Practice repo's measured asymmetry (7 pending-but-done, 0 done-but-pending)
 predicts oak's audit-mode findings will concentrate in `PENDING_BUT_GREEN`;
 the audit report groups by verdict so that prediction is itself checkable.
 No auto-flip: `--fix` may flip `pending → completed` ONLY with the probe
@@ -558,9 +558,9 @@ batched mid-flight rulings; they are not separate F5 gates.
 
 ## 10. Rejected alternatives
 
-- **Build the tool after the refounding** (resonance's actual order) —
+- **Build the tool after the refounding** (one Practice repo's actual order) —
   rejected: kit item 9 names tool-first the largest structural saving; at
-  ~37× resonance's line count, an un-tooled two-verdict audit is
+  ~37× one Practice repo's line count, an un-tooled two-verdict audit is
   infeasible as diligence and expensive as LLM work that I1 forbids anyway.
 - **Build only against V0.1 (no audit adapter)** — rejected: leaves the
   old-estate audit bespoke, forfeiting the r2-equivalent-as-recomputation
@@ -594,7 +594,7 @@ batched mid-flight rulings; they are not separate F5 gates.
 ## 11. Cost model sketch
 
 Grounded in: patterns-index validator ≈ 250 LOC incl. helpers/tests
-(precedent unit); resonance priors (their ~1.3M subagent tokens were
+(precedent unit); one Practice repo's priors (their ~1.3M subagent tokens were
 verification waves the scripted design eliminates); oak census (335 plan
 files, ~750 todos).
 

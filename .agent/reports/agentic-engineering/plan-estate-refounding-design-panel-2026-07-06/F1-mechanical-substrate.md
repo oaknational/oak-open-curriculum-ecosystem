@@ -25,12 +25,12 @@ overturn it).
 - **Decision.** Extraction nets, tiling proof, byte-identity, residue
   clustering, merge re-derivation, and batch bookkeeping are TypeScript
   programs in `agent-tools`. No worker subagent touches any of them.
-- **Warrant.** Resonance measured this directly: 74 dispatches for 45
+- **Warrant.** One Practice repo measured this directly: 74 dispatches for 45
   extraction tasks, ~26 first-round rejections, 10 pulled in-session, workers
   "caught nothing the dispatcher missed", one fabrication, and the dispatcher
   recomputation was always the binding proof. Their fan-out was a live-session
   context-economics artefact with recorded reasons; a fresh run has no such
-  constraint. At 618 files / 165,066 lines (37× resonance) worker extraction
+  constraint. At 618 files / 165,066 lines (37× one Practice repo's corpus) worker extraction
   is not merely wasteful — the four-step full-set verification of ~600 worker
   replies would dominate the run. Kit item 1; Basalt Q1.1; invariant I1/I3.
 - **Falsifier.** A content class the nets structurally cannot capture without
@@ -43,7 +43,7 @@ overturn it).
   classes with an `in`/`out`/`sweep` verdict and a recorded sub-reason for
   every non-`in` class (kit item 10 discipline). The freeze script consumes
   the rule; no script and no agent ever decides file-by-file.
-- **Warrant.** Resonance named the subjective which-files-matter filter the
+- **Warrant.** One Practice repo named the subjective which-files-matter filter the
   single biggest conservation risk. Judgement is placed once — at rule
   authoring, owner-ratified (gate G1) — then mechanism executes (Basalt Q2:
   "judgement above the line, mechanism below").
@@ -75,7 +75,7 @@ overturn it).
   `refound-verify-freeze` (re-hash of every frozen byte) joins the
   `repo-validators:check` chain for the run's duration. Arrivals halt the
   affected batch at its next stable point until routed (§7).
-- **Warrant.** Oak merges remediation branches to `main` daily; resonance's
+- **Warrant.** Oak merges remediation branches to `main` daily; one Practice repo's
   single post-freeze arrival was caught by an adversarial critic — i.e. by
   luck-shaped diligence. Recomputation catches it for free (kit 3, Basalt
   Q1.5). The standing re-hash is the freeze's read-only contract made
@@ -92,7 +92,7 @@ overturn it).
   boundaries are survey-layer output (F2 hypothesis-grade, F3 challenged).
   Non-text and non-markdown files (38 exist under the `in` surfaces:
   `.json`, `.ts`, `.tsv`, `.txt`, `.yaml`) tile as single whole-file rows.
-- **Warrant.** Resonance proved coverage mechanically and left correctness
+- **Warrant.** One Practice repo proved coverage mechanically and left correctness
   to the challenge layer — "coverage is proven, content is challenged". A
   granularity-agnostic verifier keeps that epistemic split clean and keeps
   the arithmetic pure (union-count parity + interval maths).
@@ -139,7 +139,7 @@ overturn it).
   ledger fixture; a flipped byte in a frozen copy; a synthetic arrival) that
   must go red before any green from that tool is trusted. Proof transcripts
   are committed artefacts.
-- **Warrant.** Invariant I4 both sides; resonance's design property 2 ("a
+- **Warrant.** Invariant I4 both sides; one Practice repo's design property 2 ("a
   zero from a detector that was never shown to fire is not a finding").
 - **Falsifier.** None; the proofs are one-time scripted runs costing
   seconds.
@@ -267,7 +267,7 @@ tiling verifier reads, marked ▸; other fields are F2/F3 contract):
 
 ## 4. The scripted line-level inventory — extraction nets as deterministic code
 
-Three deliberately overlapping nets, ported from resonance's classes to oak's
+Three deliberately overlapping nets, ported from one Practice repo's classes to oak's
 observed corpus shape. Each net is a pure function
 `(filePath, lines) → capturedLineNumbers`; the union is the anchor set;
 per-net sets are retained so set-differences surface single-net blind spots
@@ -294,10 +294,10 @@ per-net sets are retained so set-differences surface single-net blind spots
 Non-goals, by contract: no interpretation of what a captured line MEANS
 (F2/F3), no status normalisation (D7), no dropping of "trivial" matches.
 
-Sizing arithmetic (prior-derived, recomputed at run time): resonance's nets
+Sizing arithmetic (prior-derived, recomputed at run time): one Practice repo's nets
 anchored 1,443 of 4,452 lines (32.4%). At 166,827 lines the anchor set is
 ~54,000 lines. Oak's corpus is heavier in frontmatter and tables than
-resonance's, so treat 50–65k as the expected band; an anchor ratio outside
+one Practice repo's, so treat 50–65k as the expected band; an anchor ratio outside
 20–70% at run time is an automatic halt-and-inspect (net mis-fit signal, not
 an error to push through).
 
@@ -343,7 +343,7 @@ Three layers, each cheap, each recomputable at any time:
 1. **Freeze-time identity.** `proofs/freeze-identity.v1.json`: per file,
    `{path, source_sha256, copy_sha256, bytes}` with `source == copy`
    asserted by the script before exit. This is the committed equivalent of
-   resonance's `diff` transcript, machine-readable.
+   one Practice repo's `diff` transcript, machine-readable.
 2. **Standing gate.** `refound-verify-freeze` in the `repo-validators:check`
    chain: every gate run re-hashes the whole frozen tree against the
    denominator (+ amendments). The freeze's read-only contract is
@@ -387,7 +387,7 @@ re-open ONLY that batch (the affected files name their area), never the run.
 ## 8. Gate-contract verification at author time (kit item 5, invariant I10)
 
 Named pre-S0 step, executed once and recorded as a design fact, because two
-of resonance's mid-run escalations were false beliefs about their own gates:
+of one Practice repo's mid-run escalations were false beliefs about their own gates:
 
 1. Place a sample frozen tranche (one area's copies) under
    `.agent/plans-refounding/archive/frozen-v1/` on a scratch branch and run
@@ -410,7 +410,7 @@ of resonance's mid-run escalations were false beliefs about their own gates:
    secret scan over the source set BEFORE writing copies and refuses on any
    hit (a hit is an owner escalation, not a skip).
 4. Dry-run every banner text and every planned literal replacement through
-   the estate's validators before use (resonance's self-matching-probe
+   the estate's validators before use (one Practice repo's self-matching-probe
    lesson: instruction artefacts exclude themselves from their own probes by
    construction — concretely, every probe/sweep in this design excludes
    `.agent/plans-refounding/**` and `agent-tools/src/refounding/**` from its
@@ -437,7 +437,7 @@ the shape a net blind spot would take), or
 The bounds are judgement, authored once, recorded in the script, ratified at
 G1 with the nets.
 
-**Adjudication.** Orphan candidates are an F3 queue with resonance's
+**Adjudication.** Orphan candidates are an F3 queue with one Practice repo's
 disposition taxonomy (cure-by-amending-destination / owner-ruled-live /
 register-routed / already-absorbed) — an orphan is a disposition candidate,
 never an automatic loss. F1's obligation ends at deterministic detection and
@@ -466,7 +466,7 @@ change (a net edit invalidates prior discrimination proofs by definition).
 
 ## 10. Batch and stable-point structure for a multi-session run
 
-Resonance ran ~17h wall for 1/37th of oak's line count, single-session by
+One Practice repo ran ~17h wall for 1/37th of oak's line count, single-session by
 owner ruling, with three ad-hoc stable-point handoffs. Oak designs the
 stable points in (Basalt Q1.6). The exit criterion at every point is the
 proof, never the clock (`no-speed-pressure` compatible by construction).
@@ -523,7 +523,7 @@ recomputed truth, never prose.
   (disposition), sweep hits (promotion). Receives every halt signal
   (arrivals, anchor-ratio band, loss-check failure). F1's tiling verifier is
   the mechanical half of F3's per-batch loss check; F3 owns the semantic
-  half (challenge). Independent recomputation of the tiling (resonance's
+  half (challenge). Independent recomputation of the tiling (one Practice repo's
   critic recount) = F3 running `refound-tile` from a fresh context plus its
   own arithmetic spot-derivation — the script is shared, the fresh run is
   the independence.
@@ -591,7 +591,7 @@ recomputed truth, never prose.
 
 ## 14. Rejected alternatives
 
-- **LLM worker extraction (resonance's r2 mechanism).** Rejected on their
+- **LLM worker extraction (one Practice repo's r2 mechanism).** Rejected on their
   own measured evidence (D1). Workers remain where reading is unavoidable —
   F2's layer — never in the mechanical substrate.
 - **Per-batch or per-area freeze.** Rejected: breaks the single denominator;
@@ -624,7 +624,7 @@ recomputed truth, never prose.
 ## 15. Cost model sketch
 
 **LLM tokens (F1 scope): ≈ 0 at run time.** The entire mechanical substrate
-runs as deterministic code. Resonance spent ~1.3M+ subagent tokens on
+runs as deterministic code. One Practice repo spent ~1.3M+ subagent tokens on
 verification waves whose binding proof was always dispatcher recomputation;
 this design deletes that spend class and keeps the adversarial budget
 (F3's) intact — precisely the kit's headline saving.
@@ -641,7 +641,7 @@ every later corpus operation including WS6/WS7 of ADR-200.
 - freeze + hash: seconds (single-pass copy + sha256 of ~10 MB);
 - inventory (3 regex nets, single pass): well under a minute;
 - residue clustering + tiling verification: seconds (interval arithmetic
-  over ≤55k anchors / ~8k expected ledger rows at resonance's 6.5
+  over ≤55k anchors / ~8k expected ledger rows at one Practice repo's 6.5
   lines-per-block prior — F2's granularity may differ; the verifier is
   indifferent);
 - standing gate re-hash per `repo-validators:check` run: seconds, hundreds

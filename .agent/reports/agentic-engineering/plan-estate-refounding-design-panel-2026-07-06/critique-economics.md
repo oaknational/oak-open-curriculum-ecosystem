@@ -8,7 +8,7 @@ a concrete failure scenario. All paths repo-root-relative.
 Priors used (from `tmp/refounding-designs/brief.md` and first-hand measurement
 this session):
 
-- Resonance: 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger
+- One Practice repo: 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger
   rows ≈ 17 h wall incl. owner gates; ~1.3M subagent tokens on verification
   waves. Density: **223 rows / 15 sources ≈ 14.9 rows per source**; 1 ledger
   row per ~20 source lines; 6.5 inventory lines per row.
@@ -84,7 +84,7 @@ plausibly challenge + authoring even where their token share is minority.
 ("F6's mechanical pre-partition (terminal/archived → sweep-class checks)
 plausibly leaves 40–60% of files in the full pipeline… ~3,000–5,000 ledger
 rows across ~350–500 work-bearing sources (~6–9 rows/source, matching
-resonance density)"); `tmp/refounding-designs/F4-intent-layer-and-lanes.md`
+one Practice repo's density)"); `tmp/refounding-designs/F4-intent-layer-and-lanes.md`
 §14 ("minus F3's mechanical pre-partition of terminal/sweep-class sources");
 `tmp/refounding-designs/F6-sequencing-and-roadmap.md` — contains **no
 pre-partition design anywhere** (grep-verified this session; F6's Wave-0
@@ -100,8 +100,8 @@ sweep in §5 covers `.agent/plans-old-archive/` only, a different surface).
    row carrying a disposition with quorum evidence for conserving rows (F3
    §5.2 item 2). Nothing in any design removes a source from the per-source
    quorum vote before it happens. The 40–60% discount is unbacked.
-2. *False density claim.* "~6–9 rows/source, matching resonance density" —
-   resonance density is 223 rows / 15 sources ≈ **14.9 rows/source** (equivalently
+2. *False density claim.* "~6–9 rows/source, matching one Practice repo's density" —
+   one Practice repo's density is 223 rows / 15 sources ≈ **14.9 rows/source** (equivalently
    1 row per 20 lines → 165k lines ≈ 8.3k rows, which is exactly F6 §10's own
    "~8,000 ledger rows"). F3's 6–9 appears to be a transcription of the
    *6.5 inventory-lines-per-row* figure into the wrong unit. F3 and F6
@@ -259,7 +259,7 @@ terms are absent from the session count entirely:
   conserving-class disagreements, sweep hits, DONE_BUT_RED rows, PULLED
   tasks. At ~8k rows and a 5–10% aggregate routing rate that is 400–800
   items through a single executor context — the exact in-session judgement
-  load that dominated resonance's 17 h at **223** rows. The design
+  load that dominated one Practice repo's 17 h at **223** rows. The design
   concentrates judgement into one seat (correct epistemically) and then
   omits the seat's throughput from the model (fatal economically).
 
@@ -436,7 +436,7 @@ context.
 | Reader over every live window (F2 §2.1) | **Conditionally earned** | Legitimate as the second blind net, but its value test is mis-specified (M1); it is the largest *discretionary* line in the ensemble. |
 
 The verification architecture as a whole passes the law far better than
-resonance's did: the ~1.3M-token verification-wave class is genuinely
+one Practice repo's did: the ~1.3M-token verification-wave class is genuinely
 deleted (F1 §15 is correct), and the surviving LLM verification spend is
 concentrated where the measurements say loss actually lives.
 
@@ -465,7 +465,7 @@ In order of expected first failure:
 1. **The owner ruling queue (C6)** — demand scales with rows, capacity is
    fixed by doctrine; F4's own numbers already breach it. Breaks during R2.
 2. **In-session adjudication throughput (C5)** — 400–800 queue items through
-   one executor context re-creates resonance's 17-hour regime at 37× the
+   one executor context re-creates one Practice repo's 17-hour regime at 37× the
    input; the designs shrank fan-out cost and concentrated the residual into
    the one seat with no budget. Breaks as batches queue behind adjudication
    from B4–B5 onward.

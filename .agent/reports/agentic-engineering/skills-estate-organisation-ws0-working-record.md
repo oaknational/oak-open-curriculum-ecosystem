@@ -382,8 +382,8 @@ already externally checked.
      not the classification column.
   7. **Composition map ← navigation only**
      (`.agent/reference/skill-composition.md`): the
-     modes/workflows/programmes hierarchy (imported from the Resonance
-     estate, PDR-125 exchange) has NO mechanical consumer; its
+     modes/workflows/programmes hierarchy (imported from another Practice
+     repo, PDR-125 exchange) has NO mechanical consumer; its
      hand-kept "Current composition map (2026-07-20)" went stale
      within days and nothing bit — evidence that hand-kept maps decay
      silently (supports WS4's derived-projection direction). Its two

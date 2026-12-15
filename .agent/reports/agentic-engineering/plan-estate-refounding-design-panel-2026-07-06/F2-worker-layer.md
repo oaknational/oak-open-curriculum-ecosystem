@@ -1,9 +1,9 @@
 # F2 — Worker layer: zero-judgement LLM workers for the plan-corpus refounding
 
 Facet designer output, 2026-07-06. Designs the worker layer only; interfaces
-to F1/F3/F4/F5/F6 are named, not designed. Ground truth: the resonance
+to F1/F3/F4/F5/F6 are named, not designed. Ground truth: one Practice repo's
 synthesis box file, the ARC channel (Kiln's Q1–Q5 answers + draft invariants
-I1–I12), oak's durable resonance-practice copy (§3 worker doctrine, PDR-125),
+I1–I12), oak's durable practice-knowledge copy (§3 worker doctrine, PDR-125),
 and the corpus-mapper/corpus-voter least-privilege envelope precedent
 (`.agent/sub-agents/templates/corpus-mapper.md`,
 `.agent/sub-agents/templates/corpus-voter.md`, wrappers under
@@ -11,7 +11,7 @@ and the corpus-mapper/corpus-voter least-privilege envelope precedent
 
 ## 0. Posture — the worker layer is thin by design
 
-The single most load-bearing fact from the ground truth: resonance's worker
+The single most load-bearing fact from the ground truth: one Practice repo's worker
 fan-out for mechanical extraction is on the **do-not-copy list** (Kiln Q5;
 kit item 1). The extraction nets are regex classes, tiling is arithmetic,
 byte-identity is `diff` — all F1 scripts, zero LLM tokens. Invariant I3:
@@ -24,7 +24,7 @@ Regex cannot recognise "we still need to wire the retry logic" as
 work-bearing prose; deciding what to *do* with that line is judgement (F3).
 The gap between those two is the entire legitimate worker surface.
 
-Everything else resonance used workers for is placed elsewhere here:
+Everything else one Practice repo used workers for is placed elsewhere here:
 mechanical extraction → F1 scripts; dispositions, adjudication, segmentation,
 adversarial challenge → F3 judgement agents; reference-class classification →
 F3 (applying the closed Decision Table to a reference requires reading its
@@ -143,7 +143,7 @@ and load no estate directives (mapper precedent: turns are spent on corpus
 reads, not grounding reads). Workers never learn what the destination lanes
 are, so their candidate selection cannot bend toward lane-shaped outcomes.
 *Warrant:* minimum context is the point (worker-class doctrine, §3 of the
-resonance copy); blindness prevents selection bias the same way the
+practice-knowledge copy); blindness prevents selection bias the same way the
 D-kernel's blindness probe does. *Falsifier:* a task provably needs
 doctrine context to be judgement-free — no such task is a worker task
 (route to F3).
@@ -515,7 +515,7 @@ assess, choose, or interpret. The response is structural, never verbal:
 
 ## 9. Cost model sketch
 
-Grounded in: oak denominator 618 files / 165,066 lines; resonance priors
+Grounded in: oak denominator 618 files / 165,066 lines; one Practice repo's priors
 (74 dispatches / 45 tasks / ~26 first-round rejections when workers did
 mechanical extraction — which this design scripts away); measured
 zero-tools voter ≈ 14.9k tokens; mapper-class Read dispatch ≈ window bytes
@@ -524,7 +524,7 @@ zero-tools voter ≈ 14.9k tokens; mapper-class Read dispatch ≈ window bytes
 | Item | Estimate | Basis |
 | --- | --- | --- |
 | Reader windows (live corpus) | ~110–130 | 165k lines / ~1.5k-line windows, ≤10 files each |
-| Reader re-dispatch allowance | +15% | below resonance's 35% (their rejects were extraction-fidelity; byte-anchoring + schema forcing + floors bite earlier) |
+| Reader re-dispatch allowance | +15% | below one Practice repo's 35% (their rejects were extraction-fidelity; byte-anchoring + schema forcing + floors bite earlier) |
 | Tokens per reader dispatch | ~25–35k | window read ~20–25k + brief + structured output |
 | Reader subtotal | ~3.5–5M tokens | ~140 dispatches × ~30k |
 | Locator targets | ~300–700 (F3/F5-driven) | prose completion claims + repoint paraphrase targets; unknown until the two-verdict claim census (open question OQ2) |
@@ -587,7 +587,7 @@ attention line — its guarantees are mechanical.
 
 ## 12. Rejected alternatives
 
-- **Worker fan-out for mechanical extraction** — resonance's own
+- **Worker fan-out for mechanical extraction** — one Practice repo's own
   do-not-copy item 1; the dispatcher's recomputation was always the binding
   proof; at 618 files, scripting is feasibility.
 - **A summarising/atlas reader** ("describe each file's contents") —
@@ -600,7 +600,7 @@ attention line — its guarantees are mechanical.
 - **Category fields in the reader schema** — classification smuggled into
   extraction; the closed target definition bounds recall without asking
   the worker to type anything.
-- **Sampled byte-fidelity** (resonance's original step iii) — measured to
+- **Sampled byte-fidelity** (one Practice repo's original step iii) — measured to
   miss a +1 offset and a single-char truncation; full-set equality is a
   trivial script.
 - **Count-parity-only acceptance** — measured theatre-adjacent: passed
