@@ -239,7 +239,7 @@ read `origin/engraph`; those reads are marked.
 | B39 | 425-428 | tool-gap | Scratchpad instruments; lane nobody holds | present at `repo-continuity.md:874-880`; bytes at `.agent/reports/agentic-engineering/seat-instruments-zephyr-guards-leeward-2026-09-23.md` | a3 |
 | B40 | 450-452 | observation (refuted) | "Pause held nothing" was false | the correction is present at `.agent/memory/operational/repo-continuity.md:679` | a4 |
 | B41 | 463-464 | lesson | `--amend` denied; next commit corrects | present at `.agent/skills/change-custody/commit/SKILL-CANONICAL.md:227-230`; `.agent/memory/active/patterns/harness-shell-and-commit-edge-cases.md:101-102`. "as durable as the error" is absent. | a4 |
-| B42 | 509-511 | owner-word | Owner ratified the relayed rulings | present at `.agent/memory/operational/repo-continuity.md:674-675`; channel `:1496` | a4 |
+| B42 | 509-511 | owner-word | Owner ratified the relayed rulings | present at `.agent/memory/operational/repo-continuity.md:674-675` | a4 |
 | B43 | 511-515 | observation | Relayed ruling is data until confirmed | present at `.agent/practice-core/decision-records/PDR-142-the-best-of-each-practice.md:135-136` | a4 |
 | B44 | 523-531 | observation | Three wrong claims, first hour | corrections present in the channel at `:1500-1509` and `.agent/memory/operational/repo-continuity.md:681-683` | a4 |
 | B45 | 560 | decision | No new rule; class homed | the three homes exist: `.agent/rules/verify-dont-trust.md`, `.agent/memory/active/patterns/timing-artefact-read-as-state.md`, `.agent/rules/one-instance-is-an-observation.md` | a4 |
@@ -704,7 +704,7 @@ No item was left unclassified.
 
 ### E.8 Cure surfaces named across all analyses, with the count of items naming each
 
-**Counting basis.** Only A and B items count (262 of 333). An item counts once for each surface it
+**Counting basis.** Only A and B items count (259 of 330). An item counts once for each surface it
 names, whether as the entry's named home, the analyst's `present at` path, or the analyst's nearest or
 plausible home. Handoff-state and metaloss items are excluded.
 
@@ -718,8 +718,8 @@ plausible home. Handoff-state and metaloss items are excluded.
 | … F-198 | 3 |
 | … F-26, F-102, F-121, F-138, F-177, F-181, F-183, F-189 | 1 each |
 | skill `pr-lifecycle` | 25 |
-| record `repo-continuity.md` | 20 |
-| skill `commit` | 16 |
+| record `repo-continuity.md` | 19 |
+| skill `commit` | 15 |
 | skill `consolidate-until-done` | 15 |
 | directive `continuity-practice.md` | 14 |
 | record `review-cost-ledger.md` | 14 |
@@ -729,7 +729,7 @@ plausible home. Handoff-state and metaloss items are excluded.
 | plan `the-codex-dialogues-exec-binding` (the node) | 10 |
 | PDR-142 | 9 |
 | record continuity thread (`continuity-memory-and-knowledge-flow`) | 9 |
-| rule `no-unbounded-host-load` | 8 |
+| rule `no-unbounded-host-load` | 7 |
 | PDR-140 | 7 |
 | record `estate-coordination` thread | 7 |
 | rule `bot-identity-on-third-party-systems` | 7 |
@@ -788,7 +788,7 @@ plausible home. Handoff-state and metaloss items are excluded.
 - **PDRs and ADRs:** ADR-127, ADR-144, PDR-052, PDR-057, PDR-063, PDR-110, PDR-117, PDR-131.
 - **Records, archives and incoming bytes:** the PR #163 body; the archive
   `frictions-register-2026-09-20`; the claims registry; the paused thread records;
-  `pending-graduations.md`; the batch-three Box directory in `incoming/`.
+  `pending-graduations.md`.
 - **Code:** `agent-tools` (the channel append); `agent-tools` pr-tally; `agent-tools` pr-watch;
   `agent-tools` commit-advisories; `agent-tools` commit-queue; `operator-profile-keys.ts`.
 - **Docs and local files:** `docs/governance/development-practice.md`;
