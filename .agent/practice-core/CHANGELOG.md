@@ -208,10 +208,9 @@ tag in both repositories; the other repository's slug is never written here
   supersession of the per-pass log. PDR-130 has a review find and answer every
   condition a record puts on its own status. The decision-record README says
   how an owner quote is carried in a PDR and that a PDR withdrawing a clause
-  amends the PDR that granted it. Joint bytes in both estates.
-- PDR-057 and PDR-065 each take one line of the second estate's wording,
-  which names no host command or host directive (a convergence port: the
-  second estate already holds these bytes).
+  amends the PDR that granted it.
+- PDR-057 and PDR-065 each take one line that names no host command or host
+  directive (a convergence port).
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-10-01 — PDR-075 promoted to Proposed and PDR-130 retained at their slow-lane reviews
 
@@ -222,7 +221,7 @@ tag in both repositories; the other repository's slug is never written here
   for the owner's ratification. One refinement is absorbed: the obligation is
   the in-window emission, and the tag marks the two classes §Tag Selection
   names. PDR-130 (two-speed learning) is retained at its first review: its
-  slow-lane falsifier did not fire. Joint bytes in both estates.
+  slow-lane falsifier did not fire.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — the last ADR citations named by concept: the tooling and fitness family and the changelog's residue
 
@@ -235,8 +234,7 @@ tag in both repositories; the other repository's slug is never written here
   three-zone fitness model, the planning vocabulary and the inter-practice
   collaboration host phenotype). Each citation now names the concept the ADR records, per
   PDR-079 as amended; no sentence is removed, and each dated entry's claim
-  stands. No ADR identifier remains in the Core. Joint bytes with the second
-  estate, where the cure landed first.
+  stands. No ADR identifier remains in the Core.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — the graph, plan and continuity family's ADR citations named by concept
 
@@ -247,8 +245,7 @@ tag in both repositories; the other repository's slug is never written here
   the self-reinforcing improvement loop, the estate knowledge graph, and the
   own-built algorithm and data-structure foundations). Each citation now names
   the concept the ADR records, per PDR-079 as amended; no sentence is removed,
-  and each dated entry's claim stands. Joint bytes with the second estate,
-  where the cure landed first.
+  and each dated entry's claim stands.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — the comms-event family's ADR citations named by concept
 
@@ -259,7 +256,7 @@ tag in both repositories; the other repository's slug is never written here
   edge). Each citation now names the concept the ADR records, per PDR-079 as
   amended; no sentence is removed. PDR-078's related entry, which said the
   heartbeat decision was cited by identifier only, now says it is named by its
-  concept. Joint bytes with the second estate, where the cure landed first.
+  concept.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — PDR-079 withdraws the ADR-identifier permission
 
@@ -270,23 +267,21 @@ tag in both repositories; the other repository's slug is never written here
   the concept the ADR records, and the pairing of a PDR with a host's ADR
   lives in that host's practice-index bridge. PDR-079's Status line and its
   row in the decision-record index carry the amendment. PDR-105 governs, by
-  the Director's ruling of 2026-09-28. Joint bytes with the second estate,
-  where the amendment landed first.
+  the Director's ruling of 2026-09-28.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-26 — PDR-132's cost model; PDR-140's late-cure leg
 
 - PDR-132 §Decision item 7: a pull request pays a flat cost whatever its
   size, so the optimum slice is well above one line; changes that share a
   story go as one pull request. The owner's word of 2026-09-26 and the
-  Director's ruling of that hour, joint bytes with the second estate;
+  Director's ruling of that hour;
   §Consequences points to `design-work-for-small-prs`, which carries the
   floor, and an amendment entry records the word. Item 1 names clause 4's
   late-cure push as the door a further push opens through.
 - PDR-140 clause 4: the late-cure push requests its expected leg so the tip
   binds for the merge boundary, and that leg's findings are dispositions
   only (the Director's ruling of 2026-09-26); a new amendment entry records
-  the 2026-09-25 paragraph and the ruling. The record is one blob in both
-  estates.
+  the 2026-09-25 paragraph and the ruling.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — PDR-142 takes the owner's words on pace and goal, and the authority class before a cure
 
@@ -300,16 +295,14 @@ tag in both repositories; the other repository's slug is never written here
   review. Three further sentences the consolidation of 2026-09-25 found (a
   standing move at estate scale, a relayed frame held as a relayed ruling,
   a cold reader from outside the seats' model family) add concepts to the
-  record and wait for the owner's word. The second estate carries the same
-  blob, so the record stays one blob in both estates.
+  record and wait for the owner's word.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — PDR-009's Forbidden bullet names an adapter's own content plainly
 
 - One line: "Substantive content that is an adapter's own, in platform
   adapter directories" replaces "Substantive content of an adapter's own
   in platform adapter directories", the wording a review of PR 213 found
-  incomplete. The second estate carries the same blob (its PR 198), so the
-  record stays one blob in both estates.
+  incomplete.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — PDR-009 takes the joint cure of its substance prohibitions
 
@@ -317,11 +310,9 @@ tag in both repositories; the other repository's slug is never written here
   that an adapter ADDS, and validator clauses (b) and (c) admit a compared
   copy only for an inline-prompt role. Before the cure the rule and the list
   forbade any substantive content in an adapter while the inline-prompt
-  paragraph (K2(a)) requires one; a review of the second estate's twin found
-  the contradiction, its exchange seat sent the cure, and this seat took it by
-  receipt. The three passages are the second estate's bytes, so the record is
-  one blob in both estates again (PDR-142: a Core decision record stays
-  byte-identical).
+  paragraph (K2(a)) requires one; a review found the contradiction, the cure
+  arrived through the exchange, and this seat took it by receipt (PDR-142: a
+  Core decision record stays byte-identical).
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — context readings never stop a seat (the trigger amendment twin)
 
@@ -347,13 +338,13 @@ tag in both repositories; the other repository's slug is never written here
   PDR-064's intersection and forced exception, PDR-077's marshal
   intersection and PDR-117's implementer handoff start on the owner's call.
   PDR-075's rationale drops the trigger.
-- The second estate drafted the amendment on the owner's word to every seat and
-  the Director's rulings; these are its bytes where the files matched by blob,
-  and the same hunks placed by hand where this estate's files differ.
+- The amendment arrived through the exchange, drafted on the owner's word to
+  every seat and the Director's rulings; its bytes land where the files matched
+  by blob, and the same hunks are placed by hand where this estate's files differ.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — joint sets K1 to K3: the PDR-009 inline-prompt role and its check, lint before delivery, an open PR keeps its claim
 
-- PDR-009 gains the inline-prompt role both estates' exchange seats signed as
+- PDR-009 gains the inline-prompt role the exchange seats signed as
   joint set K2(a), stated as the adapter rule's domain: a role that cannot
   read files, or whose bounded turns belong to its task, carries its
   template's System prompt block in its adapter, and a check compares every
@@ -369,8 +360,8 @@ tag in both repositories; the other repository's slug is never written here
   `inter-practice-collaboration` skill's step 7 carries the line (K2(c)).
 - Outside the Core, in the same unit: an open pull request keeps its claim at
   closeout (K1, K1(c)); a Cricket dispatch carries its stance in the prompt
-  (K3(a)); and `record-generalisation-moves` gains the second estate's two
-  amendments.
+  (K3(a)); and `record-generalisation-moves` gains two amendments from the
+  exchange.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — PDR-008, PDR-082, PDR-132 and PDR-027 take the exchange's amendments
 
@@ -391,8 +382,7 @@ tag in both repositories; the other repository's slug is never written here
 - PDR-027: the fork-rules lead-in counts six rules.
 - The decision-record index marks the three amendments and corrects PDR-082's
   status to Adopted.
-- Brought from the second estate's Practice through the inter-Practice
-  exchange (PDR-125), batch two part two, checked clause by clause here.
+- Brought through the inter-Practice exchange (PDR-125), batch two part two, checked clause by clause here.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — PDR-117: the Director hears questions and requests, never state
 
@@ -402,10 +392,9 @@ tag in both repositories; the other repository's slug is never written here
   to the normal records, where the Director reads them when it needs them. The
   routing contract's owner-ratified asymmetry clause keeps its words and gains
   a reading through the ruling. A dated amendment section records the change.
-  The record is the second estate's bytes (joint set G, its pull request 160),
-  so PDR-117 stays one file in both estates.
+  The record takes joint set G of the exchange byte for byte.
 - The decision-record index adds PDR-125's 2026-07-08 amendment, which the
-  record carries, matching the second estate's index.
+  record carries.
 - The inter-Practice skill's adapter path is corrected to the form both
   exchange seats signed, `<prefix>inter-practice-collaboration`, where the
   prefix is the estate's configured skill prefix.
@@ -413,9 +402,8 @@ tag in both repositories; the other repository's slug is never written here
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — PDR-142, PDR-125 and the inter-Practice skill: format on receipt aligns the estates
 
 - The follow-up wording cures the owner ratified on the Director's card of
-  2026-09-23 ("both estates land the same blobs"), taken from the second
-  estate's landed text. PDR-142 is byte-identical to the second estate's
-  copy: a new log entry that names no host, and the format tie-break grounded
+  2026-09-23 ("both estates land the same blobs"), taken through the
+  exchange. PDR-142 takes them byte for byte: a new log entry that names no host, and the format tie-break grounded
   in the owner's word as the first ground of judging.
 - PDR-125 clause 7 and the inter-Practice skill's receipt step now say
   "format on receipt": where the receiver's conventions or gates refuse the
@@ -423,21 +411,19 @@ tag in both repositories; the other repository's slug is never written here
   identical, and until they do the receiver changes only what its gate
   refuses, each change declared as a debt to that alignment. The skill
   carries PDR-142's ordered remedies for a donor text that is false here.
-- Both files take the second estate's bytes except one host line each.
+- Both files take the exchanged bytes except one host line each.
   PDR-125's phenotype note names this estate's agent-tools package, as the
   PDR gives each estate's copy its own phenotype note. The skill's adapter
   path is written host-free (`<prefix>-inter-practice-collaboration`), a
-  wording both exchange seats signed; the second estate takes this blob, so
-  the skill becomes one file in both estates.
+  wording both exchange seats signed.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-23 — PDR-141: the record says when and by whose word its writes widened
 
 - PDR-141 gains the amendment section its 2026-09-23 cure lacked: decisions
   11 and 14 push every write made on the operator's word, not only ratified
   writes; the sovereignty test says the same; decision 3's example scope key
-  is the general form. The section names the owner's card in each estate.
-  The second estate's review found the gap; both estates carry the section
-  in the same words. The decision-record index marks PDR-141's amendments.
+  is the general form. The section names the owner's card. A review through
+  the exchange found the gap. The decision-record index marks PDR-141's amendments.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-23 — PDR-142 and PDR-125: concepts travel; bytes where they carry the concept
 
@@ -449,11 +435,10 @@ tag in both repositories; the other repository's slug is never written here
   the receiver write the concept in its own words, naming the difference. Its
   Amendment Log's falsifier reopens the clause with the owner. PDR-125 clause
   7's receipt sentence and its status line amended to match.
-- Both owner-ratified 2026-09-23 by card. Drafted by the second estate's seat,
-  judged here as receiver, and taken from its lane: PDR-142 byte-identical,
-  checked by hash; PDR-125's two hunks applied to this estate's copy, which
-  differs from the second estate's in one host line only. PDR-141 needed no
-  change here: both estates' copies are now the same. The decision-record
+- Both owner-ratified 2026-09-23 by card. Judged here as receiver and taken
+  through the exchange: PDR-142 byte-identical, checked by hash; PDR-125's two
+  hunks applied to this estate's copy, which keeps one host line of its own.
+  PDR-141 needed no change here. The decision-record
   index marks both amendments, with PDR-125's two earlier ones.
 - The same day, on a second owner card, PDR-142's read-through also names
   "never re-authors" and places a rendition under the third reason at
@@ -472,8 +457,8 @@ tag in both repositories; the other repository's slug is never written here
   each kind of surface travels; and that a ruling about the Practice given in
   one estate reaches every estate, for now. Numbered here, where PDR numbers
   are canonical, ahead of the third estate's renumbering above 141. Taken
-  byte-identical from the second estate's landing, the identity checked by
-  hash before commit.
+  byte-identical through the exchange, the identity checked by hash before
+  commit.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-21 — the operator-profile contract and PDR-141 say who syncs, and name no host
 
@@ -488,8 +473,7 @@ tag in both repositories; the other repository's slug is never written here
   names the check; the Core says `<the host's profile check>`); decision 3's
   scope-key example is the key's shape, no host's own key; the Notes'
   sovereignty test admits the sync the decisions made ("on anything but the
-  operator's word"). Found through the three-estate Practice exchange;
-  offered to the second estate, whose seat lands it under its own gates.
+  operator's word"). Found through the three-estate Practice exchange.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-19 — PDR-011: graduate, then archive; the four-part surface lifecycle
 
@@ -802,23 +786,22 @@ tag in both repositories; the other repository's slug is never written here
   (the schema covers the delivery comms event, never box-file
   frontmatter — box files stay pin-free prose per clause 7), with the
   clause-6 amendment recorded in PDR-125's own Status header; the
-  wire schema's title and scope annotations de-pinned from the donor
-  estate's PDR number to estate-local numbering (annotation-only, no
+  wire schema's title and scope annotations de-pinned to estate-local
+  numbering (annotation-only, no
   wire change, same version — a re-twin item like the rest); PDR-064's
   §Forbidden and §Accepted Cost absolutes qualified with the PDR's own
   authorised-forced-retirement exception; the QUIET liveness read
   stated as time-windowed (every event newer than the retirement
   threshold), never a fixed newest-N tail.
 - Twin disposition for every item above: `impossible-with-named-reason` (no
-  live peer seat in this window) — the affected portable texts are AHEAD of
-  the peer copies; re-twin queued for the next exchange window's outbound
-  bundle. The 2026-07-08 entry below describes only that window's twinned
+  live peer seat in this window); re-twin queued for the next exchange
+  window's outbound bundle. The 2026-07-08 entry below describes only that window's twinned
   landing.
 
-## [oak-open-curriculum-ecosystem] 2026-07-08 — PDR-125 + PDR-063 amended in the cross-estate window (guest seat from another Practice estate, owner-authorised)
+## [oak-open-curriculum-ecosystem] 2026-07-08 — PDR-125 + PDR-063 amended in the cross-estate window (guest seat, owner-authorised)
 
-- PDR-125 carries the v1 clause-conservation amendment batch, twinned with
-  the peer estate's copy in one window (cross-estate diff re-proven:
+- PDR-125 carries the v1 clause-conservation amendment batch, twinned in one
+  window (cross-estate diff re-proven:
   divergence confined to number / Related / phenotype): clause 3 gains the
   asymmetric-naming and cwd-is-a-coordinate sentences; clause 5 gains
   seed-only name derivation, all-successor-details-are-hypotheses, and
@@ -835,13 +818,12 @@ tag in both repositories; the other repository's slug is never written here
   the ≥ 80 % ceiling, or a measured post-commit shortfall, whichever fires
   first) and
   §Deliberate succession (the in-flight discriminator), composing with this
-  estate's effectiveness-window refinement, which the peer estate is
-  backporting in the same window.
+  estate's effectiveness-window refinement.
 - Per-item twin dispositions (clause 6): the PDR-125 clause batch (clause 3
   ×2, clause 5 ×3, clause 6 posture, clause 7 ×2) — `twinned-in-window`
   (cross-estate diff re-proven) **as of the 2026-07-08 window**; the PDR-063
   §Retirement authority + §Deliberate succession amendments —
-  `twinned-in-window` (peer backport, same window) **as of that window**;
+  `twinned-in-window` (same window) **as of that window**;
   the join-ceremony skill + cross-repo rule step amendments — local
   `twinned-in-window` as part of the same landing (the rule and the
   runnable skill travel in the propagating Core set — shared machinery,
@@ -863,9 +845,9 @@ tag in both repositories; the other repository's slug is never written here
   session-seed-derived identity is stable; the switch updates the existing
   row's `model`, never adds a row).
 - Incoming box cleared (owner-approved, integration verified in landed
-  artefacts): the peer estate's plan-estate refounding synthesis (2026-07-06 —
+  artefacts): the plan-estate refounding synthesis (2026-07-06 —
   absorbed by the plan-corpus refounding protocol plan and executed through
-  R0) and its teaching bundle (2026-07-05 — teachings 1/4/5 live
+  R0) and the teaching bundle (2026-07-05 — teachings 1/4/5 live
   here as the R0b plan-state engine, the Box flow, and PDR-125 +
   protocol.json + the wire schema; teaching 3's challenge-clean-bills clause
   absorbed into the reviewer-adjudication surface). Residuals routed with
@@ -873,7 +855,7 @@ tag in both repositories; the other repository's slug is never written here
   recomputable team state (teaching 2) → the WS0 protocol-authoring agenda;
   the worker agent-class generator (teaching 3) → the agent-tooling lane.
 
-## [oak-open-curriculum-ecosystem] 2026-07-07 — WS0c + WS0e: conformance recomputed, the wire contract lands core-carried (visiting seat from another Practice estate, join ceremony)
+## [oak-open-curriculum-ecosystem] 2026-07-07 — WS0c + WS0e: conformance recomputed, the wire contract lands core-carried (visiting seat, join ceremony)
 
 - NEW core-carried declaration artefact `.agent/practice-core/protocol.json`
   (`{ schema_version, protocol_version, tier_floor, extensions }`): this
@@ -883,18 +865,18 @@ tag in both repositories; the other repository's slug is never written here
   artefacts per PDR-125 §Conformance — live self-run reports tier-1; every
   detector carries a break fixture. Phenotype note: the usage-spec anchor is
   quote-agnostic (this estate's single-quoted CLI help was a live divergence
-  the twin's first run caught; cured in both estates' copies).
+  the exchange's first run caught; cured here).
 - NEW core-carried artefact
   `.agent/practice-core/schemas/inter-practice-wire.schema.json` (contract
-  1.0.0, BYTE-IDENTICAL to the peer estate's copy, proven by diff at this
+  1.0.0, BYTE-IDENTICAL across the exchange, proven by diff at this
   landing): the machine-readable contract for the cross-estate wire shapes
   (PDR-125 clause 6). `agent-tools/src/protocol-wire/` carries the
   version-family validators (cross-family contact is a typed refusal) and
   the reconciliation binding test tying this estate's strict comms-event
   schema to the contract in both directions.
-- Twin provenance: the peer estate's halves merged there as PRs #50 and #52; the
-  portable spec is identical by construction, phenotype confined to the
-  Result-package import, quote style, and this file.
+- Twin provenance: the portable spec is identical by construction,
+  phenotype confined to the Result-package import, quote style, and this
+  file.
 
 ## [oak-open-curriculum-ecosystem] 2026-07-06 — Inter-Practice collaboration protocol: PDR-125 + join-ceremony skill; exchange model gains its second mode (Lapwing herds Eyrie, cross-estate session)
 
@@ -907,10 +889,8 @@ tag in both repositories; the other repository's slug is never written here
   with the version-family compat contract; concepts-vs-pointers
   exchange layering), the owner-ratified v1 conformance floor
   (Tier-0 box / Tier-1 hosting, proof-typed), the third-estate
-  falsifier, and the second-consumer non-goal boundary. Authored in
-  BOTH estates in one coordinated cross-estate session per the owner's
-  birthplace ruling; the peer copy differs only in number and
-  phenotype note.
+  falsifier, and the second-consumer non-goal boundary. Authored in one
+  coordinated cross-estate session per the owner's birthplace ruling.
 - New portable skill `inter-practice-collaboration` — the runnable
   join ceremony (the PDR's enactment); new portable rule
   `cross-repo-sessions-run-the-join-ceremony` — its discoverability
@@ -2929,7 +2909,7 @@ surfaces install in Session 4 as well.
 
 ## [oak-open-curriculum-ecosystem] 2026-03-09
 
-- Integrated a round-trip from another Practice estate: adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500
+- Adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500
 - Added `.codex/` to platform adapter lists throughout `practice.md` and `practice-bootstrap.md`
 - Updated artefact map and review system to include Codex reviewer registration model
 - Adopted value traceability as plan workflow point 5
