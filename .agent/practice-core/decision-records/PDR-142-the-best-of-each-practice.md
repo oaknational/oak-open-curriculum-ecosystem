@@ -119,7 +119,9 @@ the owner's word. What is removed is removed in every estate that carries it.
   2026-09-30, "it's not 'the lineage', it's OCE"). Every other reference speaks of the Practice
   in general, "a given Practice repo", "in a Practice repo", and refers to no particular
   instance by name, label or code; what an act in a particular instance teaches is written as a
-  truth of the Practice in general, or left out (the owner's word of 2026-12-15).
+  truth of the Practice in general, or left out (the owner's word of 2026-12-15). Castr is
+  named: it will be integrated into OCE (the owner, 2026-12-15: "Castr is a unique case, it
+  will be integrated into OCE").
 - **Text the estates held at the copy point:** the donor's BYTES, by three-way merge from that
   point, where they carry the concept (read through "Concepts travel" below). One side moved:
   the evolved text is the candidate, never the verdict; newer is not
@@ -458,7 +460,9 @@ refer to a specific instance".
 **Decision.** A Core record says what was done, and an act of OCE's names OCE (the entry above).
 Every other reference speaks of the Practice in general, "a given Practice repo", "in a Practice
 repo", and refers to no particular instance by name, label or code. What an act in a particular
-instance teaches is written as a truth of the Practice in general, or left out. The
+instance teaches is written as a truth of the Practice in general, or left out. Castr is named:
+it will be integrated into OCE (the owner, 2026-12-15: "Castr is a unique case, it will be
+integrated into OCE"). The
 documentation-hygiene rule's Practice-exchange clause holds citations to the same rule.
 
 **Falsifier.** A Core record whose doctrine cannot be followed by its reader unless a particular

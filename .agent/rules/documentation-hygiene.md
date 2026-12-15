@@ -53,11 +53,12 @@ original. Adaptations (rather than direct adoptions) MUST also note
 *how* the local form differs from the upstream — silent divergence
 turns a citation into a misleading doc.
 
-**Private-upstream clause** (added 2026-07-21; the worked instance is
-the import of 2026-07-20 from castr): when the upstream is a private
+**Private-upstream clause** (added 2026-07-21): when the upstream is a private
 repository with NO public URL, a working link cannot exist and is not
 required. The required citation is then: the upstream by the name the
-owner gives it, its repo-relative source path, the exchange vehicle (e.g.
+owner gives it (a Practice repo other than Castr is given no name: the
+exchange vehicle and the repo-relative path identify it, as the
+Practice-exchange clause below says), its repo-relative source path, the exchange vehicle (e.g.
 the inter-practice protocol / an incoming-capture note), and the
 adaptation note — the maximum reproducibility a private upstream permits.
 Stating "no public upstream URL exists" explicitly is part of the
@@ -73,7 +74,9 @@ incoming-capture note) and the adaptation note, and the text speaks of the
 Practice in general, "a given Practice repo", "in a Practice repo". It
 refers to no particular Practice repo by name, label or code; a passage
 about one particular instance is restated as a truth of the Practice in
-general, or it is deleted.
+general, or it is deleted. Castr is named: it will be integrated into OCE
+(the owner, 2026-12-15: "Castr is a unique case, it will be integrated
+into OCE").
 
 The motivation is twofold: (a) reproducibility — a future reader
 should be able to consult the upstream when a local restatement
