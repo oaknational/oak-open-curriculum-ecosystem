@@ -28,14 +28,14 @@ permalinks — stand independently (907 of 16,235 lines on the 2026-09-06 import
 import is atomic under the estate's gates — "split it into smaller PRs" is not available —
 and only its link-free members are a valid partial-review surface for size-capped tools.
 
-A research package imported from outside the repository keeps the exact original bytes
-(an archive) beside its readable Markdown projections, and a manifest records each file's
-source and projection hashes, the source revision, the archive's identity, every link
-transformation, and the authority boundary: skills, directives and code copied inside a
-package are frozen evidence, never active instructions. Projections are not claimed
-byte-identical: reformatting (a footnote rewritten to the repository validator's multiline
-form, line endings normalised) is listed in the manifest. The worked instance is
-[`agent-capacities-2026-09-09/`](agent-capacities-2026-09-09/README.md).
+A research record imported from outside the repository is held as readable reading copies
+and a manifest. The manifest records the SHA-256 of each reading copy and of the original
+file it was made from, the source revision, every link transformation, and the authority
+boundary: skills, directives and code copied inside a record are frozen evidence, never
+active instructions. The reading copies cite the original record's evidence files by their
+original record paths. Every difference between a reading copy and its original
+(reformatting such as a footnote rewritten to the repository validator's multiline form, or
+line endings normalised) is listed in the manifest.
 
 ## Research by Topic
 
@@ -50,7 +50,7 @@ form, line endings normalised) is listed in the manifest. The worked instance is
 
 | Document | Purpose | Key insights |
 | --- | --- | --- |
-| [Adaptive capacities research package](agent-capacities-2026-09-09/README.md) | Self-contained literature review, framework, editable comparison matrix, twelve experimental families and exact source archive | Distinguish capacities, mechanisms, authority and outcomes across biological, computational and institutional arrangements; proposals remain unratified research |
+| [Adaptive capacities research package](agent-capacities-2026-09-09/README.md) | Self-contained literature review, framework, editable comparison matrix, twelve experimental families and import manifest | Distinguish capacities, mechanisms, authority and outcomes across biological, computational and institutional arrangements; proposals remain unratified research |
 
 ### Graph foundations and algorithms
 
@@ -235,7 +235,7 @@ Research on API structure and data analysis.
 
 - [Adaptive capacities research package](agent-capacities-2026-09-09/README.md):
   the complete 9 September review and experimental programme, with readable
-  projections, exact archived source bytes and an explicit import-authority boundary.
+  projections, a hash manifest and an explicit import-authority boundary.
 
 ## Recent Additions (2026-09-08)
 
