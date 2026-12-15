@@ -40,7 +40,7 @@ at the read tips; the rerun paragraph below gives the newest tips' numbers.
    beside this file carries its numbers at the read tips (445 shared, 279 identical, 166
    differing; 72 clean, 89 in conflict, 5 with no base; 46 and 59 waiting). `dump_hunks.py`
    writes every conflict hunk with its other-repo, BASE and OCE sides (`--diff3`) for the reading;
-   `classify_conflicts.py` (its optional eighth argument a regular expression of the other repo's
+   `classify_conflicts.py` (its required eighth argument a regular expression of the other repo's
    own host names) showed that host-token normalisation resolves one file of the 89, so
    the hunks are the ledger's read. The survey's new output, `inventory-v2.md`, the whole
    Practice at the tips its header names, sits beside them with its generator.

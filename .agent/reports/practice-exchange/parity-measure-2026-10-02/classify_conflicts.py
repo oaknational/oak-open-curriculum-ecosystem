@@ -2,7 +2,7 @@
 """First mechanical pass over the dry-run merge's conflicts: normalise the host-bound tokens on both
 sides (estate names, organisation and repository names, package scopes, bot names, product words)
 and re-merge; a conflict hunk that disappears under normalisation is a host-binding, every other
-hunk is a wording or substance difference for the ledger's read. An optional eighth argument is a
+hunk is a wording or substance difference for the ledger's read. The eighth argument is required: a
 regular expression of the other repo's own host names, normalised with the rest."""
 import re, subprocess, sys, tempfile, os
 def read_lines(path):
@@ -11,8 +11,9 @@ def read_lines(path):
 def write_text(path, text):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
-other, otherref, oce, oceref, base, listing, out = sys.argv[1:8]
-OTHER_HOST = sys.argv[8] if len(sys.argv) > 8 else r'<other-host>'
+if len(sys.argv) != 9:
+    sys.exit('usage: classify_conflicts.py OTHER OTHERREF OCE OCEREF BASE LISTING OUT OTHER_HOST_REGEX')
+other, otherref, oce, oceref, base, listing, out, OTHER_HOST = sys.argv[1:9]
 SUBS = [(r'<sibling-site>|<owner>|' + OTHER_HOST, 'HOST'), (r'open-curriculum-ecosystem|EngraphCode|@engraph|engraph', 'HOST'),
         (r'oak-open-curriculum|@oaknational|oaknational|Oak National|Oak', 'HOST'), (r'el-graphael|jimbot-of-the-devonshire-jimbots', 'BOT'),
         (r'\bmain\b|\bengraph\b', 'DEFAULT'), (r'castr', 'HOST'), (r'curriculum', 'HOST')]
