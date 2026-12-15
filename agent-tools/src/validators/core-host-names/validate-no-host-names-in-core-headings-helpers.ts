@@ -8,8 +8,8 @@
  * A dated amendment entry headed `2026-09-14 — <host>: ...` records a host's
  * adoption of a Practice decision inside the decision itself. The Core travels
  * to every Practice-bearing repository, so on arrival the heading names a
- * repository the reader may never have seen, and the two estates' copies of one
- * record diverge by the host each was written in. The host-side adoption
+ * repository the reader may never have seen, and copies of one record
+ * diverge by the host each was written in. The host-side adoption
  * belongs in the host's own decision record and the bridge index (PDR-079);
  * the Core's heading names the decision, never the host.
  *
