@@ -677,9 +677,7 @@ monitors had stopped): *"There is no mind without recursion."*
 as method (thoughts → reflections → insights, three explicit layers each
 reading the prior layer's output as input). The capture → distil → graduate →
 enforce pipeline enacts the same shape at the substrate scale across
-sessions. Practice Core's portability discipline (no machine-local paths, no
-repo-specific references in Practice Core surfaces) extends the recursion
-topologically across sibling Practice instances. The aphorism names what was
+sessions. The aphorism names what was
 already structurally present: Practice Core is not a passive documentation
 container; it is a recursive learning system, which is to say something
 mind-shaped. The naming of the structural property is what makes it
@@ -797,10 +795,6 @@ history.
 
 1. **Product code** — features for human users (gate-1a substrate floor in
    this session's case, MCP server, SDKs).
-2. **Practice Core substrate** — durable learning for future agents AND for
-   sibling Practice repos in the wider ecosystem (patterns, PDRs, ADRs,
-   rules, the comms protocol, the commit-queue ceremony, the claim lifecycle,
-   the autonomy primitives we name by their absence).
 
 **Empirical evidence from the 2026-05-22 → 2026-05-23 team session**:
 
@@ -1529,32 +1523,6 @@ The pattern carries the diagnostic, the 2026-05-09 WS0 worked instance, the
 deferral-honesty cross-reference. No rule was opened because the pattern is the
 exact home named by the original entry and already carries the reusable
 substance.
-
-### Insight-report Item 12 - Cross-repo sibling list
-
-Static cross-repo map naming sibling repositories (oak-curriculum,
-oak-ontology, etc.) and their relationship to this repo. Source:
-`01-user-profile.md` and `04-domain-and-stack.md`. Verification owed
-against `.agent/practice-core/practice-lineage.md` before any
-graduation decision: if `practice-lineage.md` already carries a
-cross-repo sibling map, this is a DISCARD.
-`[captured: 2026-05-10 | source: experience/insight-report-2026-05-10 | target: doc-amend:practice-lineage.md OR none | trigger: candidate(verification-owed) | size: S | status: pending]`
-Graduation-target: amendment to `practice-lineage.md` with a sibling
-list section, OR a new `docs/engineering/sibling-repos.md`-paired
-pointer if `sibling-repos.md` is the canonical home.
-Trigger-condition: verification confirms `practice-lineage.md` does
-NOT already carry the sibling map.
-Withdrawal-trigger: verification confirms it does - DISCARD with
-rationale; OR the sibling list churns within a release window such
-that any static map is stale on arrival, regardless of where it
-lands.
-
-Processed 2026-05-24 by Sylvan Sprouting Petal under claim
-`b23c74f2-58bc-4859-9a1a-d9d268d5377f` after verifying
-`.agent/practice-core/practice-lineage.md` has no sibling-repository map and
-the current durable host-doc home exists at `docs/engineering/sibling-repos.md`.
-No Practice-Core amendment was made: the map is host-specific, so the host
-engineering doc is the right durable home.
 
 ### Peer-commit absorption third-direction failure mode
 

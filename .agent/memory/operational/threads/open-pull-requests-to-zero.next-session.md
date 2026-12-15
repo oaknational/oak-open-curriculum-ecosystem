@@ -23,7 +23,7 @@ the writes it lacked; then start the analyser plan's units. Owning plans:
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | Smelter herds Basalt | claude-code | claude-fable-5-1 | 871ba4 | solo seat (its own Director): the analyser triage and plan, the drain of the open pull requests, the merge-bot write command; delegated three bounded implementer agents and one security read in-session; then the analyser plan's remainder as one lint pull request, six lane agents' cures verified and corrected by the seat (2026-11-01 to 2026-11-02) | 2026-10-27 | 2026-11-02 |
-| Sandpiper guards Wind | claude-code | claude-opus-5-5 | 690653 | solo seat (its own Director), implementer on the lint lane: assessed the unpushed series, pushed it, landed items 13 and 14 and merged 375; archived the two expired-gate plans; ran the Oak 1.186.4 sync through carrier 376 (2026-11-03); the later carriers, oaknational#1023 to its merge, the fork to a mirror and the first Oak pull requests as Oak's bot (to 2026-11-19; claude-fable-5-2 from 2026-11-18) | 2026-11-03 | 2026-11-19 |
+| Sandpiper guards Wind | claude-code | claude-opus-5-5 | 690653 | solo seat (its own Director), implementer on the lint lane: assessed the unpushed series, pushed it, landed items 13 and 14 and merged 375; archived the two expired-gate plans; the first Oak pull requests as Oak's bot (to 2026-11-19; claude-fable-5-2 from 2026-11-18) | 2026-11-03 | 2026-11-19 |
 | Petrel mends Pinnacle | claude-code | not recorded (the seat's records name no model) | ea9cea | solo seat on the owner's machine: the pickup of 2026-11-22 (five pull requests merged, the estate's own at zero), the dependency-currency pass of 2026-11-23, the limit and waiting-line changes to the merge tool, and the watcher rule of 2026-11-24; row added on 2026-11-28 by Leopard seeks Whisper (89d5c1) from that seat's napkin blocks and comms events, at the next seat's note that the table lacked it | 2026-11-22 | 2026-11-24 |
 | Wyvern tracks Draught | claude-code | claude-fable-5-2 | fefee9 | solo seat on the owner's machine: a review of the estate at the owner's word, then the Director handoff's state emptied, the knip gate cure (1104), the cleanup of merged and named-abandoned branches, and the push hook's handling of deletions with its rule (1105), all on 2026-11-24; the wrap for a handoff on 2026-11-28 | 2026-11-24 | 2026-11-28 |
 
@@ -68,11 +68,6 @@ work" (the retro is the owner's next ask, not this thread's).
   `docs/report-design-living-maintenance` (worktree `pr-357`) and pushed if the push below landed;
   the remote branch is the owner's to delete. An untracked `.logs/statusline.log` with session ids
   sits in that worktree's results folder, deliberately unstaged.
-- **#361** (stale upstream carrier): CLOSED with its receipt; the carrier workflow was dispatched as
-  the bot and opened **#363** at the mirror's tip `4e9d49a2f`. The `carrier-363-integrator` agent
-  takes it up in worktree `carrier-363` (cross-fork-integration steps 2 to 7: the two-parent merge
-  of `origin/engraph`, regenerated surfaces, the premise sweep), committing, never pushing. The
-  round, the push and the door are the resuming seat's.
 - **#360** (coordination branch `coordination/2026-10-16-f1e9d3`, eleven days old): untouched;
   folds by the coordination-fold skill after the lanes above. The napkin entries of this session
   (four, under this seat's name) sit uncommitted on the primary checkout for the fold's sweep.
@@ -112,35 +107,15 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
 1. Read `git status --branch` on the primary and `gh pr list` first-hand before any act.
 2. The analyser plan is complete: units 0 and 1 landed as 366 and 369, the two tool lanes as 368 and
    370, and units 2 to 14 as 375. Criterion 1 read zero on 2026-11-03 (comms event `7af7c09a`).
-3. The mirror workflow's cure landed as 378 (`8fc338d84`, 17:37:31Z), at the owner's word of
-   2026-11-03 ("do fix the mirror"). The run's own token stays the writer (decision 7: no CI on
-   the mirror branch). Only GitHub's exact refusal for a workflow-file range mints the bot's App
-   token and moves with it, and the job runs only on its schedule or a dispatch. No Oak lane
-   waited on it: event `8bafd3c2` withdrew the sequencing of `2dd20168`. A security review before
-   the push read the loop closed and shaped the refusal-only mint. Live check, run 41686089225:
-   `main` moved `52e7f3bed` to `0c841ed7f` by the run's own token, and no workflow started on
-   `main`. The App-token path is proven by a stub trial only; its first live run comes with the
-   parent's next workflow-file change.
-   One observation, a single instance: that run was dispatched under `workflow-dispatch`
-   (`actions: write` alone), and its own token wrote the reference. On 2026-09-17 the same
-   dispatch shape answered 403 at that write (run 35240876819). The scope table's comment still
-   states the 2026-09-17 reading.
-   `engraph` carries Oak 1.186.5 (380, `c2bcfe7e9`, 2026-11-04). The next carrier opens when Oak's
-   `main` moves.
-4. The follow-up lanes the fold of 360's reviews routed, none opened yet: the review-cost gate's hold
+3. The follow-up lanes the fold of 360's reviews routed, none opened yet: the review-cost gate's hold
    (the hook's guidance lines dead under `sh -e`, the hold counting reviewed rounds where PDR-140 says
    pushes, the unrounded crossing test and its duplicated loop) and the comms write path (a render
    that fails after the write; renders published out of order).
    Routed 2026-11-05 at the owner's "please continue", for sizing first: a guard on
    `merge-bot pull-request close`. It would refuse a pull request whose timeline holds a review, a
    ready-for-review event, a comment by a person or seat, or a non-bot commit, unless the caller
-   states that count, as `merge --expect` does. Warrant: the 379 close acted on a stale read, and
-   the cross-fork skill's rule (step 1, a bare carrier read live at the close) is a passive lesson
-   that a tool check would enforce. Falsifier: closes of worked pull requests turn out routine, so
-   the flag becomes noise. Its companion, text only: the carrier workflow's pull-request body
-   (`.github/workflows/upstream-carrier.yml:180`) still tells the seat to replace a carrier the
-   mirror has moved past. Step 1 now extends it. Code never rides the coordination branch, so the
-   line is re-trued in its own pull request.
+   states that count, as `merge --expect` does. Warrant: the 379 close acted on a stale read.
+   Falsifier: closes of worked pull requests turn out routine, so the flag becomes noise.
 
 ## Updates after the compaction word
 
@@ -156,21 +131,6 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   dispositions (`Cured in SHA:53ae0116e`) on threads r4390400175, r4390400300, r4390400392 and
   r4390400469 and resolve them, re-request Copilot as the operator, then the door. Friction noted by
   the curer: `merge-records-checks.ts` sits at 248 of 250 lines, its next seam the narrowing.
-- **Carrier #363 is integrated locally, unpushed**: two commits on
-  `automation/upstream-carrier-4e9d49a2f218164d4822a52061f6d824ba984520` (worktree `carrier-363`):
-  the two-parent merge `4b9e7dcb6` (`origin/engraph` 493951ad7 into the carrier; five conflicts,
-  each resolved fork-scripts-plus-upstream-removal) and the premise-sweep records `0ea4a793d`
-  (ADR-189 addendum, rulings-ledger pointer, inventory row, census trail, three release-ledger
-  addenda, and the new record `.agent/reports/upstream-sync/premise-sweep-1.186.1-sync-2026-10-27.md`).
-  Correction to the receipt the seat worked from: the carrier head is release **1.186.1**, seven
-  commits over the base, and upstream REMOVED the Claude and ChatGPT plugins wholesale (MCP-775,
-  2026-10-21; they live in `oaknational/oak-ai-plugins`) together with the `validate-plugin-skill-copies`
-  validator and the plugin tests, so this landing removes `claude/plugins/`, `chatgpt/plugins/` and
-  both marketplace manifests from the fork. Generated surfaces regenerated byte-identical; gates
-  green (agent-tools 666 files / 7,905 tests, lint, skills, portability, docs validators, knip).
-  Held unpushed under the compaction freeze. Resuming seat: cross-fork-integration step 8
-  (`merge-bot push --branch automation/upstream-carrier-4e9…`, the round, mark ready, the door)
-  and step 9; the census regeneration is its own lane, held per the 1.185.4 ledger's B4.
 - **The pr-watch cure is committed, unpushed**: `1c86925b5` on `fix/pr-watch-codex-failure-evidence`
   (worktree `pr-watch-codex-failure`): a Codex "Failed" summary row is the vendor's error review bound
   to its commit (classified structurally by its status word, never by phrase), the usage-limits
@@ -207,14 +167,11 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
 ### Update 2026-10-27 ~17:20Z (Smelter herds Basalt, 871ba4)
 
 - **#358 MERGED** at `e22ba04c6` by the door (cure dist): "every expected reviewer leg settled; quiet window elapsed"; Copilot UNOWED (review_on_push=false, no round asked since), Codex SATISFIED by the declaration (comment 6447926776) with the tip-bound vendor error review ignored. Four polls of SETTLING-QUIET-WINDOW. The merge-base deletion sweep (the merged branch `fix/merge-bot-records-class-and-fold-clock`) is not discharged by the door.
-- **#363 in flight**: `origin/engraph` (`e22ba04c6`) merged cleanly into the carrier as `c0fc24f51`; pushing as the bot (full check). NEXT: `pull-request ready --pr 363`, verdict (`pr363-verdict.md`), declaration (`pr363-unavailable.md`, names `c0fc24f51…`), checks green, door via the cure dist (`--expect copilot-pull-request-reviewer --expect chatgpt-codex-connector --unavailable chatgpt-codex-connector=<url>`). No vendor review requested (owner's word 2026-10-27).
 - Then the #360 fold (coordination-fold skill): the primary checkout carries the uncommitted napkin entries and this thread record for the fold's sweep.
 
 ## Lane state (2026-10-28 ~15:45Z, the owner's word: merge the open pull requests, then the analyser work)
 
-- **#363** (the 1.186.1 carrier) merged `0cb2bde6d` by the door with `--expect none`, the seat's
-  judgement that upstream's own release, read first-hand in the sweep, needed no pull-request review
-  (the owner's one question of 2026-10-28). `--expect none` is new: lane `fix/pr-watch-expect-none`
+- `--expect none` is new: lane `fix/pr-watch-expect-none`
   (`eebf42826`, stacked on the Codex-failure cure `1c86925b5`), both unopened as pull requests.
 - **#360** (the coordination branch `coordination/2026-10-16-f1e9d3`): folded 2026-10-28 16:12Z as
   `32c907304` by the door with `--expect none`, after the estate's code-expert read of its source
@@ -249,7 +206,7 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   cure is a force-with-lease push of the primary's tip from the primary, at the owner's word, and a
   tool fix so `merge-bot push --branch X` refuses when X is not checked out.
   (Cured 2026-10-29 13:3xZ without force: the writes lane landed as 371, `0b1d0f7bb`, making the
-  mis-pushed tip an ancestor of `engraph`; the coordination branch merged `origin/engraph` and
+  mis-pushed tip an ancestor of the default branch; the coordination branch merged it and
   pushed as a fast-forward, `47b43bce9`. The tool fix is Maple turns Spore's next lane.)
 - **Retired** on content check and ancestry proof: the branches and worktrees of 366, 368, 369 and
   370. Open and another seat's: 365.
@@ -272,7 +229,7 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
 - **The owner's words, verbatim, in order.** "feat/merge-bot-pull-request-writes what is required
   to finish that work?"; then "yes please, plan the work, then carry it out" (the team, plan and
   reason skills invoked). The plan's verdict, approved: land the lane first, then put the
-  coordination branch right by merging its remote tip once the lane is on `engraph`, with no
+  coordination branch right by merging its remote tip once the lane is on the default branch, with no
   force-push.
 - **Todo 6 of the node is done.** 6a: pull request 371 (`feat/merge-bot-pull-request-writes`),
   merged at `0b1d0f7bb` (13:12Z) through the door, carries the command (`open`, `comment`,
@@ -302,7 +259,7 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   under the same declaration with no review, by the seat's judgement for a change of that size
   with red-first tests.
 - **The coordination branch.** GitHub closed draft 367 at 371's merge, since 371's merge made the
-  mis-pushed head part of `engraph`; Smelter herds Basalt merged `engraph` into the local branch
+  mis-pushed head part of the default branch; Smelter herds Basalt merged the default branch into the local branch
   (`47b43bce9`), recorded the cure (`4eeb612df`) and opened the replacement draft, pull request
   373, as the bot with the new command. Two seats pushed the same commit from the same checkout at
   once; the second push was rejected by the ref lock, which is the harmless shape of that race,
@@ -315,7 +272,7 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
 
 - **The lane's shape, by the owner's word.** The analyser plan's remainder (units 2 to 14, the lock
   of unit 12 included) is ONE pull request, not thirteen or seventeen ("17 PRs what lol? No. 1
-  PR."), on the branch `fix/stricter_linting`, cut from `origin/engraph` in the primary checkout and
+  PR."), on the branch `fix/stricter_linting`, cut from the default branch in the primary checkout and
   committed as a series of chunks with the hooks off between the first and the last commit (his
   authorisation of 2026-11-02 for that series alone; each bypassed commit body carries the note).
   Nothing of it is pushed and no pull request is open: the plan sequences the push after the two
@@ -389,9 +346,7 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   complete until merged. The retirement rides this pull request; a split was the seat's
   recommendation, not taken up in his answer, and is his to ask for.
 - **Still to land on 375, before ready**: the plan's items 13 and 14, unchanged from the block
-  above; then `engraph` merged in once pull request 374 (the owner's upstream sync: happy-dom 21,
-  minimatch 11, Next 16.4.3) has landed. A merge preview shows no conflict this branch adds; 374's
-  one conflict (`install-version-guard.smoke.ts`) is its own against `engraph`.
+  above.
 - **The plan node and the `maintenance` node are still `sketch`**; the node's own sequencing has
   them stamped on his word before the push. The push went at his direct word; the stamp is still
   his to give before the merge.
@@ -399,170 +354,41 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   `warranted-means-in-the-operating-environment`, each with an outcome note quoting his word); the
   session-open drift alert reads the primary checkout and stops once this branch folds.
 
-## Lane state (2026-11-03 ~15:0xZ, the lint lane complete and the sync landed; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-03 ~15:0xZ, the lint lane complete; Sandpiper guards Wind, 690653)
 
-- **The owner's word, verbatim.** "13 approved, 14 approved, plans agreed, merge agreed, I do want
-  you to also merge 374, and then to check if Engraph main is up to date with Oak main and sync from
-  Oak main to Engraph main, and then merge from Engraph main to Engraph engraph".
-- **The sync.** Oak `main` stood at release 1.186.4 (`52e7f3bed`), six commits past Engraph `main`.
-  The mirror workflow had failed every scheduled run since 2026-11-02 with HTTP 403 at its reference
-  update, and a dispatch under `upstream-mirror-dispatch` failed the same way (run 41643954178): the
-  range carried four workflow-file changes, which a run's own token may never write; the two
-  successful moves before it carried none (a side seat's note, checked first-hand). The mirror was
-  fast-forwarded as the bot under `pull-request-work` (`PATCH` of the reference, `force=false`). The
-  carrier workflow then opened pull request 376; `engraph` merged into it at `7ef74522a` with four
-  conflicts resolved (setup-node at v7.1.0, pnpm 12.17.0, the lockfile reconciled and the rebuild
-  test passed, the install-version-guard smoke keeping both forks' pnpm 12 fixes) and one premise
-  re-true (`.agent/reference/tooling.md`). It merged by the door at `71e727ec5`; 374, whose head is
-  the mirror, read as merged at the same moment. One Codex P1 on the carrier (that the advertised
-  mirror commit was not an ancestor) was rejected on the branch's own history and resolved.
 - **Pull request 375 merged** by the door at `4adcfc069`: items 13 (`css-fences.ts`,
   `css-declarations.ts`, `theme-markup.ts` in the showcase tools; each grader's output over its
   fixtures byte-identical) and 14 (`TableScrollRegion.tsx`; red first; the specimen accessibility
-  spec 26 of 26), both plan nodes ratified, `engraph` merged in cleanly, a Windows fixture cure
+  spec 26 of 26), both plan nodes ratified, a Windows fixture cure
   (three in-memory trees rooted at a resolved path), and the analyser's one new issue on the pull
   request (S6557 in `fence-line.ts`) cured; the analyser then read zero issues on the pull request.
   The branch is retired and the claim closed.
 - **Identity, recorded as a miss.** This clone's local config names the bot as `user.name`; the
   estate's rule passes the owner as author per commit. Two commits on 375 (`56eb08a72`,
   `9b4270e4e`) carry the bot as author; every later commit and merge passed the owner.
-- **The mirror workflow's cure** (mint the app token in the run, as `upstream-carrier.yml` does) was
-  put to the owner; at ~16:2xZ the owner's word was "coordinate please", and the sequencing with
-  Oak's workflow-linter lane is in Next safe step 3. Until the cure lands, any Oak change to a
-  workflow file stalls the mirror, and the fast-forward above is the manual route.
-- **Criterion 1 read at ~16:17Z**: zero in the plan's filter on `engraph`, from the analyser's
+- **Criterion 1 read at ~16:17Z**: zero in the plan's filter, from the analyser's
   analysis at 14:47:26Z, after 375 merged at 14:46:50Z (its check run on `4adcfc069` green at
   14:53:35Z). One issue stays open outside the filter: S6822, RELIABILITY LOW, at
   `TokenRows.tsx:107`, a deliberate `role="list"`. Recorded on comms event `7af7c09a`.
 
-## Lane state (2026-11-04 15:1xZ, the Oak 1.186.5 sync landed; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-04 15:1xZ; Sandpiper guards Wind, 690653)
 
-- **The owner's word, verbatim.** "okay, please make merging 379 the priority, use all appropriate
-  skills to plan the work".
-- **The replacement, and the owner's correction.** 379 was the carrier at `0c841ed7f` (Oak's pull
-  request 1015). The mirror had moved one release commit past it to `0bb2ae4f0` (1.186.5). 379 was
-  closed at 14:34:21Z as unworked under the cross-fork skill's step 1, the carrier workflow was
-  dispatched (run 41848915934), and 380 opened at `0bb2ae4f0`. The classification was wrong: the
-  owner had readied 379 at 14:27:07Z, and Codex (14:30:51Z) and Copilot (14:32:13Z) had reviewed
-  it, so step 1 kept it. The landed merge `5cc1ba948` fast-forwards 379's head, so the same commit
-  could have landed on 379. The owner's correction and the mechanism are in the napkin
-  (2026-11-04). Both Cricket stances read the plan ON-TRACK and SOUND, on the plan's own stale
-  "unworked".
-- **The landing.** `engraph` merged into the carrier at `5cc1ba948`. The tree is `dd5ca5ac7`, equal
-  to the merge-tree preview. The owner is the author and the bot the committer, by the bot-identity
-  rule. Proofs:
-  - the frozen install exits 0, and `file-type` resolves nowhere;
-  - the five generators leave the tree unchanged;
-  - no memory file is among the 11 incoming paths;
-  - the premise sweep has nothing to re-true;
-  - no numbering collides;
-  - the full pre-push gate passes.
-
-  One unrequested Codex P1, that the mirror commit was not an ancestor, was rejected with
-  `git merge-base --is-ancestor` and resolved, as on 376. The door merged 380 at `c2bcfe7e9`
-  (15:00:37Z). The integration record is on 380.
-- **The landing proof.** The second parent is `5cc1ba948`. The tree diff of `engraph` against Oak's
-  tip reads the same 4,690 files and line counts as the pre-sync diff of `8fc338d84` against
-  `52e7f3bed`. Of the 11 incoming paths, nine equal Oak's. `package.json` and `turbo.json` carry
-  `engraph`'s own lines, identical before and after. Both carrier branches are retired, and the
-  worktree is removed.
-- **Local work list: one observation, no lane.** Both forks cured the design system's Vite "ESM
-  config loaded as CommonJS" warning, in different ways:
-  - `engraph` declared `"type": "module"` at `packages/design/oak-design-system/package.json:7`
-    (`c4aedb698`);
-  - Oak renamed the config to `vitest.config.mts` and kept the type field off.
-
-  Both stand, consistently: a `.mts` config is ESM under any type field, and `c4aedb698` measured
-  the theme emit byte-identical under the declaration. Converging on one cure is for the merge-back.
-- **Local work list: two observations harvested late from 379's review round, no lane.** Neither
-  recurred on 380.
+- **Local work list: two review observations, no lane.**
   - Codex P2: `.github/dependabot.yml` groups the github-actions updates across `/` and
     `/.github/actions/*` with `group-by: dependency-name`, and Dependabot cannot rebase or refresh
     a pull request made that way. The upstream bug, `dependabot/dependabot-core#14780`, is open,
     and a comment of 2026-08-13 reproduces it on `github_actions`. The effect: a grouped action
     bump that conflicts after the default branch moves is closed and reopened by hand. The config
-    is Oak's (its pull request 1015) and now on both forks, so a cure is Oak's to make; leaving it
-    is an option (the owner's ruling of 2026-11-03 on harmless warnings).
+    came with Oak's pull request 1015; leaving it is an option (the owner's ruling of 2026-11-03
+    on harmless warnings).
   - Copilot: in `packages/design/oak-design-system/vitest.config.mts`, `mergeConfig` concatenates
     the `include` arrays, so the base `src/**/*.test.ts` stays live. The header's "scoped to
     exactly that category" is untrue as written. It is latent: the package's two tests are both
-    integration tests, and the config predates this sync on both forks.
+    integration tests.
 
-## Lane state (2026-11-05 ~14:50Z, carrier 381 merged and pushed, held at the Sonar gate; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-06 ~15:3xZ; Sandpiper guards Wind, 690653)
 
-- **The owner's word.** "please continue" (2026-11-05), after the seat's recommendation: re-true
-  step 1, correct 379, route the close guard. Done:
-  - step 1 re-trued on 377 (`d41a12fd1`);
-  - the correction posted on 379 (issue comment 6655777622);
-  - the guard and the carrier workflow's body text routed in Next safe step 4.
-- **Carrier 381.** It is a bot draft at `f1070c2` (release 1.186.7) and bare. Oak's `main` moved
-  past it to `2a03987b0` (oaknational 1018, merged 10:33Z). The mirror was dispatched (run
-  42011866659, success) and equals Oak's tip. 381's head is an ancestor of it, so 381 extends under
-  the re-trued step 1. The worktree `.claude/worktrees/upstream-carrier-381` is at 381's head and
-  installed, with no commits. It is held under claim `9e972476`.
-- **Step 2 stops the sync.** `git merge-tree --write-tree --name-only efe1ba72e 2a03987b0` exits 1
-  with 27 conflicted paths (merge base `0bb2ae4f0`; first-parent exclusive counts 5 and 327). The
-  collision is between two policies.
-  - Oak's 1016 to 1018 invoke `pnpm`, `gh` and `gitleaks` by name, under the owner's S4036 ruling
-    of 2026-11-03 in Oak's Sonar policy ("Tooling invokes each binary it needs by name"; `PATH` is
-    the trust root). They delete `trusted-gh.ts` and `pnpm-path.ts`.
-  - `engraph` carries the opposite cure as its own fork work. Trusted absolute paths with Windows
-    platform partitioning sit in `trusted-git.ts`, `trusted-gh.ts` and `pnpm-path.ts`, alongside
-    the 375 analyser cures. Its Sonar policy carries the One-Outcome Rule (2026-09-08), under which
-    S4036 resolves FIXED.
-
-  The paths by class:
-  - the by-name refactor against the trusted-path files and their call sites (15);
-  - Oak's MCP-830 fixes (the commit workflow's output replay, the agent-task view's null fields)
-    against `engraph`'s own changes there (4);
-  - the refounding instruments, retired on `engraph` (`13be1c97f`) and edited by name on Oak (3),
-    where `engraph`'s retirement stands;
-  - knip and the two hooks: Oak's configuration-hint gate against `engraph`'s hook changes (3);
-  - the Sonar policy and its rule (2).
-- **The owner's ruling, 2026-11-05 ~13:45Z, verbatim: "adopt the by-name ruling on engraph".**
-  `engraph` takes Oak's S4036 position. Tooling invokes each binary by name, and `PATH` is the
-  trust root. The carrier merge resolves the by-name class to Oak's side, keeping `engraph`'s
-  other changes in those files, and `engraph`'s Sonar policy takes Oak's S4036 section. The
-  trusted-path machinery (`trusted-gh.ts`, `pnpm-path.ts`, and `trusted-git.ts` with MCP-833)
-  goes, Windows partitioning included. The integration checks that the by-name calls still launch
-  on native Windows.
-- **The merge, `85621052c`.** 381 extended to `d0023a999` (release 1.186.8), its head an
-  ancestor. oaknational 1019 (git by name) merged at `5007170e6` while the merge was under way,
-  so it is the next carrier. The integration record is on 381 (issue comment 6660499181). Pushed
-  through the pre-push gate and readied; every required check but the analyser's passed.
-- **The analyser gate.** The pull-request analysis raised S4036 at the seven by-name sites, each
-  within §S4036's class (a literal `pnpm` or `gh`, an argv array, no `shell` option). Five are
-  marked `FALSE_POSITIVE` under the policy's second exception, with the canonical rationale. The
-  auto-mode classifier denied the agent's marks on `AaGsHnCqF0Bho36dFvNH`
-  (`agent-tools/smoke-tests/gate-slot-cli.smoke.ts:48`) and `AaGsHnC5F0Bho36dFvNJ`
-  (`packages/libs/fidelity-review/src/dev-server-spawn.ts:51`), so the gate holds at security
-  rating B until the owner marks those two or allows the write. A background watch runs the door
-  when the analyser's check passes.
-- **The follow-up, `fix/by-name-follow-ups` (`611ff6b27` on `85621052c`, claim `7e0c53cf`).** It
-  carries the resolution review's six non-blocking findings and the stale comments. It opens
-  against `engraph` once 381 lands, so its diff is its own.
-
-## Lane state (2026-11-06 ~15:3xZ, carrier 381 landed; Sandpiper guards Wind, 690653)
-
-- **381 landed at `e3574df72`.** It is a merge commit with parents `44ddac8d7` and `6f553429c`.
-  - **The conflict.** `engraph` had moved on with #382 and #383 (parallax). The carrier conflicted
-    on the four generated parallax adapter projections. Merging `engraph` in at `6f553429c` and
-    regenerating them with `skills:generate` resolved the conflict, and the result equals
-    `engraph`'s copies.
-  - **The analyser gate.** It held on `AaGsHnCqF0Bho36dFvNH` and `AaGsHnC5F0Bho36dFvNJ` (S4036,
-    "OS commands should not rely on PATH resolution"). The owner allowed the write on
-    2026-11-06, and both are now `FALSE_POSITIVE` with the canonical rationale.
-  - **The open thread.** The door then refused on one unresolved Codex P1 thread, about native
-    Windows `.cmd` shims. Triaged as real and non-blocking under the carrier rule, the thread was
-    replied to as the bot and resolved, and the door merged.
-- **Landing proofs.**
-  - The parents are as above.
-  - Oak release 1.186.8 (`d0023a999`) is an ancestor of `engraph`.
-  - `engraph`'s tree equals the carrier head's.
-  - The branch is retired, the worktree removed, claim `9e972476` closed, and the primary
-    checkout fast-forwarded.
-- **The Windows gap.** The 2026-11-05 entry said the integration would check that the by-name
-  calls launch on native Windows. It did not. `windows-basic` builds agent-tools and runs its
+- **The Windows gap.** Tooling invokes pnpm by name. `windows-basic` builds agent-tools and runs its
   unit suite, which injects fakes, so no Windows job launches pnpm. Shell-less, Node finds only
   `.com` and `.exe` on `PATH` and refuses `.cmd`. So where pnpm is a `pnpm.cmd` shim, four
   launchers fail to start:
@@ -585,169 +411,16 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
     groups and reap them with POSIX group signals.
   - **When it opens.** It pushes and opens when #385 lands.
 - **Next.**
-  - The next carrier, at Oak 1.186.9 (`d5846cf6f`, which includes #1019, git by name).
-  - Oak carries the same Windows defect.
   - Lanes still open:
     - `trusted-gitleaks` and `trusted-shell` to by-name;
     - Dependabot group-by (P2);
-    - the merge-bot close guard;
-    - the carrier workflow's body text.
+    - the merge-bot close guard.
 
-## Lane state (2026-11-06 ~18:0xZ, the owner's bounded set; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-11 ~19:3xZ, Sonar one issue from green; Sandpiper guards Wind, 690653)
 
-- **The owner's frame.** First, `engraph` gets its remaining fixes and everything on Oak's
-  default branch. Then the merge back to Oak is prepared. After that, Engraph is a plain mirror
-  of Oak. The owner asked for the first step as the smallest bounded set.
-- **The set, in order.**
-  1. **#387**, the commit advisory checks the message in its own process. Green. Codex hit its
-     usage limit, so it was declared unavailable on head `427601f47`, and the door is merging.
-  2. **One carrier**: Oak's `main` at 1.186.9 (`d5846cf6f`), only #1019 and its release ahead
-     of `engraph`. The dry-run merge conflicts in 34 files: 24 content, 8 modify/delete and 2
-     add/add. #1019 deletes `trusted-git.ts`, and about 30 Engraph-only files still use it. They
-     move to `git` by name in the carrier. Keeping the resolver would undo Oak's change and carry
-     it back at the merge back. If Oak releases again first, its tip goes into the same carrier.
-  3. **The fold of #377**, so the records land on `engraph`.
-- **Done when.**
-  - Oak's `main` tip is an ancestor of `engraph`.
-  - No file references `trusted-git`.
-  - CI is green on `engraph`, including `windows-basic`.
-  - None of this seat's pull requests is open.
-- **Left out, with the reason.**
-  - **Oak's Windows defect.** The merge back delivers #386 and #387.
-  - **`trusted-gitleaks` and `trusted-shell` to by-name.** No conflict forces them, and Oak has
-    neither file, so they belong to preparing the merge back.
-  - **Dependabot group-by (P2).** `engraph`'s `.github/dependabot.yml` equals Oak's.
-  - **The merge-bot close guard and the carrier workflow's body text.** Their use ends with the
-    mirror.
-  - **The review-cost ledger, the Director handoff and the landing broadcast.** The fold carries
-    the record.
-  - **#384.** The owner's research report, with 4 unresolved threads; it is the owner's.
-- **Progress (2026-11-06 ~19:0xZ).**
-  - **#387** merged at `3f65a2923`. The branch is retired and the worktree removed.
-  - **Carrier #388** (claim open on `automation/upstream-carrier-*`, worktree
-    `.claude/worktrees/carrier-1-186-9`) is pushed at `7ccbf1d55`.
-    - The merge commit is `78901869a`. A follow-up corrects the depth of one merged link.
-    - The resolution and its proofs are recorded on the PR. Codex is declared unavailable on the
-      head (usage limit).
-    - The door refuses on SonarCloud alone. 44 S4036 issues sit at by-name git sites, all within
-      §S4036's class, and their marks wait on the owner's word.
-  - **Next.** After the carrier lands, #377 merges with engraph's tip merged into it, then the
-    claim closes and the lane is cleaned up.
-- **Progress (2026-11-08 ~11:55Z).**
-  - #388's head is `727d71b3b`: the owner merged engraph's tip `a3d0159c5` (#384, documents
-    only) into the carrier on 2026-11-07. Copilot's review of that head found nothing blocking.
-  - At the owner's word, 42 of the 44 S4036 issues are marked false positive. Each line was read
-    at the head first. The classifier denied two marks, which were not retried:
-    `AaGyOBo5clzenSkzrQZa` (content-reader.ts:176) and `AaGyOBtaclzenSkzrQZr`
-    (merge-bot-push-output.smoke.ts:145). They wait on the owner.
-  - Codex failed on the new head (usage limit). The declaration is comment 6721137745.
-  - The door refuses CHECKS-RED on SonarCloud alone. Every other check is green and no thread
-    is open.
-  - **Owner direction, 2026-11-08:** no pull requests back to Oak yet.
-- **Progress (2026-11-09 ~08:50Z).** **#388 landed at `36362c356`**, a merge commit through the door.
-  - With the owner's allow rule, the last two S4036 marks were made. SonarCloud's bot left four of
-    the PR's 19 code-scanning threads open after their alerts were dismissed; each got a reply and
-    was resolved.
-  - #390 moved engraph, so engraph's tip `b1c3ee289` was merged into the carrier (`53e749062`,
-    seven documentation files, the carrier's delta patch-id unchanged). Codex failed on that head
-    too (usage limit); the declaration is comment 6735694592.
-  - **Landing proofs.** Oak main `d5846cf6f` is an ancestor of engraph, and engraph's tree equals
-    the carrier head's. `trusted-git` survives only in 17 dated records (archives, logged plan
-    rows, F-224, a dated amendment note), the same kind Oak's main keeps 9 of.
-  - **Lane closed.** The carrier worktree is removed, the branch retired by the door, the primary
-    checkout fast-forwarded, and the claim closed.
-  - **Next.** #377 folds with engraph's tip merged in. Phase 1 then ends once CI on engraph
-    (including `windows-basic`) is green.
-
-## Lane state (2026-11-11 ~14:3xZ, the #1023 chain at compaction; Sandpiper guards Wind, 690653)
-
-- **Team.** The owner's word of 2026-11-11: n=2, both seats implementers, no Director, a clear
-  division of labour (Hydra's comms broadcast, 13:44Z).
-  - **Sandpiper (690653)**: the oaknational#1023 chain. Carrier #393, then `engraph` into
-    `reunify-oce-forks`, the re-push once the owner saves the Sonar criterion and its gate
-    result, todo 4's upgrade note, reporting #1023 ready once the owner ends the exploratory
-    status (the owner alone executes that merge, by the owner's word of 2026-11-11), and todo
-    5's release watch.
-  - **Hydra holds Lightyear (d827c5)**: the S4036 wording pull request (branch
-    `docs/s4036-project-criterion`), and todo 6, the return to a mirror, with the plan's todo 6
-    text. Sandpiper edits the plan only after Hydra's pull requests merge, and only todos 4
-    and 5.
-- **Phase 1 closed.** #388, #377, #391 and #392 merged. Draft oaknational#1023 is open on
-  `reunify-oce-forks` at `0509940e6`. The delivery plan `reunify-oce-forks` (status sketch)
-  carries the two owner gates.
-- **Carrier #393: Oak 1.186.10** (`0d8543021`, #990, MCP-755: the search year filter applies to
-  the units scope too).
-  - Merge `4629ac8b9` merges `engraph` at `54fb0b8c5` into the carrier (author the owner,
-    committer the bot). The dry run had three modify/delete conflicts, all in the content
-    audit's per-file review ledger, which `be63e46dd` dropped on 2026-11-02. It stays dropped,
-    and #990's new ledger module goes with it. #990's C078 anchor and revision overrides merged
-    cleanly. The current-source validator reads 729 items OK.
-  - A lint cure on the carrier: `current-aggregated-item-anchor-overrides.ts` reached 257
-    lines, past the 250 limit both forks share (Oak's copy is 236 lines; engraph's C111 and
-    C426 add 21). The app and widget items move to `current-app-item-anchor-overrides.ts`.
-  - One content-workspace page was regenerated. The documents sweep found one refuted claim,
-    which is on the work list below.
-  - Pushed through the door at `4629ac8b9`, gates green, with CI running at the compaction. Still
-    to do: post the PR comment with the merge readings and sweep dispositions, undraft, declare
-    Codex unavailable on the head (its usage limit), settle, merge through the door, and retire
-    the branch. If `engraph` moves first (#397 and #398 are open), merge its tip into the carrier
-    again.
-- **Sonar on #1023.** The owner keeps Automatic Analysis and chose one project-setting criterion
-  on Oak's SonarCloud project: Ignore Issues on Multiple Criteria, rule `typescript:S4036`,
-  path `agent-tools/**/*`. Oak's public API (2026-11-11) lists 30 open S4036 issues on #1023,
-  all in 18 files under `agent-tools/`. The owner then saved the criterion on both projects,
-  Oak's and Engraph's, and Hydra verified both through the settings API (2026-11-11; Hydra's
-  read, not this seat's). No issue is marked by key. A new head on `reunify-oce-forks` (the
-  `engraph` tip after #393 lands) makes Automatic Analysis run again, and the gate result goes
-  to Hydra.
-- **The door on a pull request this size (Hydra's hypothesis, checked by reading).**
-  #1023 changes about 4,690 files, and GitHub lists at most 3,000. The door only reads the
-  changed files when the verdict is not SETTLE-READY
-  (`agent-tools/src/merge-bot/merge-records-checks.ts:211-217`). When it does, the read stops
-  at 30 pages with a typed refusal, saying "never records-class; the SETTLE-READY door stands"
-  (`merge-changed-files.ts:89-105`), so it never misreads a truncated list. A SETTLE-READY
-  verdict merges without the read.
-- **Turbo remote cache on Oak.** Oak's `main` reaches the cache today through its `TURBO_TOKEN`
-  secret: every job in run 42666051642 reports "Remote caching enabled". The merged workflow
-  uses OIDC, and on #1023 (run 42631264008) Vercel refuses the exchange, "Not authorized", with
-  `TURBO_TEAM` set to `oak-national-academy`. The action's README makes a Turborepo CLI OIDC
-  policy for the repository its precondition. Reading the refusal as that policy's absence is an
-  inference, because this seat has not read the Vercel team's settings. So, before the merge, the
-  owner needs a Turborepo CLI OIDC policy for `oaknational/oak-open-curriculum-ecosystem` on that
-  Vercel team (Settings,
-  Build and Deployment, OIDC Policies for CLI Access); check that step on #1023 before reporting
-  it ready for the owner's merge. On the owner's machine nothing is needed: `TURBO_TEAM` is exported beside `TURBO_TOKEN`
-  from the shell profile.
-- **Work list (non-blocking, its own pull request).** In
-  `.agent/reports/mcp-agent-facing-content-audit/registry.json`, C078's `behavioural_intent`
-  ("Constrains year filter to lessons scope...") needs to say lessons and units scopes. Oak's
-  copy has the same line. Regenerate the content workspace with the fix.
-- **Found, for Hydra's todo 6 checklist.** The primary checkout has an `upstream` remote whose
-  push URL is live to Oak, beside `read-only-upstream` (`no_push`). Who added it is not known.
-  That is an inference from absence: no session transcript in this project's store adds it.
-- **Next, in order.**
-  1. Carrier #393 lands.
-  2. Merge `engraph` into `reunify-oce-forks` and push as Oak's bot through the door (the Sonar
-     criterion is saved), then read the gate.
-  3. Add the upgrade note to #1023. Each Oak checkout recreates `.github/merge-bot.json` from
-     `.example`. The Turbo cache needs `TURBO_TEAM` plus the OIDC policy.
-  4. Once the owner ends the exploratory status, report #1023 ready. The owner alone executes
-     the merge (owner, 2026-11-11, verbatim: "the reunification merge MUST NOT happen
-     automatically, only I am permitted to execute it"); no seat runs the door, the merge button
-     or any API merge on it.
-  5. The release watch.
-- **Claims.** `d3e552c1-4515-4906-918e-5a02e11f2524` holds the carrier branch pattern and its
-  worktree. `a811ef22-6735-4306-bf57-4f29adaac9b7` holds `reunify-oce-forks`.
-
-## Lane state (2026-11-11 ~19:3xZ, #1023 synced, Sonar one issue from green; Sandpiper guards Wind, 690653)
-
-- **Landed on `engraph`.** Carrier #393 at `4e33dd98d` (Oak 1.186.10) and #401 at `495c82f45`
-  (five Sonar code smells cured in four files). Both by the door; branches, worktrees and
-  claims closed.
-- **oaknational#1023.** `reunify-oce-forks` is at `495c82f45` on Oak, a fast-forward to
-  `engraph`'s tip, pushed as Oak's bot. It contains Oak's `main` at `0d8543021`. Every check
-  passes except SonarCloud. The upgrade note is posted (comment 6803479244).
-- **Sonar gate on #1023.** The S4036 criterion works: 30 open issues went to 0. The gate's
+- **Landed.** #401 at `495c82f45` (five Sonar code smells cured in four files), by the door;
+  branch, worktree and claim closed.
+- **Sonar gate.** The S4036 criterion works: 30 open issues went to 0. The gate's
   code-smell condition reads the worst severity, not a sum (threshold 14; MAJOR reads as 15),
   so one MAJOR issue fails it. Two issues stay open: `typescript:S6822` MAJOR on
   `demos/oak-design-showcase/app/tokens/TokenRows.tsx` (the explicit `role="list"`), and
@@ -762,9 +435,6 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   proved: what VoiceOver announces in Safari. I held it as a draft for an owner VoiceOver
   check until the owner said, on 2026-11-12, that those checks were stopped as unworkable; it
   lands on the source evidence and the rendered proof.
-- **Turbo cache on Oak, re-read.** On run 43068100283 Vercel still refuses the OIDC exchange
-  ("Not authorized"), and turbo reports "Remote caching disabled". The Vercel policy is the
-  owner's to add before the merge.
 - **GitHub runners, 2026-11-11.** From 13:57Z to about 17:15Z every `browser-tests` job failed
   at the Playwright apt step: the hosted runner could not resolve `archive.ubuntu.com` or
   `security.ubuntu.com`. The image matched the previous day's passing runs. It recovered
@@ -773,22 +443,18 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   - C078's `behavioural_intent` in `registry.json` (lessons and units scopes).
   - `search-units-year-filter.integration.test.ts` and `create-search-sdk.integration.test.ts`
     spy on a production Elasticsearch `Client`; an injectable search port and a recording fake
-    replace the spy (Codex on #393, carried Oak code).
+    replace the spy (Codex on #393).
   - `agent-tools/src/collaboration-state/transaction-lock.ts` treats only `EEXIST` as
     contention. On Windows a `mkdir` racing a removal fails `EPERM`, which failed
     `windows-basic` once on #1023 (run 43074766686) and passed on re-run.
   - Nineteen other `list-style: none` rules in the estate's stylesheets carry no role, so a
     list of theirs outside a navigation landmark is exposed as a group in WebKit.
 - **Next, in order.**
-  1. #402 by the door (level with `engraph` at `ff58a2878`, which carries Hydra's #399, #400,
-     #404 and #405); then `engraph` into `reunify-oce-forks` again, with the gate read again.
+  1. #402 by the door.
   2. A docs-only pull request skips `browser-tests` (the owner, 2026-11-12: "docs only PRs do
      not need browser tests"): its own pull request, on the aggregator's by-design skip pattern.
-  3. Report #1023 ready once the owner ends the exploratory status. The owner alone executes
-     that merge.
-  4. The release watch.
-- **Claims.** `a811ef22-6735-4306-bf57-4f29adaac9b7` holds `reunify-oce-forks`;
-  `5c17db53-a880-4bb1-a313-cee92f31aef8` holds #402's two files.
+  3. The release watch.
+- **Claims.** `5c17db53-a880-4bb1-a313-cee92f31aef8` holds #402's two files.
 - **Team.** Hydra holds Lightyear closed out on 2026-11-12 (event 7341c024) with #399, #400,
   #404 and #405 merged. This seat is solo from there, and its comms watcher is off. The plan's
   second owner gate (the S4036 criterion) has cleared and comes out of `owner_gates` at the
@@ -799,23 +465,18 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
 - **Hydra's open observations (not lanes), from its closeout record.**
   - The lint rule `@oaknational/no-shell-form-process-launch` does not catch
     `export * from 'node:child_process'`.
-  - Oak's SonarCloud project keeps the file-encoding analysis warning until the owner merges
-    oaknational#1023; Engraph's lost it when #400 landed.
-  - "Architecture analysis executed with errors" is gone from Engraph's SonarCloud project
+  - "Architecture analysis executed with errors" is gone from the SonarCloud project
     since #420 (the analysis of 2026-11-15T10:43Z reported 0 warnings). The cause is recorded
     under "Hydra's closeout of 2026-11-15" below.
 - **Taken over from Hydra (the owner, 2026-11-12, relayed by Hydra: "Hand all responsibilities
   other than the architecture investigation to Sandpiper").** This seat now holds:
-  - Todo 6 of the reunify plan as merged in #405: its execution after the owner merges
-    oaknational#1023, and any edit to it.
-  - After that merge, a read of
+  - A read of
     `https://sonarcloud.io/api/ce/analysis_status?component=oaknational_oak-open-curriculum-ecosystem`
     to confirm the file-encoding warning has gone from Oak's project.
   - The S4036 record: the substitute lint rule, the reopen condition in the disposition
     policy's second exception, and the rule's known gap above.
   - The binary globs in `sonar.exclusions` (#400). They rest on the policy sentence "a product
     image or font is an asset, not code"; if the owner disagrees, the globs narrow.
-  - The `upstream` remote observation recorded earlier in this thread.
   Hydra kept only the SonarCloud "Architecture analysis executed with errors" investigation,
   finished it and closed on 2026-11-15.
 - **Docs-only definition (the owner, 2026-11-12, verbatim):** "docs only can be if the PR only
@@ -823,14 +484,9 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   tool's records class (`agent-tools/src/merge-bot/change-class.ts`) is wider: it also takes
   `linkedin/` and seven root files.
 
-## Lane state (2026-11-12 ~12:3xZ, #1023 green on every check; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-12 ~12:3xZ; Sandpiper guards Wind, 690653)
 
-- **oaknational#1023 passes every check.** At `2e577c299` on Oak the SonarCloud gate reads OK
-  (code-smell severity 5, one INFO issue left: `typescript:S1135` on
-  `packages/core/oak-eslint/src/configs/strict.ts:17`), and CodeQL, `run-quality-gates` and
-  Vercel pass. The plan's second owner gate is cleared and removed. What remains is the owner's:
-  the Turborepo CLI OIDC policy on Vercel, the end of the exploratory status, and the merge.
-- **Landed on `engraph` since the last section.** #402 at `2e577c299` (the token list keeps list
+- **Landed since the last section.** #402 at `2e577c299` (the token list keeps list
   semantics in WebKit without an explicit role; it also carried Hydra's closeout records) and
   #407 at `9301a148e` (a docs-only pull request skips `browser-tests`). Both by the door;
   branches, worktrees and claims closed.
@@ -838,54 +494,21 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   every changed path a Markdown file under `.agent` or the root `docs` folder. On #407's own
   run it read "docs_only=false: 7 changed paths" and every gate ran. The pull request that
   carries this section is the first docs-only one after it.
-- **`reunify-oce-forks` must equal `engraph`'s tip when the owner merges.** After that merge
-  `engraph` is retired (todo 6), so a commit on `engraph` that is not on the branch would not
-  reach Oak. Fast-forward and push the branch after every landing on `engraph`, and check the
-  two tips are equal when reporting ready.
-- **Next, in order.**
-  1. Fast-forward `reunify-oce-forks` after each `engraph` landing.
-  2. Report #1023 ready once the owner ends the exploratory status. The owner alone executes
-     that merge.
-  3. After it: the release watch (todo 5), todo 6, and the file-encoding warning read on Oak's
-     SonarCloud project.
-- **Claims.** `a811ef22-6735-4306-bf57-4f29adaac9b7` holds `reunify-oce-forks`.
 - **Since that section (2026-11-12 ~13:0xZ).** #408 landed at `0c197db22` by the door as a
   records-class change, and it proved the docs-only skip live: `change-scope` read
   "docs_only=true: all 2 changed paths", `browser-tests` was skipped and `run-quality-gates`
-  passed. `reunify-oce-forks` was pushed to Oak at the same commit, and every check on
-  oaknational#1023 passes there, the SonarCloud gate included.
-- **The owner, 2026-11-12, verbatim:** "PR 397 will merge before we merge back to Oak". #397 is
-  the owner's own research pull request. After it lands, fast-forward and push
-  `reunify-oce-forks` again before reporting ready.
+  passed.
 - **The owner, 2026-11-12, verbatim:** "VoiceOver checks for web apps are an ambition, not a
   requirement, and currently that work is not scheduled." ADR-213's third owner gate and the
   wrapped-widget accessibility checklist carry it.
 - **Landed since (2026-11-12 to 2026-11-13).** #409 at `aa3d39f32` by the door (the
   screen-reader ruling, with the five other sentences that made it a ship condition
-  reconciled). The owner's #397 at `de0fba6fd`, then #410, #411 and #412, to `1caf7ca30`. The
-  order the owner set is met: #397 is on `engraph` before the merge to Oak.
-- **Fork-only values.** At the owner's request (relayed by Hydra, 2026-11-13) the plan now lists
-  the values that must not reach Oak. Two uncommitted edits in the primary checkout carry the
-  fork's SonarCloud organisation and project; neither is committed on any branch. Never stage
-  them. The SonarQube plugin entry beside them is not a fork value and has its own pull request,
-  #415.
-- **The owner, 2026-11-13, verbatim:** "wait for 413". #413 landed at `167ea3376`; the sync to
-  Oak follows it.
-- **Landed 2026-11-13.** #414 at `b99280e94` (the fork-only values list in the reunification
-  plan). #417 at `6e6066dec`: the fork's programme notice and fork wording left the README, the
-  vision, the contributing page and four other pages. The reunification plan carries two ready
-  checks, both run against `reunify-oce-forks` when reporting ready.
-- **The sync to Oak waits on three things** (the owner, 2026-11-13: "I will tell you when the
-  other PRs are finished and the reunification PR can be updated"): the owner's word; Hydra's
-  line that the Sonar architecture investigation, its fix and the logger config tidy are
-  complete, with the pull request numbers; and those pull requests on `engraph`. #406 is closed,
-  never merged.
+  reconciled). The owner's #397 at `de0fba6fd`, then #410, #411 and #412, to `1caf7ca30`.
 - **A second lane opened at the owner's word, 2026-11-13.** The public pages: the strategic node
   `public-explanatory-system` and the delivery node `public-pages-to-standard`. Its todo 2 waits
-  on the owner's read of the rendered branch. After the owner's merge its pull requests go to Oak's repository
-  as Oak's bot.
-- **Answered by the owner, 2026-11-15.** No decision record names Engraph as a party; ADR-233's
-  scope is "This repository." The seven README answers are in the delivery node
+  on the owner's read of the rendered branch. Its pull requests go to Oak's repository as Oak's
+  bot.
+- **Answered by the owner, 2026-11-15.** ADR-233's scope is "This repository." The seven README answers are in the delivery node
   `public-pages-to-standard`. The owner chose Oak's seven-plugin block for `.claude/settings.json`; #424 restores it.
 
 ## Hydra's closeout of 2026-11-15
@@ -927,12 +550,10 @@ probe pull request #406 without merging, and holds no claim, branch or worktree.
 - **Plugin skill load is still unreduced.** The `skillOverrides` block was meant to hide skills
   and hid none. No setting hides one plugin skill; Claude Code's page says to manage them through
   `/plugin`. Nobody owns a replacement.
-- **A local branch `chore/sonar-findings-to-zero`** sits in the primary checkout, far behind
-  `engraph`. This seat did not create it in this stretch and did not examine it.
+- **A local branch `chore/sonar-findings-to-zero`** sits in the primary checkout. This seat did not create it in this stretch and did not examine it.
 - **A statement corrected.** #424's thread and #425's body say all seventeen `skillOverrides`
   entries name Sentry or Vercel plugin skills. Four are verified as Vercel plugin skills; the
   thirteen Sentry names exist nowhere on the machine and the plugin was inferred from the names.
-  The reunify plan's note carries the corrected sentence.
 
 ### The Sonar bug report draft, for the owner to file
 
@@ -1001,27 +622,18 @@ The file's graph loads, or the warning names the file. Under automatic analysis 
 
 The affected files' dependencies are missing from the architecture graph. No rule, measure or quality-gate result is affected.
 
-## Lane state (2026-11-16, #1023 ready and compared against production; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-16, compared against production; Sandpiper guards Wind, 690653)
 
-- oaknational#1023 carries the fork's default branch through the README pull request (#428) and
-  the consistency report. All checks passed on `e9abb2a83`; the pull request is a draft. Only the
-  owner merges it (the owner's word of 2026-11-11); seats prepare and report ready.
-- Landed since the last lane state: #423 (no ADR names the fork), #424 and #425 (Oak's seven
+- Landed since the last lane state: #423, #424 and #425 (Oak's seven
   plugins restored, `skillOverrides` removed), #426 and #427 (Hydra's retrospective and closeout
   records), #428 (the README as a repository README; attribution names no individuals).
-- Owner rulings in this window: no ADR names the fork; requests to the owner go through question
+- Owner rulings in this window: requests to the owner go through question
   prompts, not the output stream; a repository README says what the repository holds and does not
   describe Oak; `mcpjam` is a CLI tool and the latest version is used; for the comparison,
   "Our interest is consistency rather than correctness, however any issues on the prod server
   must be noted."
-- The comparison of production against the branch preview is in
-  [the consistency report](../../../reports/reunification-production-preview-consistency-2026-11-16.md):
-  no unexplained difference; five production notes. The pull request's description summarises it.
 - A project `.mcp.json` entry at the plugin's address suppresses the plugin's own server: Claude
   Code matches duplicate servers by endpoint.
-- After the owner's merge: the release watch, the fork back to a mirror (todo 6 of
-  `reunify-oce-forks.plan.md`), and a read of Oak's SonarCloud analysis for the file-encoding
-  warning. The public-pages lane's remaining steps then go to Oak's repository as Oak's bot.
 - Observed and not acted on: individuals are still named in `LICENCE-DATA.md`, the demos' READMEs
   and `CHANGELOG.md`; the setup guide gives the Playwright install only on the Windows path and
   names `.mcp.json` where `.mcp.json.example` is the tracked file; the repository pins
@@ -1029,74 +641,35 @@ The affected files' dependencies are missing from the architecture graph. No rul
 
 ### Update 2026-11-16 ~13:35Z (Sandpiper guards Wind, 690653)
 
-- oaknational#1023 is retitled "Reunify the OCE forks: merge the fork's default branch into
-  main" and marked ready for review at the owner's word; its description summarises the
-  consistency report. The merge stays the owner's alone.
-- The owner corrected the upgrade note on #1023 (2026-11-16), and the note now carries only the
-  first point:
-  1. A bot identity for the merge tool is optional. The default git identity is the default; a
-     bot identity is strongly preferred and not required.
-  2. CI on GitHub uses the Vercel Turbo cache consistently. The earlier lane states' request for
-     a Turborepo CLI OIDC policy is withdrawn; a local check without the token runs uncached, and
-     that is each developer's choice.
-  3. The SonarCloud S4036 criterion is configuration held in another system and needs no mention
-     on the pull request.
-- The owner confirmed that Oak's Cloudflare rewrites response headers for production, and
-  accepted that the branch's sign-in code has not run against the production identity provider.
+- The owner confirmed that Oak's Cloudflare rewrites response headers for production.
 - The five faults seen on production are kept in
   [the production snagging list](../../../../docs/operations/mcp-server-production-snagging.md).
 
-## Lane state (2026-11-19, #1023 merged, the checkout an Oak checkout; Sandpiper guards Wind, 690653)
+## Lane state (2026-11-19; Sandpiper guards Wind, 690653)
 
 This state supersedes the 2026-11-16 state where they differ. Its timeline was rebuilt on
-2026-11-19 from GitHub and the session transcript; the full causal account is in
-[the retrospective](../../../reports/agentic-engineering/why-the-reunification-took-fifteen-days-and-repeated-two-written-lessons-2026-11-19.md).
+2026-11-19 from GitHub and the session transcript.
 
 ### What landed
 
-- **oaknational#1023 merged** on 2026-11-18 at 13:07:12Z as `dae303661`, by the GitHub account
-  of another code owner, 21 seconds after that account's approval. The standing word was that the owner
-  alone executes this merge; no record says how the merge by another account came about, and
-  the owner did not raise it. The merge's tree equals the fork tip's (`fc45609c8`).
-- Before it, on the fork: 430 (the production snagging list, `6a99eb399`) and 431 (the
-  gitleaks install advice, `fc45609c8`), each pushed on to `reunify-oce-forks`.
-- After it, on Oak, as Oak's bot, one concern each: 1026 (`c18317eac`, a default `case` and a
+- On Oak, as Oak's bot, one concern each: 1026 (`c18317eac`, a default `case` and a
   direct re-export), 1027 (`98084eb9a`, the resolved snagging entry and the Figma plugin line),
   1028 (`81917a322`, the skills review of 2026-11-16, another seat's commit), 1029
   (`8ca6e1881`, the three remaining minor Sonar findings).
 - Releases v1.187.0 to v1.187.3. SonarCloud's gate on Oak's `main` reads OK with no open
   finding at `8ca6e1881` (read through the public API on 2026-11-18).
 
-### The fork, as it stands
-
-- The fork's default branch is `main`, fast-forwarded by the mirror workflow. The variable
-  `UPSTREAM_CARRIER_ENABLED` is `false`; the carrier workflow itself is still active and its
-  runs conclude skipped.
-- The ruleset "integration branches" now targets `refs/heads/engraph` only. The `engraph`
-  branch and both rulesets still exist.
-- Todo 6 of `reunify-oce-forks.plan.md` has steps 5 and 6 left: delete that ruleset and then
-  `engraph`; one Oak pull request dropping `engraph` from the triggers in `ci.yml`, `codeql.yml`
-  and `dependency-review.yml`. Each waits on the owner's word.
-- A push to the fork's `main` from the owner's account on 2026-11-18 at 15:15Z started a
-  Release run there, which failed at "Generate release token". The mirror workflow's own pushes
-  start only the code-quality run.
-
 ### This checkout, since 2026-11-18
 
-- `origin` is Oak; `engraph-fork` is the fork; there is no `upstream`. The default branch is
+- `origin` is Oak; there is no `upstream`. The default branch is
   `main`. Commits are made as Oak's bot, and the untracked `.github/merge-bot.json` names it.
 - The operator profile's repository scope carries these bindings in a dated section that the
-  owner has not yet ratified; the rest of that file still describes the fork line.
+  owner has not yet ratified.
 
 ### Owner rulings in this window
 
 - 2026-11-16: "We are now waiting for feedback. Please subscribe to the PR"; "it may take
   several days. Do not bother to re-arm between 5pm and 9am London time".
-- 2026-11-18: "stop the carrier, make sure Engraph main is up to date, merge, make sure the
-  engraph branch is an ancester of the main branch, make the main branch the default branch,
-  change the local remotes to be origin oak engraph engraph and no upstream."
-- 2026-11-18: "Oak is now the default origin, and this checkout is once more an Oak OCE
-  checkout"; then "rename the engraph remote to engraph-fork" and "the Oak hold is lifted".
 - 2026-11-18: "From now on, we keep the PRs well defined, bounded and tight ... we want other
   agents and humans to be able to review them accurately with the least amount of effort.
   Small, focussed, _bounded_". On the merge tool's work-in-progress limit: "Count only my own".
@@ -1134,7 +707,6 @@ inside a rule name).
 
 ### Still open
 
-- The fork's last two steps, above.
 - The type debt marked in 1029: the response descriptor map is `Record<string, unknown>`; the
   generator holds the value as a schema object and two readers return `unknown` with no caller
   found. Parked at the owner's word.
@@ -1145,9 +717,7 @@ inside a rule name).
   Todo 3 needs splitting to fit the bounded rule.
 - The merge tool's work-in-progress limit counts every open pull request in the repository;
   on Oak a seat passes a limit just above the open count until the tool counts the caller's own.
-- The operator profile's SonarCloud entry and the Sonar tool server's sign-in still name the
-  fork's organisation; Oak's project was reached through `sonar api` under
-  `sonar auth org oaknational`.
+- Oak's SonarCloud project was reached through `sonar api` under `sonar auth org oaknational`.
 - Carried from the 2026-11-16 state and still unacted on: individuals named in
   `LICENCE-DATA.md`, the demos' READMEs and `CHANGELOG.md`; the pinned `@mcpjam/cli`.
 
@@ -1192,9 +762,6 @@ inside a rule name).
   `anchor-command-guards-to-their-invocation`. The cause is the guard's default token-subsequence
   match across the whole command line; the forced-push misfire has the same cause and is in the
   node.
-- **The fork: "leave the engraph branch on the engraph fork, but do remove engraph workflow
-  triggers from Oak".** The fork's `engraph` branch and its ruleset stay. The triggers are in
-  `ci.yml`, `codeql.yml` and `dependency-review.yml`.
 - **The review bots.** "It's fine that the claude bot is out of credit, use Copilot, but only
   invoke where useful".
 - **The operator profile's bindings section** is ratified by the owner (2026-11-20).
@@ -1237,11 +804,6 @@ inside a rule name).
   follows the same rule. The guard fix and the merge-tool change are two pull requests.
   `--expect none` and `--unavailable` are removed with `--expect <login>`. All four are in the
   plan node.
-- **Three seats, three repositories, 2026-11-20.** Ingot binds Patina (194219) works in Castr
-  and Blazar binds Gloom (259a47) in the knowledge library; both sessions have OCE's primary
-  checkout as their working directory and read there without writing. The owner's word: the
-  seats may coordinate by direct message or on OCE's comms stream. This seat's team-start
-  event is 5d8788df.
 - **Landed later still on 2026-11-20.** oaknational#1040 (the plan's two extra owner answers
   and the day's records).
 - **The owner on instance state, 2026-11-20.** "this is a repo, it will be cloned, forked,
@@ -1283,8 +845,7 @@ inside a rule name).
   6. Cleanup delivery, 2026-11-21, five pull requests merged: oaknational#1045 (package
      manifests name the organisation only, the owner's answer by question prompt), #1046
      (invented identities in `agent-tools` tests), #1047 (nineteen rules) and #1048 (seven
-     skills and the testing directive) without the sibling estate (the owner's answer:
-     remove the passages), and #1049 (nine reviewer templates trued to this repository,
+     skills and the testing directive), and #1049 (nine reviewer templates trued to this repository,
      `0f578a8c2`). The plan holds the re-count and what #1049 found.
      Then oaknational#1050 (the day's records), #1051 (the recorded harvests under
      `agent-tools/tests/pr-tally`; `agent-tools` now holds no occurrence) and #1052 (role
@@ -1356,11 +917,9 @@ inside a rule name).
      `pnpm --filter @oaknational/agent-tools validate-no-code-owner-names --report`. The
      replacements used so far: an account as a mention becomes "the owner" or "a code
      owner"; a branch prefixed with an account takes `<owner>/` when inside a code span
-     (outside a code span that placeholder is read as markup, so reword); the sibling estate
-     named by a personal site or its abbreviation becomes "the sibling estate"; a mail
-     address becomes a role phrase. Nothing else in a record changes. The abbreviation of
-     the sibling's name and personal mail domains are not found by the validator; a local
-     list adds them.
+     (outside a code span that placeholder is read as markup, so reword); a mail address
+     becomes a role phrase. Nothing else in a record changes. Personal mail domains are not
+     found by the validator; a local list adds them.
   2. The reviewer templates still to read (`onboarding-expert`, `subagent-architect`,
      `test-expert` and the smaller ones the 2026-10-04 commit touched) and the three review
      observations the plan lists.
@@ -1391,7 +950,7 @@ inside a rule name).
   Owner rulings that were held only in that private memory, each with its date, copied so a
   new account has them. Where a rule or skill already says the same, the rule governs:
 
-  - 2026-10-02: history shared with the fork is kept by merging; `main` is never rebased
+  - 2026-10-02: history is kept by merging; `main` is never rebased
     onto, nor a branch onto `main`.
   - 2026-10-03: a script used twice becomes a standard tool in `agent-tools`, sized as its
     own work, never extended in place.
@@ -1400,8 +959,6 @@ inside a rule name).
     the owner on the reviewer's say.
   - 2026-10-17: a clean and green pull request merges by the merge tool; "merge at your
     word" is never written.
-  - 2026-10-17: where decision-record numbers clash, this repository's numbering wins and
-    the fork renumbers.
   - 2026-11-01: standing practice in code is cited from `principles.md`; quoting the owner
     there frames the ordinary as a special case.
   - 2026-11-02: no ledger of justifications per change. The change carries what, the commit
@@ -1416,9 +973,6 @@ inside a rule name).
   - 2026-11-08: a side agent's notes are checked first-hand, claim by claim, and their
     framing tested against the owner's intent, before anything is done on them; their labels
     are not repeated.
-  - 2026-11-09: the fork may be named on Oak surfaces, lifting a prohibition of 2026-09-02.
-    The split of credentials between the two is unchanged.
-  - 2026-11-11: the reunification merge was the owner's alone to make. It is made.
   - 2026-11-12: a pull request is never held on a screen-reader check by the owner; a
     documentation-only pull request needs no browser tests.
   - 2026-11-13: plugins from the official marketplace are not security-reviewed or pinned;
@@ -1428,8 +982,7 @@ inside a rule name).
   - 2026-11-16: a paid account for the MCP inspection tool is available after login; its
     account address is never written to any tracked file, commit or report; use its latest
     version.
-  - 2026-11-18: this checkout's `origin` is Oak's repository and the fork is a second
-    remote; older wording that reads the other way is historical.
+  - 2026-11-18: this checkout's `origin` is Oak's repository.
   - 2026-11-18: pull requests to Oak are small and bounded, one concern each; the work-in-
     progress limit counts only this seat's own.
   - 2026-11-19: before making an instruction general, state its precondition and its
@@ -1465,8 +1018,7 @@ inside a rule name).
 - **Nothing in the cleanup blocks feature work.** The remaining names work is records only.
   It lands as three record pull requests (the agentic-engineering reports, the other reports,
   then plans, research, two decision records and the changelog) and one change wiring the
-  validator into `repo-validators:check`. The abbreviation of the sibling's site is none of an
-  account, a domain or an address, so it is outside the plan and stays.
+  validator into `repo-validators:check`.
 - **Agent work reads as agent work.** The owner, 2026-11-22: the author field on commits (the
   owner's name, the bot as committer) is fine, and it must be clear that each pull request is
   "opened, worked on, and closed by an agent", so that colleagues never read commit times as
@@ -2255,7 +1807,7 @@ ONLY for items opened by my bots, not on any checkout that happens to use the me
 other people use this repo and its tools, and the jimbot label is just for my bots". The
 design this seat chose: a field in the per-checkout, untracked `.github/merge-bot.json`
 naming the labels this clone's bot puts on a pull request it opens; the tracked template
-carries none. Not yet built. 1073 was labelled; the Castr seat was told about 1082.
+carries none. Not yet built. 1073 was labelled.
 
 **Remaining, in order.** The label change (A); then items 5 to 11 of the list above
 unchanged (`@hono/node-server` floor first, class C).
@@ -2294,8 +1846,7 @@ is a boundary record, not a retirement.
   to: cookies are off at the SDK, so not even cookie names show in Sentry.
 
 **Merged since the block above.** 1083 (`prettier`), 1084 (`typescript-eslint`), 1082 (a
-record on excluded upstream paths, taken over from the Castr seat at the owner's word and
-finished), 1085 (the automatic label), 1086 (Hono adapter floor), 1087 (`express` 5.3.0).
+record on excluded upstream paths), 1085 (the automatic label), 1086 (Hono adapter floor), 1087 (`express` 5.3.0).
 `pnpm audit` on `main` then read four findings: `zod`, `glob`, `minimatch`, `katex`.
 
 **Merged after those, before the compaction completed.**
@@ -2355,8 +1906,6 @@ recommendation; the report named below has it.
 - Cookie values were stored in Sentry before 1081: spans carrying a `__client_uat`
   attribute exist (184 in preview, 40 in production over 90 days). No stored value was
   read. Whether to inspect or scrub is undecided.
-- This checkout's Sonar tooling resolves to the fork's project, both the local command's
-  link and the Sonar connector.
 - The reviewer account named `claude` posts "review skipped, no extra usage" on every pull
   request.
 - Dependabot will open action pull requests again; stopping that is a change to its
@@ -2580,9 +2129,8 @@ State of the five, same day:
   the config: it waits for the merge, for the primary checkout and both worktrees to be on
   the new build, and for the owner to name the logins. The open count reported as zero
   earlier is re-read against that list when it is stated.
-- Proposal 5 is done. The cause was the untracked `.sonarlint/connectedMode.json` of the
-  primary checkout, which still named the fork's organisation and project. It now names
-  `oaknational` and `oaknational_oak-open-curriculum-ecosystem`. The Sonar command was
+- Proposal 5 is done. The untracked `.sonarlint/connectedMode.json` of the primary checkout
+  names `oaknational` and `oaknational_oak-open-curriculum-ecosystem`. The Sonar command was
   already signed in to that organisation and reads the project. The Sonar connector
   failed to connect in this session, so what it resolves to is not checked.
 - Proposals 2, 3 and 4 follow 1095, one pull request at a time: the waiting line first,
@@ -2887,7 +2435,7 @@ true: 1091 merged on 2026-11-24 at 10:36Z, and the live coordination branch is
 `coordination/2026-11-24-a1ba48`, draft 1103.
 
 **The Director handoff's state section is emptied.** The blocks it held, the newest of
-2026-11-04, are byte-identical in
+2026-11-04, are in
 `archive/director-handoff-current-handoff-state-2026-11-24.md`. The Director Brief stays.
 The seat read "empty the director handoff" as the state section, since the file's own
 disposition line keeps the Brief; the owner was told and did not correct it.
@@ -2912,8 +2460,8 @@ explicitly abandoned branches and worktrees should be deleted". Each tip, for re
   `agent/persistent-reflex-layer-report` (both at `f0de159eb`), and
   the next-steps note branch of 2026-08-04 (pull request 765) at `5f7d656b2`.
 - Locally: the `deps-currency` worktree removed without force (its ignored files were
-  build output, fetched assets and a `.env.local` identical to the primary's); the local
-  branches `engraph` and the knip lane's, both merged.
+  build output, fetched assets and a `.env.local` identical to the primary's); the knip
+  lane's local branch, merged.
 - Left: `claude/objective-nightingale-b4ba25`, merged, a colleague's.
 
 **Two faults of this seat, both told to the owner.**
@@ -2948,9 +2496,7 @@ push that deletes a ref and sends commits is refused under the new rule
 the lane met on the way:
 
 - The family-conformance leg refused the first push: `.husky/pre-push` must be the same
-  bytes as `.agent/family/typescript/hooks/pre-push`. The owner, asked nothing, said of
-  the fork the same hour: "the Engraph fork is reduced to a simple mirror of the Oak fork,
-  it does not require any consideration". So this repository is the whole family.
+  bytes as `.agent/family/typescript/hooks/pre-push`. This repository is the whole family.
 - Copilot's one finding was upheld: husky runs the hook under `sh -e`, so a status read
   from `$?` on the line after a failing step is never reached. Each status in the hook,
   the secret scan's and the cost gate's included, is now caught with an or-list.
@@ -3018,15 +2564,8 @@ deleted only after the owner names it abandoned, and how is settled with the own
 **Correction: the Attendant lane's step 2 does not have a ready entry point.** This seat
 said three times on 2026-11-24 that it did, having checked that the opener exists
 (`.agent/research/agentic-engineering/attendant-mechanism-step.prompt.md`, written
-2026-11-12). Step 2 of the opener's numbered list predates the reunification of 2026-11-18
-and the push ruling of 2026-11-22. As written:
-
-> Work on this session's designated branch from the tip of origin/engraph, commit the
-> registration, push, and open a draft pull request against engraph using the repository's
-> template. GitHub writes go out under my account: mark them as agent-authored, and never
-> submit a review.
-
-What the same step says under today's state, for the owner to accept or reword, since the
+2026-11-12). Step 2 of the opener's numbered list does not match the push ruling of
+2026-11-22. What the same step says under today's state, for the owner to accept or reword, since the
 opener is the owner's message:
 
 > Work in a lane worktree on a branch cut from the tip of origin/main, commit the
@@ -3034,12 +2573,8 @@ opener is the owner's message:
 > merge-bot pull-request open, using the repository's template. GitHub writes go out as
 > Oak's bot, and the description says an agent wrote and opened it. Never submit a review.
 
-The lane's thread record says the old thing in one line ("A new session works on its own
-designated branch from `engraph`"). Neither file is changed by this wrap: both are work
-products on `main`, and a change to them is a lane's. Two more live files carry one
-forward instruction each that names `origin/engraph`: `cloud-environment.md` (the range of
-a first push) and the plan `write-list-residue-and-notebook-close` (its slice 2w). The
-other matches for that ref under `.agent` and `docs` are history.
+The opener and the lane's thread record are work products on `main`, and a change to them
+is a lane's.
 
 **Read on 2026-11-28, each first-hand.**
 

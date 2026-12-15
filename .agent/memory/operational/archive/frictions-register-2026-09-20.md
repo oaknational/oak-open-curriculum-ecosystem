@@ -1198,12 +1198,7 @@ below is a cross-reference index, not a second source of truth.
   (§Reality Reconciliation); generator + validator.
 - **Status**: recorded — review deferred to a later session (owner direction
   2026-06-14). Gap ledger lives in the owning plan's §Reality Reconciliation.
-  Partially addressed 2026-09-09 on the Oak line (MCP-706, ADR-125 amendment of
-  2026-09-09), carried in at the 1.185.0 sync of 2026-09-17: the spec-portable
-  fields `license`, `compatibility`, `metadata` and `allowed-tools` pass through,
-  quoted, to both adapter surfaces, and a malformed spec field refuses the
-  canonical; the prefix applies to every canonical, so `metadata.owned` (quoted
-  `"true"`) is declared metadata rather than the trigger. Still open from the
+  Still open from the
   2026-06-14 observation: the owned/ingested consistency check and `claude-*`
   hoisting.
 - **Owner direction status**: standing (agent-observed tooling friction is
@@ -1716,9 +1711,6 @@ below is a cross-reference index, not a second source of truth.
 
 ### F-64 — Editing an append-only channel file with the Edit tool re-emits the whole channel to watchers
 
-- **Source**: napkin 2026-06-16 (Snapper binds Coral closeout); routed here at the
-  graduation drain (Skunk hunts Crescent, 2026-06-16) — the sibling of the
-  markdownlint MD004 friction (F-39) the same closeout routed.
 - **Surface**: ArcAngel / `.agent/collaboration/rapid-comms/` append-only channel
   files, written with the Edit tool; `tail -F` channel watchers.
 - **Observed**: appending to an append-only channel file via the Edit tool rewrites
@@ -1995,7 +1987,6 @@ below is a cross-reference index, not a second source of truth.
 - **Diagnosis (bug, not interpretation)**: the count of 0 is "correct" for zero *conforming* entries — the validator computes correctly, but the input does not conform and the non-conformance is silent. The only interpretive call ("which format is canonical?") is settled by the regex (inline `` `[…]` ``); the header is simply wrong, and making the validator count fenced blocks instead would reintroduce the schema-example miscount the fence-strip exists to prevent.
 - **Cure** (two parts): (1) **data/doc** — reformat the live entries to the canonical inline `` `[captured: … | status: …]` `` and fix the header instruction; this alone makes the count correct. (2) **TDD validator hardening** (the recurrence-proof, architecturally-right cure per `verify-gate-fails-on-known-bad` + metacognition §Cure-Shape): add malformed-detection for an entry-shaped block (carries `captured:` … `| status:`) that is fenced or otherwise not in canonical form — RED (a fenced entry yields no finding today) → GREEN (it yields a `malformed` finding), mirroring `LEGACY_BLOCK_MARKER`. Converts the silent false-green into a loud conformance failure.
 - **Target surface**: `agent-tools/src/practice-fitness/item-count.ts` (the malformed-detector); `.agent/memory/operational/pending-graduations.md` header + entry format; the `pending-graduations-schema-and-count-fitness` plan.
-- **Status**: ADDRESSED (2026-06-22) — `validateRegisterItems` now flags an entry-shaped block lacking the canonical `[…]` wrapper as `malformed` (commit `f056285fb`, TDD), so the silent miscount is a loud `⚠ non-conformant entries` report line; the two live register entries were reformatted to canonical wrapped-inline form, and the count now reads 2 (soft) — the true decision-debt — instead of a false 0. The recurrence-proof cure (the detector) and the data fix both landed.
 - **Owner direction status**: unsolicited (surfaced by the loss-scan; record-all-frictions standing).
 
 ### F-85 — `claims` commands need an explicit `--active` and do not resolve the coordination home (fragment from worktrees)
@@ -2006,7 +1997,7 @@ below is a cross-reference index, not a second source of truth.
 - **Expected**: claims resolve the same shared primary home as comms with no per-call ceremony, so a worktree-isolated agent's claims are visible to the team by default.
 - **Candidate cure**: wire `resolveCoordinationHome(cwd)` as the `--active` default (with `--repo-root`/`--active` as the explicit escape hatch), mirroring `cli-comms-send.ts` / `cli-comms-validate.ts`.
 - **Target surface**: `agent-tools/src/collaboration-state/cli-claim-commands.ts` (+ option defaulting)
-- **Status**: ADDRESSED 2026-06-28 (PR #274 `feat(agent-tools): claims active-path defaults to coordination home`, squash-merged `c4d2b6902`). New `claim-active-path.ts` (`resolveActivePath` / `withActiveDefault` / `withResolvedActive`) wraps all 11 `claims` handlers so `--active` defaults to the coordination home (resolved via `git worktree list`), with a `--repo-root` escape hatch — cures the F-41-class claim fragmentation from worktrees. code-expert + test-expert approved first-hand; full agent-tools suite 1590 green. Also CLOSES F-72 (`active-agents` covered by the same wrapper). **NARROW** — the sibling `--closed` registry default (`claims close` / `archive-stale` / `active-agents`) is the same F-41 class, captured as **F-108** and ADDRESSED 2026-06-28 (PR #285, merge commit `7d8a1db3a`; feature `64858e4f4` "default --closed to coordination home for claims close/archive-stale").
+- **Status**: ADDRESSED 2026-06-28 (PR #274 `feat(agent-tools): claims active-path defaults to coordination home`, squash-merged `c4d2b6902`). New `claim-active-path.ts` (`resolveActivePath` / `withActiveDefault` / `withResolvedActive`) wraps all 11 `claims` handlers so `--active` defaults to the coordination home (resolved via `git worktree list`), with a `--repo-root` escape hatch — cures the F-41-class claim fragmentation from worktrees. code-expert + test-expert approved first-hand; full agent-tools suite 1590 green. Also CLOSES F-72 (`active-agents` covered by the same wrapper).
 - **Owner direction status**: standing (record-all-frictions, event `2dbd74f6`)
 
 ### F-86 — pnpm script wrapper echoes `$ …` command lines to stdout, unusable for a Monitor watcher
@@ -2106,7 +2097,6 @@ below is a cross-reference index, not a second source of truth.
 - **Surface**: `agent-tools/src/collaboration-state/cli-claim-commands.ts` (`claims open|close|list|heartbeat`); no `claims adopt` / `claims set-handoff` subcommand.
 - **Observed**: a PDR-063 mid-cycle handoff requires the outgoing Director to retain a claim for the successor and the successor to adopt it, but the CLI has no `claims adopt --claim-id <id>` (transfer ownership of an existing claim) and no `claims set-handoff --claim-id <id> --path <path>` (record the `handoff_record_path` on a claim). Worked instance 2026-06-25: reusing `--claim-id` on `claims open` to "transfer" a claim created a DUPLICATE active-claims row (two rows sharing one `claim_id`) rather than transferring ownership — recovery was to close all rows and open fresh (`f2a17e85` → `d8533d0d`). Hand-editing `active-claims.json` to set the handoff path or transfer ownership is unsafe in a busy multi-writer window.
 - **Expected**: an outgoing role-holder can hand a claim to a successor and set its handoff-record path through the CLI, without duplicate rows or hand-edits.
-- **Candidate cure**: add `claims adopt --claim-id <id>` (rewrites the holding agent identity on an existing row, no new row) and `claims set-handoff --claim-id <id> --path <path>` subcommands; the PDR-063 substrate is the sibling design (ADR-182).
 - **Target surface**: `agent-tools/src/collaboration-state/cli-claim-commands.ts`, `cli-specs.ts`; PDR-063 / ADR-182.
 - **Status**: fixed-2026-06-25-commit-e95fb9594 — `claims adopt` + `claims set-handoff` landed (PR #225); no duplicate-row workaround.
 - **Owner direction status**: standing (record-all-frictions, event `2dbd74f6`)
@@ -2190,7 +2180,6 @@ below is a cross-reference index, not a second source of truth.
 
 - **Source**: Alder tracks Topsoil, 2026-06-26 — creating `packages/core/safe-path` (the SSOT extraction of `assertPathWithinBase` for PR #242). Owner-directed need (2026-06-26).
 - **Surface**: new-workspace creation across the monorepo; per-workspace `package.json` / `tsconfig*.json` / `tsup.config.ts` / `vitest.config.ts` / `eslint.config.ts` / README / `src/index.ts`; `pnpm-workspace.yaml`; config-expert.
-- **Observed**: scaffolding `safe-path` was manual and error-prone — mirror a sibling's full config set, **register in the EXPLICIT `pnpm-workspace.yaml` list (NOT a glob — easy to miss; missed on the first `pnpm install`, owner had to prompt)**, wire `workspace:*` deps into consumers, confirm turbo auto-discovery, run config-expert to catch divergences. Separately, config shapes diverge across workspaces with no agreed per-category canon — the `default` export condition is split 11-omit / 7-have, and config-expert wrongly called adding it a "MUST" (it is not; some packages legitimately ship without it, e.g. `type-helpers`).
 - **Expected**: (a) a detailed workspace-creation skill, templated per workspace kind (core util / lib / sdk / app), that generates all config from the canonical sibling, registers in `pnpm-workspace.yaml`, wires deps, and verifies turbo + the config-expert patterns; (b) an agreed per-category config canon so new packages are consistent by construction and config-expert checks against the canon, not ad-hoc.
 - **Candidate cure**: author the workspace-creation skill (templates per kind); precede it with an analyse-categorise-and-standardise pass over every workspace (assign a category, diff each against a per-category canonical template, decide principled vs accidental divergence under strict + LTAE). The two pair: the categorisation defines the canon the skill instantiates.
 - **Target surface**: a new `.agent/skills/` workspace-creation skill + a config-categorisation analysis/plan; `pnpm-workspace.yaml`; per-category config templates.
@@ -2711,13 +2700,6 @@ below is a cross-reference index, not a second source of truth.
 - **Expected**: session instrumentation writes inside the project that owns the
   session, never into a directory the seat merely visited. A satellite repo's
   working tree is another repository's surface.
-- **Why it matters beyond tidiness**: the payload content is exactly the class
-  `no-machine-local-paths` exists to keep out of version control (absolute
-  `/Users/<name>/…` paths are PII by that rule's own reasoning), and the
-  estate's validator cannot see it — `validate-no-machine-local-paths` scans
-  THIS repository's tracked files, so a sibling repo's untracked working tree is
-  structurally outside its reach. One `git add -A` in the visitor commits
-  another session's telemetry to a different remote.
 - **Candidate cure**: make the path absolute at its source — resolve it from
   `CLAUDE_PROJECT_DIR` (already used by the shim two lines above) or from the
   `project_dir` the statusline payload itself carries, rather than leaving a
@@ -3120,8 +3102,7 @@ commit SHA and the closing plan reference.
   (no timeout kill) — worked same session; (b) structural: the commit-skill/queue workflow
   wraps the hook chain in a process-group kill guard (`setsid` + trap, or the F-101
   supervisor-pid pattern the comms watcher already uses) so an interrupted commit reaps its
-  tree; (c) the load-check-before-heavy-chain step from the cross-estate one-heavy-chain
-  agreement becomes a commit-skill preflight.
+  tree;
 - **Target surface**: `.agent/skills/change-custody/commit/SKILL-CANONICAL.md` + the commit-queue workflow's
   spawn path (`runInheritedProcess`).
 - **Status**: open.
@@ -3195,8 +3176,6 @@ commit SHA and the closing plan reference.
 
 ### F-135 — `comms inbox` rejects `--since`; the watcher rule's mandated gap sweep has no compliant tool shape (OWNER PRIORITY)
 
-- **Source**: owner directive 2026-07-08 (comms event d84ebf3a; relayed to the resonance
-  estate the same hour — the priority covers BOTH estates).
 - **Observed**: the comms-all-channels-watcher rule mandates a post-arm foreground sweep
   "covering the window from BEFORE session open" via an inbox-shaped read, but
   `comms inbox` rejects `--since` (exit 2). The compliant fallbacks are a full-history
@@ -3462,19 +3441,6 @@ commit SHA and the closing plan reference.
 - **Surface**: `agent-tools commit-queue -- commit` (the composite verify-staged →
   advisory-orchestrator → phase → verify-staged-again → `git commit` workflow) vs. a plain
   `bash .husky/pre-commit` or `git commit` invocation of the identical hook chain.
-- **Observed**: staging and committing a 32-file bundle (a dedicated-consolidation closeout) on
-  a shared primary checkout while a second, unidentified live session was actively renaming/
-  recreating one tracked file
-  (`.agent/reports/oak-reusable-curriculum-architecture/drafts/oak-reusable-curriculum-architecture-cross-estate-reflection.md`).
-  Six consecutive `commit-queue -- commit` attempts all crashed at the identical point: the
-  pre-commit hook's `validate-no-machine-local-paths` step ran `git ls-files -z`, got back a
-  path that was at that instant absent from disk, and `readFileSync` threw (the validator's
-  designed fail-loud behaviour on a tracked-but-unreadable file — not itself the defect).
-  Standalone re-runs of the same validator, seconds before and after each failure, consistently
-  passed clean. Running `bash .husky/pre-commit` directly (bypassing the commit-queue tool)
-  passed the FULL hook chain, twice, on the first try each time, including this exact
-  validator step. A subsequent plain `git commit -F <msgfile>` (same staged tree, same hooks)
-  also succeeded immediately.
 - **Expected**: if the underlying hook chain is equally likely to hit a genuine external race at
   any given moment, direct and tool-mediated invocations should fail at roughly comparable rates
   — six-for-six via one path against two-for-two clean via the other, on the same tree, in the
@@ -4058,19 +4024,6 @@ commit SHA and the closing plan reference.
 
 ### F-185 — `merge-bot merge` cannot read review-run liveness and degrades the verdict to SILENT-WAIT
 
-- **Observed**: 2026-09-02 (Finch calls Pinnacle, c91bd4, PR #908 on the
-  canonical line; conserved as received); reproduced 2026-09-06 (Juno seeks
-  Apogee, a693fb, PRs #59, #60 and #61 on this line). The review-run leg
-  reads `gh agent-task view … --json id,completedAt,pullRequestNumber,pullRequestUrl`
-  through the boundary parser in `agent-task-fields.ts`; when the view
-  returns `pullRequestNumber` and `pullRequestUrl` as null the parse fails
-  and the leg degrades to a typed `unavailable` (the verdict evidence
-  carries `review-run liveness unavailable: … expected number, received
-  null`), so WAITING-REVIEW-RUN-LIVE is unreachable. With the runs
-  unreadable the most-blocking leg reads SILENT-WAIT-RUNS-UNREADABLE for a
-  reviewer that was requested and SILENT-WAIT-NO-REVIEWER for one that was
-  not (the docs-only class requests none — the state these instances saw);
-  the tool polls neither, so the seat retries by hand.
 - **Expected**: the view parser tolerates null `pullRequestNumber` /
   `pullRequestUrl` (a run not yet bound to a pull request is a live run, not
   an unreadable surface), so a running reviewer reaches the wait-class
@@ -4078,18 +4031,13 @@ commit SHA and the closing plan reference.
   new hosting-service integration.
 - **Route**: agent-tooling backlog (pr-watch review-runs leg, consumed by
   merge-bot).
-- **Id note (2026-09-15)**: filed as F-166 on this line; renumbered to F-185 at the upstream
-  sync of `c67d33c`, where the upstream line's F-166 (the PDR-078 §4 re-arm trigger, above)
-  holds the number.
 
 ### F-167 — Copilot's automatic review does not bind a tip that is only a merge commit of the base
 
 - **Observed**: 2026-09-02 (Finch calls Pinnacle, c91bd4, PR #908; conserved
   as received, not reproduced). After a "merge base in, then land" push,
   Copilot posted no review on the merge-only tip, so the Copilot leg read
-  OWED until it was requested explicitly. The 2026-08-11 finding "Copilot
-  does not auto-re-review on push" is the sibling; this narrows it to
-  merge-only tips.
+  OWED until it was requested explicitly.
 - **Expected**: the landing chain's docs-only class (pr-lifecycle item 5)
   expects no Copilot leg by repository configuration; on other classes the
   expected set still comes from that configuration, so after an update
@@ -4340,12 +4288,6 @@ commit SHA and the closing plan reference.
   `build-system.md` §Caching carries the interim discipline (run the
   dedicated test directory before pushing an edited registry file).
 
-### F-187 — three identity and link-validator defects a transplant seat found, verified and never cured
-
-- **Observed**: reported 2026-09-12 by Cauldron herds Lustre (880ff9) from
-  the sibling estate's transplant, verified the same day by Nettle guards
-  Pistil (2de368), and re-verified at source on 2026-09-16 at the dedicated
-  consolidation, all three still present:
   1. `agent-tools/src/claude/session-identity-hook.ts` builds
      `additionalContext` (whose text says "PRACTICE_AGENT_SESSION_ID_CLAUDE is
      set in $CLAUDE_ENV_FILE") before the `envFile === undefined` early return,
@@ -4364,13 +4306,7 @@ commit SHA and the closing plan reference.
   the validator's sources.
 - **Route**: one small source lane, TDD per defect, reviewed by code-expert;
   it was routed on 2026-09-12 as "a small source lane after #136/#138" and no
-  seat took it. The same lane carries two more uncured rows of the transplant
-  findings register (estate-coordination thread record, §"2026-09-13 10:0xZ"),
-  both still present on 2026-09-17: T13, the bare `readFile` of
-  `docs/strategy/README.md` in `validate-plan-corpus.ts` (ENOENT instead of the
-  fail-closed message), and T21, the env-file line appended on every
-  SessionStart with no presence check (`session-identity-hook.ts` plans it,
-  `.claude/hooks/practice-session-identity.mjs` appends it).
+  seat took it.
 
 ### F-188 — no check refuses a drain tombstone left in a drainable buffer
 
@@ -4440,23 +4376,6 @@ commit SHA and the closing plan reference.
   scripts were read; a Practice repository whose hooks rely on `check` mutating needs its own
   look before the amendment lands. Falsifier: such a repository exists and the change breaks it
   silently.
-- **Route**: the owner ratifies or corrects the verdict; then the Core exchange amends PDR-008
-  (Rule 4 withdrawn, `check:ci` retired, the tables re-read), and a standardisation lane runs
-  in each Practice repository whose names differ, this one included.
-
-### F-190 — the client-side guards name `main` and `master`; this fork's default branch is `engraph`
-
-- **Observed**: 2026-09-17, truing #152's description. `.husky/refuse-commit-on-main.sh`
-  refuses a commit only on `main`, and `agent-tools/src/merge-bot/push-cli.ts`
-  (`DEFAULT_BRANCH_NAMES`) refuses a push to `main` and `master` by name. This fork's default branch is `engraph`, so neither refuses a
-  local commit or a bot push aimed at it. The remote covers the push: `engraph`'s branch rules
-  carry `pull_request`, `non_fast_forward`, `deletion`, `required_status_checks` and
-  `copilot_code_review` (read 2026-09-17).
-- **Expected**: the guards read the repository's default branch rather than a literal name, so
-  a local commit on the default branch is refused before it has to be undone.
-- **Route**: a small source lane (carried code, cure-worthy here under the peer-fork model):
-  the commit guard and the push command's `DEFAULT_BRANCH_NAMES` resolve the default branch from `origin/HEAD` or
-  configuration, with a unit test on each.
 
 ### F-191 — the context-usage instrument refuses this seat's model and is not named where the 30 % rule fires
 

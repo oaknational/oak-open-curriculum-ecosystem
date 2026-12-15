@@ -40,7 +40,7 @@ is dispositioned in the LANDED block. No audit, report drafting, review posting 
 outstanding — the bullets below are the first seat's pickup state at 2026-09-06, kept for
 history.
 
-- **Branch**: `review/pr66-tuition-collection`, cut from `origin/engraph` at SHA:341477368 in the
+- **Branch**: `review/pr66-tuition-collection`, cut from the default branch at SHA:341477368 in the
   sibling worktree `oak-open-curriculum-ecosystem-worktrees/review-pr66` (bot identity inherited,
   no worktree-scoped override; installed and built). Since RESUME 3 the branch tracks PR 66's
   head; the worktree stays for the successor.
@@ -54,7 +54,7 @@ history.
 - **Controlling plan**:
   [`public-service-ai-tuition-review.plan.md`](../../../../plans/delivery/public-service-ai-tuition-review.plan.md)
   (born sketch, authored at pickup). The machine-local session plan (revision 2, fleet-design
-  review verdicts attached) is the seat's working copy; the node is its repo twin.
+  review verdicts attached) is the seat's working copy; the node is its repo copy.
 - **Next safe step (superseded — see RESUME 4)**: at pickup this read "absorb the frame gate and
   the R1–R7 audit, run the tip checks, draft the report, post the review, open the lane PR"; every
   item is done and the lane PR shape was overturned by the owner (records on PR 66's branch).
@@ -81,7 +81,6 @@ history.
 Read this block first on resume; everything above it was true at pickup and is trued here.
 
 - **Landed and visible**: the first-pass review on PR 66 —
-  <https://github.com/EngraphCode/open-curriculum-ecosystem/pull/66#pullrequestreview-5126608127>
   (review 5126608127, `el-graphael[bot]`, COMMENT, 21:03:49Z, on head SHA:2db74f5bb). Eight
   typed findings; the R1–R7 mapping was promised as a second comment.
 - **On disk, uncommitted, on the lane branch in the worktree** (never handover-committed; the
@@ -102,13 +101,12 @@ Read this block first on resume; everything above it was true at pickup and is t
   the runner's own probes cover them, else unverified); the draft-audit leg and the critic; the
   full Cricket panel at the PR-open boundary; the lane PR (commit under the queue ceremony from
   the worktree with the bare `index/head` label and the worktree named in the intent; bot push
-  with a 600 s timeout; draft PR at first push; sync once onto `engraph`; settle; bot merge — the
+  with a 600 s timeout; draft PR at first push; sync once onto the default branch; settle; bot merge — the
   Director's routing of 21:05Z gives this lane the landing slot while the other seats are paused);
   the non-terminal wrap after landing.
 - **Owner packet** (recorded by the Director as one card for the morning, event chain
   7e41d68e → a3e500e2 → amended 20:56:49Z): the runner's cure and class ruling; the nine
-  `oaknational` repositories' visibility (all 157 permalinks unverified by construction after
-  the Director withdrew the by-construction inference on the fork's `parent: null` record); the
+  `oaknational` repositories' visibility (all 157 permalinks unverified by construction); the
   settled-direction word.
 - **Standing words absorbed this session**: permission requests route to the Director; standard
   tools over scripts; the deliverable on the PR comes before the ceremony around it.
@@ -156,14 +154,12 @@ Read after COMPACTION BOUNDARY 1; everything there stays true except where trued
 - **Posted this window**: the second review comment, 5126692305 (21:39:18Z, head SHA:2db74f5bb):
   the R1–R7 mapping (five accept, two partial, none refuted; R1 re-derived by the seat; R2 and R6
   narrower than published; R4's cure re-homed to the OCE-side record) and the retraction of the
-  first comment's finding 2: the 31 "dead" references use the fork's former name, which GitHub
-  redirects (`gh api repos/EngraphCode/oak-open-curriculum-ecosystem` → `full_name:
-  EngraphCode/open-curriculum-ecosystem`); the same former name occurs about sixty times on
-  `engraph` at the tip. Failure-mode event `ced01103` carries the diagnosis (liveness inferred
-  from a name mismatch, never probed).
+  first comment's finding 2: the 31 "dead" references use a former repository name, which GitHub
+  redirects. Failure-mode event `ced01103` carries the diagnosis (liveness inferred from a name
+  mismatch, never probed).
 - **Ultrareview**: the owner's `/ultrareview` refused the whole PR (21 files, 16,235 lines) and
   the command is owner-triggered only. The seat prepared local fixture branches for
-  `/code-review ultra` in the sibling worktree `pr66-ultra` (from `origin/engraph` at
+  `/code-review ultra` in the sibling worktree `pr66-ultra` (from the default branch at
   SHA:341477368, installed for the hooks). The repository's markdown-links validator refuses any
   subset of the prose: the fourteen markdown files are one link-closed component (relative-link
   census in the report's reproduction block), so an eight-file subset failed the pre-commit gate
@@ -192,18 +188,18 @@ Read after COMPACTION BOUNDARY 1; everything there stays true except where trued
   host was suspended from ~22:0xZ to 12:24Z; the watcher hit its hourly backstop at ~22:2xZ and was
   re-armed on resume (Monitor `bs3x0q39h`, asserted); the Director's ping of 22:47Z (event
   `52c3a92e`) is acked at this boundary. The estate rotated at 01:31Z: `coordination/2026-09-06-f1a142`
-  folded to `engraph` as SHA:dfe924927 (PR #69; this seat's napkin blocks rode the fold), successor
+  folded to the default branch as SHA:dfe924927 (PR #69; this seat's napkin blocks rode the fold), successor
   `coordination/2026-09-07-dfe924`.
 - **Cricket at the PR-open boundary**: four roles launched with one frame (normal stance) at
   ~21:5xZ; no return before the suspension and no transcript on disk; recorded UNDELIVERED × 4,
   the seats stopped at 12:2xZ; no substitute run (the owner's word finishes #68).
 - **Owner rulings** (~12:24Z, relayed by the Director: stream `4c19ff3c`, directed `e067247a`):
-  #68 is this seat's to finish (sync onto engraph, five Codex threads, land after #58); the runner
+  #68 is this seat's to finish (sync onto the default branch, five Codex threads, land after #58); the runner
   follows the standing policy (this lane's follow-on after PR 66 lands; no exemption class); all
   nine `oaknational` repositories are PUBLIC (Director's table, PR 66 comment 5570600664); the
   settled-direction word is still unanswered. The freeze block's loss scan is re-labelled
   recoverable-operational at the primary (Director residue from #69 round four).
-- **This window**: sync merge of `origin/engraph` into the lane (clean, no conflicts; the diff is
+- **This window**: sync merge of the default branch into the lane (clean, no conflicts; the diff is
   the five paths again); F1 and F3 re-trued to the rulings; the first node gate removed; the five
   Codex threads dispositioned on the node's review-dispositions table and answered on the PR;
   push; settle; bot merge after #58.
@@ -218,7 +214,7 @@ Read after COMPACTION BOUNDARY 1; everything there stays true except where trued
 - **The record is in PR 66.** The owner had retargeted #68 onto PR 66's branch (08:15Z) and said
   "I never wanted the review in a separate PR … you should have added your work to 66 in the
   first place". The lane merged PR 66's branch (one conflict, the reports index row, both rows
-  kept) and the post-#58 `engraph`, and pushed the head onto
+  kept) and the default branch after #58, and pushed the head onto
   `docs/public-service-ai-tuition-2026-09-06` as the bot (SHA:a36471a7d); GitHub marked #68
   MERGED at 12:39:35Z; the five Codex threads on #68 are answered by signed reply.
 - **Questions route to the Director after the decision lenses, and never sit in prose** (owner
@@ -279,7 +275,7 @@ claim `f08ac8d9` (implementer; reports/, `AUTHORITY.md`, the node, this record's
 ## LANDED — 2026-09-07 16:21Z (PR 66 merged as SHA:204ed71ef; the lane is closed)
 
 Read after RESUME 4. Written by the Director (Flounder turns Estuary, c5cc2c) on the coordination
-branch after the engraph sync, in the past tense of what landed.
+branch after the sync with the default branch, in the past tense of what landed.
 
 - **PR 66 merged** at 16:21:32Z by the Director as the bot: merge commit SHA:204ed71ef, head
   SHA:0fd7d0e19 pinned; premises comment 5573354111 (green by name, CLEAN with seventeen threads
@@ -287,7 +283,7 @@ branch after the engraph sync, in the past tense of what landed.
   of 2026-09-07 ("no prs are blocked on me, green and clean and sensible, those are the
   requirements"); the PR body opens with the hold-release note (ready for review by the owner at
   2026-09-06T21:10Z). Remote branch deleted; the worktree `review-pr66` and its local branch were
-  pruned after the ancestry proof against `origin/engraph`.
+  pruned after the ancestry proof against the default branch.
 - **Superseded on 2026-09-07 (round five)**: the three "Standing decisions carried forward"
   bullets that read as live imperatives — the 17 files are never edited (superseded by the
   owner's runner ruling: two links retargeted and the runner reduced to a listing, tabled in

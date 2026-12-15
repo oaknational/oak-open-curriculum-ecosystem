@@ -471,17 +471,7 @@ successor (Triton→Lavender), retired at owner word; claim 68088465 pending suc
 
 - **PR #715 MERGED at `SHA:81decaa3b`** (head `SHA:f7bb24c8c`, sha-pinned bot
   REST merge at full condition; Copilot's final pass clean — no comments, no
-  suppressed block). `@oaknational/oak-design-react` is on main. Post-freeze
-  review arc, all absorbed: **round 2** (`SHA:672bd6185`) cured the Sonar
-  new-duplication red (10.1% > 3%, all 66 lines in the path-zone member
-  branches) at the generator — `createDesignSiblingZones` derives each
-  zone's path AND message from the sibling's package specifier; membership
-  stays hand-enumerated in both builders with parity enforced by the
-  pairwise test (the opus per-cycle reviewer's one revision: the comment
-  must not overclaim drift-immunity) — and trued the two records Copilot's
-  suppressed comment caught contradicting the round-1 mirror deletion (PR
-  body; absorption record's dated round-1 supersession addendum).
-  **Harvest pushes** `SHA:58dd73654` (useSyncExternalStore upstream link per
+  suppressed block). `@oaknational/oak-design-react` is on main. **Harvest pushes** `SHA:58dd73654` (useSyncExternalStore upstream link per
   documentation-hygiene §2; unsubscribe cleanup test — a union obligation,
   the deleted hub suite carried the only cleanup coverage) and
   `SHA:f7bb24c8c` (ink diagnostic names both permitted deps — the message
@@ -1127,12 +1117,6 @@ assumed absorbed — this section carries only what those records do not.
   diff). Harvest EVERY review body's suppressed block; the terminal review
   state that ended the arcs was "no claim without citation, no citation
   duplicated".
-- Sonar's new-duplication gate fires on generator-shaped code; the cure
-  that settled it was at the generator (`createDesignSiblingZones` deriving
-  each zone's path and message from the sibling specifier). The reviewer's
-  one revision is a standing constraint: comments must not claim more
-  invariance than the mechanism enforces — membership parity there is
-  TEST-enforced, not derivation-enforced.
 - Both docs arcs (#719, #721) closed under a DECLARED operator stop with
   residual phrasing nits recorded on the PR and deliberately uncured; the
   convergence discipline held because rounds shrank monotonically.
@@ -2358,8 +2342,7 @@ ADOPTED — from the two late adversarial legs, changing the plan materially:
    with a local class, so the trunk fix is NOT a prerequisite. Consumption
    real, prerequisite false: displacement wearing a dependency argument.
    Promote it when a region provably needs it beyond the local class.
-3. ORDER the records act. The governing node's superseded iframe-src shape
-   clause was sitting UNORDERED in the records-acts list. It must be amended
+3. ORDER the records act. It must be amended
    BEFORE the picker slice is authored, because the picker is built against
    the opposite shape. An unordered records act next to a slice that
    contradicts it is a live trap for whoever authors first.
@@ -3815,7 +3798,7 @@ seat and the #915 fold landing seat, at direct owner word; no Director seated.
 
 ## Session update 2026-09-05 ~16:0xZ (Flounder turns Estuary, c5cc2c — additive; PR #41 records-truth pass at its final content head SHA:940cbce32; the records residue after the second step-back, routed here)
 
-- **What #41 lands (content head SHA:940cbce32; sync merge SHA:be8f700d5 over engraph SHA:7cd25a921):**
+- **What #41 lands (content head SHA:940cbce32; sync merge SHA:be8f700d5 over the default branch at SHA:7cd25a921):**
   the design plan's landed-state rows and R16 (owner verbatim; seat gloss narrowed to one
   identity's CSS per served page, the multi-tenant reading labelled a seat reading); the
   showcase IA plan's A1/A2 rows as landed in part with the open remainder named (no route

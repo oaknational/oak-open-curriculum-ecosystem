@@ -19,7 +19,7 @@ immediately. Preserve pushed work through a PR or an explicit disposition.
 | --- | --- | --- | --- | --- | --- | --- |
 | Smith holds Temper | codex | GPT-5 | 019fef | executor — owner-PR merge drive, PRs #745/#746/#852 | 2026-08-11 | 2026-08-11 |
 | Spark weaves Paraffin | codex | GPT-5 | 019ff2 | executor — PR #805 value adjudication and merge-readiness | 2026-08-11 | 2026-08-11 |
-| Luna seeks Twilight | claude-code | claude-fable-5 | 5c0ddc | driver — PR #943 (EngraphCode fork `engraph` → `main`): full drive taken at owner word 2026-09-01 by handoff from Genet mends Lamplight (cloud seat); Sonar-gate cure parcel + review truings via fork PR; rehomed as #945 and paused behind the MCP-655 auth fix; resumed 2026-09-02 for the live-service validation (GO), two reconciliations with `main`, and the landing — #945 merged `bf8db3a8e` 11:04Z; seat wrapped at owner word | 2026-09-01 | 2026-09-02 |
+| Luna seeks Twilight | claude-code | claude-fable-5 | 5c0ddc | driver — PR #943: full drive taken at owner word 2026-09-01 by handoff from Genet mends Lamplight (cloud seat); Sonar-gate cure parcel + review truings; rehomed as #945 and paused behind the MCP-655 auth fix; resumed 2026-09-02 for the live-service validation (GO), two reconciliations with `main`, and the landing — #945 merged `bf8db3a8e` 11:04Z; seat wrapped at owner word | 2026-09-01 | 2026-09-02 |
 | Kiln holds Slag | claude-code | claude-fable-5 | 1447f4 | implementer — the MCP-655 OAuth issuer-alignment lane from Luna's handover (event 5dbec23b): scope narrowed at owner word, review panel absorbed, fix landed and merged as #946 (2026-09-02 10:42Z, `55f7a457c`); cherry-picked the PRM fix onto `feat/innovation-kit-updates` at owner word 2026-09-02 ("option 2") so #945 could be validated before #946 merged; support seat for the #945 landing (ARC channel `2026-09-02-pr-945-landing-luna-seeks-twilight-and-kiln-holds-slag.md`: sign-in fallback, then second reader of Luna's memory-file union); lane COMPLETE 2026-09-02 (released 1.175.3, production sign-in proved, node archived by #948, MCP-655 Done); wrapped at owner word ~11:2xZ, claim `b6efbce3` closed; see §Lanes | 2026-09-01 | 2026-09-02 |
 
 ## Lane state
@@ -88,14 +88,13 @@ immediately. Preserve pushed work through a PR or an explicit disposition.
   #915, neither on this thread. Every lane the journal carried has landed (below).
 - The whole pre-curation record (346 lines: the 2026-08-11 worktree-custody handoff and the
   2026-09-01/02 Lanes journal for the #943 drive and the MCP-655 lane) is preserved at
-  `.agent/memory/operational/archive/open-surface-zero-thread-2026-09-20.md`, blob `826bf2a60`,
-  byte-identical to the record at `SHA:b3f2af13f`.
+  `.agent/memory/operational/archive/open-surface-zero-thread-2026-09-20.md`; the
+  record as committed is at `SHA:b3f2af13f`.
 
 ## Landed arcs (verified 2026-09-20 at their commits)
 
-- The fork-line integration landing (Luna seeks Twilight, 2026-09-01/02): #943 rehomed and
-  reopened as #945 from `feat/innovation-kit-updates` (fork settlement PR EngraphCode#36 merged
-  by the owner as `f042d46e0`); #945 merged by the owner 2026-09-02 11:04Z as `SHA:bf8db3a8e`,
+- The #945 landing (Luna seeks Twilight, 2026-09-01/02): #943 rehomed and
+  reopened as #945 from `feat/innovation-kit-updates`; #945 merged by the owner 2026-09-02 11:04Z as `SHA:bf8db3a8e`,
   released as 1.176.0. Owner words: "yes, we execute the plan" (2026-09-01); "option 2"
   (2026-09-02, the PRM-fix cherry-pick); "Cursor validated both preview servers".
 - MCP-655 OAuth issuer alignment (Kiln holds Slag): #946 merged 2026-09-02 10:42Z as

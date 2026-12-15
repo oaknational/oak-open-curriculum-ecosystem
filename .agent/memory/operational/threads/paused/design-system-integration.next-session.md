@@ -81,8 +81,8 @@ page and its restack, the design showcase, the kit runtime, the completion plan'
 review rounds, W0 first light, the identity switchboard and its review fleet, the critical-analysis
 sitting, the tango node and the demo-day merge drive) was curated on 2026-09-20 by graduate, then
 archive. The whole pre-curation record is preserved at
-`.agent/memory/operational/archive/design-system-integration-thread-2026-09-20.md`, byte-identical
-to the record committed at `SHA:9c3c4dfbd` (blob `c19df5e90`); the section names the identity note
+`.agent/memory/operational/archive/design-system-integration-thread-2026-09-20.md`; the record
+as committed is at `SHA:9c3c4dfbd`; the section names the identity note
 above cites resolve there. It was read by the split method (nine analysts over nine pieces, the join
 by grep), every pull request the journal left in flight was checked at its merge commit, and every
 item found open with no other home is kept below in its own words. The lessons of the journal were
@@ -147,7 +147,7 @@ token stance in the tango node's admission rules.
 
 ## Session update 2026-09-05 ~16:0xZ (Flounder turns Estuary, c5cc2c — additive; PR #41 records-truth pass at its final content head SHA:940cbce32; the records residue after the second step-back, routed here)
 
-- **What #41 lands (content head SHA:940cbce32; sync merge SHA:be8f700d5 over engraph SHA:7cd25a921):**
+- **What #41 lands (content head SHA:940cbce32):**
   the design plan's landed-state rows and R16 (owner verbatim; seat gloss narrowed to one
   identity's CSS per served page, the multi-tenant reading labelled a seat reading); the
   showcase IA plan's A1/A2 rows as landed in part with the open remainder named (no route

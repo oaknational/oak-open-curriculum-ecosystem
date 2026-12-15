@@ -8,10 +8,6 @@ on; the forward-asks they still named are compacted in the live file's §Next Sa
 2026-10-14. The body below comes from lines 68 to 292 of the file as committed at that lane's tip
 before the move, cut whole and compared byte for byte before the live file was written.
 
-The pull-request numbers below are those of `EngraphCode/open-curriculum-ecosystem`, where this
-repository's work was then merged; the last such merge on `main` is pull request 431
-(`fc45609c8`, 2026-11-16).
-
 - **2026-10-05T16:4xZ: the code landing merged; `practice-alignment-by-class` at its finish**
   (Sycamore holds Spore, 18d874). #354 merged here at `SHA:ef42bd11f` after four settlement pushes
   (the last under the one PDR-140 rebudget). The four parity lanes retired under the bot. The
@@ -32,7 +28,7 @@ repository's work was then merged; the last such merge on `main` is pull request
   node's first landing; the owner's card answer on Core records recorded). The
   live state is the Director handoff's §STATE 2026-10-05 00:3xZ; the next safe step is the
   merge of #353 when a review binds its tip, then the code landing (Crucible binds Slag, 7b999c).
-- **2026-10-04T19:0xZ: the Practice's canonical definition landed on engraph (#351,
+- **2026-10-04T19:0xZ: the Practice's canonical definition landed on the default branch (#351,
   `SHA:82cb7fba4`); the successor node `practice-alignment-by-class` ratified by four card
   answers and on this coordination branch; the next safe step is its doctrine landing**
   (Crucible binds Slag, 7b999c). The live state is the Director handoff's §STATE 2026-10-04 19:0xZ.
@@ -59,14 +55,14 @@ repository's work was then merged; the last such merge on `main` is pull request
   handoff's §STATE 18:4xZ carries the counts.
 - **2026-10-02T18:0xZ: five Practice landings here today; the finish node's size row; the board
   against the node's five end states** (Crucible binds Slag, 7b999c). Here #337 (w) `SHA:b6fe01c9d`
-  on `engraph`; the ten stale owner items retired `SHA:b9ad01a26`; the size row `SHA:d39c606a6`. To
+  on the default branch; the ten stale owner items retired `SHA:b9ad01a26`; the size row `SHA:d39c606a6`. To
   land here: u, q, s, 2fb, y, one at a time. End state 2: no slice branch on this remote; #332
   BEHIND for the rollover fold; the J2 port sized after y. End states 3 and 4 not started; end state
   5's node exists and validates, its first pull request opens at y's merge. The Director handoff's
   §STATE 18:0xZ carries the counts and the three tool facts of the hour.
 - **2026-10-02T16:4xZ: three Practice pull requests landed here in the hour; the board against the
   definition of done is recomputed** (Crucible binds Slag, 7b999c). Here: #333 `SHA:134c2fb6f`, #334
-  `SHA:f45aaeca4` (nb), #335 `SHA:576d8924d` (r) on `engraph`; #336 (v) open at its second round; w,
+  `SHA:f45aaeca4` (nb), #335 `SHA:576d8924d` (r) on the default branch; #336 (v) open at its second round; w,
   u, q, s and y local on their lane branches, the J2 port uncommitted, #332 BEHIND for the rollover
   fold by merge. Goal 1 lines 2 to 6 and Goal 2 lines 4 and 5 not yet started; PDR-143 and the first
   product lane before the owner, unanswered. The §BOARD paragraph of 16:4xZ in `director-handoff.md`
@@ -122,14 +118,13 @@ repository's work was then merged; the last such merge on `main` is pull request
   same morning, verbatim: "work is not safe until merged into the default branch"; with two
   Implementers, one coordination and one fix pull request.
 
-- **2026-10-02T11:07Z: #327 folded into `engraph` as `SHA:9fd05ecf7`** (Efreet lifts Scorch, 7adb15;
-  the bot's merge at the pinned head `dc23b7a16`, on two pushes (the merge of engraph, then the
+- **2026-10-02T11:07Z: #327 folded into the default branch as `SHA:9fd05ecf7`** (Efreet lifts Scorch, 7adb15;
+  the bot's merge at the pinned head `dc23b7a16`, on two pushes (the merge of the default branch, then the
   records pass's seven cures) and one Copilot round with no thread, its overview dispositioned on
   the pull request; the Codex connector's reaction read as its no-finding transport, so the landing
   went through the REST door under the docs-only class; a read-only records pass before the
   ready-mark, seven cures). The successor is `coordination/2026-10-02-9fd05e`, cut from the merged
-  tip. The upstream mirror `main` (`SHA:2a7773837`, 1.185.6) read as an ancestor of `engraph`
-  through #319; no carrier open or due. Three seats at the owner's word: Crucible binds Slag
+  tip. Three seats at the owner's word: Crucible binds Slag
   (7b999c), the Director from 10:51Z (claim 6a4b11b1); Hazel tracks Trunk
   (7d8b9d, implementer, the consolidation's slices); this seat (implementer, the fold).
 
@@ -156,48 +151,18 @@ repository's work was then merged; the last such merge on `main` is pull request
   worktree left, `oce-wt-j2-docs-validators`: a code review of its uncommitted work returned NOT
   READY, and §Next Safe Steps line 2 holds what it needs.
 
-- **2026-10-01T15:58Z: the Oak line's 1.185.6 carrier, #319, landed as `SHA:beceea25e`** (Crucible binds
-  Slag, 7b999c, at the owner's word "Main also needs merging into engraph"). `engraph` holds every commit of
-  the Oak line's `main` at `SHA:2a7773837`: seven commits, the Claude plugin's README wording (plugin 0.1.6)
-  and the release. #317, the unworked carrier at `SHA:050bf314c`, was closed and replaced by the
-  `cross-fork-integration` skill's step 1 when the Oak line moved one commit past it. The carrier's merge
-  `SHA:beaad99a9` has the tree `git merge-tree` wrote; no generator changed a file; the premise sweep found
-  nothing to re-true (recorded on #319). The three open lanes landed before it, one sync each: #313
-  `SHA:e453ff81a` (the Turbo remote cache optional everywhere), #309 `SHA:2691a8143` (the repair smoke
-  removed, the shellcheck gate's tracked lock, `validation-strategy.md` §Validators) and #310
-  `SHA:2e8892fed` (the bot's branch transfer retried with one token on GitHub's backoff). Every lane branch
-  and worktree of the four is gone, and the stale worktree of #312 with them. The Codex connector signals a
-  review with no finding by a thumbs-up reaction on the pull request, not by a review or a comment: it
-  reacted within about three minutes of each head pushed to #299, #313, #309 and #310 on 2026-10-01, and of
-  those heads posted a review only on #319, where it had a finding (rejected with evidence on its thread). This seat read the silence
-  as absence and wrote "unavailable" on the premises of #299, #313 and #309; each carries a signed
-  correction. The merge door's leg computation reads reviews and not the reaction, so a head on which the
-  connector found nothing cannot settle that leg through the door: a seat reads the pull request's
-  reactions before calling the connector absent, and the door's reading of the reaction is a tooling lane.
-
-- **2026-10-01T14:40Z: #299 folded into `engraph` as `SHA:972020417`** (Crucible binds Slag, 7b999c; the
+- **2026-10-01T14:40Z: #299 folded into the default branch as `SHA:972020417`** (Crucible binds Slag, 7b999c; the
   bot's merge through the merge door, three Copilot rounds, every finding dispositioned on the pull
   request). The folded branch is retired, local and remote. The fold entry with its gravity line is the
   `estate-coordination` thread record's journal entry of the same time.
 
 - **2026-10-01T13:2xZ: two seats (n=2), no Director, at the owner's word** (verbatim, to Crucible
   binds Slag: "Hazel tracks Trunk (7d8b9d) is working on the dedicated conslidation, you pick up the
-  other threads, fix the fold and continuation records fist. Main also needs merging into
-  engraph."). Hazel tracks Trunk (7d8b9d, curator) runs a second dedicated consolidation: read-only
-  audit first, every tracked write on a lane cut from `engraph` after the fold, nothing on the
-  coordination branch. Crucible binds Slag (7b999c, implementer) holds the folds, this record, the
-  lanes and the upstream sync. #299 is the fold of the coordination branch cut on 2026-09-29; beside
-  its records it carries the first consolidation's doctrine and two code hunks, each class declared
-  in its description. The five claims that named seats closed on 2026-09-29 were adopted by the
+  other threads, fix the fold and continuation records fist."). Hazel tracks Trunk (7d8b9d, curator) runs a second dedicated consolidation: read-only
+  audit first, every tracked write on a lane cut from the default branch after the fold, nothing on the
+  coordination branch. The five claims that named seats closed on 2026-09-29 were adopted by the
   implementer on 2026-10-01. The first consolidation (Hawthorn binds Bracken, b3f117) closed on
   2026-10-01 at 11:5xZ. The order of work is the first PICKUP block of §Next Safe Steps.
-
-- **2026-09-30T20:40Z: the Oak line's 1.185.4 carrier, #315, landed as `SHA:66b74dbc2`** (Nautilus lifts
-  Seabed, 8da3c6, at the owner's word: bare-minimum ceremony, agent reviews not acted on). The hand-opened
-  #314 (head `main`, the mirror itself) read merged at the landing. Two memory files resolved by concept,
-  two docs re-trued for the `oak-national-academy` rename; the workspace census is stale against the
-  renamed plugin roots and held (not a gate). Ledger:
-  `.agent/reports/upstream-sync/carried-code-findings-1.185.4-sync-2026-09-30.md`.
 
 - **2026-09-29T13:4xZ: the Director lane closed; one seat (n=1) takes the work** (Wick binds Temper,
   ed7b48, at the owner's word). The handoff is the `estate-coordination` thread record's journal

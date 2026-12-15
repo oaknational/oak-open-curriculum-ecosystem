@@ -1,16 +1,13 @@
-# Director Handoff — the upstream line's seat blocks, conserved at the 2026-09-15 sync
+# Director Handoff — seat blocks conserved on 2026-09-15
 
-Conserved verbatim at the upstream sync of `c67d33c` into engraph (PR #147), 2026-09-15. The
-upstream line (`oaknational/oak-open-curriculum-ecosystem`, `main`) added the blocks below to its
-`director-handoff.md` between the merge base `216e64c15` and `c67d33c8a`. This line's handoff keeps
-one live snapshot and archives what it replaces (its refresh contract), so these blocks are homed
-here rather than in the live file. They describe the upstream line's Director seats — Kiln mends
-Firelight, Civet calls Crypt, Kestrel weaves Downdraft — never this line's.
+These blocks were added to `director-handoff.md` on `main` between `216e64c15` and `c67d33c8a`.
+The handoff keeps one live snapshot and archives what it replaces (its refresh contract), so the
+blocks are homed here rather than in the live file. They describe the Director seats Kiln mends
+Firelight, Civet calls Crypt and Kestrel weaves Downdraft.
 
-In the same window upstream re-labelled its 2026-09-02 #915 fold banner "SUPERSEDED BY THE
-DIRECTOR-SEATED BANNERS ABOVE". This line archived that banner unchanged at
-[`director-handoff-current-handoff-state-2026-09-08.md`](director-handoff-current-handoff-state-2026-09-08.md);
-the re-label is recorded here, and that archive stays verbatim.
+In the same window the 2026-09-02 #915 fold banner was re-labelled "SUPERSEDED BY THE
+DIRECTOR-SEATED BANNERS ABOVE". That banner is archived at
+[`director-handoff-current-handoff-state-2026-09-08.md`](director-handoff-current-handoff-state-2026-09-08.md).
 
 ---
 

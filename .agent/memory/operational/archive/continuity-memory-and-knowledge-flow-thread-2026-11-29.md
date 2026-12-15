@@ -9,7 +9,7 @@
 - **Next safe step** (2026-09-14, after the resume): PR #144 (the
   operator-profile JSON Schema, validator, fixtures, tests, contract smoke,
   `pnpm profile:check`, the Practice-index pointer) MERGED as `4540dec49`;
-  engraph merged into the coordination branch; PDR-141's amendment (the
+  the default branch merged into the coordination branch; PDR-141's amendment (the
   contract, the `machine` kind, the optional git-synced root) and the
   start-right and README updates landed. The profile at
   `~/.practice/profile/` is the owner's private git repository, pushed
@@ -28,11 +28,7 @@
   including the orientation re-point to PDR-141 and the owner's two 2026-09-14
   rulings) land in the directive pass the resume point below orders;
   (2) done 2026-09-14 at PR #143's landing (`e474e883e`): the last held buffer
-  memory (`verified-correct-is-not-a-proportionality-test`) deleted; (3) done
-  the same day: PDR-141 Accepted (owner-ratified, `dd813b6ef`) and the
-  seeded profile ratified with three owner additions (Castr and
-  the sibling estate as consumers, British English always, Oak systems off
-  limits on Engraph forks always); (4) the three pickup fixtures posted on
+  memory (`verified-correct-is-not-a-proportionality-test`) deleted; (4) the three pickup fixtures posted on
   #144 become tests when a recorded input reaches them. The first drain (2026-07-05) was complete end-to-end
   (all strata; index empty, live-only, untruncated; every entry file
   terminally marked). The per-user buffer lifecycle
@@ -288,15 +284,8 @@ part and the Practice Core review did not; item 8 is not started):
    placed (first act 3 above).
 3. The three exploration reports of 2026-11-23 and 2026-11-28 and the six letters since
    2026-11-19: DONE. Every proposal in the two reports of 2026-11-23 was decided and built by
-   its seat. Of the report of 2026-11-28: the push guard is decided (below); "no new rule"
-   stands; still open are the rewritten step 2 of the Attendant opener (the owner's message;
-   the proposed wording is in the thread record `open-pull-requests-to-zero`, block
-   "Handoff 2026-11-28") and two lines that still name the fork's old default branch
-   (`cloud-environment.md`, the plan `write-list-residue-and-notebook-close`), both for the
-   next doctrine pull request.
-4. Platform plans and other platforms: DONE as far as the surfaces allow. Three of the five
-   Claude platform plans were removed from the plans folder during the pass, not by this seat
-   (all over thirty days old); two were landed work and one was the sibling site's. The two
+   its seat. Of the report of 2026-11-28: the push guard is decided (below);
+4. Platform plans and other platforms: DONE as far as the surfaces allow. The two
    that remain are the README plan (landed as the nodes `public-explanatory-system` and
    `public-pages-to-standard`) and a Castr plan. The Codex memory was last written on
    2026-10-09, before the consolidation of 2026-10-14; the Gemini file is empty; Cursor was
@@ -343,10 +332,7 @@ the owner's words of 2026-11-23 were to keep the checkout up to date.
 
 **Dispositions that are decided and not yet acted on.** The operator profile's index still
 holds a section that puts Oak's internal systems off limits; its scope file carries the lift
-(ratified 2026-11-20). Owed to the profile, each on the owner's recorded word: the index
-section re-trued; the owner's word of 2026-11-24 that the fork is a simple mirror and needs no
-consideration; the paid MCPJam account's existence (never its email); pointers to the
-education research library and to Castr's own frame. Entries that belong to other repositories
+(ratified 2026-11-20). Entries that belong to other repositories
 (Castr, the library) stay in the buffer as pointers, since those repositories hold their own
 records. Entries held private by the owner's word stay.
 

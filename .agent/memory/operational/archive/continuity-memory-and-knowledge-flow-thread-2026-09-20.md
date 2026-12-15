@@ -30,7 +30,7 @@ owns the *memory/context substrate* lane it spawned from the 2026-07-03
 - **Next safe step** (2026-09-14, after the resume): PR #144 (the
   operator-profile JSON Schema, validator, fixtures, tests, contract smoke,
   `pnpm profile:check`, the Practice-index pointer) MERGED as `4540dec49`;
-  engraph merged into the coordination branch; PDR-141's amendment (the
+  the default branch merged into the coordination branch; PDR-141's amendment (the
   contract, the `machine` kind, the optional git-synced root) and the
   start-right and README updates landed. The profile at
   `~/.practice/profile/` is the owner's private git repository, pushed
@@ -49,11 +49,7 @@ owns the *memory/context substrate* lane it spawned from the 2026-07-03
   including the orientation re-point to PDR-141 and the owner's two 2026-09-14
   rulings) land in the directive pass the resume point below orders;
   (2) done 2026-09-14 at PR #143's landing (`e474e883e`): the last held buffer
-  memory (`verified-correct-is-not-a-proportionality-test`) deleted; (3) done
-  the same day: PDR-141 Accepted (owner-ratified, `dd813b6ef`) and the
-  seeded profile ratified with three owner additions (Castr and
-  the sibling estate as consumers, British English always, Oak systems off
-  limits on Engraph forks always); (4) the three pickup fixtures posted on
+  memory (`verified-correct-is-not-a-proportionality-test`) deleted; (4) the three pickup fixtures posted on
   #144 become tests when a recorded input reaches them. The first drain (2026-07-05) was complete end-to-end
   (all strata; index empty, live-only, untruncated; every entry file
   terminally marked). The per-user buffer lifecycle
@@ -115,11 +111,7 @@ analysis anyway"; "the goal is always to preserve knowledge, never to move towar
 targets".
 
 **Landed.** The first context (2026-09-16) folded #150, graduated the napkin, comms and letters
-(`63b544464`, three governing texts cured), and rotated the napkin (`8c48a6669`). The second
-(2026-09-17) folded #152 (`cd847a2b3`) after a pre-publication claim pass and three rounds, then
-on `coordination/2026-09-17-cd847a`: the CodeQL exception re-trued to the tracked exclusion
-(`f073db95f`); the Practice Box cleared with its carries in the agentic-engineering-enhancements
-record's exchange lane, and the drained-memory citation sweep (`9cdeace24`); PDR-117 and PDR-141
+(`63b544464`, three governing texts cured), and rotated the napkin (`8c48a6669`). PDR-117 and PDR-141
 amended, frictions F-189 and F-190, the fold's routed findings, consolidate-until-done's
 directive-shape step and the distilled lifecycle entry (`49b6c3ae9`); then the records, the
 napkin's graduations and its rotation. The third (2026-09-17, after compaction) opened the ARC
@@ -160,10 +152,7 @@ Rule 1 breaches. (2) The context-loop experiment of 2026-09-19 (a five-minute ch
 the compaction preparation at 70 %): the owner's rule restarts it after each compaction; this
 seat did not re-create it after the compaction of 2026-09-20 and did not ask, so it is the
 owner's to restart or end. Its findings and the design of a better run are tracked in
-`.agent/reports/agentic-engineering/context-loop-experiment-working-seat-2026-09-19.md`. (3) A
-candidate, to be put to the owner once this consolidation is done and not before: a
-consolidation fold cures what blocks the merge and lists the rest as a work list for its own
-lane, as the owner's carrier rule of 2026-09-19 already does for the integration lane. Frame: a
+`.agent/reports/agentic-engineering/context-loop-experiment-working-seat-2026-09-19.md`. Frame: a
 consolidation's doctrine edits incur an estate-wide consistency bill, and no boundary says which
 part of it is the consolidation's; the fluent answer (open the pass with an estate-wide residue
 sweep, landed in `pr-lifecycle` on 2026-09-20) makes the consolidation larger. Warrant: #156,
@@ -180,12 +169,7 @@ and put the choice to the owner once, then answer the hook in one line. (5) Hand
 turns Temper at their closeout (2026-09-20 20:35Z, item 2): the owner's observation on #168
 (comment 5752404709) that a minimised but unedited completion comment would still read as a
 review; the cure, if the owner wants it, is one field on the comments harvest and one
-precondition on the door. Routing follows the owner's word. Decided
-and no longer open: the fsmonitor daemon (F-195: measured and cured
-on 2026-09-19 by Dynamo turns Temper at the owner's word; the monitor is unset for the clone); the upstream-sync naming lane (2026-09-17: rename
-both, after #154 lands; repo-continuity pickup item 3); what a carrier fixes (2026-09-19,
-verbatim in the cross-fork skill: blocked by errors, fix them on the carrier; not blocked but
-issues visible, merge and fix in a separate pull request).
+precondition on the door. Routing follows the owner's word.
 
 **The owner's order for the fifth context (2026-09-19, verbatim).** "drain the buffers to zero,
 do not mess about with coordination branches, just drain the buffers, start with the most raw,
@@ -205,12 +189,6 @@ is pushed (`SHA:d3c81c0b2` and after); the merge is draft #156's one fold throug
 door, which Dynamo turns Temper's landings will first put BEHIND (sync once, at the fold). The
 retrospective's arc is the whole dedicated consolidation, 2026-09-16 to its merge: five contexts,
 four folds that did not move the register, then one context that emptied it.
-
-**A second seat and a sequencing constraint.** Dynamo turns Temper (2a4c8a, claim `35006027`) runs
-the Oak integration lane (owner-approved 2026-09-17): a fresh carrier of Oak main into `engraph`
-in its own worktree, superseding #151. Owner's word, in its team-start event `852e7764`: that lane
-merges nothing until this consolidation's `coordination/2026-09-17-cd847a` fold lands on
-`engraph`. The fold of #153 gated it; #153 landed on 2026-09-17 20:17Z and the slot is open.
 
 **Next, in the owner's order.**
 
@@ -249,12 +227,7 @@ merges nothing until this consolidation's `coordination/2026-09-17-cd847a` fold 
    in the record as open residuals. Also on 2026-09-20, the estate-coordination record
    (snapshot `archive/estate-coordination-thread-2026-09-20.md`, blob `4ca3b11df`; 3,794 lines to
    about 425). Read whole, it was nine tenures of finished journal around some twenty items named
-   as open. Each was checked for a home first: the lessons were homed already, #143's three
-   wording residues were cured in the same commit, and the items with no other home (the
-   practice-index framing the owner called "deeply incorrect", the TypeScript strictness spec,
-   the operator-profile follow-ups, the owed-items records, a `merge-bot grants` command, the
-   transplant register, the owner-held list) are kept in their own words under the record's
-   §"Open items the journal named, with no other home". `collaboration-state-conventions.md`
+   as open. `collaboration-state-conventions.md`
    (264 lines) was read whole the same day: every section is live operational reference (the
    vocabulary, the surface index, the write-safety contract and its CLI traps, the schema
    refinement discipline), nothing in it is finished, and nothing moved. `frictions-register.md`
@@ -286,7 +259,7 @@ merges nothing until this consolidation's `coordination/2026-09-17-cd847a` fold 
    `no sanctioned shape`) and reads zero after the cure; the structural negation-contrast form
    is not grep-able (F-154), so other passages of this arc's doctrine are unread for it.
 
-**Resume point, 2026-09-20 after the fold.** The drain is on `engraph`: #156 merged as
+**Resume point, 2026-09-20 after the fold.** The drain is on the default branch: #156 merged as
 `SHA:44729c98c` at 12:44Z through the front door; the live branch is
 `coordination/2026-09-20-44729c`. The prediction recorded before the fact (the retrospective's
 proposal 4: doctrine on the coordination branch draws twenty or more findings; ten or fewer
@@ -522,7 +495,7 @@ memory-file pass, no doctrine); the commit is the gate; archiving happens only a
 | Ginger guards Xylem | claude-code | fable-5 | 563bfb | curator | 2026-07-03 | 2026-07-04 |
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |
 | Hedgehog stirs Rime | claude-code | fable-5 | da727a | curator | 2026-07-04 | 2026-07-05 |
-| Corsair guards Channel | claude-code | claude-fable-5 | ecdd12 | curator — 2026-07-08 dedicated consolidation (R0-arc window): register drained to zero, PDR-126 + PDR-027 amendment, practice box cleared, napkin rotated; see repo-continuity §Next Safe Steps 0a | 2026-07-08 | 2026-07-08 |
-| Gull lifts Nimbus | claude | claude-fable-5 | 3da0ae | curator + consolidator (claim de328d24) — 2026-08-07 curator pass (16/27 MCP-455 rows homed, pending-graduations drained then re-registered directive-gated) then the owner-launched whole-goal dedicated consolidation: napkin corpus processed to homes across four checkpoint commits, 7c thread-register audit + index cures under Director scope extension, step 3a first archive batch (6,045 events under the recorded PDR-094 gates) + the 995-event post-watermark absorption sweep, resonance practice-box bundle receipted, napkin rotated | 2026-08-07 | 2026-08-07 |
-| Juno seeks Apogee | claude | fable-5.1 | a693fb | implementer (consolidation seat, claim 38ec1aaf; Director Flounder turns Estuary c5cc2c) — the owner-named dedicated consolidation on the Engraph fork, mode dedicated-knowledge-curation, bottom-up: raw sources (comms window after Kiln's 2026-08-14T06:16Z watermark, handoffs, experience, platform memories) then the napkin, distilled, the registers and the homes; lane `chore/consolidation-2026-09-06` | 2026-09-06 | 2026-09-06 |
-| Vanilla lifts Nectar | claude-code | claude-fable-5-1 | e1dced | curator (claim f8a2daca; Director Nettle guards Pistil 2de368) — the owner-launched dedicated consolidation of 2026-09-09 on the Engraph fork, mode dedicated-knowledge-curation, bottom-up by hand: the napkin window 2026-09-07 16:5xZ → 2026-09-09 read whole, distilled, the registers, the per-user and platform memories, the comms bodies; homes on PRs #107 (plan units), #105 (skills) and #106 (rules, PDR-027, the gotchas); the front-door liveness defect found at source and routed as a fix (#109, then its successor #113, held as an owner item at the drain); the napkin rotated from the post-fold tip 2d17c6e46 on the drain PR | 2026-09-09 | 2026-09-10 |
+| Corsair guards Channel | claude-code | claude-fable-5 | ecdd12 | see repo-continuity §Next Safe Steps 0a | 2026-07-08 | 2026-07-08 |
+| Gull lifts Nimbus | claude | claude-fable-5 | 3da0ae | — | 2026-08-07 | 2026-08-07 |
+| Juno seeks Apogee | claude | fable-5.1 | a693fb | implementer (consolidation seat, claim 38ec1aaf; lane `chore/consolidation-2026-09-06` | 2026-09-06 | 2026-09-06 |
+| Vanilla lifts Nectar | claude-code | claude-fable-5-1 | e1dced | curator (claim f8a2daca; homes on PRs #107 (plan units), #105 (skills) and #106 (rules, PDR-027, the gotchas); the front-door liveness defect found at source and routed as a fix (#109, then its successor #113, held as an owner item at the drain); the napkin rotated from the post-fold tip 2d17c6e46 on the drain PR | 2026-09-09 | 2026-09-10 |

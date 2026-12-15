@@ -289,9 +289,7 @@ this repo that PDR-117 does not carry.
   and auto-merge ENABLED (the eligibility the pr-lifecycle skill's babysitter clause
   sets; `gh pr update-branch` only updates the branch — auto-merge is set once on the
   holder with `gh pr merge --auto`) and emits only on a conflict — never a waiter,
-  whose sync the landing-slot contract forbids (the pr-lifecycle skill §Phase 7, where
-  PR #87 re-homed the landing slot on 2026-09-08 when it retired
-  `pr-target-is-engraph`). Safe because auto-merge enforces every merge gate
+  whose sync the landing-slot contract forbids (the pr-lifecycle skill §Phase 7). Safe because auto-merge enforces every merge gate
   server-side, so it only lets a genuinely-ready PR win the release-churn race —
   removing per-round babysitting from the Director's context.
 
@@ -331,17 +329,14 @@ first-hand as of 2026-06-25.
 ## CURRENT HANDOFF STATE
 
 > **§FOLD, 2026-09-12 (Nettle guards Pistil, `2de368`, Director) — THIS SUPERSEDES THE 2026-09-10 02:0xZ
-> FOLD BLOCK (git retains it).** `coordination/2026-09-11-f6d7db` folds to `engraph` via PR **#135**, cut
+> FOLD BLOCK (git retains it).** `coordination/2026-09-11-f6d7db` folds to the default branch via PR **#135**, cut
 > 2026-09-11 and DUE under the 24-hour rule; the fold carries the owner's retention decision (recorded and
 > closed), the second seat's exploration report, compaction boundary 7, the owner's note of 2026-09-12, two
-> verified frictions (F-181, F-182) and this settlement. Landed between the cuts, each by the front door as
-> the bot: #130 SHA:0d6a9769c and #131 SHA:ad64f3cd5 (the two upstream sync workflows, dispatched green by
-> the bot), #132 SHA:14d9938c2 (owner-only mode verification and IO-free tests), #133 SHA:f4897e38c
-> (continuity), #134 SHA:f262a5b6b (the 2026-09-11 records). Open pull requests reached zero at #134; this
+> verified frictions (F-181, F-182) and this settlement. Open pull requests reached zero at #134; this
 > fold is the one open pull request at its own landing. Review on #135: three Codex rounds and two Copilot
 > rounds, threads raised 4, 5, 3; PDR-132's budget exceeded; settled under PDR-140 clause 9 in one
 > rebudgeted push after the intake declaration owed at open was posted late and said so. Product-gravity
-> line: _moved for teachers:_ nothing in the fold's own commits — the day's product movement rode `engraph`
+> line: _moved for teachers:_ nothing in the fold's own commits — the day's product movement rode the default branch
 > through the sync workflows (#131). _moved for the Practice:_ the mode verification (#132), the sync
 > workflows (#131), the retention decision (option C, redact at the boundary, no `.env` file touched), the
 > exploration report, F-181 and F-182.
@@ -354,13 +349,7 @@ first-hand as of 2026-06-25.
 > head, state and threads are computed from the repository service at the moment of reading; this
 > snapshot records what LANDED and who holds which LANE.
 >
-> **Seats.** No Director is seated. From 2026-09-17 15:31Z the estate runs at n = 2: Zephyr guards
-> Leeward (the dedicated consolidation; its curator claim moves with each fold and is read from
-> the claims registry, on `coordination/2026-09-19-65a929` from 2026-09-19 11:3xZ) and Dynamo
-> turns Temper (`2a4c8a`, the owner-approved Oak integration lane, claim `35006027`, carrier draft
-> #154), whose landing slot opened when #153 merged at 20:17Z; that seat is paused at the owner's
-> word since 16:1xZ. The two seats coordinate on the ARC channel
-> `.agent/collaboration/rapid-comms/2026-09-17-fold-and-carrier-zephyr-guards-leeward-and-dynamo-turns-temper.md`.
+> **Seats.** No Director is seated.
 >
 > **Landed since the 2026-09-12 snapshot:**
 >
@@ -368,7 +357,6 @@ first-hand as of 2026-06-25.
 > - #137, the 2026-09-12 fold, `7658a723a`;
 > - #143 `e474e883e`, #146 `048f377fa`, #144 `4540dec49` and #145 `0f3168369`;
 > - #148, the 2026-09-14 fold, `4786abb7f`;
-> - #147, the 1.181.3 carrier, landed on recorded premises, `0bd321131`;
 > - #149, the reviewer-leg tightening, `514bfc06a`;
 > - #150, the 2026-09-15 fold, `a07940ac9` (2026-09-16 21:39Z, front door, three rounds), at the
 >   opening of the owner's dedicated consolidation session;
@@ -383,14 +371,8 @@ first-hand as of 2026-06-25.
 >   `coordination/2026-09-19-65a929`; the consolidation's directive pass runs on it in a fresh
 >   context (the owner's word, 2026-09-19).
 >
-> **Owner-held,** carried from the 2026-09-12 snapshot and not re-verified at this boundary: the four
-> sync-workflow findings, to be cured in ONE lane; the mirror-provenance route, the owner's choice; the
-> directives-tier placement; #100's two deny lines.
 >
-> **Withdrawn by the owner on 2026-09-16:** the upstream-report item. There are two peer forks and no
-> upstream, so nothing under `.agent/reports/upstream-sync/` is sent to anyone. Its drafts are local
-> work lists: the 1.181.3 draft is re-headed as seven local defects, and the 1.181.1 draft carries a
-> header saying its six findings wait to be re-read under the peer-fork model.
+> **Withdrawn by the owner on 2026-09-16:** the upstream-report item.
 >
 > **A successor's first moves, on any checkout:**
 >
@@ -409,15 +391,7 @@ first-hand as of 2026-06-25.
 > (1) _Queue scope_ (owner, 2026-09-07 12:24Z via the Director): the commit queue serves the
 > shared primary only; a worktree lane commits by plain pathspec with an audit line in the
 > message — homed in the commit skill, `register-active-areas-at-session-open` and the shared
-> start-right workflow. (2) _The landing-slot contract_ (Director routing, comms `6bd4fe0d`,
-> 2026-09-06 20:04Z; refined 2026-09-07 20:44Z): one non-draft PR holds the `engraph` landing
-> slot at a time, because the up-to-date ruleset knocks every other open PR to BEHIND at each
-> merge; the slot-holder syncs ONCE, pushes, settles and merges; every other seat may open, gather
-> reviews and disposition threads but does not sync or merge until the slot-holder's merge-landed
-> event; slot order is the Director's call, the slot going to whichever PR is green and clean
-> first rather than held empty; the fold takes the slot at the UTC rollover — homed in the
-> pr-lifecycle skill §Phase 7, the landing-slot clause (moved there 2026-09-08 from the retired
-> pr-target-is-engraph rule; this snapshot is replaceable). (3) _Settled directions are proposals_ (owner, comms `18109484`, 2026-09-07 13:2xZ:
+> start-right workflow. (3) _Settled directions are proposals_ (owner, comms `18109484`, 2026-09-07 13:2xZ:
 > "No, they are proposals"): nothing in the tuition collection is ratified by its own README; the
 > review tests every direction, including those labelled settled, against the estate's ratified
 > structure — homed in that collection's `AUTHORITY.md` §Owner rulings.

@@ -656,7 +656,7 @@ freeze-2 map remains the work queue; item (a) is at the push/PR stage.
 | claude-code | claude-fable-5-1 | c5cc2c | Flounder turns Estuary | lead from ~19:3xZ at owner word (Buzzard lifts Eyrie 326bcb joins in support): custody of the strategic node PR and the compaction records; earlier solo implementer — checkout operations, the merge-bot per-checkout config lane, the census report, the Sonar access; claims 2778f573, 442de9ff closed. Director from 2026-09-06 12:5xZ (owner-named; claim 8109015d) to 2026-09-09 15:11:49Z, when the seat passed at PDR-064 Moment 2 to Nettle guards Pistil (2de368); closed out 15:13Z, no claim retained | 2026-09-03 | 2026-09-09 |
 | claude-code | claude-opus-5[1m] | 2de368 | Nettle guards Pistil | Director — owner-named successor 2026-09-09 ~15:00Z; standby from the 15:03Z registration; adopted claim 8109015d at Moment 2 15:11:49Z (ack event c3e76199, in response to pre-positioning 67c04dd2); landed #97 and #92, ran the fold of coordination/2026-09-09-f5d02c. Model switched `claude-fable-5-1` → `claude-opus-5[1m]` on 2026-09-11 at the owner's word; one continuous seat, so this row's `model` moves rather than a row being added (PDR-027 Amendment Log, 2026-07-08) | 2026-09-09 | 2026-09-11 |
 | claude-code | claude-fable-5-1 | 326bcb | Buzzard lifts Eyrie | support seat at owner word ~19:3xZ; adopted by claim 691d26b3: the census report PR's closeout — two dispositions, the CI re-run watch, gate, merge as the bot (81ca79913), harvest, prune — as the lead's handoff record states it | 2026-09-03 | 2026-09-03 |
-| claude-code | claude-opus-5[1m] | 281e44 | Zephyr guards Leeward | sole operator — the Claude buffer drain and PDR-141; #143, #146 and #145 landed; the 2026-09-14 coordination branch folded (#148) and `coordination/2026-09-15-4786ab` cut; #147 integrated at `15de4bc69`, held for the reviewer-leg fix, then landed on premises (`0bd321131`) at the owner's word; #149, the tightening half of slice 1, landed (`514bfc06a`); the owner's IO-invariant, instrument, "no findings is a result" and two-forks corrections recorded; the owner-commissioned deep retrospective over the last five napkins (`940c019a6`); the 2026-09-15 fold #150 (`a07940ac9`) and the successor `coordination/2026-09-16-a07940` at the opening of the dedicated consolidation | 2026-09-14 | 2026-09-17 |
+| claude-code | claude-opus-5[1m] | 281e44 | Zephyr guards Leeward | sole operator — the Claude buffer drain and PDR-141; #143, #146 and #145 landed; the 2026-09-14 coordination branch folded (#148) and `coordination/2026-09-15-4786ab` cut; #147 integrated at `15de4bc69`, held for the reviewer-leg fix, then landed on premises (`0bd321131`) at the owner's word; #149, the tightening half of slice 1, landed (`514bfc06a`); the owner-commissioned deep retrospective over the last five napkins (`940c019a6`); the 2026-09-15 fold #150 (`a07940ac9`) and the successor `coordination/2026-09-16-a07940` at the opening of the dedicated consolidation | 2026-09-14 | 2026-09-17 |
 
 ## 2026-08-17 ~20:0xZ — OVERNIGHT STAND-DOWN (Ocelot binds Tunnel, c28ad9): both lanes down clean; Director down last at owner word
 
@@ -1503,10 +1503,10 @@ direct owner word (no Director seated; the week-sleep ended at owner word 2026-0
   four rounds) binds and was breached by this seat; a step-back is posted on the PR and the
   lesson is on the napkin and in the seat's memory.
 - **Lane state after the second compaction boundary (trued at this landing's round one).**
-  PR #50 (the census report): the support seat's by claim 691d26b3 — merged into `engraph` as
+  PR #50 (the census report): the support seat's by claim 691d26b3 — merged into the default branch as
   81ca79913 by the bot at 19:56Z after the two Codex dispositions; harvest and prune its own.
   PR #51 (the strategic node and its first slice): the round-one cures and the last
-  acceptance-criteria edit landed as one settlement commit a7750418c with the `engraph` sync
+  acceptance-criteria edit landed as one settlement commit a7750418c with the default branch sync
   merged in; next, reply to and resolve the fourteen threads citing it, merge at green as the
   bot. PR #52 (this landing): six round-one threads,
   all correct, cured in one push (the support seat's model id, the pointer at the head of
@@ -1541,40 +1541,21 @@ disagree, the live snapshot is current and this entry is history.
   cold-paused and resumed at the owner's word, closing 2026-09-08 after #80; Altair spins Umbra
   (05a180) — a fresh implementer 2026-09-07 20:37Z, retired by silence 2026-09-08 (last
   heartbeat 00:39Z; retirement-detection event on the stream).
-- **Folds.** `coordination/2026-09-06-f1a142` → `engraph` via #69 as `dfe924927` (2026-09-07
-  01:32Z); `coordination/2026-09-07-dfe924` → `engraph` via #79 as `68d53d778` (2026-09-08
+- **Folds.** `coordination/2026-09-06-f1a142` → the default branch via #69 as `dfe924927` (2026-09-07
+  01:32Z); `coordination/2026-09-07-dfe924` → the default branch via #79 as `68d53d778` (2026-09-08
   01:00Z); the live coordination branch is `coordination/2026-09-08-68d53d`; the next fold is
-  due at the 2026-09-09 UTC rollover. The napkin was rotated on `engraph` by #74 (archive
+  due at the 2026-09-09 UTC rollover. The napkin was rotated on the default branch by #74 (archive
   `napkin-2026-09-07.md`); folds meet a rotated napkin with the semantic-merge skill's
   archive-coverage check, never a time-ordered union.
-- **Landings, 2026-09-07 → 08, all by the bot at green, clean and sensible:** #58, #69, #68,
-  #66 (the tuition collection, its reviews and `AUTHORITY.md`), #73 (the owner's upstream sync,
-  1.178.5), #67, #71, #75, #74, #76 (the consolidation drain and the skills follow-on), #72
-  and #70 (the owner's research pair: the graph foundations pack and the non-graph survey —
-  two tiers of one atoms inquiry; every direction a proposal), #78, #77 (PDR-140 Decision
-  clause 9, the records-class ratchet), #79, #81. `engraph` at this entry: `3fdf51d0c` with
-  #80 (the director-handoff.md disposition) landing behind it.
 - **Standing rulings of the window and their homes.** "No prs are blocked on me, green and clean
   and sensible, those are the requirements" (owner 2026-09-07) — pr-lifecycle §Phase 7. The
   commit queue serialises the shared primary only; the host bound is two, at most three,
-  simultaneous full local gates (owner 2026-09-07 12:24Z) — the commit skill. The landing-slot
-  contract (one non-draft PR syncs and merges at a time; the slot to whichever is green first;
-  the fold takes it at the rollover) — the pr-lifecycle skill §Phase 7 (re-homed there by
-  PR #87 on 2026-09-08, which retired `pr-target-is-engraph`). Settled
+  simultaneous full local gates (owner 2026-09-07 12:24Z) — the commit skill. Settled
   directions are proposals (owner 2026-09-07 13:2xZ) — the tuition collection's `AUTHORITY.md`.
   Questions route to the Director as their own event with the question in the subject, never
-  in prose (owner 2026-09-07). The Engraph fork never reads the Oak repository without
-  permission and never writes to it, Linear or any Oak surface (owner 2026-09-06) —
-  `downstream-checkout-never-writes-upstream-surfaces` (the general rule PR #87 landed on
-  2026-09-08 in place of `pr-target-is-engraph`). A PDR amendment gets the Director's
+  in prose (owner 2026-09-07). A PDR amendment gets the Director's
   first-hand read before merge; a
   cure that changes no clause's meaning lands without a re-read.
-- **Guiding plans.** The estate's current structural commitment is the MCP app's extraction on
-  the Oak line (ADR-227; the plan estate's index is the entry point). On this fork the live
-  work is the consolidation and continuity programme Juno carried (`platform-memory-
-  consolidation.plan.md` and the records under `.agent/memory/operational/`), the owner's
-  research imports under `.agent/research/`, and the tuition review node
-  (`public-service-ai-tuition-review.plan.md`, sketch, one owner gate to 2026-09-27).
 - **Open at this entry, with owners.** The directives item (principles.md and
   testing-strategy.md fitness criticals under the 30-percent context gate; bounds: principles.md
   restructures only per its own split_strategy, elaborated guidance to governance docs and the
@@ -1593,16 +1574,7 @@ disagree, the live snapshot is current and this entry is history.
 
 ## 2026-09-09 00:52Z — FOLD OF coordination/2026-09-08-68d53d (Flounder turns Estuary, c5cc2c, Director): PR #84 merged as SHA:f5d02c38a; successor coordination/2026-09-09-f5d02c
 
-- **The fold.** PR #84, opened as a draft by the lane seat at the owner's word of 2026-09-08
-  11:07Z and undrafted by the owner at 21:13Z, merged as `SHA:f5d02c38a` after seven review rounds
-  (8, 4, 1, 1, 2, 2, 1 findings; nineteen cured, two routed): the retired rule's citations
-  repointed in the two pickup surfaces, the settings-file sentences and the tenure count trued,
-  the napkin's fitness marker added, the two onboarding surfaces told that this fork's settings
-  activate no plugin, the babysitter recipe corrected, the coordination-fold skill's hold
-  reduced to its rule, the live snapshot replaced in place as the class fix, and the pickup map
-  named as the tracked snapshot. The successor `coordination/2026-09-09-f5d02c` was cut from
-  post-fold `engraph` by the coordination tool; the wrap-24 napkin block sweeps on it.
-- **The day.** Landed on `engraph` 2026-09-08 by the bot: #83, #85, #87, #88 (the lane seat's
+- **The day.** Landed on the default branch 2026-09-08 by the bot: #83, #85, #87, #88 (the lane seat's
   train), #86 (the owner's merge), #93, #91, #89 (the Director's). In flight at the fold: #94
   (the owner's Work-cloud routing practice, five rounds, terminal) and #95 (the lane seat's
   twelve-rulings records PR, eight rounds, terminal), in that order. The owner's tomorrow: #92's
@@ -1615,16 +1587,6 @@ disagree, the live snapshot is current and this entry is history.
 
 ## 2026-09-09 15:0xZ — FULL HANDOFF of the Director seat (Flounder turns Estuary, c5cc2c → Nettle guards Pistil, 2de368, owner-named): the day of the first upstream integration and the held-seat cure
 
-- **The day.** #90 (upstream 1.178.6) landed on the owner's word after the merge of `engraph`,
-  the regenerated content workspace and a premise sweep of the fork's plans and records —
-  the founding run of the `cross-fork-integration` skill, drafted the same morning at the
-  owner's word (#97, three review rounds, the four-round arm, terminal). #98 landed by the
-  Director's recorded deadline-and-default while its lane seat was held at a permission prompt
-  for four hours; the owner's screenshot of that prompt became the held-seat fix (#100: no
-  `ask` rules in the tracked settings, the Bash guard denies `rm -rf`, a rule). The owner
-  ruled eight cards; #92's last clauses were applied (keep both, sorted by question); the
-  external-skills framework stayed archived after a stale card exposed that owner-facing state
-  must be computed against the default tip. The sync maintainer's next carrier arrived as #99.
 - **The handoff.** Seven PRs open, every one with a landing path in the live snapshot
   (director-handoff.md §LIVE SNAPSHOT, replaced in place at this handoff); the claim
   `8109015d` carries a handoff pointer to the machine-local record and is adopted by the
@@ -1634,7 +1596,7 @@ disagree, the live snapshot is current and this entry is history.
   remove the block points (asks become denies) and let a second party with a clock supply the
   observation (the deadline-and-default). Five corrections of one shape in one day — act only
   on a state recomputed against its source by the check that costs nothing (`date -u`,
-  `origin/engraph`, a predicate walked with one input, the rule's text, the lens over the
+  the default branch, a predicate walked with one input, the rule's text, the lens over the
   card). A new rule is five files and the portability validator is the check. Integration is
   a semantic event, and a re-truing narrows to the claim refuted, never wider.
 
@@ -1651,7 +1613,7 @@ disagree, the live snapshot is current and this entry is history.
   delta poll, the worktree-literal watcher arm). Merged as the bot at green, clean and
   sensible with the head pinned; premises comment 5605873882.
 - **The successor.** `coordination/2026-09-09-31e371`, cut tree-preservingly from post-fold
-  `engraph` at SHA:31e3711c8 by the coordination tool, published as the bot with a draft PR at
+  the default branch at SHA:31e3711c8 by the coordination tool, published as the bot with a draft PR at
   first push; this seat's first wrap block rode across dirty and sweeps in its first commit.
 - **Seat and chain.** Nettle guards Pistil (2de368) holds the Director seat since the
   PDR-064 Moment 2 of 15:11:49Z (from Flounder turns Estuary, c5cc2c); claim 8109015d adopted.
@@ -1663,7 +1625,7 @@ disagree, the live snapshot is current and this entry is history.
 
 - **The fold.** Run in the branch's landing slot after #101, with the branch DUE under the
   24-hour rule since the 00:00Z rollover (the slot was serial: #102 and #101 held it across
-  the rollover). The sync of `engraph` at SHA:3712eefb4 made once at the slot word as
+  the rollover). The sync of the default branch at SHA:3712eefb4 made once at the slot word as
   SHA:55736f697, its tree equal to the merge-tree preview. Three review rounds (2, 1, 1): the
   stale lane map on the live snapshot and a backwards merge-tree diagnosis on the napkin
   cured in the settlement push; the snapshot's tense (its own fold named as landed) through
@@ -1672,7 +1634,7 @@ disagree, the live snapshot is current and this entry is history.
   the reviewer that bound the tip; the liveness leg reported the null-field defect #109
   cures) as SHA:2d17c6e46; premises comment 5611512457.
 - **The successor.** `coordination/2026-09-10-2d17c6`, cut tree-preservingly from post-fold
-  `engraph` at SHA:2d17c6e46 by the coordination tool, published as the bot; its first commit
+  the default branch at SHA:2d17c6e46 by the coordination tool, published as the bot; its first commit
   carries this entry, the handoff's fold block and the SHA-prefix sweep; the draft PR opens
   with it.
 - **The window between the cuts (17:16Z → 02:0xZ).** The owner's word at 19:2xZ: "I want ALL
@@ -1721,16 +1683,6 @@ and `owner-items-are-rederived-never-carried`.
 
 ### B. Lanes that wait for a word or a fresh seat (not picked up now)
 
-3. **The upstream-sync producer** (the owner's added task 09:0xZ): proposals P1–P5 in
-   `.agent/research/upstream-sync-automation-concept-exploration-2026-09-10.md`. Blocked on
-   the owner's two below-the-tree decisions (C.9). Then one code lane: the workflow on
-   `engraph`, a dispatch proof before the schedule, the cross-fork skill's step 1 re-trued.
-4. **The upstream carrier** — executed on 2026-09-10 as the sync of fork `main` at
-   SHA:216e64c15 (release 1.181.1; 33 non-merge upstream commits, 49 with merges, over four
-   releases, not the twelve of the 1.179.1 reading) into `engraph` by the cross-fork skill in the lane worktree
-   `sync-2de368`: the merge, the regenerated content-audit inventory and model-behaviour
-   workspace, the ADR-229 collision (the fork's foundations record is ADR-230), and the
-   premise sweep recorded on the carrier. Nothing waits here.
 5. **Directives tier, step 1 of five** (Efreet's order, smallest first): the cheap defects in
    one PR with no doctrine change — the eight citations, the dead template path, the stale
    header, the dangling pattern name, orientation l.24 and l.29, fitness frontmatter on four
@@ -1761,20 +1713,11 @@ and `owner-items-are-rederived-never-carried`.
    `validation-strategy` is a stub, a directive, or a decision record; and the queued
    principles.md fitness decision that gates its stance/contract separation (graduation
    downward, never trimming).
-9. **Upstream sync**: the bot app's private key into the fork's Actions secrets (custody: the
-   key lives only on the owner's machine today) and the `UPSTREAM_SYNC_ENABLED` variable; and
-   retiring the Codex OCE task as producer once the workflow runs (two producers = the
-   duplicate-carrier defect).
 10. **#100**: the two blanket deny lines `Bash(git reset:*)` and `Bash(git revert:*)` replacing
     the nine targeted entries — the classifier refused the seat three times; or the word "sed it".
 11. **A retrospective on the merge train's arc** (Vanilla's offer at 07:1xZ and 11:1xZ; the
     Director concurs): nineteen landings in one Director tenure, the review-tail lessons, the
     ruling's first proofs. Routed, never auto-run.
-12. Held owner items from the record, unchanged: (a) the upstream report of three routed #99
-    findings (the fork never writes upstream); (b) the App cannot re-run workflow jobs; (c) the
-    fold-wake cron refused by the classifier; (d) the external-skills-library gate alert
-    repeats; (f) #103's private-origin exports on the recorded authority; (g) the
-    `state-gh.unit.test.ts` rename.
 
 ### D. Signals, closed here with a named home (no lane)
 
@@ -1799,7 +1742,7 @@ the pathspec-of-untracked lesson (napkin WRAP 8).
 ### F. The worktree safety sweep (owner word 2026-09-10 11:5xZ: "No work is considered safe until it has been committed and pushed and is in a PR, draft PRs are acceptable. Please scan all worktrees")
 
 Forty-one worktrees scanned (`git worktree list --porcelain`; per worktree: dirty files, the
-remote branch, exclusive commits against `origin/engraph` tested by `git cherry` for patch
+remote branch, exclusive commits against the default branch tested by `git cherry` for patch
 equivalence, the pull request by head branch). Thirty-one were safe (clean, every commit on the
 tip, or an open pull request already). Ten were unsafe; the procedure is now the runbook node
 `worktree-safety-sweep` (sketch). Outcomes, each as a draft unless named otherwise:
@@ -1836,8 +1779,7 @@ flight), and the six drafts #119–#124.
 Owner words (verbatim): "567 we can drop"; "the eslint enhancement we should land"; "487 sounds
 like it should merge, but only with ironclad local proof that it does not break the relevant MCP
 operations"; "Once all work is safe, remove all of the worktrees except the primary checkout";
-"on the auto sync with the upstream, we need two. One to automatically sync the upstream main to
-our fork main, and one to create PRs from our main to our engraph."
+"on the auto sync with the upstream, we need two."
 
 - MCP-567: dropped; its patch discarded with the worktree; the test file restored to its tree's
   HEAD before removal.
@@ -1855,9 +1797,6 @@ our fork main, and one to create PRs from our main to our engraph."
   JSON schema unchanged (`number`, `maximum 300`), the content audit re-attested at the six new
   semantic hashes with the anchors refreshed and `validate-current-source: OK (728)`. Code-expert
   and security-expert legs dispatched; Copilot on the final tip; front door after.
-- The upstream producer is TWO delivery nodes (sketch): `upstream-mirror-workflow` and
-  `upstream-carrier-workflow`; the exploration record carries the ruling as an addendum;
-  `mcp-487-string-encoded-numbers` is the third node (SHA:44c3166f0).
 - Worktrees: thirty-nine removed under the owner's word by `git worktree remove` without force after
   each read clean (the two dirty ones restored to HEAD by writing tracked content first);
   registrations pruned. Three remain: the primary and the two live lanes, which go at their
@@ -1901,7 +1840,7 @@ by name search — the lesson of #119:
   Prerequisites; per-step checks; the Linux home; exported caps), three follow-ups routed to
   `cross-platform-research.plan.md` §Review dispositions, Copilot on the tip, front door running.
 - **#120** (the owner's jim-next return map) and **#123** (the windows changeset: fifteen commits,
-  146 files, no patch-equivalent on `engraph` or upstream `main`; a re-implementation lane, not a
+  146 files, no patch-equivalent on the default branch or upstream `main`; a re-implementation lane, not a
   sync) hold for the owner's word, dispositions posted on each.
 
 ### J. The two docs drafts landed (2026-09-10 13:4xZ–14:1xZ)
@@ -1924,39 +1863,20 @@ by name search — the lesson of #119:
 
 ## 2026-09-10 16:4xZ — HANDOVER: the Director seat passes to the same seat on a lower-powered model
 
-- #127, the 1.181.1 upstream carrier, LANDED at SHA:96057d8e8 (second parent SHA:d2762651f;
-  upstream tip SHA:216e64c15 an ancestor of `engraph`; `main` 0 ahead). Lane B.4 above is done.
 - The pickup contract is the machine-local succession record
   `.agent/state/collaboration/handoffs/8109015d-nettle-guards-pistil-fable-to-lower-tier-succession-2026-09-10.md`
   (claim 8109015d's `handoff_record_path`): adopt the claim, recompute its safety table, sync and
   land #128 (this branch's docs tail), re-arm nothing at n=1, touch neither the windows lane
   (§COMPACTION BOUNDARY 4 of the seat record) nor any Oak surface.
-- Owner-held after this handover: the windows lane's next step; the mirror workflow's variable;
-  the carrier workflow's two secrets and variable, and retiring the Codex OCE task; one upstream
-  report of six routed Copilot findings from #127; the directives-tier placement questions.
 
 ## 2026-09-11 09:2xZ — the owner's cards: the sync nodes ratified, their gates cleared, the upstream report drafted
 
-- The owner ratified `upstream-mirror-workflow` and `upstream-carrier-workflow` by card ("Ratify
-  both"); both nodes carry the stamp. Gates cleared the same hour: `UPSTREAM_MIRROR_ENABLED`,
-  `UPSTREAM_CARRIER_ENABLED`, `UPSTREAM_CARRIER_APP_CLIENT_ID` and `UPSTREAM_CARRIER_APP_PRIVATE_KEY`
-  are set on the fork through the owner's `gh` (the bot's scopes carry no variables or secrets
-  permission). The workflow files are the next lane (the nodes pin their text); until they land
-  nothing runs.
 - `windows-basic` stays advisory until 2026-09-17 or later (owner card); the ruleset act is the
   owner's.
 - The upstream report of the six routed #127 findings is drafted for the owner's review at
   `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md` (owner card:
   "Draft the report now, and write it to this checkout for my review"); sending it is the
   owner's act.
-- 09:4xZ, the remaining cards: the Codex OCE task is already retired (the carrier workflow is the
-  only producer once it lands); the fstat verification of the owner-only write is a small lane
-  now, folding in the two dispositioned #128 findings (todos 1–3 marked landed; item 9 pending);
-  the older held items (§C: directives-tier placement; #100's two deny lines) wait for a session
-  with their context. The lower-powered seat's two lanes are on the succession record §Revision 4.
-- 10:0xZ, owner word: native Windows is PROVEN in use — a developer on the estate works on Windows
-  machines; the carrier node's value statement holds beyond the hosted runner. The high-powered
-  Director seat stops; the lower-powered seat picks up Lanes A and B (succession record §Revision 4).
 
 ## 2026-09-11 13:5xZ — the seat continues on Opus 5: both succession lanes run
 
@@ -1969,19 +1889,6 @@ clean before any edit.
   so the front door settled `SETTLED-NO-REVIEW`. Landed under the owner's 2026-09-03 docs-only
   bot-authored exception with the class recomputed by name at the boundary. Codex reviewed both
   tips; its continuity-commit finding is dispositioned with the shape lesson on the seat record.
-- **#131 LANDED SHA:ad64f3cd5** — `upstream-mirror.yml` and `upstream-carrier.yml`, from the
-  nodes the owner ratified. THREE DEFECTS IN THE RATIFIED TEXT were cured at authoring time
-  because the files did not run: a plain-scalar `run:` value carrying a colon-space in each node,
-  so neither parsed, and `gh api --arg`, which is not a flag. Codex found the third independently.
-  Both reviewers bound the final tip; seven threads dispositioned.
-- **#132 OPEN** — the fstat verification of the owner-only write (the carrier node's todo 5) with
-  the records fold. The handed `it.skipIf` shape was refused by `no-conditional-tests`. An earlier
-  draft of this line then said the four real-filesystem tests had MOVED to an e2e suite; that move
-  was itself refused, and the tests were deleted as redundant. The disposition below is the one
-  that holds, and this line is corrected rather than left to contradict it. Either way the unit
-  suite the Windows leg runs registers the same set on every host.
-- **Both workflows read `state: active`** with no `gh workflow enable` needed — the mirror node's
-  decision 10 answered for a workflow added to a fork after creation.
 
 ### Owner-held after this window
 
@@ -1993,53 +1900,19 @@ clean before any edit.
    ungranted permission fails the MINT with 422, so a 403 whose body is exactly `Resource not
    accessible by integration` is a wrong-scope symptom. Other 403s — a ruleset refusal, a rate
    limit — are not scope problems, and the checked-in table in `token-scopes.ts` carries that
-   qualifier; a diagnosis that drops it sends the next operator to the wrong table. A
-   `workflow-dispatch` scope now exists (PR #132) and the BOT dispatched both workflows on
-   2026-09-11: mirror run 34614449174 logged "In sync", carrier run 34614457898 logged "Nothing to
-   carry", which are the two lines that had carried the YAML parse defects. Nothing here is
+   qualifier; a diagnosis that drops it sends the next operator to the wrong table. Nothing here is
    owner-held. **The generator lesson: verify a capability against the GRANT, never against one
    token's refusal.**
 2. **Four carried findings on the two sync workflows.** Each is real, none stops a workflow
    running, and each changes behaviour in text the owner ratified, so each is the owner's call.
    Recorded in full here rather than as labels, because the node rows for two of them ride on
    PR #132, which is HELD (item 6), and a finding must not be recoverable only from a held branch.
-   Each shape below was verified read-only against the live fork on 2026-09-11.
 
-   - **The carrier does not check the mirror against the parent** (Copilot, PR #131; the strongest
-     of the four). *Scenario:* a commit that did not come from upstream reaches the fork's mirror
-     branch. The carrier's only comparison is `{default}...{mirror}`, so that commit counts toward
-     `mirror_ahead_by`, the carrier is cut at it, and the receipt calls it "upstream's snapshot" —
-     a false statement in the artefact the integrating seat trusts. *Remedy:* compare the mirror
-     with the parent BEFORE comparing it with the default branch, and fail unless the mirror is
-     identical to or behind the parent (an older valid snapshot is acceptable). *Gate:* bounded
-     today against AUTOMATION only: the mirror workflow's only write is a `force=false`
-     fast-forward to the parent's tip, so no workflow can create the condition, and the mirror
-     workflow fails loud once it exists. It is NOT bounded against a person or a bot with write
-     access. An earlier draft said "reopen if anyone gains a direct push to the mirror branch",
-     which read as a future trigger; the condition already holds. Verified read-only on
-     2026-09-11: `GET /repos/EngraphCode/open-curriculum-ecosystem/branches/main` answers
-     `protected: false` and `GET .../rules/branches/main` answers an empty list, so every writer
-     on the fork can already push a fork-only commit to the mirror and the carrier would label it
-     upstream's snapshot. Two ways to close it, and the choice is the owner's: apply the remedy
-     above, or protect the mirror branch so only the mirror workflow writes it.
-   - **The mirror's comparison window** (Codex, PR #131). *Scenario:* the parent advances between
-     the compare call and the `parent_tip` read; the stale `identical` means the fast-forward never
-     fires and the mirror stays behind until the next slot — across a Friday slot, a weekend, since
-     the schedule is Monday to Friday. *Remedy:* read `parent_tip` FIRST and compare against that
-     immutable sha; the compare endpoint accepts a sha on the head side. *Gate:* latency only,
-     never a wrong write; the next slot self-heals.
-   - **The carrier's comparison window** (Codex, PR #131). *Scenario:* the mirror advances between
-     the compare and the `mirror_tip` read, so the carrier is cut at the new tip while its receipt's
-     merge base and exclusive counts describe the old one. *Remedy:* the same ordering swap — read
-     `mirror_tip` first, compare `{default}...{mirror_tip}`. *Gate:* a stale receipt on a draft a
-     seat reads before integrating, never a wrong merge.
    - **The duplicate guard reads one page** (Copilot on PR #131 and Codex on PR #130 — two
      reviewers independently). *Scenario:* more than one hundred open pull requests against the
      default branch hides an existing carrier, and a second one opens, against the node's promise
      of exactly one. *Remedy:* `--paginate --slurp` with the filter across the flattened pages;
-     `--paginate` alone applies the `--jq` program per page and emits one result per page. *Gate:*
-     unreachable on this fork, whose open count is a handful; reachable in the deployment context
-     the node designs for, since the file is written to be inherited by the parent.
+     `--paginate` alone applies the `--jq` program per page and emits one result per page.
 3. **The upstream report** at `.agent/reports/upstream-sync/` is still the owner's to send.
 4. **`windows-basic` required** on or after 2026-09-17.
 5. The older held items (§C: directives-tier placement; #100's two deny lines) still wait for a
@@ -2172,15 +2045,8 @@ read and dispositioned; none was waived.
      the false green it was built to remove. CURED: the scanner reads Markdown fences. The 128-node
      live corpus still passes; today it contains only three-backtick `yaml` blocks, so the widening
      is prospective and its proof is in the unit tests, not in the corpus.
-  5. *The carrier node's acceptance criterion 3 named a symlink test that had been deleted* (Codex).
-     CURED: the criterion states the invariant actually held — the destination is never opened.
 
 - **#133's four were all real**, and two of them were false claims in the continuity surfaces.
-  1. *The mirror-provenance gate called itself bounded on a condition that already holds* (P1).
-     Verified read-only: `main` answers `protected: false` and no ruleset applies, so every writer
-     on the fork can already push a fork-only commit to the mirror and the carrier would call it
-     upstream's snapshot. CURED: the item now says it is bounded against automation ONLY, and names
-     the owner's two ways to close it.
   2. *A pointer to three decision options that the landed tree does not carry.* CURED: all three
      are written out in the record itself, with which was taken and why. A pointer into a branch is
      not a home.
@@ -2308,7 +2174,7 @@ are NOT yet in a pull request at the time of writing: SHA:712abe242 (this seat, 
 retention decision) and SHA:7f2426877 (the second seat's exploration report). The fold carries both.
 
 The `fstat-2de368` worktree is removed and its remote branch deleted, both proofs run per item
-(porcelain empty; HEAD an ancestor of a freshly-fetched `origin/engraph`; ignored paths inventoried
+(porcelain empty; HEAD an ancestor of a freshly-fetched the default branch; ignored paths inventoried
 and dispositioned). One worktree remains, the primary.
 
 ### The owner's decisions of 2026-09-12, at the cards
@@ -2376,10 +2242,6 @@ file already contains, not a new claim about it.
    own sequencing, set by the owner's approval of the settlement plan later that day; the earlier
    two-hour slice of todo 1 and its objection (a library with no caller) are superseded, and the
    node's `## Review dispositions` carries the two findings that retired it.
-3. **The four sync-workflow findings** — the owner's card answer stands: "Cure all four in one lane."
-   The mirror-provenance one has TWO routes and the choice is still the owner's: apply the carrier's
-   parent-check remedy, or protect the mirror branch. `main` is `protected: false` with no ruleset
-   (verified 2026-09-11), so the condition is live, not hypothetical.
 4. **The upstream report** at `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md`
    is still the owner's to send.
 5. **No Windows work is queued** — owner, 2026-09-12: "we don't need to do any windows work". That
@@ -2392,13 +2254,13 @@ file already contains, not a new claim about it.
 
 ### 2026-09-12 12:5xZ — FOLD LANDED (Nettle guards Pistil, 2de368, Director)
 
-`coordination/2026-09-11-f6d7db` folded to `engraph` via #135 as SHA:69a537717 (two parents,
+`coordination/2026-09-11-f6d7db` folded to the default branch via #135 as SHA:69a537717 (two parents,
 SHA:f262a5b6b and SHA:b50820152), by the front door as the bot after six review rounds — 4, 5, 3,
 6, 4-distinct, 10 raised with zero over the bar — the last a settled round at cure-worthy zero, the
 machine's terminal-success state. The successor is `coordination/2026-09-12-69a537`, cut from
-post-fold `engraph` by the coordination tool; the primary resides on it; the rotation is
+the default branch by the coordination tool; the primary resides on it; the rotation is
 broadcast on the comms stream. Product-gravity line: *moved for teachers:* nothing in the fold's
-own commits — the day's product movement rode `engraph` through the sync workflows (#131).
+own commits — the day's product movement rode the default branch through the sync workflows (#131).
 *moved for the Practice:* #132, #131, the retention decision, the exploration report, F-181,
 F-182. Lanes after the fold: #136 (scope is the review contract, at the owner's word of
 2026-09-12) in the landing slot; `pr-tally` todo 3 next. F-183 lands with this entry.
@@ -2471,7 +2333,7 @@ processes, post-compaction we will resume this work."
 - The all-channels watcher from the `comms-all-channels-watcher` rule's arming command, from the
   repo root. The heartbeat cron stays DROPPED while n=1 (PDR-082).
 - After #136 lands: remove the lane worktree with BOTH proofs (`git status --porcelain` empty;
-  HEAD an ancestor of freshly fetched `origin/engraph`); `git branch -d` the lane; the remote
+  HEAD an ancestor of freshly fetched the default branch); `git branch -d` the lane; the remote
   branch deletes only after the ancestor proof.
 
 ### Next work, in order
@@ -2483,12 +2345,6 @@ dispositions` rows are read at pickup. 3. Todo 1, then todo 2, as the node seque
 at the DUE check with §Scope and the records-class intake declared.
 
 ### Owner-held, unchanged
-
-The four sync-workflow findings (one lane; the mirror-provenance route the owner's choice); the
-upstream report under `.agent/reports/upstream-sync/`; the directives-tier placement; #100's two
-deny lines; F-181's one-line settings cure and the stray `.logs/statusline.log` in
-`visitors/pedagogy-library` (untouched); the redaction node (paused until recurrence); the
-tutoring research (waits for the owner's word); a retrospective on this arc, offered, not run.
 
 ### Metaloss passes
 
@@ -2540,11 +2396,7 @@ seat are RUNNING — the front door on #139 and the reviewer wake — and will n
 ### The owner's words this window, verbatim
 
 "you are not currently acting as a Director, you are a sole operator, I mention this in case it allows you to
-drop some ceremony" (dropped: no title in signatures, no broadcasts, no team bootstrap). "there are two agents
-operating on this machine, you are the only agent in the OCE checkout, and Cauldron herds Lustre (880ff9) is
-operating in the […]/[the sibling estate's] checkout" (the machine-local prefix elided by this record)" (a third, Coal weaves Pumice, f67c69, in
-castr). "Lustre is working on transplanting the Practice to their repo … some communication at some points may
-be helpful" (exchanged by SendMessage; nine findings received, each verified here before disposition). "reflect
+drop some ceremony" (dropped: no title in signatures, no broadcasts, no team bootstrap). "reflect
 deeply on the state and direction of the pull requests" (the reflection: fourteen rounds with zero rejections;
 the verification point "merge" made every wording defect over-bar; the cure was pricing against a named reader
 — the next two rounds closed by rejection). "for the next three hours please do everything first-hand, no
@@ -2561,25 +2413,19 @@ pause and prepare for compaction".
   standard (verify each; cure the correct ones; reject the incorrect with verified reasoning); the README's
   prose findings take the intake (class records, verification point todo 2's pickup, PDR-140 clause 9). Epoch
   one counts 10, 9 — a third round ≥ 9 arms the step-back; a fourth non-zero round arms it regardless.
-- On MERGED: `git fetch origin engraph`; both proofs on the lane worktree; `git worktree remove`; `git branch -d`;
+- On MERGED: `git fetch origin`; both proofs on the lane worktree; `git worktree remove`; `git branch -d`;
   delete the remote branch as the bot after the ancestor proof; fetch `--prune`.
 
 ### Next work, in order
 
 1. Land #139. 2. pr-tally todo 2 (the command, `--json`, the validation script; harvest check-run history for
 SKIPPED/timeout settlement; emit the one-line disposition template for every undispositioned body item — the
-format the seat wrote by hand only 40% of the time, see the napkin). 3. The small source lane for the transplant
-findings (hook context line before the env-file check; ADR-203 citation; reference-local source glob;
+format the seat wrote by hand only 40% of the time, see the napkin). 3. ADR-203 citation; reference-local source glob;
 CLAUDE_CODE_SESSION_ID seed source with a PDR-027 amendment). 4. The PDR-008 records lane (its tables name a
 script convention package.json no longer has; practice-verification item 9). 5. Fold #137 at its DUE check with
 §Scope and the records-class intake declared.
 
 ### Owner-held, unchanged
-
-The four sync-workflow findings; the upstream report; the directives-tier placement; #100's two deny lines;
-F-181 and the stray statusline log; the redaction node (paused until recurrence); the tutoring research; a
-retrospective on the day's arc (offered, not run); the verification-point amendment to `pr-lifecycle`
-§Response pricing (a candidate, in the napkin).
 
 ### Metaloss passes
 
@@ -2675,40 +2521,7 @@ reasoning; the front door was polling at the boundary and will have exited THREA
   (#139's tip — real instance, `pr-watch/reviewer-legs.ts`); pr-tally todo 2 (the command and
   `--json`) now has the harvest it needs in `review-cost/harvest.ts`.
 - **Open PRs:** #137 (draft fold) only. Both lanes retired; worktrees removed; the coordination
-  branch is the only branch besides engraph.
-
-## 2026-09-13 00:4xZ — transplant findings, batch 1 (Cauldron herds Lustre, 880ff9), dispositioned on merit
-
-Owner-ruled 2026-09-13: OCE-affecting findings from the transplant seat come here batched;
-disposition on merits, no reply owed. Each verified first-hand at `origin/engraph` before its
-disposition.
-
-1. **Plan-corpus validator crashes on a host without `docs/strategy`** — verified true
-   (`validate-plan-corpus.ts:48-60`: bare `readFile` of the strategy README, no fail-closed
-   message). No failure on this estate (the directory exists); a portability defect under
-   `practice-core-portability`. **Routed** to the small transplant source lane already listed
-   under Next work (with the hook context line, the ADR-203 citation, the reference-local
-   globs, the session-id seed): fail closed with the family's message.
-2. **Archived plan nodes are validated live for ever** — verified true
-   (`plan-corpus-loading.ts:52` walks every subdirectory by design; ten nodes under
-   `delivery/archive/` today). **Answered, no change**: intentional — an archived node stays
-   conformant so a resumed lane reads a valid node; the cost is one directory walk. Revisit
-   only if the validator's runtime ever registers on the gate profile.
-3. **`renderPatternIndex([])` on an empty corpus** — not reachable here (242 patterns);
-   **below-bar** for this estate; the transplant lane may adopt the one-line render when the
-   validator is next touched.
-4. **pnpm 12 rejects `pnpm -s`** — verified: this estate pins pnpm 11.20.0 and carries nine
-   `pnpm -s` sites in `agent-tools/package.json` and one in the commit skill. **Routed** with
-   its trigger: the pnpm major bump is the landing that replaces every `-s` with `--silent` in
-   the same push; nothing before it.
-5. **pr-lifecycle cites PR #135 by number** — **rejected** here: the practice cites worked
-   instances by pull request number on every surface; the transplant rewrites them
-   generically on its side.
-6. **session-handoff forbids handover commits; wraps commit as `chore(continuity)`** — both
-   rulings hold by estate; **recorded** for the lineage's next consolidation of that clause
-   (no OCE change).
-7. **cited-scripts validator: `.agent/collaboration/rapid-comms/` excluded** — **recorded**
-   with the validator shape already noted; lands with the transplant lane.
+  branch is the only branch besides the default branch.
 
 ## 2026-09-13 09:3xZ — COMPACTION BOUNDARY 10 (Nettle guards Pistil, 2de368, sole operator, Fable 5.1, n=1)
 
@@ -2720,67 +2533,15 @@ disposition.
 
 **Open work, exactly.**
 
-- **#142 (survey, ledger, wrap step; SHA:92018c1f1).** Settlement push 1 of 2 taken; round one's seven findings cured and resolved; round two: Copilot errored ("unable to review", re-requested at 09:2xZ), Codex not yet landed on this head, no open threads. Two failed jobs re-run as the bot under the `workflow-dispatch` scope (actions: write): CodeQL `Analyze (javascript-typescript)` (run 34748348080; a parallel run of the same job on the same commit had passed; no error line in the log — cause unknown, the rerun is the test) and `schema-drift` (run 34748348052; failed in 81 s with no steps — runner-level; not a required check). Required checks on engraph: `run-quality-gates` (green) and `CodeQL`. Post-compaction: read #142's state — Copilot's re-review, both reruns — then the front door; if the front door reads SILENT-WAIT on a skip marker with the state settled, that is the pr-watch predicate defect recorded at boundary 9's successor block, not a timer: read the state and act as on #139.
+- **#142 (survey, ledger, wrap step; SHA:92018c1f1).** Settlement push 1 of 2 taken; round one's seven findings cured and resolved; round two: Copilot errored ("unable to review", re-requested at 09:2xZ), Codex not yet landed on this head, no open threads. Two failed jobs re-run as the bot under the `workflow-dispatch` scope (actions: write): CodeQL `Analyze (javascript-typescript)` (run 34748348080; a parallel run of the same job on the same commit had passed; no error line in the log — cause unknown, the rerun is the test) and `schema-drift` (run 34748348052; failed in 81 s with no steps — runner-level; not a required check). Required checks on the default branch: `run-quality-gates` (green) and `CodeQL`. Post-compaction: read #142's state — Copilot's re-review, both reruns — then the front door; if the front door reads SILENT-WAIT on a skip marker with the state settled, that is the pr-watch predicate defect recorded at boundary 9's successor block, not a timer: read the state and act as on #139.
 - **#143 (the consolidation; SHA:f762426f1).** Opening head; Copilot requested at 09:2xZ; no round yet; budget two. Carries: rule `one-instance-is-an-observation` (core; Claude, Cursor, Codex wrappers; RULES_INDEX row; PDR-130 prediction line), the `verify-dont-trust` instrument clause, the `reason` warrant's count-and-comparison sentence, the principle "A signal is not the fact it stands for", the anti-pattern `signal-read-as-fact` (seven instances as proof), and the owner's two research reports under `.agent/research/cognitive-systems/structured-thinking/` with index rows. **Owed on #143 once #142 lands** (they edit surfaces #142 carries; a sync merge prices zero at the gate): the wrap step's rigour line ("which claims this session made from fewer observations than they need, and which recorded falsifiers fired"), the pr-lifecycle round step (the cricket conscience check at every round boundary and before every durable write, as a step, not a memory), the ledger's falsifier column and its weight-change rule (a change only against a disagreement in at least three independent pull requests carrying the owner's label, every change naming its rows, the first change recording that the initial weights were fit on the loops they were then scored against). Pre-review push if #143's round one has not landed, else settlement push one.
 - **Then the wrap's own survey step** for this session (#142's ledger, once merged): `review-cost survey --since 2026-09-12`, rows for #142 and #143 with the seat's stop-round reading, no inference from them.
-- **Transplant batch 1** dispositioned above (00:4xZ block); items 1, 4, 7 are routed and wait on the transplant source lane and the pnpm major bump respectively.
-- **Held by the owner, unchanged:** the four sync-workflow findings; the upstream report; directives-tier placement; #100 deny lines; F-181; the redaction node (paused); the tutoring research; the retrospective offer; the pr-watch `isSkipMarker` substring defect (real instance on #139's tip; a fixture at pickup with `pr-tally`'s `skipOnly` as the shape).
 
 **What this window established (conserved where).** The failure class and its cure are in #143's pattern and principle, not only here: a signal acted on as the fact it stands for; the cure is a stop at the point of action or of writing, never a label on the work; prose stops bind on invocation, mechanical stops bind on every model. The gate is the mechanical stop for pushes; the survey and ledger make the seat's claims about the gate checkable by the instrument rather than by the seat's own labels; one policy prices every pull request and no class is named before the rows show a cluster. **Inference flagged as inference:** that the reviewer block changed Copilot's behaviour rests on two reviews that opened with "Observation:" (n = 2); it is recorded as an observation.
 
 **Blind-spot bounds.** The CodeQL failure's cause is unread (the log carried no error line); the schema-drift job's log was gone; both are answered by the reruns, not by this record. Codex's round two on #142 had not landed at the boundary. Nothing here certifies its own completeness; the owner remains the reader of claims in free prose.
 
 **Metaloss recursion.** Compressed reasoning: the day's diagnosis survives in the pattern file, the principle line and this block, decision-sufficient. Promises: every commitment is in the open-work list above with a named landing. Attribution: the one inference is flagged. Fence sweep: no owner word was held off the repository this window; the verbatim quotes above are the owner's words to the practice, recorded as such. Index of homes: this block; the per-user memory tail points here. A third pass would only re-find the CodeQL cause and Codex's pending review; the recursion closes here.
-
-## 2026-09-13 10:0xZ — transplant findings register (Cauldron herds Lustre, 880ff9), kept for analysis
-
-Owner, 2026-09-13, verbatim: "ask them to make sure that they have reported all of their findings. When they
-report findings please make a note of them for analysis." The ask was sent (session channel, 09:5xZ). This
-register is the note: every finding the transplant seat has sent, one row each, in arrival order, with the
-first-hand verification and the disposition. Later batches append rows here; the analysis is the owner's and
-is not drawn in this record (`one-instance-is-an-observation`: sixteen findings from one transplant of one
-estate are one instance of a transplant, not a distribution over transplants).
-
-| # | Sent (UTC) | Pin | Surface | Finding | Verified here | Disposition |
-|---|---|---|---|---|---|---|
-| T01 | 09-12 13:45 | SHA:a55fd8fdd | `agent-tools/src/claude/session-identity-hook.ts:87-99` | context line "env file is set" emitted before the `CLAUDE_ENV_FILE` check | TRUE | transplant source lane |
-| T02 | 09-12 13:45 | SHA:a55fd8fdd | `collaboration-seed.ts:46-70`, `agent-identity-cli.ts:130-152` | no harness-native seed source for a Claude seat; add `CLAUDE_CODE_SESSION_ID` | sound proposal | transplant source lane, with a PDR-027 amendment |
-| T03 | 09-12 13:45 | SHA:a55fd8fdd | `state-file-seeds.ts:2`, `start-right.md:326` | "ADR-199 / PDR-094" cited for untracked state files; PDR-094 is event rotation | TRUE (owner of the term: ADR-203; PDR-127 `:39` also) | rejected at the 2026-09-16 consolidation: ADR-203:24-25 grounds untracked-by-design in PDR-094 Invariant 6 and ADR-199, the pair cited |
-| T04 | 09-12 13:45 | SHA:a55fd8fdd | `start-right.md:244-267` | "clear run for Matt" clause's removal trigger fires from nothing | TRUE, by design | the owner's, untouched |
-| T05 | 09-12 13:45 | SHA:a55fd8fdd | skill gate lists vs `package.json` | hand-copied gate lists drift; no validator for cited pnpm scripts | does not reproduce here (19 of 19 exist); drift was transplant-side | validator shape received (T09); candidate instrument, no lane |
-| T06 | 09-12 13:45 | SHA:a55fd8fdd | PDR-006, -008, -137, -139, README | Core links to host docs paths | does not reproduce; peer RETRACTED 13:51 (inventory conflation) | rejected |
-| T07 | 09-12 13:45 | SHA:a55fd8fdd | `validate-markdown-links.ts:62` | `SOURCE_IGNORE_GLOBS` lacks `**/reference-local/**`; nested checkouts walked | TRUE | transplant source lane |
-| T08 | 09-12 13:47 | — | #136, #138 pointers | request, not a finding | — | answered |
-| T09 | 09-12 14:36 | peer's tree | cited-scripts validator | shape shared (tokenizer, resolution, scan roots, exclusions, empty allowlist) | not a finding | held with T05, T16 |
-| T10 | 09-12 14:36 | SHA:a55fd8fdd | `agent-tools/src/bootstrap/bootstrap.ts:78-82` | `WORKSPACE_DEPS` hard-codes `packages/core/*` | TRUE, correct here; a host-profile value in a transplant | recorded, no change |
-| T11 | 09-12 14:36 | SHA:a55fd8fdd | `turbo.json` | site build outputs omit `.next/` | does not reproduce (`turbo.json:225-241` names `.next/**`) | rejected |
-| T12 | 09-12 15:38 | SHA:2b1b15ab8 | PDR-008 `:90-92,109-125,338-347`; practice-verification item 9 | tables define `check`/`check:fix`/`check:ci`; `package.json` has `check`/`fix` and per-leg names, no `check:ci` | TRUE | PDR-008 records lane (next-work item 4) |
-| T13 | 09-13 08:53 | SHA:e477e62f7 | `validate-plan-corpus.ts:48-60` | bare `readFile` of `docs/strategy` README; ENOENT instead of the fail-closed message | TRUE | transplant source lane |
-| T14 | 09-13 08:53 | SHA:e477e62f7 | `plan-corpus-loading.ts:52` | archived nodes under the scan root validated live for ever | TRUE, by design | answered, no change |
-| T15 | 09-13 08:53 | SHA:e477e62f7 | `validate-patterns-index-helpers.ts` | `renderPatternIndex([])` renders links to absent files | not reachable here (242 patterns) | below-bar |
-| T16 | 09-13 08:53 | SHA:e477e62f7 | `agent-tools/package.json` (nine sites), commit skill `:391` | pnpm 12 rejects `pnpm -s` | TRUE (pin 11.20.0) | lands with the pnpm major bump as one `--silent` sweep |
-| T17 | 09-13 08:53 | SHA:e477e62f7 | pr-lifecycle fixture | cites PR #135 by number; dead pointer in a transplant | TRUE as described | rejected here; the practice cites worked instances by number |
-| T18 | 09-13 08:53 | SHA:e477e62f7 | session-handoff SKILL-CANONICAL | forbids handover commits while wraps commit as `chore(continuity)` | TRUE; both rulings hold by estate | recorded for the lineage's next consolidation of the clause |
-| T19 | 09-13 08:53 | peer's tree | cited-scripts validator | `EXCLUDED_PATH_FRAGMENTS` gains `.agent/collaboration/rapid-comms/` | not a finding | held with T09 |
-| T20 | 09-13 10:4x | SHA:e477e62f7 | `.claude/settings.json:222` | CORRECTION to T01's cause hypothesis: the 5 s hook timeout was not it (shim runs in 0.11 s; the hook did not exist at that session's start) | accepted; this record never carried the hypothesis | T01 stands; timeout unchanged |
-| T21 | 09-13 10:4x | SHA:e477e62f7 | `session-identity-hook.ts:104-113`, `.claude/hooks/practice-session-identity.mjs:89` | `appendLine` planned on every SessionStart with no presence check; the shim appends; startup, resume and compaction each add an identical line | TRUE (this seat's env file: 13 lines, 1 distinct) | transplant source lane: skip when present or write the single line; unit test on the planner |
-
-Counts, for the analysis and nothing more: nineteen rows; sixteen findings (T08, T09, T19 are a request and
-two shape notes); twelve verified true or sound here (T06 retracted, T11 does not reproduce, T05 reproduces
-only transplant-side, T15 not reachable here); five routed to the transplant source lane (T01, T02, T03, T07,
-T13), one to the pnpm major bump (T16), one to the PDR-008 lane (T12), four true with no change (T04, T10,
-T14, T18), one below-bar (T15), one rejected on doctrine (T17). Standing: further batches append rows T20
-onward.
-
-Batch 2 (10:4xZ): the peer's completeness check ran from its own transcript (seven sends reconstructed) and
-every remaining candidate was checked at the pin before sending; two rows (T20, T21). Checked at the pin and
-not findings, so closed: the ADR-065/144/182/199/203 citations in the start-right workflows resolve here;
-the observability backlog artefact resolves; the path drift for `*-reviewer.md`, `skills/free-play/` and the
-cross-platform surface matrix occurs only under `.agent/plans-old-archive/`; `.claude/commands/` is empty at
-the pin. Held by the peer for later batches, not withheld: the installable-Practice extraction proposals
-(after the owner ratifies its practice-completion node) and the cited-paths validator shape (when it lands).
-The peer states nothing else OCE-affecting is held. Running counts: twenty-one rows, eighteen findings,
-thirteen verified true or sound, six to the transplant source lane (T21 added).
 
 ## 2026-09-13 10:3xZ — #143 round one settled; #142 refused by the door on a vendor outage; the ruling's path taken
 
@@ -2830,7 +2591,7 @@ Four observations (unpriceable rows exit 0 and read as data; `|` unescaped in er
 shapes; no ledger cell for an unpriceable row) are fixtures at the survey's pickup. Posted as the bot
 (comment 5652643099). The door's second run holds through the quiet window from 10:10Z.
 
-**Next lane, readings taken (the owed items, one small records PR once #142 is on engraph):** wrap
+**Next lane, readings taken (the owed items, one small records PR once #142 is on the default branch):** wrap
 `SKILL-CANONICAL.md` step 6 (line ~109) gains the rigour line ("which claims this session made from
 fewer observations than they need, and which recorded falsifiers fired") and what to record for an
 unpriceable survey row; pr-lifecycle state machine item 4 "Round settled; merge-ready" (line ~952)
@@ -2840,16 +2601,16 @@ its verdict evidence, never authority) and `:773-775` gains the converging-exten
 `review-cost-ledger.md` §Weight changes gains a Falsifier column and the rule (a change only against
 a disagreement in at least three independent pull requests carrying the owner's label; every change
 names its rows; the initial row records that its weights were fit on #136, #138, #139 and then scored
-against them — a fit, not a test). Cut from `origin/engraph` after #142's merge; budget two.
+against them — a fit, not a test). Cut from the default branch after #142's merge; budget two.
 
 **#142 MERGED (10:21Z), SHA:ebf0c4251**, two parents, by the bot at the door's second run
 (`SETTLE-READY`: Copilot's leg SATISFIED on the tip, quiet window elapsed). Hygiene: lane tip an
-ancestor of engraph; worktree removed; local and remote `lane/review-cost-survey-2de368` deleted (the
-remote as the bot); pruned. The ledger and the wrap survey step are now on engraph.
+ancestor of the default branch; worktree removed; local and remote `lane/review-cost-survey-2de368` deleted (the
+remote as the bot); pruned. The ledger and the wrap survey step are now on the default branch.
 
 **COLD PAUSE at the owner's word (10:2xZ), sole operator.** Open: #143 at settlement push 1 of 2
 (SHA:1ba34663f), Copilot re-requested 10:07Z, round two unread; #137 (draft fold). Next lane, not
-opened: the owed-items records PR (readings above), cut from `origin/engraph` at SHA:ebf0c4251 or
+opened: the owed-items records PR (readings above), cut from the default branch at SHA:ebf0c4251 or
 later; then the wrap survey for this session (`review-cost survey --since 2026-09-12`), rows for
 
 # 142 and #143 with the seat's stop-round reading, no inference. Held by the owner: unchanged from
@@ -2868,17 +2629,14 @@ SHA:1ba34663f (worktree `../oak-open-curriculum-ecosystem-worktrees/rigour-conso
 detached survey worktree was removed clean. Zero processes of this seat. Claim 8109015d closed and
 archived at this close. Open pull requests: #143, #137 (draft fold).
 
-**Landed this session (2026-09-12 to 13), by SHA on engraph.** #139 SHA:d7cef7075 (pr-tally todo 1);
+**Landed this session (2026-09-12 to 13), by SHA on the default branch.** #139 SHA:d7cef7075 (pr-tally todo 1);
 
 # 140 SHA:527fd11ff (reviewer context block in AGENTS.md and copilot-instructions); #141 SHA:ae57ef111
 
-(review cost gate in the pre-push hook); #142 SHA:ebf0c4251 (survey, ledger, wrap step 6). On the
-coordination branch: the transplant findings register (T01–T21), the 10:3xZ block, and the sketch plan
-node `.agent/plans/delivery/review-round-predicates.plan.md` (SHA:04f08cd8e; unratified, governs
-nothing).
+(review cost gate in the pre-push hook); #142 SHA:ebf0c4251 (survey, ledger, wrap step 6).
 
 **#143 — the one live pull request. Exact state.** Branch `lane/rigour-consolidation-2de368`, tip
-SHA:1ba34663f, base engraph (contains SHA:ae57ef111; engraph has since moved to SHA:ebf0c4251, so a
+SHA:1ba34663f, base the default branch (contains SHA:ae57ef111; the default branch has since moved to SHA:ebf0c4251, so a
 sync merge may be needed — it prices zero at the gate). Budget two settlement pushes; **push 1 of 2
 taken** (round one, three Codex findings, cured; disposition comment 5652617051). **Round two landed
 10:12Z on SHA:1ba34663f: seven findings, READ, NOT VERIFIED, NOT DISPOSITIONED** — Codex review with
@@ -2912,23 +2670,18 @@ The seven, with this seat's first read (a read, not a verdict; verify each first
 
 1. Start right (quick, solo). Read this block, then `.agent/plans/delivery/review-round-predicates.plan.md`
    and the `verified-correct-is-not-a-proportionality-test` memory's practice-homes paragraph.
-2. #143, the last push. In the lane worktree: `git fetch origin engraph`; if behind, `git merge
-   origin/engraph` (plain merge, ordinary message). Verify the seven above first-hand; cure every
+2. #143, the last push. In the lane worktree: `git fetch origin`; if behind, `git merge
+   origin/HEAD` (plain merge, ordinary message). Verify the seven above first-hand; cure every
    true one in ONE commit by pathspec; `pnpm portability:check`, `pnpm repo-validators:check`
    (regenerate the patterns index with `--fix` if the pattern file changes), markdownlint, prettier;
    push (the gate prices it: expect "within", settlement push 2 of 2). As the bot
    (`token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1`;
-   `GH_TOKEN="$token" gh …`, repo pinned to `EngraphCode/open-curriculum-ecosystem`): reply on each
-   of the five inline threads and resolve them (GraphQL `resolveReviewThread`), one signed issue
-   comment for the two suppressed items in the body-only line format, state line first ("Round 2;
-   settlement push 2 of 2 taken at SHA:<sha>; …; value remaining: none — past budget, rejection
-   only"); re-true the body's §Scope budget line; re-request Copilot
-   (`POST pulls/143/requested_reviewers`, `reviewers[]=copilot-pull-request-reviewer[bot]`). Then
+   Then
    `node agent-tools/dist/src/bin/agent-tools.js merge-bot merge --pr 143 --expect copilot-pull-request-reviewer --json`
    as a background task; read its verdict by name. Any later finding: rejection with reasoning, no
    cure (budget spent). On merge: fetch, two-parent proof, `git worktree remove`, `git branch -d`,
    delete the remote branch as the bot, `git fetch --prune`.
-3. The owed-items records PR, cut from `origin/engraph`: wrap `SKILL-CANONICAL.md` step 6 gains
+3. The owed-items records PR, cut from the default branch: wrap `SKILL-CANONICAL.md` step 6 gains
    the rigour line ("which claims this session made from fewer observations than they need, and
    which recorded falsifiers fired") and what to record for an unpriceable survey row; pr-lifecycle
    state machine item 4 gains the conscience-check sentence (at every round boundary and before
@@ -2943,14 +2696,8 @@ The seven, with this seat's first read (a read, not a verdict; verify each first
 4. `review-round-predicates`: put the node to the owner for ratification (one ask, the node's
    path); on the word, todo 1 (record `pr-142-harvest.json`, `pr-143-harvest.json` after #143
    merges) then PR A, then PR B, as the node says.
-5. Transplant register: further batches from Cauldron herds Lustre (880ff9) append rows from T22
-   in the 10:0xZ block's table, each verified first-hand before its disposition; the owner's
-   standing word 2026-09-13: "When they report findings please make a note of them for analysis."
-   Routed there and waiting on lanes: the transplant source lane (T01, T02, T07, T13, T21; T03
-   rejected at the 2026-09-16 consolidation),
-   the PDR-008 records lane (T12), the `-s` → `--silent` sweep at the pnpm major bump (T16).
 
-**Wrap step 6, the survey (run at close from a detached engraph worktree, `--since 2026-09-12`).**
+**Wrap step 6, the survey (run at close from a detached the default branch worktree, `--since 2026-09-12`).**
 Every row's verdict as printed; the two rows owed to the ledger (append in action 3, verbatim):
 
 | Date | PR | Rounds | Settlement cost / budget | Verdict | Seat's stop round | Gate | Notes |
@@ -2960,13 +2707,6 @@ Every row's verdict as printed; the two rows owed to the ledger (append in actio
 
 The six seeded rows re-surveyed unchanged (#135 112.22, #136 97.3, #138 155.06, #139 174.59, #140
 35.11, #141 52.11); #137 (draft fold) 0 rounds.
-
-**Held by the owner, unchanged:** the four sync-workflow findings; the upstream report; the
-directives-tier placement; #100's two deny lines; F-181 (the relative statusline log path) and the
-stray log in `visitors/pedagogy-library`; the redaction node (paused until recurrence); the tutoring
-research; a retrospective on the 2026-09-12/13 arc (offered, not run); #137's fold at its DUE check;
-ratification of `review-round-predicates`; the slow-lane row for "A signal is not the fact it stands
-for" (review 2026-12-15).
 
 **Observations carried as observations (n = 1 each unless stated).** Copilot's error marker three
 times in one morning across two PRs, then a normal review on the third request — transient. The gate
@@ -2993,7 +2733,7 @@ there. The fold carried 29 commits: Nettle guards Pistil's estate-coordination r
 the 2026-09-13 session close, Kinkajou binds Lair's Reliable Atoms rulings, and the 2026-09-14
 work — the Claude memory buffer graduated to its repo homes (488 entries retired), the owner's
 gates ruling, PDR-141 (the operator profile in the home directory, Accepted with two amendments
-and the owner's frame: a sovereign personal knowledge graph), the merge of engraph at #144, and
+and the owner's frame: a sovereign personal knowledge graph), the merge of the default branch at #144, and
 three settlement pushes.
 
 moved for teachers: nothing / moved for the Practice: the Claude buffer drained, PDR-141
@@ -3008,13 +2748,6 @@ command named, an overclaim about the pre-commit hook, the owner's private repos
 tracked records, a missing cut-recipe fallback). Pickups: start-right invokes the profile pull once
 the sync tool lands (it landed as #145, which carried no start-right edit; the binding is the
 2026-09-15 successor branch's first doctrine commit); step 11's pending-checks sentence landed in this branch's first records commit.
-
-Delivered at the owner's word: the delta note for the sibling estate's transplant (base
-`e477e62f7`) into that repository's Practice Box with its paired delivery event; Cauldron herds
-Lustre (880ff9) messaged with the path, and replied: received and read, routed as that
-Practice's update pass (a three-way read against the transfer base after their closure's
-remaining items land), with one overlap noted for that pass between their suppressed-findings
-hold and this line's pr-tally family; nothing further asked of this line.
 
 At this fold the thread's pickup contract was the 2026-09-13 SESSION CLOSE block above: #143's
 last settlement push, the owed-items records PR, the survey rows. It is superseded by the
@@ -3031,7 +2764,7 @@ door requires: the pre-push review-cost gate refused the merge push as BUDGET-EX
 owner, at the card: "Sounds like we have a problem with the cost model that we need to fix?";
 PR #146 made the gate pass a sync push (one merge of the
 pull request's base over the remote head, its tree exactly git's automatic merge; PDR-140 clause
-4) and merged as `048f377fa`; engraph folded into `coordination/2026-09-14-7658a7` at
+4) and merged as `048f377fa`; the default branch folded into `coordination/2026-09-14-7658a7` at
 `176291eb2`. Deviation, recorded at Cauldron herds Lustre's flag: #146 landed with the Codex leg
 carried on the landing premises (PR comment 5671056932) — Codex completed the head with no
 findings (summary comment: commit 4a51851 Completed 2026-09-14T21:12:50Z; 👍 reaction
@@ -3041,7 +2774,7 @@ Not repeated on #145.
 
 moved for teachers: nothing / moved for the Practice: the profile sync tool one push from
 landing; the review-cost gate no longer traps a settled pull request behind a moved base; the
-rigour consolidation (one-instance-is-an-observation, the pattern, the sources) on engraph.
+rigour consolidation (one-instance-is-an-observation, the pattern, the sources) on the default branch.
 
 Owner rulings tonight, verbatim, queued in `pending-graduations.md` for the consolidation
 session: "tests never, ever, under any circumstances use or create IO" (testing-strategy still
@@ -3066,7 +2799,7 @@ PICKUPS (the morning):
    Copilot's body item restating the GIT_* finding, both routed to pickup 3. The front door
    merged at 11:30:45Z with both legs SATISFIED on the tip; no leg was carried on premises. The
    post-merge deletion sweep read 137 deleted lines, all moved to `operator-profile-root.ts`.
-   Lane retired (worktree removed, branch deleted); engraph merged into this branch at
+   Lane retired (worktree removed, branch deleted); the default branch merged into this branch at
    `08ceb4668`. The Practice index's operator-profile row names `pnpm profile:sync pull` at
    session open and `push` after a write. #145 carried no start-right edit, so the binding
    came separately: since `c9abf6ce9` (2026-09-15, the first doctrine commit on
@@ -3128,7 +2861,7 @@ PR #148 merged as `4786abb7f` at 14:46:47Z, by the owner's hand, at head `d7b162
 checks were green and Copilot and Codex had reviewed that head. The successor
 `coordination/2026-09-15-4786ab` was cut from that merge commit with
 `agent-tools coordination successor-name`, tree-preserving, and pushed; the primary resides
-there. The fold carried ten commits, two of them engraph merges:
+there. The fold carried ten commits, two of them the default branch merges:
 
 - the 2026-09-12 fold's tenure entry and session-handoff step 11's pending-checks sentence;
 - the 2026-09-14 landings of #143 and #146;
@@ -3136,7 +2869,7 @@ there. The fold carried ten commits, two of them engraph merges:
 - the owner's 2026-09-15 correction recording the IO invariant as absolute;
 - #145's landing, with the Practice index naming the profile sync;
 - the DUE-check misread;
-- engraph merged in at #146 and #145;
+- the default branch merged in at #146 and #145;
 - two settlement pushes.
 
 moved for teachers: nothing / moved for the Practice: the review-cost gate passes a pure base
@@ -3165,91 +2898,10 @@ open, and the seat named 15:14Z from the cut event's timestamp (napkin, `018d2b4
 Pickups:
 
 - the operator-profile follow-up PR (LANDINGS pickup 3);
-- #147, the upstream carrier, which waits for the owner's word;
 - the reviewer-legs read of a zero-finding Codex completion (pickup 2);
 - the two review-cost tool readings in the napkin: the quiet window anchors on the seat's own
   reply, and the survey's sync test ignores the first parent;
 - the consolidation session, at the owner's word.
-
-### 2026-09-15/16 — #147, the upstream carrier: integrated, held at the door, and the owner's ruling
-
-The owner's word: "review the work in the unpushed branches, if it is valuable push it to a draft
-PR, otherwise delete it. The next PR for attention is 147".
-
-**The two unpushed branches, deleted.** `<owner>/mcp-673-adr-oak-product-extraction` carried
-the Proposed draft of ADR-227, which engraph holds Accepted; `chore/continuity-kiln-2026-09-02`
-carried continuity records whose every line is on engraph, most re-wrapped in the 2026-09-02
-napkin archive. The comparison is recorded in comms `fb503c04` before the deletion. Nothing on
-this machine now sits on no remote.
-
-**#147 integrated but not landed.** The carrier head `c67d33c8a` equals upstream `main` (release
-1.181.3). `engraph` `4786abb7f` is merged into it as `15de4bc69` (owner author, bot committer),
-pushed through `merge-bot push`. Four conflicts were resolved by concept: the rules index keeps
-this line's table plus upstream's `one-pr-per-leaf-issue` row; upstream's F-166 keeps the number
-and this line's F-166 becomes **F-185** with an id note and its one citation updated; the napkin
-carries upstream's three seat blocks under a dated union note; the director handoff keeps its one
-live snapshot and upstream's 402-line block is conserved at
-`.agent/memory/operational/archive/director-handoff-upstream-line-2026-09-15.md`.
-`build-mcp-content-workspace` regenerated four model-behaviour-content pages; `sdk-codegen`
-changed nothing. Rounds one and two are dispositioned with cure-worthy 0, routed to the
-owner-held upstream report draft
-`.agent/reports/upstream-sync/upstream-report-draft-1.181.3-sync-2026-09-15.md` (`de2a1b382`),
-eight items. **Sending that report is the owner's act; it has not been sent.**
-
-**Why it did not land, and the ruling.** Every check is green (21, including `run-quality-gates`
-and `CodeQL`), no thread is open, and the deletion sweep is clean. Codex reviewed the head with no
-findings and posted no review object: comment `5683402893` names `15de4bc69e`, with 👀 at
-15:46:27Z and 👍 at 15:51:12Z. The front door reads review objects only, so it refuses
-SILENT-WAIT-NO-REVIEWER. Asked to choose, the owner ruled: **fix the tool first, then land #147
-through it.**
-
-**The fix, designed and ready to write.** Lane `lane/codex-completion-leg-281e44`, cut from
-`4786abb7f`. In `agent-tools/src/pr-watch/`: `reviewer-legs.ts` gains a `HarvestedComment`
-type ({author, body, createdAt}) and a predicate reading a completion line that names a commit
-(`Reviewed commit: <sha>`, an abbreviation the tip must start with); `computeReviewerLegs` gains a
-`comments` input, and a reviewer's OWN completion naming the tip satisfies its leg, while another
-author's comment, another commit and a skip marker never do. `state-fields.ts` gains a
-`parseCommentsHarvest` mirroring `parseReviewsHarvest`; `state-gh.ts` harvests the issue comments
-beside the reviews and carries them on `PrStateReading`; `settlement.ts` passes them through;
-`merge-bot/test-helpers/pr-state-reading.ts` gains `comments: []`. Doctrine: pr-lifecycle's
-review-round state machine item 3 gains one sentence naming the completion comment as a SATISFIED
-source. Tests first, in the injected-input style of `reviewer-legs.unit.test.ts`: satisfied on an
-abbreviated-sha completion; owed on another commit; owed on another author; a skip marker never
-satisfies. The lane's worktree was removed at this wrap (it held no commits); re-cut with
-`git worktree add .claude/worktrees/codex-completion-leg -b lane/codex-completion-leg-281e44
-origin/engraph`, then install and build.
-
-**Scope widened at the owner's word (2026-09-16): "expand the merge tool fixes to cover all
-known gaps and failures and issues".** The design above is now slice 1 of the sketch node
-`.agent/plans/delivery/landing-instruments-read-the-evidence.plan.md`, which carries every
-recorded gap in the landing instruments under four generators: the leg predicate reads one
-evidence shape where the surfaces produce five (the completion comment, the empty-bodied
-review, the comment-shaped round, the posted subagent leg); the door only reads and never
-asks, so a leg nobody requested stalls (F-167, and Codex's triggers exclude a push); the cost
-gate measures a changeset as if it were the seat's own (a carrier's import priced at 552.25
-and 503.87 against 40; a cure under a clean base merge priced 0; a refusal that does not name
-the admitting budget); and two watch predicates ignore state they claim to read (F-162,
-F-164). It absorbs the sketch `review-round-predicates` (that node now carries a pointer;
-the status flip to `superseded_by` is the owner's word at ratification), and leaves the
-command-surface candidates — the session-script commands, the deletion-sweep integration —
-with `agent-tools-watch-commands`. Six slices, sequence 1 → 3 → 4/5/6, with 2 when its
-fixtures are recorded. The node is born sketch and governs no work until the owner ratifies
-it; #147 waits on slice 1.
-
-**Order for the next seat.** Land the reviewer-leg fix; then on #147 merge `engraph` in (a sync
-push the cost gate passes), re-request Copilot, and run the front door from a checkout carrying
-the fix. Then the post-merge proof: the landing merge's second parent is the carrier head, and the
-default branch's tree differs from upstream's tip only by the enumerated fork diff. Retire the
-carrier worktree `.claude/worktrees/upstream-carrier-c67d33c` after that landing.
-
-**Pricing, recorded.** #147's rounds price 552.25 and 503.87 against a 40 budget because the gate
-measures upstream's 56-file import as the round's push; a carrier's cure-worthy count is zero by
-construction. The ledger row and the napkin carry the reading; the candidate cure is to price a
-carrier by its fork-side resolution, or to name the carrier class in PDR-140 beside a sync.
-
-**The seat's own correction (owner, 2026-09-16): "Use the proper tools only".** The integration's
-file edits went through `node -e` and shell scripts instead of the platform's editing tools. The
-napkin carries the cure; it binds every seat here.
 
 ### 2026-09-16 (night) — slice 1 SPLIT: the tightening landed, the widening routed to the owner
 
@@ -3261,18 +2913,8 @@ ready to write" (the `lane/codex-completion-leg-281e44` design, where a reviewer
 comment satisfies its leg) and "Order for the next seat" (which tells you to land that fix). They
 record what was designed on 2026-09-15 and are kept as history; neither is the instruction now.
 
-**Why they were superseded.** Letting a completion COMMENT satisfy a leg crosses an out-of-scope
-line this line had already drawn in `review-round-predicates` ("Treating a Codex issue-comment
-round as a reviewer leg for the door … is a separate decision with its own fixture"). With the
-owner asleep, the question went to the Director. Verdict (Cauldron herds Lustre, 880ff9,
-2026-09-16): the comment must NOT satisfy the leg. A review object's commit binding is structural
-and platform-made; a comment's binding is prose the vendor wrote; an issue comment stays editable
-by anyone with write access after the fact; and the door's value is exactly that it cannot be
-talked into a merge. Their resolution: let such a comment DOWNGRADE a refusal to a named state,
-and let the owner rule once whether that state may settle.
-
 **What landed instead — the tightening half only.** Branch `lane/reviewer-leg-empty-body-281e44`,
-cut from `origin/engraph` `4786abb7f`, commit **SHA:8808bb37d** (owner author, bot committer, plain
+cut from the default branch `4786abb7f`, commit **SHA:8808bb37d** (owner author, bot committer, plain
 pathspec from the lane worktree, no queue per the 2026-09-07 scope ruling). Six files. A leg reads
 SATISFIED only from a tip-bound landed review whose body is SUBSTANTIVE — non-empty after trimming
 and not a skip marker — and the quiet-window anchor excludes empty bodies; the empties are counted
@@ -3324,21 +2966,9 @@ bound to the tip; Codex's completion comment 5683402893, unedited — `created_a
 the tool can machine-check, Codex's leg carried as the merging seat's own recomputation per the
 2026-09-10 ruling. Merged SHA:0bd321131 at 12:32:08Z by `app/el-graphael`.
 
-**Landing proof, both parts.** The merge's parents are SHA:4786abb7f (engraph) then
-SHA:15de4bc69 (the carrier head), in that order. `engraph` now differs from upstream's tip
-SHA:c67d33c in 965 files, all in the fork's own estate: `.agent` 366, `agent-tools` 330,
-`docs` 79, `packages` 57, `apps` 37, `demos` 29, `.claude` 21, `.agents` 20, `.github` 8,
-`.cursor` 7, and eleven single root files. That is the enumerated fork diff.
-
 **Order for the next seat.**
 
-1. #147 is LANDED; the 1.181.3 sync is complete. **CORRECTED 2026-09-16 (owner): there is no
-   "upstream" — there are two forks of OCE, and this one merges back to the Oak fork eventually.
-   Nothing is sent to anyone.** The eight findings in
-   `.agent/reports/upstream-sync/upstream-report-draft-1.181.3-sync-2026-09-15.md` are a LOCAL
-   WORK LIST to be cured on this fork; they reach the Oak fork at the merge-back. That file is
-   re-headed accordingly (its path and name still carry the withdrawn model; renaming is a
-   separate change). #147's dispositions, which read "cure-worthy count: 0; every item concerns
+1. #147 is LANDED. #147's dispositions, which read "cure-worthy count: 0; every item concerns
    upstream-authored code or data", were wrong on that count — the items were cure-worthy here.
 2. **LANDED 2026-09-16 14:12:46Z** — pull request 149 merged at SHA:514bfc06a; its worktree and
    both branches are retired. See the section below.
@@ -3348,7 +2978,6 @@ SHA:c67d33c in 965 files, all in the fork's own estate: `.agent` 366, `agent-too
    as two transports of the same thing; the four preconditions in the decision note are parsing
    hygiene, not suspicion, and a comment failing one must name WHICH one rather than read as
    silence.
-4. `.claude/worktrees/upstream-carrier-c67d33c` and its remote branch retire at this landing.
 
 **Follow-up now owned by the plan node** (`landing-instruments-read-the-evidence`, still a sketch,
 governs nothing): `reviewer-legs.ts` sits at 249 of 250 lines, so the next edit to it pays for
@@ -3360,7 +2989,7 @@ split a second story with its own round budget.
 
 **Path.**
 
-1. Synced onto `engraph` by one automatic merge: SHA:f8fa232da, owner author, pushed as the bot,
+1. Synced onto the default branch by one automatic merge: SHA:f8fa232da, owner author, pushed as the bot,
    costed 0.
 2. Marked ready at 13:31:41Z. The first undraft requested Copilot, and Codex reviewed
    unprompted.
@@ -3401,7 +3030,7 @@ derived from the code, not observed as a wait. It is consistent with the timing:
 
 1. The remaining half of slice 1: reading a configured vendor's zero-findings result. Its first
    edit to the settlement suite owes the missing-timestamp test routed from #149 round two.
-2. The eight local defects from the 1.181.3 sync (item 1 above).
+2. The eight local defects found at Oak 1.181.3 (item 1 above).
 3. `coordination/2026-09-15-4786ab` is past its 24-hour lifetime and carries unlanded records;
    it wants its own pull request.
 
@@ -3412,11 +3041,11 @@ we run a dedicated consolidation session"*.
 
 **Board at the boundary.**
 
-- `engraph` is at SHA:514bfc06a (#149).
+- the default branch is at SHA:514bfc06a (#149).
 - Open pull requests: #150 only, the draft carrying `coordination/2026-09-15-4786ab`. It was opened
   at this wrap because the owner's 2026-09-10 ruling counts work safe only once it is on a pull
   request, and drafts are acceptable.
-- The branch's stamp is 2026-09-15, so it is DUE. `engraph` has moved twice since the cut
+- The branch's stamp is 2026-09-15, so it is DUE. the default branch has moved twice since the cut
   (#147, #149).
 - Worktrees: the primary checkout only.
 - Claims and the commit queue: empty.
@@ -3452,24 +3081,14 @@ session starts.
      - the 1.181.1 report draft, still framed as a letter to send.
 
      The last three are named in the cross-fork entry.
-2. The convergence of this branch: merge `engraph` in, land #150 or its successor fold, and cut the
+2. The convergence of this branch: merge the default branch in, land #150 or its successor fold, and cut the
    next day-stamped branch. The consolidation session decides whether it consolidates before or
    after rotating.
 3. The remaining half of slice 1: the node's `Recorded during implementation` block and ledger.
 4. Still owed from earlier windows, not landed:
    - the operator-profile follow-up PR (2026-09-14 LANDINGS pickup 3);
    - the owed-items records PR (pickup 5);
-   - the eight local defects from the 1.181.3 sync.
-5. **Scheduled maintenance: TypeScript strictness to the target set.** Owner direction, relayed at
-   15:13Z by Cauldron herds Lustre (880ff9, the sibling estate's Director) as directed event
-   `42fe1d6f-7d2a-4fe8-9f9d-f36bc7ea2928` in that repository's stream. The owner's words, verbatim:
-   *"I would like the typescript strictness levels brought up to the highest levels we are aiming
-   for after the next slices, but to schedule it as maintenance, I am happy with that label because
-   it should always have been that strict, it drifted over time."*
-
-   **When.** Cauldron's reading is that it runs after the sibling estate's strictness slices now in
-   flight land (its #94, #95 and those after), so this estate inherits a proven method. It needs a
-   plan node; none is authored yet.
+   - the eight local defects found at Oak 1.181.3.
 
    **Target set.** Every tsconfig resolves it from one base, and no workspace config restates or
    relaxes a flag: `strict`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`,
@@ -3538,7 +3157,7 @@ read. Subagents only checked the record's citations, and the seat verified every
 
 **Board unchanged by this entry.**
 
-- `engraph` is at SHA:514bfc06a.
+- the default branch is at SHA:514bfc06a.
 - Open pull requests: #150 only.
 - Worktrees: the primary checkout only.
 - Claims: one, this seat's retrospective claim `059a1e4d`, open while this commit lands.
@@ -3560,9 +3179,9 @@ session will be the dedicated consolidation session"*.
 
 **Board at the boundary, read first-hand at 16:3xZ.**
 
-- `engraph` is at SHA:514bfc06a (`ls-remote`).
+- the default branch is at SHA:514bfc06a (`ls-remote`).
 - The one open pull request is #150, a draft whose head is SHA:940c019a6. Its `mergeStateStatus`
-  reads `DIRTY`. `git merge-tree --write-tree --name-only origin/engraph HEAD` exits 1 with a single
+  reads `DIRTY`. `git merge-tree --write-tree --name-only origin/HEAD HEAD` exits 1 with a single
   conflict, in `.agent/memory/active/napkin.md`; `frictions-register.md` auto-merges.
 - The checks listed on #150 are CodeQL (two) and SonarCloud (two), all passing. `run-quality-gates`
   is absent. Inference, not observed: pr-lifecycle's "CI can go SILENT" clause says a conflicting
@@ -3590,18 +3209,13 @@ archive-coverage check (semantic-merge) whichever order is taken.
 
 The owner's dedicated consolidation session converged the branch before draining anything:
 
-- `engraph` `514bfc06a` was merged in as `7ccc8dd2e`. The napkin conflict was two appends at one
+- the default branch at `514bfc06a` was merged in as `7ccc8dd2e`. The napkin conflict was two appends at one
   point, resolved as a union byte-identical to `git merge-file --union`, with the heading
   set-diff of each side empty.
 - PR #150 merged through the front door at 21:39:14Z as `a07940ac9`: parents `514bfc06a` and
   `744b7a6dc`, Copilot and Codex SATISFIED on the tip, the quiet window elapsed.
 - The successor `coordination/2026-09-16-a07940` was cut from that merge commit with
   `agent-tools coordination successor-name`, tree-preserving; the primary resides there.
-
-moved for teachers: nothing / moved for the Practice: the reviewer-leg tightening's landing
-record, the deep retrospective over five napkin windows with its four proposals, the two-forks
-correction recorded, and the start-right profile order, session-handoff's pending-checks paragraph
-and the merge-door decision note trued at review.
 
 Review: three rounds and twelve findings, every one true (four a round; the fold commit's message
 and its comms event say fifteen, #148's count, in error).
@@ -3627,18 +3241,13 @@ session will continue the dedicated consolidation session"*.
 
 **Board at the boundary, read first-hand.**
 
-- `engraph` is at SHA:a07940ac9 (#150).
+- the default branch is at SHA:a07940ac9 (#150).
 - `coordination/2026-09-16-a07940` is at SHA:da479374f, pushed and matching `ls-remote`. It carries
   the consolidation's first half: `63b544464` (graduations), `29648a216` (fold records),
   `8c48a6669` (the napkin rotation), `da479374f` (the resume point and ledger rows), plus this
   wrap's commit.
 - Open pull requests:
   - #152, the successor's draft, `CLEAN`, with no review round yet;
-  - #151, a carrier of the mirror at `487a25e` into `engraph`, opened 2026-09-16 21:31Z by the
-    bot on `automation/upstream-carrier-487a25e…`. That the scheduled carrier workflow opened it
-    is an inference from the branch prefix and the workflow's name; the creating run was not
-    read. Not this seat's lane; its carried-code findings are cure-worthy locally under the
-    peer-fork model.
 - The branch stamp is 2026-09-16 and the UTC date turned at 00:00Z while the owner's question
   waited (the clock read 12:28Z at this wrap), so the branch is DUE.
 - Claims: the curator claim `c16450da` closes with this wrap; the commit-window claims are closed;
@@ -3657,9 +3266,6 @@ dedicated consolidation session, IN PROGRESS", with its owner answers of 2026-09
 
 1. Fold #152, the DUE branch.
 2. The CodeQL re-truing (owner: "a permanent exclusion is allowed, but ONLY for that one issue").
-3. Home what the Practice Box bundle still carries, then clear the box: the four design-core
-   offers (items 1–4), the castr-bound items 5 and 9, and the Core-exchange evidence of items 6
-   and 8, as its 2026-08-07 disposition section records.
 4. The directive pass below 30 %.
 5. The Core pass.
 6. The remaining pickups from §"2026-09-16 ~15:0xZ — COMPACTION BOUNDARY", items 3 to 5: slice 1's
@@ -3670,7 +3276,7 @@ dedicated consolidation session, IN PROGRESS", with its owner answers of 2026-09
 ### 2026-09-17 15:09Z — the 2026-09-16 branch folded as #152 (Zephyr guards Leeward, 281e44, sole operator)
 
 `coordination/2026-09-16-a07940` landed through the front door as `cd847a2b3` at 15:09:09Z
-(parents `a07940ac9`, `979abe968`; tree equal to the tip; the tip proven an ancestor of `engraph`).
+(parents `a07940ac9`, `979abe968`; tree equal to the tip; the tip proven an ancestor of the default branch).
 The successor is `coordination/2026-09-17-cd847a`, cut from the merge with the consolidation's
 uncommitted graduations carried across.
 
@@ -3682,14 +3288,7 @@ three rounds then raised 21 findings. Settlement pushes 2 of 2 (`6d07d7f5d`, `97
 three was dispositioned without a cure and its true findings routed to the successor
 (`49b6c3ae9`). Review-cost ledger: 52.93 of 40, exhausted at the stop.
 
-Board: `engraph` at SHA:cd847a2b3. Open: draft #153, the successor carrying the consolidation's
-second half, and draft #154, Dynamo turns Temper's carrier of Oak main at `d9138c8` (1.185.0,
-opened 15:36Z), which superseded the stale carrier #151 (closed 15:32Z). From 15:31Z the estate is
-n = 2: Dynamo turns Temper (2a4c8a, claim `35006027`) runs the owner-approved Oak integration lane
-in its own worktree and, by the owner's word in its team-start event `852e7764`, merges nothing
-until #153's fold lands. #153 therefore folds on its cut date rather than at the 2026-09-18
-rollover (this seat's decision, reported to the owner); the two seats coordinate on the ARC
-channel `.agent/collaboration/rapid-comms/2026-09-17-fold-and-carrier-zephyr-guards-leeward-and-dynamo-turns-temper.md`.
+Board: the default branch at SHA:cd847a2b3.
 
 ### 2026-09-17 20:17Z — the 2026-09-17 branch folded as #153 (Zephyr guards Leeward, 281e44, curator at n = 2)
 
@@ -3699,11 +3298,6 @@ zero unresolved threads). The owner's word at 19:3xZ: fold now. The successor is
 `coordination/2026-09-17-b5b0e7`, cut from the merge with the coordination tool; the primary
 resides there and this seat's curator claim `62a5dfd0` holds it.
 
-moved for teachers: nothing / moved for the Practice: the dedicated consolidation's second half:
-the owner's CodeQL ruling homed in the doctrine that disagreed with it, the Practice Box emptied
-with its carries homed, PDR-117 and PDR-141 amended, the memory-lifecycle decision queued for the
-directive pass, and AGENT.md §Commands cured to the owner's never-run-gates-separately ruling.
-
 Review: a context-free pass raised 33 claim errors before publication, all cured in `SHA:56f42807e`;
 three rounds then raised thirteen distinct findings, all true at source. Settlement pushes 2 of 2
 (`SHA:a1aa47c6b`, `SHA:8e7d37824`) cured six; one (round two, the pickup naming its own fold as next) was
@@ -3711,18 +3305,14 @@ dispositioned on its thread; round three's six (one Codex thread, five Copilot s
 two of them one stale-index-cell class) were dispositioned without a cure and cured on the
 successor in its first records commit. Review-cost ledger: 32.75 of 40, warn at the stop.
 
-Board: `engraph` at SHA:b5b0e70cd. Open: draft #154, Dynamo turns Temper's carrier of Oak main
-at `d9138c8` (1.185.0), whose slot opened at this merge by the owner's word; the successor's
-draft pull request opens at its first commit. The estate stays n = 2 (Dynamo turns Temper,
+Board: the default branch at SHA:b5b0e70cd. The estate stays n = 2 (Dynamo turns Temper,
 2a4c8a, claim `35006027`, paused at the owner's word at 16:1xZ). Next, this seat: the directive
 pass (twelve register entries). On 2026-09-17 the owner's word was that the seat's window is 1M
 (13.3 % read at 18:36Z) and the pass was planned for that context; at the directive step the
 meter read 51 %, and on 2026-09-19 the owner chose a fresh context. So this successor carries
 only the fold's records and the wrap, folds on 2026-09-19 (a day past its DUE), and the pass
 runs in a fresh context on the branch cut after it, then the graduate-then-archive curation of
-the large memory files. An open doctrine question raised by this fold's round three, for the owner
-before #154's rounds: how a carrier's round tally treats a carried-code finding it may not cure
-(the cross-fork skill now says the carrier stops at that round pending the `pr-tally` decision).
+the large memory files.
 
 ### 2026-09-19 11:30Z — the 2026-09-17 successor folded as #155 (Zephyr guards Leeward, 281e44, curator at n = 2)
 
@@ -3732,12 +3322,6 @@ directive pass) arrived on 2026-09-19 ~10:3xZ, and the same seat folded the bran
 pass opens on a clean successor. The successor is `coordination/2026-09-19-65a929`, cut from the
 merge with the coordination tool; the primary resides there.
 
-moved for teachers: nothing / moved for the Practice: #153's routed round-three findings cured
-(a Core decision over-claiming a mechanism, a carrier rule that could not settle, an analyser
-route the policy withdrew, an incomplete hook inventory), F-189 re-worded to the owner's
-correction, frictions F-192 to F-194 filed, and the directive pass handed to a fresh context
-with its plan and drafts conserved.
-
 Review: two context-free verifiers raised fifteen findings before publication (eleven
 distinct), all cured in `SHA:af3869774`; three rounds then raised eight, all true at source.
 Settlement pushes 2 of 2 (`SHA:060d7f521`, `SHA:a9f92ddd5`) cured seven, one of them in the
@@ -3745,13 +3329,9 @@ pull request description; round three's one
 (PDR-141 decisions 11 and 14 over-tightened to "the only two git operations") was dispositioned
 and cured in the successor's rotation records commit. Review-cost ledger: 33.73 of 40, warn.
 
-Board: `engraph` at SHA:65a929d9a. Open: draft #154, Dynamo turns Temper's carrier (slot open
-since 2026-09-17 20:17Z; that seat paused at the owner's word, claim `35006027` stale since
-2026-09-17 23:31Z); the successor's draft pull request. Next, this seat, in a FRESH context: the
+Board: the default branch at SHA:65a929d9a. Next, this seat, in a FRESH context: the
 directive pass from the machine-local handoff record
 `.agent/state/collaboration/handoffs/281e44-zephyr-guards-leeward-directive-pass-handoff-2026-09-19.md`.
-Open for the owner: F-189's ecosystem-wide gate names; the carrier round-tally question, which
-wants an answer before the rounds of #154.
 
 ### 2026-09-20 12:44Z — the 2026-09-19 branch folded as #156 (Zephyr guards Leeward, 281e44, curator at n = 2)
 
@@ -3763,32 +3343,6 @@ Its review figures are the #156 row of `review-cost-ledger.md`.
 from twelve directive-bound entries to none; the testing doctrine states the owner's no-IO
 invariant; continuity surfaces have a disposition with a trigger and a proof.
 
-Board: `engraph` at SHA:44729c98c, carrying #157 and #158 (Dynamo turns Temper's sync-machinery
-lanes). Open: #154, that seat's carrier, ready for review and BEHIND since this fold; the
-successor's draft pull request. Next, this seat: graduate, then archive the three large
+Board: the default branch at SHA:44729c98c, carrying #157 and #158 (Dynamo turns Temper's sync-machinery
+lanes). Next, this seat: graduate, then archive the three large
 records, one at a time.
-
-### 2026-09-20 13:20Z — the Oak line at release 1.185.0 is integrated (Dynamo turns Temper, 2a4c8a; entry written by that seat, landed by the curator seat)
-
-Carrier pull request 154 merged by merge commit as SHA:93c35f285 (parents SHA:44729c98c and the
-carrier head SHA:704b3903a) on recorded premises. Proofs read after the landing: the Oak line's
-tip SHA:d9138c8b9 and the two-parent integration merge SHA:514c8100b are ancestors of `engraph`;
-`engraph`'s tree equals the carrier head's tree; the mirror equals the Oak line's tip and
-`engraph` lacks none of its commits. This line's ADR-228 (organisational identity below the tree)
-is ADR-231; the Oak line's ADR-228 (agent-web standards) keeps the number. The landing's records
-are on `engraph` under `.agent/reports/upstream-sync/`: the findings ledger (A1–A14, B1, C1–C3,
-D1–D9) and the premise-sweep record with its landing-time recompute and the two pre-publication
-subagent verdicts. Same lane, same day: pull request 157 (a merge-bot scope,
-`upstream-mirror-dispatch`, because a bot-dispatched run's token is capped at the dispatching
-token's permissions) and pull request 158 (the carrier workflow closes nothing; a stale unworked
-carrier is replaced by the seat that takes it up, cross-fork skill step 1). The git file monitor
-was unset for this clone (F-195). The owner's rulings of the day: cure on this line only the
-ledger items that mislead operators (A2, A5, A15) and hold the rest for the Oak line; a ruleset
-on `main` (`deletion`, `non_fast_forward`; id 23729318) created at the owner's word; four
-ratifications, recorded on that seat's draft #161. Pickups: the follow-up pull requests in the
-owner's order (the commit-message hook failing on warnings, draft #160; A2, A5, A15; D8; the
-merge-door slice); the next carrier opens itself when the Oak line moves.
-
-Board at 13:55Z: `engraph` at SHA:93c35f285; this branch carries it (merge `SHA:3005d3c26`).
-Open drafts: #159 (this branch), #160 and #161 (Dynamo turns Temper, paused at a compaction
-boundary).

@@ -34,17 +34,6 @@ Compact live state only. Finished-session narrative is conserved in its homes
 from here per `continuity-practice.md` §Disposition; only live lanes and live
 forward-asks remain.
 
-- **This line's direction — owner words 2026-09-05, verbatim.** (1) "I want to explore
-  creating a set of skills around not what to teach but how to teach, pedagogy skills,
-  and the EEF work seemed like a good place to start." (2) "For now this is specific to
-  the Engraph fork." (3) "Splitting out the Oak apps is the top priority in the Oak
-  fork, not necessarily in this fork." The shape that landed 2026-09-06: the pedagogy
-  product lives in its own repository (`EngraphCode/pedagogy-library`, the first
-  ecosystem visitor, checked out under a gitignored `visitors/` directory — runbook
-  [`ecosystem-visitor-checkout`](../../plans/runbooks/ecosystem-visitor-checkout.plan.md));
-  this tree gains only the org-neutral EEF corpus markdown projection (delivery node
-  [`eef-corpus-markdown-projection`](../../plans/delivery/eef-corpus-markdown-projection.plan.md),
-  #58 merged 2026-09-07). The extraction's priority is the Oak line's, not this line's.
 - **2026-09-02 ~13:xxZ — the 19 August fold LANDED (Finch calls Pinnacle, c91bd4).**
   `coordination/2026-08-19-1651ad` (PR #915) merged into main by merge commit: the
   `toolkit-re-architecture` strategic node is on main (ratified 2026-08-19),
@@ -76,62 +65,6 @@ forward-asks remain.
   this file. Unless its own line says otherwise, every other lane below is
   dormant or buffered behind this effort.
 
-- **OPEN-SURFACE ZERO — active owner-PR merge drive (2026-08-11→).** Live
-  lane 2026-09-01: the integration landing of the owner's fork line onto
-  `main` — **PR #945** (`feat/innovation-kit-updates`, bot-authored, 221
-  commits / 324 files), driven by Luna seeks Twilight (5c0ddc); #943 (the
-  same content from the fork branch) is closed in its favour after its
-  SonarCloud gate went green at `f042d46e0`. Paused 2026-09-01 behind
-  **MCP-655** — Claude Code's OAuth sign-in to the MCP app failed on preview
-  and production (RFC 9207 issuer mismatch). That fix landed on
-  `fix/mcp-oauth-metadata-iss-claim` at `2f14f6f76` (Kiln holds Slag); the
-  proof day (2026-09-02) exposed a second, pre-existing defect — mispaired
-  Clerk keys in the preview environment — cured by the owner's key
-  correction plus a bootstrap key-pairing guard at `7579d4269`; **#946
-  merged 2026-09-02 10:42Z as `55f7a457c`**, shipped in release 1.175.3
-  (`555fe6587`, 10:47Z; production PRM verified naming Clerk); the Claude
-  Code production sign-in proved at 11:07Z after a stale-client rename;
-  MCP-655 Done; the node is archived at
-  `.agent/plans/archive/mcp-655-oauth-issuer-alignment.plan.md` (#948,
-  `995eb0aa6`) and carries that lane's close-out. #945
-  resumed 2026-09-02 once the fix was cherry-picked onto its branch
-  (`6028ac95c`, owner word "option 2"): the live-service validation through
-  the owner's authenticated Claude Code session passed (verdict GO, record
-  `uat-reports/2026-09-02-preview.md`); `main` merged in after #944 and
-  again after #946 (unions second-read by Kiln holds Slag). **#945 MERGED by
-  the owner 2026-09-02 11:04:45Z as `bf8db3a8e`; branch deleted; the
-  fork-line landing is complete;** release 1.176.0 (`cbcd76231`) carries it
-  and production rows 1.1–1.3 passed at 11:13Z (thread record §Lanes). The
-  open-surface-zero remainder is the older slice below; instruments and
-  dispositions in the thread record §Lanes.
-  Older slice: PRs #745 and
-  #746 are merged (`236a8e3437`, `9dbf78328c`); #839/#840 were correctly
-  recomposed as atomic replacement #852, **merged 2026-08-11 13:10:40Z
-  (`52bfdfb4d`)** — fold correction. Resume that slice at #805, then the
-  owner-authored custodial pair #818/#819.
-  #841 merged 2026-08-11 06:53Z, owner-merged (corrected at the fold); #816 was
-  not added to this author-filtered slice. Exact custody, owner directions and failure learnings live in the
-  tracked thread record
-  [`threads/open-surface-zero.next-session.md`](threads/open-surface-zero.next-session.md). Deep consolidation
-  status: due — the napkin is far past its rotation threshold and the
-  2026-09-01 drive captured repeated correction classes (instrument-for-end
-  substitution; dependent-PR tail risk); not well-bounded for a drive seat's
-  closeout, left for a dedicated consolidation pass.
-
-- **TYPESCRIPT ESTATE CONSOLIDATION REVIEW — PAUSED 2026-09-06 (no fork lane).** Design
-  ratified 2026-08-19 on the Oak line; the measurement-foundation tranche's state
-  (Revision 2.6, the `typescript-estate-review-019fc3` worktree, the known red
-  boundaries) lives in the
-  [thread record](threads/paused/typescript-estate-consolidation-review.next-session.md);
-  reactivation is owner-directed.
-- **RESTATEMENT REMEDIATION and the PLAN-CORPUS / STRATEGY ESTATE — PAUSED 2026-09-06
-  (no fork lane).** The gated lane and its plan
-  ([`restatement-remediation.plan.md`](../../plans-backlog-2026-07/product-development-governance/active/restatement-remediation.plan.md)),
-  the 2026-07-21/22 corpus reshaping (owner-ruled an unratified sketch; ADR-216 the
-  doctrine home; decisions register D23) and the superseded-pending-adjudication
-  machinery live in the
-  [thread record](threads/paused/strategy-and-plan-estate-holistic-review.next-session.md)
-  and the decisions register; read them first, this row is a pointer.
 - **CRICKET CONSCIENCE-CHECK SUBSTRATE — live, owner-mandated, platform panels.**
   Every active agent invokes its platform panel twice at real cycle boundaries:
   STANCE normal and adversarial. Between owner interactions the cadence is
@@ -150,29 +83,6 @@ forward-asks remain.
   (counts are not limits) + the mutation dry-run contract; reports:
   [architectural fitness](../../reports/architectural-fitness-functions-concept-exploration-2026-07-15.md),
   [mutation testing](../../reports/mutation-testing-incremental-rollout-concept-exploration-2026-07-15.md).
-- **MCP agent-facing content — PAUSED 2026-09-06 (fork ruling).** The 716-item registry
-  (#337/#338; MCP-103 delta-refresh #476) and the owner-gated research execution live
-  in the [thread record](threads/paused/mcp-agent-facing-content.next-session.md).
-- **Inter-Practice exchange — live next: the WS0+WS4 authoring session**
-  (portable protocol PDR in both estates + join-ceremony skill; opener
-  written) — the
-  [AEE thread record](threads/agentic-engineering-enhancements.next-session.md).
-  Standing: the untwinned PDR-063/064/125 truings re-twin at the next exchange
-  window; frictions F-120 (`git merge` stale-dist guard-brick) structural cure
-  unbuilt. Practice Box dispositioned 2026-07-23 (owner card): three
-  integrated files cleared, the research-programme guide re-homed to
-  `reference/`, the outbound bundle held (castr-bound items forward at the
-  next window; the four design-shape offers queue for the cross-estate
-  integration session, owner-scoped). The Practice Box was cleared on
-  2026-09-17 at the owner's word; the bundle's carries now live in the AEE
-  thread record's "Offered by resonance on 2026-07-08" block.
-- **Curriculum Hub — PAUSED 2026-09-06 (no fork lane).** Merged 2026-07-06; the remainder
-  (§J deploy, the fidelity-register judgments, follow-ups, the ESLint 10 defect) lives
-  in the [thread record](threads/paused/curriculum-hub-demo.next-session.md).
-- **Upstream API alignment — PAUSED 2026-09-06 (fork ruling).** The RED-gate note, the
-  `bulk-types-schema-derivation` future plan, the MCP pagination-header P1 and the
-  MCP-130 cached-schema state live in the
-  [thread record](threads/paused/upstream-api-alignment.next-session.md).
 - **Team-tooling — live next: the SYNTHESIS PHASE** (worktree-per-agent /
   PDR-117 verdict; do-first the F-44 freshness≠liveness defect in
   `active-agents.ts`). Plan:
@@ -215,8 +125,7 @@ forward-asks remain.
   follow-ons; (2) naming v3 (DECISION-COMPLETE plan; Phase-1 era-pinning cure first — §Next Safe Steps);
   (3) Sentry production-issue protocols/skills; (4) the Sentry logging improvements those surface;
   (5) refine the PostHog plan; (6) integrate the oak-api repo into this ecosystem; (7) EEF
-  data-surfacing follow-ons; (8) high-impact graphs latent in the bulk data; (9) apply the graph-tool
-  capabilities to the `oak-curriculum-ontology` sibling repo; (10) the user-facing hybrid-search
+  data-surfacing follow-ons; (8) high-impact graphs latent in the bulk data; (10) the user-facing hybrid-search
   experience (gates the 08-experience-surfaces cluster + the `mcp-app-extension-migration` WS3 rebuild);
   (11) keep the plan-discovery surfaces current and retire `plans/notes/`; (12) the path-sweep
   code-class follow-on (TDD cycles, never a sweep sed). **Open action:**
@@ -250,16 +159,7 @@ forward-asks remain.
 - **no-throw remediation — RESHAPED, READY (survey-first), PAUSED for the strategy thread.** Controlling
   plan [`no-throw-remediation.plan.md`](../../plans-backlog-2026-07/architecture-and-infrastructure/current/no-throw-remediation.plan.md);
   the ~1000-warning count is an indiscriminate-rule artefact (~6 cause-classes). Investigation-first
-  WS0→WS4; 4 conversions landed. Resume from WS0 after the strategy work. **Owner ruling
-  2026-09-08** on the 1,227 warnings across 16 packages: "Turn the rule off for now, we can't fix it
-  without creating incredible churn, so that needs to wait until the Engraph fork is merged back into
-  the upstream. However, in any workspace with no current warnings and in any new workspace, leave it
-  on as an error." The rule is binary: off where the debt lives, error everywhere else and for every
-  new workspace; the migration lane waits for the merge-back. The merge-back is planned for October
-  2026 and has no plan node by the owner's word the same day ("do not worry about the October
-  re-integration, I have some thoughts, but we do not need a plan yet, and we should not let the
-  intention overly influence the decisions we make now"); Oak-line delivery sketches not pending on
-  the fork are left as they are until then. The same cards ratified six of 25 delivery sketches
+  WS0→WS4; 4 conversions landed. Resume from WS0 after the strategy work. The same cards ratified six of 25 delivery sketches
   (consolidation-induction, consolidation-ledger, consolidation-signal,
   director-continuity-surface-redesign, commit-queue-local-ephemera,
   code-quality-binding-per-checkout) and held the other nineteen until October, the Director's
@@ -300,13 +200,13 @@ each thread record; this table is the repo-level index.
 
 | Thread | Purpose | Record | Latest identity |
 | --- | --- | --- | --- |
-| `estate-coordination` | The Director lane's thread record (founded 2026-08-13): journal, board, seat chain; `director-handoff.md` keeps the Brief and the live snapshot. Live state, the boundaries since 2026-09-03 (the Engraph fork; lead/support split) and the owner's standing open-PR-count goal live in the record. | [record](threads/estate-coordination.next-session.md) | claude-code / claude-opus-5 then claude-fable-5-1 / Zephyr guards Leeward (281e44) / curator, sole operator until 2026-09-17 15:31Z, then at n = 2 with Dynamo turns Temper (2a4c8a, the Oak integration lane) — #145 landed, the 2026-09-14 branch folded, #147 landed on premises (`0bd321131`), #149 landed (`514bfc06a`), the deep retrospective landed (`940c019a6`), the 2026-09-15 branch folded as #150 (`a07940ac9`), the 2026-09-16 branch as #152 (`cd847a2b3`) and the 2026-09-17 branch as #153 (`SHA:b5b0e70cd`) and its successor as #155 (`SHA:65a929d9a`) inside the owner-directed consolidation, successor `coordination/2026-09-19-65a929` / 2026-09-19 ← claude-code / claude-fable-5-1 / Flounder turns Estuary (c5cc2c) / lead at n=2 with Buzzard lifts Eyrie (326bcb) in support from ~19:3xZ; earlier solo implementer — owner rulings landed (merge-bot config per-checkout; green-and-clean merges without waiting) / 2026-09-03 ← claude-code / claude-fable-5-1 / Chinook seeks Cloud (661556) / lead at n=2 with Vesta rides Solstice (9e26e6), then solo for the wrap / 2026-09-03 |
-| `open-surface-zero` | Oldest-first disposition and merging of Jim-owned open PRs; every feedback surface harvested, all checks green, then immediate merge. 2026-09-01: the fork-line integration landing (#943 → rehomed as #945) runs on this thread | [record](threads/open-surface-zero.next-session.md) | claude-code / claude-fable-5 / Luna seeks Twilight (5c0ddc) / driver — #943 Sonar-gate cure landed via the fork, rehomed as #945 at owner word, driving to the bot merge / 2026-09-01 (prior: codex / GPT-5 / Smith holds Temper (019fef) — #745/#746/#852 merged / 2026-08-11) |
+| `estate-coordination` | The Director lane's thread record (founded 2026-08-13): journal, board, seat chain; `director-handoff.md` keeps the Brief and the live snapshot. lead/support split) and the owner's standing open-PR-count goal live in the record. | [record](threads/estate-coordination.next-session.md) | claude-code / claude-opus-5 then claude-fable-5-1 / Zephyr guards Leeward (281e44) / curator, sole operator until 2026-09-17 15:31Z, then at n = 2 with Dynamo turns Temper (2a4c8a, the Oak integration lane) — #145 landed, the 2026-09-14 branch folded, #147 landed on premises (`0bd321131`), #149 landed (`514bfc06a`), the deep retrospective landed (`940c019a6`), the 2026-09-15 branch folded as #150 (`a07940ac9`), the 2026-09-16 branch as #152 (`cd847a2b3`) and the 2026-09-17 branch as #153 (`SHA:b5b0e70cd`) and its successor as #155 (`SHA:65a929d9a`) inside the owner-directed consolidation, successor `coordination/2026-09-19-65a929` / 2026-09-19 ← claude-code / claude-fable-5-1 / Flounder turns Estuary (c5cc2c) / lead at n=2 with Buzzard lifts Eyrie (326bcb) in support from ~19:3xZ; earlier solo implementer — owner rulings landed (merge-bot config per-checkout; green-and-clean merges without waiting) / 2026-09-03 ← claude-code / claude-fable-5-1 / Chinook seeks Cloud (661556) / lead at n=2 with Vesta rides Solstice (9e26e6), then solo for the wrap / 2026-09-03 |
+| `open-surface-zero` | Oldest-first disposition and merging of Jim-owned open PRs; every feedback surface harvested, all checks green, then immediate merge. | [record](threads/open-surface-zero.next-session.md) | — |
 | `design-system-integration` | AIP-137: the Claude-Design-exported design system as a first-class integrated system (ADR-213 — repo home + studio seat, bidirectional sync); kit landing, contrast gate, hub migration, studio sync-back. Lane state, owner rulings and the fidelity register live in the record. | [record](threads/design-system-integration.next-session.md) | claude-code / claude-fable-5-1 / Flounder turns Estuary (c5cc2c) / lead seat — PR #41 (MCP-613 records-truth pass) landed SHA:8b2b5ee03; the seven-item records residue is on the thread record §2026-09-05; claim b627b5af closed; the lane's next pickup (T1a-ii, or the residue) opens from a fresh claim / 2026-09-05 (seat chain: thread record) |
 | `agentic-engineering-enhancements` | Practice continuity and temporary curation — the multi-lane doctrine/consolidation thread; this row is the index pointer only. Lane history, the identity table and the latest lane (the 2026-09-02 napkin-only dedicated consolidation and its step-6a synthesis, Kiln holds Slag) live in the record. | [record][agentic] | claude-code / claude-fable-5-1 / Kiln holds Slag (1447f4) / curator — napkin-only dedicated consolidation and the step-6a synthesis / 2026-09-02 (prior lanes: thread record) |
 | `oak-slack-assistants` | Internal agentic Slack assistants over Oak's MCPs (Ask Oisín M1; future Ask Oak). 🟢 DECISION-COMPLETE, plan merged 2026-07-08; next: execute (WS-E1 first). Detail: [logging design record](../../research/outreach/slack-assistant-logging-observability-design.md) + the record. | [record](threads/oak-slack-assistants.next-session.md) | claude-code / claude-fable-5 / Salamander weaves Warmth (`4960fe`) / deep review — decision-complete rework / 2026-07-08 (chain: thread record) |
 | `continuity-memory-and-knowledge-flow` | Memory/context substrate (PDR-124 landed; the 2026-07-05 per-user buffer drain complete, plan archived; the second dedicated drain complete 2026-09-14 — 495 Claude buffer entries dispositioned, graduation commit `0e4173b43`, 488 retired, the operator profile seeded). PDR-141 (Accepted, owner-ratified 2026-09-14) moves the operator profile to `~/.practice/profile/`; the seeded profile is ratified. Queued: twelve directive-bound entries (the owner's 2026-09-17 lifecycle decision and two 2026-09-14 rulings among them) in `pending-graduations.md`, for the directive pass in a fresh context; buffer lifecycle continues under `per-user-memory-is-a-buffer` | [record](threads/continuity-memory-and-knowledge-flow.next-session.md) | claude-code / claude-opus-5 then claude-fable-5-1 / Zephyr guards Leeward (281e44) / curator — the dedicated consolidation's second half folded as #153 (`SHA:b5b0e70cd`); its successor folded as #155 (`SHA:65a929d9a`); the directive pass next, in a fresh context on `coordination/2026-09-19-65a929` / 2026-09-19 ← the same seat / curator — second dedicated drain complete / 2026-09-14 |
-| `slack-watcher-estate-review` | Owner-commissioned review (2026-08-24) of the Slack Watcher organ — COMPLETE the same day, all six proposals owner-adopted and P1–P5 landed; shepherded 2026-08-25 (OCE PR #17 `c40a4287`, castr PR #53 `e62891ee`); plan archived; report at `.agent/reports/agentic-engineering/slack-watcher-estate-review-2026-08-24.md`. The remaining probe and two recorded deferrals live in the record. | [record](threads/slack-watcher-estate-review.next-session.md) | claude-code (cloud) / claude-fable-5 / Raven stirs Murmur (c4031b) / reviewing + executing seat / 2026-08-24 (prior: Buzzard weaves Airstream 01e90b, plan author) |
+| `slack-watcher-estate-review` | Owner-commissioned review (2026-08-24) of the Slack Watcher organ — COMPLETE the same day, all six proposals owner-adopted and P1–P5 landed; plan archived; report at `.agent/reports/agentic-engineering/slack-watcher-estate-review-2026-08-24.md`. The remaining probe and two recorded deferrals live in the record. | [record](threads/slack-watcher-estate-review.next-session.md) | claude-code (cloud) / claude-fable-5 / Raven stirs Murmur (c4031b) / reviewing + executing seat / 2026-08-24 (prior: Buzzard weaves Airstream 01e90b, plan author) |
 
 ## Paused Threads
 
@@ -331,21 +231,21 @@ not the current session-priority lane. Reactivation is owner-directed.
 | `sector-engagement` | External adoption | [record][sector] | claude-code / Fable 5 / Forge turns Basalt / dfe-data-sdk-seed-authoring / 2026-06-12 (prior: Squally / cursor / 2026-04-30) |
 | `architectural-budget-system` | Cross-scale budgets; proposed report-only directory-concentration validator direction awaits owner ratification | [record][budget] | codex / GPT-5 / Spark seeks Pumice / concept exploration and handoff / 2026-07-15 |
 | `cloudflare-mcp-security-and-token-economy-plans` | Cloudflare MCP | [record][cloudflare] | Glassy / codex / 2026-04-28 |
-| `mcp-submission-drive` | PAUSED 2026-09-06 — fork ruling: no Oak-surface access. Formerly the Oak line's live priority thread: Oak's MCP app to public beta (publicised 2026-09-06), the Anthropic connector submission of 2026-08-07, landing target MCP-597. Detail in the record. | [record](threads/paused/mcp-submission-drive.next-session.md) | claude / claude-opus-5[1m] / Dormouse turns Footfall (a54547) / director — seated 2026-08-17 LATE evening at owner word, after Skunk stirs Cavern (db8b9b) stood down 17:42Z; resumed 2026-08-18; PR #903/#902 CHANGES_REQUESTED blockers under cure / 2026-08-18 (seat chain: thread record) |
-| `workspace-config-isolation` | PAUSED 2026-09-06 — no fork lane; identity row stale. Config-boundary cure lane (the workspace-config package, depcruise boundary rules under three owner rulings, the de-hatch arc, census todos); #836/#865 merged; the de-hatch and census todos are the pickup. | [record](threads/paused/workspace-config-isolation.next-session.md) | claude-code / claude-fable-5 / Wren calls Downdraft (6b29b5) / implementer — #865 closed out, seat closed at owner word / 2026-08-13 |
-| `typescript-estate-consolidation-review` | PAUSED 2026-09-06 — no fork lane; identity row stale. Repo-architecture lane whose design was ratified 2026-08-19 on the Oak line (strategic node `toolkit-re-architecture`; the Toolkit Atlas five-change set); execution is not a lane on this line. | [record](threads/paused/typescript-estate-consolidation-review.next-session.md) | claude-code / claude-fable-5 / Poppy lifts Bark (d427b6) / repo-architecture lane — change set + strategic node ratified at owner cards 2026-08-19; claim closed at wrap, fresh pickup next / 2026-08-19 |
-| `mcp-product-analytics` | PAUSED 2026-09-06 — fork ruling 2026-09-06: no Oak-surface access. Submission-blocking PostHog sink and MCP analytics integration; October public-beta governance is a separate gate | [record][mcp-analytics] | Cutter hunts Lagoon / codex / GPT-5 / active implementation custody ← Kite seeks Crosswind / handoff complete and retired / 2026-07-26 |
-| `first-class-copilot-cli-practice` | PAUSED 2026-09-06 — fork ruling: no Oak-surface access. GitHub Copilot CLI as an equal first-class citizen of the Practice (identity, team join, hook policy, projections, comms and lifecycle, live proof); the CLI-only strategic and four delivery nodes owner-ratified; runtime gated on their replacement record. | [record](threads/paused/first-class-copilot-cli-practice.next-session.md) | codex / GPT-5 / Thistle holds Blossom (019f94) / replacement-plan implementer / 2026-07-24 ← copilot / gpt-5.6-sol / Thistle rides Canopy (494337) / design authority and live evidence author / 2026-07-24 |
-| `mcp-agent-facing-content` | PAUSED 2026-09-06 — fork ruling 2026-09-06: no Oak-surface access. Audit + classified registry of repo-controlled content reaching MCP consumers (the effective agent prompt); distinct from `data-sources-governance` (DATA sources). Deliverables + lane history: thread record | [record](threads/paused/mcp-agent-facing-content.next-session.md) | codex / GPT-5 / Smelter rides Temper (019f9f) / implementer — MCP-103 phases (b)/(c), PR #582 shepherd / 2026-07-27 (chain: thread record) |
-| `upstream-api-alignment` | PAUSED 2026-09-06 — fork ruling: no Oak-surface access. Realign SDK/MCP and bulk export to the evolving upstream Oak API by a repeatable observable process; the programmes-family instance on PR #291; the process graduated to a permanent runbook. | [record](threads/paused/upstream-api-alignment.next-session.md) | claude-code / claude-fable-5 / Birch holds Seedling (e48fe2) / implementer — the 2026-08-03 upstream update lane (MCP-462/463/464) / 2026-08-03 (chain: thread record) |
-| `statusline-enhancements` | PAUSED 2026-09-06 — no fork lane; identity row stale. Claude Code statusline: Oak-mark, session-shape indicators, location rows and rate-limit gauges DELIVERED (2026-06-29, `708cd57fc`); the logo lane paused by the owner; future lanes and the branch state in the record. | [record][statusline] | claude / claude-fable-5 / Magma mends Sulphur / curator — record hygiene at the 2026-07-23 consolidation / 2026-07-23 ← Wyvern seeks Clinker / footer-PR-badge diagnostic / 2026-07-06 (earlier identities: thread record) |
-| `agent-naming` | PAUSED 2026-09-06 — no fork lane; identity row stale. PDR-027 display-name derivation: versioned schema registry, session-hook identity surfaces, wordlist eras (v2 landed; v3 + era-pinning cure queued; v3 plan now cross-linked to the knowledge-distribution-substrate direction) | [record][agent-naming] | claude-code / claude-fable-5 / Moss calls Loam (79b433) / identity-lane implementer — MCP-457 + the MCP-145 visual-disambiguator slices all MERGED, both plans archived, LANE COMPLETE / 2026-08-02 (prior identities: thread record) |
-| `agent-operability` | PAUSED 2026-09-06 — no fork lane; identity row stale. Agents operable in their own worktrees (launch-in-worktree as the identity→worktree→branch binding, worktree lifecycle, seat-in-the-brief); controlling plan owner-approved 2026-06-28; next: the cwd-confirmation smoke test, then Phase 1A. | [record][agent-operability] | claude / Opus 4.8 (1M) / Tuna stirs Fathom / thread-record orphan-fix + branch reconcile (no build) / 2026-07-01 |
-| `strategy-and-plan-estate-holistic-review` | PAUSED 2026-09-06 — no fork lane; identity row stale. Planning-estate rewrite on a living idea-graph (ADR-200/201) with the plan-corpus REFOUNDING inserted first; gated on the restatement-remediation effort. The arc, Director chain, rulings and pickup state live in the record — read it FIRST. | [record](threads/paused/strategy-and-plan-estate-holistic-review.next-session.md) | claude-code / claude-fable-5 / Petrel calls Aether (d4f4b7) / AIP-126 implementer — full closeout / 2026-07-18 (full seat chain: thread record identity table) |
-| `orientation-skills-family` | PAUSED 2026-09-06 — fork ruling 2026-09-06: no Oak-surface access. Teaching-surface family: a portable agentic-AI primer (lead-in) plus the **one** repo-bound orientation lens (`/oak-under-the-hood`) across the PDR-112 portability seam | [record][orientation] | claude-code / claude-fable-5 / Juniper holds Tendril (3dfd3b) / implementer — dev-facing guide arc, PRs #603 + #604 owner-merged / 2026-07-28 ← claude-code / Opus 4.8 (1M) / Clover mends Hedgerow / **reframe `/oak-explain`→`/oak-under-the-hood` + MCP pointer projection MERGED via PR #243 (`a0a85f60c`, 2026-06-27); ADR-202 + ADR-205. `oak-under-the-hood.plan.md` DONE→archive; MCP-surfaced discoverability follow-on owned by `current/mcp-tool-taxonomy-and-orientation.plan.md` (decision-incomplete, WS0 not started)** / 2026-06-28 (prior: Zenith lifts Firmament — unification `ca40d98ce`; Swordfish/Seal — reframe build; Skipper tracks Reef, Orbit rides Horizon, Bora lifts Downdraft) |
-| `main-sonar-ai-profile-to-zero` | PAUSED 2026-09-06 — fork ruling: no Oak-surface access. Drive `main`'s Sonar AI quality-profile backlog to zero under the owner-ratified disposition bar (fix at source by default); Phases 1–3 + 5A merged, Phase 5B on PR #308; the next batches doctrine-first. Detail in the record. | [record][main-sonar-zero] | claude-code / claude-fable-5 / Katydid seeks Moonbeam / implementer — Phase 5B + the ADR-153 guard arc; PR #308 at the code-owner gate / 2026-07-06; Zenith wakes Perigee (8897eb) / curator — drift-guard follow-on noted in the record / 2026-07-06 (prior: Alder tracks Topsoil #242, Gull tracks Eyrie #246/#249, Junk tracks Moorings #223, Thyme lifts Compost, Aspen tracks Root) |
-| `curriculum-hub-demo` | PAUSED 2026-09-06 — no fork lane; identity row stale. Reproduce the Oak Curriculum Hub from the Claude Design canonical export (DoD §A–J); build complete, MERGED 2026-07-06; the live remainder in §Current State and the record. | [record](threads/paused/curriculum-hub-demo.next-session.md) | claude-code / claude-fable-5 / Thyme weaves Hedgerow (762020) / MCP-372 hub-conformance carrier / 2026-07-30 (lane state on the design-system-integration record; prior cast: thread record) |
-| `skills-estate-organisation` | PAUSED 2026-09-06 — fork ruling: no Oak-surface access. The standing agentic-skills-and-mechanisms lane; the skills-estate plan (WS0 reflection R1-adopted, rules reclassification ratified and landed); resume from the WS0 working record's last entry. | [record](threads/paused/skills-estate-organisation.next-session.md) | claude-code / claude-fable-5 / Skylark hunts Nimbus (e856d5) / skills-lane implementer — WS0 opened and ruled; #726 merged, #731 generator pair pending / 2026-08-03 |
+| `mcp-submission-drive` | Detail in the record. | [record](threads/paused/mcp-submission-drive.next-session.md) | claude / claude-opus-5[1m] / Dormouse turns Footfall (a54547) / director — seated 2026-08-17 LATE evening at owner word, after Skunk stirs Cavern (db8b9b) stood down 17:42Z; resumed 2026-08-18; PR #903/#902 CHANGES_REQUESTED blockers under cure / 2026-08-18 (seat chain: thread record) |
+| `workspace-config-isolation` | identity row stale. Config-boundary cure lane (the workspace-config package, depcruise boundary rules under three owner rulings, the de-hatch arc, census todos); #836/#865 merged; the de-hatch and census todos are the pickup. | [record](threads/paused/workspace-config-isolation.next-session.md) | claude-code / claude-fable-5 / Wren calls Downdraft (6b29b5) / implementer — #865 closed out, seat closed at owner word / 2026-08-13 |
+| `typescript-estate-consolidation-review` | identity row stale. the Toolkit Atlas five-change set); | [record](threads/paused/typescript-estate-consolidation-review.next-session.md) | claude-code / claude-fable-5 / Poppy lifts Bark (d427b6) / repo-architecture lane — change set + strategic node ratified at owner cards 2026-08-19; claim closed at wrap, fresh pickup next / 2026-08-19 |
+| `mcp-product-analytics` | Submission-blocking PostHog sink and MCP analytics integration; October public-beta governance is a separate gate | [record][mcp-analytics] | Cutter hunts Lagoon / codex / GPT-5 / active implementation custody ← Kite seeks Crosswind / handoff complete and retired / 2026-07-26 |
+| `first-class-copilot-cli-practice` | GitHub Copilot CLI as an equal first-class citizen of the Practice (identity, team join, hook policy, projections, comms and lifecycle, live proof); the CLI-only strategic and four delivery nodes owner-ratified; runtime gated on their replacement record. | [record](threads/paused/first-class-copilot-cli-practice.next-session.md) | codex / GPT-5 / Thistle holds Blossom (019f94) / replacement-plan implementer / 2026-07-24 ← copilot / gpt-5.6-sol / Thistle rides Canopy (494337) / design authority and live evidence author / 2026-07-24 |
+| `mcp-agent-facing-content` | Audit + classified registry of repo-controlled content reaching MCP consumers (the effective agent prompt); distinct from `data-sources-governance` (DATA sources). Deliverables + lane history: thread record | [record](threads/paused/mcp-agent-facing-content.next-session.md) | codex / GPT-5 / Smelter rides Temper (019f9f) / implementer — MCP-103 phases (b)/(c), PR #582 shepherd / 2026-07-27 (chain: thread record) |
+| `upstream-api-alignment` | Realign SDK/MCP and bulk export to the evolving upstream Oak API by a repeatable observable process; the programmes-family instance on PR #291; the process graduated to a permanent runbook. | [record](threads/paused/upstream-api-alignment.next-session.md) | claude-code / claude-fable-5 / Birch holds Seedling (e48fe2) / implementer — the 2026-08-03 upstream update lane (MCP-462/463/464) / 2026-08-03 (chain: thread record) |
+| `statusline-enhancements` | identity row stale. Claude Code statusline: Oak-mark, session-shape indicators, location rows and rate-limit gauges DELIVERED (2026-06-29, `708cd57fc`); the logo lane paused by the owner; future lanes and the branch state in the record. | [record][statusline] | claude / claude-fable-5 / Magma mends Sulphur / curator — record hygiene at the 2026-07-23 consolidation / 2026-07-23 ← Wyvern seeks Clinker / footer-PR-badge diagnostic / 2026-07-06 (earlier identities: thread record) |
+| `agent-naming` | identity row stale. PDR-027 display-name derivation: versioned schema registry, session-hook identity surfaces, wordlist eras (v2 landed; v3 + era-pinning cure queued; v3 plan now cross-linked to the knowledge-distribution-substrate direction) | [record][agent-naming] | claude-code / claude-fable-5 / Moss calls Loam (79b433) / identity-lane implementer — MCP-457 + the MCP-145 visual-disambiguator slices all MERGED, both plans archived, LANE COMPLETE / 2026-08-02 (prior identities: thread record) |
+| `agent-operability` | identity row stale. Agents operable in their own worktrees (launch-in-worktree as the identity→worktree→branch binding, worktree lifecycle, seat-in-the-brief); controlling plan owner-approved 2026-06-28; next: the cwd-confirmation smoke test, then Phase 1A. | [record][agent-operability] | claude / Opus 4.8 (1M) / Tuna stirs Fathom / thread-record orphan-fix + branch reconcile (no build) / 2026-07-01 |
+| `strategy-and-plan-estate-holistic-review` | identity row stale. Planning-estate rewrite on a living idea-graph (ADR-200/201) with the plan-corpus REFOUNDING inserted first; gated on the restatement-remediation effort. The arc, Director chain, rulings and pickup state live in the record — read it FIRST. | [record](threads/paused/strategy-and-plan-estate-holistic-review.next-session.md) | claude-code / claude-fable-5 / Petrel calls Aether (d4f4b7) / AIP-126 implementer — full closeout / 2026-07-18 (full seat chain: thread record identity table) |
+| `orientation-skills-family` | Teaching-surface family: a portable agentic-AI primer (lead-in) plus the **one** repo-bound orientation lens (`/oak-under-the-hood`) across the PDR-112 portability seam | [record][orientation] | claude-code / claude-fable-5 / Juniper holds Tendril (3dfd3b) / implementer — dev-facing guide arc, PRs #603 + #604 owner-merged / 2026-07-28 ← claude-code / Opus 4.8 (1M) / Clover mends Hedgerow / **reframe `/oak-explain`→`/oak-under-the-hood` + MCP pointer projection MERGED via PR #243 (`a0a85f60c`, 2026-06-27); ADR-202 + ADR-205. `oak-under-the-hood.plan.md` DONE→archive; MCP-surfaced discoverability follow-on owned by `current/mcp-tool-taxonomy-and-orientation.plan.md` (decision-incomplete, WS0 not started)** / 2026-06-28 (prior: Zenith lifts Firmament — unification `ca40d98ce`; Swordfish/Seal — reframe build; Skipper tracks Reef, Orbit rides Horizon, Bora lifts Downdraft) |
+| `main-sonar-ai-profile-to-zero` | Drive `main`'s Sonar AI quality-profile backlog to zero under the owner-ratified disposition bar (fix at source by default); Phases 1–3 + 5A merged, Phase 5B on PR #308; the next batches doctrine-first. Detail in the record. | [record][main-sonar-zero] | claude-code / claude-fable-5 / Katydid seeks Moonbeam / implementer — Phase 5B + the ADR-153 guard arc; PR #308 at the code-owner gate / 2026-07-06; Zenith wakes Perigee (8897eb) / curator — drift-guard follow-on noted in the record / 2026-07-06 (prior: Alder tracks Topsoil #242, Gull tracks Eyrie #246/#249, Junk tracks Moorings #223, Thyme lifts Compost, Aspen tracks Root) |
+| `curriculum-hub-demo` | identity row stale. Reproduce the Oak Curriculum Hub from the Claude Design canonical export (DoD §A–J); build complete, MERGED 2026-07-06; the live remainder in §Current State and the record. | [record](threads/paused/curriculum-hub-demo.next-session.md) | claude-code / claude-fable-5 / Thyme weaves Hedgerow (762020) / MCP-372 hub-conformance carrier / 2026-07-30 (lane state on the design-system-integration record; prior cast: thread record) |
+| `skills-estate-organisation` | The standing agentic-skills-and-mechanisms lane; the skills-estate plan (WS0 reflection R1-adopted, rules reclassification ratified and landed); resume from the WS0 working record's last entry. | [record](threads/paused/skills-estate-organisation.next-session.md) | claude-code / claude-fable-5 / Skylark hunts Nimbus (e856d5) / skills-lane implementer — WS0 opened and ruled; #726 merged, #731 generator pair pending / 2026-08-03 |
 
 ## Next Safe Steps
 
@@ -371,42 +271,29 @@ successor folded as #155".
    graduate-then-archive curation of the large memory files;
 2. the remaining half of slice 1;
 3. the still-owed items: the operator-profile follow-up PR, the owed-items records PR, and the seven
-   local defects from the 1.181.3 sync. Two more belong with that work list. First, re-read the
-   carried-code findings of #99 (1.179.0, three threads, no file of their own) and #127 (1.181.1,
-   `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md`) under the
-   peer-fork model, and add the true ones to the list; the cross-fork skill records that neither
-   set has been re-read. Second, the names that still carry the withdrawn model: the
-   `upstream-sync/` report directory and the `automation/upstream-carrier-*` branch prefix. The
-   skill now defines "upstream" only as the Oak fork in its role as a sync source, and the 1.181.3
-   list's header records that renaming is a separate change, not yet made. The owner's word
-   (2026-09-17): rename both in one small lane with a link sweep, after the carrier #154 lands,
-   since its machinery lanes and the carrier branch use the current prefix. A second small lane,
+   local defects found at Oak 1.181.3. Two more belong with that work list. A second small lane,
    from F-191: register the Opus 5 and Fable 5.1 window sizes in
    `agent-tools/src/session-metadata/window-registry.ts` so `session-metadata` reads this seat's
    context without a stand-in entry;
-4. scheduled maintenance: TypeScript strictness to the owner's target set, after the
-   sibling estate's strictness slices land. The direction was relayed 2026-09-16 by Cauldron herds
-   Lustre; its full substance is in the estate-coordination record's §"2026-09-16 ~15:0xZ —
-   COMPACTION BOUNDARY" item 5.
 
 Resumed 2026-09-14 ~11:3xZ at the owner's word: PR #144 (the profile's
 schema, validator and stable index pointer) merged by the front door as
-`4540dec49`; engraph merged into the branch; PDR-141's amendments (the
+`4540dec49`; the default branch merged into the branch; PDR-141's amendments (the
 contract, the `machine` kind, the optional git-synced root; then the sync
 decisions 13 to 16) and the start-right and README updates landed. The
 profile at `~/.practice/profile/` is the owner's private git repository,
-pushed. The 2026-09-12 coordination branch folded to engraph as `7658a723a`
+pushed. The 2026-09-12 coordination branch folded to the default branch as `7658a723a`
 (PR #137, four review rounds, budget raised to three by the owner) and the
 successor `coordination/2026-09-14-7658a7` was cut from that head. The
 profile sync tool (`pnpm profile:sync pull` and `push`, the check's sync leg)
-landed 2026-09-15 as #145 (`0f3168369`) and engraph is merged into the
+landed 2026-09-15 as #145 (`0f3168369`) and the default branch is merged into the
 coordination branch (`08ceb4668`); start-right §3a runs the pull ahead of the
 check since `c9abf6ce9`, the first doctrine commit on `coordination/2026-09-15-4786ab`.
 
 Landings of 2026-09-14 evening (the owner asleep from ~21:20Z): #143 merged as
 `e474e883e` and #146 (the review-cost gate passes a sync push; the cost-model
 defect the owner named when #145 sat settled but BEHIND-BASE with the gate
-refusing its base update) as `048f377fa`; engraph folded into
+refusing its base update) as `048f377fa`; the default branch folded into
 `coordination/2026-09-14-7658a7` at `176291eb2`; the held buffer memory
 deleted. #145 was then one push from landing, its cure `318a2ea21` (the IO
 unit test out at the owner's word) held for the morning ruling on a rebudget;
@@ -505,15 +392,6 @@ Capture-branch hazard: marker-probe captured files against current main before
 any merge (stale-capture-wins — see `distilled.md` 2026-07-17).
 
 ### Codex-to-Codex hook review — paused; explicit resume required (2026-07-16)
-
-Read the [thread record](threads/paused/codex-to-codex-hook-review-experiment.next-session.md) before
-touching the sibling feature worktree. Do not resume automatically. The reviewed reduced bundle and
-the later unreviewed three-file hook attempt are separate decisions; config parsing and valid
-fail-open output do not prove the nested reviewer ran. On explicit resume, first re-verify both
-checkout states and diagnose the content-free `reviewer exit: 1`; only then review the new slice,
-start a fresh trusted Codex session, and attempt one controlled `apply_patch`. (Durability trued
-2026-07-17: the closeout and working-tree state ARE now preserved — commit `SHA:c4fae0b83` on
-draft PR #403; activation remains unproven.)
 
 ### Source integration workspaces — ready, sequenced after the P0 audit (2026-07-15)
 
@@ -663,20 +541,8 @@ F-41 CLI tail).
 3. Comms-event rotation is the retention-gated curator-pass (ADR-199 / PDR-094): archive-move events past
    their class window, gated on absorption + provenance. Analysis is never gated; fitness is routing
    evidence only — never archive, split, shard, or rename unprocessed content to improve scores.
-4. **Practice Box dispositioned 2026-07-23 (owner card)** — see the
-   §Current State inter-Practice bullet for the disposition. Still queued,
-   owner-scoped: the dedicated cross-estate integration session for the
-   resonance bundle's four design-shape offers (carried since 2026-09-17 in the
-   AEE thread record's "Offered by resonance on 2026-07-08" block; proof-ladder claim-typing,
-   refusals-list, posture-selection procedure, obligation-family) plus the
-   earlier-noted recomputable-plan-state / worker-class / protocol-PDR
-   candidates; a further PDR-117 host-indirection tightening landed
-   2026-07-23 (the literal path removed from the portable body).
 
-0d. **`~/.claude/plans` (machine-local, per-user) was triaged in full on 2026-08-14**:
-   all 26 files then present were read and classified — 18 landed or superseded (homes
-   verified at file:line), 7 foreign-estate (left in place; deletion is an owner call),
-   1 valuable-unlanded whose two residues landed at `35d9bca74`. The per-file verdicts
+0d. The per-file verdicts
    are conserved at the 2026-08-14 ~07:3xZ entry of
    `.agent/memory/active/archive/napkin-2026-09-02.md`. A later pass reads only files
    dated after 2026-08-14.
@@ -757,13 +623,7 @@ authority.
   from this checkout ("we should not access any INTERNAL Oak systems, we will still access
   public services such as the curriculum api/downloads etc"). Private Oak GitHub
   repositories are internal systems under that word — a read of `oaknational/oak-skills`
-  on 2026-09-05 was recorded as a mistake. The public upstream repository was the one
-  permitted Oak repository read under that word until the owner's 2026-09-06 ruling
-  (verbatim in `downstream-checkout-never-writes-upstream-surfaces`, which replaced the
-  retired pr-target-is-engraph rule on 2026-09-08: "do not access the Oak repo without
-  permission"),
-  under which a read of the public upstream also needs owner permission first; the
-  2026-09-06 ruling governs. The disconnection mechanics stay checkout-local.
+  on 2026-09-05 was recorded as a mistake. The disconnection mechanics stay checkout-local.
 - Strict validation happens only at boundaries.
 - No `process.env` read/write in test files or setup files.
 - `--no-verify` requires fresh per-invocation owner authorisation.

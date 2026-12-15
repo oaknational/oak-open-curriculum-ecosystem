@@ -50,13 +50,8 @@ P1–P5 landed the same session.
   coordination branch's role).
 - **SESSION COMPLETE (2026-08-24, landed)**: the owner adopted all six
   proposals ("agreed to all"); P1–P5 executed and docs-review-cured;
-  P6 done by the owner account-side; plan archived; the cross-estate
-  pointers DELIVERED as castr PR
-  <https://github.com/EngraphCode/castr/pull/53> (twin sync +
-  silence-is-never-liveness port + rule true-up, normalisations named
-  in its body). This estate's whole arc is OCE PR
-  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/pull/17>
-  (base `engraph`). Evidence: branch level with origin at every close;
+  P6 done by the owner account-side; plan archived. The whole arc is
+  PR 17. Evidence: branch level with origin at every close;
   every push through the full pre-push gate.
 - **What the next session on this thread owns**: (1) shepherd the two
   PRs to merge (pr-lifecycle; neither is subscribed — this session
@@ -85,10 +80,6 @@ P1–P5 landed the same session.
   `.agent/reports/agentic-engineering/` (reports-README review contract
   near the top), verdicts + routed proposals (warrant + falsifier each,
   PDR-130 lanes), thread record and plan updated, wrap run.
-- **Sibling session**: the proof-programme loop review runs in castr in
-  parallel (thread `proof-programme-review` there). Independent scopes;
-  cross-estate findings route as pointers, never absorbed
-  (ship-independent-coordinate-dependent).
 
 ## History
 

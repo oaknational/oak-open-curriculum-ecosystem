@@ -11,16 +11,12 @@ merge_class: index-narrative-tables
 
 Thread identity: **`codex-dialogues`** is Codex as an invocable second opinion. It rebinds the
 Codex dialogues onto `codex exec` and `codex exec resume`, under the ratified node
-`.agent/plans/delivery/the-codex-dialogues-exec-binding.plan.md` on `engraph`. It is distinct
+`.agent/plans/delivery/the-codex-dialogues-exec-binding.plan.md` on the default branch. It is distinct
 from first-class Codex support in the Practice (a Codex seat as a team member), which is the
 Director's track. The owner, 2026-09-24: the two use cases "are not necessarily the same thing".
 
 Opened 2026-09-24 at the handover from Blazar lifts Corona to Swallow holds Drift. Before this
 record, the lane's pickup was the napkin section "2026-09-24 wrap — the Codex dialogues lane".
-
-The pull-request numbers of this record's September entries are those of
-`EngraphCode/open-curriculum-ecosystem`, where this repository's work was then merged; the last
-such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
 
 ## Participating agent identities
 
@@ -49,7 +45,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   the synced head `17cd699a1`; 2 rounds, 0 settlement pushes); slice 1b-ii, the cleanup row,
   PR 196 (`1a4450a69`, merged 2026-09-25 about 11:14Z through the merge door, both legs SATISFIED
   on the synced head `1f1b2d4bb`; 1 round, 0 settlement pushes; merge-landed event `ae8a8c07`).
-  The node's Todos on `engraph` mark 1b-0, 1b-i and 1b-iii landed; 1b-ii's own mark rides the
+  The node's Todos on the default branch mark 1b-0, 1b-i and 1b-iii landed; 1b-ii's own mark rides the
   next node edit.
 - **RESUMED 14:37Z, 2026-09-25, after the owner's compaction** (claim `372ac08b` kept,
   watcher and heartbeat re-armed). While this seat was paused, the Director routed Titan turns
@@ -114,7 +110,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   (an open pull request's claim) with the handoff record
   `.agent/state/collaboration/handoffs/516619-swallow-holds-drift-codex-dialogues-closeout-2026-09-27.md`
   (this machine only) set on the claim. Every fact below was read first-hand at the write.
-  - **PR 261, the reader, OPEN at `02c9c7562`** (41 files; level with engraph `d6c9e582e`, the head
+  - **PR 261, the reader, OPEN at `02c9c7562`** (41 files; level with the default branch at `d6c9e582e`, the head
     after PR 262's fold landed 12:06:40Z). The segment after the RESUMED block below: round one
     (Copilot five, Codex one) cured in settlement push 1 `ea8fddc72`, its six threads resolved with
     signed lines; Codex's round two clean; Copilot's round two, five observations of one class (the
@@ -131,13 +127,13 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     read back BLOCKED (legs and CI pending). The slot released on the stream (`Gate done; slot
     released`, 12:1xZ) with this seat's consent for any live seat to run the door under ruling 3.
   - **The door (not this seat's), when both legs are clean on `02c9c7562` and CI is green:** the
-    deletion sweep read whole (`git diff $(git merge-base origin/engraph HEAD) HEAD | grep -E "^-"
+    deletion sweep read whole (`git diff $(git merge-base origin/HEAD HEAD) HEAD | grep -E "^-"
     | grep -v "^---"` in the worktree), then from the primary root `pnpm agent-tools merge-bot merge
     --pr 261 --expect copilot-pull-request-reviewer --expect chatgpt-codex-connector --json`; then
     the remote branch deleted as the bot (read-back 404), the worktree `oce-wt-command-records` and
     the local branch retired, claim `f7d8f0de` closed, the ledger re-surveyed. Findings on the synced
     head take signed lines only (the budget is spent); a real defect is the door seat's call to hold.
-    If engraph moves first, one more owner-authored sync merge in the worktree is a sync, not a
+    If the default branch moves first, one more owner-authored sync merge in the worktree is a sync, not a
     settlement push. ADR-180 §2's amendment (the second tested subcommand) rides the PR for the
     owner's ratification at landing.
   - **Follow-ups owed by the lane, none opening a PR under the limit:** (a) the redaction property
@@ -186,7 +182,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   state read first; heartbeat and watcher re-armed by id; the Director's routing `26eb4e4e` (the
   owner's answer on goal two, "Swallow's lane, in order"; the free slot to the reader) acked
   (`b2cebe38`). **PR 261, the reader, is OPEN and READY at `a9e006557`** (41 files, level with
-  engraph `71988aaa6`), both legs requested 11:12Z; the door at this seat's slot turn after the legs
+  the default branch at `71988aaa6`), both legs requested 11:12Z; the door at this seat's slot turn after the legs
   and CI. The segment, in order:
   - **The slot**: reserved 09:35Z; withdrawn 09:5xZ at suite 28's amendment; reserved again
     10:19Z; the draft opened 10:22Z (check-in 33's
@@ -245,7 +241,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   reached their caps and are not re-armed under the freeze. This seat holds no slot and no open
   pull request. Every claim below is read live before any act on resume.
   - **The reader (claim `f7d8f0de`; worktree `oce-wt-command-records`, branch
-    `feat/codex-rollout-command-records`, 46 behind engraph at the boundary):** four local commits,
+    `feat/codex-rollout-command-records`, 46 behind the default branch at the boundary):** four local commits,
     none pushed under the WIP limit: `ff2f284aa` (cycle 0, the CLI cases lifted), `fd3518646`
     (cycle 1, the reader over items and turns), `e13c0865e` (cycle 2, the shell reading and the
     three shapes), `aacd69641` (cycle 3, the exec-call accounting, the harness text, the refusal
@@ -259,7 +255,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     redirect is missed), a `#` comment running to the end of its line (an honest comment naming a
     shape over-flags under `--strict`), the module header naming the unlifted forms (`$'…'`,
     `xargs`, `find -exec`, a git alias, an abbreviated long option); (c) one owner-authored sync
-    merge of `origin/engraph`; (d) the opening at a WIP slot (check-in 32's order), with "WIP
+    merge of the default branch; (d) the opening at a WIP slot (check-in 32's order), with "WIP
     slot taken: N of 3" after a first-hand count in this repository, the body from the scratchpad
     draft `pr-command-records-body.md` with its two placeholders filled, both legs, the ADR
     amendment named for the owner's ratification. The consolidation validator for the
@@ -355,7 +351,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     bot under the PR 224 precedent, both legs requested, a readied-by block appended to the
     owner's body. Door at its size turn (12 files). Reverse by the owner's word only.
   - **PR 257 retired on this side (19:4xZ):** merged `e80122437` through Myrtle's door at 19:39:28Z;
-    claim `25181dfb` closed; worktree removed; local branch deleted (merged into origin/engraph); the
+    claim `25181dfb` closed; worktree removed; local branch deleted (merged into the default branch); the
     remote branch read back as deleted (Myrtle's deletion); ledger row written (3 heads, 10.58/40
     within). Copilot's synced-head follow-up (stale tracking refs after a remote URL rewrite can
     enter the scoped exclusion) is this lane's.
@@ -457,7 +453,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     validator for the rules' patterns is a separate lane.
   - **PR 246's door (21:0xZ), at its turn after Siren's 253 (`3377a3b1c`, released 20:59Z):**
     slot taken (`78332e80`; the line said 3 files, the PR changes 20). Owner-authored sync merge
-    of `origin/engraph` in `oce-wt-branch-guard`, no conflicts, head `0aa24d1d7`, gates green in
+    of the default branch in `oce-wt-branch-guard`, no conflicts, head `0aa24d1d7`, gates green in
     the hooks; pushed; both legs re-requested on the synced head (Copilot as reviewer, `@codex
     review`). Sweep read whole on the synced head: 70 removed lines, every one replaced by the
     cure (the `main` literal in the guard and the hook comments, the rule text, the frictions row,
@@ -497,9 +493,9 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     - **PR 257** (the DEGRADED-scan cure; `fix/secret-scan-scopes-remote-url-destinations`, worktree
       `oce-wt-scan-scope`, 4 files, head `b93e59971`): CLEAN since 15:57Z (Codex clean, Copilot no
       thread, CI green, zero unresolved), BEHIND; next at the slot after Siren's 258 (held from
-      16:17Z). Its door: one sync merge of origin/engraph in the worktree
+      16:17Z). Its door: one sync merge of the default branch in the worktree
       (`GIT_AUTHOR_NAME="<owner name>" GIT_AUTHOR_EMAIL="<owner noreply address>"
-      git merge --no-edit origin/engraph`), one `merge-bot push --json` at a host read below two, both
+      git merge --no-edit origin/HEAD`), one `merge-bot push --json` at a host read below two, both
       legs re-requested on the synced head, the sweep (read at 16:31Z: 64 removed lines, every one the
       old name-only scoping or a fixture it replaced), `merge-bot merge --pr 257 --expect
       copilot-pull-request-reviewer --expect chatgpt-codex-connector --json`, slot released, the
@@ -577,7 +573,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     takes it). This seat's door is PR 246 only, after 221; its state read live at 14:52Z: head
     `aba19edb7`, BEHIND, CI green, the same three threads unresolved, both legs on that head.
   - **The DEGRADED-scan cure, this seat's, built 14:57Z to 15:15Z** in worktree `oce-wt-scan-scope`
-    (branch `fix/secret-scan-scopes-remote-url-destinations` from engraph `43eb62a55`), claim
+    (branch `fix/secret-scan-scopes-remote-url-destinations` from the default branch at `43eb62a55`), claim
     `25181dfb` (its predecessor `744e4997` was closed by mistake on a ruling the Director had
     withdrawn twenty-seven seconds earlier; napkin 14:5xZ). Shape, from the pre-execution review
     (code-expert REVISE, three points folded): the cure lives in the scan, not the push.
@@ -615,7 +611,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   - **Check-in 28 deletions, done 15:5xZ with read-back (`25ee2511`):** local merged
     `feat/codex-rollout-reader-verdict-inputs` (`-d`); remote `claude/objective-nightingale-b4ba25`
     (its one eight-line runner quoted in the event) and remote `docs/codex-queue-probe-2026-09-25`
-    (0 beyond engraph) deleted as the bot. Left for the owner's hand, unmerged and unforced: the
+    (0 beyond the default branch) deleted as the bot. Left for the owner's hand, unmerged and unforced: the
     local `claude/objective-nightingale-b4ba25`, the local `docs/codex-queue-probe-2026-09-25`
     (`ae110f662`, the private capture) and `docs/codex-queue-probe-metadata-01a0d9` (`0475a9148`,
     assessed: Gale's ordering of §2.10 and §2.11 against the owner's resolution; nothing wanted).
@@ -812,7 +808,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     knowledge-safety sweep event `5cd19684` on the stream, titled `KNOWLEDGE SAFETY SWEEP`.
   - **Approved deletions (the owner's word, relayed by the Director at 10:50Z and 11:0xZ), to run as
     the bot with read-back once the Director's plan event lands:** the six clean worktrees whose
-    tips are ancestors of engraph (`oce-wt-codex-thread-id`, `oce-wt-merge-bot-default`,
+    tips are ancestors of the default branch (`oce-wt-codex-thread-id`, `oce-wt-merge-bot-default`,
     `oce-wt-codex-wake-sink`, `oce-wt-codex-dialogue-probe`, `oce-wt-codex-wake-queue`,
     `oce-wt-codex-seat-rules`), the merged local branches, and the private capture branch
     `docs/codex-queue-probe-2026-09-25` at `ae110f662`, now that PR 211 is merged. Gale's worktree
@@ -886,7 +882,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   - **PR B is Gale's** (the reader's closed reasons, `turn_context.network`, a reused
     `call_id`). C follows B, and D follows A and C.
   - **The wake bridge's slice 2**, claim `278e98ea`, worktree `oce-wt-codex-wake-sink` on
-    `feat/codex-wake-sink` from engraph `7497696fe`. Its node edit is uncommitted there:
+    `feat/codex-wake-sink` from the default branch at `7497696fe`. Its node edit is uncommitted there:
     mechanism 1 to 8 rewritten to the companion, the acceptance criteria, todo 2 released, and
     the 2026-09-25 dispositions. Pre-execution code-expert and security-expert reviews are
     running. It edits none of the watcher files under Myrtle's claim `dc3bcace`.
@@ -1000,7 +996,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
     were accepted and folded in, uncommitted.
   - The host gate question was settled by the Director at about 16:00Z. The cure is
     `no-unbounded-host-load` item 6's semaphore, ruled by the owner on 2026-09-07. This estate
-    carries none of it at `engraph` `07d80ec02`. Nothing is owed from this seat on it.
+    carries none of it at the default branch's `07d80ec02`. Nothing is owed from this seat on it.
   - The Director's check-in 8 (16:18Z) was answered at 16:21Z. Its Cricket suite: all eight
     delivered, seven ON-TRACK and one DRIFTING (medium, adversarial). That verdict was on the
     load-average sensor, which `no-unbounded-host-load` item 4 disowns on macOS. It was accepted
@@ -1020,7 +1016,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
       drill, you've seen it a hundred time". Nothing new started. The four monitors were
       stopped, this record committed, and heartbeat-end posted with claim `372ac08b` retained.
       After the compaction, the card word applies to the resumed session: PR 196 first (sync
-      past `engraph` `7409e5100`, add "Landed as PR 190" to 1b-iii's todo, ready, both legs,
+      past the default branch at `7409e5100`, add "Landed as PR 190" to 1b-iii's todo, ready, both legs,
       door), then the bridge's todo 1 with Luna stirs Radiance, naming the reading at each step.
   - **HANDED OVER AT REST at about 17:27Z by the default below.** No owner word had arrived by the
     harvest. The seat's lane claim `372ac08b` carries the handover record. Heartbeat-end follows
@@ -1091,14 +1087,14 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
 - Cleanup done 15:01Z: the merge-base deletion sweep was read before the door (every deleted
   line a move or a reviewed cure); the remote branches `feat/codex-dialogue-gate` and
   `docs/codex-dialogue-probe-threat-model` were deleted as the bot; both worktrees and local
-  branches removed after a content check (both tips ancestors of `origin/engraph`).
+  branches removed after a content check (both tips ancestors of the default branch).
 
 ### Lane: 1b-iii, the rollout reader — PR 190, LANDED 2026-09-24 about 17:14Z as `45c838297`
 
 - Cleanup done at 17:16Z: the remote branch was deleted as the bot, and Forge herds Vapor's
   temp worktree and the local branch were removed after a content check (tip `17cd699a1` is an
-  ancestor of `engraph`). Claim `2368c96b` is closed. The post-merge harvest at 17:25:13Z was
-  clear: no late reviews or comments, and 0 unresolved threads. `engraph` CI on `45c838297` was
+  ancestor of the default branch). Claim `2368c96b` is closed. The post-merge harvest at 17:25:13Z was
+  clear: no late reviews or comments, and 0 unresolved threads. The default branch's CI on `45c838297` was
   in progress then (CodeQL and Code Quality green); the successor reads its result. The history
   below is kept for the record.
 
@@ -1106,7 +1102,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   Radiance's cure, pushed by Luna through `merge-bot push` at the pause's delegation; verified by
   `git ls-remote` at 14:57Z). The worktree is Forge herds Vapor's temp worktree
   `oce-wt-codex-dialogue-rollout-01a0d2` (find it with `git worktree list`); its upstream is
-  `origin/engraph`, so read ahead/behind against the named remote branch. If a reboot clears the
+  the default branch's remote ref, so read ahead/behind against it. If a reboot clears the
   temp directory, the branch ref and the commit survive in the primary checkout's `.git`.
 - **State**: a draft. Forge herds Vapor implemented it (`29ecb5794`, `e78d4ca30`, `e1c310b71`),
   and Blazar lifts Corona synced it and opened the pull request under the custody in comms event
@@ -1171,7 +1167,7 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
   16:26:10Z, and this seat yielded, because PR 190 still needed its first review round. A local
   sync merge, `f2cd4797d` in the rollout worktree, is held unpushed; PR 194's landing makes it
   stale.
-- **Next safe step**: on PR 194's merge-landed, merge `engraph` into the branch again, with the
+- **Next safe step**: on PR 194's merge-landed, merge the default branch into the branch again, with the
   owner as author, and push once through `merge-bot push`, carrying any round-one cure in the
   same push. Re-request both legs on that tip; the door binds legs to the exact head
   (`pr-watch/reviewer-legs.ts` `bindsTip`). Then take the door with `--expect
@@ -1182,17 +1178,17 @@ such merge on `main` is pull request 431 (`fc45609c8`, 2026-11-16).
 
 ### Lane: 1b-ii, the cleanup row — PR 196, LANDED 2026-09-25 about 11:14Z as `1a4450a69`
 
-- **Landed**: synced once past `engraph` `f08201ab0` (merge `cd8466380`, owner-authored), then
+- **Landed**: synced once past the default branch at `f08201ab0` (merge `cd8466380`, owner-authored), then
   the node edit `1f1b2d4bb`, pushed through the bot, marked ready at 10:57Z. Both legs came back
   on that head by 11:00Z: Copilot recommended approval with no findings, and the Codex
   connector found no major issues. CI passed 21 of 21. The merge-base deletion sweep was read
   before the door. The remote branch was deleted as the bot, and the worktree and local branch
-  were removed after a content check (the tip is an ancestor of `origin/engraph`). The history
+  were removed after a content check (the tip is an ancestor of the default branch). The history
   below is kept as the record.
 
 - **Where**: worktree `oce-wt-codex-dialogue-cleanup-row` beside the primary checkout, branch
-  `feat/codex-dialogue-cleanup-row`, off `engraph` at `a0a2fead4`. Built and installed. No PR yet;
-  the draft PR opens with the first push, through `merge-bot push`. The branch is behind `engraph`
+  `feat/codex-dialogue-cleanup-row`, off the default branch at `a0a2fead4`. Built and installed. No PR yet;
+  the draft PR opens with the first push, through `merge-bot push`. The branch is behind the default branch
   (PRs 191 and 192 landed since); it syncs at its landing slot, after PR 190.
 - **Step 1 committed**: `db726e641`, "a dialogue id is a bounded lowercase slug". It adds
   `cleanup-row.ts` (`DialogueId`, `parseDialogueId`) and 16 tests. Slip: it was committed without

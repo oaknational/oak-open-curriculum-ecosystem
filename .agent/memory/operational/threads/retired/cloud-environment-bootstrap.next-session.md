@@ -10,8 +10,7 @@ merge_class: index-narrative-tables
 > **RETIRED — arc closed 2026-08-24.** The environment is FIXED (find/pipefail
 > discovery defect, fatal from the script's birth commit, cured by tolerating
 > the pipeline exit; fresh build owner-confirmed). All PRs merged 2026-08-24
-> (castr #47 12:54Z, OCE #12 13:03Z); the retrospective landed on `engraph`
-> via OCE PR #13 (`.agent/reports/agentic-engineering/why-the-outage-outlived-its-six-character-fix-2026-08-24.md`)
+> (#12 13:03Z); the retrospective landed via PR #13 (`.agent/reports/agentic-engineering/why-the-outage-outlived-its-six-character-fix-2026-08-24.md`)
 > with three routed proposals plus a recorded routing disposition awaiting
 > the consolidation pass. Retained as continuity history; not a live lane.
 > Not listed in `repo-continuity.md` Active or Paused threads.
@@ -19,13 +18,13 @@ merge_class: index-narrative-tables
 # Next-Session Record - `cloud-environment-bootstrap` thread
 
 Provisioning the shared claude.ai "Practice Repos" cloud environment
-(one environment, every Practice repo; one repo per session — owner
-ruling 2026-08-23). Canonical artefacts live in BOTH repos, identical:
+(one environment; one repo per session — owner ruling 2026-08-23).
+Canonical artefacts:
 `.agent/claude-harness-integrations/cloud-environment-setup.sh` (the
 pasted setup script's reference copy), `cloud-environment-preflight.sh`
 (the read-only probe harness), and `cloud-environment.md` (operating
 doc, incl. § Validating and diagnosing — the edit→preflight→paste loop).
-castr carries the twin copies; this record is the thread's single home.
+This record is the thread's single home.
 
 ## Current Continuation — ENVIRONMENT FIXED, ARC CLOSED 2026-08-24
 
@@ -68,11 +67,9 @@ castr carries the twin copies; this record is the thread's single home.
   bot-reviewed PRs. The outage's actual cause was six characters of
   exit-status tolerance, not any probed network path.
 - **Nothing remains open on this thread.** All PRs MERGED 2026-08-24:
-  castr #47 12:54Z, OCE #12 13:03Z (every review thread resolved —
+  #12 13:03Z (every review thread resolved —
   cured-in-commit or declined with recorded bounds); the owner-
-  commissioned retrospective landed via OCE PR #13. Engraph OCE main ==
-  Oak OCE main (1173c1adf, mirror restored 2026-08-24, owner-run
-  force-with-lease). One optional nicety, not a blocker: a byte-parity
+  commissioned retrospective landed via PR #13. One optional nicety, not a blocker: a byte-parity
   re-paste of the reference setup script (the dialog copy differs only
   in comment wording). The thread is quiescent; its live successors are
   the retrospective's four proposals, which belong to the consolidation
@@ -82,12 +79,12 @@ castr carries the twin copies; this record is the thread's single home.
   EXIT, the found-no-repo invariant still fails loudly; no version
   hard-coding (Node major floats from engines; pnpm from packageManager
   via Corepack); SHASUMS transfer-integrity only, no keyring-level
-  trust; OCE PRs target `engraph`, never main.
+  trust.
 
 ## History
 
 - 2026-08-23: script rebuilt fail-fast + discovery-driven; merged via
-  OCE #9/#10/#11 and castr #42–#45 arcs (see those PRs). Network moved
+  #9/#10/#11 (see those PRs). Network moved
   Trusted → Custom (+ ppa.launchpadcontent.net, cdn.playwright.dev,
   playwright.download.prss.microsoft.com) after the Trusted preset
   403'd the PPA at setup time only.
@@ -107,8 +104,8 @@ castr carries the twin copies; this record is the thread's single home.
   at discovery, present since the script's first paste; see Current
   Continuation. The harness review loop was owner-stopped at ~26 rounds
   after a proportionality reflection; the generator-recurrence lesson
-  is conserved above and in the napkins. OCE #12 and castr #46/#47 all
-  MERGED 2026-08-24.
+  is conserved above and in the napkins. #12 MERGED
+  2026-08-24.
 - 2026-08-24 (close): owner-commissioned deep retrospective landed at
   `.agent/reports/agentic-engineering/why-the-outage-outlived-its-six-character-fix-2026-08-24.md`
   — causal stack, same-arc counterfactuals, and three routed proposals

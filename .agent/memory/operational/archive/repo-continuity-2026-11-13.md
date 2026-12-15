@@ -70,7 +70,7 @@
     closed by a worker restart, unanswered, so the questions went to the owner as prose. No
     answer exists. They go as cards again when the owner is present.
   - **On the owner's answers.** Record each, dated and verbatim, in the design; get the pull
-    request green and clean; merge it by merge commit; restart the branch from `engraph`.
+    request green and clean; merge it by merge commit; restart the branch from the default branch.
     Then todo 3, the spike in a throwaway clone, whose Codex leg is the owner's to run.
   - **The figures changed late.** Budgets set against a threshold in tokens convert at two
     characters to a token, under the trial's measured 2.6 to 3.2. An earlier head used
@@ -92,7 +92,7 @@
   rule or skill; no check holds the skill specification's size limits.
 - **2026-11-12, pull request 397 is merged** (`de0fba6fd`, by the seat, merge commit, after
   nine review rounds; Swift holds Aether, Claude cloud session `01Duocji`). The branch
-  `claude/hermes-agent-brief-a0kjw3` is restarted from `engraph`. Its first commit keeps
+  `claude/hermes-agent-brief-a0kjw3` is restarted from the default branch. Its first commit keeps
   the two trials' evidence (`doing-and-dreaming-2026-11/trial-evidence/`), the cure of the
   last Codex finding on 397. Next on the same branch: the design plan's first todo, the
   audit of the generator pipeline against its code. The raw traces stay in the session's
@@ -103,7 +103,7 @@
   This answers the four questions in the entry below; they are closed. Done on that word:
   `rules-and-skills-system-design` stamped ratified; a dated note of the platform ordering
   added to `agent-platform-citizenship`; the word recorded in the comparison brief;
-  `engraph` merged into the branch; pull request 397 taken out of draft for Codex to review.
+  the default branch merged into the branch; pull request 397 taken out of draft for Codex to review.
   Next: the plan's first todo, in a new pull request after 397 merges (audit the generator
   pipeline against its code). It needs no further word: the plan is ratified. The seat
   merges 397 itself at green and clean, by the standing merge doctrine and the owner's
@@ -131,7 +131,7 @@
     `self-starting-practice-refinement` keeps the label "joint review" and "reviewed together
     with the owner"; replacement text is in the review's section 9.
   - **On the owner's ratifying word, in this order.** Stamp the plan (`ratified_by`,
-    `ratified_date`, `ratified_where` quoting the word). Merge `engraph` into the branch,
+    `ratified_date`, `ratified_where` quoting the word). Merge the default branch into the branch,
     which is behind it. Update pull request 397's description, which does not yet mention the
     Codex note or the plan and whose Scope section predates both. Take the pull request out
     of draft. The owner said: "I am happy for the current PR to be merged once we have a plan
@@ -202,7 +202,7 @@
     unit and total well inside the platforms' thresholds, and is "happy for the current PR to
     be merged once we have a plan for designing the improved system". A readiness review found
     nine corrections and all are applied. On ratification: stamp the node, bring the branch up
-    to date with `engraph`, and take pull request 397 out of draft. The node's first todo is
+    to date with the default branch, and take pull request 397 out of draft. The node's first todo is
     an audit of the present generator pipeline; nothing in it is started.
   - **Codex, Gemini and Copilot are not started, and wait on the owner's price.** The Cursor
     pilot used 289,573 tokens. Three more at that depth is about 870,000, past the estate's
@@ -357,7 +357,7 @@
   2026-11-12: the owner's report "Doing and Dreaming", written in isolation from the Practice,
   with the reflection the owner asked for at
   `.agent/research/agentic-engineering/doing-and-dreaming-2026-11/reflection.md`. The second
-  arrived the same day: the loop-engineering baseline (pull request 403, merged; `engraph` was
+  arrived the same day: the loop-engineering baseline (pull request 403, merged; the default branch was
   merged into this branch again at `d7b148cd4` to bring it in), with this seat's reading of what
   it bears on at `reading-the-loop-baseline.md` in the same directory. The owner's report is
   kept once, in the baseline's `owner-reports/`; this branch's byte-identical copy was removed.
@@ -365,7 +365,7 @@
   proposed change weaker than a gate the change must pass, which favours the comparison's
   skill-evaluation candidate (6.3) over its staged-pull-request proposal (6.2). It adds four
   questions to the review. The third and, by the owner's word, final piece arrived the same
-  day: the Attendant Workflow's research step (pull requests 394 and 398; `engraph` merged in
+  day: the Attendant Workflow's research step (pull requests 394 and 398; the default branch merged in
   at `b10d5c6db`). The owner then asked for a deep reflection on all of it and suggested next
   steps: `where-we-are.md` in the same directory was the entry point for the review of the collection. Its
   suggestions, none begun: measure what the rule adapters deliver to a session before anything
@@ -411,7 +411,7 @@
   the report's one figure did not arrive with its text (a placeholder line stands where it
   was), and pull request 397 is left a draft until the owner says otherwise. The session's
   lessons are in the napkin block of 2026-11-12, the two reviewers' findings and dispositions
-  in `comparison.md` section 8, and the pull request's row in the review-cost ledger. `engraph` was merged into the branch at `d2e5aa15c` (one napkin conflict, both sides
+  in `comparison.md` section 8, and the pull request's row in the review-cost ledger. the default branch was merged into the branch at `d2e5aa15c` (one napkin conflict, both sides
   kept).
 
 - **2026-11-10T13:0xZ: the Hermes and Practice comparison is the next phase of this session, at the
@@ -427,7 +427,7 @@
   resting on the ratified node `outcome-informed-practice-learning`. The session proceeds on that
   verdict unless the owner says otherwise; the one inference it rests on is named in the brief.
   Pull request 396 (the brief, the instruments, that wrap) merged at 13:27Z. Pull request 397 is
-  open as a draft on the same branch name, restarted from `engraph`, and by the owner's word it is
+  open as a draft on the same branch name, restarted from the default branch, and by the owner's word it is
   where the comparison lands: "The PR we open for the fix is the one we will continue on for the
   implementation work". The comparison itself has not started; it opens on the brief's verdict. The two Hermes clones in
   the cloud session are pinned and clean and nothing was ever written to them; the pins and the

@@ -25,8 +25,8 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
 ## Current Continuation
 
 - Branch: the pull request's branch `docs/oce-rearchitecting-programme`. Since 2026-10-17 it carries,
-  over the pull request's own head `SHA:5d6af55fd`, the forward merge of `engraph` `SHA:43b444c4e`
-  and seven correction commits by concern (`SHA:aa230f5e8` packages node, `SHA:25a832644` ADR-233
+  over the pull request's own head `SHA:5d6af55fd`, a forward merge `SHA:43b444c4e` and seven
+  correction commits by concern (`SHA:aa230f5e8` packages node, `SHA:25a832644` ADR-233
   status, `SHA:289fde234` pipeline page and boundary, `SHA:8f894503c` neutral labels,
   `SHA:455d5f2d7` hold wording, `SHA:a43e36ae1` strategy line, `SHA:4188ed7fa` indexes). The seat's
   four earlier local commits and its uncommitted batch of 2026-10-14 were dropped at the owner's
@@ -43,7 +43,7 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
   surfaces that touch the curriculum infrastructure consumer are his to plan; they stay as
   merged, the validators green, nothing planned from here.
 - Next safe step: none on this lane. Pull request 356 merged on 2026-10-17 at 15:01Z as
-  `SHA:493951ad7` on `engraph`, by the bot at SETTLE-READY (the Codex connector's review bound to
+  `SHA:493951ad7`, by the bot at SETTLE-READY (the Codex connector's review bound to
   the tip, the quiet window elapsed, GitHub CLEAN, every check green, no open thread). The branch is
   retired on the remote and locally; the lane worktree is removed. What remains is not this lane's:
   the dedicated architecture session on points 1, 2, 3 and 7 of the ADR-233 analysis before any
@@ -92,9 +92,7 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
   safeguards', and I would never argue to add complexity or 'special cases'"; on the names:
   "Don't name [the two projects], not yet, if you need a label you can say something like 'exploratory
   pedagogy project' which is accurate but neutral"; on merging: "Merge has never and will never be
-  at my word, if it is clean and green it gets merged"; on numbering: "When we have an ADR
-  numbering clash, or anything similar, the numbering from the Oak branch wins and the Engraph
-  numbering is updated to accomodate"; on the review tooling: Copilot now triggers once per pull
+  at my word, if it is clean and green it gets merged"; on the review tooling: Copilot now triggers once per pull
   request, and merge-tool assumptions coupled to that configuration "are considered design bugs
   to fix".
 
@@ -148,7 +146,7 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
   incorporated and analysed repo-locally. The owner's word of 2026-10-13 settles it: merge is not
   blocked on the corpus; adoption is. Those four places need the corrected statement.
 - Its sources: the owner's private library editions (named by title and revision in the CF
-  reconstruction §8 and the source dispositions), Engraph at `SHA:efe69ff66`, Oak main at
+  reconstruction §8 and the source dispositions), this repository at `SHA:efe69ff66`, Oak main at
   `SHA:2a7773837`, Oak pull request 1000 at head `SHA:1af97fbc4` (its proposed Oak ADR-231, a
   five-repository topology), and Castr at `SHA:851c7efee` (specification v0.4.1, draft).
 
@@ -179,9 +177,7 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
   plan; the gates on `semantic-search-showcase` and `warranted-means-in-the-operating-environment`
   are untouched.
 - Smaller: ADR-233 sits above ADR-001 in the index; the body's review scope and budget do not use
-  the estate's intake line; the strategic node serves a strategy choice not yet confirmed to exist;
-  the repository README carries Oak's badges and public-beta line above a new Engraph programme
-  section.
+  the estate's intake line; the strategic node serves a strategy choice not yet confirmed to exist.
 
 ## Verdict of 2026-10-13 (post-compaction read of the whole body)
 
@@ -200,8 +196,8 @@ The corrections as re-landed on 2026-10-17 from the pull request's own head, eac
 3. The Cardinal Rule: the pull request had rewritten the pipeline page away from the directive
    (regeneration no longer sufficient, consumer changes still required, no type widening gone);
    one generator under the Codex P1, the page and ADR-233's silence on ADR-029/030. The owner's
-   word of 2026-10-17 settles the page: the directive governs, the page returns to engraph's
-   wording with the pull request's Castr paragraph kept (`SHA:289fde234`). How ADR-233's
+   word of 2026-10-17 settles the page: the directive governs, the page returns to the default
+   branch's wording with the pull request's Castr paragraph kept (`SHA:289fde234`). How ADR-233's
    decision 6 and invariant I07 read against ADR-029/030 goes to a dedicated architecture
    session before adoption, with points 1, 2 and 7 of the ADR-233 analysis.
 4. The consumer data boundary paragraph: restored at the owner's word of 2026-10-13 ("fix this,
@@ -252,7 +248,7 @@ not the governing topology". Where it is ambiguous or silent, each the owner's t
    `oaknational/oak-open-curriculum-mcp` and make it a junior-developer repository (rulings 5, 7
    and 8); ADR-233 has no row for either, and its scope says "eventual reconciliation does not
    determine its destination or timing" without saying what is reconciled with what. Whether the
-   named repository and the requirement are superseded, retained for the Oak line, or deferred is
+   named repository and the requirement are superseded, retained, or deferred is
    not stated. Open; the session's.
 3. ADR-029, ADR-030 and invariant I07. ADR-030 says the SDK is "the single source of truth for
    all API-related information"; decision 6 and I07 say API-origin shapes derive from the API
@@ -301,6 +297,5 @@ all-channels watcher rule (the supervisor pid read from the harness session file
 session's id, the timeout binary the host resolves, the platform and model literals, a Monitor at
 its 30-minute cap, re-armed on each expiry notification with one sweep since the last event). The
 heartbeat is the liveness rule's 4-minute Monitor loop on both legs, comms and claims, armed
-while a consumer exists (a sibling-estate seat reading this estate's registry counts; one did on
-2026-10-14 and 2026-10-16). Format with the worktree's own toolchain, never the principal's;
+while a consumer exists. Format with the worktree's own toolchain, never the principal's;
 commit by pathspec with the audit line; commitlint is strict.

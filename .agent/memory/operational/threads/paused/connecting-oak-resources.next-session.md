@@ -34,8 +34,8 @@ merge_class: index-narrative-tables
   [`reports/oak-reusable-curriculum-architecture/`](../../../../reports/oak-reusable-curriculum-architecture/README.md)
   and the strategic future
   [planning brief](../../../../plans-backlog-2026-07/connecting-oak-resources/reusable-curriculum-architecture/future/reusable-curriculum-architecture-planning.plan.md)
-  now preserve the source-accounting, projection, graph, search, provenance and
-  cross-estate implications. This remains a paused evidence-and-planning lane:
+  now preserve the source-accounting, projection, graph, search and provenance
+  implications. This remains a paused evidence-and-planning lane:
   no implementation or ontology change is authorised.
 - **Next safe step for this evidence:** owner-directed promotion begins at the
   planning brief's promotion trigger. Revalidate the current received bundle

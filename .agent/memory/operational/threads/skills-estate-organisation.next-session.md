@@ -235,7 +235,6 @@ one builder's report, unchecked (EF:6-7). Skill path = `.agent/skills/<dir>/SKIL
   - E: four errors unchecked; EF:48.
   - W: seven one-session observations of missing text, five closed "no change"; T:934-941;
     F:750-764.
-  - W: "one contract in both estates"; T:947-948 [v core:16].
 - **start-right**. SRI (ratified) owns the first two; neither todo is on main [v].
   - J: the `principles.md` assertion fails one run in three; two retained results;
     T:730-740; SRI:77-82 [v].
@@ -430,7 +429,6 @@ unless said. Open counts are read from prose.
     seven todos; completion unrecorded.
   - **15.** `D/write-list-residue-and-notebook-close.plan.md`; sketch, unratified;
     2026-10-02. Goal: 97 write-list items homed. Bounded: five criteria, seven todos.
-    Presumes a "sibling estate" (inferred stale).
 - Strategic, no todos: `planning-and-intent-estate` (2026-07-31, 2026-11-01);
   `outcome-informed-practice-learning` (2026-08-01, 2026-08-02);
   `self-starting-practice-refinement` (2026-11-12, 2026-11-12; steps 3 and 4 open,
@@ -912,7 +910,7 @@ Inherited as written; nothing in the tree recomputes them.
 - Owner-held: the EXTEND verdict on the governed-forgetting integration (gated at the owner's
   recurrence card); description/trigger-eval promoted to owner decision point 4; the close of
   preservation draft PR #711 (Parallax family + RPIF report; carded to the owner, Director-held;
-  no merge commit in this fork's history at 2026-09-20).
+  no merge commit in this repository's history at 2026-09-20).
 - Cross-lane, not this thread's task: HB-02 dispositioning in the ADR-186 lane.
 
 ## Lessons with no other home (the record's words, dates)
@@ -1085,8 +1083,8 @@ text, the size and evals checks, and the dated observation of each skill on each
   body is 13,796 characters after the pointer corrections; there are 17 references.
 - **What the core keeps** is what every start does: the environment classification, the
   reading order (directives with `principles.md`, decision records, memory, live state,
-  plans, branch state), the foundation list, apply and report, the practice box, and the
-  four short commitments. Each case is a reference: choosing solo or team, the commitments
+  plans, branch state), the foundation list, apply and report, and the four short
+  commitments. Each case is a reference: choosing solo or team, the commitments
   before the first edit, the operator profile, claims and identity, the human and the host,
   checkouts, quality gates, regrounding, a thorough start, the Work host, and seven team
   files (bootstrap, two seats, inherited tree, responsibilities, cadence, closeout,
@@ -1613,8 +1611,7 @@ the skill and none that judged its text; `distilled.md` holds no line on it.
 - Five unprompted calls against forty asks: counts, with no judgement behind them.
 
 **For other instruments, not acted on here.** `plan-node-schema.md` still says "Status:
-sketch" at its head. The skill says "one contract in both estates", wording the owner has
-corrected elsewhere and which many skills carry. Both belong to their own work.
+sketch" at its head. That belongs to its own work.
 
 **Candidate.** `skill-candidate:` explore, then plan, in the field notes entry of this
 date. Counts only.
