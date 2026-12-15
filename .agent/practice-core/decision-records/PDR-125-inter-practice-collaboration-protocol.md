@@ -167,7 +167,7 @@ below serves one of those three.
    claims-open backstop correctly classified the guest blind to
    comms). Reads through another repo's tooling are permitted only
    behind schema validation that refuses loudly on mismatch. The
-   Practice is an ecosystem: never assume a sibling repo's
+   Practice is an ecosystem: never assume another Practice estate's
    conventions, numbering, or derivations transfer.
 
 5. **Identity display and the join key.** DERIVED identity names are

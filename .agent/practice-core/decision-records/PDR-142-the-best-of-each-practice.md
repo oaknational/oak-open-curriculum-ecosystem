@@ -210,7 +210,7 @@ security floor.
   joint cure waits for the owner's word. Before curing any finding, a seat
   reads the artefact's authority class: a change of concept in ratified
   text is the owner's, and wording that implements the owner's concept is
-  the seats' work under review (2026-09-25, a cure stopped by a sibling seat).
+  the seats' work under review (2026-09-25, a cure stopped by a peer seat).
 
 ## Prediction and falsifier
 
@@ -317,7 +317,7 @@ One such instance reopens the sentence with the owner, and this log says so.
 
 ### 2026-10-01 — capability parity: anything useful in one estate must reach the other (the owner's word)
 
-Asked whether JC.net adopts OCE's review-cost push gate and pr-tally, the owner, verbatim: "This
+Asked whether the second estate adopts OCE's review-cost push gate and pr-tally, the owner, verbatim: "This
 shouldn't be a question, we are bringing both estates to the same level of capability, anything
 useful that one has must make it to the other." The sentence this record carries gains its
 direction: when one estate holds a useful capability the other lacks, the question is how and in
@@ -456,9 +456,9 @@ the owner, and this log says so.
 
 ### 2026-10-05 — a Core record names an estate by its name where it records that estate's act
 
-**Context.** The doctrine landing of `practice-alignment-by-class` (jimcresswell.net 321,
+**Context.** The doctrine landing of `practice-alignment-by-class` (the second estate's 321,
 OCE #353) carried the Core's records as one text, and its reviewers raised the same finding in both
-estates: a Core record naming an estate ("OCE", "jimcresswell.net") reads as host-bound under
+estates: a Core record naming an estate ("OCE") reads as host-bound under
 this record's clause "naming no host". The conflict was put to the owner with that landing,
 never decided by the seat: the owner's word of 2026-09-30 ("it's not 'the lineage', it's OCE")
 against the clause. The owner's card answer of 2026-10-04, verbatim: "Your words stand".

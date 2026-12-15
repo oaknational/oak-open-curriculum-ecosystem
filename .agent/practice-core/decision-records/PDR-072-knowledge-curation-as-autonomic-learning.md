@@ -22,7 +22,7 @@ implementation bridge).
 
 Practice-bearing repos produce more than product-code deliverables.
 They also produce Practice substrate: the durable learning surfaces
-that future agents and sibling Practice instances inherit.
+that future agents and other Practice instances inherit.
 
 When agents consolidate a learning register, distil session notes,
 graduate a pattern, repair an index, or turn a repeated friction into a
@@ -35,7 +35,7 @@ The error matters because overhead framing causes teams to under-credit
 the work that makes future work cheaper, safer, and more coherent. It
 also hides the topology of Practice Core: curated learning travels
 across sessions and can travel across repos. A curation pass in one
-repo may shape the first decision a sibling Practice instance makes.
+repo may shape the first decision another Practice instance makes.
 
 ## Decision
 
@@ -78,7 +78,7 @@ differently. Product output often solves the immediate host problem.
 Practice-substrate output changes the conditions under which future
 work is done. It can prevent repeated mistakes, shorten future
 grounding, make collaboration safer, improve quality-gate response, and
-make better defaults available to sibling Practice instances.
+make better defaults available to other Practice instances.
 
 Rejected alternatives:
 
@@ -143,7 +143,7 @@ first-class Practice-substrate output.
   substantive work rather than squeezed into leftover context.
 - Consolidation and graduation work can be routed as value-producing
   substrate work, not only as cleanup after fitness pressure.
-- Sibling Practice instances receive learning as a first-class output,
+- Other Practice instances receive learning as a first-class output,
   not as incidental documentation.
 
 **Costs**:

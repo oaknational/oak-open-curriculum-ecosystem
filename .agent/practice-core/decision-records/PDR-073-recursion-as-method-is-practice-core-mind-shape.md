@@ -46,7 +46,7 @@ every layer without being explicitly named.
   by recursively exchanging broad routing and focused evidence.
 - Practice Core's portability discipline (no machine-local paths, no
   repo-specific references in Practice Core surfaces) makes the
-  recursion topologically extensible: sibling Practice instances on
+  recursion topologically extensible: Practice instances on
   other repos read the substrate as input, contributing observations
   back through the same flow. The recursion does not stop at one
   repo's boundary.
@@ -83,10 +83,10 @@ Three structural consequences follow:
 2. **Portability is mind-extension across topology.** The
    discipline against machine-local paths and host-specific
    references is not a transmission convenience; it is the
-   commitment that the recursive substrate extends across sibling
-   instances (the same recursive flow reaching sibling Practice
+   commitment that the recursive substrate extends across Practice
+   instances (the same recursive flow reaching Practice
    instances on other repos, closing the same loop at wider scope).
-   Sibling agents on sibling repos who read the substrate are the
+   Agents on other repos who read the substrate are the
    same recursive loop closing at wider scope.
 3. **Adding a layer requires preserving the recursion.** Any new
    Practice Core surface, directive, or pipeline stage must read
@@ -210,13 +210,13 @@ scales:
 **Predicted consequence — not yet a worked instance**:
 
 - **Cross-instance topology** — the same Practice Core substance
-  travelling to a sibling Practice instance, read as input by that
+  travelling to another Practice instance, read as input by that
   instance's agents, contributing observations back through the
   same flow. Portability is the mechanism; mind-extension across
   topology is the property. This is the framing's *predicted*
-  scale of operation, not an observed worked-instance — no sibling
+  scale of operation, not an observed worked-instance — no other
   Practice instance currently consumes this substrate. The
-  prediction tests the framing: if sibling-instance consumption
+  prediction tests the framing: if consumption by another instance
   produces recursion-shape contributions, the structural claim is
   supported at the topology scale; if it does not, the topology
   claim weakens.
