@@ -1,7 +1,7 @@
 ---
 name: inter-practice-collaboration
 classification: active
-description: "Join another Practice estate and exchange with it safely: the join ceremony. Use when a session's worktree repo and coordination home differ, or before writing, registering or claiming in a sibling estate. Not for a read-only look."
+description: "Join another Practice estate and exchange with it safely: the join ceremony. Use when a session's worktree repo and coordination home differ, or before writing, registering or claiming in another Practice estate. Not for a read-only look."
 ---
 
 # Inter Practice Collaboration
@@ -11,7 +11,7 @@ description: "Join another Practice estate and exchange with it safely: the join
 
 ## Applicability
 
-Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in any sibling Practice estate's substrate; read-only estate looks are unceremonied, and a solo write into a QUIET sibling estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
+Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in any other Practice estate's substrate; read-only estate looks are unceremonied, and a solo write into a QUIET estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
 
 **Governance**: the runnable enactment of
 [PDR-125](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
@@ -27,13 +27,13 @@ Any of:
 - the session's worktree repo and its coordination home resolve to
   DIFFERENT repos (explicit flag or `PRACTICE_COORDINATION_HOME`
   differing from the worktree's own root);
-- the session is about to write into any sibling Practice estate's
+- the session is about to write into any other Practice estate's
   substrate (comms, claims, boxes, memory, plans — anything; an
   exchange receipt is a write);
-- the session is about to register presence or claim work in a
-  sibling estate (coordination posture, guest seats, thread joins).
+- the session is about to register presence or claim work in
+  another Practice estate (coordination posture, guest seats, thread joins).
 
-Read-only looks at a sibling estate — mining, verification sweeps,
+Read-only looks at another Practice estate — mining, verification sweeps,
 estate-state checks that write and register nothing — do not fire
 this skill (owner ruling 2026-07-08: the protocols are for
 collaboration, an enhancement, never a blocker on reading files). The
@@ -46,7 +46,7 @@ Three situations have their own file. When one applies, read its file in full be
 
 | Read | When |
 | --- | --- |
-| [`references/quiet-estate.md`](references/quiet-estate.md) | Before a solo write into a sibling estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
+| [`references/quiet-estate.md`](references/quiet-estate.md) | Before a solo write into another Practice estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
 | [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from the other estate, before amending a peer's joint text, and before opening or merging a pull request for text both estates carry |
 | [`references/worked-instances.md`](references/worked-instances.md) | When a Core record needs a cure in both estates, and before delivering a batch on the strength of a scripted anchor pass. Also when this skill's canonical file is edited: the adapter is regenerated |
 

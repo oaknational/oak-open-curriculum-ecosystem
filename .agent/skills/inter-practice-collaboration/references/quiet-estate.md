@@ -1,10 +1,10 @@
 # Inter Practice Collaboration: the lighter path for a solo write into a quiet estate
 
-Part of [the `inter-practice-collaboration` skill](../SKILL-CANONICAL.md). Read this before a solo write into a sibling estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step.
+Part of [the `inter-practice-collaboration` skill](../SKILL-CANONICAL.md). Read this before a solo write into another Practice estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step.
 
 **Quiet-estate solo writes take the lighter path** (owner
 clarification 2026-07-08: the ceremony's object is AGENT
-COMMUNICATION). When the sibling estate is QUIET — no live seats, no
+COMMUNICATION). When the home estate is QUIET — no live seats, no
 registration, no claims to coordinate with — a solo write window
 needs steps 1 AND 2 (write governance read; coordination home
 declared with loud failure on a bad home — clause 2 binds everywhere)
