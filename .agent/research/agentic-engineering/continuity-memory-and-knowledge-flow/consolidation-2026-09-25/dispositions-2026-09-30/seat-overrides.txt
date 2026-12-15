@@ -9,7 +9,7 @@ B-32 | SESSION-SCOPED | a Director's fifteen-minute reading on one day; the stan
 C-35 | OWED | a candidate second detector for the absorption-dark shape, a frictions-register candidate rather than a lesson
 D-16 | OWED | the plan skill's node-type table reconciliation with ADR-216, routed to a follow-on skills PR on 2026-09-06 and not landed
 C-61 | HOMED | directive-file-context-budget §Reading the Figure carries the stale first post-compaction reading (69 % then 11 %, 2026-09-19); a second instance, not a new lesson
-C-93 | OWED | a TSDoc line on repository-paths.ts PROBE_ARGS (the probe runs without --no-index on purpose); a code-comment slice for the agent-tools lane, both estates
+C-93 | OWED | a TSDoc line on repository-paths.ts PROBE_ARGS (the probe runs without --no-index on purpose); a code-comment slice for the agent-tools lane
 D-33 | SUPERSEDED | the event's settled reading (never a path exclusion or query filter) was voided by the owner's 2026-09-17 word at sonar-disposition-policy.md §Permanent exclusions; the retrospective's verifier leg
 C-77 | OWED | the hazard (unpushed commits and a pull request body living only in a worktree under the machine temp directory) has no home; owed as one clause in important-state-not-in-temp-files §2 or set-up-worktree-lane; the verifier leg
 B-22 | OWED | the plan-node schema's stamp semantics and two ratified nodes' "Ratified in advance of authoring" stamps contradict; owed as a re-true of the two stamps or the schema, an owner question

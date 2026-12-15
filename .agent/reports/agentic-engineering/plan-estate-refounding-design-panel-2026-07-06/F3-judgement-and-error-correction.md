@@ -9,11 +9,10 @@ pilot gating; per-batch loss checks; and the error-correction ladder.
 Governing doctrine honoured throughout: PDR-122 (atomic judgement,
 deterministic aggregation, conserve-by-default, calibrate before scaling
 spend), `agentic-judgment-conserve-by-default`, invariants I1–I12 from the
-ARC channel (`.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`
-— treated as ground-truth constraints), and one Practice repo's measured priors
+ARC channel (treated as ground-truth constraints), and the measured priors
 (n_eff ≈ 1.4 effective votes from 3 same-model lenses, phi ≈ 0.55;
-cross-regime disagreement 40%, one-directional toward kill; zero overturns /
-33 weakens localised in named-home/merged-into).
+cross-regime disagreement 40%, one-directional toward kill; semantic loss
+localised in the re-expressed classes).
 
 Design stance: restraint by default. Every mechanism below carries its
 warrant and a falsifier. Where a sibling facet owns a mechanism, this design
@@ -23,7 +22,7 @@ names the interface and does not re-design it.
 
 ## 1. The placed-judgement map
 
-Kiln's Q2 finding is the organising truth of this facet: **judgement is never
+The organising truth of this facet: **judgement is never
 eliminated, it is placed** — made once, above the line, ratified, then frozen
 into mechanism below the line. The owner's "if they make judgements we lose
 information" is a statement about *unplaced* judgement (micro-judgement
@@ -38,10 +37,10 @@ what mechanism executes below it.
 | # | Judgement site | Holder | Ratified by | Mechanism below the line | Facet owning the mechanism |
 | --- | --- | --- | --- | --- | --- |
 | J1 | **Rule authoring** — the freeze source rule (which surface classes can hold a conservable planning concept), extraction-net design, tiling-unit definition, probe design, batch-partition rule (terminal vs orphaned vs live-linked) | Protocol executor (Director seat) | Owner sign-off at commission; adversarial review by a fresh-context critic before execution (I1) | Scripts apply the rules deterministically; rules are versioned files; a rule change mid-run is a versioned amendment that re-runs the affected class | F1 |
-| J2 | **Versioned mapping tables** — (a) status-vocabulary map: every emergent `status:` value → V0 axes, extending the ratified §3.5 migration map in `.agent/plans/product-development-governance/plan-node-schema.v0.md`; (b) free-text-axis maps: `serves_stream` values → governed lane/stream registry entries; (c) the reference-class table for repoint (work-ref / record-ref / name-only / STOP) | Executor authors; owner ratifies | Owner gate OG-2 (§6) before batch 1; amendments are versioned rows with dates, batched to mid-flight rulings | Script applies the table per item — zero judgement per item; **unmappable values are a NAMED residue class routed to J3, never squeezed into the nearest type** (Kiln Q4.2) | F3 (this design, §1.2) with F5 (table lives beside the V0 schema) |
+| J2 | **Versioned mapping tables** — (a) status-vocabulary map: every emergent `status:` value → V0 axes, extending the ratified §3.5 migration map in `.agent/plans/product-development-governance/plan-node-schema.v0.md`; (b) free-text-axis maps: `serves_stream` values → governed lane/stream registry entries; (c) the reference-class table for repoint (work-ref / record-ref / name-only / STOP) | Executor authors; owner ratifies | Owner gate OG-2 (§6) before batch 1; amendments are versioned rows with dates, batched to mid-flight rulings | Script applies the table per item — zero judgement per item; **unmappable values are a NAMED residue class routed to J3, never squeezed into the nearest type** | F3 (this design, §1.2) with F5 (table lives beside the V0 schema) |
 | J3 | **Adjudication** — net set-differences, orphan candidates, residue blocks, mapping-table residue, quorum non-concurrence fallout | In-session executor (context-holder), by design; each instance recorded with its evidence | Recorded per instance in the batch record; owner-grade items batch to OG-4 | Deterministic routing decides *what reaches* adjudication (set-difference arithmetic, residue clustering, quorum math); adjudication decides only the item in front of it | F3 |
 | J4 | **Disposition assignment** — one closed-taxonomy disposition per ledger row (§2.1) | Quorum of single-turn voter agents; aggregation in code | Quorum design §2; challenge layer §3; canaries §4 | Code computes every count, class census, routing, and the disposition itself from typed per-row votes (PDR-122 inv 1); voters never see or compute aggregates | F3 |
-| J5 | **Re-expression authoring** — writing the new intent-lane plans that coherently re-express what the old corpus expressed (the Oak-specific step one Practice repo did not need at this intensity) | Synthesist agent(s) with full frozen-source context | Verified by the challenge layer (§3) — 100% of loss-bearing rows — plus the frozen-spec binding clause bound at authoring (I7/kit 2) | Binding clause + stable-id citation are template-enforced at authoring, not post-hoc | F4 (lane content), F2 (authoring envelope); F3 owns the verification |
+| J5 | **Re-expression authoring** — writing the new intent-lane plans that coherently re-express what the old corpus expressed (the Oak-specific step) | Synthesist agent(s) with full frozen-source context | Verified by the challenge layer (§3) — 100% of loss-bearing rows — plus the frozen-spec binding clause bound at authoring (I7) | Binding clause + stable-id citation are template-enforced at authoring, not post-hoc | F4 (lane content), F2 (authoring envelope); F3 owns the verification |
 | J6 | **Owner gates** — commission; lane-taxonomy walk; mapping-table ratification; batched mid-flight rulings; `owner-rejected` dispositions; proof-typed-todo extension sign-off; final recomputed-state walk | Owner, exclusively | The gates ARE the ratification; scale-independent count (I8/I11) | Everything between gates is delegated and verifiable; gate inputs are recomputed, never remembered | F3 (§6) with F4 (walk designs) |
 
 Below the line, and therefore **forbidden to carry judgement**: extraction,
@@ -50,10 +49,9 @@ re-derivation, quorum arithmetic, budget arithmetic, batch routing, loss
 checks, planted-defect injection and detection bookkeeping. All scripts
 (F1); scripts recompute, never record.
 
-**Warrant**: this is one Practice repo's measured residual-judgement map (Kiln Q2)
-made explicit for Oak, plus PDR-122 invariant 1. Every judgement-leak
-one Practice repo recorded (worker "fixes", mis-designed probes, false gate premises)
-traces to judgement that had escaped placement.
+**Warrant**: the residual-judgement map made explicit for Oak, plus PDR-122
+invariant 1. Every judgement-leak class (worker "fixes", mis-designed probes,
+false gate premises) traces to judgement that had escaped placement.
 
 **Falsifier**: if during the pilot any run artefact records a decision that
 cannot be attributed to exactly one row of this map, the map is incomplete
@@ -62,7 +60,7 @@ condition, §5.4 H6).
 
 ### 1.2 The versioned mapping tables — construction rules
 
-- **Never normalise at extraction** (Kiln Q4.1). Workers and scripts carry
+- **Never normalise at extraction.** Workers and scripts carry
   both status vocabularies and all free-text axis values VERBATIM into the
   inventory. The ledger conserves lines, not interpretations.
 - **One table, versioned, script-applied.** Each table is a committed file:
@@ -77,7 +75,7 @@ condition, §5.4 H6).
   growth past threshold forces a versioned table amendment and a class
   re-run, not per-item improvisation.
 - **The old fields never produce state verdicts.** Recorded status is a
-  claim; the two-verdict probe set (F5) produces truth (Kiln Q4.3). Expect a
+  claim; the two-verdict probe set (F5) produces truth. Expect a
   high `attested` count on first typing — that count is the honest quality
   signal, reported, never silently converted.
 
@@ -87,13 +85,13 @@ condition, §5.4 H6).
 
 ### 2.1 The closed disposition taxonomy
 
-Six classes, closed at owner gate OG-2. Adapted from one Practice repo's five to
-Oak's re-expression mandate (not all Oak plans align with current strategy;
+Six classes, closed at owner gate OG-2, fitted to Oak's re-expression
+mandate (not all Oak plans align with current strategy;
 NEVER discard contents or concepts):
 
 | Disposition | Meaning | Loss profile | Verification lane |
 | --- | --- | --- | --- |
-| `named-home` | Content re-expressed into a named todo/section of a new intent-lane plan, with a frozen-spec binding clause | **Loss-bearing** (concept kept, spec detail dropped — one Practice repo's 33-weakens class; Oak's re-expression raises the risk because prose is rewritten, not transplanted) | Adversarial challenge, ALL rows (§3) |
+| `named-home` | Content re-expressed into a named todo/section of a new intent-lane plan, with a frozen-spec binding clause | **Loss-bearing** (concept kept, spec detail dropped; Oak's re-expression raises the risk because prose is rewritten, not transplanted) | Adversarial challenge, ALL rows (§3) |
 | `merged-into` | Content merged with other rows into one new home (semantic-union, PDR-049) | **Loss-bearing** (union may drop a member's distinct detail) | Adversarial challenge, ALL rows |
 | `holding-lane` | Not currently strategic; conserved verbatim-by-reference in the holding lane (F4) with a one-line intent summary + binding clause to the frozen file | **Loss-bearing in one direction only**: mis-parking (live strategic intent buried). Detail loss is structurally excluded — the frozen file IS the content | Adversarial challenge, ALL rows, with a narrowed mis-park brief (§3.3) |
 | `already-complete` | The work landed; the row records completion with a typed proof | Re-expression-ending (§2.2) | Mechanical two-verdict probe (F5): the claimed proof must recompute green AND the did-it-already-land probe confirms; no semantic challenge needed |
@@ -146,7 +144,7 @@ replacing votes wherever a probe can decide. Spend accordingly.
 SOURCE, judging every ledger row of that source in one pass (per-item typed
 verdicts, per-row rationale ≤ 2 sentences; the call context is the source's
 frozen text + its ledger rows + the closed taxonomy + the ratified lane
-registry). Per-source calls follow Kiln Q1.4's economics: cost scales with
+registry). Per-source calls follow per-source economics: cost scales with
 source count, not line count. Voters emit per-row judgements ONLY — never a
 count, never a batch summary, never "and overall…" (PDR-122 inv 1).
 
@@ -190,7 +188,7 @@ count, never a batch summary, never "and overall…" (PDR-122 inv 1).
 **Warrant**: the cross-regime measurement (40% disagreement, one-directional
 toward kill) is direct evidence that same-model concurrence on a kill-shaped
 verdict is uninformative; PDR-122 inv 2 places the quorum burden on the
-irreversible side only, which is what keeps this affordable at 37× scale.
+irreversible side only, which is what keeps this affordable at Oak's scale.
 **Falsifier for the two-lens default**: if pilot canaries show
 conserving-class assignment errors that a third lens would have caught
 (measured, not assumed — re-run the pilot votes with a third lens over the
@@ -213,21 +211,20 @@ promote to three lenses for the full run.
 
 ## 3. Disposition-class-stratified adversarial challenge
 
-### 3.1 Stratification (one Practice repo's zero-overturns/33-weakens lesson, applied)
+### 3.1 Stratification
 
 Semantic loss localises entirely in the classes where prose is re-expressed.
 The challenge budget goes there — all of it:
 
 | Class | Challenge treatment |
 | --- | --- |
-| `named-home`, `merged-into` | Fresh-context adversarial challenge of **ALL rows — including, especially, the clean-looking ones** (the 33 weakens were all in clean rows). **Never sample within these classes.** |
+| `named-home`, `merged-into` | Fresh-context adversarial challenge of **ALL rows — including, especially, the clean-looking ones** (weakens are found in clean rows). **Never sample within these classes.** |
 | `holding-lane` | Challenge ALL rows with the narrowed mis-park brief (§3.3): "does this frozen content express intent that IS strategically live under the ratified lane registry?" Detail-loss challenge is unnecessary by construction (the frozen file is the content). |
 | `already-complete`, `superseded-because` | **Mechanical probes, not semantic challenge** — the probe already ran at quorum time (§2.3); at batch close it re-runs as part of the loss check (§5). Planted-defect discipline per §4. |
 | `owner-rejected` | The gate record is checked for existence (`ratified` proof); nothing to challenge. |
 
-**Warrant**: Kiln Q1.2 verbatim — "challenge ALL rows of the loss-bearing
-classes; probe the rest… never sample within a loss-bearing class". This
-preserves challenge-the-clean while cutting challenger volume to where loss
+**Warrant**: challenge ALL rows of the loss-bearing classes; probe the
+rest; never sample within a loss-bearing class. This preserves challenge-the-clean while cutting challenger volume to where loss
 can exist.
 **Falsifier**: if any pilot probe-class row is later found semantically
 wrong in a way the probe passed (e.g. a successor that names but does not
@@ -237,11 +234,11 @@ re-runs that class.
 ### 3.2 Challenger design
 
 - **Fresh context, per-source briefs** (cost scales with sources). A
-  challenger sees: the source's full frozen text (untruncated — kit item 7),
+  challenger sees: the source's full frozen text (untruncated),
   the unit definition, the source's loss-bearing ledger rows with their
   dispositions, and the TARGET text each row maps to (the new plan section /
   merge home / holding-lane entry, with its binding clause).
-- **The binding clause narrows the brief** (Kiln Q1.3 corollary): the
+- **The binding clause narrows the brief** the
   question is never "is all detail conserved in the new prose?" but "does
   the named home PLUS its binding clause reach this content?" — cheaper
   challenges, same guarantee, because conserved todos execute against their
@@ -255,9 +252,8 @@ re-runs that class.
   overturn census, routes weakens to cures and overturns to re-quorum, and
   evaluates the halt thresholds. A challenger is never asked whether "the
   batch" is sound.
-- **Decision-complete briefs or the findings are noise** (kit item 7,
-  measured: two of nine of one Practice repo's critic findings were artefacts of their
-  own briefs). The brief template carries the unit definition and forbids
+- **Decision-complete briefs or the findings are noise** (measured: critic
+  findings can be artefacts of their own briefs). The brief template carries the unit definition and forbids
   truncation; F2 owns the template mechanics.
 
 ### 3.3 The holding-lane mis-park brief
@@ -274,8 +270,7 @@ why it is challenged but does not need cross-regime treatment.
 
 - `weaken` → **cure structurally**: amend the binding clause or the home to
   reach the named detail; re-challenge the cured row (same challenger class,
-  fresh instance). Cures are the expected steady-state finding (one Practice repo:
-  33 of 33 findings were weakens); with binding-at-authoring (I7) the rate
+  fresh instance). Cures are the expected steady-state finding; with binding-at-authoring (I7) the rate
   should be low — and the pass is kept regardless, it is the only layer that
   finds semantic loss.
 - `overturn` → re-run the §2.3 quorum for the row WITH the challenge
@@ -303,8 +298,7 @@ Before any real batch, a canary set is constructed and sealed:
   its blocks). The executor authors the answer key from first-hand repo
   evidence; the owner ratifies the key at OG-3 (cheap: it is ~15 rows). The
   key is committed sealed — voters and challengers never see it.
-- **Planted defects prove every detector fires** (I4; one Practice repo's design
-  property 2 — a zero from a detector never shown to fire is not a
+- **Planted defects prove every detector fires** (I4: a zero from a detector never shown to fire is not a
   finding). Three standing plants, refreshed per batch:
   1. a **synthetic weakened row** — a real conserving mapping with one spec
      detail deliberately unreachable from its home + clause; the challenge
@@ -383,7 +377,7 @@ A batch closes only when every item recomputes green:
 6. **Residue audit**: the batch's uncaptured-line detector ran, its planted
    orphan was caught, and every surviving orphan was individually
    adjudicated (cure / owner-ruled-live / register-routed /
-   already-absorbed — one Practice repo's orphan-disposition taxonomy; an orphan
+   already-absorbed; an orphan
    is a disposition candidate, not an automatic loss).
 7. **Denominator freshness**: no un-reconciled merge arrival since batch
    open (re-derive; if changed, re-tile affected sources first).
@@ -469,8 +463,7 @@ Level 2.
 - A worker reply failing the four-step verification (F2's protocol): one
   re-dispatch with the deviation named, then the task is pulled in-session.
   F3 consumes the signal: per-batch pulled-task and rejection rates are
-  recorded metrics (one Practice repo measured ~26 rejections / 74 dispatches —
-  the rate is diagnostic of task design).
+  recorded metrics (the rate is diagnostic of task design).
 - A quorum disagreement between conserving classes → J3 adjudication with
   both rationales (§2.3).
 - A challenge `weaken` → structural cure + re-challenge of the cured row
@@ -481,7 +474,7 @@ Level 2.
   the TASK was mis-designed: the fix is at J1/J2 — re-design the task or
   amend the table (versioned), then re-run the affected class within the
   batch. **Never re-word to squeeze the judgement out of the worker** —
-  that loses information silently (the owner's directive, and one Practice repo's
+  that loses information silently (the owner's directive, and the
   measured worker-fidelity taxonomy).
 - A challenge `overturn` → re-quorum with evidence (§3.4) + overturn-budget
   accounting.
@@ -489,7 +482,7 @@ Level 2.
   policy-weighted) → script re-applies to the whole affected class, not
   just new items.
 - A probe or gate found to behave differently from its documented contract
-  (one Practice repo's two false runbook premises) → verify the contract first-hand,
+  → verify the contract first-hand,
   amend the rule, re-run every check that consumed the false premise.
 
 **Level 3 — halt (H1–H6, §5.4).** Halts are cheap by construction: stages
@@ -514,12 +507,10 @@ RE-GATED when the real inventory exists (PDR-122 inv 4 — the row count below
 is a guess until F1's scripts produce it, and the estimate is re-issued at
 that moment and again at the pilot gate).
 
-Assumptions: one Practice repo's density ≈ 1,443 inventory lines / 223 rows over
-4,452 source lines. Oak: 165,066 lines ≈ 37×. F6's mechanical pre-partition
+Assumptions: Oak: 165,066 lines. F6's mechanical pre-partition
 (terminal/archived → sweep-class checks) plausibly leaves 40–60% of files in
 the full pipeline. Estimated judgement surface: **~3,000–5,000 ledger rows
-across ~350–500 work-bearing sources** (~6–9 rows/source, matching
-one Practice repo's density).
+across ~350–500 work-bearing sources** (~6–9 rows/source).
 
 | Stage | Unit economics | Estimate |
 | --- | --- | --- |
@@ -531,9 +522,7 @@ one Practice repo's density).
 | Cures + re-challenges + re-quorums | scales with weaken/overturn rates; binding-at-authoring should hold weakens low; budget 15% of challenge spend | ~1M tokens |
 | Adjudication (J3) | in-session executor context, not fan-out spend | wall-clock, not fleet tokens |
 
-**Total F3-owned fleet spend: roughly 12–18M tokens** — an order of
-magnitude under one Practice repo's ~1.3M-per-223-rows verification-wave intensity
-scaled naively (~40× would be ~50M+), because the mechanical layers are
+**Total F3-owned fleet spend: roughly 12–18M tokens**, because the mechanical layers are
 scripted (F1), voters are single-turn no-tools, terminal rows are
 probe-decided where possible, and challenge briefs are narrowed by the
 binding clause. Wall-clock: quorum and challenge calls are
@@ -584,7 +573,7 @@ never the clock.
 - **Bigger same-model quorums** — n_eff ≈ 1.4 from 3 lenses; count is the
   wrong lever (§2.3).
 - **Single adjudicator per row** — measured ~80% lone-voter false-kill rate.
-- **Sampling within loss-bearing classes** — the 33 weakens were all in
+- **Sampling within loss-bearing classes** — weakens are found in
   clean rows; sampling is structurally blind to exactly the loss class this
   protocol exists to catch.
 - **Semantic challenge for probe-decided classes** — spends the expensive
@@ -597,5 +586,5 @@ never the clock.
 - **LLM-computed batch statistics or verdicts** — the measured aggregate
   self-report defect (~0.72 self-reported vs ~0.28 actual); all aggregation
   is code (PDR-122 inv 1).
-- **Post-hoc frozen-spec binding** — one Practice repo's do-not-copy list; bind at
+- **Post-hoc frozen-spec binding** — bind at
   authoring, keep the challenge anyway.

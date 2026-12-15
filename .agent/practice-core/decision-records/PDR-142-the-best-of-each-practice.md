@@ -325,8 +325,8 @@ same session the owner confirmed the reading: each estate gets what the other ho
 estate takes the higher of two, and the bad is removed everywhere, the owner's own rulings only
 by the owner's word.
 
-**Decision.** The three moves of §The owner's sentence are the owner's confirmed reading, not a
-seat's: each estate gets what the other holds; where two encodings of one thing compete, every
+**Decision.** The three moves of §The owner's sentence are the owner's confirmed reading: each
+estate gets what the other holds; where two encodings of one thing compete, every
 estate takes the higher; what is bad is removed in every estate that carries it; and what rests
 on the owner's word is removed only by the owner's word.
 
@@ -407,8 +407,8 @@ such instance reopens this entry with the owner, and this log says so.
 
 ### 2026-10-04 — the owner's words of 2026-10-03 on the measure, heard first-hand
 
-**Context.** The exchange this record defines was worked for two days as byte-level parity between
-the two estates, measured by the dry-run merge this record's §Prediction names. The owner, to the
+**Context.** The exchange this record defines was worked for two days as byte-level parity,
+measured by the dry-run merge this record's §Prediction names. The owner, to the
 Director seat Crucible binds Slag (7b999c) on 2026-10-03, verbatim: "Yesterday I said finish
 within 2 hours as a guide, if the estimate hits four we have a problem. Today I said finish today.
 Now you are telling me that we need all of today and ten straight hours tomorrow. And I am telling
@@ -429,7 +429,7 @@ landing is the estate, one pull request per class of divergence, never the hunk;
 plan implies is its cost and is counted before work starts.
 
 **Falsifier.** A divergence the model cannot class, or a landing by class that the dry-run merge
-shows regressing the text both estates already shared. One such instance reopens this entry with
+shows regressing the text already shared. One such instance reopens this entry with
 the owner, and this log says so.
 
 ### 2026-10-05 — a Core record names OCE where it records OCE's act

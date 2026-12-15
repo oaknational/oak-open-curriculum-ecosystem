@@ -3,20 +3,12 @@
 **What this is.** The durable record of the design exploration that produced
 `plan-corpus-refounding.plan.md`:
 a six-facet independent design panel plus a four-lens adversarial critic pass (PDR-123
-shape; 10 agents, ~1.28M subagent tokens, zero errors), run against an owner commission
-and live exchange input from another Practice repo. Working files were ephemeral
+shape; 10 agents, ~1.28M subagent tokens, zero errors), run against an owner commission.
+Working files were ephemeral
 (session-local); everything load-bearing is conserved here and in the plan — per the
 important-state-not-in-temp-files rule.
 
-**Cross-estate provenance.** Another Practice repo's exchange seat (session prefix `2a5066`;
-this estate's derivation "Kiln tracks Basalt") delivered a pin-free process synthesis +
-ten-item hyper-efficiency kit to the incoming box
-(the plan-estate refounding synthesis of 2026-07-06, integrated and
-cleared from the practice box 2026-07-23 — content in git history),
-answered five ground-truth questions (retrospective delta at ~40× scale; the
-residual-judgement map; verification economics; typing a messy lifecycle; a do-not-copy
-list), and proposed twelve draft invariants — all conserved in the exchange ARC channel
-record. Its doctrine substance re-sources from
+The doctrine the design draws on for worker verification and recomputable plan state is in
 [`practice-exchange-knowledge.md`](../../reference/practice-exchange-knowledge.md).
 
 **Commission.** Owner, in-session, 2026-07-06: a super-efficient, provably complete and
@@ -37,13 +29,9 @@ through the improved planning corpus to the eventual ADR-200 intent graph.
 - Known defects: ~30 emergent free-text `status:` values across two parallel
   vocabularies; ungoverned `serves_stream`; orphan `serves_thread` references; 149/355
   docs unlinked; 59 stale executables; no plan-state recomputation tool.
-- Sizing prior from that exchange: 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger rows
-  / ~17h elapsed including owner gates (an upper bound — it contains an overnight
-  owner-hold); adversarial passes produced essentially all new semantic truth. Of the
-  measured ~1.3M-token verification-wave spend, the MECHANICAL waves (~750k) are deleted
-  here by scripting the mechanical layers (the measured run's participants' recorded cure); the
-  adversarial-pass class (~550k there) is precisely this protocol's challenge layer —
-  kept, and priced as the dominant term.
+- Cost shape: adversarial passes produce essentially all new semantic truth. The mechanical
+  verification waves are deleted here by scripting the mechanical layers; the adversarial
+  pass is precisely this protocol's challenge layer — kept, and priced as the dominant term.
 
 ## 2. The six facet designs (summaries; full decisions absorbed into the plan)
 
@@ -72,8 +60,8 @@ through the improved planning corpus to the eventual ADR-200 intent graph.
   is the wrong lever); mechanical probes decide re-expression-ending classes first, then
   cross-regime concurrence, else conserve-to-holding flagged terminal-candidate;
   disposition-class-stratified challenge (as designed: ALL loss-bearing rows challenged,
-  probe classes mechanically re-verified — one point superseded by the exchange-seat
-  correction, §3 row 22: coverage is universal, stratification narrows the question);
+  probe classes mechanically re-verified — one point superseded by §3 row 22: coverage is
+  universal, stratification narrows the question);
   ~15 sealed known-answer canaries + three planted defects behind a deterministic
   breaker; an eight-item scripted batch-close loss check; a five-level error-correction
   ladder ending in pre-declared halts.
@@ -126,7 +114,7 @@ its disposition in the synthesised plan:
 | # | Finding (lens) | Disposition in the plan |
 | --- | --- | --- |
 | 1 | Ledger-row production owned by no facet (all four lenses) | Default rows = F1's deterministic anchored blocks; ONE unified F3-owned row-judgement stage (J4) emits segmentation-delta + disposition + home + lane per row, lane evidence as input column, with the home-lane reconciliation rule |
-| 2 | Phantom "mechanical pre-partition" cited circularly (assumptions, economics) | Deleted as a phantom; cost re-declared at full volume (~8.3k row prior from the measured 14.9 rows/source); any real pre-partition would be an F1 rule ratified at G1 |
+| 2 | Phantom "mechanical pre-partition" cited circularly (assumptions, economics) | Deleted as a phantom; cost re-declared at full volume (~8.3k row prior); any real pre-partition would be an F1 rule ratified at G1 |
 | 3 | Full-estate lane-evidence quorum (~5–8M tokens) before any calibration (assumptions, doctrine, economics) | Pilot-first evidence pass only (stratified sample + sealed lane canaries); Walk A ratifies with non-pilot lanes at candidate status; remainder runs per-batch after G-SP3 |
 | 4 | Sequencing inversions: SP1 needs post-freeze inventory; Walk A listed before its inputs; freeze held hostage to tool build (assumptions, lossless) | R0b acceptance = fixture + mutation-proof only; freeze+inventory land as soon as their own proofs pass; R1 order fixed: freeze → inventory → audit-mode run → (pilot) evidence → Walk A → pilot |
 | 5 | Owner-gate union never aggregated (~15–20 sittings, duplicates, missing cutover sanction) (assumptions, economics) | The consolidated owner-gate register (R0c) — G0..Walk C, duplicates merged, cutover sanctions ride ruling batches, escalation-thinning tables ratified at Walk A |
@@ -146,18 +134,18 @@ its disposition in the synthesised plan:
 | 19 | No owned cost roll-up; headline below the physical reading floor; wall-clock long poles unpriced (economics) | R0c's Director-owned cost ledger; corrected declaration 40–60M tokens / 25–45 seat-sessions; Author + Adjudicator throughput lines; arrival-halt loop priced per week; fixed-vs-marginal split re-priced at SP3 |
 | 20 | Owner ruling queue saturates (demand 100–200 vs ~45–90 slots) (economics) | Escalation-thinning policy tables ratified at Walk A; demand re-sized from pilot actuals at SP3 (P11) |
 | 21 | Unfalsifiable archive-reader spend outside the denominator (economics) | Deleted; the archive is scripted-sweep-only; promoted hits enter reader scope via normal amendment mechanics, paid once |
-| 22 | Exchange-seat self-correction (2026-07-06 20:29, ARC channel): the class-stratified challenge exempted reason-bearing classes — wrong-reason risk is total loss no probe can see; the measured run's record challenged ALL classes | P7 rewritten: challenge EVERY class; stratify the challenge QUESTION per class (loss-bearing → detail-reach; already-complete → proof-recomputes; superseded-because → attack the reason; owner-rejected → ruling-record coverage); probes pre-verify, never substitute. Plus epistemic labels absorbed: challenge cost ~linear in corpus size (lever = brief narrowness); the measured ~17h is elapsed-time upper bound, not a work estimate; any pre-partition rule needs its own planted-defect proof |
+| 22 | The class-stratified challenge exempted reason-bearing classes — wrong-reason risk is total loss no probe can see (2026-07-06 20:29, ARC channel) | P7 rewritten: challenge EVERY class; stratify the challenge QUESTION per class (loss-bearing → detail-reach; already-complete → proof-recomputes; superseded-because → attack the reason; owner-rejected → ruling-record coverage); probes pre-verify, never substitute. Plus epistemic labels absorbed: challenge cost ~linear in corpus size (lever = brief narrowness); any pre-partition rule needs its own planted-defect proof |
 
-### 3a. The cross-estate adversarial review (the exchange seat, 2026-07-06 21:05)
+### 3a. The adversarial review of the synthesis (2026-07-06 21:05)
 
-Another Practice repo's exchange seat reviewed the full synthesis first-hand (both artefacts
+An adversarial review read the full synthesis first-hand (both artefacts
 end-to-end; measured claims mechanically recomputed — including catching the live
 denominator at 619 md / 165,468 lines, +402 lines from this session's own
 protocol-authored files: a live worked proof of P2's sanctioned-writer-classes clause).
 **Verdict: sound-with-revisions; zero overturns on the seven attacked synthesis
 decisions**; several mechanisms (the challenge-stale trigger, the spec-hash refusal
-blocklist, the no-discard-by-construction taxonomy, the audit adapter) flagged for
-backflow consideration through the exchange. Findings and dispositions, all absorbed
+blocklist, the no-discard-by-construction taxonomy, the audit adapter) flagged as
+portable Practice candidates. Findings and dispositions, all absorbed
 pre-commit:
 
 | # | Finding | Disposition |
@@ -167,7 +155,7 @@ pre-commit:
 | M1 | Segmentation-delta votes are structural and do not aggregate deterministically | J4 aggregation rule: identical deltas = agreement; any structural disagreement routes to J3; pilot measures the disagreement rate (high rate = F1 granularity fix) |
 | M2 | Candidate-lane promotion mechanics and the taxonomy-refit trigger were unnamed | r2 acceptance: the register names promotion evidence (via ruling batches) and the per-batch refit trigger (holding-share trend + lane-churn rate) |
 | M3 | `permanent-home-routed` risked a bespoke graduation path (PDR-122 Consequences forbids) | P14: the class routes candidates+provenance INTO the existing consolidation machinery; curation-load spikes are Director-scheduled |
-| M4 | Challenger-finding adjudication unpriced (the measured run's hidden dominant seat-cost: ~26 findings/100 rows) | A first-class priced ledger line + pilot metric (findings per 100 rows, by class) |
+| M4 | Challenger-finding adjudication unpriced (a hidden dominant seat-cost) | A first-class priced ledger line + pilot metric (findings per 100 rows, by class) |
 | M5 | Canary sealing mechanics unstated (in-repo keys contaminate a Read-capable fleet) | Hash-commit-then-reveal (or dispatcher-held keys) named in P4/R0a |
 | M6 | The no-active-lanes pilot under-exercises the three first-break terms (arrivals, challenge-stale, ruling demand) | SP3 labels evidence-vs-prior lines; batch 2 is chosen WITH active lanes and re-confirms those terms before full parallelism |
 | m1 | "Irreversible" is attention-irreversible (content recoverable) | Named in J4; pilot reports terminal-class overturn rate separately |
@@ -183,26 +171,25 @@ values ratified at the tables gate and re-examined at SP3 — owner-visible, not
 owner-invented; mass-bannering lands as one sanctioned diff class within a declared
 commit window.
 
-## 4. Integration table for mechanisms from another Practice repo (adopt / adapt / reject, with reasons)
+## 4. Integration table for the mechanisms the design weighed (adopt / adapt / reject, with reasons)
 
 | Mechanism (imported) | Verdict | Reason |
 | --- | --- | --- |
 | Freeze-first, mechanical source rule, stable denominator | **Adopt** | The conservation chain's root; judgement placed once at rule authoring (G1) |
 | Byte-identity + line-level denominator + tiling ledger + planted-orphan proof | **Adopt (scripted)** | Deterministic at any scale; every detector proves it can fire |
-| Worker-fan-out extraction | **Reject** | The kit's own recorded cure: a context-economics artefact; scripts produce the same inventory exactly (the dispatcher recomputation was always the binding proof) |
+| Worker-fan-out extraction | **Reject** | A context-economics artefact; scripts produce the same inventory exactly (the dispatcher recomputation was always the binding proof) |
 | Two-verdict state audit before authoring | **Adopt (mechanised)** | Via the recomputation tool's audit adapter + claim census + placed probe-proposal — recomputation, not re-reading |
-| Challenge-the-clean adversarial pass | **Adopt (question-stratified, every class)** | ALL rows of EVERY class challenged (exchange-seat correction: the measured run's record challenged all 223 rows; wrong-reason risk on reason-bearing classes is total loss); stratification narrows the QUESTION per class; probes pre-verify claim-bearing rows |
-| Frozen-spec binding clause | **Adopt (from first draft)** | The kit's post-challenge rework cure, applied at authoring; narrows challenge briefs |
+| Challenge-the-clean adversarial pass | **Adopt (question-stratified, every class)** | ALL rows of EVERY class challenged (wrong-reason risk on reason-bearing classes is total loss); stratification narrows the QUESTION per class; probes pre-verify claim-bearing rows |
+| Frozen-spec binding clause | **Adopt (from first draft)** | Applied at authoring; narrows challenge briefs |
 | Repoint-before-retire in one commit | **Adopt (per tranche + scripted precondition)** | Gates only ever see finished states; the precondition script closes the coexistence-delta hole |
 | Additive dated supersession notes | **Adopt** | The history-vs-usefulness third way; no-tombstones compatible |
-| Line-number citations into live docs | **Reject** | Rotted within hours in the measured run; stable ids from first draft |
-| "Returns nothing" acceptance probes | **Reject** | Closed sanctioned-survivor sets instead (kit item 4) |
+| Line-number citations into live docs | **Reject** | They rot within hours; stable ids from first draft |
+| "Returns nothing" acceptance probes | **Reject** | Closed sanctioned-survivor sets instead |
 | One-session ambition | **Reject** | Multi-session by design; committed stable points; proof-not-clock exits |
-| Plan-state recomputation tool built after the arc | **Invert** | Built FIRST (kit item 9): the estate is born gated instead of born audited |
-| PDR-125 verification protocol (four-step, 100%) | **Adopt (hardened)** | Full-set byte equality (never sampling — the measured misses), hidden known-answer floors, spec-hash blocklist on refusals |
-| Six-kind proof taxonomy (PDR-129) | **Adopt (registry-backed)** | Gate/probe kinds resolve against committed registries, never free-text shell |
-| Recomputable team state (PDR-130) | **Defer (partial)** | Warn-only heuristics now; the exact claims⋈todos⋈git join waits on the composed-liveness decision, via an additive claims-schema pointer |
-| Donor-naming neutrality (the receiving repo's PDR-127) | **Honour outbound** | The constraint is asymmetric; this estate names its exchange partners freely at home but sends donor-neutral content outbound |
+| Plan-state recomputation tool | **Build first** | The estate is born gated instead of born audited |
+| Four-step worker verification (100%) | **Adopt (hardened)** | Full-set byte equality (never sampling), hidden known-answer floors, spec-hash blocklist on refusals |
+| Six-kind proof taxonomy | **Adopt (registry-backed)** | Gate/probe kinds resolve against committed registries, never free-text shell |
+| Recomputable team state | **Defer (partial)** | Warn-only heuristics now; the exact claims⋈todos⋈git join waits on the composed-liveness decision, via an additive claims-schema pointer |
 
 ## 5. Owner-gate register derivation and open questions
 
@@ -228,7 +215,7 @@ Corrected ensemble: **40–60M tokens** (the 20M headline floor was below the 5�
 corpus-reading-pass physical minimum), **25–45 seat-sessions**, calendar conditional on
 concurrent multi-seat operation. Dominant terms: the challenge layer, the unified
 row-judgement stage, and Author/Adjudicator wall-clock. Deleted spend classes: the
-measured run's verification waves (scripted), the archive reader (sweep-only), the duplicated
+mechanical verification waves (scripted), the archive reader (sweep-only), the duplicated
 lane pass (folded), the default third lens (~0.4 effective votes for a full lens price).
 First breaks at scale, in order: owner ruling queue → adjudicator throughput → the
 arrival-halt feedback loop; each carries a named cure in the plan.
@@ -236,7 +223,6 @@ arrival-halt feedback loop; each carries a named cure in the plan.
 ## 7. What happens next
 
 The plan is queued in `current/` pending the owner gates G1 + G-ADR (one sitting): the
-freeze-rule packet, the Decision-level ADR-200 amendment, and the V0.1 sign-off. The
-exchange seat of another Practice repo reviews this synthesis adversarially before the owner walk.
+freeze-rule packet, the Decision-level ADR-200 amendment, and the V0.1 sign-off.
 WS2/WS4 of ADR-200 proceed independently throughout. The refounding's first mechanical
 landings (R0a scripts with their discrimination proofs) can start on owner go.

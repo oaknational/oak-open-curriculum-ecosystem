@@ -56,18 +56,17 @@ still supplies every canonical rule to local and cloud Copilot. Per this file's
 preamble, this capability claim expires: re-check the current official
 documentation before relying on it.
 
-In OCE the `agent-platform-citizenship` strategic node (formerly
-`first-class-copilot-cli-practice-citizenship`) and its serving delivery plans
-are authoritative for target and mechanism, with MCP-150, MCP-154, MCP-155 and
-MCP-156 as supplementary Linear projections for execution state and sensitive
-details; another Practice repo carries the target in this matrix alone.
+In OCE the `agent-platform-citizenship` strategic node and its serving
+delivery plans are authoritative for target and mechanism, with MCP-150,
+MCP-154, MCP-155 and MCP-156 as supplementary Linear projections for execution
+state and sensitive details.
 
 ## Adapter Families
 
 | Surface        | Claude Code                                            | GitHub Copilot CLI                                   | Codex                                                    | `.agents/`             |
 | -------------- | ------------------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------------- | ---------------------- |
 | **Skills**     | `.claude/skills/`                                      | `.agents/skills/` exists; acceptance target above    | `.agents/skills/oak-*/` loaded as native Codex skills    | `.agents/skills/`      |
-| **Commands**   | retired; workflows use `.claude/skills/` | no separate command projection | built-in slash commands; repo workflows use skills | repo workflows use `.agents/skills/oak-*/` |
+| **Commands**   | workflows use `.claude/skills/` | workflows use `.agents/skills/` | built-in slash commands; repo workflows use skills | repo workflows use `.agents/skills/oak-*/` |
 | **Rules**      | `.claude/rules/`                                       | full canonical rule chain via `AGENT.md`; supplemental modular projection target | entry-point chain; project exec-policy rules in `.codex/rules/` allow the landing commands | `.agents/rules/`       |
 | **Sub-agents** | `.claude/agents/`                                      | native custom agents documented; repo target unwired | `.codex/config.toml` → `.codex/agents/*.toml`             | unsupported            |
 | **Hooks**      | `.claude/settings.json` (tracked soft `SessionStart` identity, `PreToolUse` guards, and a never-blocking `PreCompact` observer) | native hooks documented; Copilot-only adapters target unwired; content policy uses inherited activation | tracked project `SessionStart`; no `PreToolUse` guard | unsupported |
@@ -86,8 +85,8 @@ the tool call (exit 2), while a not-built artefact fails open (exit 0) with a
 loud, logged warning so a fresh checkout is not bricked — well within the
 per-tool-call hook timeout. The same file registers a never-blocking
 `PreCompact` observer (`agent-tools`' `claude-pre-compact-observe-hook`, through
-the `.claude/hooks/_lib/log-hook-errors.sh` wrapper; another Practice repo runs it
-from the TypeScript source, OCE from the prebuilt `dist` artefact). It is an
+the `.claude/hooks/_lib/log-hook-errors.sh` wrapper, from the prebuilt `dist`
+artefact). It is an
 observer, not a guard: it has no key in the canonical policy, never blocks a
 compaction, and appends what the harness sends at each compaction to a
 machine-local, owner-only log,
@@ -125,14 +124,12 @@ Status by platform:
   This repository has no native `.github/hooks` activation wired. For MCP-150
   content enforcement, the ratified target is the existing inherited PascalCase
   `.claude/settings.json` `PreToolUse` activation feeding an exact-one
-  Claude/Copilot dispatcher, not a second GitHub activation. That activation
+  Claude/Copilot dispatcher. That activation
   now feeds the wired canonical core and dispatcher: the
   `copilot-compat-string` route evaluates the raw string-form `apply_patch`
   payload observed live on CLI 1.0.75 (2026-07-25) with explicit allow/deny
   decisions. The Copilot-native renderer, supported-version capability probe,
-  complete schema acceptance, and end-to-end proof remain unwired. The earlier
-  reading — that the inherited hook receives an incompatible shape and is a
-  blocking defect — described CLI 1.0.74 and no longer holds.
+  complete schema acceptance, and end-to-end proof remain unwired.
 - **Codex**: lifecycle hooks are stable in Codex CLI `0.145.0`. The tracked
   `.codex/config.toml` enables hooks and registers a soft `SessionStart`
   identity-context adapter. The official event surface includes

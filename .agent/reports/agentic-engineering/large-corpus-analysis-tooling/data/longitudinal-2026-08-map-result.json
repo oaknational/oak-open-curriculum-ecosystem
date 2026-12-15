@@ -4402,11 +4402,11 @@
    "id": "w06-L42",
    "window": "w06",
    "category": "motif",
-   "statement": "A round-trip translation between two independent estates requires reading the receiving estate's write-governance BEFORE the first guest write, since a joining agent's cross-repo comms event tripped another Practice repo's donor-neutrality doctrine by naming the donor repo/branch.",
+   "statement": "A round-trip translation between two independent estates requires reading the receiving estate's write-governance BEFORE the first guest write, since a joining agent's cross-repo comms event can trip the receiving estate's own doctrine.",
    "grounding": [
     {
      "napkinDate": "2026-07-05",
-     "quote": "tripped the home estate's donor-neutrality doctrine (its PDR-127)... Protocol lesson ratified into the plan: read the home's write-governance BEFORE the first guest write"
+     "quote": "Protocol lesson ratified into the plan: read the home's write-governance BEFORE the first guest write"
     }
    ],
    "confidence": "med"
@@ -4441,11 +4441,11 @@
    "id": "w06-L45",
    "window": "w06",
    "category": "shift",
-   "statement": "On 2026-07-06 another Practice repo canonicalised heartbeat-filtered comms watchers as the default (arm filtered by default, unfiltered only under named warranting conditions), reconciled back into oak's own comms-all-channels-watcher rule via the cross-repo exchange.",
+   "statement": "Heartbeat-filtered comms watchers as the default (arm filtered by default, unfiltered only under named warranting conditions) reached oak's comms-all-channels-watcher rule through the Practice exchange as an inbound conjugation item.",
    "grounding": [
     {
      "napkinDate": "2026-07-06",
-     "quote": "the other repo's owner canonicalised heartbeat-filtered watchers as the DEFAULT... routed to the exchange lane as an inbound conjugation item"
+     "quote": "heartbeat-filtered watchers as the DEFAULT... routed to the exchange lane as an inbound conjugation item"
     }
    ],
    "confidence": "high"

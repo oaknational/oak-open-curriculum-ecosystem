@@ -48,9 +48,8 @@ Counted with `git grep` at `origin/main`; re-count at pickup.
   archives. Among those: 18 rules, 15 files under `agent-tools/src` (9 in `pr-watch`, 6 in
   `merge-bot`), 6 sub-agent templates, 6 delivery plans, 4 decision records under
   `practice-core`, 3 test fixtures, 2 architectural decision records, and skills and directives.
-- The forms seen: the bare username, the username as a mention, the personal domain, another
-  Practice repo's name, branch names prefixed with the username, and a package
-  scope.
+- The forms seen: the bare username, the username as a mention, the personal domain, branch
+  names prefixed with the username, and a package scope.
 - Other people's logins are in `.github/CODEOWNERS`, which GitHub requires to be real.
 - This count covers one person. Other real names, logins and addresses are not yet counted.
 
@@ -63,13 +62,13 @@ Counted with `git grep` at `origin/main` (`f36581d97`), leaving out `.github/COD
   - 19 `package.json` files carry people in `author` or `contributors`: a contact address
     and a personal site in each, and in the root file the account's page and two other
     people's addresses.
-  - 19 files under `agent-tools` (15 source, 4 tests) name another Practice repo, as a
-    probe's location or a fixture.
+  - 19 files under `agent-tools` (15 source, 4 tests) carry the name as a probe's location
+    or a fixture.
   - 18 rules, 6 sub-agent templates, 7 skills, 8 delivery plans, 4 decision records under
     `practice-core`, 2 pages under `docs/architecture`, and the sub-agents index.
   - The forms: the domain (89 occurrences), the mention form (22), the bare name (17), the
-    contact address (19), about 20 branch names prefixed with the name, a package scope (3)
-    and another Practice repo's name (4).
+    contact address (19), about 20 branch names prefixed with the name, and a package scope
+    (3).
 - **A second code owner's account name: 43 files**, 6 of them living (4 delivery plans, 2
   pages under `docs/architecture`), the rest dated records.
 - **Two other code owners: 3 files**, dated records and the root `package.json`.
@@ -82,10 +81,10 @@ Counted with `git grep` at `origin/main` (`f36581d97`), leaving out `.github/COD
 ### Found during delivery, 2026-11-21
 
 The name search understated one surface. Nine reviewer templates under
-`.agent/sub-agents/templates` carry another Practice repo's instance as their own: its
-workspaces, its configuration files, its decision-record numbers and two reviewers this
-repository does not have. A search for the account name and the domain finds the sentences
-that name that repository and misses the paragraphs that describe it without naming it. The
+`.agent/sub-agents/templates` carry facts that are not true of this repository: workspaces,
+configuration files, decision-record numbers and two reviewers it does not have. A search for
+the account name and the domain finds the sentences that carry the name and misses the
+paragraphs that carry the facts without it. The
 wording these templates carried before 2026-10-04 is in git history. Editing sentences did
 not make them true (a review of oaknational#1049 found absent records still cited), so six
 have their earlier bodies back under their current frontmatter (accessibility, React,
@@ -108,7 +107,8 @@ records, accepted and left for the next work on these templates:
   PDRs too.
 
 The owner's answers by question prompt on 2026-11-21: package manifests name the organisation
-only, and passages about another Practice repo are removed from this estate's rules and skills.
+only, and passages about a particular Practice repo other than this one are removed from this
+repository's rules and skills.
 
 ## Mechanism
 
@@ -138,9 +138,7 @@ built first as a report, to drive the dated-record pull requests, and runs in
 `repo-validators:check` now that the tree is clean.
 
 What it does not find: a personal mail address or domain that is not a code owner's account
-name (the local list adds those on a machine that wants them), and the initials abbreviation
-of another Practice repo's site, which is none of an account, a domain or an address and stays
-in the records that use it.
+name (the local list adds those on a machine that wants them).
 
 ## Acceptance criteria
 
@@ -173,44 +171,9 @@ Still open under this plan: the reviewer templates not yet read line by line, an
 places where the restored template bodies are behind this repository's records (both under
 "Found during delivery" above).
 
-Dated note, 2026-11-30, brought up to date on 2026-12-01. Also still open: text that speaks
-of a particular other Practice repo. The owner, 2026-11-30, in native chat with the seat Leopard seeks
-Whisper (89d5c1): "There is no "sibling estate", that is utterly outdated guidance". He said
-it after that seat planned a pull request in another Practice repo from the rule
-`cross-estate-work-must-reduce-divergence`, which oaknational#1047 had kept, reworded.
-
-- **That rule was removed on 2026-12-01**, with its adapters and its row in the rules index.
-  The seat had left it standing beside a private note that called it outdated. The owner,
-  that day: "remove the superseded rule, conflicting instructions in place of a clean
-  removal is exactly the sort of entropy increasing hack that degrades this code base". The
-  rule's last text is in the commit `a546c6fc0`.
-- **Removed with it**: the sentences that told a seat to do something for another
-  Practice repo (pass its docs check, carry a cure there as the same bytes, read its copy, run
-  its tool, search it, regenerate its adapters, port text to it). They were in the rules
-  `lint-after-edit`, `review-feedback-defaults-to-triage` and
-  `records-are-technical-not-emotional`, and in the skills `semantic-merge`,
-  `graduate` and `author-skills`. One sentence of the records rule, on a record
-  that lands in two estates, was reworded to speak of any record: it is dated, and it holds
-  no "here" and no count without its date. To find them, each line that matched "both
-  estates", "sibling estate", "each estate", "either estate", "the sibling's", "the twin" or
-  "twin pull request" was read with the lines around it, in every rule and in every skill
-  but two sets: `inter-practice-collaboration`, which is not decided below, and the skills
-  under `cognition/`, where "sibling" means another skill.
-- **Not decided**: the rule `cross-repo-sessions-run-the-join-ceremony`, the skill
-  `inter-practice-collaboration`, and the clause of the rule `record-generalisation-moves`
-  on text taken from another Practice repo. They are about joining another repository's Practice
-  and exchanging text with it. Whether sessions in other repositories still rely on them is
-  the owner's to say.
-- **Left as written** in the rules and skills: a mention that gives a seat nothing to do
-  for another Practice repo. It sits inside a dated instance, in a quotation of the owner, in
-  a description of what a tool reads, or in a statement that names both estates in passing
-  ("one contract in both estates"). After the removal the first five of those phrases still
-  match 11 rules and 12 skill files: the three that are not decided, and the rest for those
-  reasons. They also match 3 directives, which were not read.
-- **Not read**: the other files the search of 2026-11-30 matched. That search, for "sibling
-  estate", "two-estate", "both estates" and another Practice repo's name, outside the
-  archives, reports and research, matched 86 tracked files, among them 17 under memory, 15
-  plans and 14 files of the Practice Core (out of scope below).
+Text that refers to a particular Practice repo other than this one is removed from every
+surface, by the owner's word of 2026-12-15: "OCE should not be referring to other Practice
+repos, at all".
 
 ## Out of scope
 
@@ -219,9 +182,7 @@ it after that seat planned a pull request in another Practice repo from the rule
   keep the personal name of whoever ratified (the owner's word, 2026-11-21). This plan
   removes account names, domains and addresses, and the validator's list holds only those
   three kinds; a field that carries one of those is in scope like any other line.
-- The Practice Core (`.agent/practice-core`): its provenance file, its changelog and its
-  decision records name another Practice repo and the Practice's author as attribution and
-  history, and stay as they are; the validator skips the directory (the owner's answer by
-  question prompt, 2026-11-21). In the architectural decision records and in PDR-118 only
+- The Practice Core (`.agent/practice-core`): the validator skips the directory (the
+  owner's answer by question prompt, 2026-11-21). In the architectural decision records and in PDR-118 only
   an account name is replaced with a role word.
 - Agent session names, which name no person.

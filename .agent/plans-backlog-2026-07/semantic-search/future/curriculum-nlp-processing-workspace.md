@@ -127,8 +127,7 @@ packages/ml/curriculum-nlp/
 
 ### Turbo Integration via `package.json`
 
-Following the pattern from `algo-experiments`, the `package.json`
-provides scripts that delegate to `uv`:
+The `package.json` provides scripts that delegate to `uv`:
 
 ```json
 {
@@ -346,7 +345,7 @@ the workspace infrastructure is established.
 
 ### Python Ecosystem
 
-The `algo-experiments` repo provides the reference pattern:
+The Python toolchain:
 
 - **uv** for dependency management and virtual environments
 - **Hatchling** as build backend
@@ -476,10 +475,9 @@ The three extraction systems are complementary:
 All three produce committed artefacts consumed by the same downstream
 systems.
 
-## 12. Reference: `algo-experiments` Pattern
+## 12. Reference: Python Workspace Pattern
 
-The personal `algo-experiments` checkout provides the reference
-implementation for the Python workspace setup:
+The Python workspace setup:
 
 - `pyproject.toml` with `[tool.uv] package = true`
 - Hatchling build backend with `packages = ["python"]`

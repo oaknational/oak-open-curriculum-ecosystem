@@ -703,13 +703,11 @@ RDF graph semantics and open-world interpretation should not be silently treated
 
 The proposed execution boundary is offline and deterministic, with no network access or untrusted code, and explicit time, memory, version and feature limits. Its evidence plan combines official W3C fixtures, adversarial cases and differential results from independent processors. Divergences, disabled features and unsupported constructs belong in the declared profile. These are research and engineering proposals whose value lies partly in the precise tests they demand; they are not proof that the tuition service already has a semantic reasoning layer.
 
-#### Name Explorer and CV linked data are different strength witnesses
+#### Name Explorer linked data is a search-reported witness
 
 The legacy search result reports a Name Explorer proposal using stable JSON-LD/RDF identity under a custom profile of Schema.org, PROV-O, SHACL and SKOS, with ActivityStreams optional. General graph JSON/JSON-LD ingestion would pass through an RDF and Schema.org spine and an explicit property-graph projection. The migration-oriented contribution is to publish contexts, shapes and mappings, then test round trips and version migration. It is not to equate every source graph with the same ontology. Activation, exact vocabulary versions and implementation remain unverified because the underlying conversation was not opened. This is a conserved search-reported proposal, not a newly inspected application.
 
-The CV/personal-site case is reported by account memory and search to use shared canonical Schema.org JSON-LD identifiers across people, organisations, roles and works, with graph-backed outputs. Its transferable mechanism is one identity across multiple presentations and exports, rather than rebuilding a fresh identity for each document. The historic report identifies a graph endpoint at `<sibling-site>/api/graph`; that is provenance for the account's implementation claim, not current live-conformance evidence. Before relying on the example, inspect identifier persistence, profile versions, output equivalence and the actual deployed graph. The legacy accessibility target—WCAG 2.2 AA with selected AAA practices, semantic HTML, keyboard/focus, forms, automated checking and screen-reader testing—is a declared implementation target whose fulfilment requires current inspection.
-
-These cases are recorded in the 3 September atomic register PKC-0039, PKC-0040 and PKC-0042. A search result was read; the underlying project or chat was not. Keep that epistemic distinction even when the proposal is technically plausible.
+This case is recorded in the 3 September atomic register PKC-0039, PKC-0040 and PKC-0042. A search result was read; the underlying project or chat was not. Keep that epistemic distinction even when the proposal is technically plausible.
 
 #### Healthcare is a preserved exploratory analogy, not an approved programme
 

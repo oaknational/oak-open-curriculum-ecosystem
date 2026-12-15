@@ -5,14 +5,14 @@ lineage:
   serves_thread: agentic-engineering-enhancements
   serves_stream: agent-experience-substrate
   strategic_choice: "agent-experience is first-class (PDR-111): the statusline is the agent's always-on glance surface; multi-channel identity-coloured liveness is a substrate capability, not decoration."
-  derives_from: "Owner direction 2026-07-20: bring the feather icon enhancements and the moved usage-quota data from the statusline lane that came to castr from another Practice repo into oak; the ARC feather system is a serious statusline-infrastructure upgrade. No backwards compatibility (principles.md §Core Rules). Upstream provenance: castr is a private Practice repo of the owner's (no public URL exists; the durable citation is the repo name + this owner direction; source paths cited per-item in the plan body are castr-repo-relative)."
+  derives_from: "Owner direction 2026-07-20: bring the feather icon enhancements and the moved usage-quota data from castr's statusline lane into oak; the ARC feather system is a serious statusline-infrastructure upgrade. No backwards compatibility (principles.md §Core Rules). Upstream provenance: castr is a private Practice repo of the owner's (no public URL exists; the durable citation is the repo name + this owner direction; source paths cited per-item in the plan body are castr-repo-relative)."
 todos:
   - id: ws-a-cycle-1
     content: "WS-A (usage relocation) cycle 1: test asserts ctx: + s/w gauges render on the repo-title (location) row, not the identity/model rows; add locationRowsWithUsage() to oak statusline-render.ts and re-point the two row-assembly sites. Allowed surface: agent-tools/src/claude/statusline-render.ts + agent-tools/tests/claude/statusline-render.unit.test.ts (the TDD pair travels together). One commit, tree green. Proof: pnpm --filter @oaknational/agent-tools test -- tests/claude/statusline-render.unit.test.ts"
     status: completed # PR #427 MERGED 2026-07-20 (merge SHA: fa0ceb4f4)
     # depends_on: []  # fully independent of Deliverable B (no ARC dependency)
   - id: ws-a-cycle-2
-    content: "WS-A cycle 2 (owner direction 2026-07-20, supersedes cycle 1's donor-parity placement): the ctx: + s/w usage gauges move to the MODEL row, joined after the model name; the repo-title/location row returns to plain. TDD pair agent-tools/src/claude/statusline-render.ts + agent-tools/tests/claude/statusline-render.unit.test.ts; delete locationRowsWithUsage() if it loses its last consumer. Ships as its own small PR off post-amendment main (fully independent of Deliverable B). One commit, tree green. Proof: pnpm --filter @oaknational/agent-tools test -- tests/claude/statusline-render.unit.test.ts"
+    content: "WS-A cycle 2 (owner direction 2026-07-20): the ctx: + s/w usage gauges move to the MODEL row, joined after the model name; the repo-title/location row returns to plain. TDD pair agent-tools/src/claude/statusline-render.ts + agent-tools/tests/claude/statusline-render.unit.test.ts; delete locationRowsWithUsage() if it loses its last consumer. Ships as its own small PR off post-amendment main (fully independent of Deliverable B). One commit, tree green. Proof: pnpm --filter @oaknational/agent-tools test -- tests/claude/statusline-render.unit.test.ts"
     status: pending
     # depends_on: []  # fully independent of Deliverable B (no ARC dependency)
   - id: ws-b1-adr
@@ -102,10 +102,9 @@ Oak's agent statusline renders, per live rapid-comms channel this session
 participates in, an **identity-coloured feather badge** (truecolor, drawn from the
 channel's recorded colour index), with cross-host and invalid/overflow states — and
 the context + rate-limit usage gauges sit on the **model row** (owner direction
-2026-07-20, superseding the repo-title placement cycle 1 shipped). This is the
+2026-07-20). This is the
 "serious statusline-infrastructure upgrade" of owner direction 2026-07-20: the
-multi-channel coloured liveness that castr brought from another Practice repo, made native to
-oak.
+multi-channel coloured liveness of castr's statusline, made native to oak.
 
 ## Mechanism
 

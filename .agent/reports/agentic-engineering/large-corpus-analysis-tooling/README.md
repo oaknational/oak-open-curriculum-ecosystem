@@ -145,16 +145,14 @@ checkpoint (the driver resolves either form; the path ratchet accepts only the r
 
 ## Findings received, not yet verified here
 
-Another Practice repo restored this workflow in its pull request 86 (2026-09-14) and signed the
-findings below "to the exchange window": each is a reviewer's claim about this estate's logic,
-read there and routed here, one instance each. None is verified against this estate's code yet;
-each needs its own read, and a cure its own lane.
+Each finding below is a reviewer's claim about this estate's logic, one instance each. None is verified against this estate's code yet; each needs its own
+read, and a cure its own lane.
 
 | Surface | The finding as signed |
 | --- | --- |
 | `workflows/map.workflow.ts` | Each returned leaf's `window` is not checked against the partition window it was dispatched for. |
 | `workflows/map.workflow.ts`, `workflows/adjudication.ts` | The setTimeout jitter is absent from the harness sandbox; staggering is a host-scheduler design. |
-| `workflows/adjudication.ts` | A `HarnessParallel` null slot is not kept as an unadjudicated outcome; the source estate calls the defect real, and its cure touches the state machine's retry slicing. |
+| `workflows/adjudication.ts` | A `HarnessParallel` null slot is not kept as an unadjudicated outcome; the reviewer calls the defect real, and its cure touches the state machine's retry slicing. |
 | `workflow-build/harness-emitter.ts` | The meta-binding guard misses the `async function` and generator forms. |
 | `workflows/meta.workflow.ts` | No empty-candidates guard, an asymmetry the schema already closes. |
 | `workflows/stage-io.ts` | Map completeness is taken from the envelope, not recomputed from partition, coverage and leaves. |
@@ -167,7 +165,7 @@ each needs its own read, and a cure its own lane.
 | `real-world-signal.ts` | More than one corroboration claim per candidate passes the meta boundary. |
 | `recall-schemas.ts` | The 3-to-8 `synthesisNotes` cardinality is a prompt-and-schema pair to keep in step. |
 
-One more, found here on the same read: `restatement-audit/render-ledger-cli.ts` and
+One more, found here while reading them: `restatement-audit/render-ledger-cli.ts` and
 `restatement-audit/derive-stage-run-data.ts` take the repo root from `CLAUDE_PROJECT_DIR`, and
 the ledger CLI reads its flag path without anchoring it at the repo root; the corpus drivers'
 own-tree binding does not reach them.

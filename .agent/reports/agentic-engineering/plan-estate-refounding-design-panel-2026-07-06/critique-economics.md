@@ -8,10 +8,8 @@ a concrete failure scenario. All paths repo-root-relative.
 Priors used (from `tmp/refounding-designs/brief.md` and first-hand measurement
 this session):
 
-- One Practice repo: 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger
-  rows ≈ 17 h wall incl. owner gates; ~1.3M subagent tokens on verification
-  waves. Density: **223 rows / 15 sources ≈ 14.9 rows per source**; 1 ledger
-  row per ~20 source lines; 6.5 inventory lines per row.
+- Prior density: 1 ledger row per ~20 source lines; 6.5 inventory lines per
+  row.
 - Oak: 618 md files / 165,066 lines, measured again this session:
   **8,809,086 bytes ≈ 53 bytes/line ≈ 13–15 tokens/line**, so one full LLM
   reading pass over the corpus ≈ **2.2–2.5M input tokens** before any output,
@@ -83,8 +81,7 @@ plausibly challenge + authoring even where their token share is minority.
 **Cite:** `tmp/refounding-designs/F3-judgement-and-error-correction.md` §8
 ("F6's mechanical pre-partition (terminal/archived → sweep-class checks)
 plausibly leaves 40–60% of files in the full pipeline… ~3,000–5,000 ledger
-rows across ~350–500 work-bearing sources (~6–9 rows/source, matching
-one Practice repo's density)"); `tmp/refounding-designs/F4-intent-layer-and-lanes.md`
+rows across ~350–500 work-bearing sources (~6–9 rows/source)"); `tmp/refounding-designs/F4-intent-layer-and-lanes.md`
 §14 ("minus F3's mechanical pre-partition of terminal/sweep-class sources");
 `tmp/refounding-designs/F6-sequencing-and-roadmap.md` — contains **no
 pre-partition design anywhere** (grep-verified this session; F6's Wave-0
@@ -100,10 +97,9 @@ sweep in §5 covers `.agent/plans-old-archive/` only, a different surface).
    row carrying a disposition with quorum evidence for conserving rows (F3
    §5.2 item 2). Nothing in any design removes a source from the per-source
    quorum vote before it happens. The 40–60% discount is unbacked.
-2. *False density claim.* "~6–9 rows/source, matching one Practice repo's density" —
-   one Practice repo's density is 223 rows / 15 sources ≈ **14.9 rows/source** (equivalently
-   1 row per 20 lines → 165k lines ≈ 8.3k rows, which is exactly F6 §10's own
-   "~8,000 ledger rows"). F3's 6–9 appears to be a transcription of the
+2. *False density claim.* "~6–9 rows/source" — the prior density is 1 row per
+   20 lines → 165k lines ≈ 8.3k rows, which is exactly F6 §10's own
+   "~8,000 ledger rows". F3's 6–9 appears to be a transcription of the
    *6.5 inventory-lines-per-row* figure into the wrong unit. F3 and F6
    disagree by ~2× on the run's fundamental unit count and neither notices.
 
@@ -236,7 +232,7 @@ cheapest critical cure in this document.
 **Cite:** `tmp/refounding-designs/F6-sequencing-and-roadmap.md` §10 ("Pilot
 B1… ~1.5–2 sessions" for 16 md files / 3,537 lines; "12–18 batch working
 sessions" for the whole arc; "4–8 calendar weeks"); F6 §10 and F3 §8 both
-adopt Kiln Q1.4 — "cost scales with source count, not line count"; F3 §8
+adopt per-source pricing (cost scales with source count, not line count); F3 §8
 ("Adjudication (J3): in-session executor context, not fan-out spend —
 wall-clock, not fleet tokens"); F6 §10 ("~100–170 refounded plans…
 10–20k tokens each") prices authoring in tokens only.
@@ -258,8 +254,8 @@ terms are absent from the session count entirely:
   reader set-differences, orphan candidates, UNMAPPED statuses,
   conserving-class disagreements, sweep hits, DONE_BUT_RED rows, PULLED
   tasks. At ~8k rows and a 5–10% aggregate routing rate that is 400–800
-  items through a single executor context — the exact in-session judgement
-  load that dominated one Practice repo's 17 h at **223** rows. The design
+  items through a single executor context — in-session judgement load, which
+  dominates a run's wall-clock. The design
   concentrates judgement into one seat (correct epistemically) and then
   omits the seat's throughput from the model (fatal economically).
 
@@ -427,7 +423,7 @@ context.
 | F1 byte-identity, tiling, merge recheck, discrimination proofs (F1 §5–§9) | **Earned** | Pure recomputation at ~seconds; the standing re-hash is the freeze contract made mechanical. The cheapest real insurance in the ensemble. |
 | F2 four-step verification, 100% full-set byte equality (F2 §5) | **Earned** | Deterministic recompute over frozen bytes at ~0 tokens; the measured sampling failures (missed +1 offset, truncation) justify full-set. |
 | Known-answer floors + file echoes (F2 D5/D8) | **Earned** | Continuous prove-it-fires at near-zero marginal cost. |
-| F3 challenge of ALL named-home/merged-into rows incl. clean ones (F3 §3.1) | **Earned** | Fresh-context attack; the 33-weakens-all-in-clean-rows measurement is direct evidence sampling would be blind. This spend (the largest LLM line) is justified insurance. |
+| F3 challenge of ALL named-home/merged-into rows incl. clean ones (F3 §3.1) | **Earned** | Fresh-context attack; the measured finding that weakens sit in clean rows is direct evidence sampling would be blind. This spend (the largest LLM line) is justified insurance. |
 | Probe-decided terminal rows (F3 §2.3 step 3) | **Earned** | Recomputation replacing votes — the single best economics decision in F3. |
 | Planted defects per batch, mutation suites (F3 §4.1, F5 §3.5) | **Earned** | Detector-fires proofs at trivial cost. |
 | Quorum-of-absence, second same-regime locator (F2 §5 step 4) | **Theatre-adjacent** | Fresh context but correlated regime against a kill-direction error class; see M2. |
@@ -435,9 +431,8 @@ context.
 | F4 third lane lens (F4 §3.2) | **Theatre-adjacent** | ~0.4 effective votes as default spend, contra F3's own rule; see C3. |
 | Reader over every live window (F2 §2.1) | **Conditionally earned** | Legitimate as the second blind net, but its value test is mis-specified (M1); it is the largest *discretionary* line in the ensemble. |
 
-The verification architecture as a whole passes the law far better than
-one Practice repo's did: the ~1.3M-token verification-wave class is genuinely
-deleted (F1 §15 is correct), and the surviving LLM verification spend is
+The verification architecture as a whole passes the law: the mechanical
+verification-wave class is genuinely deleted (F1 §15 is correct), and the surviving LLM verification spend is
 concentrated where the measurements say loss actually lives.
 
 ## 5. Where LLM tokens buy work a script could do
@@ -465,8 +460,7 @@ In order of expected first failure:
 1. **The owner ruling queue (C6)** — demand scales with rows, capacity is
    fixed by doctrine; F4's own numbers already breach it. Breaks during R2.
 2. **In-session adjudication throughput (C5)** — 400–800 queue items through
-   one executor context re-creates one Practice repo's 17-hour regime at 37× the
-   input; the designs shrank fan-out cost and concentrated the residual into
+   one executor context; the designs shrank fan-out cost and concentrated the residual into
    the one seat with no budget. Breaks as batches queue behind adjudication
    from B4–B5 onward.
 3. **The arrival-halt feedback loop (C5)** — wall-clock underestimate →

@@ -22,8 +22,8 @@
  * - the STUB, a two-line pointer earlier runs wrote on both surfaces:
  *   frontmatter, one title line, and a line reading "Read and follow"
  *   then the canonical's `.agent/skills/` path in backticks and a full
- *   stop, as the only other body content. Nothing writes it any more. It is still READ, on purpose: a
- *   checkout, a branch or another Practice repo that last generated before the
+ *   stop, as the only other body content. No run writes it; runs READ it, on purpose: a
+ *   checkout, a branch or a Practice repo that last generated before the
  *   adapters carried their text holds stubs, and reading them as ours is
  *   what lets the next run replace them where it would otherwise refuse
  *   every one as a foreign occupant of its own name.

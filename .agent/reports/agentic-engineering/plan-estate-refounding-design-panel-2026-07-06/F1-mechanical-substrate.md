@@ -8,8 +8,8 @@ Where LLM reading or judgement begins, this design stops and names the
 interface (F2/F3/F4/F5/F6).
 
 Governing invariants honoured (from the ARC channel, treated as ground truth):
-Basalt I1–I2, I4, I6 (verbatim tiling), I10 (gate contracts verified at author
-time); Sulphur I1, I4, I5, I6. Kit items 1, 3, 4, 5, 9 land here directly.
+verbatim tiling, gate contracts verified at author time, and Sulphur I1, I4,
+I5, I6.
 
 All grounding below is first-hand, measured 2026-07-06 in this checkout.
 
@@ -25,14 +25,12 @@ overturn it).
 - **Decision.** Extraction nets, tiling proof, byte-identity, residue
   clustering, merge re-derivation, and batch bookkeeping are TypeScript
   programs in `agent-tools`. No worker subagent touches any of them.
-- **Warrant.** One Practice repo measured this directly: 74 dispatches for 45
-  extraction tasks, ~26 first-round rejections, 10 pulled in-session, workers
-  "caught nothing the dispatcher missed", one fabrication, and the dispatcher
-  recomputation was always the binding proof. Their fan-out was a live-session
-  context-economics artefact with recorded reasons; a fresh run has no such
-  constraint. At 618 files / 165,066 lines (37× one Practice repo's corpus) worker extraction
-  is not merely wasteful — the four-step full-set verification of ~600 worker
-  replies would dominate the run. Kit item 1; Basalt Q1.1; invariant I1/I3.
+- **Warrant.** Worker extraction of what a script can capture adds
+  verification cost and no findings: the dispatcher's recomputation is the
+  binding proof, and worker fan-out is a live-session context-economics
+  artefact that a fresh run does not need. At 618 files / 165,066 lines worker
+  extraction is not merely wasteful — the four-step full-set verification of
+  ~600 worker replies would dominate the run.
 - **Falsifier.** A content class the nets structurally cannot capture without
   interpretation (none identified: the nets capture verbatim lines, and
   interpretation is downstream by design).
@@ -41,12 +39,12 @@ overturn it).
 
 - **Decision.** `refounding/freeze-rule.json` (see §2) enumerates surface
   classes with an `in`/`out`/`sweep` verdict and a recorded sub-reason for
-  every non-`in` class (kit item 10 discipline). The freeze script consumes
+  every non-`in` class. The freeze script consumes
   the rule; no script and no agent ever decides file-by-file.
-- **Warrant.** One Practice repo named the subjective which-files-matter filter the
-  single biggest conservation risk. Judgement is placed once — at rule
-  authoring, owner-ratified (gate G1) — then mechanism executes (Basalt Q2:
-  "judgement above the line, mechanism below").
+- **Warrant.** The subjective which-files-matter filter is the single biggest
+  conservation risk. Judgement is placed once — at rule authoring,
+  owner-ratified (gate G1) — then mechanism executes: judgement above the
+  line, mechanism below.
 - **Falsifier.** A surface discovered mid-run that holds conservable planning
   concepts and fits no declared class. The cure is a rule amendment (a new
   versioned rule + owner ratification), never an ad-hoc inclusion.
@@ -75,14 +73,13 @@ overturn it).
   `refound-verify-freeze` (re-hash of every frozen byte) joins the
   `repo-validators:check` chain for the run's duration. Arrivals halt the
   affected batch at its next stable point until routed (§7).
-- **Warrant.** Oak merges remediation branches to `main` daily; one Practice repo's
-  single post-freeze arrival was caught by an adversarial critic — i.e. by
-  luck-shaped diligence. Recomputation catches it for free (kit 3, Basalt
-  Q1.5). The standing re-hash is the freeze's read-only contract made
+- **Warrant.** Oak merges remediation branches to `main` daily; a
+  post-freeze arrival caught only by an adversarial critic is caught by
+  luck-shaped diligence. Recomputation catches it for free. The standing re-hash is the freeze's read-only contract made
   mechanical rather than disciplinary (`validators-must-recompute`).
 - **Falsifier.** None conditional — this is insurance priced at ~seconds per
-  gate run; it earns its cost per Basalt's law (it recomputes rather than
-  re-reads).
+  gate run; it earns its cost because it recomputes rather than
+  re-reads.
 
 ### D5 — Tiling is verified over EVERY line of every frozen text file, granularity-agnostic
 
@@ -92,8 +89,8 @@ overturn it).
   boundaries are survey-layer output (F2 hypothesis-grade, F3 challenged).
   Non-text and non-markdown files (38 exist under the `in` surfaces:
   `.json`, `.ts`, `.tsv`, `.txt`, `.yaml`) tile as single whole-file rows.
-- **Warrant.** One Practice repo proved coverage mechanically and left correctness
-  to the challenge layer — "coverage is proven, content is challenged". A
+- **Warrant.** Coverage is proven mechanically and correctness is left to
+  the challenge layer: coverage is proven, content is challenged. A
   granularity-agnostic verifier keeps that epistemic split clean and keeps
   the arithmetic pure (union-count parity + interval maths).
 - **Falsifier.** A frozen file whose "lines" are ill-defined (e.g. a binary).
@@ -109,9 +106,8 @@ overturn it).
 - **Warrant.** A git tag proves bytes but gives no in-tree surface that
   workers with file-scope-only tool grants can read, no target for a
   standing diff-gate, and no stable citation path. Frozen file+line
-  citations never rot precisely because the files never change — this is
-  the compatible reading of kit item 6 (line-number citations into LIVE
-  documents rotted; citations into frozen ones cannot).
+  citations never rot precisely because the files never change: line-number
+  citations into LIVE documents rot; citations into frozen ones cannot.
 - **Falsifier.** Repo-size or gate-noise cost of ~167k committed lines
   proving unacceptable. (Prior: `.agent/plans-old-archive/` already carries
   571 files / 229,768 lines in-tree without incident.)
@@ -123,9 +119,9 @@ overturn it).
   may be case-insensitive; capture is verbatim), no de-duplication, no
   indentation repair. The two parallel status vocabularies and all ~30
   emergent `status:` values pass through untouched.
-- **Warrant.** Basalt Q4.1 ("never normalise at extraction — the ledger
-  conserves lines, not interpretations") and the measured worker-fidelity
-  taxonomy: normalisation is judgement-leakage. Deterministic code can leak
+- **Warrant.** The ledger conserves lines, not interpretations, and the
+  measured worker-fidelity taxonomy shows normalisation is
+  judgement-leakage. Deterministic code can leak
   judgement too, via "helpful" cleaning; this decision forbids it at the
   contract level and the determinism test (§5) enforces byte-stable output.
 - **Falsifier.** None — this is a conservation axiom (owner: "if they make
@@ -139,8 +135,8 @@ overturn it).
   ledger fixture; a flipped byte in a frozen copy; a synthetic arrival) that
   must go red before any green from that tool is trusted. Proof transcripts
   are committed artefacts.
-- **Warrant.** Invariant I4 both sides; one Practice repo's design property 2 ("a
-  zero from a detector that was never shown to fire is not a finding").
+- **Warrant.** A zero from a detector that was never shown to fire is not a
+  finding.
 - **Falsifier.** None; the proofs are one-time scripted runs costing
   seconds.
 
@@ -169,7 +165,7 @@ overturn it).
 `.agent/plans-refounding/freeze-rule.json`, versioned, owner-ratified at G1).
 Measured sizes are first-hand, 2026-07-06.
 
-| Surface class | Measured | Verdict | Recorded reason (kit-10 sub-reason) |
+| Surface class | Measured | Verdict | Recorded reason (sub-reason) |
 |---|---|---|---|
 | `.agent/plans/**` (all files, ALL extensions) | 618 md / 165,066 lines + 20 non-md | **in** | The estate being refounded. No extension filter: extension filtering is a per-file judgement; the 20 non-md files (worklists, schemas, evidence tsv/txt) are plan-adjacent content and conserve by byte-identity + whole-file ledger rows. |
 | `.agent/milestones/*.md` | 5 md / 363 lines | **in** | Intent-bearing plan-adjacent surface named by the brief; trivial cost; excluding it would need a reason where including it needs none. |
@@ -267,8 +263,8 @@ tiling verifier reads, marked ▸; other fields are F2/F3 contract):
 
 ## 4. The scripted line-level inventory — extraction nets as deterministic code
 
-Three deliberately overlapping nets, ported from one Practice repo's classes to oak's
-observed corpus shape. Each net is a pure function
+Three deliberately overlapping nets, fitted to oak's observed corpus
+shape. Each net is a pure function
 `(filePath, lines) → capturedLineNumbers`; the union is the anchor set;
 per-net sets are retained so set-differences surface single-net blind spots
 (the "blind overlapping nets" omission detector, mechanised).
@@ -294,10 +290,10 @@ per-net sets are retained so set-differences surface single-net blind spots
 Non-goals, by contract: no interpretation of what a captured line MEANS
 (F2/F3), no status normalisation (D7), no dropping of "trivial" matches.
 
-Sizing arithmetic (prior-derived, recomputed at run time): one Practice repo's nets
-anchored 1,443 of 4,452 lines (32.4%). At 166,827 lines the anchor set is
-~54,000 lines. Oak's corpus is heavier in frontmatter and tables than
-one Practice repo's, so treat 50–65k as the expected band; an anchor ratio outside
+Sizing arithmetic (prior-derived, recomputed at run time): at a prior anchor
+ratio of about a third, 166,827 lines give an anchor set of ~54,000 lines.
+Oak's corpus is heavy in frontmatter and tables, so treat 50–65k as the
+expected band; an anchor ratio outside
 20–70% at run time is an automatic halt-and-inspect (net mis-fit signal, not
 an error to push through).
 
@@ -342,8 +338,8 @@ Three layers, each cheap, each recomputable at any time:
 
 1. **Freeze-time identity.** `proofs/freeze-identity.v1.json`: per file,
    `{path, source_sha256, copy_sha256, bytes}` with `source == copy`
-   asserted by the script before exit. This is the committed equivalent of
-   one Practice repo's `diff` transcript, machine-readable.
+   asserted by the script before exit. This is a machine-readable identity
+   transcript.
 2. **Standing gate.** `refound-verify-freeze` in the `repo-validators:check`
    chain: every gate run re-hashes the whole frozen tree against the
    denominator (+ amendments). The freeze's read-only contract is
@@ -370,7 +366,7 @@ The denominator is versioned and append-only. Two amendment sources:
   mirrored path, an `amendments/amendment-<n>.json` entry with the same
   per-file identity proof, inventory extended by a scoped
   `refound-inventory --amend <n>` run — or (b) a recorded exclusion with a
-  kit-10 sub-reason (e.g. a live lane's own in-flight plan, coordinated per
+  sub-reason (e.g. a live lane's own in-flight plan, coordinated per
   F4's coexistence policy). A DELETED original is never an amendment problem
   (the frozen copy holds the bytes); it is recorded in the arrivals report
   for F3 visibility.
@@ -384,10 +380,11 @@ re-open ONLY that batch (the affected files name their area), never the run.
 
 ---
 
-## 8. Gate-contract verification at author time (kit item 5, invariant I10)
+## 8. Gate-contract verification at author time
 
-Named pre-S0 step, executed once and recorded as a design fact, because two
-of one Practice repo's mid-run escalations were false beliefs about their own gates:
+Named pre-S0 step, executed once and recorded as a design fact, because a
+false belief about the estate's own gates otherwise surfaces as a mid-run
+escalation:
 
 1. Place a sample frozen tranche (one area's copies) under
    `.agent/plans-refounding/archive/frozen-v1/` on a scratch branch and run
@@ -410,7 +407,7 @@ of one Practice repo's mid-run escalations were false beliefs about their own ga
    secret scan over the source set BEFORE writing copies and refuses on any
    hit (a hit is an owner escalation, not a skip).
 4. Dry-run every banner text and every planned literal replacement through
-   the estate's validators before use (one Practice repo's self-matching-probe
+   the estate's validators before use (the self-matching-probe
    lesson: instruction artefacts exclude themselves from their own probes by
    construction — concretely, every probe/sweep in this design excludes
    `.agent/plans-refounding/**` and `agent-tools/src/refounding/**` from its
@@ -420,8 +417,7 @@ of one Practice repo's mid-run escalations were false beliefs about their own ga
 
 ## 9. Residue audit and the planted-synthetic-orphan discrimination proof
 
-**Anchored-block definition (the unit definition critics must receive —
-kit item 7).** For each frozen text file: an anchor is an inventory line
+**Anchored-block definition (the unit definition critics must receive).** For each frozen text file: an anchor is an inventory line
 (union of nets). An anchored block is an anchor line plus every following
 non-anchor line up to (exclusive) the next anchor or EOF. Lines before the
 first anchor of a file form a `file-preamble` block. Fenced code content
@@ -437,7 +433,7 @@ the shape a net blind spot would take), or
 The bounds are judgement, authored once, recorded in the script, ratified at
 G1 with the nets.
 
-**Adjudication.** Orphan candidates are an F3 queue with one Practice repo's
+**Adjudication.** Orphan candidates are an F3 queue with a four-class
 disposition taxonomy (cure-by-amending-destination / owner-ruled-live /
 register-routed / already-absorbed) — an orphan is a disposition candidate,
 never an automatic loss. F1's obligation ends at deterministic detection and
@@ -466,9 +462,8 @@ change (a net edit invalidates prior discrimination proofs by definition).
 
 ## 10. Batch and stable-point structure for a multi-session run
 
-One Practice repo ran ~17h wall for 1/37th of oak's line count, single-session by
-owner ruling, with three ad-hoc stable-point handoffs. Oak designs the
-stable points in (Basalt Q1.6). The exit criterion at every point is the
+A single-session run with ad-hoc stable-point handoffs does not scale to
+oak's line count. Oak designs the stable points in. The exit criterion at every point is the
 proof, never the clock (`no-speed-pressure` compatible by construction).
 
 **Global stable points (each = one commit of recomputable artefacts):**
@@ -523,7 +518,7 @@ recomputed truth, never prose.
   (disposition), sweep hits (promotion). Receives every halt signal
   (arrivals, anchor-ratio band, loss-check failure). F1's tiling verifier is
   the mechanical half of F3's per-batch loss check; F3 owns the semantic
-  half (challenge). Independent recomputation of the tiling (one Practice repo's
+  half (challenge). Independent recomputation of the tiling (a
   critic recount) = F3 running `refound-tile` from a fresh context plus its
   own arithmetic spot-derivation — the script is shared, the fresh run is
   the independence.
@@ -534,7 +529,7 @@ recomputed truth, never prose.
   arrivals report.
 - **F5 (recomputable state).** `refound-batch-status` is the run-scoped
   instance of F5's regenerate-and-compare pattern; F5's plan-state
-  recomputation tool (kit item 9, build-first candidate) is a separate
+  recomputation tool (build-first candidate) is a separate
   deliverable — F1 does not build it but its two-verdict probes consume F1's
   frozen citations and inventory digests. The standing freeze gate's
   temporary seat in `repo-validators:check` is coordinated with F5's gate
@@ -591,8 +586,7 @@ recomputed truth, never prose.
 
 ## 14. Rejected alternatives
 
-- **LLM worker extraction (one Practice repo's r2 mechanism).** Rejected on their
-  own measured evidence (D1). Workers remain where reading is unavoidable —
+- **LLM worker extraction.** Rejected on the measured evidence (D1). Workers remain where reading is unavoidable —
   F2's layer — never in the mechanical substrate.
 - **Per-batch or per-area freeze.** Rejected: breaks the single denominator;
   inter-batch drift becomes invisible to the arithmetic (D3).
@@ -610,7 +604,7 @@ recomputed truth, never prose.
 - **Extension-filtered freeze (`*.md` only).** Rejected: an extension filter
   is a per-file judgement in disguise; 38 non-md files conserve by
   byte-identity + whole-file rows for near-zero cost (D5, §2).
-- **"Returns nothing" acceptance probes.** Rejected per kit item 4: every
+- **"Returns nothing" acceptance probes.** Rejected: every
   probe in this design asserts a closed expected set (exact per-file
   hashes, exact coverage intervals, exact orphan coordinates in the
   discrimination proof), and every probe excludes the instrument's own
@@ -624,10 +618,9 @@ recomputed truth, never prose.
 ## 15. Cost model sketch
 
 **LLM tokens (F1 scope): ≈ 0 at run time.** The entire mechanical substrate
-runs as deterministic code. One Practice repo spent ~1.3M+ subagent tokens on
-verification waves whose binding proof was always dispatcher recomputation;
-this design deletes that spend class and keeps the adversarial budget
-(F3's) intact — precisely the kit's headline saving.
+runs as deterministic code. Verification waves whose binding proof is
+dispatcher recomputation are a spend class this design deletes, keeping the
+adversarial budget (F3's) intact.
 
 **Build cost (one-time):** ~10 small TypeScript programs plus unit tests and
 mutation fixtures in an estate with established patterns to copy
@@ -641,7 +634,7 @@ every later corpus operation including WS6/WS7 of ADR-200.
 - freeze + hash: seconds (single-pass copy + sha256 of ~10 MB);
 - inventory (3 regex nets, single pass): well under a minute;
 - residue clustering + tiling verification: seconds (interval arithmetic
-  over ≤55k anchors / ~8k expected ledger rows at one Practice repo's 6.5
+  over ≤55k anchors / ~8k expected ledger rows at a 6.5
   lines-per-block prior — F2's granularity may differ; the verifier is
   indifferent);
 - standing gate re-hash per `repo-validators:check` run: seconds, hundreds

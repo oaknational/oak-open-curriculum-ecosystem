@@ -32,7 +32,7 @@ const PROVENANCE = [
   '  - id: 084f1543-fdab-4904-8af4-0727b47cefd2',
   '    repo: "Example-Site.net"',
   '  - id: dd2df794-5c6a-4605-9edb-c50bf02147da',
-  '    repo: algo-experiments',
+  '    repo: example-lab',
 ].join('\n');
 
 describe('isScannedCorePath', () => {
@@ -54,7 +54,7 @@ describe('provenanceRepositories', () => {
     expect(provenanceRepositories(PROVENANCE)).toEqual([
       'example-site.net',
       'castr',
-      'algo-experiments',
+      'example-lab',
     ]);
   });
 

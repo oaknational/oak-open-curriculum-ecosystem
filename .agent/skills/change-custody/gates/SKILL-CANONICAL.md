@@ -16,7 +16,7 @@ Read a quality-gate refusal and fix every issue it names.
 The hooks run the quality gates: the pre-commit hook the light gate, the
 pre-push hook the full aggregate `pnpm check` under a host gate slot and then
 the host's product legs, CI the same legs (owner, 2026-10-04: light commit,
-full push, in both estates). An agent never runs the gates by hand beside the
+full push). An agent never runs the gates by hand beside the
 hooks (owner, 2026-09-14: "the commit triggers the gates, there is no point
 and a fair amount of cost running the gates separately as well, never, ever
 do that"). This skill is for reading a refusal and curing it: fix any and all

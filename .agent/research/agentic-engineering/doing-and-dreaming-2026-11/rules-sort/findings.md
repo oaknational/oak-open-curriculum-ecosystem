@@ -158,7 +158,7 @@ seat in one context, which the skill calls emulated and not protected.
   to sort is instructions, and that most of the bulk is something else.
 - **What no frame here covers.** Whether a rule is followed. Which rules contradict each other.
   Which are already held by code other than the nine found by name in the hook policy: a lint
-  rule or a commit guard enforces some without naming them. And the rules of other Practice repos.
+  rule or a commit guard enforces some without naming them.
 
 ## What this suggests, for the review of the collection
 

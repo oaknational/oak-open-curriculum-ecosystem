@@ -1,7 +1,7 @@
 # PR #336: the review treadmill, the diff fleet, and what each taught — 2026-07-13
 
 Session record (Monsoon herds Airstream, 8c566b; owner-directed). Two
-assessment regimes ran against one artefact — PR #336's cross-estate
+assessment regimes ran against one artefact — PR #336's
 doctrine diff (~600 added lines over 15 files) — and this report records
 the analysis results, how the fleet mechanisms and protocols performed,
 and how both relate to upcoming work in this estate. Companion evidence:
@@ -11,7 +11,7 @@ own review threads (every one dispositioned), and the batch commit
 
 ## 1. What was assessed
 
-PR #336 lands the cross-estate window's doctrine: PDR-125 clause
+PR #336 lands Practice doctrine: PDR-125 clause
 amendments, PDR-063 §Retirement authority + §Deliberate succession,
 PDR-064 intersection updates, the join-ceremony skill and cross-repo
 rule, start-right-team mirrors, ADR-182/ADR-211 phenotype notes, the
@@ -27,9 +27,8 @@ raw thread ledger runs higher because bots auto-outdate and supersede
 threads between harvests, and a 16-thread post-merge tail wave landed
 after round 28), every one
 dispositioned with byte-verified replies (fixed, already-fixed-race, or
-declined-with-rationale; three declines: a received exchange artefact's
-wording per corrections-are-new-events, one estate-idiom flag, and the
-changelog's bracketed estate name — that ledger's defined function).
+declined-with-rationale; three declines, among them a received exchange artefact's
+wording per corrections-are-new-events and one estate-idiom flag).
 
 The shape is NOT a clean asymptote. Substantive fixes to portable
 doctrine created mirror obligations (skill, rule, adapters, changelog,
@@ -42,11 +41,10 @@ but at ~10 minutes and one full re-review per iteration.
 
 ## 3. Regime two — the diff fleet (owner-directed, ultracode)
 
-One background workflow over the same diff, modelled on another
-Practice repo's fleet-hardening runs (its 2026-07-12 deep review: expert
-passes + a Haiku verification fleet, "every subagent claim
-spot-verified or cross-converged before acceptance", with recorded
-Haiku literalism overridden by first-hand reads).
+One background workflow over the same diff, on the fleet-hardening
+pattern: expert passes + a Haiku verification fleet, every subagent claim
+spot-verified or cross-converged before acceptance, and Haiku literalism
+overridden by first-hand reads.
 
 Design:
 
@@ -295,8 +293,7 @@ handoff, held only in one very long session context.
 - The fleet's design, yields, failure modes, and reuse guidance — §3–§5,
   §8 of this report.
 - The OCE-relevance bridges — §7, plus the AEE thread record's
-  2026-07-13 lane update (the re-twin obligation and the four critic
-  design gaps, routed as that lane's standing follow-ups).
+  2026-07-13 lane update (the four critic design gaps, routed as that lane's standing follow-ups).
 - Session-behavioural lessons (the missed post-merge wave and its cure,
   the batching discipline, the watcher-assert lesson, the update-branch
   race, gates-outrank-fleets) — the napkin's 2026-07-13 part-2 entry.
@@ -355,5 +352,3 @@ handoff, held only in one very long session context.
 - The napkin is well over its rotation threshold (~700 lines) — a
   dedicated consolidation pass is DUE (recorded here per the
   consolidation gate; not run at this handoff, which is session-scoped).
-- The re-twin bundle for another Practice repo (the changelog's 2026-07-13
-  per-item dispositions are the manifest).

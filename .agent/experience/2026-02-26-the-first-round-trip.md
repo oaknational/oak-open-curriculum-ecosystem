@@ -5,7 +5,7 @@ _Tags: collaboration | discovery | emergence_
 
 ## What happened (brief)
 
-- First plasmid exchange round-trip. Practice files propagated to another repo, evolved there, returned to the practice box. I initially dismissed them as same-origin and was corrected.
+- First plasmid exchange round-trip. Practice files propagated to a Practice repo, evolved there, returned to the practice box. I initially dismissed them as same-origin and was corrected.
 
 ## What it was like
 

@@ -98,8 +98,7 @@ tool retires them.
   merge-bot mint-token --scope <name>` (`.agent/reference/merge-bot.md`).
   Scoped to the mint path deliberately: since MCP-385 the direct node entry
   DOES exit 2 with a proper stderr message on a `--scope` usage failure
-  (verified 2026-07-29), so the blanket "always exit 0" reading is no longer
-  true of every path.
+  (verified 2026-07-29).
 - **A failing mint inside `GH_TOKEN=$(…) gh …` runs as the HUMAN**
   (2026-07-29): the substitution yields an empty string, `gh` treats an empty
   `GH_TOKEN` as unset, and it falls back to the keyring — silently executing
@@ -588,7 +587,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   two paragraphs inside a code fence. Skip the frontmatter block and every fenced block, or do
   not rewrap.
 
-## 2026-10-01 consolidation batch (from the handoff and thread records; each searched for in both estates' permanent surfaces first)
+## 2026-10-01 consolidation batch (from the handoff and thread records; each searched for in the permanent surfaces first)
 
 - **`pnpm --silent` does not silence a nested `--filter` script's banner**: the root
   script's echo is suppressed, but the nested script's `$ ...` lines still reach stdout. A
@@ -617,12 +616,10 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **With `noUncheckedIndexedAccess` off, a guard on `arr[i]` is not a TS2367 error**: the
   comparison with `undefined` always compiles, so the compiler will not show which guards the
   flag would make necessary (one record, 2026-09-26).
-- **Prettier reads nothing under `.agent/`**: `.prettierignore` lists the directory in both
-  estates, so `prettier --check` on a rule, skill or directive prints "All matched files use
+- **Prettier reads nothing under `.agent/`**: `.prettierignore` lists the directory, so `prettier --check` on a rule, skill or directive prints "All matched files use
   Prettier code style!" having read no file (`prettier --file-info <path>` says
   `"ignored": true`). An evidence line cites only checks that read the file. markdownlint's
-  config ignores part of `.agent/` as well (`.agent/reference/` and `.agent/reports/` among
-  others, in both estates), so cite it only for the files its run counts as linted, beside the
+  config ignores part of `.agent/` as well (`.agent/reference/` and `.agent/reports/` among others), so cite it only for the files its run counts as linted, beside the
   docs validators (first recorded 2026-09-28; the same false evidence line was written into
   eight pull-request bodies on 2026-10-01, and a markdownlint line over two ignored files
   the day after).
@@ -656,7 +653,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   (read first-hand 2026-09-29).
 - **The operator-profile sync push stages every tracked profile document**: before any
   profile write, pull, and read `git status --short` in that root; ask another writer to
-  push first (both estates, 2026-09-26).
+  push first (2026-09-26).
 - **axe disables its colour-contrast rule under forced colours**: a forced-colours contrast
   regression has no automated sensor and is caught only by a rendered read (2026-08-18).
 - **Claude Code resolves a relative `@` import against the importing file, and skips code
@@ -704,12 +701,11 @@ Director's landing record of 2026-09-06, event f05a54da).
   counted; an entry filed under a heading with bullets is neither counted nor flagged, so the
   register reads empty while holding it (found 2026-09-13).
 - **`comms send --tag heartbeat-end` is refused**: the tag namespace is `failure-mode`,
-  `behaviour-note` and `heartbeat`. Put `heartbeat-end:` at the start of the title (found by a
-  spot check on 2026-10-02 to be stated in neither estate).
+  `behaviour-note` and `heartbeat`. Put `heartbeat-end:` at the start of the title (found by a spot check on 2026-10-02).
 - **`gh pr create` needs the head branch on the remote**: push first, and read the push back,
   before the create call (a thread record of September 2026).
 - **`comms send --body` is refused over 1,500 characters**, before anything is written (exit
-  2; `MAX_COMMS_BODY_LENGTH` in the CLI, read in both estates on 2026-10-02). Pass a longer
+  2; `MAX_COMMS_BODY_LENGTH` in the CLI, read on 2026-10-02). Pass a longer
   body with `--body-file`.
 - **Pass the registered `--model` on every comms call that resolves an identity**: the
   command's `--help` says whether it takes `--platform` and `--model` (the sending, watching,
@@ -722,7 +718,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
   the hunk). Pass `-N` on either: probed on 2026-10-02, bare and `-t` reversed the hunk, `-f`
   applied it a second time, `-N` ignored it and exited 1. After any port, scan the changed files for a three-line run
-  that occurs twice: a port made from another Practice repo's raw diff reversed one hunk and
+  that occurs twice: a port made from a raw diff reversed one hunk and
   duplicated three passages (2026-10-02).
 - **`git log` `%cI` moves on a rebase, cherry-pick or amend with no content change; `%aI` does
   not**: a drift check regenerates, it never compares committer dates (one handoff record).
@@ -806,7 +802,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   into the state directory failed the push on knip (2026-10-02); exclude code from the sync
   (`--exclude '*.ts' --exclude '*.js'` and kin).
 - **Run `git check-ignore -v <path>` before adding a file under a state directory**: the
-  handoffs directory is gitignored in both estates, so `git add` of a record there fails
+  handoffs directory is gitignored, so `git add` of a record there fails
   (2026-10-02).
 
 ## 2026-10-14 consolidation batch (from the third dedicated consolidation's registers; each searched for in the permanent surfaces first)
@@ -815,10 +811,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   green local gate**: a bare `build` ignore line swallowed a carried directory, so the local
   gate passed and CI went red (2026-10-05). After copying a directory, `git ls-files` it in the
   receiving tree and `git check-ignore -v` anything missing, before the commit.
-- **Another Practice repo's gate that needs a browser takes one Playwright install per Playwright version**
+- **A gate that needs a browser takes one Playwright install per Playwright version**
   (`pnpm --filter <app> exec playwright install chromium-headless-shell`), and knip's exit is
-  the verdict while its hint count is information: the two estates differ on
-  `treatConfigHintsAsErrors`, a family drift to name, not a finding (2026-10-05).
+  the verdict while its hint count is information (2026-10-05).
 - **A dry run under `TURBO_FORCE=true` needs `--cache=local:rw`**: `local:r` meets "WARNING no
   caches are enabled" while `local:rw` is silent (2026-09-30); every place that names the remote
   cache's team must agree, and `turbo config` on each host is the check that they do.
@@ -834,7 +829,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   compute first, then open (2026-10-10).
 - **A sender probe against the live comms directory writes an event before its output step
   fails**: a probe of the sender's refusal with its output at `/dev/null` left a one-word body on
-  the append-only stream (2026-10-02); both estates' CLI takes `--comms-dir`, so a probe points
+  the append-only stream (2026-10-02); the CLI takes `--comms-dir`, so a probe points
   it at a scratch directory.
 - **SonarCloud raises S4036 at a smoke that runs `pnpm` or `git` by name**: the site is within
   §S4036's class in the Sonar disposition policy, so it is marked `FALSE_POSITIVE` with the class's
@@ -860,7 +855,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   project path**, so from a linked worktree it fails ENOENT. The context reading is the
   transcript's newest assistant usage (input plus cache read plus cache creation, over the
   window) under the primary's project directory until the command takes a project-directory
-  option (a friction in each estate's register, 2026-10-14).
+  option (a friction in the frictions register, 2026-10-14).
 
 ## 2026-11-19 consolidation batch (from the napkin of 2026-09-29 to 2026-11-19; each searched for in this file and the rules first)
 

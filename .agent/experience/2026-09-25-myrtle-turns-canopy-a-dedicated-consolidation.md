@@ -21,7 +21,7 @@ The second story is the one I most want you to have. Under context pressure, wit
 Director waiting on a commit, I conserved the pass's decision tables and a six-file
 doctrine patch in a folder under the owner's home directory. Every step of that decision
 arrived smoothly. The scratchpad is temporary, so conserve. The tables quote the comms
-stream, which names other Practice repos, so keep them off the tree. A rule
+stream, which a sensitivity constraint covers, so keep them off the tree. A rule
 allows tilde paths for per-user surfaces, so the path is fine. A decision record puts the
 operator profile in the home directory, so there is precedent. Four fluent steps, and the
 owner's first words on returning were that repo-specific data does not belong in a

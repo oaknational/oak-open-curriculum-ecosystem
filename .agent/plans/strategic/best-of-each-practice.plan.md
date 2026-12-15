@@ -12,9 +12,7 @@ ratified_date: 2026-09-21
 ratified_where: >-
   The owner's card answer of 2026-09-21, "Ratify both texts", ratifying this
   plan and the definition it serves (PDR-142) together. The owner confirmed it
-  for this estate in the session of Zephyr guards Leeward (281e44) on
-  2026-09-23: "I ratify the decisions that Brazier communicated to you on my
-  behalf".
+  for OCE in the session of Zephyr guards Leeward (281e44) on 2026-09-23.
 serves: FRAME-1
 impact_areas:
   - practice-and-estate
@@ -69,8 +67,7 @@ once the text under them is stable. Removal runs alongside adoption: what a merg
 bad is proposed at once, in every estate that carries it, and what rests on the owner's word
 waits only for that word.
 
-Deliberately not done: a register row for every changed path; a
-node for a lane that ends within a session; any new ritual. A habit of this exchange: a text of
+A habit of this exchange: a text of
 this weight gets one cold reading from outside the seats' own model family where one is available,
 and the reader is not told which line the seats doubt (one instance; falsifier: two such
 readings that find nothing the inside checks had not).
@@ -107,8 +104,8 @@ The owner's word of 2026-10-04, by card answer to the Director seat Crucible bin
 (7b999c): "Ratify as canonical", ratifying the five-layer definition of the Practice (general;
 family; contextual; accumulated; the loop), recorded in PDR-143 §Decision and `practice.md`; and
 the direction, verbatim: "tooling agnostic policy, strict universal contracts, tooling specific
-implementations where a universal approach is not efficient or appropriate". The delivery node
-`practice-alignment-by-class` carried it to the finish on 2026-10-05: the doctrine landing (#353
+implementations where a universal approach is not efficient or appropriate". The alignment was
+carried to the finish in OCE on 2026-10-05: the doctrine landing (#353
 at SHA:d70baa1d0) and the code landing (#354 at SHA:ef42bd11f) merged, so the family layer is one
 shape (the Practice-operation scripts, the hooks, the CI fan-in, the compiler flags, the formatter
 and the package manager, kept by `validate-family-conformance` in every repository of the family)

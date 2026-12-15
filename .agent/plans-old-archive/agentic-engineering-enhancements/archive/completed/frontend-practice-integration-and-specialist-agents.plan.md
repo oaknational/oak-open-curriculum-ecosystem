@@ -134,7 +134,7 @@ with nuance:
 
 ### 1.1 What Arrived
 
-Two categories of incoming material from opal-connection-site (2026-03-28):
+Two categories of incoming material from a Practice instance (2026-03-28):
 
 #### Practice Context Incoming (`.agent/practice-context/incoming/`)
 
@@ -142,9 +142,9 @@ Two categories of incoming material from opal-connection-site (2026-03-28):
 
 | Category | Count | Origin | Status |
 |----------|-------|--------|--------|
-| Write-back notes (2026-03-23) | 8 | oak-mcp-ecosystem → opal-connection-site → returned | Already known — these originated here |
-| Earlier notes (pre-integration) | 9 | Various repos → opal-connection-site → here | Already known — travelled with earlier exchanges |
-| **Frontend/UI Practice Notes** | **6** | **opal-connection-site (new)** | **New material — requires full analysis** |
+| Write-back notes (2026-03-23) | 8 | oak-mcp-ecosystem → a Practice instance → returned | Already known — these originated here |
+| Earlier notes (pre-integration) | 9 | Various repos → a Practice instance → here | Already known — travelled with earlier exchanges |
+| **Frontend/UI Practice Notes** | **6** | **a Practice instance (new)** | **New material — requires full analysis** |
 
 The six new files:
 
@@ -160,7 +160,7 @@ The six new files:
 #### Practice Core Incoming (`.agent/practice-core/incoming/practice-core/`)
 
 7-file standard package. Provenance stops at index 17 (oak-open-curriculum-
-ecosystem, 2026-03-23). The opal-connection-site is **not** in the provenance
+ecosystem, 2026-03-23). The sending Practice instance is **not** in the provenance
 chain — meaning the Core Proposals have NOT been merged into the Core itself.
 They remain proposals in the practice-context layer, which is the correct
 exchange mechanism.
@@ -269,7 +269,7 @@ React/component-reviewer, and potentially a responsive/layout-reviewer.
 - **Key insight**: Three competing styling systems. No centralised token
   governance
 
-#### opal-connection-site (static Astro site — source of incoming Practice)
+#### A Practice instance (static Astro site — source of incoming Practice)
 
 - **Format**: CSS custom properties in a single `tokens.css`
 - **Tiers**: Palette (`--color-navy-900`) → Semantic (`--bg`, `--text`,
@@ -436,9 +436,9 @@ re-deriving intent mid-stream.
 3. **Adopt transferable patterns** — create local references to the four
    pattern documents, adapt to MCP App context
 4. **Update Practice Core provenance** — tell the story (R6): how frontend
-   practice knowledge travelled from opal-connection-site's exploration,
+   practice knowledge travelled from a Practice instance's exploration,
    through practice-context proposals, into this repo's Practice Core.
-   Both repos appear because both are part of the journey. Update CHANGELOG
+   Update CHANGELOG
 5. **Clear incoming** — after integration, clear practice-core/incoming/ and
    optionally clean practice-context/incoming/ of non-frontend notes that
    were already known

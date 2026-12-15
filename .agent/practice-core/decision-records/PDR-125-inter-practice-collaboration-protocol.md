@@ -5,25 +5,17 @@ pdr_kind: governance
 # PDR-125: The Inter-Practice Collaboration Protocol
 
 **Status**: Accepted (authored 2026-07-06 in one coordinated
-cross-estate session, per the owner's birthplace ruling: the same
-portable text lands in both estates' propagating decision-record sets
-in the same window; a cross-estate diff proving the copies identical
-modulo the local phenotype note is the acceptance proof). Amended
+cross-estate session). Amended
 2026-07-08 (the v1 clause-conservation batch: the registered
-founding clauses folded into clauses 3, 5, and 7; the both-estates
-innovation posture added to clause 6; both estates in one window,
-cross-estate diff re-proven). Amended 2026-07-13 (post-landing review
+founding clauses folded into clauses 3, 5, and 7; the exchange
+innovation posture added to clause 6). Amended 2026-07-13 (post-landing review
 truings to clauses 3 and 5 — quiet-write scoping, registration
 fields, override precedence and anomaly verification, plus ceremony
-mirrors of already-twinned clause-5 rules such as
+mirrors of clause-5 rules such as
 successor-details-are-hypotheses; extended same-day with the clause-6
 schema-scope truing — the shared schema's enumeration aligned to the
 five landed v1 wire shapes, covering the exchange delivery comms
-event and never box-file frontmatter): this amendment originated in ONE
-estate of the exchange pair and was not twinned at authoring time (no
-live peer seat); its re-twin is queued for the next exchange window,
-with per-item dispositions in the originating estate's Practice-Core
-changelog (which names the estate — provenance lives in the ledger).
+event and never box-file frontmatter).
 Amended 2026-08-01 (clause-5 display true-up: the authored-surface
 bare-join-key rule made primary and the renderer shape rule stated —
 the visual-disambiguator token where identities can be confused (two
@@ -32,12 +24,7 @@ identity in contrast to another), the sanctioned join-key copy-source
 view bare independently of both, keying sites never adopting; the
 Tier-1 floor line
 re-worded to match; the field's wire meaning, derivation, join-key
-role, schema, and version family explicitly unchanged): originated in
-this estate with no live peer seat; re-twin queued for the next
-exchange window with twin disposition `their-lane-owns-coordinate`;
-per-item dispositions in this estate's Practice-Core changelog. The
-2026-07-08 diff-proof describes that window's landed text, not the
-2026-07-13 or 2026-08-01 amendments. Amended 2026-09-23 (clause 7's
+role, schema, and version family explicitly unchanged). Amended 2026-09-23 (clause 7's
 receipt sentence, on the owner's word that "byte for byte transfer is
 never the goal, concept transfer is": identical bytes are fine where
 they carry the concept in the receiving repo's context, and a receipt
@@ -83,17 +70,13 @@ record; the agent-tooling lane's controlling plan owns the HOW.
 
 The Practice is an ecosystem of independently-evolving repos, not
 clones. Its whole value is horizontal knowledge flow between estates,
-and until 2026-07-05 that flow worked only when an expert agent
-hand-carried it: the first live bidirectional exchange hit six distinct
-friction classes doing it manually. The Practice Core already modelled
-ONE mode of estate-to-estate transfer — **transformation** (dead
-material taken up at a pin: the transplant machinery, the incoming
-box, provenance chains). The live run introduced the second —
-**conjugation** (two live agents on two living estates, material
-negotiated and receipted in-session, both directions in one window).
-The two modes are one class and share substrate; this protocol
-completes the Core's exchange model rather than bolting on a
-subsystem.
+and a flow that an expert agent carries by hand meets friction at every
+step. Estate-to-estate transfer has two modes. **Transformation**: dead
+material taken up at a pin (the transplant machinery, the incoming
+box, provenance chains). **Conjugation**: two live agents on two living
+estates, material negotiated and receipted in-session, both directions
+in one window. The two modes are one class and share substrate; this
+protocol completes the Core's exchange model.
 
 A cold agent can join a foreign estate safely if and only if: (a) it
 DISCOVERS the ceremony without being told (the discoverability rule);
@@ -144,11 +127,7 @@ below serves one of those three.
    `id` and `seed_source` ride as the home identity contract requires
    and a home whose schema does not yet carry them accepts the
    four-field minimum. Claims opened on the foreign substrate carry
-   the repo-qualified area form. Worked violation that ratified the
-   first-read step: the 2026-07-05 join event named the home estate's
-   Practice-donor repository directly, tripping the home's
-   donor-neutrality doctrine; self-reported on its stream the same
-   session. **Naming constraints are asymmetric by design**: the home's
+   the repo-qualified area form. **Naming constraints are asymmetric by design**: the home's
    vocabulary doctrine may forbid names the guest's own tree uses
    freely (one estate's tree may name the other while the reverse is
    forbidden); the guest learns the asymmetry from the home's rules,
@@ -167,7 +146,7 @@ below serves one of those three.
    claims-open backstop correctly classified the guest blind to
    comms). Reads through another repo's tooling are permitted only
    behind schema validation that refuses loudly on mismatch. The
-   Practice is an ecosystem: never assume another Practice repo's
+   Practice is an ecosystem: never assume a given Practice repo's
    conventions, numbering, or derivations transfer.
 
 5. **Identity display and the join key.** DERIVED identity names are
@@ -282,11 +261,11 @@ below serves one of those three.
    named in clause 4: a strict validator refusing an unknown field IS
    this contract firing.
 
-   **Both-estates innovation posture (owner ruling 2026-07-07).**
+   **Exchange innovation posture (owner ruling 2026-07-07).**
    Wherever possible, innovations and improvements to the shared
-   machinery apply to BOTH estates. Every innovation carries a
+   machinery apply to every exchanging estate. Every innovation carries a
    per-item twin disposition, recorded where the innovation lands:
-   `twinned-in-window` (both estates in one window, diff-proven),
+   `twinned-in-window` (every exchanging estate in one window, diff-proven),
    `already-present-verify-parity`, `their-lane-owns-coordinate`
    (the peer's own lane lands it; coordinate, don't duplicate), or
    `impossible-with-named-reason`. The falsifier for the posture is
@@ -327,7 +306,7 @@ below serves one of those three.
    the owner's words and their reading are in PDR-142).
    **Corrections are new events**: an exchange artefact or lifecycle
    event is never rewritten in place — a correction is a NEW event (or
-   a new box delivery) threading to its antecedent, so both estates'
+   a new box delivery) threading to its antecedent, so each estate's
    records stay append-honest and a correction survives archive
    rotation exactly like the material it corrects.
 
@@ -378,18 +357,17 @@ demand it:
 
 ## Amendment Log
 
-### 2026-10-01 — two observations from the first exchange round (2026-09-24), recorded with their decider
+### 2026-10-01 — two observations from an exchange round, recorded with their decider
 
-Two readings by the exchange seats of 2026-09-24, relayed through OCE's comms stream (events
-eb8f33f0 and 1b17b4be) and read by the consolidation of 2026-09-30; one instance each,
+Two readings by exchange seats, read by OCE's consolidation of 2026-09-30; one instance each,
 recorded in their authors' voice, and the owner overrules at will.
 
 1. **A receiver's rejection is itself an offer.** A receiver's stronger or leaner form is a
    standard both sides of an exchange align to, so each rejection is also an offer; a rejected
    row names the form the receiver holds. This reads clause 7's lifecycle states (integrated or
    rejected) as symmetric.
-2. **A joint set is drafted whole by one session.** "K4 is one coherent text. Splitting it would
-   put two sessions' words into one joint set." When part of a joint set is directive-file work past
+2. **A joint set is drafted whole by one session.** A joint set is one coherent text, and splitting
+   it would put two sessions' words into one joint set. When part of a joint set is directive-file work past
    the PDR-052 line, the whole set goes to a fresh session with a written opener.
 
 ## Phenotype note (this estate)
@@ -412,7 +390,5 @@ estate's `agent-tools` collaboration-state CLI as the home tooling
 for all writes, and the collaboration plane at
 `.agent/state/collaboration/`. The host phenotype ADR in
 the host's decision-record directory records the WHAT of these
-mechanics; the controlling plan owns the HOW. The copy in another
-Practice repo of this PDR carries its own number and phenotype note; the portable
-body is identical by construction and proven by cross-estate diff at
-each amendment.
+mechanics; the controlling plan owns the HOW. A Practice repo that
+carries this record writes its own phenotype note.

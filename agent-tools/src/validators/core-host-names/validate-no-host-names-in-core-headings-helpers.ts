@@ -8,8 +8,8 @@
  * A dated amendment entry headed `2026-09-14 — <host>: ...` records a host's
  * adoption of a Practice decision inside the decision itself. The Core travels
  * to every Practice-bearing repository, so on arrival the heading names a
- * repository the reader may never have seen, and the two estates' copies of one
- * record diverge by the host each was written in. The host-side adoption
+ * repository the reader may never have seen, and two repositories' copies of
+ * one record diverge by the host each was written in. The host-side adoption
  * belongs in the host's own decision record and the bridge index (PDR-079);
  * the Core's heading names the decision, never the host.
  *
@@ -19,8 +19,8 @@
  * (`.agent/practice-core/provenance.yml`, the field specification in
  * `practice-lineage.md` §Provenance) names the repositories that evolved the
  * trinity; the changelog's entry tags (`## [<repository>] <date> — ...`) name
- * every repository that changed the Core, the writing seat's repository in both
- * estates by the changelog's own convention. A tag written as `owner/name`
+ * every repository that changed the Core, the writing seat's repository by the
+ * changelog's own convention. A tag written as `owner/name`
  * yields the owner, the name and the slug. The repository the scan runs in
  * joins by its origin remote's owner and name, so a host no record yet names
  * is still a needle in its own tree. Matching is case-insensitive, literal and

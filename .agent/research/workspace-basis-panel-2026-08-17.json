@@ -698,7 +698,7 @@
      },
      {
       "case": "corpus-instruments / repo-validators / agent-session-ops \u2014 product or practice?",
-      "placement": "Practice: all three in the reach terminal band's practice value (tools/), family=agent-practice; clocks split them (runtime instruments vs lint-time validators); agent-session-ops alone carries reach=generic (portable, re-namespaced off OAK_*, extractable to other Practice estates) while repo-validators is estate-bound",
+      "placement": "Practice: all three in the reach terminal band's practice value (tools/), family=agent-practice; clocks split them (runtime instruments vs lint-time validators); agent-session-ops alone carries reach=generic (portable, re-namespaced off OAK_*, extractable to a given Practice repo) while repo-validators is estate-bound",
       "forcedFit": false,
       "note": "The reach axis answers the product-or-practice question directly: their audience is the estate's own operation, never Oak's product users \u2014 so practice band, not packages/. And the trio proves reach varies within the practice family too: session-ops is generic practice capability with travel rights, validators are not."
      }

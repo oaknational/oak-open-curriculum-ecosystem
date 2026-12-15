@@ -169,7 +169,7 @@
           "id": "w02-L12",
           "window": "w02",
           "category": "pointer",
-          "statement": "Zenith's hub-migration lane handoff (four wrap layers imported from another Practice repo, PR #413 state) is recorded at .agent/state/collaboration/handoffs/2026-07-20-zenith-aip137-hub-lane-full-handoff.md, adopted by Eagle under claim 3dbdc579.",
+          "statement": "Zenith's hub-migration lane handoff (four wrap layers imported, PR #413 state) is recorded at .agent/state/collaboration/handoffs/2026-07-20-zenith-aip137-hub-lane-full-handoff.md, adopted by Eagle under claim 3dbdc579.",
           "grounding": [
             {
               "eventId": "3991d9d4-ebd2-4a04-bbbe-045744e4a175",
@@ -484,7 +484,7 @@
           "id": "w02-L34",
           "window": "w02",
           "category": "other-signal",
-          "statement": "Owner expanded the wrap-skill import from another Practice repo to the closed reference graph, updating AIP-142 (four skills + skill-composition reference + two PDRs), flagging a PDR-066 numbering collision.",
+          "statement": "Owner expanded the wrap-skill import to the closed reference graph, updating AIP-142 (four skills + skill-composition reference + two PDRs), flagging a PDR-066 numbering collision.",
           "grounding": [
             {
               "eventId": "bc2c0cde-91dc-468e-a7c7-366f4b4bf0a8",

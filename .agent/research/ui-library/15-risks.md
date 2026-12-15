@@ -25,7 +25,7 @@
 
 3. **Recipe sharing vs. per-system:** Should both design systems share a single set of recipe CSS files (all styling via `--ds-*` variables), or should each have its own recipe files? Shared is DRYer and enforces the abstraction; separate allows per-system structural differences (e.g. a Zinc dialog might have a different layout than an Oak dialog).
 
-4. **Icon delivery:** Integrate with the cloudinary-icon-ingest-poc build-time pipeline, or continue with Cloudinary runtime delivery?
+4. **Icon delivery:** Integrate with the build-time icon pipeline of a Practice instance, or continue with Cloudinary runtime delivery?
 
 ### Component design
 

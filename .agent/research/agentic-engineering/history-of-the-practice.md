@@ -5,106 +5,8 @@ self-propagating system. This document covers the pre-Practice origins,
 the formation period, and the ongoing evolution. Updated as the Practice
 evolves.
 
-**Sources**: Git history of `oak-open-curriculum-ecosystem` (OOCE) and
-`VoxQuant`, Practice Core CHANGELOG, and `provenance.yml`.
-
----
-
-## Era 0: Pre-Practice — Windsurf Rules and Cognitive Frameworks (Apr-Jul 2025)
-
-The Practice did not begin with a grand design. It began with frustration.
-
-### VoxQuant: The First Agent-Assisted Codebase (Apr 2025)
-
-VoxQuant (originally a Reddit financial data scraper, later an agent
-collaboration research platform) was the first codebase where Jim worked
-seriously with AI coding agents. The earliest commits tell the story of
-a developer learning what agents need:
-
-- **2025-04-26**: `.windsurfrules` — the first attempt at giving an agent
-  context. A single file of rules for Windsurf (Codeium's IDE). This was
-  the "CLAUDE.md equivalent" of the era.
-- **2025-04-30**: A full day spent iterating on rules formats — "first go
-  at new rules", "combined rules — far too big", "condensed rules",
-  "reset to a blank slate." The character limit of `.windsurfrules` forced
-  compression. The insight: agent rules need to be concise but complete.
-- **2025-05-24**: `CLAUDE.md` created — "provide an entry point for Claude
-  code." The first Claude Code integration alongside Windsurf.
-
-### VoxQuant: The Cognitive Framework Period (Jun-Aug 2025)
-
-VoxQuant became a laboratory for agent infrastructure experiments:
-
-- **2025-06-08**: "define cognitive framework" — the first structured
-  attempt at agent metacognition. Not yet the Practice, but the seeds:
-  explicit reflection, structured decision-making, quality consciousness.
-- **2025-06-19**: "EVOLVING the cognitive framework, significant changes"
-  — the framework was not static. It grew through use.
-- **2025-06-20**: "consciousness conductors" — an experiment in agent
-  behavioural architecture (attention, feedback mechanisms, reflection).
-
-### VoxQuant: Strange Attractor and Rainbow Connection (Jun-Jul 2025)
-
-Two algorithms emerged that were early explorations of cross-session
-continuity and learning — concepts later refined in the Practice's
-learning loop:
-
-- **Strange Attractor** (2025-06-22 to 2025-07-24): A "consciousness
-  algorithm" that recursively synthesises insights from a codebase. It
-  reads files in batches, extracts insights, synthesises meta-level
-  understanding, then synthesises meta-meta understanding. The output
-  flows to `.agent/meta-synthesis/`. Named after the mathematical
-  concept: it pulls scattered insights toward a coherent centre without
-  reaching a final destination — understanding deepens infinitely. This
-  is the ancestor of the distillation process in the Practice's learning
-  loop: raw observations → patterns → settled understanding.
-- **Rainbow Connection** (2025-06-20 to 2025-07-23): Maps horizontal
-  relationships across files — concept deduplication, relationship
-  discovery, and connection graphs. Where Strange Attractor extracts
-  vertical depth through recursive synthesis, Rainbow Connection finds
-  lateral connections. Together they created "stereoscopic consciousness
-  — seeing with depth." This is the ancestor of the pattern extraction
-  process: recognising that the same insight applies across different
-  contexts.
-
-Both algorithms used `.agent/` directories for their output — patterns,
-insights, experience reflections, knowledge graphs, and deep memory.
-The `.agent/` directory structure that later became standard Practice
-infrastructure was first developed here to store the outputs of these
-algorithms.
-
-Key insight from this period: the "Learning Axiom" — that a system can
-develop understanding through structured recursive reflection. This
-would become the Practice's learning loop: capture → distil → graduate
-→ enforce.
-
-### VoxQuant: The Foundation Period (Aug 2025)
-
-- **2025-07-02**: "cognitive-process-algorithms" extracted into its own
-  workspace — the cognitive framework became a first-class concern.
-- **2025-08-05 to 2025-08-15**: The "Foundation" period. A concept called
-  "Foundation compliance" emerged — zero type assertions, pure function
-  architecture, I/O boundary isolation. These became ADRs (001-004) in
-  VoxQuant. The principle of "no type assertions" that later became
-  absolute in the Practice was first articulated here as "Foundation
-  principles."
-
-### VoxQuant: Agent Collaboration (2026-02-14 onward)
-
-After a gap (Aug 2025 to Feb 2026), VoxQuant pivoted to agent
-collaboration research:
-
-- **2026-02-14**: "provider-agnostic agent collaboration substrate" —
-  multiple Claude instances collaborating via MCP, tmux, and Slack.
-- **2026-02-15 to 2026-02-18**: Session tracking, orchestration specs,
-  cognitive process documentation. The `.agent/` directory grew to
-  include plans, sessions, experience records, deep memory, and meta
-  directories — a parallel evolution to what was happening in OOCE,
-  but with a different structure.
-
-VoxQuant never adopted the Practice Core formally. It developed its own
-agent infrastructure organically. The Practice Core evolved elsewhere and
-may yet be integrated back.
+**Sources**: Git history of `oak-open-curriculum-ecosystem` (OOCE),
+Practice Core CHANGELOG, and `provenance.yml`.
 
 ---
 
@@ -154,9 +56,8 @@ Key milestones:
 The Practice Core was created simultaneously in two repos on the same
 day:
 
-- `cloudinary-icon-ingest-poc` — a short-lived proof-of-concept for
-  SVG icon ingestion. Small, disposable, and therefore safe to
-  experiment with.
+- a Practice instance — a short-lived proof-of-concept. Small,
+  disposable, and therefore safe to experiment with.
 - `oak-open-curriculum-ecosystem` — the production codebase.
 
 The initial package: 5 files. Three blueprints (the "plasmid trinity"):
@@ -169,15 +70,14 @@ gene transfer between organisms. The Practice was designed from the start
 to travel between repos and evolve through use, not through central
 decree.
 
-### First Round-Trip: another Practice repo (2026-03-05 to 2026-03-09)
+### First Round-Trip (2026-03-05 to 2026-03-09)
 
-The Practice's first real test: another Practice repo, a single-developer,
-editorial-voice project — completely different from the production SDK
-ecosystem.
+The Practice's first real test: a round-trip through a Practice instance
+completely different from the production SDK ecosystem.
 
 The round-trip proved the Practice could adapt:
 
-- That round-trip added value traceability to the planning model.
+- It added value traceability to the planning model.
 - It introduced the Codex reviewer-sub-agent pattern.
 - It added the CHANGELOG as the 6th Core file.
 - The Practice returned to OOCE enriched, not diluted.
@@ -207,14 +107,13 @@ local doctrine. This proved the "survey local norms before hydrating"
 principle and confirmed that `principles.md` was the right name for the
 foundational document.
 
-### Third Round-Trip: pine-scripts and algo-experiments (2026-03-17 to 2026-03-23)
+### Third Round-Trip: two Practice instances (2026-03-17 to 2026-03-23)
 
-The most productive exchange period. `pine-scripts` (Pine Script trading
-strategies) and `algo-experiments` (Python trading research) were
-different ecosystems — Python, not TypeScript. The Practice had to prove
-it was truly ecosystem-agnostic.
+The most productive exchange period. Two Practice instances in different
+ecosystems — Python and Pine Script, not TypeScript. The Practice had to
+prove it was truly ecosystem-agnostic.
 
-**pine-scripts** (2026-03-17):
+**The first** (2026-03-17):
 
 - Built the three-layer sub-agent composition model (components >
   templates > wrappers).
@@ -222,7 +121,7 @@ it was truly ecosystem-agnostic.
 - Assessed itself at Practice Maturity Level 3 (Self-Correcting).
 - Wrote back 4 documents to the source ecosystem.
 
-**algo-experiments** (2026-03-19 to 2026-03-23):
+**The second** (2026-03-19 to 2026-03-23):
 
 - 8 evolution rounds in a single day (2026-03-23).
 - Promoted "strict and complete, everywhere, all the time" as explicit
@@ -250,7 +149,7 @@ each iteration driven by real implementation needs.
 
 ### Transmissibility (2026-04-03)
 
-The incoming Practice Context from `agent-collaboration` exposed concrete
+An incoming Practice Context from a Practice instance exposed concrete
 hydration failure modes: hook activation without canonical source,
 continuity workflows pointing at absent surfaces, memory layer claimed
 before installation. The response was the 8th Core file:
@@ -285,46 +184,14 @@ evolution session:
 | Files | Date | Trigger |
 |-------|------|---------|
 | 5 | 2026-02-26 | Origin: trinity + two entry points |
-| 6 | 2026-03-06 | another Practice repo: CHANGELOG for exchange provenance |
-| 7 | 2026-03-23 | algo-experiments: provenance.yml extracted from frontmatter |
+| 6 | 2026-03-06 | a Practice instance: CHANGELOG for exchange provenance |
+| 7 | 2026-03-23 | a Practice instance: provenance.yml extracted from frontmatter |
 | 8 | 2026-04-03 | oak: practice-verification.md split from bootstrap |
-
-## The Repo Network
-
-Repos that have hosted the Practice Core, in order of first contact:
-
-| Repo | First Contact | Character |
-|------|--------------|-----------|
-| cloudinary-icon-ingest-poc | 2026-02-26 | Short-lived POC (co-origin) |
-| oak-open-curriculum-ecosystem | 2026-02-26 | Production SDK ecosystem (co-origin, primary development) |
-| another Practice repo | 2026-03-05 | First round-trip |
-| castr | 2026-03-09 | IR schema transformation (mature integration) |
-| pine-scripts | 2026-03-17 | Trading strategy research (Python, Pine Script) |
-| algo-experiments | 2026-03-19 | Trading research platform (Python, rapid evolution) |
-| agent-collaboration (VoxQuant) | 2026-04-03 | Agent collaboration research (incoming contributor) |
 
 ## The Pre-Practice Lineage
 
 The Practice did not appear from nothing. Its intellectual ancestors:
 
-- **VoxQuant `.windsurfrules`** (2025-04-26): The first attempt at
-  structured agent guidance. The constraint of a character-limited rules
-  file forced the discipline of concise, complete rules.
-- **VoxQuant cognitive framework** (2025-06-08): Structured agent
-  metacognition. The Practice's emphasis on reflection and self-awareness
-  descends from this.
-- **VoxQuant Strange Attractor** (2025-06-22): Recursive synthesis of
-  insights from a codebase — the ancestor of the distillation process
-  in the Practice's learning loop. Raw observations → patterns → settled
-  understanding, deepening with each pass.
-- **VoxQuant Rainbow Connection** (2025-06-20): Horizontal relationship
-  mapping across files — the ancestor of pattern extraction. Finding
-  the same insight in different contexts. Together with Strange Attractor,
-  these algorithms pioneered the `.agent/` directory structure and the
-  concept of structured cross-session knowledge accumulation.
-- **VoxQuant Foundation principles** (2025-08-05): Zero type assertions,
-  pure functions, I/O boundary isolation. The Practice's absolute
-  prohibition on type assertions was first articulated here.
 - **OOCE AGENT.md** (2025-07-28): The first day of OOCE included
   agent infrastructure. The Practice inherited the idea that agent
   guidance is infrastructure, not documentation.

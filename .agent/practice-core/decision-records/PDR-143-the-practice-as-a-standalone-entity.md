@@ -255,8 +255,8 @@ committed. Corrections made in the reflection and the reviews: the route for cod
 owner's choice in PDR-142, not an open question; the scopes are the owner's axis, not a seat's
 layers; the first draft sized every lane against the extraction, which the owner's
 ratified word in PDR-142 forbids, and the clause is gone; the first draft moved distillation to
-the entity, against PDR-119 and this record's own §1. Numbering allotted from the lineage, whose
-set ended at PDR-142.
+the entity, against PDR-119 and this record's own §1. Numbering allotted from OCE, whose set
+ended at PDR-142.
 
 ## Amendment Log
 
@@ -296,8 +296,7 @@ configuration, the Practice directory, the tooling, the records) and derived the
 reading; on 2026-10-04 the owner added the family layer ("between the general Practice and a
 contextual instance in a repo, there is the repo tooling family, e.g. Typescript, Python, Rust,
 each family has conventions, for instance I would expect all Typescript family repos to have the
-same package.json scripts, at least for Practice operations, which includes all quality gates")
-and a Python-family instance confirmed it.
+same package.json scripts, at least for Practice operations, which includes all quality gates").
 
 **Decision.** The definition in §Decision is the owner's, ratified 2026-10-04 by card answer
 ("Ratify as canonical"); the status reads Accepted. The seven scopes of §1 stand, read as the five

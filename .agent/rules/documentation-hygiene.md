@@ -73,11 +73,7 @@ incoming-capture note) and the adaptation note, and the text speaks of the
 Practice in general, "a given Practice repo", "in a Practice repo". It
 refers to no particular Practice repo by name, label or code; a passage
 about one particular instance is restated as a truth of the Practice in
-general, or it is deleted. On 2026-09-27 the owner
-ruled, relayed by the Director on OCE pull request 250, that one such
-project's own name stays out of the repository for now and that it is
-called Student Support Experiments until the owner says otherwise (one
-instance).
+general, or it is deleted.
 
 The motivation is twofold: (a) reproducibility — a future reader
 should be able to consult the upstream when a local restatement

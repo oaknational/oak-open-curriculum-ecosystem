@@ -9,8 +9,7 @@ for today. This is a **retirement record**, not a request to restart a team seat
 - App session: `1e8a53c2-196d-4ca2-9469-8f8ca586cb6d`.
 - Practice name/prefix: Whippoorwill holds Frost / `1e8a53`.
 - Collaboration routing UUID: `ee299b8b-04df-5e66-b1c6-c3412d917f42`.
-- Role: sparingly used, cross-model Cricket for Zephyr guards Leeward and Brazier
-  spins Temper. No Director authority, implementation lane or commit authority.
+- Role: sparingly used, cross-model Cricket for Zephyr guards Leeward. No Director authority, implementation lane or commit authority.
 - Owner separately authorised executable setup, a session-local waiter, and
   repository capture of its methods. Those permissions did not authorise general
   Practice changes or repository commits.
@@ -31,7 +30,7 @@ coordination branch of draft pull request 175, so neither is local or uncommitte
 ## Landed outcome and safety evidence
 
 The requested second-opinion seat was established and used once. Its adversarial
-verdict found three framing defects in the shared Practice definition and plan.
+verdict found three framing defects in the Practice definition and plan.
 Zephyr's content-bearing acknowledgement
 `55cff954-2e5d-49fe-aec5-d5003e02c3d4` says all three were accepted and the text changed.
 The methods report preserves the verdict verbatim; this is peer-reported disposition,
@@ -57,7 +56,7 @@ There is consequently no upstream ahead/behind count to quote. Do not turn the
 absence of that count into "all work pushed": the live PR-head comparison proves
 the report landing only.
 
-At this check, peer-staged work remained in the exchange ARC, napkin, repo continuity,
+At this check, peer-staged work remained in an ARC channel, the napkin, repo continuity,
 review-cost ledger, context-loop report, and Zephyr's formation letter. None was
 staged, unstaged or altered by this seat. This handoff is a local coordination
 record; the new formation letter is not committed by this seat. Route it to the

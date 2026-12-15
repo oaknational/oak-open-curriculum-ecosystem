@@ -7,10 +7,7 @@ proof-typed todo extension to V0, the six-kind proof taxonomy mapped to oak
 probes, the versioned status-mapping table, the attested-count quality
 signal, and the team-state join. Everything else is an interface.
 
-Grounding read first-hand this session: one Practice repo's synthesis + kit
-(the plan-estate refounding synthesis of 2026-07-06 in `.agent/practice-core/incoming/`),
-the ARC channel invariants I1–I12 and Q1–Q5 answers
-(`.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`),
+Grounding read first-hand this session: the ARC channel invariants I1–I12,
 oak's durable doctrine copy §2/§4
 (`.agent/reference/practice-exchange-knowledge.md`), the V0 schema
 (`.agent/plans/product-development-governance/plan-node-schema.v0.md`), the
@@ -39,11 +36,11 @@ two divergence directions, mutation-probed) behind two thin adapters:
 - **audit adapter** (disposable, retired with the old estate): reads the
   frozen old-estate inventory (F1's scripted extraction output) plus the
   versioned status-mapping table (§4) and feeds the same engine — this makes
-  the r2-equivalent two-verdict audit a *recomputation*, not a bespoke
+  the two-verdict audit a *recomputation*, not a bespoke
   manual pass.
 
-**Warrant.** Kit item 9 names tool-first "the single largest structural
-saving available to a second runner": the state audit becomes a
+**Warrant.** Tool-first is the single largest structural saving: the state
+audit becomes a
 recomputation, the ratification walk consumes tool output, and the estate is
 born gated instead of born audited. The claim survives serious evaluation at
 oak scale, with one correction. The objection is real: the old estate is not
@@ -55,10 +52,10 @@ the expensive, permanent parts (probe executors for the six proof kinds, the
 two-direction comparator, the verdict schema, the mutation-probe harness)
 are shared and survive; only the audit adapter is disposable, and it is thin
 (mapping-table application is O(n) string lookup over F1's inventory).
-Second warrant, independent of one Practice repo's run: at 618 files / ~750 census todos,
+Second warrant: at 618 files / ~750 census todos,
 a hand-run or LLM-run two-verdict audit is exactly the deterministic work
-PDR-122 and ARC I1/I3 say must be scripted — "at 618 files this is not an
-optimisation, it is feasibility" (Kiln Q1.1). Third: oak already has the
+PDR-122 and ARC I1/I3 say must be scripted — at 618 files this is not an
+optimisation, it is feasibility. Third: oak already has the
 pattern — `validate-patterns-index.ts` derives truth from files and compares
 against the committed record; this tool is the same regenerate-and-compare
 shape with probes instead of rendering.
@@ -67,7 +64,7 @@ shape with probes instead of rendering.
 cannot produce an engine that goes green on a 10-plan fixture estate AND
 goes red on every mutation in the mutation set (§3.5), fall back to F1-style
 one-off audit scripts for the refounding and defer the permanent tool to a
-post-refounding lane — recording the kit-item-9 saving as forfeited, with
+post-refounding lane — recording the tool-first saving as forfeited, with
 this decision as the tombstone-free record of why.
 
 ### D2 — Proof-typed todos land as an additive V0.1 extension, owner-gated
@@ -75,7 +72,7 @@ this decision as the tombstone-free record of why.
 **Decision.** Extend the V0 todo shape additively:
 `{ id, content, status }` → `{ id, content, status, proof?, spec_ref? }`.
 `proof` is a discriminated union over the closed six-kind taxonomy (§3.2).
-`spec_ref` is the frozen-spec binding clause (kit item 2) as a field: a
+`spec_ref` is the frozen-spec binding clause as a field: a
 stable anchor into the frozen original that remains the authoritative detail
 contract. Both fields are **optional in the schema** (existing V0 plans stay
 valid — strictly additive) and **required by protocol rule for every todo
@@ -92,8 +89,7 @@ discipline is demonstrably insufficient and recomputation is the cure; oak's
 own memory-drain finding one layer down). Without a proof field the gate
 adapter has nothing to recompute and the refounded corpus is born exactly as
 auditable-by-prose as the old one. `spec_ref` at authoring is the
-33-weakens cure applied from draft one (kit item 2; Kiln Q1.3 — it also
-narrows every F3 challenge brief from "is all detail conserved" to "does the
+detail-loss cure applied from draft one (it also narrows every F3 challenge brief from "is all detail conserved" to "does the
 named home + binding clause reach this content"). Optionality preserves
 additivity (no big-bang migration of existing V0 plans); the
 required-at-authoring protocol rule prevents the option from becoming a
@@ -102,7 +98,7 @@ loophole in the new corpus.
 **Falsifier.** If the owner declines OG-1, the refounding still runs: proofs
 live only as a column in F1's conservation ledger, the audit adapter still
 probes the old estate, but the gate adapter is not wired and the corpus is
-born un-gated. That outcome forfeits the kit-item-9 saving for all future
+born un-gated. That outcome forfeits the tool-first saving for all future
 state audits — the sign-off packet quantifies this so the decision is made
 with the cost visible.
 
@@ -121,7 +117,7 @@ durable copy (§2 table); a closed enum is what makes the forcing function
 bite — a criterion that resists proof-typing is thereby exposed as
 under-specified: sharpen it or mark it `attested`; silence is forbidden.
 Registry-backing for executable kinds is oak doctrine (no free-text axes)
-plus one Practice repo's worker lesson that a shell is a universal capability:
+plus the worker lesson that a shell is a universal capability:
 letting plan frontmatter smuggle arbitrary commands into a tool that CI runs
 is an injection surface and an audit hole.
 
@@ -133,16 +129,16 @@ shapes; reopen the enum additively at an owner gate rather than squeezing.
 
 **Decision.** V0 §3.5's migration map is promoted from prose to a
 machine-applied, versioned table (§4). Judgement is placed at the table,
-once, owner-ratified; zero judgement per item (Kiln Q4 move 2). Any status
+once, owner-ratified; zero judgement per item. Any status
 value the table does not map is classified `UNMAPPED` — a named residue
 class routed to F3 adjudication with its `file:line` occurrences — never
 squeezed into the nearest type.
 
-**Warrant.** Kiln Q4 verbatim: "Make the vocabulary mapping a declared,
-versioned TABLE … Unmappable values are a NAMED residue class routed to
-adjudication — never squeezed into the nearest type." The collapse is
+**Warrant.** A declared, versioned table makes the vocabulary mapping
+judgement placed once; unmappable values are a named residue class routed to
+adjudication, never squeezed into the nearest type. The collapse is
 already specified in V0 §3.5 (owner-signed values), so v1 of the table is a
-transcription plus completion, not new design — which de-risks the Q4
+transcription plus completion, not new design — which de-risks the
 typing concern.
 
 **Falsifier.** If applying table v1 to the full frozen inventory yields
@@ -162,9 +158,8 @@ input. The owner ratification walk (F4) consumes it as a quality read-out.
 
 **Warrant.** The Goodhart guard is explicit doctrine: proofs check landing,
 reviews check worth; the recompute layer must never be asked to certify
-quality (`practice-exchange-knowledge.md` §2). Kiln Q4 move 3 names the
-attested count "the honest quality signal, driven down by sharpening … never
-by silent conversion". Oak's knowledge-preservation-over-fitness rule says
+quality (`practice-exchange-knowledge.md` §2). The attested count is the honest
+quality signal, driven down by sharpening, never by silent conversion. Oak's knowledge-preservation-over-fitness rule says
 the same thing one layer up: fitness routes work, never gates it.
 
 **Falsifier.** If in practice the count is ever wired as a threshold and
@@ -276,7 +271,7 @@ export const Proof = z.discriminatedUnion("kind", [
 
 export const StateClaim = z.object({
   source: RepoRelPath,             // the plan file (or frozen inventory line ref in audit mode)
-  todo_id: z.string(),             // stable id — all citations by id, never line number (kit item 6)
+  todo_id: z.string(),             // stable id — all citations by id, never line number
   recorded: z.enum(["pending", "completed"]),
   proof: Proof.optional(),         // absent in audit mode when only status mapped; absent = attested-shaped
   spec_ref: z.string().optional(), // frozen-spec binding anchor (stable heading/id in the frozen copy)
@@ -293,7 +288,7 @@ transformation.
 | --- | --- | --- | --- |
 | `artifact` | path exists (plus optional `anchor`: a named heading/`id` present in the file) | `path: docs/architecture/architectural-decisions/200-intent-as-a-living-idea-graph.md`; `path: agent-tools/src/plan-state/engine.ts`; `path: .agent/reference/practice-exchange-knowledge.md, anchor: "## 2."` | cheap (ms) |
 | `gate` | the named registry gate's command exits 0 | `gate: repo-validators-check` (→ `pnpm repo-validators:check`); `gate: agent-tools-test` (→ `pnpm --filter @oaknational/agent-tools test`); `gate: markdownlint-root`; `gate: full-check` (→ `pnpm check`, runtime class `slow`, discouraged — prefer the narrowest green) | slow (`--full` only; deduped per run) |
-| `probe` | registry template + params runs; ALL survivors must be in the declared `survivors` set — never "returns nothing" (kit item 4) | template `no-matches-outside-exceptions` with `params: { pattern: "status:", scope: ".agent/plans" }`, `survivors: [<the sanctioned files>]`; template `frontmatter-field-absent` (`isProject` gone from live plans) | cheap–medium |
+| `probe` | registry template + params runs; ALL survivors must be in the declared `survivors` set — never "returns nothing" | template `no-matches-outside-exceptions` with `params: { pattern: "status:", scope: ".agent/plans" }`, `survivors: [<the sanctioned files>]`; template `frontmatter-field-absent` (`isProject` gone from live plans) | cheap–medium |
 | `git-fact` | querying git (local-first) or gh (network-backed, cached) | `merged-to-main` + commit ref via `git merge-base --is-ancestor`; `tag-exists` via `git rev-parse --verify refs/tags/<tag>`; `pr-merged` + PR number via `gh pr view --json state,mergedAt`; `path-in-history` via `git log --oneline -- <path>` non-empty | cheap; `pr-merged` network |
 | `ratified` | the owner-decision **record** exists (record recomputes, never the decision) | `record: .agent/practice-core/decision-records/PDR-049-….md`; a design-record section by `anchor`; the OG-1 sign-off record itself | cheap |
 | `attested` | not recomputable; visible, counted, never silent | "owner confirmed the lane taxonomy reads correctly, 2026-07-XX"; "external partner acknowledged receipt (no repo artefact)" | free; counted (D5) |
@@ -322,7 +317,7 @@ and review for free — no parallel YAML to drift):
   grown additively as authoring demands, each addition reviewed.
 
 Instruction artefacts exclude themselves from their own probes by
-construction (kit item 4): the registry executor always excludes the plan
+construction: the registry executor always excludes the plan
 file declaring the proof, the registries, and the tool's own source from
 grep-class scopes.
 
@@ -339,8 +334,7 @@ Per `StateClaim`, the comparator produces one verdict:
 | any | `attested` | `ATTESTED` | pass, counted | pass, counted |
 | any | error | `UNPROBEABLE` | warn | **fail** (proof rot) |
 
-One Practice repo's measured asymmetry (7 pending-but-done, 0 done-but-pending)
-predicts oak's audit-mode findings will concentrate in `PENDING_BUT_GREEN`;
+The prediction: oak's audit-mode findings concentrate in `PENDING_BUT_GREEN`;
 the audit report groups by verdict so that prediction is itself checkable.
 No auto-flip: `--fix` may flip `pending → completed` ONLY with the probe
 transcript embedded in the change (mirroring `validate-patterns-index
@@ -426,8 +420,8 @@ sequencing explicitly in OG-1).
   values, transcribed from V0 §3.5 and completed against F1's full census)
   and todo-level status variants F1's extraction surfaces verbatim.
 - **Residue**: any value not matched exactly (after nothing more than
-  whitespace trimming — no fuzzy matching, no case-folding: Kiln Q2 records
-  case-folding as a real mis-designed-probe bug class) is emitted as
+  whitespace trimming — no fuzzy matching, no case-folding: case-folding is a
+  real mis-designed-probe bug class) is emitted as
   `{ value, occurrences: [{file, line}...], class: "UNMAPPED" }` into the
   F3 adjudication queue. Adjudicated values come back as table v2 rows
   (additive), owner-ratified, and the affected batch re-runs under v2.
@@ -435,7 +429,7 @@ sequencing explicitly in OG-1).
   v1 + deltas); every audit output records the version applied; a
   stable-point artefact produced under v1 is never silently reinterpreted
   under v2 — re-running is explicit and cheap (the run is deterministic).
-- **Never normalise at extraction** (Kiln Q4 move 1): the table is applied
+- **Never normalise at extraction**: the table is applied
   by the audit adapter AFTER F1's workers/scripts have carried values
   verbatim into the inventory. The inventory conserves lines; the table
   conserves the interpretation as a separate, versioned, ratified layer.
@@ -558,12 +552,12 @@ batched mid-flight rulings; they are not separate F5 gates.
 
 ## 10. Rejected alternatives
 
-- **Build the tool after the refounding** (one Practice repo's actual order) —
-  rejected: kit item 9 names tool-first the largest structural saving; at
-  ~37× one Practice repo's line count, an un-tooled two-verdict audit is
+- **Build the tool after the refounding** —
+  rejected: tool-first is the largest structural saving; at oak's line
+  count, an un-tooled two-verdict audit is
   infeasible as diligence and expensive as LLM work that I1 forbids anyway.
 - **Build only against V0.1 (no audit adapter)** — rejected: leaves the
-  old-estate audit bespoke, forfeiting the r2-equivalent-as-recomputation
+  old-estate audit bespoke, forfeiting the audit-as-recomputation
   saving; the adapter is thin because the mapping table carries the
   judgement.
 - **Free-text shell in `gate`/`probe` proofs** — rejected: violates the
@@ -577,11 +571,11 @@ batched mid-flight rulings; they are not separate F5 gates.
   recorded state is a cache, never truth; minting a second committed cache
   reintroduces the drift the tool exists to kill. Only frozen stable-point
   artefacts are committed.
-- **Squeezing unmappable status values to the nearest type** — rejected
-  verbatim per Kiln Q4; the residue class + adjudication route is the
+- **Squeezing unmappable status values to the nearest type** — rejected:
+  the residue class + adjudication route is the
   design.
-- **Fuzzy/case-folded status matching** — rejected: Kiln Q2 records
-  case-folding as a real probe-mis-design bug; exact match + residue is
+- **Fuzzy/case-folded status matching** — rejected: case-folding is
+  a real probe-mis-design bug; exact match + residue is
   cheaper and honest.
 - **Blocking the refounding on the exact team-state join** — rejected: the
   join needs a live-substrate schema change mid-arc; the refounding needs
@@ -594,8 +588,7 @@ batched mid-flight rulings; they are not separate F5 gates.
 ## 11. Cost model sketch
 
 Grounded in: patterns-index validator ≈ 250 LOC incl. helpers/tests
-(precedent unit); one Practice repo's priors (their ~1.3M subagent tokens were
-verification waves the scripted design eliminates); oak census (335 plan
+(precedent unit); oak census (335 plan
 files, ~750 todos).
 
 - **Build (one-off)**: engine + 6 probe executors + 2 adapters + registries +
@@ -613,7 +606,7 @@ files, ~750 todos).
   declaration). Zero LLM tokens.
 - **Audit-mode run**: mapping application is O(n) lookup over F1's
   inventory (165k source lines → the work-bearing subset); probing as
-  above; **zero LLM tokens** — the entire r2-equivalent state audit costs
+  above; **zero LLM tokens** — the entire two-verdict state audit costs
   minutes of compute. Divergence adjudication (F3) is where tokens go, and
   its volume is the audit's finding count, not the estate size.
 - **Mutation selftest**: seconds; runs in CI on every change to the module.

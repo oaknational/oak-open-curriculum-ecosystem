@@ -1,7 +1,7 @@
 # Plan Lifecycle: Four-Stage Model
 
 > **Origin**: oak-mcp-ecosystem, 2026-03-19
-> **Source evidence**: pine-scripts integration
+> **Source evidence**: a Practice instance's integration
 > **Status**: Research note — oak uses a richer 5-state model
 > (`active`/`paused`/`archived`/`research`/`future`). This file documents
 > the minimal four-stage alternative for downstream repos at POC or

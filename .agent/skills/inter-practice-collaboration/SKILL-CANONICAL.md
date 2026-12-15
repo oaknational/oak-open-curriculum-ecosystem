@@ -1,7 +1,7 @@
 ---
 name: inter-practice-collaboration
 classification: active
-description: "Join another Practice estate and exchange with it safely: the join ceremony. Use when a session's worktree repo and coordination home differ, or before writing, registering or claiming in another Practice estate. Not for a read-only look."
+description: "Join a Practice estate other than your own and exchange with it safely: the join ceremony. Use when a session's worktree repo and coordination home differ, or before writing, registering or claiming in such an estate. Not for a read-only look."
 ---
 
 # Inter Practice Collaboration
@@ -11,7 +11,7 @@ description: "Join another Practice estate and exchange with it safely: the join
 
 ## Applicability
 
-Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in any other Practice estate's substrate; read-only estate looks are unceremonied, and a solo write into a QUIET Practice estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
+Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in the substrate of any Practice estate other than its own; read-only estate looks are unceremonied, and a solo write into a QUIET Practice estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
 
 **Governance**: the runnable enactment of
 [PDR-125](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
@@ -27,13 +27,13 @@ Any of:
 - the session's worktree repo and its coordination home resolve to
   DIFFERENT repos (explicit flag or `PRACTICE_COORDINATION_HOME`
   differing from the worktree's own root);
-- the session is about to write into any other Practice estate's
-  substrate (comms, claims, boxes, memory, plans — anything; an
+- the session is about to write into the substrate of a Practice estate
+  other than its own (comms, claims, boxes, memory, plans — anything; an
   exchange receipt is a write);
-- the session is about to register presence or claim work in
-  another Practice estate (coordination posture, guest seats, thread joins).
+- the session is about to register presence or claim work in such an
+  estate (coordination posture, guest seats, thread joins).
 
-Read-only looks at another Practice estate — mining, verification sweeps,
+Read-only looks at such an estate — mining, verification sweeps,
 estate-state checks that write and register nothing — do not fire
 this skill (owner ruling 2026-07-08: the protocols are for
 collaboration, an enhancement, never a blocker on reading files). The
@@ -42,13 +42,12 @@ ceremony fires before that first action.
 
 ## Where the rest is
 
-Three situations have their own file. When one applies, read its file in full before you act.
+Two situations have their own file. When one applies, read its file in full before you act.
 
 | Read | When |
 | --- | --- |
-| [`references/quiet-estate.md`](references/quiet-estate.md) | Before a solo write into another Practice estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
-| [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from another Practice repo, before amending a peer's joint text, and before opening or merging a pull request for text both estates carry |
-| [`references/worked-instances.md`](references/worked-instances.md) | When a Core record needs a cure in both estates, and before delivering a batch on the strength of a scripted anchor pass. Also when this skill's canonical file is edited: the adapter is regenerated |
+| [`references/quiet-estate.md`](references/quiet-estate.md) | Before a solo write into a Practice estate other than your own that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
+| [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from a donor estate, before amending a peer's joint text, before opening or merging a pull request for text both estates carry, and when a Core record needs a cure in both estates |
 
 ## The ceremony (ordered, each step gates the next)
 
@@ -61,16 +60,14 @@ Three situations have their own file. When one applies, read its file in full be
    freely — learn the asymmetry from the home's rules, never assume
    symmetry. A session's cwd is a COORDINATE, not a boundary: estate
    governance binds writes and merges to each estate's gates, while
-   authorship is unrestricted under this ceremony. The founding
-   violation: a join event that named the host's Practice-donor repo
-   directly, tripping the host's neutrality doctrine. A twin of a text
-   another Practice repo already carries starts from THAT repo's bytes: a
+   authorship is unrestricted under this ceremony. A twin of a text
+   one estate already carries starts from the carrying estate's bytes: a
    rename-mapped diff against its default branch comes before any write,
    shows which files differ only by host content, and shared text travels
    as bytes; a row re-authored in the seat's own words cost a settlement
    push and a review round to converge (2026-09-26). Before authoring a
-   NEW Core file (a pattern, a rule), list that repo for the same
-   name: a same-named file with different substance is a divergence only
+   NEW Core file (a pattern, a rule), list each estate of the exchange for
+   the same name: a same-named file with different substance is a divergence only
    `git apply --check` finds, and the cure is one merged file carrying
    both instances, the same bytes in both estates (2026-09-30). Before
    bringing to one estate what only the other holds, search the history of
@@ -83,7 +80,7 @@ Three situations have their own file. When one applies, read its file in full be
    for both estates is applied by one script in each estate's lane, committed on a
    local branch in each, and opened one estate at a time; the second copy carries
    the first review's cures as a second commit before it opens, and a cure to bytes
-   another Practice repo has already merged travels back as its own small slice (three
+   one estate has already merged travels back as its own small slice (three
    instances, 2026-10-01 to 02). The field note or register entry is the capture of an
    observation at the estate where it arose (one made in both estates is captured in
    both) and is never copied across as a capture; the knowledge it yields lands as the
@@ -106,9 +103,7 @@ Three situations have their own file. When one applies, read its file in full be
    therefore yields TWO display names (per-estate wordlists — a
    declared override may instead present one name everywhere); when relaying content across estates, sign
    BOTH identities in the body with the shared prefix, so each side's
-   readers can resolve the author (worked instance 2026-07-08: seed
-   55b041 rendered "Pelican calls Spray" in one Practice estate and
-   "Lacustrine Drifting Hull" in another).
+   readers can resolve the author.
 4. **Register on the home stream**: the first comms write declares the
    FULL identity block (the home identity contract, e.g. PDR-027) —
    the home identity name, the canonical `id` disambiguator (the
@@ -155,9 +150,12 @@ Three situations have their own file. When one applies, read its file in full be
    detector test: porting ports the authoring estate's lexical
    assumptions (quote style, path shapes), and the first run is the
    cheapest place to catch them — cure divergences in BOTH estates'
-   copies in the same window (worked instance 2026-07-07: a
-   conformance twin's usage-spec anchor assumed double-quoted CLI
-   help; this estate single-quotes).
+   copies in the same window.
+   **An anchor pass is not a reading**: a scripted pass shows each cited
+   anchor exists and nothing about whether a claim is right, so a batch
+   is read for its facts, framing and support before delivery (2026-09-25:
+   a pass found every anchor in 21 notes, and a verification read then
+   found 26 defects in 16 of them).
    **Every shared-machinery improvement carries a per-item twin
    disposition** recorded where the innovation lands (PDR-125
    clause 6): `twinned-in-window` (both estates in one window,
@@ -171,8 +169,7 @@ Three situations have their own file. When one applies, read its file in full be
    id in that commit's tree (`git rev-parse <merge>:<path>`; `git hash-object`
    hashes the working-tree file, which may have moved), so the receiving estate
    byte-checks a wholly joint file and diff-checks one where only pieces are
-   joint (the exchange seats' practice on three receipts, 2026-09-26; a
-   convention, not a ruling). A twin found divergent after such a receipt
+   joint (a convention, followed on three receipts, 2026-09-26). A twin found divergent after such a receipt
    is read first for a later change to either copy (a correction, or the
    receiver's own formatting, which PDR-125 lets a finished receipt
    survive), and only then for a check that was not run.

@@ -89,7 +89,7 @@ The dominant pattern is PDR↔ADR pairing (portable doctrine ↔ repo phenotype)
 - `operating-model-and-platforms/` also holds the workbench operating topology (planes, control loop, authority order), portability-is-not-symmetry, the external substrate studies (mattpocock/skills, ponytail, addyosmani — the last carries the "personas do not invoke personas" prose-enforced stratum constraint), and direction-of-travel reads naming worktree-isolated parallel agents and multi-agent architectures as ecosystem convergence points.
 - `conversations/missing-mechanisms-lack-of-wholes.md` — the executive-memory-is-a-sink finding: at the time of the conversation, no agent-side mechanism reached across memory planes to spot meta-patterns; the owner did. This is the founding finding behind the cure that followed — PDR-028's executive-memory feedback loop (the return path plus consolidation's cross-plane scan), operationalised by the `executive-memory-drift-capture` rule.
 - `standardising-skills.md` §10.4 — there is no mature cross-platform subagent specification; canonical skills refer to subagents abstractly, adapters bind concrete names.
-- `history-of-the-practice.md` — lineage: plasmid exchange, the VoxQuant ancestors, the growth of the reviewer roster, the three-layer sub-agent model.
+- `history-of-the-practice.md` — lineage: plasmid exchange, the growth of the reviewer roster, the three-layer sub-agent model.
 - Peripheral but relevant, at the `.agent/research/` top level rather than in this lane: `.agent/research/dora-2025-and-the-practice.comparison.md` (DORA's "swarming"/Continuous AI constructs vs the Practice's capture→distil→graduate→enforce loop), `.agent/research/statusline-inputs-research.md` (subagent status-line rows — fleet observability at the harness level), `.agent/research/complex-systems-dynamics/` (emergent stability in large heterogeneous networks — the only theoretical backdrop for fleet-scale stability), `.agent/research/2026-07-21-first-major-release-what-why-why-now.md` ("Practice sized for a large fleet is running at a fleet of one or two").
 
 ## 7. The run-evidence corpus — `.agent/reports/`
@@ -131,7 +131,7 @@ The dominant pattern is PDR↔ADR pairing (portable doctrine ↔ repo phenotype)
 - `comms-channels` — routes between three live delivery lanes (s2s SendMessage / ARC channel files / comms event stream) with the mirroring obligation: decision-bearing content lands in its durable home at occurrence. Reference table in `comms-channels/references/comms-landscape.md`.
 - `coordination-fold` and `cut-coordination-branch` — the daily converge-and-rotate ceremony for the shared coordination branch and the tool-minted branch naming.
 - `sif` — the Subagent Invocation Framework: vendor locus × interaction arity cell map, the instrument-vs-citizen line (an instrument never registers identity, opens claims, or emits comms in the interlocutor's name), six mandatory planks per instrument. Concrete instruments: `codex-helper` (cross-vendor one-shot), `the-codex-dialogues` (cross-vendor multi-turn, six-plank-conforming), `cognition/cricket` (same-vendor one-shot panel).
-- `inter-practice-collaboration` — the runnable eight-step join ceremony for foreign Practice estates.
+- `inter-practice-collaboration` — the runnable eight-step join ceremony for a session that writes in a given Practice repo.
 - `session-handoff`, `wrap`, `knowledge/knowledge-safety-sweep`, `knowledge/consolidate-docs`, `knowledge/curator-pass` — continuity and consolidation as team practice (curator-pass is the PDR-081 lane a team allocates at team-start).
 - `set-up-worktree-lane`, `pr-lifecycle`, `semantic-merge`, `complex-merge` — lane isolation, PR closeout, and concept-level merging of the memory/state files git line-merges corrupt.
 
@@ -169,7 +169,7 @@ The dominant pattern is PDR↔ADR pairing (portable doctrine ↔ repo phenotype)
 - `docs/explorations/2026-08-04-multi-account-max-lane-envelopes.md` — the multi-account fleet-capacity model: accounts as capacity envelopes per lane of work, the compliance invariant, the attention aggregation plane, window-aware scheduling for heavy fleet sweeps.
 - `docs/strategy/stream-agentic-framework.md` — the strategy home: the framework as both outward offering and inward transformation, with the amplifier ethic.
 - `docs/design/design-review/` — a live worked example of a blind expert-panel protocol outside the engineering estate.
-- [Minimal n=3 protocol from another Practice repo](./agentic-engineering/minimal-peer-comms-protocol-n3-2026-07-20.md) — a preserved example derived from this estate's doctrine, with an explicit scale rule: at a fourth concurrent agent, adopt the structured surfaces.
+- [Minimal n=3 peer comms protocol](./agentic-engineering/minimal-peer-comms-protocol-n3-2026-07-20.md) — a preserved example derived from this estate's doctrine, with an explicit scale rule: at a fourth concurrent agent, adopt the structured surfaces.
 
 ## 10. Cross-cutting themes (what the estate has concluded)
 

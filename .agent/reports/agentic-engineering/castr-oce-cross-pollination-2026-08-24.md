@@ -56,7 +56,7 @@ equality goal. This report and its castr companion are the first instalment.
 ## The comparison in brief
 
 Castr runs an autonomous implementation loop (the "proof-programme",
-ADR-051 in that repo): a platform cron Routine fires a fresh zero-context
+ADR-051 in castr): a platform cron Routine fires a fresh zero-context
 Claude cloud session every 8 hours against a standing brief and a
 machine-consumable queue, with front-loaded merge authority — merged PRs
 with nobody present. This estate's OIPL strand runs weekly Codex scans whose
@@ -99,8 +99,8 @@ the same contract.
    data mutation; bounds-not-cures for unbounded-reference findings; a
    two-round structural step-back where a blocking class is never carried
    forward) and its queued PR-comment tally instrument give the outage
-   retrospective's proposal 2 a ratified form from another Practice repo to graduate
-   against. _Warrant:_ four measured no-tally arcs across the two estates.
+   retrospective's proposal 2 a ratified form from castr to graduate
+   against. _Warrant:_ four measured no-tally arcs across castr and this estate.
    _Falsifier:_ tallies built and the step-back still not firing. _Route:_
    the pr-lifecycle amendment the retrospective already routes per the
    PDR-130 fast lane — castr's text is corroborating evidence, not new

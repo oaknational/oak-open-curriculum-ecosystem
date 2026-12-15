@@ -42,14 +42,11 @@ repositories. Calls with no repository target (a `users/...` endpoint, a
   each time.** The one standing grant: a read-only `git fetch` of the
   upstream remote for comparison (owner verbatim, 2026-09-08: "you have
   standing permission to fetch the upstream remote for the purposes of
-  read-only comparison"). Nothing else is standing. Amended for Oak's
-  GitHub on 2026-10-13 (owner verbatim: "You are always permitted read-only
-  access to Oak github, write access is forbidden for now, that will change
-  at a later date"): a read of any Oak GitHub surface needs no permission.
-  The owner lifted that amendment's write ban on 2026-11-02 (owner verbatim:
-  "Oak repos are now permitted again, as are other Oak systems, welcome back
-  me"), with writes made under Oak's bot identity. Both halves of the
-  2026-09-06 ruling are superseded there.
+  read-only comparison"). For Oak's GitHub, a read of any surface needs no
+  permission (owner verbatim, 2026-10-13: "You are always permitted read-only
+  access to Oak github"), and writes are permitted under Oak's bot identity
+  (owner verbatim, 2026-11-02: "Oak repos are now permitted again, as are
+  other Oak systems, welcome back me").
 - **Writes to the upstream's surfaces are forbidden until the owner lifts
   the ban for that upstream by word** (for Oak, lifted 2026-11-02): no pull
   request, comment, review, issue, label, tracker ticket or chat message on
