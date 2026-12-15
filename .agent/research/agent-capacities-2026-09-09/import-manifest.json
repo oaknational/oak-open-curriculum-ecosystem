@@ -14,14 +14,14 @@
     {
       "file": "report.md",
       "source_sha256": "49cbfb021ea01088b7d45cae3b6f9676afc7b7724fd8ef69dc2dbcf61d150f86",
-      "projection_sha256": "b62c6ccf773b23ea7af7b52c6183de25c52eddccc0f62b9668de117679892747",
+      "projection_sha256": "c9815f7d996571b27249d6a900feced33e41c0bf1b85cee8c993a41071f65327",
       "link_changes": [
         {
           "source_link": "evidence/private/impact-aligned-artificial-organisations-framework.md",
           "projection_link": "research-package.zip"
         }
       ],
-      "other_change": "Added repository-reading-copy notice; reformatted footnote definitions across two lines"
+      "other_change": "Added repository-reading-copy notice; reformatted footnote definitions across two lines; the original project source access inventory lists 23 sources, and the sentences on missing sources and on source recovery cite sources it lists"
     },
     {
       "file": "framework.md",
@@ -47,7 +47,7 @@
     {
       "file": "source-index.md",
       "source_sha256": "c14ac492e35711f83d64009ea03246dcf62211aa95a0c0d3243bc09c22bb7f0e",
-      "projection_sha256": "5958e41bb74dbd03ce7f553a1d87230f024105931a998623d7b71d38fa3a66b5",
+      "projection_sha256": "5afeed03c81b02238c0ed1511aa009348214d5e1ce9f967f9c629573a484b5ba",
       "link_changes": [
         {
           "source_link": "evidence-manifest.json",
@@ -62,7 +62,7 @@
           "projection_link": "research-package.zip"
         }
       ],
-      "other_change": "Added repository-reading-copy notice"
+      "other_change": "Added repository-reading-copy notice; the original project source access inventory lists 23 sources, and the sentences on missing sources and on source recovery cite sources it lists"
     }
   ]
 }

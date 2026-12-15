@@ -1,6 +1,6 @@
 # Source, uncertainty and continuation index
 
-Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer; the [exact source package](research-package.zip) preserves all original documents and evidence. Only this notice and local evidence links differ from the original; the report also uses multiline footnote definitions for repository Markdown compatibility.
+Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer; the [exact source package](research-package.zip) preserves all original documents and evidence. Beyond this notice and local evidence links, this copy's source access inventory lists 23 sources and its sentences on missing sources and source recovery cite sources it lists; the report also uses multiline footnote definitions for repository Markdown compatibility.
 
 Research package AC-2026-09-09, revision 1. Prepared 9 September 2026 for Jim Cresswell. This is a completed structured critical research review and prospective programme, with bounded source access; it is not a systematic or exhaustive literature review, a reproduced experiment, or evidence of operational success.
 

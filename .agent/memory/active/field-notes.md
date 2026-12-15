@@ -1841,3 +1841,15 @@ named; not checked on Fable.
 - **A removal brief starts from the owner's named terms, and from a few finished sample items read
   against the owner's intent before the fleet runs wide.** A fleet multiplies its brief's reading:
   a reading too broad at the brief became deletions in every list at once. One instance.
+
+### Skill use (from `skill-use report`, session 6710e6c9)
+
+- **`pr-lifecycle`, used by sub-agents and in shell: mattered.** The bot's merge command refused
+  1253 on one open review thread; the triage (a valid finding, cured in one commit) let it merge
+  on the next run.
+- **`checkpoint`, one use with its reference text not read:** the second checkpoint of the session
+  ran from the skill body without opening `references/session-handoff.md`. The work-safety and
+  fence steps ran; the handoff's class-by-class scan was not read for it.
+- **A skill the work wanted and the estate lacks:** a removal or rewording brief for a fleet,
+  carrying the owner's named terms, what stays, and a sample read before the fleet runs wide.
+  Candidate; one instance.

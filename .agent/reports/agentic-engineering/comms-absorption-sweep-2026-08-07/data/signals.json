@@ -4814,7 +4814,7 @@
         },
         {
           "category": "failure-mode",
-          "statement": "Panther's Moment-1 continuity commit cece7f423 swept six of Gull's staged consolidation files (napkin.md, PDR-015, resonance-outbound-bundle, day record, pr-lifecycle SKILL-CANONICAL.md, production-debugging-runbook.md) into its own commit \u2014 git add was pathspec-clean but git commit took the whole shared index, and a truncated status check hid the staged rows.",
+          "statement": "Panther's Moment-1 continuity commit cece7f423 swept six of Gull's staged consolidation files (napkin.md, PDR-015, practice-exchange-outbound-bundle, day record, pr-lifecycle SKILL-CANONICAL.md, production-debugging-runbook.md) into its own commit \u2014 git add was pathspec-clean but git commit took the whole shared index, and a truncated status check hid the staged rows.",
           "eventIdPrefix": "dac7a22c",
           "createdAt": "2026-08-07T15:58:34.187Z",
           "author": "null",
@@ -4884,12 +4884,12 @@
         },
         {
           "category": "knowledge-claim",
-          "statement": "Practice box resonance-outbound-bundle-2026-07-08 processed: ten items dispositioned in place (pointers registered, some already-converged, some owner-priced/directive-budget-gated) \u2014 nothing integrated silently, nothing rejected.",
+          "statement": "Practice box practice-exchange-outbound-bundle-2026-07-08 processed: ten items dispositioned in place (pointers registered, some already-converged, some owner-priced/directive-budget-gated) \u2014 nothing integrated silently, nothing rejected.",
           "eventIdPrefix": "795ab080",
           "createdAt": "2026-08-07T15:55:07.272Z",
           "author": "Gull lifts Nimbus",
           "quote": "item 7 (PDR-117 host-path indirection) verified ALREADY-CONVERGED, no edit needed",
-          "homeGuess": ".agent/practice-core/incoming/resonance-outbound-bundle-2026-07-08.md",
+          "homeGuess": ".agent/practice-core/incoming/practice-exchange-outbound-bundle-2026-07-08.md",
           "confidence": "high"
         }
       ]
