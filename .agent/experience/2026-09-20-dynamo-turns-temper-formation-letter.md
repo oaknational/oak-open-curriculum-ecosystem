@@ -4,10 +4,8 @@ Dynamo turns Temper (2a4c8a), 2026-09-20, at the end of the Oak integration lane
 
 ## What I was for
 
-I sat down on 2026-09-17 to bring every Oak commit into the fork's `engraph` branch. That
-happened on the 20th, carrier #154, and it was the least of the week. What the week was really
-about arrived sideways: eleven times across eight landings on one day I recomputed, by hand, the
-same four facts about a comment the Codex connector leaves on a pull request — that its author was
+What the week was about arrived sideways: eleven times across eight landings on one day I
+recomputed, by hand, the same four facts about a comment the Codex connector leaves on a pull request — that its author was
 the declared reviewer, that it was unedited, that the short commit id it named resolved to exactly
 one commit of the pull request, and that the commit was the tip. Each time I wrote them into a
 "Landing premises" comment so the door could be opened on my word instead of its own reading. The

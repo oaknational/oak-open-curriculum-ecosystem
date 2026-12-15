@@ -20,9 +20,7 @@ path (owner word 2026-08-24).
    the exact pnpm its `packageManager` pin selects (via Corepack shims that
    `PATH` resolves first, so every pnpm in a chain runs under corepack),
    git ≥ 2.45, `tini` (the subreaper the gates run under), and a
-   checksum-verified gitleaks
-   (version and sha value-synced with castr's supply-chain single source,
-   `.claude/hooks/_lib/gitleaks-pin.env`) — then runs `pnpm install` and
+   checksum-verified gitleaks — then runs `pnpm install` and
    delegates to the repo's own hook. The script itself pins no version a
    repo declares.
 2. **Per-repo session hook** — the common-ability contract. A Practice repo
@@ -122,8 +120,8 @@ Re-add an entry only when a setup-time card implicates a host.
 
   The Trusted preset is not sufficient: it 403s `ppa.launchpadcontent.net`,
   which breaks any `apt-get update` because the base image itself ships PPA
-  sources on that host (worked instance 2026-08-23: castr routine sessions
-  failed to start).
+  sources on that host (worked instance 2026-08-23: routine sessions failed
+  to start).
 
 - **Environment variables**: configuration that every Practice repo's
   sessions share lives here, in the environment, never in a repo.
@@ -209,7 +207,7 @@ Conditions that keep the policy honest:
   estate's never-rewrite doctrine; the rare session that must rebase runs
   the applicable `.husky` guard explicitly first.
 - Every push lands on a CI-gated PR; an un-PR'd branch push has no gate
-  (CI's push trigger covers only `main`/`engraph`), so cloud work stays on
+  (CI's push trigger covers only `main`), so cloud work stays on
   PR branches — and the gate condition is an **OPEN** PR: a branch whose PR
   has merged or closed (a stale worktree, a recreated merged branch) gets
   no `pull_request` run on push, so before pushing, confirm the branch's PR
@@ -369,13 +367,9 @@ under the fallback ruling above.
   shared prefix as a possible collision before reading it as tooling drift; the full session id
   in the commit trailers settles it.
 
-Two operating rulings pair with the list. **Cloud sessions set their own
+One operating ruling pairs with the list. **Cloud sessions set their own
 session name from the Practice identity** via the remote session-title
-tool (`<agent name> - <intent>`; owner ruling 2026-08-31). **One
-environment definition serves both estates**: castr's copy of this document
-is the definition of record for the shared script (owner ruling
-2026-08-25); at the time of writing this document still carries a parallel
-definition rather than a reference to that copy.
+tool (`<agent name> - <intent>`; owner ruling 2026-08-31).
 
 ## Fail-fast contract
 
@@ -399,8 +393,7 @@ git to a source with a modern key.
 - The image's `/opt/nodeXX/bin` precedes `/usr/local/bin` in `PATH`, so the
   toolchain install repoints those entries; nothing else can change a
   session's `PATH`.
-- Hard-coding a repo path broke castr sessions (the environment previously
-  assumed this repo); discovery-and-delegation replaced it.
+- The script hard-codes no repo path: it discovers the checkout and delegates to its hook.
 - The 2026-08-23/24 outage (every fresh session failing for ~24h): the
   discovery pipeline's `find /home /workspace` exits non-zero because the
   builder ships no `/workspace` — while still printing every match — and

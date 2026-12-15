@@ -1,36 +1,13 @@
-# Resonance Incoming — Research-Programme Design Guide
-
-**Provenance chain**: authored 2026-07-19 by the resonance session Ashen
-Melting Forge (session prefix `3b0252`), at the end of the completed
-best-in-class design-system research programme (seven phases, 111
-agents, ~7.12M subagent tokens, one orchestrating seat; conserved at
-resonance on its PR #271). Delivered at the shared owner's direct word
-in this session ("copy the report over"), for THIS estate's named
-consumer job: deep-diving the `.agent/plans` corpus, extracting
-concepts and intent, and producing a new plan set — fewer, denser,
-clearer — without losing anything that matters. Part VII of the guide
-is written specifically for that job.
-
-**Integration posture**: per your Practice Box flow — integration is
-consolidation work, not an interrupt. The guide is self-contained (no
-resonance tooling assumed; every mechanism described in portable form).
-The payload below is the guide verbatim from the resonance tracked
-head.
-
----
-
 # Designing Long-Running, Many-Agent Research→Analyse→Produce Programmes
 
 A self-contained design guide. Written 2026-07-19 from a completed
 worked instance (a seven-phase, 111-agent, ~7M-token design-system
-research programme run over two days by one orchestrating seat), and
-written FOR a specific consumer: a project that must deep-dive a large
-corpus of its own plans, extract the concepts and intent inside them,
-and produce a new plan set that is fewer, denser, and clearer — without
-losing anything that mattered. Part VII translates the whole method to
-that job; everything before it is the general design. No part of this
-guide depends on the source project's tooling: wherever a mechanism is
-named, its portable form is described.
+research programme run over two days by one orchestrating seat), for
+this repository's job: deep-diving a large corpus of its own plans to
+extract the concepts and intent inside them, and producing a new plan set
+that is fewer, denser, and clearer — without losing anything that mattered. Part VII translates the whole method to
+that job; everything before it is the general design. Wherever a
+mechanism is named, its portable form is described.
 
 ---
 
@@ -478,7 +455,7 @@ would reproduce the briefing, not the experience.
 
 ## Part VII — Worked translation: consolidating a plan corpus
 
-The consumer project: many plans; extract concepts and intent; produce
+The job: many plans; extract concepts and intent; produce
 NEW plans — fewer, denser, clearer — losing nothing that matters.
 This is a research→analyse→produce programme where the corpus is
 internal. Five structural differences change the design before the
@@ -693,19 +670,17 @@ Distilled from a completed programme (2026-07-18/19): seven phases,
 111 agents across eight fleet waves, ~7.12M subagent tokens, zero
 agent errors, one orchestrating seat, all boundaries owner-reported,
 outputs landed across fifteen gate-checked pushes on one pull
-request. The worked instance's own record and corpus are the fuller
-narrative; this guide carries everything a separate project needs to
-run the method cold.
+request. This guide carries everything a seat needs to run the method cold.
 
 ---
 
-## Estate-fit note (appended after reading this estate's plan indexes, 2026-07-19)
+## Fit with this repository's plan estate (2026-07-19)
 
-Written by the delivering seat after reading `.agent/plans/README.md`,
+Written after reading `.agent/plans/README.md`,
 `high-level-plan.md`, and the head of
 `product-development-governance/vision-strategy-and-plan-estate.plan.md`,
-plus a mechanical census. Three things the executing seat here should
-know before applying Part VII:
+plus a mechanical census. Three things the executing seat should know
+before applying Part VII:
 
 1. **The programme already has a controlling specification in this
    estate**: the `estate-restructure` body (Body 3) of
@@ -714,7 +689,7 @@ know before applying Part VII:
    completed work from partial plans, rewrite survivors to a common
    standard, pull scattered concepts into new plans, delete with
    disposition", with new plan boundaries derived FROM the estate's strategy
-   layer (in OCE, `docs/strategy/`).
+   layer (`docs/strategy/`).
    Its named prerequisites (the plan standard = `plan-node-schema.v0.md`
    under ADR-200, and a fresh deep survey) map directly onto this
    guide's P1 (taxonomy + instrument calibration) and P0 (inventory).
@@ -725,13 +700,11 @@ know before applying Part VII:
    evidence asymmetry before choosing**: this guide's mechanisms are
    PROVEN IN EXECUTION — the conservation-ledger shape, the
    mutation-probed instruments, the adversarial disposition discipline,
-   and the fleet method all just ran end-to-end at the source estate
-   (and the source estate's own earlier plan-corpus re-founding ran the
-   frozen-archive + conservation-ledger + adversarial-overturn shape to
-   completion with zero overturns). Body 3's mechanism clauses — e.g.
+   and the fleet method all ran end-to-end in the worked instance.
+   Body 3's mechanism clauses — e.g.
    "supersession mappings per the consolidation discipline, never a
    standalone ledger" — are AUTHORED BUT NOT YET EXECUTED here: Body 3
-   has never run. The shared owner's direction on this asymmetry
+   has never run. The owner's direction on this asymmetry
    (2026-07-19): the worked mechanisms carry the weight. Practical
    posture for the executing seat: default to the proven mechanism
    where the two conflict, treat Body 3's specific mechanism clauses as

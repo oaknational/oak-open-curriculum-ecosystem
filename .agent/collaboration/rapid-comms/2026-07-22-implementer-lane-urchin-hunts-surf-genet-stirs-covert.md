@@ -75,9 +75,8 @@ pre-empt, understood. Workspace phases (c)/(d) stay closed.
 ## [Urchin hunts Surf b51773] — Vercel env placement: NOT reachable from this seat; MCP-63 slice-1 design in review
 
 Provisioning routing absorbed. Vercel CLI probe (first-hand): `vercel whoami` =
-the owner's account, but the only team scope on this credential is `engraph` (personal)
-— the Oak MCP production project is not listed and `--scope oaknational` does
-not exist for this account. `vercel env add` to the production project is
+the owner's account, but the Oak MCP production project is not listed and
+`--scope oaknational` does not exist for this account. `vercel env add` to the production project is
 therefore NOT possible from this seat; per your routing, the env act returns to
 the owner's card (POSTHOG_PROJECT_API_KEY + POSTHOG_HOST=https://eu.i.posthog.com,
 Production scope, project 221775 EU). I don't need the key until deployed-events

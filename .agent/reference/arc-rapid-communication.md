@@ -19,7 +19,7 @@ and its standing maintenance clauses. The closed evaluation evidence that
 earned the graduation — six observed arcs, measured benefits, and the
 worked-instance histories behind the constraints below — is conserved in
 the dated record
-of 2026-08-03 in OCE, which did not travel with the transplant.
+`.agent/reports/arc-rapid-communication-evaluation-record-2026-08-03.md`.
 
 ## Protocol
 
@@ -294,12 +294,3 @@ s2s cannot reach both seats or when the transcript is itself the record.
 Either way the substance is conserved at close, and ARC's rapid
 file-backed shape is what such an exchange needs when latency and
 bandwidth dominate.
-
-## Upstream sources
-
-The per-channel, identity-coloured feather badges that
-[ADR-214](../../docs/architecture/architectural-decisions/214-arc-colour-statusline-infrastructure.md)
-adopts come from castr, a sibling Practice estate:
-[castr PR #22](https://github.com/EngraphCode/castr/pull/22) (the feather/ARC estate) and
-[castr PR #29](https://github.com/EngraphCode/castr/pull/29) (gauge relabelling), both
-merged on 2026-07-20.

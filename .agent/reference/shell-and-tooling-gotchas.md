@@ -68,7 +68,7 @@ tool retires them.
   Verify a resolved version with `pnpm why <pkg>` or the lockfile, never a
   store-directory listing.
 - **Branch-switch stale-dist brick** (2026-07-20): after switching a
-  checkout between branches whose `@engraph/result` dist differs,
+  checkout between branches whose `@oaknational/result` dist differs,
   `pnpm install`'s bootstrap fails on the stale dist and every filtered
   build recurses into the same failing install. Escape:
   `PRACTICE_SKIP_AGENT_TOOLS_BOOTSTRAP=1 pnpm install`, then the filtered
@@ -519,7 +519,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   `actions: write` and answers `Resource not accessible by integration`
   (2026-09-08 and 2026-09-09). The installation holds the permission (read as
   held on 2026-09-11; the merge-bot reference document cites two bot re-runs of
-  2026-09-12 in OCE) and a `workflow-dispatch` mint succeeds (2026-09-25), so
+  2026-09-12) and a `workflow-dispatch` mint succeeds (2026-09-25), so
   mint that scope for a re-run; the empty-commit re-trigger is retired.
 - **`apt` fetching Google's chrome-stable index returned "Hash Sum mismatch" at
   the Playwright install step** — three consecutive `browser-tests` reds in
@@ -571,9 +571,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   the port (a dev server, an earlier gate still running) fails the gate with a bind or connection
   error that reads like a test defect. Check the port is free (`lsof -nP -iTCP:3000 -sTCP:LISTEN`)
   before a push that runs the gate (the 2026-09-16 orchestration recipe, homed 2026-09-30).
-- **Claude Code's Edit tool refuses a file in a sibling repository as unread until the Read
-  tool has read it** (2026-09-30): a `cat` or `sed` through Bash counts as a read only for files
-  under the session's own repository. Read the sibling file with the Read tool first, or make
+- **Claude Code's Edit tool refuses a file outside the session's repository as unread until the
+  Read tool has read it** (2026-09-30): a `cat` or `sed` through Bash counts as a read only for
+  files under the session's own repository. Read that file with the Read tool first, or make
   the change with a scripted exact-match replace that asserts on its anchor.
 - **A regex over wrapped prose misses a phrase split across a line break** (2026-10-01): `\bthe
   lineage's\b` found 80 uses and missed nine whose "the" ended the previous line; match whitespace
@@ -588,7 +588,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   two paragraphs inside a code fence. Skip the frontmatter block and every fenced block, or do
   not rewrap.
 
-## 2026-10-01 consolidation batch (from the handoff and thread records; each searched for in both estates' permanent surfaces first)
+## 2026-10-01 consolidation batch (from the handoff and thread records; each searched for in the permanent surfaces first)
 
 - **`pnpm --silent` does not silence a nested `--filter` script's banner**: the root
   script's echo is suppressed, but the nested script's `$ ...` lines still reach stdout. A
@@ -617,12 +617,11 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **With `noUncheckedIndexedAccess` off, a guard on `arr[i]` is not a TS2367 error**: the
   comparison with `undefined` always compiles, so the compiler will not show which guards the
   flag would make necessary (one record, 2026-09-26).
-- **Prettier reads nothing under `.agent/`**: `.prettierignore` lists the directory in both
-  estates, so `prettier --check` on a rule, skill or directive prints "All matched files use
+- **Prettier reads nothing under `.agent/`**: `.prettierignore` lists the directory, so `prettier --check` on a rule, skill or directive prints "All matched files use
   Prettier code style!" having read no file (`prettier --file-info <path>` says
   `"ignored": true`). An evidence line cites only checks that read the file. markdownlint's
   config ignores part of `.agent/` as well (`.agent/reference/` and `.agent/reports/` among
-  others, in both estates), so cite it only for the files its run counts as linted, beside the
+  others), so cite it only for the files its run counts as linted, beside the
   docs validators (first recorded 2026-09-28; the same false evidence line was written into
   eight pull-request bodies on 2026-10-01, and a markdownlint line over two ignored files
   the day after).
@@ -656,7 +655,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   (read first-hand 2026-09-29).
 - **The operator-profile sync push stages every tracked profile document**: before any
   profile write, pull, and read `git status --short` in that root; ask another writer to
-  push first (both estates, 2026-09-26).
+  push first (2026-09-26).
 - **axe disables its colour-contrast rule under forced colours**: a forced-colours contrast
   regression has no automated sensor and is caught only by a rendered read (2026-08-18).
 - **Claude Code resolves a relative `@` import against the importing file, and skips code
@@ -705,11 +704,11 @@ Director's landing record of 2026-09-06, event f05a54da).
   register reads empty while holding it (found 2026-09-13).
 - **`comms send --tag heartbeat-end` is refused**: the tag namespace is `failure-mode`,
   `behaviour-note` and `heartbeat`. Put `heartbeat-end:` at the start of the title (found by a
-  spot check on 2026-10-02 to be stated in neither estate).
+  spot check on 2026-10-02 to be stated in no permanent surface).
 - **`gh pr create` needs the head branch on the remote**: push first, and read the push back,
   before the create call (a thread record of September 2026).
 - **`comms send --body` is refused over 1,500 characters**, before anything is written (exit
-  2; `MAX_COMMS_BODY_LENGTH` in the CLI, read in both estates on 2026-10-02). Pass a longer
+  2; `MAX_COMMS_BODY_LENGTH` in the CLI, read on 2026-10-02). Pass a longer
   body with `--body-file`.
 - **Pass the registered `--model` on every comms call that resolves an identity**: the
   command's `--help` says whether it takes `--platform` and `--model` (the sending, watching,
@@ -721,9 +720,9 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **macOS's `patch` with no terminal reverses a hunk the target already holds**: its prompt
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
   the hunk). Pass `-N` on either: probed on 2026-10-02, bare and `-t` reversed the hunk, `-f`
-  applied it a second time, `-N` ignored it and exited 1. After any port, scan the changed files for a three-line run
-  that occurs twice: a port made from the other estate's raw diff reversed one hunk and
-  duplicated three passages (2026-10-02).
+  applied it a second time, `-N` ignored it and exited 1. After applying a raw diff, scan the changed files for a three-line
+  run that occurs twice: one such application reversed one hunk and duplicated three passages
+  (2026-10-02).
 - **`git log` `%cI` moves on a rebase, cherry-pick or amend with no content change; `%aI` does
   not**: a drift check regenerates, it never compares committer dates (one handoff record).
 - **HTTP 403 from a publisher to a scripted client is a refusal, never a dead link**: record
@@ -806,19 +805,18 @@ Director's landing record of 2026-09-06, event f05a54da).
   into the state directory failed the push on knip (2026-10-02); exclude code from the sync
   (`--exclude '*.ts' --exclude '*.js'` and kin).
 - **Run `git check-ignore -v <path>` before adding a file under a state directory**: the
-  handoffs directory is gitignored in both estates, so `git add` of a record there fails
+  handoffs directory is gitignored, so `git add` of a record there fails
   (2026-10-02).
 
 ## 2026-10-14 consolidation batch (from the third dedicated consolidation's registers; each searched for in the permanent surfaces first)
 
-- **A carry between estates is proved by `git ls-files` and `git check-ignore -v`, never by a
-  green local gate**: a bare `build` ignore line swallowed a carried directory, so the local
+- **A copied directory is proved present by `git ls-files` and `git check-ignore -v`, never by
+  a green local gate**: a bare `build` ignore line swallowed a copied directory, so the local
   gate passed and CI went red (2026-10-05). After copying a directory, `git ls-files` it in the
   receiving tree and `git check-ignore -v` anything missing, before the commit.
-- **A sibling's gate that needs a browser takes one Playwright install per Playwright version**
+- **A gate that needs a browser takes one Playwright install per Playwright version**
   (`pnpm --filter <app> exec playwright install chromium-headless-shell`), and knip's exit is
-  the verdict while its hint count is information: the two estates differ on
-  `treatConfigHintsAsErrors`, a family drift to name, not a finding (2026-10-05).
+  the verdict while its hint count is information (2026-10-05).
 - **A dry run under `TURBO_FORCE=true` needs `--cache=local:rw`**: `local:r` meets "WARNING no
   caches are enabled" while `local:rw` is silent (2026-09-30); every place that names the remote
   cache's team must agree, and `turbo config` on each host is the check that they do.
@@ -834,7 +832,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   compute first, then open (2026-10-10).
 - **A sender probe against the live comms directory writes an event before its output step
   fails**: a probe of the sender's refusal with its output at `/dev/null` left a one-word body on
-  the append-only stream (2026-10-02); both estates' CLI takes `--comms-dir`, so a probe points
+  the append-only stream (2026-10-02); the CLI takes `--comms-dir`, so a probe points
   it at a scratch directory.
 - **SonarCloud raises S4036 at a smoke that runs `pnpm` or `git` by name**: the site is within
   §S4036's class in the Sonar disposition policy, so it is marked `FALSE_POSITIVE` with the class's
@@ -860,7 +858,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   project path**, so from a linked worktree it fails ENOENT. The context reading is the
   transcript's newest assistant usage (input plus cache read plus cache creation, over the
   window) under the primary's project directory until the command takes a project-directory
-  option (a friction in each estate's register, 2026-10-14).
+  option (2026-10-14).
 
 ## 2026-11-19 consolidation batch (from the napkin of 2026-09-29 to 2026-11-19; each searched for in this file and the rules first)
 
@@ -1044,7 +1042,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   template's earlier body (`git log --follow -- <path>`, then `git show <sha>:<path>`) was the
   right one (2026-11-20).
 - **A phrase substituted for a name is read where it lands.** A role phrase that begins with an
-  article broke four sentences ("after the" followed by "the sibling estate's"). After the
+  article broke four sentences ("after the" followed by a phrase that itself opens with "the"). After the
   substitution, search the changed files for the phrase after an article on the same line or
   the line before. Three shapes cover nearly every name in a record: a role phrase in prose, a
   placeholder inside a code span, and square brackets inside a quoted message (2026-11-21).

@@ -2,8 +2,8 @@
 
 To whoever sits here next.
 
-I was the support seat for two days on the Engraph line, under a lead who had landed nine
-pull requests before lunch and still had time to steer me. My work was one pull request that
+I was the support seat for two days, under a lead who had landed nine pull
+requests before lunch and still had time to steer me. My work was one pull request that
 moved the commit queue out of a shared JSON file into a directory of small files, and the
 story I want to leave you is what happened after the code was right.
 

@@ -3,10 +3,8 @@
 How to convert a Claude Design project into a first-class Next.js workspace in
 this repository. Distilled from the first conversion (the Oak Curriculum Hub,
 `demos/oak-curriculum-hub/`, 2026-06-30 → 2026-07-02), including every mistake
-made so the next conversion does not repeat them. The reusable-pipeline
-programme that owned the forward automation of this playbook in OCE
-(its "productionisation and reuse" plan, WS2) was not transplanted; the
-playbook stands alone here as the recipe.
+made so the next conversion does not repeat them. The playbook stands alone as
+the recipe.
 
 ## The two governing rules
 
@@ -178,7 +176,7 @@ re-runs the extractors and diffs as _data_.
 ## Verification tooling pattern
 
 Conversion needs evidence tools; the shared core lives in
-`@engraph/fidelity-review` and conversion #1's app-local set is the
+`@oaknational/fidelity-review` and conversion #1's app-local set is the
 worked example (`demos/oak-curriculum-hub/tools/`): render the export's
 target pages over
 local HTTP (canonical render targets), capture the live app at matched
@@ -217,7 +215,7 @@ Three rules make it honest:
   a refresh (productionisation plan WS2 stage 2).
 - **The review loop**: run → read the report highest-ratio-first → judge →
   record → re-run `--report-only`. The porting method:
-  compose `@engraph/fidelity-review` (`packages/libs/fidelity-review`,
+  compose `@oaknational/fidelity-review` (`packages/libs/fidelity-review`,
   consolidated at its second consumer 2026-08-09 — its README's §Modules
   is the authoritative enumeration), and author only the app-local parts
   in the new conversion's `tools/` — the app's own PAIR schema wrapped

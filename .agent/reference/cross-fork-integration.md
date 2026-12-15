@@ -84,7 +84,7 @@ name is judged by the proof it belongs to, never by adding a case:
 
 Two names run through the whole procedure and are derived once, never
 assumed equal: `<fork-default>` (this repository's default branch, read from
-the repository service — `engraph` on this line) and `<upstream-default>`
+the repository service) and `<upstream-default>`
 (the parent's default branch, read the same way — `main` for this line's
 upstream). Every fetch of upstream names the second; every merge target,
 carrier merge and landing proof names the first.

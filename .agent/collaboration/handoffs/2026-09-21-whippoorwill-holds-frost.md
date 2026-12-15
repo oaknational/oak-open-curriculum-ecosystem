@@ -9,8 +9,7 @@ for today. This is a **retirement record**, not a request to restart a team seat
 - App session: `1e8a53c2-196d-4ca2-9469-8f8ca586cb6d`.
 - Practice name/prefix: Whippoorwill holds Frost / `1e8a53`.
 - Collaboration routing UUID: `ee299b8b-04df-5e66-b1c6-c3412d917f42`.
-- Role: sparingly used, cross-model Cricket for Zephyr guards Leeward and Brazier
-  spins Temper. No Director authority, implementation lane or commit authority.
+- Role: sparingly used, cross-model Cricket for Zephyr guards Leeward. No Director authority, implementation lane or commit authority.
 - Owner separately authorised executable setup, a session-local waiter, and
   repository capture of its methods. Those permissions did not authorise general
   Practice changes or repository commits.
@@ -39,9 +38,8 @@ not an independent audit of every ensuing change.
 
 The owner-requested methods record is
 [the Copilot comms report](../../reports/agentic-engineering/copilot-agent-comms-delivery-whippoorwill-holds-frost-2026-09-21.md).
-Zephyr committed it at SHA:574aae293003d392be122e8b26dd231b28c7e4d9.
-At write-time, `gh pr view 175 --repo EngraphCode/open-curriculum-ecosystem`
-reported that exact live head on open draft PR #175, base `engraph`.
+Zephyr committed it at SHA:574aae293003d392be122e8b26dd231b28c7e4d9,
+the live head of open draft PR #175 at write-time.
 Local `HEAD` and the remote-containing branch check agreed. Thus the **methods
 report** is committed, pushed and on a PR; it is not merged or official doctrine.
 
@@ -57,7 +55,7 @@ There is consequently no upstream ahead/behind count to quote. Do not turn the
 absence of that count into "all work pushed": the live PR-head comparison proves
 the report landing only.
 
-At this check, peer-staged work remained in the exchange ARC, napkin, repo continuity,
+At this check, peer-staged work remained in the napkin, repo continuity,
 review-cost ledger, context-loop report, and Zephyr's formation letter. None was
 staged, unstaged or altered by this seat. This handoff is a local coordination
 record; the new formation letter is not committed by this seat. Route it to the
@@ -152,9 +150,8 @@ it into a proven Copilot defect.
 
 ## Review cost and consolidation disposition
 
-The supported command was
-`node agent-tools/dist/src/bin/agent-tools.js review-cost survey --since 2026-09-21 --repo EngraphCode/open-curriculum-ecosystem`.
-It accepts a date, not an ISO timestamp. Relevant result: PR #175, OPEN, zero
+The review-cost survey (`agent-tools review-cost survey --since`) accepts a date, not an ISO
+timestamp. Relevant result: PR #175, OPEN, zero
 review rounds, settlement cost 0, budget 40 (two pushes), verdict within.
 Seat reading: no review loop to stop; gate has not fired early or late.
 Other rows returned by the date survey are not this seat's work. Route this

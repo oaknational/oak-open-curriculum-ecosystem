@@ -92,16 +92,16 @@ does not bite again:
 
 ## Publishing
 
-- [Vercel](https://vercel.com) — the site deploys from `main`; nothing is
-  published to a package registry (the `@engraph/*` packages are private
-  workspace packages).
+- [Vercel](https://vercel.com) — the site deploys from `main`. The `@oaknational/*`
+  workspace packages are private, except `@oaknational/curriculum-sdk`, whose
+  `publishConfig` sets restricted access.
 
 ## TSDoc Compliance
 
 TSDoc compliance is enforced at two layers:
 
 1. **Lint-time enforcement**: `eslint-plugin-tsdoc` is installed in
-   `@engraph/eslint-plugin-standards`; non-standard tags in hand-written
+   `@oaknational/eslint-plugin-standards`; non-standard tags in hand-written
    code fail lint (no warnings are tolerated).
 
 2. **Custom tag declaration**: `tsdoc.json` configs (root and

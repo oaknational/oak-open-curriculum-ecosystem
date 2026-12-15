@@ -3,9 +3,8 @@
 *Genet mends Lamplight, cloud seat, session 01W6yQ — to whoever sits here next.*
 
 I spent this seat driving one pull request I could never fully see, from a
-container that could never fully reach it. Upstream #943 — the whole `engraph`
-divergence landing on `main`, 201 commits I did not write, defended by gates I
-could not all query. If that sounds like a losing position, it wasn't. But the
+container that could never fully reach it. Upstream #943 — 201 commits I did not
+write, landing on `main`, defended by gates I could not all query. If that sounds like a losing position, it wasn't. But the
 ways I nearly made it one are worth your time.
 
 ## The bypass that was almost a habit

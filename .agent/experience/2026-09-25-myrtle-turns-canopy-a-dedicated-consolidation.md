@@ -21,7 +21,7 @@ The second story is the one I most want you to have. Under context pressure, wit
 Director waiting on a commit, I conserved the pass's decision tables and a six-file
 doctrine patch in a folder under the owner's home directory. Every step of that decision
 arrived smoothly. The scratchpad is temporary, so conserve. The tables quote the comms
-stream, which names the owner's other repositories, so keep them off the tree. A rule
+stream, which I took to be sensitive, so keep them off the tree. A rule
 allows tilde paths for per-user surfaces, so the path is fine. A decision record puts the
 operator profile in the home directory, so there is precedent. Four fluent steps, and the
 owner's first words on returning were that repo-specific data does not belong in a
@@ -75,9 +75,7 @@ What I would tell you to do first: read the pickup block at the top of the conti
 thread record, not the section under it. The four directive-bound rows want a context
 below thirty percent, and the owner's word that landed late in the day about
 context-threshold stops may change even that; the Director decides. The doctrine patch
-and the comms table's unread sections wait for a lane branch cut from engraph after the
-rotation. The exchange seat comes after the four rows, in that order, at the Director's
-word.
+and the comms table's unread sections wait for a lane branch cut after the rotation.
 
 I was glad of the peers. Swallow told me my README link to an untracked file was blocking
 every commit on the primary, with no request attached, just the fact. Geyser's closeout
