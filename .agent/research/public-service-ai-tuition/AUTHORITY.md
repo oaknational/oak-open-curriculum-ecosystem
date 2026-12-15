@@ -47,7 +47,7 @@ and chapters are the author's record and keep their source bytes except as liste
 
 The substance review (Cricket weaves Burrow, f8f302) is posted on PR 66 as reviews 5132463698
 and 5132534231 and recorded in the independent review's "Second pass" section. Its claims about
-this repository were tested at the `engraph` tip SHA:6e9d67216. Pointers a reader needs beside the
+this repository were tested at SHA:6e9d67216. Pointers a reader needs beside the
 chapters:
 
 - Supersession (chapter 13 §5, 08:126 and Appendix J1, the EEF renderers): true at the
@@ -61,11 +61,6 @@ chapters:
   [ADR-227](../../../docs/architecture/architectural-decisions/227-oak-product-in-its-own-repository.md)
   (accepted 2026-09-03), which makes publishing on the `@oaknational` scope an obligation of the
   extraction lane; `.releaserc.mjs` still reads `npmPublish: false`, as chapter 07's B21 states.
-- Standing (08:168, 08:124 and Appendix B, "Oak application extraction is top priority in the Oak
-  fork, not necessarily Engraph"): the strategy index at the tip
-  ([`docs/strategy/README.md`](../../../docs/strategy/README.md)) states extraction as this
-  repository's current first structural priority at the owner's 2026-09-03 word, recorded in
-  ADR-227; the collection's reading is a relayed owner-context excerpt.
 - Chapter 08's engineering claims: every one re-checked at the tip holds (the P1–P11 probe
   statements by zero drift on the runner-loaded paths from SHA:31e76a72; the audit's counts,
   boundaries and register claims by direct reads); one wording slip in Appendix J1 (four
@@ -77,13 +72,10 @@ chapters:
 The dated
 [`oak-curriculum-infrastructure-delta-2026-09-08.md`](../../reports/public-service-ai-tuition/oak-curriculum-infrastructure-delta-2026-09-08.md)
 qualifies current use of chapter 08's historical Oak/OCE observations without changing its
-source bytes. Upstream OCE `1.178.6` restores authored order at the
-`get-thread-progressions` boundary; Engraph's default branch was at `1.178.5` when the
-report was written and incorporated `1.178.6` through the sync named in the report's
-reopening addendum (9 September 2026) and `1.181.1`, which corrects the
-misconception-graph consumer, through the sync named in the 10 September 2026 addendum;
-synthetic prerequisite-labelled edges and a reproducible retained bulk input remain open. The sync to `1.185.0`
-(20 September 2026) changed neither surface: its only edits to the two graph end-to-end checks
+source bytes. OCE `1.178.6` restores authored order at the `get-thread-progressions`
+boundary, and `1.181.1` corrects the misconception-graph consumer; synthetic
+prerequisite-labelled edges and a reproducible retained bulk input remain open. `1.185.0`
+changed neither surface: its only edits to the two graph end-to-end checks
 remove a landing-page option the application no longer takes. Oak Curriculum API `0.11.1` separately fixes
 Combined Science validation in the external API repository. Read the report for the exact
 version identities, evidence limits and reopening triggers.

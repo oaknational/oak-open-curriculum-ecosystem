@@ -6,13 +6,12 @@
   "inquiryRevision": 2,
   "status": "provisional",
   "repoCommit": "dfe92492711f8d7c6ac8233735994c8fada45e0e",
-  "pr70": {
+  "companionSurveyPr": {
     "head": "c5972c61d96f0c2687db5af024936ac83e7b680c",
     "state": "open draft",
     "title": "docs(research): survey non-graph data structures and algorithms",
     "ci": "success at exact head",
-    "ciCompletedAt": "2026-09-07T09:43:39Z",
-    "url": "https://github.com/EngraphCode/open-curriculum-ecosystem/pull/70"
+    "ciCompletedAt": "2026-09-07T09:43:39Z"
   },
   "results": {
     "probes/root-results.json": {

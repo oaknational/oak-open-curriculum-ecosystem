@@ -264,22 +264,22 @@ Present keys across the 78 canonicals (awk over each frontmatter block): `name` 
 `domain` 3, `compatibility` 2.
 
 **Adapter template.** Rendered by `adapter-render.ts:93-110` and `:159-172`; the pointer line by
-`skills-adapter-generate/adapter-stub.ts:51-53`. Whole file, Claude surface (example
-`.claude/skills/oak-cross-fork-integration/SKILL.md`):
+`skills-adapter-generate/adapter-stub.ts:51-53`. Whole file, Claude surface
+(`.claude/skills/oak-<name>/SKILL.md`):
 
 ```markdown
 ---
-name: oak-cross-fork-integration
+name: oak-<name>
 description: "<the canonical's description, re-serialised on one line>"
 ---
 
-# Cross Fork Integration (Claude Code)
+# <Title> (Claude Code)
 
-Read and follow `.agent/skills/change-custody/cross-fork-integration/SKILL-CANONICAL.md`.
+Read and follow `.agent/skills/<family>/<name>/SKILL-CANONICAL.md`.
 ```
 
 The `.agents` file differs in one line, the title's label: `(Cross-tool)` in place of
-`(Claude Code)` (`adapter-render.ts:99`; verified with `diff` on that pair). Frontmatter carries
+`(Claude Code)` (`adapter-render.ts:99`; verified with `diff` on one pair). Frontmatter carries
 `name`, `description`, then `license`, `compatibility`, `metadata`, `allowed-tools` when the
 canonical has them (`adapter-render.ts:141-151`; `canonical-frontmatter.ts:117-126`). The
 canonical's body does not reach the adapter; its description does, whole.
@@ -548,7 +548,7 @@ stubs. The serialised `description:` line of the 78 Claude adapters: shortest 37
 longest 1,161, total 38,256 characters; 5 exceed 1,024 and none exceeds 1,536 (shell loop over
 `.claude/skills/oak-*/SKILL.md`; lengths include YAML quoting). Those are lengths of lines in
 the file and not of descriptions. Parsed as YAML, the 78 descriptions have a longest of 1,139
-characters and 3 exceed 1,024: `oak-update-dependencies` (1,139), `oak-cross-fork-integration`
+characters and 3 exceed 1,024: `oak-update-dependencies` (1,139), a third skill
 (1,077) and `oak-sif` (1,051); a fourth is exactly 1,024 (the second block of the appendix,
 run by the commissioning seat). 6 canonicals exceed 500 lines
 (`find .agent/skills -name SKILL-CANONICAL.md -exec wc -l {} + | awk '$1>500'`).
@@ -767,7 +767,7 @@ adapters by `skills:generate`; `portability:fix` does not write skill adapters, 
   rule description lengths there are of serialised lines only; their parsed values were not
   computed.
 - **CI gating.** `static-checks` was read as a job that runs on `push` and `pull_request` to
-  `main` and `engraph` (`.github/workflows/ci.yml:34-37`, `:150-190`); whether the branch ruleset
+  `main` (`.github/workflows/ci.yml:34-37`, `:150-190`); whether the branch ruleset
   makes it a required check was not verifiable from the repository.
 - **`pnpm make` and the pre-push hook were not run.**
 

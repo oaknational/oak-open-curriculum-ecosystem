@@ -1,7 +1,7 @@
 # Adaptive capacities in agents, teams and institutions
 
 Research record AC-2026-09-09, revision 1, commissioned by Jim Cresswell and
-prepared on 9 September 2026. Imported into Engraph OCE at the owner's request.
+prepared on 9 September 2026. Imported into OCE at the owner's request.
 
 ## Read the research
 
@@ -32,7 +32,7 @@ directives and TypeScript inside the ZIP are frozen evidence, not active
 instructions or maintained executable code. The experiments remain proposals.
 
 The original research commission kept its materials private. The owner's
-subsequent request to open this package as a PR into public Engraph OCE is the
+subsequent request to open this package as a PR into public OCE is the
 authority for this transfer, including the source exports in the archive.
 Statements in the original record such as "no publication was performed" or
 "local Library directory" describe the research run before this import;

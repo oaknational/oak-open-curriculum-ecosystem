@@ -2,7 +2,7 @@
 
 Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer; the [exact source package](research-package.zip) preserves all original documents and evidence. Only this notice and local evidence links differ from the original; the report also uses multiline footnote definitions for repository Markdown compatibility.
 
-Read: [Overview](#executive-overview) · [Concepts](#2-concepts-and-alternative-decompositions) · [Biology](#3-biological-embodied-and-environmental-adaptation) · [Computational systems](#4-agent-coordination-memory-and-revision) · [Institutions](#5-institutional-memory-and-learning-policies) · [Practice case](#6-the-engraph-practice-as-a-critical-case) · [Framework](#7-a-conditional-framework-for-comparison) · [Synthesis](#8-cross-strand-synthesis-and-conclusions) · [Experiments](#appendix-a-complete-experimental-programme) · [Sources and continuation](#appendix-b-sources-uncertainty-and-continuation) · [Bibliography](#appendix-c-bibliography-and-inspection-qualifications) · [Comparison matrix](#appendix-d-comparison-matrix) · [Glossary](#appendix-e-coordination-vocabulary-used-in-this-review)
+Read: [Overview](#executive-overview) · [Concepts](#2-concepts-and-alternative-decompositions) · [Biology](#3-biological-embodied-and-environmental-adaptation) · [Computational systems](#4-agent-coordination-memory-and-revision) · [Institutions](#5-institutional-memory-and-learning-policies) · [Practice case](#6-the-oce-practice-as-a-critical-case) · [Framework](#7-a-conditional-framework-for-comparison) · [Synthesis](#8-cross-strand-synthesis-and-conclusions) · [Experiments](#appendix-a-complete-experimental-programme) · [Sources and continuation](#appendix-b-sources-uncertainty-and-continuation) · [Bibliography](#appendix-c-bibliography-and-inspection-qualifications) · [Comparison matrix](#appendix-d-comparison-matrix) · [Glossary](#appendix-e-coordination-vocabulary-used-in-this-review)
 
 ## Executive overview
 
@@ -32,7 +32,7 @@ This is a structured critical literature review and architectural synthesis, not
 
 The source cut-off is the material actually accessible on 9 September 2026. A retrieval date is not a claim that a mutable page describes every released version. Paper abstracts, full-text passages, formal results, simulations, laboratory experiments, field studies, retrospective reports and proposals have different evidential status. The accompanying source index records access extent and unresolved leads. In particular, an accessible abstract supports the authors' reported claim; it does not justify asserting that every method, appendix or statistical analysis was independently inspected.
 
-Engraph's repository baseline is `EngraphCode/open-curriculum-ecosystem`, default branch `engraph`, commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`. Repository assertions in this review refer to that snapshot unless another date is explicitly identified. This is a read-only documentary and static-code assessment. Tests were inspected where relevant but not executed. Later branch movement is outside the snapshot rather than silently incorporated into the evidence.
+The repository baseline is OCE at commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`. Repository assertions in this review refer to that snapshot unless another date is explicitly identified. This is a read-only documentary and static-code assessment. Tests were inspected where relevant but not executed. Later branch movement is outside the snapshot rather than silently incorporated into the evidence.
 
 The prior project corpus is not a set of independent studies. Reports share source records, concepts and later interpretations. Four local copies—an organisational framework, its exported transcript, the six-mechanism design report and the Practice ensemble report—matched the brief's SHA-256 prefixes. Several reports listed as missing were recovered in the repository. Other named Library originals remained unavailable. An originating conversation described by the brief is not the current visible conversation, and an exported transcript or transfer summary is not proof that its original chat was reopened.
 
@@ -459,7 +459,7 @@ The proposed capacity profile should include recovery under succession, routing 
 
 No inspected source establishes full institutional learning for the Practice, robust continuity with zero active participants, or self-revision that preserves independent evaluative validity. The literature supports narrower mechanisms and exposes plausible rival explanations. The immediate research opportunity is therefore causal discrimination: which forms of inherited state help which successors, and which changes to the learning policy improve future external work beyond what extra resources and ordinary documentation achieve? E6 and E10 in the experimental programme operationalize those questions without executing them.
 
-## 6. The Engraph Practice as a critical case
+## 6. The OCE Practice as a critical case
 
 ### Scope and architecture
 
@@ -1123,7 +1123,7 @@ Learning signals are proposals: preserve an observed method failure, distinguish
 
 
 
-Repository: EngraphCode/open-curriculum-ecosystem. Default branch `engraph`; inspected commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified through GitHub on 9 September 2026. The retrieved recursive tree was not truncated. Repository hyperlinks are pinned to that revision. Static contracts and selected source/test files were inspected; no repository tests, builds, live watcher sessions, deployments or outcomes were reproduced. Vendor documentation is a dated interface description, not independent reliability evidence. Preprints retain their inspected versions; this review does not imply later revisions were absent.
+Repository: OCE; inspected commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified through GitHub on 9 September 2026. The retrieved recursive tree was not truncated. Repository hyperlinks are pinned to that revision. Static contracts and selected source/test files were inspected; no repository tests, builds, live watcher sessions, deployments or outcomes were reproduced. Vendor documentation is a dated interface description, not independent reliability evidence. Preprints retain their inspected versions; this review does not imply later revisions were absent.
 
 Full-text retrieval and full-text appraisal are different. The source ledgers record the extent actually read. Some classic institutional, formal and algorithmic papers were available only through primary abstracts or metadata; their use is explicitly bounded. Scientific results are the cited authors' reports, not new replications. The originating journalism supplied leads and is not treated as scientific corroboration.
 
@@ -1210,7 +1210,7 @@ These are the synthesising author's dispositions, not a second independent audit
 ### Method record
 
 
-Inquiry `AC-2026-09-09`, revision 1; artefact revision 1. Research commission, not operational intervention. Owner: Jim Cresswell; readers: multi-agent systems researchers and expert practitioners. Status: provisional. Producing method: current Engraph OCE Parallax family v0.1.0, applied by reading its canonical contracts; no claim of a native skill-loader or full repository-workflow conformance.
+Inquiry `AC-2026-09-09`, revision 1; artefact revision 1. Research commission, not operational intervention. Owner: Jim Cresswell; readers: multi-agent systems researchers and expert practitioners. Status: provisional. Producing method: current OCE Parallax family v0.1.0, applied by reading its canonical contracts; no claim of a native skill-loader or full repository-workflow conformance.
 
 ### Purpose and boundaries
 
@@ -1220,7 +1220,7 @@ The authorisation covers research and local report creation. It does not cover r
 
 ### Evidence baseline
 
-EngraphCode/open-curriculum-ecosystem, default branch engraph, commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified 9 September 2026 with GitHub connector. The tree response was not truncated. Public sources are dated retrievals; this is a structured critical review, not a systematic review or a census of all systems. Synced sources directory was empty. Local recovered S04/S05/S06/S12 fingerprints match the brief; other Library sources may remain unavailable. Current conversation is the visible commission; C01 in the brief describes an earlier originating conversation, not dialogue inspected in this task.
+OCE, commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified 9 September 2026 with GitHub connector. The tree response was not truncated. Public sources are dated retrievals; this is a structured critical review, not a systematic review or a census of all systems. Synced sources directory was empty. Local recovered S04/S05/S06/S12 fingerprints match the brief; other Library sources may remain unavailable. Current conversation is the visible commission; C01 in the brief describes an earlier originating conversation, not dialogue inspected in this task.
 
 ### Work sequence and coverage
 
@@ -1377,7 +1377,7 @@ These rows compare unlike kinds deliberately. Maturity and evidential strength a
 | DaRE forests; machine-unlearning algorithm | trained random forest and deletion operation; training-derived model state; deletion/retraining comparison | training-influence removal; cached structure and randomization | deletion request external to guarantee; research algorithm | primary abstract; exactness claim scoped to algorithm; equivalence to retraining remaining data; LIMIT: not a guarantee for arbitrary LLM runtime | E7; Brophy and Lowd 2021; AL ledger |
 | Transactive-memory training; organisational research mechanism | trained group and task; participants and group routines; training through task performance | location and coordination of expertise; joint training and knowledge of who knows | role/incentive context matters; empirically studied human mechanism | primary literature with declared access limits; group task performance; LIMIT: complete turnover and software transport not established | E3;E6; institutional section; I ledger |
 | Distributed cockpit cognition; situated organisational analysis | people plus cockpit representations; instruments; speech; participant state; flight-task episode | coordinated memory and computation; representation propagation and task procedure | operational roles and procedures; observed sociotechnical arrangement | selected primary text; organised task computation; LIMIT: descriptive mechanism is not comparative causal effect | E4;E5; Hutchins; I ledger |
-| Engraph Practice at pinned revision; evolving software/practice arrangement | participants; contracts; tools; documents; owners; durable files and runtime state; iteration through succession | coordination; continuity; correction; prospective learning; rules; watcher loops; memory layers; governance | explicit ownership and authority contracts; mixed: authored; implemented; partially exercised | static code/contracts; retrospectives; no new outcome trial; some operational episodes and implementation responses; LIMIT: no established general learning advantage; evaluation suite unexecuted in inspected status | E1–E12; OCE chapter; commit 123d2e3e9878b520c7fe1c51a39a8c1f324c1091 |
+| OCE Practice at pinned revision; evolving software/practice arrangement | participants; contracts; tools; documents; owners; durable files and runtime state; iteration through succession | coordination; continuity; correction; prospective learning; rules; watcher loops; memory layers; governance | explicit ownership and authority contracts; mixed: authored; implemented; partially exercised | static code/contracts; retrospectives; no new outcome trial; some operational episodes and implementation responses; LIMIT: no established general learning advantage; evaluation suite unexecuted in inspected status | E1–E12; OCE chapter; commit 123d2e3e9878b520c7fe1c51a39a8c1f324c1091 |
 | AC-2026-09-09 capacity framework; provisional research instrument | arrangement × task × history × resources × time; measurement and source records; prospective multi-stage studies | explanatory and predictive comparison; operational dimensions and causal contrasts | research owner and protected evaluation; authored proposal | conceptual synthesis; not empirically validated; held-out intervention prediction and decision utility; LIMIT: may be redundant or outperformed by simpler models | E1–E12; framework and experimental programme |
 
 ## Appendix E. Coordination vocabulary used in this review
@@ -1560,47 +1560,47 @@ These are working definitions for comparison, not claims that vendors and discip
 [^77]:
     [Dell'Acqua et al., 2026](https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^78]:
-    [Practice map](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/practice.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Practice map](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/practice.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^79]:
-    [Operational-system report, review contract and §§1–3](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/agentic-engineering/practice-operational-system-diagnosis-and-outcome-portfolio-2026-08-04.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Operational-system report, review contract and §§1–3](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/agentic-engineering/practice-operational-system-diagnosis-and-outcome-portfolio-2026-08-04.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^80]:
-    [PDR-050](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-050-state-memory-substrate-contracts.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [PDR-050](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-050-state-memory-substrate-contracts.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^81]:
-    [PDR-098](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-098-doctrine-traction-firing-detection-response.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [PDR-098](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-098-doctrine-traction-firing-detection-response.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^82]:
-    [PDR-130](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-130-two-speed-learning.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [PDR-130](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-130-two-speed-learning.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^83]:
-    [PDR-133](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [PDR-133](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^84]:
-    [PDR-134](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-134-knowledge-strata-carriers-and-the-concept-layer.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [PDR-134](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-134-knowledge-strata-carriers-and-the-concept-layer.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^85]:
-    [PDR-140](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-140-review-response-pricing.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [PDR-140](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/practice-core/decision-records/PDR-140-review-response-pricing.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^86]:
-    [Outcome-informed Practice learning](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/plans/strategic/outcome-informed-practice-learning.plan.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Outcome-informed Practice learning](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/plans/strategic/outcome-informed-practice-learning.plan.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^87]:
-    [Graph Team Marathon, §§3.3 and 9](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/graph-team-session-operations-and-experience-2026-06-10-11.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Graph Team Marathon, §§3.3 and 9](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/graph-team-session-operations-and-experience-2026-06-10-11.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^88]:
-    [Watcher loop](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/comms-watch-loop.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Watcher loop](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/comms-watch-loop.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^89]:
-    [iteration logic](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/comms-watch-iteration.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [iteration logic](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/comms-watch-iteration.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^90]:
-    [deadline tests](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/tests/collaboration-state/comms-watch-loop-deadlines.unit.test.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [deadline tests](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/tests/collaboration-state/comms-watch-loop-deadlines.unit.test.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^91]:
-    [Watcher heartbeat](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/watcher-heartbeat.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Watcher heartbeat](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/watcher-heartbeat.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^92]:
-    [peer-liveness classifier](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/peer-liveness.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [peer-liveness classifier](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/agent-tools/src/collaboration-state/peer-liveness.ts). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^93]:
-    [Cross-platform matrix](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/memory/executive/cross-platform-agent-surface-matrix.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Cross-platform matrix](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/memory/executive/cross-platform-agent-surface-matrix.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^94]:
     [Sutton, Precup and Singh, 1999](https://people.cs.umass.edu/~barto/courses/cs687/Sutton-Precup-Singh-AIJ99.pdf). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^95]:
-    [Inhibition report, §§1–2](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/agentic-engineering/intelligence-of-inhibition-operational-eligibility-2026-08-04.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Inhibition report, §§1–2](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/agentic-engineering/intelligence-of-inhibition-operational-eligibility-2026-08-04.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^96]:
-    [Parallax evaluation README](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/skills/cognition/parallax/evaluations/README.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Parallax evaluation README](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/skills/cognition/parallax/evaluations/README.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^97]:
-    [recursive-learning cases](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/skills/cognition/parallax/evaluations/recursive-learning/evals.json). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [recursive-learning cases](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/skills/cognition/parallax/evaluations/recursive-learning/evals.json). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^98]:
-    [Foundational forgetting report, §§3.2, 32, 37 and 55](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/cognitive-structure/governed-forgetting-research-foundational-research-report-and-programme.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
+    [Foundational forgetting report, §§3.2, 32, 37 and 55](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/123d2e3e9878b520c7fe1c51a39a8c1f324c1091/.agent/reports/cognitive-structure/governed-forgetting-research-foundational-research-report-and-programme.md). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^99]:
     [Hernán and Robins, *Causal Inference: What If*](https://miguelhernan.org/whatifbook). Inspected 9 September 2026; reading scope and qualification are recorded in the text and source ledger.
 [^100]:

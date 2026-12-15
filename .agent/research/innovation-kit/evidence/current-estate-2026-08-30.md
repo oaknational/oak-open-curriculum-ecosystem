@@ -1,7 +1,7 @@
 # Innovation Kit current-estate evidence — 2026-08-30
 
 - **Status:** dated, source-bounded research evidence
-- **Evidence pin:** PR 25 head [`4915fe1826372d9b0b6ee18322500c811128f41c`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/commit/4915fe1826372d9b0b6ee18322500c811128f41c)
+- **Evidence pin:** commit [`4915fe1826372d9b0b6ee18322500c811128f41c`](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/4915fe1826372d9b0b6ee18322500c811128f41c)
 - **Owns:** what the inspected repository demonstrates, partially demonstrates, proposes, lacks or
   leaves unknown at the pin
 - **Does not own:** the target definition, implementation priorities, providers or live production

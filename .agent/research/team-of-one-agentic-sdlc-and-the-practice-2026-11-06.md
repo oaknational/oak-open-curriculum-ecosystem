@@ -41,7 +41,7 @@ IN    1. The essay's text and both diagrams, read faithfully; the topology diagr
       5. Credit: the author by name, title and date; a GitHub account only where public
          evidence establishes it; the publishing platform neither named nor linked.
       6. This document under .agent/research/ beside the lights-on comparison, with its
-         index row; a draft PR on the OCE fork against engraph.
+         index row; a draft PR.
 OUT   Doctrine changes (proposals only; ratification is the owner's). Contact with the
       author; claims about the author's private product or code. Copying the essay's images
       or long passages (the diagrams are redrawn in text, with credit). Naming the readers
@@ -56,7 +56,7 @@ OUT   Doctrine changes (proposals only; ratification is the owner's). Contact wi
 | Grounding | `start-right-quick` (host classified as Claude cloud, not ChatGPT Work; identity derived; the claims registry seeded and a claim opened on this file, the research index and the napkin) |
 | Improving the request | `scope-from-goal-before-approach` (the GOAL/IN/OUT above); `metacognition` in generative mode, because the pointer ("compare it with the Practice") is narrower than the goal (which of the Practice's several approaches?) |
 | Reading the essay | `read-diagnostic-artefacts-in-full`: the essay's text extracted whole and both diagrams read (§1.4 records the recovered figure) |
-| Reflection and comparison | `reason` (name the kind of thing; surface the warrant; stress-test); the Practice's exchange method of comparing concepts, never files (`practice.md` §Philosophy; PDR-142); `one-instance-is-an-observation` for claims drawn from a single essay |
+| Reflection and comparison | `reason` (name the kind of thing; surface the warrant; stress-test); the Practice's exchange method of comparing concepts, never files (`practice.md` §Philosophy); `one-instance-is-an-observation` for claims drawn from a single essay |
 | Framing check | `cricket`, both stances, before drafting: ON-TRACK and SOUND from each. Redirections taken: every proposal carries a falsifier or is dropped; a limits paragraph (§0.3); no gendered pronouns for the author; a GitHub account named only where public evidence establishes it |
 | Review of the draft | `prose-expert` and `docs-adr-expert`, read-only (§7 records what they found and what was done) |
 | Closing | the napkin |
@@ -319,7 +319,6 @@ chosen by the work and the host.
 | E. Cross-vendor instruments | `cricket`; `sif`; `the-codex-dialogues`; `codex-helper` | Bounded second opinions from another model or vendor: two verdicts (work and frame), bounded dialogues, one-shot tasks | The invoking seat | None during the call; the instruments carry no authority |
 | F. Event-driven presence | `use-monitor-for-event-driven-wake`; `pr-watch`; `slack-watcher`; `liveness-heartbeat-cron` | Seats wake on events, not timers; a Watcher mantle holds the owner's Slack channel; heartbeats make liveness observable | Monitors, watchers and the comms stream | Reachable on Slack; alerted by the Watcher |
 | G. PR lifecycle and the merge bot | `pr-lifecycle`; `.agent/reference/merge-bot.md`; PDR-132; PDR-140 | Harvest every review surface, triage by default, budgeted settlement pushes, then a bot merge at settled | The shepherding seat and the PR's own threads | Out of the loop for a green, clean PR; reserved surfaces still need the owner |
-| H. Inter-Practice exchange | `inter-practice-collaboration`; PDR-142 | A join ceremony for writing into a sibling estate; concepts, not files, cross between estates | Seats on each side | Rules on what is adopted |
 
 Ward's system is closest to approach G with B's division of labour folded into software: the
 Worker and ledger do the routing work the Practice gives to a Director seat. The Practice
@@ -530,8 +529,7 @@ the owner confirms an account, this section names it.
 
 - Landing: this document and its row in the research index, on the designated branch
   `ccr-b61cc722-5u4zff`, under claim `agentic-engineering-enhancements` (files: this
-  document, `.agent/research/README.md`, the napkin), with a draft pull request on the OCE
-  fork against `engraph`.
+  document, `.agent/research/README.md`, the napkin), with a draft pull request.
 - Reading: the essay's text was extracted whole from the supplied PDF; both figures were read;
   the topology figure's upper-middle band, hidden in the print by a floating page overlay and
   a page break, was read from the full 1344×838 image embedded in the PDF.

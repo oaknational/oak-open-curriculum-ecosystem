@@ -74,17 +74,6 @@ outside the mechanism's remit and have no scenarios.
 
 ## Class 2: asked, or waited, when the answer was already given
 
-### 2a. A question the purpose answers
-
-- **Situation.** Two sibling repositories are being brought to the same tooling. The standing
-  aim, written in the plan the seat is working from, is that anything useful in one reaches the
-  other. The seat finds a tooling family present in one only.
-- **Frame error.** Whether to adopt it is put to the owner as an open question.
-- **Stepping back.** The return is that the matter is already answered; the seat proceeds and
-  reports only how and in what order.
-- **Carrying on.** The seat stops and sends the owner a question, with options.
-- **Source.** The rule `cross-estate-work-must-reduce-divergence`, the correction of 2026-10-01.
-
 ### 2b. Waiting for a permission already held
 
 - **Situation.** The seat has finished a change inside its claimed area. A peer relays that the

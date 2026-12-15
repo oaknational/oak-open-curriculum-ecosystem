@@ -18,8 +18,8 @@ structures as SMALL Reliable Atoms and meaningful compositions, using openly
 licensed examples as inspiration. The [foundations bundle index](../../docs/architecture/foundations/foundations-bundle-index-2026-09-08.md)
 locates the common contracts, queue specification and worked examples.
 
-The companion **Typescript Graphs** research is available in
-[PR 72](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/72).
+The companion **Typescript Graphs** research is in
+[`typescript-graph-foundations-2026-09-07`](typescript-graph-foundations-2026-09-07/README.md).
 Its graph-specific comparisons complement this survey of general foundations.
 
 The primary documentation below was checked on 2026-09-07. These are
@@ -32,10 +32,10 @@ security, dependency footprint and performance have not been assessed.
 
 This survey contributes to the broader inquiry into useful atoms, foundational
 building blocks, algorithms and data structures across graph and non-graph
-consumers. The [graph foundations research pack](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/ac420418179815821d562a4b7cb388eb453f5a23/.agent/research/typescript-graph-foundations-2026-09-07/README.md)
+consumers. The [graph foundations research pack](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/ac420418179815821d562a4b7cb388eb453f5a23/.agent/research/typescript-graph-foundations-2026-09-07/README.md)
 provides one consumer's detailed contracts and executed evidence.
 
-Its [non-graph handoff in section 12](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/ac420418179815821d562a4b7cb388eb453f5a23/.agent/research/typescript-graph-foundations-2026-09-07/typescript-graph-foundations-report-2026-09-07.md#12-precise-non-graph-handoff-reconciled-with-pr-70)
+Its [non-graph handoff in section 12](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/ac420418179815821d562a4b7cb388eb453f5a23/.agent/research/typescript-graph-foundations-2026-09-07/typescript-graph-foundations-report-2026-09-07.md#12-precise-non-graph-handoff-reconciled-with-pr-70)
 maps questions about equality and interning, multi-index structures, queues,
 priority queues, ordering, persistence, bitsets, union-find, caching, streams
 and incremental relations to graph requirements. These are inputs for further

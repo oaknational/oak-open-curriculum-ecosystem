@@ -413,7 +413,6 @@ Kinds: `structure` (front matter, headings, blank lines), `definition`, `rationa
 | 1167-1170 | example | A "no further cure push" binding broke one round later (2026-09-05). | R161 |
 | 1175-1178 | rationale | A reviewer's supply of next-site findings on undone work is unbounded; the arms are a backstop. | R162 |
 | 1184-1186 | example | Five distinct singletons false-refired the count arm (2026-07-20). | R163 |
-| 1191-1193 | history | The reflexive-loop exit was imported from a sibling estate's owner ruling. | R164 |
 | 1202-1210 | history | The two-class ruling (owner-ratified 2026-07-25, #529) and why the surface generates findings. | R165 |
 | 1215-1218 | rationale | A round budget is a size constraint in disguise; the ruling is recovery, not licence. | R165, R035 |
 | 1221-1223 | example | Rounds 3 to 8 on one PR found holes in code born in round 3's cure (2026-08-19). | R166 |
@@ -461,7 +460,7 @@ Kinds: `structure` (front matter, headings, blank lines), `definition`, `rationa
 | 1629-1633 | mechanics | The reviews endpoint pages oldest-first, 30 a page; REST omits bot reviewers. | R200 |
 | 1637-1641 | example | 2026-07-28: a green docs PR one command from deleting a landed security clause. | R201 |
 | 1642-1644 | structure | Phase 6 heading. | - |
-| 1652-1653 | example | A late review arrived after a ready-marking on a sibling repository (2026-08-09). | R202 |
+| 1652-1653 | example | A late review arrived after a ready-marking (2026-08-09). | R202 |
 | 1654-1657 | mechanics | `dismiss_stale_reviews_on_push` dismisses an approval on every push (PR #950). | R203 |
 | 1666-1667 | example | Two collisions in one lane on #515 (2026-07-24). | R205 |
 | 1698-1706 | mechanics | Which surfaces list a Bot review request; the `gh agent-task` shapes verified 2026-07-21. | R209 |

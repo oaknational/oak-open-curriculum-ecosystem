@@ -186,8 +186,8 @@ returns.
 ## 6. What could change this
 
 - Step 1's result, either way.
-- The parts not read: C's evidence log and paper readings; D's scenarios; the sibling estate;
-  the retrospectives beyond those the four pieces cite.
+- The parts not read: C's evidence log and paper readings; D's scenarios; the
+  retrospectives beyond those the four pieces cite.
 - Whether the three consolidation nodes have work behind them that a search by name did not
   find.
 - The owner's own sense of where the estate is, which no record here states.

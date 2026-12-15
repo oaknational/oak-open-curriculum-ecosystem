@@ -541,7 +541,7 @@ The first launch's `ps` denial did not recur in Swallow's shell or in Titan's el
 captured launch. Neither later launch reached a queue call, for different startup
 reasons, so managed-daemon queue behaviour remains unobserved.
 
-The ratified [wake-bridge plan at `f8816970e`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/f8816970ecb9f04833b85d60095e1b9cee21d8a9/.agent/plans/delivery/codex-queue-wake-bridge.plan.md#L123-L125)
+The ratified [wake-bridge plan at `f8816970e`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/f8816970ecb9f04833b85d60095e1b9cee21d8a9/.agent/plans/delivery/codex-queue-wake-bridge.plan.md#L123-L125)
 is reachable on the coordination branch and states the corrected host-wake criterion.
 Its todo 1 names the CLI TUI with its managed app-server and `codex exec`. No managed-daemon
 queue behaviour or new `codex exec` queue probe was observed in this addendum. The
@@ -592,8 +592,7 @@ review of slice 1b-iv. The source reads are of the 0.157.0 release's `codex-rs` 
   Its findings hold up: on #77 all fourteen were real and cured
   (`.agent/memory/active/archive/napkin-2026-09-10.md`). It has repeatedly run out of credit:
   - 2026-09-10 to about 09-16 (`pr-lifecycle`);
-  - 2026-09-21, the limit lifted at 12:20Z and was back at 13:39Z (the three-estate exchange
-    channel);
+  - 2026-09-21, the limit lifted at 12:20Z and was back at 13:39Z;
   - 2026-09-23, from 11:15:42Z to about 13:03Z (comms events `ac698fc9` and the 13:04:46Z
     broadcast).
 - **Tool usage.** The skill usage census of 2026-09-03 records `codex-helper` as never invoked

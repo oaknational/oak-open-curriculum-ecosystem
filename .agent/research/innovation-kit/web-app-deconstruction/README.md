@@ -37,7 +37,7 @@ the original investigation; they are not part of the Innovation Kit and should
 not be mistaken for maintained product code.
 
 The exact pre-relocation record remains recoverable at commit
-[4915fe1](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/tree/4915fe1826372d9b0b6ee18322500c811128f41c/research/web-app-deconstruction).
+[4915fe1](https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/4915fe1826372d9b0b6ee18322500c811128f41c/research/web-app-deconstruction).
 
 ## How to read the corpus
 

@@ -48,7 +48,7 @@ print(f"Extracted and verified {len(bundle['files'])} files")
 From the directory containing the new reproduction directory:
 
 ```sh
-git clone --filter=blob:none --no-checkout https://github.com/EngraphCode/open-curriculum-ecosystem.git graph-foundations-reproduction/oce
+git clone --filter=blob:none --no-checkout https://github.com/oaknational/oak-open-curriculum-ecosystem.git graph-foundations-reproduction/oce
 git -C graph-foundations-reproduction/oce checkout --detach dfe92492711f8d7c6ac8233735994c8fada45e0e
 ```
 

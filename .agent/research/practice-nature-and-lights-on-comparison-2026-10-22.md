@@ -14,7 +14,7 @@ Which skill served which part:
 | Grounding | `start-right-quick` end to end (host classified as Claude cloud; the reading order followed; identity derived; the claims registry seeded and a claim opened on the napkin); `napkin` read at open, written at close |
 | 1. Nature of the Practice | `metacognition` in generative mode (the ask arrives as a pointer whose real scope is wider); `reason` moves 1 and 3 (name the kind of thing; surface the warrant and its falsifier); `under-the-hood` read and set aside, since this is a comparative analysis for the owner, not a newcomer's orientation |
 | 2. Review of lights-on | `verify-dont-trust`: the repo's claims were run, not read (install, 80 tooling suites / 2,055 tests, 5 project tests, `eslint .`, `validate-plan`, `debug.js` traces); then the Practice's reviewer system: code-expert, security-expert, architecture-expert (Betty) and test-expert, each read-only, each briefed not to grade a foreign repo against OCE's host rules |
-| 3. Compare and contrast | the Practice's own exchange method: concept-level comparison, never file-level (practice.md §Philosophy; practice-lineage §Integration Flow step 3; PDR-142). The inter-Practice join ceremony does not fire: lights-on is not a Practice estate and nothing is written into it |
+| 3. Compare and contrast | the Practice's own exchange method: concept-level comparison, never file-level (practice.md §Philosophy; practice-lineage §Integration Flow step 3). Nothing is written into lights-on |
 | Framing check | `cricket`, both stances, before drafting: ON-TRACK twice; one NARROWED verdict on the frame (no reviewers named for part 2, skills not mapped to parts) and one redirection on registering the napkin claim. All three taken up above |
 
 Everything below that is a number was counted on disk this session; everything
@@ -93,19 +93,12 @@ stories"), a frictions register treated as structural findings (PDR-036).
 **(c) A species, not a repository.** The Practice Core is a bounded package that
 travels: the plasmid trinity (practice, lineage, bootstrap), verification, two
 entry points, changelog, provenance, decision records, and the Practice Box for
-inbound material. `provenance.yml` records chains through at least eight
-repositories (the curriculum ecosystem, algo-experiments, new-cv, castr,
-the sibling estate, pine-scripts, a Cloudinary icon proof of concept, a schema
-transformation library). Exchange has two modes on one substrate:
-*transformation* (dead material taken up at a pin) and *conjugation* (two live
-seats on two estates repairing each other's drift, receipted in-session). The
-unit of exchange is the concept, never the file or the name: "two repos may
-implement the same concept under different names; concept-level comparison
-reveals equivalences that file-level diffing misses." PDR-142 (ratified
-2026-09-21) governs how instances are brought "up to the highest standards and
-best capabilities of each". PDR-143 then changes the species' posture: from
-"there is no hierarchy" to one canonical entity installed into each repository
-as a committed, checked render, with repo-local *extensions, never overrides*,
+inbound material. The unit of exchange is the concept, never the file or the
+name: "two repos may implement the same concept under different names;
+concept-level comparison reveals equivalences that file-level diffing misses."
+PDR-143 changes the species' posture: from "there is no hierarchy" to one
+canonical entity installed into each repository as a committed, checked render,
+with repo-local *extensions, never overrides*,
 promotion by the second-consumer rule, and the entity installed in itself. The
 owner's word of 14 October 2026, in repo-continuity: "There is ONE Practice with
 local instances, if OCE needs an update, it needs an update."
@@ -133,7 +126,7 @@ worktree-isolated, one bounded lane). Liveness is a heartbeat contract; silence
 is never liveness; an idle seat goes to cold pause after an hour (owner,
 2026-08-14; the napkin records a seven-hour violation on 13 October and its
 cure). Coordination branches live twenty-four hours and are folded by ceremony.
-Cross-estate work runs a join ceremony. Owner attention is the scarce resource
+Owner attention is the scarce resource
 the whole shape optimises (PDR-074: "Director value is mind-coherence per owner
 attention"); owner questions arrive as cards at action moments, never as menus.
 

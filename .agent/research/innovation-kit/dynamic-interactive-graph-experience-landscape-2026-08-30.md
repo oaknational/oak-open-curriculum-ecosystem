@@ -6,7 +6,7 @@
 - **Status:** Provisional research landscape; no implementation selected
 - **Decision class:** Broad capability and evidence map, not a product, stack or architecture decision
 - **Strategic relationship:** Research input to the owner-declared Oak Innovation Kit fourth value stream; strategy authority remains in `docs/strategy/`
-- **Evidence pin:** OCE `engraph` commit [`6f0aecf5d9326658409ee8e199e9dfc2af0f9951`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/commit/6f0aecf5d9326658409ee8e199e9dfc2af0f9951)
+- **Evidence pin:** OCE commit [`6f0aecf5d9326658409ee8e199e9dfc2af0f9951`](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/6f0aecf5d9326658409ee8e199e9dfc2af0f9951)
 
 ## Scope and answer
 
@@ -40,7 +40,7 @@ This report maps the broad landscape without selecting a stack, product, dimensi
 
 ## Repository fit and authority
 
-The current `engraph` baseline treats graph capability as cross-domain and keeps an accepted, componentised SVG visualisation precedent. The Innovation Kit strategy frames the Kit as a fourth value stream and names visual, interactive graph exploration as an open-ended demonstrator. [Innovation Kit strategy](../../../docs/strategy/stream-innovation-kit.md), [strategy overview](../../../docs/strategy/README.md)
+The current OCE baseline treats graph capability as cross-domain and keeps an accepted, componentised SVG visualisation precedent. The Innovation Kit strategy frames the Kit as a fourth value stream and names visual, interactive graph exploration as an open-ended demonstrator. [Innovation Kit strategy](../../../docs/strategy/stream-innovation-kit.md), [strategy overview](../../../docs/strategy/README.md)
 
 That direction broadens the opportunity without settling the mechanism.
 

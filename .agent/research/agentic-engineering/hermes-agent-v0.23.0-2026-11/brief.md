@@ -124,9 +124,8 @@ Write in British spelling. Read every timestamp from `date -u` and label it UTC.
 
 ## Phase 0: cloud workspace, pinning and grounding
 
-The session is a Claude Code cloud session carrying three repositories:
-`EngraphCode/open-curriculum-ecosystem`, `NousResearch/hermes-agent` and
-`NousResearch/hermes-agent-self-evolution` (owner, 2026-11-10). Attaching both Hermes repositories
+The session is a Claude Code cloud session carrying three repositories: OCE,
+`NousResearch/hermes-agent` and `NousResearch/hermes-agent-self-evolution` (owner, 2026-11-10). Attaching both Hermes repositories
 is required: the cloud GitHub proxy serves only repositories attached to the session, public ones
 included.
 
@@ -153,8 +152,8 @@ read on 2026-11-10; the session confirms each in its first reply.
 1. This brief and the sealed ledger are on the OCE branch `research/self_improving_systems`, in
    `.agent/research/agentic-engineering/hermes-agent-v0.23.0-2026-11/`.
 2. Open
-   [claude.ai/code with the three repositories preselected](https://claude.ai/code?repositories=EngraphCode/open-curriculum-ecosystem,NousResearch/hermes-agent,NousResearch/hermes-agent-self-evolution&environment=Practice%20Repos).
-   Set OCE's branch to `research/self_improving_systems`.
+   claude.ai/code with the three repositories selected, and set OCE's branch to
+   `research/self_improving_systems`.
 3. Opening message: "Read
    `.agent/research/agentic-engineering/hermes-agent-v0.23.0-2026-11/brief.md` in the OCE clone and
    follow it. Do not open `sealed-hypotheses-ledger.md` until the brief tells you to."

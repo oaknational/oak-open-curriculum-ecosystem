@@ -2,7 +2,7 @@
 
 **Date:** 29 August 2026  
 **Status:** Research and design report — evidence-backed where possible; candidate mechanisms are explicitly marked  
-**Primary subjects:** v0 by Vercel, Claude Code, and the OCE Practice in `EngraphCode/oak-open-curriculum-ecosystem`
+**Primary subjects:** v0 by Vercel, Claude Code, and the OCE Practice
 
 ## Executive summary
 
@@ -1647,62 +1647,62 @@ The appropriate next move is therefore a **bounded experiment that forces the ar
 
 # 20. Source register
 
-## OCE Practice / Engraph fork
+## OCE Practice
 
 - Practice Core README  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/README.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/README.md
 - Root `AGENTS.md`  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/AGENTS.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/AGENTS.md
 - Canonical `AGENT.md`  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/directives/AGENT.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/directives/AGENT.md
 - Start Right Quick  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-quick/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/start-right-quick/SKILL-CANONICAL.md
 - Start Right Thorough  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-thorough/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/start-right-thorough/SKILL-CANONICAL.md
 - Start Right Team  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-team/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/start-right-team/SKILL-CANONICAL.md
 - Metacognition  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/metacognition/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/cognition/metacognition/SKILL-CANONICAL.md
 - Concept Exploration  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md
 - Proportionality  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/proportionality/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/cognition/proportionality/SKILL-CANONICAL.md
 - Reason  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/reason/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/cognition/reason/SKILL-CANONICAL.md
 - Plan  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/plan/SKILL-CANONICAL.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/skills/plan/SKILL-CANONICAL.md
 - Agent tools README  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/agent-tools/README.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/agent-tools/README.md
 - Agent artefact inventory  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/memory/executive/artefact-inventory.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/memory/executive/artefact-inventory.md
 - Cross-platform agent surface matrix  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/memory/executive/cross-platform-agent-surface-matrix.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/memory/executive/cross-platform-agent-surface-matrix.md
 - PDR-009 Canonical-First Cross-Platform Architecture  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md
 - PDR-013 Grounding and Framing Discipline  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-013-grounding-and-framing-discipline.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-013-grounding-and-framing-discipline.md
 - PDR-035 Agent Work Capabilities Belong to the Practice  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-035-agent-work-capabilities-belong-to-the-practice.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-035-agent-work-capabilities-belong-to-the-practice.md
 - PDR-038 Stated Principles Require Structural Enforcement  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-038-stated-principles-require-structural-enforcement.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-038-stated-principles-require-structural-enforcement.md
 - PDR-044 Memetic Immune System  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-044-memetic-immune-system.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-044-memetic-immune-system.md
 - PDR-051 Vendor-Agnostic Skills Standardisation  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md
 - PDR-056 Inter-Agent Collaboration Protocol  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-056-inter-agent-collaboration-protocol.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-056-inter-agent-collaboration-protocol.md
 - PDR-082 n=2 Collaboration Mode  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-082-n2-collaboration-mode.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-082-n2-collaboration-mode.md
 - PDR-092 Mechanical Firing Moments  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-092-mechanical-firing-moments-over-vigilance-clauses.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-092-mechanical-firing-moments-over-vigilance-clauses.md
 - PDR-110 Repo-State Enforcement  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-110-repo-state-enforcement-is-its-own-proof-layer.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-110-repo-state-enforcement-is-its-own-proof-layer.md
 - PDR-118 Agent Work-State Model  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-118-agent-work-state-model.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-118-agent-work-state-model.md
 - PDR-133 Liveness Classes and Platform Declaration  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md
 - PDR-139 Provider-Independent Capability Composition (Proposed)  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-139-provider-independent-capability-composition.md
+  https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/968cabdb0510a4eedd4dcf07baf10de21a674976/.agent/practice-core/decision-records/PDR-139-provider-independent-capability-composition.md
 
 ## v0 official documentation
 

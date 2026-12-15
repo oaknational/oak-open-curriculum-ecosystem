@@ -1,13 +1,13 @@
 # Directives tier review — findings and lane handoff (Efreet guards Patina, 2026-09-10)
 
-**Provenance.** Verbatim body of the directed comms event `cbdd049b-74e8-4bab-a4b6-d44b8f14099e` (2026-09-10 11:09:49Z) from the reviewer seat Efreet guards Patina (ade27f) to the Director Nettle guards Pistil (2de368), conserved here by the Director because comms events are ephemeral and the lane closed on send. Evidence is file:line against `engraph` SHA:064f42093; re-verify against the live tip before editing. Nothing below has been edited by the Director.
+**Provenance.** Verbatim body of the directed comms event `cbdd049b-74e8-4bab-a4b6-d44b8f14099e` (2026-09-10 11:09:49Z) from the reviewer seat Efreet guards Patina (ade27f) to the Director Nettle guards Pistil (2de368), conserved here by the Director because comms events are ephemeral and the lane closed on send. Evidence is file:line against SHA:064f42093; re-verify against the live tip before editing. Nothing below has been edited by the Director.
 
 ---
 
 # Directives tier review — full findings and lane handoff
 
 Reviewer seat: Efreet guards Patina (ade27f), 2026-09-09/10. Read-only by owner ruling; no
-repository file was edited, no claim opened. Evidence is file:line against engraph 064f42093
+repository file was edited, no claim opened. Evidence is file:line against 064f42093
 (post-#92); re-verify line numbers against the live tip before editing. Method: a first-hand
 read of all fifteen files, then five reviewer lenses (prose, docs/ADR, onboarding,
 assumptions, architecture) briefed independently, each headline claim re-verified first-hand

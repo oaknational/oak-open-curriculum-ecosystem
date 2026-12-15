@@ -18,7 +18,7 @@ session reports the conflict.
   Hermes in its own terms first, so keep the Practice comparison out of the exploration for now"
 - 2026-11-10, after the study: "To me it seems like DSPy/GEPA might be the heart of the self
   improvement in Hermes? Explore and challenge that perspective"
-- 2026-11-10, after pull request 395 merged: "395 is merged. Switch to the `engraph` branch, and
+- 2026-11-10, after pull request 395 merged: "395 is merged. Switch to the … branch, and
   find that report and other recent research and reports on learning and self-improvement
   systems in the repo"
 - 2026-11-10, opening this phase: "I do want that session opened, please prepare for it, and as
@@ -26,7 +26,7 @@ session reports the conflict.
   that is done I will compact this session, and we can begin the next phase"
 
 The gate the Hermes study set for this session has two parts and both are met: pull request 395
-merged (merge commit `8af1b0fc2` on `engraph`), and the owner's go-ahead (the fourth quote).
+merged (merge commit `8af1b0fc2`), and the owner's go-ahead (the fourth quote).
 
 - 2026-11-10, on this brief's first draft, which said the session should open by asking the
   owner for the comparison's purpose, depth and output: "Ultrathink run this through the
@@ -307,7 +307,7 @@ Three limits to carry. The study read code and documents and ran nothing. The pi
 clone is shallow, so the study cannot date when a mechanism arrived. And Hermes claims a
 weight-training pipeline that the study did not read.
 
-### The Practice side (found by search on `engraph`, 2026-11-10; openings read only)
+### The Practice side (found by search, 2026-11-10; openings read only)
 
 | Last commit | Document | Why it is a candidate input |
 | --- | --- | --- |
@@ -360,8 +360,8 @@ doctrine and which are historical is for the session to establish from the canon
   rule stands unless the owner lifts it: no Hermes code is run, and no commit, branch, push or
   GitHub write goes to a Hermes repository. The harness names a work branch in all three
   repositories; in the two forks it is not used.
-- Work in this repository goes on the harness branch, restarted from `engraph` after each merge,
-  to a pull request against `engraph`; pushes use `HUSKY=0` with the four in-session checks in
+- Work in this repository goes on the harness branch, restarted from the base branch after each
+  merge, to a pull request against it; pushes use `HUSKY=0` with the four in-session checks in
   `.agent/claude-harness-integrations/cloud-environment.md`, and no second push before the
   required check concludes.
 - `dspy.ai` is outside the session's allowed network domains. Package registries and public

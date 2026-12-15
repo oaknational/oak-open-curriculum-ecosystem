@@ -2,7 +2,7 @@
 
 - **Date:** 2026-08-30
 - **Status:** decomposed research synthesis; retained as a stable link and provenance pointer
-- **Original evidence pin:** PR 25 head [`4915fe1826372d9b0b6ee18322500c811128f41c`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/commit/4915fe1826372d9b0b6ee18322500c811128f41c)
+- **Original evidence pin:** commit [`4915fe1826372d9b0b6ee18322500c811128f41c`](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/4915fe1826372d9b0b6ee18322500c811128f41c)
 
 The original version of this file was the first whole-system synthesis of the Innovation Kit. It
 correctly widened the subject beyond demos and innovative packages to include purpose, authority,

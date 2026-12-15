@@ -16,7 +16,7 @@ Move this whole directory to retain the exact private and repository evidence sn
 
 ## Evidence baseline and verification
 
-Repository: EngraphCode/open-curriculum-ecosystem. Default branch `engraph`; inspected commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified through GitHub on 9 September 2026. The retrieved recursive tree was not truncated. Repository hyperlinks are pinned to that revision. Static contracts and selected source/test files were inspected; no repository tests, builds, live watcher sessions, deployments or outcomes were reproduced. Vendor documentation is a dated interface description, not independent reliability evidence. Preprints retain their inspected versions; this review does not imply later revisions were absent.
+Repository: OCE; inspected commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified through GitHub on 9 September 2026. The retrieved recursive tree was not truncated. Repository hyperlinks are pinned to that revision. Static contracts and selected source/test files were inspected; no repository tests, builds, live watcher sessions, deployments or outcomes were reproduced. Vendor documentation is a dated interface description, not independent reliability evidence. Preprints retain their inspected versions; this review does not imply later revisions were absent.
 
 Full-text retrieval and full-text appraisal are different. The source ledgers record the extent actually read. Some classic institutional, formal and algorithmic papers were available only through primary abstracts or metadata; their use is explicitly bounded. Scientific results are the cited authors' reports, not new replications. The originating journalism supplied leads and is not treated as scientific corroboration.
 
@@ -103,7 +103,7 @@ These are the synthesising author's dispositions, not a second independent audit
 ## Method record
 
 
-Inquiry `AC-2026-09-09`, revision 1; artefact revision 1. Research commission, not operational intervention. Owner: Jim Cresswell; readers: multi-agent systems researchers and expert practitioners. Status: provisional. Producing method: current Engraph OCE Parallax family v0.1.0, applied by reading its canonical contracts; no claim of a native skill-loader or full repository-workflow conformance.
+Inquiry `AC-2026-09-09`, revision 1; artefact revision 1. Research commission, not operational intervention. Owner: Jim Cresswell; readers: multi-agent systems researchers and expert practitioners. Status: provisional. Producing method: current OCE Parallax family v0.1.0, applied by reading its canonical contracts; no claim of a native skill-loader or full repository-workflow conformance.
 
 ## Purpose and boundaries
 
@@ -113,7 +113,7 @@ The authorisation covers research and local report creation. It does not cover r
 
 ## Evidence baseline
 
-EngraphCode/open-curriculum-ecosystem, default branch engraph, commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified 9 September 2026 with GitHub connector. The tree response was not truncated. Public sources are dated retrievals; this is a structured critical review, not a systematic review or a census of all systems. Synced sources directory was empty. Local recovered S04/S05/S06/S12 fingerprints match the brief; other Library sources may remain unavailable. Current conversation is the visible commission; C01 in the brief describes an earlier originating conversation, not dialogue inspected in this task.
+OCE, commit `123d2e3e9878b520c7fe1c51a39a8c1f324c1091`, verified 9 September 2026 with GitHub connector. The tree response was not truncated. Public sources are dated retrievals; this is a structured critical review, not a systematic review or a census of all systems. Synced sources directory was empty. Local recovered S04/S05/S06/S12 fingerprints match the brief; other Library sources may remain unavailable. Current conversation is the visible commission; C01 in the brief describes an earlier originating conversation, not dialogue inspected in this task.
 
 ## Work sequence and coverage
 

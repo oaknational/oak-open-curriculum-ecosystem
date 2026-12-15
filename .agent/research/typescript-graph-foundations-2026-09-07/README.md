@@ -21,20 +21,19 @@ governing policy owns implementation origin and reference use.
 
 ## Related general foundations
 
-[PR 70](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/70) carries
-the [general data-structure and algorithm survey](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/c5972c61d96f0c2687db5af024936ac83e7b680c/.agent/research/typescript-data-structures-and-algorithms-2026-09-07.md):
+The [general data-structure and algorithm survey](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/c5972c61d96f0c2687db5af024936ac83e7b680c/.agent/research/typescript-data-structures-and-algorithms-2026-09-07.md) is
 research into useful atoms and foundational building blocks for graph and
 non-graph consumers, including native collections, sorting, search, selection,
 queues, heaps, ordered containers, caches, disjoint sets and persistence.
 
-The [report's non-graph handoff](typescript-graph-foundations-report-2026-09-07.md#12-precise-non-graph-handoff-reconciled-with-pr-70)
+The [report's non-graph handoff](typescript-graph-foundations-report-2026-09-07.md#12-precise-non-graph-handoff-reconciled-with-the-companion-survey)
 contributes graph-specific requirements for those general foundations, including
 equality, ordering, ownership, snapshots and resource bounds. General-foundation
 findings in turn inform graph mechanisms and composition contracts. The two
 research efforts inform each other; exact designs and package boundaries remain
 decisions for their owning capabilities under the governing policy.
-The document link preserves the inspected survey snapshot; PR 70 carries its
-subsequent updates and the link back to this research.
+The document link preserves the inspected survey snapshot; the survey as merged
+carries the link back to this research.
 
 ## Status and provenance
 
@@ -44,8 +43,8 @@ or qualified capability. The current implementation-origin decision is recorded
 in [ADR-230](../../../docs/architecture/architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md).
 
 The research inspected OCE at
-[`dfe92492711f8d7c6ac8233735994c8fada45e0e`](https://github.com/EngraphCode/open-curriculum-ecosystem/commit/dfe92492711f8d7c6ac8233735994c8fada45e0e).
-Its observations about [PR 70](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/70),
+[`dfe92492711f8d7c6ac8233735994c8fada45e0e`](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/dfe92492711f8d7c6ac8233735994c8fada45e0e).
+Its observations about the companion survey's pull request,
 including its draft status and checks, describe the research cutoff and pinned
 head in the report. They are historical evidence, not a live status feed.
 
@@ -54,14 +53,15 @@ report includes the governing scope, criteria and definitions needed to read it
 independently; reproduction uses the files here and a separate pinned OCE
 checkout, with no dependency on the original conversation.
 
-The source bundle and recorded evidence are preserved byte-for-byte. An archived
+The source bundle's file contents and the recorded evidence's observations are preserved
+byte-for-byte; the repository references in both name OCE. An archived
 compiler diagnostic contains original research workspace paths; these are
 literal diagnostic text, not paths required to reproduce the probes. The report
 has two editorial clarifications for repository inclusion: its authority line
 and the wording identifying RDF conformance as a recommendation. One evidence-table
 phrase uses "interfaces" in place of "APIs" to avoid a false positive in the
 repository's secret scanner; its meaning is unchanged.
-Section 12 now provides navigation to the companion research in PR 70.
+Section 12 provides navigation to the companion research.
 
 ## Reproduction
 

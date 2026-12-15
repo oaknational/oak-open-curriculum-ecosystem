@@ -17,8 +17,7 @@ The reason it has not run is the weakness the owner named on reading the second 
 lack of loop automation is the biggest weakness in the Practice as it stands today … almost
 all if it requires the user to instigate the refinement and learning process". The record
 agrees (section 2.5). Every refinement step in the Practice starts at the owner's word or at an
-agent's recall. Nothing in the repository starts one by clock, counter or event, although the
-same repository starts its upstream synchronisation by schedule four times a day.
+agent's recall. Nothing in the repository starts one by clock, counter or event.
 
 This is where Hermes bears on the Practice most directly. Hermes starts its refinement in
 code: a counter starts a review after the reply, and a timer with an idle test starts the
@@ -63,7 +62,7 @@ reviewer that wrote neither account, and return conditions.
 | Side | What was read | What was observed running | Pin |
 | --- | --- | --- | --- |
 | Hermes | The merged study in `../hermes-agent-v0.23.0-2026-11/`: `synthesis.md` whole; `memory-learning-architecture.md` sections 5 (L1 to L8) and L10 | Nothing by this seat: the study ran no Hermes code and neither did this session, and the study's status is `provisional`. The owner states that Hermes code was run in prior sessions (section 8). No record of those runs was found in this repository or on the two forks' remote branches, so nothing here draws on them. | `hermes-agent` `2bd378ed`, `hermes-agent-self-evolution` `0a929e3a` |
-| The Practice | The mechanisms named in section 2, each read first-hand at the cited lines | Its own tooling, run in this session: `pnpm practice:fitness:informational`, and read-only `git log` queries | This repository's `engraph` at `495c82f45`, merged into the work branch at `d2e5aa15c` |
+| The Practice | The mechanisms named in section 2, each read first-hand at the cited lines | Its own tooling, run in this session: `pnpm practice:fitness:informational`, and read-only `git log` queries | This repository at `495c82f45`, merged into the work branch at `d2e5aa15c` |
 
 A "does" cell for Hermes means "the code at the tag reads this way". A "does" cell for the
 Practice means "this command returned this on 12 November 2026".
@@ -225,7 +224,7 @@ one whose measures go unread because nobody remembers them.
 | P-3 | These signals are seen | They are. A seat recorded on 2026-10-19: "**The consolidation gate**: due — a lane closed with 356, the napkin is at critical and its rotation is unblocked, the register holds six due entries. Not bounded for this close; a curator seat's, after the partial plans by the owner's ordering" (`napkin.md:852-854`). No commit since 2026-10-15 names a consolidation or a rotation | A dedicated consolidation after 2026-10-15 under another commit wording |
 | P-4 | A slow-lane row is decided at its review date (PDR-130, lines 69 to 74); "a dedicated consolidation passes it by unless its date has arrived" (lines 85 to 86) | The two rows with bare dates are unchanged since 2026-10-14. On the fairer reading, the one two sibling rows spell out, they await the first consolidation after their date, and none has run. The first row's prediction waits on a landing of more than two hundred files; none occurred before its date, and one has since (pull request 375, `review-cost-ledger.md:229`) | A decision for either row recorded anywhere; a search for each concept's name found the register and its source reports only |
 | P-5 | The tooling reports when the pipeline falls behind | For fast-lane items it does. Slow-lane review dates have no reader: a search for `slow lane`, `slow-lane` and `review date` over `agent-tools/src/practice-fitness` returned nothing, and the consolidation skill has no step that reads the slow lane. A reader of a different expiry date does exist and is instructive: section 6.5 | A reader of slow-lane dates under another name |
-| P-6 | Every graduation carries a prediction and a falsifier (PDR-130, lines 56 to 62) | Of 30 rule files added since 2026-07-20 and still present, a term search finds a prediction or falsifier word in 6, and two of those use it for another purpose. Ten of the other 24 were read by hand by the reviewer: none carries the sentence, though several state the failure they prevent. The remaining 14 were scanned for wider wording and none was found. Not every added rule is a graduation: two of the ten came from the sibling estate by exchange, and most open on an owner ruling | A hand read of the 14 finding the sentence; a count over skills, which was not made |
+| P-6 | Every graduation carries a prediction and a falsifier (PDR-130, lines 56 to 62) | Of 30 rule files added since 2026-07-20 and still present, a term search finds a prediction or falsifier word in 6, and two of those use it for another purpose. Ten of the other 24 were read by hand by the reviewer: none carries the sentence, though several state the failure they prevent. The remaining 14 were scanned for wider wording and none was found. Not every added rule is a graduation: most open on an owner ruling | A hand read of the 14 finding the sentence; a count over skills, which was not made |
 | P-7 | A wrong promotion is invalidated "through experience" (`distilled.md:26-27`) | Experience does write against promoted lessons, as a class: the recurrence ledger. Nothing was found that writes against one named promoted item, and no retirement was found whose stated reason is that the lesson was tried and failed. By commit subject since 2026-07-20: 15 rule files deleted (4 moved into directives, 10 folded into one text, 1 retired on a changed fact), 1 pattern file, no decision record; against 32, 39 and 15 added | A retirement citing a failed lesson |
 | P-8 | Whether a cure worked needs "a designed surface-signature census per window, never an absence read" (`consolidate-docs`, lines 620 to 621) | No census has been run. The design-space plan already names the instrument, a census of each class's literal signature "run over the archive" (`.agent/plans-backlog-2026-07/agentic-engineering-enhancements/future/action-time-structural-interrupt-design-space.plan.md:871-874`), which needs no new collection | A census result anywhere in the repository |
 | P-9 | The cost gate's weights are "an experiment, not a constant" (`review-cost-ledger.md`, lines 15 to 16) | Two months of rows; one weights row, the initial one | A later row in the weight-changes table |
@@ -246,7 +245,6 @@ running at all, not what the step reads once it runs.
 | Skill evaluation | Whoever runs the suite | No |
 | Fitness readout | An agent runs the command, or runs `pnpm make`, which includes it | No. It reports when run, and nothing acts on the report |
 | Plan-gate expiry alert | A session-start hook | Yes. It tells the opening seat; it does no work |
-| Upstream mirror and carrier | Scheduled workflows, four slots a day on weekdays (`.github/workflows/upstream-carrier.yml`) | Yes. This is delivery plumbing, not learning |
 
 Hermes, from the study's L2 and L3 table:
 
@@ -284,7 +282,7 @@ section 8 records it.
 | Question | Hermes v0.23.0 (read, not observed) | The Practice (read and observed) |
 | --- | --- | --- |
 | What is stored | Memory entries in two character-bounded files; skills; sessions | A capture file and its archives; a staging file; pattern files; rules, skills and directives; decision records; registers |
-| Who uses it | One installation's agent, for one person | Every agent seat that opens the repository, on several platforms, and a sibling estate by exchange |
+| Who uses it | One installation's agent, for one person | Every agent seat that opens the repository, on several platforms |
 | What writes it | The acting model, and a second agent after the reply | The acting agent during work; an agent running consolidation |
 | What starts a write | Code: a user-turn counter and a tool-iteration counter, default 10 | The agent's recall of an always-on instruction; for consolidation, a size signal, a session close, or the owner's word |
 | How it re-enters | Memory and the skill index placed in the prompt at session start; a skill body when loaded | The napkin, read at session start by instruction; rule files as one-line pointers in the prompt, the body read if the agent follows the pointer (observed on one platform); skills when triggered |
@@ -417,7 +415,7 @@ each is for a plan to take up.
 - **The change.** A trial, bounded in time and cost: a scheduled trigger opens a fresh
   unattended session whose only job is the deciding step of the dedicated consolidation, and
   whose output is a draft pull request. The pattern is Hermes's, in three parts.
-  1. **The start is in code.** A schedule, as the upstream carrier already has, or a signal
+  1. **The start is in code.** A schedule, or a signal
      the fitness tool already computes (a buffer at `hard` or `critical`, or an item past its
      dwell). Hermes uses both kinds: a counter and a timer with an idle test.
   2. **The work is done by a separate agent with nothing else to do.** This is the difference

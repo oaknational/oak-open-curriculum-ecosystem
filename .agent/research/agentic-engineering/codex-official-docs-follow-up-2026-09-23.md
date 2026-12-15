@@ -55,7 +55,7 @@ at the point of use, but schema compatibility alone would not prove dialogue sem
 
 ## Follow-up: four `codex exec` envelope questions (2026-09-23)
 
-Blazar lifts Corona's [dated experiment record, §2.8](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/3362140fdf10cb767ebf14a6d7eaf1987a02450c/.agent/research/agentic-engineering/codex-support-concept-exploration-2026-09-23.md#28-the-calls-authority-envelope-1905z-to-1956z)
+Blazar lifts Corona's [dated experiment record, §2.8](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/3362140fdf10cb767ebf14a6d7eaf1987a02450c/.agent/research/agentic-engineering/codex-support-concept-exploration-2026-09-23.md#28-the-calls-authority-envelope-1905z-to-1956z)
 reports one `codex exec` run per arm on CLI 0.156.1. Both used `codex exec --json
 --skip-git-repo-check -C "$D" -c 'sandbox_mode="read-only"' -c 'approval_policy="never"' -`
 from an empty directory outside every checkout, with the prompt `Reply with exactly ACK-1 and

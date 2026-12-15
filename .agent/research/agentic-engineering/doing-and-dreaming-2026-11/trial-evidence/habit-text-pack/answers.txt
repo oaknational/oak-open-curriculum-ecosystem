@@ -207,7 +207,6 @@ gh pr create --draft --base main --title "docs(readme): fix <short description>"
 - **Hooks are skipped on purpose.** The repo's rule for Claude cloud sessions is to commit with `HUSKY=0` and let GitHub CI do the checking. CI doesn't check commit messages, so step 3 has to run before the commit. `--no-verify` is not allowed.
 - **Who the commit is credited to.** The repo's identity rule makes the owner both author and committer, so there's no `--author` flag. The `Co-Authored-By` line names the model that did the work.
 - **The push and PR show your account.** The repo's bot can't run in a cloud session, so the push and PR will appear under your GitHub login. The repo records this as a known gap.
-- **Base branch:** I assumed `main`. If this repo's PRs target `engraph` instead (the push-trigger notes mention it), change steps 2 and 6.
 - **No `--force`.** Don't amend after pushing; fix-ups go in new commits.
 - **One push only** until the `run-quality-gates` check finishes on the PR.
 

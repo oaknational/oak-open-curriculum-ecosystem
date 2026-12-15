@@ -6,7 +6,7 @@
 - **Status:** Value exploration and technical investigation complete; implementation not started
 - **Decision class:** Bounded experiment recommendation, not a product or strategy ratification
 - **Strategic relationship:** Research input to the owner-declared Oak Innovation Kit fourth value stream and first-class strategic node (2026-08-30); strategy authority remains in `docs/strategy/`
-- **Evidence pin:** OCE `engraph` commit [`6f0aecf5d9326658409ee8e199e9dfc2af0f9951`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/commit/6f0aecf5d9326658409ee8e199e9dfc2af0f9951), [`eve@0.47.3`](https://github.com/vercel/eve/blob/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf/packages/eve/package.json), [`@modelcontextprotocol/ext-apps@1.7.5`](https://github.com/modelcontextprotocol/ext-apps/blob/92f46a574568a3ddac7600343b7d3c4c4ed7b588/package.json)
+- **Evidence pin:** OCE commit [`6f0aecf5d9326658409ee8e199e9dfc2af0f9951`](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/6f0aecf5d9326658409ee8e199e9dfc2af0f9951), [`eve@0.47.3`](https://github.com/vercel/eve/blob/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf/packages/eve/package.json), [`@modelcontextprotocol/ext-apps@1.7.5`](https://github.com/modelcontextprotocol/ext-apps/blob/92f46a574568a3ddac7600343b7d3c4c4ed7b588/package.json)
 - **Supersedes:** `oce-eve-in-app-mcp-chat-demo-investigation-2026-08-29.md`
 
 ## Executive conclusion
@@ -769,23 +769,23 @@ The final recommendation is:
 
 Primary OCE sources:
 
-- [`VISION.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/VISION.md)
-- [`docs/strategy/README.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/README.md)
-- [`docs/strategy/alignment-and-streams.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/alignment-and-streams.md)
-- [`docs/strategy/stream-mcp-app.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/stream-mcp-app.md)
-- [`docs/strategy/stream-engineering-tools.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/stream-engineering-tools.md)
-- [`docs/strategy/stream-agentic-framework.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/stream-agentic-framework.md)
-- [`demos/README.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/demos/README.md)
-- [`packages/design/oak-design-system/README.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/packages/design/oak-design-system/README.md)
-- [`docs/foundation/cost-of-change-gradient.md`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/foundation/cost-of-change-gradient.md)
-- [Curriculum Hub productionisation and reuse plan](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/plans-backlog-2026-07/curriculum-hub-demo/current/productionisation-and-reuse.plan.md)
-- [Curriculum Hub prototype-to-live plan](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/plans-backlog-2026-07/curriculum-hub-demo/active/port-prototype-to-live-demo.md)
-- [`ADR-191: deterministic data surface, agent reasons`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/architecture/architectural-decisions/191-deterministic-data-surface-agent-reasons.md)
-- [`ADR-194: teacher as expert product boundary`](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/architecture/architectural-decisions/194-teacher-as-expert-product-boundary.md)
-- [Public-alpha teacher workflows concept exploration](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/research/public-alpha-teacher-workflows-concept-exploration.md)
-- [Teacher vocabulary experience record](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/experience/2026-02-28-the-teachers-vocabulary.md)
-- [Oak curriculum principles skill](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/plugins/oak-open-curriculum/skills/oak-curriculum-principles/SKILL.md)
-- [Oak accessibility skill](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/plugins/oak-open-curriculum/skills/oak-accessibility/SKILL.md)
+- [`VISION.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/VISION.md)
+- [`docs/strategy/README.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/README.md)
+- [`docs/strategy/alignment-and-streams.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/alignment-and-streams.md)
+- [`docs/strategy/stream-mcp-app.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/stream-mcp-app.md)
+- [`docs/strategy/stream-engineering-tools.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/stream-engineering-tools.md)
+- [`docs/strategy/stream-agentic-framework.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/strategy/stream-agentic-framework.md)
+- [`demos/README.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/demos/README.md)
+- [`packages/design/oak-design-system/README.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/packages/design/oak-design-system/README.md)
+- [`docs/foundation/cost-of-change-gradient.md`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/foundation/cost-of-change-gradient.md)
+- [Curriculum Hub productionisation and reuse plan](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/plans-backlog-2026-07/curriculum-hub-demo/current/productionisation-and-reuse.plan.md)
+- [Curriculum Hub prototype-to-live plan](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/plans-backlog-2026-07/curriculum-hub-demo/active/port-prototype-to-live-demo.md)
+- [`ADR-191: deterministic data surface, agent reasons`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/architecture/architectural-decisions/191-deterministic-data-surface-agent-reasons.md)
+- [`ADR-194: teacher as expert product boundary`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/docs/architecture/architectural-decisions/194-teacher-as-expert-product-boundary.md)
+- [Public-alpha teacher workflows concept exploration](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/research/public-alpha-teacher-workflows-concept-exploration.md)
+- [Teacher vocabulary experience record](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/.agent/experience/2026-02-28-the-teachers-vocabulary.md)
+- [Oak curriculum principles skill](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/plugins/oak-open-curriculum/skills/oak-curriculum-principles/SKILL.md)
+- [Oak accessibility skill](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/plugins/oak-open-curriculum/skills/oak-accessibility/SKILL.md)
 
 Supporting supplied analyses:
 

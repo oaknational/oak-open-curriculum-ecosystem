@@ -87,7 +87,7 @@ whole plan, asked whether it could be complete and still worthless, finds nothin
 
 ## 3. Review of the brief (2026-11-10)
 
-**Assessed**: the brief at `SHA:b1c3ee289` (pull request 390's merge on `engraph`) with the design
+**Assessed**: the brief at `SHA:b1c3ee289` with the design
 notes. **Reliance**: a design session starts from it and produces the decision-complete creation
 plan by exploration with the owner. **Acceptance authority**: the owner.
 
@@ -102,7 +102,7 @@ assessment used below was re-read first-hand by this seat: the repository quotat
 their files, and the documentation against the pages themselves (`cloud-environments` and
 `claude-projects` as page text; `hooks`, `skills` and `sub-agents` as a second extraction, which
 agreed with the first). They converged on four of this seat's doubts (§3.4: the credential
-reading, the reunification, the corpus, the missing constraints); the independent assessment
+reading, the run's host, the corpus, the missing constraints); the independent assessment
 added the touch-point and shaping tension, the pricing reading, the GitHub proxy facts, the hook,
 skill and sub-agent mechanics, and the work-in-progress limit.
 
@@ -143,7 +143,7 @@ Two doubts are carried into the design rather than settled before it (§3.5).
    58; `identify-as-agent-under-shared-credentials`). The bot-identity rule leaves the choice to
    the owner: "The fallback happens only when the owner explicitly permits it, and the owner
    generally instigates it." GitHub Actions minting the bot's token is proven "by a stub trial
-   only" (`open-pull-requests-to-zero` thread record on `engraph`). Two further consequences: the
+   only" (`open-pull-requests-to-zero` thread record). Two further consequences: the
    estate's review settlement reads review threads through GraphQL, which the hosted proxy
    refuses, so the review stage is designed against REST or the session's GitHub connector
    (whether the connector passes through the same proxy is not yet verified); and under the
@@ -190,12 +190,9 @@ Two doubts are carried into the design rather than settled before it (§3.5).
 
 ### 3.4 Corrections the session makes at its start
 
-4. **The reunification** (both assessments). On 2026-11-09 `engraph` gained the delivery node
-   `reunify-oce-forks` (pull request 391, `sketch`, owner gates expiring 2026-11-30): the fork
-   merges into Oak's `main` by one merge commit and returns to a mirror. After that a run's
-   branch, pull request, required checks (CodeQL, SonarCloud, run-quality-gates, Vercel),
-   reviewers, rulesets and bot are Oak's. The brief names no target repository. Correction: the
-   Attendant binds to its host at run time; it is built as text that travels with the merge; the
+4. **The run's host** (both assessments). A run's branch, pull request, required checks
+   (CodeQL, SonarCloud, run-quality-gates, Vercel), reviewers, rulesets and bot are Oak's. The
+   brief names no target repository. Correction: the Attendant binds to its host at run time; the
    first run's home follows from when it is ready.
 5. **The research corpus** (both). The bounded corpus (brief lines 241 to 247) leaves out the
    graduated record of what the owner catches: the rules, many of which carry the owner's dated
@@ -220,8 +217,7 @@ Two doubts are carried into the design rather than settled before it (§3.5).
    single-carrier shape (the run node and the code in one pull request) crosses. The plan-node
    estate: delivery state "is a Linear projection, never a repo field"
    ([ADR-216](../../../docs/architecture/architectural-decisions/216-plan-node-estate.md));
-   about a third of this estate's plan nodes carry Linear tickets (58 of 167 on 2026-11-10), and
-   Oak's practice applies after the reunification. The Director rules
+   about a third of this estate's plan nodes carry Linear tickets (58 of 167 on 2026-11-10). The Director rules
    (`route-blocks-and-questions-to-director`, `unattended-seats-never-prompt`, PDR-117), the fleet
    rule for any parallel run, `owner-attention-at-action-moments` as the estate's existing doctrine
    on the decision screens, and PDR-140's gate not running in cloud. Correction: each enters item
@@ -397,8 +393,8 @@ The brief and the design notes in full; `principles.md`, `metacognition.md`,
 `one-pr-per-leaf-issue`, `present-verdicts-not-menus`, `design-from-impact-not-the-cowpath`,
 `scope-from-goal-before-approach`, `owner-attention-at-action-moments`;
 `cloud-environment-routing.md` and `.agent/claude-harness-integrations/cloud-environment.md`;
-ADR-114, ADR-117, ADR-125 and ADR-216 (decision sections); the plan node `reunify-oce-forks` and
-the `open-pull-requests-to-zero` thread record at `origin/engraph`; the five-days,
+ADR-114, ADR-117, ADR-125 and ADR-216 (decision sections); the
+`open-pull-requests-to-zero` thread record; the five-days,
 two-expert-reviews and Cricket-tally retrospectives (summary and causal sections); the plan-node
 schema's Linear sections; PDR-140's title, the fleet rule and `.husky/pre-push`; the
 `pr-lifecycle` work-in-progress lines; Anthropic's `cloud-environments`, `claude-projects`,

@@ -3,7 +3,7 @@
   "title": "TypeScript graph foundations reproducible source bundle",
   "date": "2026-09-07",
   "repo": {
-    "url": "https://github.com/EngraphCode/open-curriculum-ecosystem.git",
+    "url": "https://github.com/oaknational/oak-open-curriculum-ecosystem.git",
     "commit": "dfe92492711f8d7c6ac8233735994c8fada45e0e"
   },
   "runtime": {

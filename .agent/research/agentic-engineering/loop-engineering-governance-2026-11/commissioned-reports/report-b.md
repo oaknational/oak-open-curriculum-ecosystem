@@ -59,10 +59,10 @@ Several words carry conflicting senses across sources: "inner/outer", "closed", 
 
 **Method note (OCE cognition skills).**
 - **What I tried:**
-  - https://github.com/EngraphCode/open-curriculum-ecosystem/tree/engraph/.agent/skills/cognition: the tool refused it as not permitted.
-  - https://github.com/EngraphCode/open-curriculum-ecosystem/tree/engraph/.agent%2Fskills%2Fcognition: "Site disallows automated access".
+  - The `.agent/skills/cognition` directory on GitHub: the tool refused it as not permitted.
+  - The same directory with an encoded path: "Site disallows automated access".
   - Raw files: not attempted, because the file names were unknown and the tool does not permit constructed URLs.
-- **What search snippets show:** pull requests (for example https://github.com/EngraphCode/open-curriculum-ecosystem/pull/382) name skills `proportionality`, `cricket`, `concept-exploration`, `parallax-synthesise` and `parallax-audit`, each with a `SKILL-CANONICAL.md`. [github](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/63) [github](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/382)
+- **What search snippets show:** pull requests name skills `proportionality`, `cricket`, `concept-exploration`, `parallax-synthesise` and `parallax-audit`, each with a `SKILL-CANONICAL.md`.
 - **Outcome:** I read no skill file, so I neither describe nor apply their contents. I used ordinary careful method instead:
   - every claim is tied to a page opened in this session;
   - snippets are labelled;
