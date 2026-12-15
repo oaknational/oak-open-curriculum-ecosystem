@@ -1283,7 +1283,7 @@ inside a rule name).
   6. Cleanup delivery, 2026-11-21, five pull requests merged: oaknational#1045 (package
      manifests name the organisation only, the owner's answer by question prompt), #1046
      (invented identities in `agent-tools` tests), #1047 (nineteen rules) and #1048 (seven
-     skills and the testing directive) without the sibling estate (the owner's answer:
+     skills and the testing directive) without passages about other Practice repos (the owner's answer:
      remove the passages), and #1049 (nine reviewer templates trued to this repository,
      `0f578a8c2`). The plan holds the re-count and what #1049 found.
      Then oaknational#1050 (the day's records), #1051 (the recorded harvests under
@@ -1356,10 +1356,10 @@ inside a rule name).
      `pnpm --filter @oaknational/agent-tools validate-no-code-owner-names --report`. The
      replacements used so far: an account as a mention becomes "the owner" or "a code
      owner"; a branch prefixed with an account takes `<owner>/` when inside a code span
-     (outside a code span that placeholder is read as markup, so reword); the sibling estate
-     named by a personal site or its abbreviation becomes "the sibling estate"; a mail
+     (outside a code span that placeholder is read as markup, so reword); another Practice repo
+     named by a personal site or its abbreviation becomes a generic phrase; a mail
      address becomes a role phrase. Nothing else in a record changes. The abbreviation of
-     the sibling's name and personal mail domains are not found by the validator; a local
+     the site's name and personal mail domains are not found by the validator; a local
      list adds them.
   2. The reviewer templates still to read (`onboarding-expert`, `subagent-architect`,
      `test-expert` and the smaller ones the 2026-10-04 commit touched) and the three review
@@ -1465,7 +1465,7 @@ inside a rule name).
 - **Nothing in the cleanup blocks feature work.** The remaining names work is records only.
   It lands as three record pull requests (the agentic-engineering reports, the other reports,
   then plans, research, two decision records and the changelog) and one change wiring the
-  validator into `repo-validators:check`. The abbreviation of the sibling's site is none of an
+  validator into `repo-validators:check`. The abbreviation of that personal site is none of an
   account, a domain or an address, so it is outside the plan and stays.
 - **Agent work reads as agent work.** The owner, 2026-11-22: the author field on commits (the
   owner's name, the bot as committer) is fine, and it must be clear that each pull request is

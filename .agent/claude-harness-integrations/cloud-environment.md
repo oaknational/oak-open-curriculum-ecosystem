@@ -372,7 +372,7 @@ under the fallback ruling above.
 Two operating rulings pair with the list. **Cloud sessions set their own
 session name from the Practice identity** via the remote session-title
 tool (`<agent name> - <intent>`; owner ruling 2026-08-31). **One
-environment definition serves both estates**: castr's copy of this document
+environment definition serves both repositories**: castr's copy of this document
 is the definition of record for the shared script (owner ruling
 2026-08-25); at the time of writing this document still carries a parallel
 definition rather than a reference to that copy.

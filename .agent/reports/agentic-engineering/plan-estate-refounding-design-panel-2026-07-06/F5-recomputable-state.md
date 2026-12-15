@@ -7,12 +7,12 @@ proof-typed todo extension to V0, the six-kind proof taxonomy mapped to oak
 probes, the versioned status-mapping table, the attested-count quality
 signal, and the team-state join. Everything else is an interface.
 
-Grounding read first-hand this session: the resonance synthesis + kit
-(`.agent/practice-core/incoming/resonance-plan-estate-refounding-synthesis-2026-07-06.md`),
+Grounding read first-hand this session: one Practice repo's synthesis + kit
+(the plan-estate refounding synthesis of 2026-07-06 in `.agent/practice-core/incoming/`),
 the ARC channel invariants I1–I12 and Q1–Q5 answers
 (`.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`),
 oak's durable doctrine copy §2/§4
-(`.agent/reference/resonance-practice-knowledge.md`), the V0 schema
+(`.agent/reference/practice-exchange-knowledge.md`), the V0 schema
 (`.agent/plans/product-development-governance/plan-node-schema.v0.md`), the
 regenerate-and-compare precedent
 (`agent-tools/src/validators/patterns-index/validate-patterns-index.ts`), the
@@ -55,7 +55,7 @@ the expensive, permanent parts (probe executors for the six proof kinds, the
 two-direction comparator, the verdict schema, the mutation-probe harness)
 are shared and survive; only the audit adapter is disposable, and it is thin
 (mapping-table application is O(n) string lookup over F1's inventory).
-Second warrant, independent of resonance: at 618 files / ~750 census todos,
+Second warrant, independent of one Practice repo's run: at 618 files / ~750 census todos,
 a hand-run or LLM-run two-verdict audit is exactly the deterministic work
 PDR-122 and ARC I1/I3 say must be scripted — "at 618 files this is not an
 optimisation, it is feasibility" (Kiln Q1.1). Third: oak already has the
@@ -86,7 +86,7 @@ re-ratification (V0 §0 exposure table). Owner gate OG-1 (§8) carries the
 sign-off packet.
 
 **Warrant.** Recorded state is a cache, never the truth
-(`resonance-practice-knowledge.md` §2 — the decisive rejected alternative:
+(`practice-exchange-knowledge.md` §2 — the decisive rejected alternative:
 the drifted surfaces *had been handoff-updated* and drifted anyway, so
 discipline is demonstrably insufficient and recomputation is the cure; oak's
 own memory-drain finding one layer down). Without a proof field the gate
@@ -121,7 +121,7 @@ durable copy (§2 table); a closed enum is what makes the forcing function
 bite — a criterion that resists proof-typing is thereby exposed as
 under-specified: sharpen it or mark it `attested`; silence is forbidden.
 Registry-backing for executable kinds is oak doctrine (no free-text axes)
-plus the resonance worker lesson that a shell is a universal capability:
+plus one Practice repo's worker lesson that a shell is a universal capability:
 letting plan frontmatter smuggle arbitrary commands into a tool that CI runs
 is an injection surface and an audit hole.
 
@@ -162,7 +162,7 @@ input. The owner ratification walk (F4) consumes it as a quality read-out.
 
 **Warrant.** The Goodhart guard is explicit doctrine: proofs check landing,
 reviews check worth; the recompute layer must never be asked to certify
-quality (`resonance-practice-knowledge.md` §2). Kiln Q4 move 3 names the
+quality (`practice-exchange-knowledge.md` §2). Kiln Q4 move 3 names the
 attested count "the honest quality signal, driven down by sharpening … never
 by silent conversion". Oak's knowledge-preservation-over-fitness rule says
 the same thing one layer up: fitness routes work, never gates it.
@@ -291,7 +291,7 @@ transformation.
 
 | Kind | Recomputes by | Oak-concrete examples | Cost tier |
 | --- | --- | --- | --- |
-| `artifact` | path exists (plus optional `anchor`: a named heading/`id` present in the file) | `path: docs/architecture/architectural-decisions/200-intent-as-a-living-idea-graph.md`; `path: agent-tools/src/plan-state/engine.ts`; `path: .agent/reference/resonance-practice-knowledge.md, anchor: "## 2."` | cheap (ms) |
+| `artifact` | path exists (plus optional `anchor`: a named heading/`id` present in the file) | `path: docs/architecture/architectural-decisions/200-intent-as-a-living-idea-graph.md`; `path: agent-tools/src/plan-state/engine.ts`; `path: .agent/reference/practice-exchange-knowledge.md, anchor: "## 2."` | cheap (ms) |
 | `gate` | the named registry gate's command exits 0 | `gate: repo-validators-check` (→ `pnpm repo-validators:check`); `gate: agent-tools-test` (→ `pnpm --filter @oaknational/agent-tools test`); `gate: markdownlint-root`; `gate: full-check` (→ `pnpm check`, runtime class `slow`, discouraged — prefer the narrowest green) | slow (`--full` only; deduped per run) |
 | `probe` | registry template + params runs; ALL survivors must be in the declared `survivors` set — never "returns nothing" (kit item 4) | template `no-matches-outside-exceptions` with `params: { pattern: "status:", scope: ".agent/plans" }`, `survivors: [<the sanctioned files>]`; template `frontmatter-field-absent` (`isProject` gone from live plans) | cheap–medium |
 | `git-fact` | querying git (local-first) or gh (network-backed, cached) | `merged-to-main` + commit ref via `git merge-base --is-ancestor`; `tag-exists` via `git rev-parse --verify refs/tags/<tag>`; `pr-merged` + PR number via `gh pr view --json state,mergedAt`; `path-in-history` via `git log --oneline -- <path>` non-empty | cheap; `pr-merged` network |
@@ -339,7 +339,7 @@ Per `StateClaim`, the comparator produces one verdict:
 | any | `attested` | `ATTESTED` | pass, counted | pass, counted |
 | any | error | `UNPROBEABLE` | warn | **fail** (proof rot) |
 
-Resonance's measured asymmetry (7 pending-but-done, 0 done-but-pending)
+One Practice repo's measured asymmetry (7 pending-but-done, 0 done-but-pending)
 predicts oak's audit-mode findings will concentrate in `PENDING_BUT_GREEN`;
 the audit report groups by verdict so that prediction is itself checkable.
 No auto-flip: `--fix` may flip `pending → completed` ONLY with the probe
@@ -558,9 +558,9 @@ batched mid-flight rulings; they are not separate F5 gates.
 
 ## 10. Rejected alternatives
 
-- **Build the tool after the refounding** (resonance's actual order) —
+- **Build the tool after the refounding** (one Practice repo's actual order) —
   rejected: kit item 9 names tool-first the largest structural saving; at
-  ~37× resonance's line count, an un-tooled two-verdict audit is
+  ~37× one Practice repo's line count, an un-tooled two-verdict audit is
   infeasible as diligence and expensive as LLM work that I1 forbids anyway.
 - **Build only against V0.1 (no audit adapter)** — rejected: leaves the
   old-estate audit bespoke, forfeiting the r2-equivalent-as-recomputation
@@ -594,12 +594,12 @@ batched mid-flight rulings; they are not separate F5 gates.
 ## 11. Cost model sketch
 
 Grounded in: patterns-index validator ≈ 250 LOC incl. helpers/tests
-(precedent unit); resonance priors (their ~1.3M subagent tokens were
+(precedent unit); one Practice repo's priors (their ~1.3M subagent tokens were
 verification waves the scripted design eliminates); oak census (335 plan
 files, ~750 todos).
 
-- **Build (one-off)**: engine + 6 probe executors + 2 adapters + registries
-  + fixtures + mutation suite ≈ 1,200–2,000 LOC — one implementer session,
+- **Build (one-off)**: engine + 6 probe executors + 2 adapters + registries +
+  fixtures + mutation suite ≈ 1,200–2,000 LOC — one implementer session,
   ~0.5–1 day wall; agent authoring spend ~200–500k tokens (single seat,
   ordinary implementer cadence; zero worker fan-out). This is the whole
   point: the spend is one-off code, replacing per-audit LLM spend forever.

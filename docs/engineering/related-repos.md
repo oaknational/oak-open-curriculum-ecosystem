@@ -6,7 +6,7 @@ fitness_line_length: 100
 split_strategy: 'Keep concise — this is a routing index, not a content store. Add new repos only when they are part of an Oak teammate working set; remove repos when their relevance is permanently superseded.'
 ---
 
-# Sibling Repositories
+# Related Repositories
 
 Repositories an Oak teammate working on the Open Curriculum ecosystem will
 plausibly clone alongside this one. The list is curated, not exhaustive — only

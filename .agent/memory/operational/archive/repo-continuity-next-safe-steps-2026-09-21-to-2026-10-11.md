@@ -1590,11 +1590,11 @@ contradiction), the answer is Below-bar and rejected: the three are reasons the 
 carry the concept; a carried contradiction is a faithfully carried concept, which the merged-text
 bullet governs; and renumbering would break "the third reason" in the log. The 2026-09-23 branch
 folded as #176 (`SHA:f66fd033f`, 2026-09-24 11:05Z); the live branch is the one the director
-handoff's fold block names. From the owner's word of 2026-09-24 ("three open PRs to deal with"):
-#183 landed as `SHA:0d6924427`, and #179, the Oak line's 1.185.1, as `SHA:fc6aec21a`. The Oak
+handoff's fold block names. From the owner's word of 2026-09-24 ("three open PRs to deal with"): #183
+landed as `SHA:0d6924427`, and #179, the Oak line's 1.185.1, as `SHA:fc6aec21a`. The Oak
 line's 1.185.2 carrier, #212, landed as `SHA:ec4ef1e55` (2026-09-25 15:09Z, by the Director at the
-owner's word; the record and the proof are on the pull request). The Oak line's 1.185.3 carrier,
-#284, landed as `SHA:9951a8d0d` (2026-09-28 15:24Z, by Nova turns Penumbra through the front door;
+owner's word; the record and the proof are on the pull request). The Oak line's 1.185.3 carrier, #284,
+landed as `SHA:9951a8d0d` (2026-09-28 15:24Z, by Nova turns Penumbra through the front door;
 the integration record and the step-9 proof are on the pull request, and the one held carried-code
 item is in `.agent/reports/upstream-sync/carried-code-findings-1.185.3-sync-2026-09-28.md`). The
 2026-09-24 coordination branch folded as #187 (`SHA:7497696fe`, 2026-09-25 17:04Z, three review
@@ -1704,7 +1704,7 @@ refuses a disposition without pr-lifecycle's bar marker and signature.
 
 1. the Practice exchange opened by the owner on 2026-09-21, this estate's seat
    answering from its records. The dialogue is the ARC channel
-   `.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`
+   `.agent/collaboration/rapid-comms/2026-09-21-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`
    (tracked here, append-only). Owed HERE,
    each its own lane off engraph, never the coordination branch: the declaration generators
    landed in slices (J1, the frontmatter on 126 rules); the merge door learning the docs-only
@@ -1746,4 +1746,3 @@ their open pickups live in the estate-coordination thread record's §"Open items
 named, with no other home", their narrative in its archive
 (`.agent/memory/operational/archive/estate-coordination-thread-2026-09-20.md`), and the
 profile's own landings in the continuity-memory-and-knowledge-flow record.
-

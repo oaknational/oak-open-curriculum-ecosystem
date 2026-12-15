@@ -1472,7 +1472,7 @@
      "cost_signals": "not stated"
     },
     {
-     "name": "Cross-Practice-estate exchange (oak \u2194 resonance repo), Wolf rides Vigil",
+     "name": "Cross-Practice-estate exchange (oak \u2194 another Practice repo), Wolf rides Vigil",
      "date": "2026-07-05",
      "shape": "other",
      "scale": "2 estates, 1 session each side",
@@ -1718,7 +1718,7 @@
      "status": "run",
      "what_worked": "17+5 real findings including two S1-blockers and a security class the builders missed; 'every layer paid'.",
      "what_failed": "not stated",
-     "lessons": "Adversarial review of freshly-built detector tooling is not optional overhead; matches a donor estate's measured result.",
+     "lessons": "Adversarial review of freshly-built detector tooling is not optional overhead; matches another Practice repo's measured result.",
      "evidence": [
       {
        "file": ".agent/memory/active/archive/napkin-2026-07-08-corsair-dedicated-consolidation.md",
@@ -1773,7 +1773,7 @@
       {
        "file": ".agent/memory/active/archive/napkin-2026-07-08-corsair-dedicated-consolidation.md",
        "lines": "70-75",
-       "quote": "three heavy gate chains (two oak sessions + a resonance-estate merge, invisible to each other's streams) converged on one host at 1-min load ~19; the exchange seat (Kiln) relayed a one-heavy-chain-at-a-time sequencing between the estates' streams"
+       "quote": "three heavy gate chains (two oak sessions + a merge in another Practice repo, invisible to each other's streams) converged on one host at 1-min load ~19; the exchange seat (Kiln) relayed a one-heavy-chain-at-a-time sequencing between the estates' streams"
       }
      ],
      "cost_signals": "1-min load ~19 on 8-core host at convergence"

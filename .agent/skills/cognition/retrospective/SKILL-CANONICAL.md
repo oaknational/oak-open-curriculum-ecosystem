@@ -15,12 +15,12 @@ Run a deep post-mortem on a completed arc — a merged PR series, a finished lan
 
 **Governance**: a workflow in the
 [skill-composition hierarchy](../../references/skill-composition.md).
-Imported and adapted 2026-07-20 from the Resonance estate (a private
-sibling Practice repo — no public upstream URL exists; source
+Imported and adapted 2026-07-20 from another Practice repo (private —
+no public upstream URL exists; source
 repo-relative path `.agent/skills/retrospective/SKILL-CANONICAL.md`;
 AIP-142; PDR-125 exchange); this estate's founding worked instance is the
 2026-07-20 merge-drive retrospective ("why every review arc hit the same
-generator"), run per the Resonance skill at owner word and landed under
+generator"), run per the source skill at owner word and landed under
 `.agent/experience/` before this skill existed here — a historical
 placement: the standing home for retrospective records in this estate is
 `.agent/reports/agentic-engineering/` (dated, named for the question the

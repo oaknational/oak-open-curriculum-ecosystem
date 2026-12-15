@@ -461,9 +461,6 @@ The corpus is sparse, heterogeneous and strongly affected by edge selection. Sam
 
 **Plausible scenarios, not requirements:** additional releases retained simultaneously; multiple subject or user-selected views; more statement/evidence records per relationship; worker-local analytical copies; periodic estate updates. These motivate measuring graph **count**, payload volume and rebuild frequency as well as vertex/edge count. A ten-thousand-node star and 500 small graphs are sensitivity probes, not forecasts of OCE scale. There is no present basis for a billion-edge engine or a distributed graph store.
 
-The CV repository and personal knowledge graph were not supplied or independently inspected. They serve only as contrasting design tests: a CV relationship may need attributable episodes and time intervals; a personal graph may need private, incomplete and reconciled identities. Neither example establishes an implementation requirement for those projects.
-
-
 ### 10.4 Live mechanisms and the responsibilities they should become
 
 | Current surface | Evidence at the pin | Target consequence and improvement |
@@ -555,7 +552,7 @@ Mnemonist, js-sdsl, data-structure-typed and Immutable.js remain PR 70 discovery
 | Provenance-rich knowledge | Query-first can be the primary computation; materialising a structural graph is optional. Edge identities alone do not preserve assertions. |
 | Mutation and retained snapshots | Native rebuild, Effect scoped copy and Graphology copy meet the tested publication contract with different costs. Persistent or transactional alternatives may win under another update profile. |
 | Deterministic reproduction | Equal structure need not imply equal traversal order or allocator behaviour. Result equivalence and tie policy must be explicit. |
-| Second consumer | EEF evidence context, fixed curricular joins and proposed estate assertions expose different operations; CV/personal examples remain design tests, not invented requirements. |
+| Second consumer | EEF evidence context, fixed curricular joins and proposed estate assertions expose different operations. |
 | Dependency failure/abandonment | Domain IDs, versioned exchange and operation-level conformance give a practical exit. They do not eliminate the cost of replacing algorithms or maintaining a fork. |
 | Shared analyst/source dependence | Agent reports shared brief, models, sources and tools; protected framing does not make them independent empirical evidence. Parent re-execution corroborates observations, not future outcomes. |
 

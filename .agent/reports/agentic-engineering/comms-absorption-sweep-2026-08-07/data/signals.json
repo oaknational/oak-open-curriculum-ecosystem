@@ -2816,7 +2816,7 @@
         },
         {
           "category": "owner-word",
-          "statement": "Owner ratified the ARC-colour statusline plan and gave a sizing reframe rejecting slow estimate since the B-chain is a port of Resonance's working code.",
+          "statement": "Owner ratified the ARC-colour statusline plan and gave a sizing reframe rejecting slow estimate since the B-chain is a port of working code in another Practice repo.",
           "eventIdPrefix": "aa864c82",
           "createdAt": "2026-08-03T09:14:11.035Z",
           "author": "null (relayed by Magnetar)",

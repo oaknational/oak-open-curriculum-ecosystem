@@ -54,20 +54,21 @@ original. Adaptations (rather than direct adoptions) MUST also note
 turns a citation into a misleading doc.
 
 **Private-upstream clause** (added 2026-07-21; the worked instances are
-the Resonance/castr imports of 2026-07-20): when the upstream is a
+the imports of 2026-07-20 from castr and from another Practice repo): when the upstream is a
 private repository or estate with NO public URL, a working link cannot
-exist and is not required. The required citation is then: the upstream's
-name, its repo-relative source path, the exchange vehicle (e.g. the
-inter-practice protocol / an incoming-capture note), and the adaptation
-note — the maximum reproducibility a private upstream permits. Stating
-"no public upstream URL exists" explicitly is part of the citation, so a
-reader knows the link's absence is a property of the source, not an
-omission. Where the private upstream is the owner's own project, the
-citation uses the name the owner gives it for the repository: on
-2026-09-27 the owner ruled, relayed by the Director on OCE pull request
-250, that one such project's own name stays out of the repository for
-now and that it is called Student Support Experiments until the owner
-says otherwise (one instance).
+exist and is not required. The required citation is then: the upstream
+named generically ("another Practice repo" for a Practice repository; for a
+project of the owner's, the name the owner gives it), its repo-relative
+source path, the exchange vehicle (e.g. the inter-practice protocol / an
+incoming-capture note), and the adaptation note — the maximum
+reproducibility a private upstream permits (the owner's card answer of
+2026-12-15, "Rewrite both (Recommended)"). Stating "no public upstream URL exists"
+explicitly is part of the citation, so a reader knows the link's absence
+is a property of the source, not an omission. On 2026-09-27 the owner
+ruled, relayed by the Director on OCE pull request 250, that one such
+project's own name stays out of the repository for now and that it is
+called Student Support Experiments until the owner says otherwise (one
+instance).
 
 The motivation is twofold: (a) reproducibility — a future reader
 should be able to consult the upstream when a local restatement

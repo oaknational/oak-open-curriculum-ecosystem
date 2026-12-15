@@ -7,7 +7,7 @@ status: >-
   collaboration protocol PDR, WS0) — it is not itself a decision record. Its
   §"Portable core" is the intended preamble for that PDR in both estates; the
   graduation path is recorded in §Lifecycle.
-session: "Orchid binds Verdure (oak) / Vining Rustling Dew (resonance) — one session, prefix 51a331"
+session: "Orchid binds Verdure (oak) / Vining Rustling Dew (another Practice repo) — one session, prefix 51a331"
 serves_thread: agentic-engineering-enhancements
 serves_plan: .agent/plans/agent-tooling/current/inter-practice-collaboration-protocol.plan.md
 ---
@@ -16,8 +16,8 @@ serves_plan: .agent/plans/agent-tooling/current/inter-practice-collaboration-pro
 
 ## What this captures and why
 
-On 2026-07-06 the owner, watching two sibling Practice estates (this repo — "oak"
-— and the peer estate "resonance") each independently produce a major planning-estate
+On 2026-07-06 the owner, watching two Practice repos (this repo — "oak"
+— and another Practice repo) each independently produce a major planning-estate
 intervention in the same week, observed: *"I was surprised at the synchronicity between
 the shapes and solutions between the two repos, and I believe they point to a
 fundamentally shared model — but of what, I don't know."* This report answers **of
@@ -30,7 +30,7 @@ volatile transcript would be the same failure one level up.
 
 ## The two interventions being compared
 
-- **Resonance** ran a ~30-hour *plan-estate re-founding*: mechanical freeze of the old
+- **Another Practice repo** ran a ~30-hour *plan-estate re-founding*: mechanical freeze of the old
   estate with byte-identity proof; a line-level two-direction audit (every claimed-done
   item proven, every claimed-pending item probed for having already landed — result: 7
   of 7 divergences were *under-reported* completion); owner-ratified re-organisation
@@ -39,7 +39,7 @@ volatile transcript would be the same failure one level up.
   git-fact / ratified / attested); a conservation ledger whose 223 rows *tile* all 1,443
   inventory lines with zero gaps and zero overlaps; a fresh-context adversarial challenge
   of **all** mappings including the clean ones (zero overturns); and repoint-before-retire
-  in one atomic commit. Doctrine home: resonance PDR-129 (recomputable plan state),
+  in one atomic commit. Doctrine home: its PDR-129 (recomputable plan state),
   PDR-130 (recomputable team state).
 - **Oak** ratified **ADR-200**: the planning estate is rewritten onto a living
   **idea-graph** — ideas as JSON-LD nodes are the single source of truth, documents become
@@ -101,10 +101,10 @@ calibrated, because he is one of **three nested generators**:
    wording* (near-identical clauses like *"a second copy is a second drift surface"*: one
    author writing under two names, invisible to the person who never sees the two prose
    streams side by side).
-2. **Shared axioms** (resonance's practice-core was transplanted from oak) — explains
+2. **Shared axioms** (the re-founding repo's practice-core was transplanted from oak) — explains
    *parallel derivation* from common ancestry. This is strong and observed: ~88 of ~100 rule
    files are name-identical; the transplant landed 2026-07-03, **48 hours before** the
-   re-founding; and resonance's flagship PDR-129 *names its own ancestor in its Related block*
+   re-founding; and its flagship PDR-129 *names its own ancestor in its Related block*
    — the oak rule `validators-must-recompute-not-just-record` (created 2026-05-06), which had
    just arrived. The deflationary case is genuine and must not be softened.
 3. **Shared conditions** — the niche both estates inhabit. This is what the surprise points at.
@@ -114,7 +114,7 @@ The confounds fully and correctly explain the shared *axioms*, the shared *vocab
 deflationary adversary itself conceded — is four things:
 
 1. **Failure-first construction.** The mechanisms were derived from *measured local incidents*
-   (resonance's 7/7 under-reported completions; oak's own false-greens and wrong-authority
+   (the re-founding's 7/7 under-reported completions; oak's own false-greens and wrong-authority
    plans) that occurred **after** the shared axioms had already failed to prevent them. A
    transplanted axiom that did not stop the drift cannot be the cause of the cure's specific
    shape.
@@ -172,7 +172,7 @@ and the shared model dictates the truth-policy for each:**
   append-only) as the **next forced invention** and the plane both estates have built least;
   oak's corpus/comms instrument is its natural lever.
 
-**The unification — proofs are edges.** A resonance typed proof (`probe` / `gate` / `git-fact`
+**The unification — proofs are edges.** A re-founding typed proof (`probe` / `gate` / `git-fact`
 / …) is a machine-checkable edge from a state claim to the ground facts that realise it, *with
 a recompute procedure attached*. An oak `realised_by` / `validated_by` edge is a pointer from
 an idea to where it became real — a proof *without its recompute procedure yet*. They are the
@@ -206,7 +206,7 @@ already sit in oak's queue (marked ★):
   reviewer with injected known-bads (both estates hold the mutation-probe seed).
 - **Materiality + risk-tiered verification** — a closed, machine-checked stakes taxonomy
   calibrating verification depth to risk (verification cost is now *measured* — ~1.3M subagent
-  tokens for resonance's r6 waves).
+  tokens for the re-founding's r6 waves).
 - **Verifier independence codified** — the producer of work may never author the verifier's
   brief; a conflict-of-interest / independence ledger.
 - **A formal recombination/merge protocol** beyond one-way teaching, with typed cross-estate
@@ -216,7 +216,7 @@ already sit in oak's queue (marked ★):
 
 ## Portable core (donor-neutral — the intended protocol-PDR preamble)
 
-> Two peer Practice estates, evolving independently, converge on the same knowledge-maintenance
+> Two Practice estates of equal standing, evolving independently, converge on the same knowledge-maintenance
 > mechanisms because they are two instances of one underlying structure: **the verification-scarce
 > testimony economy** — maintaining warranted belief among many cheap, fallible, ephemeral
 > producers whose failure mode is confident fabrication, over one external record that is their
@@ -229,7 +229,7 @@ already sit in oak's queue (marked ★):
 > first-class standing relationship, not a one-off transfer.
 
 This paragraph is written donor-neutral so it may be lifted verbatim into the protocol PDR's
-preamble in *both* estates (each estate names the other as "the Practice donor / peer estate"
+preamble in *both* estates (each estate names the other by its protocol role, "the Practice donor",
 per the neutral-vocabulary doctrine).
 
 ## Lifecycle (how this graduates)
@@ -238,7 +238,7 @@ This report is the staging home for a synthesis whose durable doctrine home does
 It graduates as follows: the **portable core** becomes the preamble of the inter-Practice
 collaboration protocol PDR (WS0, authored cross-estate); the **triad → three-planes** mapping and
 the **recomputable-edge** unification become design inputs to oak's ADR-200 WS2 (idea-node schema)
-and resonance's `p1-plan-state`; the **third-estate falsifier** is recorded as the protocol's
+and the re-founding's `p1-plan-state`; the **third-estate falsifier** is recorded as the protocol's
 own validation experiment. Until WS0 authors that PDR, this report is the canonical statement and
 the pointer surfaces below carry it forward. Do not leave it an orphan report: when WS0 lands, its
 preamble supersedes §"Portable core" here and this report becomes the cited evidence behind it.
@@ -248,10 +248,10 @@ preamble supersedes §"Portable core" here and this report becomes the cited evi
 - Oak: `docs/architecture/architectural-decisions/200-intent-as-a-living-idea-graph.md`;
   `.agent/plans/product-development-governance/plan-node-schema.v0.md`;
   `.agent/rules/verify-dont-trust.md`; `.agent/directives/metacognition.md`.
-- Resonance (peer estate; cited by name and record, not by cross-repo path): PDR-129
+- The re-founding repo (cited by record, not by cross-repo path): PDR-129
   (recomputable plan state), PDR-130 (recomputable team state), the re-founding process report
   (r6/r7 boundary, 2026-07-06), and the 2026-07-05 teaching bundle received into
-  `.agent/practice-core/incoming/resonance-teaching-bundle-2026-07-05.md`.
+  `.agent/practice-core/incoming/`.
 - The nine-lens panel: workflow run `wf_da1d87e0-156` (eight disciplinary lenses + one
   deflationary adversary; per-agent returns in the run's journal). Re-runnable from the persisted
   workflow script; the raw lens returns are the reproducibility record behind the convergence

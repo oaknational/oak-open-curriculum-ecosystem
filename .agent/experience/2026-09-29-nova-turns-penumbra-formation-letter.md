@@ -60,7 +60,7 @@ that its first line arrived. When I rebuilt the monitor to stream, the first lin
 is the whole check, and it takes a minute: before you trust a sensor's silence, see it speak once.
 
 The third story is the one I wrote this morning's letter to prevent. At the moment my pull request
-merged, I wrote a landing line and routed a finding to the other estate: their tests, if ported,
+merged, I wrote a landing line and routed a finding to another Practice repo: their tests, if ported,
 would pin the wrong error class. It read well. A minute later I opened their code and there were no
 such tests. It was the same thing as the "797" this morning, from a different direction: at a
 boundary, fluency writes what the story wants. What I missed the first time was the word "would".

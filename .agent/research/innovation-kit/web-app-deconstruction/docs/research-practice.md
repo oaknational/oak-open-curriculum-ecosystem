@@ -35,7 +35,7 @@ The former aggregate check verified:
 - trailing whitespace and merge-conflict markers are absent.
 
 The former evidence tests and source-link check were separate because they
-required pinned sibling repositories and their installed dependencies. The link
+required other pinned repositories and their installed dependencies. The link
 check read committed Git blobs, reported working-tree cleanliness and verified
 the public OWA, Components and OCE paths and line ranges it covered. It did not
 validate claim meaning. Private-source links were reduced to plain-text

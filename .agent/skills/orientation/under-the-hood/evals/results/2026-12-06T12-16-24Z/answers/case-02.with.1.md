@@ -49,7 +49,7 @@ Here's the message I'd send you next, then the plan after it.
 
    I'd also:
    - Ask which MCP servers your AI client has active (I can't detect that). MCP servers are add-ons that give the assistant access to extra tools. Then I'd point you to `docs/engineering/mcp-servers-for-contributors.md` for the approved set.
-   - Point you to `docs/engineering/sibling-repos.md` for the other repos teammates usually clone alongside this one.
+   - Point you to `docs/engineering/related-repos.md` for the other repos teammates usually clone alongside this one.
    - Point you to the development process in `CONTRIBUTING.md`. The two habits the team asks for are opening each agent session with a start-right skill and closing it with `oak-checkpoint`. Beyond those, how you work is up to you.
 
    You can come back to this guide any time with `/oak-under-the-hood`.

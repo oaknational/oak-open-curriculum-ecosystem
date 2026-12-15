@@ -86,7 +86,6 @@ These are specific implementation facts used to choose reuse, extraction and new
 | **G6** | Effective educator and learner control | Curriculum browse/guidance and general authenticated tools | Goal/sequence assignment, preview, evidence inspection, correction, pause, intervention and human-support workflows | Service/organisation; lesson → teaching sequence |
 | **G7** | End-to-end provenance, release identity and operability | Content registry/anchors, generated review pages, telemetry and delivery tooling | One run/release record binding knowledge, policy, model, interface, exposure and evaluation; controlled change and recovery | Cross-cutting; source revision → run → service version |
 
-
 The profile, episode and evaluation form the first coupled priority; G4 access applies from first design. G5 retained records and G6 working human authority become critical with actual participant operation; G7 binds the exact release to actual exposure and outcomes. A host or independent evaluator may supply part of the capability if its inspectable contract satisfies the obligation. Bench runs can use reproducible files. Retained participant records need appropriate transactional custody; work beyond a request needs durable execution. The state-free service remains a legitimate baseline.
 
 The EEF `evidenceForMove` accessor selects explicit strand IDs and phase/key-stage/priority axes; it does not map an observed learner response to a validated teaching action. Its evidence envelope omits `data_version` and `last_updated` though the corpus exports them elsewhere: a run must bind the snapshot explicitly. Existing retrieval MRR/NDCG/precision/recall, telemetry and visual triage provide useful mechanisms with different constructs from learning. A complete validated profile, policy, prompt/model/tool/interface/safeguard release and actual help exposure must join independently owned assessment identity and missingness.
@@ -324,7 +323,6 @@ Environment: Node **24.19.0**, Linux x64, AMD EPYC 9V74 host, 9 visible CPUs, ap
 | **P10; B3/B5, M3** | Parse/hash pinned generated corpus and count arrays/types/selfloops. | Current data shape, not generator execution or relationship validity. Source revision remains July, despite September inquiry. |
 | **P11; B1/B3/B5, M3** | Cycle/selfloop/parallel edges, disconnected/missing root, and 1,000-leaf star. | Traversal terminates on cyclic fixture, retains expected induced edges; missing root is typed error; depth 1 returns 1,001 nodes. Hops do not bound breadth, result bytes or CPU. |
 
-
 Run the companion with Node 24.19.0 against a separate checkout at the exact probe SHA:
 
 ```bash
@@ -551,6 +549,7 @@ Older plan priority and source wording are historical. The later Engraph owner d
 F18 independently inspected implementation rather than merely repeating earlier OCE assessments. F17 and F18 remain separate dated witnesses; this reconstruction preserves both and their shared-source dependence. The three attached research reports supply the educational and service context. They do not establish present repository implementation.
 
 <a id="source-acquisition"></a>
+
 ### Source acquisition, serving and curriculum semantics
 
 - [Bulk downloader](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/apps/oak-search-cli/scripts/download-bulk.ts), [bulk freshness validation](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/apps/oak-search-cli/src/cli/shared/bulk-freshness.ts), [bulk reader](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/packages/sdks/oak-sdk-codegen/src/bulk/reader.ts), [bulk ingestion](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/apps/oak-search-cli/src/lib/indexing/bulk-ingestion.ts).
@@ -567,6 +566,7 @@ F18 independently inspected implementation rather than merely repeating earlier 
 - [Existing analytics contracts](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/packages/core/observability/src/product-analytics.ts), [purpose-scoped pseudonyms](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/packages/libs/posthog-node/src/actor-pseudonym.ts), [search lifecycle lease](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/packages/sdks/oak-search-sdk/src/admin/lifecycle-lease-infra-shared.ts), [CLI cache implementation](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/apps/oak-search-cli/src/adapters/sdk-cache/cache-wrapper-internals.ts).
 
 <a id="knowledge-machinery"></a>
+
 ### Knowledge, skills and engineering plans
 
 - [Current content projection](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/reports/mcp-agent-facing-content-audit/current-source.json), [review workspace builder](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/agent-tools/src/mcp-content-workspace/build-content-workspace.ts), [reviewer-facing workspace](https://github.com/EngraphCode/open-curriculum-ecosystem/tree/31e76a7237ee7aecb8adfca96e73b2d83b25be39/docs/governance/model-behaviour-content), [skill adapter generator](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/agent-tools/src/skills-adapter-generate/generator.ts), [public curriculum plugin](https://github.com/EngraphCode/open-curriculum-ecosystem/tree/31e76a7237ee7aecb8adfca96e73b2d83b25be39/plugins/oak-open-curriculum).
@@ -575,12 +575,14 @@ F18 independently inspected implementation rather than merely repeating earlier 
 - [Reliable atoms](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/plans/strategic/reliable-atoms-programme.plan.md), [survey machinery deconstruction](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/plans/delivery/survey-machinery-deconstruction.plan.md), [Innovation Kit](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/plans/strategic/innovation-kit.plan.md), [guidance pipeline](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/plans/delivery/mcp-102-guidance-pipeline.plan.md), [guidance serving architecture](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/plans/delivery/mcp-121-guidance-serving-architecture.plan.md).
 
 <a id="pending-context"></a>
+
 ### Separately inspected pending context
 
 - [Merged Engraph owner continuity](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/.agent/memory/active/napkin.md).
 - [Pending owner continuity at 63826483](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/63826483bee93dc39ecae29ceb2c834212edc9be/.agent/memory/active/napkin.md). This is the documentation branch, not the runtime baseline.
 
 <a id="educational-sources"></a>
+
 ### Educational sources supplied for this audit
 
 - **F01:** `uk-public-service-ai-tutoring-poc-deep-research-report-2026-09-05.md` — service responsibilities, intended outcomes, bounded POC and evaluation/service obligations. Read the current user instructions as the governing direction for this engineering work.
@@ -588,7 +590,6 @@ F18 independently inspected implementation rather than merely repeating earlier 
 - **F03:** `teaching-learning-knowledge-infrastructure-report-2026-09-05.md` — subject knowledge, pedagogical content knowledge, generic pedagogy, provenance, claim/context models and the distinction between knowledge and enacted teaching decisions.
 
 These filenames retain their existing source identities. “Tuition service” is the current service framing throughout this report.
-
 
 [repo]: https://github.com/EngraphCode/open-curriculum-ecosystem/tree/31e76a7237ee7aecb8adfca96e73b2d83b25be39
 [s-term]: https://github.com/EngraphCode/open-curriculum-ecosystem/blob/31e76a7237ee7aecb8adfca96e73b2d83b25be39/packages/core/graph-core/src/term/index.ts
@@ -2161,7 +2162,6 @@ Useful external outcomes include correct architecture understanding time, impact
 [RDFC10]: https://www.w3.org/TR/rdf-canon/
 [SHACL10]: https://www.w3.org/TR/shacl/
 
-
 ## Appendix D. ORCA: resource authoring, projection and representational evidence
 
 **Sources and standing.** EXT-SRC-0067, *Research proposal: open curriculum-resource authoring, representation and multi-format publishing* (captured as “Pasted markdown.md”), commissioned research and exploration, not implementation. EXT-SRC-0072, *Open curriculum-resource authoring, representation and multi-format publishing: global research synthesis and architectural proposal* (ORCA Pass 1), and EXT-SRC-0073, *…a wide second research foray* (ORCA Pass 2), are captured research proposals. They establish a useful adjacent opportunity, not an adopted tuition architecture, implemented compiler, universal curriculum standard, or funded programme. Their external technology observations are dated evidence from those studies, not a new verification in this reconstruction. The source catalogue below preserves direct reading routes.
@@ -2389,47 +2389,45 @@ These links are original source routes recorded by the studies; mutable `main` U
 For reproducibility, the most important original sources in this tranche are:
 
 **Oak:**  
-OCE principles: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/.agent/directives/principles.md>   
-OCE reusable-curriculum architecture: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/.agent/reports/oak-reusable-curriculum-architecture/oak-reusable-curriculum-architecture.md>   
-OCE design system: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/packages/design/oak-design-system/README.md>   
-OCE sibling repositories: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/engineering/sibling-repos.md>   
-Aila export schema: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/exports/src/schema/input.schema.ts>   
-Aila DOC projection preparation: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/exports/src/dataHelpers/prepLessonPlanForDocs.ts>   
-Aila teaching-material types: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/teaching-materials/src/documents/teachingMaterials/materialTypes.ts>   
-Resource Adapter database architecture: <https://github.com/oaknational/oak-resource-adapter/blob/main/docs/DATABASE.md>   
-Resource Adapter resource documents: <https://github.com/oaknational/oak-resource-adapter/blob/main/packages/db/src/schema/resource-documents.ts> 
+OCE principles: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/.agent/directives/principles.md>  
+OCE reusable-curriculum architecture: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/.agent/reports/oak-reusable-curriculum-architecture/oak-reusable-curriculum-architecture.md>  
+OCE design system: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/packages/design/oak-design-system/README.md>  
+OCE related repositories: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/engineering/related-repos.md>  
+Aila export schema: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/exports/src/schema/input.schema.ts>  
+Aila DOC projection preparation: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/exports/src/dataHelpers/prepLessonPlanForDocs.ts>  
+Aila teaching-material types: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/teaching-materials/src/documents/teachingMaterials/materialTypes.ts>  
+Resource Adapter database architecture: <https://github.com/oaknational/oak-resource-adapter/blob/main/docs/DATABASE.md>  
+Resource Adapter resource documents: <https://github.com/oaknational/oak-resource-adapter/blob/main/packages/db/src/schema/resource-documents.ts>
 
 **Authoring and publishing:**  
-ProseMirror guide: <https://prosemirror.net/docs/guide/>   
-Portable Text specification: <https://github.com/portabletext/portabletext>   
-TEI P5: <https://www.tei-c.org/release/doc/tei-p5-doc/en/html/>   
-DocBook 5.2: <https://docs.oasis-open.org/docbook/docbook/v5.2/docbook-v5.2.html>   
-CSS Paged Media: <https://www.w3.org/TR/css-page-3/>   
-CSS Fragmentation: <https://www.w3.org/TR/css-break-3/>   
-Vivliostyle: <https://docs.vivliostyle.org/en/>   
-Paged.js: <https://pagedjs.org/en/documentation/1-the-big-picture/>   
-Prince paged media: <https://www.princexml.com/doc/paged/>   
-Typst PDF/accessibility: <https://typst.app/docs/reference/pdf/> and <https://typst.app/docs/guides/accessibility/>   
-EPUB 3.3: <https://www.w3.org/TR/epub-33/>   
-EPUB Reading Systems: <https://www.w3.org/TR/epub-rs-33/>   
-EPUB Accessibility: <https://www.w3.org/TR/epub-a11y-11/>   
-OOXML / ECMA-376: <https://ecma-international.org/publications-and-standards/standards/ecma-376/>   
-ODF 1.4: <https://docs.oasis-open.org/office/OpenDocument/part1-introduction/OpenDocument-v1.4-os-part1-introduction.html> 
+ProseMirror guide: <https://prosemirror.net/docs/guide/>  
+Portable Text specification: <https://github.com/portabletext/portabletext>  
+TEI P5: <https://www.tei-c.org/release/doc/tei-p5-doc/en/html/>  
+DocBook 5.2: <https://docs.oasis-open.org/docbook/docbook/v5.2/docbook-v5.2.html>  
+CSS Paged Media: <https://www.w3.org/TR/css-page-3/>  
+CSS Fragmentation: <https://www.w3.org/TR/css-break-3/>  
+Vivliostyle: <https://docs.vivliostyle.org/en/>  
+Paged.js: <https://pagedjs.org/en/documentation/1-the-big-picture/>  
+Prince paged media: <https://www.princexml.com/doc/paged/>  
+Typst PDF/accessibility: <https://typst.app/docs/reference/pdf/> and <https://typst.app/docs/guides/accessibility/>  
+EPUB 3.3: <https://www.w3.org/TR/epub-33/>  
+EPUB Reading Systems: <https://www.w3.org/TR/epub-rs-33/>  
+EPUB Accessibility: <https://www.w3.org/TR/epub-a11y-11/>  
+OOXML / ECMA-376: <https://ecma-international.org/publications-and-standards/standards/ecma-376/>  
+ODF 1.4: <https://docs.oasis-open.org/office/OpenDocument/part1-introduction/OpenDocument-v1.4-os-part1-introduction.html>
 
 **Education, semantics and specialist content:**  
-QTI: <https://www.1edtech.org/standards/qti>   
-CASE: <https://www.1edtech.org/standards/case>   
-LRMI: <https://www.dublincore.org/specifications/lrmi/>   
-Dublin Core terms: <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/>   
-W3C PROV-O: <https://www.w3.org/TR/prov-o/>   
-Web Annotation: <https://www.w3.org/TR/annotation-model/>   
-MusicXML 4.0: <https://www.w3.org/2021/06/musicxml40/>   
-WebVTT: <https://www.w3.org/TR/webvtt1/>   
-H5P specification/content-type development: <https://h5p.org/specification> and <https://h5p.org/library-development>   
-ATAG: <https://www.w3.org/WAI/standards-guidelines/atag/>   
+QTI: <https://www.1edtech.org/standards/qti>  
+CASE: <https://www.1edtech.org/standards/case>  
+LRMI: <https://www.dublincore.org/specifications/lrmi/>  
+Dublin Core terms: <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/>  
+W3C PROV-O: <https://www.w3.org/TR/prov-o/>  
+Web Annotation: <https://www.w3.org/TR/annotation-model/>  
+MusicXML 4.0: <https://www.w3.org/2021/06/musicxml40/>  
+WebVTT: <https://www.w3.org/TR/webvtt1/>  
+H5P specification/content-type development: <https://h5p.org/specification> and <https://h5p.org/library-development>  
+ATAG: <https://www.w3.org/WAI/standards-guidelines/atag/>  
 PDF/UA-2: <https://pdfa.org/iso-14289-2-pdfua-2/>
-
-
 
 ## Appendix E. GDS, managed platforms and practical substitutability
 
@@ -2830,7 +2828,6 @@ The following direct links were recorded by the4September source. They preserve 
 
 *Prepared as a source-led technical research report. Findings describe public evidence available by the cut-off date; they should be revalidated before a procurement, assurance or architecture decision.*
 
-
 ## Appendix F. Oak's broader engineering estate and bounded AI evidence
 
 **Source and pin separation:** SRC-0045/F12, *Oak National Academy engineering: deep research*,4 September 2026, together with SRC-0052's historical national-capability observations at OCE `2714f6188fefc89efda1b49c5597fca8088638df`. These are older snapshots than the main6September Engraph inquiry. They are preserved as external technical observations, not refreshed defect claims or an audit of private production. Source inspections covered manifests, representative code/workflows/tests/docs/ADRs/releases and live public surfaces, without executing complete Oak suites or accessing private build logs.
@@ -3074,8 +3071,6 @@ Inspection covered manifests, representative implementation, workflow definition
 - [ImpactEd evaluation 2024–25](https://cdn.sanity.io/files/cuvjke51/production/06043df8db8bc29c6a2b71adb2808425ba12aab5.pdf)
 - [Fast Feedback's Oak API integration account](https://www.fastfeedback.co.uk/blog/how-fast-feedback-links-with-oak-national/)
 
-
-
 ## Appendix G. Consumer hosts, durable runs and cross-platform engineering agents
 
 ### G1. Source standing and current scope
@@ -3227,102 +3222,101 @@ The following v0 register preserves the source's routes; mutable main URLs are n
 ##### OCE Practice / Engraph fork
 
 - Practice Core README  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/README.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/README.md>
 - Root `AGENTS.md`  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/AGENTS.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/AGENTS.md>
 - Canonical `AGENT.md`  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/directives/AGENT.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/directives/AGENT.md>
 - Start Right Quick  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-quick/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-quick/SKILL-CANONICAL.md>
 - Start Right Thorough  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-thorough/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-thorough/SKILL-CANONICAL.md>
 - Start Right Team  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-team/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/start-right-team/SKILL-CANONICAL.md>
 - Metacognition  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/metacognition/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/metacognition/SKILL-CANONICAL.md>
 - Concept Exploration  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md>
 - Proportionality  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/proportionality/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/proportionality/SKILL-CANONICAL.md>
 - Reason  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/reason/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/cognition/reason/SKILL-CANONICAL.md>
 - Plan  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/plan/SKILL-CANONICAL.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/skills/plan/SKILL-CANONICAL.md>
 - Agent tools README  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/agent-tools/README.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/agent-tools/README.md>
 - Agent artefact inventory  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/memory/executive/artefact-inventory.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/memory/executive/artefact-inventory.md>
 - Cross-platform agent surface matrix  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/memory/executive/cross-platform-agent-surface-matrix.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/memory/executive/cross-platform-agent-surface-matrix.md>
 - PDR-009 Canonical-First Cross-Platform Architecture  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md>
 - PDR-013 Grounding and Framing Discipline  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-013-grounding-and-framing-discipline.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-013-grounding-and-framing-discipline.md>
 - PDR-035 Agent Work Capabilities Belong to the Practice  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-035-agent-work-capabilities-belong-to-the-practice.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-035-agent-work-capabilities-belong-to-the-practice.md>
 - PDR-038 Stated Principles Require Structural Enforcement  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-038-stated-principles-require-structural-enforcement.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-038-stated-principles-require-structural-enforcement.md>
 - PDR-044 Memetic Immune System  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-044-memetic-immune-system.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-044-memetic-immune-system.md>
 - PDR-051 Vendor-Agnostic Skills Standardisation  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md>
 - PDR-056 Inter-Agent Collaboration Protocol  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-056-inter-agent-collaboration-protocol.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-056-inter-agent-collaboration-protocol.md>
 - PDR-082 n=2 Collaboration Mode  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-082-n2-collaboration-mode.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-082-n2-collaboration-mode.md>
 - PDR-092 Mechanical Firing Moments  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-092-mechanical-firing-moments-over-vigilance-clauses.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-092-mechanical-firing-moments-over-vigilance-clauses.md>
 - PDR-110 Repo-State Enforcement  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-110-repo-state-enforcement-is-its-own-proof-layer.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-110-repo-state-enforcement-is-its-own-proof-layer.md>
 - PDR-118 Agent Work-State Model  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-118-agent-work-state-model.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-118-agent-work-state-model.md>
 - PDR-133 Liveness Classes and Platform Declaration  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md>
 - PDR-139 Provider-Independent Capability Composition (Proposed)  
-  https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-139-provider-independent-capability-composition.md
+  <https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/main/.agent/practice-core/decision-records/PDR-139-provider-independent-capability-composition.md>
 
 ##### v0 official documentation
 
 - Sandbox  
-  https://v0.app/docs/sandbox
+  <https://v0.app/docs/sandbox>
 - Terminal commands and Agent Permissions  
-  https://v0.app/docs/terminal-commands
+  <https://v0.app/docs/terminal-commands>
 - Instructions  
-  https://v0.app/docs/instructions
+  <https://v0.app/docs/instructions>
 - Pre-installed agents  
-  https://v0.app/docs/pre-installed-agents
+  <https://v0.app/docs/pre-installed-agents>
 - Agentic features  
-  https://v0.app/docs/agentic-features
+  <https://v0.app/docs/agentic-features>
 - GitHub integration  
-  https://v0.app/docs/github
+  <https://v0.app/docs/github>
 - Git Import  
-  https://v0.app/docs/git-import
+  <https://v0.app/docs/git-import>
 - Projects  
-  https://v0.app/docs/projects
+  <https://v0.app/docs/projects>
 - Platform API v2 — Create Chat Async  
-  https://v0.app/docs/api/v2/reference/chats/create-chat-async
+  <https://v0.app/docs/api/v2/reference/chats/create-chat-async>
 - Platform API v2 — Send Message Async  
-  https://v0.app/docs/api/v2/reference/messages/send-message-async
+  <https://v0.app/docs/api/v2/reference/messages/send-message-async>
 - v0 MCP Server  
-  https://v0.app/docs/api/v2/guides/mcp-server
+  <https://v0.app/docs/api/v2/guides/mcp-server>
 - Platform API v2 — Design Systems / Skills  
-  https://v0.app/docs/api/v2/guides/design-systems
+  <https://v0.app/docs/api/v2/guides/design-systems>
 - v0 changelog  
-  https://v0.app/changelog
+  <https://v0.app/changelog>
 
 ##### Claude Code official documentation
 
 - CLI reference  
-  https://code.claude.com/docs/en/cli-reference
+  <https://code.claude.com/docs/en/cli-reference>
 - Manage sessions  
-  https://code.claude.com/docs/en/sessions
+  <https://code.claude.com/docs/en/sessions>
 - Run Claude Code programmatically  
-  https://code.claude.com/docs/en/headless
+  <https://code.claude.com/docs/en/headless>
 - Common workflows / worktrees  
-  https://code.claude.com/docs/en/common-workflows
+  <https://code.claude.com/docs/en/common-workflows>
 
 ---
-
 
 **Eve witnesses:** [OCE pin](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/commit/6f0aecf5d9326658409ee8e199e9dfc2af0f9951), [Eve pin](https://github.com/vercel/eve/commit/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf), [0.47.3 release](https://github.com/vercel/eve/releases/tag/eve%400.47.3), [MCP client](https://github.com/vercel/eve/blob/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf/packages/eve/src/runtime/connections/mcp-client.ts), [sessions and runs](https://github.com/vercel/eve/blob/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf/docs/concepts/sessions-runs-and-streaming.md), [security model](https://github.com/vercel/eve/blob/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf/docs/concepts/security-model.md), [workflow title metadata](https://github.com/vercel/eve/blob/3012ae0429edc19373cd9dd4a05ca3baf9dddeaf/packages/eve/src/execution/eve-workflow-attributes.ts), [Connect adapter](https://vercel.com/docs/connect/ecosystem/eve), [OCE served surface](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/6f0aecf5d9326658409ee8e199e9dfc2af0f9951/apps/oak-curriculum-mcp-streamable-http/src/served-surface/served-surface.ts).
 
@@ -4135,7 +4129,6 @@ For OCE, these findings support choosing the actual reusable layer and its consu
 
 Additional history preserved above: [PR 67 host-state slots](https://github.com/oaknational/oak-components/pull/67), [PR 115 release pipeline](https://github.com/oaknational/oak-components/pull/115), [PR 205 consent-client API](https://github.com/oaknational/oak-components/pull/205), [PR 724 unmerged deletion](https://github.com/oaknational/oak-components/pull/724), [PR 747 dropdown extension](https://github.com/oaknational/oak-components/pull/747), [PR 752 video repair](https://github.com/oaknational/oak-components/pull/752), and [registry release metadata](https://registry.npmjs.org/@oaknational%2foak-components).
 
-
 ### H4. Telemetry that preserves the service boundary
 
 **Source identity:** *PostHog, MCP and Elasticsearch Serverless Observability Plan: decision record and implementation guide*, 20 July 2026, EXT-SRC-0200, 74,552 bytes. It is a recommended target architecture for a deterministic MCP server with little UI, Elasticsearch Serverless search, OTel instrumentation and Sentry as the established structured-log/diagnostic destination. “Adopt”, “pilot” and “do not adopt” below report that source's proposals; they are not completed OCE deployment decisions. Product beta/alpha status, retention and API details are dated evidence requiring version-specific checks before implementation.
@@ -4506,7 +4499,6 @@ All links below point directly to original vendor or standards documentation.
 - [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector)
 - [SEP-2567: Sessionless MCP via Explicit State Handles](https://modelcontextprotocol.io/seps/2567-sessionless-mcp)
 
-
 ## Appendix I. Castr: application contracts and explicit translation boundaries
 
 Castr is a potentially useful OCE engineering asset for carrying application values and software interactions between representations. Its relevance to tuition lies in dependable contract handling, generated interfaces, migration and interoperability. Correct conversion cannot establish curriculum equivalence, pedagogical validity, learner-state meaning or learning benefit; those remain the separate claims and evidence contracts in [03](03-learner-experience-and-profiles.md), [04](04-poc-requirements-and-evaluation.md), [06](06-state-rights-and-context.md) and [07](07-capabilities-bridges-and-proof.md).
@@ -4811,7 +4803,6 @@ The final programme source remained explicit: no reviewed Castr commit or PR set
 Fixture supply is a standalone governed operation: resolve approved tag/SHA, fetch selected paths, record licence/notices/size/hash, generate static imports, record exclusions and reasons, review added/removed obligations, then consume offline. Hash is supply identity, not behavioural proof. Oak, ePerusteet, Petstore, APIs.guru and community generator/parser fixtures can reveal real robustness failures, but are not normative oracles; reduce each defect to a minimal clause-linked case. Future graph releases additionally pin exact official RDF-carrier/JSON-LD/canonicalisation corpora and independent engines. No general official graph→application projection corpus exists; the adapter's reviewed concern matrix owns that evidence.
 
 The seven captured source identities remain independently attributable even when concepts overlap. The programme 0040 sha256 is `beae7a67a75077ef8e0cef626e70736c7555bd81d62f3a0094d3c0a13a45bec0`; deep review 0041 `41344e3474d79f9f8bf679deac14c49d6f4a14567d00912effca0fdfaa56adb5`; application proposal 0042 `1f7b0302b2f35792423c52102b9ced5494b2f93c9b4a58daf6d489237ec1892f`; SHACL investigation 0043 `5a969047eb28385ef1e570a5ef5ad32414af104108806edf560022686b5dc848`; graph proposal 0046 `d6b3d42dc7128668a0b8f80ff44f76910cd0651778f3429f086a2c9db775dc14`; testing 0047 `7571998b16dbfe993e425662d40fe28e05b66d8b9ee08d0ae208c36f9e92cf11`; validation 0048 `23929856e0d75f0c7aaa8e14251b5031f0394c72ca5daa2ffeae5b5f199fa729`. The governing [Castr principles](https://github.com/EngraphCode/castr/blob/63a7e675caa438d98df5d36ee4ba4f76ef962d08/.agent/directives/principles.md), [IR ADR-023](https://github.com/EngraphCode/castr/blob/63a7e675caa438d98df5d36ee4ba4f76ef962d08/docs/architectural_decision_records/ADR-023-ir-based-architecture.md), [capability ADR-041](https://github.com/EngraphCode/castr/blob/63a7e675caa438d98df5d36ee4ba4f76ef962d08/docs/architectural_decision_records/ADR-041-native-capability-seams-governed-widening-and-early-rejection.md), [OCE testing strategy](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/1173c1adf252eab2dbe7d95f2494139f51504243/.agent/directives/testing-strategy.md) and [validation strategy](https://github.com/EngraphCode/oak-open-curriculum-ecosystem/blob/1173c1adf252eab2dbe7d95f2494139f51504243/.agent/directives/validation-strategy.md) supply direct pinned reading routes. Their captured content is conserved here; release wording still requires current evidence on its actual chosen artifact.
-
 
 ## Appendix J. Later repository changes and inquiry-method lineage
 

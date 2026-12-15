@@ -542,7 +542,7 @@ run tests/<name>/` from `agent-tools/`), and read the hook's turbo summary
   reads, landed as its own config change with the classification test as
   the proof.
 
-The rule behind both disciplines, held with the second estate: **a task is
+The rule behind both disciplines, held with another Practice repo: **a task is
 cached only on inputs that cover every file it reads.** Where a task's reads
 can be listed, they are declared and a check fails when the list is wrong.
 The agent-tools end-to-end task declares the hook scripts,
@@ -555,7 +555,7 @@ workspace-config-isolation validator's `turbo-inputs` check refuses a
 read the inputs do not declare, has no check yet and is the one to build.
 Where a task's reads cannot be listed (a spawned process reading root
 surfaces), the task is uncached and its cost is named in the table below;
-the second estate runs its smoke suite that way on every gate.
+that repo runs its smoke suite that way on every gate.
 
 ### Uncached tasks (always run)
 

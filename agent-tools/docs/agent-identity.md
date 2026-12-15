@@ -185,7 +185,7 @@ ambient platform id — they are the operator's stated contract.
 The earlier session-level name cache (hooks storing the derived name in
 `PRACTICE_AGENT_IDENTITY_OVERRIDE`) is retired by the PDR-027 2026-08-24
 amendment: a pinned name surviving a seed change produced a
-mixed-provenance identity tuple (measured in the castr estate,
+mixed-provenance identity tuple (measured in another Practice repo,
 2026-08-24). The rename risk it guarded against is cured structurally by
 the digest-pinned naming-schema registry — wordlist edits require a new
 schema version, and identity rows carry `naming_schema_version`.

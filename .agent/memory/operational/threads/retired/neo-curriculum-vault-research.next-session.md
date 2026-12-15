@@ -190,7 +190,7 @@ The following context would have disappeared with the session and is now homed:
 2. The three specialist findings above were session-only outputs — their
    value-relevant portions live in the report and their excluded residue lives
    here with a first-hand re-verification warning.
-3. The owner's scope corrections form a sequence: public-only; sibling repos as
+3. The owner's scope corrections form a sequence: public-only; related repos as
    context only; value/mechanics/intent as the centre; concept exploration;
    actual value and Oak relationship; explicit document intent for review. The
    report's meta contract and reasoning trace preserve that sequence's effect.

@@ -4,7 +4,7 @@ The skill estate is infrastructure for agents: markdown files are load-bearing
 architecture, so DRY and single-source-of-truth apply to them exactly as they
 apply to code. This reference names the composition hierarchy and the two
 rules that make it an architecture rather than a taxonomy. Imported and
-adapted 2026-07-20 from the Resonance estate (a private sibling Practice repo —
+adapted 2026-07-20 from another Practice repo (private —
 no public upstream URL exists; source repo-relative path
 `.agent/reference/skill-composition.md`; the PDR-125 exchange),
 mapped onto this estate's skill roster.

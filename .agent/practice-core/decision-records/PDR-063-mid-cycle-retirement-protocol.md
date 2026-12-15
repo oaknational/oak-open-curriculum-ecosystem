@@ -317,13 +317,13 @@ shape discriminator is whether state is IN-FLIGHT:
 - **In-flight state exists** (open cycle, live claim, uncommitted
   decisions): the five steps above carry the succession, and the
   predecessor's handoff record and claim transfer to the successor by
-  claim ADOPTION (worked instances at the peer estate: the 2026-07-07
+  claim ADOPTION (worked instances in another Practice repo: the 2026-07-07
   standby→successor adoption; the 2026-07-08 in-flight succession).
 - **The lane is AT REST** (work landed, claim closed, no open
   decisions): the hand is TRACKED-SURFACES-ONLY — there is NO claim
   to adopt and NO handoff record; the successor opens their OWN claim
-  at go, against the re-derived registry (worked instance at the peer
-  estate: a directed event had to correct an incoming successor's
+  at go, against the re-derived registry (worked instance in that
+  repo: a directed event had to correct an incoming successor's
   adopt-expectation — expecting an adoptable claim on an at-rest lane
   was the named loss vector).
 

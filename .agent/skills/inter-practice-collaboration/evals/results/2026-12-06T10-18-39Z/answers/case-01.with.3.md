@@ -43,7 +43,7 @@ Instead I build the port from the harbour estate's own text:
    - the repo reference as origin plus branch, never a local path;
    - my posture: implementer.
 6. **Arm the watcher with harbour's CLI.** Filter it to heartbeats, tie it to my session (`--supervisor-pid` or the harbour equivalent), and confirm it is running with harbour's own liveness check.
-7. **Post an adoption event and open a claim** in harbour's repo-qualified area form for `docs/retry-policy.md`. The event says what I'm picking up (the two-sentence correction ported from the sibling estate) and is signed with both names and the shared prefix. I can add a note for the `fix/glossary-links` author.
+7. **Post an adoption event and open a claim** in harbour's repo-qualified area form for `docs/retry-policy.md`. The event says what I'm picking up (the two-sentence correction ported from our estate) and is signed with both names and the shared prefix. I can add a note for the `fix/glossary-links` author.
 8. **Then edit:** cut a fresh branch off harbour's latest main, make the change, and run harbour's gates (format check, markdown lint and so on). Record the twin disposition `twinned-in-window` with the diff as proof.
 
 When I'm done, I close the claim once the PR merges, send a final heartbeat to stand the watcher down, and post a closeout event.

@@ -973,8 +973,8 @@ seats recorded, so they are a floor.
 - **Decisions owed by the owner listed in status prose, not carded**: one seat, a whole
   session, with the card rule's eight earlier escalations loaded. The seat's account: "The
   lists read to me as openness, so the rule did not fire."
-- **A returned subagent left alive** (twelve hours here; eight for three days at a sibling
-  repository's seat), with the wrap skill's line loaded.
+- **A returned subagent left alive** (twelve hours here; eight for three days at another
+  Practice repo's seat), with the wrap skill's line loaded.
 - **A notification taken as an instruction**: a watcher re-armed about twenty times over ten
   hours with no peer, against two loaded rules. This one drew a blunter rule
   (`watcher-stops-after-three-quiet-periods`).

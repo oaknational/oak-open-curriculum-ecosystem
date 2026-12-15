@@ -4402,7 +4402,7 @@
    "id": "w06-L42",
    "window": "w06",
    "category": "motif",
-   "statement": "A round-trip translation between two independent estates requires reading the receiving estate's write-governance BEFORE the first guest write, since a joining agent's cross-repo comms event tripped resonance's donor-neutrality doctrine by naming the donor repo/branch.",
+   "statement": "A round-trip translation between two independent estates requires reading the receiving estate's write-governance BEFORE the first guest write, since a joining agent's cross-repo comms event tripped another Practice repo's donor-neutrality doctrine by naming the donor repo/branch.",
    "grounding": [
     {
      "napkinDate": "2026-07-05",
@@ -4441,11 +4441,11 @@
    "id": "w06-L45",
    "window": "w06",
    "category": "shift",
-   "statement": "On 2026-07-06 the resonance estate canonicalised heartbeat-filtered comms watchers as the default (arm filtered by default, unfiltered only under named warranting conditions), reconciled back into oak's own comms-all-channels-watcher rule via the cross-repo exchange.",
+   "statement": "On 2026-07-06 another Practice repo canonicalised heartbeat-filtered comms watchers as the default (arm filtered by default, unfiltered only under named warranting conditions), reconciled back into oak's own comms-all-channels-watcher rule via the cross-repo exchange.",
    "grounding": [
     {
      "napkinDate": "2026-07-06",
-     "quote": "the resonance owner canonicalised heartbeat-filtered watchers as the DEFAULT... routed to the exchange lane as an inbound conjugation item"
+     "quote": "the other repo's owner canonicalised heartbeat-filtered watchers as the DEFAULT... routed to the exchange lane as an inbound conjugation item"
     }
    ],
    "confidence": "high"

@@ -41,8 +41,8 @@ would have been a worse kind of wrong, and that hiding the decision would have b
 If you take a decision that a text says is someone else's, take it in the open and name it first
 in your report.
 
-Two small things that will save you an hour. The sibling's default branch is called `engraph`,
-not `main`; I ran containment checks against a branch that did not exist and read two thousand
+Two small things that will save you an hour. In one Practice repo the default branch is called
+`engraph`, not `main`; I ran containment checks against a branch that did not exist and read two thousand
 files of nonsense before I noticed. Every estate-neutral script resolves the default branch, as
 the fold skill does; never type it. And the link validator keeps archives out of its inventory
 by the owner's direction, so a Markdown link into an archived plan node is always broken to it;

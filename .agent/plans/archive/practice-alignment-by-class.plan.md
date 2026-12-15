@@ -15,8 +15,8 @@ ratified_where: >-
   pull requests (Recommended)"; on the sizing past the four-hour line, "Proceed at about five
   hours over two sittings (Recommended)"; on the family's gate placement, "Light commit, full
   push, both estates (Recommended)"; on the family conformance check, "Include it (Recommended)".
-  The card's text is in the sibling estate's napkin block of 2026-10-04, a sibling-estate
-  surface named here and not linked; this frontmatter is the record of the word in each estate.
+  The card's text is in another Practice repo's napkin block of 2026-10-04, a surface
+  of that repo named here and not linked; this frontmatter is the record of the word in each estate.
 serves: best-of-each-practice
 impact_areas:
   - practice-and-estate
@@ -27,7 +27,7 @@ last_updated: 2026-10-05
 
 # Practice alignment by class
 
-**Disposition (2026-10-05): archived at its finish** by the n=1 seat Sycamore holds Spore (18d874): todo 1 landed as the doctrine landing in both estates (321 at `SHA:4992af38` in the sibling estate; #353 at `SHA:d70baa1d0` in OCE); todo 2 as the code landing in both (322 at `SHA:d3647a9d`; #354 at `SHA:ef42bd11f`), with the byte proof posted on each; todo 3 is the strategic node's §Delivery finish line of this date. The remainders the landings named live in their descriptions and are ordinary work, never a standing lane.
+**Disposition (2026-10-05): archived at its finish** by the n=1 seat Sycamore holds Spore (18d874): todo 1 landed as the doctrine landing in both estates (321 at `SHA:4992af38` in another Practice repo; #353 at `SHA:d70baa1d0` in OCE); todo 2 as the code landing in both (322 at `SHA:d3647a9d`; #354 at `SHA:ef42bd11f`), with the byte proof posted on each; todo 3 is the strategic node's §Delivery finish line of this date. The remainders the landings named live in their descriptions and are ordinary work, never a standing lane.
 
 The owner's words that bind this node. 2026-10-04, by card: "Ratify as canonical", the five-layer
 definition now in PDR-143 §Decision and `practice.md`; and, verbatim: "The broad approach should
@@ -70,7 +70,7 @@ Why two landings per estate, four pull requests in all (the owner's "two large P
 per estate, a reading the ratification card states for the owner to confirm): the cost of a
 landing is the pull-request lifecycle, so the unit of landing is the class, never the file; the doctrine's proof is a byte
 comparison and the code's proof is the test suite, and the two do not hide each other when they
-are two pull requests. One producer writes both estates' files once; the sibling's copy is proved
+are two pull requests. One producer writes both estates' files once; the copy in another Practice repo is proved
 by comparison, never authored twice.
 
 1. **The doctrine landing (classes A, D and E).** The directives that differ (`principles.md`,
@@ -80,7 +80,7 @@ by comparison, never authored twice.
    estates' entries in date order, one file), and the decision-record index: each merged by
    concept, the ledger's recorded reading applied where a row exists and a fresh read where none
    does, the result written to both estates. The fourteen reviewer-invocation rules become one
-   rule and a roster table in both, the fourteen retired. The layout maps trued: the sibling's
+   rule and a roster table in both, the fourteen retired. The layout maps trued: another Practice repo's
    Practice README against its tree; this estate's retired tiers removed from its map; the
    agent-tools operational requirements given one home. The patterns placed by layer in a column
    of their index, with the reachability measure (each pattern's inbound links from rules,
@@ -104,13 +104,13 @@ by comparison, never authored twice.
    made the same up to the package scope (the legs of `check` that name a host's product tests
    are contextual and go on the parameter list); the gate placement made one shape in both, a
    light commit and a full push (the owner's ruling of 2026-09-12 for this estate's hooks, made
-   the family's convention by the owner's card answer of 2026-10-04), with the sibling's secret
+   the family's convention by the owner's card answer of 2026-10-04), with another Practice repo's secret
    scan and review-cost gate carried to this estate's push; the CI required set as one fan-in job in
    both; the compiler base's four strictness flags, the formatter configuration's file format,
    the package-manager major and the markdown lint configuration the same. Every one-sided
    general-layer capability carried as the tested module with its tests: the skills (16 here, 9
    there), the validators (four each way), the 14 tooling modules and 7 lint rules into this
-   estate, the distillation skill into the sibling; the ledger's code carries C1 to C28 are this
+   estate, the distillation skill into another Practice repo; the ledger's code carries C1 to C28 are this
    class and keep their numbers; each copy wired (scripts, knip, the README rows), each commit
    carrying the generalisation trailer; a capability whose concept fails the migration test is
    named host-local with its reason in the pull request's description and in the parameter
@@ -128,11 +128,11 @@ half an hour inside the code landing.
 
 Class F is excluded. Class G, the loop's path between instances, is the extraction's design and is
 not touched. The parity doors (312 and #350, the ledger's revision; 318, a class B carry already
-settled; the hooks branch; the sibling's unpushed lanes) are disposed inside the landing of their
+settled; the hooks branch; another Practice repo's unpushed lanes) are disposed inside the landing of their
 class: merged where their content is the class's content, closed with a comment where the landing
 supersedes them.
 
-Order: the doctrine landing, then the code landing, this estate first and the sibling immediately
+Order: the doctrine landing, then the code landing, this estate first and another Practice repo immediately
 after for each, so the comparison proof runs at each step; a landing is opened only when the
 previous one in that estate is merged (one in-progress pull request per estate, the owner's WIP
 word of 2026-10-02).
@@ -173,9 +173,9 @@ product code; the Python template; any revision of the ledger; a second seat.
 
 ## Todos
 
-1. The doctrine landing here, then in the sibling; the comparison proof; the parameter list and
+1. The doctrine landing here, then in another Practice repo; the comparison proof; the parameter list and
    the patterns' reachability table in the pull request description.
-2. The code landing here, then in the sibling; the scripts, hooks and CI; the carries with their
+2. The code landing here, then in another Practice repo; the scripts, hooks and CI; the carries with their
    tests; the doors disposed.
 3. The strategic node's §Delivery takes the finish line; this node archived.
 
@@ -200,6 +200,6 @@ product code; the Python template; any revision of the ledger; a second seat.
   before the card (2026-10-04 16:xZ) and returned six findings, one blocking: the cuts named for
   the owner did not compute to under four hours and one was a carry the owner's words refuse
   (cured: no cut is claimed, the problem is put to the owner); the per-estate reading of "two
-  large PRs" stated for confirmation; the sibling's gate placement put to the owner rather than
+  large PRs" stated for confirmation; another Practice repo's gate placement put to the owner rather than
   assumed; the doctrine estimate stated from the ledger's counts and marked an estimate; the 18
   script bodies given a proof and the host-varying legs placed in the parameter list.

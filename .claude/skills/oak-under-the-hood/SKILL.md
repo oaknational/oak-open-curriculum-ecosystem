@@ -162,7 +162,7 @@ Ask whether they are joining the Oak team or exploring from outside **only when 
 changes what you would offer** — setup, the wider working set, or the
 teammate-only parts of the planning corpus — not before. Then adapt silently:
 route external visitors past the teammate-only surfaces (the sanctioned MCP set
-and sibling repos) without announcing the machinery, and if
+and related repos) without announcing the machinery, and if
 contribution comes up, relay `CONTRIBUTING.md`'s live statement on external
 contributions plainly and warmly. **This question routes documentation only — it
 never gates secrets or access.**

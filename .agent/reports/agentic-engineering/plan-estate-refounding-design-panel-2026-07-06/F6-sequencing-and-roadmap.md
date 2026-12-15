@@ -2,7 +2,7 @@
 
 **Facet:** F6-sequencing-and-roadmap · **Panel:** PDR-123-shape six-facet fan-out ·
 **Date:** 2026-07-06 · **Ground truth honoured:** Kiln's I1–I12 draft invariants, the
-resonance synthesis kit (items 1–10), oak's I1–I10 channel invariants, ADR-200,
+one Practice repo's synthesis kit (items 1–10), oak's I1–I10 channel invariants, ADR-200,
 planning-estate-rewrite.plan.md, corpus-generalisation plan, PDR-117.
 
 This facet owns WHEN and IN WHAT ORDER — the long-term roadmap, the batch structure,
@@ -83,7 +83,7 @@ state-recomputable, loss-proven.
 | R1 | Taxonomy + freeze + pilot | Lane-taxonomy owner walk (F4); the whole-estate atomic freeze + denominator commit (I2, I6); pilot batch B1 (`discovery`, §5) end-to-end. | **SP2** — freeze landed, byte-identity green, inventory + residue audit committed, planted synthetic orphan proven to fire. **SP3** — pilot ledger exactly tiles the pilot slice; stratified challenge complete; refounded discovery plans live in new lanes; per-batch loss check green; cost actuals vs pre-declaration recorded; owner pilot-close ruling + re-priced declaration for the remainder. |
 | R2 | Production waves — self-contained areas | Batches B2–B6 (§6); Wave-0 archive sweep of `.agent/plans-old-archive/` runs in parallel (mechanical grep for non-terminal markers → adjudication; hits route as inventory additions to owning-lane batches). | **SP4** — cumulative ledgers green over ≥50% of the frozen denominator; owner batched-rulings walk; Wave-0 sweep hit-list fully adjudicated or routed. Per-batch stable points throughout: committed ledger + green loss check (I5). |
 | R3 | Dominant areas | `agent-tooling` and `agentic-engineering-enhancements`, sub-batched by mechanical subdirectory boundary (§6); maximum live-lane coordination (F4 policy); scheduled after the corpus-generalisation P0 landing set if it is ready, absorbed by denominator re-derivation if not (§4). | **SP5** — every enumerated area's ledger green; estate-wide tiling recomputed: zero gaps, zero overlaps over the full frozen denominator. |
-| R4 | Adjacents + retirement + closure | `product-development-governance` last (the protocol's own governing surfaces — mirrors resonance's self-archiving close); `milestones/` + `proposals/` batch; prompts/thread-record intent-leakage sweep; repoint-before-retire tranches (I9, I10, one commit each); final recomputed-state owner walk (I11, F4/F5). | **SP6 = the ERA-B milestone** — old estate retired against green ledger + challenge; corpus fully live in intent-derived lanes; estate-wide loss check green; recomputation tool green over the entire new corpus; durable pointers on first-read surfaces (I12). |
+| R4 | Adjacents + retirement + closure | `product-development-governance` last (the protocol's own governing surfaces — mirrors one Practice repo's self-archiving close); `milestones/` + `proposals/` batch; prompts/thread-record intent-leakage sweep; repoint-before-retire tranches (I9, I10, one commit each); final recomputed-state owner walk (I11, F4/F5). | **SP6 = the ERA-B milestone** — old estate retired against green ledger + challenge; corpus fully live in intent-derived lanes; estate-wide loss check green; recomputation tool green over the entire new corpus; durable pointers on first-read surfaces (I12). |
 | G1 | Graph foundations (parallel — never waited) | ADR-200 WS2 (idea schema + id-minting), WS5 (projection types), WS4 thin-slice. These run in parallel with R0–R4 (§3). | **SP7** — WS4's own acceptance (unchanged hard gate): loop end-to-end, validator catches deliberate breaks, merge op rewrites edges. |
 | G2 | Harvest the refounded corpus | WS3 vocabulary grounding re-scoped over the refounded corpus; WS6 deep harvest = corpus-generalisation P2 planning family module over the ERA-B corpus + the frozen archive (§4); WS6b. | **SP8** — WS6/WS6b acceptance as written in the rewrite plan (coverage logged, graph validates, friction dispositioned). |
 | G3 | Synthesise + graph-authoritative | WS7 over the harvested graph; the no-loss audit **composes transitively** (§3): refounding proved old→refounded; WS7 proves refounded→graph; composition gives old→graph. | **SP9** — ADR-200 substrate-value milestone: recoverable, drift-free, traceable, dual-legible, conserved. |
@@ -97,7 +97,7 @@ refounding forces a change to ADR-200's Decision sections (not merely its §Sequ
 D1 is wrong and a new ADR is required instead of an amendment.
 
 **Decision D2 — ERA B is a committed stable point with standalone acceptance, not a
-best-effort waypoint.** *Warrant:* owner directive ("immediately useful"); resonance's
+best-effort waypoint.** *Warrant:* owner directive ("immediately useful"); one Practice repo's
 measured result that a proven-conserved, state-audited corpus pays for itself before
 any downstream consumer (their 7 done-but-recorded-pending finds "justified the entire
 arc"). *Falsifier:* if at SP6 the corpus still requires the graph to be navigable or
@@ -152,7 +152,7 @@ dated — the discipline in §8):
    additive supersession note in-place, mirroring I12.
 
 *Warrant:* `no-moving-targets-in-permanent-docs` + the V0 change discipline + I12
-(history annotated, never rewritten); resonance's additive-supersession pattern
+(history annotated, never rewritten); one Practice repo's additive-supersession pattern
 survived adversarial review. *Falsifier:* if a reader of the amended plan can still
 execute the un-amended WS6 (harvest the old estate) without hitting a signpost, the
 amendment shape is insufficient and the todo text must carry more.
@@ -270,7 +270,7 @@ Why a whole area, not a dominant-area slice:
 - The batch boundary must be **mechanically derivable** (I1). An area directory is a
   mechanical boundary; a slice of `agentic-engineering-enhancements` needs an
   intra-area filter, and a subjective file filter is "the single biggest conservation
-  risk" (resonance r1). A subdirectory slice would be mechanical, but then the pilot
+  risk" (one Practice repo's r1). A subdirectory slice would be mechanical, but then the pilot
   cannot close an **area-level ledger** — intra-area cross-references straddle the
   slice, so the pilot would never exercise the very stable-point proof (per-area
   ledger close) that every later batch repeats.
@@ -290,7 +290,7 @@ Why `discovery` specifically (16 md / 9 plans / 3,537 lines):
   at production scale. Several claimed-pending discovery items likely already landed
   elsewhere (skills work shipped via other lanes), so the two-verdict audit's
   did-it-already-land direction fires too.
-- **Calibration comparability:** at 3,537 lines it is ≈0.8× resonance's whole measured
+- **Calibration comparability:** at 3,537 lines it is ≈0.8× one Practice repo's whole measured
   run (4,452 lines), so the only wall-clock/token prior in existence transfers to the
   pilot near-directly, and the pilot's actuals re-price everything else (PDR-122
   pre-run declaration + pilot-first sizing).
@@ -336,7 +336,7 @@ governing area last.** Concrete assignment against today's measurement:
 | B6 | architecture-and-infrastructure | 53 | Cross-cutting references into everything — benefits from most other ledgers existing first. |
 | B7–B8 | agent-tooling (sub-batched by subdirectory) | 92 | Dominant area 1; live daily lanes. |
 | B9–B10 | agentic-engineering-enhancements (sub-batched by subdirectory) | 122 | Dominant area 2; scheduled after the P0 landing set where timing allows (§3). |
-| B11 | product-development-governance + `.agent/milestones/` + `.agent/proposals/` + the prompts/thread-record intent-leakage sweep | 24 + adjacents | LAST: hosts the rewrite plan, V0 schema, and this protocol's own governing plan — refounded at closure so the protocol never transforms the ground it stands on mid-run (resonance's self-archiving close). |
+| B11 | product-development-governance + `.agent/milestones/` + `.agent/proposals/` + the prompts/thread-record intent-leakage sweep | 24 + adjacents | LAST: hosts the rewrite plan, V0 schema, and this protocol's own governing plan — refounded at closure so the protocol never transforms the ground it stands on mid-run (one Practice repo's self-archiving close). |
 
 Dominant-area sub-batches use **mechanical subdirectory boundaries only** (lifecycle
 folders or named sub-collections), and the area's ledger closes only when all its
@@ -366,7 +366,7 @@ freeze is fighting the estate and the remaining batches should re-freeze at SP4.
 ## 6. The multi-session cast (PDR-117)
 
 The arc is multi-session **by design** (Kiln Q1.6: at 40×, design the stable points
-in; resonance's one-session ambition is on the do-not-copy list).
+in; one Practice repo's one-session ambition is on the do-not-copy list).
 
 - **Director** (one seat, exactly one holder, PDR-064 two-moment handoffs): carries
   the roadmap map across implementer generations; schedules batches and owner gates;
@@ -411,14 +411,14 @@ in; resonance's one-session ambition is on the do-not-copy list).
 
 | Surface | What lands | Discipline |
 | --- | --- | --- |
-| `.agent/plans/product-development-governance/current/plan-corpus-refounding.plan.md` (NEW — the governing plan) | The protocol as an executable V0 plan: phases R0–R4 as todos with typed proofs (once the F5 extension is signed), pre-declared batch budgets, halt conditions. Promoted to `active/` at SP2. Self-archives at SP6 with a pointer to the refounded corpus (resonance r7). | V0 schema; `oak-plan` skill; plan-body first-principles check fires per phase. |
+| `.agent/plans/product-development-governance/current/plan-corpus-refounding.plan.md` (NEW — the governing plan) | The protocol as an executable V0 plan: phases R0–R4 as todos with typed proofs (once the F5 extension is signed), pre-declared batch budgets, halt conditions. Promoted to `active/` at SP2. Self-archives at SP6 with a pointer to the refounded corpus (one Practice repo's r7). | V0 schema; `oak-plan` skill; plan-body first-principles check fires per phase. |
 | `planning-estate-rewrite.plan.md` (AMENDMENT) | The D3 amendment (§2): one new todo + one additive `depends_on` entry + a dated body section + one dated appended clause on ws6. | Additive only; no todo text rewritten; dated; `oak-semantic-merge` on any collision with WS2/WS4 status updates. |
 | `docs/architecture/architectural-decisions/200-intent-as-a-living-idea-graph.md` (AMENDMENT, owner-gated) | A dated `## Amendment — plan-corpus refounding as an inserted conservation stage` recording: the inserted step between §Sequence 5 and 6; WS6's substrate change; the transitive-audit composition; the ERA-B milestone. | ADR amendments are additive and dated; the original §Sequence text stays verbatim (I12). No new ADR (D1) unless D1's falsifier fires. |
 | `.agent/memory/operational/threads/` (NEW thread record) | Thread `plan-corpus-refounding`: session-by-session record, stable-point ledger, owner rulings verbatim, handoff briefs. | Handoff messages self-contained; SHA-prefixed content per the collaboration rules. |
 | The frozen archive (dated directory; exact rule = F1) | Byte-identical copies of the freeze set + the diff transcript + the standing diff-gate over the frozen tree. | Never edited after SP2; `never-use-git-to-remove-work`. |
 | Ledger + inventory + mapping-table artefacts (under the governing plan's directory) | The line-level inventory, tiling ledger, versioned status-mapping table, per-batch loss-check reports, cost declarations + actuals. | Committed at each stable point (important state never in temp files); recomputable by the F1/F5 tools at any time. |
 | New intent-derived lanes under `.agent/plans/` (taxonomy = F4) | The refounded corpus, batch by batch, including the holding lane. | V0-authored; frozen-spec binding clauses; stable ids; two-way banners during coexistence (I12). |
-| PDR (DEFERRED) | A candidate protocol PDR is minted only at the post-run retrospective, from evidence. | Pre-committing doctrine before the run contradicts the falsifiability culture (PDR-026); resonance's kit already carries the cross-estate protocol until then. |
+| PDR (DEFERRED) | A candidate protocol PDR is minted only at the post-run retrospective, from evidence. | Pre-committing doctrine before the run contradicts the falsifiability culture (PDR-026); one Practice repo's kit already carries the cross-estate protocol until then. |
 
 Amendment/supersession discipline, stated once for all surfaces: **additive dated
 notes route the reader; original text stays verbatim; retired files get a durable
@@ -479,7 +479,7 @@ doc already names).
 
 ## 10. Cost model sketch (grounded in the measured priors)
 
-Priors: resonance = 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger
+Priors: one Practice repo = 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger
 rows ≈ 17h wall including owner gates, ~1.3M+ subagent tokens **with worker-run
 mechanical layers** (the known-to-strip cost). Oak = 618 files / 165,066 lines ≈ 37×
 lines, 41× sources. Dominant cost lever = turns × context, not model tier (PDR-122).
@@ -487,14 +487,14 @@ lines, 41× sources. Dominant cost lever = turns × context, not model tier (PDR
 Derived sizing (to be re-priced at SP3 by pilot actuals — every number below is a
 pre-declaration input, not a promise):
 
-- **Inventory:** at resonance's 32% work-bearing ratio → ~53k inventory lines; at
+- **Inventory:** at one Practice repo's 32% work-bearing ratio → ~53k inventory lines; at
   ~6.5 lines/ledger-row → **~8,000 ledger rows**. All scripted (zero LLM tokens).
 - **R0 (instruments):** 2–4 implementer sessions; LLM spend trivial (code + probe
-  transcripts). This is the largest structural saving vs resonance (kit item 9) and
+  transcripts). This is the largest structural saving vs one Practice repo's run (kit item 9) and
   is why it is a phase, not a task.
-- **Pilot B1** (0.8× resonance lines, scripted mechanicals, stratified challenge):
+- **Pilot B1** (0.8× one Practice repo's lines, scripted mechanicals, stratified challenge):
   ~1.5–2 sessions, ~8–12h wall, **~1.5–3M LLM tokens** (adjudication + challenge +
-  authoring ~9–12 refounded/routed plans). Resonance's 17h included unscripted
+  authoring ~9–12 refounded/routed plans). One Practice repo's 17h included unscripted
   mechanicals and the r3/r7 walks; the pilot should come in under it.
 - **Challenge layer (the dominant LLM spend):** per-source briefs, cost scales with
   source count not line count (Kiln Q1.4). 618 sources × ~15–25k tokens/brief ≈
@@ -546,7 +546,7 @@ budget without a green loss check is a halt condition (F3).
    post-run, evidence-first.
 9. **Refounding `product-development-governance` early** ("eat the vegetables
    first") — rejected: transforming the protocol's own governing surfaces mid-run
-   makes every later batch's governing references unstable; resonance's
+   makes every later batch's governing references unstable; one Practice repo's
    self-archiving close is the proven shape.
 
 ---
@@ -561,7 +561,7 @@ budget without a green loss check is a halt condition (F3).
    lanes explicitly (denominator re-derivation covers the mechanics; the open
    question is owner-attention scheduling, not correctness).
 3. **Governing-plan granularity** — one plan vs plan + per-batch runbook files.
-   Resonance ran plan + runbook; at 11 batches a runbook-per-batch may be noise.
+   One Practice repo ran plan + runbook; at 11 batches a runbook-per-batch may be noise.
    Decide at R0 from the F1/F2 mechanism sizes.
 4. **New-area arrivals mid-run** (a new top-level area directory created after SP2)
    — mechanically caught by re-derivation; the open policy question is whether new

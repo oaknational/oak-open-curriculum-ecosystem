@@ -31,7 +31,7 @@
   memory (`verified-correct-is-not-a-proportionality-test`) deleted; (3) done
   the same day: PDR-141 Accepted (owner-ratified, `dd813b6ef`) and the
   seeded profile ratified with three owner additions (Castr and
-  the sibling estate as consumers, British English always, Oak systems off
+  another Practice repo as consumers, British English always, Oak systems off
   limits on Engraph forks always); (4) the three pickup fixtures posted on
   #144 become tests when a recorded input reaches them. The first drain (2026-07-05) was complete end-to-end
   (all strata; index empty, live-only, untruncated; every entry file
@@ -296,7 +296,7 @@ part and the Practice Core review did not; item 8 is not started):
    next doctrine pull request.
 4. Platform plans and other platforms: DONE as far as the surfaces allow. Three of the five
    Claude platform plans were removed from the plans folder during the pass, not by this seat
-   (all over thirty days old); two were landed work and one was the sibling site's. The two
+   (all over thirty days old); two were landed work and one was another Practice repo's. The two
    that remain are the README plan (landed as the nodes `public-explanatory-system` and
    `public-pages-to-standard`) and a Castr plan. The Codex memory was last written on
    2026-10-09, before the consolidation of 2026-10-14; the Gemini file is empty; Cursor was

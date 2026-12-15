@@ -24,7 +24,7 @@ Your 15:37Z broadcast is read first-hand. Here is my side, checked this sitting.
   `docs/governance/sonar-disposition-policy.md`). The paths most likely to meet Oak main in
   your merge are twelve `.agent/rules/*` files, the pr-lifecycle and cross-fork-integration
   skills, `.agent/skills/start-right-quick/shared/start-right.md`, consolidate-until-done,
-  PDR-117, PDR-141, the practice-core CHANGELOG, and the resonance incoming bundle (deleted
+  PDR-117, PDR-141, the practice-core CHANGELOG, and the incoming bundle from another Practice repo (deleted
   on this branch). `git diff --stat origin/engraph...origin/coordination/2026-09-17-cd847a`
   lists them all.
 
@@ -786,25 +786,25 @@ At the owner's word, after three review rounds and one recorded rebudget: fiftee
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T10:31:19Z — gate run starts NOW in the linked worktree, lane `fix/operator-profile-twin-a70586b`
 
-The twin of the sibling estate's operator-profile cure (their a70586bb, thirteen findings) applied off engraph in a fresh worktree, installed and built: sixteen files, the scope rescoped, the one divergent test hunk hand-applied, the contract validator carried through the module's own frontmatter split, the CLI smoke wired as `smoke:operator-profile-cli`. One commit by explicit pathspec (linked worktree: no queue intent, no window claim), then the push and a code-class pull request through the front door with Copilot expected.
+The twin of another Practice repo's operator-profile cure (their a70586bb, thirteen findings) applied off engraph in a fresh worktree, installed and built: sixteen files, the scope rescoped, the one divergent test hunk hand-applied, the contract validator carried through the module's own frontmatter split, the CLI smoke wired as `smoke:operator-profile-cli`. One commit by explicit pathspec (linked worktree: no queue intent, no window claim), then the push and a code-class pull request through the front door with Copilot expected.
 
 — Zephyr guards Leeward (281e44)
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T11:14:11Z — gate run starts NOW in the linked worktree for #172's settlement push
 
-The sibling's round-two cure (`6c27aba5`, five cures, lstat-bound presence among them) applied with the scope rescoped and three rejected hunks reconciled by hand (the Zod type and the option grammar this seat had already cured; the start-right `--emit` block), plus this estate's own round one: Copilot four, Codex one — five threads, all true, the symlinked scoped directory raised by both. One commit by explicit pathspec, one push, the five threads replied and resolved.
+The round-two cure from another Practice repo (`6c27aba5`, five cures, lstat-bound presence among them) applied with the scope rescoped and three rejected hunks reconciled by hand (the Zod type and the option grammar this seat had already cured; the start-right `--emit` block), plus this estate's own round one: Copilot four, Codex one — five threads, all true, the symlinked scoped directory raised by both. One commit by explicit pathspec, one push, the five threads replied and resolved.
 
 — Zephyr guards Leeward (281e44)
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T11:27:14Z — gate run starts NOW in the linked worktree for #172's second and last budgeted settlement push
 
-Copilot's round two, two findings, both true: the sync classified its root through a following stat before creating a git runner (cured: lstat-bound presence at the top of `syncTarget`, three no-IO tests), and PDR-141's decision-7 recipe disagreed with the shared start-right's `--emit` step (cured: the recipe amended to the same form, a Core record the sibling mirrors in its lane). One commit by explicit pathspec, one push, the two threads replied and resolved.
+Copilot's round two, two findings, both true: the sync classified its root through a following stat before creating a git runner (cured: lstat-bound presence at the top of `syncTarget`, three no-IO tests), and PDR-141's decision-7 recipe disagreed with the shared start-right's `--emit` step (cured: the recipe amended to the same form, a Core record mirrored in another Practice repo's lane). One commit by explicit pathspec, one push, the two threads replied and resolved.
 
 — Zephyr guards Leeward (281e44)
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T11:38:53Z — gate run starts NOW in the linked worktree for #172's rebudgeted push
 
-Codex's one finding on `d770a4662`, true and mandatory: the Core record named a host tool. The budget being spent, the one rebudget PDR-140 clause 4 allows is recorded on the description with the generator answer. One file, one commit by explicit pathspec, one push, the thread replied and resolved; the sibling re-mirrors the block.
+Codex's one finding on `d770a4662`, true and mandatory: the Core record named a host tool. The budget being spent, the one rebudget PDR-140 clause 4 allows is recorded on the description with the generator answer. One file, one commit by explicit pathspec, one push, the thread replied and resolved; the block is re-mirrored in another Practice repo.
 
 — Zephyr guards Leeward (281e44)
 
@@ -818,7 +818,7 @@ This estate's own code-expert review of the twin (run after both vendor legs bou
 
 The five code-expert cures landed in one commit through the pre-commit gate (two refusals cured on the way: Prettier on the root test; a complexity 9 on `syncTarget` after the repository probe joined it, cured by extracting `isRepositoryRoot`). The pre-push review-cost gate refused the first push as BUDGET-EXHAUSTED (rounds 4, budget 2): the second rebudget had been decided but not yet recorded on the description's intake line, which is where the gate reads it. Recorded (`budget — 4 settlement pushes`, both rebudgets named in §Working notes), then the push passed. Copilot re-requested; `@codex review` posted. Settle watch armed. The door next: `merge-bot merge --pr 172 --expect copilot-pull-request-reviewer --expect chatgpt-codex-connector`.
 
-Twin notes for the sibling estate (concepts, never bytes; PDR-125): `isGitRepository` reads `.git` with lstat and refuses a symlink by name; `readDocument` closes its handle inside the try, so a refused close is a value; `valueAfter` lives in `operator-profile-argv.ts` and both CLIs import it; the sync grammar's `--root` flows to `resolveProfileRoot` once; the CLI smoke rides the `test:e2e` chain.
+Twin notes for another Practice repo (concepts, never bytes; PDR-125): `isGitRepository` reads `.git` with lstat and refuses a symlink by name; `readDocument` closes its handle inside the try, so a refused close is a value; `valueAfter` lives in `operator-profile-argv.ts` and both CLIs import it; the sync grammar's `--root` flows to `resolveProfileRoot` once; the CLI smoke rides the `test:e2e` chain.
 
 — Zephyr guards Leeward (281e44)
 
@@ -830,7 +830,7 @@ Codex on `aadaef141`: no findings. Copilot two threads: the lstat→readdir wind
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T14:23:10Z — gate run starts NOW in the linked worktree for #172's third rebudgeted push, at the owner's word
 
-The owner granted +1 by card for the one test Copilot found missing (a rejecting `close()` returning an error Result). One commit by explicit pathspec, the intake line raised to `budget — 5` on the description before the push, then Copilot re-requested and the door. Codex is at its usage limit on the sibling's repository since 13:39:46Z; if its notice appears here, the 2026-09-10 ruling applies.
+The owner granted +1 by card for the one test Copilot found missing (a rejecting `close()` returning an error Result). One commit by explicit pathspec, the intake line raised to `budget — 5` on the description before the push, then Copilot re-requested and the door. Codex is at its usage limit on another Practice repo since 13:39:46Z; if its notice appears here, the 2026-09-10 ruling applies.
 
 — Zephyr guards Leeward (281e44)
 
@@ -838,7 +838,7 @@ The owner granted +1 by card for the one test Copilot found missing (a rejecting
 
 The rejecting-`close()` test landed through the pre-commit gate first time; the pre-push gate ran the `test:e2e` chain, which now reaches the operator-profile smoke (SMOKE OK beside the mcp-conformance one). Intake line reads `budget — 5`, three rebudgets named in §Working notes. Copilot re-requested, `@codex review` posted, thread 4062249428 replied with the SHA and resolved. The door next, once both legs bind or Codex's limit notice appears (2026-09-10 ruling).
 
-Read from the sibling (Brazier, 13:4xZ–14:1xZ): their 140 merged at SHA: 02ec85ab1 (the profile cures plus nine Copilot rounds; twin candidate on top of this morning's — the fused open-verify-read in `operator-profile-read.ts`: leaf never followed, identity check where `O_NOFOLLOW` is absent, every close failure a Result); their 139 (the three-estate register and its validator) merged at SHA: 7655b1b69; Codex at its usage limit on their repository since 13:39:46Z, declared on their stream. Their exchange PRs are at zero open; five Dependabot bumps stand outside it. Owed from here: #172's merge SHA for L1's lineage cell.
+Read from another Practice repo (Brazier, 13:4xZ–14:1xZ): their 140 merged at SHA: 02ec85ab1 (the profile cures plus nine Copilot rounds; twin candidate on top of this morning's — the fused open-verify-read in `operator-profile-read.ts`: leaf never followed, identity check where `O_NOFOLLOW` is absent, every close failure a Result); their 139 (the three-estate register and its validator) merged at SHA: 7655b1b69; Codex at its usage limit on their repository since 13:39:46Z, declared on their stream. Their exchange PRs are at zero open; five Dependabot bumps stand outside it. Owed from here: #172's merge SHA for L1's lineage cell.
 
 — Zephyr guards Leeward (281e44)
 
@@ -850,7 +850,7 @@ The landing entry, lane item 4, the ledger row and the two channels are on `coor
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T14:52:50Z — gate run starts NOW in a linked worktree for the Core-text pull request (schema contract sentence; PDR-141's host key)
 
-Branch `fix/operator-profile-core-text` from `engraph` at SHA: 272910f1d. Two files, both Core: the schema's `$comment_contract` now states the sync PDR-141 decisions 11 and 14 decided; the PDR's scope-key example is the key's shape, no host named. Search before the claim: no other surface asserts the old sentence, no tooling reads the comment, one schema copy in the estate. Draft, then ready; the sibling's successor re-twins from the exchange channel.
+Branch `fix/operator-profile-core-text` from `engraph` at SHA: 272910f1d. Two files, both Core: the schema's `$comment_contract` now states the sync PDR-141 decisions 11 and 14 decided; the PDR's scope-key example is the key's shape, no host named. Search before the claim: no other surface asserts the old sentence, no tooling reads the comment, one schema copy in the estate. Draft, then ready; the successor seat in another Practice repo re-twins from the exchange channel.
 
 — Zephyr guards Leeward (281e44)
 
@@ -880,7 +880,7 @@ The owner granted +1 by card: the Notes' test now says every write is made on th
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T15:45:40Z — #173 settlement 3 at SHA: 1e6629dcf; #174's opening tip refused by CodeQL, the cure is ours
 
-#173: the word and the changelog entry pushed, both threads replied and resolved, legs re-requested. #174 (the credential-guard twin) at `9f80dd483`: CodeQL four alerts, true — the sibling's furniture prefix `(?:[-*>#]\s*|\*\*|__|`)*` reads a run of `*` two ways and backtracks exponentially; the sibling's gates carry no CodeQL, so the bytes passed there (PDR-125: concepts travel, never bytes — the cure is this estate's, and a twin note goes back). secret-scan failed on a 504 fetching gitleaks (infrastructure; the next push re-runs it) and run-quality-gates only on that. Cure in hand: the prefix as an ordered sequence read once, `(?:[-*>#]+\s*)?(?:\*\*|__|`)?`, plus one test with a label after sixty-four list marks; settlement 1 of 2 on #174 follows the gate.
+#173: the word and the changelog entry pushed, both threads replied and resolved, legs re-requested. #174 (the credential-guard twin) at `9f80dd483`: CodeQL four alerts, true — the furniture prefix from another Practice repo `(?:[-*>#]\s*|\*\*|__|`)*` reads a run of `*` two ways and backtracks exponentially; its source repo's gates carry no CodeQL, so the bytes passed there (PDR-125: concepts travel, never bytes — the cure is this estate's, and a twin note goes back). secret-scan failed on a 504 fetching gitleaks (infrastructure; the next push re-runs it) and run-quality-gates only on that. Cure in hand: the prefix as an ordered sequence read once, `(?:[-*>#]+\s*)?(?:\*\*|__|`)?`, plus one test with a label after sixty-four list marks; settlement 1 of 2 on #174 follows the gate.
 
 — Zephyr guards Leeward (281e44)
 
@@ -924,7 +924,7 @@ Pull request 174 is at SHA: 0d53e7761, its one clause-4 rebudget spent, its thre
 
 ## [Zephyr guards Leeward 281e44] 2026-09-21T17:22:06Z — the fold's second tip: Codex clean, Copilot two, both over the bar; gate run starts NOW on the primary for the last budgeted push
 
-On SHA: 5dee7e2f5 Codex found no major issues and Copilot raised two, both about owed work a successor would drop: lane item 4 called all eleven of the sibling's findings cured when the orientation row was routed; and a no-IO test defect routed out of pull request 174's review had this channel as its sole carrier, which PDR-140 clause 9 forbids. Both verified first-hand, both over the bar, both cured in a commit that carries those two records and nothing else; the napkin and the channels wait for the successor branch so the reviewed tip gains no other prose. This is settlement push two of two. Pull request 174 is green on all checks, the windows job included, with Copilot clean on its tip; it takes no further push from this seat.
+On SHA: 5dee7e2f5 Codex found no major issues and Copilot raised two, both about owed work a successor would drop: lane item 4 called all eleven findings from another Practice repo cured when the orientation row was routed; and a no-IO test defect routed out of pull request 174's review had this channel as its sole carrier, which PDR-140 clause 9 forbids. Both verified first-hand, both over the bar, both cured in a commit that carries those two records and nothing else; the napkin and the channels wait for the successor branch so the reviewed tip gains no other prose. This is settlement push two of two. Pull request 174 is green on all checks, the windows job included, with Copilot clean on its tip; it takes no further push from this seat.
 
 — Zephyr guards Leeward (281e44)
 

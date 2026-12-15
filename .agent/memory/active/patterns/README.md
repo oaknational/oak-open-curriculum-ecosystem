@@ -162,9 +162,9 @@ The `layer` field places the pattern in the Practice's layers, by the membership
 `family` when it binds to one tooling ecosystem's tools and conventions, `contextual` when it is
 true only of one host's product, layout or operations.
 
-A `proven_in` path that does not exist in this repository names a file in the sibling estate,
-where the pattern was first recorded: patterns arrive from either estate as the originating
-estate's text, and the proving path may name the other estate's code. The path is the record of
+A `proven_in` path that does not exist in this repository names a file in another Practice repo,
+where the pattern was first recorded: patterns arrive from other Practice repos as the originating
+repo's text, and the proving path may name the originating repo's code. The path is the record of
 where the shape was first seen; the shape is what applies here.
 
 ### Cross-Plane Span Tag (optional)

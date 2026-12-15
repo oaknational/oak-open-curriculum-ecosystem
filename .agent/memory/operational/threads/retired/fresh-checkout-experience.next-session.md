@@ -15,7 +15,7 @@ merge_class: index-narrative-tables
 
 # Thread: fresh-checkout-experience — next-session record
 
-Deep handoff per the Resonance `wrap` programme (owner-directed, 2026-07-20).
+Deep handoff per the `wrap` programme of another Practice repo (owner-directed, 2026-07-20).
 Author seat: **Deimos tracks Perigee** (claude / Fable 5 / 73e4ab), session
 2026-07-20, working from a fresh secondary clone of this repository (the
 "deconstruction" checkout, distinct from the primary estate's checkout).

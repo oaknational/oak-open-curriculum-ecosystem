@@ -25,4 +25,4 @@ item, get explicit go-ahead, run or instruct the fix **using the command the liv
 README or setup guide gives**, re-detect, move on. The README's install-and-verify commands are
 **opt-in, go-ahead-gated** steps (the verify gates are slow; never auto-run them).
 Teammates: route env depth to the live `CONTRIBUTING.md` contribution levels, and
-offer `docs/engineering/sibling-repos.md` for the wider working set.
+offer `docs/engineering/related-repos.md` for the wider working set.

@@ -146,5 +146,5 @@ skills "must describe current requirements, not the evolution that arrived at th
 - The pattern bodies were not read, so "carries an instruction" is not yet known for any of
   them.
 - The sibling memory class for collaboration patterns
-  (`.agent/memory/collaboration/`) and the sibling estate were not examined.
+  (`.agent/memory/collaboration/`) and other Practice repos were not examined.
 - One reader, the same model family as wrote the patterns.

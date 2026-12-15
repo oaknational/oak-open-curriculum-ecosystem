@@ -1,16 +1,16 @@
-# Resonance teaching-bundle adoption assessment (WS6, 2026-07-05)
+# Teaching-bundle adoption assessment (WS6, 2026-07-05)
 
 The knowledge-flow probe of the
 [inter-Practice collaboration protocol plan](../../plans-backlog-2026-07/agent-tooling/current/inter-practice-collaboration-protocol.plan.md)
 (WS6): the adoption assessment of the five-section return bundle received in
 the first live bidirectional Practice exchange. Authored by Cricket lifts Echo
 (`2fffa2`), successor lane holder, from a first-hand read of
-the bundle (`resonance-teaching-bundle-2026-07-05.md`, integrated and cleared
+the bundle (the teaching bundle of 2026-07-05, integrated and cleared
 from the practice box 2026-07-23 — content in git history)
 (committed at `06542b84e`). The bundle is deliberately pin-free per the
 exchange layering clause; every implementation named below is **re-sourced
-from the sibling estate's HEAD at port time**, with pins recorded in the
-porting lane's own ledger then — resonance paths in the bundle are
+from the bundle's source repo at its HEAD at port time**, with pins recorded in the
+porting lane's own ledger then — the bundle's paths are
 concept-anchors, not live dependencies.
 
 Verdict vocabulary: **transplant** (adopt with an oak phenotype),
@@ -90,8 +90,8 @@ byte-fidelity, absence re-derivation — is that rule applied to delegated
 work; "a worker's *not found* is a claim about its search, never about the
 world" belongs beside it verbatim).
 
-Concrete lane (a sub-agent-estate plan, TDD, re-sourced from the sibling
-estate at port time):
+Concrete lane (a sub-agent-estate plan, TDD, re-sourced from the bundle's
+source repo at port time):
 
 1. `agent_class` discriminator on the sub-agent source of truth +
    generator: default `reviewer`, **byte-identical regeneration of every
@@ -134,10 +134,10 @@ clause 3.
 Convergence confirmed; §5 changes two things in the plan's current draft:
 
 1. **Tiered participation answers owner gate (b).** The five-item
-   conformance floor and §5's tiers reconcile cleanly: **Tier 0** = the Box
-   + the concepts-vs-pointers layering guard (material exchange; every
-   Practice repo qualifies with zero tooling); **Tier 1** = comms substrate
-   + identity-with-prefix + declared coordination home (can host visiting
+   conformance floor and §5's tiers reconcile cleanly: **Tier 0** = the Box +
+   the concepts-vs-pointers layering guard (material exchange; every
+   Practice repo qualifies with zero tooling); **Tier 1** = comms substrate +
+   identity-with-prefix + declared coordination home (can host visiting
    sessions); threading / `repo_ref` / statusline stay version-advertised
    extensions above the tiers. Recommendation to the owner: adopt the tier
    ladder as v1 conformance.
@@ -193,6 +193,6 @@ protocol-record work reads it here rather than from the stream:
 
 Acceptance (plan §Proof Contract, `ws6-knowledge-flow-probe`): this
 assessment exists, names a concrete next lane or a reasoned decline per
-capability, and cites the sibling-estate sources by the bundle's
+capability, and cites the source repo's material by the bundle's
 concept-anchor paths (its PDR-125/127/128/129 and worker material, §§1–5
 above).

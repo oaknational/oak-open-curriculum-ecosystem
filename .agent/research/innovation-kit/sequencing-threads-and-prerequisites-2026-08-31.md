@@ -98,7 +98,7 @@ Three consequences:
   covered the generated bulk schemas, the graph generators and the API schema base at the
   pin.
 - An OWA route serving a thread as its primary subject (in the app router, a rewrite, or
-  a sibling repo) would falsify the thread-as-filter-only claim; the scan covered
+  another repo) would falsify the thread-as-filter-only claim; the scan covered
   `src/pages`, `src/app` and the URL registry at `91662d8` (shallow clone — no history
   claims).
 

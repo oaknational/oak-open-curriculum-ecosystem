@@ -11,8 +11,8 @@ Sweep the live session context for knowledge that would be lost if the context c
 **Governance**: extracts the deep loss-scan from
 `session-handoff` (`.agent/skills/checkpoint/references/session-handoff.md`) (its context-loss scan and metaloss
 exploration) and `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) (its conservation
-discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 from the
-Resonance estate (a private sibling Practice repo — no public upstream URL exists; source
+discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 from
+another Practice repo (private — no public upstream URL exists; source
 repo-relative path `.agent/skills/knowledge/knowledge-safety-sweep/SKILL-CANONICAL.md`; AIP-142;
 PDR-125 exchange). The seat stays LIVE throughout: no claim
 disposition, no monitor stand-down, no closeout broadcast. This estate's conservation doctrine

@@ -1,7 +1,7 @@
 # Retrospective: records that outrun their evidence
 
 The arc: the exchange's texts landing in this estate, from the fold of #175 (2026-09-23 11:57Z)
-to the fold of #176, #183 in review and the second estate's pull requests 159 to 161 signed
+to the fold of #176, #183 in review and another Practice repo's pull requests 159 to 161 signed
 (2026-09-24, about 11:00Z). Seat: Zephyr guards Leeward (281e44), at the owner's word
 (2026-09-24 ~10:58Z: "while you are waiting, please perform a deep retro"). Run under the
 retrospective skill, with metacognition, concept exploration and a bounded free-play pass.
@@ -14,13 +14,13 @@ claims reached the owner.
 
 ## Timeline (primary sources)
 
-- 2026-09-23: #177 landed PDR-142 byte-identical from the second estate (`138e0128f`, one
+- 2026-09-23: #177 landed PDR-142 byte-identical from that repo (`138e0128f`, one
   round). #173 landed as `685ad538c` (five rounds). #180 twinned the paired amendments
   (`3a1d47873`, two rounds). #181 landed the joint texts (`98e059ac5`, 20:30:55Z, five rounds,
   one of them a third round for a correctness defect).
 - 2026-09-23 20:31Z, commit `63317436b`: the journal entry for those landings says PDR-142,
   PDR-125 and PDR-141 are held "byte for byte" in both estates, and that #180 landed
-  "byte-identical to the second estate's copy".
+  "byte-identical to that repo's copy".
 - 2026-09-24 ~10:12Z: at the wrap before a compaction, this seat told the owner the paired
   amendments "are byte-identical to Brazier's copy". The compaction summary carried the same
   claim.
@@ -30,10 +30,10 @@ claims reached the owner.
 - ~10:22Z, owner: "There are three open PRs to deal with."
 - ~10:26Z, at about 25% of context: #183 synced (`8b9dcb944`), then the directive edits B4 and
   cure C.
-- ~10:30Z: taking the owner-ratified blobs for #183, the seat diffed them against the second
-  estate's copies. PDR-142 matched (`4bf9b95d` in both). PDR-125 and the inter-Practice skill
+- ~10:30Z: taking the owner-ratified blobs for #183, the seat diffed them against that
+  repo's copies. PDR-142 matched (`4bf9b95d` in both). PDR-125 and the inter-Practice skill
   did not. Each differs by one host line: in PDR-125 the package name, a divergence present in
-  the second estate since its transplant on 2026-09-12 (`6156fc46`); in the skill, the adapter
+  that repo since its transplant on 2026-09-12 (`6156fc46`); in the skill, the adapter
   path. So the journal's claim was never true.
 - 10:34Z: the journal claim was corrected before #176 went to review (`ccad4b9cd`).
 - 10:31Z to 10:35Z: a Cricket panel ran, eight returns: seven ON-TRACK and one DRIFTING, a
@@ -110,7 +110,7 @@ The arc landed PDR-142 byte for byte in both estates. The inter-Practice skill b
 in both, through a host-free line that both seats signed within two minutes by native message.
 PDR-125's own phenotype-note clause proved its worth: it answered the "same blobs" question at
 the seat's level, where two Cricket returns wanted the question escalated. Four joint sets were
-signed, and the second estate merged them within the hour. The rounds ruling held on #176: round
+signed, and that repo merged them within the hour. The rounds ruling held on #176: round
 two's findings were answered in replies, with no third round. The Director was sent only one
 thing it needed (a rejected DRIFTING verdict), and it answered in one message. None of this
 excuses the price. The owner was told a false thing about the owner's own ratified text, and the
@@ -121,8 +121,8 @@ seat caught it by accident of doing other work.
 None is constitutional-class, so all ride the fast lane (PDR-130): napkin candidates, and skill
 or tool changes through ordinary pull requests.
 
-1. **Generate the cross-estate parity table; don't narrate it.** A command that takes the
-   second estate's ref and prints, for every shared Practice file, "identical" or "differs by N
+1. **Generate the cross-estate parity table; don't narrate it.** A command that takes that
+   repo's ref and prints, for every shared Practice file, "identical" or "differs by N
    lines", with the hunks. Landing records cite its output, never a prose identity claim. This
    is the structural cure the metacognition directive asks for, and it operationalises
    PDR-125's "cross-estate diff at each amendment". *Warrant*: the false claim of 2026-09-23 and

@@ -125,7 +125,7 @@ Three gates in `docs-validators:check` enforce parts of this rule:
   the host's adoption to the host's own decision record, pairs it in the
   bridge index (PDR-079) and heads the Core entry by its date and
   subject alone. With a repository root as its one argument it reads a
-  sibling estate's tree by the same rule. Run it alone with
+  another Practice repo's tree by the same rule. Run it alone with
   `pnpm --filter ./agent-tools validate-no-host-names-in-core-headings`.
 
 An automated reviewer does not know this rule: it reads a Core path or a

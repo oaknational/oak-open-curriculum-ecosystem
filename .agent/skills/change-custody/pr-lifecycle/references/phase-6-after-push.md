@@ -12,7 +12,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every
   transition, so the timeline, requested reviewers, review rows, threads and
   checks are re-harvested immediately after it — "zero current threads"
   before readiness proves nothing about the reviewer set (a late review
-  arrived after a ready-marking on a sibling repository, 2026-08-09).
+  arrived after a ready-marking on another Practice repo, 2026-08-09).
 - **Every push dismisses a standing approval** where the base ruleset carries
   `dismiss_stale_reviews_on_push: true` (read first-hand on 2026-09-02, PR #950: a
   doc-only push dismissed an approval given minutes earlier and the PR went back

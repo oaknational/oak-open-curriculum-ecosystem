@@ -1,8 +1,8 @@
 # Why every review arc hit the same generator
 
 **Retrospective on the 2026-07-20 AIP-137 / net-to-zero merge drive**, commissioned by
-the owner at arc close ("run the retrospective") and run per the Resonance
-`retrospective` skill (read first-hand from the sibling estate; its import is AIP-142).
+the owner at arc close ("run the retrospective") and run per the
+`retrospective` skill (read first-hand from another Practice repo; its import is AIP-142).
 Author: Galago stirs Grotto (`60d988`), the drive's mid-day Director (seat held
 08:01:08Z → 12:46:59Z), written immediately post-succession. Method: reconstruction from
 primary sources only (comms event ids, merge SHAs, PR tallies — every number re-derived
@@ -110,7 +110,7 @@ system's build-time contrast gate and the kit's zero-network surface.
    bridged over (the A/B tally's first substantiated fact-catch). *Falsifier*:
    unfiltered-first reads costing more than they save across a run of diagnoses.
 5. **[ROUTED already — named for completeness, not re-proposed]**: AIP-142 (the
-   Resonance wrap-family import, scope closed over its reference graph); F-146/147/148;
+   wrap-family import from another Practice repo, scope closed over its reference graph); F-146/147/148;
    the dedicated consolidation (owner-named when wanted — the napkin is over threshold
    and three retired-seat Layer-3 records plus the Director's await integration).
 
@@ -138,7 +138,7 @@ seventh instance, and proposal 4's ("read whole surfaces unfiltered before
 class-matching") gains its cleanest possible demonstration: the sweep filtered by
 pattern instead of reading.
 
-**The free-play pass** (run per the Resonance skill at owner word: time-boxed wander
+**The free-play pass** (run per the skill imported from another Practice repo, at owner word: time-boxed wander
 over the day's material, no target; harvest under the confabulation guard —
 associations, never findings; discards visible):
 

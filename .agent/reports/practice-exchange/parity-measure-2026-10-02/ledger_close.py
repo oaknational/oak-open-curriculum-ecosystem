@@ -10,14 +10,16 @@ records (`validators-must-recompute-not-just-record`).
 
 With `--rerun <conflict-hunks.md>` it also re-matches every conflict row against a hunk dump cut
 at newer tips (the output of `dump_hunks.py`): a row matches by its file and the first non-empty
-line of the hunk's JC.net side, outer whitespace dropped and `](` parted as `] (` (the anchors table,
+line of the hunk's other-repo side, outer whitespace dropped and `](` parted as `] (` (the anchors table,
 §(i)); a row whose anchor the new dump no
 longer carries is marked settled; a hunk in the new dump that no row anchors is marked unread.
 A key two hunks of one file share, in the new dump or in §(i), is refused by name, never
 collapsed. The rerun changes the exit code only when a row's anchor is malformed or a key is
-ambiguous.
+ambiguous. The anchors name the other repo's own host names as `other-repo`; with `--other-host
+<regex>` the rerun writes `other-repo` for every match of the regex in a dump's first lines before
+matching, so a dump of the other repo's own bytes matches those anchors.
 
-usage: ledger_close.py [<ledger.md>] [--rerun <conflict-hunks.md>]
+usage: ledger_close.py [<ledger.md>] [--rerun <conflict-hunks.md>] [--other-host <regex>]
 """
 import os
 import re
@@ -31,6 +33,11 @@ if "--rerun" in args:
     i = args.index("--rerun")
     rerun = args[i + 1]
     del args[i:i + 2]
+other_host = None
+if "--other-host" in args:
+    i = args.index("--other-host")
+    other_host = args[i + 1]
+    del args[i:i + 2]
 ledger_path = args[0] if args else os.path.join(HERE, "parity-ledger-2026-10-02.md")
 with open(ledger_path, encoding="utf-8") as f:
     ledger = f.read()
@@ -39,7 +46,7 @@ READINGS = ("same meaning", "host binding", "capability gap", "host-local")
 MERGE_READINGS = ("lands merged", "host-bound inside", "contradiction")
 STATUSES = ("queued", "owner", "pointer", "tail-likely", "landed")
 TOOL_STATUSES = ("queued", "landed")
-DIRECTIONS = ("OCE → JC.net", "JC.net → OCE", "both")
+DIRECTIONS = ("OCE → other repo", "other repo → OCE", "both")
 SURFACES = OrderedDict([
     (".agent/directives/", "directives"), (".agent/hooks/", "hooks"),
     (".agent/practice-core/", "Practice Core"), (".agent/rules/", "rules"),
@@ -154,7 +161,7 @@ CARRY_HEADER = ["id", "capability", "direction", "closure", "size in pull reques
 TOOL_HEADER = ["id", "tool", "replaces", "criteria", "status"]
 OWNER_HEADER = ["id", "the owner's row", "what it decides", "rows",
                 "decided (2026-10-03, the Director under the lenses; the owner declines by row)"]
-PARAMETER_HEADER = ["id", "parameter", "JC.net value", "OCE value", "rows"]
+PARAMETER_HEADER = ["id", "parameter", "other repo value", "OCE value", "rows"]
 HOST_LOCAL_HEADER = ["file", "where", "reason"]
 DOUBT_HEADER = ["id", "doubt", "from", "rows"]
 ANCHOR_HEADER = ["file", "hunk", "side", "first line"]
@@ -187,7 +194,7 @@ b_reading = Counter(r[1] for r in b)
 # (c) the one-sided files
 c = checked(table(secs["c"], SIDE_HEADER, "§(c)"), 2, READINGS, "§(c)")
 c_reading = Counter(r[2] for r in c)
-SIDES = {"JC.net": "JC.net", "JC.net (at the report)": "JC.net", "OCE": "OCE"}
+SIDES = {"other repo": "other repo", "other repo (at the report)": "other repo", "OCE": "OCE"}
 unknown_sides = sorted({r[1] for r in c} - set(SIDES))
 if unknown_sides:
     raise SystemExit(f"one-sided rows with a side outside the label set: {unknown_sides}")
@@ -247,10 +254,10 @@ line = (
     f"{b_reading['lands merged']}, host-bound inside {b_reading['host-bound inside']}, contradiction "
     f"{b_reading['contradiction']}); {len(c)} one-sided files (same meaning {c_reading['same meaning']}, "
     f"host binding {c_reading['host binding']}, capability gap {c_reading['capability gap']}, host-local "
-    f"{c_reading['host-local']}; JC.net-only {c_side['JC.net']}, OCE-only {c_side['OCE']}); "
+    f"{c_reading['host-local']}; other-repo-only {c_side['other repo']}, OCE-only {c_side['OCE']}); "
     f"{len(d)} carries (queued {d_status['queued']}, owner {d_status['owner']}, pointer "
     f"{d_status['pointer']}, tail-likely {d_status['tail-likely']}, landed {d_status['landed']}; "
-    f"OCE → JC.net {d_dir['OCE → JC.net']}, JC.net → OCE {d_dir['JC.net → OCE']}, both {d_dir['both']}); "
+    f"OCE → other repo {d_dir['OCE → other repo']}, other repo → OCE {d_dir['other repo → OCE']}, both {d_dir['both']}); "
     f"{len(t)} tool rows (queued {Counter(r[4] for r in t)['queued']}, landed "
     f"{Counter(r[4] for r in t)['landed']}); {len(e)} owner's rows; "
     f"{len(f_)} host-binding parameters; {len(g)} host-local rows; {len(h)} doubts; {len(i_)} anchors."
@@ -282,15 +289,17 @@ def dump_anchors(path):
         file, n, body = parts[k], int(parts[k + 1]), parts[k + 2]
         hunk = body.split("```text\n", 1)[1].rsplit("\n```", 1)[0]
         lines = hunk.split("\n")
-        jc = []
+        other = []
         for l in lines[1:]:
             if l.startswith("||||||| BASE") or l.startswith("======="):
                 break
-            jc.append(l)
-        first = next((l for l in jc if l.strip()), None)
+            other.append(l)
+        first = next((l for l in other if l.strip()), None)
         if first is None:
             sep = next(j for j, l in enumerate(lines) if l.startswith("======="))
             first = next((l for l in lines[sep + 1:] if l.strip() and not l.startswith(">>>>>>> OCE")), "")
+        if other_host:
+            first = re.sub(other_host, "other-repo", first)
         pairs.append(((file, first.strip().replace("](", "] (")), n))
     return index_anchors(pairs, path)
 

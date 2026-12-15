@@ -19,7 +19,7 @@ This file replaces the 2026-09-26 programme plan in full. Its lanes are void.
 
 ## Context
 
-The exchange moves JC.net's Practice innovations (the register's J rows) into the lineage
+The exchange moves another Practice repo's Practice innovations (the register's J rows) into the lineage
 repository so the lineage's Practice holds the union and the owner's next steps can start. The
 close bar the owner ratified on 2026-09-28 is stated in rows: every J row the register counts as
 owed to the lineage landed by a §Landings row without PARTIAL, or declined by the lineage with its
@@ -27,7 +27,7 @@ reason, plus five named acts (todo 6's close, todo 7's re-pin, todo 8's cure and
 lessons batch, the sub-agent comparison), the register reading N of N beside both heads.
 
 What went wrong in the last two days: the unit of work drifted from the row to the slice, every
-lineage landing spawned a JC.net twin (the inbound direction, placed after the review), register
+lineage landing spawned an other-repo twin (the inbound direction, placed after the review), register
 recounts rode their own pull requests (three in one day), finished work was held unpushed in
 worktrees to fit under the WIP limit, and the count was reported in pull requests with a horizon
 instead of in rows with a finish. The seats landed 63 pull requests in 24 hours and the residue
@@ -42,14 +42,14 @@ still read 17.
   step but the merges is a two-way door and the merges are the goal; one protected audit pass
   was run and its findings are applied below.
 - **Non-goals.** Inbound twins; the review and extraction that follow; Codex; LinkedIn; new
-  Practice innovation on JC.net during the window; any prevention item that needs its own pull
+  Practice innovation on that repo during the window; any prevention item that needs its own pull
   request before the close.
 - **Constraints.** Three non-coordination open pull requests across both estates, one per seat;
   the lineage ruleset requires branches up to date and thread resolution; two review rounds
   bind; the Director merges no seat's pull request (PDR-117); records ride their pull request or
-  the coordination branch; the JC.net primary carries the paused LinkedIn agent's four stale
+  the coordination branch; the other-repo primary carries the paused LinkedIn agent's four stale
   copies (byte-identical to the LinkedIn branch's versions; committing them would revert main's
-  later edits), so JC.net coordination pushes go through the proxy worktree.
+  later edits), so other-repo coordination pushes go through the proxy worktree.
 - **Scales.** Observation: the two trees and GitHub. Mechanism: the lineage door and three
   seats. Intervention: pull requests, one per story. Consequence: the register at 21 of 21 rows
   and an empty delta. Monitoring: a three-line check-in.
@@ -80,7 +80,7 @@ below). Rows whole to the union existing is the register's rule plus the recompu
 
 ## The computed delta (read 2026-09-29 08:2xZ at both tips, then checked by concept)
 
-| JC.net-only surface | Files | Reading |
+| Other-repo-only surface | Files | Reading |
 | --- | --- | --- |
 | `agent-tools/src/subagent-declarations/` | 15 | PR 305, landing now (N1 slice 2) |
 | `validators/cited-paths`, `cited-scripts`, `lineage-names` | 16 | J2: port, adapted to the lineage's `core/repository-paths` API (`listTrackedFiles`, `listIgnoredPaths`, not `collect*`) |
@@ -91,12 +91,12 @@ below). Rows whole to the union existing is the register's rule plus the recompu
 | `pr-watch/` harvest family (`suppressed-hold`, `harvest-bracket`, `harvest-fields`, `disposition-lines`, `body-tally`, `issue-comments`) | 11 | uncounted; compared by concept at pickup against the lineage's evolved pr-watch; bring only what it lacks, decline the rest with reasons |
 | `claude/pre-compact-*` | 4 | the lineage has the observer hook under `bin/`: J18's compare |
 | `hook-policy/` four files | 4 | the lineage has the same exports under `hook-policy/`: J7 landed; no unit |
-| `collaboration-state/transaction-lock-*`, `repo-check/{check-legs, depcruise, depcruise-verdict, lint-changed}`, `cursor/` and `bin/cursor-session-identity-hook`, `hook-error-logs` smoke | 9 | decided by the register's rule at pickup: brought as a small unit inside pull request 7 or 10 when the lineage lacks the concept; declined with the reason only when JC.net-local or the concept is present |
+| `collaboration-state/transaction-lock-*`, `repo-check/{check-legs, depcruise, depcruise-verdict, lint-changed}`, `cursor/` and `bin/cursor-session-identity-hook`, `hook-error-logs` smoke | 9 | decided by the register's rule at pickup: brought as a small unit inside pull request 7 or 10 when the lineage lacks the concept; declined with the reason only when other-repo-local or the concept is present |
 | `validators/portability/{claude-hook-quoting, claude-hook-script-anchoring}` | 2 | J1's N5, with the quoting cure they depend on |
-| `validators/exchange-register/`, `operator-profile-sync-target`, `validators/portability/{rule-glob-resolution, subagent-projection-validation, subagent-registry-surface}` | 12 | JC.net-local or riding 305: decline lines |
+| `validators/exchange-register/`, `operator-profile-sync-target`, `validators/portability/{rule-glob-resolution, subagent-projection-validation, subagent-registry-surface}` | 12 | other-repo-local or riding 305: decline lines |
 | `.agent/skills/{author-skills, deslop, distillation}`, `.agent/rules/channel-by-audience-lifetime-and-consumer` | 4 | Practice text absent by concept: bring (the lineage renders skills to two adapter roots, so the pull request is larger than the source count) |
 | `.agent/rules/{no-skipped-tests, no-type-shortcuts, tsdoc-and-documentation-hygiene}`, `.agent/skills/{quality-gates, package-deps-up-to-date}` | 8 | concept present under other names (`test-immediate-fails`, `change-custody/gates`, `dependency-currency`): decline lines |
-| `invoke-*` rules, JC.net's reviewer-lane skills, `directives/{editorial-*, privacy, secops}` | 27 | JC.net's lanes and site: decline lines |
+| `invoke-*` rules, that repo's reviewer-lane skills, `directives/{editorial-*, privacy, secops}` | 27 | That repo's lanes and site: decline lines |
 
 ## The rows at the register's rule (both heads fetched 08:3xZ)
 
@@ -131,10 +131,10 @@ rides J2. Remaining substance per row:
   retrofit fits the window; a larger retrofit is reported to the owner with the measurement
   and the count of sites, never declined on the seat's own word.
 - **L34**: B1 as pushed.
-- **Charter acts**: todo 7's re-pin (JC.net, in a worktree: forty-character pins checked in the
+- **Charter acts**: todo 7's re-pin (that repo, in a worktree: forty-character pins checked in the
   register validator's inputs reader, `exchange-deltas.sh` refusing a list with no pin row, the
   machinery list derived from the artefact inventory, `pnpm exchange-register:check
-  --write-counts`); the lessons batch (ruling 36's text read at pickup: JC.net's distilled
+  --write-counts`); the lessons batch (ruling 36's text read at pickup: that repo's distilled
   patterns, pending graduations and 2026-09 experience letters into the lineage Box
   `.agent/practice-core/incoming/`, records on the coordination branch, with its register row);
   the comparison's gains in J16's pull request, with its register row; todo 8 landed on both
@@ -161,16 +161,16 @@ the door is measured below.
 | 10 | Practice docs: three skills and their rendered adapters, the channel rule, J10, J11, N3, the WIP clause wording, the decline lines' doctrine home | Nova | about 45, mostly rendered | 45 min | after 7 lands; never concurrent with 11 |
 | 11 | J16, the Gemini surface with the template gains | Myrtle | about 60, mostly generated | 60 min | after 9 and 10 land |
 | 12 | the strictness units, measured first; brought when the retrofit fits the window | Nova | measured | 30 min to measure | after 10 |
-| J | todo 7's re-pin, JC.net, in a worktree | Siren | about 6 | 45 min | after 8 lands |
-| C | todo 6's close, JC.net, prose-class: the close line, todo 7's record, the rows' citations, the owner's word | Siren | 2 | 15 min | after the JC.net fold at the finish |
+| J | todo 7's re-pin, that repo, in a worktree | Siren | about 6 | 45 min | after 8 lands |
+| C | todo 6's close, that repo, prose-class: the close line, todo 7's record, the rows' citations, the owner's word | Siren | 2 | 15 min | after the other-repo fold at the finish |
 
 Seat-hours: Myrtle about three, Siren about three and a half, Nova about two. Twelve lineage
-landings at most (eleven if 12 is declined), two on JC.net plus the folds.
+landings at most (eleven if 12 is declined), two on that repo plus the folds.
 
-Not in the set, by the owner's words: every JC.net twin of a lineage landing (S4a, S4b, the
-unavailable-vendor twins, any inbound row); any Codex item; any LinkedIn item; new JC.net
-Practice innovations (the source is frozen for the window: a change conceived on JC.net is made
-on the lineage). Not in the set, by the audit: the records-only refusal in the merge-bot (JC.net
+Not in the set, by the owner's words: every other-repo twin of a lineage landing (S4a, S4b, the
+unavailable-vendor twins, any inbound row); any Codex item; any LinkedIn item; new other-repo
+Practice innovations (the source is frozen for the window: a change conceived on that repo is made
+on the lineage). Not in the set, by the audit: the records-only refusal in the merge-bot (that repo
 runs its own bot, and the offending pull requests also touched `.agent/plans/`; it is a post-close
 item for both estates with the path list decided then).
 
@@ -201,8 +201,8 @@ tests (about five minutes) rerun on every head even with a cache.
 
 The plan's clock is the cache row: the owner is providing the Turbo tokens. With one sync at a
 time the CI runs per landing fall from three to one, so the cache row's floor is the real one.
-The ready list stays live for the owner's hand whenever the owner chooses to use it. JC.net's door is not on the path (CI
-median 4.5 minutes, no up-to-date rule); its legs bind exactly, so a JC.net pull request is
+The ready list stays live for the owner's hand whenever the owner chooses to use it. That repo's door is not on the path (CI
+median 4.5 minutes, no up-to-date rule); its legs bind exactly, so an other-repo pull request is
 synced once before its legs, never after, and a vendor error there has no stand-in but the
 owner's hand.
 
@@ -210,11 +210,11 @@ owner's hand.
 
 - **T+0, the Director**: one line per seat on both streams with its pull requests in order and
   the two facts (no request after a sync; the whole rollup green); the boundary records
-  committed and pushed (JC.net through the proxy, carrying Siren's two commits); both
+  committed and pushed (that repo through the proxy, carrying Siren's two commits); both
   coordination branches synced to their default tips and pushed (a sync, no door turn); §Finish
   written into the exchange node on both coordination branches (the next fold's intake line
   declares it prose-class, as the fold skill provides); the comms watch re-armed filtered to
-  questions, requests and door events; the pulse re-armed; the ready list as a file on the JC.net
+  questions, requests and door events; the pulse re-armed; the ready list as a file on that repo
   coordination branch; the pre-fold suite once on this frame, in the background.
 - **T+0, Myrtle**: fire 305's door; commit records40 by pathspec; cut J2's worktree.
 - **T+0, Siren**: open B1's pull request; write 309's cure (`signalProcessGroup` with
@@ -234,9 +234,9 @@ owner's hand.
   changed-file count first. A pull request at its legs holds the slot.
 - **The folds**: the midday fold is replaced by the fold at the finish if the finish comes before
   the rollover (the owner's word by approving this plan); otherwise it runs at 12:00Z taking the
-  slot only when no seat's pull request is at its legs. JC.net's runs through the proxy.
+  slot only when no seat's pull request is at its legs. That repo's runs through the proxy.
 - **The finish, in order**: the settling rows and decline rows in the register; the lessons batch
-  into the Box; the census's closing line; the JC.net fold (records: the register at 21 of 21
+  into the Box; the census's closing line; the other-repo fold (records: the register at 21 of 21
   rows, the two rows for the lessons and the comparison); the close pull request C; the owner's
   word; C merged; the lineage fold; the verification below.
 
@@ -247,12 +247,12 @@ owner's hand.
 | Three CI runs per landing (every open pull request synced at every merge; 13 of 23 runs cancelled) | one sync at a time, the next in order only | one run per landing |
 | Every CI job rebuilding and retesting 33 packages (0 of 125 tasks cached) | the Turbo tokens | the per-landing floor from about sixteen minutes to about ten |
 | Review rounds reopened by requests after syncs | no request after a sync; content binding holds the legs | zero rounds per sync |
-| Twins of lineage landings copied back to JC.net inside the window | none until the review | about half the pull requests the seats had queued |
+| Twins of lineage landings copied back to that repo inside the window | none until the review | about half the pull requests the seats had queued |
 | Register recounts as pull requests (three yesterday) | rows on the coordination branch, in the landing's own minute | zero door turns for accounting |
 | Slices as pull requests (one row as three to five doors) | one pull request per story | twelve landings for twenty-one rows and three uncounted units |
 | Finished work waiting unpushed for a slot | a seat at its legs helps close another's pull request | no idle seat, no hidden queue |
 | Fifty-line check-in blocks eleven times a night | three lines | the Director's context spent on routing |
-| Every JC.net push through a proxy worktree because of four stale copies | restored on the owner's word (item 3 below) | pushes from the primary |
+| Every other-repo push through a proxy worktree because of four stale copies | restored on the owner's word (item 3 below) | pushes from the primary |
 | A vendor error review costing an hour of waiting | the `--unavailable` stand-in after the bot comment | about five minutes |
 
 ## Prevention inside the window (no extra pull request)
@@ -263,7 +263,7 @@ owner's hand.
 - **No request after a sync**, with the mechanism named, in the same clause.
 - **The count in rows**: `exchange-register:check --write-counts` recomputes from rows; the
   check-in reads rows whole of 21 and nothing else.
-- **Ports read JC.net at its current main tip, never a pin**; the re-pin points the pins at the
+- **Ports read that repo at its current main tip, never a pin**; the re-pin points the pins at the
   heads of the finish, forty characters, the driver failing closed on a list with no pin row.
 - **The source freeze**, recorded in §Finish on both estates.
 - **The ready list lives in a file** on the coordination branch, so a seat's compaction loses
@@ -278,7 +278,7 @@ both estates' bots; the Turbo remote cache as standing CI configuration; the Dir
 Routes, folds, records; merges nothing of a seat's. Rulings only where a seat is blocked, each
 citing the surface it read, on the estate's stream. The check-in is three lines every
 forty-five minutes: rows whole of 21; the open pull requests and who finishes each; blockers.
-Written to the lineage's estate-coordination thread record and one line on the JC.net napkin,
+Written to the lineage's estate-coordination thread record and one line on the other-repo napkin,
 never a block. A red engraph run after a merge has a named owner (the seat that landed it),
 one re-run before a cure, and stops the door while it stands. A vendor error review on the
 lineage takes the `--unavailable` stand-in after the bot comment, never a re-request. Codex
@@ -289,7 +289,7 @@ not touched.
 
 1. **The delta, recomputed** at the two tips: the `comm` over `git ls-tree -r --name-only` of
    `agent-tools/src`, `agent-tools/smoke-tests`, `.agent/skills`, `.agent/rules`,
-   `.agent/directives`, grouped by directory, shows zero JC.net-only files on every port line
+   `.agent/directives`, grouped by directory, shows zero other-repo-only files on every port line
    and a register decline row for every decline line.
 2. **The register's rule**: `pnpm exchange-register:check --write-counts` reads 21 of 21 rows
    landed or declined, plus the lessons and comparison rows; no cell in a fifth state.
@@ -318,9 +318,9 @@ body at pickup) and the strictness retrofit (measured at pickup).
 2. **The Turbo tokens** (the owner's word: shortly): `TURBO_TOKEN` as an Actions secret and
    `TURBO_TEAM` as an Actions variable on the lineage repository. The Director reads the next
    CI run's cache line to confirm they took.
-3. **The four stale LinkedIn copies in the JC.net primary.** They are byte-identical to the
+3. **The four stale LinkedIn copies in the other-repo primary.** They are byte-identical to the
    `docs/linkedin-workspace` branch's versions and undo main's later edits, so they carry no
    work the branch does not already hold. On the owner's word they are restored to main's
-   content, the primary is clean, and every JC.net push in the window runs from the primary
+   content, the primary is clean, and every other-repo push in the window runs from the primary
    instead of through the proxy worktree. Without the word they stay untouched and the proxy
    recipe runs (a few minutes per push, four to six pushes).

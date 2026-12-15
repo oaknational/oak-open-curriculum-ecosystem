@@ -337,7 +337,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    singletons is the known residual risk, so the assessment must name the
    generator-absence evidence, not just assert it. **Reflexive loops may
    never go quiet — then the exit is a JUDGEMENT, capped on ROI and risk,
-   never on round counts** (imported 2026-07-20 from a sibling estate's
+   never on round counts** (imported 2026-07-20 from another Practice repo's
    owner ruling; local worked instances the same day: nine rounds, eight
    real findings, risk mass falling each round). When each cure creates
    the surface the next round probes (gate-shaped code especially),

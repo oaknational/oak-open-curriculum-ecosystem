@@ -35,7 +35,7 @@ Moved byte-identical from `.agent/memory/operational/director-handoff.md` §CURR
 > Leeward, the dedicated consolidation, whose curator claim closed at its terminal wrap, 2026-09-21
 > 06:33Z); from 2026-09-21 09:2xZ it runs at n = 2: Zephyr guards Leeward as this estate's seat of
 > the three-estate Practice exchange (no claim open; one opens when the first inbound row lands)
-> and the guest exchange seat Brazier spins Temper (`c70341`, from the sibling estate; registered
+> and the guest exchange seat Brazier spins Temper (`c70341`, from another Practice repo; registered
 > `b1c30d15`, adopted `821a3b59`; comms, one ARC channel and the Practice Box only, no claim on
 > this tree). Dynamo turns
 > Temper (`2a4c8a`, the owner-approved Oak integration lane) closed out at 20:36Z with the lane

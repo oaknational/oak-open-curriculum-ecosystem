@@ -115,7 +115,7 @@ forward-asks remain.
   next window; the four design-shape offers queue for the cross-estate
   integration session, owner-scoped). The Practice Box was cleared on
   2026-09-17 at the owner's word; the bundle's carries now live in the AEE
-  thread record's "Offered by resonance on 2026-07-08" block.
+  thread record's "Offered by another Practice repo on 2026-07-08" block.
 - **Curriculum Hub — PAUSED 2026-09-06 (no fork lane).** Merged 2026-07-06; the remainder
   (§J deploy, the fidelity-register judgments, follow-ups, the ESLint 10 defect) lives
   in the [thread record](threads/paused/curriculum-hub-demo.next-session.md).
@@ -166,7 +166,7 @@ forward-asks remain.
   (3) Sentry production-issue protocols/skills; (4) the Sentry logging improvements those surface;
   (5) refine the PostHog plan; (6) integrate the oak-api repo into this ecosystem; (7) EEF
   data-surfacing follow-ons; (8) high-impact graphs latent in the bulk data; (9) apply the graph-tool
-  capabilities to the `oak-curriculum-ontology` sibling repo; (10) the user-facing hybrid-search
+  capabilities to the `oak-curriculum-ontology` related repo; (10) the user-facing hybrid-search
   experience (gates the 08-experience-surfaces cluster + the `mcp-app-extension-migration` WS3 rebuild);
   (11) keep the plan-discovery surfaces current and retire `plans/notes/`; (12) the path-sweep
   code-class follow-on (TDD cycles, never a sweep sed). **Open action:**
@@ -339,7 +339,7 @@ branch folded as #156".
    `agent-tools/src/session-metadata/window-registry.ts` so `session-metadata` reads this seat's
    context without a stand-in entry;
 4. scheduled maintenance: TypeScript strictness to the owner's target set, after the
-   sibling estate's strictness slices land. The direction was relayed 2026-09-16 by Cauldron herds
+   another Practice repo's strictness slices land. The direction was relayed 2026-09-16 by Cauldron herds
    Lustre; its full substance is in the estate-coordination record's §"Tool and code lanes
    owed" item 7.
 
@@ -562,8 +562,8 @@ F-41 CLI tail).
 4. **Practice Box dispositioned 2026-07-23 (owner card)** — see the
    §Current State inter-Practice bullet for the disposition. Still queued,
    owner-scoped: the dedicated cross-estate integration session for the
-   resonance bundle's four design-shape offers (carried since 2026-09-17 in the
-   AEE thread record's "Offered by resonance on 2026-07-08" block; proof-ladder claim-typing,
+   four design-shape offers of another Practice repo's bundle (carried since 2026-09-17 in the
+   AEE thread record's "Offered by another Practice repo on 2026-07-08" block; proof-ladder claim-typing,
    refusals-list, posture-selection procedure, obligation-family) plus the
    earlier-noted recomputable-plan-state / worker-class / protocol-PDR
    candidates; a further PDR-117 host-indirection tightening landed

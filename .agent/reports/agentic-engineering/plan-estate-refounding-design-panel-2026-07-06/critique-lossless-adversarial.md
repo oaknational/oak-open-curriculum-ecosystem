@@ -319,7 +319,7 @@ level"); F3 §1.1 (no J-map row for per-claim probe selection).
 Old-estate todos carry no proof fields; the mapping table types statuses, it
 does not manufacture probes. So the audit adapter, as designed, can
 recompute only that recorded values were typed — nearly the whole old estate
-lands `ATTESTED`, and the audit's headline direction (resonance's
+lands `ATTESTED`, and the audit's headline direction (one Practice repo's
 pending-but-done finds, which "justified the entire arc") requires someone
 to select a probe per claim: is completion of THIS todo provable by
 `merged-to-main` of WHICH ref, `path-exists` of WHICH artefact? That

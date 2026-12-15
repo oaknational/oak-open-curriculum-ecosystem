@@ -45,7 +45,7 @@ Two standing consequences (recorded 2026-08-19, at the ratified
   unit) at the seam migration, and is replaced whole at the Castr
   adoption.
 - **The clock is owner-schedulable, not external**: Castr is the
-  owner's repository and a Practice repo — focus can move to it if
+  owner's repository — focus can move to it if
   adoption becomes urgent, and it could even move into this monorepo
   if that were ever the right call. Adoption is a resource-allocation
   decision, never a wait on a third party.

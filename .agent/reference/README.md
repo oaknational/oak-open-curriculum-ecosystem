@@ -29,8 +29,8 @@ commit.
 | File                              | Purpose                                                                                            |
 | --------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `grammar-of-thinking.md`          | The reasoning-discipline reference behind the `reason` skill                                       |
-| `resonance-practice-knowledge.md` | Self-contained record of the Practice knowledge learned in the 2026-07 inter-Practice exchange     |
-| `resonance-research-programme-design-guide.md` | How to design a multi-phase research programme (incoming from the Resonance estate)   |
+| `practice-exchange-knowledge.md` | Self-contained record of the Practice knowledge learned in the 2026-07 inter-Practice exchange     |
+| `research-programme-design-guide.md` | How to design a multi-phase research programme (incoming from another Practice repo)   |
 | `health-probe-and-policy-spine.md` | Transferable operational note on health probes and a policy spine                                |
 
 ## Collaboration mechanics

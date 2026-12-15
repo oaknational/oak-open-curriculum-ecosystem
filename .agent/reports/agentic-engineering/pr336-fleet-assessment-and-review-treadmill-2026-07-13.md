@@ -42,8 +42,8 @@ but at ~10 minutes and one full re-review per iteration.
 
 ## 3. Regime two — the diff fleet (owner-directed, ultracode)
 
-One background workflow over the same diff, modelled on the sibling
-estate's fleet-hardening runs (its 2026-07-12 deep review: expert
+One background workflow over the same diff, modelled on another
+Practice repo's fleet-hardening runs (its 2026-07-12 deep review: expert
 passes + a Haiku verification fleet, "every subagent claim
 spot-verified or cross-converged before acceptance", with recorded
 Haiku literalism overridden by first-hand reads).
@@ -355,5 +355,5 @@ handoff, held only in one very long session context.
 - The napkin is well over its rotation threshold (~700 lines) — a
   dedicated consolidation pass is DUE (recorded here per the
   consolidation gate; not run at this handoff, which is session-scoped).
-- The re-twin bundle for the sibling estate (the changelog's 2026-07-13
+- The re-twin bundle for another Practice repo (the changelog's 2026-07-13
   per-item dispositions are the manifest).

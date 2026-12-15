@@ -20,16 +20,15 @@ falsifiability discipline the fast lane rides);
 [PDR-100](PDR-100-decision-debt-as-a-first-class-pillar.md)
 (decision-debt and single-instance graduation — unchanged for operational
 lessons). Provenance: imported and
-adapted 2026-07-20 from the sibling Resonance estate's owner-ratified
+adapted 2026-07-20 from another Practice repo's owner-ratified
 two-speed-learning record (a private Practice repo — no public upstream
-URL exists, so the durable citation is the estate name plus the PDR-125
-exchange vehicle; the host-side exchange ticket is named in the host
-changelog, not here, per portability; the
-sequential-identifier collision rule applied — the source estate numbers
+URL exists, so the durable citation is the PDR-125 exchange vehicle; the
+host-side exchange ticket is named in the host changelog, not here, per portability;
+the sequential-identifier collision rule applied — the source repo numbers
 it differently). The originating owner question — "do you have feelings on
 how we approach deeper and longer term learning and enhancement from the
 concepts in these reports and our experiences?" — and its ratification
-occurred in the source estate; adoption here is the exchange's
+occurred in the source repo; adoption here is the exchange's
 graduation-by-adaptation, surfaced for owner review through the normal
 consolidation flow (PDR-104).
 

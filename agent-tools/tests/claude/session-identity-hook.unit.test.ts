@@ -62,8 +62,8 @@ describe('planClaudeSessionIdentityHook', () => {
   });
 
   it('never pins a display name in the env file (2026-08-24 chimera regression)', () => {
-    // One seat produced three identity tuples in one day (measured in the
-    // castr estate) because the hook pinned PRACTICE_AGENT_IDENTITY_OVERRIDE
+    // One seat produced three identity tuples in one day (measured in
+    // another Practice repo) because the hook pinned PRACTICE_AGENT_IDENTITY_OVERRIDE
     // alongside the seed: a later seed change re-derived prefix and uuid
     // while the pinned name stayed. The name must always derive from the
     // live seed at the point of use.

@@ -19,7 +19,7 @@
  *
  * Usage: `validate-no-host-names-in-core-headings [repo-root]`. Without the
  * argument the gate reads the tree it runs inside; with it, another tracked
- * tree (a sibling estate's checkout) is read with the same rule, which is how
+ * tree (another Practice repo's checkout) is read with the same rule, which is how
  * one estate reads the other's Core before a carry.
  *
  * Wired into root `docs-validators:check`, which runs in `pnpm check`,

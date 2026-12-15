@@ -60,7 +60,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    boundaries) and coordinate on their channel when in doubt. Never
    capture a half-state; never delete or revert anything found
    (`never-use-git-to-remove-work`). A directory no fleet seat wrote or
-   claims can be wanted work: of an agent's content workspace found in a sibling estate's
+   claims can be wanted work: of an agent's content workspace found in another Practice repo's
    primary on 2026-09-28 the owner said, relayed by the Director,
    "legitimate and should be treated as material to commit" and "keep it off
    the fold, and the Practice agents decide if any changes are needed before

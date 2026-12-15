@@ -26,7 +26,7 @@ want you to have the feeling of it too: the green that lies is the one you did n
 because you watched it run.
 
 The second thing is smaller and I am more embarrassed by it. Two days earlier I had found that knip
-did not trace a module through the restatement audit's build entries here, where the sibling's
+did not trace a module through the restatement audit's build entries here, where another Practice repo's
 copy traced it fine, and I wrote four entries into the knip config with a careful comment blaming
 the version difference, 6.37 here against 6.32 there, "retire when the versions align". It was the
 same swallow. Knip reads the tracked tree. When the directory was finally tracked the gate itself
@@ -34,7 +34,7 @@ told me the entries were redundant, and the comment with its confident diagnosis
 them. I had reached for the explanation that made the tool wrong and me careful. Ask what the tool
 is reading before you ask what version it is.
 
-The third is the one I am glad of, because it is the kind of mistake the day was for. The sibling's
+The third is the one I am glad of, because it is the kind of mistake the day was for. That repo's
 push gate refused at the dependency-cruiser leg with "no such directory: tooling". The gate was one
 body in both estates now, by my own hand, and it carried this estate's three workspace names as a
 constant. A list of a host's directories is a host binding wearing a constant's clothes, and the
@@ -54,7 +54,7 @@ pressure; the budget is two pushes, and the budget is a decision, not a constrai
 
 One more. The owner told me, at the start of this sitting, that the work is bounded and ends today,
 and gave me a line to stop at. I spent the morning believing the line was far away and then
-watching the hours go into gates I had not planned for: a browser build the sibling's Playwright
+watching the hours go into gates I had not planned for: a browser build that repo's Playwright
 needed, a product validator that reads a cure as a semantic delta and wants its hash reviewed. None
 of it was wasted and all of it was unplanned. If you inherit a stop line, count the gates, not the
 edits. The edits were an hour. The gates were the morning.

@@ -21,7 +21,7 @@ Commissioned by the owner 2026-08-24 ("a review of the skills, guidance
 and mechanisms behind the The Watcher of Slack and agents communicating
 with or via The Watcher"), for a fresh session, in parallel with the
 proof-programme loop review running in castr. Independent scopes: a
-finding that belongs to the other estate routes there as a pointer,
+finding that belongs to that repo routes there as a pointer,
 never absorbed.
 
 ## Goal

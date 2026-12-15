@@ -2542,7 +2542,7 @@ seat are RUNNING — the front door on #139 and the reviewer wake — and will n
 "you are not currently acting as a Director, you are a sole operator, I mention this in case it allows you to
 drop some ceremony" (dropped: no title in signatures, no broadcasts, no team bootstrap). "there are two agents
 operating on this machine, you are the only agent in the OCE checkout, and Cauldron herds Lustre (880ff9) is
-operating in the […]/[the sibling estate's] checkout" (the machine-local prefix elided by this record)" (a third, Coal weaves Pumice, f67c69, in
+operating in the […]/[another Practice repo's] checkout" (the machine-local prefix elided by this record)" (a third, Coal weaves Pumice, f67c69, in
 castr). "Lustre is working on transplanting the Practice to their repo … some communication at some points may
 be helpful" (exchanged by SendMessage; nine findings received, each verified here before disposition). "reflect
 deeply on the state and direction of the pull requests" (the reflection: fourteen rounds with zero rejections;
@@ -3009,8 +3009,8 @@ tracked records, a missing cut-recipe fallback). Pickups: start-right invokes th
 the sync tool lands (it landed as #145, which carried no start-right edit; the binding is the
 2026-09-15 successor branch's first doctrine commit); step 11's pending-checks sentence landed in this branch's first records commit.
 
-Delivered at the owner's word: the delta note for the sibling estate's transplant (base
-`e477e62f7`) into that repository's Practice Box with its paired delivery event; Cauldron herds
+Delivered at the owner's word: the delta note for another Practice repo's transplant (base
+`e477e62f7`) into its Practice Box with its paired delivery event; Cauldron herds
 Lustre (880ff9) messaged with the path, and replied: received and read, routed as that
 Practice's update pass (a three-way read against the transfer base after their closure's
 remaining items land), with one overlap noted for that pass between their suppressed-findings
@@ -3461,13 +3461,13 @@ session starts.
    - the owed-items records PR (pickup 5);
    - the eight local defects from the 1.181.3 sync.
 5. **Scheduled maintenance: TypeScript strictness to the target set.** Owner direction, relayed at
-   15:13Z by Cauldron herds Lustre (880ff9, the sibling estate's Director) as directed event
-   `42fe1d6f-7d2a-4fe8-9f9d-f36bc7ea2928` in that repository's stream. The owner's words, verbatim:
+   15:13Z by Cauldron herds Lustre (880ff9, Director of another Practice repo) as directed event
+   `42fe1d6f-7d2a-4fe8-9f9d-f36bc7ea2928` in its stream. The owner's words, verbatim:
    *"I would like the typescript strictness levels brought up to the highest levels we are aiming
    for after the next slices, but to schedule it as maintenance, I am happy with that label because
    it should always have been that strict, it drifted over time."*
 
-   **When.** Cauldron's reading is that it runs after the sibling estate's strictness slices now in
+   **When.** Cauldron's reading is that it runs after another Practice repo's strictness slices now in
    flight land (its #94, #95 and those after), so this estate inherits a proven method. It needs a
    plan node; none is authored yet.
 
