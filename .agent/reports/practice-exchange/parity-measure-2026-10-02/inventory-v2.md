@@ -663,8 +663,8 @@ Kind and default scope come from the first matching prefix in the generator's ma
 | `.agent/reference/health-probe-and-policy-spine.md` | Practice reference | Practice-wide | same bytes | `.agent/reference` |
 | `.agent/reference/merge-bot.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
 | `.agent/reference/pre-merge-analysis.md` | Practice reference | Practice-wide | other repo only | `.agent/reference` |
-| `.agent/reference/resonance-practice-knowledge.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
-| `.agent/reference/resonance-research-programme-design-guide.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
+| `.agent/reference/practice-exchange-knowledge.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
+| `.agent/reference/research-programme-design-guide.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/shell-and-tooling-gotchas.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/skill-composition.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |
 | `.agent/reference/starter-templates.md` | Practice reference | Practice-wide | different bytes | `.agent/reference` |

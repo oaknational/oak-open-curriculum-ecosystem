@@ -12,7 +12,7 @@ proven_in: >-
   called the plan sound without probing — three artefact-verifiers
   agreeing is not ground truth. Generalised 2026-07-22 (MCP-63): the
   grounding set for a vendor integration includes the ORGANISATION'S
-  existing practice with that vendor (a sibling repo already ran the
+  existing practice with that vendor (a related repo already ran the
   vendor; nobody in the chain consulted it).
 proven_date: 2026-07-22
 barrier:

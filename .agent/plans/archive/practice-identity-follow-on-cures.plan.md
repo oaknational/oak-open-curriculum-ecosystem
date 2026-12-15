@@ -71,7 +71,7 @@ drifting private copies.
     is omitted. The harm is concrete on both sides: the watcher
     writes that identity into its heartbeat file — a PDR-125 wire
     shape whose schema demands `minLength: 1` — producing a
-    wire-invalid file a peer estate's strict validator refuses; and
+    wire-invalid file another Practice repo's strict validator refuses; and
     the self-match id derives from `<name>|""`, so an override-mode
     `comms inbox`/`comms watch` silently misses every message
     addressed to the real identity. A further stake: the claims JSON

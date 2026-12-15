@@ -144,7 +144,7 @@ Ripening Root, `f0bdae`). The next exchange window reads them:
      configuration key, by which an estate selects its design posture and
      records the outcome as a decision record; posture is instance judgement
      re-derived per estate, and judgement flattened into configuration is the
-     named failure mode (the offering repo's portability-taxonomy decision record:
+     named failure mode (that repo's portability-taxonomy decision record:
      substrate / configuration / instance judgement).
   4. *The obligation-family shape*: a small closed set of universal, binary,
      enforcement-mapped obligations (in one Practice repo: fifteen MUST-level design
@@ -205,7 +205,7 @@ proof of value (doctrine flowing INTO oak).
 checkout): the shared-model synthesis
 (`.agent/reports/agentic-engineering/inter-practice-shared-model-synthesis-2026-07-06.md`, the
 *why* both estates converged) and the durable methods copy
-(`.agent/reference/resonance-practice-knowledge.md`, the *how*).
+(`.agent/reference/practice-exchange-knowledge.md`, the *how*).
 
 ## CORPUS GENERALISATION — research complete, design not yet ratified (2026-07-03)
 

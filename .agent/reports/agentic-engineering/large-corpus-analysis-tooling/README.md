@@ -145,7 +145,7 @@ checkpoint (the driver resolves either form; the path ratchet accepts only the r
 
 ## Findings received, not yet verified here
 
-The second estate restored this workflow in its pull request 86 (2026-09-14) and signed the
+Another Practice repo restored this workflow in its pull request 86 (2026-09-14) and signed the
 findings below "to the exchange window": each is a reviewer's claim about this estate's logic,
 read there and routed here, one instance each. None is verified against this estate's code yet;
 each needs its own read, and a cure its own lane.

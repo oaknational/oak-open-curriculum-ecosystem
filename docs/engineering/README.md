@@ -16,7 +16,7 @@ This directory contains engineering workflow and implementation documentation fo
 - [Setup](./setup.md) - Prerequisites, the Windows (via WSL) path, and key commands
 - [Working with this Repo for Devs](./working-with-this-repo-for-devs.md) - The practical guide for developers: how you direct the work, what the agents do around you, and what keeps the quality honest
 - [Developer Experience](./developer-experience.md) - The surfaces and feedback loops a developer works through, including the statusline deep-dive
-- [Related Repositories](./sibling-repos.md) - Related Oak repos a teammate may need to clone
+- [Related Repositories](./related-repos.md) - Related Oak repos a teammate may need to clone
 - [MCP Servers for Contributors](./mcp-servers-for-contributors.md) - Sanctioned MCP server set for AI coding agents
 - [Tooling](./tooling.md) - Development tools, versions, and setup instructions
 - [Build System](./build-system.md) - Turborepo tasks, caching, and quality gate commands

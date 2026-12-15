@@ -79,13 +79,13 @@ material). NEVER discard contents or concepts.
 ## Ground truth from another Practice repo (READ these, repo-root-relative)
 
 1. The box file (the synthesis + ten-item hyper-efficiency kit + seams):
-   `.agent/practice-core/incoming/resonance-plan-estate-refounding-synthesis-2026-07-06.md`
+   the plan-estate refounding synthesis of 2026-07-06 in `.agent/practice-core/incoming/`
 2. The ARC channel (Kiln tracks Basalt's Q1–Q5 answers + draft invariants
    I1–I12 — treat these as ground-truth constraints to build on; challenge
    only with evidence):
    `.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`
 3. Oak's durable copy of one Practice repo's doctrine (worker verification, recomputable
-   plan/team state): `.agent/reference/resonance-practice-knowledge.md`
+   plan/team state): `.agent/reference/practice-exchange-knowledge.md`
 
 Sizing prior from another Practice repo: 15 sources / 4,452 lines / 1,443 inventory lines /
 223 ledger rows ≈ 17h wall incl. owner gates; adversarial passes produced
@@ -95,8 +95,8 @@ twice caught worker fabrication. Oak is ~37× the line count.
 ## The six facets
 
 - F1 mechanical-substrate: freeze rule + denominator + scripted inventory
-  (extraction nets as deterministic code) + tiling arithmetic + byte-identity
-  + batch/stable-point structure + denominator re-derivation at merge. What
+  (extraction nets as deterministic code) + tiling arithmetic + byte-identity +
+  batch/stable-point structure + denominator re-derivation at merge. What
   scripts exist vs must be built (extend agent-tools/repo-validators?).
 - F2 worker-layer: where LLM reading is unavoidable, design the zero-judgement
   worker roles (envelope: tools, turns, context; brief templates with refusal

@@ -1018,7 +1018,7 @@ records a cure, its Status line says so.
   `no-machine-local-paths` exists to keep out of version control (absolute
   `/Users/<name>/…` paths are PII by that rule's own reasoning), and the
   estate's validator cannot see it — `validate-no-machine-local-paths` scans
-  THIS repository's tracked files, so a sibling repo's untracked working tree is
+  THIS repository's tracked files, so a neighbouring repo's untracked working tree is
   structurally outside its reach. One `git add -A` in the visitor commits
   another session's telemetry to a different remote.
 - **Candidate cure**: make the path absolute at its source — resolve it from
@@ -3443,8 +3443,8 @@ commit SHA and the closing plan reference.
 - **Candidate cure**: one joint design on both estates as the same bytes (the seam's signature
   and the probes' injection change shared files), with the cells; sequenced with the exchange's
   residue, after J2.
-- **Target surface**: agent-tools core (the health probe; the no-follow read); the second
-  estate's twin.
+- **Target surface**: agent-tools core (the health probe; the no-follow read); another Practice
+  repo's twin.
 - **Status**: open, an observation (recorded 2026-09-29), sequenced after the exchange's residue.
 - **Owner direction status**: session-scoped (a reviewer's observation, routed by the seat).
 

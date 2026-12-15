@@ -1238,7 +1238,7 @@ Changes:
    against the named check: `.agent/practice-core/practice-lineage.md` does not
    carry a related-repository map.
 2. Verified the durable host-doc home exists at
-   `docs/engineering/sibling-repos.md`, with curated related Oak repositories,
+   `docs/engineering/related-repos.md`, with curated related Oak repositories,
    roles, maintenance ownership, and review triggers.
 3. Replaced the active-shard body with a processed pointer and preserved the
    original text plus disposition in the 2026-05-24 archive.
@@ -1388,7 +1388,7 @@ Changes:
    claimed files and worked only in the legacy active shard plus this ledger.
 2. Verified five already-processed stubs still had archive bodies and durable
    homes:
-   `docs/engineering/sibling-repos.md`,
+   `docs/engineering/related-repos.md`,
    `.agent/memory/active/patterns/peer-commit-absorption-third-direction.md`,
    `.agent/plans/agent-tooling/frictions-register.md` `F-18`,
    `.agent/plans/README.md` plus

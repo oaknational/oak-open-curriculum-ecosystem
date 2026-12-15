@@ -42,6 +42,6 @@ Here's the message I'd send you next, then the order I'd work in after it.
    - what we did this visit
    - anything put off, with the reason
 
-   Then I'd point you to the development process in `CONTRIBUTING.md` and `docs/engineering/sibling-repos.md`, which lists the other repos teammates usually clone. I'd also mention the two session habits: start a session with a start-right skill, and close it with `oak-checkpoint`.
+   Then I'd point you to the development process in `CONTRIBUTING.md` and `docs/engineering/related-repos.md`, which lists the other repos teammates usually clone. I'd also mention the two session habits: start a session with a start-right skill, and close it with `oak-checkpoint`.
 
 I'd also offer to keep a note of your progress in a gitignored file (`.agent/state/onboarding/walkthrough.local.md`), with no personal details in it. That way, if you come back with `/oak-under-the-hood`, it can pick up where you left off.

@@ -174,8 +174,8 @@ From §Context, "What two instances showed", the paragraph of measured counts:
 > differs between the estates in three lines after its landings of 2026-10-01: an estate's name, a
 > retrospective's attribution and one citation (one instance, an observation). Convergence is
 > bought by hand, one twin lane at a time: one change, two pull requests, two reviews, the second
-> estate owing the first's settlement cures after each landing, and drift whenever a port misses
-> what the other estate decided (two instances on 2026-10-01, in the cross-estate divergence rule).
+> repo owing the first's settlement cures after each landing, and drift whenever a port misses
+> what one of the two decided (two instances on 2026-10-01, in the cross-estate divergence rule).
 
 From §3, two bullets:
 

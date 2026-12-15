@@ -200,8 +200,8 @@ pending-register pattern drain.
   the pattern carries the diagnostic, worked instances, cure, and PDR-026
   cross-reference, I archived the original pending body with disposition and
   removed it from the live shard.
-- The insight-report sibling-repos item is now processed: `practice-lineage.md`
-  has no host sibling map, while `docs/engineering/sibling-repos.md` is the
+- The insight-report related-repos item is now processed: `practice-lineage.md`
+  has no host related-repository map, while `docs/engineering/related-repos.md` is the
   right host-doc home. I preserved the original item in the 2026-05-24 archive
   rather than adding host-specific repo listings to Practice Core.
 - The peer-commit absorption third-direction body was also a verified duplicate:

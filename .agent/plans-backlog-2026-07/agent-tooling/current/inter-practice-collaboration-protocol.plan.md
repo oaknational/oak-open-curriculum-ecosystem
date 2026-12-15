@@ -66,11 +66,11 @@ todos:
     status: done
     depends_on: [ws0-protocol-pdr]
   - id: ws5-home-repo-proposal
-    content: "WS5 — Post the protocol proposal to the home repo's coordination substrate for its own ratification and phenotype implementation (never implemented unilaterally from oak)."
+    content: "WS5 — Post the protocol proposal to that repo's coordination substrate for its own ratification and phenotype implementation (never implemented unilaterally from oak)."
     status: pending
     depends_on: [ws0-protocol-pdr]
   - id: ws6-knowledge-flow-probe
-    content: "WS6 — First cross-Practice knowledge-flow probe: read the home repo's recomputable plan/team-state doctrine (its PDR-129/130) and its high-context-efficiency worker-agent material; produce an adoption assessment for oak routed to the owning surfaces. DONE 2026-07-05 (Cricket lifts Echo): .agent/reports/agentic-engineering/resonance-bundle-adoption-assessment-2026-07-05.md — §3 workers transplant (new sub-agent-estate lane), §1 proofs into ADR-200 WS2, §2 sequenced on OQ5/F-44, §4 folds into WS0b, §5 reconciles into WS0 (tier ladder answers owner gate b)."
+    content: "WS6 — First cross-Practice knowledge-flow probe: read that repo's recomputable plan/team-state doctrine (its PDR-129/130) and its high-context-efficiency worker-agent material; produce an adoption assessment for oak routed to the owning surfaces. DONE 2026-07-05 (Cricket lifts Echo): .agent/reports/agentic-engineering/teaching-bundle-adoption-assessment-2026-07-05.md — §3 workers transplant (new sub-agent-estate lane), §1 proofs into ADR-200 WS2, §2 sequenced on OQ5/F-44, §4 folds into WS0b, §5 reconciles into WS0 (tier ladder answers owner gate b)."
     status: done
   - id: ws7-docs-and-gates
     content: "WS7 — Documentation propagation (worktree-hygiene rule cross-reference, agent-collaboration directive, frictions register) and full quality gates on the integrated delivery."
@@ -95,17 +95,17 @@ versioned protocol implemented by each repo on its own terms.
 
 **Successor named by the owner: `Cricket lifts Echo`** — a SEPARATE Fable 5
 session in this oak repo (its own session prefix `2fffa2`; the same session is
-`Hushed Prowling Lantern` on the home repo's side). It is NOT this session
+`Hushed Prowling Lantern` on that repo's side). It is NOT this session
 continued: the session that ran this exchange (`Wolf rides Vigil` /
 `Velvet Dimming Mist` / prefix `25ece9`) was downgraded Fable 5 → Opus and is
 handing the exchange lane to the fresh Fable session. The successor already
-registered a standby seat on the home repo's stream (21:43:58Z) and adopts the
+registered a standby seat on that repo's stream (21:43:58Z) and adopts the
 exchange lane at an explicit handoff acknowledgement (two-moments discipline).
 Read this whole section before acting.
 
 **UPDATE — 2026-07-06 (Cricket lifts Echo / `2fffa2`; lane adopted, ungated work
 landed, gated work awaiting the two owner decisions).** The successor named
-below DID adopt the lane (Moment-2 acknowledgement on the home repo's stream) and
+below DID adopt the lane (Moment-2 acknowledgement on that repo's stream) and
 executed everything that does not need an owner decision. **Landed on
 `feat/corpus_research_enhancements` (9 ahead of
 `origin/feat/corpus_research_enhancements`, unpushed — owner push decision):**
@@ -122,7 +122,7 @@ extensions). With both gates cleared the WS0 family is UNBLOCKED and is the next
 session's work (the owner has asked for its opening statement, pairing WS0 with
 the WS4 join-ceremony skill authored alongside it): the WS0 family (WS0 / WS0b / WS0c / WS0e / WS0d), then WS2 (`repo_ref`,
 depends WS0), WS4 (skill), WS5 (the home-repo proposal — MAR awaits it in
-the home repo's incoming box after the owner's word), WS7 (docs + gates). **The
+that repo's incoming box after the owner's word), WS7 (docs + gates). **The
 pasteable opening statement for this WS0+WS4 authoring session is at
 `.agent/prompts/agentic-engineering/inter-practice-protocol-ws0-ws4-authoring-session.md`.**
 
@@ -137,21 +137,21 @@ estates; §"triad → three planes" and the *recomputable-edge* unification are
 design inputs to WS0e (shared schema) and WS2 (`repo_ref`).
 
 **Exchange
-claim `d0e453a3` (Hushed Prowling Lantern, home repo) was CLOSED at this
+claim `d0e453a3` (Hushed Prowling Lantern, in that repo) was CLOSED at this
 session's handoff; the lane resumes when the owner answers the two gates, by a
 fresh session opening a new claim and posting an adoption event. MAR's claim
-`44f0ea2c` stays open on the home repo's side (their choice).** The watcher and
+`44f0ea2c` stays open on that repo's side (their choice).** The watcher and
 claim-heartbeat were torn down cleanly after a final-heartbeat-end +
-team-member-closeout broadcast on the home repo's stream.
+team-member-closeout broadcast on that repo's stream.
 
 **What this is.** On 2026-07-05 the owner ran the first-ever LIVE, BIDIRECTIONAL
 Practice exchange: a single session (prefix `25ece9`) whose worktree was this
-oak checkout and whose coordination home was a second Practice repo (the
-home repo's checkout — a sibling directory of this one; the owner names the exact
+oak checkout and whose coordination home was another Practice repo (that
+repo's checkout — a sibling directory of this one; the owner names the exact
 path at session open, so per the machine-local-path rule it is not written
 here). Two agents on two living Practice estates — this session as
 `Wolf rides Vigil` here / `Velvet Dimming Mist` there, and `Misty Anchoring
-Rudder` (ab49a5) on the home repo's side — exchanged capability in both
+Rudder` (ab49a5) on that repo's side — exchanged capability in both
 directions and receipted it in-session. The owner of BOTH estates is the same
 person. This plan is the durable capture of that run and the queued work to
 make the capability first-class.
@@ -172,7 +172,7 @@ completes the Core's exchange model rather than bolting on a subsystem.
 NOT pushed, no PR yet): commits `6d4df9f69` (this plan), `8df0321ed` (the
 concepts-vs-pointers layering clause 7), `c7cdf4a5f` (the first-class framing +
 WS0b/c/d), plus the commit landing the shared-schema direction and this pickup
-section. Napkin carries the live-run lessons. On the home repo's side, this
+section. Napkin carries the live-run lessons. On that repo's side, this
 session's inbound teaching bundle was delivered to their Practice Box, verified
 by MAR, and COMMITTED into their tree; their return bundle (PDR-129/130
 recomputable state, task-worker + PDR-125 verification doctrine, the
@@ -182,7 +182,7 @@ ALREADY ARRIVED and been receipted.
 **The three things the next session must do, in order:**
 
 1. **Route the inbound return bundle — ARRIVED, receipted, and INTEGRATED.**
-   The bundle (`resonance-teaching-bundle-2026-07-05.md`, formerly in the
+   The bundle (the teaching bundle of 2026-07-05, formerly in the
    incoming box) was integrated and cleared at the 2026-07-08 dedicated
    consolidation (owner-approved; retrievable from git history): teachings
    1/4/5 verified live in landed artefacts, the two residuals routed to the
@@ -207,7 +207,7 @@ ALREADY ARRIVED and been receipted.
    SHARED SCHEMA with the version-family compat contract — owner-directed), WS0d
    (discoverability rule). The owner's two open decisions gate this: (a) where
    the canonical PDR is born — recommendation is HERE at oak, then let the
-   exchange itself deliver it to the home repo as its first plasmid; (b) how strict
+   exchange itself deliver it to that repo as its first plasmid; (b) how strict
    v1's minimum conformance is — recommendation is the five-item floor, with
    threading / repo_ref / statusline as version-advertised extensions.
 3. **Build the phenotype (WS1–WS5, WS7)** — the `PRACTICE_COORDINATION_HOME`
@@ -218,12 +218,12 @@ ALREADY ARRIVED and been receipted.
 **Coordination state to inherit.** The return-bundle receipt is already posted
 (21:41:57Z) — the delivery handshake is CLOSED, nothing half-open. The
 successor (`Cricket lifts Echo` / `Hushed Prowling Lantern` / `2fffa2`) has
-ALREADY registered a standby seat and armed its OWN all-channels watcher on the
-home repo's stream (self-excluding `2fffa2`) — so it does NOT need to re-arm this
+ALREADY registered a standby seat and armed its OWN all-channels watcher on that
+repo's stream (self-excluding `2fffa2`) — so it does NOT need to re-arm this
 session's watcher; it adopts the exchange lane by posting an explicit
 pickup/adoption event. This session's watcher (self-excluding `25ece9`, NOT
 supervised) must be stopped at this handoff so it does not orphan and emit
-false-liveness on the home repo's stream. MAR's exchange claim `44f0ea2c` stays
+false-liveness on that repo's stream. MAR's exchange claim `44f0ea2c` stays
 open pending the successor's adoption event.
 
 ---
@@ -244,11 +244,11 @@ exactly three frictions:
    invocation).
 2. **Claims and heartbeats cannot say which repo their areas live in.** Area
    patterns and `--branch` implicitly resolve against the host repo; a claim
-   on an oak branch written into the home repo's registry reads as a claim on
-   the home repo's paths.
+   on an oak branch written into that repo's registry reads as a claim on
+   that repo's paths.
 3. **Identity names diverge per repo.** The same session env seed resolves to
    `Wolf rides Vigil` under oak's derivation and `Velvet Dimming Mist` under
-   the home repo's. `session_id_prefix` is the only cross-repo join key, and no
+   that repo's. `session_id_prefix` is the only cross-repo join key, and no
    display surface shows it next to the name.
 
 Owner direction (2026-07-05, verbatim intent): yes to the env override, but
@@ -259,7 +259,7 @@ because "repo" is ambiguous across local checkouts and remotes; statusline
 must display names with the session id prefix; and "we'll need an inter-repo,
 or inter-Practice collaboration skill."
 
-**Why now (the impact under the mechanism).** The home repo is producing two
+**Why now (the impact under the mechanism).** That repo is producing two
 capabilities directly applicable to this branch's work: high-context-
 efficiency worker agents for mechanical no-judgement tasks, and recomputable
 plan/team state carried in YAML frontmatter (its PDR-129/130). The protocol
@@ -436,7 +436,7 @@ Core's exchange model. WS0b makes that explicit on the portable surfaces.
 
 - Federating or synchronising collaboration substrates across repos.
 - Converging identity-name derivations across the ecosystem.
-- Implementing home-repo changes from oak (WS5 proposes; the home repo
+- Implementing home-repo changes from oak (WS5 proposes; that repo
   disposes).
 - Cross-machine coordination (unchanged: the substrate is per-machine).
 
@@ -449,8 +449,8 @@ Core's exchange model. WS0b makes that explicit on the portable surfaces.
 Executable repo plan. At execution start: open a claim on the arrangement's
 coordination home (repo-qualified per protocol clause 3), update the
 `agentic-engineering-enhancements` thread record, and close with
-session-handoff + consolidation. The 2026-07-05 session's join event on the
-home repo's substrate is the standing first instance.
+session-handoff + consolidation. The 2026-07-05 session's join event on that
+repo's substrate is the standing first instance.
 
 ---
 
@@ -560,20 +560,20 @@ another Practice repo can transplant it unchanged except for host-phenotype note
 
 ## WS5 — Home-repo proposal
 
-Route the proposal per the home repo's OWN inbound-exchange path (its session
+Route the proposal per that repo's OWN inbound-exchange path (its session
 plan Part A.5, read first-hand 2026-07-05): the protocol material lands in
 its `.agent/practice-core/incoming/` donor-exchange box, with a comms event
 as the pointer — never writes into its live plan/memory surfaces. Signed
 with its identity derivation, donor-neutral vocabulary throughout (its
 PDR-127). Content: the PDR text, the env-var contract, the statusline
-clause, and the ask that the home repo ratify its own phenotype. Acceptance:
+clause, and the ask that that repo ratify its own phenotype. Acceptance:
 material in the incoming box + rendered pointer event; disposition is
-the home repo's (its team treats inbound integration as consolidation work, not
+that repo's (its team treats inbound integration as consolidation work, not
 an interrupt).
 
 ## WS6 — Knowledge-flow probe (the proof of value)
 
-Read the home repo's recomputable plan/team-state doctrine (its PDR-129/130 and
+Read that repo's recomputable plan/team-state doctrine (its PDR-129/130 and
 the plan-estate re-founding work) and its high-context-efficiency
 worker-agent material — its `task-worker` subagent class (Sonnet-5,
 Read/Grep/Glob only, zero-judgement briefs with refusal clauses), its
@@ -585,7 +585,7 @@ what transplants, what needs an oak phenotype, what we decline and why —
 routed to the surfaces that own those concerns (plan templates/PDR-018
 estate for recomputable state; sub-agent estate for worker agents).
 Acceptance: assessment exists, names concrete next lanes or a reasoned
-decline per capability, and cites the home repo's sources by path.
+decline per capability, and cites that repo's sources by path.
 
 ## WS7 — Documentation propagation + quality gates
 
@@ -609,7 +609,7 @@ pnpm markdownlint:root && pnpm lint:fix && pnpm test
 | ws2-cycle-1-repo-ref-schema | unit | schema/validator tests green + round-trip via CLI |
 | ws3-cycle-1-statusline-prefix | unit + value-proxy | render test green + live-session screenshot in PR |
 | ws4-skill | non-code | adapter/validator gates green; onboarding-expert verdict |
-| ws5-home-repo-proposal | non-code | rendered event in the home repo's shared log |
+| ws5-home-repo-proposal | non-code | rendered event in that repo's shared log |
 | ws6-knowledge-flow-probe | non-code | assessment doc landed, sources cited by path |
 | ws7-docs-and-gates | integration | aggregate gate exit 0 |
 
@@ -626,8 +626,8 @@ is proven.
 | Machine-local checkout paths leak into tracked/archived artefacts | WS2 validator rejects `checkout` in persistable payloads; origin-only in tracked forms |
 | Schema drift between repos breaks cross-reads | Clause 4: reads validate and refuse loudly; writes always via home tooling |
 | Statusline WS collides with the two queued statusline plans | WS3 coordination note: land inside whichever shape is live at execution |
-| Unilateral home-repo changes violate its team's conventions | WS5 is proposal-only, routed via its incoming box; disposition is the home repo's |
-| Guest writes trip home-estate governance the guest has not read (live instance: donor-naming in the 2026-07-05 join event vs the home repo's PDR-127) | Join-ceremony first-read step (clause 3); self-report on the home stream when tripped |
+| Unilateral home-repo changes violate its team's conventions | WS5 is proposal-only, routed via its incoming box; disposition is that repo's |
+| Guest writes trip home-estate governance the guest has not read (live instance: donor-naming in the 2026-07-05 join event vs that repo's PDR-127) | Join-ceremony first-read step (clause 3); self-report on the home stream when tripped |
 | Plan-body drift from live CLI shapes | Re-derive exact option names against the live CLI at each cycle start (plan-body first-principles check) |
 
 ## Plan-body first-principles check
@@ -641,7 +641,7 @@ the landed state of the queued statusline plans).
 > See [Foundation Alignment component](../../../plans/templates/components/foundation-alignment.md)
 
 Strict-and-complete: loud validation at every new boundary (WS1, WS2).
-First question applied: the zero-code alternative (always run the home
+First question applied: the zero-code alternative (always run that
 repo's CLI from its checkout) was weighed and kept as the WRITE-side
 discipline (clause 4); the env override exists for the session-native
 read/watch/statusline surfaces that cannot cd elsewhere. Schema-first:
@@ -657,7 +657,7 @@ WS2 changes begin at the schema and flow outward.
   — every command it defaults inherits the WS1 override. Minimum shippable
   shape without it: explicit flags keep working; the override reaches only
   the commands already routed through `resolveCoordinationHome`.
-- The home repo's ratification (WS5) — beneficial for the *ecosystem*; oak's
+- That repo's ratification (WS5) — beneficial for the *ecosystem*; oak's
   phenotype ships regardless (ship-independent, coordinate-dependent).
 
 ## Consolidation

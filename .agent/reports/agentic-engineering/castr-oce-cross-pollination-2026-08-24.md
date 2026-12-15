@@ -99,7 +99,7 @@ the same contract.
    data mutation; bounds-not-cures for unbounded-reference findings; a
    two-round structural step-back where a blocking class is never carried
    forward) and its queued PR-comment tally instrument give the outage
-   retrospective's proposal 2 a second estate's ratified form to graduate
+   retrospective's proposal 2 a ratified form from another Practice repo to graduate
    against. _Warrant:_ four measured no-tally arcs across the two estates.
    _Falsifier:_ tallies built and the step-back still not firing. _Route:_
    the pr-lifecycle amendment the retrospective already routes per the

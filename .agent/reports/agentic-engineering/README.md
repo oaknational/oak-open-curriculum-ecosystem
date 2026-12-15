@@ -100,8 +100,8 @@ argue; they do not decide anything.
   — the full eight-leg suite on the delivery node `practice-alignment-by-class`
   before its card: eight ON-TRACK, seven CONTRADICTED and one NARROWED on the
   same two facts (six pull requests against the owner's two; the cost guide
-  read per landing), and the reshape they drove; the same bytes as the sibling
-  estate's copy
+  read per landing), and the reshape they drove; the same bytes as another
+  Practice repo's copy
 
 ## Current Posture
 

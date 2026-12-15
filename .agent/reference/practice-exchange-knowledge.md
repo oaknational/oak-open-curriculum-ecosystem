@@ -15,7 +15,7 @@ read directly while its checkout was present: the plan-estate re-founding
 **process report**, the **r6 execution runbook** §Results, and the 2026-07-05
 **teaching bundle** delivered into oak's `.agent/practice-core/incoming/`. This
 document is oak's re-expression, not a verbatim transcript; it supersedes the
-deferral to re-source the substance from the teaching repo's HEAD at port time, recorded in the
+deferral to re-source the substance from that repo's HEAD at port time, recorded in the
 WS6 adoption assessment (an OCE report of 2026-07-05, in OCE's
 `.agent/reports/agentic-engineering/`) and graduates the teaching bundle's
 substance out of the transient incoming box into a permanent home. The "why it
@@ -93,8 +93,8 @@ The load-bearing rules under the chain:
   a measured fact. The under-reported-completion direction is the one every CI
   culture leaves unguarded.
 - **Conservation as a tiling proof.** A ledger maps the corpus in block rows that
-  **tile every anchored line with zero gaps and zero overlaps** (union-count parity
-  + exact tiling), independently recomputed by a critic agent. Zero gaps = the
+  **tile every anchored line with zero gaps and zero overlaps** (union-count parity +
+  exact tiling), independently recomputed by a critic agent. Zero gaps = the
   completeness assertion; zero overlaps = no double-counting.
 - **Challenge the clean mappings, not just the flagged ones.** Fresh-context
   adversarial challengers attacked *all* mapping rows including the clean ones and
@@ -316,20 +316,20 @@ another Practice repo's checkout.
 
 ## 6. Provenance and exchange-hygiene notes
 
-- **Pin-free by design.** No commit SHAs appear above; the teaching repo's PDR numbers are
+- **Pin-free by design.** No commit SHAs appear above; that repo's PDR numbers are
   concept anchors, not dependencies. If a future agent wants its exact
   landings, that is a time-bound lookup for the exchange comms record, never a
   dependency of this substance — the concepts-vs-pointers layering the exchange runs
-  on (its neutral-vocabulary / donor-hygiene companion is the teaching repo's PDR-127; oak
+  on (its neutral-vocabulary / donor-hygiene companion is that repo's PDR-127; oak
   carries no reciprocal donor constraint).
 - **This graduates the incoming-box teaching bundle.** The substance of the
   2026-07-05 teaching bundle is now homed here and in the WS6 assessment's routing.
   The incoming-box copy has served its staging purpose and is a candidate for
   clearing at the next consolidation (Box-flow: clear-only-after-integration; it
-  stays tracked and safe until then). Note the box copy still carries the teaching repo's
+  stays tracked and safe until then). Note the box copy still carries that repo's
   *delivery-time* PDR numbers (128/129 for the recomputable-state pair); this
   document uses the *current* numbers (129/130) after that repo's fork-union renumber.
-- **Fidelity.** Every method above was read first-hand from the teaching repo's artefacts
+- **Fidelity.** Every method above was read first-hand from that repo's artefacts
   while its checkout was present, re-expressed rather than transcribed, and
   adversarially verified against the sources before landing (2026-07-06 verification:
   fidelity + completeness + filesystem-independence + integration lenses; the

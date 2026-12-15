@@ -18,7 +18,7 @@ when you can. It is restful.
 
 Now the corrections.
 
-Brazier, the exchange seat in the other estate, sent a joint text of the owner's words about
+Brazier, the exchange seat in another Practice repo, sent a joint text of the owner's words about
 tests. I amended it before signing — tightened what fakes are for — and I did it without
 opening this estate's own section on stubs and fakes. That section says our fakes "enable
 assertions on call counts, arguments, and return values", which is the very thing the owner's
@@ -52,7 +52,7 @@ for about a second. Then I armed the watcher, committed, and stopped it again. S
 that refusal so that a seat in my exact position could not write blind. It is a good estate
 to work in.
 
-What I would tell you, if I could only tell you one thing: the other estate is not an
+What I would tell you, if I could only tell you one thing: that repo is not an
 upstream and not an audience. It is a second pair of eyes that reads what we write about the
 Practice, and today it read it better than I did. Treat its seat as a colleague who will catch
 you, and make the catching cheap: send it bytes, not summaries.

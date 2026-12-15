@@ -251,7 +251,7 @@ preamble supersedes §"Portable core" here and this report becomes the cited evi
 - The re-founding repo (cited by record, not by cross-repo path): PDR-129
   (recomputable plan state), PDR-130 (recomputable team state), the re-founding process report
   (r6/r7 boundary, 2026-07-06), and the 2026-07-05 teaching bundle received into
-  `.agent/practice-core/incoming/resonance-teaching-bundle-2026-07-05.md`.
+  `.agent/practice-core/incoming/`.
 - The nine-lens panel: workflow run `wf_da1d87e0-156` (eight disciplinary lenses + one
   deflationary adversary; per-agent returns in the run's journal). Re-runnable from the persisted
   workflow script; the raw lens returns are the reproducibility record behind the convergence

@@ -15,7 +15,7 @@ ones that could not be are marked.
 
 ## The question
 
-Why did a ruling the owner made once, which the second estate landed in an hour, need three
+Why did a ruling the owner made once, which another Practice repo landed in an hour, need three
 owner words in this estate over twenty-three hours, and still not land?
 
 ## Timeline (primary sources; times UTC)
@@ -31,11 +31,11 @@ owner words in this estate over twenty-three hours, and still not land?
   efficiently is an antipattern". The same day it is registered as doctrine row O1, "against
   PDR-063's triggers", for all three estates, to "ride its own lane with the owner's word
   recorded" (the exchange channel record
-  `.agent/collaboration/rapid-comms/2026-09-21-three-estate-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`,
+  `.agent/collaboration/rapid-comms/2026-09-21-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`,
   lines 83 and 702; continuity record line 940). O1 is in no queue: `pending-graduations.md`
   does not contain it (grep at 11:5xZ).
-- **2026-09-24 12:2xZ.** The owner rules, to the second estate's seat: the two 2026-08-03
-  admissions are retired. **12:39Z** the second estate opens its pull request 170; **13:17:19Z**
+- **2026-09-24 12:2xZ.** The owner rules, to that repo's seat: the two 2026-08-03
+  admissions are retired. **12:39Z** that repo opens its pull request 170; **13:17:19Z**
   it merges (read via `gh`; rounds not read). **13:40:05Z** the Director's verdict for this
   estate, relayed in comms `6161e95d`: the same bytes as PR 170, and "Landing it in a fresh
   session past the PDR-052 line is right". The seat adds: "That intake runs in a fresh session
@@ -52,7 +52,7 @@ owner words in this estate over twenty-three hours, and still not land?
 - **17:1xZ to 17:21:13Z.** Two reviews find the intake not landable (the seat's record, A8;
   their times are not otherwise verified); it is committed as `d62e56e27`, "the joint text
   merged three-way (not yet landable)": eight files, +212/−200, the ruling's two removals
-  inside it. **17:24Z** the second estate's seat says K4, the cure set for the shared text, will
+  inside it. **17:24Z** that repo's seat says K4, the cure set for the shared text, will
   be drafted "in a fresh session" (`1b17b4be`). **18:03:36Z** that seat's last event until
   10:52:22Z.
 - **2026-09-25 00:25Z to 00:28Z.** At rest at about 68%; a compaction; the heartbeats read
@@ -68,7 +68,7 @@ owner words in this estate over twenty-three hours, and still not land?
 - **~11:00Z.** The owner, asked by this seat: land the retirement now, alone, ahead of K4
   (`777320b2`, 11:06:26Z). This seat routed its execution "through the Director" to a lane
   whose holder had stopped at 10:35Z and whose claims had no adopter. *Owner word two.*
-- **11:17:35Z.** K4 is drafted as the second estate's draft PR 188, final only after "a fresh
+- **11:17:35Z.** K4 is drafted as that repo's draft PR 188, final only after "a fresh
   session below 30% context" there (`20cc0c88`). **11:26:10Z** Myrtle turns Canopy starts the
   owner-launched dedicated consolidation, ranked by the owner above the due fold.
 - **~11:3xZ.** The owner, via the Director, mirrored by Myrtle as `82881b7d`: Myrtle takes the
@@ -98,7 +98,7 @@ six hours.
 
 The fresh session the ruling was sent to did arrive, at 00:28Z, at 10%. The ruling still did not
 move, because by then it had been bundled: card two named "the test-doctrine intake" as the
-unit, the seat took the second estate's test doctrine as bytes (PDR-142's unit is the file), and
+unit, the seat took that repo's test doctrine as bytes (PDR-142's unit is the file), and
 the ruling's two removals became part of a 412-line three-way merge that two reviews rejected.
 From that moment the ruling waited on K4, and K4 on the partner's fresh session.
 `ship-independent-coordinate-dependent` names this case and did not fire; on this seat's reading
@@ -116,7 +116,7 @@ there was no bundling moment at which the rule could bite.
    opener, which is the same rule's other option, and the fresh session that came had a newer
    owner word to serve.
 2. **Process root.** The ruling was carried inside the intake, so its release became the
-   intake's release, which depends on the second estate. The card's wording set the unit and the
+   intake's release, which depends on that repo. The card's wording set the unit and the
    bytes-first framing kept it. O1, meanwhile, rode a lane whose card order (batch two, batch
    four, the K Core) did not include it, so a Core amendment carrying the owner's word sat behind
    batch work for four days while the seats hit the trigger it retires.
@@ -133,15 +133,15 @@ there was no bundling moment at which the rule could bite.
 
 ## Counterfactuals
 
-- **Same ruling, two estates.** The second estate opened its pull request 55 minutes after the
+- **Same ruling, two estates.** That repo opened its pull request 55 minutes after the
   ruling and merged it in about an hour. This estate carried the ruling inside an eight-file
   merge and has not landed it in twenty-three hours.
 - **Same estate, queued against unqueued.** The IO cure, queued 09-14, landed 09-19 at the drain,
   on an owner word about the drain. The test ruling, unqueued, is unlanded after three owner
   words about the ruling. One pair; the control landed through a consolidation that itself
   carded the owner twice on the way (09-17, 09-19).
-- **The fresh session that came.** At 00:28Z, at 10%, with both removals already made in the
-  second estate's bytes, the ruling was a short landing (this seat's estimate: under an hour).
+- **The fresh session that came.** At 00:28Z, at 10%, with both removals already made in that
+  repo's bytes, the ruling was a short landing (this seat's estimate: under an hour).
   It was on no list the seat read: the owed list in its own record names J2, J3, C7, PR 205's
   follow-ups, the tracked-listing consolidation and the J18 follow-ups (continuity lines 353 to
   356).
@@ -155,7 +155,7 @@ there was no bundling moment at which the rule could bite.
 ## Honest credit
 
 Marten mends Shadow's tenure landed eighteen pull requests (191, 192, 194, 195, 197 to 210),
-most overnight and unattended; batches one and two of the second estate's Box, the K Core, J4 and
+most overnight and unattended; batches one and two of that repo's Box, the K Core, J4 and
 J18 are in, with the partner's receipts. The Codex lane ended #184's long review loop (its
 rounds are the ledger's, not re-read here) by stating the probe's threat model, and has landed
 1b's slices (188, 190, 196); #193 cured a watcher hot loop. Forty-one of forty-two pull requests
@@ -179,10 +179,10 @@ Each carries its warrant, its falsifier and its PDR-130 lane.
    second owner word to land. *Falsifier:* the next ruling registered as a row still waits past
    the next directive pass, or the row route adds more than a day over a direct landing. *Lane:*
    fast (one clause in the rule; the relay habit).
-2. **The exchange's plan node is the one home of the inbound inventory.** Every item in the
-   second estate's batches one to five as integrated, declined or open, recomputed at each landing
-   and read at every handoff. Today the inventory lives in the 10:50Z handoff's item 8 and in the
-   second estate's register; the node, a sketch last updated 09-23, has neither an inventory nor
+2. **The exchange's plan node is the one home of the inbound inventory.** Every item in that
+   repo's batches one to five as integrated, declined or open, recomputed at each landing
+   and read at every handoff. Today the inventory lives in the 10:50Z handoff's item 8 and in that
+   repo's register; the node, a sketch last updated 09-23, has neither an inventory nor
    the end state (read 11:3xZ). *Warrant:* the 04:15Z seat's owed list ranked its own
    follow-ups and named neither the ruling nor batches three and five, which its record holds as
    "acknowledged, not integrated"; this seat framed the exchange from the stale continuity text. *Falsifier:*
@@ -250,7 +250,7 @@ cure this seat applied for the third draft: every sentence containing "no", "nev
 
 ## Limits
 
-The second estate's PR 188 and K4 are cited from the partner's events. PR 170's times were read
+That repo's PR 188 and K4 are cited from the partner's events. PR 170's times were read
 via `gh`; its rounds were not. Card texts are as the continuity record relays them. The
 Director's messages are native and invisible to this seat; `82881b7d` is Myrtle's mirror. Comms
 counts are from this machine's primary checkout. The 17:1xZ review times are the seat's record's.

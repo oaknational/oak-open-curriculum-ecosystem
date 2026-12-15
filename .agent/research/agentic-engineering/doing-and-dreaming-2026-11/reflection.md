@@ -108,8 +108,8 @@ place where the estate has evidence the report's design would need to face.
    owner's say-so stands in general, with permission to be given inside the experiment. The
    report describes the general case the experiment would test, not a thing the estate may do.
 6. **Lessons already pass between repos.** The report's last open question asks whether they
-   should when one animus animates several. The Practice does this by design, with a sibling
-   estate, and its records hold what that costs: parity passes, and lessons that arrive ahead
+   should when one animus animates several. The Practice does this by design, with other
+   Practice repos, and its records hold what that costs: parity passes, and lessons that arrive ahead
    in one place and behind in another.
 
 ## 5. Limits of this reading

@@ -178,7 +178,7 @@ vintage stays honest.
 Issue `EnterWorktree` with the path. The platform prompts the human only for a path
 outside `.claude/worktrees/` ([Claude Code worktrees documentation](https://code.claude.com/docs/en/worktrees),
 since v2.1.206), so a lane cut at step 1 enters without a prompt whether or not the
-owner is at the keyboard. The one worktree the tool cannot enter is a SIBLING
+owner is at the keyboard. The one worktree the tool cannot enter is ANOTHER
 repository's (it enters worktrees of the session's own repository alone): operate that
 one non-resident from the principal (`git -C <path>` for git, the platform's
 file-editing tool on absolute paths for edits, one plain command per call — not

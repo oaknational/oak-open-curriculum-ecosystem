@@ -1395,7 +1395,7 @@ worth preserving for the skill:
   [mcp-servers-for-contributors.md](../../../../docs/engineering/mcp-servers-for-contributors.md)
   already covered every server a real day-one checklist needed; the one
   gap found was `oak-skills` missing from
-  [sibling-repos.md](../../../../docs/engineering/sibling-repos.md)
+  [related-repos.md](../../../../docs/engineering/related-repos.md)
   (added 12 June 2026).
 
 ---
@@ -1467,7 +1467,7 @@ delivery quality or scope-framing accuracy; a real run remains irreplaceable.
 - **2026-06-12**: Added §Interactive Onboarding Inputs — owner-directed
   `/oak-onboard-me` skill intent, interaction-design prototype, and usage
   evidence mined from a generated `/team-onboarding` walkthrough; `oak-skills`
-  row added to sibling-repos.md from the same source.
+  row added to related-repos.md from the same source.
 - **2026-02-27**: N10 generator `as` casts resolved. Both casts in
   `emit-index.ts` eliminated: `toStatusDiscriminant` replaced with
   per-tool `STATUS_DISCRIMINANTS` const map; `invoke` return changed

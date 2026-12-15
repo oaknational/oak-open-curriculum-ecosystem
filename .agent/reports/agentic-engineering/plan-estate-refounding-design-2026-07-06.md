@@ -11,13 +11,13 @@ important-state-not-in-temp-files rule.
 **Cross-estate provenance.** Another Practice repo's exchange seat (session prefix `2a5066`;
 this estate's derivation "Kiln tracks Basalt") delivered a pin-free process synthesis +
 ten-item hyper-efficiency kit to the incoming box
-(`resonance-plan-estate-refounding-synthesis-2026-07-06.md`, integrated and
+(the plan-estate refounding synthesis of 2026-07-06, integrated and
 cleared from the practice box 2026-07-23 — content in git history),
 answered five ground-truth questions (retrospective delta at ~40× scale; the
 residual-judgement map; verification economics; typing a messy lifecycle; a do-not-copy
 list), and proposed twelve draft invariants — all conserved in the exchange ARC channel
 record. Its doctrine substance re-sources from
-[`resonance-practice-knowledge.md`](../../reference/resonance-practice-knowledge.md).
+[`practice-exchange-knowledge.md`](../../reference/practice-exchange-knowledge.md).
 
 **Commission.** Owner, in-session, 2026-07-06: a super-efficient, provably complete and
 lossless protocol for refounding this estate's planning corpus around intent, in

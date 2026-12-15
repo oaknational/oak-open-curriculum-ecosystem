@@ -342,7 +342,7 @@ Ripening Root, `f0bdae`). The next exchange window reads them:
      configuration key, by which an estate selects its design posture and
      records the outcome as a decision record; posture is instance judgement
      re-derived per estate, and judgement flattened into configuration is the
-     named failure mode (the offering repo's portability-taxonomy decision record:
+     named failure mode (that repo's portability-taxonomy decision record:
      substrate / configuration / instance judgement).
   4. *The obligation-family shape*: a small closed set of universal, binary,
      enforcement-mapped obligations (in one Practice repo: fifteen MUST-level design
@@ -413,7 +413,7 @@ on the inter-Practice exchange lane (Lane E). Controlling plan:
 then executed everything that does not need an owner decision. **Landed on
 `feat/corpus_research_enhancements` (9 ahead of origin, unpushed — owner push decision):**
 `cf05fe95a` (WS6 adoption assessment —
-[`reports/agentic-engineering/resonance-bundle-adoption-assessment-2026-07-05.md`](../../../reports/agentic-engineering/resonance-bundle-adoption-assessment-2026-07-05.md)),
+[`reports/agentic-engineering/teaching-bundle-adoption-assessment-2026-07-05.md`](../../../reports/agentic-engineering/teaching-bundle-adoption-assessment-2026-07-05.md)),
 `f31faec62` (WS1 `PRACTICE_COORDINATION_HOME` declared-home override), `4b9683be1` (WS3
 statusline `name (prefix)` join key + the canonical `sessionIdPrefix` helper). Full estate
 suite green at each landing.
@@ -491,7 +491,7 @@ filesystem-independent copy of the transferable methods, wired into the planning
   unification; enrichment-as-recombination). Its §"Portable core" is the intended donor-neutral
   **WS0-PDR preamble** for both estates.
 - **Oak's durable copy of another Practice repo's methods** (#311):
-  `reference/resonance-practice-knowledge.md` — the *how*: the conservation method (freeze →
+  `reference/practice-exchange-knowledge.md` — the *how*: the conservation method (freeze →
   tiling ledger → challenge-the-clean → planted synthetic orphan → repoint-before-retire, with
   the reference-class classifier + orphan-disposition taxonomy), the six-kind typed-proof
   taxonomy + two-direction gate, workers + the three-clause verification doctrine, verification

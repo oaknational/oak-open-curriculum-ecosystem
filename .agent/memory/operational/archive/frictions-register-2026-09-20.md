@@ -2715,7 +2715,7 @@ below is a cross-reference index, not a second source of truth.
   `no-machine-local-paths` exists to keep out of version control (absolute
   `/Users/<name>/…` paths are PII by that rule's own reasoning), and the
   estate's validator cannot see it — `validate-no-machine-local-paths` scans
-  THIS repository's tracked files, so a sibling repo's untracked working tree is
+  THIS repository's tracked files, so a neighbouring repo's untracked working tree is
   structurally outside its reach. One `git add -A` in the visitor commits
   another session's telemetry to a different remote.
 - **Candidate cure**: make the path absolute at its source — resolve it from

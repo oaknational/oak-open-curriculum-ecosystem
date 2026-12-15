@@ -30,7 +30,7 @@ Each step waits for your go-ahead.
 
 4. **Verify.** If you want to run it, use the README's command: `pnpm test && pnpm type-check && pnpm lint`. If it fails in a way that suggests stale dependencies, I'd suggest `pnpm install` and then verifying again.
 
-5. **MCP servers.** Compare your answer about MCP servers with `docs/engineering/mcp-servers-for-contributors.md`. I'd also mention `docs/engineering/sibling-repos.md`, which lists other repositories teammates usually clone alongside this one.
+5. **MCP servers.** Compare your answer about MCP servers with `docs/engineering/mcp-servers-for-contributors.md`. I'd also mention `docs/engineering/related-repos.md`, which lists other repositories teammates usually clone alongside this one.
 
 6. **Wrap-up.**
    - Offer to save your progress in `.agent/state/onboarding/walkthrough.local.md`. Git ignores that folder, so it never gets committed, and it holds nothing that identifies you.

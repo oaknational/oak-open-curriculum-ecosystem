@@ -339,9 +339,9 @@ echo "merged: $(git rev-parse --short=9 HEAD)"
 
 ```sh
 #!/usr/bin/env bash
-# For every file a sibling commit touched, say whether THIS tree's HEAD copy is byte-identical to
-# the sibling's PRE-cure version (the commit's parent) — the condition for its diff to apply as a
-# patch. Read-only. Usage: parity-before-cure.sh <sibling-root> <sibling-commit>
+# For every file a commit in another Practice repo touched, say whether THIS tree's HEAD copy is
+# byte-identical to that repo's PRE-cure version (the commit's parent) — the condition for its diff
+# to apply as a patch. Read-only. Usage: parity-before-cure.sh <other-repo-root> <other-repo-commit>
 set -u
 sib="$1"; c="$2"
 git -C "$sib" diff --name-only "$c^" "$c" | while read -r p; do

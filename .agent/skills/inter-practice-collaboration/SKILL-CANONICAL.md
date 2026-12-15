@@ -47,7 +47,7 @@ Three situations have their own file. When one applies, read its file in full be
 | Read | When |
 | --- | --- |
 | [`references/quiet-estate.md`](references/quiet-estate.md) | Before a solo write into another Practice estate that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
-| [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from the other estate, before amending a peer's joint text, and before opening or merging a pull request for text both estates carry |
+| [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from another Practice repo, before amending a peer's joint text, and before opening or merging a pull request for text both estates carry |
 | [`references/worked-instances.md`](references/worked-instances.md) | When a Core record needs a cure in both estates, and before delivering a batch on the strength of a scripted anchor pass. Also when this skill's canonical file is edited: the adapter is regenerated |
 
 ## The ceremony (ordered, each step gates the next)
@@ -63,13 +63,13 @@ Three situations have their own file. When one applies, read its file in full be
    governance binds writes and merges to each estate's gates, while
    authorship is unrestricted under this ceremony. The founding
    violation: a join event that named the host's Practice-donor repo
-   directly, tripping the host's neutrality doctrine. A twin of a text the
-   other estate already carries starts from THAT estate's bytes: a
+   directly, tripping the host's neutrality doctrine. A twin of a text
+   another Practice repo already carries starts from THAT repo's bytes: a
    rename-mapped diff against its default branch comes before any write,
    shows which files differ only by host content, and shared text travels
    as bytes; a row re-authored in the seat's own words cost a settlement
    push and a review round to converge (2026-09-26). Before authoring a
-   NEW Core file (a pattern, a rule), list the other estate for the same
+   NEW Core file (a pattern, a rule), list that repo for the same
    name: a same-named file with different substance is a divergence only
    `git apply --check` finds, and the cure is one merged file carrying
    both instances, the same bytes in both estates (2026-09-30). Before
@@ -83,7 +83,7 @@ Three situations have their own file. When one applies, read its file in full be
    for both estates is applied by one script in each estate's lane, committed on a
    local branch in each, and opened one estate at a time; the second copy carries
    the first review's cures as a second commit before it opens, and a cure to bytes
-   the other estate has already merged travels back as its own small slice (three
+   another Practice repo has already merged travels back as its own small slice (three
    instances, 2026-10-01 to 02). The field note or register entry is the capture of an
    observation at the estate where it arose (one made in both estates is captured in
    both) and is never copied across as a capture; the knowledge it yields lands as the

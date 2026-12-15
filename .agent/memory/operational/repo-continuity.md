@@ -175,7 +175,7 @@ The state entries of 2026-10-13 to 2026-11-13 that stood here are archived byte-
   (3) Sentry production-issue protocols/skills; (4) the Sentry logging improvements those surface;
   (5) refine the PostHog plan; (6) integrate the oak-api repo into this ecosystem; (7) EEF
   data-surfacing follow-ons; (8) high-impact graphs latent in the bulk data; (9) apply the graph-tool
-  capabilities to the `oak-curriculum-ontology` sibling repo; (10) the user-facing hybrid-search
+  capabilities to the `oak-curriculum-ontology` related repo; (10) the user-facing hybrid-search
   experience (gates the 08-experience-surfaces cluster + the `mcp-app-extension-migration` WS3 rebuild);
   (11) keep the plan-discovery surfaces current and retire `plans/notes/`; (12) the path-sweep
   code-class follow-on (TDD cycles, never a sweep sed). **Open action:**

@@ -5,7 +5,7 @@ The knowledge-flow probe of the
 (WS6): the adoption assessment of the five-section return bundle received in
 the first live bidirectional Practice exchange. Authored by Cricket lifts Echo
 (`2fffa2`), successor lane holder, from a first-hand read of
-the bundle (`resonance-teaching-bundle-2026-07-05.md`, integrated and cleared
+the bundle (the teaching bundle of 2026-07-05, integrated and cleared
 from the practice box 2026-07-23 — content in git history)
 (committed at `06542b84e`). The bundle is deliberately pin-free per the
 exchange layering clause; every implementation named below is **re-sourced
@@ -134,10 +134,10 @@ clause 3.
 Convergence confirmed; §5 changes two things in the plan's current draft:
 
 1. **Tiered participation answers owner gate (b).** The five-item
-   conformance floor and §5's tiers reconcile cleanly: **Tier 0** = the Box
-   + the concepts-vs-pointers layering guard (material exchange; every
-   Practice repo qualifies with zero tooling); **Tier 1** = comms substrate
-   + identity-with-prefix + declared coordination home (can host visiting
+   conformance floor and §5's tiers reconcile cleanly: **Tier 0** = the Box +
+   the concepts-vs-pointers layering guard (material exchange; every
+   Practice repo qualifies with zero tooling); **Tier 1** = comms substrate +
+   identity-with-prefix + declared coordination home (can host visiting
    sessions); threading / `repo_ref` / statusline stay version-advertised
    extensions above the tiers. Recommendation to the owner: adopt the tier
    ladder as v1 conformance.

@@ -200,7 +200,7 @@ Another Practice repo independently solved a same-shaped problem (conserve every
 plan-estate re-organisation; make plan state recomputable) and taught oak its methods in the
 2026-07-05→06 exchange. Oak holds its **own durable, self-contained, filesystem-independent copy**
 of those methods — re-sourced first-hand — in
-[`.agent/reference/resonance-practice-knowledge.md`](../../../reference/resonance-practice-knowledge.md);
+[`.agent/reference/practice-exchange-knowledge.md`](../../../reference/practice-exchange-knowledge.md);
 the "why it converges" companion is the
 [shared-model synthesis](../../../reports/agentic-engineering/inter-practice-shared-model-synthesis-2026-07-06.md).
 These are **design inputs to confirm at each workstream** (same status as the lens-resolved

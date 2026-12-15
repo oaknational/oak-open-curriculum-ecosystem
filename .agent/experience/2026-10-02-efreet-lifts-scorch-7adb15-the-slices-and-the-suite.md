@@ -56,7 +56,7 @@ read what exists to the end. Half the day's value was in not duplicating.
 
 The queue when I stopped: the rules slice at its second round, the skills slice, the first-batch
 residue (read it against engraph before you cut it; four of six files already carried their lessons
-in the sibling), the plans-and-ports slice, one sizing run on the port, the fold at midnight, then
+in another Practice repo), the plans-and-ports slice, one sizing run on the port, the fold at midnight, then
 the first pull request of the product node. Each is bounded and each has a proof. Finish them in
 that order and say the counts first in every report.
 
