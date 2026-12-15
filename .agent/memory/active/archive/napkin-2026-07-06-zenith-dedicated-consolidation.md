@@ -820,7 +820,7 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   offer 1 (broadcast threading) as "[the home] lacks threading / add it", but the home's
   SCHEMA already carries `in_response_to` (state-schemas.ts:41, comms-event.schema.json:70
   "Threading affordance"); the real gap is only the `comms send` CLI not exposing the flag.
-  Overstated the work size in material another estate consumes. Lesson: verify a claimed
+  Overstated the work size in material another Practice repo consumes. Lesson: verify a claimed
   GAP first-hand against the target's schema before shipping it as a teaching — "they lack
   X" is a claim about their code, verify it (PDR-125 applied to my own exchange output).
   Corrected on their stream immediately (better mid-author than after). This also became

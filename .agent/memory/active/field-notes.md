@@ -1805,3 +1805,51 @@ correction outranks them.
   decision lenses in one sitting, pairing each verdict with the owner's words and marking
   readings, before a second reader checks the pairs. Observation: the run above, where questions
   were filed as rulings. One observation.
+
+## 2026-12-15 — Luna calls Plasma (6710e6): a fleet reworded references to other Practice repos
+
+Written for the seat by an implementer on Opus 5.5, from the seat's brief and the pull requests
+named; not checked on Fable.
+
+### What happened
+
+- **The wall-clock strategy.** One worktree, with dependencies installed once. Parallel Opus
+  implementers edited disjoint file lists in it at the same time and made no git writes. The seat
+  committed each finished list by explicit pathspec, through the host's lock. An agent whose list
+  held protected Practice paths edited nothing there: it returned exact mends, and the primary
+  agent applied them. One heavy pre-push check ran, and one pull request carried the work.
+- **What it bought.** By construction, no agent waited on an index lock or ran a commit or gate of
+  its own, and the heavy gate's cost was paid once, at the push. The lists ran at once.
+- **The failure: the first brief read the owner's term as a class.** The owner asked for the
+  removal of the "sibling estate" concept. The first brief read that as everything about other
+  Practice repos. Its agents deleted passages and whole files, and that stripped the Practice's exchange
+  capability from the tree. Pull request 1252 carried that work and was closed
+  (2026-12-15T11:53:09Z, read from GitHub). A later stand-in, "the second estate", recreated the
+  very tombstone the work was there to remove.
+- **Three owner corrections set the rule.** In the owner's words, 2026-12-15: "I said remove
+  references to "sibling estate" as a concept, not strip the Practices ability to communicate
+  between Practice instances"; "keep only the sibling, personal repo and alias, and Resonance
+  removals, the rest should never have been removed"; and, on "the second estate", "The very
+  tombstone we are here to remove". On the wording: "change it to something like "other Practice
+  repos", without referring to specific instances, "for example, in one Practice repo..."". The
+  rule the seat took from them: reword generically, remove only what was named, and keep every
+  fact. Pull request 1253 did the job by rewording from `main`, and merged
+  (2026-12-15T12:32:26Z, `0fc7d0ac1`).
+
+### Lesson
+
+- **A removal brief starts from the owner's named terms, and from a few finished sample items read
+  against the owner's intent before the fleet runs wide.** A fleet multiplies its brief's reading:
+  a reading too broad at the brief became deletions in every list at once. One instance.
+
+### Skill use (from `skill-use report`, session 6710e6c9)
+
+- **`pr-lifecycle`, used by sub-agents and in shell: mattered.** The bot's merge command refused
+  1253 on one open review thread; the triage (a valid finding, cured in one commit) let it merge
+  on the next run.
+- **`checkpoint`, one use with its reference text not read:** the second checkpoint of the session
+  ran from the skill body without opening `references/session-handoff.md`. The work-safety and
+  fence steps ran; the handoff's class-by-class scan was not read for it.
+- **A skill the work wanted and the estate lacks:** a removal or rewording brief for a fleet,
+  carrying the owner's named terms, what stays, and a sample read before the fleet runs wide.
+  Candidate; one instance.

@@ -285,7 +285,10 @@ passage returns here with this log saying so.
 ### 2026-10-04 — the definition ratified as canonical; the family layer added; the owner's words of 2026-10-03
 
 **Context.** The owner's word of 2026-10-03, heard first-hand by the Director seat Crucible binds
-Slag (7b999c), verbatim: "There is the Practice in general, the Practice in a context, and the
+Slag (7b999c), verbatim: "there are two estates with one system of development and value
+provision and contracts and authority and so on, and that system currently has divergences
+that we are trying to resolve." And: "There is the Practice in general, the Practice in a
+context, and the
 ephemeral state and memory and records that the Practice accumulates over time in a context and
 _learns from_. There is the learning loop itself. I don't think we have a definition of what the
 Practice is." The review that followed read the Practice from what runs (scripts, hooks, workflows,

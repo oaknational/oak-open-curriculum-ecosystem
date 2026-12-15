@@ -41,7 +41,11 @@ they are not claims about the repository copy's visibility or location.
 The readable Markdown files add one import notice and replace local links to
 archived evidence with an explicit archive link and internal filename. The report
 uses multiline footnote definitions compatible with the repository's Markdown
-validator. Their substantive research text is unchanged. The CSV retains every cell value,
+validator. The framework and the experimental programme keep the original's
+substantive research text. In the report and the source index, the original
+project source access inventory lists 23 sources, and the sentences on missing
+sources and on source recovery cite sources it lists; the rest of their
+substantive research text is the original's. The CSV retains every cell value,
 with line endings normalised from CRLF to LF for repository storage. The
 original Markdown and all original hashes remain in the ZIP. The import
 manifest records these differences so the reading copies cannot be mistaken
