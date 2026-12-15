@@ -24,11 +24,11 @@ amend), [PDR-105](PDR-105-reference-direction-invariants.md) (portability),
 
 Several repositories carry one Practice, copied from one another at known
 points and evolved apart since. The owner's opening words of 2026-09-21,
-verbatim: "we transplanted the Practice from [OCE] to [a second
-estate]. In that process we improved and evolved the Practice. The Practice
+verbatim: "we transplanted the Practice from [OCE] to [another
+Practice repo]. In that process we improved and evolved the Practice. The Practice
 in [OCE] also continued to evolve. We need to bring each Practice
 instance up to the highest standards and best capabilities of each. We also
-have [a third estate] which has a Practice that is badly lagging, some of
+have [a further Practice repo] which has a Practice that is badly lagging, some of
 which needs replacing, and some bad ideas need removing." Later the same
 day, to the two seats: decide TOGETHER what "best of each Practice" means,
 and hold one shared definition and one shared plan.
@@ -65,14 +65,14 @@ from outside the family caught.
 ### The owner's sentence
 
 > "We need to bring each Practice instance up to the highest standards and best capabilities of
-> each. We also have [a third estate] which has a Practice that is badly lagging, some of which
+> each. We also have [a further Practice repo] which has a Practice that is badly lagging, some of which
 > needs replacing, and some bad ideas need removing."
 
 And of the work of aligning the instances: "we are defining excellent … nothing is delayed or
 avoided because of the future extraction". Of its pace (2026-09-21): "above all, you should
 both go slow and take your time, alignment is far more important than speed here". Of its
 goal (2026-09-24, relayed; 2026-09-25, the owner's words as recorded by the seat they were
-spoken to; the estates given as roles): "We are prioritising all [the second estate's]
+spoken to; the repositories given generically): "We are prioritising all [another Practice repo's]
 Practice innovations being integrated into [OCE], then we review. This is a fixed
 process with an end, not an ongoing effort. Once the Practice contains the best of both it
 will be extracted into an installable entity."
@@ -199,7 +199,7 @@ security floor.
 ## Boundaries
 
 - This record defines how instances of the Practice are aligned, judged and
-  pruned. It does not decide the package's shape, the third estate's move,
+  pruned. It does not decide the package's shape, what becomes of a lagging Practice repo,
   or the amendment of PDR-125 clause 6: those are the owner's, and each
   lands in a later record of its own.
 - Nothing in it licenses a seat to edit ratified text, a merged line, or
@@ -210,7 +210,7 @@ security floor.
   joint cure waits for the owner's word. Before curing any finding, a seat
   reads the artefact's authority class: a change of concept in ratified
   text is the owner's, and wording that implements the owner's concept is
-  the seats' work under review (2026-09-25, a cure stopped by a peer seat).
+  the seats' work under review (2026-09-25, a cure stopped by a seat in another Practice repo).
 
 ## Prediction and falsifier
 
@@ -228,20 +228,20 @@ chosen the package as the route.
 Owner direction 2026-09-21 (the opening words, the together-NOW word, the
 equal-partners word, and nine answers by card, each recorded verbatim with
 its question in the estate where it was given). Authored jointly by the two
-exchange seats, Brazier spins Temper and, in OCE,
-Zephyr guards Leeward (281e44), on the shared rapid-comms
+exchange seats, Brazier spins Temper in another Practice repo and
+Zephyr guards Leeward (281e44) in OCE, on the shared rapid-comms
 channel of 2026-09-21: two blind drafts, four real cases answered blind, a
 blind ordering of the shared work, four adversarial checks from the
 seats' own model family and one from another vendor's model (Whippoorwill
 holds Frost, 1e8a53), five versions, both signatures. Numbering allotted
-from the OCE estate, where PDR numbers are canonical; taken before the
-third estate's colliding records renumber above 141.
+from the OCE estate, where PDR numbers are canonical; taken before a
+further Practice repo's colliding records renumber above 141.
 
 ## Amendment Log
 
 ### 2026-09-23 — concepts travel; bytes where they carry the concept
 
-**Context.** A review of this record found its rule that shared
+**Context.** The review that landed this record in another Practice repo found its rule that shared
 text travels as the donor's bytes in conflict with PDR-125 clause 7, which says concepts
 travel, never bytes, and normalises format on receipt. A seat could not follow both. Asked by
 card which record governs, the owner answered with the words the new clause quotes; asked
@@ -276,7 +276,7 @@ so.
 
 **Context.** Asked how a receiver treats a donor's bytes that its own format gate refuses, with
 option 1 a sentence letting each receiver normalise to its own format, the owner answered: "We
-are standardising the Practice between [OCE] and [the second estate]. broadly I agree
+are standardising the Practice between [OCE] and [another Practice repo]. broadly I agree
 with option 1, but in this case we are also trying minimise the cost of the eventual extraction
 and replacement of the Practice". The seats' narrower words went back to the owner and were
 ratified by card. The final reviews of the entry above, in both estates, found its wording
@@ -317,7 +317,7 @@ One such instance reopens the sentence with the owner, and this log says so.
 
 ### 2026-10-01 — capability parity: anything useful in one estate must reach the other (the owner's word)
 
-Asked whether OCE's review-cost push gate and pr-tally travel, the owner, verbatim: "This
+Asked whether another Practice repo adopts OCE's review-cost push gate and pr-tally, the owner, verbatim: "This
 shouldn't be a question, we are bringing both estates to the same level of capability, anything
 useful that one has must make it to the other." The sentence this record carries gains its
 direction: when one estate holds a useful capability the other lacks, the question is how and in
@@ -326,15 +326,15 @@ the owner set the next session's shape to capability parity, both ways.
 
 ### 2026-10-02 — the goal's three moves, confirmed by card (ruling 9 of the exchange node)
 
-**Context.** The exchange's delivery node, archived on its close,
+**Context.** The exchange's delivery node in another Practice repo, archived there on its close,
 closed 79 of 79 against the Practice inventory on 2026-10-02 and was superseded by the delivery
 node `practice-parity-for-extraction`. Five of its owner rulings still govern and had no record
 home; under PDR-019 as amended that day a plan carries sequence, size and proof and a record
 carries decisions, so each takes an entry here, quoting the owner's words whole as the node
 records them. Ruling 9, the owner's opening words of 2026-09-21 at 06:20Z, heard first-hand in
 chat by the exchange seat Brazier spins Temper, who recorded them: "We need to bring
-each Practice instance up to the highest standards and best capabilities of each", and of the
-third estate, "some of which needs replacing, and some bad ideas need removing". By card in the
+each Practice instance up to the highest standards and best capabilities of each", and of a
+further Practice repo, "some of which needs replacing, and some bad ideas need removing". By card in the
 same session the owner confirmed the reading the node records: each estate gets what the other
 holds, every estate takes the higher of two, and the bad is removed everywhere, the owner's own
 rulings only by the owner's word.
@@ -372,14 +372,14 @@ owner, and this log says so.
 between the alignment and the extraction; heard first-hand and recorded by the exchange seat
 Brazier spins Temper, verbatim: "Full alignment first, we are defining excellent, this is
 absolutely the right choice, nothing is delayed or avoided because of the future extraction". On
-the rulings found expensive (the absolute no-IO test invariant and the
+the rulings that were expensive in another Practice repo (the absolute no-IO test invariant and the
 commit as the full local gate among six), asked again because an earlier click had collided with
 those words, the owner answered: "All six here now". §The owner's sentence quotes part of the
 first sentence; this entry carries both whole.
 
 **Decision.** The alignment of the instances precedes the extraction, and no lane is sized,
-deferred or declined against the extraction; the six rulings found expensive
-land now, not after the entity exists. A seat that finds a landing expensive raises the cost
+deferred or declined against the extraction; the six rulings found expensive there
+land there now, not after the entity exists. A seat that finds a landing expensive raises the cost
 with the owner; it does not wait for the package.
 
 **Falsifier.** A lane deferred or cut on the ground that the entity will make it moot, with no
@@ -405,7 +405,7 @@ reopens this entry with the owner, and this log says so.
 ### 2026-10-02 — core skills and extension skills per domain (ruling 45 of the exchange node)
 
 **Context.** On 2026-09-28 at about 20:5xZ the owner answered, through the question tool, the
-Director seat Wick binds Temper, on a review finding that a domain
+Director seat of another Practice repo (Wick binds Temper), on a review finding that a domain
 skill family (design) carried one host's context; the node's Review dispositions row of that date
 records the words whole, in two parts: "Leave it until the review, the fundamental design skills
 need extracting from the context specific design skills. Ultimately the Practice serves any
@@ -456,9 +456,9 @@ the owner, and this log says so.
 
 ### 2026-10-05 — a Core record names an estate by its name where it records that estate's act
 
-**Context.** The doctrine landing of `practice-alignment-by-class` (OCE #353)
-carried the Core's records as one text, and its reviewers raised the same finding in both
-estates: a Core record naming an estate ("OCE") reads as host-bound under
+**Context.** The doctrine landing of `practice-alignment-by-class` (another Practice repo's
+pull request 321, OCE #353) carried the Core's records as one text, and its reviewers raised the same finding in both
+estates: a Core record naming an estate ("OCE", or another Practice repo's name) reads as host-bound under
 this record's clause "naming no host". The conflict was put to the owner with that landing,
 never decided by the seat: the owner's word of 2026-09-30 ("it's not 'the lineage', it's OCE")
 against the clause. The owner's card answer of 2026-10-04, verbatim: "Your words stand".
@@ -470,5 +470,5 @@ is answered by this entry, not cured. The Core's heading gate (`validate-no-host
 is unchanged: a host's name stays out of headings, where it would bind the record's subject.
 
 **Falsifier.** A Core record whose doctrine, not its account of an act, needs an estate's name
-to read true in a third estate. One such instance reopens this clause with the owner, and this
+to read true in a further Practice repo. One such instance reopens this clause with the owner, and this
 log says so.

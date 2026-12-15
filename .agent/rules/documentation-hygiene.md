@@ -53,8 +53,8 @@ original. Adaptations (rather than direct adoptions) MUST also note
 *how* the local form differs from the upstream — silent divergence
 turns a citation into a misleading doc.
 
-**Private-upstream clause** (added 2026-07-21; the worked instance is
-the castr import of 2026-07-20): when the upstream is a
+**Private-upstream clause** (added 2026-07-21; the worked instances are
+the imports of 2026-07-20 from castr and from another Practice repo): when the upstream is a
 private repository or estate with NO public URL, a working link cannot
 exist and is not required. The required citation is then: the upstream's
 name, its repo-relative source path, the exchange vehicle (e.g. the

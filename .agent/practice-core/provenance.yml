@@ -34,10 +34,22 @@ practice.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-27
     purpose: 'Production SDK ecosystem: adopted Practice Core structure, trinity concept, and bootstrap from round-trip'
+  - id: fef87dd1-1ae7-47d5-857d-b544496378d0
+    repo: 'another Practice repo'
+    date: 2026-03-06
+    purpose: 'editorial voice, accessibility, single-developer workflow with learning loop'
+  - id: acf7f080-4f4d-46d7-b2b7-4b255923c654
+    repo: 'another Practice repo'
+    date: 2026-03-08
+    purpose: 'Codex reviewer-sub-agent alignment and Practice Core consolidation'
+  - id: add6e621-0588-4747-b9db-a7705a8a02ac
+    repo: 'another Practice repo'
+    date: 2026-03-09
+    purpose: 'value-traceability planning and Practice Core structural tightening'
   - id: abc3022f-dc58-42cc-a24e-a2c30e3dd039
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
-    purpose: 'Production SDK ecosystem: adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
+    purpose: 'Production SDK ecosystem: integrated a round-trip from another Practice repo — Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
   - id: 58b36dbe-6d4b-4e70-a001-afbe55553614
     repo: castr
     date: 2026-03-09
@@ -104,6 +116,35 @@ practice.md:
       incoming from agent-collaboration
 
 practice-lineage.md:
+  - id: 3f6c2c1e-9b7d-4c0a-8a1e-5d2b7e4f9a61
+    repo: 'another Practice repo'
+    date: 2026-09-21
+    purpose: >-
+      Practice exchange, first inbound landing: PDR-141 and the
+      operator-profile schema taken from OCE at the head named in
+      the exchange register, with the host's enforcement validator bound to
+      the contract and the checkout-local profile tier retired.
+  - id: 7360db7b-0576-434d-a3ae-997ef1a1e786
+    repo: 'another Practice repo'
+    date: 2026-09-14
+    purpose: >-
+      Transplant closure: the eight ratified closure items of the
+      practice-completion node landed over 2026-09-13 to 14 in thirty-three
+      pull requests; the record is compiled in the transplant reports index
+      (what, how, why, how-faster). The OCE head read for the pending
+      two-way exchange is recorded in that node's delivery events, not here.
+  - id: 8dad8236-9bd3-451a-b807-d32677b5472c
+    repo: 'another Practice repo'
+    date: 2026-09-12
+    purpose: >-
+      Lineage transplant: the OCE Practice lineage (this provenance chain)
+      replaced the repo's own earlier chain that grew cold-start on 2026-04-03
+      and ran to PDR-030. The previous chain and trinity are retained in git
+      history at main (d0159a4); the 2026-09-13 loss-scan dispositioned every
+      archived file and the archive was deleted. The
+      three-zone fitness model the local validators depend on is already
+      carried by this file's Fitness Functions section, so no local section
+      was merged. Owner ruling 2026-09-12.
   - id: dbface3d-e4a8-4a6d-bb1b-5028c2e3b830
     repo: oak-open-curriculum-ecosystem
     date: 2026-06-21
@@ -129,10 +170,18 @@ practice-lineage.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-28
     purpose: 'Ecosystem-agnostic hydration: labelled ecosystem-specific content, added cold-start path, aligned consolidation with concurrent documentation principle'
+  - id: 7701751f-dd4b-4c45-84ee-197b7b8bac2b
+    repo: 'another Practice repo'
+    date: 2026-03-06
+    purpose: 'editorial voice, accessibility, single-developer workflow with learning loop'
+  - id: 22ed86c6-d790-4acc-a3f5-083b7fbfa44b
+    repo: 'another Practice repo'
+    date: 2026-03-09
+    purpose: 'value-traceability planning and Practice Core structural tightening'
   - id: c99ba058-42dc-466a-b59c-9204fabc817d
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
-    purpose: 'Production SDK ecosystem: adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
+    purpose: 'Production SDK ecosystem: integrated a round-trip from another Practice repo — Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
   - id: a44dc192-7652-4548-89e5-b34065b1cfe1
     repo: castr
     date: 2026-03-09
@@ -226,10 +275,22 @@ practice-bootstrap.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-28
     purpose: 'Ecosystem-agnostic hydration: added ecosystem survey preamble for agents hydrating into non-TypeScript repos'
+  - id: bf3f23b6-a235-4bee-a9e0-ab47b33613c5
+    repo: 'another Practice repo'
+    date: 2026-03-06
+    purpose: 'editorial voice, accessibility, single-developer workflow with learning loop'
+  - id: b8ce8aa9-92de-4852-8ba5-237e4d1e1f70
+    repo: 'another Practice repo'
+    date: 2026-03-08
+    purpose: 'Codex reviewer-sub-agent alignment and Practice Core consolidation'
+  - id: 6ada52a0-790c-4a2e-b160-68e0c5bf7060
+    repo: 'another Practice repo'
+    date: 2026-03-09
+    purpose: 'value-traceability planning and Practice Core structural tightening'
   - id: 6aaf6504-5794-4dec-b3fe-eaa1dec7d949
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
-    purpose: 'Production SDK ecosystem: adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
+    purpose: 'Production SDK ecosystem: integrated a round-trip from another Practice repo — Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
   - id: 003327cb-df96-4255-a6a6-de817bb8f5e1
     repo: castr
     date: 2026-03-09

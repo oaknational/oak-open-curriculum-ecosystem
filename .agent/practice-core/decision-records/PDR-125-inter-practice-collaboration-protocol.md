@@ -167,7 +167,7 @@ below serves one of those three.
    claims-open backstop correctly classified the guest blind to
    comms). Reads through another repo's tooling are permitted only
    behind schema validation that refuses loudly on mismatch. The
-   Practice is an ecosystem: never assume another Practice estate's
+   Practice is an ecosystem: never assume another Practice repo's
    conventions, numbering, or derivations transfer.
 
 5. **Identity display and the join key.** DERIVED identity names are
@@ -412,7 +412,7 @@ estate's `agent-tools` collaboration-state CLI as the home tooling
 for all writes, and the collaboration plane at
 `.agent/state/collaboration/`. The host phenotype ADR in
 the host's decision-record directory records the WHAT of these
-mechanics; the controlling plan owns the HOW. The peer estate's copy
-of this PDR carries its own number and phenotype note; the portable
+mechanics; the controlling plan owns the HOW. The copy in another
+Practice repo of this PDR carries its own number and phenotype note; the portable
 body is identical by construction and proven by cross-estate diff at
 each amendment.

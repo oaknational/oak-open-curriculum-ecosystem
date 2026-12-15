@@ -293,7 +293,7 @@ generality:
   adopter is the next contributor in this repo (PDR-019).
 - **Practice tier** — `.agent/practice-core/` (PDRs, the trinity, lineage).
   General principles about how work is done. Portable: it _may_ be shared with
-  other Practice estates across the ecosystem via [plasmid exchange](#plasmid-exchange),
+  other Practice repos across the ecosystem via [plasmid exchange](#plasmid-exchange),
   and is by construction more generally applicable than repo knowledge; its
   adopter is the next Practice-bearing repo that hydrates the Core (PDR-019).
 
@@ -303,7 +303,7 @@ repo tier — cross-linked, never flattened into one. This is why a portable
 governance decision is a PDR while its concrete repo realisation is a host
 decision record or a pattern instance (`related_pdr:`), and why one insight can
 legitimately span tiers (PDR-007, PDR-019). Mis-tiering cuts both ways: a general
-principle recorded only at the repo tier cannot propagate to other Practice estates (the
+principle recorded only at the repo tier cannot propagate to other Practice repos (the
 Practice is starved); a repo-specific detail recorded at the Practice tier does
 not travel (the Practice is polluted). Screen a graduation's generality first,
 then choose the home.
