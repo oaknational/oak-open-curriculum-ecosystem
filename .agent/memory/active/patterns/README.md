@@ -162,11 +162,6 @@ The `layer` field places the pattern in the Practice's layers, by the membership
 `family` when it binds to one tooling ecosystem's tools and conventions, `contextual` when it is
 true only of one host's product, layout or operations.
 
-A `proven_in` path that does not exist in this repository names a file in the sibling estate,
-where the pattern was first recorded: patterns arrive from either estate as the originating
-estate's text, and the proving path may name the other estate's code. The path is the record of
-where the shape was first seen; the shape is what applies here.
-
 ### Cross-Plane Span Tag (optional)
 
 `cross_plane: true` is an optional frontmatter field naming patterns whose substance genuinely spans multiple memory planes (`active/`, `operational/`, `executive/`). Added when a pattern's behaviour-change reaches beyond knowledge-loop (active) into continuity state (operational) or stable catalogues (executive). Defined by [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-030-plane-tag-vocabulary.md); routes through the graduation channel defined in [PDR-028 Executive-Memory Feedback Loop](../../../practice-core/decision-records/PDR-028-executive-memory-feedback-loop.md). Accumulation of `cross_plane: true` patterns in a rolling window is the Family-B Layer-2 seam-review signal per [PDR-029](../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md). Omit the field entirely when the pattern is single-plane — do not set `cross_plane: false`.

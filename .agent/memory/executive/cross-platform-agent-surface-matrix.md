@@ -56,11 +56,11 @@ still supplies every canonical rule to local and cloud Copilot. Per this file's
 preamble, this capability claim expires: re-check the current official
 documentation before relying on it.
 
-In OCE the `agent-platform-citizenship` strategic node (formerly
+The `agent-platform-citizenship` strategic node (formerly
 `first-class-copilot-cli-practice-citizenship`) and its serving delivery plans
 are authoritative for target and mechanism, with MCP-150, MCP-154, MCP-155 and
 MCP-156 as supplementary Linear projections for execution state and sensitive
-details; the sibling estate carries the target in this matrix alone.
+details.
 
 ## Adapter Families
 
@@ -86,8 +86,8 @@ the tool call (exit 2), while a not-built artefact fails open (exit 0) with a
 loud, logged warning so a fresh checkout is not bricked — well within the
 per-tool-call hook timeout. The same file registers a never-blocking
 `PreCompact` observer (`agent-tools`' `claude-pre-compact-observe-hook`, through
-the `.claude/hooks/_lib/log-hook-errors.sh` wrapper; the sibling estate runs it
-from the TypeScript source, OCE from the prebuilt `dist` artefact). It is an
+the `.claude/hooks/_lib/log-hook-errors.sh` wrapper, from the prebuilt `dist`
+artefact). It is an
 observer, not a guard: it has no key in the canonical policy, never blocks a
 compaction, and appends what the harness sends at each compaction to a
 machine-local, owner-only log,

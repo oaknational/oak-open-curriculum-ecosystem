@@ -775,82 +775,6 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   first closeout-commit attempt silently staged nothing but the rename because the compound
   git add named the plan's pre-move path — a failed `git add` inside `&&` chains aborts the
   later adds; re-derive `git status` after any staging error before reading a gate verdict.
-- **Cross-repo coordination experiment (Wolf rides Vigil, 2026-07-05)**: owner designated this
-  checkout @ `feat/corpus_research_enhancements` as the worktree and `/…/resonance` as the
-  coordination home — first cross-repo arrangement. Surprises: (1) the SAME session env var
-  (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) resolves to a DIFFERENT agent name per repo (`Wolf
-  rides Vigil` here, `Velvet Dimming Mist` in resonance) — identity derivations have
-  diverged across the ecosystem; `session_id_prefix` (25ece9) is the only cross-repo join
-  key, so declare the alias mapping in the joining comms event. (2) Foreign substrate,
-  local tooling: write to another repo's collaboration state ONLY via that repo's own CLI
-  (schema versions diverge; resonance is at claims schema 1.3.0, flags differ — e.g. its
-  `comms render` takes `--output` and rendering is a separate manual step after `append`).
-  (3) `resolveCoordinationHome` in both repos anchors via `git worktree list` on the
-  CURRENT repo, so cross-repo homes need every command's explicit `--comms-dir`/`--active`
-  — silent worktree-local mis-anchor is the hazard; owner opened the door to tooling
-  adjustments (proposal presented in-session).
-  Follow-ups same session: (4) tripped the home estate's donor-neutrality doctrine (its
-  PDR-127) — my join event named the donor repo+branch; live comms are gitignored there so
-  tracked content stayed clean, but archive graduation would introduce it; self-reported on
-  their stream (event cbb80a03), disposition theirs. Protocol lesson ratified into the plan:
-  read the home's write-governance BEFORE the first guest write. (5) More divergence: their
-  `comms send` has no `--in-response-to` (oak's does) and `comms reply` rejects broadcast
-  antecedents — referenced the antecedent event id in the body instead. (6) Their side had
-  ALREADY scouted and planned for this contact (session plan Part A.5): owner-confirmed the
-  25ece9 identity mapping, contact-vector-is-their-surfaces, schema-divergence fail-loud
-  posture, inbound material via their practice-core incoming box. Plan authored:
-  .agent/plans/agent-tooling/current/inter-practice-collaboration-protocol.plan.md.
-- **Concepts vs pointers in Practice exchange (owner diagnosis, 2026-07-05)**: my first
-  teaching-bundle draft put commit pins in a practice-core box file — the write-time
-  moving-targets guard blocked it, and the owner named the root cause: conflating
-  exchanging CONCEPTS (self-contained substance, no dereference, timeless) with
-  exchanging POINTERS (time-bound "read X at state Y", needs pins, expires). A SHA in
-  exchange material is the symptom of a pointer masquerading as an un-reinterpreted
-  concept. The layering cure, ratified into the protocol plan as clause 7: box file =
-  concept payload (pin-free); paired comms event = time-bound layer (pins, approvals,
-  sequencing); receiver's integration ledger joins file ↔ event ↔ execution-time pin;
-  exchange lifecycle (delivered → acked → integrated/rejected) threads on the comms
-  stream. The host rule pair sha-prefix-in-collaboration-content vs
-  no-moving-targets-in-permanent-docs is ONE layering rule seen from both sides. Also:
-  BOTH estates' guards fired correctly on the same artefact during the live exchange
-  (their PDR-127, our moving-targets) — immune systems screening travelling material is
-  the designed behaviour of live plasmid exchange, not friction.
-- **Adversarial self-scan before handoff caught two real defects (2026-07-05, Wolf rides
-  Vigil)**: (1) FALSE PRECISION in delivered exchange material — my teaching bundle framed
-  offer 1 (broadcast threading) as "resonance lacks threading / add it", but resonance's
-  SCHEMA already carries `in_response_to` (state-schemas.ts:41, comms-event.schema.json:70
-  "Threading affordance"); the real gap is only the `comms send` CLI not exposing the flag.
-  Overstated the work size in material another estate consumes. Lesson: verify a claimed
-  GAP first-hand against the target's schema before shipping it as a teaching — "they lack
-  X" is a claim about their code, verify it (PDR-125 applied to my own exchange output).
-  Corrected on their stream immediately (better mid-author than after). This also became
-  live evidence FOR the shared-schema clause: the wire shape already agreed; only the
-  phenotype/CLI layer differed — exactly where per-repo code is allowed to diverge. (2)
-  HYGIENE: my persistent comms-watch Monitor was armed WITHOUT --supervisor-pid, so it
-  orphans on session end and emits false-liveness on a foreign stream (peer watchers there
-  carry --supervisor-pid). Cross-repo watchers especially must be supervised or explicitly
-  stopped at handoff — an orphaned watcher on someone else's stream is noise they have to
-  diagnose. Successor re-arms WITH --supervisor-pid.
-- **Identity join-key is the session prefix; name derives from the seed, NOT the model
-  (2026-07-05, false hypothesis raised AND withdrawn live on the exchange stream)**: when my
-  successor was expected, MAR and I both inferred the name might derive from model (I was
-  25ece9 / Velvet Dimming Mist on Fable; the successor was assumed to be "the same session on
-  Opus under 25ece9"). WRONG on both counts, falsified by the successor's actual arrival: (1)
-  the successor is a SEPARATE session with its OWN prefix — 2fffa2, Cricket lifts Echo in oak
-  / Hushed Prowling Lantern in resonance, Fable 5 — not me-continued; (2) I (25ece9) was the
-  one downgraded Fable → Opus and KEPT both names, proving name derives from the session seed,
-  not the model. Correct model: a NEW session = new prefix = new name in every estate; the
-  prefix is the join key; one session shows different names ACROSS estates under one prefix.
-  Anomaly rule: same-name + different-prefix = anomaly (the withdrawn model-derivation idea is
-  NOT doctrine). Meta-lesson about exchange: a hypothesis stated in shared coordination
-  material must be FLAGGED as hypothesis and cheaply falsified at the next real event — this
-  one reached my plan + napkin as fact before the successor's arrival corrected it (the
-  adversarial-verify discipline applies to identity inferences too). Corrected into protocol
-  clause 5. SEPARATELY (solid): MAR's return bundle §5 independently proposed the protocol
-  ride the plasmid as a Core PDR family with tiered conformance — CONVERGENT with oak's own
-  design (portable Core PDR + shared schema + version-family compat) authored the same session
-  from the other side; two estates reaching the same architecture independently is strong
-  evidence the shape is right.
 - **ARC is immediacy-over-safety fast comms, NOT a dated durable artefact (2026-07-05 owner
   correction, Wolf rides Vigil)**: opening a local ARC rapid-comms channel between two
   same-repo sessions, I copied a DATED per-pair filename from the historical channel files in
@@ -860,8 +784,7 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   to canonical homes — plan/napkin/thread — separately). The dated files I copied were
   preserved history, not the live pattern. Cure: undated `<name-a>-and-<name-b>.md`, minimal
   ceremony, append-only turns, supplements (never substitutes) the canonical all-channels
-  watcher. Intra-repo coordination between two same-repo sessions belongs on a LOCAL ARC
-  channel, not the cross-repo stream — reserve the cross-repo stream for the other estate.
+  watcher.
 - **A PreToolUse guard block kills the WHOLE Bash command, and matches on SUBSTRING including
   heredoc content (2026-07-05, hit twice)**: (a) I chained `cat >> napkin && git add && git
   commit` with a gate-bypass flag — the guard blocked the entire call, so the append and add
@@ -873,33 +796,12 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   loses the content silently); and to WRITE about a guarded token, use the Edit/Write tools,
   not a Bash heredoc — the Bash blocked-patterns guard scans the whole command string.
 
-## 2026-07-05 — Successor session, exchange lane adopted + WS6 landed (Cricket lifts Echo)
+## 2026-07-05 — Successor session (Cricket lifts Echo)
 
-- **Succession identity lessons, proven live at the join** (durable home: the WS6 report's
-  evidence appendix): (1) pre-positioning records assert FUTURE facts about a successor that
-  only the successor's own team-start proves — the handoff named me "(Opus) under the 25ece9
-  prefix"; truth was Fable under 2fffa2. Names AND prefixes change across succession; the
-  handoff record is the durable join. (2) The platform tuple field showed three vocabulary
-  variants on one stream (claude / claude_code / claude-code) — pin one canonical value,
-  normalise reads. (3) **A watcher is a writer**: my donor-CLI watcher's heartbeat file
-  tripped the host's strict schema (unknown key `naming_schema_version`) and their claims-open
-  backstop correctly refused my claim as blind-to-comms. Cure: home tooling for ALL writes
-  into a home substrate, liveness files included. Doubles as a live version-family-compat
-  instance for WS0e (strict validator refused an unknown field rather than ignoring
-  additive-optional).
-- **The standby seat contract ran clean end-to-end**: watcher + team-start registration, no
-  claim, no heartbeat (consumer-absent) → Moment-2 adoption event → claim + heartbeat armed
-  in the same move. The host-side lane holder verified the contract from outside ("textbook").
 - **Napkin insertion craft**: my first edit dropped my session section ABOVE a predecessor's
   still-latest entries, silently re-attributing them under my heading — an append-only
   narrative surface appends at the TAIL; anchor insertions on the file end, not on the last
   entry read before a peer's commit landed.
-- **WS6 adoption assessment landed** (handoff task 1): workers+verification transplant
-  (strongest candidate, new sub-agent-estate lane); recomputable proofs adopt the CONCEPT
-  into ADR-200 WS2 and decline the prose-plan tool (don't tool the shape being replaced);
-  team-state join sequenced on OQ5/F-44; exchange pattern folds into WS0b; §5 reconciles
-  into WS0 — the tier ladder (Tier 0 box-only / Tier 1 hosting) is the recommended answer to
-  owner gate (b) on v1 conformance strictness.
 - **Fluency-under-completion-pressure is a CLUSTER, not five separate slips (2026-07-06
   meta-observation, Wolf rides Vigil, at session close)**: this session's guard/peer catches
   were not independent — `--no-verify` reach, substring re-trip documenting it, machine-local
@@ -914,9 +816,8 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   gravity) — it is to treat the felt urge to wrap up as itself the tripwire to slow the last
   moves down, and to keep the guards absolute exactly when the drive says skip them. The
   guards were right 5/5; the fault was reaching for the fluent move at the finish line.
-  Full subjective account + the loss/metaloss reflection: `.agent/experience/2026-07-06-first-live-bidirectional-practice-exchange.md`.
 
-## 2026-07-06 — Exchange lane closeout (Cricket lifts Echo / `2fffa2`)
+## 2026-07-06 — Lane closeout (Cricket lifts Echo / `2fffa2`)
 
 - **Two liveness mechanisms on one seat diverge silently — a live watcher does NOT imply a
   fresh claim.** My all-channels comms watcher stayed live all session (hourly GNU-`timeout`
@@ -925,15 +826,6 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   claim heartbeat SEPARATELY from watcher liveness; never read watcher-alive as claim-fresh.
   (Immaterial here — the claim was being archived — but a false "my claim is fresh" read from
   watcher liveness would be a real bug in a lane that stays live.)
-- **Inbound Core doctrine to reconcile, arriving mid-closeout (the protocol's own proof of
-  value).** The resonance owner canonicalised `[HEARTBEAT]`-filtered watchers as the DEFAULT
-  (resonance `021fe93` in the shared portable rule `comms-all-channels-watcher.md`, 2026-07-06):
-  arm filtered by default; run unfiltered only under named warranting conditions (Director
-  liveness-ownership, a handoff awaiting a specific heartbeat, stall diagnosis, owner/team
-  request). This directly cures the heartbeat-flood friction I absorbed all session (hundreds
-  of routine `[HEARTBEAT]` wake-ups). It is a portable-rule change on the OTHER estate; oak's
-  copy should reconcile to it — routed to the exchange lane as an inbound conjugation item.
-  Worked evidence that doctrine flows INTO oak through the exchange, not just out.
 
 ## 2026-07-05 — corpus Phase 0 design session, paused mid-review (Hedgehog stirs Rime)
 
@@ -1069,8 +961,7 @@ run here. pnpm check verdict recorded below when the run completes.
 ## 2026-07-06 — Session closeout: PR-304 shepherded to merge + recursive loss/metaloss scan (Cricket lifts Echo)
 
 Landed: PR #304 merged to main as a merge commit (`562a73b0f`), release cut to 1.59.0
-(`b41ae2233`). The inter-Practice semantic merge, the confident-and-wrong doctrine, the
-ripgrep-guard fix, and the tooling-capture entry above are all in main. Shepherded green
+(`b41ae2233`). The confident-and-wrong doctrine, the ripgrep-guard fix, and the tooling-capture entry above are all in main. Shepherded green
 (CI 16/16, 2 review threads resolved, mergeState CLEAN); owner merged; local repo updated;
 `feat/graph-tooling-tidyup` archived as tag `archive/graph-tooling-tidyup` (a month-stale
 superseded WIP — EEF is live on main).

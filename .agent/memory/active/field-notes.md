@@ -86,34 +86,15 @@ continuity index (pull request 1112).
   considered, they do not have agency." Read first-hand afterwards, the claim held and the
   check was kept. The plan's closing step had the same origin: the seat wrote it to answer a
   Copilot finding on pull request 1116.
-- **The seat planned work from a rule the owner calls outdated** (the same node). It read
-  `cross-estate-work-must-reduce-divergence` as current, put a pull request in a second
-  repository to the owner as a scope change, counted differing files between two checkouts,
-  and reported the copy as owed. The owner: "There is no "sibling estate", that is utterly
-  outdated guidance". A plan ratified on 2026-11-21 already held his answer that passages
-  about the sibling estate are removed from the rules and skills. The seat had not read that
-  plan, and did not ask whether the rule still held. It found the plan only afterwards, from
-  a ledger row that named the sibling estate.
-- **The seat removed a rule it had read 25 lines of** (the same rule, the same day). On the
-  owner's sentence it deleted the 147-line file and committed. The advisor review asked for
-  a whole read before the push. The read found lessons about porting code between
-  repositories that no other tracked file held, so the seat put the rule back in the same
-  branch and listed what its removal needs under the plan that owns such removals.
+- **The seat removed a rule it had read 25 lines of** (the same node). On the owner's
+  sentence it deleted the 147-line file and committed. The advisor review asked for a whole
+  read before the push. The read found lessons that no other tracked file held, so the seat
+  put the rule back in the same branch and listed what its removal needs under the plan that
+  owns such removals.
 - **The seat reported remaining work in its own machinery's terms** ("the shared-path
   measure taken again, three ledger rows, and the node archived"). The owner: "I don't know
   what any of that means, I do know it sounds like ceremony and machinery rather than real
   value". Said plainly, one of the three had a use: moving a finished plan to the archive.
-
-## 2026-12-01 — Leopard seeks Whisper (89d5c1): the cross-estate rule
-
-- **The seat left a superseded rule standing and wrote a private note against it** (the
-  rule `cross-estate-work-must-reduce-divergence`). Having put the rule back on 2026-11-30,
-  it saved a per-user memory entry that called the rule outdated, and reported the pair to
-  the owner as the close. He called that "conflicting instructions in place of a clean
-  removal"; his whole sentence is in the thread record
-  `continuity-memory-and-knowledge-flow`, section State. The seat had told him what the rule
-  held and that removing it was one commit, and had then kept it. The rule was removed that
-  day, and the memory entry was retired.
 
 ## 2026-12-03 — Jackal seeks Dreamscape (3c800c): folding Parallax into one skill
 
@@ -316,7 +297,7 @@ the session's earlier items are comms events 7cea03c8 and e5567d38.
   evals; its first suite came from that.
 - **Three reviewers found what the builder and I did not:** record text printed in the
   "names that are not skills now" list; a live skill with a missing canonical going silent
-  once every folder holds `logs/`; a sibling checkout harvested as this repository.
+  once every folder holds `logs/`.
 
 ### Skill use
 

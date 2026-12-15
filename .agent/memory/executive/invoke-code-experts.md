@@ -725,9 +725,7 @@ standing requirement, 2026-06-10):
 
 ## This host's reviewers and triggers
 
-The reviewers and triggers this host adds to the general layer above, for this
-host (OCE). The sibling estate's copy of this file carries its own section
-here; everything above it is the same text in both. The triggers were carried
+The reviewers and triggers OCE adds to the general layer above. The triggers were carried
 by one `invoke-*` rule per reviewer until the rules collapsed into the one
 reviewer-invocation rule; this section is their home.
 

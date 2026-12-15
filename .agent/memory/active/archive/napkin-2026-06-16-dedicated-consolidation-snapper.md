@@ -431,13 +431,12 @@ persists; resume against THIS baton.**
   are **instance** (one checkout's ephemeral coordination state; untracked), **repo**
   (shared by every clone of THIS repo — ADRs, repo patterns, plans, governance docs;
   repo-specific applications) and **Practice** (`.agent/practice-core/` — PDRs + trinity +
-  lineage; general principles; portable, *may* be shared with sibling ecosystem repos via
-  the Practice). Generality gradient: instance < repo < Practice. Placement rule: **a
+  lineage; general principles). Generality gradient: instance < repo < Practice. Placement rule: **a
   general principle is recorded at the Practice tier; its application-with-details is
   recorded at the repo tier**, cross-linked — the PDR-vs-ADR / PDR-vs-pattern split +
   `related_pdr` is this rule's existing mechanism; the owner named the unifying model.
-  Mis-tiering harms both ways: a general principle homed only at repo tier cannot
-  propagate to sibling repos (Practice starved); a repo-specific detail homed at Practice
+  Mis-tiering harms both ways: a general principle homed only at repo tier is missing
+  from the Practice (Practice starved); a repo-specific detail homed at Practice
   tier does not travel (Practice polluted).
 - **Caught a live mis-tiering of the atomic-propagation insight (E12) in-flight.** I was
   about to author it as a repo-local pattern; under the owner's lens it is a general

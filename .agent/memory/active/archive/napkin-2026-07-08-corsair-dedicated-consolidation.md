@@ -18,8 +18,7 @@ step AFTER processing — never a fitness-relief move or a queue (owner correcti
 ## Napkin rotated (2026-07-06 dedicated consolidation, Zenith wakes Perigee)
 
 Rotated at the dedicated pass after full processing. The processed window (2026-06-29 →
-2026-07-06: the curriculum-hub program's rotating cast, the cross-repo Practice exchange arc,
-the corpus Phase-0 sessions, PR-304/305/306/308/310/312/295 shepherding, the Sonar 5B and
+2026-07-06: the curriculum-hub program's rotating cast, the corpus Phase-0 sessions, PR-304/305/306/308/310/312/295 shepherding, the Sonar 5B and
 doctrine-PR sessions, and the Nettle + Hyena closeouts) is preserved verbatim in
 `archive/napkin-2026-07-06-zenith-dedicated-consolidation.md` (byte-identical, proven by cmp).
 Every behaviour-changing entry was dispositioned before the archive-move: the
@@ -67,12 +66,6 @@ New session observations append below.
   destruction (correct call: no owner direction named it). Phase=abandoned + expired = harmless;
   clear it at the next owner-authorised collaboration-state write. Evidence for its
   completedness: Zodiac's closeout 16:38/16:57Z + merged PRs #310/#312.
-- **Cross-estate host-load serialization worked (novel coordination shape, single instance):**
-  three heavy gate chains (two oak sessions + a resonance-estate merge, invisible to each
-  other's streams) converged on one host at 1-min load ~19; the exchange seat (Kiln) relayed a
-  one-heavy-chain-at-a-time sequencing between the estates' streams ("announce chain-start on
-  your home stream; hold while 1-min load >12 at start"). candidate: pattern/PDR if a second
-  instance recurs — the relay-seat-as-load-coordinator is the interesting part.
 - **Quorum operating economics (sizing knowledge for future dedicated passes):** a PDR-101
   four-seat quorum over a ~20-file doctrine batch ran ~70–120K tokens/seat, ~5–7 min
   wall-clock in parallel, and each batch produced 1–4 genuinely batch-altering findings —
@@ -144,30 +137,10 @@ New session observations append below.
   tokens/reviewer; the tranche-1 three-layer chain (code+test+security) produced 17+5 real
   findings incl. two S1-blockers and a security class the builders missed — every layer paid.
   Adversarial review of freshly-built detector tooling is not optional overhead; it is where
-  most of the truth arrived (matches the donor estate's measured result).
+  most of the truth arrived.
 - **Watcher hourly backstop cadence**: the canonical `timeout 3600` guard kills the watcher
   every hour (exit 124, SIGTERM relay) — designed; the response is re-arm on the same
   seen-file + one inbox-shaped gap sweep. Five arms this session, zero missed events.
-
-## 2026-07-07 — Kiln tracks Basalt (2a5066, visiting resonance seat): WS0-landing records + conformance-twin captures
-
-- **Cross-estate authoring pattern proven again (WS0c/WS0e twins)**: seed the
-  foreign copy from the local landed artefact, transform ONLY the
-  estate-local blocks (here: the Result import to `@oaknational/result` and
-  quote style via this estate's own prettier), prove with the cross-estate
-  diff — the wire contract itself travels byte-identical.
-- **A twin's first live run is a detector test**: the WS0c conformance twin
-  reported tier-0 on its first run here because the usage-spec anchor
-  assumed double-quoted CLI help and this estate single-quotes — a REAL
-  phenotype divergence caught by the detector doing its job. Cure:
-  quote-agnostic anchor, applied to both estates' copies in the same window.
-  The class: porting a detector ports its authoring estate's lexical
-  assumptions; the first live run on the receiving estate is the cheapest
-  place to catch them.
-- **From the WS0 landing (2026-07-06, recorded late per the queued handoff
-  item)**: this estate's reference-direction gate fired twice on
-  doctrine-to-plan citations during the protocol landing — true positives
-  both; cure shape: doctrine cites doctrine, plans cite both.
 
 ## 2026-07-07 — Stoat rides Gloaming (432a41), post-compaction window: session observations
 
@@ -556,17 +529,12 @@ New session observations append below.
 ## 2026-07-08 — Pelican calls Spray (55b041, R0 standby successor): session observations
 
 - **Owner directive (2026-07-08, capture surface = this entry + OCE comms event d84ebf3a):
-  `comms inbox --since <iso>` is a PRIORITY for both estates (OCE + Resonance).** Worked
+  `comms inbox --since <iso>` is a PRIORITY.** Worked
   instance the same hour: the watcher rule mandates a post-arm sweep "covering the window from
   BEFORE session open" via an inbox-shaped read, but `comms inbox` rejects `--since` (exit 2) —
   the compliant fallbacks are a full-history replay or a raw jq time-filter (the hand-rolled
-  class the rule itself warns against). Relay delivered into the Resonance coordination home
-  (07:17:59Z, to Dusky Masking Mirror baeeec). OCE candidate home: the agent-tools
+  class the rule itself warns against). OCE candidate home: the agent-tools
   CLI-ergonomics lane. candidate: route at the lane's next touch.
-- **Cross-estate identity face, worked instance**: posting via Resonance's own
-  `collaboration-state` CLI derived my resonance-side name (Lacustrine Drifting Hull) from the
-  SAME session seed (55b041) — per-estate wordlists, one seed, two display names; sign both
-  identities in the body when relaying cross-estate.
 - **"Duplicates merged" is a claim that can itself perform a lossy merge — and BOTH R0c review
   seats caught it independently (convergent critical, the strong-signal form).** I consolidated
   the owner-gate register, wrote "merges the F3 §6 / F5 §3.6 OG-2 duplicates", and had (a)

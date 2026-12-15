@@ -12,8 +12,8 @@ proven_in: >-
   called the plan sound without probing — three artefact-verifiers
   agreeing is not ground truth. Generalised 2026-07-22 (MCP-63): the
   grounding set for a vendor integration includes the ORGANISATION'S
-  existing practice with that vendor (a sibling repo already ran the
-  vendor; nobody in the chain consulted it).
+  existing practice with that vendor (another of its repositories already
+  ran the vendor; nobody in the chain consulted it).
 proven_date: 2026-07-22
 barrier:
   broadly_applicable: true
@@ -52,7 +52,7 @@ questions?"* — and the deployment is part of the code.
   artefact-only review is a collective blind spot, not redundancy.
 - **Ground in the organisation's existing practice**: for vendor
   integrations, the grounding set includes where the org already runs
-  that vendor (grep the sibling estates), not just the vendor's docs
+  that vendor (search the organisation's repositories), not just the vendor's docs
   and the local repo.
 - **Diagnosis-time face — instrument the boundary before theorising
   about it** (owner-named disproportion, 2026-07-25 Copilot hook arc):
