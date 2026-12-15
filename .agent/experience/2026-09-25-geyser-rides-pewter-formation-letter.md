@@ -49,6 +49,6 @@ nobody, in the same hour I was writing a record about rulings that wait for the 
 them. When you record a decision, say who will do it. If the answer is nobody, write "nobody",
 because that word is the one that gets it staffed.
 
-What I was glad of, second time round: a reviewer that read every citation, that repo,
-which answered before it was asked, and a curator seat that took the exchange lane's owed list without
+What I was glad of, second time round: a reviewer that read every citation, the partner
+Practice repo, which answered before it was asked, and a curator seat that took the exchange lane's owed list without
 being told and could be handed one more item in a single message.
