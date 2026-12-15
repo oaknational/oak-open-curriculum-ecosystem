@@ -305,7 +305,7 @@ where:
   constitutional commitment;
 - \(c\) is the carrier: file, graph, index, skill, code path, person, archive, or external system;
 - \(l\) is the level: event, document, concept, workflow, repository, Practice instance, or
-  inter-Practice network;
+  network of Practice-bearing repositories;
 - \(b\) is the system boundary over which loss of influence is claimed;
 - \(m\) is the operation: restrict, supersede, reconcile, expire, archive, erase, recompute, or
   relearn;
@@ -590,7 +590,7 @@ phenomenon: the knowledge graph can expose source relationships, but no structur
 the prose preserved the right distinctions, and no tier label proves that a summary carried its
 sources' uncertainty. That remains a semantic review and an evaluation problem.
 
-### 6. Inter-Practice exchange lacks an explicit anti-resurrection test
+### 6. Practice exchange between repositories lacks an explicit anti-resurrection test
 
 The Practice Box integration flow checks provenance, reads changes, compares concepts, applies the
 local structural-change bar, seeks approval, records the learning, audits cohesion, and clears
@@ -1684,8 +1684,8 @@ review and current-source verification; descriptive provenance alone does not au
 
 ### 5. Open replicas impose a hard limit
 
-A public git repository has unknown clones, forks, caches, excerpts, and readers. Inter-Practice
-peers are autonomous and can interpret a concept differently. The Practice can make a local or
+A public git repository has unknown clones, forks, caches, excerpts, and readers. Practice-bearing
+repositories are autonomous and can interpret a concept differently. The Practice can make a local or
 portable successor explicit; it usually cannot prove global causal stability or deletion. Honest
 residual-risk statements are better than an unverifiable “forgotten” flag.
 
@@ -1797,7 +1797,6 @@ learning framework.
 - [PDR-114 — Knowledge Surfaces Are Curated Suggestions, Not Control-Flow](../../practice-core/decision-records/PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md): retrieval informs judgement without automatically executing policy.
 - [PDR-119 — Agent Memory as an Event Graph with Renderers](../../practice-core/decision-records/PDR-119-agent-memory-as-an-event-graph-with-renderers.md): proposed architecture and its limited evidentiary status.
 - [PDR-122 — Agentic Judgement Pipelines](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md): consequence-sensitive, diverse-lens judgement for uncertain classification.
-- [PDR-125 — Inter-Practice Collaboration Protocol](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md): peer autonomy, transport versioning, provenance, and integration semantics.
 - [PDR-130 — Two-Speed Learning](../../practice-core/decision-records/PDR-130-two-speed-learning.md): predictions, falsifiers, dated reviews, and promote-or-kill discipline.
 - [Plan-node schema](../../plans/plan-node-schema.md): ratification lifecycle, successors, and expiring gates; not a universal execution lifecycle.
 - [Memory architecture](../../memory/README.md): active, operational, and executive memory by purpose and cadence.

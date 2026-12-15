@@ -44,7 +44,7 @@ while its own falsifier says *"if executing the refounding forces a change to AD
 Decision sections (not merely its §Sequence), D1 is wrong and a new ADR is required."*
 The Q3 boundary and the §5 no-loss design are Decision/Consequences text, and both are
 materially changed. An additive sequence note that quietly inverts an owner-ratified
-boundary is exactly the drift class `no-moving-targets`/I12 discipline exists to prevent —
+boundary is exactly the drift class `no-moving-targets` discipline exists to prevent —
 the record would say one thing while the estate does another.
 
 **Cure:** Present the ADR-200 change at G5 as a **Decision-level owner re-ratification**:
@@ -164,7 +164,7 @@ for one artefact set, and F6's choice nests run artefacts inside the frozen `in`
 **Failure scenario:** If ledgers/inventories land under the governing plan's directory
 (F6 §7), every stable-point commit writes files inside `.agent/plans/**` — every
 `refound-merge-recheck` run reports the protocol's own outputs as arrivals; the amendment
-queue is dominated by self-noise; and the freeze-rule's kit-4 self-exclusion (F1 §8
+queue is dominated by self-noise; and the freeze-rule's self-exclusion (F1 §8
 excludes `.agent/plans-refounding/**`, not the governing plan's directory) does not cover
 them. Independently: every newly authored lane plan under `.agent/plans/` is an arrival on
 an `in` surface — ~100–170 plans plus edits flow through the arrivals path with no
@@ -252,8 +252,8 @@ version applied. **Cure:** single-module versioned-rows shape; the audit CLI kee
    for lanes (LR-1..5) and proof kinds (registries) but the ledger's disposition column has
    no named closed-enum gate — only schema-by-convention. Cure: the tiling verifier (or a
    sibling check) rejects rows whose `disposition` is outside the OG-2 registry.
-3. **F3 quorum voters get a "frozen source excerpt" (cost table §8) while kit item 7 /
-   F3 §3.2 mandate untruncated decision-complete briefs for challengers.** If voter briefs
+3. **F3 quorum voters get a "frozen source excerpt" (cost table §8) while
+   F3 §3.2 mandates untruncated decision-complete briefs for challengers.** If voter briefs
    truncate long sources, the quorum judges on partial evidence. Cure: state the voter
    brief's completeness contract (full source or per-window voting), and price it.
 4. **F4's bottom-up lane derivation vs ADR-200's "streams are not derived bottom-up"
@@ -285,8 +285,8 @@ version applied. **Cure:** single-module versioned-rows shape; the audit CLI kee
   re-derivation-absorbs-if-timing-inverts handles the shared write surface. No
   contradiction, no duplicate machinery — with the F6 D5 falsifier standing as the tripwire.
 - **never-use-git-to-remove-work:** retirement is forward filesystem change against a
-  green ledger, with byte-identical frozen copies in-tree and one commit per tranche
-  (I9/I10); history recoverable by construction. Conformant.
+  green ledger, with byte-identical frozen copies in-tree and one commit per tranche;
+  history recoverable by construction. Conformant.
 - **knowledge-preservation-over-fitness:** no discard class, no fitness-gated conservation
   anywhere; F5 D5 explicitly refuses attested-count as a gate. Conformant (subject to C3's
   missing permanent-home route).

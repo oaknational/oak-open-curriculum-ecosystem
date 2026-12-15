@@ -1,8 +1,8 @@
-# Production and reunification preview: consistency report, 2026-11-16
+# Production and pull request 1023's preview: consistency report, 2026-11-16
 
 ## Review contract
 
-- **Purpose.** Show what the merge of the `reunify-oce-forks` branch (oaknational#1023) changes
+- **Purpose.** Show what the merge of oaknational#1023 changes
   for the people who use the MCP server: teachers working through an AI assistant, developers
   connecting to the server, and vendors assessing the connector or plugin for their store.
   Changes to engineering and developer experience are in scope only where they change what those
@@ -88,11 +88,11 @@ Changes for the better that the merge brings, as measured or observed on 2026-11
   | Lines of code analysed   | 376,589               | 429,524                          | 199,618                     |
 
   The first and third columns are from Oak's SonarCloud project
-  (`oaknational_oak-open-curriculum-ecosystem`). The middle column is the analysis of the same
-  commit as the default branch of the fork's own SonarCloud project; it is the like-for-like
-  comparison with `main`, because both analyse the whole project. The two projects sit in
-  different SonarCloud organisations, so their settings can differ; the analysis configuration in
-  the repository is the same file. A pull-request analysis judges new code only, so the third
+  (`oaknational_oak-open-curriculum-ecosystem`). The middle column is a whole-project analysis of
+  the same commit in a second SonarCloud project; it is the like-for-like comparison with
+  `main`, because both analyse the whole project. The two projects sit in different SonarCloud
+  organisations, so their settings can differ; the analysis configuration in the repository is
+  the same file. A pull-request analysis judges new code only, so the third
   column does not show that older issues are gone; the middle column does that.
 
   The quality gate fails on `main` on one condition (maintainability of new code). Whether
@@ -133,7 +133,7 @@ do not.
 | Side       | Address                                                                                    | Build                                                         |
 | ---------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
 | Production | `https://mcp.thenational.academy/mcp`                                                      | `main`, release 1.186.10 (`0d8543021`) — see the limit below |
-| Preview    | `https://poc-oak-open-curriculum-mcp-git-reunify-oce-forks.vercel.thenational.academy/mcp` | `reunify-oce-forks` at `e9abb2a83`                            |
+| Preview    | the Vercel preview deployment of pull request 1023's branch, `/mcp`                         | pull request 1023's branch at `e9abb2a83`                     |
 
 Both servers report themselves as `oak-curriculum-http` 0.1.0 on MCP protocol 2025-11-25.
 Neither exposes its commit, so the production build is taken from the latest release on `main`;

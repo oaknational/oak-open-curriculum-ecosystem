@@ -2463,14 +2463,6 @@
     "batch": "am",
     "results": [
       {
-        "memory": "prefix-is-a-cross-estate-wire-field.md",
-        "verdict": "present",
-        "evidence": "PDR-125-inter-practice-collaboration-protocol.md clause 6 (line ~264): 'change is a MAJOR bump and a new family — never a silent field-meaning change within a family', and the memory itself cites verification against PDR-125 clauses 5/6. The companion application (commit-queue-guard-compares-prefix-not-id) is already recorded as CURED in MEMORY.md (PR 674).",
-        "gap": "",
-        "suggested_home": "",
-        "graduation_value": "none"
-      },
-      {
         "memory": "prior-statements-are-not-invariants.md",
         "verdict": "partial",
         "evidence": "PDR-113-source-intent-from-the-principal-not-the-records.md covers the adjacent principle (elicit intent from the principal, treat records as a hypothesis not the source; records are a 'projection' of intent). No .agent/rules or PDR/ADR file was found carrying the memory's specific temporal-supersession framing.",

@@ -1,19 +1,18 @@
 # Design-panel working corpus — plan-estate refounding (2026-07-06)
 
-The verbatim outputs of the six-facet design panel + four-lens critic pass that produced
+The outputs of the six-facet design panel + four-lens critic pass that produced
 `plan-corpus-refounding.plan.md`,
 conserved from the session-local working directory so the R0 builder has the full script
 contracts, cost tables, worker-role specs, and rejected alternatives — not just the
 synthesis.
 
 **Authority order:** the [design record](../plan-estate-refounding-design-2026-07-06.md)
-is authoritative (it carries every critical finding's disposition and the cross-estate
-review absorption); these files are the un-reconciled panel inputs and contain the
+is authoritative (it carries every critical finding's disposition); these files are the un-reconciled panel inputs and contain the
 contradictions the critics caught (e.g. the phantom pre-partition, the divergent row
 estimates, the exempted challenge classes later corrected). Read them WITH the design
-record's §3/§3a disposition tables, never instead of them. `brief.md` is the panel's
-grounding brief as issued. These files are conserved verbatim and are never edited.
-Panel-caught contradictions are dispositioned in the design record's §3/§3a tables;
+record's §3 disposition table, never instead of them. `brief.md` is the panel's
+grounding brief. These files are not amended to absorb later decisions.
+Panel-caught contradictions are dispositioned in the design record's §3 table;
 build-time divergences discovered after the panel are recorded in the list below.
 
 **Known superseded points in F1 (named so a builder cannot mis-anchor):**
@@ -25,8 +24,7 @@ build-time divergences discovered after the panel are recorded in the list below
 2. **`refound-plant-orphan` scope** — F1 specifies residue-style plants only. The
    ratified contract is wider: the marker-free sweep-net paraphrase plant AND the sealed
    planted-loss challenge plants with hash-commit-then-reveal keys (plan P4 + r3/r4
-   acceptance; both arrived AFTER the panel — the lossless critique and the cross-estate
-   review's B1). The plan's R0a todo and the R0 session opener carry the full plant set;
+   acceptance; both arrived AFTER the panel). The plan's R0a todo and the R0 session opener carry the full plant set;
    build to those, not to F1 §plant-orphan alone.
 3. **Tiling block start rule** — F1 D5 and §11 describe an anchor-ONLY start, but F1 §9
    itself defines the line-1 file-preamble block that precedes the first anchor. The
@@ -59,5 +57,5 @@ build-time divergences discovered after the panel are recorded in the list below
    `run-state.v1.json`; build to the versioned basename, not the unversioned §5
    spelling.
 
-F1 itself is NEVER edited; every point above is recorded here, not patched into the
-conserved panel input.
+F1 itself is not amended for these points; every point above is recorded here, not patched
+into the conserved panel input.

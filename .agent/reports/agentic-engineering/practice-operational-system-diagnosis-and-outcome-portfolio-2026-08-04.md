@@ -41,7 +41,6 @@ The Practice already distinguishes:
 - authoritative sources from generated views;
 - claimed facts from observed signals and mechanical ground truth;
 - historical evidence from present operational eligibility;
-- local latest-schema substrates from explicitly versioned inter-Practice boundaries;
 - agent cognition from legitimate human authority.
 
 The remaining weakness is **operational discontinuity**. A plan, ticket, claim, session, branch,
@@ -81,7 +80,7 @@ This system defines meaning:
 - ADRs and host contracts;
 - canonical rules, skills, and role definitions;
 - schemas, identities, and closed vocabularies;
-- ratified plans and inter-Practice wire contracts.
+- ratified plans.
 
 It answers:
 
@@ -564,7 +563,6 @@ Preserve:
 - repository intent with schedule movement in its appropriate external surface;
 - immutable evidence and generated read models;
 - strict latest-only local substrate evolution;
-- versioned compatibility only at named inter-Practice boundaries;
 - provenance before movement or forgetting;
 - human direction, interruption, and accountability;
 - local agency and distributed collaboration;
@@ -613,7 +611,6 @@ expensive to inhabit.
 - [PDR-111: Agent Experience Is First-Class](../../practice-core/decision-records/PDR-111-agent-experience-is-first-class.md)
 - [PDR-118: Agent Work-State Model](../../practice-core/decision-records/PDR-118-agent-work-state-model.md)
 - [PDR-119: Agent Memory as an Event Graph with Renderers](../../practice-core/decision-records/PDR-119-agent-memory-as-an-event-graph-with-renderers.md)
-- [PDR-125: Inter-Practice Collaboration Protocol](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
 - [PDR-133: Liveness Classes and Platform Declaration](../../practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md)
 - [ADR-131: Self-Reinforcing Improvement Loop](../../../docs/architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)
 - [ADR-150: Continuity Surfaces, Session Handoff, and Surprise Pipeline](../../../docs/architecture/architectural-decisions/150-continuity-surfaces-session-handoff-and-surprise-pipeline.md)

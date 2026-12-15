@@ -40,7 +40,7 @@ Seeds, each an association and not a finding:
 1. The token finding and the open-limit defect looked shaped alike. Each check asked about the
    container (any token of the Clerk instance; any pull request in the repository) where the
    party was meant (a token for this server; a pull request by this clone's authors). The
-   morning's label ruling and the Sonar link pointing at the fork looked the same shape. Kept,
+   morning's label ruling looked the same shape. Kept,
    and carried into the exploration below.
 2. A bound that the bounded party can step over reminded me of advice: the package manager
    installing API 1.10 past a peer range, and a seat passing 30 past a limit. Kept as the
@@ -71,8 +71,6 @@ Discarded at the second look:
 - The tool, asked to open one pull request at a limit of one: "19 lane pull requests are open".
 - The security review: any valid OAuth token of the Clerk instance passes, whatever it was
   issued for. The owner: "The user has to be a real user on our Clerk project".
-- The checkout's Sonar link named the fork's organisation. Its preview server entry named a
-  branch of the reunification.
 - The seat's own record of the limit ruling counted the coordination draft. Asked, the owner
   excluded it.
 - A range of `^1.9.1` held the API at 1.9.1 only because the lockfile said so. A code comment
@@ -112,7 +110,7 @@ in one day from one seat are one seat's day. No rule is proposed.
 | Proposal | Warrant | What would show it wrong |
 | --- | --- | --- |
 | Correct the `pr-lifecycle` count step to count the clone's own authors | Read first-hand: the step lists every open pull request | The owner wants the step to stay a whole-repository count |
-| One bounded sweep (an hour) of `agent-tools` and the skills for operations and instructions that select "ours" by container | Four instances since 18 November: label, limit, Sonar link, the count step | The sweep finds none beyond those four |
+| One bounded sweep (an hour) of `agent-tools` and the skills for operations and instructions that select "ours" by container | Three instances since 18 November: label, limit, the count step | The sweep finds none beyond those three |
 | A question to the owner that concerns a personal identifier says where it will be stored | One instance: the owner answered that before the question asked | The owner says the context was plain |
 | No new rule for properties held by something that cannot refuse | Existing rules cover each instance seen | A fifth instance in a domain no rule covers |
 

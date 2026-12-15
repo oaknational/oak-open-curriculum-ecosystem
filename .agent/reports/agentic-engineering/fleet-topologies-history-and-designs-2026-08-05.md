@@ -14,7 +14,7 @@ input; it does not succeed by turning the proposals below into doctrine.
 
 The evidence comes from three places: a set of documents read first-hand for this report; a
 sweep of twelve overlapping reader probes over roughly 20,000 lines of estate history, which
-returned 102 topology sightings and 76 observations about how fleet knowledge is stored; and
+returned 100 topology sightings and 76 observations about how fleet knowledge is stored; and
 two fleet dispatch attempts from tonight, one of which also produced a separately useful failure
 outcome.
 Section 7 records exactly what was read and what was missed.
@@ -24,10 +24,10 @@ Section 7 records exactly what was read and what was missed.
 ## 1. What we have tried — the topology census
 
 The twelve probes deliberately overlapped, so the same run was often seen two or three times
-from different reading windows. Merging those sightings, **102 raw sightings collapse to 40
+from different reading windows. Merging those sightings, **100 raw sightings collapse to 38
 distinct arrangements.** One further arrangement (the cross-examination design fleet) was read
 first-hand for this report but fell outside every probe's window, and two more were attempted tonight,
-giving **43 arrangements in the census below**.
+giving **41 arrangements in the census below**.
 
 The merge is honest in one direction and conservative in the other: where two probes described
 the same run with different numbers, the entry keeps the source's number and the disagreement is
@@ -35,7 +35,7 @@ recorded in §1.7. Where a probe reported an *analysis* of a shape rather than a
 compound-versus-single-seat comparison), it is folded into the relevant row as evidence, not
 counted as a separate arrangement.
 
-"Sightings" below is how many of the 102 landed on that row — a rough measure of how prominent
+"Sightings" below is how many of the 100 landed on that row — a rough measure of how prominent
 the arrangement is in the estate's own written record, not of how often it ran.
 
 ### 1.1 Review and verification fleets
@@ -97,8 +97,6 @@ the arrangement is in the estate's own written record, not of how often it ran.
 | Compact → reground → fork | pipeline | 1 baseline fanned to N siblings | 1 | ~10 minutes of prep saved per forked seat. |
 | Director-led four-Opus-seat team, then three-seat peer mode | team roles | 1 Director + 3 executing seats; Director later dissolved | 1 | Coordination stayed "alive" for 90 minutes without merged delivery; peer mode began only after the team reduced to three. |
 | Substrate-external fleet member (Copilot) | team roles | 1 external seat + a proxying Director | 1 | Worked as a citizen; the tooling did not reach it. |
-| Cross-estate exchange | 2 estates | 1 session each side | 1 | Convergent designs from opposite sides. |
-| Relay seat as host-load coordinator | serialiser | 3 gate chains through 1 relay | 1 | Converged three heavy chains on one 8-core host. |
 
 ### 1.6 Designed, not yet run
 
@@ -648,7 +646,7 @@ necessary and, on this evidence, not sufficient.
 ### 7.2 The probe sweep
 
 Fifteen Sonnet probes with deliberately overlapping reading windows over roughly 20,000 lines of
-estate history. Twelve returned, producing 102 topology sightings and 76 encoding observations,
+estate history. Twelve returned, producing 100 topology sightings and 76 encoding observations,
 banked at `.agent/reports/agentic-engineering/fleet-topology-probe-results-2026-08-05.json`.
 
 Windows covered: the July napkin archives (07-06 ×2, 07-08, 07-14, 07-20 ×2, 07-23, 07-26, 07-30

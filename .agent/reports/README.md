@@ -50,11 +50,14 @@ matching one nesting depth missed two deeper directories and changed twelve rows
   what is already strong, eight items to settle before 0.1.0, improvements for the pilot, a
   comparison with the Agent Skills specification, and a first eval layer
 
-- [reunification-production-preview-consistency-2026-11-16.md](./reunification-production-preview-consistency-2026-11-16.md)
-  — consistency report for oaknational#1023: the MCP server in production against the
-  `reunify-oce-forks` preview on 2026-11-16 (surface, 62 tool calls, resources, host
-  compatibility, endpoints and headers), every difference with its cause, the limits of the
-  comparison, and the faults seen on production
+- [mcp-server-production-preview-consistency-2026-11-16.md](./mcp-server-production-preview-consistency-2026-11-16.md)
+  — consistency report for oaknational#1023: the MCP server in production against the pull
+  request's preview on 2026-11-16 (surface, 62 tool calls, resources, host compatibility,
+  endpoints and headers), every difference with its cause, the limits of the comparison, and
+  the faults seen on production
+- [mcp-app-landing-page-residue-2026-12-15.md](./mcp-app-landing-page-residue-2026-12-15.md)
+  — the five passages in the MCP app's docs, comments and ADR-217 that still describe the
+  removed landing page at `/`, each read at `2f043dcd9` with its file and line
 
 - [public-service-ai-tuition/pr-66-review-2026-09-06.md](./public-service-ai-tuition/pr-66-review-2026-09-06.md)
   — dated review of PR 66: faithful transfer, source authority, integration,
@@ -65,9 +68,8 @@ matching one nesting depth missed two deeper directories and changed twelve rows
   scanner controls, authority sourcing, a mapping of the published review's
   findings, and the owner's decisions with factors; every count names its command
 - [public-service-ai-tuition/oak-curriculum-infrastructure-delta-2026-09-08.md](./public-service-ai-tuition/oak-curriculum-infrastructure-delta-2026-09-08.md)
-  — report of the state on 2026-09-08: upstream OCE `1.178.6`, this line's
-  `1.178.5` boundary at that date and Curriculum API `0.11.1`, with semantic, reproducibility,
-  deployment and impact limits kept explicit
+  — report of the state on 2026-09-08: OCE release `1.178.6` and Curriculum API `0.11.1`,
+  with semantic, reproducibility, deployment and impact limits kept explicit
 - [user-value/user-value-specification-pr-relationships-2026-09-26.md](./user-value/user-value-specification-pr-relationships-2026-09-26.md)
   — dated analysis, written on the non-executing host that drafted the `user-value` skill, of
   how that skill, the specification-framework proposal and the pull request's changed
@@ -75,10 +77,6 @@ matching one nesting depth missed two deeper directories and changed twelve rows
   the successor took on; its CI and blob citations are of the head it reviewed, superseded
   at landing; revision 2 records the later owner ratification, expanded acceptance criteria
   and reconciled projection/intake state
-- [practice-exchange/goal-one-residue-census-2026-09-28.md](./practice-exchange/goal-one-residue-census-2026-09-28.md)
-  — the first act of goal one's close charter: one line per owed J row, the batch-six triage's
-  BRING items minus the landings, read first-hand at both estates on 2026-09-28; the residue
-  count is dated in its Recounts section.
 
 - `oak-ecosystem-progress-*` — the progress-report family: point-in-time
   syntheses of where the whole effort stands, for readers who ask "where is it

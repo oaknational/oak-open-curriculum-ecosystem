@@ -34,9 +34,9 @@ this record as the covering sweep.
 
 ## Findings
 
-481 signals (full set: [`data/signals.json`](data/signals.json)): 107
-knowledge-claim, 84 failure-mode, 83 owner-word, 83 coordination-fact, 80
-routing-decision, 28 dead-seat-residue, 16 behaviour-note. 295 named their own
+479 signals (full set: [`data/signals.json`](data/signals.json)): 106
+knowledge-claim, 84 failure-mode, 82 owner-word, 83 coordination-fact, 80
+routing-decision, 28 dead-seat-residue, 16 behaviour-note. 293 named their own
 durable home (spot-verified); 186 named none and were adjudicated one by one:
 
 - **Landed (genuinely under-homed, two clusters):** the shared-index

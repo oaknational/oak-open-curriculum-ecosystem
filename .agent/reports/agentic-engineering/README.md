@@ -86,22 +86,6 @@ argue; they do not decide anything.
   transcript; where the 68 hours went (two idle stretches hold most of them); what the record
   does and does not establish about why the local scan came late; a correction of the seat's
   earlier accounts; two observations, and the local scan's commands
-- [why-the-reunification-took-fifteen-days-and-repeated-two-written-lessons-2026-11-19.md](./why-the-reunification-took-fifteen-days-and-repeated-two-written-lessons-2026-11-19.md)
-  — a seat's retrospective on bringing the fork's default branch back into Oak's `main`
-  (2026-11-03 to 2026-11-18): where the fifteen days went, the causal stack (two lines under
-  opposite rulings; a class cured one issue at a time; two lessons whose homes were not read at
-  the act), the counterfactual inside the arc and three routed proposals; its two reading ledgers are
-  [the arc](./why-the-reunification-took-fifteen-days-2026-11-19-arc-ledger.md) and
-  [the last window](./why-the-reunification-took-fifteen-days-2026-11-19-window-ledger.md)
-
-### Cricket suite tallies
-
-- [cricket-suite-tally-2026-10-04-alignment-node.md](./cricket-suite-tally-2026-10-04-alignment-node.md)
-  — the full eight-leg suite on the delivery node `practice-alignment-by-class`
-  before its card: eight ON-TRACK, seven CONTRADICTED and one NARROWED on the
-  same two facts (six pull requests against the owner's two; the cost guide
-  read per landing), and the reshape they drove; the same bytes as the sibling
-  estate's copy
 
 ## Current Posture
 

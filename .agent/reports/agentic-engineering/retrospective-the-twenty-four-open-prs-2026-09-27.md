@@ -7,16 +7,16 @@ limit and the eight drain rows have landed. Drafted from 09:5xZ on 2026-09-27
 after suite 28's return; the record is dated to the fold moment that satisfies the trigger. Modes:
 metacognition (retrospective) and reason throughout; a bounded free-play pass at the end.
 
-Home: `.agent/reports/agentic-engineering/` on the lineage. Sources are named per line: the
+Home: `.agent/reports/agentic-engineering/` on the default branch. Sources are named per line: the
 GitHub PR list read by `gh pr list --state all --limit 300 --json number,createdAt` at 09:5xZ on
 2026-09-27 (55 rows created from 2026-09-25 to that instant; the count recomputed with the
 explicit limit at 15:5xZ on the 27th, 55 again; the default limit of 30 would have truncated it),
-the check-in blocks of the Director's napkin (check-ins 24 to 33), the lineage's comms stream, and
+the check-in blocks of the Director's napkin (check-ins 24 to 33), the comms stream, and
 the owner's words quoted verbatim in those records.
 
 ## 1. The question
 
-Why did the lineage's open pull requests reach twenty-four on the morning of 2026-09-26 with
+Why did the open pull requests reach twenty-four on the morning of 2026-09-26 with
 nothing merging for twelve hours, what it cost, when the arc could have gone right, and which
 proposals carry a warrant and a falsifier. The owner's word that framed it (2026-09-26, about
 10:09Z, verbatim): "work is safe when it is merged, the target number of open PRs is always zero.
@@ -24,14 +24,14 @@ proposals carry a warrant and a falsifier. The owner's word that framed it (2026
 
 ## 2. The timeline, from the forge and the records
 
-Counts are open non-coordination pull requests on the lineage unless a line says otherwise; every instant is the forge's `mergedAt` or `createdAt`,
+Counts are open non-coordination pull requests on the default branch unless a line says otherwise; every instant is the forge's `mergedAt` or `createdAt`,
 or the record it names.
 
 | merged (UTC) | by | files | PR | opened (UTC) |
 | --- | --- | --- | --- | --- |
-| 2026-09-25T22:07:22Z | app/el-graphael | 15 | 233 | 2026-09-25T18:33:25Z |
-| 2026-09-25T22:24:18Z | app/el-graphael | 3 | 242 | 2026-09-25T20:46:35Z |
-| 2026-09-26T10:32:37Z | app/el-graphael | 3 | 241 | 2026-09-25T20:39:35Z |
+| 2026-09-25T22:07:22Z | `<merge-bot>` | 15 | 233 | 2026-09-25T18:33:25Z |
+| 2026-09-25T22:24:18Z | `<merge-bot>` | 3 | 242 | 2026-09-25T20:46:35Z |
+| 2026-09-26T10:32:37Z | `<merge-bot>` | 3 | 241 | 2026-09-25T20:39:35Z |
 | 2026-09-26T10:35:07Z | the owner's account | 1 | 240 | 2026-09-25T20:12:53Z |
 | 2026-09-26T10:41:59Z | the owner's account | 1 | 211 | 2026-09-25T11:57:03Z |
 | 2026-09-26T10:42:36Z | the owner's account | 1 | 229 | 2026-09-25T18:01:35Z |
@@ -49,25 +49,25 @@ or the record it names.
 | 2026-09-26T11:14:18Z | the owner's account | 14 | 244 | 2026-09-25T22:11:21Z |
 | 2026-09-26T11:14:32Z | the owner's account | 20 | 238 | 2026-09-25T19:09:43Z |
 | 2026-09-26T11:14:53Z | the owner's account | 23 | 218 | 2026-09-25T15:49:01Z |
-| 2026-09-26T12:09:25Z | app/el-graphael | 16 | 223 | 2026-09-25T17:11:20Z |
-| 2026-09-26T12:35:57Z | app/el-graphael | 1 | 248 | 2026-09-26T11:03:46Z |
-| 2026-09-26T13:08:50Z | app/el-graphael | 12 | 224 | 2026-09-25T17:41:11Z |
-| 2026-09-26T15:11:50Z | app/el-graphael | 5 | 251 | 2026-09-26T12:45:02Z |
-| 2026-09-26T15:38:20Z | app/el-graphael | 1 | 255 | 2026-09-26T15:04:16Z |
-| 2026-09-26T15:57:38Z | app/el-graphael | 6 | 252 | 2026-09-26T12:55:00Z |
-| 2026-09-26T16:16:52Z | app/el-graphael | 11 | 221 | 2026-09-25T16:41:15Z |
-| 2026-09-26T16:38:41Z | app/el-graphael | 1 | 258 | 2026-09-26T15:29:51Z |
-| 2026-09-26T19:39:28Z | app/el-graphael | 4 | 257 | 2026-09-26T15:20:30Z |
-| 2026-09-26T19:56:13Z | app/el-graphael | 5 | 259 | 2026-09-26T16:31:14Z |
-| 2026-09-26T20:16:22Z | app/el-graphael | 13 | 249 | 2026-09-26T12:25:54Z |
-| 2026-09-26T20:37:36Z | app/el-graphael | 13 | 217 | 2026-09-25T15:47:52Z |
-| 2026-09-26T20:58:48Z | app/el-graphael | 16 | 253 | 2026-09-26T14:57:16Z |
-| 2026-09-26T21:23:06Z | app/el-graphael | 20 | 246 | 2026-09-26T09:50:16Z |
-| 2026-09-26T21:45:08Z | app/el-graphael | 30 | 256 | 2026-09-26T15:11:04Z |
-| 2026-09-27T09:06:12Z | app/el-graphael | 45 | 245 | 2026-09-25T22:23:24Z |
+| 2026-09-26T12:09:25Z | `<merge-bot>` | 16 | 223 | 2026-09-25T17:11:20Z |
+| 2026-09-26T12:35:57Z | `<merge-bot>` | 1 | 248 | 2026-09-26T11:03:46Z |
+| 2026-09-26T13:08:50Z | `<merge-bot>` | 12 | 224 | 2026-09-25T17:41:11Z |
+| 2026-09-26T15:11:50Z | `<merge-bot>` | 5 | 251 | 2026-09-26T12:45:02Z |
+| 2026-09-26T15:38:20Z | `<merge-bot>` | 1 | 255 | 2026-09-26T15:04:16Z |
+| 2026-09-26T15:57:38Z | `<merge-bot>` | 6 | 252 | 2026-09-26T12:55:00Z |
+| 2026-09-26T16:16:52Z | `<merge-bot>` | 11 | 221 | 2026-09-25T16:41:15Z |
+| 2026-09-26T16:38:41Z | `<merge-bot>` | 1 | 258 | 2026-09-26T15:29:51Z |
+| 2026-09-26T19:39:28Z | `<merge-bot>` | 4 | 257 | 2026-09-26T15:20:30Z |
+| 2026-09-26T19:56:13Z | `<merge-bot>` | 5 | 259 | 2026-09-26T16:31:14Z |
+| 2026-09-26T20:16:22Z | `<merge-bot>` | 13 | 249 | 2026-09-26T12:25:54Z |
+| 2026-09-26T20:37:36Z | `<merge-bot>` | 13 | 217 | 2026-09-25T15:47:52Z |
+| 2026-09-26T20:58:48Z | `<merge-bot>` | 16 | 253 | 2026-09-26T14:57:16Z |
+| 2026-09-26T21:23:06Z | `<merge-bot>` | 20 | 246 | 2026-09-26T09:50:16Z |
+| 2026-09-26T21:45:08Z | `<merge-bot>` | 30 | 256 | 2026-09-26T15:11:04Z |
+| 2026-09-27T09:06:12Z | `<merge-bot>` | 45 | 245 | 2026-09-25T22:23:24Z |
 
-The table above: every lineage landing from 22:00Z on 2026-09-25 to the drain's last row, with
-the merging hand (`app/el-graphael` is the estate's merge bot, the seats' door; `<owner>` is
+The table above: every landing from 22:00Z on 2026-09-25 to the drain's last row, with
+the merging hand (`<merge-bot>` is the estate's merge bot, the seats' door; `<owner>` is
 the owner by hand). Read against it:
 
 - 2026-09-25, 00:22Z to 22:24Z: twenty-one landings through the door (the merged list read from gh
@@ -166,7 +166,7 @@ rule and is being worded by PR 260 with its reservation-first serialiser, which 
 work without the Director: Siren reserved, found Swallow's earlier reservation, asked; Swallow
 withdrew. The cost model gained its fixed term. The fold cadence went to twice a
 day and the DUE check carried a fold across a missed moment. The bot merge path (merge-bot merge,
-both legs, the verdicted sha) landed thirty-seven PRs on the lineage over the 25th and 26th
+both legs, the verdicted sha) landed thirty-seven PRs on the default branch over the 25th and 26th
 (twenty-one and sixteen by the merged list read from gh at 15:3xZ on the 27th, the two
 coordination folds 187 and 223 among them; the owner's hand landed seventeen more) without a
 squash or an unverdicted merge. And the estate now has words for the mechanism: an unbounded
@@ -204,7 +204,7 @@ as the amplifiers.
    bullet). Warrant: 245 sat door-ready from 21:54Z on the 26th to 09:05Z on the 27th with an
    awake seat pinging at 22:5xZ; the holder's monitor kept its heartbeat going every four minutes
    all night (168 heartbeats from 21:53Z to 09:04Z, the longest gap four minutes, read from the
-   lineage stream at 15:5xZ on the 27th) while its wake on the leg wait was lost, so the rule's
+   comms stream at 15:5xZ on the 27th) while its wake on the leg wait was lost, so the rule's
    release predicate (heartbeat and state lines both silent for twenty minutes before an
    unanswered ping frees the slot) never fired and the slot was never freed; the rule also named
    no taker, and the awake seat waited ("unsure whether I was waiting correctly or just waiting",
@@ -267,7 +267,7 @@ waiting at the limit is not inert, it accrues threads. Proposal 2's probe is the
 ## 8. Landing status
 
 Drafted in the scratchpad from 09:5xZ on 2026-09-27 (no worktree, no commit, the count at the
-limit). Opens as its own PR on the lineage at the first WIP slot freed after the 12:00Z fold
+limit). Opens as its own PR on the default branch at the first WIP slot freed after the 12:00Z fold
 moment when no live seat has a ready item (the Director's ruling of suite 31, replacing the
 earlier "behind every seat's waiting item", which was the Director's own consequence line).
 Proposals 1 and 2 ride PR 260;
@@ -278,7 +278,7 @@ free slots; 7 goes to the slow-lane register with its review date.
 
 Facts read first-hand after the draft's cut, for the final text:
 
-- The 12:00Z fold moment: the lineage's coordination PR 262 merged at 12:06:40Z as d6c9e582e
+- The 12:00Z fold moment: the coordination PR 262 merged at 12:06:40Z as d6c9e582e
   (one round; one Codex P2 Rejected on a first-hand test of `GIT_CONFIG` against `core.hooksPath`,
   no settlement push). The successor cut from one resolved sha (coordination/2026-09-27-d6c9e5,
   draft PR 264).
@@ -310,7 +310,7 @@ Facts read first-hand after the draft's cut, for the final text:
 A finding from PR 265's round five (Codex, a root thread on the comparison window at line 156),
 dispositioned by a signed line on 76195aa19 (16:20:12Z), "Rejected, below the bar", with the
 rationale routed to the record's next addendum; the PR merged 16:24:59Z as 9b622d827. The Director's
-suite 37 re-read (16:45:09Z, the lineage stream) applied the reader-harm test and kept it below the
+suite 37 re-read (16:45:09Z, the comms stream) applied the reader-harm test and kept it below the
 bar.
 
 The counterfactual's comparison window pairs the 25th's door-day landings with the evening's

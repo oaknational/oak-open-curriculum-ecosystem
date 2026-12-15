@@ -57,7 +57,7 @@
 
 Four families. Merges applied: `ceremony:planning` → `ceremony:plan-authoring`; `surface:design-value` + `surface:design-tokens` → `surface:design`; `session:team-open` + `session:team-active` → `session:team`; `ceremony:commit-bundling` → `ceremony:commit`; `content:collaboration-authoring` → `surface:collaboration-state`; `session:subagent` retired (its only member is now CORE).
 
-**`surface:*` — a path, file class, or data surface a loader can match (17 instances)**
+**`surface:*` — a path, file class, or data surface a loader can match (18 instances)**
 
 | Instance | Member rules |
 |---|---|
@@ -66,7 +66,6 @@ Four families. Merges applied: `ceremony:planning` → `ceremony:plan-authoring`
 | `surface:clerk-auth` | invoke-clerk-expert |
 | `surface:codegen` | generator-first-mindset |
 | `surface:collaboration-state` | sha-prefix-in-collaboration-content |
-| `surface:cross-repo` | cross-repo-sessions-run-the-join-ceremony |
 | `surface:dependency-management` | lockfile-rebuild-survivability |
 | `surface:design` | design-values-come-from-the-system, invoke-design-system-expert |
 | `surface:directive-files` | directive-file-context-budget |
@@ -138,114 +137,113 @@ Four families. Merges applied: `ceremony:planning` → `ceremony:plan-authoring`
 | 13 | consolidate-at-second-consumer | CORE | — |
 | 14 | continuity-surface-commits-as-orphans | SITUATIONAL ⚑ | `ceremony:commit` (widened from session-handoff) |
 | 15 | coordination-branch-24h-lifetime | SITUATIONAL | `ceremony:branch-cut` |
-| 16 | cross-repo-sessions-run-the-join-ceremony | SITUATIONAL | `surface:cross-repo` |
-| 17 | design-from-impact-not-the-cowpath | CORE | — |
-| 18 | design-values-come-from-the-system | SITUATIONAL | `surface:design` |
-| 19 | design-work-for-small-prs | CORE ⚑ | challenged up from `ceremony:planning` |
-| 20 | directed-routing-requires-absorption-ack | SITUATIONAL | `session:team` |
-| 21 | directive-file-context-budget | SITUATIONAL ⚑ | `surface:directive-files` ∪ `ceremony:consolidation` |
-| 22 | documentation-hygiene | CORE | — |
-| 23 | dont-break-build-without-fix-plan | CORE | — |
-| 24 | eef-corpus-grounding | SITUATIONAL | `surface:eef-corpus` |
-| 25 | executive-memory-drift-capture | CORE ⚑ | challenged up |
-| 26 | exit-codes-in-band-never-piped | CORE | — |
-| 27 | follow-agent-collaboration-practice | CORE | — |
-| 28 | follow-collaboration-practice | CORE | — |
-| 29 | follow-the-practice | CORE | — |
-| 30 | generator-first-mindset | SITUATIONAL | `surface:codegen` (graduation into `schema-first-execution.md` is a viable alternative) |
-| 31 | handoff-messages-self-contained | CORE | — |
-| 32 | hook-policy-substring-discipline | CORE | — |
-| 33 | identify-as-agent-under-shared-credentials | CORE ⚑ | challenged up |
-| 34 | important-state-not-in-temp-files | CORE | — |
-| 35 | invoke-accessibility-expert | SITUATIONAL | `surface:accessibility` |
-| 36 | invoke-assumptions-expert | SITUATIONAL | `ceremony:plan-authoring` |
-| 37 | invoke-clerk-expert | SITUATIONAL | `surface:clerk-auth` |
-| 38 | invoke-code-experts | CORE ⚑ | promotion; family-consistency card |
-| 39 | invoke-design-system-expert | SITUATIONAL | `surface:design` |
-| 40 | invoke-doc-and-onboarding-experts… | SITUATIONAL | `ceremony:significant-doc-change` |
-| 41 | invoke-elasticsearch-expert | SITUATIONAL | `surface:elasticsearch` |
-| 42 | invoke-mcp-expert | SITUATIONAL | `surface:mcp-protocol` |
-| 43 | invoke-react-component-expert | SITUATIONAL | `surface:react-component` |
-| 44 | invoke-sentry-expert | SITUATIONAL | `surface:observability` |
-| 45 | knowledge-preservation-over-fitness-warnings | CORE | — |
-| 46 | lint-after-edit | SITUATIONAL ⚑ | `surface:source-authoring`; graduates when the PostToolUse hook lands |
-| 47 | liveness-heartbeat-cron | SITUATIONAL | `session:team` |
-| 48 | local-broken-code-never-leaves | CORE | — |
-| 49 | lockfile-rebuild-survivability | SITUATIONAL | `surface:dependency-management` (include dependency-mutating commands) |
-| 50 | loop-exit-criteria-required | SITUATIONAL | `tool:loop-cron-monitor` |
-| 51 | markdown-code-blocks-must-have-language | SITUATIONAL ⚑ | `surface:markdown-authoring` + autofix guard; MD040 half already gated |
-| 52 | monitor-branch-touched-files | SITUATIONAL ⚑ | `ceremony:commit` ∪ `session:open`; count graduates to a hook |
-| 53 | never-commit-to-main | CORE | — |
-| 54 | never-disable-checks | CORE | — |
-| 55 | never-use-git-to-remove-work | CORE | — |
-| 56 | new-rule-vs-pdr-clause | CORE ⚑ | challenged up |
-| 57 | no-conditional-tests | SITUATIONAL ⚑ | `surface:test-authoring`; lint in addition |
-| 58 | no-global-state-in-tests | GRADUATE ⚑ | ESLint — conditional on `vi.*` bans existing |
-| 59 | no-hedging-vocabulary | CORE | — |
-| 60 | no-machine-local-paths | GRADUATE | validator + hook + CI (verified) |
-| 61 | no-moving-targets-in-permanent-docs | CORE | — |
-| 62 | no-parallel-long-lived-branches | CORE | — |
-| 63 | no-skipped-tests | GRADUATE | `vitest/no-disabled-tests` + `no-focused-tests` at error (verified) |
-| 64 | no-speed-pressure | CORE | — |
-| 65 | no-tombstones-for-removed-ideas | CORE | — |
-| 66 | no-type-shortcuts | GRADUATE | `typescript-practice.md` + strict lint (verified) |
-| 67 | no-unbounded-host-load | CORE | — |
-| 68 | no-verify-requires-fresh-authorisation | CORE | — |
-| 69 | no-warning-toleration | CORE | — |
-| 70 | notion-page-edits-update-ledger | SITUATIONAL | `tool:notion` |
-| 71 | notion-strategy-page-fence | CORE | — |
-| 72 | oak-chrome-session-is-metered | SITUATIONAL | `tool:chrome-browser` |
-| 73 | owner-attention-at-action-moments | CORE | — |
-| 74 | per-user-memory-is-a-buffer | CORE ⚑ | challenged up |
-| 75 | permanent-doc-is-the-consolidation-record | CORE | — |
-| 76 | ping-before-escalate | SITUATIONAL | `session:team` |
-| 77 | plan-body-first-principles-check | CORE | — |
-| 78 | pr-comments-resolve-and-recheck | SITUATIONAL ⚑ | `ceremony:pr-lifecycle`, session-bound; fold rejected |
-| 79 | practice-core-portability | SITUATIONAL | `surface:practice-core` |
-| 80 | pre-execution-code-expert-review-per-loop-cycle | SITUATIONAL | `ceremony:loop-cycle` |
-| 81 | pre-merge-divergence-analysis | SITUATIONAL | `ceremony:merge` |
-| 82 | precedence-is-not-approval | CORE | — |
-| 83 | present-verdicts-not-menus | CORE | — |
-| 84 | re-apply-first-question-at-elaboration-boundaries | CORE | — |
-| 85 | read-agent-md | CORE | — |
-| 86 | read-before-asking | CORE | — |
-| 87 | read-diagnostic-artefacts-in-full | CORE | — |
-| 88 | read-nextjs-docs-before-coding | SITUATIONAL | `surface:nextjs` |
-| 89 | records-are-technical-not-emotional | CORE | — |
-| 90 | register-active-areas-at-session-open | CORE | — |
-| 91 | register-identity-on-thread-join | CORE | — |
-| 92 | replace-dont-bridge | CORE | — |
-| 93 | respect-active-agent-claims | CORE | — |
-| 94 | route-blocks-and-questions-to-director | CORE | — |
-| 95 | rules-have-no-exceptions | CORE | — |
-| 96 | scope-from-goal-before-approach | CORE | — |
-| 97 | sha-prefix-in-collaboration-content | SITUATIONAL | `surface:collaboration-state` |
-| 98 | ship-independent-coordinate-dependent | SITUATIONAL | `ceremony:commit` |
-| 99 | silence-is-never-liveness | CORE | — |
-| 100 | skill-naming-and-description-quality | SITUATIONAL | `ceremony:skill-authoring` |
-| 101 | sonarqube-mcp-instructions | SITUATIONAL | `tool:sonarqube-mcp` |
-| 102 | source-curriculum-content-via-api-not-cdn | CORE ⚑ | challenged up; CDN-host guard is the graduation path |
-| 103 | source-is-typescript-esm-only | SITUATIONAL ⚑ | `surface:source-authoring` |
-| 104 | stage-by-explicit-pathspec | SITUATIONAL ⚑ | `ceremony:commit`; hook covers 3 of N staging verbs |
-| 105 | strict-validation-at-boundary | CORE | — |
-| 106 | subagent-practice-core-protection | CORE ⚑ | challenged up |
-| 107 | tdd-for-refactoring | GRADUATE ⚑ | `.agent/directives/testing-strategy.md` (counter to situational) |
-| 108 | test-immediate-fails | GRADUATE | `test-expert` reviewer brief (self-declared home) |
-| 109 | third-party-skills-require-security-review | SITUATIONAL | `ceremony:skill-vendoring` |
-| 110 | unknown-is-type-destruction | GRADUATE | `strict.ts` restricted types (verified) |
-| 111 | use-agent-comms-log | SITUATIONAL | `session:team` |
-| 112 | use-built-agent-tools-cli | SITUATIONAL | `tool:agent-tools-cli` |
-| 113 | use-monitor-for-event-driven-wake | SITUATIONAL | `tool:background-task-arm` (rule has explicit fires / does-not-fire sections) |
-| 114 | use-result-pattern | SITUATIONAL ⚑ | `surface:source-authoring`; graduates at `'error'` severity |
-| 115 | validate-full-target-estate | CORE | — |
-| 116 | validators-must-recompute-not-just-record | CORE ⚑ | challenged up |
-| 117 | verify-data-supports-shape-before-building | CORE | — |
-| 118 | verify-dont-trust | CORE | — |
-| 119 | verify-vendor-call-shapes-at-plan-author-time | CORE ⚑ | challenged up |
-| 120 | worktree-hygiene | CORE ⚑ | challenged up |
-| 121 | worktree-residency | CORE ⚑ | challenged up from graduate |
+| 16 | design-from-impact-not-the-cowpath | CORE | — |
+| 17 | design-values-come-from-the-system | SITUATIONAL | `surface:design` |
+| 18 | design-work-for-small-prs | CORE ⚑ | challenged up from `ceremony:planning` |
+| 19 | directed-routing-requires-absorption-ack | SITUATIONAL | `session:team` |
+| 20 | directive-file-context-budget | SITUATIONAL ⚑ | `surface:directive-files` ∪ `ceremony:consolidation` |
+| 21 | documentation-hygiene | CORE | — |
+| 22 | dont-break-build-without-fix-plan | CORE | — |
+| 23 | eef-corpus-grounding | SITUATIONAL | `surface:eef-corpus` |
+| 24 | executive-memory-drift-capture | CORE ⚑ | challenged up |
+| 25 | exit-codes-in-band-never-piped | CORE | — |
+| 26 | follow-agent-collaboration-practice | CORE | — |
+| 27 | follow-collaboration-practice | CORE | — |
+| 28 | follow-the-practice | CORE | — |
+| 29 | generator-first-mindset | SITUATIONAL | `surface:codegen` (graduation into `schema-first-execution.md` is a viable alternative) |
+| 30 | handoff-messages-self-contained | CORE | — |
+| 31 | hook-policy-substring-discipline | CORE | — |
+| 32 | identify-as-agent-under-shared-credentials | CORE ⚑ | challenged up |
+| 33 | important-state-not-in-temp-files | CORE | — |
+| 34 | invoke-accessibility-expert | SITUATIONAL | `surface:accessibility` |
+| 35 | invoke-assumptions-expert | SITUATIONAL | `ceremony:plan-authoring` |
+| 36 | invoke-clerk-expert | SITUATIONAL | `surface:clerk-auth` |
+| 37 | invoke-code-experts | CORE ⚑ | promotion; family-consistency card |
+| 38 | invoke-design-system-expert | SITUATIONAL | `surface:design` |
+| 39 | invoke-doc-and-onboarding-experts… | SITUATIONAL | `ceremony:significant-doc-change` |
+| 40 | invoke-elasticsearch-expert | SITUATIONAL | `surface:elasticsearch` |
+| 41 | invoke-mcp-expert | SITUATIONAL | `surface:mcp-protocol` |
+| 42 | invoke-react-component-expert | SITUATIONAL | `surface:react-component` |
+| 43 | invoke-sentry-expert | SITUATIONAL | `surface:observability` |
+| 44 | knowledge-preservation-over-fitness-warnings | CORE | — |
+| 45 | lint-after-edit | SITUATIONAL ⚑ | `surface:source-authoring`; graduates when the PostToolUse hook lands |
+| 46 | liveness-heartbeat-cron | SITUATIONAL | `session:team` |
+| 47 | local-broken-code-never-leaves | CORE | — |
+| 48 | lockfile-rebuild-survivability | SITUATIONAL | `surface:dependency-management` (include dependency-mutating commands) |
+| 49 | loop-exit-criteria-required | SITUATIONAL | `tool:loop-cron-monitor` |
+| 50 | markdown-code-blocks-must-have-language | SITUATIONAL ⚑ | `surface:markdown-authoring` + autofix guard; MD040 half already gated |
+| 51 | monitor-branch-touched-files | SITUATIONAL ⚑ | `ceremony:commit` ∪ `session:open`; count graduates to a hook |
+| 52 | never-commit-to-main | CORE | — |
+| 53 | never-disable-checks | CORE | — |
+| 54 | never-use-git-to-remove-work | CORE | — |
+| 55 | new-rule-vs-pdr-clause | CORE ⚑ | challenged up |
+| 56 | no-conditional-tests | SITUATIONAL ⚑ | `surface:test-authoring`; lint in addition |
+| 57 | no-global-state-in-tests | GRADUATE ⚑ | ESLint — conditional on `vi.*` bans existing |
+| 58 | no-hedging-vocabulary | CORE | — |
+| 59 | no-machine-local-paths | GRADUATE | validator + hook + CI (verified) |
+| 60 | no-moving-targets-in-permanent-docs | CORE | — |
+| 61 | no-parallel-long-lived-branches | CORE | — |
+| 62 | no-skipped-tests | GRADUATE | `vitest/no-disabled-tests` + `no-focused-tests` at error (verified) |
+| 63 | no-speed-pressure | CORE | — |
+| 64 | no-tombstones-for-removed-ideas | CORE | — |
+| 65 | no-type-shortcuts | GRADUATE | `typescript-practice.md` + strict lint (verified) |
+| 66 | no-unbounded-host-load | CORE | — |
+| 67 | no-verify-requires-fresh-authorisation | CORE | — |
+| 68 | no-warning-toleration | CORE | — |
+| 69 | notion-page-edits-update-ledger | SITUATIONAL | `tool:notion` |
+| 70 | notion-strategy-page-fence | CORE | — |
+| 71 | oak-chrome-session-is-metered | SITUATIONAL | `tool:chrome-browser` |
+| 72 | owner-attention-at-action-moments | CORE | — |
+| 73 | per-user-memory-is-a-buffer | CORE ⚑ | challenged up |
+| 74 | permanent-doc-is-the-consolidation-record | CORE | — |
+| 75 | ping-before-escalate | SITUATIONAL | `session:team` |
+| 76 | plan-body-first-principles-check | CORE | — |
+| 77 | pr-comments-resolve-and-recheck | SITUATIONAL ⚑ | `ceremony:pr-lifecycle`, session-bound; fold rejected |
+| 78 | practice-core-portability | SITUATIONAL | `surface:practice-core` |
+| 79 | pre-execution-code-expert-review-per-loop-cycle | SITUATIONAL | `ceremony:loop-cycle` |
+| 80 | pre-merge-divergence-analysis | SITUATIONAL | `ceremony:merge` |
+| 81 | precedence-is-not-approval | CORE | — |
+| 82 | present-verdicts-not-menus | CORE | — |
+| 83 | re-apply-first-question-at-elaboration-boundaries | CORE | — |
+| 84 | read-agent-md | CORE | — |
+| 85 | read-before-asking | CORE | — |
+| 86 | read-diagnostic-artefacts-in-full | CORE | — |
+| 87 | read-nextjs-docs-before-coding | SITUATIONAL | `surface:nextjs` |
+| 88 | records-are-technical-not-emotional | CORE | — |
+| 89 | register-active-areas-at-session-open | CORE | — |
+| 90 | register-identity-on-thread-join | CORE | — |
+| 91 | replace-dont-bridge | CORE | — |
+| 92 | respect-active-agent-claims | CORE | — |
+| 93 | route-blocks-and-questions-to-director | CORE | — |
+| 94 | rules-have-no-exceptions | CORE | — |
+| 95 | scope-from-goal-before-approach | CORE | — |
+| 96 | sha-prefix-in-collaboration-content | SITUATIONAL | `surface:collaboration-state` |
+| 97 | ship-independent-coordinate-dependent | SITUATIONAL | `ceremony:commit` |
+| 98 | silence-is-never-liveness | CORE | — |
+| 99 | skill-naming-and-description-quality | SITUATIONAL | `ceremony:skill-authoring` |
+| 100 | sonarqube-mcp-instructions | SITUATIONAL | `tool:sonarqube-mcp` |
+| 101 | source-curriculum-content-via-api-not-cdn | CORE ⚑ | challenged up; CDN-host guard is the graduation path |
+| 102 | source-is-typescript-esm-only | SITUATIONAL ⚑ | `surface:source-authoring` |
+| 103 | stage-by-explicit-pathspec | SITUATIONAL ⚑ | `ceremony:commit`; hook covers 3 of N staging verbs |
+| 104 | strict-validation-at-boundary | CORE | — |
+| 105 | subagent-practice-core-protection | CORE ⚑ | challenged up |
+| 106 | tdd-for-refactoring | GRADUATE ⚑ | `.agent/directives/testing-strategy.md` (counter to situational) |
+| 107 | test-immediate-fails | GRADUATE | `test-expert` reviewer brief (self-declared home) |
+| 108 | third-party-skills-require-security-review | SITUATIONAL | `ceremony:skill-vendoring` |
+| 109 | unknown-is-type-destruction | GRADUATE | `strict.ts` restricted types (verified) |
+| 110 | use-agent-comms-log | SITUATIONAL | `session:team` |
+| 111 | use-built-agent-tools-cli | SITUATIONAL | `tool:agent-tools-cli` |
+| 112 | use-monitor-for-event-driven-wake | SITUATIONAL | `tool:background-task-arm` (rule has explicit fires / does-not-fire sections) |
+| 113 | use-result-pattern | SITUATIONAL ⚑ | `surface:source-authoring`; graduates at `'error'` severity |
+| 114 | validate-full-target-estate | CORE | — |
+| 115 | validators-must-recompute-not-just-record | CORE ⚑ | challenged up |
+| 116 | verify-data-supports-shape-before-building | CORE | — |
+| 117 | verify-dont-trust | CORE | — |
+| 118 | verify-vendor-call-shapes-at-plan-author-time | CORE ⚑ | challenged up |
+| 119 | worktree-hygiene | CORE ⚑ | challenged up |
+| 120 | worktree-residency | CORE ⚑ | challenged up from graduate |
 
-**22 contested rows for owner cards** (⚑): 7, 14, 19, 21, 25, 33, 38, 46, 51, 52, 56, 57, 58, 74, 78, 102, 103, 104, 106, 107, 114, 116, 119, 120, 121.
+**22 contested rows for owner cards** (⚑): 7, 14, 18, 20, 24, 32, 37, 45, 50, 51, 55, 56, 57, 73, 77, 101, 102, 103, 105, 106, 113, 115, 118, 119, 120.
 
 ---
 
@@ -253,9 +251,9 @@ Four families. Merges applied: `ceremony:planning` → `ceremony:plan-authoring`
 
 | | CORE | SITUATIONAL | GRADUATE-OUT | Total |
 |---|---|---|---|---|
-| Today (`RULES_INDEX.md`) | 100 always-on | 21 trigger-loaded | 0 | 121 |
-| Legs proposed (before challenge) | 56 | 50 | 15 | 121 |
-| After challenge | **67** | **46** | **8** | 121 |
+| Today (`RULES_INDEX.md`) | 100 always-on | 20 trigger-loaded | 0 | 120 |
+| Legs proposed (before challenge) | 56 | 49 | 15 | 120 |
+| After challenge | **67** | **45** | **8** | 120 |
 
 Movement I imposed: 10 SITUATIONAL → CORE, 1 GRADUATE → CORE, 7 GRADUATE → SITUATIONAL, 1 SITUATIONAL → GRADUATE.
 

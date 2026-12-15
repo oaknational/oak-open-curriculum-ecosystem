@@ -1,7 +1,7 @@
 # Gate-classification cross-validation — Director adjudication (2026-07-15/16)
 
 Two independent classifications of the invented-gate sweep's assertion corpus ran on
-2026-07-15: the completing pass over the original 168-finding ledger
+2026-07-15: the completing pass over the original 166-finding ledger
 (`gate-classification-full.v1.jsonl`, this directory) and an independent re-derivation
 from the tracked surfaces by the S1 seat
 (`.agent/state/collaboration/handoffs/2026-07-15-gate-ledger-hedgehog-82b36c.jsonl`,

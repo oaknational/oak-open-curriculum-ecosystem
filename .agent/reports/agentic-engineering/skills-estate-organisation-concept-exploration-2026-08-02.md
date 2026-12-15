@@ -43,7 +43,7 @@ hybrids:
 | Kind | Skills examples | Rules examples | Subagent examples |
 | --- | --- | --- | --- |
 | `instrument-of-thought` | metacognition, reason, concept-exploration, proportionality, free-play, retrospective, cricket (panel half) | verify-dont-trust, present-verdicts-not-menus, read-before-asking, no-hedging-vocabulary | cricket family, architecture quartet, expert reviewer lenses |
-| `ceremony` (workflow) | start-right-\*, wrap, session-handoff, consolidate-docs, coordination-fold, pr-lifecycle (spine), complex-merge, plan, curator-pass, inter-practice-collaboration | invoke-code-experts, worktree-residency, silence-is-never-liveness, new-rule-vs-pdr-clause | ground-truth-designer, subagent-architect |
+| `ceremony` (workflow) | start-right-\*, wrap, session-handoff, consolidate-docs, coordination-fold, pr-lifecycle (spine), complex-merge, plan, curator-pass | invoke-code-experts, worktree-residency, silence-is-never-liveness, new-rule-vs-pdr-clause | ground-truth-designer, subagent-architect |
 | `standing-invariant` | napkin, commit (tripwire half), undo-change, working-with-graphs | never-commit-to-main, exit-codes-in-band-never-piped, stage-by-explicit-pathspec, use-result-pattern | — |
 | `procedure` | gates, semantic-merge (mechanics), chatgpt-report-normalisation | markdown-code-blocks-must-have-language | corpus-\* workflow stages |
 | `craft-reference` | design-system-usage, ground-truth-design/-evaluation, fidelity-review | code-shape doctrine (strict-validation-at-boundary) | domain experts (clerk, elasticsearch, sentry, mcp) |
@@ -139,7 +139,7 @@ concept annotations. One concept scheme, three carrier corpora,
 projections derived per corpus. RULES_INDEX and the composition map
 become generated views — which also cures the composition map's
 staleness (it currently omits proportionality, cricket,
-coordination-fold, ticket-management, inter-practice-collaboration).
+coordination-fold, ticket-management).
 
 ## Tensions the read surfaced (each becomes a plan work item)
 

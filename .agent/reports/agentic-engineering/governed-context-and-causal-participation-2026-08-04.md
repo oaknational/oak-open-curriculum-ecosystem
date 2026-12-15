@@ -388,10 +388,6 @@ universal graph or state service would promise coherence while creating one auth
 security boundary, compatibility burden, failure domain, and pressure to flatten local vocabularies
 and rights.
 
-[PDR-125](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
-instead treats Practice estates as independently evolving and uses shared specification, shared wire
-schema, and local implementation. That is the stronger foundation.
-
 A bridge between authorities should carry a bounded projection, not replicate the whole source
 estate. Its contract should state source authority, receiving principal and purpose, semantic
 profile, selected entities and relationships, policy and expiry, provenance, allowed operations,
@@ -639,7 +635,6 @@ The deeper opportunity can be stated compactly:
 - [PDR-111: Agent Experience Is First-Class](../../practice-core/decision-records/PDR-111-agent-experience-is-first-class.md)
 - [PDR-118: Agent Work State Model](../../practice-core/decision-records/PDR-118-agent-work-state-model.md)
 - [PDR-119: Agent Memory as an Event Graph with Renderers](../../practice-core/decision-records/PDR-119-agent-memory-as-an-event-graph-with-renderers.md)
-- [PDR-125: Inter-Practice Collaboration Protocol](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
 - [PDR-133: Liveness Classes and Platform Declaration](../../practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md)
 
 ### Standards and research

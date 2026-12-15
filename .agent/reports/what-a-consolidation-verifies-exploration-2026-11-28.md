@@ -28,7 +28,7 @@ Retrospective mode, on three correction signals.
 `main`. I wrote that into the start-right workflow. A reviewer found the rule that says the
 primary holds the coordination branch. I neutralised the paragraph and asked the owner, and I
 recommended re-truing the rule to the practice. The owner chose the rule. My recommendation
-rested on "every seat has done this since the reunification". This estate has a rule named
+rested on every seat having done this since 2026-11-18. This estate has a rule named
 `precedence-is-not-approval`, and I recommended approving a precedent.
 
 **The join.** I wrote "its lessons are homed" twice and pushed it. The advisor asked for a

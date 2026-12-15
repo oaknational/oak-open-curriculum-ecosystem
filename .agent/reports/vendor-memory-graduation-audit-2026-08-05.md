@@ -12,13 +12,13 @@ searches. Full per-memory verdicts:
 
 | Verdict | Count | Meaning |
 | --- | --- | --- |
-| present | 280 | substance already in a repo surface (cited per row) |
+| present | 279 | substance already in a repo surface (cited per row) |
 | partial | 46 | topic present; a named refinement is missing |
 | absent | 29 | durable learning with no repo home |
 | ephemeral | 5 | session/week-scoped; should not graduate |
 | vendor-scoped | 2 | Claude-harness mechanics; platform-notes home |
 
-Graduation value: **27 high**, 41 medium, 15 low, 279 none.
+Graduation value: **27 high**, 41 medium, 15 low, 278 none.
 
 ## Critical assessment (first-hand, by the synthesising seat)
 
@@ -30,7 +30,7 @@ Graduation value: **27 high**, 41 medium, 15 low, 279 none.
   repo itself, not merely an unlanded memory.
 - **A known bias, quantified.** The audit prompt counted buffer surfaces
   (napkin, operational docs) as repo presence; buffers rotate, so
-  buffer-only presence is still a graduation candidate. Only **8 of 280**
+  buffer-only presence is still a graduation candidate. Only **8 of 279**
   present-verdicts rest solely on buffer citations — reclassify those as
   partial (list in §Buffer-only presents below).
 - **Shadow-corpus finding (structural, found before the fleet ran).**
@@ -40,7 +40,7 @@ Graduation value: **27 high**, 41 medium, 15 low, 279 none.
   repo matters more than the index gap (repo surfaces are load-bearing for
   every platform, not just Claude), but the index gap explains how absent
   learning accumulated unnoticed.
-- **Proportion.** 306 of 362 memories (present + ephemeral + none-value)
+- **Proportion.** 305 of 361 memories (present + ephemeral + none-value)
   need no action. The actionable surface is the 27 high rows below plus a
   triage pass over the 41 mediums.
 

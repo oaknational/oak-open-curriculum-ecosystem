@@ -353,7 +353,7 @@ lens or by a word the owner had already given, and the settled moves were made i
 
 | former decision | result | what decided it |
 | --- | --- | --- |
-| 2 the seven cards | dissolved | the owner's reading (owner-ratified text only): five Director or relayed rulings recorded in their decision records with the decider named (PDR-117, PDR-064, PDR-125); D-44 settled by strictness in PDR-027 (the harness-observed model is the fact); D-47 applies the owner's 2026-09-14 rounds word to PDR-140 clause 4 |
+| 2 the seven cards | dissolved | the owner's reading (owner-ratified text only): the Director or relayed rulings recorded in their decision records with the decider named (PDR-117, PDR-064); D-44 settled by strictness in PDR-027 (the harness-observed model is the fact); D-47 applies the owner's 2026-09-14 rounds word to PDR-140 clause 4 |
 | 5 "lineage" | dissolved | a defined role word (`practice-lineage.md`) is never a name: where OCE is meant, live doctrine now says OCE (archives and the git-lineage senses untouched) |
 | 7 the 51 rows | work | the owner's 2026-09-28 word; decided as they are met |
 | 8 the 86 frictions | work | the skill's standing duty to read every buffer item |
@@ -365,6 +365,5 @@ stand at their homes; the word is asked only for a move that loses or relocates 
 `precedence-is-not-approval`.
 
 Moves made in this session: the whole-file snapshot removed and step 6b of `consolidate-docs`
-re-trued to name the pre-move commit; the six rulings recorded (PDR-117, PDR-064, PDR-125, PDR-027,
-PDR-140) and OCE's owner-decision item 11 withdrawn; "the lineage" written as OCE across live
+re-trued to name the pre-move commit; the rulings recorded (PDR-117, PDR-064, PDR-027, PDR-140) and OCE's owner-decision item 11 withdrawn; "the lineage" written as OCE across live
 doctrine; this report and the thread record re-trued.

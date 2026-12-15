@@ -3103,7 +3103,7 @@
     },
     {
       "id": "Bc186",
-      "statement": "Owner-attention items still pending and not ticketed: the axe-core#3978 upstream contribution decision under bot identity, a macOS idle-sleep power-management decision (pmset/caffeinate during fleet windows), practice-box cross-estate session re-confirmation, and a reflection synthesis as a VISION-adjacent candidate.",
+      "statement": "Owner-attention items still pending and not ticketed: the axe-core#3978 upstream contribution decision under bot identity, a macOS idle-sleep power-management decision (pmset/caffeinate during fleet windows), and a reflection synthesis as a VISION-adjacent candidate.",
       "kind": "obligation",
       "supportingLeafIds": [
         "w23-L36",
