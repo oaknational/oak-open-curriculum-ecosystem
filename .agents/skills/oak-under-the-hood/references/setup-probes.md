@@ -24,5 +24,4 @@ works**, one sentence per item — then guided execution: offer the first unchec
 item, get explicit go-ahead, run or instruct the fix **using the command the live
 README or setup guide gives**, re-detect, move on. The README's install-and-verify commands are
 **opt-in, go-ahead-gated** steps (the verify gates are slow; never auto-run them).
-Teammates: route env depth to the live `CONTRIBUTING.md` contribution levels, and
-offer `docs/engineering/sibling-repos.md` for the wider working set.
+Teammates: route env depth to the live `CONTRIBUTING.md` contribution levels.

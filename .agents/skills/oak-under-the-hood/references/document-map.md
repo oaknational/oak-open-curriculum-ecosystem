@@ -30,7 +30,6 @@ docs, and never from memory.
 | `.agent/HUMANS.md` | What the `.agent/` estate is, for human readers |
 | `docs/governance/README.md` | Governance orientation — why the guardrail volume exists |
 | `docs/engineering/mcp-servers-for-contributors.md` | Sanctioned MCP set (teammates) |
-| `docs/engineering/sibling-repos.md` | Repos a teammate may clone alongside (teammates) |
 | `docs/architecture/README.md`, the SDK READMEs (`packages/sdks/oak-curriculum-sdk`, `packages/sdks/oak-search-sdk`) and the graph packages (`packages/core/graph-core`, `packages/sdks/graph-corpus-sdk`) | The data and technical architecture — SDK, graph stack, semantic search — for engineers, integrators, and data analysts/scientists |
 | `VISION.md`, `ATTRIBUTION.md`, `LICENCE-DATA.md`, ADR-157, and `docs/governance/DATA-SOURCES.md` | Intended impact and data-source provenance/governance, for education and product experts — name the sources and their licences; never describe curriculum content |
 | **Oak-org (public site only, always fetched):** `https://www.thenational.academy/about-us/who-we-are` | Oak's official positioning and pillars — **framing context** for why this repo matters; relay what Oak officially says, never this repo's own derivation |

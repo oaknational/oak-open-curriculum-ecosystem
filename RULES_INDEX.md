@@ -37,7 +37,6 @@ it by hand.
 | `.agent/rules/consolidate-at-second-consumer.md` | core | — |
 | `.agent/rules/continuity-surface-commits-as-orphans.md` | situational | `ceremony:commit` |
 | `.agent/rules/coordination-branch-rotation.md` | situational | `ceremony:branch-cut — Cutting a coordination branch, or session-open on one` |
-| `.agent/rules/cross-repo-sessions-run-the-join-ceremony.md` | situational | `surface:cross-repo — Worktree repo ≠ coordination home, or sibling-estate write/registration` |
 | `.agent/rules/deletions-never-ride-a-push.md` | situational | `ceremony:push` |
 | `.agent/rules/design-from-impact-not-the-cowpath.md` | core | — |
 | `.agent/rules/design-values-come-from-the-system.md` | situational | `surface:design — Authoring or reviewing a design value on a consumer surface` |

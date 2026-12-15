@@ -9,17 +9,11 @@ Close a session safely — the deep-closeout PROGRAMME. Orchestrates the modes, 
 **Governance**: a PROGRAMME in the
 [skill-composition hierarchy](../../../../.agent/skills/references/skill-composition.md) — it owns
 the sequence, the metaloss loop, and the exit contract, and summons workflows
-for the work. Imported and adapted 2026-07-20 from the Resonance estate's
-`wrap` skill (a private sibling Practice repo — no public upstream URL exists;
-source repo-relative path `.agent/skills/wrap/SKILL-CANONICAL.md`, captured via
-the resonance wrap-skill import record of 2026-07-20 in OCE (consumed);
-AIP-142; inter-practice exchange per PDR-125), which conserved
-the owner's standing deep-handoff invocation ("a full and deep session
-handoff… a deep scan of the context for what would be lost if the context
-ceased to exist, followed by a second, deeper, recursive exploration of the
-metaloss"). This estate's four 2026-07-20 seat-wrap records under the
-collaboration handoffs directory are the local worked instances that
-preceded the import. Conservation is governed throughout by this estate's
-own doctrine: `knowledge-preservation-over-fitness-warnings`,
+for the work. It conserves the owner's standing deep-handoff invocation ("a
+full and deep session handoff… a deep scan of the context for what would be
+lost if the context ceased to exist, followed by a second, deeper, recursive
+exploration of the metaloss"). The four 2026-07-20 seat-wrap records under the
+collaboration handoffs directory are its first worked instances. Conservation
+is governed throughout by `knowledge-preservation-over-fitness-warnings`,
 `never-use-git-to-remove-work`, and PDR-046 (preserve first, restructure
 second).
