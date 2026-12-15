@@ -607,7 +607,7 @@ THE BRIEF'S QUESTIONS, answered with today's evidence:
    instinct explicit without F's leave-it-broken residue.
 
 FLIP EVIDENCE: (i) any real consumer found parsing the v7 time-head
-(none exists today); (ii) a cross-estate CONFORMANCE FIXTURE pinning
+(none exists today); (ii) a CONFORMANCE FIXTURE pinning
 the derivation (protocol-wire-contract style) — that would de-fang the
 lockstep fragility, make C's conditional cheap and testable, and
 promote C above E for its zero-Claude-churn property; B would remain

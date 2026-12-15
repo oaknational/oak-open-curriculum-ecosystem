@@ -167,9 +167,8 @@ For your routing:
    text, the test-expert template, the sentry-cli doc, the
    http-mcp-test-suite plan. MCP-398 covers the unit-naming sibling; fold
    the e2e leg into it or mint a sibling, your map.
-3. DIRECTOR ITEMS (from the unhomed owner-attention set): practice-box
-   cross-estate session re-confirmation; the reflection synthesis as a
-   VISION-adjacent candidate. Both yours to hold or route.
+3. DIRECTOR ITEM (from the unhomed owner-attention set): the reflection
+   synthesis as a VISION-adjacent candidate. Yours to hold or route.
 4. DISCHARGED, verified first-hand: the mid-July obligations register —
    MCP-319's sibling-coverage is live on the ticket (PR #617), MCP-303 Done,
    no armed credentials-gitignore PR exists, no abandoned-in-place plan edit
@@ -189,8 +188,7 @@ For your routing:
    truth), one ticket family; add a scope note on the ticket naming the
    23/24 finding and the four residue surfaces. Minting a sibling would
    proliferate threads the estate then has to converge.
-3. Both Director items HELD at this seat: practice-box re-confirmation
-   (cross-estate ceremony moment) and the reflection synthesis as
+3. The Director item HELD at this seat: the reflection synthesis as
    VISION-adjacent candidate (surfaces at the owner's next reflective
    window, not amid today's card traffic).
 4. Discharge report REGISTERED — the mid-July obligations register

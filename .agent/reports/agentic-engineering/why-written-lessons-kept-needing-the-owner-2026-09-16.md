@@ -132,8 +132,7 @@ that marker add their own instances:
   - "TESTS DO NOT CREATE OR ALLOW IO UNDER ANY CIRCUMSTANCES! Check the principles, you do
     not need me for this … so why the hell are you asking?" (2026-09-11, `napkin.md:1030-1032`);
   - "This is not a question of degrees, it is an absolute invariant, and I don't appreciate
-    it being questioned" (2026-09-15, `napkin.md:1487-1488`);
-  - "there is no 'upstream' there are two forks of OCE" (2026-09-16, `napkin.md:1736`).
+    it being questioned" (2026-09-15, `napkin.md:1487-1488`).
 
 Positive owner words exist in the record too: "Great, good work" (`napkin.md:387-388`,
 noted there as "the first positive owner word in two days of corrections") and "That is
@@ -209,10 +208,7 @@ every faithful read.* This is the strand the prior syntheses did not isolate. In
    records that form as silent (F-164). It was first seen silent on 2026-09-02
    (`archive/napkin-2026-09-02.md:2917-2923`), and "doctrine walks a seat into it"
    (`napkin.md:1829-1836`).
-3. **The cross-fork routing clause.** The cross-fork-integration SKILL routed carried-code
-   findings to "an upstream report" until the owner's two-forks correction; every decision
-   downstream "was correct GIVEN that model and wrong in fact" (`napkin.md:1742-1759`).
-4. **Four smaller cases.**
+3. **Four smaller cases.**
    - pr-lifecycle stated "the bot cannot request Copilot", which was false (`napkin.md:124-126`).
    - Two disagreeing merge clauses in one skill file: "somewhere the wrong behaviour is
      recorded" (`archive/napkin-2026-09-07.md:1148-1156`).
@@ -384,10 +380,9 @@ producer outrunning the consumer that a 2026-09-06 consolidation measured
 killed, there.
 
 1. **[FAST: text cures before any new doctrine; items 1 and 2 of the consolidation session,
-   plus one line.] Cure the three governing texts the owner has corrected in person.**
+   plus one line.] Cure the two governing texts the owner has corrected in person.**
    - `testing-strategy.md`'s IO admissions go to the owner's invariant (register entry,
      line 133).
-   - The cross-fork SKILL's routing clause goes to the two-forks model (line 143).
    - pr-lifecycle lines 537-538 stop prescribing the `--watch` form F-164 records as
      silent: the working form replaces it (a background `gh pr checks <n> --watch`, which
      ends with the checks), or the line goes until `pr-watch` is fixed.
@@ -505,7 +500,7 @@ owner-corrected classes.
 
 ## Success test
 
-Proposal 1 carries the sharpest lesson: three texts that re-teach errors the owner
+Proposal 1 carries the sharpest lesson: two texts that re-teach errors the owner
 corrected in person, with the IO invariant's five corrections as the measure. Strand 2's
 named mechanism, *a faithful reader of a wrong governing text is corrected forever*, is the
 mechanism the estate did not previously state across windows.
@@ -529,7 +524,7 @@ Asked of the record's instances, the question sorts them into three places, and 
 needs a different cure:
 
 - **A wrong estate text**, cured at the text: the IO admissions in `testing-strategy.md`,
-  pr-lifecycle's watch prescription, the cross-fork routing clause, and the two disagreeing
+  pr-lifecycle's watch prescription, and the two disagreeing
   merge clauses (strand 2).
 - **A platform text the estate cannot edit.** This seat observed it first-hand in its own
   context this session. The harness's auto-mode note tells a seat it may "make small,
@@ -580,11 +575,10 @@ archive file.
 
 **Proposals, as the consolidation dispositioned them.**
 
-- Proposal 1: two of the three texts were cured in `63b544464` (pr-lifecycle's watch
+- Proposal 1: one of the two texts was cured in `63b544464` (pr-lifecycle's watch
   prescription, with its false Codex-push claim — replaced by a compound GraphQL watch loop
   that ends only on MERGED or CLOSED, not by the `gh pr checks --watch` form proposed above,
-  which the skill records as sharing the exit-at-completion hole; the cross-fork routing clause, with the sync
-  runbook, the MCP-487 plan line and the 1.181.1 draft's header). The IO admissions in
+  which the skill records as sharing the exit-at-completion hole). The IO admissions in
   `testing-strategy.md` are the first entry of the directive pass, which the
   directive-file context budget holds for a fresh context.
 - Proposal 2 with addendum A: registered as a slow-lane row in `pending-graduations.md`, review

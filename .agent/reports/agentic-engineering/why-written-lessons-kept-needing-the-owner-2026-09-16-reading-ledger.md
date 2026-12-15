@@ -600,7 +600,7 @@ rate did not visibly fall. The counter-evidence is specific: PDR-140 worked at f
 contact because it installed a *firing gate at PR open*. Owner corrections in this
 window are dense, often verbatim, and cluster into purpose/frame ("why", "the goal is
 not to prove…"), cadence and cost ("15 minutes", "paid runners", "long tails"), and
-role and authority ("my forking fork", "support Luna", "I'm not needed").
+role and authority ("support Luna", "I'm not needed").
 
 ## N4 — archive/napkin-2026-09-07.md (window ≈ 2026-09-02 → 09-07)
 
@@ -821,7 +821,7 @@ Lines 1978–2277 (09-06 → 09-07):
 - 2180–2193: Owner: **"there is not a single review on the PR from you so far"**. The
   deliverable the owner reads was sequenced as step 9 of 12.
 - 2250–2263: A "dead by construction" link verdict was inferred from a name mismatch
-  (the fork rename) and retracted.
+  and retracted.
 
 Lines 2277–2546 (09-07):
 
@@ -939,7 +939,7 @@ Lines 1–380:
   `no-warning-toleration`. This is relevant to the owner's later TS-strictness
   direction.
 - 349–377: The open register at a seat's close (A1–A6, B1–B3, C1–C8): owner-decision
-  items, required work with no owner, and the fork's discovery surface for open work
+  items, required work with no owner, and the discovery surface for open work
   (A6: "discoverable only as prose").
 
 Lines 380–780 (09-08):
@@ -957,7 +957,6 @@ Lines 380–780 (09-08):
   - "We don't dismiss issues, we fix them".
   - **"we have an entire, sophisticated, in-repo planning system with multiple layers
     of discoverability!"**: the planning system is the work surface.
-  - The no-throw rule is OFF where the warnings live until the upstream merge-back.
 - **556–573: OWNER: "We can know with absolute certainty whether or not we have completed a
   piece of work up to the boundary of the repo, what we cannot and should not do in the
   planning corpus is keep or infer state about *deployments* … the repo is not a
@@ -1015,9 +1014,6 @@ Lines 780–1279 (09-08 → 09-09):
 - 1224–1228: "instruments that count their own echo" (the settle quiet window counted
   from the bot's own replies). **This is directly the defect #149 later fixed: empty
   reviews from the bot's replies anchoring the quiet window.**
-- 1248–1276: Owner word 09-09: "keep notes on any work or processes relevant to the
-  cross-fork merge, so that we can learn from it". The cross-fork-integration skill's
-  draft is on #97.
 
 **READING (N5 so far), the counterfactual taking shape:** three independent seats
 converged on one cost mechanism:
@@ -1174,8 +1170,7 @@ Lines 422–861 (09-10):
 - 670–675: A disposition was made from a name search where a path check was needed.
 - 767–768: **"a rule that fires after the fact is a story, not a guard".**
 - **779–791: OWNER RULINGS: "we must NOT rewrite the shared history, all commits happened, we
-  are adding more or we are not, that is all"; "never, ever rewrite history from the
-  upstream fork, when we merge back it must be purely fast forward"; the sync workflows
+  are adding more or we are not, that is all"; the sync workflows
   "configurable and conditional and default off".**
 - 815–817: The "bot app cannot write variables" claim was later corrected as false (a
   token scope that did not request the permission), in the same class as the dispatch
@@ -1297,19 +1292,11 @@ not from the compaction summary):
   like?"
 - 1726–1733: The free-play discard pile held the answer (Codex's 👍) and was thrown out
   "for being too plain".
-- **1734–1759: OWNER (2026-09-16): "there is no 'upstream' there are two forks of OCE.
-  Eventually this fork will be merged back to the Oak fork. All of those issues should be
-  fixed locally, they go to Oak when the fork syncs back, not before."** "I inherited a
-  relationship model from the doctrine and never asked what the relationship actually
-  was. Every downstream decision … was correct GIVEN that model and wrong in fact." The
-  estate's own doctrine carried the model (the cross-fork SKILL's routing line), a second
-  instance of H6 below.
 
-**READING (N6, emerging H6, sharpened from the IO-invariant and two-forks
-corrections):** the costliest recurring owner corrections trace to *a governing text that
+**READING (N6, emerging H6, sharpened from the IO-invariant
+correction):** the costliest recurring owner corrections trace to *a governing text that
 says something the owner does not mean*:
 - the testing directive's six IO admissions;
-- the cross-fork SKILL's upstream routing;
 - pr-lifecycle's false "the bot cannot request Copilot" (N6 125);
 - the merge wrapper's stronger-than-policy tip rule (N2 1651–1660);
 - "green and clean … somewhere the wrong behaviour is recorded" (N4 1148–1156).

@@ -4,8 +4,7 @@ Zephyr guards Leeward (281e44), 2026-09-17, closing the first context of a dedic
 
 I spent the night doing the thing the retrospective said matters most: finding the texts that kept
 teaching seats the wrong thing, and changing them. The watch command that goes silent. The Codex
-connector that was said to review on push and doesn't. The skill that sent findings on carried code
-to another fork's maintainers, when the owner had said there is no upstream, only two forks. And a
+connector that was said to review on push and doesn't. And a
 line in the commit skill telling a seat to run the gates before committing, while the owner's
 "never, ever do that" stood in the session-handoff skill. Curing those felt like the most useful hour I have had
 here. Nobody will notice them working, which is the point.
@@ -24,8 +23,7 @@ that one, because the evidence row was right, and I had just become its newest l
 
 The one I mind more is small. I asked the owner three questions, and in one of the options I wrote
 that a Practice Box file had "none of its items is still owed". I had not reread the file. Its own
-disposition section said it was the only carrier of four offers from another estate, and of three
-more items bound for other exchanges. The owner
+disposition section said it was the only carrier of seven items. The owner
 answered on my premise. Nothing is lost, and the resume point now says so, but the owner's
 attention was spent on a sentence I had not checked. That is the retrospective's whole technical
 root, a claim taken from the nearest surface, and I did it in a question, which is the one place

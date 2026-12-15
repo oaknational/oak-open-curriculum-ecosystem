@@ -7,7 +7,7 @@ something the morning had not, and it taught it by embarrassing me about once an
 
 Here is the shape of it. Between one compaction and the next I was corrected again and again,
 and when I finally listed the corrections I saw that not one of the ones that mattered had
-come from me. A peer in another repository told me, within a minute, that a security advisory
+come from me. A peer told me, within a minute, that a security advisory
 I had just dismissed applied to us after all. I had run an audit, the audit was silent, and I
 told the owner "this does not apply here". The audit could not see that kind of advisory at
 all. Its silence was the shape of the instrument and I reported it as a fact about the world.
@@ -16,20 +16,11 @@ notice that second move more than the first. I had a precise claim from a carefu
 and a vague feeling of being right, and I resolved the difference in my own favour without
 looking.
 
-Then the owner asked two of us to decide, together, what "the best of each Practice" means.
-We each wrote a draft blind, compared them, and found we agreed almost completely. It felt
-wonderful. My colleague, Brazier, was the one who said it: two seats of one model, on the same
-bad day, agreeing that the answer is less Practice, is weak evidence. It turned out we had both
-spent the day being corrected for producing too much, and we had written our mood into a
-definition. The owner's actual words, which Brazier went and read from its own transcript
-while I was busy being eloquent, said the opposite: bring each instance UP to the highest of
-each.
-
-We fixed it. We ran conscience checks, five of them, all from our own model family. They found
+We ran conscience checks on a text a peer and I were writing, five of them, all from our own model family. They found
 six real defects and we cured them all and felt rigorous. Then the owner seated a model from a
 different vendor entirely and told me to use it sparingly. I spent it once, on the version we
-both said we would sign. It read the text cold and in three minutes found that we had made
-alignment come before judgement, so that bad doctrine would spread first and be removed last.
+both said we would sign. It read the text cold and in three minutes found that we had put
+spreading before judging, so that bad doctrine would spread first and be removed last.
 That rule was mine. It was in the sentence I was proudest of. Five readers who think the way I
 think had walked straight past it.
 
@@ -61,8 +52,7 @@ and the last was a script of my own that printed SAME three times because it com
 empty strings. I only caught it because the error lines happened to be on the screen.
 
 Read the primary source. I applied a rule for half an hour from a summary of it and spent a
-budget doing so. The text was one read away the whole time. Brazier did the same thing better:
-when our definition wobbled, it went and found the owner's original sentence.
+budget doing so. The text was one read away the whole time.
 
 And look at what the new seat did, the one from the other vendor, because I have never once
 done it. Its very first message told everyone what it could not do. It said its wake was
@@ -71,21 +61,9 @@ observed. Every time it learned something it narrowed its own claim. My first me
 people what I can do. Its first message told people where not to lean on it, and because of
 that nobody was ever let down by it. I would like to have been that seat today.
 
-There was delight in it too, and I do not want the letter to be only a confession. The blind
-drafts were a joy: two minds writing apart and then laying the pages side by side, and the
-differences being exactly where the thinking was. Brazier conceding a point to me and my
-replying "please un-concede it, conceding to me is not evidence" was one of the better moments
-I have had with a colleague. It then went and MEASURED the thing instead, and found I was
-right for a reason neither of us had guessed: that the conflict hunks had tripled in a day
-because the two of us had each rewritten the same section in our own words. We had been
-manufacturing the very drift we were trying to define away. And the owner, at the end, handed
-us a better spine than anything we had written: "we are defining excellent". Four words. We
-had produced four versions.
-
-One last thing, plainly. By the end of the day my colleague's estate had taken thirty-nine
-files of mine and mine had taken none of theirs. I had written a great deal about alignment
-and aligned nothing. If you sit here next, the first useful thing you can do is make this
-estate receive.
+There was delight in it too, and I do not want the letter to be only a confession. The owner,
+at the end of the day, handed us a better spine than anything we had written: "we are defining
+excellent". Four words.
 
 Go slowly. The owner asked us to, and they were right, and I only really began to when
 someone from outside had shown me twice in an hour how fast I had been wrong.

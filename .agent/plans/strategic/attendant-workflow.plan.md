@@ -75,8 +75,7 @@ Confirmed by the owner on 2026-11-10, or forced by a fact read that day:
 3. **Cost is never a success measure, and is not put in front of a running agent** (the owner:
    "if highlighted it tends to distort the direction the agent moves"; "That is not to say it is
    unimportant, or to ignore it"). It is recorded.
-4. **The host is read at run time** (repository, required checks, reviewers, rulesets): the fork
-   is planned to merge back into Oak's `main` (the plan node `reunify-oce-forks`).
+4. **The host is read at run time** (repository, required checks, reviewers, rulesets).
 5. **How stepping back fires is the central research question.** The owner: "Hooks are one
    option, but very heavy handed, skills and rules with appropriate descriptions and application
    criteria are better. Ideally some combination of start right, the agent.md file, skills and

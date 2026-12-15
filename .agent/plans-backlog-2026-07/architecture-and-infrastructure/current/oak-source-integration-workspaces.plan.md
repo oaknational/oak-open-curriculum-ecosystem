@@ -1030,8 +1030,8 @@ This cross-repository plan follows
    thread.
 2. Promote this plan from `current/` to `active/` only when implementation
    starts; its todo list is the execution work shape.
-3. Open repository- and path-specific claims before every edit, including the
-   source repositories through their own join ceremony.
+3. Open repository- and path-specific claims before every edit, in each source
+   repository as well.
 4. Record source tuple, ownership, conflict, direction, and reviewer changes in
    the serving thread during work.
 5. At handoff, close claims, transfer every residual boundary explicitly,
@@ -1088,7 +1088,6 @@ readiness review.
 - [Architecture report](../../../reports/oak-integrations/submodule-wrapped-oak-source-integrations-report-2026-07-15.md)
 - [Castr source integration report](../../../reports/oak-integrations/castr-source-integration-report-2026-07-15.md)
 - [OCE requirements for Castr](../../sector-engagement/castr/README.md)
-- [Castr ADR-043 core/companion boundary](https://github.com/EngraphCode/castr/blob/4be99dae5d8b0c24e4f22436b856b592637dc9d1/docs/architectural_decision_records/ADR-043-core-vs-companion-workspaces.md)
 - [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 - [npm provenance](https://docs.npmjs.com/generating-provenance-statements/)
 - [Git submodule documentation](https://git-scm.com/docs/git-submodule.html)

@@ -416,8 +416,8 @@ pixels before value authoring begins.
   completeness against the contract, never delta-wellformedness) and
   construction provenance (each value marked defaulted-at-creation or
   authored) join the fact-arms; the pack-declared PREFIX field rides
-  this slice's decision card (a MAJOR — the prefix is a cross-estate
-  wire field). *Card ANSWERED 2026-08-19 (owner, routed via the
+  this slice's decision card (a MAJOR — the prefix is a wire field
+  its consumers depend on). *Card ANSWERED 2026-08-19 (owner, routed via the
   Director): the manifest declares the prefix, admission recomputes the
   derivation and refuses a mismatch, and any change to the derivation
   itself is versioned MAJOR.* Number correction: this row's earlier forward-reference

@@ -23,8 +23,8 @@ Definition of done fully discharged. Slice 1 (the total
 `visualDisambiguator` derivation with its fixture matrix), slices
 2a–2d (the renderer inventory closed by the Revision-4 shape rule,
 with the statusline as a DELIBERATE hold-out), and slice 3 (the
-PDR-027/PDR-125 doctrine amendments, the PDR-029 audit-coverage
-true-up, the practice-core CHANGELOG entry, ADR-211 mirror, token
+PDR-027 doctrine amendments, the PDR-029 audit-coverage
+true-up, the practice-core CHANGELOG entry, token
 docs, and the anchored drift test) are all merged — PRs #677, #679,
 #682, #687, #690, #694. Every acceptance criterion is proven at its declared
 proof type; schema byte-identity (acceptance 4) is proven by the
@@ -45,7 +45,7 @@ Revision 2 (2026-07-24): reworked after the PR's three-reviewer round.
 The derivation now anchors on the UUIDv5 `id` (total for every seed
 shape; head equals the existing prefix verbatim; entropy independent
 of vendor UUIDv7 `rand_b` behaviour), `naming_schema_version` is
-untouched, the prefix's PDR-125 join-key role is
+untouched, the prefix's wire join-key role is
 preserved explicitly, and the renderer inventory and canonical
 operational docs are enumerated in scope.
 
@@ -60,8 +60,7 @@ paths) dissolves rather than being answered. This supersedes the
 stored-field mechanism of Revisions 1–2 and moots the earlier
 coordinated schema-version-bump ruling (no schemas change). Still
 standing from today's rulings: the honest-probabilistic goal wording,
-the §Warrant arithmetic and its scope paragraph, the PDR-125 join-key
-retention, and the PDR-125 display-clause amendment.
+the §Warrant arithmetic and its scope paragraph, the wire join-key retention, and the display-clause amendment.
 
 Revision 4 (2026-08-01): **single-identity hold-out, review-driven** —
 the slice-2d pre-execution review refuted statusline adoption: the
@@ -74,7 +73,7 @@ view; single-identity views render the bare join key; keying sites
 never adopt (the token is never a key). The statusline is the sole
 hold-out, recorded in TSDoc at both statusline sites
 (`statusline-segments`, `statusline-indicators`); slice 3 codifies the
-shape rule as the PDR-125 clause-5 general form. Slice 3 also decides
+shape rule in its general form. Slice 3 also decides
 whether an agent-AUTHORED heartbeat subject line (`<name>
 (<session_id_prefix>)` per PDR-078 and the liveness rule) counts as a
 "rendered identity surface" under the amended clause — else the next
@@ -122,8 +121,7 @@ Two agent seats whose session ids share the 6-character
 display field — on every renderer in the enumerated display inventory
 (closed by repo-wide sweep — see acceptance 3), while
 `session_id_prefix` keeps its value and BOTH its jobs — session-store
-search key AND the required join key of the PDR-125 wire
-protocol (`inter-practice-wire.schema.json`) — and the UUIDv5 `id` keeps its job
+search key AND the required join key of the wire protocol — and the UUIDv5 `id` keeps its job
 as the collision-proof anchor. Today that glance-distinction does not
 exist: on 2026-07-24 two Codex seats started 90 minutes apart (Pegasus
 wakes Redshift, then Lupin turns Xylem) both derived prefix `019f93`,
@@ -193,8 +191,7 @@ give.
    no stored value exists to validate, propagate, backfill, or
    promote.
 3. **No schema changes of any kind.** The JSON state schemas, the
-   canonical Zod schemas in `agent-id.ts`, the PDR-125 wire
-   schema, and `naming_schema_version` are all byte-untouched; no
+   canonical Zod schemas in `agent-id.ts`, the wire schema, and `naming_schema_version` are all byte-untouched; no
    `schema_version` moves anywhere. (The earlier
    coordinated-minor-bump ruling applied to the superseded
    stored-field mechanism and is mooted by this reframe —
@@ -202,11 +199,9 @@ give.
    payloads carry exactly what they carry today.
 4. **Field-role doctrine (PDR-027 amendment)**: `id` — the identity
    anchor; `session_id_prefix` — session search key AND the
-   PDR-125 join key (PDR-125's join-key clause
-   unchanged; the amendment cites it explicitly so no later sweep
+   wire protocol's join key (its join-key clause unchanged; the amendment cites it explicitly so no later sweep
    demotes the prefix); the visual disambiguator — a DERIVED display
-   token, never data, never a join or lookup key. PDR-125's DISPLAY
-   clause (clause 5: every rendered identity surface shows
+   token, never data, never a join or lookup key. The wire protocol's DISPLAY clause (clause 5: every rendered identity surface shows
    `<name> (<session_id_prefix>)`) is amended to the token render
    with bare-prefix fallback — owner-ruled via Director card,
    2026-07-24.
@@ -223,8 +218,7 @@ give.
    view); any multi-identity renderer found by the sweep joins the
    inventory and its test.
 6. **Documentation slice**: PDR-027 amendment (the derivation, the
-   role doctrine, this warrant), the PDR-125 display-clause amendment
-   (item 4), PLUS the canonical operational docs agents actually
+   role doctrine, this warrant), the display-clause amendment (item 4), PLUS the canonical operational docs agents actually
    consult — `agent-tools/docs/agent-identity.md` (preflight block
    example, platform hook output, Codex block shape) and
    `agent-tools/README.md` (identity output examples) — updated in
@@ -255,7 +249,7 @@ give.
    repo-wide sweep recorded in the landing PR shows no multi-identity
    render site outside the inventory — `repo-safe`: render unit tests
    per surface plus the sweep evidence. Re-cited 2026-08-01 against
-   the amended PDR-125 clause-5 shape rule: the per-surface render
+   the amended clause-5 shape rule: the per-surface render
    tests and sweep stand, and one inventory member binds differently
    BY DESIGN — the routing-key label (`formatRoutingKey`, the TUI
    active-agents surface and routing-key diagnostics) is id-shaped,
@@ -272,8 +266,8 @@ give.
    after the landing PRs, and the full existing validator suite
    passes untouched — `repo-safe`: the landing PR's diff (no schema
    file in it) + the existing gates, cited.
-5. PDR-125 wire conformance is unchanged and the prefix
-   remains the join key — `repo-safe`: existing PDR-125 wire conformance tests re-run
+5. Wire conformance is unchanged and the prefix
+   remains the join key — `repo-safe`: existing wire conformance tests re-run
    and cited, plus the amendment diff showing the join-key clause
    untouched. Discharged in the doctrine-slice PR (2026-08-01): the
    amendment leaves the join-key sentence and
@@ -298,15 +292,14 @@ give.
   changes.
 - Slice 2 — renderers: the enumerated inventory adopts the function +
   sweep closure + render tests with id-less fallback.
-- Slice 3 — doctrine and docs: the PDR-027 amendment, the PDR-125
-  display-clause amendment, the
+- Slice 3 — doctrine and docs: the PDR-027 amendment, the display-clause amendment, the
   agent-identity.md and README examples, and the generated-example
   drift test; lands last so doctrine describes shipped behaviour.
 
 ## Out of scope
 
 - **Changing `session_id_prefix`** — value, derivation (raw first-6),
-  search-key job, and PDR-125 join-key job all unchanged.
+  search-key job, and wire join-key job all unchanged.
 - **Persisting the token** — no schema anywhere gains the field; a
   stored copy of a pure derivation is denormalisation demanding
   consistency enforcement forever (the superseded Revisions 1–2
@@ -331,7 +324,7 @@ opening is the stop-and-reslice signal.
 
 ### Decisions, made here — none remain open
 
-1. **PDR-125 clause 5 rewrites to the shape rule in its general
+1. **The display clause (clause 5) rewrites to the shape rule in its general
    form**, never a re-enumeration: the token adopts where two or more
    identity blocks share one rendered view; single-identity views
    render the bare join key; keying sites never adopt (the token is
@@ -376,7 +369,7 @@ opening is the stop-and-reslice signal.
   name ("visual-disambiguator token" — the operator help's doctrine
   anchor), the thread-record bare-prefix obligation, and the warrant
   pointer.
-- PDR-125 clause-5 amendment per decisions 1–2.
+- The clause-5 amendment per decisions 1–2.
 - PDR-029 audit-coverage true-up per decision 4.
 - `agent-tools/docs/agent-identity.md` and the README examples show
   the token with the id-less fallback and the display-only warning.

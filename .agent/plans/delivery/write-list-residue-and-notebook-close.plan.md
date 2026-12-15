@@ -1,16 +1,15 @@
 ---
 id: write-list-residue-and-notebook-close
 node_type: delivery
-name: The write list's residue — criterion 1 and 2 of the finish
+name: The write list's residue — every lesson homed, no consolidation branch left
 overview: >-
   Land the write-list lessons that have no home in this repository, land the two directive clauses
-  held by the context floor, and delete the omnibus branch on a recomputable reading, so the finish
-  node's first two criteria hold.
+  held by the context floor, and delete the omnibus branch on a recomputable reading.
 status: sketch
 ratified_by: null
 ratified_date: null
 ratified_where: null
-serves: best-of-each-practice
+serves: outcome-informed-practice-learning
 impact_areas:
   - practice-and-estate
 tickets: []
@@ -18,14 +17,12 @@ depends_on: []
 last_updated: 2026-10-02
 ---
 
-# The write list's residue — criterion 1 and 2 of the finish
+# The write list's residue — every lesson homed, no consolidation branch left
 
-The governing node is `practice-parity-for-extraction` (the Director's, 2026-10-02, which
-superseded `practice-work-finish`); the finish's criterion 1 (the
-write list at zero open items, the notebooks processed and archived, the counters at zero) and
-criterion 2 (no consolidation branch left in this repository). This node is OCE's residue of
-that node's first todo, sized from the audit of 2026-10-02 18:3xZ recorded in the thread record's
-twelfth entry (the write list as one numbered table). The owner's words that bound it: "NOTHING
+This node brings the write list to zero open items, with the notebooks processed and archived and
+the counters at zero, and leaves no consolidation branch in this repository. It is sized from the
+audit of 2026-10-02 18:3xZ recorded in the thread record's twelfth entry (the write list as one
+numbered table). The owner's words that bound it: "NOTHING
 should be worked on without clear completion criteria, sizing, and an unambiguous and provable
 statement of how it provides ratified value"; "we must always understand the goal so that we are
 able to finish"; "we don't archive napkins, we fully process them, and once all knowledge is safe
@@ -41,12 +38,11 @@ no home here, and two sit nowhere.
 
 ## User groups and value
 
-- The owner: the finish line read, not a programme; the two criteria of the finish node proven
-  by listings and a table rather than by a recount. Value line: the owner's words above.
+- The owner: the finish line read, not a programme; the node's two outcomes proven by listings
+  and a table. Value line: the owner's words above.
 - Seats: a lesson found this week is true where it is read.
-- The extraction's planner: the inventory of end state 3 undisturbed; the two items this node
-  sequences into the extraction plan (W33's ports, W44's port form) arrive with their mechanism
-  named rather than as an open tail.
+- The extraction's planner (PDR-143): an item this node sequences into the extraction plan
+  arrives with its mechanism named.
 
 ## Mechanism
 
@@ -137,11 +133,9 @@ Finished within one day of the resume.
 
 ## Out of scope
 
-- W33 (the author-skills and deslop skills into OCE) and W44 (the form of the ADR-187 port): where
-  a Practice-wide decision made in one repository lives is the extraction design's decision.
-- OCE's remaining consolidation slices (s, 2fb, y) and the folds at the rollover: end state 1
-  and 2 of the finish node, the implementer's and the Director's.
-- The conversion of the smoke suites to no-IO tests: its own node, sized by end state 4.
+- OCE's remaining consolidation slices (s, 2fb, y) and the folds at the rollover: the
+  implementer's and the Director's.
+- The conversion of the smoke suites to no-IO tests: its own node.
 - The cure of F-295 (OCE's link validator walking the gitignored session directory): a code lane.
 
 ## Plan-body first-principles check

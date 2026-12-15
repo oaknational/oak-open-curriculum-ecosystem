@@ -325,10 +325,7 @@ gate/push command shape), so its candidate mechanism is the PDR-044 innate
 hook layer (advisory-response, per PDR-029's constraint), not the empty
 quadrant — t2's inventory should classify it accordingly.
 
-**Recurrence evidence, two instances at one seat (2026-11-19 consolidation).** Both are
-recorded with their sources in the retrospective
-`why-the-reunification-took-fifteen-days-and-repeated-two-written-lessons-2026-11-19.md`
-under `.agent/reports/agentic-engineering/`. A seat wrote "read a gate metric's definition
+**Recurrence evidence, two instances at one seat (2026-11-19 consolidation).** A seat wrote "read a gate metric's definition
 before sizing the cure to it" in the napkin on 2026-11-12 and misread the same metric the same
 way on 2026-11-18, across two context compactions. The same seat called a pull request clean
 without reading a review body on 2026-11-16, with the pull-request lifecycle skill's harvest
@@ -973,8 +970,7 @@ seats recorded, so they are a floor.
 - **Decisions owed by the owner listed in status prose, not carded**: one seat, a whole
   session, with the card rule's eight earlier escalations loaded. The seat's account: "The
   lists read to me as openness, so the rule did not fire."
-- **A returned subagent left alive** (twelve hours here; eight for three days at a sibling
-  repository's seat), with the wrap skill's line loaded.
+- **A returned subagent left alive** (twelve hours), with the wrap skill's line loaded.
 - **A notification taken as an instruction**: a watcher re-armed about twenty times over ten
   hours with no peer, against two loaded rules. This one drew a blunter rule
   (`watcher-stops-after-three-quiet-periods`).
@@ -1023,8 +1019,8 @@ the first 24 lines of a readout that listed 18 critical files; and a list headed
 that are open" where the records held at least nine owner decisions. One is a state sentence written
 into the fold's own files that the fold's merge would have made false. One is a rule read
 after the commit it governs: the rule that a change making a Practice element more general
-carries a trailer in the commit that makes it. One commit made two such moves without one (the
-bootstrap template's first principle, and step 8 of `cross-fork-integration`), and the
+carries a trailer in the commit that makes it. One commit made two such moves without one (one of
+them the bootstrap template's first principle), and the
 trailers are on the cure commit that followed it. The reviewer's records pass before that
 ready-mark then returned fourteen findings on the same diff, seven of them a count, a
 position or a "none" that one command refutes.

@@ -175,8 +175,8 @@ owner directed that day, and the build met a third.
   estate passes: an `evals` entry is a folder that holds an `evals.json` that parses.
 - **Body length, met in the build: no check.** `author-skills` keeps its guidance that a
   skill stays under roughly 500 lines. Six skills were over 500 on 2026-11-30
-  (`pr-lifecycle`, `start-right-team`, `commit`, `consolidate-docs`, `session-handoff`,
-  `cross-fork-integration`). Splitting them by responsibility is content work that no node
+  (`pr-lifecycle`, `start-right-team`, `commit`, `consolidate-docs`, `session-handoff` and
+  one more). Splitting them by responsibility is content work that no node
   authorises.
 
 The sketch's two decisions follow, as written.
@@ -261,7 +261,7 @@ What was built, in pull request 1112.
    `compatibility` field and its `evals` entry. `author-skills` lists exactly what it
    refuses.
 4. **The estate brought to the check.** Three descriptions were over 1,024 characters
-   (`sif`, `update-dependencies`, `cross-fork-integration`). Each is shortened with its
+   (`sif`, `update-dependencies` and one more). Each is shortened with its
    meaning kept, and the estate passes.
 
 How each acceptance criterion ended.

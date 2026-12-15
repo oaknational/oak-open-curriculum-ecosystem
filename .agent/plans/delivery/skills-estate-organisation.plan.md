@@ -86,7 +86,7 @@ PR, and the ≤20%-debate falsifier governs the vocabulary itself.
 | --- | --- |
 | `cognition/` | metacognition, reason, concept-exploration, free-play, proportionality, cricket, retrospective, go†, and the nine `parallax-*` members |
 | `knowledge/` | napkin, consolidate-docs, consolidate-until-done, curator-pass, knowledge-safety-sweep |
-| `choreography/` | start-right-quick, start-right-team, start-right-thorough, session-handoff, wrap, coordination-fold, inter-practice-collaboration, set-up-worktree-lane, sif† |
+| `choreography/` | start-right-quick, start-right-team, start-right-thorough, session-handoff, wrap, coordination-fold, set-up-worktree-lane, sif† |
 | `change-custody/` | commit, gates, pr-lifecycle, complex-merge, semantic-merge, undo-change |
 | `planning/` | plan, ticket-management |
 | `orientation/` | under-the-hood, working-with-agentic-ai |
@@ -323,8 +323,7 @@ care and thought first". On `the-codex-dialogues`: "The codex dialogues
 should be part of Sif". "We only need ... one skill about coordination
 branch management".
 
-**Product and local.** "cross-fork-integration is not currently useful, it
-may be in future, but could be moved to general guidance". "Ground truth
+**Product and local.** "Ground truth
 design never worked well, move it to assessment." "We only need one skill
 around dependencies management".
 
@@ -414,7 +413,7 @@ Every step begins with an inventory of what reads the skills it touches and
 repoints each reader. Each step is its own small pull request.
 
 1. Moves to assessment and to guidance: `go`, `ground-truth-design`,
-   `cross-fork-integration` (to guidance), `codex-helper` and
+   `codex-helper` and
    `the-codex-dialogues` into `sif`, and then `sif`.
 2. Merges: `session-handoff` and `knowledge-safety-sweep` with `wrap`;
    `consolidate-until-done` with `consolidate-docs`; the two coordination
@@ -1230,7 +1229,7 @@ the standing ruling, recorded here as the affected artifact's stamp).
 - Any runtime naming change: vendor projections stay flat and leaf
   ids stable; a summons that works today works identically after
   every workstream.
-- Cross-estate portability packaging (practice-core export) — the
+- Portability packaging (practice-core export) — the
   stratum annotations make that legible later; packaging is its own
   plan. (The apparent rhyme between concern groups and export
   boundaries is a noted association, not a design input — portability

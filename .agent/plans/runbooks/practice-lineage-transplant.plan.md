@@ -11,7 +11,7 @@ status: sketch
 ratified_by: null
 ratified_date: null
 ratified_where: null
-serves: best-of-each-practice
+serves: outcome-informed-practice-learning
 impact_areas:
   - practice-and-estate
 tickets: []
@@ -53,8 +53,8 @@ when its owner decides the delta is worth the rulings it will cost.
 
 Each item is checkable; the check is named.
 
-1. **A pinned, read-only source.** The source checkout is another seat's
-   estate or a bare mirror; every read is `git -C <source-checkout> show
+1. **A pinned, read-only source.** The source checkout is a separate
+   clone or a bare mirror; every read is `git -C <source-checkout> show
    <pin>:<path>`, never the working tree. Check: the pin SHA is recorded in
    the manifest before the first read. The manifest is the exploration
    document PDR-005 mandates, in the host's `docs/explorations/`.

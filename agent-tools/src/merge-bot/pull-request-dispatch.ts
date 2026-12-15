@@ -10,10 +10,9 @@ import type { BotRepository } from './resolve-identity.js';
 /**
  * The `dispatch-workflow` verb of `merge-bot pull-request`: a workflow
  * dispatched on the repository's default branch, as the bot, so the
- * upstream carrier (the cross-fork-integration guide's first step) runs
- * under the bot's identity. The token this verb runs on is minted at the
- * `workflow-dispatch` scope, not the conversation verbs' `pull-request-work`
- * (`token-scopes.ts` carries why the two stay apart).
+ * upstream carrier runs under the bot's identity. The token this verb runs
+ * on is minted at the `workflow-dispatch` scope, not the conversation verbs'
+ * `pull-request-work` (`token-scopes.ts` carries why the two stay apart).
  *
  * The file name travels in a URL path, so only a plain `*.yml` or `*.yaml`
  * basename is admitted, and only {@link workflowFile} produces the value the

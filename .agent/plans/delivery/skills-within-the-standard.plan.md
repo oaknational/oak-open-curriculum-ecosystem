@@ -76,7 +76,7 @@ build refuses a skill that leaves any of the three.
   | --- | --- |
   | Under 500 lines | 4: `pr-lifecycle` 2,267, `start-right-team` 1,189, `commit` 1,090, `graduate` 1,065 |
   | A body of at most 14,000 characters (5,000 tokens at the counted 2.85 to a token) | 14: the nine below and `update-dependencies` 19, `set-up-worktree-lane` 17, `structured-inquiry` 15, `semantic-merge` 15, `proportionality` 14 |
-  | A body of at most 20,000 characters (5,000 tokens at four to a token, the estimate before the count) | 9: those four (158, 68, 62 and 90 thousand) and `under-the-hood` 26, `plan` 26, `coordination-fold` 24, `checkpoint` 22, `inter-practice-collaboration` 21 |
+  | A body of at most 20,000 characters (5,000 tokens at four to a token, the estimate before the count) | 9: those four (158, 68, 62 and 90 thousand) and `under-the-hood` 26, `plan` 26, `coordination-fold` 24, `checkpoint` 22 and one more at 21 |
   | A body of at most 10,000 characters (5,000 tokens at two to a token) | 19 |
   | A body of at most 5,000 characters (B6) | 24. The seven inside it: `metacognition`, `start-right-thorough`, `complex-merge`, `visual-verification`, `gates`, `update-upstream-api-spec`, `update-bulk-download-schema` |
   | A reference every use must read in full | 1: the shared `start-right.md`, 660 lines, read whole by both start-right skills |
@@ -245,7 +245,7 @@ two are structured by hand. Seven have a suite and 24 have none.
      skill's name and routing sentence from the manifest. It reproduces `pr-lifecycle`'s
      committed split byte for byte.
    - The twelve: `graduate`, `commit`, `under-the-hood`, `plan`, `coordination-fold`,
-     `checkpoint`, `inter-practice-collaboration`, `update-dependencies`,
+     `checkpoint`, one more, `update-dependencies`,
      `set-up-worktree-lane`, `structured-inquiry`, `semantic-merge` and `proportionality`.
      One of them goes end to end first, as a trial, before the others are started.
    - A first case for 21 of the 24 skills with none: eight of the twelve, and thirteen

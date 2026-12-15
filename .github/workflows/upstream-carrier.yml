@@ -4,8 +4,8 @@ name: Upstream carrier
 # at the mirror branch's tip whenever the mirror carries commits the default
 # branch lacks and no carrier is open. It never merges, moves or duplicates a
 # carrier: the integration is a seat's work on the carrier, and so is replacing
-# a carrier the mirror has moved past (the cross-fork guide's step 1: the seat
-# taking it up closes it on its record and dispatches this workflow). This
+# a carrier the mirror has moved past (the seat taking it up closes it on its
+# record and dispatches this workflow). This
 # workflow closes and deletes nothing, so it can never act on a carrier a seat
 # is taking up. Off by default:
 # the job runs only where the repository variable UPSTREAM_CARRIER_ENABLED is

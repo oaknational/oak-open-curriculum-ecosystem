@@ -537,8 +537,8 @@ statusline-session-shape:165 OUT (keying site — token is doctrinally
 banned as a key). FOR YOUR MAP, three items: (1) the statusline
 hold-out DIVERGES from the ratified plan's renderer enumeration —
 deliberate, review-backed, surfaced here for your read (and the
-owner's); slice 3's doctrine amendments codify the shape rule as
-PDR-125 clause-5's general form, which the docs reviewer independently
+owner's); slice 3's doctrine amendments codify the shape rule in its
+general form, which the docs reviewer independently
 required. (2) The emitter doctrine: reply signatures carry the BARE
 prefix, never the token (machine-read surface) — one sentence lands in
 pr-lifecycle SKILL-CANONICAL inside the 2d PR, claimed. (3) Adjacent
@@ -652,7 +652,7 @@ the design-lane gate is yours at Badger's story-2 chain-end.
 Slice 3 authored, reviewed, and open as PR #694 (16 files: the three PDR
 amendments with the shape rule in its final form — authored-rule first,
 confusability discriminator, INDEPENDENT copy-source bar per the
-architecture ruling — plus ADR-211 mirror, CHANGELOG, the two
+architecture ruling — plus CHANGELOG, the two
 always-loaded rules, token docs with the red-first drift test, and the
 ratification-flip rider on your stamp event 7f182210). Review chain:
 pre-exec code-expert, gateway + test-expert + docs-adr, docs-adr

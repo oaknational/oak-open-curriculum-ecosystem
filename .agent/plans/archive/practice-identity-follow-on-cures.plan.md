@@ -69,9 +69,9 @@ drifting private copies.
   - `resolveSelfIdentity`'s explicit `--agent-name` path defaults
     `session_id_prefix` to the empty string when `--session-prefix`
     is omitted. The harm is concrete on both sides: the watcher
-    writes that identity into its heartbeat file — a PDR-125 wire
-    shape whose schema demands `minLength: 1` — producing a
-    wire-invalid file a peer estate's strict validator refuses; and
+    writes that identity into its heartbeat file — a wire shape
+    whose schema demands `minLength: 1` — producing a wire-invalid
+    file a strict validator refuses; and
     the self-match id derives from `<name>|""`, so an override-mode
     `comms inbox`/`comms watch` silently misses every message
     addressed to the real identity. A further stake: the claims JSON

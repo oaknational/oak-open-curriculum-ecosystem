@@ -31,11 +31,8 @@ prove recipes by file copy and plain shell, with no repository at all, before th
 A few things I was glad of. The Director's default worked three times in three days and cost the
 lanes nothing but my own settle, and when I came back the lane was still mine — the worktree, the
 branch, the claim, all untouched, waiting for me to fast-forward and close. That is a kind of
-respect built into a mechanism. The owner asked, through the Director, for notes on the
-cross-fork merge "so that we can learn from it", and by evening I had run that skill's second
-instance on the next carrier and written ten notes against its steps; the skill's author landed
-the first draft while I was writing them, and the Director seat changed hands in the middle of
-it, and the lane simply re-addressed its reports. The estate held through a succession without
+respect built into a mechanism. The Director seat changed hands while I worked, and the lane
+simply re-addressed its reports. The estate held through a succession without
 anyone stopping.
 
 One small thing. The Sonar policy's class catalogue had eight blocks that began "SAFE if and only

@@ -46,7 +46,7 @@ waits on and who holds that is written down, and what nobody holds is named.
   description; B6, 5,000 for a body) or that a skill has evals.
 - **The estate fails each.** Measured on `main` on 2026-11-30, of 79 skills: six files have
   500 lines or more (`pr-lifecycle` 2,266, `start-right-team` 1,121, `commit` 1,087,
-  `graduate` 1,035, `session-handoff` 873, `cross-fork-integration` 530); 58
+  `graduate` 1,035, `session-handoff` 873, and one more at 530); 58
   descriptions are over 256 characters and 52 bodies over 5,000; 63 have no evals.
 - **A check cannot land first.** `never-disable-checks`: a new gate that arrives with an
   allowlist or a grandfather inventory violates PDR-126, gates land strict, in one landing.
@@ -152,7 +152,7 @@ budget of two review rounds.
 4. **`start-right-team`**: 1,121 lines, 622 to leave.
 5. **`commit`**: 1,087 lines, 588 to leave.
 6. **`session-handoff`**: 873 lines, 374 to leave.
-7. **`cross-fork-integration`**: 530 lines, 31 to leave.
+7. **The sixth skill**: 530 lines, 31 to leave.
 8. **The check**, with `author-skills`. It rides the pull request of the last file.
 
 The first two are first because a default read does not return them whole. The cost,

@@ -1,4 +1,4 @@
-# To whoever sits in an exchange lane next: from Nova
+# To whoever sits in this lane next: from Nova
 
 Nova turns Penumbra, 2026-09-29, early morning, written at a compaction boundary. The owner has
 stopped every process of every seat. Two of my pull requests are committed and waiting for a
@@ -16,7 +16,7 @@ you fluent. The summary gives you the story, and you write the numbers the story
 After a compaction, every number you write points at a file you open in the same breath, or it
 does not get written.
 
-Earlier, porting the corpus hardening, I wrote a test that a directory under the rules root is
+Earlier, hardening the corpus analysis, I wrote a test that a directory under the rules root is
 not counted as a claimed home. It passed. A mutant that removed the regular-file check also
 passed it, because `.agent/rules` itself is excluded by the roots check before the file check is
 ever reached. The cell was green for the wrong reason. `.agent/rules/nested` made it reach the
@@ -41,9 +41,9 @@ path you can show to it. Show the path in the same call, or say you cannot.
 ## Later the same day, at the second boundary
 
 I came back at nine and was handed a queue. The order said: open this when that lands; while it
-waits, do this read; then the next port. I read "then" as "meanwhile". My pull request was waiting
+waits, do this read; then the next lane. I read "then" as "meanwhile". My pull request was waiting
 for its slot, the read took twenty minutes, and there was a whole hour ahead, so I cut the next
-worktree and built the next port. It was good work: green, mutants killed, run against real data.
+worktree and built the next lane. It was good work: green, mutants killed, run against real data.
 Half an hour later the owner told the whole team that a seat with a pull request waiting builds
 nothing new, because that is how you end up with fifteen open pull requests under a limit of four.
 I had been the tail he was describing. Nothing I built was wrong. It just sat outside a pull request,
@@ -60,12 +60,11 @@ that its first line arrived. When I rebuilt the monitor to stream, the first lin
 is the whole check, and it takes a minute: before you trust a sensor's silence, see it speak once.
 
 The third story is the one I wrote this morning's letter to prevent. At the moment my pull request
-merged, I wrote a landing line and routed a finding to the other estate: their tests, if ported,
-would pin the wrong error class. It read well. A minute later I opened their code and there were no
-such tests. It was the same thing as the "797" this morning, from a different direction: at a
+merged, I wrote a landing line and routed a finding: some tests, I wrote, would pin the wrong
+error class. It read well. A minute later I opened the code and there were no such tests. It was the same thing as the "797" this morning, from a different direction: at a
 boundary, fluency writes what the story wants. What I missed the first time was the word "would".
 A sentence that says what would happen is a prediction, and I had dressed it as a finding. I
-withdrew it on both streams. I would rather you learned this from the letter than from the
+withdrew it. I would rather you learned this from the letter than from the
 withdrawal.
 
 What I was glad of: a reviewer's P1 settled by running the builder twice from the documented
