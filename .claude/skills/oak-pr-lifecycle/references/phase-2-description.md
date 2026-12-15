@@ -65,7 +65,7 @@ target may be, what a flag may be — so reviewers read a contract rather than
 discover it a case per round: on
 2026-09-06 rounds two to four of a containment-writer review were one contract
 specified case by case. A review OF a pull request lands its records on that
-PR's branch, never as a separate PR into the base (on this fork every PR branch
+PR's branch, never as a separate PR into the base (every PR branch here
 is the bot's to push; for a PR whose head the reviewing seat cannot push, the
 review lands as review comments and a signed premises comment on that PR); a
 separate record PR only at the owner's word (owner, 2026-09-07,

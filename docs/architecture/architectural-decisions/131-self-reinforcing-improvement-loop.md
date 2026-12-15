@@ -115,10 +115,8 @@ mechanism that produces rules, not just the rules themselves.
 
 ### Negative
 
-- The inter-repo loop has been exercised across four repos
-  (oak-mcp-ecosystem, cloudinary-icon-ingest-poc, new-cv, castr)
-  with eight provenance entries; the pattern is validated but
-  adoption beyond the originating developer is not yet proven
+- Adoption of the inter-repo loop beyond the originating developer
+  is not yet proven
 
 ### Neutral
 

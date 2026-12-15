@@ -275,4 +275,4 @@ Practice-Core concept ↔ ADR map):
 | [PDR-139](PDR-139-provider-independent-capability-composition.md) | Provider-Independent Capability Composition | Proposed |
 | [PDR-140](PDR-140-review-response-pricing.md) | Review Feedback Is Information — the Response Is What Gets Priced | Accepted (amended 2026-09-07, 2026-09-26) |
 | [PDR-141](PDR-141-operator-profile-in-the-home-directory.md) | The Operator Profile Lives in the Home Directory — the Practice's First Surface Outside a Repository | Accepted (amended 2026-09-14, 2026-09-17, 2026-09-23) |
-| [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-02, 2026-10-04) |
+| [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-04) |

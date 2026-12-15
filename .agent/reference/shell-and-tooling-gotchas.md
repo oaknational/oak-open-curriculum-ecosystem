@@ -1037,7 +1037,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   checkout rebuilds, so a policy change is written to be read correctly by the build already
   installed (2026-11-20).
 - **A file that was once replaced whole is compared with its earlier version before any line in
-  it is edited.** Nine reviewer templates had described another repository since a whole-file
+  it is edited.** Nine reviewer templates had described the wrong repository since a whole-file
   replacement; sentence edits built from a one-string search were the wrong cure, and each
   template's earlier body (`git log --follow -- <path>`, then `git show <sha>:<path>`) was the
   right one (2026-11-20).

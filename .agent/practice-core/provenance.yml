@@ -29,7 +29,7 @@ practice.md:
   - id: 5bfac04a-683d-470e-8a44-a7f77ed6bfaa
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-27
-    purpose: 'Production SDK ecosystem: adopted Practice Core structure, trinity concept, and bootstrap from round-trip'
+    purpose: 'Production SDK ecosystem: adopted Practice Core structure, trinity concept, and bootstrap'
   - id: abc3022f-dc58-42cc-a24e-a2c30e3dd039
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
@@ -80,7 +80,7 @@ practice-lineage.md:
   - id: 26aa400e-b888-4231-b9da-64d500607e42
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-27
-    purpose: 'Production SDK ecosystem: adopted Practice Core structure, trinity concept, and bootstrap from round-trip'
+    purpose: 'Production SDK ecosystem: adopted Practice Core structure, trinity concept, and bootstrap'
   - id: 2fe9f2b6-89bc-4043-a74a-cff3ff5d9498
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-28

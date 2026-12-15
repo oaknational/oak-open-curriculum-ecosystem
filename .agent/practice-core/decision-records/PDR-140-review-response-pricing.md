@@ -308,7 +308,7 @@ is evidence the bar or the ledger, not the reviewer, was the weak link.
 
 ### 2026-09-07 — the records-class reading of prong one; one rebudget per PR; where residue is homed
 
-**Context** (measured first-hand on a fork's consolidation lane,
+**Context** (measured first-hand on a consolidation lane,
 2026-09-07). Five records-class PRs — continuity records, rules,
 skills and reference pages whose verification point is merge —
 each declared a two-push settlement budget at open and together ran

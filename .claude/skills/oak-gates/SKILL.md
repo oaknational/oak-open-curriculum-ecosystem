@@ -17,7 +17,7 @@ Read a quality-gate refusal and fix every issue it names.
 The hooks run the quality gates: the pre-commit hook the light gate, the
 pre-push hook the full aggregate `pnpm check` under a host gate slot and then
 the host's product legs, CI the same legs (owner, 2026-10-04: light commit,
-full push, in both estates). An agent never runs the gates by hand beside the
+full push). An agent never runs the gates by hand beside the
 hooks (owner, 2026-09-14: "the commit triggers the gates, there is no point
 and a fair amount of cost running the gates separately as well, never, ever
 do that"). This skill is for reading a refusal and curing it: fix any and all
@@ -37,9 +37,8 @@ from the beginning.
 The sequence is the current `pnpm check` script — the canonical read-only
 aggregate local proof gate — unrolled one leg per line, followed by the host's
 gates outside it. The Practice-operation legs (format, markdown, shell lint,
-lint, type-check, test, the validators) are the family's and read the same in
-every estate; the product legs are the host's, and each estate's block below
-names its own. CI runs the same legs. Re-read `package.json` before editing this list;
+lint, type-check, test, the validators) are the family's; the product legs
+are the host's, and the block below names them. CI runs the same legs. Re-read `package.json` before editing this list;
 the root script is the source of truth when the gate graph changes, and the
 cited-scripts validator refuses a `pnpm <script>` citation that `package.json`
 does not define (its sibling, the cited-paths validator, refuses a

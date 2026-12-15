@@ -53,8 +53,7 @@ because the base is the repository's DEFAULT branch, derived at the moment
 of use and never a literal (`downstream-checkout-never-writes-upstream-surfaces`):
 on a downstream checkout whose default branch is not `main`, the tool's
 own default would name the upstream mirror's tip and the cut would start
-from the wrong lineage (a fork-line seat paid for this on 2026-09-06; the
-cure was passing the fork's default branch explicitly). An unresolvable
+from the wrong lineage. An unresolvable
 ref is a typed refusal. Cut tree-preserving and publish:
 
 ```bash

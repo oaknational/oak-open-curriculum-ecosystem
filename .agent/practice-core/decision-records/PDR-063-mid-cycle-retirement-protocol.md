@@ -321,10 +321,8 @@ shape discriminator is whether state is IN-FLIGHT:
 - **The lane is AT REST** (work landed, claim closed, no open
   decisions): the hand is TRACKED-SURFACES-ONLY — there is NO claim
   to adopt and NO handoff record; the successor opens their OWN claim
-  at go, against the re-derived registry (worked instance at the peer
-  estate: a directed event had to correct an incoming successor's
-  adopt-expectation — expecting an adoptable claim on an at-rest lane
-  was the named loss vector).
+  at go, against the re-derived registry. Expecting an adoptable claim
+  on an at-rest lane is the named loss vector.
 
 Successors expect the shape the discriminator names; a missing
 handoff record on an at-rest lane is the correct state, not a gap.

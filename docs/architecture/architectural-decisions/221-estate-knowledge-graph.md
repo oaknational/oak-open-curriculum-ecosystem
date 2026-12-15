@@ -161,7 +161,7 @@ Oak-instance-branded, because any organisation adopting the Practice
 should adopt it unchanged; instance IRIs are namespaced per stratum.
 Persistent-identifier indirection decouples knowledge identity from
 storage location, which is what makes stratum re-homing free. The
-pattern is live in the sibling curriculum ontology (verified
+pattern is live in Oak's curriculum ontology (verified
 first-hand 2026-07-31 against its working copy: base IRI
 `https://w3id.org/uk/oak/curriculum/ontology/`); the exact minting
 scheme is confirmed against the upstream at a pinned revision before
@@ -187,7 +187,7 @@ occurrence identifiers retain the meanings assigned by their own contracts.
 referenced from any home, resolves forever — supersession chains,
 never removal (PDR-134 §2). And each home's graphs declare the
 ontology version they conform to (`owl:versionInfo`-class pinning, as
-the sibling ontology does), so mount-time validation reads conformance
+Oak's curriculum ontology does), so mount-time validation reads conformance
 per home rather than assuming one global schema moment.
 
 ### 4. The seam: named graphs, homes, and the direction law
@@ -238,7 +238,7 @@ constraint fails its own mount and leaves the public base unchanged. Semantic
 monotonicity is a property to establish for the particular interpretation or
 query; it is separate from dataset union and access entitlement.
 
-### 5. Vocabularies: reuse W3C, in the sibling ontology's image
+### 5. Vocabularies: reuse W3C, in the curriculum ontology's image
 
 - **PROV-O** is the spine: intent → action → state maps to
   `prov:Plan` → `prov:Activity` → `prov:Entity`; intent that never
@@ -251,7 +251,7 @@ query; it is separate from dataset union and access entitlement.
 - **Dublin Core terms** carry document-level subjects and provenance
   metadata.
 
-The sibling curriculum ontology's trisection — ontology, constraints,
+Oak's curriculum ontology's trisection — ontology, constraints,
 instance data as separately versioned artifacts (observed first-hand
 2026-07-31: `ontology/`, `ontology/*constraints*`, `data/`) — is the
 layout template for the knowledge estate, and staying W3C-standard

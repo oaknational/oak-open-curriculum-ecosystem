@@ -8,8 +8,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    branch (`git remote set-head origin --auto`, then `git fetch origin <default>`
    and merge `origin/<default>`, where `<default>` is what
    `git symbolic-ref --short refs/remotes/origin/HEAD` prints less its `origin/`
-   prefix; never a hand-typed name, since the default branch differs between
-   estates). Anything coming in from the default branch is merged,
+   prefix; never a hand-typed name). Anything coming in from the default branch is merged,
    never rebased, pushed or not, whatever a handoff or plan line says (the
    owner, 2026-10-02: "anything coming in from main must always be merged, not
    rebased, we must maintain the shared history"; a rebase rewrites commits

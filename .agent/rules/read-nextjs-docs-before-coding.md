@@ -28,7 +28,7 @@ Before coding, find and read the relevant doc under the **consuming
 workspace's** `node_modules/next/dist/docs/` — pnpm resolves per workspace,
 so the path is the workspace's own `node_modules`, never the repo root's
 (for example `<workspace>/node_modules/next/dist/docs/`).
-Layout: `01-app/` is the App Router (the default in both Practice estates), `02-pages/` the
+Layout: `01-app/` is the App Router (this repository's default), `02-pages/` the
 legacy Pages Router, `03-architecture/` the internals; start from `index.md`
 when unsure.
 

@@ -92,7 +92,8 @@ does not bite again:
 
 ## Publishing
 
-- [Vercel](https://vercel.com) — the site deploys from `main`. The `@oaknational/*`
+- [Vercel](https://vercel.com) hosts the deployed apps. Nothing is published to a
+  package registry (`npmPublish: false` in `.releaserc.mjs`); the `@oaknational/*`
   workspace packages are private, except `@oaknational/curriculum-sdk`, whose
   `publishConfig` sets restricted access.
 

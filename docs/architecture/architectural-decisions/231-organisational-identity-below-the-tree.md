@@ -15,14 +15,12 @@
 
 ## Context
 
-This repository is general mechanism that any organisation can run as its own:
-first the fork this line is, then any third. The pins that broke this line's
-own checkout on its first day as a fork were platform pins, not product
-residue — a tracked code-quality binding, a repository constant in a
-throughput register, harness client configurations naming a vendor
+This repository is general mechanism that any organisation can run as its own.
+The pins that break a checkout run by another organisation are platform pins,
+not product residue — a tracked code-quality binding, a repository constant in
+a throughput register, harness client configurations naming a vendor
 organisation, rules naming a bot by slug and number, and a rule naming a
-branch as the pull-request base because the repository's default branch had
-been another. The owner's kernel (2026-09-03): "what we are doing here is
+branch as the pull-request base. The owner's kernel (2026-09-03): "what we are doing here is
 making the repo more readily usable by other orgs, so accidentally pinned Oak
 specific config should be replaced with non-pinned config, and example files";
 the per-checkout merge-bot configuration landed the same day at the word "this

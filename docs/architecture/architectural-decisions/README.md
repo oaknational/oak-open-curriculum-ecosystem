@@ -515,8 +515,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   informed by openly licensed references and independently qualified;
   implementation and qualification remain separate delivery work)
 - [ADR-231: Organisational identity is held below the tree](231-organisational-identity-below-the-tree.md)
-  (Accepted 2026-09-08 as this line's ADR-228; renumbered at the 1.185.0 sync because the Oak
-  line had minted its own ADR-228 — homes the decision the ratified strategic node carries: who
+  (Accepted 2026-09-08 — homes the decision the ratified strategic node carries: who
   runs this tree is never in the tree — identity derived, per-checkout, environment or
   service-bound; mechanism names no organisation; the default branch derived, never a literal)
 - [ADR-232: Host-side adoption of Practice Core decisions](232-host-side-adoption-of-practice-core-decisions.md)

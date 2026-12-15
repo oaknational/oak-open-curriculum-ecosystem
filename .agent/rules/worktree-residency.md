@@ -71,10 +71,8 @@ owner is at the keyboard.
    .claude/worktrees/<lane> -b <branch> origin/<base>` — install and
    build it, then issue `EnterWorktree` with `path`. No prompt
    follows (the path is under `.claude/worktrees/`), so no announcement
-   precedes the call and no owner presence is needed. Non-resident
-   operation from the principal (`-C <worktree>` on every git command,
-   absolute worktree paths on every edit) is no longer a lane shape
-   here.
+   precedes the call and no owner presence is needed. A lane is worked
+   from inside its worktree.
    Fresh-cut-from-the-base matters doubly under residency: the
    worktree becomes the session's working context, so a stale branch
    means stale doctrine. **Never let `EnterWorktree` fresh mode CREATE

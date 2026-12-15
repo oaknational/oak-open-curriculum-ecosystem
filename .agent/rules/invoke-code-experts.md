@@ -34,7 +34,7 @@ landed against the testing directive with green gates).
 
 ## The roster
 
-One row per general-layer reviewer whose brief both Practice instances carry. The trigger
+One row per general-layer reviewer whose brief the Practice carries. The trigger
 column names concepts and file kinds; the host's catalogue names the paths.
 
 | reviewer | invoke when the change touches | brief |
