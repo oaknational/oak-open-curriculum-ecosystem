@@ -158,10 +158,10 @@ describe('decideRetirement refusals decided before the tips', () => {
   });
 
   it('reads the default branch from the remote, not from a fixed name', () => {
-    const engraph = { ...merged, base: { name: 'engraph', sha: BASE.sha } };
+    const trunk = { ...merged, base: { name: 'trunk', sha: BASE.sha } };
 
-    expect(decideRetirement({ ...engraph, branch: 'Engraph' }).kind).toBe('refused');
-    expect(decideRetirement({ ...engraph, branch: 'main' }).kind).toBe('plan');
+    expect(decideRetirement({ ...trunk, branch: 'Trunk' }).kind).toBe('refused');
+    expect(decideRetirement({ ...trunk, branch: 'main' }).kind).toBe('plan');
   });
 
   it.each([

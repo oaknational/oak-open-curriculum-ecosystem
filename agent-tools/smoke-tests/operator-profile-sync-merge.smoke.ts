@@ -41,7 +41,7 @@ const repoRoot = resolve(smokeDir, '..', '..');
 const entry = (name: string) =>
   resolve(repoRoot, `agent-tools/dist/src/validators/operator-profile/${name}.js`);
 const GIT = 'git';
-const DOC = 'repos/engraphcode--open-curriculum-ecosystem.md';
+const DOC = 'repos/example-org--example-repo.md';
 const INDEX = 'index.md';
 const MACHINE = 'machines/studio-laptop.md';
 const THEIRS = '- The remote side adds this line.\n';

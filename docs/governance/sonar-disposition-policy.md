@@ -88,9 +88,8 @@ cite ADR-219 but do not yet recognise it (the `code-scanning-alerts-to-zero`
 plan's unit 6). The exclusion is tracked in the tree, so it is never
 re-litigated by hand.
 
-**The second exception, owner-ruled 2026-11-05, verbatim:** "adopt the
-by-name ruling on engraph". It carries the owner's S4036 ruling of
-2026-11-03 (§[S4036](#s4036--os-commands-resolved-via-path)): tooling invokes
+**The second exception, owner-ruled 2026-11-05,** carries the owner's
+S4036 ruling of 2026-11-03 (§[S4036](#s4036--os-commands-resolved-via-path)): tooling invokes
 each binary by name, with `PATH` as the trust root. No change in the tree
 cures a site within that class without choosing a binary's path, which the
 ruling rejects, so such a site is marked `FALSE_POSITIVE` (an issue) or
@@ -100,13 +99,12 @@ class is cured like any other finding.
 Under `agent-tools/` the class takes no per-site mark. The owner chose one
 project setting instead on 2026-11-11, verbatim: "we are not removing
 automatic analysis for one issue. What setting do I need to change in
-Sonar?" It is set on both analyser projects, Oak's
-(`oaknational_oak-open-curriculum-ecosystem`) and Engraph's
-(`EngraphCode_open-curriculum-ecosystem`): Administration → General
+Sonar?" It is set on the analyser project
+(`oaknational_oak-open-curriculum-ecosystem`): Administration → General
 Settings → Analysis scope → Issues → Ignore Issues on Multiple Criteria,
 with one criterion, rule key pattern `typescript:S4036` and file path pattern
 `agent-tools/**/*`. Automatic analysis reads no rule-ignore configuration
-from the tree, so the criterion lives in each project's server-side
+from the tree, so the criterion lives in the project's server-side
 settings. A class site outside `agent-tools/` keeps the per-site mark. The
 criterion's cost is known: it also silences S4036 at an
 `agent-tools/` site outside the class, where external input reaches a shell.
@@ -831,9 +829,9 @@ analysis applies it only as the server-side project setting Ignore Issues on
 Multiple Criteria. Wherever it is set, it suppresses a rule across every current and future matching
 file, blind to per-site context, so it is forbidden under
 [`never-disable-checks`][no-disable] with one owner-chosen exception: the
-S4036 criterion for `agent-tools/`, set on both analyser projects
+S4036 criterion for `agent-tools/`, set on the analyser project
 (§One-Outcome Rule, the second exception). No other rule-ignore criterion may
-be set on either analyser project. A dead copy of such a block once lived in the unread
+be set on the analyser project. A dead copy of such a block once lived in the unread
 `sonar-project.properties` and never took effect; it has been removed.
 
 **Every other finding is resolved in the tree**, per
@@ -958,23 +956,20 @@ the 2026-07-19 amendment, the duplication globs) are unchanged by this one.
 
 ## 2026-11-05 amendment: S4036 by name, the second exception, owner-ruled
 
-Owner ruling (2026-11-05, verbatim): "adopt the by-name ruling on engraph".
-Given when the upstream carrier at release 1.186.8 met this estate's opposite
-cure. Upstream invokes `pnpm`, `gh` and `gitleaks` by name under the owner's
-S4036 ruling of 2026-11-03, and this estate resolved each binary to an
-absolute path from a platform-partitioned allowlist.
+Owner ruling (2026-11-05): tooling invokes `pnpm`, `gh` and `gitleaks` by
+name under the owner's S4036 ruling of 2026-11-03. At that date this repository
+resolved each binary to an absolute path from a platform-partitioned
+allowlist.
 
-Delta from prior: §S4036 takes the upstream text whole except its worked
-example, and the §One-Outcome Rule gains its second exception, so a site
+Delta from prior: §S4036 states the by-name ruling, and the §One-Outcome
+Rule gains its second exception, so a site
 within the class is marked rather than cured. The Disposition Workflow gains
 the step that marks it. The first exception's scope is unchanged. The
-§S4036 delta's counts are the upstream analyser project's; this estate's
 analyser raises S4036 at each by-name site, and each is marked under the
 second exception.
 
-The worked example is this estate's own. Upstream's names `run-typedoc.ts`,
-which here runs TypeDoc through the package's own entry under
-`process.execPath`, never by name. At this amendment's date `git`,
+`run-typedoc.ts` runs TypeDoc through the package's own entry under
+`process.execPath`. At this amendment's date `git`,
 `gitleaks` and the smokes' shell still resolve through the absolute-path
 resolvers in `agent-tools/src/core/` (`trusted-git.ts`,
 `trusted-gitleaks.ts`, `trusted-shell.ts`); each moves to by-name in its own
@@ -983,14 +978,14 @@ change.
 ## 2026-11-11 amendment: the S4036 criterion for `agent-tools/`, owner-chosen
 
 Owner ruling (2026-11-11, verbatim): "we are not removing automatic analysis
-for one issue. What setting do I need to change in Sonar?" Given when the
-reunification pull request's first analysis on Oak's project raised the
-S4036 class at 30 by-name sites carrying no mark on Oak's project, and a
+for one issue. What setting do I need to change in Sonar?" Given when a
+pull request's first analysis raised the
+S4036 class at 30 by-name sites carrying no mark, and a
 tracked configuration was found to need CI-based analysis, which the owner
-declined. The owner set the criterion on both analyser projects the same day.
+declined. The owner set the criterion on the analyser project the same day.
 
 Delta from prior: the second exception's mechanism for `agent-tools/` is one
-project criterion on each analyser project, Ignore Issues on Multiple
+project criterion on the analyser project, Ignore Issues on Multiple
 Criteria with rule key pattern `typescript:S4036` and file path pattern
 `agent-tools/**/*`, in place of a mark at each site. The per-site mark stands
 for a class site outside `agent-tools/`, and the issues already marked under
@@ -1018,7 +1013,7 @@ canonical rationale.
 
 Owner authorisation (2026-11-11, verbatim): "yes, make it as its own small
 PR". Given on a proposal to test one hypothesis about the analysis warning
-both analyser projects show: "There are problems with file encoding in the
+the analyser project shows: "There are problems with file encoding in the
 source code. Please check the scanner logs for more details." Automatic
 analysis exposes no scanner log.
 
@@ -1034,7 +1029,7 @@ an asset, not code, and every source file beside it stays fully analysed.
 
 The cause is a hypothesis, not a finding: that the scanner, run over the
 whole tree, reads these binaries as UTF-8 and raises the warning. The check
-is the analysis-warning banner on each analyser project after the next
+is the analysis-warning banner on the analyser project after the next
 analysis of the default branch. If the warning persists, the hypothesis is
 false and the globs are reconsidered. Worked example: `favicon.ico` under an
 app's `public/` directory is no longer indexed, and the app's source files

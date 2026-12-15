@@ -18,7 +18,7 @@ const ORIGIN = 'https://github.com/acme/widgets.git';
 // The scheme is the subject of two refusals below: the URL is built at runtime so the
 // clear-text scheme never sits in source as a literal.
 const CLEAR_TEXT_SCHEME = 'http';
-const DEFAULT_BRANCH = 'engraph';
+const DEFAULT_BRANCH = 'trunk';
 
 function answered(stdout: string): GitCommandResult {
   return { status: 0, signal: null, stdout, stderr: '' };
@@ -181,7 +181,7 @@ describe('settleTargetBranch: refusals', () => {
 
   it.each([
     { name: 'the default branch origin names', branch: DEFAULT_BRANCH, head: DEFAULT_BRANCH },
-    { name: 'the default branch in another case', branch: 'Engraph', head: DEFAULT_BRANCH },
+    { name: 'the default branch in another case', branch: 'Trunk', head: DEFAULT_BRANCH },
     { name: 'a default origin names in another case', branch: 'trunk', head: 'Trunk' },
     { name: 'a nested default branch', branch: 'release/2026', head: 'release/2026' },
   ])('refuses $name', async ({ branch, head }) => {

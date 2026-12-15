@@ -241,14 +241,13 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // Bans `throw` in favour of the Result pattern (ADR-088 /
     // use-result-pattern). The owner's ruling of 2026-09-08 on the rule's
     // warning surface (sixteen workspaces held throw debt when this landed):
-    // "Turn the rule off for now, we can't fix it without creating
-    // incredible churn, so that needs to wait until the Engraph fork is merged
-    // back into the upstream. However, in any workspace with no current
-    // warnings and in any new workspace, leave it on as an error." So the
+    // the rule is off in a workspace that holds throw debt, because fixing it
+    // there now would create incredible churn, and an error in every workspace
+    // with no current warnings and in every new workspace. So the
     // preset says `error`, every workspace that holds throw debt turns the rule
     // `off` in its own flat config citing this ruling, and there is no warn
-    // tier (PDR-126). The migration lane (the no-throw-remediation plan under
-    // .agent/plans-backlog-2026-07/) waits for the merge-back.
+    // tier (PDR-126). The migration lane is the no-throw-remediation plan under
+    // .agent/plans-backlog-2026-07/.
     '@oaknational/no-throw-statement': 'error',
     // At `error` with no allowlist, as every gate is (principles.md §Code
     // Quality: no warning toleration, never disable checks, fix things). The

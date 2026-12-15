@@ -22,7 +22,7 @@ describe('measureRounds — one measure per reviewed head of the #138 recording'
     const rounds = measureRounds({
       harvest,
       expectedReviewers: EXPECTED,
-      baseRef: 'origin/engraph',
+      baseRef: 'origin/trunk',
       diff: (from, to) => {
         calls.push(`${short(from)}..${short(to)}`);
         return sameFiles;
@@ -39,16 +39,16 @@ describe('measureRounds — one measure per reviewed head of the #138 recording'
         hours(round.hoursSincePrevious),
       ]),
     ).toStrictEqual([
-      ['352ad0ee5', 7, 9345, 120, 2, 0, null],
+      ['352ad0ee5', 7, 9332, 120, 2, 0, null],
       ['84dd6291b', 11, 10273, 120, 2, 1, 0.28],
       ['db67da4d5', 10, 9648, 120, 2, 1, 0.19],
-      ['a1ec078e2', 9, 10239, 120, 2, 1, 0.32],
-      ['33cca25bc', 5, 6267, 120, 2, 1, 0.24],
-      ['ebf90ac3b', 3, 3685, 120, 2, 1, 0.27],
+      ['a1ec078e2', 9, 10200, 120, 2, 1, 0.32],
+      ['33cca25bc', 5, 6241, 120, 2, 1, 0.24],
+      ['ebf90ac3b', 3, 3672, 120, 2, 1, 0.27],
       ['fe81ac086', 3, 4147, 120, 2, 1, 0.22],
     ]);
     expect(calls).toStrictEqual([
-      'origin/en..352ad0ee5',
+      'origin/tr..352ad0ee5',
       '352ad0ee5..84dd6291b',
       '84dd6291b..db67da4d5',
       'db67da4d5..a1ec078e2',
@@ -76,13 +76,13 @@ describe('measureRounds — one measure per reviewed head of the #138 recording'
     const before = measureRounds({
       harvest,
       expectedReviewers: EXPECTED,
-      baseRef: 'origin/engraph',
+      baseRef: 'origin/trunk',
       diff: () => sameFiles,
     });
     const after = measureRounds({
       harvest: { ...harvest, reviews: [...harvest.reviews, skip] },
       expectedReviewers: EXPECTED,
-      baseRef: 'origin/engraph',
+      baseRef: 'origin/trunk',
       diff: () => sameFiles,
     });
     expect(after.map((round) => round.head)).toStrictEqual(before.map((round) => round.head));
@@ -104,7 +104,7 @@ describe('measureRounds — one measure per reviewed head of the #138 recording'
       measureRounds({
         harvest: { ...harvest, reviews },
         expectedReviewers: EXPECTED,
-        baseRef: 'origin/engraph',
+        baseRef: 'origin/trunk',
         diff: () => sameFiles,
       })[0];
     const before = measure(harvest.reviews);
@@ -118,7 +118,7 @@ describe('measureRounds — one measure per reviewed head of the #138 recording'
     const rounds = measureRounds({
       harvest,
       expectedReviewers: EXPECTED,
-      baseRef: 'origin/engraph',
+      baseRef: 'origin/trunk',
       diff: () => sameFiles,
     });
     expect(reviewCost(rounds, 2).verdict).toBe('exhausted');

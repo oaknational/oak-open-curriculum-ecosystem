@@ -1,8 +1,6 @@
 # ADR-232: Host-side adoption of Practice Core decisions
 
-- **Status:** Accepted (2026-10-03; the parity node `practice-parity-for-extraction`, mechanism 2,
-  the amendment-entries carry, landed here as the same shape as the sibling estate's record under
-  the owner's word of 2026-10-02 that both estates hold equally capable Practices).
+- **Status:** Accepted (2026-10-03).
 - **Date:** 2026-10-03
 - **Related:**
   [PDR-008](../../../.agent/practice-core/decision-records/PDR-008-canonical-quality-gate-naming.md)
@@ -61,5 +59,3 @@ Core keeps the decision; this record keeps the adoption.
   entry here paired in the bridge.
 - A reader of a PDR who needs this repository's application follows the bridge to this record;
   a reader of this record who needs the decision follows the Related links to the PDR.
-- The sibling estate keeps its own record of the same shape; neither names the other's
-  applications.

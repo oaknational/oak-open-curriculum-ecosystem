@@ -23,7 +23,7 @@ const DIFF_MEDIA = 'Accept: application/vnd.github.diff';
 
 function github(
   diffs: ReadonlyMap<string, string>,
-  { repository = 'owner/name', base = 'engraph' }: { repository?: string; base?: string } = {},
+  { repository = 'owner/name', base = 'trunk' }: { repository?: string; base?: string } = {},
 ): GhCommandExecutor {
   const prefix = `repos/${repository}/compare/refs/heads/${base}...`;
   return (_file, args) => {
@@ -44,7 +44,7 @@ function read(
   return readContentLeg({
     run,
     repo: 'owner/name',
-    base: 'engraph',
+    base: 'trunk',
     headRefOid: HEAD,
     reviewedOids,
     patchIdOf: textHasher,
@@ -119,7 +119,7 @@ describe('readContentLeg', () => {
     });
   });
 
-  it.each(['../engraph', '-engraph', 'main..engraph', 'engraph/', ''])(
+  it.each(['../trunk', '-trunk', 'main..trunk', 'trunk/', ''])(
     'refuses a base that is not a plain branch name, although GitHub would answer it: %j',
     (base) => {
       const run = github(BOTH, { repository: 'owner/name', base });
@@ -136,7 +136,7 @@ describe('readContentLeg', () => {
   });
 
   it('reads the repository gh infers when none is named', () => {
-    const run = github(BOTH, { repository: '{owner}/{repo}', base: 'engraph' });
+    const run = github(BOTH, { repository: '{owner}/{repo}', base: 'trunk' });
     expect(read(run, [REVIEWED], { repo: undefined })).toMatchObject({
       kind: 'read',
       head: HEAD_PATCH,

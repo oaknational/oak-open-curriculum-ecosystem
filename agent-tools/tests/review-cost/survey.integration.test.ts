@@ -28,7 +28,7 @@ const survey = (json: boolean) => {
   const out: string[] = [];
   const exitCode = runSurvey({
     since: '2026-09-12',
-    repo: 'EngraphCode/open-curriculum-ecosystem',
+    repo: 'oaknational/oak-open-curriculum-ecosystem',
     expectedReviewers: [],
     json,
     stdout: {

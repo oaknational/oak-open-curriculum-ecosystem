@@ -9,8 +9,8 @@
  * A host's adoption of a Practice decision is recorded in that host's own
  * decision record and paired in its bridge index (PDR-079); a dated amendment
  * heading of the shape `<date> — <host>: ...` records it inside the Core, where
- * it travels to repositories that have never seen the host and diverges the
- * estates' copies of one record. The needles are derived, not declared: the
+ * it travels to repositories that have never seen the host and the copies of
+ * one record diverge. The needles are derived, not declared: the
  * `repo:` field of every provenance entry and the repository tag of every
  * changelog entry in the Core's own records, plus the scanned tree's origin
  * owner and repository name (the helpers module says why). Headings only,
@@ -19,8 +19,7 @@
  *
  * Usage: `validate-no-host-names-in-core-headings [repo-root]`. Without the
  * argument the gate reads the tree it runs inside; with it, another tracked
- * tree (a sibling estate's checkout) is read with the same rule, which is how
- * one estate reads the other's Core before a carry.
+ * tree is read with the same rule.
  *
  * Wired into root `docs-validators:check`, which runs in `pnpm check`,
  * `pnpm check:docs` and CI. Exit 0 = clean; 1 = findings; 2 = refusal (the

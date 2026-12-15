@@ -40,13 +40,13 @@ const VALID_SCOPE = `---
 practice_profile: operator-profile
 schema_version: 1
 kind: scope
-scope_key: engraphcode--open-curriculum-ecosystem
+scope_key: example-org--example-repo
 updated: 2026-09-14
 ratified: true
 operator: Jim
 ---
 
-# Scope: the fork line
+# Scope: the example repository
 
 - Commit identity is the estate's bot.
 `;

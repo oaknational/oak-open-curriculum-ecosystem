@@ -16,7 +16,7 @@ const SIGNATURE = '\n\n— Nettle guards Pistil (2de368)';
 const harvestOf = (...bodies: readonly string[]): RecordedHarvest => ({
   number: 1,
   headRefOid: HEAD,
-  baseRefName: 'engraph',
+  baseRefName: 'trunk',
   mergeCommitOid: null,
   commits: [{ oid: HEAD, committedDate: '2026-10-28T10:00:00Z' }],
   reviewThreads: [],

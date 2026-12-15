@@ -5,17 +5,19 @@ Recorded harvests for the `pr-tally` command's tests (the delivery node
 files — the tally builder's, the settlement suite, and the corpus suite that reads them through
 the whole instrument; the unit suites take literal inputs; tests never call GitHub.
 
-One edit applies to every harvest: a person's account name is replaced with `a-person`,
-wherever it appears, as a login, in a branch name or in a comment body. The accounts that
-review bots and agents post under are as recorded.
+Two edits apply to every harvest: a person's account name is replaced with `a-person`,
+wherever it appears, as a login, in a branch name or in a comment body; and the repository's
+owner, name and default branch are replaced with `example-org`, `example-repo` and `trunk`,
+wherever they appear, in a field, a link or a comment body. The accounts that review bots and
+agents post under are as recorded.
 
 ## `pr-135-harvest.json`
 
-The four reads the node's mechanism names, recorded once from PR #135 of
-`EngraphCode/open-curriculum-ecosystem` on 2026-09-12 after the PR merged
+The four reads the node's mechanism names, recorded once from PR #135 on
+2026-09-12 after the PR merged
 (merge commit `69a537717`) with the query below — `pageInfo` selected on every
 connection, and every recorded `hasNextPage` is false, the machine-readable
-evidence that each connection was exhausted — unedited apart from unwrapping
+evidence that each connection was exhausted — with the edits above, and otherwise unedited apart from unwrapping
 the GraphQL envelope to the `pullRequest` object and pretty-printing:
 
 - `commits` — the branch's commits in PR order, the authoritative head order
@@ -29,11 +31,11 @@ the GraphQL envelope to the `pullRequest` object and pretty-printing:
   suppressed-findings dispositions and the round reconciliations were
   recorded.
 
-The recording query as run for PR #135 (the number is hard-coded; change it for another PR):
+The recording query for PR #135 (the owner, the repository name and the number are hard-coded; change them for another PR):
 
 ```graphql
 query {
-  repository(owner: "EngraphCode", name: "open-curriculum-ecosystem") {
+  repository(owner: "example-org", name: "example-repo") {
     pullRequest(number: 135) {
       number
       headRefOid

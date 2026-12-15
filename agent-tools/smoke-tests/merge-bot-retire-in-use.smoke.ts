@@ -136,10 +136,10 @@ async function refusesASymbolicRefToTheDefault(): Promise<void> {
 /** The remote's default branch, named directly, when it is not main. */
 async function refusesTheDefaultByName(): Promise<void> {
   await withRig(async (rig) => {
-    git(rig, rig.seed, 'branch', 'engraph', 'main');
-    git(rig, rig.seed, 'push', '-q', 'origin', 'engraph:engraph');
-    git(rig, rig.origin, 'symbolic-ref', 'HEAD', 'refs/heads/engraph');
-    await expectRefused(rig, 'engraph', ['refs/heads/engraph'], /default branch/u);
+    git(rig, rig.seed, 'branch', 'trunk', 'main');
+    git(rig, rig.seed, 'push', '-q', 'origin', 'trunk:trunk');
+    git(rig, rig.origin, 'symbolic-ref', 'HEAD', 'refs/heads/trunk');
+    await expectRefused(rig, 'trunk', ['refs/heads/trunk'], /default branch/u);
   });
 }
 

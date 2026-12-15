@@ -27,9 +27,9 @@ function messagesOf(result: ReturnType<typeof parseOperatorProfileDocument>): re
 
 const INDEX_POSITION = { relPath: 'index.md', expectedKind: 'index' } as const;
 const SCOPE_POSITION = {
-  relPath: 'repos/engraphcode--open-curriculum-ecosystem.md',
+  relPath: 'repos/example-org--example-repo.md',
   expectedKind: 'scope',
-  expectedKey: 'engraphcode--open-curriculum-ecosystem',
+  expectedKey: 'example-org--example-repo',
 } as const;
 const MACHINE_POSITION = {
   relPath: 'machines/studio-laptop.md',
@@ -100,7 +100,7 @@ describe('parseOperatorProfileDocument', () => {
       VALID_SCOPE_DOCUMENT,
     );
     expect(messagesOf(result)).toContain(
-      'frontmatter scope_key "engraphcode--open-curriculum-ecosystem" does not match the file name "other--repo"',
+      'frontmatter scope_key "example-org--example-repo" does not match the file name "other--repo"',
     );
   });
 
@@ -337,7 +337,7 @@ describe('classifyProfileEntries', () => {
       { relPath: '.git', kind: 'directory' },
       { relPath: '.gitignore', kind: 'file' },
       { relPath: 'repos', kind: 'directory' },
-      { relPath: 'repos/engraphcode--open-curriculum-ecosystem.md', kind: 'file' },
+      { relPath: 'repos/example-org--example-repo.md', kind: 'file' },
       { relPath: 'machines', kind: 'directory' },
       { relPath: 'machines/studio-laptop.md', kind: 'file' },
       { relPath: 'notes.md', kind: 'file' },

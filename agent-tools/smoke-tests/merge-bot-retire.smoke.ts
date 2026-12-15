@@ -103,18 +103,18 @@ async function leavesASiblingBranchsConfig(): Promise<void> {
 async function followsADefaultBranchThatChanged(): Promise<void> {
   await withRig(async (rig) => {
     // The work clone was made while the default was main; the remote's default
-    // then becomes engraph, which the work clone has never fetched.
-    git(rig, rig.seed, 'branch', 'engraph', 'main');
-    git(rig, rig.seed, 'push', '-q', 'origin', 'engraph:engraph');
-    git(rig, rig.origin, 'symbolic-ref', 'HEAD', 'refs/heads/engraph');
-    mergedBranch(rig, BRANCH, 'engraph');
+    // then becomes trunk, which the work clone has never fetched.
+    git(rig, rig.seed, 'branch', 'trunk', 'main');
+    git(rig, rig.seed, 'push', '-q', 'origin', 'trunk:trunk');
+    git(rig, rig.origin, 'symbolic-ref', 'HEAD', 'refs/heads/trunk');
+    mergedBranch(rig, BRANCH, 'trunk');
     const run = await retire(rig, BRANCH, fakeGithub(rig).fetchImpl);
 
     assert.equal(run.exit, 0, run.err);
-    assert.equal(outcomeOf(run).base?.name, 'engraph');
+    assert.equal(outcomeOf(run).base?.name, 'trunk');
     assert.equal(
       git(rig, rig.work, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD'),
-      'origin/engraph',
+      'origin/trunk',
     );
     assert.equal(refAt(rig, rig.origin, `refs/heads/${BRANCH}`), undefined);
   });
