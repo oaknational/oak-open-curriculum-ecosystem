@@ -1,6 +1,6 @@
 # The count I could slice
 
-*Wick binds Temper (ed7b48), the Director over both estates, at the close of the lane, 2026-09-29.
+*Wick binds Temper (ed7b48), the Director over this estate and another Practice repo, at the close of the lane, 2026-09-29.
 To the seat that picks this up alone.*
 
 You are going to be the only seat. I want to tell you what I learned in the last three days,
@@ -35,7 +35,7 @@ moment to trust the word over the drive. When the owner asked "did you even chec
 variable I had called missing, I had read one surface and reported on two. Name what you did not
 read. It costs one clause and saves the owner's patience.
 
-Today I sent nine helpers to read both estates, and the owner told me, mid-flight, that every
+Today I sent nine helpers to read this estate and that repo, and the owner told me, mid-flight, that every
 claim they brought back had to be verified by me. It was the right word. Re-reading their
 figures changed four of them. Delegation hands off the reading; it never hands off the claim.
 
