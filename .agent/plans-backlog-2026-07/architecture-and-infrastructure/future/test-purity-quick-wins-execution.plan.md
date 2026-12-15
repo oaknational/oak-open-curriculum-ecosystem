@@ -1,13 +1,14 @@
 ---
 name: test-purity-quick-wins-execution
 overview: >-
-  The owner-commissioned test-purity quick-wins set (suffix
+  Rescued source-estate plan (another Practice repo; no public
+  upstream URL): the owner-commissioned test-purity quick-wins set (suffix
   invariants, vitest config purity, CI relocation). NOT yet executable in
   this repo — file paths, censuses, and CI claims are source-estate facts;
   a consolidation/adaptation pass re-derives them here before any execution.
 lane: future
-status: "IMPORTED, PENDING ADAPTATION (rescued 2026-07-20 from the source
-  estate where it was planned 2026-07-17, Squally Washing Lighthouse 3795e7,
+status: "IMPORTED, PENDING ADAPTATION (rescued 2026-07-20 from another Practice
+  repo where it was planned 2026-07-17, Squally Washing Lighthouse 3795e7,
   owner decisions taken in-plan: ratchet ruled, full scope confirmed) — every
   repo-specific fact below is source-estate and must be re-derived here
   before execution"
@@ -44,18 +45,20 @@ todos:
 # Test-Purity Quick Wins — Execution Plan
 
 > **Import status (2026-07-20, rescued at Siren's consolidation tail):** this
-> plan was authored IN and FOR its source estate — its file
-> paths (`kengraph`, `baxtersgallery`), test
+> plan was authored IN and FOR another Practice repo — its file
+> paths (`kengraph`, `baxtersgallery`, that repo's `.agent/plans/` lane), test
 > censuses, and CI-chain observations are source-estate facts that do NOT
 > resolve in this repository. It is conserved here as the owner-commissioned
 > quick-wins design (the invariants and sequencing carry); the adaptation pass
 > (consolidation lane) re-derives every repo-specific fact against THIS tree
-> before any todo executes.
+> before any todo executes. The investigation source named below is a
+> source-estate path, present only in that Practice repo.
 
 ## Context
 
-The 2026-07-17 investigation (findings + matrix in the source estate's
-test-purity and CI-caching debt plan) found the test estate 87% DI-compliant but structurally unenforced: bare
+The 2026-07-17 investigation (findings + matrix: the source estate's
+`current/test-purity-and-ci-caching.debt.plan.md`)
+found the test estate 87% DI-compliant but structurally unenforced: bare
 test suffixes are collectable, ~50 in-process test files perform real IO,
 the agent-tools vitest config sets all three owner-forbidden keys, the
 local/CI gate chains carry avoidable weight, and the kengraph push-guard
@@ -333,7 +336,8 @@ push window each per the estate's Codex-review race discipline
 This plan lands at
 `.agent/plans/architecture-and-infrastructure/future/test-purity-quick-wins-execution.plan.md`
 (its home in THIS estate after the 2026-07-20 rescue and the ADR-117 lane
-correction — non-executable material lives in `future/`). The
+correction — non-executable material lives in `future/`; the source-estate
+landing path was in its own `current/` lane — historical). The
 adaptation pass is the promotion trigger to `current/`; it moves to
 `active/` when the executing session starts. Completion runs
 the consolidation touchpoint per the plan architecture; the debt plan's

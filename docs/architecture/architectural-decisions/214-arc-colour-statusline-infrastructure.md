@@ -17,7 +17,7 @@ The agent statusline is the estate's always-on glance surface (PDR-111). Today i
 ArcAngel rapid-comms liveness as a single boolean wing derived from filename-substring
 matching — a mechanism with a recorded false-negative class (short-slug channels, dark
 wings) whose structural cure the ARC reference doc has tracked since 2026-06. Castr
-(another Practice estate) built that cure: per-channel identity-coloured feather badges,
+(another Practice repo) built that cure: per-channel identity-coloured feather badges,
 where each channel file records its own colour index and roster, and the statusline
 projects them per tick.
 

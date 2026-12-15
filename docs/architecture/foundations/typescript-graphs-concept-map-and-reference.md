@@ -279,7 +279,7 @@ In this repository the reference is maintained through the repository's own chan
 
 ### Source basis
 
-The project scope follows Jim’s directions of 7–8 September 2026. The definitions below draw on the named primary sources; the dated research in section 9 supplies exact-version implementation findings and their evidence. OCE inspection is selective. CV and personal-knowledge-graph requirements remain questions for their respective consumer investigations.
+The project scope follows Jim’s directions of 7–8 September 2026. The definitions below draw on the named primary sources; the dated research in section 9 supplies exact-version implementation findings and their evidence. OCE inspection is selective.
 
 ### Primary reference directory
 

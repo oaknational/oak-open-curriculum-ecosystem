@@ -1,3 +1,24 @@
+# Incoming from Another Practice Repo — Research-Programme Design Guide
+
+**Provenance chain**: authored 2026-07-19 in another Practice repo by the session Ashen
+Melting Forge (session prefix `3b0252`), at the end of the completed
+best-in-class design-system research programme (seven phases, 111
+agents, ~7.12M subagent tokens, one orchestrating seat; conserved in
+that repo on its PR #271). Delivered at the shared owner's direct word
+in this session ("copy the report over"), for THIS estate's named
+consumer job: deep-diving the `.agent/plans` corpus, extracting
+concepts and intent, and producing a new plan set — fewer, denser,
+clearer — without losing anything that matters. Part VII of the guide
+is written specifically for that job.
+
+**Integration posture**: per your Practice Box flow — integration is
+consolidation work, not an interrupt. The guide is self-contained (no
+tooling from another Practice repo assumed; every mechanism described in portable form).
+The payload below is the guide verbatim from its authoring repo's tracked
+head.
+
+---
+
 # Designing Long-Running, Many-Agent Research→Analyse→Produce Programmes
 
 A self-contained design guide. Written 2026-07-19 from a completed
@@ -704,8 +725,8 @@ know before applying Part VII:
    evidence asymmetry before choosing**: this guide's mechanisms are
    PROVEN IN EXECUTION — the conservation-ledger shape, the
    mutation-probed instruments, the adversarial disposition discipline,
-   and the fleet method all just ran end-to-end at the source estate
-   (and the source estate's own earlier plan-corpus re-founding ran the
+   and the fleet method all just ran end-to-end in one Practice repo
+   (and that repo's own earlier plan-corpus re-founding ran the
    frozen-archive + conservation-ledger + adversarial-overturn shape to
    completion with zero overturns). Body 3's mechanism clauses — e.g.
    "supersession mappings per the consolidation discipline, never a

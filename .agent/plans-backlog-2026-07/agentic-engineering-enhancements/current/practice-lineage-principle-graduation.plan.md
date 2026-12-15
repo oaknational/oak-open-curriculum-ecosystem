@@ -52,8 +52,8 @@ session; this file was the durable brief written to survive a context compaction
 `practice-lineage.md` (855 lines, hard 830; 50,418 chars, hard 48,500) is over-hard because it
 holds three roles at once. The owner's ruling fixes the purpose: **lineage = the git-like record
 of how the Practice branched, merged, transplanted, and evolved across repos — the narrative
-companion to `provenance.yml`** (which already records the Practice's journey across
-repos). It is NOT a
+companion to `provenance.yml`** (which already records the journey across 7 repos:
+oak → cloudinary-poc → another Practice repo → castr → pine-scripts → algo-experiments → oak). It is NOT a
 principles store and NOT a propagation template.
 
 Two things leave; both conserve at zero sibling-fitness cost (all three siblings are at/near

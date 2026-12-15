@@ -1234,9 +1234,9 @@ Continued by Sylvan Sprouting Petal / `codex` / `GPT-5` / `019e59` under claim
 
 Changes:
 
-1. Verified the insight-report Item 12 candidate (a cross-repo list of related
-   repositories) against the named check: `.agent/practice-core/practice-lineage.md`
-   does not carry a related-repository map.
+1. Verified the insight-report Item 12 "Cross-repo related-repository list" candidate
+   against the named check: `.agent/practice-core/practice-lineage.md` does not
+   carry a related-repository map.
 2. Verified the durable host-doc home exists at
    `docs/engineering/sibling-repos.md`, with curated related Oak repositories,
    roles, maintenance ownership, and review triggers.

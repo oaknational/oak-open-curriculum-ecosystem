@@ -283,7 +283,7 @@ under the non-policed `.agent/reference/` root; CLI invocation follows the
   acceptance re-asserts the 3-arg `formatIdentity` prefix.
 - **Live pre-adoption channels at landing**: render the defined invalid state
   until they age out — designed behaviour, not a defect.
-- **Private-source pin**: castr is a private repo; pin reachability
+- **Private-source pin**: castr is a private Practice repo; pin reachability
   re-verified at story open; if unreachable, the executing seat stops and
   surfaces (the plan's specifications are sufficient to hand-implement, but
   the pin is the fidelity authority).

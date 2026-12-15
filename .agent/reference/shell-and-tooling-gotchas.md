@@ -21,7 +21,7 @@ tool retires them.
   Assigning a uuid to it fails as "bad math expression"; never use it
   as a variable name (same family: `UID`, `EUID`, `EGID`).
 - **Brackets in a path are a glob** (2026-03-09): an unquoted
-  `app/cv/[variant]/page.tsx` is expanded as a character class and the
+  `app/items/[id]/page.tsx` is expanded as a character class and the
   read fails or hits another file. Quote every route path that carries
   `[`, `]`, `(` or `)` (Next.js dynamic segments and route groups).
 - **Monitor commands run under zsh too** (2026-09-2x): an unquoted `$var`
@@ -722,7 +722,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
   the hunk). Pass `-N` on either: probed on 2026-10-02, bare and `-t` reversed the hunk, `-f`
   applied it a second time, `-N` ignored it and exited 1. After any port, scan the changed files for a three-line run
-  that occurs twice: a port made from the other estate's raw diff reversed one hunk and
+  that occurs twice: a port made from another Practice repo's raw diff reversed one hunk and
   duplicated three passages (2026-10-02).
 - **`git log` `%cI` moves on a rebase, cherry-pick or amend with no content change; `%aI` does
   not**: a drift check regenerates, it never compares committer dates (one handoff record).
@@ -815,7 +815,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   green local gate**: a bare `build` ignore line swallowed a carried directory, so the local
   gate passed and CI went red (2026-10-05). After copying a directory, `git ls-files` it in the
   receiving tree and `git check-ignore -v` anything missing, before the commit.
-- **Another Practice estate's gate that needs a browser takes one Playwright install per Playwright version**
+- **Another Practice repo's gate that needs a browser takes one Playwright install per Playwright version**
   (`pnpm --filter <app> exec playwright install chromium-headless-shell`), and knip's exit is
   the verdict while its hint count is information: the two estates differ on
   `treatConfigHintsAsErrors`, a family drift to name, not a finding (2026-10-05).
@@ -1044,7 +1044,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   template's earlier body (`git log --follow -- <path>`, then `git show <sha>:<path>`) was the
   right one (2026-11-20).
 - **A phrase substituted for a name is read where it lands.** A role phrase that begins with an
-  article broke four sentences ("after the" followed by "the other estate's"). After the
+  article broke four sentences ("after the" followed by a role phrase that itself begins "the"). After the
   substitution, search the changed files for the phrase after an article on the same line or
   the line before. Three shapes cover nearly every name in a record: a role phrase in prose, a
   placeholder inside a code span, and square brackets inside a quoted message (2026-11-21).
