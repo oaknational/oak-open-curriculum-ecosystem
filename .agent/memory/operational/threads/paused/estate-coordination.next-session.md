@@ -81,8 +81,6 @@ section:
   2026 and not run, and the question of whether the Cricket-suite reading of 2026-09-16 was
   right.
 
-The product defects below were named to the owner the same day.
-
 ### Owner words that stand
 
 - **The redaction delivery node** — decided, unbuilt, and **PAUSED by the owner on 2026-09-12
@@ -98,14 +96,6 @@ The product defects below were named to the owner the same day.
 - **The AI tutoring research** — owner, 2026-09-12: "You will know when I want to work on the
   tutoring research because I will tell you." Nothing to do until then: no shaping question, no
   brief prepared in advance, no material sought out.
-
-### Product defects found in September 2026
-
-- **Seven local defects** found at Oak releases 1.181.3 and 1.181.1, listed in
-  `.agent/reports/upstream-sync/upstream-report-draft-1.181.3-sync-2026-09-15.md` and
-  `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md`. The 1.185.0
-  ledger is beside them, with the owner's ruling of 2026-09-20 (cure first the items that mislead
-  operators: A2, A5, A15). No seat has checked which of the items still reproduce.
 
 ### Items with a home of their own
 
@@ -638,29 +628,25 @@ Successor `coordination/2026-09-23-0ea8fb`.
 
 *moved for teachers:* nothing. *moved for the Practice:* a retired Copilot seat's records landed; the context-loop experiment's findings.
 
-### 2026-09-23 20:03Z to 20:31Z — the amendments land; the Director hears questions only (Zephyr guards Leeward, 281e44)
+### 2026-09-23 20:03Z to 20:31Z — #173 and #181 land; the Director hears questions only (Zephyr guards Leeward, 281e44)
 
-PDR-142 landed as #177. #173 landed as `SHA:685ad538c`, with its browser-tests failure
+Pull request #173 landed as `SHA:685ad538c`, with its browser-tests failure
 diagnosed as a transient font fetch and re-run once. #181 landed (`SHA:98e059ac5`) after a third round for one correctness
 defect and two syncs. The remaining texts wait in draft #183, which the continuity record names
 in full.
 fsmonitor is off in the shared clone config at the owner's word. The owner ruled that no agent
 updates the Director unless it has a question or a request; the ruling is recorded in
 route-blocks-and-questions-to-director (in #181). The lesson that cost most: ratified text is
-the owner's. This seat first planned to cure review findings in text the owner had just ratified
-(PDR-142 §Boundaries).
+the owner's. This seat first planned to cure review findings in text the owner had just ratified.
 
-*moved for teachers:* nothing. *moved for the Practice:* PDR-142, the amendment texts in PDR-125,
-and one rule for format on receipt (PDR-141's amendment follows in #183); the Director's context
+*moved for teachers:* nothing. *moved for the Practice:* one rule for format on receipt (PDR-141's amendment follows in #183); the Director's context
 is protected by rule.
 
 ### 2026-09-24 11:05Z — the 2026-09-23 branch folded as #176 (Zephyr guards Leeward, 281e44)
 
 Merged `SHA:f66fd033f` through the front door, both review legs bound to the tip, before the
 branch's 24-hour mark. The review-cost ledger's #176 row holds the rounds and the price.
-Successor `coordination/2026-09-24-f66fd0`. The same hour a retrospective on the arc was
-recorded:
-`.agent/reports/agentic-engineering/2026-09-24-records-that-outrun-their-evidence-retrospective.md`.
+Successor `coordination/2026-09-24-f66fd0`.
 
 *moved for teachers:* nothing.
 
@@ -2169,7 +2155,7 @@ clause portable; the temp-files rule still prescribed the curator's per-pass log
 u after a143.
 
 The first batch's skills split was never cut, and its residue is `coordination-fold`,
-`inter-practice-collaboration`, `consolidate-docs` step 6b, `pr-lifecycle`, `start-right-team` and
+`consolidate-docs` step 6b, `pr-lifecycle`, `start-right-team` and
 `tooling.md`, about 30 lines; the retrospective's measure rerun of 2026-10-01 (the records channel); and
 `continuity-practice`'s archive clause (20 lines, a directive, PDR-052's floor). The Director
 approved it as the lane `docs/consolidation-2fb-first-batch-skills` (criterion a script's zero
@@ -2385,7 +2371,7 @@ Counts first: unchanged from the twelfth entry (pending graduations 0 in the reg
 list with the residue sized below). What landed since: the twelfth entry in this record and OCE's
 F-295 (the link validator walking the gitignored session directory); and the delivery node
 `write-list-residue-and-notebook-close` (validated: 142 plan files conformant in the estate),
-serving `best-of-each-practice` beside the finish node: five OCE Practice items in OCE's 2w, four
+beside the finish node: five OCE Practice items in OCE's 2w, four
 OCE product-docs items in 2x, the notebook rotation (four readers over the day's blocks, every claim
 verified first-hand), the directive clauses after a compaction under the floor, the omnibus branch
 on the content script's zero with the script tracked; about five seat-hours; every sentence to write
@@ -2469,11 +2455,11 @@ of it."
 
 ### 2026-10-02 22:15Z — the 2026-10-02-2b25ce branch folded as #340 (Efreet lifts Scorch, 7adb15, implementer, the day's second fold at the Director's word)
 
-Merged at green 22:15:39Z as `209b2674b` at head `f437dd713` (the default branch at `518e48544` merged in first, never a rebase; no file changed on both sides). Successor `coordination/2026-10-02-209b26` cut from `209b2674b`; the folded branch deleted on both sides on ancestor proofs. moved for teachers: nothing / moved for the Practice: the parity node `practice-parity-for-extraction` ratified with the owner's bound, replacing `practice-work-finish` (archived); PDR-142 recorded, PDR-143 and PDR-019 amended; the parent node's dated entry licensing the parity carries; the measure's first scripts and numbers conserved beside the reports; the #332 review-cost row; the day's records. Reviews triaged, none cured (both settlement pushes used; a fold is not reviewed): two Core portability findings (PDR-142's host commit ids and node references; PDR-143's moved passages held in a host plan's §Inputs) routed to the parity node for the owner's reading; ten CodeQL file-handle notes, the generator's stale usage line, the `curriculum` normalisation token and the dry-run selector's scope routed to the measure's pull request and its rerun at the folded tips. The tail landed before the fold as #341 (`518e48544`). Next: the registry-rows carry opens from `feat/parity-window-registry-rows` with the default branch merged in; the next fold is DUE at the 2026-10-03 midday boundary.
+Merged at green 22:15:39Z as `209b2674b` at head `f437dd713` (the default branch at `518e48544` merged in first, never a rebase; no file changed on both sides). Successor `coordination/2026-10-02-209b26` cut from `209b2674b`; the folded branch deleted on both sides on ancestor proofs. moved for teachers: nothing / moved for the Practice: the parity node `practice-parity-for-extraction` ratified with the owner's bound, replacing `practice-work-finish` (archived); PDR-143 and PDR-019 amended; the parent node's dated entry licensing the parity carries; the measure's first scripts and numbers conserved beside the reports; the #332 review-cost row; the day's records. Reviews triaged, none cured (both settlement pushes used; a fold is not reviewed): a Core portability finding (PDR-143's moved passages held in a host plan's §Inputs) routed to the parity node for the owner's reading; ten CodeQL file-handle notes, the generator's stale usage line, the `curriculum` normalisation token and the dry-run selector's scope routed to the measure's pull request and its rerun at the folded tips. The tail landed before the fold as #341 (`518e48544`). Next: the registry-rows carry opens from `feat/parity-window-registry-rows` with the default branch merged in; the next fold is DUE at the 2026-10-03 midday boundary.
 
 ### 2026-10-03 13:21Z — the 2026-10-02-209b26 branch folded as #342 (Efreet lifts Scorch, 7adb15, implementer, the midday fold at the Director's direction)
 
-Merged at green 13:21Z as `e790eab33` at head `dfe632899` (the default branch at `992ec4804` merged in first, never a rebase; no file changed on both sides). Successor `coordination/2026-10-03-e790ea` cut from `e790eab33`; the folded branch deleted on both sides on ancestor proofs. moved for teachers: nothing / moved for the Practice: the night's records of the parity node's landing (steps 1, 2 and 5 on the default branch; the ledger at its door); the node's estimate re-sized from the ledger's closures with the O10 recommendation revised to two batched pull requests; PDR-142's five entries and PDR-143's trim entry made portable (two Core portability findings cured at source); the review-cost rows for #344 and #346; the napkin's blocks for the parity carries' first night and the owner's ruling that a script used repeatedly becomes a standardised agent tool. Reviews: Codex one and Copilot two, all on the node's §Size paragraph of 07:1xZ (the count wrong on its own list, nineteen rows not thirteen; the deferral clause reading PDR-142 against its text; the batching against mechanism 2), cured as one dated estimate line recording the Director's rulings of this hour (`42ff4238d`, settlement push 1 of 2), the mechanism's amendment owed to the Director with the ledger's next revision; one Codex and one Copilot finding on that line's today/tomorrow wording, cured (`dfe632899`, settlement push 2 of 2); one Codex finding on PDR-143's trim entry naming the host node as the moved passages' holder, declined (budget spent, the sentence true) and routed to the Director as a Core portability note. Next: #344 (the ledger) merges after the default branch merges into it; the OCE doctrine batch (C8, C10, C4 with C20, C21) as one pull request; the text by surface, directives then sub-agents; the next fold is DUE at the UTC rollover.
+Merged at green 13:21Z as `e790eab33` at head `dfe632899` (the default branch at `992ec4804` merged in first, never a rebase; no file changed on both sides). Successor `coordination/2026-10-03-e790ea` cut from `e790eab33`; the folded branch deleted on both sides on ancestor proofs. moved for teachers: nothing / moved for the Practice: the night's records of the parity node's landing (steps 1, 2 and 5 on the default branch; the ledger at its door); the node's estimate re-sized from the ledger's closures with the O10 recommendation revised to two batched pull requests; PDR-143's trim entry made portable (Core portability findings cured at source); the review-cost rows for #344 and #346; the napkin's blocks for the parity carries' first night and the owner's ruling that a script used repeatedly becomes a standardised agent tool. Reviews: Codex one and Copilot two, all on the node's §Size paragraph of 07:1xZ (the count wrong on its own list, nineteen rows not thirteen; the batching against mechanism 2), cured as one dated estimate line recording the Director's rulings of this hour (`42ff4238d`, settlement push 1 of 2), the mechanism's amendment owed to the Director with the ledger's next revision; one Codex and one Copilot finding on that line's today/tomorrow wording, cured (`dfe632899`, settlement push 2 of 2); one Codex finding on PDR-143's trim entry naming the host node as the moved passages' holder, declined (budget spent, the sentence true) and routed to the Director as a Core portability note. Next: #344 (the ledger) merges after the default branch merges into it; the OCE doctrine batch (C8, C10, C4 with C20, C21) as one pull request; the text by surface, directives then sub-agents; the next fold is DUE at the UTC rollover.
 
 ### 2026-10-28 16:12Z — the 2026-10-16-f1e9d3 branch folded as #360 (Smelter herds Basalt, 871ba4, the n=1 seat, at the owner's word to merge every open pull request)
 

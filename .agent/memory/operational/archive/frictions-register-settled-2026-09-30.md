@@ -1,6 +1,6 @@
 # Frictions register, the entries settled as verified on 2026-09-30
 
-Moved byte-identical from `.agent/memory/operational/frictions-register.md` §Friction Entries on 2026-09-30 by the two-estate consolidation (Hawthorn binds Bracken, b3f117), by the lifecycle in `continuity-practice.md` §Disposition of Continuity Surfaces: each entry was read whole by an analyst, its cure verified in the tree at the surface it names, the verification re-read by the seat, and any lesson it carried written into a permanent home before the move. The register's §Settled entries keeps one index row per id.
+Moved from `.agent/memory/operational/frictions-register.md` §Friction Entries on 2026-09-30 (Hawthorn binds Bracken, b3f117), by the lifecycle in `continuity-practice.md` §Disposition of Continuity Surfaces: each entry was read whole by an analyst, its cure verified in the tree at the surface it names, the verification re-read by the seat, and any lesson it carried written into a permanent home before the move. The register's §Settled entries keeps one index row per id.
 
 ### F-06 — Build-on-each-CLI-invocation causes identity drift mid-session
 

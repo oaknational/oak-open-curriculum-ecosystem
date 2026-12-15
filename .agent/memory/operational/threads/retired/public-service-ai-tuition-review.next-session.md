@@ -81,7 +81,7 @@ history.
 Read this block first on resume; everything above it was true at pickup and is trued here.
 
 - **Landed and visible**: the first-pass review on PR 66 —
-  (review 5126608127, `el-graphael[bot]`, COMMENT, 21:03:49Z, on head SHA:2db74f5bb). Eight
+  (review 5126608127, `<merge-bot>`, COMMENT, 21:03:49Z, on head SHA:2db74f5bb). Eight
   typed findings; the R1–R7 mapping was promised as a second comment.
 - **On disk, uncommitted, on the lane branch in the worktree** (never handover-committed; the
   lane PR is the landing): this record; the node

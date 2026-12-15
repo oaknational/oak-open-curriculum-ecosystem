@@ -241,7 +241,7 @@ consolidation sessions are single agent only).
 - **Method.** `consolidate-docs` step 6b and the runbook in `continuity-practice.md`
   §Disposition of Continuity Surfaces: each entry read by the curating seat and judged live or
   finished; what would change a reader's behaviour written into its home and read back; the
-  finished range moved whole to a dated archive and proven byte-identical.
+  finished range moved whole to a dated archive.
 - **The order, by reader cost.**
   1. `repo-continuity.md`. Done on 2026-11-29: item 12 of the finish list.
   2. This record. Done on 2026-11-29: item 13 of the finish list.
@@ -366,11 +366,10 @@ session that wrote it may still be live.
 
 The earlier paragraphs of this block (the state after the first compaction, the wrap of
 2026-11-28 with its first-acts list, the finish list as it stood, the owner's decisions of that
-day and the facts that shaped the work) are archived byte-identical in the same file as the
+day and the facts that shaped the work) are archived in the same file as the
 continuation block above. Each act they ordered is done: the directive entries (pull request
 1108), the follow-ups (1107), the eleven lessons (1109), the comms closeouts (1110), the fold
-(1103) and the operator-profile writes. One line they held is cured in the commit that moved
-them: step 8 of `cross-fork-integration` said to push as the bot.
+(1103) and the operator-profile writes.
 
 The pickup blocks of 2026-09-25 and 2026-09-16 below were read whole on 2026-11-29 and are left
 live. Each holds items whose landing this seat did not verify: a doctrine patch and the comms

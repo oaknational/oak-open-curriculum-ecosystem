@@ -1,12 +1,12 @@
 # Repo continuity, the current-state entries of 2026-09-29 to 2026-10-05
 
-Moved byte-identical from `.agent/memory/operational/repo-continuity.md` §Current State on
+Moved from `.agent/memory/operational/repo-continuity.md` §Current State on
 2026-10-14 by the third dedicated consolidation (Flint guards Vapor, 9b835d, on lane
 docs/consolidation-3): the finished state entries from the Director lane's close to the code
 landing's merge (`practice-alignment-by-class` at its finish), every one landed, merged or handed
 on; the forward-asks they still named are compacted in the live file's §Next Safe Steps state of
 2026-10-14. The body below comes from lines 68 to 292 of the file as committed at that lane's tip
-before the move, cut whole and compared byte for byte before the live file was written.
+before the move, cut whole before the live file was written.
 
 - **2026-10-05T16:4xZ: the code landing merged; `practice-alignment-by-class` at its finish**
   (Sycamore holds Spore, 18d874). #354 merged here at `SHA:ef42bd11f` after four settlement pushes
@@ -99,9 +99,9 @@ before the move, cut whole and compared byte for byte before the live file was w
   (Crucible binds Slag, 7b999c). The owner's words of 2026-10-02 are in PDR-143 §Context verbatim:
   the Practice will be extracted as a standalone entity; what that means is undefined; it must
   preserve the ability to learn once it is one canonical definition. The record proposes the
-  definition in the owner's own scope axis (PDR-142 §Two axes) with one added split (the installed
+  definition in the owner's own scope axis with one added split (the installed
   Practice against the host), places capture at the edge and distil and graduate at the entity, and
-  lists what stays the owner's; until the entity exists PDR-142 governs. `principles.md` gains one
+  lists what stays the owner's. `principles.md` gains one
   sentence after the 2026-09-08 quotation naming the concept Capability Foundations (the owner,
   2026-10-02, verbatim: "the Reliable Atoms concept has been replaced by the Capability Foundations
   concept"), the quotation standing as spoken; the concept's definition is

@@ -19,8 +19,8 @@ step AFTER processing — never a fitness-relief move or a queue (owner correcti
 
 Rotated at the dedicated pass after full processing. The processed window (2026-06-29 →
 2026-07-06: the curriculum-hub program's rotating cast, the corpus Phase-0 sessions, PR-304/305/306/308/310/312/295 shepherding, the Sonar 5B and
-doctrine-PR sessions, and the Nettle + Hyena closeouts) is preserved verbatim in
-`archive/napkin-2026-07-06-zenith-dedicated-consolidation.md` (byte-identical, proven by cmp).
+doctrine-PR sessions, and the Nettle + Hyena closeouts) is preserved in
+`archive/napkin-2026-07-06-zenith-dedicated-consolidation.md`.
 Every behaviour-changing entry was dispositioned before the archive-move: the
 pending-graduations register drained to zero (nine homes verified first-hand, three tail items
 graduated — sequence-first into PDR-018 owner-ratified live, doctrine-lookup tripwires into the

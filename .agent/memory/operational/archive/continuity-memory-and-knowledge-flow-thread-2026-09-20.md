@@ -152,7 +152,10 @@ Rule 1 breaches. (2) The context-loop experiment of 2026-09-19 (a five-minute ch
 the compaction preparation at 70 %): the owner's rule restarts it after each compaction; this
 seat did not re-create it after the compaction of 2026-09-20 and did not ask, so it is the
 owner's to restart or end. Its findings and the design of a better run are tracked in
-`.agent/reports/agentic-engineering/context-loop-experiment-working-seat-2026-09-19.md`. Frame: a
+`.agent/reports/agentic-engineering/context-loop-experiment-working-seat-2026-09-19.md`. (3) A
+candidate, to be put to the owner once this consolidation is done and not before: a
+consolidation fold cures what blocks the merge and lists the rest as a work list for its own
+lane. Frame: a
 consolidation's doctrine edits incur an estate-wide consistency bill, and no boundary says which
 part of it is the consolidation's; the fluent answer (open the pass with an estate-wide residue
 sweep, landed in `pr-lifecycle` on 2026-09-20) makes the consolidation larger. Warrant: #156,
@@ -169,7 +172,9 @@ and put the choice to the owner once, then answer the hook in one line. (5) Hand
 turns Temper at their closeout (2026-09-20 20:35Z, item 2): the owner's observation on #168
 (comment 5752404709) that a minimised but unedited completion comment would still read as a
 review; the cure, if the owner wants it, is one field on the comments harvest and one
-precondition on the door. Routing follows the owner's word.
+precondition on the door. Routing follows the owner's word. Decided
+and no longer open: the fsmonitor daemon (F-195: measured and cured
+on 2026-09-19 by Dynamo turns Temper at the owner's word; the monitor is unset for the clone).
 
 **The owner's order for the fifth context (2026-09-19, verbatim).** "drain the buffers to zero,
 do not mess about with coordination branches, just drain the buffers, start with the most raw,

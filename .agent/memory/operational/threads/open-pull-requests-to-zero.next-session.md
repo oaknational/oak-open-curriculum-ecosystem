@@ -2434,8 +2434,7 @@ session the handoff above describes folded 1091 and opened the standing draft 11
 true: 1091 merged on 2026-11-24 at 10:36Z, and the live coordination branch is
 `coordination/2026-11-24-a1ba48`, draft 1103.
 
-**The Director handoff's state section is emptied.** The blocks it held, the newest of
-2026-11-04, are in
+**The Director handoff's state section is emptied.** The blocks it held are in
 `archive/director-handoff-current-handoff-state-2026-11-24.md`. The Director Brief stays.
 The seat read "empty the director handoff" as the state section, since the file's own
 disposition line keeps the Brief; the owner was told and did not correct it.

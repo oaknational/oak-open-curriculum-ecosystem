@@ -1,13 +1,13 @@
 # Repo continuity, the next-safe-steps state and pickup blocks of 2026-09-21 to 2026-10-11
 
-Moved byte-identical from `.agent/memory/operational/repo-continuity.md` §Next Safe Steps on
+Moved from `.agent/memory/operational/repo-continuity.md` §Next Safe Steps on
 2026-10-14 by the third dedicated consolidation (Flint guards Vapor, 9b835d, on lane
 docs/consolidation-3): the STATE blocks of 2026-10-02 to 2026-10-11, the PICKUP blocks of 2026-09-29
 and 2026-10-01, and the Practice work's pickup of 2026-09-21 with its dated entries to 2026-09-29;
 each superseded by the state above it in the file's own words or by the landings the §Current State
 archive records. The work they still held is compacted in the live file's §Next Safe Steps state of
 2026-10-14. The body below comes from lines 548 to 2648 of the file as committed at that lane's tip
-before the move, cut whole and compared byte for byte before the live file was written.
+before the move, cut whole before the live file was written.
 
 STATE, 2026-10-11T11:4xZ (Corsair weaves Seabed, 459358, the third dedicated consolidation's
 curating seat, retiring at the owner's word; the owner names the successor): the consolidation is
@@ -82,9 +82,8 @@ census are routed by the Director as slots free; none opens while a pull request
 pending.
 
 STATE, 2026-10-02T11:1xZ (Crucible binds Slag, 7b999c, the Director seat): the pickup block below
-stands, with these changes. PDR-143 records the extraction's direction (§Current State); until the
-entity exists PDR-142 governs, and nothing is delayed or avoided because of the future extraction
-(the owner's ratified word in PDR-142). The owner's limit of 2026-10-02, verbatim: "work is not safe
+stands, with these changes. PDR-143 records the extraction's direction (§Current State); nothing is
+delayed or avoided because of the future extraction. The owner's limit of 2026-10-02, verbatim: "work is not safe
 until merged into the default branch"; with two Implementers, one coordination and one in-progress
 feature or fix pull request. In order, one pull request at a time: (a) #327 folded at 11:07Z; the
 successor `coordination/2026-10-02-9fd05e` (draft #332) carries PDR-143 and the Capability
@@ -126,6 +125,14 @@ branches folded as #318 and #327):
      two neighbouring topics.
    - `codex-exec/cli.ts` reads its event lines through `node:readline` too: the same
      splitting on a second reader, which is when `split-lines.ts` moves to `core/`.
+2. The J2 docs-validators port, from `oce-wt-j2-docs-validators` (claim 4b82394b). Premise
+   recomputed first-hand on 2026-10-01: `cited-paths`, `cited-scripts` and `lineage-names` are
+   absent here. The work is uncommitted (two modified files and three new directories, about 2,650
+   lines). A code review of it on 2026-10-01 (read-only; its report is quoted in the pull request
+   when one opens) returned NOT READY: the port's bytes are unadapted beyond the scope's name, and
+   it does not run here. It goes in the Director's order, recorded in the pickup blocks below
+   (cited-paths with the describer and lineage-names; cited-scripts; the compare cure), one pull
+   request each, and each needs this work first:
    - The three entry files do not load (verified first-hand): they import `collectTrackedPaths`,
      `collectIgnoredPaths`, `describeUnreadable` and `listTrackedFiles`, and this estate's core exports
      the Result-returning `listTrackedPathSet`, `listIgnoredPaths` and `listTrackedFiles` in
@@ -191,7 +198,14 @@ branches folded as #318 and #327):
      git ends (`git-executor.ts`); `core/git-remote-url.ts` describes its scheme pattern as
      "`https://` or `ssh://`" though it reads plain http too, and its unit test has no row for the
      http form.
-   - The next lane here for this seat, not yet cut: the `retire` port. The test review's verdicts on #322 apply to
+   - The next lane here for this seat, not yet cut: the `retire` port. Its dependency closure: the
+     `retire-*.ts` files (source and tests), `github-fetch.ts` with `mint-for-config.ts` importing
+     `realFetch` from it, `githubHeaders` exported from `mint-installation-token.ts` (this estate's
+     user-agent string stays its own), `test-helpers/retire-cli-double.ts`, the `branch-retire` row
+     of `token-scopes.ts` with `permissionLevelsFor`, the `retire` wiring and `GitActionInput` in
+     `cli.ts`, `branch-arg.ts` with a header that names both commands,
+     eight smoke files (`merge-bot-retire*.ts`, which import `hermetic-git-env`), and the
+     document's "Retiring a merged branch" section. The test review's verdicts on #322 apply to
      those tests before they are taken: no fake that answers in sequence, no pinned decision,
      no real git in a unit test.
    - Routed from #322's security review, one lane, each confirmed by probe on the base branch and
@@ -339,12 +353,11 @@ contract, its §Recount run at 14:58Z and matching.
   branch waits for the fold. PR 213 synced (3274e122e), ready, legs requested, sweep read (the three
   replaced PDR-009 passages), the door polling. PR 217 ready (K4's directive hunks 4028c26f5; the
   testing-patterns recast 1f4858e20; the sub-agent validator green); its ADR follow-up is named in
-  its body. Two new lanes: PDR-142's six sentences (`docs/exchange-pdr-142-six-sentences`, worktree
-  `oce-wt-pdr-142-six`, ffa99a3c8) and batch six's lockfile cure
+  its body. A new lane: batch six's lockfile cure
   (`docs/exchange-b6-lockfile-cold-rebuild`, worktree `oce-wt-b6-lockfile`; both override directions
   measured on pnpm 11.20.0: a moved override fails loudly, a moved manifest passes silently). The
   stale worktree of merged PR 180 was removed.
-- **Batch six lanes drafted (17:5xZ to 18:0xZ):** PDR-142's cure is draft PR 225 (ffa99a3c8);
+- **Batch six lanes drafted (17:5xZ to 18:0xZ):** a decision record's cure is draft PR 225 (ffa99a3c8);
   the lockfile cure is draft PR 226 (a6d579a2f); the two riders (`docs/exchange-b6-two-riders`,
   worktree `oce-wt-b6-riders`, 2163be8a2) and the starter-templates recast
   (`docs/exchange-b6-starter-templates-point`, worktree `oce-wt-b6-starter`) are committed and
@@ -552,7 +565,14 @@ contract, its §Recount run at 14:58Z and matching.
   code-expert (approved with suggestions), test-expert (one FIX, the fixpoint observation recorded
   on the PR), docs-adr and onboarding (their FIX items applied, one P1: the subagent-architect
   template). Next: PR 305's legs and door; J2; the partials in census order.
-- **N1 SLICE 2 LANDED AS PR 305 AT THE RESUME; Five review rounds on budget 2 plus the late cure. Round one
+- **N1 SLICE 2 LANDED AS PR 305 AT THE RESUME; THE SEAT PAUSED AT THE OWNER'S WORD BETWEEN,
+  2026-09-29 04:2xZ to 09:2xZ (Myrtle turns Canopy, bf4957).** PR 305 (the sub-agent adapters
+  rendered from the templates' declarations) merged as e07d6b34e (2026-09-29T09:21:08Z) from its
+  final tip b77fced20 (the third pure sync, after #308), both vendor legs
+  answered on d9fb0edec and bound by content across the syncs, every thread resolved, every check
+  green: the owner's word at 06:5xZ (compaction, then every process stopped) ended the land loop
+  before the checks settled; the seat resumed at the owner's start-right-team word of 09:1xZ, read
+  the Director's GO of 09:06Z and fired the door as its first act. Five review rounds on budget 2 plus the late cure. Round one
   on 68be84202 (Copilot's thread, Codex's two, and the Windows leg red): the integration test did
   real filesystem work against the no-IO rule, and the read's fallback on a host without O_NOFOLLOW
   followed a linked template, so the parity probe could admit what the adapter leg refuses.
@@ -682,12 +702,6 @@ contract, its §Recount run at 14:58Z and matching.
   claim `b86c8526`, two background waits (288's sync push and CI). The scratchpad holds the door and
   open scripts (`door-282.sh` as the template, `open-ruling-pr.sh`), the census's sources and the
   drafts.
-- **GOAL ONE'S CLOSE CHARTER RATIFIED; Findings: 21 rows owed by the
-  register's own rule (J5 reads `graduated into L9`, so the charter's 22 counts one row the rule
-  excludes); J15, J19 and
-  J23 settle by §Landings rows citing the triage. Order as the charter gives it, with J1's
-  generators before J2. Also this window: the metacognition graduation edit committed and pushed as
-  a draft on the Director's routing (its review waits behind the census).
 - **THE LANE RESUMED; PR 282 LANDED, 2026-09-28 13:3xZ to 14:4xZ (Myrtle turns Canopy,
   bf4957).** The superseded local ref `superseded/250-local-sync-82aae23cd` deleted on the owner's
   word relayed at 13:34Z (the loose ref file removed; read back absent; the 13:24Z proof its
@@ -908,7 +922,7 @@ contract, its §Recount run at 14:58Z and matching.
   the README gone, the generator cured in the curator-pass and start-right-team skills and the
   temp-files rule, the skill's superseded-log residue removed, every live pointer corrected,
   the carry-forward audit (forty bullets, read-only: 28 picked up, 8 obsolete, 2 already homed,
-  2 re-homed: the PDR-142 row decided and removed, a PDR-075 promote-or-retire slow-lane row),
+  2 re-homed, one of them a PDR-075 promote-or-retire slow-lane row),
   a docs review's three cures taken; follow-up named: PDR-081's Cascade, Consequences and
   Forbids still describe the log as live (a Core amendment). Swallow's branch-guard PR adds its
   own turbo input; PR 243 keeps its nine. The operator profile's author value was pushed by
@@ -938,7 +952,7 @@ contract, its §Recount run at 14:58Z and matching.
   through the proper quality and merge processes; the Codex seat restarts
   in the morning (PR 211's push and PR 241's live proof wait for it, nothing else); push and
   land everything else in lane order under the two-gate bound; name by check-in 22 any PR that
-  cannot reach the door. The the default branch ruleset requires an up-to-date branch, so each door is a
+  cannot reach the door. The default branch's ruleset requires an up-to-date branch, so each door is a
   sync, a push, both legs on the synced head and a full CI run, serial across seats. Swallow's
   PR 239 merged 7bdb82059 at 21:28Z; this seat took the slot for PR 227 (synced fd1bc548f,
   pushed, both legs, one round-two Codex finding dispositioned, the door armed 21:37Z). The
@@ -1002,6 +1016,12 @@ contract, its §Recount run at 14:58Z and matching.
   re-run path the bot can use, or the demo build out of the PR-blocking set, is the cure. PR 218
   pushed 53ec09ac5, marked ready, both legs requested. PRs 226 and 227 pre-synced to the default branch by
   merge, sweeps read, pushes queued.
+- **20:26Z:** PR 218's third gate refusal was knip (two names exported from the new gate module
+  but used only inside it); un-exported, the knip gate check run by hand, re-queued. The pre-commit
+  check list a code lane runs before queuing its commit, learned the hard way: prettier, the
+  workspace's own lint script, tsc, the touched suites, and `pnpm agent-tools:repo-check
+  knip-gate`. PR 225's last push c9d9b51f4 landed 20:25Z; legs re-requested once; the two
+  round-three threads answered and resolved; check-in 20 answered.
 - **20:2xZ:** PR 225 round four: Codex read the event id in the PDR as non-portable and a PR
   number in the changelog likewise; PDR-079 §PDR Portability Rule forbids event and session
   identifiers in a PDR body, and the Director ruled at 20:19:53Z (PDR-079 wins; the concept stays;
@@ -1390,7 +1410,10 @@ templates gain a frame verdict beside the work verdict. Until they land, a suite
 each role to judge the frame as an artefact as well.
 
 *The Director's check-ins (owner's cadence, 2026-09-24).* The Director, Wick binds Temper
-(ed7b48), checks in with every seat every 45 minutes. Act on the
+(ed7b48), checks in with every seat every 45 minutes. Each check-in asks for one state line
+(lane, the owner's last word, on track or in a hole, the governing node's todo status
+verbatim) and a full Cricket suite: every registered role, normal then adversarial, on one
+six-field frame, each role returning a frame verdict beside the work verdict. Act on the
 verdicts yourself, and send the Director only a DRIFTING or WRONG-PRIORITY verdict you do not
 accept, or a question.
 
@@ -1404,10 +1427,7 @@ the first boundary, all of it landed on this branch and verified pushed: the ret
 final departure facts were written into its handoff at its request; the context loop ticked once
 after the compaction, ran five idle checks and EXITED by its own safety valve, its schedule
 cancelled by this seat, so it is not running and is not owed a restart unless the owner re-issues
-it; the review-cost ledger has rows for 173 and 175. The sixteen scratchpad instruments are
-conserved verbatim in
-`.agent/reports/agentic-engineering/seat-instruments-zephyr-guards-leeward-2026-09-23.md`, so the
-lane below starts from bytes. That branch was past its 24-hour lifetime (due 2026-09-22 17:45Z)
+it; the review-cost ledger has rows for 173 and 175. That branch was past its 24-hour lifetime (due 2026-09-22 17:45Z)
 because the seat paused at the owner's word; its fold, the first act at resume, landed on 2026-09-23
 as #175 (the board's journal). The successor seat registers its own identity on the thread before
 anything else (the claims of this seat carried platform `claude-code` and model `claude-opus-5`; a
@@ -1436,61 +1456,35 @@ uncommitted file).* This coordination branch, on draft pull request 175. The Cor
 on open pull request 173, held. The credential tripwire landed as pull request 174; the last
 fold as 171. the default branch was at `SHA:047b04f59`.
 
-*Owner rulings relayed to this seat, confirmed by the owner in this seat's session on 2026-09-23
-(received at about 11:00Z), verbatim: "I ratify the decisions that Brazier communicated to you on
-my behalf". They bind this estate from that word.* The confirmation covers the card answers below
-and the owner's later card answer "Ratify both texts" (the shared definition and plan). Among the
-rulings that "Everywhere for now" carries here is the rounds ruling, given on 2026-09-14 at
-15:15Z, verbatim: "I don't want the number of rounds of PRs to go up." How it applies: PDR-132's
-two rounds bind; after round two every remaining finding is dispositioned in the same slot turn
-as the last push (a trivial cure rides that push, everything else is a signed Rejected line with
-its rationale or routed home); a round three is a correctness-defect call only. It nearly
-coincides with PDR-140 clause 9(b), which it does not simply override; the differences are who
-decides and 9(b)'s ledger writes. Its Core home here is proposed as one host-free dated entry in
-PDR-132 plus a note in PDR-140 on how clause 4 reads under it, after PDR-142 lands, and put to
-the owner if the reading cannot be made to agree with the owner's words. The rulings arrived by
-native message, which no repository tracks, so this is their only record here. The owner
-answered the cards on 2026-09-21 as follows, verbatim. On whether a ruling given in one estate
-reaches the others: "Everywhere for now, and later we will explore some kind of centralisation of
-the Practice, the distributed model creates too much overhead". On its
-thirteen closed pull requests: "I directed it, it was a point where sunk cost was causing further
-loss, it was the economic choice. Castr remains very important, and development will continue,
-but identifying the value in the older work was far more expensive than fresh development. Please
-feel free to open channels to Poppy" (its seat, named by the owner as Poppy calls Topsoil). On
-the definition's home: "New record, PDR-142", allotted from this estate, with PDR-125 clause 6
-amended separately by the owner when the package work begins.
+The owner's rounds ruling, given on 2026-09-14 at 15:15Z, verbatim: "I don't want the number of
+rounds of PRs to go up." How it applies: PDR-132's two rounds bind; after round two every remaining
+finding is dispositioned in the same slot turn as the last push (a trivial cure rides that push,
+everything else is a signed Rejected line with its rationale or routed home); a round three is a
+correctness-defect call only. It nearly coincides with PDR-140 clause 9(b), which it does not simply
+override; the differences are who decides and 9(b)'s ledger writes. Its Core home here is proposed
+as one host-free dated entry in PDR-132 plus a note in PDR-140 on how clause 4 reads under it, and
+put to the owner if the reading cannot be made to agree with the owner's words.
 
-*First acts at resume, in order (the overdue fold, above, landed first).* (1) DONE 2026-09-23: the
-owner confirmed the relayed rulings (the paragraph above). (1a) PDR-142 and its strategic node
-`best-of-each-practice`, on their own branch off the default branch; then the rounds ruling's Core home
-(PDR-132 and PDR-140 entries, the paragraph above). LANDED as pull request 177 (SHA: 138e0128f;
-one round, no push). Two owner card answers in this seat's session, 2026-09-23 ~13:0xZ. First,
-"Yes, confirmed": the relayed answer binds here, verbatim: "the shared concepts are the thing it
-is important to share, if that happens to be by exact bytes that is fine... byte for byte transfer
-is never the goal, concept transfer is, but where byte for byte transfer achieves concept transfer
-(and whether it does or not depends on the rest of the Practice context in that repo) then there
-is no problem". PDR-142 ("bytes, identical"; "never re-authors") and PDR-125 ("never bytes") each
-get one dated amendment carrying those words, judged here at the Director's route, 2026-09-23
-~14:08Z: PDR-125 signed; PDR-142 signed with one change (its falsifier's consequence reopens the
-clause with the owner, never restores a bytes rule); The owner ratified by card at the Director's seat (~14:5xZ).
-The amendments LANDED as pull request 180 (SHA: 3a1d47873; two rounds; carrying the owner's second
-card: the read-through names "never re-authors", and merged text gets a third remedy). THIRD LANE, draft pull request 183
-(branch docs/exchange-followups, worktree oce-wt-credential-guard-twin). It carries PDR-141's
-missing amendment section and B5 (start-right-thorough's solo fast path). B6, start-right-quick's register paragraph ("log "no other
-agents present" through an immutable comms event"); and the follow-up wording cures the owner
-ratified on the Director's card (PDR-142, PDR-125 and the inter-practice-collaboration skill),
-with this estate's own changelog entry, after syncing 183 with the default branch. Only then is 183 made
-ready. If a reviewer reads PDR-142's "one of three" as missing a fourth case (a shared
-contradiction), the answer is Below-bar and rejected: the three are reasons the bytes fail to
-carry the concept; a carried contradiction is a faithfully carried concept, which the merged-text
-bullet governs; and renumbering would break "the third reason" in the log. The 2026-09-23 branch
-folded as #176 (`SHA:f66fd033f`, 2026-09-24 11:05Z); the live branch is the one the director
-handoff's fold block names. The
-2026-09-24 coordination branch folded as #187 (`SHA:7497696fe`, 2026-09-25 17:04Z, three review
-rounds, every finding cured by its author); the live branch is `coordination/2026-09-25-749769`,
-cut from that merge. Owed, each from a word already given: the host-free adapter line's cure
-(`<prefix>inter-practice-collaboration`, where the prefix is the estate's configured skill
-prefix), and sets F and G, both landing here in one pull request; And the owner's test words of 2026-09-24 (a record of what the product
+*First acts at resume, in order (the overdue fold, above, landed first).* PDR-141's dated amendment
+was judged at the Director's route, 2026-09-23 ~14:08Z, and signed with one change (take the
+lineage's other two hunks from 173). The owner ratified by card at the Director's seat (~14:5xZ).
+The texts (start-right §3a,
+cures A, B, B2, B3 and D, and the owner's Director ruling in route-blocks-and-questions-to-director)
+are pull request 181 (worktree oce-wt-core-text), LANDED as SHA: 98e059ac5 at 20:30:55Z after three
+rounds (the third for one correctness defect: the Director section's acknowledgement clash) and two
+syncs. THIRD LANE, draft pull request 183 (branch docs/exchange-followups, worktree
+oce-wt-credential-guard-twin). It carries PDR-141's missing amendment section and B5
+(start-right-thorough's solo fast path). Still to add: B4 (agent-collaboration.md §Bootstrap
+Fast-Path) and cure C, both directives, so under the 30% budget; B6, start-right-quick's register
+paragraph ("log "no other agents present" through an immutable comms event"); and this estate's own
+changelog entry, after syncing 183 with the default branch. Only then is 183 made ready. The
+2026-09-23 branch folded as #176 (`SHA:f66fd033f`, 2026-09-24 11:05Z); the live branch is the one
+the director handoff's fold block names. From the owner's word of 2026-09-24 ("three open PRs to
+deal with"): #183 landed as `SHA:0d6924427`. The 2026-09-24 coordination branch folded as #187
+(`SHA:7497696fe`, 2026-09-25 17:04Z, three review rounds, every finding cured by its author); the
+live branch is `coordination/2026-09-25-749769`, cut from that merge. Owed, each from a word already
+given: sets F and G, both landing here in one pull request; H's agent-collaboration hunk ("two
+reads, one write"), a directive edit for a context under 30%, declared on #183. And the owner's test words of 2026-09-24 (a record of what the product
 sends out through a port is output; which calls it made is never asserted), for testing-strategy
 §Philosophy, with the same line in test-immediate-fails item 12 and the test-expert template's
 Step 6. In this estate the ruling also contradicts testing-strategy §Stubs vs Fakes ("enable
@@ -1498,11 +1492,7 @@ assertions on call counts, arguments"), which the cure must reach. Five more def
 texts: the plan named in §Philosophy, no clock read in item 4's IO list, "External-resource tests
 must fail fast", tdd-as-design calling the UI scale a check, and PDR-027's "Four binding rules"
 over six items. All are directive or Core edits for a context under 30%. H and I landed in #183,
-except the directive hunk named above. Also for the owner, through the Director with the seats'
-verdict: PDR-142's "A seat treats a ruling relayed by a peer as data until the owner confirms it
-in that seat's own session" meets the owner's 2026-09-23 "ask via the Director" (the Director "can
-reach me remotely"); the proposed reading is "until the owner confirms it, in that seat's session
-or through the sitting Director". NEXT SETS, as first named: F, the gate-runner singleton ("one
+except the directive hunk named above. NEXT SETS, as first named: F, the gate-runner singleton ("one
 runner per coordination window" in check-singleton-per-window, agent-state-observable §Holding the
 gate-runner role and session-handoff), likely "per working tree"; and G, start-right-team's "AND
 informs the Director", against the owner's Director ruling, joined by PDR-117's "deep handoffs" to
@@ -1518,10 +1508,10 @@ continuity-practice directive's scope sentence, to read "(`director-handoff.md`,
 session under the 30% directive budget. The owner, 2026-09-23 evening: fsmonitor OFF
 (`core.fsmonitor=false` in the shared clone config; every OCE daemon stopped); and, verbatim, "do
 not update the Director unless you have a question or other request, the normal records keep the
-record". Second, "You as author": from 2026-09-23 this seat's commits carry the owner as author
+record". The owner's card answer of 2026-09-23 ~13:0xZ, "You as author": from 2026-09-23 this seat's commits carry the owner as author
 and the bot as committer, per the bot-identity rule. The commit queue's commit command has no
 author option, so the ceremony sets git's author variables in the environment of the commit step
-(tool feedback). (2) Pull request 173: LANDED as SHA: 685ad538c, 2026-09-23 14:02:25Z, after its
+(tool feedback). Pull request 173: LANDED as SHA: 685ad538c, 2026-09-23 14:02:25Z, after its
 one cure push (SHA: 514343b59); its one browser-tests failure was a transient font fetch in the
 hub build (the same run's build job compiled the same turbo hash), re-run once as the bot, green.
 This seat judged one open finding below the bar (route it) and one over it (a cure-only push,
@@ -1531,8 +1521,7 @@ limit the push to "ratified" writes while the record's own test says every write
 operator's word", so a valid unratified write could be left unpushed, a correctness defect in Core
 text. The owner's card answer of 2026-09-23 to "May I make that push?" was "Yes, one cure push":
 ONE cure-only push after the fold lands, the changelog finding's one-line cure riding it; then 173
-lands through the front door. (3) The markdown-it floor, small and owed. (4) Host facts in this
-estate's text, cured at the source.
+lands through the front door. The markdown-it floor is small and owed.
 
 *Surfaced to the owner in chat only, until now.* A registry audit on 2026-09-21 reported two
 critical advisories on `next` and fifteen high across `sharp`, `js-yaml`, `fast-uri`,
@@ -1562,8 +1551,6 @@ on 2026-09-21 and, holding no commit authority, left a terminal handoff under
 landed both as they stood. The handoff's directory is NEW: this estate's handoff tier is under
 `.agent/state/collaboration/`, which is untracked by design. Whether a retiring seat's handoff
 belongs in a tracked home is a question for the Copilot support encoding, not yet judged.
-The shared text reached version five, and the owner ratified it by card ("Ratify both texts";
-confirmed in this seat's session on 2026-09-23).
 
 The board is `threads/estate-coordination.next-session.md`; its journal's newest entry is the
 fold of pull request 176. The live branch is named once, in the director handoff's fold block.
@@ -1571,17 +1558,14 @@ fold of pull request 176. The live branch is named once, in the director handoff
 The operator-profile lanes, by pull request number. This record states no tip and no review
 state, because those are what went stale here twice; read the pull request. 172, the
 operator-profile cures, is on the default branch. 173, the Core-text cures, is HELD; its path follows the
-rounds ruling (first acts, item 2). 174,
+rounds ruling (first acts, above). 174,
 the credential tripwire as an engine over an injected vocabulary, landed on the default branch as
 SHA: 047b04f59. The owner approved a STAGED
 review of the operator-profile module behind an owner checkpoint, not yet run;
 its load-bearing content (objects, stages, the checkpoint, the caps) is on the board, lane item
 4 of `threads/estate-coordination.next-session.md`, and no per-user file is a dependency.
 
-PDR-142 and the strategic node `best-of-each-practice` (first acts, item 1a) carry the
-definition of "best of each Practice" the owner ratified in its fifth version. Owed HERE, on its
-own branch off the default branch: the host facts in this estate's rule and skill text, cured at the
-source and stated host-free. Also owed, small and soon: a markdown-it floor. This estate
+Owed, small and soon: a markdown-it floor. This estate
 resolves 15.0.0, which sits inside two REPOSITORY advisories that no registry audit or
 dependency gate can see. The seat's replies go out only through a scratchpad instrument that
 refuses a disposition without pr-lifecycle's bar marker and signature.
@@ -1591,8 +1575,7 @@ refuses a disposition without pr-lifecycle's bar marker and signature.
    decisions `threads/continuity-memory-and-knowledge-flow.next-session.md` lists, and the
    directive-tier candidates held below 30 % context;
 3. the remaining half of slice 1;
-4. the still-owed items: the operator-profile follow-up PR, the owed-items records PR, and the seven
-   local defects found at Oak 1.181.3. Two more belong with that work list. A second small lane,
+4. the still-owed items: the operator-profile follow-up PR and the owed-items records PR. A small lane,
    from F-191: register the Opus 5 and Fable 5.1 window sizes in
    `agent-tools/src/session-metadata/window-registry.ts` so `session-metadata` reads this seat's
    context without a stand-in entry;

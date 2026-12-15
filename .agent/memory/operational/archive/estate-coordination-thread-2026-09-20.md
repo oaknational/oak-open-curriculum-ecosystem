@@ -1713,22 +1713,22 @@ and `owner-items-are-rederived-never-carried`.
    `validation-strategy` is a stub, a directive, or a decision record; and the queued
    principles.md fitness decision that gates its stance/contract separation (graduation
    downward, never trimming).
-10. **#100**: the two blanket deny lines `Bash(git reset:*)` and `Bash(git revert:*)` replacing
+9. **#100**: the two blanket deny lines `Bash(git reset:*)` and `Bash(git revert:*)` replacing
     the nine targeted entries — the classifier refused the seat three times; or the word "sed it".
-11. **A retrospective on the merge train's arc** (Vanilla's offer at 07:1xZ and 11:1xZ; the
+10. **A retrospective on the merge train's arc** (Vanilla's offer at 07:1xZ and 11:1xZ; the
     Director concurs): nineteen landings in one Director tenure, the review-tail lessons, the
     ruling's first proofs. Routed, never auto-run.
 
 ### D. Signals, closed here with a named home (no lane)
 
-13. The SHARED ESLint ignore `**/tsup.config.*` hides hand-written tsup config modules from
+11. The SHARED ESLint ignore `**/tsup.config.*` hides hand-written tsup config modules from
     lint (the #117 config-expert finding): a row on the quality-gate-ledger node; a
     config-expert-reviewed PR at the generator when a seat is there.
-14. The front door verifies only the declared vendor legs (`computeReviewerLegs` reads the
+12. The front door verifies only the declared vendor legs (`computeReviewerLegs` reads the
     `--expect` logins; an empty set is refused): the subagent leg is the seat's recomputation on
     the premises, invisible to the tool. #118 names the predicate beside the rule; the
     machine-checked subagent-leg input is a watch-commands node row for slice 1's owner.
-15. A subagent review leg on the SAME model as the author is weaker decorrelation than a second
+13. A subagent review leg on the SAME model as the author is weaker decorrelation than a second
     vendor (Efreet's own caveat about five lenses on one model applies to every adversarial leg
     this window). The ruling stands — the leg counts — and its weight is a fact for the promise
     column, not a reason to wait.
@@ -1750,7 +1750,7 @@ tip, or an open pull request already). Ten were unsafe; the procedure is now the
 | Worktree | Branch | Held | Outcome |
 | --- | --- | --- | --- |
 | no-prompts | fix/unattended-seats-never-prompt-2026-09-09 | the #100 split cure, uncommitted | committed SHA:d08ab1af8, pushed to #100 |
-| pr-943-engraph | chore/continuity-kiln-2026-09-02 | four kiln-session records of 2026-09-02, staged | SHA:f9d423bdc; draft #124 (two bare URLs wrapped for MD034) |
+| pr-943 | chore/continuity-kiln-2026-09-02 | four kiln-session records of 2026-09-02, staged | SHA:f9d423bdc; draft #124 (two bare URLs wrapped for MD034) |
 | design-plan-truings | `<owner>/design-plan-ratification-and-truings` | one report of 2026-08-05, staged | SHA:4e030a535; draft #119 |
 | fix-pnpm-path | `<owner>/jim-next-2026-08-04` | one commit, the jim-next return map | pushed; draft #120 |
 | pr-888-cure | docs/windows-via-wsl | four README commits, Windows via WSL | pushed; draft #121 |
@@ -1778,8 +1778,7 @@ flight), and the six drafts #119–#124.
 
 Owner words (verbatim): "567 we can drop"; "the eslint enhancement we should land"; "487 sounds
 like it should merge, but only with ironclad local proof that it does not break the relevant MCP
-operations"; "Once all work is safe, remove all of the worktrees except the primary checkout";
-"on the auto sync with the upstream, we need two."
+operations"; "Once all work is safe, remove all of the worktrees except the primary checkout".
 
 - MCP-567: dropped; its patch discarded with the worktree; the test file restored to its tree's
   HEAD before removal.
@@ -1840,7 +1839,7 @@ by name search — the lesson of #119:
   Prerequisites; per-step checks; the Linux home; exported caps), three follow-ups routed to
   `cross-platform-research.plan.md` §Review dispositions, Copilot on the tip, front door running.
 - **#120** (the owner's jim-next return map) and **#123** (the windows changeset: fifteen commits,
-  146 files, no patch-equivalent on the default branch or upstream `main`; a re-implementation lane, not a
+  146 files, no patch-equivalent on the default branch; a re-implementation lane, not a
   sync) hold for the owner's word, dispositions posted on each.
 
 ### J. The two docs drafts landed (2026-09-10 13:4xZ–14:1xZ)
@@ -1873,10 +1872,6 @@ by name search — the lesson of #119:
 
 - `windows-basic` stays advisory until 2026-09-17 or later (owner card); the ruleset act is the
   owner's.
-- The upstream report of the six routed #127 findings is drafted for the owner's review at
-  `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md` (owner card:
-  "Draft the report now, and write it to this checkout for my review"); sending it is the
-  owner's act.
 
 ## 2026-09-11 13:5xZ — the seat continues on Opus 5: both succession lanes run
 
@@ -1894,7 +1889,7 @@ clean before any edit.
 
 1. **DONE, and a correction.** An earlier draft of this record said the first workflow dispatch was
    an owner-only act, because the bot answered 403 `Resource not accessible by integration` on
-   `POST .../dispatches`. That was WRONG and the owner caught it. The `el-graphael` installation
+   `POST .../dispatches`. That was WRONG and the owner caught it. The `<merge-bot>` installation
    holds `actions: write` (read from `GET /orgs/{org}/installations`); the 403 meant the merge-bot
    token-scope table requested no such permission, and that table's own header states that an
    ungranted permission fails the MINT with 422, so a 403 whose body is exactly `Resource not
@@ -1903,21 +1898,10 @@ clean before any edit.
    qualifier; a diagnosis that drops it sends the next operator to the wrong table. Nothing here is
    owner-held. **The generator lesson: verify a capability against the GRANT, never against one
    token's refusal.**
-2. **Four carried findings on the two sync workflows.** Each is real, none stops a workflow
-   running, and each changes behaviour in text the owner ratified, so each is the owner's call.
-   Recorded in full here rather than as labels, because the node rows for two of them ride on
-   PR #132, which is HELD (item 6), and a finding must not be recoverable only from a held branch.
-
-   - **The duplicate guard reads one page** (Copilot on PR #131 and Codex on PR #130 — two
-     reviewers independently). *Scenario:* more than one hundred open pull requests against the
-     default branch hides an existing carrier, and a second one opens, against the node's promise
-     of exactly one. *Remedy:* `--paginate --slurp` with the filter across the flattened pages;
-     `--paginate` alone applies the `--jq` program per page and emits one result per page.
-3. **The upstream report** at `.agent/reports/upstream-sync/` is still the owner's to send.
-4. **`windows-basic` required** on or after 2026-09-17.
-5. The older held items (§C: directives-tier placement; #100's two deny lines) still wait for a
+2. **`windows-basic` required** on or after 2026-09-17.
+3. The older held items (§C: directives-tier placement; #100's two deny lines) still wait for a
    session with their context.
-6. **PR #132 was HELD and is no longer: the red was removed by construction.** For one round its
+4. **PR #132 was HELD and is no longer: the red was removed by construction.** For one round its
    `windows-basic` leg failed reproducibly and by design — the new verification refuses when the
    descriptor does not read 0600, Node on Windows reports every writable file as 0666, and four
    tests wrote through the real adapter — so the advisory window was not a licence to land it. It
@@ -2229,9 +2213,7 @@ distinguish a clean input set from an empty one. Same shape as the BSD `xargs -a
 Four directives and one question, in the owner's own words: "the pr-ta11y is next, we don't need to
 do any windows work, the redaction work is paused until the issue recurs, what is the upstream
 report? You will know when I want to work on the tutoring research because I will tell you". The
-list below is amended to match. The question was answered in the session and changes nothing about
-item 4: the report stays the owner's to send, and the answer given was a description of what the
-file already contains, not a new claim about it.
+list below is amended to match.
 
 ### Owner-held, carried forward
 
@@ -2242,13 +2224,11 @@ file already contains, not a new claim about it.
    own sequencing, set by the owner's approval of the settlement plan later that day; the earlier
    two-hour slice of todo 1 and its objection (a library with no caller) are superseded, and the
    node's `## Review dispositions` carries the two findings that retired it.
-4. **The upstream report** at `.agent/reports/upstream-sync/upstream-report-draft-1.181.1-sync-2026-09-11.md`
-   is still the owner's to send.
-5. **No Windows work is queued** — owner, 2026-09-12: "we don't need to do any windows work". That
+3. **No Windows work is queued** — owner, 2026-09-12: "we don't need to do any windows work". That
    `windows-basic` becomes a required check on or after 2026-09-17 remains true as a repository
    fact; it is not an instruction to open a Windows lane, and no seat should treat the date as one.
-6. The older held items: directives-tier placement; #100's two deny lines.
-7. **The AI tutoring research** — owner, 2026-09-12: "You will know when I want to work on the
+4. The older held items: directives-tier placement; #100's two deny lines.
+5. **The AI tutoring research** — owner, 2026-09-12: "You will know when I want to work on the
    tutoring research because I will tell you." Nothing to do until then: no shaping question, no
    brief prepared in advance, no material sought out.
 
@@ -2578,9 +2558,6 @@ non-skip tip-bound body as SATISFIED — declaring the bot as an expected review
 from those empties alone. Not exercised for a verdict here (the substantive review is posted first, and
 the declaration names it); the predicate needs "non-empty" beside "non-skip".
 
-**Transplant register:** rows T01–T21 (10:0xZ block above); the register is the note the owner asked
-for; batch 2 closed the completeness ask.
-
 **#142 round two (10:1xZ).** Copilot's third request answered at 10:10Z: "Approval recommended", 0 new,
 13/13 files — the outage was transient (three markers, then a review). The subagent leg (code-expert,
 Opus) reported on the settlement push: tests 34/6 files green, tsc clean, no IO; two findings, both
@@ -2908,11 +2885,6 @@ Pickups:
 Owner's word at the start of the night: "please continue, take your time, no rush … I am going to
 bed now. If you need a second opinion on something, ask Cauldron herds Lustre (880ff9)."
 
-**Two blocks above are SUPERSEDED — read this section instead of them.** "The fix, designed and
-ready to write" (the `lane/codex-completion-leg-281e44` design, where a reviewer's own completion
-comment satisfies its leg) and "Order for the next seat" (which tells you to land that fix). They
-record what was designed on 2026-09-15 and are kept as history; neither is the instruction now.
-
 **What landed instead — the tightening half only.** Branch `lane/reviewer-leg-empty-body-281e44`,
 cut from the default branch `4786abb7f`, commit **SHA:8808bb37d** (owner author, bot committer, plain
 pathspec from the lane worktree, no queue per the 2026-09-07 scope ruling). Six files. A leg reads
@@ -2964,7 +2936,7 @@ bound to the tip; Codex's completion comment 5683402893, unedited — `created_a
 7 threads, 0 unresolved; the deletion sweep's endpoints re-verified unchanged). Then
 `merge-bot merge --pr 147 --expect copilot-pull-request-reviewer` — Copilot declared as the leg
 the tool can machine-check, Codex's leg carried as the merging seat's own recomputation per the
-2026-09-10 ruling. Merged SHA:0bd321131 at 12:32:08Z by `app/el-graphael`.
+2026-09-10 ruling. Merged SHA:0bd321131 at 12:32:08Z by `app/<merge-bot>`.
 
 **Order for the next seat.**
 
@@ -3020,7 +2992,7 @@ composing gh reads, so it became the pure `agent-tools/src/pr-watch/expected-rev
 literal-input tests. `reviewer-legs.ts` is still at 249.
 
 **Live instance on the landing tip.** The seat's six signed thread replies created six empty-bodied
-`el-graphael` reviews bound to SHA:8e81f02cc, the last at 14:02:12Z — observed through the API. The
+`<merge-bot>` reviews bound to SHA:8e81f02cc, the last at 14:02:12Z — observed through the API. The
 door that merged the PR was built from the primary before this fix, so by that code its quiet window
 anchored on those reviews, the exact artefact the PR removes from the anchor. That anchoring is
 derived from the code, not observed as a wait. It is consistent with the timing: the merge fired at
@@ -3077,10 +3049,7 @@ session starts.
        out-of-scope line the owner's ruling overtook;
      - the carried-code routing in the `sync-default-branch-past-a-skip-ci-upstream-tip` runbook,
        step 4 and rollback;
-     - the out-of-scope line in `mcp-487-string-encoded-numbers.plan.md`;
-     - the 1.181.1 report draft, still framed as a letter to send.
-
-     The last three are named in the cross-fork entry.
+     - the out-of-scope line in `mcp-487-string-encoded-numbers.plan.md`.
 2. The convergence of this branch: merge the default branch in, land #150 or its successor fold, and cut the
    next day-stamped branch. The consolidation session decides whether it consolidates before or
    after rotating.
@@ -3266,10 +3235,10 @@ dedicated consolidation session, IN PROGRESS", with its owner answers of 2026-09
 
 1. Fold #152, the DUE branch.
 2. The CodeQL re-truing (owner: "a permanent exclusion is allowed, but ONLY for that one issue").
-4. The directive pass below 30 %.
-5. The Core pass.
-6. The remaining pickups from §"2026-09-16 ~15:0xZ — COMPACTION BOUNDARY", items 3 to 5: slice 1's
-   other half, the owed PRs and the seven 1.181.3 defects, TypeScript strictness.
+3. The directive pass below 30 %.
+4. The Core pass.
+5. The remaining pickups from §"2026-09-16 ~15:0xZ — COMPACTION BOUNDARY", items 3 to 5: slice 1's
+   other half, the owed PRs, TypeScript strictness.
 
 **Metaloss.** Passes and findings are in the napkin's 2026-09-17 ~12:3xZ block.
 
@@ -3343,6 +3312,5 @@ Its review figures are the #156 row of `review-cost-ledger.md`.
 from twelve directive-bound entries to none; the testing doctrine states the owner's no-IO
 invariant; continuity surfaces have a disposition with a trigger and a proof.
 
-Board: the default branch at SHA:44729c98c, carrying #157 and #158 (Dynamo turns Temper's sync-machinery
-lanes). Next, this seat: graduate, then archive the three large
+Board: the default branch at SHA:44729c98c. Next, this seat: graduate, then archive the three large
 records, one at a time.

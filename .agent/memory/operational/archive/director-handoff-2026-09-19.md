@@ -364,15 +364,12 @@ first-hand as of 2026-06-25.
 >   15:09Z, front door, a pre-publication claim pass and three rounds);
 > - #153, the 2026-09-17 fold carrying the consolidation's second half, `b5b0e70cd` (2026-09-17
 >   20:17Z, front door, a pre-publication claim pass and three rounds, folded on its cut date at
->   the owner's word because the Oak integration lane's slot waited on it). The successor is
+>   the owner's word). The successor is
 >   `coordination/2026-09-17-b5b0e7`, which carried the fold's records;
 > - #155, that successor's fold, `65a929d9a` (2026-09-19 11:30Z, front door, a pre-publication
 >   claim pass and three rounds, a day past its DUE). The successor is
 >   `coordination/2026-09-19-65a929`; the consolidation's directive pass runs on it in a fresh
 >   context (the owner's word, 2026-09-19).
->
->
-> **Withdrawn by the owner on 2026-09-16:** the upstream-report item.
 >
 > **A successor's first moves, on any checkout:**
 >

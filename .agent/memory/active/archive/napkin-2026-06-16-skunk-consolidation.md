@@ -90,7 +90,7 @@ next-session pickup: `threads/agentic-engineering-enhancements.next-session.md`.
 ## Session: 2026-06-16 — napkin rotated (dedicated-consolidation closeout, Snapper binds Coral)
 
 Rotated at the close of the goal-gated dedicated-consolidation session. The processed
-2026-06-14→06-15 window is preserved byte-identical at
+2026-06-14→06-15 window is preserved at
 [`archive/napkin-2026-06-16-dedicated-consolidation-snapper.md`](archive/napkin-2026-06-16-dedicated-consolidation-snapper.md).
 Behaviour-changing lessons left with a disposition: this session's two new lessons
 (standard-tools-first; liveness-from-the-event-stream) and three carried cross-session

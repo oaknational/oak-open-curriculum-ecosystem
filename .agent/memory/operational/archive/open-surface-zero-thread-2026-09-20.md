@@ -158,6 +158,17 @@ immediately. Preserve pushed work through a PR or an explicit disposition.
   the primary checkout with custody of worktree `.claude/worktrees/pr-945-innovation-kit`
   (never `EnterWorktree`: it kills armed Monitors), claim `9894f5a2` on this thread (areas:
   the run record, this record, the napkin, repo-continuity).
+- **LIVE-SERVICE VALIDATION DONE 2026-09-02 09:03–09:06Z, verdict GO.** The owner signed in
+  to the `.mcp.json` server `oak-preview-945` (the branch-alias preview of `6028ac95c`) from
+  Claude Code 2.1.258 on the first attempt — row 1.5 PASS, the RFC 9207 mismatch gone on
+  this line. Through that session: Section 0 (40 tools = Appendix A, 6 resources;
+  `prompts/list` N-A on this client), Section 1 by curl (1.1–1.4 PASS), the smoke subset
+  2.1, 4.1, 5.2, 7.2, 12.2 PASS. One P2, pre-existing and owned elsewhere: the changelog
+  tools answer "Not found - non existent endpoint" — identical on the #946 preview
+  (control), upstream 404s `/api/v0/changelog*` while `/key-stages` 401s, live
+  swagger.json 0.11.0 has no changelog path (MCP-626 + MCP-630 behind MCP-653). Record:
+  `apps/oak-curriculum-mcp-streamable-http/docs/uat-reports/2026-09-02-preview.md`
+  (`f4cfb994c`, bot push 09:08Z); summary on #945 as a bot comment (issuecomment-5507228301).
 - **LANDING COMPLETE 2026-09-02.** `main` moved twice under the PR after the validation:
   #944 (MCP-122 domain re-point, `8f609d044`) and #946 (`55f7a457c`, released 1.175.3).
   Both were merged into the branch by this seat (`0090465a4`; then `8d840655c` + the
@@ -226,7 +237,7 @@ immediately. Preserve pushed work through a PR or an explicit disposition.
   gate green on the second attempt (first attempt: knip on an unused export, cured by making
   `IssuerMismatchError` module-private; an app delta-review map over `max-lines`, cured by
   homing the two entries in the auth-surface map).
-- Worktree `oak-open-curriculum-ecosystem-worktrees/pr-943-engraph`; draft PR **#946** under
+- Draft PR **#946** under
   the bot (assigned to a code owner, plain-language body); the withdrawn disclaim-only draft is
   preserved as a patch in the implementing session's scratchpad only — its substance is on the
   ticket and in the node's history; the tree carries none of it.
@@ -298,5 +309,4 @@ immediately. Preserve pushed work through a PR or an explicit disposition.
   Successor map: this section, PR #946, Linear MCP-655, the archived node. Per the
   no-handover-commits ruling these record edits sit UNCOMMITTED on the primary's `main` (owner
   word 2026-09-02) and ride the next substantive commit; a duplicate of the same edits sits
-  staged, uncommitted, on throwaway branch `chore/continuity-kiln-2026-09-02` in worktree
-  `oak-open-curriculum-ecosystem-worktrees/pr-943-engraph` — disposable once these land.
+  staged, uncommitted, on throwaway branch `chore/continuity-kiln-2026-09-02` — disposable once these land.

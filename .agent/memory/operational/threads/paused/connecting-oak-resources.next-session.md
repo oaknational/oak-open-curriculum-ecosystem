@@ -87,8 +87,8 @@ merge_class: index-narrative-tables
   [`exploring-open-education-resources.next-session.md`](exploring-open-education-resources.next-session.md).
 - **Castr is a scoped exception to the generic third-party-source route:** it is an OCE compiler
   dependency under direct co-development, so its source wrapper and convergence work remain in
-  the same implementation plan as the Oak authorities. Castr changes still land upstream in
-  `EngraphCode/castr`; this repo does not become source authority.
+  the same implementation plan as the Oak authorities. Castr changes land in Castr's own
+  repository; this repo does not become source authority.
 
 ## Adoption-Rule Summary (owner direction 2026-05-01 — live standing decision)
 

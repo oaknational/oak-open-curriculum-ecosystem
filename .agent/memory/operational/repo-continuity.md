@@ -574,7 +574,7 @@ F-41 CLI tail).
      comms-watch-storage-redesign lane.
    - **`director-handoff.md` live-file curation LANDED 2026-09-08** (the
      Director's 2026-09-07 ruling): the live file keeps the Brief, the fold block
-     and a live snapshot; every prior `CURRENT HANDOFF STATE` block is verbatim in
+     and a live snapshot; every prior `CURRENT HANDOFF STATE` block is in
      `.agent/memory/operational/archive/director-handoff-current-handoff-state-2026-09-08.md`,
      so no binding owner word was drained. What remains is a bounded sitting over
      THAT archive: the ~42 numbered owner rulings its blocks mark binding each need

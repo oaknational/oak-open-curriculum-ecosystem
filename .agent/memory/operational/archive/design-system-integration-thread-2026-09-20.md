@@ -2342,7 +2342,8 @@ ADOPTED — from the two late adversarial legs, changing the plan materially:
    with a local class, so the trunk fix is NOT a prerequisite. Consumption
    real, prerequisite false: displacement wearing a dependency argument.
    Promote it when a region provably needs it beyond the local class.
-3. ORDER the records act. It must be amended
+3. ORDER the records act. The governing node's superseded iframe-src shape
+   clause was sitting UNORDERED in the records-acts list. It must be amended
    BEFORE the picker slice is authored, because the picker is built against
    the opposite shape. An unordered records act next to a slice that
    contradicts it is a live trap for whoever authors first.

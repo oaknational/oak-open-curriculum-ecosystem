@@ -158,11 +158,11 @@ token consuming work is to be run in Opus threads"
 
 **The seat's answer to point 3, as given to the owner (10:15 UTC).** It opened: "Eighteen of
 the 30 skills have improvement work recorded against them, and the rule improvement work is
-not in one plan." The table names nineteen skills (counted for this section: `plan`,
+not in one plan." The table names nineteen skills (counted for this section), among them `plan`,
 `start-right`, `pr-lifecycle`, `graduate`, `checkpoint`, `coordination-fold`,
 `update-dependencies`, `under-the-hood`, `structured-inquiry`, `specification`,
 `user-value`, `proportionality`, `commit`, `set-up-worktree-lane`, `field-notes`, `gates`,
-`inter-practice-collaboration`, `semantic-merge`, `cricket`); the researcher's list names the
+`semantic-merge` and `cricket`; the researcher's list names the
 same nineteen. The seat's "eighteen" is a miscount. The list covers recorded work only.
 
 - `plan`: does not hand undefined-value work to `user-value` (six of six runs; one answer
@@ -197,8 +197,8 @@ same nineteen. The seat's "eighteen" is a miscount. The list covers recorded wor
 - `field-notes`: an append made in the primary checkout has no route to a commit. Owned by a
   plan: no.
 - `gates`: not opened at push refusals. Owned by a plan: no.
-- `inter-practice-collaboration`, `semantic-merge`, `cricket`: one to three unchecked errors
-  or undefined terms each. Owned by a plan: no.
+- `semantic-merge`, `cricket`: unchecked errors
+  or undefined terms. Owned by a plan: no.
 
 The seat's further words: "Across skills, four more have an eval assertion that passes with
 or without the skill: `gates`, `free-play`, `concept-exploration` and `metacognition`.
@@ -287,7 +287,6 @@ one builder's report, unchecked (EF:6-7). Skill path = `.agent/skills/<dir>/SKIL
   carrier; F:972-978 [v core:115-117].
 - `gates` (`change-custody/gates`): B, unopened at push refusals; F:339-340; F:628-631
   (inferred).
-- `inter-practice-collaboration`: E, three unchecked; EF:27-28 [v core:19].
 - `semantic-merge` (`change-custody/semantic-merge`): E, cherry-pick triggers it and step 6
   excludes it, unchecked; EF:41 [v].
 - `cricket` (`cognition/cricket`): W, "reduced suite" undefined; EF:16 [v core:192].
@@ -432,7 +431,7 @@ unless said. Open counts are read from prose.
 - Strategic, no todos: `planning-and-intent-estate` (2026-07-31, 2026-11-01);
   `outcome-informed-practice-learning` (2026-08-01, 2026-08-02);
   `self-starting-practice-refinement` (2026-11-12, 2026-11-12; steps 3 and 4 open,
-  204-211); `agent-platform-citizenship`; `best-of-each-practice`.
+  204-211); `agent-platform-citizenship`.
 - Outside the estate: T (lists at 101-120, 235-247, 385-396, 473-481, 756-757,
   999-1022); `M/pending-graduations.md:134-135` (two rows awaiting review);
   `M/threads/continuity-memory-and-knowledge-flow.next-session.md:95-127`.
@@ -982,7 +981,7 @@ Inherited as written; nothing in the tree recomputes them.
   `under-the-hood`; then the generator change with that skill's move; then the two skills
   structured by hand with the two build checks.
 - On 1196 since the last checkpoint: `structured-inquiry`, `checkpoint` and `plan` are moved;
-  `semantic-merge` has its after-run. `inter-practice-collaboration` and `graduate` are the
+  `semantic-merge` has its after-run. `graduate` is one of the
   two moves left. Each skill's figures and readings are in `manifest-reviews.md` in the
   research folder, which is the record to read first.
 - The eval runner refused `graduate` because it read a link quoted in a code span as a real
@@ -997,10 +996,6 @@ Inherited as written; nothing in the tree recomputes them.
   removed), `comms-channels` (a purpose clause removed from the expected outcome),
   `visual-verification` (assertion 1 reworded, expected outcome shortened). A judge reads a
   conditional, a negation and an "and" badly; a part that needs one is reworded or removed.
-- `inter-practice-collaboration` has two dead pointers in its worked instance of 2026-07-06:
-  the plan `agent-tooling/current/inter-practice-collaboration-protocol.plan.md` left with
-  the old plan estate and the `agentic-engineering-enhancements` thread record is not among
-  the live records. The correction is to say both carried it then.
 - For the generator pull request, read first-hand on this date: the generator takes sections
   by heading from the one canonical file and `sections.ts` lists every heading as served or
   excluded. Three things the design has to settle: the served digest's order once sections

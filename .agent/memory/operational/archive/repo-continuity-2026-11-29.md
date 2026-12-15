@@ -95,8 +95,15 @@
   the owner quoted; the public-packages node trued to its own amendment; ADR-233's status word, its
   place in both indexes, a dated line in the strategy index. Three review threads answered and
   resolved; the body restated. Standing rulings of the day, each on the graduation register with its
-  target: a clean and green pull request merges by the door, never at the owner's word; an ADR
-  numbering clash is settled by Oak's numbering (Oak at ADR-229 today; Two local refs on this machine for the
+  target: a clean and green pull request merges by the door, never at the owner's word; a merge tool
+  coupled to a third party's review configuration carries a
+  design bug (the door read Copilot OWED on 356's tip under `review_on_push: false`, GitHub CLEAN;
+  the seat ran the door with the configured set the tip had, the Codex connector). Forward asks, none
+  this lane's: a dedicated architecture session with the owner on points 1, 2, 3 and 7 of the
+  ADR-233 analysis (configuration-only against ADR-227 ruling 11 and ADR-154; the named product
+  repository and the junior-developer requirement undispositioned; decision 6 and invariant I07
+  against ADR-029/030; the two soft tests) before any adoption; the merge tool's owed-ness fix;
+  the plan-schema owner gates under PDR-100. Two local refs on this machine for the
   owner's word: `archive/pr356-seat-work-2026-10-17` and the retired
   `coordination/2026-10-05-efe69f` at `SHA:93363641a` (its content is on the successor branch).
 
@@ -269,7 +276,7 @@ the default branch; commit and push to its branch, or drop. Work needing a seat,
 branch at day eleven, over its lifetime; the four bot review comments on the merge-tool pull request (item 2
 above); the profanity tooling parity (item 3 above, the hook honouring the experience-register exclusion).
 
-None. The ten items this section carried until 2026-10-02 were re-trued against the estate on
+None. The items this section carried until 2026-10-02 were re-trued against the estate on
 2026-10-02 14:2xZ (each read first-hand at its paths) and retired the same day under the owner's
 rulings of 17:0xZ and 17:1xZ ("NOTHING is blocked on me"; nothing is worked on without completion
 criteria, a size and a ratified-value line; all of it bounded and finished soon), by the Director's
@@ -289,13 +296,13 @@ routing to the consolidation seat. Each took one verb of the owner's triage taxo
 6. Upstream and SDK forks: DELETE as decided. Q-010 was owner-ratified 2026-06-15 and executed
    2026-07-03; the cross-refs half has no owner, criteria or value line on record and is not
    work.
-8. Corpus-generalisation Phase 0 scheduling: DELETE as decided and run (2026-07-05). The restart
+7. Corpus-generalisation Phase 0 scheduling: DELETE as decided and run (2026-07-05). The restart
    and the PDR-122 landing set carry no criteria, size or value line and reopen only as a node.
-9. Comms forensics depth and live-event path posture: DELETE. The removal's forensics has no
+8. Comms forensics depth and live-event path posture: DELETE. The removal's forensics has no
    criteria or value line, and the recovery point (the parent of SHA:255117a43) resolves and is
    named in this record; the path-bearing events are untracked, and the validator and the write
    hook forbid new ones, so the tracked estate has no exposure and nothing to decide.
-10. Markdown→graph inversion ADR timing: DELETE. A sequencing note on an unauthored ADR is not a
+9. Markdown→graph inversion ADR timing: DELETE. A sequencing note on an unauthored ADR is not a
     decision; ADR-221 (Accepted 2026-07-31) is the current refinement of ADR-200, and a
     surface-class ADR, if wanted, is a node with criteria, size and value.
 

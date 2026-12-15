@@ -111,8 +111,7 @@ re-triggered by an empty commit; the reference page that says the installation h
 permission is F-308, a checkout-level fact stated as general.
 
 The owner's two decisions after the compaction (2026-11-28, by question prompt). On the Strict
-gloss: the short gloss in this repository's own words, and "strict, everywhere, all the time"
-applies to all Practice repos, not just Castr, and that has always been true. On the push
+gloss: the short gloss in this repository's own words. On the push
 guard: it is built conditional on a bot, as tracked policy that refuses an agent's plain push
 only where the checkout's identity configuration names a bot.
 
@@ -131,8 +130,7 @@ edge-case lesson (the proportionality gate forbids sizing strictness).
 Next, in order: the push guard lane (below, act 4, with the owner's condition: the policy
 entry fires only where the clone's merge-bot configuration exists; the evaluator has no
 conditional entry today, so this is a code change with tests first); the Practice Core review;
-the oversized records. Observed and left: `cross-fork-integration` step
-8 says "Push as the bot"; `user-collaboration.md` read above its critical fitness line before
+the oversized records. Observed and left: `user-collaboration.md` read above its critical fitness line before
 this pass touched it (358 lines against 330) and is at 373 after it, a signal for a structural
 pass and not acted on.
 
@@ -265,7 +263,7 @@ the fitness readout, after the five entries this pass wrote landed in pull reque
 1108; two slow-lane rows not due before 2026-12-15; distilled 0, after pull request 1109;
 open questions 0; the per-user memory index 10 lines, from 45;
 napkin rotated (the window 2026-11-19 to 2026-11-28, 631 lines, read whole, archived
-byte-identical as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
+as `archive/napkin-2026-11-28.md` after its homes merged in pull request 1106).
 
 **Finish list, in order, as it stood at the wrap** (history: the paragraphs under "AFTER THE
 COMPACTION" supersede it item by item. Since the wrap, item 2's eleven lessons landed in pull
@@ -284,10 +282,13 @@ part and the Practice Core review did not; item 8 is not started):
    placed (first act 3 above).
 3. The three exploration reports of 2026-11-23 and 2026-11-28 and the six letters since
    2026-11-19: DONE. Every proposal in the two reports of 2026-11-23 was decided and built by
-   its seat. Of the report of 2026-11-28: the push guard is decided (below);
-4. Platform plans and other platforms: DONE as far as the surfaces allow. The two
-   that remain are the README plan (landed as the nodes `public-explanatory-system` and
-   `public-pages-to-standard`) and a Castr plan. The Codex memory was last written on
+   its seat. Of the report of 2026-11-28: the push guard is decided (below); "no new rule"
+   stands; still open is the rewritten step 2 of the Attendant opener (the owner's message;
+   the proposed wording is in the thread record `open-pull-requests-to-zero`, block
+   "Handoff 2026-11-28"), for the next doctrine pull request.
+4. Platform plans and other platforms: DONE as far as the surfaces allow. One
+   that remains is the README plan (landed as the nodes `public-explanatory-system` and
+   `public-pages-to-standard`). The Codex memory was last written on
    2026-10-09, before the consolidation of 2026-10-14; the Gemini file is empty; Cursor was
    not looked at.
 5. The comms stream: non-heartbeat events were swept through 2026-09-25T11:17:35Z. The primary
@@ -332,9 +333,7 @@ the owner's words of 2026-11-23 were to keep the checkout up to date.
 
 **Dispositions that are decided and not yet acted on.** The operator profile's index still
 holds a section that puts Oak's internal systems off limits; its scope file carries the lift
-(ratified 2026-11-20). Entries that belong to other repositories
-(Castr, the library) stay in the buffer as pointers, since those repositories hold their own
-records. Entries held private by the owner's word stay.
+(ratified 2026-11-20). Entries held private by the owner's word stay.
 
 **Facts that shaped the work.** The session opened on `main`; through this session the live
 memory rode the coordination branch in a worktree directory named `coordination-2026-10-28-32c907`.

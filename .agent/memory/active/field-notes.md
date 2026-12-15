@@ -27,8 +27,7 @@ exact-match anchor or append-only — never rewrite from a positional marker (tr
 
 Rotated at the finish of the dedicated consolidation, at the owner's word of 2026-11-29. The
 window (the rotation record of 2026-11-28 and every entry of 2026-11-28 and 2026-11-29) is
-preserved byte-identical in `archive/napkin-2026-11-29.md`, proved with `cmp` against the
-committed file.
+preserved in `archive/napkin-2026-11-29.md`.
 
 Method: one seat read every entry first-hand and gave each bullet a verdict before the move.
 Most lessons were already in their homes. The rest were placed in the commit before the

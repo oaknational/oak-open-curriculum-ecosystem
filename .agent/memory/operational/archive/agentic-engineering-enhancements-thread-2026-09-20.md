@@ -56,7 +56,7 @@ n=1 on `handoff/jim-september` in the primary checkout (the owner's handoff bran
 2026-09-02 uncommitted records; PR #951 the landing surface), under a curator claim on this
 thread; the two claims retained at the 2026-08-19 week-sleep freeze (design lane, Director
 seat) were reported, not archived. Napkin rotated at 3,093 lines
-(`archive/napkin-2026-09-02.md`, cmp-proven) after every behaviour-changing item in the
+(`archive/napkin-2026-09-02.md`) after every behaviour-changing item in the
 2026-08-14 → 2026-09-02 window was read and dispositioned first-hand; the rotation record
 at the top of the fresh napkin lists the homes, and the commits are the record. Five
 pattern files carry the window's named concepts in the pre-SDK concept-node form. The
@@ -67,13 +67,16 @@ in the continuity-memory research lane is the marker for the next "since last ma
 
 Owner-launched consolidate-until-done pass, run inside a live team window (Director seat
 Smith hunts Obsidian active in the morning; commit-window and expletive-sweep coordination
-on the stream). Napkin rotated at 3,490 lines (`archive/napkin-2026-08-14.md`,
-cmp-proven); pending-graduations and distilled both drained to EMPTY by first-instance
+on the stream). Napkin rotated at 3,490 lines (`archive/napkin-2026-08-14.md`);
+pending-graduations and distilled both drained to EMPTY by first-instance
 promotion (homes in the commit records `aba0128dd` / `99e3eb026` / `2633f2fd4`);
 open-questions verified empty. Comms step-3a: 4,420 events archive-moved loss-free under
 the three gates; watermarks extended (non-heartbeat 2026-08-14T06:16:28Z via a full
 in-seat body-read of all 496 post-watermark events; heartbeats 2026-08-12T06:29Z with the
-batch aggregate in the napkin rotation record). Live signals left named, not chased:
+batch aggregate in the napkin rotation record). Session lesson conserved in the archive's
+06:08Z entry: the owner corrected this seat for self-executing the coordination-branch
+merge-back and push (role-scope breach at a curator seat — licensed-activity class
+recurrence, routed to PDR-098's action-time lane). Live signals left named, not chased:
 director-handoff.md remains its own bounded owner-named sitting; this record's char
 pressure drains at the salvage-plan closure (the 2026-07-02/03 ws1b ledger half of the
 salvage section is conserve-and-delete eligible once the rescue-set workstream completes;

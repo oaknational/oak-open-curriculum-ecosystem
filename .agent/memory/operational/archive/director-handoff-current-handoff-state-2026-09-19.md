@@ -1,7 +1,9 @@
 # Director handoff, the current-state blocks of 2026-09-19
 
+Moved from `.agent/memory/operational/director-handoff.md` §CURRENT HANDOFF STATE on 2026-09-30 (Hawthorn binds Bracken, b3f117). The Director lane closed on 2026-09-29; these blocks are the state it left, kept for citation. The record's POINTER paragraph names the live handoff.
+
 > **§FOLD, 2026-09-19 (Zephyr guards Leeward, `281e44`, curator; no Director seated) — supersedes the
-> 2026-09-12 fold block (#135, SHA:69a537717), which is verbatim in
+> 2026-09-12 fold block (#135, SHA:69a537717), which is in
 > `archive/director-handoff-2026-09-19.md` and narrated in the archived thread record
 > `archive/estate-coordination-thread-2026-09-20.md`, under its heading "2026-09-12 12:5xZ — FOLD
 > LANDED".** The last fold is #176 (SHA:f66fd033f, 2026-09-24 11:05Z), the 2026-09-23 branch
@@ -13,7 +15,7 @@
 ---
 
 > **§LIVE SNAPSHOT, 2026-09-19 ~19:5xZ (Zephyr guards Leeward, `281e44`, inside the owner-directed
-> consolidation; first written 2026-09-16) — replaces the 2026-09-17 snapshot in place (verbatim in
+> consolidation; first written 2026-09-16) — replaces the 2026-09-17 snapshot in place (it is in
 > `archive/director-handoff-2026-09-19.md`).** THE BOARD IS NEVER READ FROM THIS SNAPSHOT: the open set and each pull request's
 > head, state and threads are computed from the repository service at the moment of reading; this
 > snapshot records what LANDED and who holds which LANE.
@@ -23,10 +25,6 @@
 > complete — Oak `main` `d9138c8b9` (1.185.0) an ancestor of the default branch, #160–#168 landed — and
 > handed its remaining responsibilities to the curator (five items, absorbed; recorded in the
 > estate-coordination record and the continuity record's owner decisions).
->
->
->
-> **Withdrawn by the owner on 2026-09-16:** the upstream-report item.
 >
 > **A successor's first moves, on any checkout:**
 >

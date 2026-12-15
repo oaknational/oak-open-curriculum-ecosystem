@@ -1638,7 +1638,7 @@ commit SHA and the closing plan reference.
 - **Target surface**: `agent-tools/src/validators/` (new validator).
 - **Status**: open — tooling candidate.
 - **Owner direction status**: standing (record-all-frictions).
-- **Instance, 2026-09-25** (Copilot): PDR-142 line 73 carried a session prefix
+- **Instance, 2026-09-25** (Copilot): a decision record's line carried a session prefix
   and a comms event id, which PDR-079's portability rule bars ("event UUIDs, intent UUIDs, session
   identifiers"); cured by hand, and the candidate validator would refuse both forms.
 
@@ -3188,7 +3188,7 @@ commit SHA and the closing plan reference.
   failed the `build` job with "Module not found: Can't resolve
   '@vercel/turbopack-next/internal/font/google/font'"; `run-quality-gates` went red behind it.
   The same run's attempt 2, re-run at 20:47Z under the operator's own `gh` auth, passed with no
-  change to the tree. The bot (`el-graphael[bot]`) cannot re-run a workflow: the re-run call
+  change to the tree. The bot (`<merge-bot>`) cannot re-run a workflow: the re-run call
   returns "Resource not accessible by integration", so a flaked run costs a seat the operator's
   credentials or a no-op push. One instance today; a second run on the same step is the trigger
   for a cure lane.

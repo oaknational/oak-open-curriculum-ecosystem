@@ -326,7 +326,7 @@ gate on `claims open` exist since PR #225: frictions F-94 and F-95.)
 ## CURRENT HANDOFF STATE
 
 > **§FOLD, 2026-09-19 (Zephyr guards Leeward, `281e44`, curator; no Director seated) — supersedes the
-> 2026-09-12 fold block (#135, SHA:69a537717), which is verbatim in
+> 2026-09-12 fold block (#135, SHA:69a537717), which is in
 > `archive/director-handoff-2026-09-19.md` and narrated in the estate-coordination thread record
 > §2026-09-12 FOLD LANDED.** The last fold is #156 (SHA:44729c98c, 2026-09-20 12:44Z), the
 > 2026-09-19 branch, folded once and late at the owner's word, when the dedicated consolidation's drain
@@ -336,7 +336,7 @@ gate on `claims open` exist since PR #225: frictions F-94 and F-95.)
 ---
 
 > **§LIVE SNAPSHOT, 2026-09-19 ~19:5xZ (Zephyr guards Leeward, `281e44`, inside the owner-directed
-> consolidation; first written 2026-09-16) — replaces the 2026-09-17 snapshot in place (verbatim in
+> consolidation; first written 2026-09-16) — replaces the 2026-09-17 snapshot in place (it is in
 > `archive/director-handoff-2026-09-19.md`).** THE BOARD IS NEVER READ FROM THIS SNAPSHOT: the open set and each pull request's
 > head, state and threads are computed from the repository service at the moment of reading; this
 > snapshot records what LANDED and who holds which LANE.
@@ -356,7 +356,7 @@ gate on `claims open` exist since PR #225: frictions F-94 and F-95.)
 >   15:09Z, front door, a pre-publication claim pass and three rounds);
 > - #153, the 2026-09-17 fold carrying the consolidation's second half, `b5b0e70cd` (2026-09-17
 >   20:17Z, front door, a pre-publication claim pass and three rounds, folded on its cut date at
->   the owner's word because the Oak integration lane's slot waited on it). The successor is
+>   the owner's word). The successor is
 >   `coordination/2026-09-17-b5b0e7`, which carried the fold's records;
 > - #155, that successor's fold, `65a929d9a` (2026-09-19 11:30Z, front door, a pre-publication
 >   claim pass and three rounds, a day past its DUE). The successor is
@@ -367,9 +367,6 @@ gate on `claims open` exist since PR #225: frictions F-94 and F-95.)
 >   pass and three rounds): the consolidation's directive pass and buffer drain (`SHA:668d75378`,
 >   `SHA:f6ce4d0c3`, `SHA:28e8b73be`, `SHA:d3c81c0b2`); the four drainable buffers read empty. The
 >   successor is `coordination/2026-09-20-44729c`.
->
->
-> **Withdrawn by the owner on 2026-09-16:** the upstream-report item.
 >
 > **A successor's first moves, on any checkout:**
 >

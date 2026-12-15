@@ -60,7 +60,7 @@ The pieces, each with the route by which it lands:
    owner's word of 17:38:20 and checked; the owner then chose, at 19:45:24, a first-hand
    reading, which keeps `consolidate-until-done`'s single-agent rule (his word of 2026-10-11).
    - 1,395 of the 1,800 non-heartbeat events after the watermark 2026-09-25T11:17:35Z were
-     bundled for mappers by the two-estate consolidation of 2026-10-01 (its working folder,
+     bundled for mappers by the consolidation of 2026-10-01 (its working folder,
      `comms-analysis-2026-10-01/`, is the earlier checkout's untracked state); that reading
      counts as their sweep.
    - The seat reads the other 405 first-hand under step 3a: 261 of 2026-10-01 to 10-03, 10 of
@@ -568,10 +568,10 @@ report. This job is higher priority than the daily branch fold."
 
 **Counts at the close of the pass** (the close-of-pass reading; the live count is the
 register's): pending graduations 6 pending, 0 due (four directive-bound
-rows written by this pass and held by PDR-052, plus the comms-table unit and the PDR-142 rows;
+rows written by this pass and held by PDR-052, the comms-table unit and one more row;
 the six PDR-130 slow-lane rows are not due before 2026-10-01 and are not in that six); distilled
 0; open questions 0; napkin rotated (the 2026-09-20 to 2026-09-25 window, 1,578 lines, archived
-byte-identical as `archive/napkin-2026-09-25.md`). The pass's record is the commits that homed its substance; the decision tables
+as `archive/napkin-2026-09-25.md`). The pass's record is the commits that homed its substance; the decision tables
 and analyses are at `.agent/research/agentic-engineering/continuity-memory-and-knowledge-flow/consolidation-2026-09-25/` (tracked); the analyst outputs and briefs are in the ignored instance tier
 `.agent/state/collaboration/comms-analysis-2026-09-25/`.
 
@@ -585,9 +585,7 @@ and a per-pass file since retired with its directory, 2026-09-26); the comms arc
 where they differ).* The four directive-bound rows wait for this seat's next compaction, not for a fresh seat: the
 Director's ruling of 15:04Z reads PDR-052's 30 % floor as a deferral that a compaction
 satisfies, never a stop. The lane-doctrine patch and the comms table's rows stay owed to a
-curator context as the paragraph below says; the PDR-142 row is decided and gone from the
-register (2026-09-26: the owner's words on pace and goal landed in PR 225, and the
-napkin table's four sentences were read as a seat's inference, so the owner's default stands).
+curator context as the paragraph below says.
 
 **First acts of the successor, in the Director's order (Wick binds Temper, 13:2xZ)**: (1) in a
 fresh context below 30 % (PDR-052), land the four directive-bound rows in pending-graduations
