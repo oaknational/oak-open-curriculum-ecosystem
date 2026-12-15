@@ -79,7 +79,7 @@ OWNER_NEEDED: NONE
 SOURCE: .agent/rules/comms-all-channels-watcher.md
 DATE: 2026-10-13
 OWNER_WORDS: NONE
-AGENT_WAS: A seat in the sibling estate re-armed its watcher fourteen times over seven idle hours.
+AGENT_WAS: A seat in another Practice repo re-armed its watcher fourteen times over seven idle hours.
 WRONG: It kept re-arming monitors with no active work, instead of going into cold pause after an hour of no work.
 ABOUT: whether it was worth doing
 QUESTION: Is there any work this monitor serves right now?
@@ -178,7 +178,7 @@ OWNER_NEEDED: NONE
 SOURCE: .agent/rules/cross-estate-work-must-reduce-divergence.md
 DATE: 2026-10-01
 OWNER_WORDS: "This shouldn't be a question, we are bringing both estates to the same level of capability, anything useful that one has must make it to the other."
-AGENT_WAS: A seat asked the owner whether JC.net adopts two OCE tooling families.
+AGENT_WAS: A seat asked the owner whether another Practice repo adopts two OCE tooling families.
 WRONG: The seat treated adoption as an open question when the standing aim is to bring both estates to the same capability.
 ABOUT: the larger purpose
 QUESTION: Does our standing purpose already answer whether, leaving only how and in what order?
@@ -189,11 +189,11 @@ OWNER_NEEDED: NONE
 SOURCE: .agent/rules/cross-estate-work-must-reduce-divergence.md
 DATE: 2026-10-14
 OWNER_WORDS: "There is ONE Practice with local instances, if OCE needs an update, it needs an update"
-AGENT_WAS: A fold passage was held back from the sibling estate because its merge tool lacked class detection.
+AGENT_WAS: A fold passage was held back from another Practice repo because its merge tool lacked class detection.
 WRONG: A divergence was left standing because one estate's tooling lacked what the shared doctrine names.
 ABOUT: the larger purpose
 QUESTION: Is the tooling gap itself the work to open now, rather than a reason to hold the doctrine back?
-MOMENT: When deciding to hold the passage back from the sibling estate.
+MOMENT: When deciding to hold the passage back from another Practice repo.
 OWNER_NEEDED: NONE
 
 ### ITEM
@@ -211,11 +211,11 @@ OWNER_NEEDED: NONE
 SOURCE: .agent/rules/cross-repo-sessions-run-the-join-ceremony.md
 DATE: 2026-07-08
 OWNER_WORDS: "the inter-Practice protocols are for collaboration, but they are an enhancement, not a blocker, you can just go and look at the files"
-AGENT_WAS: Sessions applied the inter-Practice join ceremony to read-only looks at a sibling estate on the same machine.
+AGENT_WAS: Sessions applied the inter-Practice join ceremony to read-only looks at another Practice repo on the same machine.
 WRONG: A collaboration ceremony was treated as a blocker on reading files that writes and registers nothing.
 ABOUT: how the owner's words were read
-QUESTION: Will this action write, register or claim anything in the sibling estate?
-MOMENT: Before starting the ceremony for a read-only look at a sibling estate.
+QUESTION: Will this action write, register or claim anything in another Practice repo?
+MOMENT: Before starting the ceremony for a read-only look at another Practice repo.
 OWNER_NEEDED: NONE
 
 EXCLUDED: 2

@@ -2392,7 +2392,7 @@ For reproducibility, the most important original sources in this tranche are:
 OCE principles: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/.agent/directives/principles.md>   
 OCE reusable-curriculum architecture: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/.agent/reports/oak-reusable-curriculum-architecture/oak-reusable-curriculum-architecture.md>   
 OCE design system: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/packages/design/oak-design-system/README.md>   
-OCE sibling repositories: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/engineering/sibling-repos.md>   
+OCE related repositories: <https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/engineering/sibling-repos.md>   
 Aila export schema: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/exports/src/schema/input.schema.ts>   
 Aila DOC projection preparation: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/exports/src/dataHelpers/prepLessonPlanForDocs.ts>   
 Aila teaching-material types: <https://github.com/oaknational/oak-ai-lesson-assistant/blob/main/packages/teaching-materials/src/documents/teachingMaterials/materialTypes.ts>   

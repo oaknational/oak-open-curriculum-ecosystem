@@ -603,8 +603,8 @@ responsibility to Director Quasar mends Umbra. Before transfer, the final
 five-thread review round was published at
 `SHA:c90609991e031001229847ae96bf1e180d5078b8`: explicit privacy-approved
 identity projection is available only to identity-aware sinks, unsupported
-Resonance workflow attribution is removed in favour of public Oak and locally
-re-derivable passes, and the stale Stage 7 feedback label is removed.
+workflow attribution to another Practice repo is removed in favour of public Oak
+and locally re-derivable passes, and the stale Stage 7 feedback label is removed.
 
 First-hand closeout evidence: PR #339 is open and non-draft, 55/55 review
 threads are resolved, local and remote heads are equal, the worktree is clean,

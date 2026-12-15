@@ -34,9 +34,7 @@ The brief describes its preparer's earlier reading. That reading is not attribut
 | S06 | `/Impact and artificial organisations/novel-mechanisms-deep-dives (1).md` | `213c3c3b9a07b35f` | Fingerprint matched; six mechanism proposals and consequential novelty/threshold claims inspected. |
 | S07 | `/The Practice/governed-context-and-causal-participation-in-the-practice.md` | `fb003075136e3b72` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S08 | `/The Practice/governed-recurrence-environment-cross-project-opportunity-and-architecture-map.md` | `002b8abe77af6154` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
-| S09 | `/The Practice/what-the-practice-offers-a-sovereign-personal-knowledge-graph.md` | `4ee91c9340341246` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S10 | `/The Practice/continuity-without-captivity-report-1.md` | `8e58781203f3f552` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
-| S11 | `/Personal Sovereign Knowledge Graph/continuity-without-captivity-unified-project-report-2026-09-04.md` | `cdff41b1350b08aa` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S12 | `/Professional Identity/oce-practice-ensemble-evolution.md` | `67ae7fe61cc1440e` | Fingerprint matched; substantive account and causal limitations inspected. |
 | S13 | `/Professional Identity/oce-longitudinal-self-study-source-material.md` | `f205d38dd9d86304` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S14 | `/Graph Mechanisms/practice-observatory-governed-intervention-and-memory-architecture-2026-08-20(1).md` | `f3415eab583cf049` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
@@ -45,7 +43,6 @@ The brief describes its preparer's earlier reading. That reading is not attribut
 | S17 | `/Repo and Agent Mechanisms OCE/v0-claude-code-practice-report-2026-08-29.md` | `0e416e3aacfeb393` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S18 | `/agent cognition/project-transfer-agent-cognition-2026-08-21.md` | `7df8963f5b4ee160` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S19 | `/Impact and artificial organisations/project-transfer-impact-artificial-organisations-2026-08-21.md` | `f04d36eebf6654bc` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
-| S20 | `/Personal Knowledge Graph/project-transfer-personal-knowledge-graph-2026-08-21.md` | `40b3e4071704e8c4` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S21 | `/OCE/project-transfer-oce-2026-08-21.md` | `0aefe05195567018` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S22 | `/Public-Service AI Tutor/Cognitive Practice/03-experiment-and-controlled-service-learning-protocol.md` | `d155d0ec10e3a32b` | Exact original unavailable; brief summary only. No first-hand verification claimed. |
 | S23 | `/Repo and Agent Mechanisms/oce-significant-ideas-catalogue-2026-08-22.md` | `27e52eed02fd86e0` | Exact Library bytes unavailable. Repository catalogue counterpart recovered; selected ideas 106–117, 169–177, 187–197 and headings inspected. Identity not established. |
@@ -55,7 +52,7 @@ The brief describes its preparer's earlier reading. That reading is not attribut
 
 S27 (`OCE-IDEAS-CONTEXT-DELTA-COMPLETE-IMPORT-2026-08-21.md`, prefix `2945d3bb71dec72f`) and S28 (`08-oce-ideas-source-preservation-appendix-2026-08-21.md`, prefix `2f0dd515d0d95c3a`) were not recovered. Their embedded source coverage is inherited from the brief only. The two ORCA curriculum-authoring reports remain outside this review's central scope.
 
-The recovered private filenames are preserved under `evidence/private/`; full hashes are in the manifest. S06's local name omits the duplicate-copy suffix, but its bytes match the supplied fingerprint. The original brief is included to preserve the full commissioning scope and historical source map. Missing S01, S07, S11, S13, S14 and S22 particularly limit direct appraisal of the founding account, newest continuity/refinement claims, longitudinal self-study, observatory reconciliation and education-specific experimental antecedent. Current repository contracts do not erase these historical gaps.
+The recovered private filenames are preserved under `evidence/private/`; full hashes are in the manifest. S06's local name omits the duplicate-copy suffix, but its bytes match the supplied fingerprint. The original brief is included to preserve the full commissioning scope and historical source map. Missing S01, S07, S13, S14 and S22 particularly limit direct appraisal of the founding account, newest continuity/refinement claims, longitudinal self-study, observatory reconciliation and education-specific experimental antecedent. Current repository contracts do not erase these historical gaps.
 
 ## Recovered repository leads and reading extent
 
@@ -82,7 +79,7 @@ The authority-transition, temporally governed authority, learning-loops, compone
 
 | Priority by information value | Unresolved question | Next bounded action and decision unlocked |
 |---|---|---|
-| Source recovery | Do S11/S14's September refinements alter the current execution-state and observatory interpretation? | Recover exact fingerprints and compare only changed claims against the pinned contracts; revise affected claims before planning a live OCE study. |
+| Source recovery | Do S14's September refinements alter the current execution-state and observatory interpretation? | Recover exact fingerprints and compare only changed claims against the pinned contracts; revise affected claims before planning a live OCE study. |
 | Biological replication | How robust are temporal anticipation and RNA-induced sensitisation across independent preparations? | Obtain direct replication studies and full protocols/raw-data availability; separate negative results from commentary or protocol mismatch. This determines whether replication should precede bridge experiments. |
 | Institutional transport | Which findings survive full-text appraisal and complete turnover? | Read full classic studies and extract allocation, attrition, task dependence and turnover design; do not use abstract-level claims for effect-size planning. |
 | Runtime correction | Where can obsolete influence remain after a documented withdrawal? | In an authorised isolated harness, inventory queues, plans, caches, retries, retrieval and descendant artefacts; then stage E7. The present commission does not perform this work. |

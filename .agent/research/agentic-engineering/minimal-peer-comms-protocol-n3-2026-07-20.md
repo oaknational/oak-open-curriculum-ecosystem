@@ -2,13 +2,13 @@
 
 This is a preserved design example from the former web-app-deconstruction
 research workspace, not an active protocol for this repository. It shows how a
-three-agent sibling estate reduced OCE's collaboration doctrine to one
+three-agent Practice repo reduced OCE's collaboration doctrine to one
 append-only channel and an explicit scale boundary. The accompanying channel
 log and session state were intentionally not retained.
 
 The example was a deliberately small adaptation of the
 [OCE agent-collaboration practice](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/bd878a3a550c8e5e5d21163a6d0962cebdaf43fa/.agent/directives/agent-collaboration.md)
-and the Resonance rapid-comms (ARC) channel shape, scoped to **at most three
+and the rapid-comms (ARC) channel shape of another Practice repo, scoped to **at most three
 concurrent agents**. One channel file plus this protocol is the whole system.
 If the team ever grows past three, graduate to OCE's fuller protocol (structured
 claims registry, decision threads, escalations, coordinator role) rather than
@@ -111,5 +111,5 @@ this file.
 Adapted 2026-07-20 from OCE
 [`use-agent-comms-log`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/bd878a3a550c8e5e5d21163a6d0962cebdaf43fa/.agent/rules/use-agent-comms-log.md),
 [`agent-collaboration`](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/bd878a3a550c8e5e5d21163a6d0962cebdaf43fa/.agent/directives/agent-collaboration.md)
-and the Resonance rapid-comms channel form. Kept minimal on purpose: one file, one
+and the rapid-comms channel form of another Practice repo. Kept minimal on purpose: one file, one
 protocol, tripwires not locks, durable substance conserved elsewhere.

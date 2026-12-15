@@ -76,7 +76,7 @@ outside the mechanism's remit and have no scenarios.
 
 ### 2a. A question the purpose answers
 
-- **Situation.** Two sibling repositories are being brought to the same tooling. The standing
+- **Situation.** Two Practice repos are being brought to the same tooling. The standing
   aim, written in the plan the seat is working from, is that anything useful in one reaches the
   other. The seat finds a tooling family present in one only.
 - **Frame error.** Whether to adopt it is put to the owner as an open question.

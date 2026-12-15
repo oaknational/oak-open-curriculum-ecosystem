@@ -169,17 +169,17 @@ gene transfer between organisms. The Practice was designed from the start
 to travel between repos and evolve through use, not through central
 decree.
 
-### First Round-Trip: new-cv (2026-03-05 to 2026-03-09)
+### First Round-Trip: another Practice repo (2026-03-05 to 2026-03-09)
 
-The Practice's first real test: Jim's personal website and CV repo.
-A single-developer, editorial-voice project — completely different from
-the production SDK ecosystem.
+The Practice's first real test: another Practice repo, a single-developer,
+editorial-voice project — completely different from the production SDK
+ecosystem.
 
 The round-trip proved the Practice could adapt:
 
-- `new-cv` added value traceability to the planning model.
-- `new-cv` introduced the Codex reviewer-sub-agent pattern.
-- `new-cv` added the CHANGELOG as the 6th Core file.
+- That round-trip added value traceability to the planning model.
+- It introduced the Codex reviewer-sub-agent pattern.
+- It added the CHANGELOG as the 6th Core file.
 - The Practice returned to OOCE enriched, not diluted.
 
 ### Formal Governance: Rules, Principles, and Specialists (2026-03-06 to 2026-03-07)
@@ -285,7 +285,7 @@ evolution session:
 | Files | Date | Trigger |
 |-------|------|---------|
 | 5 | 2026-02-26 | Origin: trinity + two entry points |
-| 6 | 2026-03-06 | new-cv: CHANGELOG for exchange provenance |
+| 6 | 2026-03-06 | another Practice repo: CHANGELOG for exchange provenance |
 | 7 | 2026-03-23 | algo-experiments: provenance.yml extracted from frontmatter |
 | 8 | 2026-04-03 | oak: practice-verification.md split from bootstrap |
 
@@ -297,7 +297,7 @@ Repos that have hosted the Practice Core, in order of first contact:
 |------|--------------|-----------|
 | cloudinary-icon-ingest-poc | 2026-02-26 | Short-lived POC (co-origin) |
 | oak-open-curriculum-ecosystem | 2026-02-26 | Production SDK ecosystem (co-origin, primary development) |
-| new-cv | 2026-03-05 | Personal website/CV (first round-trip) |
+| another Practice repo | 2026-03-05 | First round-trip |
 | castr | 2026-03-09 | IR schema transformation (mature integration) |
 | pine-scripts | 2026-03-17 | Trading strategy research (Python, Pine Script) |
 | algo-experiments | 2026-03-19 | Trading research platform (Python, rapid evolution) |
