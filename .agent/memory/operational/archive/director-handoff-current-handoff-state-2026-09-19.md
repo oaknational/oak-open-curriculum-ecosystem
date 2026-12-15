@@ -21,8 +21,8 @@ Moved from `.agent/memory/operational/director-handoff.md` §CURRENT HANDOFF STA
 > snapshot records what LANDED and who holds which LANE.
 >
 > **Seats.** No Director is seated. Dynamo turns
-> Temper (`2a4c8a`, the owner-approved Oak integration lane) closed out at 20:36Z with the lane
-> complete — Oak `main` `d9138c8b9` (1.185.0) an ancestor of the default branch, #160–#168 landed — and
+> Temper (`2a4c8a`) closed out at 20:36Z with the lane
+> complete (#160–#168 landed) and
 > handed its remaining responsibilities to the curator (five items, absorbed; recorded in the
 > estate-coordination record and the continuity record's owner decisions).
 >

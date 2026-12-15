@@ -47,8 +47,8 @@ entry of the same hour. Next safe steps, in order:
 5. Fold the coordination branch (DUE); wrap.
 
 STATE, 2026-10-03T07:1xZ (Crucible binds Slag, 7b999c, the Director, at the owner's compaction-and-
-stop word): the order below is superseded by the delivery node `practice-parity-for-extraction`
-(ratified 2026-10-02). Live now: steps 1, 2 (the opening carries) and 5
+stop word): the order below is superseded by a delivery node ratified 2026-10-02. Live now: steps 1,
+2 (the opening carries) and 5
 landed on the default branch (#341, #343, #345, #346 with ADR-232 and the Core heading gate, #347, the
 records); step 3, the ledger, at its door as #344 (`docs/parity-measure` at `SHA:35db66466`, twelve
 behind the default branch, which merges into it first); step 4 waits on the owner's word on row O10 (the node's
@@ -62,12 +62,12 @@ J2 lane worktree's 23 staged, uncommitted files (ledger row C27, owner row O4) d
 ledger, never discarded. The live detail is
 `director-handoff.md` §STATE of this hour.
 
-STATE, 2026-10-02T17:2xZ (Crucible binds Slag, 7b999c): the order below stands inside the delivery
-node `practice-work-finish` (`.agent/plans/delivery/`), which is
+STATE, 2026-10-02T17:2xZ (Crucible binds Slag, 7b999c): the order below stands inside a delivery
+node under `.agent/plans/delivery/`, which is
 the finish of the Practice work under the owner's rulings of 17:0xZ and 17:1xZ (`director-handoff.md`
 §STATE 17:2xZ, verbatim). Here, one pull request at a time: the four remaining slices (u by merge
 from the default branch, q, s with their cure scripts first, then y), the product node authored between
-doors, the port's sizing run, the fold at the rollover, the product lane's first pull request, the
+doors, the J2 sizing run, the fold at the rollover, the product lane's first pull request, the
 census. The security lane is deleted from the queue until it carries criteria, size and value; the
 ten owner-decision items below are retired by the triage taxonomy in the next records commit.
 
@@ -75,8 +75,8 @@ STATE, 2026-10-02T15:1xZ (Crucible binds Slag, 7b999c, the Director seat re-take
 11:1xZ below stands inside the finish defined in `director-handoff.md` §STATE 15:1xZ. Here, one pull
 request at a time in the fix slot: #333 (Efreet lifts Scorch, the ceremony running), then nb, r, v,
 w, u, q, s (u takes the default branch by merge, never rebase; r, q, s take their second-commit
-scripts first), then y, then the J2 port as one pull request that runs
-here or its removal by the owner's decision; #332 folds at the rollover. Then the first product lane
+scripts first), then y, then the J2 docs validators as one pull request that runs
+here, or their removal by the owner's decision; #332 folds at the rollover. Then the first product lane
 (Goal 2 item 2 of the block). The security, test-shape and GitHub-port seam lanes and the no-IO
 census are routed by the Director as slots free; none opens while a pull request of its seat is
 pending.
@@ -90,26 +90,26 @@ successor `coordination/2026-10-02-9fd05e` (draft #332) carries PDR-143 and the 
 Foundations sentence as prose-class intake for its own fold; (b) no seat opens a Capability
 Foundations rename lane here: the owner, 2026-10-02 about 10:4xZ, verbatim, "I am not sure when yet,
 but I will have an external agent create an OCE PR detailing the Capability Foundation concept that
-replaces, or perhaps displaces, the Useful Atoms concept" (the concept this estate names Reliable
-Atoms); that pull request is team intake when it arrives (checked out, gated, evaluated, worked as
+replaces, or perhaps displaces, the Useful Atoms concept" (named Reliable
+Atoms here); that pull request is team intake when it arrives (checked out, gated, evaluated, worked as
 normal; it counts toward the limit), and the residue of the old name in the architecture docs, plans
-and research is read against it then; (c) the security lane (line 4); (d) the `retire` port into
-this estate (line 4), with two settlement cures; (e) the push-tests lane (line 4): the guard cases
+and research is read against it then; (c) the security lane (line 4); (d) the merge-bot's `retire` action
+(line 4), with two settlement cures; (e) the push-tests lane (line 4): the guard cases
 where the HEAD read or the sleep moves the instant the clock returns, two collaborators coupled
 through one mutable value, re-expressed with the instants as inputs to a pure guard seam; and the
-mint test's branching, counting fake, removed with the test per this estate's 2026-09-29 decision;
-(f) the J2 port's cures (line 2). Each goes to an implementer seat as its slot frees; the Director
+mint test's branching, counting fake, removed with the test per the 2026-09-29 decision;
+(f) the J2 validators' cures (line 2). Each goes to an implementer seat as its slot frees; the Director
 routes and does not execute.
 
 ### PICKUP, 2026-10-01 13:2xZ — the implementer seat at n=2 (supersedes the blocks below where they differ)
 
-Crucible binds Slag's order, from the owner's word in §Current State, in landing order (this estate's
-own fold is not a line here: its state lives in its pull request). The live coordination branch is
+Crucible binds Slag's order, from the owner's word in §Current State, in landing order (the coordination
+branch's own fold is not a line here: its state lives in its pull request). The live coordination branch is
 `coordination/2026-10-02-9fd05e`, cut from `SHA:9fd05ecf7` (the 2026-10-01 and 2026-10-02-73668b
 branches folded as #318 and #327):
 
 1. arc-metrics landed: pull request #320 merged into the default branch as `SHA:d6349ccb4` on 2026-10-01 at
-   16:47Z; its branch, worktree and two claims are closed. It carried the port, three files left
+   16:47Z; its branch, worktree and two claims are closed. It carried the tool, three files left
    uncommitted on the lane, and the cures of a code review made before its ready-mark: the line
    reader dropped every entry holding a Unicode line or paragraph separator (`node:readline` splits on
    both), a named directory that does not exist reported no sessions, and nothing said that sub-agent
@@ -125,55 +125,55 @@ branches folded as #318 and #327):
      two neighbouring topics.
    - `codex-exec/cli.ts` reads its event lines through `node:readline` too: the same
      splitting on a second reader, which is when `split-lines.ts` moves to `core/`.
-2. The J2 docs-validators port, from `oce-wt-j2-docs-validators` (claim 4b82394b). Premise
+2. The J2 docs validators, from `oce-wt-j2-docs-validators` (claim 4b82394b). Premise
    recomputed first-hand on 2026-10-01: `cited-paths`, `cited-scripts` and `lineage-names` are
    absent here. The work is uncommitted (two modified files and three new directories, about 2,650
    lines). A code review of it on 2026-10-01 (read-only; its report is quoted in the pull request
-   when one opens) returned NOT READY: the port's bytes are unadapted beyond the scope's name, and
-   it does not run here. It goes in the Director's order, recorded in the pickup blocks below
+   when one opens) returned NOT READY: it does not run here. It goes in the Director's order,
+   recorded in the pickup blocks below
    (cited-paths with the describer and lineage-names; cited-scripts; the compare cure), one pull
    request each, and each needs this work first:
    - The three entry files do not load (verified first-hand): they import `collectTrackedPaths`,
-     `collectIgnoredPaths`, `describeUnreadable` and `listTrackedFiles`, and this estate's core exports
+     `collectIgnoredPaths`, `describeUnreadable` and `listTrackedFiles`, and the core here exports
      the Result-returning `listTrackedPathSet`, `listIgnoredPaths` and `listTrackedFiles` in
-     `core/repository-paths.ts` (the port imports the last from `core/tracked-file-scan.ts`, which
+     `core/repository-paths.ts` (the lane imports the last from `core/tracked-file-scan.ts`, which
      does not export it here) and no `describeUnreadable` in `core/tracked-file-scan.ts`. `listIgnoredPaths` has its own contract (a
-     directory carries a trailing `/`), so this is adaptation. The 151 ported tests pass because none
+     directory carries a trailing `/`), so the callers adapt to it. The 151 tests pass because none
      runs an entry file.
    - `.agent/hooks/policy.json` has no `lineage-name` block (verified first-hand), so that validator
-     would refuse every run. The Director's ruling stands: this estate's needles are hook-policy data,
+     would refuse every run. The Director's ruling stands: the needles are hook-policy data,
      listed for the owner in the pull request's body. The block also arms the write hook.
    - The scan scope is unfitted (the reviewer's run, not repeated by this seat): composed
-     with this estate's git readers over the lane tree, `cited-scripts` reports 346 findings in 2,630
+     with the git readers here over the lane tree, `cited-scripts` reports 346 findings in 2,630
      files (217 under `.agent/plans-backlog-2026-07`) and `cited-paths` 25. Fit the scope to this
-     estate and cure or exempt what remains before either leg joins `docs-validators:check`.
-   - Statements false here: the pnpm version the built-ins were probed on (this estate pins 11.20.0)
-     and a header that cites a smoke not ported.
+     repository and cure or exempt what remains before either leg joins `docs-validators:check`.
+   - Statements false here: the pnpm version the built-ins were probed on (the repository pins 11.20.0)
+     and a header that cites a smoke absent here.
    - Wiring: three scripts in `agent-tools/package.json`, three legs in the root
-     `docs-validators:check`, three `knip.config.ts` entries; Prettier fails one ported test file.
+     `docs-validators:check`, three `knip.config.ts` entries; Prettier fails one test file.
    - The two modified `markdown-links` files keep the validator green; they can land with the first
      of the three.
-   - Logic defects the review reproduced through the port's helpers, a lane after the ports: quoted
+   - Logic defects the review reproduced through the validators' helpers, a lane after the three: quoted
      and negated `--filter` values give a false
      `unknown-workspace`; a second `--filter` and a `...` suffix hide a missing workspace; a heredoc
      body is read as a command; `/bin/bash -c`, `env … bash -c` and `eval` are not read; a `~~~` line
      inside a backtick fence turns later prose into citations; `pnpm cache`, `runtime` and `t` are
      flagged on pnpm 11.20; a cited path keeps its `:12-20` line suffix.
 3. Routed from the code review, one lane: Turbo's `globalDependencies` glob `**/.env.*local` walks
-   into a lane's `.env.local` under `.claude/worktrees/` (this estate's `turbo.json` carries the
+   into a lane's `.env.local` under `.claude/worktrees/` (`turbo.json` carries the
    glob); anchor it by depth, prove it with the dry run, and re-true the coverage sentence in
    `worktree-residency`.
-4. The merge-bot converges in two steps, read first-hand on 2026-10-01. This estate holds the push
+4. The merge-bot is completed in two steps, read first-hand on 2026-10-01. The push stands
    as
    #310 and its predecessor left it (one token on GitHub's backoff, one settled commit, the default
    branch read from origin, `core/git-remote-url.ts`); it lacks the `retire` action, the `--branch`
    check the two commands share (`branch-arg.ts`) and a bounded copy of the push's output for the
-   refusal check (this estate's push holds the whole transcript, the gate's output included).
-   - Review found defects of the design this estate's push still has: a retry pushes the settled
+   refusal check (the push here holds the whole transcript, the gate's output included).
+   - Review found defects of the design the push here still has: a retry pushes the settled
      commit after HEAD has moved, while the pre-push hook validates the new checkout; nothing bounds
      an attempt by the token's own expiry (R5); with no `--branch`, the branch and the commit are
      read apart and can come from two checkouts; an origin read over plain http is trusted. The
-     proofs this estate's rework dropped (the token file's mode, the directory prefix, the prompt
+     proofs #310's rework dropped (the token file's mode, the directory prefix, the prompt
      setting, two git flags, the cleared arms computed from the product's own table) pin decision
      values, which `testing-strategy.md` §Philosophy and §Rules forbid; the rework was right to drop
      them (the test review of step two).
@@ -192,16 +192,16 @@ branches folded as #318 and #327):
      branch here is deleted by hand after the same ancestry proofs (a REST delete of the ref as
      the bot, then `git branch -d`). Not the whole directory: this seat wrote that earlier in this
      line and it was wrong.
-   - Owed here, small, to arrive with the `retire` port: two source comments (`push-attempts.ts` at
+   - Owed here, small, to arrive with the `retire` action: two source comments (`push-attempts.ts` at
      `REFUSAL_TRANSCRIPT_BOUND`, and the header of `transferAndReport` in `push-cli.ts`) say the
      push's output "streams to stderr as it arrives", and the file-backed executor replays it when
      git ends (`git-executor.ts`); `core/git-remote-url.ts` describes its scheme pattern as
      "`https://` or `ssh://`" though it reads plain http too, and its unit test has no row for the
      http form.
-   - The next lane here for this seat, not yet cut: the `retire` port. Its dependency closure: the
+   - The next lane here for this seat, not yet cut: the `retire` action. Its dependency closure: the
      `retire-*.ts` files (source and tests), `github-fetch.ts` with `mint-for-config.ts` importing
-     `realFetch` from it, `githubHeaders` exported from `mint-installation-token.ts` (this estate's
-     user-agent string stays its own), `test-helpers/retire-cli-double.ts`, the `branch-retire` row
+     `realFetch` from it, `githubHeaders` exported from `mint-installation-token.ts`,
+     `test-helpers/retire-cli-double.ts`, the `branch-retire` row
      of `token-scopes.ts` with `permissionLevelsFor`, the `retire` wiring and `GitActionInput` in
      `cli.ts`, `branch-arg.ts` with a header that names both commands,
      eight smoke files (`merge-bot-retire*.ts`, which import `hermetic-git-env`), and the
@@ -226,7 +226,7 @@ branches folded as #318 and #327):
      branch name in the `pushed:` line and the `--json` outcome is written as git names it. Not closable in the push: the pre-push hook validates the files on disk, so a dirty
      tree or a HEAD that moves during the gate still passes it (cure is hook-side: the ref line's
      commit against HEAD, and a clean tree).
-   - **Found at the 20:5xZ boundary: #322 brought back two things this estate had deleted on
+   - **Found at the 20:5xZ boundary: #322 brought back two things deleted on
      purpose.** Commit `SHA:2432ac462` (2026-09-29, #310's rework, reviewed by test-expert,
      code-expert, assumptions-expert and security-expert) says so in its message: the pins of
      configuration deleted, "The 4096-byte transcript bound is gone: the transcript is
@@ -235,9 +235,9 @@ branches folded as #318 and #327):
      restored the bound (`REFUSAL_TRANSCRIPT_BOUND` and `keptForRefusal` in `push-attempts.ts`,
      with their cases in `push-attempts.unit.test.ts`) and added
      `push-cli-mint.integration.test.ts`, whose fetch fake routes the two mint endpoints and
-     whose key pair is generated at load. This seat ported the bytes and never read this estate's
+     whose key pair is generated at load. This seat never read the repository's
      history for what it had removed; the three reviews before #322 opened were not given that
-     history either. This seat's verdict, for the lane in the next bullet: this estate's
+     history either. This seat's verdict, for the lane in the next bullet: the
      2026-09-29 decision stands (the bound changes memory
      and never behaviour; the mint is a port, and its production composition is a smoke's to
      prove, which no smoke does today).
@@ -466,13 +466,13 @@ contract, its §Recount run at 14:58Z and matching.
   from the lane worktree (`skill-evals run --skill <dir> --host-skill <name> --also ... --judge-model
   sonnet --max-cost-usd N`, detached, one comms event at its end).
 - **N1'S FIRST SLICE LANDED: PR 291 MERGED, 2026-09-28 20:1xZ to 23:43Z (Myrtle turns
-  Canopy, bf4957).** Merged by the bot as 7e4cf9b81 on the default branch: 4f49ff86e (the port), 7de672b25 (a
+  Canopy, bf4957).** Merged by the bot as 7e4cf9b81 on the default branch: 4f49ff86e (the rule-declarations generator), 7de672b25 (a
   pure sync), e2966c661 (settlement one: POSIX joins for the Windows leg, which had failed 31
   tests against POSIX-keyed fakes; three Sonar findings cured at source; the parser's pipe case),
   adecc4bcf (settlement two: the posted code-expert leg's six findings, the security pass's two
   observations, the sweep's read-back with its test), 146f14ab3 (a pure sync after #290),
-  4b42a2432 (the one late-cure push, PDR-140 clause 4: Codex's four P1 findings on the ported
-  tests, cured under this estate's test rules with the test-expert's nine mutation proofs; the
+  4b42a2432 (the one late-cure push, PDR-140 clause 4: Codex's four P1 findings on the
+  tests, cured under the test rules with the test-expert's nine mutation proofs; the
   stranded TSDoc). Legs: Codex on each tip; Copilot declared
   unavailable by the Director at 20:4xZ (a lift at 21:02Z withdrawn at 21:04Z, an
   error review on #290), so a code-expert review of the diff at e2966c661 was posted as the leg
@@ -483,7 +483,7 @@ contract, its §Recount run at 14:58Z and matching.
   leg under test; a copy would drift). Codex's P2 (CRLF at the sweep's read seam):
   Rejected, the estate pins LF. Remote branch deleted and read back 0 refs; worktree and local
   branch removed; the claim closed. Next: N1's second slice (the sub-agent leg; the plan is
-  written: a 24-file port of the `subagent-declarations` module replacing the reviewer-adapter
+  written: a 24-file `subagent-declarations` module replacing the reviewer-adapter
   parity leg, 26 declarations minted by hand, nine reconciliations, four verdicts for the Director
   first), J2, the partials in census order.
 - **THE FOLD'S ROUND TWO; THE RULING PR'S TWO SETTLEMENTS, 2026-09-29 00:4xZ to 01:1xZ (Myrtle turns
@@ -504,7 +504,7 @@ contract, its §Recount run at 14:58Z and matching.
   census row; Copilot's: a local remainder is Not taken by the owner's ratification of the clause).
   Budget spent; five threads signed and resolved; a pure sync onto 76974c3cc before the door. The
   Director's ruling (01:2xZ, verified first-hand: 285 and 286 are the citation-naming docs, no
-  validator in this estate's chain): the validator is this seat's after 296's door, ahead of N1's
+  validator in the chain): the validator is this seat's after 296's door, ahead of N1's
   second slice, one pull request of J1's kind (the validator module, its ratchet census file, the
   package script, the chain entry, the tests), recorded under todo 8 and not as a new J row; the
   count reads 28 (the census's Recounts entry of 01:2xZ). Incident: stopping this seat's own
@@ -521,8 +521,8 @@ contract, its §Recount run at 14:58Z and matching.
   validator is PR 301 at e437782d1 (feat/exchange-todo8-core-adr-citations, synced onto ec5db1d5d;
   opened 02:33Z on the slot #300 freed, Siren's line): validate-core-adr-citations in
   docs-validators:check after validate-no-machine-local-paths, strict on a Core reading zero
-  citations (155 files); the helpers, the unit test and the smoke Taken by bytes, the entry file
-  Written in this estate's words (readCore lists through core/repository-paths and refuses on every
+  citations (155 files); the helpers, the unit test and the smoke, the entry file
+  (readCore lists through core/repository-paths and refuses on every
   branch); the script, chain and knip entries; the rule's §Enforcement names the two gates; the
   build-system note and the reference-direction helpers' TSDoc. Code-expert plan and diff reads
   PROCEED; both legs requested 02:33Z; budget 2. Next: 301's door at its legs (door-301.sh); N1's
@@ -532,7 +532,7 @@ contract, its §Recount run at 14:58Z and matching.
   the synced tip 5bcd728b6 with both vendor legs bound across the pure sync (Codex clean on
   e437782d1, 9778d2615 and 09632e48e; Copilot approval-recommended on 09632e48e), zero open threads:
   validate-core-adr-citations gates docs-validators:check after validate-no-machine-local-paths,
-  strict from the start on a Core reading zero citations (155 files). Commits: 5c649df87 (the port:
+  strict from the start on a Core reading zero citations (155 files). Commits: 5c649df87 (the validator:
   helpers, unit test and smoke; the entry
   file listing through core/repository-paths; the script, chain and knip entries; the rule's
   §Enforcement; the build-system note and the reference-direction helpers' TSDoc), 9778d2615
@@ -604,7 +604,7 @@ contract, its §Recount run at 14:58Z and matching.
   6d; the homing rule's item 3): a heading and one pointer line, the facts homed in AGENT.md §Rules,
   the artefact inventory and extending.md; declined by contract, the worktree and branch removed
   (the napkin's entry of 05:4xZ). The Director's rulings of 05:5xZ on two questions routed with the
-  report: J2's lineage-names ports with this estate's needles as hook-policy data, listed for the
+  report: J2's lineage-names lands with the needles as hook-policy data, listed for the
   owner in the PR body, riding the cited-paths PR; J16 takes the Gemini sub-agent surface as its
   unit (ADR-125's fired trigger: declare Gemini on the reviewer roles after a vendor-shape
   verification, render .gemini/agents/, retire the review-*.toml adapters, amend ADR-125, the
@@ -642,8 +642,8 @@ contract, its §Recount run at 14:58Z and matching.
   block is the owner's (the variable's repository access); the rerun of the failed jobs, or one
   pure sync after #311 moved the base, then the door, are scripted behind a probe on both
   listings (turbo-land.sh). J2's
-  mechanical port (23 files: cited-paths, cited-scripts, lineage-names, the markdown-links compare
-  cure; the package scope and fixtures renamed) sits UNCOMMITTED in oce-wt-j2-docs-validators by
+  work (23 files: cited-paths, cited-scripts, lineage-names, the markdown-links compare
+  cure) sits UNCOMMITTED in oce-wt-j2-docs-validators by
   the owner's WIP word, backed up as a patch beside the handoff. Four napkin entries:
   the door closed the heartbeat's anchor claim and the loop failed silently for sixteen minutes; a
   settlement script derived without the leg re-requests; files left staged on a shared primary rode
@@ -654,12 +654,12 @@ contract, its §Recount run at 14:58Z and matching.
   this session: every responsibility handed to the Director by a PDR-063 record, 312's door first.
 - **N1 SLICE 1 IN FLIGHT: THE RULE-DECLARATIONS GENERATOR, PR 291, 2026-09-28 19:5xZ to 20:1xZ
   (Myrtle turns Canopy, bf4957).** J1, the triage's N1, first of three slices: the
-  `rule-declarations` module under this estate's names, the frontmatter on 130 rules minted by the
+  `rule-declarations` module, the frontmatter on 130 rules minted by the
   sweep (11 reconciliations, in the body), the portability validator's projection leg rendering the
   index and the three adapter sets, four hand-kept legs and the `tests/rules` index suite gone.
   Commit 4f49ff86e (pure sync 7de672b25 on top, behind 5) on `feat/rule-declarations-generator` from
-  the default branch at c5dbce46e, both legs requested. This estate's own: the reader's block sequence and quote
-  strip, the comma-list split (`comma-list.ts`, this estate's line cap), the index prose, the sweep
+  the default branch at c5dbce46e, both legs requested. It carries the reader's block sequence and quote
+  strip, the comma-list split (`comma-list.ts`, within the line cap), the index prose, the sweep
   entry's git seam and flag scanner; `SUBAGENT_SUBJECT` waits for slice 2. Reviewed before the
   commit: code-expert (pre and post), test-expert, docs-adr-expert, onboarding-expert,
   config-expert, architecture-expert-fred. **Routed from the architecture review, queued:**

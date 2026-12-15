@@ -16,7 +16,7 @@ endpoints + 5 schemas).
 
 ## Where the current state is
 
-PAUSED 2026-09-06 by the fork ruling: no Oak-surface access from this line. The process the
+PAUSED 2026-09-06. The process the
 thread set out to establish is a permanent runbook, `docs/engineering/upstream-api-alignment-runbook.md`,
 registered in the Runbook Index; the plans are the sequencing authority for anything that
 reactivates: `.agent/plans/delivery/upstream-update-lane-completion.plan.md` (the lane's resume
@@ -46,8 +46,8 @@ the restricted-exclusion switch in the bucket 1 plan; the direction paper's hand
 - Bulk ingest and search (2026-07-27, Swallow guards Tailwind): the reasonable-minimum bridge
   determined on MCP-153; PRs #584, #588, #589 merged; the index promoted (v2026-07-27-132106).
 - The upstream update lane (2026-08-03/04, Birch holds Seedling then Galaxy weaves Latitude):
-  ADR-222 landed at `SHA:612e60fe0`; MCP-462 delivered as draft PR #735 (its merge is not
-  recorded in this line's history); #754 merged; responsibility passed whole to the Director.
+  ADR-222 landed at `SHA:612e60fe0`; MCP-462 delivered as draft PR #735; #754 merged; responsibility
+  passed whole to the Director.
 - Lesson retrieval (2026-08-12): the gap analysis landed; the owner ratified bucket 1 only;
   slice 1 shipped as PR #871 and the seat closed, the lane carded to the Director (claim
   `2d76cc84`; the MCP-590 resume map was §COMPACTION FREEZE 10 of the director-handoff record,

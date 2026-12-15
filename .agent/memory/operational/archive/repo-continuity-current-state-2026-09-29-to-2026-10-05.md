@@ -3,14 +3,14 @@
 Moved from `.agent/memory/operational/repo-continuity.md` §Current State on
 2026-10-14 by the third dedicated consolidation (Flint guards Vapor, 9b835d, on lane
 docs/consolidation-3): the finished state entries from the Director lane's close to the code
-landing's merge (`practice-alignment-by-class` at its finish), every one landed, merged or handed
+landing's merge, every one landed, merged or handed
 on; the forward-asks they still named are compacted in the live file's §Next Safe Steps state of
 2026-10-14. The body below comes from lines 68 to 292 of the file as committed at that lane's tip
 before the move, cut whole before the live file was written.
 
-- **2026-10-05T16:4xZ: the code landing merged; `practice-alignment-by-class` at its finish**
+- **2026-10-05T16:4xZ: the code landing merged**
   (Sycamore holds Spore, 18d874). #354 merged here at `SHA:ef42bd11f` after four settlement pushes
-  (the last under the one PDR-140 rebudget). The four parity lanes retired under the bot. The
+  (the last under the one PDR-140 rebudget). The four lanes retired under the bot. The
   strategic node's §Delivery carries the finish line; the three nodes are archived. Named for
   ordinary work: the fail-closed flag on the family manifest's filtered aliases with a validator
   case.
@@ -29,41 +29,40 @@ before the move, cut whole before the live file was written.
   live state is the Director handoff's §STATE 2026-10-05 00:3xZ; the next safe step is the
   merge of #353 when a review binds its tip, then the code landing (Crucible binds Slag, 7b999c).
 - **2026-10-04T19:0xZ: the Practice's canonical definition landed on the default branch (#351,
-  `SHA:82cb7fba4`); the successor node `practice-alignment-by-class` ratified by four card
+  `SHA:82cb7fba4`); the successor node ratified by four card
   answers and on this coordination branch; the next safe step is its doctrine landing**
   (Crucible binds Slag, 7b999c). The live state is the Director handoff's §STATE 2026-10-04 19:0xZ.
-- **2026-10-04T13:5xZ: `practice-system-review` ratified by the owner (card answer 13:3xZ) in
+- **2026-10-04T13:5xZ: the system review ratified by the owner (card answer 13:3xZ) in
   its reshaped four-hour form; the layer pass read and the draft page written; the coordination
   branches folding; this seat's claims closed (n=1)** (Crucible binds Slag, 7b999c). The live
   state is the Director handoff's §STATE 2026-10-04.
-- **2026-10-03T21:0xZ: the parity frame set aside; the live plan is `practice-system-review`, a
-  sketch for the owner's exploration** (Crucible binds Slag, 7b999c). The owner's word: one system
-  of development, reviewed once, one report; n=1 until a simple model exists. The parity node reads
-  superseded with where it stood; the two-landings node is an unratified sketch. Every open door,
+- **2026-10-03T21:0xZ: the live plan is a system review, a sketch for the owner's exploration**
+  (Crucible binds Slag, 7b999c). The owner's word: one system of development, reviewed once, one
+  report; n=1 until a simple model exists. Every open door,
   the seats' handoff records and the resume order are in the Director handoff's §STATE 21:0xZ.
-- **2026-10-02T20:0xZ: the compaction record; the plan is one node,
-  `practice-parity-for-extraction`** (Crucible binds Slag, 7b999c). The owner's goal restated (the
+- **2026-10-02T20:0xZ: the compaction record** (Crucible binds Slag, 7b999c). The owner's goal
+restated (the
   Practice extracted as one entity; the OCE product work excluded), the evening's rulings (PDRs
   carry decisions; mixed directories are a design fault; heartbeats never pause; feedback triaged by
   risk, cost and value; a spent budget means decide; the two-hour bound), the state of every tree
   and the next session's order are in the Director handoff's §STATE 20:0xZ. Here: 332 merged
-  `SHA:2b25ced1b`, the successor `coordination/2026-10-02-2b25ce` carries the node.
+  `SHA:2b25ced1b`, the successor `coordination/2026-10-02-2b25ce` carries the plan.
 - **2026-10-02T18:4xZ: end states 3 and 4 of the finish node read first-hand; six landings here**
   (Crucible binds Slag, 7b999c). Here #338 (u) `SHA:38342e038`; #339 (q) at its settlement round;
   the inventory and the IO census with their scripts `SHA:8e2b84150`. The census rerun reproduces
-  its table (OCE 719/83). Left: s, 2fb, y here; the rollover folds; the port's sizing. The Director
+  its table (OCE 719/83). Left: s, 2fb, y here; the rollover folds; the J2 sizing. The Director
   handoff's §STATE 18:4xZ carries the counts.
 - **2026-10-02T18:0xZ: five Practice landings here today; the finish node's size row; the board
   against the node's five end states** (Crucible binds Slag, 7b999c). Here #337 (w) `SHA:b6fe01c9d`
   on the default branch; the ten stale owner items retired `SHA:b9ad01a26`; the size row `SHA:d39c606a6`. To
   land here: u, q, s, 2fb, y, one at a time. End state 2: no slice branch on this remote; #332
-  BEHIND for the rollover fold; the J2 port sized after y. End states 3 and 4 not started; end state
+  BEHIND for the rollover fold; J2 sized after y. End states 3 and 4 not started; end state
   5's node exists and validates, its first pull request opens at y's merge. The Director handoff's
   §STATE 18:0xZ carries the counts and the three tool facts of the hour.
 - **2026-10-02T16:4xZ: three Practice pull requests landed here in the hour; the board against the
   definition of done is recomputed** (Crucible binds Slag, 7b999c). Here: #333 `SHA:134c2fb6f`, #334
   `SHA:f45aaeca4` (nb), #335 `SHA:576d8924d` (r) on the default branch; #336 (v) open at its second round; w,
-  u, q, s and y local on their lane branches, the J2 port uncommitted, #332 BEHIND for the rollover
+  u, q, s and y local on their lane branches, the J2 work uncommitted, #332 BEHIND for the rollover
   fold by merge. Goal 1 lines 2 to 6 and Goal 2 lines 4 and 5 not yet started; PDR-143 and the first
   product lane before the owner, unanswered. The §BOARD paragraph of 16:4xZ in `director-handoff.md`
   carries the count.
@@ -83,14 +82,14 @@ before the move, cut whole before the live file was written.
   Foundations pull request as intake on arrival. Each seat's definition of done and the owner's
   cards are in the same block. #333's ceremony runs on Efreet lifts Scorch's verdict at CLEAN.
 
-- **2026-10-02T14:4xZ: the Director seat stopped at the owner's compaction-and-stop word; the retire
-  port is open as #333 and read** (Crucible binds Slag, 7b999c). The owner's word, verbatim: "you
+- **2026-10-02T14:4xZ: the Director seat stopped at the owner's compaction-and-stop word; the `retire`
+  action is open as #333 and read** (Crucible binds Slag, 7b999c). The owner's word, verbatim: "you
   are working on a bounded task, not open ended, we must always understand the goal so that we are
   able to finish". The Director's claims are closed, its processes stopped, and no Director seat
   exists; the routes and receivers are the §STATE block of 14:4xZ in `director-handoff.md`, and each
   implementer's session is the owner interface meanwhile. #333 (Efreet lifts Scorch, claim 006c79ad,
-  the retire port) was read first-hand by the Director at 14:3xZ with no objection and lands at
-  green by its seat; the nb back-port then Hazel's six slices follow it here, one at a time. This
+  the `retire` action) was read first-hand by the Director at 14:3xZ with no objection and lands at
+  green by its seat; nb and then Hazel's six slices follow it here, one at a time. This
   branch (332) carries PDR-143, the Capability Foundations sentence, Hazel's re-trued owner items
   and frictions entries, and folds at the rollover.
 
@@ -109,9 +108,9 @@ before the move, cut whole before the live file was written.
   external agent raise a pull request here detailing the concept: it is team intake when it arrives,
   and no seat opens a rename lane for the Reliable Atoms residue ahead of it (43 markdown files
   under `docs` and `.agent` name the old concept at 10:58Z, this record among them). PDR-143 and the
-  sentence ride `coordination/2026-10-02-9fd05e` as prose-class intake for its fold. This estate
-  owes two settlement pushes (two comment corrections, three test changes, the parser's scheme
-  comment and its http row), routed with the `retire` port in §Next Safe Steps; three further items
+  sentence ride `coordination/2026-10-02-9fd05e` as prose-class intake for its fold. Two
+  settlement pushes are owed (two comment corrections, three test changes, the parser's scheme
+  comment and its http row), routed with the `retire` action in §Next Safe Steps; three further items
   (two-state guard fakes in two test files; the mint test's branching fake) go to the push-tests
   lane. The Director seat is taken at the owner's word of 2026-10-02 (claim 6a4b11b1; the Moment-2
   line on the stream at 10:51Z; the state block in `director-handoff.md`). The owner's limit of the
@@ -145,9 +144,10 @@ before the move, cut whole before the live file was written.
   was checked in minutes and not in the seconds it is compared in.
 
 - **2026-10-01T16:47Z: arc-metrics, #320, landed as `SHA:d6349ccb4`** (Crucible binds Slag, 7b999c).
-  This estate measures an arc from its session transcripts with
+  An arc is measured from its session transcripts with
   `pnpm agent-tools arc-metrics --vendor claude`. A code review before its ready-mark found three
-  defects its bytes carried. No lane of the implementer seat is open here. The J2 port is the one
+  defects its bytes carried. No lane of the implementer seat is open here. The J2 docs-validators
+  lane is the one
   worktree left, `oce-wt-j2-docs-validators`: a code review of its uncommitted work returned NOT
   READY, and §Next Safe Steps line 2 holds what it needs.
 

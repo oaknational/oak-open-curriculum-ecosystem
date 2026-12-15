@@ -1684,8 +1684,8 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
 
 - **Removed: `practice-system-review-2026-10.md` and
   `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`**, under
-  `.agent/reports/agentic-engineering/`. Their framing does not describe this repository, and the
-  work they record has ended. Each statement in them that stays true already had a home before the
+  `.agent/reports/agentic-engineering/`. The work they record has ended. Each statement in them that
+  stays true already had a home before the
   removal: PDR-143 and `practice.md` (the five layers), the `plan` readiness reference (twice the
   guide), `pr-lifecycle` triage (cure the class), `lint-after-edit` (render the comms model before
   a push), `shell-and-tooling-gotchas.md` (the tracked-tree check), the fleet-design rule (the

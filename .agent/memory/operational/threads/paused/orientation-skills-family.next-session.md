@@ -54,7 +54,7 @@ defined by PDR-112.
   host-free skill; AGENT.md §Orientation Requests, CONTRIBUTING and the lenses wired to it; the
   onboarding-expert persona walk passed for all three personas (new to agentic AI; experienced,
   new to this repo; experienced, hunting a detail). The journal's commit `5b3453d41` does not
-  resolve in this fork's history; the surfaces themselves are in the tree.
+  resolve in this repository's history; the surfaces themselves are in the tree.
 - Lens unification (Zenith lifts Firmament, 2026-06-23): WS0–WS6 of the unification plan; one
   lens `/oak-explain` replaced `onboard-me` and `explain-repo` by clean break (owner: no
   compatibility layers; lens name chosen by the owner; unique repo facts moved to README

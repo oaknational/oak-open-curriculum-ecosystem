@@ -120,8 +120,8 @@ token stance in the tango node's admission rules.
   rows 2 to 5 below.
 - Critical analysis, the tango node and the demo-day lanes (2026-08-17 to 09-05): #907
   `SHA:c59c1c47c`, #909 `SHA:f2bde54bb` (T1a-i), #908 `SHA:a8aa13da1` (the tango node, DDR-012;
-  2026-09-02), #915 (fold) `SHA:777e9131c`; the Oak-line #910 landed on this line as #41
-  `SHA:8b2b5ee03` (the MCP-613 records-truth pass) and #912 as #40 `SHA:d189b7d58` (the visual
+  2026-09-02), #915 (fold) `SHA:777e9131c`; #41
+  `SHA:8b2b5ee03` (the MCP-613 records-truth pass) and #40 `SHA:d189b7d58` (the visual
   feedback round). The scrap branches are deleted. Claim `645b9e0b` closed 2026-09-02.
 
 ## Open items the journal named, with no other home
@@ -222,7 +222,7 @@ token stance in the tango node's admission rules.
   rendered read (2026-08-18); a known limit for the accessibility practice's rendered-proof
   step.
 - **W0.1 census artefacts conserved (2026-09-10, the Director's safety sweep; commit 0e59bafa9,
-  the August draft that was PR #918 on the upstream line, never merged):** the
+  the August draft that was PR #918, never merged):** the
   cycle plan v2 and the hand-authored types scaffold from the 2026-08-09 sitting live as dated
   historical artefacts at `.agent/reports/design/w01-census-cycle-plan-v2-2026-08-19.md` and
   `.agent/reports/design/w01-census-types-scaffold-2026-08-19.md`; nothing there is sanctioned

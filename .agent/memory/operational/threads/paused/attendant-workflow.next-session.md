@@ -55,7 +55,7 @@ thread record existed.
   carry on with questions 4 and 5"); the feasibility check is one trial.
 - Branch: none held. A new session works in a lane worktree on a branch cut from the
   default branch, and pushes by the route its checkout's identity configuration names
-  (re-trued 2026-11-28; the line named the fork's old default branch).
+  (re-trued 2026-11-28).
 - Team expectation: solo cloud seat, the owner as design partner.
 - Acceptance bar for the next session: the step's delivery node, brought to the owner, saying
   what the mechanism has to do, how it will be tested against the scenarios before anything is

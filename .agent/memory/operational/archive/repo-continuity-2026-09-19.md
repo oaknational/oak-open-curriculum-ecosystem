@@ -268,7 +268,7 @@ successor folded as #155".
 
 1. the consolidation — IN PROGRESS on `coordination/2026-09-19-65a929`, cut from #155's merge
    (`SHA:65a929d9a`, 2026-09-19 11:30Z). #153 folded on 2026-09-17 (`SHA:b5b0e70cd`) at the
-   owner's word, which opened Dynamo turns Temper's Oak integration slot; its successor carried
+   owner's word, which opened Dynamo turns Temper's slot; its successor carried
    the fold's records and folded as #155 a day past its DUE, when the owner's answer arrived.
    The directive pass over the twelve register entries runs in a fresh context on this
    branch (the owner's word, 2026-09-19, after the meter read 51 % of the 1M

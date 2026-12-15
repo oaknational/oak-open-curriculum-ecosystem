@@ -17,14 +17,14 @@ merge_class: index-narrative-tables
 
 ## Where the current state is
 
-PAUSED 2026-09-06 by the fork ruling: no Oak-surface access from this line. The drive's board
+PAUSED 2026-09-06. The drive's board
 (`MCP App: First Major Release`, target 2026-09-06), its tickets, the owner's asks and the
-vendor consoles live on Oak's Linear, GitHub, Sentry, Pingdom and Cloudflare, and no seat on
-this line acts on them. The open items the record carried at its last update (2026-08-18: the
+vendor consoles live on Oak's Linear, GitHub, Sentry, Pingdom and Cloudflare. The open items the
+record carried at its last update (2026-08-18: the
 connector-submission witness MCP-178, the uptime-provider spike MCP-614 and its dependants
 MCP-597, MCP-493 and MCP-544, the carousel check MCP-458, the false M6 description, the two
 reviewer billing limits, the plaintext token in a process list, MCP-617's Cloudflare scope) are
-history in the archive; a seat on the Oak line recomputes each from the board, never from here.
+history in the archive; a seat recomputes each from the board, never from here.
 Landed in the drive's window: #878 (MCP-580, the canonical `/healthz`, live), #880, #882
 (`SHA:d5ee6dd2d`, this record's first landing), #883, #902 (`SHA:3002f4476`: the action-class
 split in `bot-identity-on-third-party-systems` and the operator-local tier), #903 (this record's
