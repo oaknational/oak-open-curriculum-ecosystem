@@ -1,3 +1,10 @@
+## [1.211.5](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.211.4...v1.211.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* **reports:** require the classifier's host-name regex ([e8ba6c0](https://github.com/oaknational/oak-open-curriculum-ecosystem/commit/e8ba6c0b9a3b6d5ba9ccffc3b3349fbf3b0279d8))
+
 ## [1.211.4](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.211.3...v1.211.4) (2026-12-14)
 
 ## [1.211.3](https://github.com/oaknational/oak-open-curriculum-ecosystem/compare/v1.211.2...v1.211.3) (2026-12-14)
