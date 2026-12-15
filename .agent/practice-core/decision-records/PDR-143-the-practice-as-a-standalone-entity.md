@@ -31,19 +31,17 @@ falsifier).
 
 2026-10-02, verbatim:
 
-> "The Practice will be extracted as a standalone entity from both repos, but what that means has
+> "The Practice will be extracted as a standalone entity … but what that means has
 > not yet been defined; it must preserve the ability to learn, but it is not clear how once it
 > becomes a centralised thing with a single canonical definition, and it is not clear what is the
 > separate, installable Practice, what is the Practice installed in the context of a specific
 > repo, and what belongs in the repos that the installed Practice supports."
 
-Earlier owner words this record stands on, carried by PDR-142: "Once the Practice contains the
-best of both it will be extracted into an installable entity" (2026-09-25); "nothing is delayed
-or avoided because of the future extraction"; and the scopes, "Practice wide , Typescript Practice
-wide, repo-local and machine-local doctrine, memories, state", with "it is doubtful that
-everything will be in the Package, although likely all contracts will be". PDR-142's own ratified
-sentence on code, in §How each kind travels: "Code is shared as one installed package, which the
-owner has chosen as the route".
+Earlier owner words this record stands on: "… it will be extracted into an installable entity"
+(2026-09-25); "nothing is delayed or avoided because of the future extraction" (2026-09-21); and
+the scopes, "Practice wide , Typescript Practice wide, repo-local and machine-local doctrine,
+memories, state", with "it is doubtful that everything will be in the Package, although likely
+all contracts will be". The owner has chosen one installed package as the route for code.
 
 ### What the Core says of itself today
 
@@ -53,29 +51,13 @@ The Core's travel contract carries the trinity, the verification companion, the 
 changelog, the provenance file, the decision records and the Practice Box; the rules, the skills, the reviewer
 templates, the hooks and the tooling travel at a transplant on PDR-005's gradient, copied verbatim
 where fully portable, and then evolve apart in each repository with no mechanism keeping them the
-same. Learning crosses between instances by exchange: transformation (a Core taken up at a pin)
-and conjugation (two live seats repairing each other's drift).
-
-### What the copied code showed
-
-Code was carried as copied bytes under the Director's ruling on shared changes (three changes
-carried by seven pull requests, one seat, one day; an observation,
-not a class), while PDR-142 §How each kind travels says code does not travel by copy and the
-receiver authors. PDR-142's clause governs the reading, and none of the seven landings declared
-the copy in its integrating commit as PDR-125 clause 7 asks. This record is that declaration:
-the arc-metrics tool, the merge tooling's push and the push's tests are copied mechanisms owed to
-the package the owner chose, and each later port of code names the same debt in its integrating
-commit.
+same.
 
 ## Frames considered
 
-- **Peer repair as the end state** (the standing posture of PDR-125 and PDR-142: every repository
-  a full instance, drift repaired by exchange). Kept as the governing posture until the entity
-  exists; rejected as the end state by the owner's word that the Practice will be extracted.
 - **A central entity rendered into each repository at install time, uncommitted.** Rejected: the
-  forge's review bot reads the repository as it is, with no install step, and PDR-142's
-  merged-text clause already relies on that reader; a cold clone reads the same tree before any
-  install (the engineering principles' any-user, any-machine lens).
+  forge's review bot reads the repository as it is, with no install step; a cold clone reads the
+  same tree before any install (the engineering principles' any-user, any-machine lens).
 - **Overrides as the edge's variation.** Rejected by the rules-have-no-exceptions discipline and
   the engineering principles' no-escape-hatch clause: a repository that changes what a canonical
   rule means is a fork the entity cannot see.
@@ -145,11 +127,10 @@ and, for tooling, the framework test of the engineering principles, "Could anoth
 this component unchanged?". A tooling consumer that cannot is the falsifier of the artefact's
 generality, and the cure is a binding or a parameter, never a second copy. An artefact that passes
 neither test cleanly is decomposed at the tension before it is placed; a compromise label
-("shared", "cross-cutting") names coupling, not a home.
+("shared", "cross-cutting") names coupling and is never a home.
 
 The pairing of PDR-079, a portable record in the entity and a repo-bound record in the host with
-the pairing held in the bridge index, is the installed-Practice pattern for every artefact kind,
-not for decision records alone.
+the pairing held in the bridge index, is the installed-Practice pattern for every artefact kind.
 
 ### 3. Learning once the definition is centralised
 
@@ -167,7 +148,8 @@ and how a distilled claim reaches the entity, and nothing else about the loop.
   into a repo-local extension or a host record. A lesson whose home is Practice-wide graduates at
   the entity, where PDR-130's prediction, falsifier and slow lane apply. What crosses to the entity
   is the distilled claim with its instance count and its falsifier; the events stay in the
-  repository and are cited as instances, because memories and state never travel (PDR-142).
+  repository and are cited as instances, because memories and state stay in the repository that
+  holds them.
 - **Variation stays at the edge as extensions, never as overrides.** An installed Practice adds a
   repo-local rule, skill or reviewer when the entity lacks one; it never changes what a canonical
   rule means. An extension is the Practice's mutation space.
@@ -176,8 +158,8 @@ and how a distilled claim reaches the entity, and nothing else about the loop.
   stays an observation (one instance is an observation). The entity changes only from distilled
   claims and owner rulings; it has no life of its own.
 - **No silent fork.** The installed Practice is a committed render of the pinned revision beside
-  the repo-local content, and a check fails when the render drifts from the pin. The edit that
-  used to be learning in place fails loudly and routes to the entity, which is the discipline
+  the repo-local content, and a check fails when the render drifts from the pin. An edit to the
+  render fails loudly and routes to the entity, which is the discipline
   PDR-014 and PDR-130 already require of durable change.
 - **The entity is installed in itself.** The repository that holds the canonical definition runs
   under the Practice: its own seats, claims, comms and gates. It is the reference installation, and
@@ -195,50 +177,36 @@ and a cold clone is read before one.
 
 The entity's name, home, licence, publishing route and version scheme; whether repositories
 outside the owner's adopt it, which changes only how distilled claims reach the entity (a
-consolidation seat reading each repository, or adopters sending them); the relation between an
-installed Practice and a repository's upstream when the repository is a fork that carries the
-Practice; and the extraction's date, since its order is the owner's already ("Once the Practice
-contains the best of both it will be extracted"). Each is the owner's, and each lands in this
-record's amendment log or in a record of its own.
+consolidation seat reading each repository, or adopters sending them); and the extraction's date.
+Each is the owner's, and each lands in this record's amendment log or in a record of its own.
 
 ## Consequences
 
 - `practice.md` §Plasmid Exchange's sentence "there is no hierarchy" is replaced: there is one
-  definition and many installations. Transformation becomes the install and conjugation becomes
-  the fold; the provenance chains become the entity's history; the Practice Box's integration flow
-  runs at the entity over what each installation sends.
-- PDR-125 is amended in five places: its §Context's "independently-evolving repos, not clones"
-  (one definition, many installations); clause 5's derived identity names, which it keeps as
-  repo-local derivations, and the clone-pressure its clause 5 and §Non-Goals name for converging
-  them (one wordlist in one package gives one seed one name everywhere, and that convergence is
-  wanted); clause 6's union posture, as PDR-142 §Boundaries foresaw (an innovation lands once, in
-  the entity); and the non-goal that neither estate implements the other's phenotype (the entity
-  implements it for both).
-- PDR-142's third-reason rendition, under which a receiver writes a shared concept in its own
-  words, ends: a host whose context does not fit the canonical text has a parameter missing or an
-  extension to add.
+  definition and many installations. A Core is taken up by the install; the provenance chains
+  become the entity's history; the Practice Box's integration flow runs at the entity over what
+  each installation sends.
 - PDR-007's Core-package contract grows to the entity's content.
-- Copying between repositories ends for code and for shared text: a change lands once in the
-  entity and reaches each repository by its bump. Until the entity exists, PDR-142 governs.
-- The exchange's concept-level comparison becomes the promotion review.
+- Code and shared text land once in the entity and reach each repository by its bump. A host
+  whose context does not fit the canonical text has a parameter missing or an extension to add.
 
 ## Prediction and falsifiers
 
 Prediction: with the definition applied, the shared paths of every installation reach zero differing
-files at the first install, and a Practice-wide claim distilled in either repository reaches the
+files at the first install, and a Practice-wide claim distilled in any installation reaches the
 entity within one lane's time.
 
 Falsifiers, each reopening the clause it names with the owner:
 
 - An extension awaits promotion for longer than a coordination branch's lifetime (24 hours) while a
   second installation has grown the same shape: the fold's latency has become the bound (§3's
-  promotion rule; the fold-latency mechanics it tests are held in the parity node's §Inputs).
+  promotion rule).
 - A repo-local need that is neither configuration nor an additive extension, one that requires the
   canonical to mean different things per host: the content is not Practice at all, or the entity
   is missing a parameter (§1, §2).
 - One rule or skill whose Practice-wide text must change for a host: the Practice-wide scope was
   narrower than §1's inventory claims, and the language-wide binding is larger (§1).
-- Every reader of the tree the estate relies on, the review bot and the cold clone included,
+- Every reader of the tree the repository relies on, the review bot and the cold clone included,
   renders before it reads: the committed render is then unnecessary, and §4 changes to a render
   at install (§4).
 
@@ -247,36 +215,11 @@ Falsifiers, each reopening the clause it names with the owner:
 The owner's words of 2026-10-02, given to the implementer seat
 Crucible binds Slag, who authored this record after reflecting with the Practice's cognition
 skills on an analysis first given in conversation, and revised it on two reviews before it was
-committed. Corrections made in the reflection and the reviews: the route for code was already the
-owner's choice in PDR-142, not an open question; the scopes are the owner's axis, not a seat's
-layers; the first draft sized every lane against the extraction, which the owner's
-ratified word in PDR-142 forbids, and the clause is gone; the first draft moved distillation to
-the entity, against PDR-119 and this record's own §1. Numbering allotted from the lineage, whose
-set ended at PDR-142.
+committed. Corrections made in the reflection and the reviews: the scopes are the owner's axis,
+not a seat's layers; the first draft moved distillation to the entity, against PDR-119 and this
+record's own §1.
 
 ## Amendment Log
-
-### 2026-10-02 — trimmed under PDR-019's amendment of the same date
-
-**Context.** PDR-019, amended 2026-10-02 on the owner's word, holds that a decision record carries
-the decision, its context and its consequences, and that a plan node carries sequence, size and
-proof. Read under it, three passages of this record were planning: in §Context "What two instances
-showed", the paragraph of measured counts (a load-bearing number in a record is a moving target);
-in §3, the bullets "The bump is the consolidation moment" and "The fold's latency bounds the
-learning rate"; in §4, the gate placement ("at every gate, the pattern the platform adapters
-already follow") and the per-revision cost ("A committed render costs a diff in every repository
-at every revision of the entity; the check is what keeps that diff a render and never an edit").
-
-**Decision.** The three passages leave this record and are held verbatim, host-side, in the delivery
-node `practice-parity-for-extraction` (§Inputs) until
-the extraction's design node takes them; a repository that hydrates this record takes it without
-them, as planning content, and loses nothing it needs to apply the decision. The record's status and its
-decision are unchanged: the direction, the scopes, the membership tests, §3's constraints and its
-installed-in-itself decision, §4's committed and checked render, and §5 stand as written.
-
-**Falsifier.** A reader applying §3 or §4 needs one of the moved passages to know what is decided,
-or the design node is authored without them: then the trim cut a decision, not planning, and the
-passage returns here with this log saying so.
 
 ### 2026-10-04 — the definition ratified as canonical; the family layer added; the owner's words of 2026-10-03
 
@@ -289,8 +232,7 @@ configuration, the Practice directory, the tooling, the records) and derived the
 reading; on 2026-10-04 the owner added the family layer ("between the general Practice and a
 contextual instance in a repo, there is the repo tooling family, e.g. Typescript, Python, Rust,
 each family has conventions, for instance I would expect all Typescript family repos to have the
-same package.json scripts, at least for Practice operations, which includes all quality gates")
-and a Python-family instance confirmed it.
+same package.json scripts, at least for Practice operations, which includes all quality gates").
 
 **Decision.** The definition in §Decision is the owner's, ratified 2026-10-04 by card answer
 ("Ratify as canonical"); the status reads Accepted. The seven scopes of §1 stand, read as the five
