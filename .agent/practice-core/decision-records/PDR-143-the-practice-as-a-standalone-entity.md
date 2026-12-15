@@ -236,7 +236,7 @@ Falsifiers, each reopening the clause it names with the owner:
 
 - An extension awaits promotion for longer than a coordination branch's lifetime (24 hours) while a
   second installation has grown the same shape: the fold's latency has become the bound (§3's
-  promotion rule; the fold-latency mechanics it tests are held in the parity node's §Inputs).
+  promotion rule; the fold-latency mechanics it tests are among the passages the trim below moves out).
 - A repo-local need that is neither configuration nor an additive extension, one that requires the
   canonical to mean different things per host: the content is not Practice at all, or the entity
   is missing a parameter (§1, §2).
@@ -271,8 +271,7 @@ learning rate"; in §4, the gate placement ("at every gate, the pattern the plat
 already follow") and the per-revision cost ("A committed render costs a diff in every repository
 at every revision of the entity; the check is what keeps that diff a render and never an edit").
 
-**Decision.** The three passages leave this record and are held verbatim, host-side, in the delivery
-node `practice-parity-for-extraction` (§Inputs) until
+**Decision.** The three passages leave this record and are held in git, in this record's text before the trim, until
 the extraction's design node takes them; a repository that hydrates this record takes it without
 them, as planning content, and loses nothing it needs to apply the decision. The record's status and its
 decision are unchanged: the direction, the scopes, the membership tests, §3's constraints and its

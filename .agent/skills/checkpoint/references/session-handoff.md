@@ -330,9 +330,9 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    **Mandatory: curate session comms-log knowledge (the untrack safety
    net).** `.agent/state/` is untracked-by-design (ADR-199 / PDR-094
    Invariant 6): the comms tier — `.agent/state/collaboration/comms/`
-   and the generated `shared-comms-log.md` — lives on disk but is no
-   longer carried in version control, so version history is no longer a
-   backstop for substance an agent forgets to curate. Extracting
+   and the generated `shared-comms-log.md` — lives on disk and is not
+   carried in version control, so version history holds none of the
+   substance an agent forgets to curate. Extracting
    comms-log knowledge at session close is therefore a **non-optional
    step**, not auxiliary. These events carry coordination-context
    substance: owner-direction-captured-inline, inter-agent surprises,

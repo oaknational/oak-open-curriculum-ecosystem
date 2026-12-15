@@ -83,8 +83,7 @@ re-ratification (V0 §0 exposure table). Owner gate OG-1 (§8) carries the
 sign-off packet.
 
 **Warrant.** Recorded state is a cache, never the truth
-(`practice-exchange-knowledge.md` §2 — the decisive rejected alternative:
-the drifted surfaces *had been handoff-updated* and drifted anyway, so
+(`practice-exchange-knowledge.md` §2: the drifted surfaces *had been handoff-updated* and drifted anyway, so
 discipline is demonstrably insufficient and recomputation is the cure; oak's
 own memory-drain finding one layer down). Without a proof field the gate
 adapter has nothing to recompute and the refounded corpus is born exactly as

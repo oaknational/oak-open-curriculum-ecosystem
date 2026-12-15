@@ -1865,3 +1865,14 @@ named; not checked on Fable.
 - **A skill the work wanted and the estate lacks:** a removal brief for a fleet, carrying the
   owner's words, how each passage is read for what it is about, what stays, and a sample read
   before the fleet runs wide. Candidate; one instance.
+
+## 2026-12-15 — two owner sentences of 2026-09-21 on innovation work
+
+The owner, 2026-09-21 09:24Z, in an aside he asked not to be given undue weight, verbatim:
+
+- "the value of innovation work is discovery and knowledge creation, it does not require that a
+  'need' be proven"
+- "'two instances before extraction' does apply sometimes, but it never overrides innovation work"
+
+They stood until now only in a coordination channel this branch deletes; they are kept here as his
+words, without a rule's weight.

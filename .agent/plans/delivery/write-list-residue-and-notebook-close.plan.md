@@ -20,11 +20,10 @@ last_updated: 2026-10-02
 
 # The write list's residue — criterion 1 and 2 of the finish
 
-The governing node is `practice-parity-for-extraction` (the Director's, 2026-10-02, which
-superseded `practice-work-finish`); the finish's criterion 1 (the
+Its criteria are the finish's criterion 1 (the
 write list at zero open items, the notebooks processed and archived, the counters at zero) and
-criterion 2 (no consolidation branch left in this repository). This node is OCE's residue of
-that node's first todo, sized from the audit of 2026-10-02 18:3xZ recorded in the thread record's
+criterion 2 (no consolidation branch left in this repository). This node is the residue of
+the finish's first todo, sized from the audit of 2026-10-02 18:3xZ recorded in the thread record's
 twelfth entry (the write list as one numbered table). The owner's words that bound it: "NOTHING
 should be worked on without clear completion criteria, sizing, and an unambiguous and provable
 statement of how it provides ratified value"; "we must always understand the goal so that we are

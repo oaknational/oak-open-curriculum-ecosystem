@@ -1,7 +1,6 @@
 # ADR-232: Host-side adoption of Practice Core decisions
 
-- **Status:** Accepted (2026-10-03; the parity node `practice-parity-for-extraction`, mechanism 2,
-  the amendment-entries carry).
+- **Status:** Accepted (2026-10-03; the amendment-entries carry).
 - **Date:** 2026-10-03
 - **Related:**
   [PDR-008](../../../.agent/practice-core/decision-records/PDR-008-canonical-quality-gate-naming.md)
