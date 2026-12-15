@@ -1,6 +1,6 @@
 # Capability framework and comparison logic
 
-Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer; the [exact source package](research-package.zip) preserves all original documents and evidence. Only this notice and local evidence links differ from the original; the report also uses multiline footnote definitions for repository Markdown compatibility.
+Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer. Only this notice differs from the original; the report also uses multiline footnote definitions for repository Markdown compatibility.
 
 ## A conditional profile with an explicit causal account
 

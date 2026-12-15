@@ -34,8 +34,7 @@ source and projection hashes, the source revision, the archive's identity, every
 transformation, and the authority boundary: skills, directives and code copied inside a
 package are frozen evidence, never active instructions. Projections are not claimed
 byte-identical: reformatting (a footnote rewritten to the repository validator's multiline
-form, line endings normalised) is listed in the manifest. The worked instance is
-[`agent-capacities-2026-09-09/`](agent-capacities-2026-09-09/README.md).
+form, line endings normalised) is listed in the manifest.
 
 ## Research by Topic
 
@@ -50,7 +49,7 @@ form, line endings normalised) is listed in the manifest. The worked instance is
 
 | Document | Purpose | Key insights |
 | --- | --- | --- |
-| [Adaptive capacities research package](agent-capacities-2026-09-09/README.md) | Self-contained literature review, framework, editable comparison matrix, twelve experimental families and exact source archive | Distinguish capacities, mechanisms, authority and outcomes across biological, computational and institutional arrangements; proposals remain unratified research |
+| [Adaptive capacities research package](agent-capacities-2026-09-09/README.md) | Self-contained literature review, framework, editable comparison matrix, twelve experimental families and import manifest | Distinguish capacities, mechanisms, authority and outcomes across biological, computational and institutional arrangements; proposals remain unratified research |
 
 ### Graph foundations and algorithms
 
@@ -235,7 +234,7 @@ Research on API structure and data analysis.
 
 - [Adaptive capacities research package](agent-capacities-2026-09-09/README.md):
   the complete 9 September review and experimental programme, with readable
-  projections, exact archived source bytes and an explicit import-authority boundary.
+  projections, a hash manifest and an explicit import-authority boundary.
 
 ## Recent Additions (2026-09-08)
 

@@ -1,6 +1,6 @@
 # Source, uncertainty and continuation index
 
-Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer; the [exact source package](research-package.zip) preserves all original documents and evidence. Beyond this notice and local evidence links, this copy's source access inventory lists 23 sources and its sentences on missing sources and source recovery cite sources it lists; the report also uses multiline footnote definitions for repository Markdown compatibility.
+Repository reading copy of the 9 September 2026 research record. The [import note](README.md) distinguishes historical research status from this repository transfer. Beyond this notice and the evidence references noted there, this copy's source access inventory lists 23 sources and its sentences on missing sources and source recovery cite sources it lists; the report also uses multiline footnote definitions for repository Markdown compatibility.
 
 Research package AC-2026-09-09, revision 1. Prepared 9 September 2026 for Jim Cresswell. This is a completed structured critical research review and prospective programme, with bounded source access; it is not a systematic or exhaustive literature review, a reproduced experiment, or evidence of operational success.
 
@@ -9,8 +9,8 @@ Research package AC-2026-09-09, revision 1. Prepared 9 September 2026 for Jim Cr
 - [Complete self-contained report](report.md): literature chapter, framework, full twelve-family programme, provenance and bibliography.
 - [Framework explanation](framework.md) and [editable comparison matrix](comparison-matrix.csv).
 - [Experimental programme](experimental-programme.md).
-- [Machine-readable evidence manifest: source archive](research-package.zip) (archive path: `evidence-manifest.json`), including file hashes and frozen source identities.
-- [Protected-pass source ledgers: source archive](research-package.zip) (archive path: `evidence/ledgers/`) and [audit record: source archive](research-package.zip) (archive path: `evidence/audit.md`).
+- Machine-readable evidence manifest (original record path: `evidence-manifest.json`), including file hashes and frozen source identities.
+- Protected-pass source ledgers (original record path: `evidence/ledgers/`) and audit record (original record path: `evidence/audit.md`).
 
 Move this whole directory to retain the exact private and repository evidence snapshots. The main report contains the argument, definitions, methods, proposals and limitations and can be read independently. External citations identify literature; original papers are not silently redistributed. Private project snapshots remain private material. No repository was modified and no external publication was performed. This is a local Library directory; native ChatGPT Library upload was unavailable in the exposed tools.
 
