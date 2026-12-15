@@ -37,9 +37,14 @@ session's container is reclaimed.
 
 `build_evidence.py` replaced the scratch directory's path, the home directory, session
 identifiers and UUIDs with placeholders in angle brackets, and removed each clone's path
-prefix so that read paths are relative to the repository root. Nothing else was altered. The
-treatment clone's directory name, `cloneT`, is left where an answer wrote it: that answer is
-the incomplete blind the habit-text record describes, and it is evidence.
+prefix so that read paths are relative to the repository root. The treatment clone's directory
+name, `cloneT`, is left where an answer wrote it: that answer is the incomplete blind the
+habit-text record describes, and it is evidence.
+
+Four files were edited after copying. One bullet was removed from one final answer in each of
+`sessions-delivery-run-1.json`, `sessions-habit-text-control-2.json` and
+`habit-text-pack/answers.txt`; two skill names were removed from the `names` list in
+`startup-skill-listing.json`, whose per-session counts are as the sessions listed them.
 
 ## Checks made on the copy
 

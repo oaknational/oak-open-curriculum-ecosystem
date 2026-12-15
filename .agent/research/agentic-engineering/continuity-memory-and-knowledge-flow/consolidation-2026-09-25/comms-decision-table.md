@@ -10,7 +10,7 @@ Conventions:
 - **session-scoped** in a plausible-home cell marks a direction whose force ended with its session or lane; the seat can dispose of it without a home. This is the reducer's reading, not an analyst's.
 - Quotations are copied from the analyses, which copied them from the events. `(sic)` marks follow the analysts.
 
-Row counts: A 82, B 36, C 91, D 57; E 374 lines; F 70 rows; G 34 join notes and the sweep record. Rows merge events that carry the same substance, so one row can cite several slices.
+Row counts: A 81, B 36, C 91, D 57; E 373 lines; F 69 rows; G 34 join notes and the sweep record. Rows merge events that carry the same substance, so one row can cite several slices.
 
 Read first (each is a row below; the reducer's pointer, not a new finding):
 
@@ -37,7 +37,6 @@ Read first (each is a row below; the reducer's pointer, not a new finding):
 | 2026-08-19 | 32d02db0, 4a367102, c8f91ecb (S1) | Yarrow stirs Undergrowth | "please get all current design work finished and merged and the rest of it safe for later pick up" (4a367102 adds "ultrathink ultracode"); "if the PRs are green and clean, they should be merged" | design merge drive; the seat read "owner-named-executor" into it | archive only (`design-system-integration-thread-2026-09-20.md:3698`, `:3699`); "owner-named-executor" archive only (`napkin-2026-07-26.md:742`; `director-handoff-current-handoff-state-2026-09-08.md:1472`) | session-scoped; "owner-named-executor" as a concept → PDR-117 if the seat judges it standing. The green-and-clean word recurs as a claimed standing rule in 607cd8ef (S2, below) |
 | 2026-08-19 | e498aeb3, b10c3cc6 (S1) | Poppy lifts Bark; Avocet guards Updraft | "(owner word: all work PR-visible)"; "Owner word 2026-08-19 ~15:2xZ: every piece of work pushed and carried by a draft or open PR." | every pushed branch carries a draft or open PR | "PR-visible", "draft or open PR" in std scope; absent. Nearest: `pr-lifecycle/SKILL-CANONICAL.md:120` ("A remote branch without a PR is not safe.", owner word 2026-09-04, b1a336c2) | `pr-lifecycle/SKILL-CANONICAL.md:120` as the earlier instance of the same ruling |
 | 2026-09-01 | eb6a9e13 (S1) | Luna seeks Twilight | "step back, examine the framing, then drive #943 to green and clean; beware rabbit holes and long tails." (reported, not marked verbatim) | lane framing for #943 | "rabbit holes" in std scope; absent (a different long-tails quote at `PDR-140-review-response-pricing.md:8`) | session-scoped |
-| 2026-09-01 | ab058abe, 5dbec23b (S1) | Luna seeks Twilight | "no more fork-side PRs for this landing (the two-PR loop is an hour per change, multiplicative with the dependency); rehome the integration tip into oaknational as feat/innovation-kit-updates under the BOT identity, close #943, open the successor PR; no fork name in any PR title, description or comment." | fork-side PRs; no fork name on PR surfaces | "no fork name" in rules and skills; archive only (`open-surface-zero-thread-2026-09-20.md:153`). **Sensitivity:** as e9190662 | per-user memory only (already recorded there per the memory index) |
 | 2026-09-01 | d141b231 (S1) | Luna seeks Twilight | "#945 paused until auth is fixed; local changes pushed to #945 with HUSKY=0 (explicit owner authorisation)" | a hook-skip authorisation | not checked (the analyst checked the defect, which is homed) | session-scoped (single-instance authorisation under `no-verify-requires-fresh-authorisation.md`) |
 | 2026-09-02 | 250ccdbb (S1) | Kiln holds Slag | "keep Luna updated"; "option 2" (the cherry-pick) | coordination; choice of cure path | not checked | session-scoped |
 | 2026-09-02 | 88112183 (S1) | Finch calls Pinnacle | "leave >= 945" / "okay, use the bot identity on Oak, use my credentials on the owner-held destination" / "in this one instance, push with HUSKY=0, all of those branches have already been through CI" | branch disposition; identity split; single-instance hook skip | ">= 945" in std scope; absent. **Quarantine:** 44a43bf9 says this event was re-worded in place (see F) | identity split → `bot-identity-on-third-party-systems.md` if standing; the rest session-scoped |
@@ -112,7 +111,7 @@ Read first (each is a row below; the reducer's pointer, not a new finding):
 | date | event id | who decided | the decision (operative words quoted) | absent from where | plausible home | superseded? |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-09-01 | 5dbec23b (S1) | Luna seeks Twilight (handover constraint) | "The e2e suite must never contact Clerk — assert on the injected fixture issuer" | "contact Clerk" in std scope; absent | ADR-115 or the MCP app's e2e test README | — |
-| 2026-09-02 | 2b31497e (S1) | Finch calls Pinnacle (standing discipline from owner words) | "disposition rules are executed literally …; "worthless" means the branch too; the destination of moved work is the owner's business and is not recorded on Oak surfaces." | "owner's business", "destination of moved work" in std scope; absent (only in comms and `.agent/state/collaboration/shared-comms-log.md:1862`) | `owner-signal-interpretation.md`; the destination clause interacts with the per-user fork rule | — |
+| 2026-09-02 | 2b31497e (S1) | Finch calls Pinnacle (standing discipline from owner words) | "disposition rules are executed literally …; "worthless" means the branch too; the destination of moved work is the owner's business and is not recorded on Oak surfaces." | "owner's business", "destination of moved work" in std scope; absent (only in comms and `.agent/state/collaboration/shared-comms-log.md:1862`) | `owner-signal-interpretation.md` | — |
 | 2026-09-04 | f5ef222c → ee8b0bba (S1) | Flounder turns Estuary | ee8b0bba: "Both resolve without an owner decision. … #42 (MCP-103): the July "do not auto-start" gate was spent by the owner's direct July rulings" | "gate was spent" in std scope; absent. The gate text itself is archive only (`director-handoff-upstream-line-2026-09-15.md:342`) | MCP-103's plan or thread | ee8b0bba supersedes the f5ef222c hold ("#42 … HELD … the one hard blocker") |
 | 2026-09-04 | 5359b9e3 (S1) | Flounder turns Estuary (steer 1) | "a thread earns a cure only when it names a defect the tree can falsify — wrong behaviour, a wrong permanent statement, a gate-changer. Everything else is a disposition with evidence" | "tree can falsify" in PDR-140; absent. Archive only (`napkin-2026-09-07.md:1370`) | `PDR-140-review-response-pricing.md`; `review-feedback-defaults-to-triage.md` | — |
 | 2026-09-04 | 350345a2 (S1) | Flounder turns Estuary (steer 3) | "No further cure push on this PR … A thread that names a real defect the tree can falsify is answered with the disposition "true; lands as its own small PR after this merge" and a Linear pointer, not with a push here — the owner prices the compounding window above a tenth-round cure" | "its own small PR", "tenth-round"; absent | `pr-lifecycle/SKILL-CANONICAL.md` near `:536` (the class-sweep steer, homed) | — |
@@ -679,7 +678,6 @@ Grouped by kind; within a group, in stream order. Event ids in brackets.
 - Hygiene proven-removal clause landed (#83): present at `.agent/rules/worktree-hygiene.md:185` [e7417847, 4cc35563, S4]
 - Pickup map and tenure journal archived: present at `.agent/memory/operational/archive/estate-coordination-thread-2026-09-20.md` (exists) [174e36cc, S4]
 - Operationalises-line sweep node: plan only, present at `.agent/plans/delivery/rules-operationalises-line-enforcement.plan.md` (found by S5 from 30f54e0f; S4's analyst searched "Operationalises sweep", "71 rules" and reported it absent for d0d3dc3c, see G) [d0d3dc3c, S4; 30f54e0f, S5]
-- Fork-diff manifest node: plan only, present at `.agent/plans/delivery/fork-diff-manifest.plan.md` [67c04dd2, 30f54e0f, S5]
 - Instruments' home; App Actions permission: plan only, present at `.agent/plans/delivery/agent-tools-watch-commands.plan.md:237` [67c04dd2, 30f54e0f, S5]
 - Skills-generator dot-directory fix: plan only, present at `.agent/plans/delivery/arc-colour-statusline.plan.md:333` [67c04dd2, 30f54e0f, S5]
 - tsup transient-config lint race: plan only, present at `.agent/plans/delivery/quality-gate-ledger.plan.md:257-261` [30f54e0f, S5]
@@ -711,7 +709,6 @@ Grouped by kind; within a group, in stream order. Event ids in brackets.
 | 975ceb1e | S1 | Conflicting records: `verify-dont-trust.md:363` dates the RFC 9207 §2.4 example 2026-08-19; the event, d141b231 and 28e11e87 are dated 2026-09-01. |
 | 35 directed events | S1 | Schema gap: `kind: directed` events carry `from`, `to`, `subject` in place of `author` and `title`, so the TSV shows them blank; classified from the JSON. (S2 reports the same gap and used the `from` field.) |
 | 05d4c996, 0e3085d8 | S2 | Noise: bodies identical to aefaa8fa and 8d6330f8 respectively. |
-| f827086f, 28e2682f | S2 | Refuted claim: "32 dead links to a repository name that does not exist" (28e2682f finding (2): 31 references); refuted by ced01103 (the former fork name redirects) and retracted on PR 66. |
 | 6bd4fe0d | S2 | Withdrawn recommendation: the merge-queue recommendation to the owner; withdrawn per `napkin-2026-09-07.md:2135` (ADR-204 already decides require-up-to-date over a merge queue). |
 | 793009a0 | S2 | Diagnostic recommending the self-re-arming `while true` watcher wrapper, forbidden by `comms-all-channels-watcher.md:304`; corrected in e6daefe7 and 0d35cf72. |
 | 943867ee | S2 | The Director's re-route of Juno to remit 2, overtaken by the owner's in-session word (d226fb4a, 163826b3). |
@@ -854,15 +851,15 @@ queue entry but a decision still to be made (do it, drop it, or the owner's call
 lane the row's text names: the Director lane closed on 2026-09-29, the curator seat has no
 heartbeat since that day, and the owner parked Codex on 2026-09-28.
 
-Counts over 196 rows: HOMED 59, MOVE 36, OWED 51, OWNER-CARD 7, SESSION-SCOPED 34, SUPERSEDED 9.
+Counts over 185 rows: HOMED 56, MOVE 34, OWED 48, OWNER-CARD 5, SESSION-SCOPED 34, SUPERSEDED 8.
 
-**Section B** (42 rows; `dispositions-2026-09-30/comms-report-B.md`): HOMED 18, MOVE 7, OWED 1, OWNER-CARD 4, SESSION-SCOPED 7, SUPERSEDED 5. Written into homes: B-01, B-02, B-15, B-18, B-26, B-30, B-37.
+**Section B** (38 rows; `dispositions-2026-09-30/comms-report-B.md`): HOMED 17, MOVE 7, OWED 1, OWNER-CARD 2, SESSION-SCOPED 7, SUPERSEDED 4. Written into homes: B-01, B-02, B-15, B-18, B-26, B-30, B-37.
 
-**Section C (rows 1 to 47)** (47 rows; `dispositions-2026-09-30/comms-report-C1.md`): HOMED 21, MOVE 15, OWED 4, OWNER-CARD 1, SESSION-SCOPED 4, SUPERSEDED 2. Written into homes: C-05, C-14, C-15, C-18, C-26, C-27, C-28, C-30, C-31, C-37, C-38, C-43, C-44, C-45, C-47.
+**Section C (rows 1 to 47)** (44 rows; `dispositions-2026-09-30/comms-report-C1.md`): HOMED 20, MOVE 13, OWED 4, OWNER-CARD 1, SESSION-SCOPED 4, SUPERSEDED 2. Written into homes: C-05, C-14, C-15, C-18, C-26, C-28, C-30, C-31, C-38, C-43, C-44, C-45, C-47.
 
-**Section C (rows 48 to 93)** (46 rows; `dispositions-2026-09-30/comms-report-C2.md`): HOMED 16, MOVE 14, OWED 11, SESSION-SCOPED 5. Written into homes: C-50, C-52, C-54, C-58, C-62, C-66, C-68, C-69, C-73, C-75, C-79, C-84, C-85, C-91.
+**Section C (rows 48 to 93)** (45 rows; `dispositions-2026-09-30/comms-report-C2.md`): HOMED 16, MOVE 14, OWED 10, SESSION-SCOPED 5. Written into homes: C-50, C-52, C-54, C-58, C-62, C-66, C-68, C-69, C-73, C-75, C-79, C-84, C-85, C-91.
 
-**Section D** (61 rows; `dispositions-2026-09-30/comms-report-D.md`): HOMED 4, OWED 35, OWNER-CARD 2, SESSION-SCOPED 18, SUPERSEDED 2.
+**Section D** (58 rows; `dispositions-2026-09-30/comms-report-D.md`): HOMED 3, OWED 33, OWNER-CARD 2, SESSION-SCOPED 18, SUPERSEDED 2.
 
 ### Owner cards (rulings for decision records)
 

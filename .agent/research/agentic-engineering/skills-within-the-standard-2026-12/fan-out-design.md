@@ -1,4 +1,4 @@
-# Fan-out design: eleven manifests and twenty cases
+# Fan-out design: ten manifests and twenty cases
 
 The design the fleet rule asks to be reviewed before it is priced for the owner. The plan is
 `.agent/plans/delivery/skills-within-the-standard.plan.md`; the trial and the pilot it
@@ -19,12 +19,12 @@ through every later step before the second wave is priced from what they measure
 | Gate | Mid move | `proportionality` | 1 | middle tier, to compare with the trial's session-model manifest | 100,000 to 175,000 |
 | Gate | Small cases | `reason`, `concept-exploration`, `free-play`, `retrospective` | 1, four skills | middle tier | 350,000 at the pilot's rate for each alone |
 | Second | Large move | `graduate` (89,000 characters) | 1 | session model | priced from `commit` |
-| Second | Mid moves | `under-the-hood`, `plan`, `coordination-fold`, `checkpoint`, `inter-practice-collaboration`, `update-dependencies`, `structured-inquiry`, `semantic-merge` | 8, one skill each | the tier the gate shows is enough | 800,000 to 1,400,000 |
+| Second | Mid moves | `under-the-hood`, `plan`, `coordination-fold`, `checkpoint`, `update-dependencies`, `structured-inquiry`, `semantic-merge` | 7, one skill each | the tier the gate shows is enough | 700,000 to 1,225,000 |
 | Second | Small cases | `cricket`, `comms-channels`, `field-notes`, `ticket-management`, `update-bulk-download-schema`, `update-upstream-api-spec`, `complex-merge`, `visual-verification` | 2, four skills each, or 8 alone if a batch cost more | middle tier | 700,000 |
 
 The gate is about 0.8 to 1.2 million tokens. The whole fleet is 3 to 4 million at the rates
 measured so far (175,000 for a mid move on the session model; 87,000 for a small case on the
-middle tier), in fourteen builders with at most six running at once. No saving from batching
+middle tier), in thirteen builders with at most six running at once. No saving from batching
 is assumed.
 
 One skill a builder for a move, because the trial measured that shape and a misplaced
@@ -34,7 +34,7 @@ requirement is the one failure seen.
 
 | Runs | Count | Measured cost | US dollars |
 | --- | --- | --- | --- |
-| Moved skill: 3 with and 3 without before, 3 with after | 9 mid, 2 large | 2.19 (the trial) | 30 |
+| Moved skill: 3 with and 3 without before, 3 with after | 8 mid, 2 large | 2.19 (the trial) | 30 |
 | Small skill: 3 with and 3 without | 12 | 0.95 (the pilot) | 12 |
 | `user-value`: its first behaviour run | 1 | as a small skill | 1 |
 

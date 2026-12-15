@@ -22,10 +22,6 @@ in `manifest-reviews.md` under "Second wave". An entry with no line there is not
 - L40 vs L321: fold-clock hedged vs required.
 - Pointers made false by move: core L24 "Step 9 of the ceremony", L50 "(step 10)", L70 "(steps 5, 9 and 10)", step 11 stands alone; cutting-the-branch.md L5, L80-81 "step 9" links to SKILL-CANONICAL.md; ceremony.md step 6 "(rule Action 3)".
 - Size: every fold reads core 11,345 + ceremony.md 12,959 = 24,300.
-## inter-practice-collaboration (builder's report; original line numbers)
-- L323: plan path `agent-tooling/current/inter-practice-collaboration-protocol.plan.md` exists only under `.agent/plans-backlog-2026-07/` (dead path: ERROR).
-- L50-52 lighter path silent on steps 3, 7, 8 (gap; improvement). L319-320 "six friction classes" vs PDR-125 seven clauses (unverified).
-- Pointers made false by move: quiet-estate.md "every step below binds in order", "steps 1 AND 2", "step 1"; core L19-20 "a cold read of this file is enough to run the ceremony".
 ## update-dependencies (builder's report; original line numbers)
 - L221-232: rebuild done in the checkout, calls byte-identical regeneration strongest; cited rule `lockfile-rebuild-survivability` says rebuild beside node_modules proves nothing, must run cold in an empty dir (CONTRADICTION with rule: check).
 - L11, L288-290: Dependabot "structurally unmergeable" vs docs/engineering/build-system.md "still unestablished here".

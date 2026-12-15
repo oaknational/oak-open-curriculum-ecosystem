@@ -97,12 +97,12 @@ Measured on 2026-11-12; the tables are beside this file.
 
 | | Rules | Canonical skills |
 | --- | --- | --- |
-| Files | 124 | 78 |
-| Characters | 1,073,128 | 1,110,535 |
-| Characters of their own one-line descriptions | 41,631 | 38,060 |
-| Delivered to a session as | A one-line pointer, for 103 of 124 | A short adapter ending in a pointer to the canonical file |
-| Lines that carry a date | 945 of 18,560, in 110 of the 124 files | 664 of 18,904, in 41 of the 78 files |
-| Over the platform's length guidance | 7 over about 5,000 tokens | 6 over 500 lines; 13 over about 5,000 tokens; 1 over what a single read returns |
+| Files | 122 | 76 |
+| Characters | 1,058,078 | 1,055,820 |
+| Characters of their own one-line descriptions | 40,721 | 36,466 |
+| Delivered to a session as | A one-line pointer, for 101 of 122 | A short adapter ending in a pointer to the canonical file |
+| Lines that carry a date | 921 of 18,327, in 108 of the 122 files | 619 of 18,031, in 39 of the 76 files |
+| Over the platform's length guidance | 7 over about 5,000 tokens | 5 over 500 lines; 11 over about 5,000 tokens; 1 over what a single read returns |
 | Can be tested | — | 16 have an evaluation directory beside the canonical file |
 
 Four departures follow from the table.
@@ -111,15 +111,15 @@ Four departures follow from the table.
    text is present; here the pointer is present and the text is not. A skill's strength at
    compaction is that its body is re-attached; here the re-attached body is the adapter. This
    last point is an inference from the documentation and the adapters and has not been tested.
-2. **Rules are carrying procedures and session-shape material.** The rules sort found 90 of
-   124 tied to a named activity, 41 of them marked always-on, and 17 that apply only in team
+2. **Rules are carrying procedures and session-shape material.** The rules sort found 88 of
+   122 tied to a named activity, 41 of them marked always-on, and 17 that apply only in team
    sessions.
 3. **Both carry history.** A dated line is a floor for it, not a measure: a line can tell a
    story with no date in it. By that floor, nine rules in ten and half the skills carry some.
 4. **The descriptions are doing the work the bodies were meant to do.** A session has a
    rule's file name and a skill's description to choose by, and the rules it opened were on
    the subject of its task; how it chose was not measured. The descriptions of everything, rules and
-   skills together, come to 79,691 characters. The bodies come to 2.18 million.
+   skills together, come to 77,187 characters. The bodies come to 2.11 million.
 
 ## 5. What this suggests, for the review of the collection
 

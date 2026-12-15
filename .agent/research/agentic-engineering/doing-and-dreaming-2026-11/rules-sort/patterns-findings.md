@@ -61,7 +61,7 @@ characters, about the size of the rules and of the skills.
 
 In part, and thinly.
 
-- 16 of the 124 rules name any pattern. Six of the 28 habit-of-mind rules do:
+- 16 of the 122 rules name any pattern. Six of the 28 habit-of-mind rules do:
   `verify-dont-trust` names five patterns, `scope-from-goal-before-approach`,
   `replace-dont-bridge` and `no-warning-toleration` two each,
   `collaboration-is-value-contingent` and `precedence-is-not-approval` one each.
@@ -70,7 +70,7 @@ In part, and thinly.
 - No rule shares a name with a pattern. Where a rule came from a pattern, nothing in either
   file's name says so.
 - The other 22 habit rules name no pattern. By their own text most open on an owner ruling
-  (the rules table records that 104 of 124 rules quote the owner).
+  (the rules table records that 102 of 122 rules quote the owner).
 
 So the behavioural rules and the behavioural patterns are two stores of the same kind of
 knowledge, filled by different routes, with a few threads between them. A lesson about how to

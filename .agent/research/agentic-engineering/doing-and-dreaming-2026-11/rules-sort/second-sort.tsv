@@ -17,8 +17,6 @@ confident-seats-proceed-and-report	H	A	none	Disposition in team sessions; Direct
 consolidate-at-second-consumer	H	A	none	
 continuity-surface-commits-as-orphans	A	-	command	Continuity file paths also mark it.
 coordination-branch-24h-lifetime	A	-	none	Trigger is a clock; no marker category fits.
-cross-estate-work-must-reduce-divergence	A	-	session	Shared-path edit also marks it.
-cross-repo-sessions-run-the-join-ceremony	A	M	session	Instruction is to run a ceremony defined elsewhere.
 design-from-impact-not-the-cowpath	H	A	none	Names design moments, but those are near-universal.
 design-values-come-from-the-system	A	-	path	
 design-work-for-small-prs	A	H	document	Plan or ticket shaping; habit-like at its edges.

@@ -274,8 +274,7 @@ assigns it to a named run.
    cloud session is distinguished so that using the owner's credential is clearly appropriate,
    every write marked as agent-authored, no pull-request review submitted by the agent, the
    merge only after the owner's word at the sense check. The host (repository, bot, required
-   checks, reviewers) is read at run time: the fork is planned to merge back into Oak's `main`
-   (`reunify-oce-forks`).
+   checks, reviewers) is read at run time.
 9. **The run's resumption contract** [C6, C7]: what record a fresh session reads to resume a
    run at the right step after a compaction or a session end, what it must not redo, and how
    a second live run is detected.

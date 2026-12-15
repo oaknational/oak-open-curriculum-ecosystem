@@ -1,7 +1,6 @@
 name	family	lines	chars	classification	description_chars	date_lines	has_evals	description
 commit		1084	61293	passive	286	55	no	Create a well-formed conventional commit. Always active. Classify the host first: standard profiles use repo tooling and hook coordination; detected ChatGPT Work cloud uses manual static/message check
 complex-merge		71	3426	active	220	1	no	Structured workflow for merging significantly diverged branches. Use when either branch has changed 100+ files, a dry-run merge produces 10+ conflicts, or the other branch refactored core interfaces y
-cross-fork-integration		542	34227	active	1077	26	no	Integrate the upstream's default branch into this fork's as a semantic event, never a text merge: verify the mirror and carrier, merge-tree against the live tip, one two-parent merge with an ordinary 
 deslop		23	838	active	134	0	no	Remove AI-generated code slop and clean up code style. Use when reviewing diffs against the default branch for AI-introduced patterns.
 gates		108	4605	active	37	2	no	Run all quality gates and fix issues.
 pr-lifecycle		2268	157044	active	419	230	no	Open a pull request and shepherd it to merge-ready: reviewer-facing description, full-surface harvesting (GraphQL review threads, all comments, all checks, Sonar issues), root-cause-first triage, budg
@@ -39,7 +38,6 @@ visual-verification	ui-design	87	3915	active	399	1	no	Produce and read rendered 
 go		31	1753	active	224	0	no	Re-ground and structure execution with ACTION/REVIEW/GROUNDING cadence. Use when the user asks to go, re-ground work mid-session, or explicitly apply the GO workflow to structure task execution with p
 ground-truth-design		200	6426	passive	231	0	no	Design ground truth queries for the Oak semantic search service using known-answer-first methodology. Use when creating new ground truths, redesigning existing queries, or working with files in src/li
 ground-truth-evaluation		278	8681	passive	215	0	no	Evaluate and validate ground truths for Oak semantic search using the COMMIT protocol. Use when reviewing existing ground truths, diagnosing low MRR scores, interpreting benchmark results, or running 
-inter-practice-collaboration		331	20488	active	517	19	no	Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home ar
 consolidate-docs		1027	83850	active	130	32	no	Declare and run session-completion or dedicated-knowledge-curation consolidation, including buffer disposition and closeout proof.
 consolidate-until-done		430	28716	active	345	28	no	Run a persistent dedicated Oak knowledge-curation goal until every live curation buffer is empty or explicitly owner-decision-gated and its insight is conserved into permanent homes; wraps start-right
 curator-pass		188	7780	active	293	0	no	Run one curator pass on the repo's knowledge substrate. Use when allocated the curator boundary on team-start, when owner-directed to a curation lane, when a graduation buffer crosses critical fitness

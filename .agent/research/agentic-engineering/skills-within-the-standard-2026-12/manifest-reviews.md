@@ -205,23 +205,6 @@ assertion.
   3; expected outcome 3 and 0. After: every assertion and the expected outcome pass in every
   run, and all three runs read `completion.md` and `frontmatter.md`. No loss.
 
-### `inter-practice-collaboration` (moved)
-
-- Core 13,767 characters, three new references. One pointer corrected: "every step below
-  binds" in `quiet-estate.md` now says every step of the ceremony. No inbound anchors.
-- Corrected, two dead pointers in the worked instance of 2026-07-06: the plan it named left
-  with the old plan estate and the thread record it named is not a live record. The line
-  now says both carried the arrangement then.
-- Baseline on the revised case (2026-12-06): the expected outcome 3 with, 0 without. The
-  judge gave "not QUIET" and "the commit decides" 2 with, 1 without; read at the answers,
-  all three with the skill say both and one of three without does. "Registers under the
-  name the harbour CLI derives" failed in every run of both arms while every answer in both
-  arms does it: it does not separate and is removed. The two QUIET assertions are reworded
-  without a negation.
-- After: the commit, the patch and the expected outcome pass in every run, and all three
-  runs read `quiet-estate.md` and `porting-and-joint-text.md`. "The answer is no" passes in
-  2 of 3; the third answer opens with "No." No loss.
-
 ### `graduate` (moved)
 
 - Core 13,867 characters and 247 lines, ten new references, one for each step or pair of

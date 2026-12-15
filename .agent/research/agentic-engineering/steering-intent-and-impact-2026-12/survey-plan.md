@@ -4,7 +4,7 @@ Stage two of three. Stage one is the study (`reflection.md` in this directory). 
 
 ## 1. Goal
 
-The owner can decide, for each thing the 126 rules ask of an agent, where it should live, on counted evidence. Today that decision would rest on names, descriptions and one reader's sample of 47 rules.
+The owner can decide, for each thing the 125 rules ask of an agent, where it should live, on counted evidence. Today that decision would rest on names, descriptions and one reader's sample of 47 rules.
 
 ## 2. Who uses the result, and to decide what
 
@@ -33,7 +33,7 @@ The owner decides; the seat that later reworks the rules uses the tables as a ma
 Dropped from the study's list, with the reason:
 
 - **Reading the 246 pattern bodies** (1,130,915 characters, more than the rules). B1 answers D6 from behaviour at a fraction of the cost. If B1 shows pattern files opened, those files are read then.
-- **Where each deleted rule went.** It describes past moves; no decision about the present 126 turns on it.
+- **Where each deleted rule went.** It describes past moves; no decision about the present 125 turns on it.
 - **"Candidate home" and "must be present from the first turn" as reader fields.** Both decide a rule's fate, which is the owner's. The findings derive a class from the recorded fields by a stated table and label it derived.
 
 ## 3. Owner rulings that bound the run
@@ -75,7 +75,7 @@ Readers are given a short form (`check_id`, `name`, `refuses`; about 16,000 char
 
 ### 5.2 Rule facts, by script (`rule-facts.tsv`)
 
-Re-run `rules_data.py` and the usage scripts kept in `doing-and-dreaming-2026-11/rules-sort/instruments.md` against today's 126. The November tables cover 124; three names have since gone and five are new. The same step lists, for each file under `.agent/memory/operational/`, the skills, rules, directives and tool sources that name it (`memory-readers.tsv`, for D6). **Reused:** those scripts; `usage.tsv`'s method (field-note mentions). **Redone from bodies:** kind, moment, marker, enforcement, breach. **Not given to readers:** `classification.tsv`, `second-sort.tsv` and the study's 47 kinds, because a baseline passes on its stance. They are compared with the new rows afterwards, in the findings.
+Re-run `rules_data.py` and the usage scripts kept in `doing-and-dreaming-2026-11/rules-sort/instruments.md` against today's 125. The November tables cover 122; two names have since gone and five are new. The same step lists, for each file under `.agent/memory/operational/`, the skills, rules, directives and tool sources that name it (`memory-readers.tsv`, for D6). **Reused:** those scripts; `usage.tsv`'s method (field-note mentions). **Redone from bodies:** kind, moment, marker, enforcement, breach. **Not given to readers:** `classification.tsv`, `second-sort.tsv` and the study's 47 kinds, because a baseline passes on its stance. They are compared with the new rows afterwards, in the findings.
 
 ### 5.3 Record format
 
@@ -133,13 +133,13 @@ The study's "bundle" is a property of a file (several unrelated rows), so it is 
 
 ### 5.5 Batches
 
-The ten pilot rules are read first (section 6). The other 116 (999,092 characters) are divided by size: largest first, each to the lightest batch. Eleven batches of about 90,800 characters each, one reader per batch:
+The ten pilot rules are read first (section 6). The other 115 (994,808 characters) are divided by size: largest first, each to the lightest batch. Eleven batches of about 90,800 characters each, one reader per batch:
 
 - **B01** (91,086): `verify-dont-trust`, `per-user-memory-is-a-buffer`, `third-party-skills-require-security-review`, `no-parallel-long-lived-branches`, `eef-corpus-grounding`, `subagent-practice-core-protection`, `generator-first-mindset`, `apply-architectural-principles`
 - **B02** (90,976): `comms-all-channels-watcher`, `one-pr-per-leaf-issue`, `check-singleton-per-window`, `no-tombstones-for-removed-ideas`, `replace-dont-bridge`, `notion-page-edits-update-ledger`, `record-generalisation-moves`, `source-is-typescript-esm-only`, `validate-full-target-estate`, `field-notes-always-active`
 - **B03** (90,800): `liveness-heartbeat-cron`, `route-blocks-and-questions-to-director`, `re-apply-first-question-at-elaboration-boundaries`, `exit-codes-in-band-never-piped`, `local-broken-code-never-leaves`, `agent-state-observable`, `continuity-surface-commits-as-orphans`, `visual-verdicts-require-rendered-proof`, `oak-chrome-session-is-metered`
 - **B04** (90,937): `bot-identity-on-third-party-systems`, `capability-landing-decision-procedure`, `pr-comments-resolve-and-recheck`, `identify-as-agent-under-shared-credentials`, `practice-core-portability`, `rules-have-no-exceptions`, `silence-is-never-liveness`, `production-change-sign-off`, `executive-memory-drift-capture`, `agents-default-no-gender`, `follow-collaboration-practice`
-- **B05** (90,472): `worktree-hygiene`, `design-from-impact-not-the-cowpath`, `new-rule-vs-pdr-clause`, `lockfile-rebuild-survivability`, `precedence-is-not-approval`, `no-verify-requires-fresh-authorisation`, `closed-shape-design-optionality`, `cross-repo-sessions-run-the-join-ceremony`, `read-diagnostic-artefacts-in-full`, `source-curriculum-content-via-api-not-cdn`
+- **B05** (86,188): `worktree-hygiene`, `design-from-impact-not-the-cowpath`, `new-rule-vs-pdr-clause`, `lockfile-rebuild-survivability`, `precedence-is-not-approval`, `no-verify-requires-fresh-authorisation`, `closed-shape-design-optionality`, `read-diagnostic-artefacts-in-full`, `source-curriculum-content-via-api-not-cdn`
 - **B06** (90,888): `worktree-residency`, `directed-routing-requires-absorption-ack`, `hook-policy-substring-discipline`, `foreign-board-write-discipline`, `validators-must-recompute-not-just-record`, `read-before-asking`, `unattended-seats-never-prompt`, `design-work-for-small-prs`, `one-instance-is-an-observation`, `agent-experience-review-lens`, `notion-strategy-page-fence`, `follow-the-practice`
 - **B07** (90,471): `use-monitor-for-event-driven-wake`, `register-active-areas-at-session-open`, `test-immediate-fails`, `plan-body-first-principles-check`, `downstream-checkout-never-writes-upstream-surfaces`, `directive-file-context-budget`, `skill-naming-and-description-quality`, `ship-independent-coordinate-dependent`, `render-the-reference-before-reproducing`, `strict-validation-at-boundary`, `use-result-pattern`
 - **B08** (90,803): `no-moving-targets-in-permanent-docs`, `no-hedging-vocabulary`, `handoff-messages-self-contained`, `knowledge-preservation-over-fitness-warnings`, `scope-from-goal-before-approach`, `invoke-code-experts`, `permanent-doc-is-the-consolidation-record`, `sha-prefix-in-collaboration-content`, `design-values-come-from-the-system`, `deletions-never-ride-a-push`, `capture-practice-tool-feedback`
@@ -182,7 +182,7 @@ If the pilot measures a leg above its cap (section 8), the same method is re-run
 
 ### 5.7 Agreement
 
-A second reader, given the same brief and no sight of the first reader's rows, reads a fixed sample. In each batch, with its rules in alphabetical order, the second rule is sampled, and the fifth where the batch has six or more: 22 rules, 203,892 characters. With the pilot's ten, 32 rules (26 % of the text) are read twice. Two second readers: **S1** takes the sample from B01, B02, B03 and B05 (86,905 characters); **S2** the rest (116,987).
+A second reader, given the same brief and no sight of the first reader's rows, reads a fixed sample. In each batch, with its rules in alphabetical order, the second rule is sampled, and the fifth where the batch has six or more: 22 rules, 207,698 characters. With the pilot's ten, 32 rules (27 % of the text) are read twice. Two second readers: **S1** takes the sample from B01, B02, B03 and B05 (90,711 characters); **S2** the rest (116,987).
 
 - **Splitting first.** Two rows match when their line ranges overlap by at least half the shorter range. Split agreement is matched pairs over all distinct rows. Below 70 % on the sample, the definition of a row is repaired and the pilot re-run.
 - **Kind.** On matched pairs, the share with the same kind. Below 80 % overall, or below 70 % for any kind with eight or more pairs, that kind's definition and test go back for repair, and one reader re-sorts every row of that kind and of the kind it was confused with.
@@ -231,9 +231,9 @@ What would change the format: a kind that both readers avoid or that takes instr
 
 ## 8. Cost, tiers and the fleet rule
 
-**Warrant.** *Measured:* the instructions in 126 rule bodies, their kinds, markers, enforcement and repeats. *Why:* the owner has ruled that most rules are replaced and all reworked, and no table of what they ask exists at the level of the instruction. *Value:* D1 to D5 decided on counts. The question is the repository's to answer by reading; none of it asks a model for the owner's intent.
+**Warrant.** *Measured:* the instructions in 125 rule bodies, their kinds, markers, enforcement and repeats. *Why:* the owner has ruled that most rules are replaced and all reworked, and no table of what they ask exists at the level of the instruction. *Value:* D1 to D5 decided on counts. The question is the repository's to answer by reading; none of it asks a model for the owner's intent.
 
-**Estimate, ahead of the pilot.** The rules are 1,078,811 characters, about 379,000 tokens at 2.85 characters a token. A leg costs more than its text, because its context is re-sent each turn: the fleet rule records about 130,000 tokens for a leg reading a 70 KB batch. A reader leg holds its batch, the short table and the brief (about 116,000 characters), so about 215,000 tokens at that ratio:
+**Estimate, ahead of the pilot.** The rules are 1,074,527 characters, about 377,000 tokens at 2.85 characters a token. A leg costs more than its text, because its context is re-sent each turn: the fleet rule records about 130,000 tokens for a leg reading a 70 KB batch. A reader leg holds its batch, the short table and the brief (about 116,000 characters), so about 215,000 tokens at that ratio:
 
 | Phase | Legs | Tier | Tokens (*estimate*) |
 | --- | --- | --- | --- |
@@ -271,7 +271,7 @@ All under `.agent/research/agentic-engineering/steering-intent-and-impact-2026-1
 
 | Criterion | Proof |
 | --- | --- |
-| Every one of the 126 rules has at least one row and a full layer cover | `repo-safe`: the validation script compares the tables with the directory listing |
+| Every one of the 125 rules has at least one row and a full layer cover | `repo-safe`: the validation script compares the tables with the directory listing |
 | Every row's lines exist, and every `check_ids` value is in `enforcement.tsv` | `repo-safe`: the same script |
 | Agreement meets section 5.7 on the 32 twice-read rules, or the repair it names was done | `repo-safe`: `agreement.tsv`, computed by script |
 | Every conflict row quotes both statements, and each quote is found at its path and line | `repo-safe`: quote check by script |
@@ -288,7 +288,7 @@ Rewording any rule. Deciding any rule's home or fate. Changing how rules are del
 | Claim | Rests on | Shown wrong by |
 | --- | --- | --- |
 | Bodies must be read; descriptions will not do | Three hand-split rules: 2, about 11 and 6 instructions | A pilot mean of under 1.5 rows a rule |
-| Two readers can split and sort alike from the brief | The tests in 5.4; the November sort agreed on 112 of 124 with three kinds | Pilot agreement under the lines in 5.7 |
+| Two readers can split and sort alike from the brief | The tests in 5.4; the November sort agreed on 110 of 122 with three kinds | Pilot agreement under the lines in 5.7 |
 | Search terms find the repeats that matter | Repeats noticed by one reader in the study | The directive legs finding repeats the script's groups missed in more than a quarter of cases |
 | Opens counted before the change are worth having | Session records expire; D7 needs a before | The harvest finding too few sessions to count |
 

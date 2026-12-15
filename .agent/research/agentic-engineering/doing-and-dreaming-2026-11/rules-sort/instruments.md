@@ -12,7 +12,9 @@ of each session drawn from them is kept in
 [`../trial-evidence/`](../trial-evidence/README.md). The trial
 can be run again from the driver kept in `../delivery-trial.md`; a second run is a new sample
 and not a reproduction. Everything else here regenerates from the repository at the commit a
-table was made on.
+table was made on, with two exceptions: two rule rows were removed from the five rule tables on
+15 December 2026, and two skill rows from `skills.tsv`, so a run at that commit gives two
+rows more than each table holds.
 
 ## 1. `rules_data.py`: facts about every rule (`data.tsv`)
 
