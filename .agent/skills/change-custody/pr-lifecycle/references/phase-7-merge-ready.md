@@ -132,7 +132,7 @@ posted, then fired within the minute — fully auditable). Then:
   (REST, or a GitHub connector's merge tool) issued under the owner's ADMIN
   credential against `mergeable_state: blocked` is not a probe of the refusal
   reason — under admin credentials there is no probe, it merges past the
-  protections (worked instance 2026-08-31, a fork PR with a required review
+  protections (worked instance 2026-08-31, a PR with a required review
   and fifteen unresolved threads; owner correction, verbatim: "I am an admin,
   you use my credentials, you bypassed the checks"). "Merge it now"
   authorises a merge THROUGH the protections, never past them; only fresh,
@@ -409,9 +409,9 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     sentence. A pull request held at its door for the owner's reading is a
     review surface, not work in progress: it leaves the estate's one
     in-progress slot free and the next lane opens beside it (the Director's
-    ruling of 2026-10-02 under the owner's delegation, on the parity ledger's
-    twin pull requests). A guard encodes a reading of a rule and is re-read
-    against the current ruling before a seat waits on it.
+    ruling of 2026-10-02 under the owner's delegation). A guard encodes a
+    reading of a rule and is re-read against the current ruling before a
+    seat waits on it.
   - **The owner lands small green pull requests by hand, in changed-file
     order** (owner, 2026-09-26: "I can make judgements that allow me to merge
     small PRs many, many times faster than Practice agents"). Never hold a

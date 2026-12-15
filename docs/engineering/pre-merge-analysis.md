@@ -156,13 +156,6 @@ Check for ADRs, plan files, or generated files where both branches used
 the same number or name for different content. Git merges these silently
 because the filenames differ.
 
-Across lineages (a fork integrating its upstream) the rule is fixed so
-that it never needs deciding: upstream's sequence is authoritative; the
-fork's colliding record is renumbered to the next free number in the
-same commit as the sync, with every citation updated and the index rows
-confirmed; the fork never reserves a block of numbers, because a block
-is estate identity carried in the tree (ADR-231).
-
 ### 4e. Dependency version conflicts
 
 Compare `package.json` changes on both sides. If both branches updated
@@ -227,8 +220,7 @@ request — re-true a permanent document; narrow a plan whose scope is
 partly overtaken; archive a plan whose whole premise the other branch
 delivered; add a dated section to a dated record, never rewrite it. The
 sweep is complete when a second pass over the same terms finds nothing
-new. For a lineage sync (a fork integrating its upstream) the
-cross-fork-integration guide runs this step as §6.
+new.
 
 ## Phase 5: Create Characterisation Tests
 

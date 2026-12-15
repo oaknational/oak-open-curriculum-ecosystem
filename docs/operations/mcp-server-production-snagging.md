@@ -63,4 +63,4 @@ takes it up.
 ## Evidence
 
 Entries 1 to 4 come from the comparison recorded in
-[the consistency report of 2026-11-16](../../.agent/reports/reunification-production-preview-consistency-2026-11-16.md).
+[the consistency report of 2026-11-16](../../.agent/reports/mcp-server-production-preview-consistency-2026-11-16.md).

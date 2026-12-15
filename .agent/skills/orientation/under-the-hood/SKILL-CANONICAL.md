@@ -158,10 +158,9 @@ conserved in the pre-2026-07 planning backlog).
 ## Access-Aware Fork (teammate vs external visitor)
 
 Ask whether they are joining the Oak team or exploring from outside **only when it
-changes what you would offer** — setup, the wider working set, or the
-teammate-only parts of the planning corpus — not before. Then adapt silently:
-route external visitors past the teammate-only surfaces (the sanctioned MCP set
-and the list of Oak repositories teammates clone alongside) without
+changes what you would offer** — setup or the teammate-only parts of the
+planning corpus — not before. Then adapt silently: route external visitors
+past the teammate-only surfaces (the sanctioned MCP set) without
 announcing the machinery, and if contribution comes up, relay `CONTRIBUTING.md`'s live statement on external
 contributions plainly and warmly. **This question routes documentation only — it
 never gates secrets or access.**

@@ -131,10 +131,8 @@ capability. Applications and services concentrate on composition, policy,
 operations, and experience. Vendor-specific adapters remain at the edge, and
 generated repetition is cured at its authority or generator.
 
-The detailed projection and core-admission test lived in OCE's
-"Foundations first" architecture page, which was not transplanted; the
-projection here is the Cardinal Rule (`principles.md`), with the entity
-graph as the one authority every rendered surface derives from.
+The detailed projection and core-admission test are in
+[Foundations first](../../docs/architecture/foundations-first.md).
 
 ### Parallax
 
@@ -235,7 +233,7 @@ to real people.
 
 - [PDR-135: The Cost-of-Change Gradient](../practice-core/decision-records/PDR-135-cost-of-change-gradient.md)
   — portable identity, decision, and falsifiers.
-- [Principles §Cardinal Rule](../directives/principles.md#cardinal-rule-of-this-repository)
-  — this repository's projection: one authority, every surface derived.
-- OCE's "Foundations first" page and its TypeScript estate review
-  applied the pattern there; neither was transplanted.
+- [Foundations first](../../docs/architecture/foundations-first.md) — software
+  architecture projection and core-building-block quality contract.
+- [TypeScript estate review promotion frame](../reports/typescript-estate-consolidation-review/foundational-building-blocks-frame.md)
+  — one evidence programme applying the pattern without owning it.
