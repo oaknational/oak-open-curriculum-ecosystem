@@ -11,7 +11,7 @@ Practice is the reusable plain-text framework, philosophy and commitment that
 lets agents from major vendors collaborate on the open curriculum
 infrastructure, learn from each session, and keep institutional and
 operational knowledge in the repository where future agents and humans can
-use it; the Practice originated here, and the sibling estate received the
+use it; the Practice originated here, and another Practice estate received the
 lineage by transplant on 2026-09-12.
 
 ## Directives
@@ -203,7 +203,7 @@ this repo's day-to-day:
 
 | PDR                                                                                              | Subject                                                  |
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| [PDR-005](practice-core/decision-records/PDR-005-wholesale-practice-transplantation.md)          | Wholesale Practice transplantation (the sibling estate's genesis) |
+| [PDR-005](practice-core/decision-records/PDR-005-wholesale-practice-transplantation.md)          | Wholesale Practice transplantation (another Practice estate's genesis) |
 | [PDR-009](practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md) | Canonical-first cross-platform architecture              |
 | [PDR-014](practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md) | Consolidation and knowledge-loop discipline              |
 | [PDR-018](practice-core/decision-records/PDR-018-planning-discipline.md)                         | Planning discipline                                      |

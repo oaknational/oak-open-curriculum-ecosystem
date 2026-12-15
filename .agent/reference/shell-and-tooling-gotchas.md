@@ -571,9 +571,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   the port (a dev server, an earlier gate still running) fails the gate with a bind or connection
   error that reads like a test defect. Check the port is free (`lsof -nP -iTCP:3000 -sTCP:LISTEN`)
   before a push that runs the gate (the 2026-09-16 orchestration recipe, homed 2026-09-30).
-- **Claude Code's Edit tool refuses a file in a sibling repository as unread until the Read
+- **Claude Code's Edit tool refuses a file in another repository as unread until the Read
   tool has read it** (2026-09-30): a `cat` or `sed` through Bash counts as a read only for files
-  under the session's own repository. Read the sibling file with the Read tool first, or make
+  under the session's own repository. Read that file with the Read tool first, or make
   the change with a scripted exact-match replace that asserts on its anchor.
 - **A regex over wrapped prose misses a phrase split across a line break** (2026-10-01): `\bthe
   lineage's\b` found 80 uses and missed nine whose "the" ended the previous line; match whitespace
@@ -815,7 +815,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   green local gate**: a bare `build` ignore line swallowed a carried directory, so the local
   gate passed and CI went red (2026-10-05). After copying a directory, `git ls-files` it in the
   receiving tree and `git check-ignore -v` anything missing, before the commit.
-- **A sibling's gate that needs a browser takes one Playwright install per Playwright version**
+- **Another Practice estate's gate that needs a browser takes one Playwright install per Playwright version**
   (`pnpm --filter <app> exec playwright install chromium-headless-shell`), and knip's exit is
   the verdict while its hint count is information: the two estates differ on
   `treatConfigHintsAsErrors`, a family drift to name, not a finding (2026-10-05).
@@ -1044,7 +1044,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   template's earlier body (`git log --follow -- <path>`, then `git show <sha>:<path>`) was the
   right one (2026-11-20).
 - **A phrase substituted for a name is read where it lands.** A role phrase that begins with an
-  article broke four sentences ("after the" followed by "the sibling estate's"). After the
+  article broke four sentences ("after the" followed by "the other estate's"). After the
   substitution, search the changed files for the phrase after an article on the same line or
   the line before. Three shapes cover nearly every name in a record: a role phrase in prose, a
   placeholder inside a code span, and square brackets inside a quoted message (2026-11-21).

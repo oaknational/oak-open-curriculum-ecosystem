@@ -102,7 +102,7 @@ describe('findMissingPathCitations', () => {
       {
         path: '.agent/skills/x/SKILL-CANONICAL.md',
         content: [
-          'Imported from a sibling Practice (source repo-relative',
+          'Imported from another Practice estate (source repo-relative',
           'path `.agent/skills/x/SKILL-CANONICAL.md`; see `.agent/rules/also-gone.md`).',
           'See `.agent/memory/active/patterns/gone.md`.',
         ].join('\n'),

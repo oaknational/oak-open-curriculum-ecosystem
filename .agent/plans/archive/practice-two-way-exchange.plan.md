@@ -174,7 +174,7 @@ needs to act.
 **The unit and the finish.** The unit of work is the J row, one moderate pull request per story,
 never per slice. The exchange is finished when a computed path delta of `agent-tools/src`,
 `agent-tools/smoke-tests`, `.agent/skills`, `.agent/rules` and `.agent/directives` between the
-two default tips shows no JC.net-only file on any port line, every decline line has a register
+two default tips shows no second-estate-only file on any port line, every decline line has a register
 row with its reason, and the register reads 21 of 21 rows landed or declined beside both heads.
 The delta found three innovations the register never counted (the merge-bot retire command,
 arc-metrics, the pr-watch harvest family); they are brought, with register rows, not struck.
@@ -182,11 +182,11 @@ arc-metrics, the pr-watch harvest family); they are brought, with register rows,
 **The rules for the window.** One open pull request per seat, three across both estates;
 nothing finished waits outside a pull request; a seat at its legs helps close another's pull
 request. Only the next pull request in the order syncs after a landing; the others stay BEHIND
-without a CI run. No review request after a sync (content binding holds the legs). No JC.net
+without a CI run. No review request after a sync (content binding holds the legs). No second-estate
 twin of a lineage landing until the review that follows the close. No register refresh as its
 own pull request: rows land on the coordination branch in the landing's own minute. The source
-is frozen: a Practice change conceived on JC.net during the window is made on the lineage. Ports
-read JC.net at its current main tip, never a pin. Codex and LinkedIn appear in no line of the
+is frozen: a Practice change conceived on the second estate during the window is made on the lineage. Ports
+read the second estate at its current main tip, never a pin. Codex and LinkedIn appear in no line of the
 window.
 
 **The order.** 305 (Myrtle, its door); 309 (Siren, one cure commit after 305 lands); B1 as pushed
@@ -196,16 +196,16 @@ and J18 note 5, stacked on B1 (Siren); arc-metrics with its two helpers (Nova); 
 with the two portability validators (Myrtle); the Practice docs pull request (Nova: three skills,
 the channel rule, J10, J11, N3, the WIP clause); J16's Gemini surface with the comparison's
 template gains (Myrtle, after the docs pull request); the strictness units measured first (Nova);
-todo 7's re-pin on JC.net (Siren); at the finish the settling and decline rows, the lessons batch
-into the Box, the JC.net fold, the prose-class close pull request with the owner's word, the
+todo 7's re-pin on the second estate (Siren); at the finish the settling and decline rows, the lessons batch
+into the Box, the second estate's fold, the prose-class close pull request with the owner's word, the
 lineage fold, and the verification.
 
 **Routed here on 2026-10-01** from the walk of both comms streams, each one piece of parity
 work with no other home: wire `practice:substrate:check` into `repo-validators:check` (it exits
 0 on a fresh worktree since pull request 205, merged 2026-09-25) and dispose of that pull
-request's five other body follow-ups; port PDR-082's dialogue-channel bullet (JC.net, amended
+request's five other body follow-ups; port PDR-082's dialogue-channel bullet (the second estate's, amended
 2026-09-13, owner-directed), naming this estate's channel home (`comms-channels`) in place of
-JC.net's channel rule; take JC.net's `cricket-procedure.md` bytes for F1 and F5 to F7 and
+the second estate's channel rule; take the second estate's `cricket-procedure.md` bytes for F1 and F5 to F7 and
 re-render the adapters.
 
 **Amended 09:4xZ on the owner's words** (given in Siren's session, relayed verbatim on both

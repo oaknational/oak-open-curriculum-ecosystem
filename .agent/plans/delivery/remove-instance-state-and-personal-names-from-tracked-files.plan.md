@@ -108,7 +108,7 @@ records, accepted and left for the next work on these templates:
   PDRs too.
 
 The owner's answers by question prompt on 2026-11-21: package manifests name the organisation
-only, and passages about the sibling estate are removed from this estate's rules and skills.
+only, and passages about the other Practice estate are removed from this estate's rules and skills.
 
 ## Mechanism
 
@@ -116,7 +116,7 @@ Three kinds of occurrence, each with its own cure.
 
 1. **An example or a fixture.** A login used to show a shape (a test's reviewer, a rule's
    sample command) becomes an invented one, such as `a-person` or `example-org/example-repo`.
-2. **An instance fact.** A sentence that says what this instance's owner, bot, sibling
+2. **An instance fact.** A sentence that says what this instance's owner, bot, another
    repository or settings are moves to per-checkout configuration or the operator profile,
    following the merge-bot configuration's shape (an untracked file behind a tracked example),
    or is deleted when nothing reads it. The rule keeps the general requirement.
@@ -138,9 +138,7 @@ built first as a report, to drive the dated-record pull requests, and runs in
 `repo-validators:check` now that the tree is clean.
 
 What it does not find: a personal mail address or domain that is not a code owner's account
-name (the local list adds those on a machine that wants them), and the initials abbreviation
-of the sibling estate's site, which is none of an account, a domain or an address and stays
-in the records that use it.
+name (the local list adds those on a machine that wants them).
 
 ## Acceptance criteria
 
@@ -173,8 +171,8 @@ Still open under this plan: the reviewer templates not yet read line by line, an
 places where the restored template bodies are behind this repository's records (both under
 "Found during delivery" above).
 
-Dated note, 2026-11-30, brought up to date on 2026-12-01. Also still open: text that speaks
-of a sibling estate. The owner, 2026-11-30, in native chat with the seat Leopard seeks
+Dated note, 2026-11-30, brought up to date on 2026-12-01. Also still open: text that uses
+the term the owner rejects here. The owner, 2026-11-30, in native chat with the seat Leopard seeks
 Whisper (89d5c1): "There is no "sibling estate", that is utterly outdated guidance". He said
 it after that seat planned a pull request in a second repository from the rule
 `cross-estate-work-must-reduce-divergence`, which oaknational#1047 had kept, reworded.
@@ -198,7 +196,7 @@ it after that seat planned a pull request in a second repository from the rule
   under `cognition/`, where "sibling" means another skill.
 - **Not decided**: the rule `cross-repo-sessions-run-the-join-ceremony`, the skill
   `inter-practice-collaboration`, and the clause of the rule `record-generalisation-moves`
-  on text taken from a sibling estate. They are about joining another repository's Practice
+  on text taken from another Practice estate. They are about joining another repository's Practice
   and exchanging text with it. Whether sessions in other repositories still rely on them is
   the owner's to say.
 - **Left as written** in the rules and skills: a mention that gives a seat nothing to do
@@ -220,7 +218,7 @@ it after that seat planned a pull request in a second repository from the rule
   removes account names, domains and addresses, and the validator's list holds only those
   three kinds; a field that carries one of those is in scope like any other line.
 - The Practice Core (`.agent/practice-core`): its provenance file, its changelog and its
-  decision records name the sibling estate and the Practice's author as attribution and
+  decision records name the other Practice estate and the Practice's author as attribution and
   history, and stay as they are; the validator skips the directory (the owner's answer by
   question prompt, 2026-11-21). In the architectural decision records and in PDR-118 only
   an account name is replaced with a role word.

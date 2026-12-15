@@ -31,7 +31,7 @@ and ALL of it must be finished soon."
 This node is that end state. It replaces the open-ended reading of "complete" (every exchange row
 landed by hand, every measured difference driven to zero, every capability carried both ways) with
 five states a reader can verify in a minute each, sized from the day's measured rate, and finished
-within one day of its authoring. The repositories are JC.net (this one) and OCE, the owner's two
+within one day of its authoring. The repositories are OCE and the second estate, the owner's two
 Practice-bearing repositories.
 
 ## Goal
@@ -123,16 +123,16 @@ In plain terms, when this node is done:
 ## Size and sequence (the Director's computation at authoring)
 
 Measured on the authoring afternoon under one open pull request per repository: about 19 minutes
-per landing in JC.net and 15 in OCE, review rounds included.
+per landing in the second estate and 15 in OCE, review rounds included.
 
 | End state | Remaining work | Size | Position |
 | --- | --- | --- | --- |
-| 1 | one JC.net slice; four OCE slices; the archive move; the notebook rotation | about two hours of door time, two records commits | first, both repositories, now |
+| 1 | one second-estate slice; four OCE slices; the archive move; the notebook rotation | about two hours of door time, two records commits | first, both repositories, now |
 | 2 | the port's sizing run; the two folds; one pull request or a removal | half an hour, two ceremonies, at most one pull request | after 1's slices; the folds at the rollover |
-| 3 | the generator run, the classification pass, the register close | about four hours, one seat, one pull request per repository | JC.net's seat after 1 |
+| 3 | the generator run, the classification pass, the register close | about four hours, one seat, one pull request per repository | the second estate's seat after 1 |
 | 4 | the census in both repositories | about one hour per repository, one records commit each | with 3 |
 | 5 | the product node; its first pull request | about one hour; then per the node | OCE's seat between doors, then the slot |
-| 1 and 2 | the first-batch skills residue found by the omnibus branch's content proof: six skill and tooling files in OCE, two in JC.net (the other four already carry their lessons on main in later words), two records passages, one directive passage | one pull request per repository (six files in OCE, two in JC.net), one records commit, one directive edit per repository under the context floor | after 1's slices, before the inventory |
+| 1 and 2 | the first-batch skills residue found by the omnibus branch's content proof: six skill and tooling files in OCE, two in the second estate (the other four already carry their lessons on main in later words), two records passages, one directive passage | one pull request per repository (six files in OCE, two in the second estate), one records commit, one directive edit per repository under the context floor | after 1's slices, before the inventory |
 
 Finish: every row done within one day of authoring; the Director reports the counts at each
 cadence and stops the seat when all five hold.
@@ -156,7 +156,7 @@ is asked for then and gates nothing here.
 Sliced at pickup by the implementers; each slice a single-story pull request within its round
 budget.
 
-1. JC.net seat: land the last slice; recount the exchange register at the current heads and
+1. The second estate's seat: land the last slice; recount the exchange register at the current heads and
    compute the port delta; close the open rows into the report; run the generator and classify;
    run the census here; move the notebooks after the write list closes; rotate the notebook.
 2. OCE seat: land the four slices with their cure scripts applied first; author the product node

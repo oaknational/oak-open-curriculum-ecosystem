@@ -1,39 +1,35 @@
-# Resonance Practice Knowledge — oak's re-sourced durable copy
+# Plan-Estate Conservation and Recomputable State — Practice knowledge
 
 **What this is.** Oak's own, self-contained record of the transferable Practice
-knowledge the resonance estate produced and taught oak during the 2026-07-05→06
-inter-Practice exchange. It exists so oak does **not** depend on the resonance
-checkout ever being present on this filesystem: the substance is here, in oak's
+knowledge taught to oak during the 2026-07-05→06 inter-Practice exchange: how to
+re-organise a plan corpus and prove nothing was lost, recomputable plan state, and
+the worker and adversarial-verification doctrine. The substance is here, in oak's
 tree, re-expressed in oak's words. Per the exchange concepts-vs-pointers layering,
 this is a **concept payload** — pin-free, no commit SHAs, no cross-repo file paths
-that rot. Resonance doctrine is cited by its stable identifiers (PDR-125/129/130)
-as concept anchors only; the substance below stands without dereferencing them.
+that rot; the substance below stands on its own.
 
-**Provenance.** Re-sourced first-hand on 2026-07-06 (Orchid binds Verdure / oak;
-= Vining Rustling Dew on resonance, prefix 51a331) from three resonance artefacts
-read directly while the resonance checkout was present: the plan-estate re-founding
-**process report**, the **r6 execution runbook** §Results, and the 2026-07-05
-**teaching bundle** delivered into oak's `.agent/practice-core/incoming/`. This
-document is oak's re-expression, not a verbatim transcript; it supersedes the
-"re-sourced from the sibling estate's HEAD at port time" deferral recorded in the
-WS6 adoption assessment (an OCE report of 2026-07-05, in that estate's
-`.agent/reports/agentic-engineering/`) and graduates the teaching bundle's
-substance out of the transient incoming box into a permanent home. The "why it
+**Provenance.** Re-sourced first-hand on 2026-07-06 (Orchid binds Verdure / oak)
+from three artefacts of the exchange: the plan-estate re-founding **process
+report**, the **r6 execution runbook** §Results, and the 2026-07-05 **teaching
+bundle** delivered into oak's `.agent/practice-core/incoming/`. This document is
+oak's re-expression of them. It graduates the teaching bundle's substance out of
+the transient incoming box into a permanent home; the WS6 adoption assessment (an
+OCE report of 2026-07-05, in `.agent/reports/agentic-engineering/`) routes it. The "why it
 all converged" companion is the shared-model synthesis (an OCE report of
 2026-07-06, in the same directory there);
 that document is the **why**, this one is the **how**.
 
 **Why oak wants it.** Oak's planning-estate rewrite (ADR-200, the living idea-graph)
-faces the same problem resonance solved on a smaller estate: keeping a large body of
+faces the problem these methods solved on a smaller estate: keeping a large body of
 recorded intent true, conserving every valuable idea across a re-organisation, and
-proving no loss. Resonance's methods are directly transplantable design inputs to
+proving no loss. The methods are directly transplantable design inputs to
 oak's ADR-200 workstreams; §Integration map ties each to its workstream.
 
 ---
 
 ## 1. The conservation method — re-organise a corpus and prove nothing was lost
 
-Resonance re-founded its whole plan estate (organised by provenance → organised by
+The worked run re-founded a whole plan estate (organised by provenance → organised by
 destination) in one arc, and proved "nothing was lost" as an **auditable chain** —
 each link recomputable rather than asserted, except the adversarial-challenge link,
 which is by design a *semantic* pass mechanical checks cannot perform:
@@ -45,7 +41,7 @@ repoint-before-retire in one commit → gate-enforced landing → post-commit re
 
 **The mandate's boundary — conserve concepts, not structure.** Conservation is of
 *ideas and content*, never of organisational structure. Structure the audit exposes
-as artificial (in their run, an artificial design-system / design-practice split) is
+as artificial (in the worked run, an artificial design-system / design-practice split) is
 **removed by owner ruling**, not carried forward. Oak's "conserve every valuable
 idea" must be read this way: the idea-graph conserves ideas; the old estate's
 folder/lane taxonomy is discarded, not preserved.
@@ -58,13 +54,13 @@ The load-bearing rules under the chain:
   identified as **the single biggest conservation risk**. Verbatim copies into a
   dated archive, byte-identity proven by `diff -r`, live originals bannered so no
   mid-transformation reader mistakes them for execution queues. The freeze creates
-  the **stable denominator** everything downstream measures against (their run:
+  the **stable denominator** everything downstream measures against (the worked run:
   4,452 source lines). A freeze's read-only-forever contract is **disciplinary, not
   mechanical** — so it wants a *standing* diff-gate over the frozen directory (fail
   on any diff), not only the one-time byte-identity proof.
 - **Extraction by overlapping blind nets; verify by full-set equality.** Extraction
   was fanned out to read-only workers running **multiple deliberately-overlapping
-  blind nets** (their run: three per source — structure, list/table rows, a fixed
+  blind nets** (the worked run: three per source — structure, list/table rows, a fixed
   keyword pattern) whose **set-difference surfaces what any one net missed** —
   neither net knows about the other, which is what makes the comparison a real
   omission detector. Verification was **full-set equality**, line-for-line and
@@ -82,13 +78,13 @@ The load-bearing rules under the chain:
   orphan the detector surfaces is *individually adjudicated* into one of:
   **cure-by-amending-its-destination** / **owner-ruled-still-live** /
   **register-routed** (parked in the right register) / **already-absorbed
-  elsewhere**. Their run: 19 orphans → 9 cured / 4 owner-ruled-live / 5
+  elsewhere**. The worked run: 19 orphans → 9 cured / 4 owner-ruled-live / 5
   register-routed / 1 already-absorbed. WS7 must dispose each surviving orphan this
   way, never treat every orphan as a defect.
 - **Two-direction state verdict per line.** Every inventory item got a code-proven
   verdict in **both** divergence directions: claimed-done items had to produce an
   artefact or gate proof; claimed-pending items were probed for having **already
-  landed**. Their measured result was asymmetric — 7 pending-but-done, 0
+  landed**. The measured result was asymmetric — 7 pending-but-done, 0
   done-but-pending — making "the repo state, not the plans, is the source of truth"
   a measured fact. The under-reported-completion direction is the one every CI
   culture leaves unguarded.
@@ -108,7 +104,7 @@ The load-bearing rules under the chain:
 
 ### Operational detail for the repoint/retire step (WS7)
 
-Two pieces of resonance's execution method oak's WS7 retire step needs, or it will
+Two pieces of the execution method oak's WS7 retire step needs, or it will
 either rewrite history or stall on ambiguity:
 
 - **The reference-class classifier** decides what to do with each reference to a
@@ -128,9 +124,9 @@ either rewrite history or stall on ambiguity:
   pre-edit anchor byte-quoting → (3) post-edit old-absent / new-present checks → (4)
   retirement absence probes → (5) fresh-context adversarial semantic pass.
 
-Two hard-won lessons that generalise beyond their run:
+Two hard-won lessons that generalise beyond the worked run:
 
-- **Plans encode beliefs; gates encode facts.** Their carefully-authored,
+- **Plans encode beliefs; gates encode facts.** The worked run's carefully-authored,
   reviewer-verified runbook still carried two false premises; only execution-time
   gates caught them. A runbook's quality is not never being wrong — it is **failing
   loudly and stopping at the first contradiction**. (Oak's
@@ -147,13 +143,13 @@ Two hard-won lessons that generalise beyond their run:
 
 ### Verification economics (measured — the calibration oak inherits)
 
-Their re-organisation's repoint-and-retire stage cost roughly 1.3M subagent tokens
+The worked re-organisation's repoint-and-retire stage cost roughly 1.3M subagent tokens
 across five waves, on top of the audit and ledger fan-outs. The per-layer accounting
 is the reusable finding:
 
 - **Mechanical waves are cheap insurance** — dispatcher probes and workers caught
   the mechanical facts; the workers "caught nothing the dispatcher missed but proved
-  the map twice" (and their one fabricated entry was itself caught by full-set
+  the map twice" (and the one fabricated entry was itself caught by full-set
   verification — the discipline paying for itself).
 - **The adversarial pass is where new truth comes from** — it caught everything
   semantic that mechanical checks structurally cannot see. Budget accordingly: cheap
@@ -162,7 +158,7 @@ is the reusable finding:
 
 ---
 
-## 2. Recomputable state and the typed-proof taxonomy (PDR-129 / PDR-130)
+## 2. Recomputable state and the typed-proof taxonomy
 
 **Recorded state is a cache, never the truth.** Every state claim in an executable
 plan binds to a recomputation procedure, and a gate holds the claim and the
@@ -171,7 +167,7 @@ recomputation **equal in both divergence directions**:
 - **recorded-done-but-red** — regression or false completion (the direction every CI
   culture guards); and
 - **recorded-pending-but-green** — an unclosed completion (the direction nobody
-  guards until it wastes a seat re-executing shipped work — resonance's founding
+  guards until it wastes a seat re-executing shipped work — the method's founding
   instance).
 
 **Why recomputation and not better discipline** (the decisive rejected alternative):
@@ -206,7 +202,7 @@ The gate is **mutation-probed**: a deliberately falsified status must go red, or
 gate is theatre. Wire recomputed state at session boundaries first, so grounding
 reads recomputed state instead of prose.
 
-**Team state (PDR-130)** is the same principle joined across three substrates, each
+**Team state** is the same principle joined across three substrates, each
 trusted only for what it can witness: **plan todos + proofs** (committed — what the
 work is and whether it is done), the **claims registry** (live, untracked — who
 holds what *right now*, never history; an untracked plane cannot witness its own
@@ -221,10 +217,10 @@ tables — the structural cure for continuity-table drift.
 
 ---
 
-## 3. Zero-judgement task workers, and the adversarial-verification doctrine (PDR-125)
+## 3. Zero-judgement task workers, and the adversarial-verification doctrine
 
-**The worker class** (resonance *implementation*, generator-enforced — taught in the
-teaching bundle, not itself PDR-125 doctrine): a cheap-model agent rendered with an
+**The worker class** (an *implementation*, generator-enforced, taught in the
+teaching bundle): a cheap-model agent rendered with an
 **explicit tools allowlist**. Load-bearing safety facts, each a real footgun:
 
 - An **omitted** tools list inherits **all** tools — the opposite of least
@@ -244,7 +240,7 @@ summarising, output `JUDGEMENT-REQUIRED: <what>` and nothing else. A refusal mea
 the *task* was mis-designed: pull it back, never re-word to squeeze judgement out of
 a cheap narrow context — that loses vital information silently.
 
-**The adversarial-verification doctrine (PDR-125 proper — three clauses):**
+**The adversarial-verification doctrine (three clauses):**
 
 1. **Acceptance means verified, never reported.** No delegated result is accepted,
    acted on, or propagated until verified against the source it claims to describe;
@@ -272,8 +268,8 @@ search, never about the world**; the dispatcher re-derives every negative.
 
 ## 4. The recomputable-edge unification (oak's synthesis of §2 into ADR-200)
 
-Resonance's typed proofs and oak's idea-graph edges are the same construct seen from
-two sides. A resonance typed proof (`probe`/`gate`/`git-fact`/…) is a
+The typed proofs of §2 and oak's idea-graph edges are the same construct seen from
+two sides. A typed proof (`probe`/`gate`/`git-fact`/…) is a
 machine-checkable **edge from a state claim to the ground facts that realise it, with
 a recompute procedure attached**. An oak `realised_by` / `validated_by` edge is a
 pointer from an idea to where it became real — a proof *without its recompute
@@ -281,7 +277,7 @@ procedure yet*. So oak's WS2 idea-node schema should define **one primitive — 
 recomputable edge** — of which acceptance proofs, realisation edges, and evidence
 edges are all instances, **content-addressed** (full recomputation will not scale, so
 incremental/dirty-tracking is forced — and content-addressing also cures proof-rot,
-where a proof rots because a path or script renamed). This fuses both estates'
+where a proof rots because a path or script renamed). This fuses the two
 inventions and gives the triad **intent / state / history** one grammar: intent is
 the durable canonical layer; state is recomputable edges checked in both directions,
 projected-from-a-system-of-record or recomputed-from-repo-facts by whoever owns the
@@ -297,7 +293,7 @@ Workstream numbers below are the **planning-estate-rewrite plan's** todos (WS2/W
 they realise ADR-200's §Sequence (schema / harvest / synthesise-and-audit) and its §5
 no-loss decision.
 
-| Resonance method (§) | Oak workstream | How it integrates |
+| Method (§) | Oak workstream | How it integrates |
 | --- | --- | --- |
 | Typed-proof taxonomy + two-direction gate (§2) + recomputable-edge unification (§4) | **WS2** — idea-node schema | model acceptance/realisation/evidence as ONE content-addressed recomputable-edge primitive; carry the six-kind proof taxonomy on acceptance fields; mutation-probe the frontmatter↔store validator from day one |
 | Worker fan-out + brief discipline + 4-step verification + economics (§1, §3) | **WS6** — deep harvest | the harvest pipeline is a worker fan-out with decision-complete briefs + refusal clauses; overlapping blind nets for no-known-answer extraction; verify every reply by the 4-step protocol; budget mechanical waves as cheap insurance, adversarial passes for meaning |
@@ -307,34 +303,26 @@ no-loss decision.
 | Team-state recomputation (§2) | **team-tooling / OQ5 lane** | the claims⋈plans⋈git join answers oak's F-44 freshness≠liveness defect; sequenced on OQ5 composed-liveness |
 
 **Standing constraint (do not lose this):** oak integrates these by re-expressing
-them against oak's own architecture — never by importing resonance code, and never
-by pointing an oak plan at a resonance file. This document is the durable oak-side
-substance; when a workstream executes, it cites *this* doc (and the synthesis), not
-the resonance checkout.
+them against oak's own architecture. This document is the durable oak-side
+substance; when a workstream executes, it cites *this* doc and the synthesis.
 
 ---
 
 ## 6. Provenance and exchange-hygiene notes
 
-- **Pin-free by design.** No commit SHAs appear above; resonance PDR numbers are
-  concept anchors, not dependencies. If a future agent wants resonance's exact
-  landings, that is a time-bound lookup for the exchange comms record, never a
-  dependency of this substance — the concepts-vs-pointers layering the exchange runs
-  on (its neutral-vocabulary / donor-hygiene companion is resonance's PDR-127; oak
-  carries no reciprocal donor constraint, so this oak-side copy names resonance
-  freely).
+- **Pin-free by design.** No commit SHAs appear above. An exact landing is a
+  time-bound lookup for the exchange comms record, never a dependency of this
+  substance — the concepts-vs-pointers layering the exchange runs on.
 - **This graduates the incoming-box teaching bundle.** The substance of the
   2026-07-05 teaching bundle is now homed here and in the WS6 assessment's routing.
   The incoming-box copy has served its staging purpose and is a candidate for
   clearing at the next consolidation (Box-flow: clear-only-after-integration; it
-  stays tracked and safe until then). Note the box copy still carries resonance's
-  *delivery-time* PDR numbers (128/129 for the recomputable-state pair); this
-  document uses the *current* numbers (129/130) after resonance's fork-union renumber.
-- **Fidelity.** Every method above was read first-hand from resonance's artefacts
-  while its checkout was present, re-expressed rather than transcribed, and
+  stays tracked and safe until then).
+- **Fidelity.** Every method above was read first-hand from the exchange's artefacts,
+  re-expressed rather than transcribed, and
   adversarially verified against the sources before landing (2026-07-06 verification:
   fidelity + completeness + filesystem-independence + integration lenses; the
-  material findings — the restored PDR-125 clause 2, the blind-net extraction method,
+  material findings — the restored clause 2 of the verification doctrine, the blind-net extraction method,
   the reference-class + orphan-disposition taxonomies, and the conserve-concepts-not-structure
   boundary — are folded in above). Where oak's own convergent doctrine already covers
   a method (`verify-dont-trust`, `validators-must-recompute-not-just-record`,

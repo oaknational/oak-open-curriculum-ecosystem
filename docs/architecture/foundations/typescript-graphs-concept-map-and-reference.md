@@ -190,14 +190,12 @@ For a consequential seam, record a short contract:
 
 ## 5. Contrasting consumer questions
 
-The examples below describe possible consumer questions. OCE’s need for fundamental graph capabilities is owner-established; the 8 September investigation inspected selected OCE source at `3864af2253a1a00feb4850a7594bee18dc4072d0`. That inspection provides selective integration evidence for the proposed capability investment. CV and personal-knowledge-graph implementations and detailed requirements remain uninspected.
+The examples below describe possible consumer questions. OCE’s need for fundamental graph capabilities is owner-established; the 8 September investigation inspected selected OCE source at `3864af2253a1a00feb4850a7594bee18dc4072d0`. That inspection provides selective integration evidence for the proposed capability investment.
 
-| Consumer                             | Illustrative question                                                                                                 | Distinctions exposed                                                                       |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| OCE                                  | Which relationships belong in a selected curriculum or knowledge view, and what does a traversal or ordering justify? | Domain semantics, source fidelity, projections, operation contracts and reuse.             |
-| CV repository                        | How can experiences, contributions, skills and evidence support several accurate presentations over time?             | Entity versus claim, temporal intervals, evidence links, ranking and presentation choices. |
-| Personal knowledge graph             | How can imported sources disagree, be corrected and disclose different subsets while remaining traceable?             | Reconciliation, attribution, uncertainty, time, access and portability.                    |
-| Software dependency or workflow tool | How should scheduling react to a cycle or an incremental change?                                                      | Structural invariants, algorithms, mutation, invalidation and execution.                   |
+| Consumer                             | Illustrative question                                                                                                 | Distinctions exposed                                                           |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| OCE                                  | Which relationships belong in a selected curriculum or knowledge view, and what does a traversal or ordering justify? | Domain semantics, source fidelity, projections, operation contracts and reuse. |
+| Software dependency or workflow tool | How should scheduling react to a cycle or an incremental change?                                                      | Structural invariants, algorithms, mutation, invalidation and execution.       |
 
 A finding can be universal under mathematical assumptions, shared across some consumers, or specific to one domain. State which. Generality is demonstrated by preservation of the relevant contract across contrasting cases, rather than by the number of applications named.
 

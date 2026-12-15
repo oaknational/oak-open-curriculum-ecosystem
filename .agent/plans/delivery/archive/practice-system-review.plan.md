@@ -18,8 +18,8 @@ ratified_where: >-
   reshaped after two Cricket checks (a two-hour layer pass writing a one-page model, one hour of
   evidence rows, one landing, about four hours of one seat); the answer, verbatim, "Ratify as
   reshaped (Recommended)", ratifies the node in both estates as one system. This frontmatter is
-  the record of the word in each estate; the card's full text is kept in the sibling estate's
-  napkin block of 2026-10-04, a sibling-estate surface named here and not linked.
+  the record of the word in each estate; the card's full text is kept in the other Practice estate's
+  napkin block of 2026-10-04, named here and not linked.
 serves: best-of-each-practice
 impact_areas:
   - practice-and-estate
@@ -114,7 +114,7 @@ second, as claims to test against what runs.
    shared across workspaces and the custom lint rules on structure and complexity); reviewing;
    delivering value; developer experience and onboarding; strictness and contracts (what each
    contract protects and what enforces it); the learning loop (capture, distillation, graduation,
-   the inbound path from a sibling); collaboration and roles; structure (which directories hold
+   the inbound path from another Practice estate); collaboration and roles; structure (which directories hold
    definitions and which hold instances, where host-specific and machine-local things live). A
    row names the mechanisms the area holds, where each estate instantiates them, and the layer
    each sits in; it records only the exceptions: a mechanism that fits no layer or two, a
@@ -126,7 +126,7 @@ second, as claims to test against what runs.
    exists in the estate the row names, checked by the author's shell at writing and recorded in
    the pull request's description, the other estate's paths written as names, never links. It
    lands in this estate by one pull request with its README row, reviewed once, merged. The copy
-   for the sibling estate rides the landing that records the owner's word there, since the parent
+   for the other estate rides the landing that records the owner's word there, since the parent
    node's dated line must land in both estates then; no second review cycle and no byte proof.
 4. **After the owner's word, in the successor step, never under this node:** the owner's words
    of 2026-10-03 quoted above and the ratified definition land as amendment entries on PDR-143
@@ -198,7 +198,7 @@ from the reading); a second seat; a row per mechanism or per file.
 - Reversibility: a report in a directory, one pull request; the model is a proposal the owner can
   decline by class.
 - Landing path: `.agent/plans/delivery/` for this node, its body the same in both estates; the
-  report under `.agent/reports/agentic-engineering/` here, the sibling's copy with the owner's
+  report under `.agent/reports/agentic-engineering/` here, the other estate's copy with the owner's
   word.
 - Reviewers: the assumptions and documentation reviewers read the first sketch on 2026-10-03;
   two Cricket checks, one normal and one adversarial, read it on 2026-10-04 and returned
@@ -206,7 +206,7 @@ from the reading); a second seat; a row per mechanism or per file.
   a row per mechanism as the ledger's shape in prose, twin pull requests with a byte proof as the
   parity reflex under a new name, a contradiction between the third criterion and the mechanism,
   a three-week gate with no named successor. Each is cured in this revision: the model first at
-  two hours, one row per area with exceptions only, one landing with the sibling's copy riding
+  two hours, one row per area with exceptions only, one landing with the other estate's copy riding
   the owner's word, the amendments moved after the word, the gate dated and its successor named.
   Declined, with the reason: archiving the two-landings sketch (the owner's word keeps it a
   sketch as a perspective no longer held).

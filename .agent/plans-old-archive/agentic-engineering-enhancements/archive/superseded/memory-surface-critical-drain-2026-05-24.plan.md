@@ -1234,17 +1234,17 @@ Continued by Sylvan Sprouting Petal / `codex` / `GPT-5` / `019e59` under claim
 
 Changes:
 
-1. Verified the insight-report Item 12 "Cross-repo sibling list" candidate
-   against the named check: `.agent/practice-core/practice-lineage.md` does not
-   carry a sibling-repository map.
+1. Verified the insight-report Item 12 candidate (a cross-repo list of related
+   repositories) against the named check: `.agent/practice-core/practice-lineage.md`
+   does not carry a related-repository map.
 2. Verified the durable host-doc home exists at
-   `docs/engineering/sibling-repos.md`, with curated Oak sibling repositories,
+   `docs/engineering/sibling-repos.md`, with curated related Oak repositories,
    roles, maintenance ownership, and review triggers.
 3. Replaced the active-shard body with a processed pointer and preserved the
    original text plus disposition in the 2026-05-24 archive.
 
 Disposition: processed-body drain. The candidate should not amend
-Practice-Core because the sibling map is host-specific; the host engineering
+Practice-Core because the related-repository map is host-specific; the host engineering
 doc is the durable home.
 
 Validation:

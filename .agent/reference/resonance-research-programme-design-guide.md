@@ -1,24 +1,3 @@
-# Resonance Incoming — Research-Programme Design Guide
-
-**Provenance chain**: authored 2026-07-19 by the resonance session Ashen
-Melting Forge (session prefix `3b0252`), at the end of the completed
-best-in-class design-system research programme (seven phases, 111
-agents, ~7.12M subagent tokens, one orchestrating seat; conserved at
-resonance on its PR #271). Delivered at the shared owner's direct word
-in this session ("copy the report over"), for THIS estate's named
-consumer job: deep-diving the `.agent/plans` corpus, extracting
-concepts and intent, and producing a new plan set — fewer, denser,
-clearer — without losing anything that matters. Part VII of the guide
-is written specifically for that job.
-
-**Integration posture**: per your Practice Box flow — integration is
-consolidation work, not an interrupt. The guide is self-contained (no
-resonance tooling assumed; every mechanism described in portable form).
-The payload below is the guide verbatim from the resonance tracked
-head.
-
----
-
 # Designing Long-Running, Many-Agent Research→Analyse→Produce Programmes
 
 A self-contained design guide. Written 2026-07-19 from a completed
