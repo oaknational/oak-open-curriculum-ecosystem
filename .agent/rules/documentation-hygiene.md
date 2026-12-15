@@ -56,8 +56,9 @@ turns a citation into a misleading doc.
 **Private-upstream clause** (added 2026-07-21): when the upstream is a private
 repository with NO public URL, a working link cannot exist and is not
 required. The required citation is then: the upstream by the name the
-owner gives it (for a Practice repo, the Practice-exchange clause below
-governs the name), its repo-relative source path, the exchange vehicle (e.g.
+owner gives it (a Practice repo other than Castr is given no name: the
+exchange vehicle and the repo-relative path identify it, as the
+Practice-exchange clause below says), its repo-relative source path, the exchange vehicle (e.g.
 the inter-practice protocol / an incoming-capture note), and the
 adaptation note — the maximum reproducibility a private upstream permits.
 Stating "no public upstream URL exists" explicitly is part of the
