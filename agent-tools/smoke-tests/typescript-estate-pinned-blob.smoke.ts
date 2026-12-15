@@ -13,6 +13,7 @@ import type {
   ProcessPort,
   ProcessResult,
 } from '../dist/src/typescript-estate/ports.js';
+import { hermeticGitEnv } from './hermetic-git-env.js';
 
 /**
  * Built-form smoke for the commit-bound pinned-blob adapter (handoff step 4):
@@ -44,8 +45,16 @@ const realProcessPort: ProcessPort = {
   },
 };
 
+/**
+ * Runs the fixture's own git under {@link hermeticGitEnv}, so the operator's
+ * git configuration (commit signing above all) can neither steer nor break the
+ * repository the smoke builds.
+ */
 function git(root: string, ...args: readonly string[]): string {
-  const outcome = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+  const outcome = spawnSync('git', ['-C', root, ...args], {
+    encoding: 'utf8',
+    env: hermeticGitEnv(root),
+  });
   if (outcome.status !== 0) {
     fail(`git ${args.join(' ')} failed: ${outcome.stderr}`);
   }
