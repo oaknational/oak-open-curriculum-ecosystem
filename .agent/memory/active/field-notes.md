@@ -1799,3 +1799,25 @@ Written by the seat on Opus 5.5; not checked on Fable.
   creation, it does not require that a 'need' be proven". A third sentence of the same aside is
   already homed elsewhere: "any context measuring mechanism or workflow that causes the agent to
   stop rather than to work more efficiently is an antipattern".
+
+## 2026-12-15 — Luna calls Plasma (6710e6): a fleet removed references to other estates
+
+Written by the seat on Opus 5.5; not checked on Fable.
+
+### What happened
+
+- **Many editors, one tree, one gate.** Eighteen Opus agents in four waves edited disjoint file
+  lists in one worktree and made no git writes; the seat committed each finished list by explicit
+  pathspec, and the heavy gate runs once, at the single push. Waves two to four were cut from fresh
+  searches of what the earlier waves left.
+- **A scripted cutter over-cuts by class.** One agent cut history archives by script; a later
+  agent found whole classes of false positives ("port line", "ported from", "merge-back", a
+  sentence span that ran past its end) and restored them from the base commit. A cutter's log is
+  checked by class, before its output is trusted.
+- **An estimate read as a stop.** One agent stopped at its token estimate with its list unfinished;
+  the next brief said the estimate is a tripwire and never a stop, and no later agent stopped.
+- **A cut can make a heading.** Deleting the clause before "#173 landed" left a line beginning
+  `#173`, which markdownlint refused as a heading without a space; the cure is a word before the
+  number.
+- **Context capacity bounds a whole read.** The memory agents changed files totalling about 74,000
+  lines and read each hunk with its passage, not each file whole; a seam outside a hunk can remain.
