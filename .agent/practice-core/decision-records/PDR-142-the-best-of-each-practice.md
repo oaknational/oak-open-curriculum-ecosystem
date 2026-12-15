@@ -228,8 +228,8 @@ chosen the package as the route.
 Owner direction 2026-09-21 (the opening words, the together-NOW word, the
 equal-partners word, and nine answers by card, each recorded verbatim with
 its question in the estate where it was given). Authored jointly by the two
-exchange seats, Brazier spins Temper in the second estate and
-Zephyr guards Leeward (281e44) in OCE, on the shared rapid-comms
+exchange seats, Brazier spins Temper and, in OCE,
+Zephyr guards Leeward (281e44), on the shared rapid-comms
 channel of 2026-09-21: two blind drafts, four real cases answered blind, a
 blind ordering of the shared work, four adversarial checks from the
 seats' own model family and one from another vendor's model (Whippoorwill
@@ -241,7 +241,7 @@ third estate's colliding records renumber above 141.
 
 ### 2026-09-23 — concepts travel; bytes where they carry the concept
 
-**Context.** The review that landed this record in the second estate found its rule that shared
+**Context.** A review of this record found its rule that shared
 text travels as the donor's bytes in conflict with PDR-125 clause 7, which says concepts
 travel, never bytes, and normalises format on receipt. A seat could not follow both. Asked by
 card which record governs, the owner answered with the words the new clause quotes; asked
@@ -317,7 +317,7 @@ One such instance reopens the sentence with the owner, and this log says so.
 
 ### 2026-10-01 — capability parity: anything useful in one estate must reach the other (the owner's word)
 
-Asked whether the second estate adopts OCE's review-cost push gate and pr-tally, the owner, verbatim: "This
+Asked whether OCE's review-cost push gate and pr-tally travel, the owner, verbatim: "This
 shouldn't be a question, we are bringing both estates to the same level of capability, anything
 useful that one has must make it to the other." The sentence this record carries gains its
 direction: when one estate holds a useful capability the other lacks, the question is how and in
@@ -326,7 +326,7 @@ the owner set the next session's shape to capability parity, both ways.
 
 ### 2026-10-02 — the goal's three moves, confirmed by card (ruling 9 of the exchange node)
 
-**Context.** The exchange's delivery node in the second estate, archived there on its close,
+**Context.** The exchange's delivery node, archived on its close,
 closed 79 of 79 against the Practice inventory on 2026-10-02 and was superseded by the delivery
 node `practice-parity-for-extraction`. Five of its owner rulings still govern and had no record
 home; under PDR-019 as amended that day a plan carries sequence, size and proof and a record
@@ -372,14 +372,14 @@ owner, and this log says so.
 between the alignment and the extraction; heard first-hand and recorded by the exchange seat
 Brazier spins Temper, verbatim: "Full alignment first, we are defining excellent, this is
 absolutely the right choice, nothing is delayed or avoided because of the future extraction". On
-the rulings that were expensive in the second estate (the absolute no-IO test invariant and the
+the rulings found expensive (the absolute no-IO test invariant and the
 commit as the full local gate among six), asked again because an earlier click had collided with
 those words, the owner answered: "All six here now". §The owner's sentence quotes part of the
 first sentence; this entry carries both whole.
 
 **Decision.** The alignment of the instances precedes the extraction, and no lane is sized,
-deferred or declined against the extraction; the six rulings the second estate found expensive
-land there now, not after the entity exists. A seat that finds a landing expensive raises the cost
+deferred or declined against the extraction; the six rulings found expensive
+land now, not after the entity exists. A seat that finds a landing expensive raises the cost
 with the owner; it does not wait for the package.
 
 **Falsifier.** A lane deferred or cut on the ground that the entity will make it moot, with no
@@ -405,7 +405,7 @@ reopens this entry with the owner, and this log says so.
 ### 2026-10-02 — core skills and extension skills per domain (ruling 45 of the exchange node)
 
 **Context.** On 2026-09-28 at about 20:5xZ the owner answered, through the question tool, the
-Director seat of the second estate (Wick binds Temper), on a review finding that a domain
+Director seat Wick binds Temper, on a review finding that a domain
 skill family (design) carried one host's context; the node's Review dispositions row of that date
 records the words whole, in two parts: "Leave it until the review, the fundamental design skills
 need extracting from the context specific design skills. Ultimately the Practice serves any
@@ -456,8 +456,8 @@ the owner, and this log says so.
 
 ### 2026-10-05 — a Core record names an estate by its name where it records that estate's act
 
-**Context.** The doctrine landing of `practice-alignment-by-class` (the second estate's 321,
-OCE #353) carried the Core's records as one text, and its reviewers raised the same finding in both
+**Context.** The doctrine landing of `practice-alignment-by-class` (OCE #353)
+carried the Core's records as one text, and its reviewers raised the same finding in both
 estates: a Core record naming an estate ("OCE") reads as host-bound under
 this record's clause "naming no host". The conflict was put to the owner with that landing,
 never decided by the seat: the owner's word of 2026-09-30 ("it's not 'the lineage', it's OCE")
