@@ -69,8 +69,7 @@ the five MCP ticket ids, and `chatgpt package`, `codex package`, `zip upload`.
   `claude-directory-submission-form-inventory-2026-07-28.md`,
   `plugin-distribution-question-set-2026-07-30.md`, `slack-watcher-estate-review-2026-08-24.md`,
   `2026-09-01-why-delivery-stopped-when-the-merge-engine-was-a-seat.md`,
-  `skills-estate-organisation-ws0-working-record.md`, the 2026-10-02 parity-measure inventories and
-  ledger, `practice-inventory-2026-10-02.md`, `spotify-portal-ai-plugins-exploration-2026-09-12.md`
+  `skills-estate-organisation-ws0-working-record.md`, `spotify-portal-ai-plugins-exploration-2026-09-12.md`
   (Spotify's files), the comms-corpus and large-corpus data files, the comms-absorption-sweep
   signals; `.agent/research/wider-ecosystem/agent-skills-addyosmani-survey-2026-08-02.md`.
 - **Conserved corpora, left untouched by their own charter**: `.agent/plans-backlog-2026-07/`

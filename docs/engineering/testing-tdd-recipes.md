@@ -379,7 +379,7 @@ Each line is a lesson from the review of a test that had passed its gates.
 - **A mutant can survive because an earlier layer answers first.** Dropping an empty-token
   backstop survived until the token mint became an injected port: the mint's own schema had
   rejected the empty token before the backstop ran.
-- **Ported tests are reviewed as tests.** Tests carried byte-for-byte from another Practice repo
+- **Ported tests are reviewed as tests.** Tests ported byte-for-byte
   were routed away from test review at open and still drew four blocking findings (two
   expect-then-if, an assertion on a query log, a branching mock). A port inherits its
   source's test gaps.

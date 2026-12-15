@@ -1,6 +1,6 @@
 # Repo continuity, the next-safe-steps state and pickup blocks of 2026-09-21 to 2026-10-11
 
-Moved byte-identical from `.agent/memory/operational/repo-continuity.md` §Next Safe Steps on
+Moved from `.agent/memory/operational/repo-continuity.md` §Next Safe Steps on
 2026-10-14 by the third dedicated consolidation (Flint guards Vapor, 9b835d, on lane
 docs/consolidation-3): the STATE blocks of 2026-10-02 to 2026-10-11, the PICKUP blocks of 2026-09-29
 and 2026-10-01, and the Practice work's pickup of 2026-09-21 with its dated entries to 2026-09-29;
@@ -436,7 +436,7 @@ contract, its §Recount run at 14:58Z and matching.
   The resolver lesson: its 15:xxZ test ran the merge with the sides reversed (napkin, the family's
   seventh member).
 - **PR 250 STEP 0/1, 2026-09-27 09:31Z to 11:1xZ (Myrtle turns Canopy, bf4957):** the owner's
-  rename landed as `84fc8a0ea` (Student Support Experiments; the PR body edited under the bot token).
+  rename landed as `84fc8a0ea` (the PR body edited under the bot token).
   The instrument `agent-tools skill-evals` built, reviewed and green (61 tests): it projects a
   skill's evals into a temporary plugin for `claude plugin eval` and retains result, traces,
   answers and a manifest under the skill's `evals/results/`. Its first clean run of user-value
@@ -749,9 +749,7 @@ contract, its §Recount run at 14:58Z and matching.
   drafts.
 - **GOAL ONE'S CLOSE CHARTER RATIFIED; THE RESIDUE CENSUS, 2026-09-28 16:2xZ to 16:5xZ (Myrtle turns
   Canopy, bf4957).** The owner ratified the Director's close charter as drafted (the Director's
-  relay 16:2xZ; this estate's node carries the bar: `practice-two-way-exchange.plan.md` §The
-  owner's ruling of 2026-09-28: the close bar, PR 296). First act, the residue census:
-  `.agent/reports/practice-exchange/goal-one-residue-census-2026-09-28.md`, one line per owed J row,
+  relay 16:2xZ; the close bar, PR 296). First act, the residue census, one line per owed J row,
   against this tree at `631d3079a`, every absence checked first-hand. Findings: 21 rows owed by the
   register's own rule (J5 reads `graduated into L9`, so the charter's 22 counts one row the rule
   excludes); 4 settled, 11 partial, 6 with no landing; the residue is 20 PRs, 24 with todo 6, the
@@ -1225,8 +1223,7 @@ closeout, and the member closeout templates gain an "Open pull requests owned" l
      which binds from the word.
   2. Batch one: ten files, acknowledged in ebfe86d8. `pdr-adr-citations.md` comes first.
   3. H's hunk.
-- **Unowned.** This estate's governing node, `practice-two-way-exchange.plan.md`, is a sketch
-  with no todo list. The fresh session raises that with the Director as a request.
+- **Unowned.** This estate's governing node is a sketch with no todo list. The fresh session raises that with the Director as a request.
 
 *Resume, 2026-09-24 ~18:36Z: the same seat keeps the lane (supersedes the handover paragraph
 below where they differ).* The owner's word came by card, relayed by the Director (Wick binds
@@ -1529,9 +1526,8 @@ uncommitted file).* This coordination branch, on draft pull request 175. The Cor
 on open pull request 173, held. The credential tripwire landed as pull request 174; the last
 fold as 171. `engraph` was at `SHA:047b04f59`.
 
-*Owner rulings relayed to this seat, confirmed by the owner in this seat's session on 2026-09-23
-(received at about 11:00Z), verbatim: "I ratify the decisions that Brazier communicated to you on
-my behalf". They bind this estate from that word.* The confirmation covers the card answers below
+_Owner rulings relayed to this seat, confirmed by the owner in this seat's session on 2026-09-23
+(received at about 11:00Z), verbatim: "I ratify the decisions that Brazier communicated to you on my behalf". They bind this estate from that word._ The confirmation covers the card answers below
 and the owner's later card answer "Ratify both texts" (the shared definition and plan). Among the
 rulings that "Everywhere for now" carries here is the rounds ruling, given on 2026-09-14 at
 15:15Z, verbatim: "I don't want the number of rounds of PRs to go up." How it applies: PDR-132's
@@ -1543,9 +1539,9 @@ decides and 9(b)'s ledger writes. Its Core home here is proposed as one host-fre
 PDR-132 plus a note in PDR-140 on how clause 4 reads under it, after PDR-142 lands, and put to
 the owner if the reading cannot be made to agree with the owner's words. The rulings arrived by
 native message, which no repository tracks, so this is their only record here. The owner
-answered the cards on 2026-09-21 as follows, verbatim. On whether a ruling given in one estate
-reaches the others: "Everywhere for now, and later we will explore some kind of centralisation of
-the Practice, the distributed model creates too much overhead". On castr: "I think first we move
+answered the cards on 2026-09-21 as follows, verbatim. On how far a ruling reaches: "Everywhere
+for now, and later we will explore some kind of centralisation of the Practice, the distributed
+model creates too much overhead". On castr: "I think first we move
 Castr into OCE, then we extract an installable package, and later we review if we need to break
 OCE into multiple repos" (this would amend PDR-125 clause 6, "never shared code"). On its
 thirteen closed pull requests: "I directed it, it was a point where sunk cost was causing further
@@ -1702,10 +1698,7 @@ resolves 15.0.0, which sits inside two REPOSITORY advisories that no registry au
 dependency gate can see. The seat's replies go out only through a scratchpad instrument that
 refuses a disposition without pr-lifecycle's bar marker and signature.
 
-1. the Practice exchange opened by the owner on 2026-09-21, this estate's seat
-   answering from its records. The dialogue is the ARC channel
-   `.agent/collaboration/rapid-comms/2026-09-21-practice-exchange-brazier-spins-temper-and-zephyr-guards-leeward.md`
-   (tracked here, append-only). Owed HERE,
+1. the work opened by the owner on 2026-09-21. Owed HERE,
    each its own lane off engraph, never the coordination branch: the declaration generators
    landed in slices (J1, the frontmatter on 126 rules); the merge door learning the docs-only
    bot-authored class (lane item 8, three instances today); a no-IO defect in a test this
@@ -1735,8 +1728,8 @@ refuses a disposition without pr-lifecycle's bar marker and signature.
    from F-191: register the Opus 5 and Fable 5.1 window sizes in
    `agent-tools/src/session-metadata/window-registry.ts` so `session-metadata` reads this seat's
    context without a stand-in entry;
-4. scheduled maintenance: TypeScript strictness to the owner's target set. The direction was relayed
-   2026-09-16 by Cauldron herds Lustre; its full substance is in the estate-coordination record's
+5. scheduled maintenance: TypeScript strictness to the owner's target set. The direction was relayed
+   2026-09-16; its full substance is in the estate-coordination record's
    §"Tool and code lanes owed" item 7.
 
 The landings of 2026-09-12 to 2026-09-15 (the operator profile's schema as #144, its sync

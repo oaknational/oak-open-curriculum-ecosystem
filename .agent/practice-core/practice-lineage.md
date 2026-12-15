@@ -55,8 +55,8 @@ evolution). Evolving repos append new entries to `provenance.yml`.
 A plasmid needs a **provenance chain, not just an origin.** A single origin entry records where the
 Practice began but not how it changed; the chain is what makes the evolution legible — each entry
 a commit in the lineage's history. And provenance is **storytelling, not credit**: the chain records
-the knowledge journey, not ownership. Every repo that shaped the evolution appears because the work
-is collaborative, not competitive (`provenance.yml` carries this in its `attribution` field).
+the knowledge journey, not ownership, because the work is collaborative, not competitive
+(`provenance.yml` carries this in its `attribution` field).
 
 **Caveat**: a later entry does not imply superiority across all dimensions. Repos evolve
 independently; always compare content, not position, when integrating incoming material.
@@ -149,13 +149,11 @@ The Practice is not hierarchical. Each repo carries its own Practice instance, a
 context; instances branch from and merge back into one another. The package contract (which files
 travel) and the self-containment rule are in
 [practice.md §Plasmid Exchange](practice.md#plasmid-exchange). What follows is the **merge
-mechanism**: how an instance receives and integrates learning from another Practice instance.
+mechanism**: how an instance receives and integrates learning from a given Practice instance.
 
-The previous `.agent/practice-context/` peer companion ephemeral exchange surface was retired
-2026-04-29 (PDR-007 amendment); inbound substance now arrives via the Practice Box at
-`.agent/practice-core/incoming/` and outbound substance routes by shape per PDR-024. (Path
-harmonised 2026-08-02 against PDR-007, which names the Core's own `incoming/` directory as the
-Practice Box.)
+Inbound substance arrives via the Practice Box at `.agent/practice-core/incoming/` (PDR-007
+names the Core's own `incoming/` directory as the Practice Box), and outbound substance routes
+by shape per PDR-024.
 
 Estate-to-estate exchange runs in **two modes of one class, on shared substrate** (named
 2026-07-06): **transformation** — dead material taken up at a pin, one direction, integrated later
@@ -226,9 +224,7 @@ mandatory — two-way merges frequently push files over their ceilings.
 
 Under PDR-007 (with its 2026-04-29 amendment), portable patterns and
 portable Practice-governance decisions travel **as Core content** in
-PDR form. The previous `.agent/practice-core/patterns/` Core directory
-and `practice-context/outgoing/patterns/` transport route are both
-retired.
+PDR form.
 
 **Universal patterns** travel as PDRs in
 `.agent/practice-core/decision-records/` with `pdr_kind: pattern`

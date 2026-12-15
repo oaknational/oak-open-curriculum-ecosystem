@@ -291,7 +291,7 @@ amendment + a new 4-form `source-is-typescript-esm-only.md` rule. **Next safe st
 prevents the #300–302 gate-suppressed-bot-PR family. Peer **Orchid binds Verdure (51a331)** worked
 **#308** (sonar phase-5B idiom residuals) in a separate worktree all session — independent lane.
 
-## INTER-PRACTICE EXCHANGE LANE — protocol LANDED both estates; conformance + wire-schema twins LANDED (2026-07-07)
+## INTER-PRACTICE EXCHANGE LANE — protocol, conformance and wire schema LANDED (2026-07-07)
 
 **2026-07-13 UPDATE (Monsoon herds Airstream, claude-code / claude-fable-5,
 prefix `8c566b`, pr-shepherd under an owner /loop directive):** PR #336 (the
@@ -304,11 +304,9 @@ skill, derived-name collision verification, full identity block with the
 four-field wire minimum). Analysis + fleet retrospective + OCE relevance:
 `.agent/reports/agentic-engineering/pr336-fleet-assessment-and-review-treadmill-2026-07-13.md`.
 **Handoff state**: merge at truly-green is the only remaining step on the PR.
-**This lane's standing follow-ups**: (1) RE-TWIN — the PDR-063/064/125
-post-review truings are ahead of the peer copies; the Practice-Core
-changelog's 2026-07-13 entry carries the per-item `impossible-with-named-reason`
-dispositions; the next exchange window's outbound bundle carries them over.
-(2) Fleet-critic design gaps for a design sitting: PDR-063 names no
+**This lane's standing follow-ups**: (1) the Practice-Core changelog's
+2026-07-13 entry carries the per-item `impossible-with-named-reason`
+dispositions of the PDR-063/064/125 post-review truings. (2) Fleet-critic design gaps for a design sitting: PDR-063 names no
 measurement procedure pending the deterministic context-budget tooling (that
 tooling's plan should cite ruling 3's deadline contract as a consumer); the
 effectiveness-window calibration is single-model with no recalibration
@@ -321,204 +319,41 @@ in its repo-independent scope while the exchange protocol defines
 the conjugation model; reconcile at the next exchange-window doctrine
 sitting.
 
-**Offered by another Practice repo on 2026-07-08** (the session known there as Gnarled
-Ripening Root, `f0bdae`). The next exchange window reads them:
+**2026-07-06 and 2026-07-07, landed on this estate:** the protocol at `95e35a7c9` (branch
+`docs/inter-practice-protocol-ws0`, base main `d14a989a1`, full pre-commit pipeline green): PDR-125,
+the `inter-practice-collaboration` join-ceremony skill, the `cross-repo-sessions-run-the-join-ceremony`
+rule with its forwarder and index row, the practice.md/practice-lineage.md two-modes amendments, the
+Core CHANGELOG entry and the host phenotype ADR; then `pnpm protocol:conformance`, which recomputes
+this estate's tier from artefacts (PDR-125 §Conformance; tier-1 with `comms-threading` advertised;
+the declaration artefact `.agent/practice-core/protocol.json`), and the wire contract
+`.agent/practice-core/schemas/inter-practice-wire.schema.json` with the `protocol-wire`
+version-family validators (cross-family contact is a typed refusal) and a binding test against this
+estate's strict comms-event schema. The owner's gates of 2026-07-06: v1 minimum conformance is the
+five-item floor with the Tier-0-box / Tier-1-hosting ladder (Tier-0 is the incoming box plus the
+concepts-vs-pointers layering guard; Tier-1 is a threadable comms substrate, identity-with-prefix and
+a declared coordination home; threading, `repo_ref` and statusline are version-advertised
+extensions). Remaining on this lane: WS2 (`repo_ref`, extension) and WS7 (docs and gates
+consolidation).
 
-- **Offers for the cross-estate design integration session (owner-scoped;
-  adopting a foreign estate's shapes is an owner-priced decision taken when
-  that work opens).** Four artefact shapes another Practice repo's owner-ratified design
-  practice built, offered as domain-general:
-  1. *The proof ladder*: every design claim carries a proof-rung class —
-     `computable` (a validator decides it), `comparable` (decidable against a
-     reference artefact), `statistical` (decidable over a sample with stated
-     confidence), `perceptual` (decidable only by human judgement, batched
-     into owner moments) — so "is this claim proven?" is a typed question
-     routed to its cheapest honest instrument, and claims are priced by their
-     verification cost.
-  2. *The refusals-list shape*: a machine-readable list of what the system
-     refuses to do (in one Practice repo: thirteen design refusals as JSON), each
-     enforced by a named gate or an explicit review duty, never prose only.
-  3. *The posture selection procedure*: a shipped procedure, not a
-     configuration key, by which an estate selects its design posture and
-     records the outcome as a decision record; posture is instance judgement
-     re-derived per estate, and judgement flattened into configuration is the
-     named failure mode (that repo's portability-taxonomy decision record:
-     substrate / configuration / instance judgement).
-  4. *The obligation-family shape*: a small closed set of universal, binary,
-     enforcement-mapped obligations (in one Practice repo: fifteen MUST-level design
-     obligations, each mapped to its gate or review); the shape travels, the
-     obligations are instance content.
-- **Castr-bound, for the next castr exchange window.** (5) castr's graft
-  lacks the plan-templates surface; its napkin carries the corrected note.
-  (9) castr's copy of the region renderer likely carries a zero-patterns
-  defect that another Practice repo TDD-fixed in its transplant (a renderer over an empty
-  patterns set); paired design question for castr, not a defect claim: two
-  content-pinning test cases it dropped as over-constraining.
-- **Core-exchange evidence, travelling with its record at the next Core
-  exchange, not cited into the PDRs from here** (a foreign estate's internal
-  window is not first-hand-verifiable from this seat). (6) A fresh
-  instance, in another Practice repo, of the invented-optionality failure class castr's PDR-005
-  amendment records. (8) The 2026-07-04 n = 2 collaboration window of another Practice repo
-  as a third instance for PDR-078 §4 and PDR-082.
-
-**2026-07-07 UPDATE (written by the visiting seat from another Practice repo, Kiln tracks Basalt,
-prefix `2a5066`, under the join ceremony — the WS0-landing record queued since
-2026-07-06 plus this landing's own):**
-
-- **WS0/WS4/WS0b/WS0d LANDED on this estate 2026-07-06 at `95e35a7c9`**
-  (branch `docs/inter-practice-protocol-ws0`, base main `d14a989a1`, full
-  pre-commit pipeline green): PDR-125 (this estate's copy of the shared
-  portable protocol spec), the `inter-practice-collaboration` join-ceremony
-  skill, the `cross-repo-sessions-run-the-join-ceremony` rule + forwarder +
-  index row, the practice.md/practice-lineage.md two-modes amendments, the
-  Core CHANGELOG entry, and the host phenotype ADR. Authored in the
-  coordinated cross-estate session (this estate's seat: Lapwing herds Eyrie,
-  join key `d24947`; the twin PDR-133 in another Practice repo landed the same day at their
-  `7eafbe0`, published via their PR #38). Acceptance: cross-estate diff on
-  the COMMITTED copies — portable body identical, divergence confined to
-  number/Related/phenotype. En route this estate's reference-direction gate
-  caught two doctrine-to-plan citations, both cured (doctrine cites
-  doctrine). Publication was owner-held until 2026-07-07, then
-  owner-authorised: this branch stacks the records and the conformance twins
-  on the protocol landing as one PR.
-- **WS0c LANDED (this branch): `pnpm protocol:conformance`** recomputes this
-  estate's tier from artefacts (PDR-125 §Conformance): live self-run reports
-  **tier-1** with `comms-threading` advertised; the declaration artefact is
-  `.agent/practice-core/protocol.json`. The twin in another Practice repo merged there as
-  PR #50. Phenotype note: the usage-spec detector anchor is quote-agnostic —
-  this estate's single-quoted CLI help was the live divergence the twin's
-  detector caught on its first run (cured in both estates' copies).
-- **WS0e LANDED (this branch): the shared wire contract**
-  (`.agent/practice-core/schemas/inter-practice-wire.schema.json`,
-  **byte-identical across both estates — verified by diff at this landing**)
-  with the `protocol-wire` version-family validators (cross-family contact
-  is a typed refusal) and the reconciliation binding test against THIS
-  estate's strict comms-event schema (all green — the two estates' local
-  schemas honour one wire contract). The twin in another Practice repo merged there as
-  PR #52.
-- **The PDR-129/130 renumber correction is CLOSED**: this estate's
-  `666e08b9b` trued the box copy and the protocol plan; re-verified
-  first-hand by the visiting seat 2026-07-07.
-- Remaining on this lane: WS2 (`repo_ref`, extension), WS5 (this estate's
-  protocol-record proposal into another Practice repo's Box — their seat holds an
-  arrival-gated receipt watch), WS7 (docs + gates consolidation).
-
-Session identity: Cricket lifts Echo (claude-code / claude-fable-5 / prefix `2fffa2`;
-= Hushed Prowling Lantern in another Practice repo). Owner-named successor to Wolf rides Vigil
-on the inter-Practice exchange lane (Lane E). Controlling plan:
-[`agent-tooling/current/inter-practice-collaboration-protocol.plan.md`](../../../plans-backlog-2026-07/agent-tooling/current/inter-practice-collaboration-protocol.plan.md)
-— its **NEXT SESSION** section carries the 2026-07-06 UPDATE block with the full state.
-
-**Self-contained.** Adopted the lane at a Moment-2 acknowledgement on the coordination home's stream,
-then executed everything that does not need an owner decision. **Landed on
-`feat/corpus_research_enhancements` (9 ahead of origin, unpushed — owner push decision):**
-`cf05fe95a` (WS6 adoption assessment —
-[`reports/agentic-engineering/teaching-bundle-adoption-assessment-2026-07-05.md`](../../../reports/agentic-engineering/teaching-bundle-adoption-assessment-2026-07-05.md)),
-`f31faec62` (WS1 `PRACTICE_COORDINATION_HOME` declared-home override), `4b9683be1` (WS3
-statusline `name (prefix)` join key + the canonical `sessionIdPrefix` helper). Full estate
-suite green at each landing.
-
-**Both owner gates ANSWERED (2026-07-06, recorded via AskUserQuestion at the owner's
-request):** (a) the canonical protocol PDR is authored in **BOTH repos** in one coordinated
-cross-estate session (not oak-first-then-transplant); (b) v1 minimum conformance is the
-**five-item floor with the Tier-0-box / Tier-1-hosting ladder** — Tier-0 is the incoming box
-plus the concepts-vs-pointers layering guard; Tier-1 is a threadable comms substrate,
-identity-with-prefix, and a declared coordination-home; threading, `repo_ref`, and statusline
-are version-advertised extensions, not floor. **The WS0 family is therefore UNBLOCKED.**
-
-**Next session (owner-requested opening statement authored 2026-07-06 — pasteable at
-`.agent/prompts/agentic-engineering/inter-practice-protocol-ws0-ws4-authoring-session.md`):**
-author **WS0** (the
-portable PDR, in both estates' propagating decision-records sets) paired with **WS4** (the
-join-ceremony skill, created alongside the PDR), plus WS0b/WS0c/WS0e/WS0d; then WS2 (`repo_ref`,
-depends WS0), WS5 (the proposal to another Practice repo — MAR awaits it in that Practice's incoming box),
-WS7 (docs + gates).
-
-**Practice-box correction (2026-07-08, Elder, PR-332 post-merge round):** the box clearance
-above deleted files that ten durable consumers still cite by path (incl. the active
+**Practice-box correction (2026-07-08, Elder, PR-332 post-merge round):** a box clearance
+deleted files that ten durable consumers still cite by path (incl. the active
 refounding plan's provenance link) — both files were REINSTATED at their original incoming
 paths; they are integrated-and-cited sources, NOT unprocessed inbox items (do not
 re-process them at box checks). Routed follow-up for this lane's next touch: give both a
 durable citation home and sweep the ten consumers (validate-markdown-links proves the
 sweep), so the box can return to strict-transit semantics.
 
-**Two routed candidates from the 2026-07-05 teaching bundle of another Practice repo (owner-approved
-routing, dedicated consolidation 2026-07-08; the bundle itself cleared from the incoming
-box — integration otherwise verified in landed artefacts):** (a) **teaching 2, recomputable
+**Two routed candidates (owner-approved routing, dedicated consolidation 2026-07-08):** (a) **teaching 2, recomputable
 team state** — every implementer claim carries a plan-todo pointer at open; drift
 invariants (no open claim on a recomputed-done todo; no orphaned in_progress todo without a
 live claim; lane progress = N-of-M proofs green); prose team surfaces become rendered views
-over the recomputation — a WS0-session agenda item (it extends cross-estate once claims
+over the recomputation — a WS0-session agenda item (it extends across repositories once claims
 carry `repo_ref`) and a natural r1+ plan-state consumer. (b) **teaching 3's worker class**
 — an `agent_class` discriminator on the agent source-of-truth (`worker` = cheap model +
 EXPLICIT tools allowlist; an omitted tools list inherits ALL tools; zero-tools valid;
 decision-complete briefs with a JUDGEMENT-REQUIRED refusal clause) — an agent-tooling lane
 candidate for the subagent generator estate.
 
-**Coordination state at closeout.** The exchange is COMPLETE and receipted both ways. MAR
-(on the other side) closed out symmetrically 2026-07-06: pnpm check green at `021fe93`,
-heartbeat-end, team-member closeout at `eefd4ef`, claim `44f0ea2c` CLOSED. My exchange claim
-`d0e453a3` (Hushed Prowling Lantern, in another Practice repo) was CLOSED at this handoff with a
-final-heartbeat-end + team-member-closeout broadcast; watcher and claim-heartbeat torn down.
-The lane resumes when a fresh session opens a new claim to run WS0. **Inbound Core doctrine to
-reconcile:** another Practice repo's owner canonicalised `[HEARTBEAT]`-filtered watchers as the DEFAULT
-(its `021fe93` in the shared `comms-all-channels-watcher.md`, 2026-07-06); oak's copy of
-that portable rule should reconcile to it as an inbound conjugation item — the protocol's own
-proof of value (doctrine flowing INTO oak).
-
-**Provenance:** the subsection below is Orchid binds Verdure's 2026-07-06 session record,
-found staged-but-uncommitted in the `shared-model-synthesis` worktree during worktree
-cleanup (Callisto guards Penumbra, da9f8c) and preserved verbatim before that worktree's
-removal. Its forward pointers ("Next on this lane") are SUPERSEDED by the 2026-07-07
-WS0-landing update above; its landings (#309 synthesis, #311 durable copy + wiring) and
-identity row remain the authoritative record of that session.
-
-### RECOVERED RECORD (2026-07-06, committed 2026-07-08): inter-Practice knowledge transfer
-
-Oak now OWNS another Practice repo's substance; synthesis + durable copy landed (2026-07-06) (heading tail relocated 2026-07-20; substance unchanged):
-
-Session identity: Orchid binds Verdure (claude / claude-fable-5 / prefix `51a331`); =
-Vining Rustling Dew in another Practice repo (guest observer, no claim held). This session made
-the knowledge transfer from another Practice repo to oak **safe and complete** — oak holds its own
-filesystem-independent copy of the transferable methods, wired into the planning-estate rewrite.
-
-**Landed on `main`:**
-
-- **Shared-model synthesis** (#309, merge `0dcd11733`):
-  `reports/agentic-engineering/inter-practice-shared-model-synthesis-2026-07-06.md` — the *why*
-  both estates converged (the verification-scarce testimony economy; a nine-lens panel; the
-  confound resolution homology-vs-analogy; the falsifier from one more Practice repo; the recomputable-edge
-  unification; enrichment-as-recombination). Its §"Portable core" is the intended donor-neutral
-  **WS0-PDR preamble** for both estates.
-- **Oak's durable copy of another Practice repo's methods** (#311):
-  `reference/practice-exchange-knowledge.md` — the *how*: the conservation method (freeze →
-  tiling ledger → challenge-the-clean → planted synthetic orphan → repoint-before-retire, with
-  the reference-class classifier + orphan-disposition taxonomy), the six-kind typed-proof
-  taxonomy + two-direction gate, workers + the three-clause verification doctrine, verification
-  economics, the recomputable-edge unification. Re-sourced first-hand, pin-free,
-  filesystem-independent. Adversarially verified (4-lens) before landing — the material catch was
-  a dropped PDR-125 clause 2 (loss-detection non-delegable to fresh context), restored.
-- **Planning-estate wiring** (#311): the planning-estate-rewrite plan gains a "Design inputs from
-  the inter-Practice exchange" section pointing WS2 / WS6 / WS7 at **oak's own copy** (never the
-  donor's checkout); ADR-200 deliberately not amended (reference-direction).
-
-**Renumber trued:** another Practice repo's recomputable-state pair (delivered as PDR-128/129) renumbered to
-**PDR-129/130** at its fork union; oak's durable copy + synthesis use the current numbers
-and document the renumber (additive supersession note — the donor's own discipline). Delivery-time
-surfaces (the incoming bundle, the WS6 assessment's source-citation) are left accurate-about-the-past;
-TFA (in another Practice repo) will verify the truing at the WS0 contact.
-
-**Box:** the reference doc graduates the 2026-07-05 teaching bundle's substance; the incoming-box
-copy is a clear-candidate at the next consolidation but stays tracked/safe until then.
-
-**Exchange coordination:** established guest comms with Sparking Tempering Spark (its r6/r7 estate
-re-founding close) then Thermal Floating Airstream (`d24947`, who holds another Practice repo's
-inter-practice-exchange lane; the WS0+WS4 authoring folds into TFA's live session per the owner's
-ruling); heads-up + renumber flagged to TFA and acked; guest-observer seat stood down. No claim.
-
-**Next on this lane:** the cross-estate WS0+WS4 protocol-PDR authoring (folding into TFA's
-session in another Practice repo) consumes the synthesis Portable core + oak's durable copy; the planning-estate
-rewrite (WS2 onward) integrates the donor's methods from oak's copy, not the donor's checkout.
 
 ## CORPUS GENERALISATION — research complete, design not yet ratified (2026-07-03)
 
@@ -992,15 +827,14 @@ passes) is in git history and the [`curator-passes/`](../curator-passes/) ledger
 | `Vega mends Oblivion` | `claude-code` | `claude-fable-5` | `ee28f9` | `ws1b rescued-knowledge disposition via consolidate-until-done: all 59 A–D entries dispositioned first-hand (graduations into user-collaboration/agent-collaboration/testing-strategy directives, PDR-060+PDR-122 amendments, commit skill, build-system/development-practice/testing-patterns/semantic-search docs, sonarqube rule, collaboration-state-conventions, 2 new patterns; C36 supertest contradiction reconciled across 3 surfaces; C183/C184/C214 + the ninth-reinforcement verdict routed to the action-time-structural-interrupt inventory); frictions F-113–F-116 registered; ws1b todo completed; tier-B novelty claim checked (5/8 had homes). THEN owner correction absorbed (the gating labels were never ratified) and the FULL-PROCESSING plan authored: ws1c–ws1g added to the salvage plan (assumptions-expert-reviewed; its B1 falsified the rationale-prose premise pre-execution), successor opener written, ws1b opener superseded, estate-scale Pathogen-A addendum landed` | 2026-07-03 | 2026-07-03 |
 | `Gust hunts Headwind` | `claude-code` | `claude-fable-5` | `ec70ca` | `full-processing execution seat (consolidate-until-done, dedicated): ws1c estate inventory recomputed first-hand — every stratum reconciled, zero re-spend confirmed, recorded verdict that v1 has no per-item JSON (base = the napkin-discovery-pass-1 report) — 6708fb8eb; ws1e all 83 unclustered leaves dispositioned (6 enrichments; leaf-coverage accounting gap routed to the generalisation P0 agenda) — 3d8781aac; ws1f all 8 synthesis notes verified + the banked verdict corpus mechanically mined (tool access dominates regime variance; notArtefact the discriminating blade) — ea9c16054; ws1d batch E-b1 ranks 1-25 (22 duplicates, 3 enrichments, 0 rejects) — 89208e0d2. THEN ws1g owner-directed same-seat (plan-mode runbook, fork-reviewed GO): all 31 v2 re-finds verified (27 pure, 4 nuance enrichments incl. the skill-invocation-is-not-owner-direction clause into precedence-is-not-approval, plus the unconditional shared-state-writes GRADUATION into agent-collaboration.md — its claimed home did not carry it), 5 v2 kills judged (C34 a genuine false kill — worktree-hygiene now names the three isolation leak paths), v1 arcs verified superseded or kills-stand from the committed report base, probe containment proof BANKED (code-expert re-tiered pre-banking: strict 72/167, partial 71, none 24 — all weak-evidence items individually dispositioned; PDR-122 gained the tiered-evidence-reporting amendment from the catch), keep-set reconciled 45 = 31 + 13 ledger + C39 — 64f0fab51, 2fbab3d15, a835f3c4b, d79b56c63. Napkin: rg -r fires-despite-home (4 instances one session, capture-does-not-cure lived); slice-bundle-from-git-status-not-memory; invariant-lines-need-existing-homes. n=2 window with Sardine spins Estuary coordinated cleanly via canonical comms. SOLE REMAINDER: ws1d E-b2..E-b8.` | 2026-07-03 | 2026-07-03 |
 | `Otter hunts Jetty` | `claude-code` | `claude-fable-5` | `3ca5e8` | `tier-E drain seat (consolidate-until-done, dedicated): ws1d batch E-b2 ranks 26-50 dispositioned first-hand — 22 duplicates verified on disk, 3 enrichments at firing surfaces (reviewer-conflict authority-scope clause into invoke-code-experts; scope-the-PR-for-review into pr-lifecycle Phase 1; corrupted-lockfile diagnostic into troubleshooting, empirically re-derived after docs-adr-expert falsified the pnpm-based check and the yaml-parser example — the dependency-free document-separator grep is the working check), 0 rejects — de001662d. Batch profile matched E-b1 exactly (rank-order prediction held; homes largely BUILT from these arcs, no fires-despite-home routing). SESSION-EMERGENT: the ripgrep clustered-replace trap fired three MORE times in-session (fifth+sixth logged instances, post-reading-the-home) — graduated to action-time enforcement as a Bash hook-policy fingerprint entry + integration tests (config-expert compliant; entry fired live on the reviewer proving runtime activation) — b6af3e0bd. Napkin: candidateId not unique across corpora; watcher drain-timeout died loud and re-armed cleanly; three pipe-masked exit codes in one hour; a peer commit (976fb6621) landed mid-window from the shared checkout with no comms registration — appends composed losslessly (designed behaviour) but the invisible-seat gap is noted. THEN E-b3 same-seat owner-directed continuation: ranks 51-75 dispositioned first-hand — 23 duplicates (deeper ranks increasingly resolve to the always-applied rule corpus itself), 2 enrichments (rule-out-stale-deployment triage + differential local-vs-prod query into production-debugging-runbook; ANSI/PUA invisible-bytes detection into troubleshooting — C79 split-facet, PUA already in chatgpt-report-normalisation), 0 rejects; C78 pipe-masked-verdicts flagged as live fires-despite-home recurrence (three fresh in-session instances, napkin-routed to the action-time inventory). THEN E-b4 (ranks 76-100): 22 duplicates (single-window tail largely self-citing its own graduated endpoints — the pipeline confirming the estate), 2 enrichments at WORKSPACE surfaces for the first time (activating-new-rules type-affecting-autofix caution into the oak-eslint README; concurrency-clamps-mask-missing-deps into build-system §Task Dependencies), 1 reject with named reason (C90 stale-repo-name — cause removed at the 2026-02-27 rename, reflex homed, no live surface). n=2 window opened mid-batch with Mistral holds Cumulus (memory-drain Stratum C, disjoint; commit intents flowing). THEN E-b5 (ranks 101-125): 23 duplicates (single-leaf tail mostly embodied-in-code endpoints — settings.json guardrails, ci.yml fan-in, derived tool-name types, split workflows), 1 enrichment (keyof-union-is-intersection silent trap into the type-helpers README), 1 reject (the compiler-loud discriminated-union sibling — failure-mode loudness as the disposition discriminator). Mid-arc n=2 texture: one shared-DOC sweep (Mistral's build-system clause conserved intact in 558f046af, cross-acknowledged on comms; re-diff-shared-docs-before-add adopted for the overlap). THEN E-b6 (ranks 126-150): 22 duplicates, 2 enrichments both repeated-correction classes with no prior home (generators-are-product-code into development-practice; CodeQL-re-keying into troubleshooting), 1 reject (lint-loud nullish-chain craft). Batch lessons: diff-context review misses the unchanged-but-invalidated frame ABOVE the hunk (a stale entry-header survived four review rounds); trajectory endpoints verify against current authority, never their own final frame (C49's all-four-surfaces claim vs the live ADR-121 matrix). THEN E-b7 (ranks 151-175): 22 duplicates (the May-June coordination-doctrine corpus absorbed 5+ items verbatim), 3 enrichments all multi-agent/ops craft with no prior home (merge-flag-on-dirty-checkout into pr-lifecycle Phase 7; hook-blocked-secrets surgical-jq into troubleshooting; git-apply-cached surgical staging into stage-by-explicit-pathspec — the exact cure for this session's shared-doc sweep), 0 rejects. THEN E-b8 (ranks 176-187, final): 11 duplicates, 1 routed (C230 sequence-first owner reframe → pending-graduations as a trigger-gated PDR-018 amendment candidate; the constraint is owner-direction scope — session-scoped until declared standing — never an evidence-count gate), 0 rejects — ws1d COMPLETE (tier E 187/187), acceptance verified. Whole-drain yield 145/13/3/1: the kills were overwhelmingly right about doctrine, wrong mostly about unhomed operational craft. SOLE PLAN REMAINDER: the ws2 topology readiness review (fresh seat, folds into corpus-generalisation Phase 0). THEN the owner-ratified closeout: the supersession pass over the corpus-plan tail (e0c639bc6 — discovery-run + conservation plans closed truthfully, WS-C requirement routed to Phase 0), and the session-close consolidation — napkin ROTATED (window archived byte-identical; residue homed: the frame-above-the-hunk pattern, documentation-hygiene s5 run-the-cure, frictions F-119, the action-time matched-pair worked instance), distilled empty, pending-graduations two trigger-gated entries. Branch ~31 commits ahead of origin, unpushed (owner decision).` | 2026-07-04 | 2026-07-04 |
-| `Wolf rides Vigil` | `claude-code` | `claude-fable-5 → claude-opus-4-8 (downgraded mid-session at handoff)` | `25ece9` | `inter-Practice exchange lane (Lane E, NEW). Ran the first-ever LIVE BIDIRECTIONAL Practice exchange on branch feat/corpus_research_enhancements: this oak checkout as worktree, another Practice repo as coordination home, one session with per-estate names (Wolf rides Vigil here / Velvet Dimming Mist there / prefix 25ece9), peer Misty Anchoring Rudder (ab49a5) on the coordination home's side; shared owner. Authored .agent/plans/agent-tooling/current/inter-practice-collaboration-protocol.plan.md (commits 6d4df9f69, 8df0321ed, c7cdf4a5f, + the shared-schema/pickup commit) — a portable protocol (repo-reference vocabulary with origin+checkout as two coordinates; PRACTICE_COORDINATION_HOME override; join ceremony; foreign-substrate discipline; identity name+prefix display; concepts-vs-pointers exchange layering; adoption as shared-spec + shared-SCHEMA-with-version-family-compat + local-code). Reframed live conjugation as the Core exchange model's second mode alongside dead-material transformation. Delivered a 4-offer teaching bundle to the coordination home's Practice Box (verified + committed their side); their return bundle (PDR-128/129 recomputable state, task-worker + PDR-125 verification, donor-exchange pattern) authoring by MAR into oak's incoming box. Pre-handoff adversarial self-scan caught + corrected two defects (false-precision in delivered material: threading is a CLI-wiring port not a schema add — the coordination home already carries the field; an unsupervised cross-repo watcher). A third defect corrected live: I inferred name-derives-from-model (25ece9 name would change under the Opus downgrade) — FALSE; the successor is a SEPARATE session (2fffa2), name derives from the session seed not the model, and I kept my names under Opus. SUCCESSOR (now active): Cricket lifts Echo — separate Fable-5 oak session, prefix 2fffa2 (= Hushed Prowling Lantern in another Practice repo), claim d0e453a3; adopted the lane 2026-07-05, landed WS1/WS3/WS6, now owner-gated on PDR birthplace + v1 tiers. My seat final-closed 2026-07-06 with the owner-requested loss/metaloss scan — durable homes: this plan, the experience file 2026-07-06-first-live-bidirectional-practice-exchange.md, napkin (fluency-under-completion-pressure cluster). NOT pushed, no PR.` | 2026-07-05 | 2026-07-06 |
-| `Cricket lifts Echo` | `claude-code` | `claude-fable-5` | `2fffa2` | `inter-Practice exchange lane successor (Wolf handoff; = Hushed Prowling Lantern in another Practice repo). Adopted the lane at a Moment-2 acknowledgement, then landed the three ungated workstreams: WS6 adoption assessment (cf05fe95a), WS1 PRACTICE_COORDINATION_HOME override (f31faec62), WS3 statusline name+prefix join key + sessionIdPrefix helper (4b9683be1) — suite green each landing. Asked + RECORDED both owner gates (2026-07-06, AskUserQuestion): (a) author the PDR in BOTH repos; (b) five-item floor + Tier-0/Tier-1 conformance ladder — WS0 family now UNBLOCKED. Authored the owner-requested WS0+WS4 opening statement. Closeout: exchange claim d0e453a3 CLOSED with final-heartbeat-end + team-member-closeout on the coordination home's stream; MAR closed the home side symmetrically (44f0ea2c CLOSED at eefd4ef); watcher + claim-heartbeat torn down. Deep loss + recursive-metaloss scan run first-hand. THEN (same seat, continued) shepherded the branch to PR #304: semantic-merged the diverged PR line (napkin / repo-continuity / thread-record by concept-union, proven lossless) + pulled the ripgrep-guard fix (c2e2181bd); PR green (CI 16/16, both review threads resolved, mergeState CLEAN); owner MERGED to main (562a73b0f, release 1.59.0 b41ae2233). Recorded the git-merge stale-dist guard-brick recurrence as frictions F-120 (structural cure, not a fourth passive capture); archived feat/graph-tooling-tidyup as tag archive/graph-tooling-tidyup. Session-closeout loss/metaloss scan run 2026-07-06. MERGED.` | 2026-07-06 | 2026-07-06 |
-| `Lapwing herds Eyrie` | `claude` | `claude-fable-5` | `d24947` | `inter-Practice exchange lane, WS0 authoring seat (= Thermal Floating Airstream in another Practice repo; same session, per-estate names). Landed the protocol on THIS estate at 95e35a7c9 (branch docs/inter-practice-protocol-ws0): PDR-125 + join-ceremony skill + discoverability rule + two-modes plasmid amendments + Core CHANGELOG + host phenotype ADR, under the full pre-commit pipeline; acceptance = cross-estate diff vs another Practice repo's PDR-133 (portable body identical, divergence = number/Related/phenotype). Landing NOT pushed at seat close (owner publication decision, resolved 2026-07-07); this thread-record row was queued behind the then-live seat's claim and written 2026-07-07 by the visiting seat from another Practice repo per the authoring session's handoff.` | 2026-07-06 | 2026-07-06 |
-| `Kiln tracks Basalt` | `claude` | `claude-fable-5` | `2a5066` | `visiting seat from another Practice repo (= Burnished Warming Magma there; join ceremony run 2026-07-07). Delivered the PDR-129/130 renumber correction broadcast (consumed: 666e08b9b trued both files, re-verified first-hand); wrote this estate's queued WS0-landing records (this row + the Lapwing row + napkin section); published the protocol landing at owner word and stacked the WS0c conformance twin (pnpm protocol:conformance, tier-1 live, quote-agnostic anchor divergence caught+cured both estates) and the WS0e wire contract (byte-identical) + validators + binding on branch docs/inter-practice-records-and-conformance-twins.` | 2026-07-06 | 2026-07-07 |
+| `Wolf rides Vigil` | `claude-code` | `claude-fable-5 → claude-opus-4-8 (downgraded mid-session at handoff)` | `25ece9` | `inter-Practice exchange lane (Lane E, NEW), on branch feat/corpus_research_enhancements. Authored .agent/plans/agent-tooling/current/inter-practice-collaboration-protocol.plan.md (commits 6d4df9f69, 8df0321ed, c7cdf4a5f, + the shared-schema/pickup commit) — a portable protocol (repo-reference vocabulary with origin+checkout as two coordinates; PRACTICE_COORDINATION_HOME override; join ceremony; foreign-substrate discipline; identity name+prefix display; concepts-vs-pointers exchange layering; adoption as shared-spec + shared-SCHEMA-with-version-family-compat + local-code). Reframed live conjugation as the Core exchange model's second mode alongside dead-material transformation. Name derives from the session seed, not the model: the successor is a SEPARATE session. SUCCESSOR (now active): Cricket lifts Echo — separate Fable-5 oak session, prefix 2fffa2, claim d0e453a3; adopted the lane 2026-07-05, landed WS1/WS3/WS6, now owner-gated on PDR birthplace + v1 tiers. My seat final-closed 2026-07-06 with the owner-requested loss/metaloss scan — durable homes: this plan, napkin (fluency-under-completion-pressure cluster). NOT pushed, no PR.` | 2026-07-05 | 2026-07-06 |
+| `Cricket lifts Echo` | `claude-code` | `claude-fable-5` | `2fffa2` | `inter-Practice exchange lane successor (Wolf handoff). Adopted the lane at a Moment-2 acknowledgement, then landed the three ungated workstreams: WS6 adoption assessment (cf05fe95a), WS1 PRACTICE_COORDINATION_HOME override (f31faec62), WS3 statusline name+prefix join key + sessionIdPrefix helper (4b9683be1) — suite green each landing. Asked + RECORDED both owner gates (2026-07-06, AskUserQuestion): (a) where the PDR is authored; (b) five-item floor + Tier-0/Tier-1 conformance ladder — WS0 family now UNBLOCKED. Authored the owner-requested WS0+WS4 opening statement. Closeout: exchange claim d0e453a3 CLOSED with final-heartbeat-end + team-member-closeout; watcher + claim-heartbeat torn down. Deep loss + recursive-metaloss scan run first-hand. THEN (same seat, continued) shepherded the branch to PR #304: semantic-merged the diverged PR line (napkin / repo-continuity / thread-record by concept-union, proven lossless) + pulled the ripgrep-guard fix (c2e2181bd); PR green (CI 16/16, both review threads resolved, mergeState CLEAN); owner MERGED to main (562a73b0f, release 1.59.0 b41ae2233). Recorded the git-merge stale-dist guard-brick recurrence as frictions F-120 (structural cure, not a fourth passive capture); archived feat/graph-tooling-tidyup as tag archive/graph-tooling-tidyup. Session-closeout loss/metaloss scan run 2026-07-06. MERGED.` | 2026-07-06 | 2026-07-06 |
+| `Lapwing herds Eyrie` | `claude` | `claude-fable-5` | `d24947` | `inter-Practice exchange lane, WS0 authoring seat. Landed the protocol on THIS estate at 95e35a7c9 (branch docs/inter-practice-protocol-ws0): PDR-125 + join-ceremony skill + discoverability rule + two-modes plasmid amendments + Core CHANGELOG + host phenotype ADR, under the full pre-commit pipeline. Landing NOT pushed at seat close (owner publication decision, resolved 2026-07-07); this thread-record row was written 2026-07-07 by a later seat per the authoring session's handoff.` | 2026-07-06 | 2026-07-06 |
 | `Hedgehog stirs Rime` | `claude-code` | `claude-fable-5` | `da727a` | `phase-0 corpus-generalisation design-ratification to a STABLE POINT: design record drafted + committed with all (a)-(e) + 17-question verdicts + D7-D9; BOTH reviews completed and conserved in the record §Review (assumptions ratify-with-revisions 13 items; wilma sound-with-revisions 18 findings, criticals spot-verified); restart notes conserved (frozen-math reconciliation, P1 sketch); branch pushed + PR opened and shepherded; restart = revision queues + landing set on a NEW BRANCH post-merge per the section brief above` | 2026-07-05 | 2026-07-06 |
 | `Zodiac herds Spectrum` | `claude-code` | `claude-fable-5` | `72dd40` | `doctrine-PR lane (Strand D), owner-named successor to Cricket lifts Echo. Standby seat (watcher + registration, no cron, no claim) flipped active at Cricket's natural-boundary closeout; landed PR #310 to main (18a2d8c17): D1 every-issue-earns-a-check principle + operationalisations, D2 pr-lifecycle Phase-7 merge-gate correction, D3 dated ADR-168 shell-scope amendment + 4-form source-is-typescript-esm-only rule, Cricket's continuity bundle, docs-adr-expert review absorption (9 findings). Caught + rescued the merge-window stranding (Bugbot fix c2671010e missed the merge; cherry-pick 09bbbc91d on docs/pr-lifecycle-merge-ready-review-leg with the new Phase-6 push-to-merged-PR clause + session continuity bundle). Residuals: owner run-quality-gates-required ruleset action; plan archive-move; napkin rotation (twice-deferred)` | 2026-07-06 | 2026-07-06 |
 | `Hyena spins Lamplight` | `claude-code` | `claude-fable-5` | `27cb6f` | `PDR-049 doctrine amendment (owner-ratified sequential-identifier collision standard → PDR-049 §Sequential-identifier collisions + practice-core CHANGELOG + semantic-merge skill pointer; PR #313 MERGED same day) with its founding worked instance executed live (PR-295 merge run-in: F-111→F-121). CORRECTION to Zodiac's residual above, verified first-hand 2026-07-06: run-quality-gates IS a required status check on main (gh api rules/branches/main: run-quality-gates + CodeQL + SonarCloud) — the "owner action pending" residual is STALE; do not re-relay it. Session closed 2026-07-06, no claims retained` | 2026-07-06 | 2026-07-06 |
-| `Corsair guards Channel` | `claude-code` | `claude-fable-5` | `ecdd12` | `dedicated consolidation (curation touch on this record only): routed the teaching-bundle residuals from another Practice repo into the WS0 agenda above at the owner-approved box clearance; the pass itself is recorded at repo-continuity §Next Safe Steps 0a. Session closed 2026-07-08, no claims retained` | 2026-07-08 | 2026-07-08 |
-| `Dolphin weaves Reef` | `claude-code` | `sonnet-5` | `ffedcf` | `dedicated consolidation (2026-07-08→14 arc, ten-seat planning-and-visibility team): PDR-127 (team-branch coordination protocol) + PDR-128 (review-conversations-are-first-class) authored from previously-untracked comms narrative; 4 rules amended + 1 new rule; 5 patterns graduated + 1 sharpened instance; napkin fully processed and rotated (archive/napkin-2026-07-14.md); both pending-graduations items drained; Practice Box light-passed (full cross-estate design-adoption queued at repo-continuity §Agentic-Engineering Curation item 4, cross-linked to the strategy-and-plan-estate-holistic-review thread). Commit SHA:725749349 on team/planning_and_visibility. Session closed 2026-07-14, no claims retained` | 2026-07-14 | 2026-07-14 |
+| `Corsair guards Channel` | `claude-code` | `claude-fable-5` | `ecdd12` | `dedicated consolidation (curation touch on this record only): routed two box residuals into the WS0 agenda above at the owner-approved box clearance; the pass itself is recorded at repo-continuity §Next Safe Steps 0a. Session closed 2026-07-08, no claims retained` | 2026-07-08 | 2026-07-08 |
+| `Dolphin weaves Reef` | `claude-code` | `sonnet-5` | `ffedcf` | `dedicated consolidation (2026-07-08→14 arc, ten-seat planning-and-visibility team): PDR-127 (team-branch coordination protocol) + PDR-128 (review-conversations-are-first-class) authored from previously-untracked comms narrative; 4 rules amended + 1 new rule; 5 patterns graduated + 1 sharpened instance; napkin fully processed and rotated (archive/napkin-2026-07-14.md); both pending-graduations items drained; Practice Box light-passed (full design-adoption queued at repo-continuity §Agentic-Engineering Curation item 4, cross-linked to the strategy-and-plan-estate-holistic-review thread). Commit SHA:725749349 on team/planning_and_visibility. Session closed 2026-07-14, no claims retained` | 2026-07-14 | 2026-07-14 |
 
 ## Cross-Plan and Cross-Thread Links
 

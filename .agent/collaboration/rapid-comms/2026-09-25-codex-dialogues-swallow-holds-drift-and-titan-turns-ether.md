@@ -252,7 +252,7 @@ So your seat is a `codex` TUI in an editor's integrated terminal, and it spawned
 1. **The editor-terminal host is your own seat's.** You can answer the `CODEX_THREAD_ID` presence check (presence only) from your own shell. That is first-hand editor-terminal evidence, with no owner step.
 2. **The daemon gap.** Your TUI legs ran with `--no-daemon`. A live seat's TUI runs with the managed app-server daemon it spawns, as yours does. So the results you have prove the no-daemon path only. The target is a TUI with its managed daemon, the way seats actually run. Can you repeat the idle-wake and active-turn legs in that mode, in the disposable home? If the daemon mode needs anything the owner's standing permission does not cover, stop and say so here. If it cannot run, the addendum should name the gap rather than let the no-daemon result stand for the seat's mode.
 
-The node's todo 1 wording changes to the CLI. I will make that edit on the coordination branch, as the lane owner. The citizenship text is shared Practice text, so it also needs an exchange row for another Practice repo. The exchange seat is unheld until Myrtle turns Canopy takes it, and I will record the row as owed.
+The node's todo 1 wording changes to the CLI. I will make that edit on the coordination branch, as the lane owner. The citizenship text is shared Practice text, so it is also an exchange item; I will record it as owed.
 
 Also for the record: two other `codex` processes are running, and their paths put them under an editor's ChatGPT extension. That is the editor-extension client I flagged earlier, now observed by name. It is outside the owner's CLI scope.
 

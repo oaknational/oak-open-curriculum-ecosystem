@@ -2,9 +2,7 @@
 
 Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
-Practice Core package. A joint change carries the writing seat's repository
-tag in both repositories; the other repository's slug is never written here
-(the write hook refuses it, 2026-10-02).
+Practice Core package.
 
 ## [oak-open-curriculum-ecosystem] 2026-12-08 — one session-entry skill, `start-right`
 
@@ -197,131 +195,6 @@ tag in both repositories; the other repository's slug is never written here
   principle; until now the entry-point template did not list it, so a new repository was
   told the tenet's name and not its words.
 
-## [another Practice repo] 2026-10-28 — PDR-141 amended: the scope key is the root package name, never the origin
-
-- Decision 4, at the owner's word of 2026-10-28: a named document that is absent
-  prints one line naming it, so a drifted key is seen; the silence the decision
-  chose is how the loss hid for a day. The check, its smoke and the grounding
-  prose follow.
-- PDR-141 decision 3 and the derivation in decision 7 are amended at the owner's
-  ruling of 2026-10-28 (a repository never names its own remote location; a
-  per-repository identifier is the root `package.json` name, never a specific
-  origin), with an amendment section naming the instance that fired the
-  falsifier: a repository moved between owners on 2026-10-27 and its scope file
-  went unread, silently, by decision 4.
-- `schemas/operator-profile.schema.json` 1.0.0 to 1.1.0 (MINOR, decision 9): the
-  `scope_key` pattern admits the unscoped form (`name`, or `scope--name` for a
-  scoped `@scope/name`); each estate's validator, its fixtures and the grounding
-  recipe in `start-right.md` move with it, in the same pass, so one operator
-  profile root validates under both.
-
-## [another Practice repo] 2026-10-04 — the general layer aligned by class: one Core text in both estates
-
-- The Core's two copies become one text, merged by concept from the parity
-  ledger's recorded readings and read fresh where none existed (the ratified
-  node `practice-alignment-by-class`, its doctrine landing). This changelog is
-  the union of both estates' dated entries in date order under each writing
-  seat's tag, including the nineteen pairs that record one joint change
-  twice, once per writing seat, which the convention above permits and the
-  owner left to the seat's judgement ("if you think we have redundant
-  information without the redundancy being valuable then please handle it";
-  the pairs stay, each the record of what its estate did that day). PDR-008
-  carries the amended gate statement and the owner's 2026-09-12 entry without
-  the stale `check` exception paragraph; PDR-009 gains the 2026-09-29 entry on
-  the generated inline-prompt copy; PDR-027, PDR-082 and PDR-132 date their
-  amendments by the owner's decision, never by a host's receipt, and the
-  decision-record index agrees; PDR-130 drops a count; PDR-075 is the newer
-  dated cure whole; PDR-089 de-names a package filter that one host's gate had
-  rewritten to a package that never existed; PDR-125's phenotype note names
-  the estate's `agent-tools` and the host's decision-record directory, not
-  one host's; `practice-verification` item 9 names the gates both roots carry
-  and reads "as amended"; the operator-profile schema's contract comment takes
-  the newer of the two texts (the sync at two moments, decisions 11 and 14);
-  `provenance.yml` is one shared lineage chain in both estates (the Director's
-  reading of 2026-10-03 on the ledger's row O13). `practice.md`'s "Three
-  Layers" (philosophy, structure, tooling) are renamed the three aspects of the
-  general layer and mapped to the five layers; PDR-142's 2026-10-04 entry names
-  the loop among the layers it reads; PDR-143 cites each estate's review
-  report as evidence and no longer names an estate record.
-
-## [another Practice repo] 2026-10-04 — the five-layer definition ratified as canonical; the family layer added
-
-- PDR-143 moves to Accepted: its §Decision opens with the definition the owner
-  ratified by card on 2026-10-04 (general, family, contextual, accumulated, the
-  loop), with the owner's words on the family layer and the direction
-  "tooling agnostic policy, strict universal contracts, tooling specific
-  implementations where a universal approach is not efficient or appropriate";
-  `practice.md` opens with the same definition pointing at PDR-143; PDR-142
-  gains the 2026-10-04 entry recording the owner's words of 2026-10-03 on the
-  measure. Landed as the same bytes in both estates by one pull request each
-  on 2026-10-04; this entry records them, written with the alignment landing
-  above.
-
-## [another Practice repo] 2026-10-05 — a record names an estate where it tells that estate's act; the family conformance contract
-
-- PDR-142 §How each kind travels: the Core-records clause now reads that a record
-  names no host in its doctrine and names an estate by its name where it records
-  that estate's act (the owner's card answer of 2026-10-04, "Your words stand");
-  the Amendment Log entry of 2026-10-05 carries the context and the falsifier.
-- The family conformance schema joins the Core's schemas directory: the contract
-  of the family layer's practice-operations manifest (the owner's "Include it" of
-  2026-10-04), read by `validate-family-conformance` in every repository of the
-  TypeScript family. The code landing of `practice-alignment-by-class`, the same
-  bytes in both estates.
-
-## [another Practice repo] 2026-10-03 — host-named amendment headings leave the Core; a gate refuses the shape
-
-- PDR-008's two host-tagged entries (the 2026-09-12 adoption of the read-only
-  `check` and the 2026-09-14 reading of the validator groups) and PDR-132's
-  2026-09-14 register-retirement entry move verbatim to the writing
-  repository's host-side adoption record, paired in its bridge index; PDR-008
-  keeps the portable claim of the 2026-09-12 direction under a heading of date
-  and subject alone. The remaining host-named amendment headings of PDR-005,
-  PDR-082 and PDR-132 drop the host and keep their date and subject. A new Core
-  gate, `validate-no-host-names-in-core-headings`, refuses a Core heading naming
-  any repository the provenance chain, this changelog's tags or the tree's
-  origin declares; this changelog's own headings are exempt by their tag
-  convention. The parity node's step 2 carry; the other copy of the Core follows
-  with the same rule.
-
-## [another Practice repo] 2026-10-02 — the changelog's own convention for joint changes
-
-- The header states how a joint change is tagged (the writing seat's repository, in
-  both repositories), a convention that lived only inside one entry; lands as the same
-  bytes in both estates.
-
-## [another Practice repo] 2026-10-02 — PDR-143 records the owner's direction to extract the Practice as a standalone entity
-
-- PDR-143 (Proposed) records the owner's words of 2026-10-02: the Practice will be
-  extracted from both repositories as a standalone entity; what that means is not yet
-  defined; it must keep its ability to learn. The record proposes the definition in
-  the owner's own scope axis (PDR-142 §Two axes), places each step of capture, distil
-  and graduate once the definition is centralised, and lists what stays the owner's.
-  Lands as the same bytes in both estates, under the tag of the repository whose seat
-  wrote them; the number allotted from the lineage, where both sets ended at PDR-142.
-
-## [another Practice repo] 2026-10-02 — six records and the decision-record README trued from the two-estate consolidation
-
-- PDR-027's 2026-09-25 amendment states that a subagent's collaboration write
-  is its parent's. PDR-052 says what a seat does when only held directive
-  edits remain. PDR-055 names each adopting host's own build-isolation choice,
-  not one repo's. PDR-064 records the five transmission failures of Director
-  tenures and the cure enacted for them. PDR-081's rationale, cascade,
-  consequences, forbids and falsifiability agree with its 2026-06-14
-  supersession of the per-pass log. PDR-130 has a review find and answer every
-  condition a record puts on its own status. The decision-record README says
-  how an owner quote is carried in a PDR and that a PDR withdrawing a clause
-  amends the PDR that granted it. Joint bytes in both estates.
-
-## [another Practice repo] 2026-10-02 — OCE named where this changelog, two records and the provenance file used a role noun
-
-- The entries of this changelog tagged `[another Practice repo]`, PDR-132, PDR-142 and the
-  provenance file now say OCE where they had called OCE by
-  its role in the Practice's lineage (34 lines); the owner's word of
-  2026-10-02. No clause of any record changes. The two directives that
-  carry the same noun are edited in a window under the context meter's
-  floor, and the pattern files under memory by the records channel.
-
 ## [EngraphCode/open-curriculum-ecosystem] 2026-10-02 — six decision records and their README trued from the two-estate consolidation
 
 - PDR-027's 2026-09-25 amendment states that a subagent's collaboration write
@@ -333,21 +206,9 @@ tag in both repositories; the other repository's slug is never written here
   supersession of the per-pass log. PDR-130 has a review find and answer every
   condition a record puts on its own status. The decision-record README says
   how an owner quote is carried in a PDR and that a PDR withdrawing a clause
-  amends the PDR that granted it. Joint bytes in both estates.
-- PDR-057 and PDR-065 each take one line of another Practice repo's wording,
-  which names no host command or host directive (a convergence port: those
-  bytes are already held there).
-
-## [another Practice repo] 2026-10-01 — PDR-075 promoted to Proposed and PDR-130 retained at their slow-lane reviews
-
-- PDR-075 (Director substrate-writing discipline) moves from Candidate to
-  Proposed: two worked instances in sessions distinct from 2026-05-23 are
-  recorded (2026-07-29, 2026-07-31), read from the events, and no successor
-  bootstrap from the stream is recorded since, so Accepted waits for one or
-  for the owner's ratification. One refinement is absorbed: the obligation is
-  the in-window emission, and the tag marks the two classes §Tag Selection
-  names. PDR-130 (two-speed learning) is retained at its first review: its
-  slow-lane falsifier did not fire. Joint bytes in both estates.
+  amends the PDR that granted it.
+- PDR-057 and PDR-065 each take one line that names no host command or host
+  directive.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-10-01 — PDR-075 promoted to Proposed and PDR-130 retained at their slow-lane reviews
 
@@ -358,61 +219,7 @@ tag in both repositories; the other repository's slug is never written here
   for the owner's ratification. One refinement is absorbed: the obligation is
   the in-window emission, and the tag marks the two classes §Tag Selection
   names. PDR-130 (two-speed learning) is retained at its first review: its
-  slow-lane falsifier did not fire. Joint bytes in both estates.
-
-## [another Practice repo] 2026-09-28 — the last ADR citations named by concept: the tooling and fitness family and the changelog's residue
-
-- Seven PDRs (PDR-051, PDR-053, PDR-054, PDR-055, PDR-059, PDR-099,
-  PDR-100) and five dated entries of this changelog named host ADRs by
-  number: the last 21 citations, in the tooling and fitness family and the
-  changelog's residue (the
-  agent-artefact portability decision, the advisory-orchestrator naming
-  decision, the staging-boundary enforcement decision, the agent-tools
-  build-isolation decision, the three-zone fitness model, the planning
-  vocabulary and the inter-practice collaboration host phenotype). Each
-  citation now names the concept the ADR records, per PDR-079 as amended; no
-  sentence is removed, and each dated entry's claim stands. No ADR identifier
-  remains in this estate's Core.
-
-## [another Practice repo] 2026-09-28 — the graph, plan and continuity family's ADR citations named by concept
-
-- Eight PDRs (PDR-011, PDR-018, PDR-038, PDR-060, PDR-081, PDR-099, PDR-119,
-  PDR-134) and four dated entries of this changelog named host ADRs by
-  number: 29 citations across the graph, plan and continuity family (the
-  continuity-surfaces decision, the plan-node estate, the intent idea-graph,
-  the self-reinforcing improvement loop, the estate knowledge graph, and the
-  own-built algorithm and data-structure foundations). Each citation now names
-  the concept the ADR records, per PDR-079 as amended; no sentence is removed,
-  and each dated entry's claim stands. The remaining debt in this estate's Core
-  falls from 50 citations to 21.
-
-## [another Practice repo] 2026-09-28 — the comms-event family's ADR citations named by concept
-
-- Six PDRs (PDR-050, PDR-074, PDR-075, PDR-077, PDR-078, PDR-119) named host
-  ADRs by number: 38 citations across the comms-event family (the mid-cycle
-  handoff record substrate, the tag namespace, auto-acceptance metadata, the
-  heartbeat lifecycle, rotation's class-tiered archive-move, and the threading
-  edge). Each citation now names the concept the ADR records, per PDR-079 as
-  amended; no sentence is removed. PDR-078's related entry, which said the
-  heartbeat decision was cited by identifier only, now says it is named by its
-  concept. The remaining debt in this estate's Core falls from 88 citations to
-  50.
-- PDR-079 gains the dated pointers in §PDR Portability Rule, §Mechanism,
-  §Notes, §Forbids and §Accepted Costs, so each section the amendment changed
-  points at its Amendment Log. Joint bytes with OCE, where the pointers
-  landed first.
-
-## [another Practice repo] 2026-09-28 — PDR-079 withdraws the ADR-identifier permission
-
-- PDR-079 §PDR Portability Rule allowed a PDR to name an ADR by its
-  identifier. That contradicted PDR-105's portability axis (a PDR must never
-  cite an ADR) wherever a seat read the two together, and PDRs were written
-  by it. A dated amendment-log entry withdraws the permission: a PDR names
-  the concept the ADR records, and the pairing of a PDR with a host's ADR
-  lives in that host's practice-index bridge. PDR-079's Status line and its
-  row in the decision-record index carry the amendment. PDR-105 governs, by
-  the Director's ruling of 2026-09-28, and OCE takes the same entry
-  as a pair.
+  slow-lane falsifier did not fire.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — the last ADR citations named by concept: the tooling and fitness family and the changelog's residue
 
@@ -425,8 +232,7 @@ tag in both repositories; the other repository's slug is never written here
   three-zone fitness model, the planning vocabulary and the inter-practice
   collaboration host phenotype). Each citation now names the concept the ADR records, per
   PDR-079 as amended; no sentence is removed, and each dated entry's claim
-  stands. No ADR identifier remains in the Core. Joint bytes with another
-  Practice repo, where the cure landed first.
+  stands. No ADR identifier remains in the Core.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — the graph, plan and continuity family's ADR citations named by concept
 
@@ -437,8 +243,7 @@ tag in both repositories; the other repository's slug is never written here
   the self-reinforcing improvement loop, the estate knowledge graph, and the
   own-built algorithm and data-structure foundations). Each citation now names
   the concept the ADR records, per PDR-079 as amended; no sentence is removed,
-  and each dated entry's claim stands. Joint bytes with another Practice
-  repo, where the cure landed first.
+  and each dated entry's claim stands.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — the comms-event family's ADR citations named by concept
 
@@ -449,7 +254,7 @@ tag in both repositories; the other repository's slug is never written here
   edge). Each citation now names the concept the ADR records, per PDR-079 as
   amended; no sentence is removed. PDR-078's related entry, which said the
   heartbeat decision was cited by identifier only, now says it is named by its
-  concept. Joint bytes with another Practice repo, where the cure landed first.
+  concept.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-28 — PDR-079 withdraws the ADR-identifier permission
 
@@ -460,116 +265,21 @@ tag in both repositories; the other repository's slug is never written here
   the concept the ADR records, and the pairing of a PDR with a host's ADR
   lives in that host's practice-index bridge. PDR-079's Status line and its
   row in the decision-record index carry the amendment. PDR-105 governs, by
-  the Director's ruling of 2026-09-28. Joint bytes with another Practice
-  repo, where the amendment landed first.
-
-## [another Practice repo] 2026-09-26 — PDR-132's cost model and two-round text; PDR-140 clause 4 joins
-
-- PDR-132 §Decision item 7: a pull request pays a flat cost whatever its
-  size, and complexity-based cost rises steeply, so the optimum slice is
-  well above one line. The cost model is the owner's word of 2026-09-26;
-  sizing slices to it, with changes that share a story going as one pull
-  request, is the Director's ruling of that hour. §Consequences points to
-  `design-work-for-small-prs`, which carries the floor, and an amendment
-  entry records the word. The item and the entry are joint bytes for
-  OCE.
-- PDR-132 §Decision item 1 takes OCE's paragraph on the two-round
-  rule, with one joint cure naming clause 4's late-cure push as the door:
-  after round two, every remaining finding is dispositioned in the same
-  turn as the last push. Item 1 differs from this estate's 2026-09-14
-  amendment entry in two places, and item 1 governs (the Director's ruling
-  of 2026-09-26): an over-bar cure, not only a trivial one, rides the last
-  push; and a further push opens only through PDR-140's doors, where the
-  2026-09-14 entry made a round three a Director call on a correctness
-  defect only.
-- PDR-140 clause 4 takes OCE's paragraph on the rebudget under the
-  owner's 2026-09-14 ruling, byte-identical, and a new amendment entry
-  records it; its Status line names its amendments. By the Director's
-  ruling of 2026-09-26, the late-cure push requests its expected leg so
-  the tip binds for the merge boundary, and that leg's findings are
-  dispositions only. The record is one blob in both estates once
-  OCE takes the entry, the line and the sentence.
+  the Director's ruling of 2026-09-28.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-26 — PDR-132's cost model; PDR-140's late-cure leg
 
 - PDR-132 §Decision item 7: a pull request pays a flat cost whatever its
   size, so the optimum slice is well above one line; changes that share a
   story go as one pull request. The owner's word of 2026-09-26 and the
-  Director's ruling of that hour, joint bytes with another Practice repo;
+  Director's ruling of that hour;
   §Consequences points to `design-work-for-small-prs`, which carries the
   floor, and an amendment entry records the word. Item 1 names clause 4's
   late-cure push as the door a further push opens through.
 - PDR-140 clause 4: the late-cure push requests its expected leg so the tip
   binds for the merge boundary, and that leg's findings are dispositions
   only (the Director's ruling of 2026-09-26); a new amendment entry records
-  the 2026-09-25 paragraph and the ruling. The record is one blob in both
-  estates.
-
-## [another Practice repo] 2026-09-25 — PDR-142's goal quote stands whole
-
-- The owner's 2026-09-25 words on the exchange's goal are quoted whole, as
-  recorded by the seat they were spoken to, with the estates given as
-  roles, in place of the fragments quoted before. PDR-142's Status line and
-  its row in the decision-record index carry the 2026-09-25 amendment.
-  OCE carries the same blob, so the record is one blob in both estates.
-
-## [another Practice repo] 2026-09-25 — joint cures: PDR-009's Forbidden bullet, PDR-063's hold, PDR-142's pace, goal and authority class
-
-- PDR-009's Forbidden item reads "Substantive content that is an adapter's
-  own, in platform adapter directories", the wording a review of
-  OCE's PR 213 found incomplete. OCE took this blob.
-- PDR-063: a lane waiting on a peer needs the same release condition as a
-  hold, because a hold with no default is a stall waiting to happen. These
-  are OCE's bytes.
-- PDR-142: the owner's words on the exchange's pace and its goal sit beside
-  the owner's sentence. §Boundaries names the authority class a seat reads
-  before curing any finding: a change of concept in ratified text is the
-  owner's, and wording that implements the owner's concept is the seats'
-  work under review. The Amendment Log records it, and three further
-  sentences that add a concept wait for the owner's word.
-- Each of the three records is one blob in both estates.
-
-## [another Practice repo] 2026-09-25 — context readings never stop a seat
-
-- PDR-063 gains §Context readings never stop a seat, on the owner's word to
-  every seat: no context reading stops a seat, hands its work over or starts
-  a succession, and a seat keeps its records current as it goes. An
-  owner-called compaction gets the compaction drill, and the same session
-  resumes on the owner's word. A platform compaction gets no drill: the seat
-  re-arms and carries on. After either, the seat validates against its own
-  continuity record. The effectiveness calibration stays, as the reason to
-  keep records current.
-- PDR-063's five steps now start only on the owner's call (Step 1), and every
-  succession of a live seat is deliberate; a standing owner naming counts as
-  the call. §Retirement authority keeps the no-recipient broadcast and
-  owner-mediated instantiation. The rationale, forbidden list, accepted cost,
-  open questions and §Handover timing follow.
-- Withdrawn with the context triggers: the owner-absent autonomous handoff at
-  a declared deadline, the post-commit budget floor, and a coordinator's
-  authority to call a succession.
-- PDR-052's floor for directive-file edits stands: at or above 30% the edit
-  waits for the next compaction, and the seat carries on with other work.
-- PDR-078 §3 recovers a silent seat's claims without PDR-063's five steps.
-  PDR-064's intersection and forced exception, PDR-077's marshal
-  intersection and PDR-117's implementer handoff start on the owner's call.
-  PDR-075's rationale drops the trigger.
-
-## [another Practice repo] 2026-09-25 — the K amendment: PDR-009's inline-prompt role replaces the exception
-
-- PDR-009 states the adapter rule by its domain. A role that cannot read
-  files, or whose bounded turns belong to its task, is an inline-prompt role,
-  and its adapter carries the template's System prompt block. The word
-  "exception" is gone, because this estate's `rules-have-no-exceptions` rule
-  bars it. PDR-009's validator clauses (b) and (c) and its
-  bidirectional-validation sentence now admit a compared copy, where before
-  they would have failed every inline-prompt adapter.
-- `practice-bootstrap.md` names the inline-prompt role at its three anchors
-  and gains the System prompt section in §Template Structure.
-  `practice-verification.md` item 11 follows.
-- PDR-125 clause 7's worked instance names the lint rule by what it checks
-  (list spacing), not by one linter's rule id.
-- OCE's exchange seat drafted the amendment. Both seats signed it,
-  and these are OCE's bytes, twinned in window with its PR 201.
+  the 2026-09-25 paragraph and the ruling.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — PDR-142 takes the owner's words on pace and goal, and the authority class before a cure
 
@@ -583,16 +293,14 @@ tag in both repositories; the other repository's slug is never written here
   review. Three further sentences the consolidation of 2026-09-25 found (a
   standing move at estate scale, a relayed frame held as a relayed ruling,
   a cold reader from outside the seats' model family) add concepts to the
-  record and wait for the owner's word. Another Practice repo carries the same
-  blob, so the record stays one blob in both estates.
+  record and wait for the owner's word.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — PDR-009's Forbidden bullet names an adapter's own content plainly
 
 - One line: "Substantive content that is an adapter's own, in platform
   adapter directories" replaces "Substantive content of an adapter's own
   in platform adapter directories", the wording a review of PR 213 found
-  incomplete. Another Practice repo carries the same blob (its PR 198), so the
-  record stays one blob in both estates.
+  incomplete.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — PDR-009 takes the joint cure of its substance prohibitions
 
@@ -600,13 +308,10 @@ tag in both repositories; the other repository's slug is never written here
   that an adapter ADDS, and validator clauses (b) and (c) admit a compared
   copy only for an inline-prompt role. Before the cure the rule and the list
   forbade any substantive content in an adapter while the inline-prompt
-  paragraph (K2(a)) requires one; a review of the twin in another Practice repo found
-  the contradiction, its exchange seat sent the cure, and this seat took it by
-  receipt. The three passages are that twin's bytes, so the record is
-  one blob in both estates again (PDR-142: a Core decision record stays
-  byte-identical).
+  paragraph requires one; the cure arrived through the exchange, and this
+  seat took it by receipt.
 
-## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — context readings never stop a seat (the trigger amendment twin)
+## [EngraphCode/open-curriculum-ecosystem] 2026-09-25 — context readings never stop a seat
 
 - PDR-063 gains §Context readings never stop a seat, on the owner's word to
   every seat: no context reading stops a seat, hands its work over or starts
@@ -630,42 +335,26 @@ tag in both repositories; the other repository's slug is never written here
   PDR-064's intersection and forced exception, PDR-077's marshal
   intersection and PDR-117's implementer handoff start on the owner's call.
   PDR-075's rationale drops the trigger.
-- Another Practice repo drafted the amendment on the owner's word to every seat and
-  the Director's rulings; these are its bytes where the files matched by blob,
-  and the same hunks placed by hand where this estate's files differ.
 
-## [another Practice repo] 2026-09-24 — joint sets K2 and K3: an adapter that carries its prompt, lint before delivery
+## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — the PDR-009 inline-prompt role and its check, lint before delivery, an open PR keeps its claim
 
-- PDR-009 gains joint set K2(a): a role that cannot read files, or whose
-  bounded turns belong to its task, carries its template's System prompt
-  block in its adapter, and a check compares every copy with its template.
-- PDR-125 clause 7 gains lint before delivery (K2(b)): the donor runs the
-  receiver's own formatting and lint configurations over every box file.
-  The `inter-practice-collaboration` skill's step 7 carries it (K2(c)).
-- Joint set K3 carries K2 to the other Core surfaces:
-  `practice-bootstrap.md` (three anchors), `practice-verification.md`
-  item 11, and PDR-125's Status paragraph and index row.
-
-## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — joint sets K1 to K3: the PDR-009 inline-prompt role and its check, lint before delivery, an open PR keeps its claim
-
-- PDR-009 gains the inline-prompt role both estates' exchange seats signed as
-  joint set K2(a), stated as the adapter rule's domain: a role that cannot
+- PDR-009 gains the inline-prompt role, stated as the adapter rule's domain: a
+  role that cannot
   read files, or whose bounded turns belong to its task, carries its
   template's System prompt block in its adapter, and a check compares every
   copy with its template. This estate's sub-agent validator is that check: it
   reads the scope from the templates with a `## System prompt` section and
   compares each Claude adapter's body word for word.
   `practice-bootstrap.md` (three anchors) and `practice-verification.md`
-  item 11 name the inline-prompt role (K3(b), K3(c), K3(e)).
-- PDR-125 clause 7 gains lint before delivery (K2(b)): the donor runs the
+  item 11 name the inline-prompt role.
+- PDR-125 clause 7 gains lint before delivery: the donor runs the
   receiver's own formatting and lint configurations over every box file, so a
   delivery never fails the receiver's formatting and lint gates. Its Status
-  paragraph and index row record the amendment (K3(d)); the
-  `inter-practice-collaboration` skill's step 7 carries the line (K2(c)).
+  paragraph and index row record the amendment; the
+  `inter-practice-collaboration` skill's step 7 carries the line.
 - Outside the Core, in the same unit: an open pull request keeps its claim at
-  closeout (K1, K1(c)); a Cricket dispatch carries its stance in the prompt
-  (K3(a)); and `record-generalisation-moves` gains two amendments from another
-  Practice repo.
+  closeout; a Cricket dispatch carries its stance in the prompt; and
+  `record-generalisation-moves` gains two amendments.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — PDR-008, PDR-082, PDR-132 and PDR-027 take the exchange's amendments
 
@@ -686,8 +375,8 @@ tag in both repositories; the other repository's slug is never written here
 - PDR-027: the fork-rules lead-in counts six rules.
 - The decision-record index marks the three amendments and corrects PDR-082's
   status to Adopted.
-- Brought from another Practice repo through the inter-Practice
-  exchange (PDR-125), batch two part two, checked clause by clause here.
+- Brought through the inter-Practice exchange (PDR-125), checked clause by
+  clause here.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — PDR-117: the Director hears questions and requests, never state
 
@@ -697,109 +386,34 @@ tag in both repositories; the other repository's slug is never written here
   to the normal records, where the Director reads them when it needs them. The
   routing contract's owner-ratified asymmetry clause keeps its words and gains
   a reading through the ruling. A dated amendment section records the change.
-  The record is another Practice repo's bytes (joint set G, its pull request 160),
-  so PDR-117 stays one file in both estates.
 - The decision-record index adds PDR-125's 2026-07-08 amendment, which the
-  record carries, matching the donor's index.
-- The inter-Practice skill's adapter path is corrected to the form both
-  exchange seats signed, `<prefix>inter-practice-collaboration`, where the
+  record carries.
+- The inter-Practice skill's adapter path is corrected to
+  `<prefix>inter-practice-collaboration`, where the
   prefix is the estate's configured skill prefix.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-24 — PDR-142, PDR-125 and the inter-Practice skill: format on receipt aligns the estates
 
 - The follow-up wording cures the owner ratified on the Director's card of
-  2026-09-23 ("both estates land the same blobs"), taken from another
-  Practice repo's landed text. PDR-142 is byte-identical to that copy: a new log entry that names no host, and the format tie-break grounded
-  in the owner's word as the first ground of judging.
+  2026-09-23: PDR-142 gains a log entry that names no host, and the format
+  tie-break grounded in the owner's word as the first ground of judging.
 - PDR-125 clause 7 and the inter-Practice skill's receipt step now say
   "format on receipt": where the receiver's conventions or gates refuse the
   donor's bytes, the estates align that convention or gate so the bytes stay
   identical, and until they do the receiver changes only what its gate
   refuses, each change declared as a debt to that alignment. The skill
   carries PDR-142's ordered remedies for a donor text that is false here.
-- Both files take another Practice repo's bytes except one host line each.
-  PDR-125's phenotype note names this estate's agent-tools package, as the
+- PDR-125's phenotype note names this estate's agent-tools package, as the
   PDR gives each estate's copy its own phenotype note. The skill's adapter
-  path is written host-free (`<prefix>-inter-practice-collaboration`), a
-  wording both exchange seats signed; another Practice repo takes this blob, so
-  the skill becomes one file in both estates.
-
-## [another Practice repo] 2026-09-23 — PDR-117: the Director hears questions and requests, never state
-
-- PDR-117, on the owner's ruling of 2026-09-23 for all agents ("do not update
-  the Director unless you have a question or other request, the normal records
-  keep the record"): the Implementer's compressed verdicts and deep handoff
-  go to the normal records, where the Director reads them when it needs them.
-  The routing contract's owner-ratified asymmetry clause keeps its words and
-  gains a reading through the ruling. A dated amendment section records the
-  change. The same texts land in OCE as a joint cure.
-
-## [another Practice repo] 2026-09-23 — PDR-142 and PDR-125: a receiver's format gate is a standard to align; PDR-141: its amendment recorded
-
-- PDR-142 and PDR-125 clause 7, on the owner's card of the same evening: a
-  receiver's convention or gate that refuses the donor's bytes is a standard
-  the estates align, the higher of the two taken by both. For format, the
-  owner's word makes one shared form higher than two, because every difference
-  is a cost the eventual package must reconcile, so where nothing else shows
-  either form higher the estates take the donor's. Until it is
-  aligned, the receiver changes only what its gate refuses and declares each
-  change as a debt to that alignment. This replaces clause 7's standing
-  normalisation to the receiving repo's format. The inter-practice-collaboration
-  skill says the same, and its receipt step now lists PDR-142's remedies in
-  order.
-- PDR-142's wording of the owner's earlier card, cured after the final reviews
-  in both estates: the merged-text bullet and the clause "Concepts travel"
-  point at each other; a rendition is written before the file's landing
-  merges; a joint cure is one signed text reaching every estate that carries
-  the contradiction as the same bytes, which §Boundaries says is not an edit
-  where the text is read, and a joint cure of ratified text waits for the
-  owner's word; a Core record's byte identity allows a declared format debt;
-  and a new falsifier, which tests the remedy where it is used, replaces one
-  that concluded from the remedy's absence that it was not needed.
-- PDR-141 gains its 2026-09-23 amendment section, naming the four changed
-  places and each estate's authority, byte-identical with OCE.
-
-## [another Practice repo] 2026-09-23 — PDR-142 and PDR-125: concepts travel; PDR-141: every write on the operator's word is pushed
-
-- PDR-142 amended on the owner's word that concept transfer is the goal and
-  byte-for-byte transfer never is: identical bytes are the means wherever they
-  carry the concept in the receiving estate's Practice context; where they do
-  not, a missing standard is raised in the receiver, a donor's host fact is
-  cured at its source, and only a context difference neither would remove
-  lets the receiver write the concept in its own words, naming the
-  difference. PDR-125 clause 7's receipt sentence amended to match, in both
-  estates in one window. On the owner's card the same day, PDR-142's read-through
-  also covers "never re-authors" and places a third-reason rendition at receipt,
-  never as an edit of a merged line, and its merged-text bullet names a third
-  remedy: a contradiction the donor carries too, cured jointly at the source.
-- PDR-141 takes OCE's cure in all four places, so the record is
-  byte-identical in both estates. Decisions 11 and 14: the push after a write
-  covers every write made on the operator's word, not only ratified writes,
-  matching the record's own rule that no write sits unpushed across a session
-  boundary. The sovereignty test says those two decisions pass it. Decision
-  3's example scope key is the general form, since a host's own key is a fact
-  of that host.
-
-## [another Practice repo] 2026-09-23 — PDR-142: the best of each Practice
-
-- PDR-142 (Accepted, owner-ratified 2026-09-21 by card) added: how the
-  Practice's instances are aligned, judged and pruned. Its decision is the
-  definition the two exchange seats authored jointly and both signed, in the
-  owner's words where the owner spoke: union upward, the higher of two, the
-  bad removed everywhere; the owner's scope layers; how each kind of surface
-  travels; and that a ruling about the Practice given in one estate reaches
-  every estate, for now. Numbered from OCE, where PDR numbers are
-  canonical, ahead of a further Practice repo's renumbering above 141. Its bytes are
-  identical in every estate that carries it; each estate's own seat lands it.
+  path is written host-free (`<prefix>-inter-practice-collaboration`).
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-23 — PDR-141: the record says when and by whose word its writes widened
 
 - PDR-141 gains the amendment section its 2026-09-23 cure lacked: decisions
   11 and 14 push every write made on the operator's word, not only ratified
   writes; the sovereignty test says the same; decision 3's example scope key
-  is the general form. The section names the owner's card in each estate.
-  A review in another Practice repo found the gap; both estates carry the section
-  in the same words. The decision-record index marks PDR-141's amendments.
+  is the general form. The section names the owner's card. The
+  decision-record index marks PDR-141's amendments.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-23 — PDR-142 and PDR-125: concepts travel; bytes where they carry the concept
 
@@ -811,12 +425,8 @@ tag in both repositories; the other repository's slug is never written here
   the receiver write the concept in its own words, naming the difference. Its
   Amendment Log's falsifier reopens the clause with the owner. PDR-125 clause
   7's receipt sentence and its status line amended to match.
-- Both owner-ratified 2026-09-23 by card. Drafted by another Practice repo's seat,
-  judged here as receiver, and taken from its lane: PDR-142 byte-identical,
-  checked by hash; PDR-125's two hunks applied to this estate's copy, which
-  differs from the donor's in one host line only. PDR-141 needed no
-  change here: both estates' copies are now the same. The decision-record
-  index marks both amendments, with PDR-125's two earlier ones.
+- Both owner-ratified 2026-09-23 by card, and judged here as receiver. The
+  decision-record index marks both amendments, with PDR-125's two earlier ones.
 - The same day, on a second owner card, PDR-142's read-through also names
   "never re-authors" and places a rendition under the third reason at
   receipt, never as an edit of a merged line (§Boundaries). Its merged-text
@@ -827,40 +437,12 @@ tag in both repositories; the other repository's slug is never written here
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-23 — PDR-142: the best of each Practice
 
 - PDR-142 (Accepted, owner-ratified 2026-09-21 by card; the owner confirmed
-  the ratification in this estate on 2026-09-23) added: how the Practice's
-  instances are aligned, judged and pruned. Its decision is the definition the
-  two exchange seats authored jointly and both signed: union upward, the
+  the ratification on 2026-09-23) added: how the Practice's instances are
+  aligned, judged and pruned. Its decision is the definition: union upward, the
   higher of two, the bad removed everywhere; the owner's scope layers; how
   each kind of surface travels; and that a ruling about the Practice given in
   one estate reaches every estate, for now. Numbered here, where PDR numbers
-  are canonical, ahead of a further Practice repo's renumbering above 141. Taken
-  byte-identical from another Practice repo's landing, the identity checked by
-  hash before commit.
-
-## [another Practice repo] 2026-09-21 — PDR-117, PDR-026 and PDR-011 amendments taken from OCE
-
-- PDR-117 (the 2026-09-14 and 2026-09-17 amendments and the routing,
-  planning, executor-binding and review-lane clauses), PDR-026 (the
-  2026-07-30 owner endorsement of surfaced falsifiable structure) and PDR-011
-  (the 2026-09-17 amendment: graduate, then archive; the four-part surface
-  lifecycle) taken byte-identical from OCE's text of 2026-09-21 as
-  register rows L2, L4 and L5 of the three-estate Practice exchange. This
-  changelog carries OCE's entries of 2026-09-14 to 2026-09-19 below,
-  in date order beside this estate's own.
-
-## [another Practice repo] 2026-09-21 — PDR-141 and the operator-profile schema taken from OCE
-
-- PDR-141 (Accepted on OCE 2026-09-14, with its 2026-09-14,
-  2026-09-17 and 2026-09-21 amendments) taken byte-identical from the head of
-  OCE's pull request #172 (the 2026-09-21 amendment that makes
-  decision 7's emit call abstract), and
-  `schemas/operator-profile.schema.json` (family 1.0.0) taken byte-identical
-  from OCE at its #169 fold, as the first inbound landing of the
-  three-estate Practice exchange (the owner's word, 2026-09-21). Both estates validate the same home-directory files with the
-  same contract, so the schema stays twinned byte for byte. The host binds
-  its enforcement validator and names `pnpm profile:check` and
-  `pnpm profile:sync` in its Practice index; the checkout-local tier is
-  retired to a pointer.
+  are canonical.
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-21 — the operator-profile contract and PDR-141 say who syncs, and name no host
 
@@ -875,8 +457,7 @@ tag in both repositories; the other repository's slug is never written here
   names the check; the Core says `<the host's profile check>`); decision 3's
   scope-key example is the key's shape, no host's own key; the Notes'
   sovereignty test admits the sync the decisions made ("on anything but the
-  operator's word"). Found through the three-estate Practice exchange;
-  offered to another Practice repo, whose seat lands it under its own gates.
+  operator's word").
 
 ## [EngraphCode/open-curriculum-ecosystem] 2026-09-19 — PDR-011: graduate, then archive; the four-part surface lifecycle
 
@@ -1026,8 +607,7 @@ tag in both repositories; the other repository's slug is never written here
   GENERAL authored-surface obligation: any hand-authored cell, field, or
   flag value whose value is the join key carries the bare wire prefix (the
   failure prevented is a silent parser mis-bind, not a loud error).
-  §Identity schema restates the obligation at the point of use. Twin
-  disposition: `their-lane-owns-coordinate`.
+  §Identity schema restates the obligation at the point of use.
 - PDR-125 clause 5 amended (display true-up): the authored-surface
   bare-join-key rule made primary; the renderer shape rule stated — the
   token where identities can be confused (two or more blocks in one
@@ -1038,15 +618,12 @@ tag in both repositories; the other repository's slug is never written here
   under both rules with PDR-078's "chat-readable short form" glossed to
   the bare prefix; the Tier-1 conformance floor line re-worded to match
   without raising the floor; the field's wire meaning, derivation,
-  join-key role, schema, and version family explicitly unchanged. Single-estate
-  origination (no live peer seat); re-twin queued for the next exchange
-  window. Twin disposition: `their-lane-owns-coordinate`.
+  join-key role, schema, and version family explicitly unchanged.
 - PDR-029 amended: Layer-3 identity-audit source vocabulary trued to the
   shipped instrument — the comms EVENT stream, never a rendered shared log
   (a generated read model has no historical snapshot). The historical v4
   entry stays byte-frozen; the new entry is the correction, per the
-  append-honest correction shape. Twin disposition:
-  `their-lane-owns-coordinate`.
+  append-honest correction shape.
 
 ## [oak-open-curriculum-ecosystem] 2026-07-31 — knowledge-estate RATIFIED (Falcon hunts Flight)
 
@@ -1128,8 +705,7 @@ tag in both repositories; the other repository's slug is never written here
   generator named by the 2026-07-20 merge-drive retrospective.
 - PDR-117 amendment: "nothing is 'mine'" owner ruling (blockers are
   constraints with unblocking options, never possession or owner-queues).
-- New PDR-130 (two-speed learning) imported/adapted from another Practice
-  repo with the AIP-142 wrap-family skills (wrap, retrospective,
+- New PDR-130 (two-speed learning), with the AIP-142 wrap-family skills (wrap, retrospective,
   knowledge-safety-sweep, free-play) and the skill-composition reference;
   the slow-lane register section seeded in pending-graduations.
 - New PDR-131 (merge concurrency is free; quality binds at settled-READY) —
@@ -1140,13 +716,12 @@ tag in both repositories; the other repository's slug is never written here
 
 ## [oak-open-curriculum-ecosystem] 2026-07-13 — post-review truings to PDR-125, PDR-063, PDR-064 and the ceremony surfaces (Monsoon herds Airstream, PR review rounds)
 
-- Review-round truings amending clauses twinned in the 2026-07-08 window
-  (each item below EXTENDS or mirrors a twinned original; the originals'
-  twinning stands): PDR-125 clauses 3 and 5 (quiet-write scoping; clause 3's
+- Review-round truings amending clauses of the 2026-07-08 window: PDR-125
+  clauses 3 and 5 (quiet-write scoping; clause 3's
   registration list extended to the full identity block, building on
-  clause 5's already-twinned platform/model fields; override precedence
+  clause 5's platform/model fields; override precedence
   with the derived-only anomaly qualification and `(agent_name, id)`
-  collision disambiguation; the already-twinned
+  collision disambiguation; the
   successor-details-are-hypotheses rule mirrored into the runnable
   ceremony); PDR-063 (two-axis + post-commit signal
   model with the observable next-cycle floor; §Retirement authority with the
@@ -1189,28 +764,20 @@ tag in both repositories; the other repository's slug is never written here
   (the schema covers the delivery comms event, never box-file
   frontmatter — box files stay pin-free prose per clause 7), with the
   clause-6 amendment recorded in PDR-125's own Status header; the
-  wire schema's title and scope annotations de-pinned from the donor's
-  PDR number to estate-local numbering (annotation-only, no
-  wire change, same version — a re-twin item like the rest); PDR-064's
+  wire schema's title and scope annotations de-pinned to estate-local
+  numbering (annotation-only, no wire change, same version); PDR-064's
   §Forbidden and §Accepted Cost absolutes qualified with the PDR's own
   authorised-forced-retirement exception; the QUIET liveness read
   stated as time-windowed (every event newer than the retirement
   threshold), never a fixed newest-N tail.
-- Twin disposition for every item above: `impossible-with-named-reason` (no
-  live peer seat in this window) — the affected portable texts are AHEAD of
-  their twins; re-twin queued for the next exchange window's outbound
-  bundle. The 2026-07-08 entry below describes only that window's twinned
-  landing.
 
-## [oak-open-curriculum-ecosystem] 2026-07-08 — PDR-125 + PDR-063 amended in the cross-estate window (a guest seat from another Practice repo, owner-authorised)
+## [oak-open-curriculum-ecosystem] 2026-07-08 — PDR-125 + PDR-063 amended in the cross-estate window
 
-- PDR-125 carries the v1 clause-conservation amendment batch, twinned with
-  another Practice repo's copy in one window (cross-estate diff re-proven:
-  divergence confined to number / Related / phenotype): clause 3 gains the
+- PDR-125 carries the v1 clause-conservation amendment batch: clause 3 gains the
   asymmetric-naming and cwd-is-a-coordinate sentences; clause 5 gains
   seed-only name derivation, all-successor-details-are-hypotheses, and
   platform+model as explicit never-inferred registration fields; clause 6
-  gains the both-estates innovation posture (per-item twin dispositions);
+  gains the exchange innovation posture (per-item twin dispositions);
   clause 7 gains format-normalise-on-receipt and corrections-are-new-events.
   The join-ceremony skill and the cross-repo rule carry the matching step
   amendments plus the owner's read-scoping ruling (read-only estate looks
@@ -1222,19 +789,7 @@ tag in both repositories; the other repository's slug is never written here
   the ≥ 80 % ceiling, or a measured post-commit shortfall, whichever fires
   first) and
   §Deliberate succession (the in-flight discriminator), composing with this
-  estate's effectiveness-window refinement, which is backported to that
-  copy in the same window.
-- Per-item twin dispositions (clause 6): the PDR-125 clause batch (clause 3
-  ×2, clause 5 ×3, clause 6 posture, clause 7 ×2) — `twinned-in-window`
-  (cross-estate diff re-proven) **as of the 2026-07-08 window**; the PDR-063
-  §Retirement authority + §Deliberate succession amendments —
-  `twinned-in-window` (backport, same window) **as of that window**;
-  the join-ceremony skill + cross-repo rule step amendments — local
-  `twinned-in-window` as part of the same landing (the rule and the
-  runnable skill travel in the propagating Core set — shared machinery,
-  never local code). These dispositions describe this window's landed
-  text; the post-review truings that later amended these clauses are the
-  2026-07-13 entry above, with their own disposition.
+  estate's effectiveness-window refinement.
 
 ## [oak-open-curriculum-ecosystem] 2026-07-08 — PDR-126: gates land strict in one landing (Corsair guards Channel, dedicated consolidation)
 
@@ -1250,9 +805,9 @@ tag in both repositories; the other repository's slug is never written here
   session-seed-derived identity is stable; the switch updates the existing
   row's `model`, never adds a row).
 - Incoming box cleared (owner-approved, integration verified in landed
-  artefacts): the plan-estate refounding synthesis from another Practice repo (2026-07-06 —
+  artefacts): the plan-estate refounding synthesis (2026-07-06 —
   absorbed by the plan-corpus refounding protocol plan and executed through
-  R0) and the teaching bundle from the same repo (2026-07-05 — teachings 1/4/5 live
+  R0) and a teaching bundle (2026-07-05 — teachings 1/4/5 live
   here as the R0b plan-state engine, the Box flow, and PDR-125 +
   protocol.json + the wire schema; teaching 3's challenge-clean-bills clause
   absorbed into the reviewer-adjudication surface). Residuals routed with
@@ -1260,7 +815,7 @@ tag in both repositories; the other repository's slug is never written here
   recomputable team state (teaching 2) → the WS0 protocol-authoring agenda;
   the worker agent-class generator (teaching 3) → the agent-tooling lane.
 
-## [oak-open-curriculum-ecosystem] 2026-07-07 — WS0c + WS0e: conformance recomputed, the wire contract lands core-carried (a visiting seat from another Practice repo, join ceremony)
+## [oak-open-curriculum-ecosystem] 2026-07-07 — WS0c + WS0e: conformance recomputed, the wire contract lands core-carried
 
 - NEW core-carried declaration artefact `.agent/practice-core/protocol.json`
   (`{ schema_version, protocol_version, tier_floor, extensions }`): this
@@ -1269,19 +824,14 @@ tag in both repositories; the other repository's slug is never written here
   (`agent-tools/src/protocol-conformance/`) RECOMPUTES the tier from
   artefacts per PDR-125 §Conformance — live self-run reports tier-1; every
   detector carries a break fixture. Phenotype note: the usage-spec anchor is
-  quote-agnostic (this estate's single-quoted CLI help was a live divergence
-  the twin's first run caught; cured in both estates' copies).
+  quote-agnostic.
 - NEW core-carried artefact
   `.agent/practice-core/schemas/inter-practice-wire.schema.json` (contract
-  1.0.0, BYTE-IDENTICAL to the copy in another Practice repo, proven by diff at this
-  landing): the machine-readable contract for the cross-estate wire shapes
+  1.0.0): the machine-readable contract for the cross-estate wire shapes
   (PDR-125 clause 6). `agent-tools/src/protocol-wire/` carries the
   version-family validators (cross-family contact is a typed refusal) and
   the reconciliation binding test tying this estate's strict comms-event
   schema to the contract in both directions.
-- Twin provenance: the twin's halves merged there as PRs #50 and #52; the
-  portable spec is identical by construction, phenotype confined to the
-  Result-package import, quote style, and this file.
 
 ## [oak-open-curriculum-ecosystem] 2026-07-06 — Inter-Practice collaboration protocol: PDR-125 + join-ceremony skill; exchange model gains its second mode (Lapwing herds Eyrie, cross-estate session)
 
@@ -1294,10 +844,7 @@ tag in both repositories; the other repository's slug is never written here
   with the version-family compat contract; concepts-vs-pointers
   exchange layering), the owner-ratified v1 conformance floor
   (Tier-0 box / Tier-1 hosting, proof-typed), the third-estate
-  falsifier, and the second-consumer non-goal boundary. Authored in
-  BOTH estates in one coordinated cross-estate session per the owner's
-  birthplace ruling; the twin differs only in number and
-  phenotype note.
+  falsifier, and the second-consumer non-goal boundary.
 - New portable skill `inter-practice-collaboration` — the runnable
   join ceremony (the PDR's enactment); new portable rule
   `cross-repo-sessions-run-the-join-ceremony` — its discoverability
@@ -3074,9 +2621,9 @@ surfaces install in Session 4 as well.
   note, and refreshed the fitness artefacts so they match the live repo-wide
   validator
 
-## [oak-open-curriculum-ecosystem] 2026-03-23 — Deep Integration of algo-experiments Round-Trip
+## [oak-open-curriculum-ecosystem] 2026-03-23 — Deep Integration of a Round-Trip
 
-- Integrated 8 evolution rounds from pine-scripts and algo-experiments
+- Integrated 8 evolution rounds from two Practice instances
 - Adopted provenance.yml extraction (7th Practice Core file)
 - Adopted fitness key rename: `fitness_ceiling` → `fitness_line_count`,
   `fitness_ceiling_chars` → `fitness_char_count`,
@@ -3093,7 +2640,7 @@ surfaces install in Session 4 as well.
 - Retained `.agent/prompts/` for handover prompts (valid local adaptation
   distinct from the prompts-to-skills migration for generic workflows)
 
-## [algo-experiments] 2026-03-23 — Prompts-to-Skills Migration and Core Cohesion
+## [a Practice instance] 2026-03-23 — Prompts-to-Skills Migration and Core Cohesion
 
 - Removed "prompts" as a separate artefact category from the portable Core.
   Session-entry workflows (start-right-quick, start-right-thorough, go) now
@@ -3108,7 +2655,7 @@ surfaces install in Session 4 as well.
 - Added readme-as-index code pattern to the exchange pack: plan-directory
   READMEs are pure indexes, plan content lives in `.plan.md` files
 
-## [algo-experiments] 2026-03-23 — Fitness Constraint Reflow and Rename
+## [a Practice instance] 2026-03-23 — Fitness Constraint Reflow and Rename
 
 - Renamed fitness frontmatter keys for clarity: `fitness_ceiling` to
   `fitness_line_count`, `fitness_ceiling_chars` to `fitness_char_count`,
@@ -3119,7 +2666,7 @@ surfaces install in Session 4 as well.
   line counts increase with narrower lines but character counts
   (the honest volume constraint) are unchanged
 
-## [algo-experiments] 2026-03-23 — Hooks and Fitness Universalisation
+## [a Practice instance] 2026-03-23 — Hooks and Fitness Universalisation
 
 - Added hook guardrails to Practice Core: hooks row in artefact model table
   (`practice-bootstrap.md`), hooks description in Tooling section
@@ -3129,7 +2676,7 @@ surfaces install in Session 4 as well.
   carrying a fitness function. Updated doctrine in `practice-lineage.md` and
   `practice.md`.
 
-## [algo-experiments] 2026-03-23 — Practice Core Structural Reform
+## [a Practice instance] 2026-03-23 — Practice Core Structural Reform
 
 - Extracted per-file provenance chains from trinity frontmatter into
   `provenance.yml` — a new seventh file in the Practice Core package.
@@ -3151,7 +2698,7 @@ surfaces install in Session 4 as well.
   and command adapter examples to structural specifications.
 - Updated all "six files" references to "seven files" across the Core.
 
-## [algo-experiments] 2026-03-23 — Practice Innovation Write-Back
+## [a Practice instance] 2026-03-23 — Practice Innovation Write-Back
 
 - Added code-pattern exchange mechanism to the portable Core: template in
   `practice-bootstrap.md`, exchange guidance in `practice-lineage.md` and
@@ -3169,7 +2716,7 @@ surfaces install in Session 4 as well.
 - Added two new outgoing notes: multi-strand planning pattern and repo-audit
   as Practice enforcement
 
-## [algo-experiments] 2026-03-23 — Strict Completeness and Exchange-Pack Guidance
+## [a Practice instance] 2026-03-23 — Strict Completeness and Exchange-Pack Guidance
 
 - Promoted "strict and complete, everywhere, all the time" from local doctrine
   into the portable Practice Core blueprint and bootstrap guidance
@@ -3178,7 +2725,7 @@ surfaces install in Session 4 as well.
 - Added the learned pattern that Practice Context outgoing works best as an
   indexed support pack with note types separated by responsibility
 
-## [algo-experiments] 2026-03-22 — Strict-and-Complete Tenet
+## [a Practice instance] 2026-03-22 — Strict-and-Complete Tenet
 
 - Added "strict and complete, everywhere, all the time" as explicit local canon
   rather than leaving strictness as an implied style preference
@@ -3187,7 +2734,7 @@ surfaces install in Session 4 as well.
 - Threaded the tenet into the testing doctrine so strictness means complete
   proof in the correct layer, not collapsing every proof type into tests
 
-## [algo-experiments] 2026-03-22 — Test Boundary Clarification and Repo Audit Split
+## [a Practice instance] 2026-03-22 — Test Boundary Clarification and Repo Audit Split
 
 - Clarified that tests exist to prove behaviour and code-level engineering
   correctness, not to police tracked repo state or file layout
@@ -3196,7 +2743,7 @@ surfaces install in Session 4 as well.
 - Updated the local doctrine and quality-gate sequence to model repo audits as
   distinct from tests
 
-## [algo-experiments] 2026-03-21 — Cross-Platform Surface Contract and Evidence Boundary
+## [a Practice instance] 2026-03-21 — Cross-Platform Surface Contract and Evidence Boundary
 
 - Added a local cross-platform surface matrix as the operational contract for
   supported and unsupported platform mappings
@@ -3206,7 +2753,7 @@ surfaces install in Session 4 as well.
 - Added the portability-language refinement that portable does not mean
   symmetrical; unsupported states should be explicit rather than silent
 
-## [algo-experiments] 2026-03-21 — Native Skill Surface Expansion
+## [a Practice instance] 2026-03-21 — Native Skill Surface Expansion
 
 - Completed native skill-wrapper coverage for Cursor, Claude Code, Gemini CLI,
   and GitHub Copilot against the canonical `.agent/skills/` estate
@@ -3215,7 +2762,7 @@ surfaces install in Session 4 as well.
 - Updated the artefact inventory, Practice bridge, and bootstrap guidance so
   native skill surfaces are modelled explicitly
 
-## [algo-experiments] 2026-03-21 — Gemini Command Surface Integration
+## [a Practice instance] 2026-03-21 — Gemini Command Surface Integration
 
 - Added Gemini `jc-*.toml` command wrappers for the full canonical command
   estate
@@ -3225,7 +2772,7 @@ surfaces install in Session 4 as well.
 - Kept GitHub command wrappers explicitly unsupported rather than implied by
   omission
 
-## [algo-experiments] 2026-03-21 — GitHub Reviewer-Agent Integration
+## [a Practice instance] 2026-03-21 — GitHub Reviewer-Agent Integration
 
 - Added GitHub reviewer adapters matching the installed canonical reviewer
   roster exactly
@@ -3234,7 +2781,7 @@ surfaces install in Session 4 as well.
 - Updated the Practice bootstrap and local bridge to model GitHub reviewer
   adapters alongside Cursor, Claude, and Codex
 
-## [algo-experiments] 2026-03-21 — Practice Surface Contract Tests and Parity Validation
+## [a Practice instance] 2026-03-21 — Practice Surface Contract Tests and Parity Validation
 
 - Added repository contract tests for the matrix, wrapper-family parity,
   explicit unsupported states, and thin wrapper shape
@@ -3243,7 +2790,7 @@ surfaces install in Session 4 as well.
 - Made surface discoverability itself testable from the Practice bridge, the
   active entry surface, and the research note
 
-## [algo-experiments] 2026-03-21 — Practice Context Cross-Platform Write-Back
+## [a Practice instance] 2026-03-21 — Practice Context Cross-Platform Write-Back
 
 - Added an outgoing source pack, discoveries note, portable-versus-native
   surface note, and receiving-repo integration guide for the cross-platform
@@ -3253,17 +2800,7 @@ surfaces install in Session 4 as well.
 - Updated the outgoing Practice Context index so future receiving repos can
   find the new support material quickly
 
-## [algo-experiments] 2026-03-19 — Repo Reframe and Source Absorption
-
-- Reframed the repo around trading-input processing, Python research and
-  validation, and multi-platform output adapters
-- Added repo-wide context, market-data doctrine, research-methodology, and
-  parity guidance as local canon
-- Localised plan templates, experiment logging, and specialist-capability plans
-- Removed dependency on the temporary imported source snapshot after
-  translation into local artefacts
-
-## [pine-scripts] 2026-03-18 — Practice Maturation & Ecosystem Write-Back
+## [a Practice instance] 2026-03-18 — Practice Maturation & Ecosystem Write-Back
 
 - Built full sub-agent component architecture: 6 components (subagent-identity, reading-discipline, review-discipline, dry-yagni, reviewer-team, default persona)
 - Refactored all 5 reviewer templates to compose from components; removed duplicated universal content
@@ -3275,7 +2812,7 @@ surfaces install in Session 4 as well.
 - Deep consolidation: verified DRY compliance (15/15 rules with consistent thin adapters), updated cross-references, cleaned stale identity.md stub
 - Practice assessed at Level 3 (Self-Correcting) per the maturity model proposed back to the source practice ecosystem
 
-## [pine-scripts] 2026-03-17 — Practice Infrastructure Hardening
+## [a Practice instance] 2026-03-17 — Practice Infrastructure Hardening
 
 - Applied DRY to principles.md: TDD stated once authoritatively, testing section references testing-strategy.md
 - Fixed strategy-context-guardrails: moved inline content from `.cursor/rules/` to canonical `.agent/rules/`
@@ -3287,7 +2824,7 @@ surfaces install in Session 4 as well.
 - Updated practice-index.md: added Rules section, GO.md prompt, `.agents/` directory
 - Updated artefact-inventory.md with `.agents/` layer and corrected counts
 
-## [pine-scripts] 2026-03-17 — Intent Transfer
+## [a Practice instance] 2026-03-17 — Intent Transfer
 
 - Rewrote ALL operational artefacts using the imported source substrate, preserving reasoning depth
 - Replaced hollow metacognition directive with the real recursive metacognitive prompt
@@ -3298,13 +2835,13 @@ surfaces install in Session 4 as well.
 - Created GO.md prompt with ACTION/REVIEW/GROUNDING cadence
 - Key insight: integrating mechanics without intent produces correct-but-inert artefacts; the Practice works through reasoning embedded in every layer
 
-## [pine-scripts] 2026-03-17 — Practice Core Integration
+## [a Practice instance] 2026-03-17 — Practice Core Integration
 
-- Integrated full Practice Core into trading strategy research repo, replacing stub files
+- Integrated the full Practice Core, replacing stub files
 - Installed memory pipeline (napkin, distillation skills), universal skills (systematic-debugging, patterns, receiving-code-review), and prompts
 - Added missing Cursor agent adapters and completed Claude command adapter coverage
 - Upgraded practice-index to full table format
-- Appended pine-scripts provenance entries to all three trinity files
+- Appended provenance entries to all three trinity files
 
 ## [castr] 2026-03-09
 
@@ -3316,7 +2853,7 @@ surfaces install in Session 4 as well.
 
 ## [oak-open-curriculum-ecosystem] 2026-03-09
 
-- Integrated a round-trip from another Practice repo: adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500
+- Integrated a round-trip: adopted Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500
 - Added `.codex/` to platform adapter lists throughout `practice.md` and `practice-bootstrap.md`
 - Updated artefact map and review system to include Codex reviewer registration model
 - Adopted value traceability as plan workflow point 5
@@ -3329,41 +2866,6 @@ surfaces install in Session 4 as well.
 - Adopted `CHANGELOG.md` as the sixth Practice Core file
 - Adopted practice-context adjunct pattern references
 
-## [another Practice repo] 2026-03-09
-
-- Added value traceability to the portable planning model: non-trivial work now has to state outcome, impact, and value mechanism
-- Updated `practice-lineage.md` so the metacognition prompt and `plan` command both carry the outcome-to-value bridge explicitly
-- Tightened `practice.md` to treat plan templates as optional supporting artefacts rather than a required `.agent/plans/templates/` layer
-- Updated the bootstrap practice-index template so `.agent/plans/` no longer implies a mandatory templates subtree
-- Added an optional `.agent/practice-context/` adjunct pattern with sender-maintained `outgoing/` support material and transient receiver-side `incoming/`; clear `incoming/` after integration and let agents consider supporting outgoing files when a changelog entry alone would be too thin
-
-## [another Practice repo] 2026-03-08
-
-- Clarified the portable Codex model: `.agents/skills/` is for skills and command-shaped workflows, while real Codex reviewer sub-agents live under `.codex/`
-- Updated `practice.md` to include `.codex/` in the tooling layer, review-system description, and artefact map
-- Updated `practice-bootstrap.md` so its adapter summary and reviewer-roster wording match the `.codex/` reviewer model
-- Aligned the portable Practice wording with the repo's current Codex reviewer architecture
-
-## [another Practice repo] 2026-03-06
-
-- Added "Restructuring an Existing Practice" path to practice-lineage.md
-- Expanded Ecosystem Survey to include practice maturity assessment
-- Extended "Never overwrite" to cover domain-specific practice mechanisms
-- Added routine cohesion audit to consolidation command specification
-- Reframed underscore-prefix rule as ecosystem-agnostic principle
-- Added this changelog
-- Updated all "five files" references to "six files" across the Practice Core
-- Removed vestigial ADR numbers (114, 117, 119, 124, 125) from practice.md and practice-bootstrap.md — concepts already described inline
-- Fixed broken references: `schema-first-execution.md`, `invoke-code-reviewers`, `pnpm qg`
-- Made non-canonical paths generic: ADR directory paths removed from the Practice Core (routed via `practice-index.md`)
-- Aligned distillation threshold to ~500 lines across practice.md and practice-bootstrap.md
-- Made portability check step ecosystem-agnostic in practice-bootstrap.md
-
-## [another Practice repo] 2026-03-05
-
-- First restructuring hydration: adopted the Practice Core into a repo with a mature platform-locked Practice
-- Added its own provenance entries to all three trinity files
-
 ## [oak-open-curriculum-ecosystem] 2026-02-28
 
 - Ecosystem-agnostic hydration: labelled ecosystem-specific content
@@ -3374,7 +2876,7 @@ surfaces install in Session 4 as well.
 
 - Adopted Practice Core structure, trinity concept, and bootstrap from round-trip
 
-## [cloudinary-icon-ingest-poc] 2026-02-26
+## [a Practice instance] 2026-02-26
 
 - Origin: initial Practice Core files created for short-lived POC
 

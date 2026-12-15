@@ -210,7 +210,7 @@ scales:
 **Predicted consequence — not yet a worked instance**:
 
 - **Cross-instance topology** — the same Practice Core substance
-  travelling to another Practice instance, read as input by that
+  travelling to a given Practice instance, read as input by that
   instance's agents, contributing observations back through the
   same flow. Portability is the mechanism; mind-extension across
   topology is the property. This is the framing's *predicted*

@@ -33,7 +33,7 @@
 - Experiments, about 13:0xZ: "the codex cli is installed, I give you permission to invoke it for
   experiments. Please make sure you close down any Codex processes when you are finished with
   them, and do not start any with unlimited permissions".
-- Relayed by the Director (Wick binds Temper, ed7b48) at 13:15Z: "the Codex work is happening now,
+- Relayed by the Director at 13:15Z: "the Codex work is happening now,
   I would not have opened a seat for it otherwise". This lifted the hold of about 2026-09-08
   ("do not re-raise the Codex wake before October", `.agent/memory/operational/repo-continuity.md`).
 - About 13:23Z: "we in no way care what older Codex CLI versions did or did not do, only what the
@@ -592,8 +592,7 @@ review of slice 1b-iv. The source reads are of the 0.157.0 release's `codex-rs` 
   Its findings hold up: on #77 all fourteen were real and cured
   (`.agent/memory/active/archive/napkin-2026-09-10.md`). It has repeatedly run out of credit:
   - 2026-09-10 to about 09-16 (`pr-lifecycle`);
-  - 2026-09-21, the limit lifted at 12:20Z and was back at 13:39Z (the three-estate exchange
-    channel);
+  - 2026-09-21, the limit lifted at 12:20Z and was back at 13:39Z;
   - 2026-09-23, from 11:15:42Z to about 13:03Z (comms events `ac698fc9` and the 13:04:46Z
     broadcast).
 - **Tool usage.** The skill usage census of 2026-09-03 records `codex-helper` as never invoked

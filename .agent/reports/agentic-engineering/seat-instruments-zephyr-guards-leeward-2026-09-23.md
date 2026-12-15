@@ -339,17 +339,17 @@ echo "merged: $(git rev-parse --short=9 HEAD)"
 
 ```sh
 #!/usr/bin/env bash
-# For every file a commit in another Practice repo touched, say whether THIS tree's HEAD copy is
-# byte-identical to that repo's PRE-cure version (the commit's parent) — the condition for its diff
-# to apply as a patch. Read-only. Usage: parity-before-cure.sh <other-repo-root> <other-repo-commit>
+# For every file a commit in a given Practice repo touched, say whether THIS tree's HEAD copy is
+# byte-identical to the PRE-cure version (the commit's parent) — the condition for its diff
+# to apply as a patch. Read-only. Usage: parity-before-cure.sh <practice-repo-root> <commit>
 set -u
-sib="$1"; c="$2"
-git -C "$sib" diff --name-only "$c^" "$c" | while read -r p; do
-  if ! git -C "$sib" cat-file -e "$c^:$p" 2>/dev/null; then
+repo="$1"; c="$2"
+git -C "$repo" diff --name-only "$c^" "$c" | while read -r p; do
+  if ! git -C "$repo" cat-file -e "$c^:$p" 2>/dev/null; then
     echo "NEW-IN-CURE $p"
   elif ! git cat-file -e "HEAD:$p" 2>/dev/null; then
     echo "ABSENT-HERE $p"
-  elif git -C "$sib" show "$c^:$p" | cmp -s - <(git show "HEAD:$p"); then
+  elif git -C "$repo" show "$c^:$p" | cmp -s - <(git show "HEAD:$p"); then
     echo "IDENTICAL   $p"
   else
     echo "DIFFERS     $p"

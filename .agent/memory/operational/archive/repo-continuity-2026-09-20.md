@@ -19,7 +19,7 @@ merge_class: index-narrative-tables
 Repo-level operational index for active thread state. Historical session-close
 prose is archived under [`archive/`](archive/): the whole file as it stood before
 the 2026-09-19 graduate-then-archive pass is
-`archive/repo-continuity-2026-09-19.md` (byte-identical to blob `3ff37a091`), and
+`archive/repo-continuity-2026-09-19.md` (taken from blob `3ff37a091`), and
 the earlier snapshot is
 `repo-continuity-current-state-2026-05-31-foamy-docs-consolidation.md`.
 Detailed lane histories live in thread records, curator reports, completed
@@ -104,18 +104,14 @@ forward-asks remain.
   (#337/#338; MCP-103 delta-refresh #476) and the owner-gated research execution live
   in the [thread record](threads/paused/mcp-agent-facing-content.next-session.md).
 - **Inter-Practice exchange — live next: the WS0+WS4 authoring session**
-  (portable protocol PDR in both estates + join-ceremony skill; opener
-  written) — the
+  (portable protocol PDR + join-ceremony skill; opener written) — the
   [AEE thread record](threads/agentic-engineering-enhancements.next-session.md).
-  Standing: the untwinned PDR-063/064/125 truings re-twin at the next exchange
-  window; frictions F-120 (`git merge` stale-dist guard-brick) structural cure
+  Standing: frictions F-120 (`git merge` stale-dist guard-brick) structural cure
   unbuilt. Practice Box dispositioned 2026-07-23 (owner card): three
   integrated files cleared, the research-programme guide re-homed to
-  `reference/`, the outbound bundle held (castr-bound items forward at the
-  next window; the four design-shape offers queue for the cross-estate
-  integration session, owner-scoped). The Practice Box was cleared on
-  2026-09-17 at the owner's word; the bundle's carries now live in the AEE
-  thread record's "Offered by another Practice repo on 2026-07-08" block.
+  `reference/`, castr-bound items forward at the next window; the four design
+  shapes queue for the owner-scoped design integration session. The Practice Box was
+  cleared on 2026-09-17 at the owner's word; the carries live in the AEE thread record.
 - **Curriculum Hub — PAUSED 2026-09-06 (no fork lane).** Merged 2026-07-06; the remainder
   (§J deploy, the fidelity-register judgments, follow-ups, the ESLint 10 defect) lives
   in the [thread record](threads/paused/curriculum-hub-demo.next-session.md).
@@ -338,9 +334,8 @@ branch folded as #156".
    from F-191: register the Opus 5 and Fable 5.1 window sizes in
    `agent-tools/src/session-metadata/window-registry.ts` so `session-metadata` reads this seat's
    context without a stand-in entry;
-4. scheduled maintenance: TypeScript strictness to the owner's target set, after the
-   another Practice repo's strictness slices land. The direction was relayed 2026-09-16 by Cauldron herds
-   Lustre; its full substance is in the estate-coordination record's §"Tool and code lanes
+4. scheduled maintenance: TypeScript strictness to the owner's target set. The direction was
+   relayed 2026-09-16; its full substance is in the estate-coordination record's §"Tool and code lanes
    owed" item 7.
 
 The landings of 2026-09-12 to 2026-09-15 (the operator profile's schema as #144, its sync
@@ -561,9 +556,8 @@ F-41 CLI tail).
    evidence only — never archive, split, shard, or rename unprocessed content to improve scores.
 4. **Practice Box dispositioned 2026-07-23 (owner card)** — see the
    §Current State inter-Practice bullet for the disposition. Still queued,
-   owner-scoped: the dedicated cross-estate integration session for the
-   four design-shape offers of another Practice repo's bundle (carried since 2026-09-17 in the
-   AEE thread record's "Offered by another Practice repo on 2026-07-08" block; proof-ladder claim-typing,
+   owner-scoped: the dedicated design integration session for the
+   four design shapes in the AEE thread record (proof-ladder claim-typing,
    refusals-list, posture-selection procedure, obligation-family) plus the
    earlier-noted recomputable-plan-state / worker-class / protocol-PDR
    candidates; a further PDR-117 host-indirection tightening landed

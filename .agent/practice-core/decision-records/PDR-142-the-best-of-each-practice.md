@@ -5,14 +5,15 @@ pdr_kind: governance
 # PDR-142: The best of each Practice — how the Practice's instances are aligned, judged and pruned
 
 **Status**: Accepted (owner-ratified 2026-09-21, in-session, by card: "Ratify
-both texts"; the definition below and its plan were authored jointly by the
-two exchange seats and signed by both before the card). Amended 2026-09-23 on
+both texts"). Amended 2026-09-23 on
 the owner's word that concept transfer is the goal and identical bytes only a
 means (the Decision's clause on concepts and bytes and its merged-text bullet; the Amendment
 Log), and again the same day on the owner's card on format at receipt (the same clause), and
 2026-09-25 on the owner's words on pace and goal and the authority class before a cure (the
 same section and §Boundaries; the Amendment Log), and 2026-10-04 on the owner's words of
-2026-10-03 on the measure, read per layer of the ratified definition (the Amendment Log)
+2026-10-03 on the measure, read per layer of the ratified definition (the Amendment Log), and
+2026-12-15 on the owner's word that the Practice's records speak of the Practice in general (the
+Amendment Log)
 **Date**: 2026-09-21
 **Related**: [PDR-125](PDR-125-inter-practice-collaboration-protocol.md)
 (the inter-Practice protocol; clause 6's union posture, which this record
@@ -24,26 +25,23 @@ amend), [PDR-105](PDR-105-reference-direction-invariants.md) (portability),
 
 Several repositories carry one Practice, copied from one another at known
 points and evolved apart since. The owner's opening words of 2026-09-21,
-verbatim: "we transplanted the Practice from [OCE] to [another
-Practice repo]. In that process we improved and evolved the Practice. The Practice
-in [OCE] also continued to evolve. We need to bring each Practice
-instance up to the highest standards and best capabilities of each. We also
-have [a further Practice repo] which has a Practice that is badly lagging, some of
-which needs replacing, and some bad ideas need removing." Later the same
-day, to the two seats: decide TOGETHER what "best of each Practice" means,
-and hold one shared definition and one shared plan.
+in part: "We need to bring each Practice instance up to the highest standards
+and best capabilities of each", and "some bad ideas need removing". Later the
+same day the owner asked the seats of the exchange to decide TOGETHER what
+"best of each Practice" means, and to hold one shared definition and one
+shared plan.
 
 Before this record, PDR-125 clause 6 held the union posture ("wherever
 possible, innovations … apply to BOTH estates") and no record said what
 "best" meant, which unit was compared, or how an estate would know it had
-got better rather than merely received something. In one day the seats
+got better rather than merely received something. In one day the exchange
 measured that a copy of shared text between two estates, left alone,
 accumulated merge conflicts by the hour; that byte-copied doctrine held
 while copied code diverged inside the same landing; that a review reader
 holding a receiver's whole doctrine found merged sentences false in the
-receiver which the merging seat's full read had missed; and that both seats,
-being one model family, converged twice on a wrong frame that one reading
-from outside the family caught.
+receiver which the merging seat's full read had missed; and that two seats
+of one model family converged twice on a wrong frame that one reading from
+outside the family caught.
 
 ## Frames considered
 
@@ -65,17 +63,16 @@ from outside the family caught.
 ### The owner's sentence
 
 > "We need to bring each Practice instance up to the highest standards and best capabilities of
-> each. We also have [a further Practice repo] which has a Practice that is badly lagging, some of which
-> needs replacing, and some bad ideas need removing."
+> each."
+
+And of what is carried: "some bad ideas need removing".
 
 And of the work of aligning the instances: "we are defining excellent … nothing is delayed or
 avoided because of the future extraction". Of its pace (2026-09-21): "above all, you should
 both go slow and take your time, alignment is far more important than speed here". Of its
 goal (2026-09-24, relayed; 2026-09-25, the owner's words as recorded by the seat they were
-spoken to; the repositories given generically): "We are prioritising all [another Practice repo's]
-Practice innovations being integrated into [OCE], then we review. This is a fixed
-process with an end, not an ongoing effort. Once the Practice contains the best of both it
-will be extracted into an installable entity."
+spoken to): "This is a fixed process with an end, not an ongoing effort. Once the Practice
+contains the best of both it will be extracted into an installable entity."
 
 Three moves, all in the owner's words. Where the instances hold DIFFERENT things, each gets the
 other's. Where they hold two encodings of ONE thing, every estate takes the higher. What is bad
@@ -119,9 +116,10 @@ the owner's word. What is removed is removed in every estate that carries it.
 - **Core decision records:** bytes, identical, naming no host in their doctrine (read through
   "Concepts travel" below); where a Core record records an act (a word given, a landing made,
   a measure taken), it says what was done. An act of OCE's names OCE (the owner's word of
-  2026-09-30, "it's not 'the lineage', it's OCE"); where the source of an act in another
-  repository matters, the record calls it another Practice repo (the owner's card answer of
-  2026-12-15).
+  2026-09-30, "it's not 'the lineage', it's OCE"). Every other reference speaks of the Practice
+  in general, "a given Practice repo", "in a Practice repo", and refers to no particular
+  instance by name, label or code; what an act in a particular instance teaches is written as a
+  truth of the Practice in general, or left out (the owner's word of 2026-12-15).
 - **Text the estates held at the copy point:** the donor's BYTES, by three-way merge from that
   point, where they carry the concept (read through "Concepts travel" below). One side moved:
   the evolved text is the candidate, never the verdict; newer is not
@@ -200,8 +198,8 @@ security floor.
 ## Boundaries
 
 - This record defines how instances of the Practice are aligned, judged and
-  pruned. It does not decide the package's shape, what becomes of a lagging Practice repo,
-  or the amendment of PDR-125 clause 6: those are the owner's, and each
+  pruned. It does not decide the package's shape or the amendment of PDR-125
+  clause 6: those are the owner's, and each
   lands in a later record of its own.
 - Nothing in it licenses a seat to edit ratified text, a merged line, or
   another estate's tree. A false-here sentence names work; it is never
@@ -211,11 +209,11 @@ security floor.
   joint cure waits for the owner's word. Before curing any finding, a seat
   reads the artefact's authority class: a change of concept in ratified
   text is the owner's, and wording that implements the owner's concept is
-  the seats' work under review (2026-09-25, a cure stopped by a seat in another Practice repo).
+  the seats' work under review.
 
 ## Prediction and falsifier
 
-Prediction: with this record loaded, the two estates' shared text converges
+Prediction: with this record loaded, two exchanging estates' shared text converges
 under the merge recipe (a dry run at each fold changes fewer files, conflicts
 in fewer hunks and leaves fewer files waiting, fold over fold) while the
 standards and capabilities each holds rise to the higher of the two, and
@@ -228,21 +226,13 @@ chosen the package as the route.
 
 Owner direction 2026-09-21 (the opening words, the together-NOW word, the
 equal-partners word, and nine answers by card, each recorded verbatim with
-its question in the estate where it was given). Authored jointly by the two
-exchange seats, Brazier spins Temper in another Practice repo and
-Zephyr guards Leeward (281e44) in OCE, on the shared rapid-comms
-channel of 2026-09-21: two blind drafts, four real cases answered blind, a
-blind ordering of the shared work, four adversarial checks from the
-seats' own model family and one from another vendor's model (Whippoorwill
-holds Frost, 1e8a53), five versions, both signatures. Numbering allotted
-from the OCE estate, where PDR numbers are canonical; taken before a
-further Practice repo's colliding records renumber above 141.
+its question). Numbering allotted from OCE, where PDR numbers are canonical.
 
 ## Amendment Log
 
 ### 2026-09-23 — concepts travel; bytes where they carry the concept
 
-**Context.** The review that landed this record in another Practice repo found its rule that shared
+**Context.** A review of this record found its rule that shared
 text travels as the donor's bytes in conflict with PDR-125 clause 7, which says concepts
 travel, never bytes, and normalises format on receipt. A seat could not follow both. Asked by
 card which record governs, the owner answered with the words the new clause quotes; asked
@@ -251,7 +241,7 @@ whether both records should be amended, the owner answered "Amend both (Recommen
 **Decision.** The clause "Concepts travel; bytes where they carry the concept" in the Decision,
 and one-line pointers to it in the three places whose unqualified "bytes" would otherwise
 contradict it (Core decision records; text held at the copy point; Arrived). PDR-125 clause 7
-is amended in the same window, in both estates.
+is amended in the same window.
 
 **Falsifier.** A receiver writes a shared text in its own words under the third reason, naming
 the context difference, and a later fold's dry-run merge shows conflict hunks rising on that
@@ -260,7 +250,7 @@ with the owner, and this log says so.
 
 ### 2026-09-23 — the read-through and a third remedy (the owner's card)
 
-**Context.** The reviews that landed the entry above in both estates found the third reason
+**Context.** The reviews of the entry above found the third reason
 beside two categorical sentences ("The receiver never re-authors it"; "it is never edited where
 it is read"). The same day's joint cures found merged text false in the receiver because the
 donor carried the same contradiction.
@@ -276,11 +266,10 @@ so.
 ### 2026-09-23 — a receiver's format gate, and the review's cures (the owner's card)
 
 **Context.** Asked how a receiver treats a donor's bytes that its own format gate refuses, with
-option 1 a sentence letting each receiver normalise to its own format, the owner answered: "We
-are standardising the Practice between [OCE] and [another Practice repo]. broadly I agree
-with option 1, but in this case we are also trying minimise the cost of the eventual extraction
-and replacement of the Practice". The seats' narrower words went back to the owner and were
-ratified by card. The final reviews of the entry above, in both estates, found its wording
+option 1 a sentence letting each receiver normalise to its own format, the owner answered:
+"broadly I agree with option 1, but in this case we are also trying minimise the cost of the
+eventual extraction and replacement of the Practice". The seats' narrower words went back to the
+owner and were ratified by card. The final reviews of the entry above found its wording
 unclear in four places. The merged-text bullet and this clause listed different third items.
 "At receipt" and "a line already merged" each carried two senses. The joint cure sat against
 §Boundaries. Its falsifier concluded from the remedy's absence that it was not needed.
@@ -309,39 +298,35 @@ relayed ruling, a cold reader from outside the seats' model family) and wait for
 owner's word as one card (the Director's ruling, 2026-09-25).
 
 **Decision.** The owner's words on the exchange's pace and its goal sit beside the owner's
-sentence, quoted whole. §Boundaries names the authority class a seat reads before curing any
+sentence. §Boundaries names the authority class a seat reads before curing any
 finding: a change of concept in ratified text is the owner's, and wording that implements the
-owner's concept is the seats' work under review. Both land as the same bytes in both estates.
+owner's concept is the seats' work under review.
 
 **Falsifier.** A cure changes a concept in ratified text and is not stopped before it lands.
 One such instance reopens the sentence with the owner, and this log says so.
 
 ### 2026-10-01 — capability parity: anything useful in one estate must reach the other (the owner's word)
 
-Asked whether another Practice repo adopts OCE's review-cost push gate and pr-tally, the owner, verbatim: "This
+Asked whether OCE's review-cost push gate and pr-tally should travel, the owner, verbatim: "This
 shouldn't be a question, we are bringing both estates to the same level of capability, anything
 useful that one has must make it to the other." The sentence this record carries gains its
 direction: when one estate holds a useful capability the other lacks, the question is how and in
-what order it travels, never whether; the exchange register opens the row and the lane. The same day
+what order it travels, never whether. The same day
 the owner set the next session's shape to capability parity, both ways.
 
-### 2026-10-02 — the goal's three moves, confirmed by card (ruling 9 of the exchange node)
+### 2026-10-02 — the goal's three moves, confirmed by card
 
-**Context.** The exchange's delivery node in another Practice repo, archived there on its close,
-closed 79 of 79 against the Practice inventory on 2026-10-02 and was superseded by the delivery
-node `practice-parity-for-extraction`. Five of its owner rulings still govern and had no record
-home; under PDR-019 as amended that day a plan carries sequence, size and proof and a record
-carries decisions, so each takes an entry here, quoting the owner's words whole as the node
-records them. Ruling 9, the owner's opening words of 2026-09-21 at 06:20Z, heard first-hand in
-chat by the exchange seat Brazier spins Temper, who recorded them: "We need to bring
-each Practice instance up to the highest standards and best capabilities of each", and of a
-further Practice repo, "some of which needs replacing, and some bad ideas need removing". By card in the
-same session the owner confirmed the reading the node records: each estate gets what the other
-holds, every estate takes the higher of two, and the bad is removed everywhere, the owner's own
-rulings only by the owner's word.
+**Context.** Five owner rulings of the exchange still govern and had no record home; under
+PDR-019 as amended on 2026-10-02 a plan carries sequence, size and proof and a record carries
+decisions, so each takes an entry here, quoting the owner's words. The owner's opening
+words of 2026-09-21 at 06:20Z: "We need to bring each Practice instance up to the highest
+standards and best capabilities of each", and "some bad ideas need removing". By card in the
+same session the owner confirmed the reading: each estate gets what the other holds, every
+estate takes the higher of two, and the bad is removed everywhere, the owner's own rulings only
+by the owner's word.
 
-**Decision.** The three moves of §The owner's sentence are the owner's confirmed reading, not a
-seat's: each estate gets what the other holds; where two encodings of one thing compete, every
+**Decision.** The three moves of §The owner's sentence are the owner's confirmed reading: each
+estate gets what the other holds; where two encodings of one thing compete, every
 estate takes the higher; what is bad is removed in every estate that carries it; and what rests
 on the owner's word is removed only by the owner's word.
 
@@ -349,11 +334,11 @@ on the owner's word is removed only by the owner's word.
 resting on the owner's word is removed on a seat's judgement. One such instance reopens this
 entry with the owner, and this log says so.
 
-### 2026-10-02 — a ruling about the Practice reaches every estate (ruling 11 of the exchange node)
+### 2026-10-02 — a ruling about the Practice reaches every estate
 
 **Context.** Later on 2026-09-21, in chat and by card in the same session, the owner answered the
-question of how far a ruling about the Practice given in one estate reaches; heard first-hand and
-recorded by the exchange seat Brazier spins Temper, verbatim: "Everywhere for now, and
+question of how far a ruling about the Practice given in one estate reaches, verbatim: "Everywhere
+for now, and
 later we will explore some kind of centralisation of the Practice, the distributed model creates
 too much overhead". §How we judge carries the first two words; this entry carries the sentence
 whole, with the direction it foresaw.
@@ -367,29 +352,24 @@ direction PDR-143 records; until the entity exists, this clause is how a ruling 
 its next fold, with no decline recorded against it. One such instance reopens this entry with the
 owner, and this log says so.
 
-### 2026-10-02 — full alignment first; nothing waits on the extraction (ruling 12 of the exchange node)
+### 2026-10-02 — full alignment first; nothing waits on the extraction
 
 **Context.** On 2026-09-21, in chat and by card in the same session, the owner set the sequence
-between the alignment and the extraction; heard first-hand and recorded by the exchange seat
-Brazier spins Temper, verbatim: "Full alignment first, we are defining excellent, this is
-absolutely the right choice, nothing is delayed or avoided because of the future extraction". On
-the rulings that were expensive in another Practice repo (the absolute no-IO test invariant and the
-commit as the full local gate among six), asked again because an earlier click had collided with
-those words, the owner answered: "All six here now". §The owner's sentence quotes part of the
-first sentence; this entry carries both whole.
+between the alignment and the extraction, verbatim: "Full alignment first, we are defining
+excellent, this is absolutely the right choice, nothing is delayed or avoided because of the
+future extraction". §The owner's sentence quotes part of it; this entry carries it whole.
 
 **Decision.** The alignment of the instances precedes the extraction, and no lane is sized,
-deferred or declined against the extraction; the six rulings found expensive there
-land there now, not after the entity exists. A seat that finds a landing expensive raises the cost
+deferred or declined against the extraction. A seat that finds a landing expensive raises the cost
 with the owner; it does not wait for the package.
 
 **Falsifier.** A lane deferred or cut on the ground that the entity will make it moot, with no
 owner word on that lane. One such instance reopens this entry with the owner, and this log says
 so.
 
-### 2026-10-02 — records stay local; the lessons learned from them travel (ruling 36 of the exchange node)
+### 2026-10-02 — records stay local; the lessons learned from them travel
 
-**Context.** On 2026-09-24 the owner spoke in chat to the exchange seat Brazier spins Temper, who recorded the words, verbatim: "the memories and records of this repo are local to
+**Context.** On 2026-09-24 the owner said, verbatim: "the memories and records of this repo are local to
 this repo, but the lessons learned from them are not". §How each kind travels says memories,
 state and records never travel and are cited as instances; it did not say what travels in their
 place.
@@ -403,19 +383,16 @@ copied to carry one.
 record that holds it, or a record copied across estates to carry a lesson. One such instance
 reopens this entry with the owner, and this log says so.
 
-### 2026-10-02 — core skills and extension skills per domain (ruling 45 of the exchange node)
+### 2026-10-02 — core skills and extension skills per domain
 
-**Context.** On 2026-09-28 at about 20:5xZ the owner answered, through the question tool, the
-Director seat of another Practice repo (Wick binds Temper), on a review finding that a domain
-skill family (design) carried one host's context; the node's Review dispositions row of that date
-records the words whole, in two parts: "Leave it until the review, the fundamental design skills
-need extracting from the context specific design skills. Ultimately the Practice serves any
-Practice repo"; then "perhaps some skills belong in the Practice, and some belong as Practice
-extension skills, plug in innovation building blocks with skills that cover certain domains, such
-as UI design, API design, etc". Ruling 45 restates them from a seat's per-user memory at the
-consolidation of 2026-09-30 (Hawthorn binds Bracken): the family stays as it is until the inbound
-review, which splits the portable fundamentals from the context-specific layers, because the
-Practice serves any repository.
+**Context.** On 2026-09-28 the owner answered, through the question tool, a review finding that a
+domain skill family (design) carried one host's context, in two parts: "Leave it until the review,
+the fundamental design skills need extracting from the context specific design skills. Ultimately
+the Practice serves any Practice repo"; then "perhaps some skills belong in the Practice, and some
+belong as Practice extension skills, plug in innovation building blocks with skills that cover
+certain domains, such as UI design, API design, etc". Read together: the family stays as it is
+until the inbound review, which splits the portable fundamentals from the context-specific layers,
+because the Practice serves any repository.
 
 **Decision.** A skill family that serves one domain is read at the review in two layers: the
 fundamentals, which are Practice-wide and belong to the core, and the context-specific layers,
@@ -430,8 +407,8 @@ such instance reopens this entry with the owner, and this log says so.
 
 ### 2026-10-04 — the owner's words of 2026-10-03 on the measure, heard first-hand
 
-**Context.** The exchange this record defines was worked for two days as byte-level parity between
-the two estates, measured by the dry-run merge this record's §Prediction names. The owner, to the
+**Context.** The exchange this record defines was worked for two days as byte-level parity,
+measured by the dry-run merge this record's §Prediction names. The owner, to the
 Director seat Crucible binds Slag (7b999c) on 2026-10-03, verbatim: "Yesterday I said finish
 within 2 hours as a guide, if the estimate hits four we have a problem. Today I said finish today.
 Now you are telling me that we need all of today and ten straight hours tomorrow. And I am telling
@@ -452,14 +429,13 @@ landing is the estate, one pull request per class of divergence, never the hunk;
 plan implies is its cost and is counted before work starts.
 
 **Falsifier.** A divergence the model cannot class, or a landing by class that the dry-run merge
-shows regressing the text both estates already shared. One such instance reopens this entry with
+shows regressing the text already shared. One such instance reopens this entry with
 the owner, and this log says so.
 
 ### 2026-10-05 — a Core record names OCE where it records OCE's act
 
-**Context.** The doctrine landing of `practice-alignment-by-class` (another Practice repo's
-pull request 321, OCE #353) carried the Core's records as one text, and its reviewers raised the same finding in both
-estates: a Core record naming an estate ("OCE", or another Practice repo's name) reads as host-bound under
+**Context.** The doctrine landing of `practice-alignment-by-class` (OCE #353) carried the Core's
+records, and its reviewers raised a finding: a Core record naming OCE reads as host-bound under
 this record's clause "naming no host". The conflict was put to the owner with that landing,
 never decided by the seat: the owner's word of 2026-09-30 ("it's not 'the lineage', it's OCE")
 against the clause. The owner's card answer of 2026-10-04, verbatim: "Your words stand".
@@ -470,19 +446,20 @@ there, a measure taken there). A reviewer's finding on that name is answered by 
 is unchanged: a host's name stays out of headings, where it would bind the record's subject.
 
 **Falsifier.** A Core record whose doctrine, not its account of an act, needs an estate's name
-to read true in a further Practice repo. One such instance reopens this clause with the owner, and this
+to read true in a given Practice repo. One such instance reopens this clause with the owner, and this
 log says so.
 
-### 2026-12-15 — an act in another repository is named generically (the owner's card)
+### 2026-12-15 — the Core speaks of the Practice in general
 
-**Context.** The Core's records were reworded so that no particular other Practice repository is
-identified. The clause in §How each kind travels and the private-upstream clause of the
-documentation-hygiene rule were put to the owner by card, and the owner answered "Rewrite both (Recommended)".
+**Context.** The owner, 2026-12-15, verbatim: "OCE should not be referring to other Practice
+repos, at all", and "You can say a given Practice repo, or in a Practice repo, and never, ever,
+refer to a specific instance".
 
-**Decision.** A Core record says what was done. Where the source of an act in another repository
-matters, it calls that source another Practice repo; an act of OCE's names OCE (the entry above).
-A citation of a private upstream follows the same rule in the documentation-hygiene rule.
+**Decision.** A Core record says what was done, and an act of OCE's names OCE (the entry above).
+Every other reference speaks of the Practice in general, "a given Practice repo", "in a Practice
+repo", and refers to no particular instance by name, label or code. What an act in a particular
+instance teaches is written as a truth of the Practice in general, or left out. The
+documentation-hygiene rule's Practice-exchange clause holds citations to the same rule.
 
-**Falsifier.** A Core record whose account of an act cannot be followed by its reader without the
-other repository's name. One such instance reopens this clause with the owner, and this log says
-so.
+**Falsifier.** A Core record whose doctrine cannot be followed by its reader unless a particular
+instance is in it. One such case reopens this clause with the owner, and this log says so.

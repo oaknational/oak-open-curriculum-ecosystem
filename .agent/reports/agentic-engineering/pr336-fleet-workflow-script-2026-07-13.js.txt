@@ -35,7 +35,7 @@ const LENSES = [
   { key: 'chronology', brief: 'DATES AND PROVENANCE: dated claims that conflict (an entry dated X describing events dated Y as already done; an amendment note whose date ordering is impossible; newest-first ordering violated; a proof scoped to one date claimed for content from another).' },
   { key: 'references', brief: 'REFERENCE INTEGRITY: names of files, sections, PDRs, ADRs, rules, skills, or fields that do not exist or do not say what is claimed. VERIFY each by reading/grepping the referenced artefact before flagging. Only flag references you PROVED wrong.' },
   { key: 'language', brief: 'LANGUAGE: British English violations (repo mandates British spelling/grammar/dates), missing articles, broken sentences, duplicated words, malformed markdown (unclosed emphasis, broken list indentation). Do NOT flag style preferences; only defects.' },
-  { key: 'portability', brief: 'PORTABILITY (only meaningful for files under .agent/practice-core/ and .agent/skills/): host-relative deixis that becomes false when the text is copied verbatim to another Practice repo ("this repo", "the current copy", a named tool asserted to exist on all platforms), or machine-local paths. Files outside practice-core/skills: return zero findings unless a machine-local path appears.' },
+  { key: 'portability', brief: 'PORTABILITY (only meaningful for files under .agent/practice-core/ and .agent/skills/): host-relative deixis that becomes false when the text is copied verbatim into a Practice repo ("this repo", "the current copy", a named tool asserted to exist on all platforms), or machine-local paths. Files outside practice-core/skills: return zero findings unless a machine-local path appears.' },
 ]
 
 const FINDINGS_SCHEMA = {

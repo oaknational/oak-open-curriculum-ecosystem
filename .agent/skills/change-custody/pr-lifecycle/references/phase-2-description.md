@@ -128,9 +128,9 @@ request's own Copilot review endpoint, and the timeline shows
 `review_requested Copilot` in the bot's name within seconds; a call made
 while a review is pending is refused. Verify on the timeline, never on the
 response or the requested-reviewers list. A third scope
-fact: Copilot has a changed-file ceiling and says so — on another
-Practice repo it posted only that 544 files exceeded its review limit, naming
-the limit itself (2026-08-08). Key the fallback to that explicit refusal on
+fact: Copilot has a changed-file ceiling and says so: on a pull request past the
+ceiling it posts only that the changed files exceed its review limit, naming
+the limit itself. Key the fallback to that explicit refusal on
 the PR, never to a file count assumed in advance: a pull request Copilot
 has refused for size gets a different verification story, because its
 silence there is a capability ceiling, never a clean review.

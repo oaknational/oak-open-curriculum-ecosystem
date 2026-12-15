@@ -212,8 +212,7 @@ give.
    `<name> (<session_id_prefix>)`) is amended to the token render
    with bare-prefix fallback — owner-ruled via Director card,
    2026-07-24, twin disposition `their-lane-owns-coordinate` (PDR-125
-   clause 6's enumerated vocabulary; another Practice repo's own lane
-   lands its twin, coordinated at the next exchange window).
+   clause 6's enumerated vocabulary).
 5. **Display surfaces — enumerated inventory, closed by sweep**:
    comms watch render, claims registry render, shared-comms-log
    render, `cli-comms-query` summaries, `comms-event-format`,

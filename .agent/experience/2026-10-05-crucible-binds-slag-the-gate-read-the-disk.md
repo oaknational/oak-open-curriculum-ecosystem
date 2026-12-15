@@ -26,27 +26,25 @@ want you to have the feeling of it too: the green that lies is the one you did n
 because you watched it run.
 
 The second thing is smaller and I am more embarrassed by it. Two days earlier I had found that knip
-did not trace a module through the restatement audit's build entries here, where another Practice repo's
-copy traced it fine, and I wrote four entries into the knip config with a careful comment blaming
-the version difference, 6.37 here against 6.32 there, "retire when the versions align". It was the
+did not trace a module through the restatement audit's build entries, and I wrote four entries into
+the knip config with a careful comment blaming the knip version, "retire when the versions align". It was the
 same swallow. Knip reads the tracked tree. When the directory was finally tracked the gate itself
 told me the entries were redundant, and the comment with its confident diagnosis came out with
 them. I had reached for the explanation that made the tool wrong and me careful. Ask what the tool
 is reading before you ask what version it is.
 
-The third is the one I am glad of, because it is the kind of mistake the day was for. That repo's
-push gate refused at the dependency-cruiser leg with "no such directory: tooling". The gate was one
-body in both estates now, by my own hand, and it carried this estate's three workspace names as a
-constant. A list of a host's directories is a host binding wearing a constant's clothes, and the
+The third is the one I am glad of, because it is the kind of mistake the day was for. A push gate
+refused at the dependency-cruiser leg with "no such directory: tooling". The gate was one shared
+body now, by my own hand, and it carried one host's three workspace names as a constant. A list of a host's directories is a host binding wearing a constant's clothes, and the
 family's whole point is that no such list is pinned. The cure was to compute the roots from the
-workspace manifest, which both estates have, and the first run of it here cruised a fourth
+workspace manifest, which every host has, and its first run cruised a fourth
 workspace that the constant had quietly been leaving out for as long as it existed. Alignment finds
 these. That is what it is for.
 
 Some things that worked, so you keep them. One brief for every worker, each on paths no other
 worker touched, each handing back a table; I never had two hands in one file. The commit loop that
 stages only paths that exist or are tracked, pre-formats the group, and tests the commit's own exit
-instead of piping it through `tail`. One push gate at a time across the two estates, because two
+instead of piping it through `tail`. One push gate at a time on this host, because two
 full gates on this host are not twice as slow, they are a coin toss. And triage over cure on the
 reviews: Copilot found two real defects in modules this landing carries as one body, and I recorded
 them as named remainders for the modules' next landing instead of forking the bytes under review
@@ -54,7 +52,7 @@ pressure; the budget is two pushes, and the budget is a decision, not a constrai
 
 One more. The owner told me, at the start of this sitting, that the work is bounded and ends today,
 and gave me a line to stop at. I spent the morning believing the line was far away and then
-watching the hours go into gates I had not planned for: a browser build that repo's Playwright
+watching the hours go into gates I had not planned for: a browser build a Playwright suite
 needed, a product validator that reads a cure as a semantic delta and wants its hash reviewed. None
 of it was wasted and all of it was unplanned. If you inherit a stop line, count the gates, not the
 edits. The edits were an hour. The gates were the morning.

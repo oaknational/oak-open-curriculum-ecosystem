@@ -2816,11 +2816,11 @@
         },
         {
           "category": "owner-word",
-          "statement": "Owner ratified the ARC-colour statusline plan and gave a sizing reframe rejecting slow estimate since the B-chain is a port of working code in another Practice repo.",
+          "statement": "Owner ratified the ARC-colour statusline plan and gave a sizing reframe rejecting slow estimate since the foundations are in place.",
           "eventIdPrefix": "aa864c82",
           "createdAt": "2026-08-03T09:14:11.035Z",
           "author": "null (relayed by Magnetar)",
-          "quote": "I reject that adding some coloured dots will take days, the foundations are in place, and Resonance contains a working example",
+          "quote": "I reject that adding some coloured dots will take days, the foundations are in place [...]",
           "homeGuess": ".agent/plans/delivery/arc-colour-statusline.plan.md",
           "confidence": "high"
         },

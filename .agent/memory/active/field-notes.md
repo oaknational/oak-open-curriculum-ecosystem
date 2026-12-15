@@ -87,13 +87,13 @@ continuity index (pull request 1112).
   check was kept. The plan's closing step had the same origin: the seat wrote it to answer a
   Copilot finding on pull request 1116.
 - **The seat planned work from a rule the owner calls outdated** (the same node). It read
-  `cross-estate-work-must-reduce-divergence` as current, put a pull request in another
-  Practice repo to the owner as a scope change, counted differing files between two checkouts,
-  and reported the copy as owed. The owner: "There is no "sibling estate", that is utterly
+  `cross-estate-work-must-reduce-divergence` as current, put cross-repository work to the owner
+  as a scope change, counted differing files between two checkouts, and reported the copy as
+  owed. The owner: "There is no "sibling estate", that is utterly
   outdated guidance". A plan ratified on 2026-11-21 already held his answer that passages
   about other Practice repos are removed from the rules and skills. The seat had not read that
   plan, and did not ask whether the rule still held. It found the plan only afterwards, from
-  a ledger row that named another Practice repo.
+  a ledger row.
 - **The seat removed a rule it had read 25 lines of** (the same rule, the same day). On the
   owner's sentence it deleted the 147-line file and committed. The advisor review asked for
   a whole read before the push. The read found lessons about porting code between
@@ -731,8 +731,8 @@ skills, not from their text.
   a dep for our own work" (also on the ticket). Codex: "we will cover at a later date". The
   stale widget module: "don't worry about the widget".
 - **A false passage sat in `start-right` from 2026-10-04 and the eval answers acted on it.**
-  The core and `thorough.md` named another repository's entity graph and two archived
-  decision records as this repository's Cardinal Rule. Both eval answers I read planned to
+  The core and `thorough.md` named, as this repository's Cardinal Rule, an entity graph and two
+  archived decision records that this repository does not hold. Both eval answers I read planned to
   check whether the README is generated from that file. Found by reading retained answers
   for a plan, not by any check. A retained answer is evidence about the skill's text as well
   as about the run.
@@ -1806,7 +1806,7 @@ correction outranks them.
   readings, before a second reader checks the pairs. Observation: the run above, where questions
   were filed as rulings. One observation.
 
-## 2026-12-15 — Luna calls Plasma (6710e6): a fleet reworded references to other Practice repos
+## 2026-12-15 — Luna calls Plasma (6710e6): references to other Practice repos, relabelled and then removed
 
 Written for the seat by an implementer on Opus 5.5, from the seat's brief and the pull requests
 named; not checked on Fable.
@@ -1826,21 +1826,33 @@ named; not checked on Fable.
   capability from the tree. Pull request 1252 carried that work and was closed
   (2026-12-15T11:53:09Z, read from GitHub). A later stand-in, "the second estate", recreated the
   very tombstone the work was there to remove.
-- **Three owner corrections set the rule.** In the owner's words, 2026-12-15: "I said remove
+- **Three owner corrections came first.** In the owner's words, 2026-12-15: "I said remove
   references to "sibling estate" as a concept, not strip the Practices ability to communicate
-  between Practice instances"; "keep only the sibling, personal repo and alias, and Resonance
-  removals, the rest should never have been removed"; and, on "the second estate", "The very
+  between Practice instances"; that only the removals he named stay, "the rest should never have
+  been removed"; and, on "the second estate", "The very
   tombstone we are here to remove". On the wording: "change it to something like "other Practice
-  repos", without referring to specific instances, "for example, in one Practice repo..."". The
-  rule the seat took from them: reword generically, remove only what was named, and keep every
-  fact. Pull request 1253 did the job by rewording from `main`, and merged
-  (2026-12-15T12:32:26Z, `0fc7d0ac1`).
+  repos", without referring to specific instances, "for example, in one Practice repo..."".
+- **The fleet relabelled, and the owner corrected the relabelling.** Pull requests 1253
+  (merged 2026-12-15T12:32:26Z, `0fc7d0ac1`) and 1254 (merged 2026-12-15T14:27:47Z, read from
+  GitHub) replaced each named instance with a label: "another Practice repo", "the partner
+  Practice repo", a code. The owner, 2026-12-15 at 15:32:33 UTC: "OCE should not be referring
+  to other Practice repos, at all", and "You can say a given Practice repo, or in a Practice
+  repo, and never, ever, refer to a specific instance". The removal of the relabelled
+  references is the work of branch `docs/no-practice-instances`.
 
 ### Lesson
 
-- **A removal brief starts from the owner's named terms, and from a few finished sample items read
-  against the owner's intent before the fleet runs wide.** A fleet multiplies its brief's reading:
-  a reading too broad at the brief became deletions in every list at once. One instance.
+- **OCE refers to no particular Practice repo, by name, label or code** (the owner's rule,
+  2026-12-15). A passage about the Practice in general says "a given Practice repo" or "in a
+  Practice repo". The seat's reading of how the rule is applied: each passage is read for what
+  it is about; a passage about what one particular repo is, did, holds or said is restated as a
+  truth of the Practice in general, or deleted, and a file whose subject is one particular repo
+  is deleted whole. A relabel is still a reference to the instance, so a search-and-replace of
+  names leaves the fault in place.
+- **A brief for a fleet is sampled before it runs wide.** A fleet multiplies its brief's reading
+  in every list at once: read too broadly, it deleted the exchange capability; read as
+  substitution, it relabelled. A few sample items, finished whole and read against the owner's
+  intent, show the reading before the fleet runs. One instance.
 
 ### Skill use (from `skill-use report`, session 6710e6c9)
 
@@ -1850,6 +1862,17 @@ named; not checked on Fable.
 - **`checkpoint`, one use with its reference text not read:** the second checkpoint of the session
   ran from the skill body without opening `references/session-handoff.md`. The work-safety and
   fence steps ran; the handoff's class-by-class scan was not read for it.
-- **A skill the work wanted and the estate lacks:** a removal or rewording brief for a fleet,
-  carrying the owner's named terms, what stays, and a sample read before the fleet runs wide.
-  Candidate; one instance.
+- **A skill the work wanted and the estate lacks:** a removal brief for a fleet, carrying the
+  owner's words, how each passage is read for what it is about, what stays, and a sample read
+  before the fleet runs wide. Candidate; one instance.
+
+## 2026-12-15 — two owner sentences of 2026-09-21 on innovation work
+
+The owner, 2026-09-21 09:24Z, in an aside he asked not to be given undue weight, verbatim:
+
+- "the value of innovation work is discovery and knowledge creation, it does not require that a
+  'need' be proven"
+- "'two instances before extraction' does apply sometimes, but it never overrides innovation work"
+
+They stood until now only in a coordination channel this branch deletes; they are kept here as his
+words, without a rule's weight.

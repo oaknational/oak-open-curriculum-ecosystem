@@ -45,5 +45,5 @@ day met, and it is not a search of every record:
     `open-items.md`.
 
 The ten items this section carried until 2026-10-02, each retired that day with its verb, are
-archived byte-identical in `archive/repo-continuity-2026-11-29.md`.
+archived in `archive/repo-continuity-2026-11-29.md`.
 

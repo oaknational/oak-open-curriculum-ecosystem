@@ -182,18 +182,13 @@ owner-visible session URL join on one key. CLI seats keep the harness
 `session_id`. Explicit `PRACTICE_AGENT_SESSION_ID_*` values outrank the
 ambient platform id — they are the operator's stated contract.
 
-The earlier session-level name cache (hooks storing the derived name in
-`PRACTICE_AGENT_IDENTITY_OVERRIDE`) is retired by the PDR-027 2026-08-24
-amendment: a pinned name surviving a seed change produced a
-mixed-provenance identity tuple (measured in another Practice repo,
-2026-08-24). The rename risk it guarded against is cured structurally by
-the digest-pinned naming-schema registry — wordlist edits require a new
-schema version, and identity rows carry `naming_schema_version`.
+Renames are guarded structurally by the digest-pinned naming-schema
+registry (PDR-027): wordlist edits require a new schema version, and
+identity rows carry `naming_schema_version`.
 
 When both a session seed and `PRACTICE_AGENT_IDENTITY_OVERRIDE` are present, the CLI
 uses the seed for `seedDigest` and the override for `displayName` and `slug`.
-The JSON result is `kind: "override"` because the name no longer claims derived
-word slots. The override alone does not satisfy the seed requirement.
+The JSON result is `kind: "override"` because the name claims no derived word slots. The override alone does not satisfy the seed requirement.
 
 ## Platform Wrapper Status
 
@@ -317,7 +312,7 @@ Codex project hooks are wired in `.codex/config.toml` with a `SessionStart`
 matcher for `startup|resume`. The `hooks` feature is stable from Codex CLI
 `0.145.0`, and `codex features list` on `0.174.0` (read 2026-12-07) shows it on
 by default, so the file sets no feature flag. The project configuration
-therefore no longer forces `hooks` or `multi_agent` on: a seat whose own user or
+therefore leaves `hooks` and `multi_agent` to the seat: a seat whose own user or
 system configuration turns either off keeps it off here, and the identity hook
 then does not run and reports nothing. A CLI older than `0.174.0` has not been
 checked for the default. In either case confirm both features with

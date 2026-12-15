@@ -29,8 +29,8 @@ commit.
 | File                              | Purpose                                                                                            |
 | --------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `grammar-of-thinking.md`          | The reasoning-discipline reference behind the `reason` skill                                       |
-| `practice-exchange-knowledge.md` | Self-contained record of the Practice knowledge learned in the 2026-07 inter-Practice exchange     |
-| `research-programme-design-guide.md` | How to design a multi-phase research programme (incoming from another Practice repo)   |
+| `practice-exchange-knowledge.md`  | Conservation, recomputable state and verified delegation: transferable Practice methods            |
+| `research-programme-design-guide.md` | How to design a multi-phase research programme                                                |
 | `health-probe-and-policy-spine.md` | Transferable operational note on health probes and a policy spine                                |
 
 ## Collaboration mechanics

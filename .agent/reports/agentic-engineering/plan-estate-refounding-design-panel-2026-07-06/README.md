@@ -7,12 +7,12 @@ contracts, cost tables, worker-role specs, and rejected alternatives — not jus
 synthesis.
 
 **Authority order:** the [design record](../plan-estate-refounding-design-2026-07-06.md)
-is authoritative (it carries every critical finding's disposition and the cross-estate
-review absorption); these files are the un-reconciled panel inputs and contain the
+is authoritative (it carries every critical finding's disposition and the absorption of
+a later review); these files are the un-reconciled panel inputs and contain the
 contradictions the critics caught (e.g. the phantom pre-partition, the divergent row
 estimates, the exempted challenge classes later corrected). Read them WITH the design
 record's §3/§3a disposition tables, never instead of them. `brief.md` is the panel's
-grounding brief as issued. These files are conserved verbatim and are never edited.
+grounding brief as issued. These files are conserved as the panel's inputs.
 Panel-caught contradictions are dispositioned in the design record's §3/§3a tables;
 build-time divergences discovered after the panel are recorded in the list below.
 
@@ -25,7 +25,7 @@ build-time divergences discovered after the panel are recorded in the list below
 2. **`refound-plant-orphan` scope** — F1 specifies residue-style plants only. The
    ratified contract is wider: the marker-free sweep-net paraphrase plant AND the sealed
    planted-loss challenge plants with hash-commit-then-reveal keys (plan P4 + r3/r4
-   acceptance; both arrived AFTER the panel — the lossless critique and the cross-estate
+   acceptance; both arrived AFTER the panel — the lossless critique and a later
    review's B1). The plan's R0a todo and the R0 session opener carry the full plant set;
    build to those, not to F1 §plant-orphan alone.
 3. **Tiling block start rule** — F1 D5 and §11 describe an anchor-ONLY start, but F1 §9

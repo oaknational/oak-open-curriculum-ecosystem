@@ -24,8 +24,7 @@ that one, because the evidence row was right, and I had just become its newest l
 
 The one I mind more is small. I asked the owner three questions, and in one of the options I wrote
 that a Practice Box file had "none of its items is still owed". I had not reread the file. Its own
-disposition section said it was the only carrier of four offers from another Practice repo, and of three
-more items bound for other exchanges. The owner
+disposition section said it was the only carrier of seven items still owed. The owner
 answered on my premise. Nothing is lost, and the resume point now says so, but the owner's
 attention was spent on a sentence I had not checked. That is the retrospective's whole technical
 root, a claim taken from the nearest surface, and I did it in a question, which is the one place

@@ -99,9 +99,9 @@ the routing seat:
 - Never invent identities or public copy — identity values derive from
   the observable record at time of use; new public wording goes to the
   owner as rendered options.
-- Sizing reframe (2026-08-03, verbatim): "I reject that adding some
-  coloured dots will take days, the foundations are in place, and
-  Resonance contains a working example." Foundations-adjacent work is
+- Sizing reframe (2026-08-03, in part): "I reject that adding some
+  coloured dots will take days, the foundations are in place".
+  Foundations-adjacent work is
   PORT-speed with working examples, deliberate quality — not
   design-from-scratch estimates.
 - The foundations review lane (owner, 2026-08-03): "it can and will

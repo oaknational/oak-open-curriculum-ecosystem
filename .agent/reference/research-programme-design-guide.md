@@ -1,36 +1,12 @@
-# Incoming from Another Practice Repo — Research-Programme Design Guide
-
-**Provenance chain**: authored 2026-07-19 in another Practice repo by the session Ashen
-Melting Forge (session prefix `3b0252`), at the end of the completed
-best-in-class design-system research programme (seven phases, 111
-agents, ~7.12M subagent tokens, one orchestrating seat; conserved in
-that repo on its PR #271). Delivered at the shared owner's direct word
-in this session ("copy the report over"), for THIS estate's named
-consumer job: deep-diving the `.agent/plans` corpus, extracting
-concepts and intent, and producing a new plan set — fewer, denser,
-clearer — without losing anything that matters. Part VII of the guide
-is written specifically for that job.
-
-**Integration posture**: per your Practice Box flow — integration is
-consolidation work, not an interrupt. The guide is self-contained (no
-tooling from another Practice repo assumed; every mechanism described in portable form).
-The payload below is the guide verbatim from its authoring repo's tracked
-head.
-
----
-
 # Designing Long-Running, Many-Agent Research→Analyse→Produce Programmes
 
-A self-contained design guide. Written 2026-07-19 from a completed
-worked instance (a seven-phase, 111-agent, ~7M-token design-system
-research programme run over two days by one orchestrating seat), and
-written FOR a specific consumer: a project that must deep-dive a large
+A self-contained design guide, written 2026-07-19 FOR a specific
+consumer: a project that must deep-dive a large
 corpus of its own plans, extract the concepts and intent inside them,
 and produce a new plan set that is fewer, denser, and clearer — without
 losing anything that mattered. Part VII translates the whole method to
-that job; everything before it is the general design. No part of this
-guide depends on the source project's tooling: wherever a mechanism is
-named, its portable form is described.
+that job; everything before it is the general design. Wherever a
+mechanism is named, its portable form is described.
 
 ---
 
@@ -54,9 +30,7 @@ guide exists to defeat one of them:
    output: fabricated citations, overstated claims, hallucinated
    quotes, coverage claimed but not performed. Unverified agent output
    COMPOUNDS: one invented fact cited by three later artefacts becomes
-   load-bearing. (The worked instance caught a verbatim "quote" whose
-   key word appears nowhere at its cited source — it had survived
-   collection and would have entered the final synthesis.)
+   load-bearing.
 2. **Drift.** Long programmes lose the plot: scope creeps inward or
    sideways, the owner loses sight of what is happening and why, spend
    diverges silently from expectation, and mid-programme owner
@@ -129,7 +103,7 @@ its work by.
 ### P2 — The evidence fan-out (the wide middle)
 
 The main many-agent sweep: one stream per dimension plus the
-orthogonal arms the frontier demands (in the worked instance:
+orthogonal arms the frontier demands (for example
 practitioner-reality and version-history arms crossing all streams).
 This phase takes ~40–50% of the budget. Its design rules are in
 Part IV; its epistemic rules in Part V. The output is per-stream
@@ -145,9 +119,7 @@ counterfactual arms correct its structural blindness:
 - **The failure canon**: cases that died, were abandoned, or quietly
   failed — with a SURVIVORSHIP CONTROL: any "cause of death" property
   must be checked for prevalence among the living/successful before it
-  becomes an anti-criterion. (In the worked instance the control
-  rejected 28 of 43 candidate anti-criteria — without it the canon
-  would have shipped mostly noise.)
+  becomes an anti-criterion.
 - **The empirical arm**: stop reading, start doing — small identical
   experiments that produce unfakeable comparative numbers (build the
   same artefact with rival systems; measure; keep a friction diary).
@@ -232,8 +204,7 @@ non-goals; risks with mitigations; and a first-principles clause
 listing what the executor must RE-DERIVE rather than trust (dimension
 lists, tool call shapes, register validity). Have the plan reviewed
 before activation by 2–3 reviewers with disjoint lenses
-(proportionality; domain truth; artefact-contract completeness) — in
-the worked instance the three returned fully disjoint defect classes.
+(proportionality; domain truth; artefact-contract completeness).
 
 ---
 
@@ -249,15 +220,12 @@ protocol, a validator.
 1. PLANT a fixture with a known defect (and keep a known-good control).
 2. Run the REAL instrument on it — blind: the instrument must not know
    which is which, must not be told what to find, and the fixture must
-   carry no self-describing labels (the worked instance had to strip
-   captions from its own fixtures after noticing they leaked the
+   carry no self-describing labels (a caption on a fixture leaks the
    answer).
 3. REQUIRE discrimination: the defect graded down, the control passing.
    A rubber-stamp BLOCKS the phase the instrument was built for.
 4. The STRONG pass is the instrument finding true things BEYOND the
-   plant — that proves resolution, not just detection. (The worked
-   instance's judge panel caught a real unplanned defect in the
-   control fixture; that catch was worth more than the planted test.)
+   plant — that proves resolution, not just detection.
 5. Where a mechanical ground truth exists, verify it FIRST and then
    test whether the judge layer reproduces it blind (frame checksums
    proved motion/stillness before any judge saw the frames).
@@ -292,8 +260,8 @@ instruments whose output will be trusted at scale.
 
 ### Pricing (measure, then re-price)
 
-Rules of thumb from the worked instance (re-price from your own
-harness's actuals after wave one — that is the real rule):
+Rules of thumb (re-price from your own harness's actuals after wave
+one — that is the real rule):
 
 | Agent kind                                           | All-in cost (tokens)                 |
 | ---------------------------------------------------- | ------------------------------------ |
@@ -305,8 +273,7 @@ harness's actuals after wave one — that is the real rule):
 | Custody synthesis                                    | main-seat context; no fan-out budget |
 
 Two hard-won corollaries: image-heavy phases cost 3–5× text phases of
-equal agent count (misjudged twice in the worked instance before the
-rule was priced); and shared session caps on external calls (search
+equal agent count; and shared session caps on external calls (search
 APIs) are real — design streams to degrade gracefully and DISCLOSE
 when a cap bites mid-pass.
 
@@ -367,8 +334,7 @@ Rules that earned their place:
 Fold mechanically with scripts, not by retyping (retyping is a
 corruption vector). Two lessons: build ONE shared
 agent-prose→markdown/text sanitiser before the first fold (bare URLs,
-pseudo-headings, stray markup — five lint rounds died to this in the
-worked instance); and the orchestration journal (per-agent results on
+pseudo-headings, stray markup); and the orchestration journal (per-agent results on
 disk) is the recovery surface — verify it persists, know how to
 re-fold from it, and never assume a cached result is non-empty
 without reading it.
@@ -386,9 +352,7 @@ sources and quote-checking. Verdict vocabulary that worked: VERIFIED
 overstated — quote what IS there) / SOURCE-MISMATCH (source says
 otherwise — quote it) / SOURCE-DEAD / UNVERIFIABLE. Never grade by
 plausibility. Run the free mechanical sweeps FIRST (link liveness,
-existence checks, greps): in the worked instance a zero-agent HTTP
-sweep triaged 374 citations and found the interesting 6 before any
-verifier spent a token.
+existence checks, greps), before any verifier spends a token.
 
 ### Dispositions (the orchestrator's judgement layer)
 
@@ -403,11 +367,7 @@ judgement layer.
 ### The backtest (validate the output against known outcomes)
 
 Before the synthesis is final, run it against ground truth it was not
-built from. The worked instance graded DEAD systems posthumously with
-its draft rubric and discovered its content dimensions could not
-separate the dead from the living — only the continuity criteria
-added late could. That finding restructured the conclusions. The
-pattern generalises: find outcomes you already know (deaths,
+built from: find outcomes you already know (deaths,
 successes, past decisions) and ask whether your instrument
 retrodicts them; record the misses in the final artefact.
 
@@ -685,23 +645,13 @@ actuals.
 - [ ] Four-layer write-up: corpus / programme record / distilled
       rules / continuity map. All landed. Unresolved items NAMED.
 
----
 
-## Provenance
-
-Distilled from a completed programme (2026-07-18/19): seven phases,
-111 agents across eight fleet waves, ~7.12M subagent tokens, zero
-agent errors, one orchestrating seat, all boundaries owner-reported,
-outputs landed across fifteen gate-checked pushes on one pull
-request. The worked instance's own record and corpus are the fuller
-narrative; this guide carries everything a separate project needs to
-run the method cold.
 
 ---
 
 ## Estate-fit note (appended after reading this estate's plan indexes, 2026-07-19)
 
-Written by the delivering seat after reading `.agent/plans/README.md`,
+Written after reading `.agent/plans/README.md`,
 `high-level-plan.md`, and the head of
 `product-development-governance/vision-strategy-and-plan-estate.plan.md`,
 plus a mechanical census. Three things the executing seat here should
@@ -725,13 +675,10 @@ know before applying Part VII:
    evidence asymmetry before choosing**: this guide's mechanisms are
    PROVEN IN EXECUTION — the conservation-ledger shape, the
    mutation-probed instruments, the adversarial disposition discipline,
-   and the fleet method all just ran end-to-end in one Practice repo
-   (and that repo's own earlier plan-corpus re-founding ran the
-   frozen-archive + conservation-ledger + adversarial-overturn shape to
-   completion with zero overturns). Body 3's mechanism clauses — e.g.
+   and the fleet method have run end-to-end. Body 3's mechanism clauses — e.g.
    "supersession mappings per the consolidation discipline, never a
    standalone ledger" — are AUTHORED BUT NOT YET EXECUTED here: Body 3
-   has never run. The shared owner's direction on this asymmetry
+   has never run. The owner's direction on this asymmetry
    (2026-07-19): the worked mechanisms carry the weight. Practical
    posture for the executing seat: default to the proven mechanism
    where the two conflict, treat Body 3's specific mechanism clauses as

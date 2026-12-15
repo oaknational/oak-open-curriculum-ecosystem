@@ -61,10 +61,6 @@ was read. An entry that names an incident is asked the disclosure question befor
 would this be the first tracked pointer to private material? (2026-10-01: a security review of
 drafted entries found one such pointer and five claims the code did not bear out.)
 
-From F-218 OCE and another Practice repo share one id space: a new entry takes
-the next number after the highest in either register, so an entry both estates
-carry has one id and the same bytes.
-
 ---
 
 ## Friction Entries
@@ -72,7 +68,7 @@ carry has one id and the same bytes.
 Status lines are the disposition source of truth. Entries remain in this
 section until a consolidation pass moves them; §Settled entries, archived, below, keeps one
 index row per moved id so citations resolve, and the archive keeps the text. The 2026-09-30 move by
-the two-estate consolidation is `archive/frictions-register-settled-2026-09-30.md`, 55 entries, each
+the consolidation is `archive/frictions-register-settled-2026-09-30.md`, 55 entries, each
 verified in the tree by an analyst and re-read by the seat.
 
 An entry with no Status line is open: no cure is recorded for it. Where an entry's own text
@@ -787,7 +783,7 @@ records a cure, its Status line says so.
 - **Owner direction status**: standing (record-all-frictions, event `2dbd74f6`).
 - **Instance, 2026-09-29** (a seat, OCE): a loop held the lane's claim id as a literal; when PR
   296's door closed the claim, every beat was refused into the loop's own log while the stream
-  read silent. Cured by reading the id from a file each tick; another Practice repo's rule copy lacks that clause.
+  read silent. Cured by reading the id from a file each tick.
 
 ### F-106 — CLI help strings are a hand-maintained doc-drift surface; generate them from the spec table
 
@@ -1029,8 +1025,8 @@ records a cure, its Status line says so.
 - **Target surface**: the statusline log-path resolution (adapter), plus the
   machine-local settings entry that supplies it
 - **Status**: open (read 2026-10-01). The variable is now `PRACTICE_STATUSLINE_LOG_FILE`, and the
-  tracked resolver (`resolveDebugLogConfig` in `agent-tools/src/claude/statusline-debug-log.ts`,
-  both estates) returns any `*.log` value as the path unresolved. The cure is the estate's change
+  tracked resolver (`resolveDebugLogConfig` in `agent-tools/src/claude/statusline-debug-log.ts`)
+  returns any `*.log` value as the path unresolved. The cure is the estate's change
   and does not wait on the owner's settings edit: resolve a relative value against the payload's
   `project_dir`, or refuse it with the existing invalid-config warning. F-217 records the same
   defect from its other side (the `.logs` directories it plants).
@@ -1419,9 +1415,9 @@ commit SHA and the closing plan reference.
   catch-up sweep; treat in-window silence as reclaim, not retirement.
 - **Status**: open.
 - **Owner direction status**: standing (record-all-frictions).
-- **Instances, 2026-09-24 and 2026-09-25** (the Director, another Practice repo; seats, OCE): push and fold-commit
-  gates from the primary rebuilt `agent-tools/dist` under live readers with no broadcast, four in
-  an hour (another Practice repo) and about twenty minutes at load 16 (OCE); no rule or hook announces a push's gate.
+- **Instances, 2026-09-24 and 2026-09-25** (seats, OCE): push and fold-commit gates from the
+  primary rebuilt `agent-tools/dist` under live readers with no broadcast, for about twenty
+  minutes at load 16; no rule or hook announces a push's gate.
 - **Read 2026-10-01**: The instances add a candidate cure: the pre-commit and pre-push hooks, run
   in the primary, post the start and result events of `check-singleton-per-window` themselves
   (`gate-slot`, now in both pre-push hooks, limits concurrent gates and posts nothing).
@@ -1529,7 +1525,7 @@ commit SHA and the closing plan reference.
 - **Status**: open.
 - **Owner direction status**: emerged from an owner correction ("you have a real mental block
   around conversation thread resolution being a merge blocker"); rule clause landed same day.
-- **Instance, 2026-09-26** (seats, both streams): a CLEAN reading of PR 250 was of the head the
+- **Instance, 2026-09-26** (seats): a CLEAN reading of PR 250 was of the head the
   legs answered on, the owner then changed the PR, and the stale CLEAN was relayed until a
   correction named it; the candidate command would also print the head sha and draft state read.
 
@@ -1551,8 +1547,8 @@ commit SHA and the closing plan reference.
   (no timeout kill) — worked same session; (b) structural: the commit-skill/queue workflow
   wraps the hook chain in a process-group kill guard (`setsid` + trap, or the F-101
   supervisor-pid pattern the comms watcher already uses) so an interrupted commit reaps its
-  tree; (c) the load-check-before-heavy-chain step from the cross-estate one-heavy-chain
-  agreement becomes a commit-skill preflight.
+  tree; (c) the load-check-before-heavy-chain step from the one-heavy-chain agreement becomes a
+  commit-skill preflight.
 - **Target surface**: `.agent/skills/change-custody/commit/SKILL-CANONICAL.md` + the commit-queue workflow's
   spawn path (`runInheritedProcess`).
 - **Status**: open.
@@ -1605,8 +1601,7 @@ commit SHA and the closing plan reference.
 
 ### F-135 — `comms inbox` rejects `--since`; the watcher rule's mandated gap sweep has no compliant tool shape (OWNER PRIORITY)
 
-- **Source**: owner directive 2026-07-08 (comms event d84ebf3a; relayed to another Practice repo
-  the same hour — the priority covers BOTH estates).
+- **Source**: owner directive 2026-07-08 (comms event d84ebf3a).
 - **Observed**: the comms-all-channels-watcher rule mandates a post-arm foreground sweep
   "covering the window from BEFORE session open" via an inbox-shaped read, but
   `comms inbox` rejects `--since` (exit 2). The compliant fallbacks are a full-history
@@ -1644,9 +1639,9 @@ commit SHA and the closing plan reference.
 - **Target surface**: `agent-tools/src/validators/` (new validator).
 - **Status**: open — tooling candidate.
 - **Owner direction status**: standing (record-all-frictions).
-- **Instance, 2026-09-25** (Copilot, in both estates): PDR-142 line 73 carried a session prefix
-  and a comms event id, which PDR-079's portability rule bars ("event UUIDs, intent UUIDs, session
-  identifiers"); cured by hand in both, and the candidate validator would refuse both forms.
+- **Instance, 2026-09-25** (Copilot): PDR-142 line 73 carried a session prefix and a comms
+  event id, which PDR-079's portability rule bars ("event UUIDs, intent UUIDs, session
+  identifiers"); cured by hand, and the candidate validator would refuse both forms.
 
 ### F-137 — staged RENAMES cannot ride the commit-queue workflow (name-only verify vs both-sides pathspec)
 
@@ -1948,12 +1943,10 @@ commit SHA and the closing plan reference.
   hook-materialisation (hooksPath resolves + `_` shims present) so a hookless
   working copy cannot read green; (c) CI remains the backstop but is not the
   cure — the contract is local-gates-bind.
-- **Status**: open. Cure (a) is a step of `set-up-worktree-lane` in both estates (its `.husky/_`
-  check). Cure (b), a recomputing check on the commit and push path, exists in neither estate's
-  agent-tools (no `hooksPath` reader found; read 2026-10-01).
-- **Instance, 2026-09-27** (a seat, the first push of PR 231 in another Practice repo): a fresh worktree's first install
-  failed at postinstall and the second ran no husky prepare, so `.husky/_` was absent and the push
-  ran ungated; the pre-open review widened cure (b) to git's own HEAD, objects and refs tests.
+- **Status**: open. Cure (a) is a step of `set-up-worktree-lane` (its `.husky/_` check). Cure
+  (b), a recomputing check on the commit and push path, does not exist in agent-tools (no
+  `hooksPath` reader found; read 2026-10-01); it covers git's own HEAD, objects and refs tests
+  as well.
 
 ### F-148 — a suspended session's heartbeat Monitor keeps emitting: false liveness from an autonomous emitter
 
@@ -2285,7 +2278,7 @@ commit SHA and the closing plan reference.
   read as "still waiting" until a blocking wait timed out and a one-shot
   `pr-watch 149` showed 19 passed, 1 pending, 0 failed. Replaced by a
   background `gh pr checks 149 --watch --interval 60`, which ends with the
-  checks and returns their exit code. OCE's pr-lifecycle SKILL prescribed the `--watch` form as the supervised watch until its 2026-09-16 consolidation (`63b544464`, an OCE commit) replaced it with a compound GraphQL watch loop that ends only on MERGED or CLOSED; another Practice repo's copy of the skill still prescribes the `--watch` form (read 2026-10-01), and the tool still wants correcting.
+  checks and returns their exit code. OCE's pr-lifecycle SKILL prescribed the `--watch` form as the supervised watch until its 2026-09-16 consolidation (`63b544464`, an OCE commit) replaced it with a compound GraphQL watch loop that ends only on MERGED or CLOSED; the tool still wants correcting.
 - **Expected**: one line per head change and per check-state transition; a
   heartbeat line at a fixed cadence so a dead watcher is visible; ALL-GREEN
   requires mergeable plus no standing change-request, or a
@@ -2293,8 +2286,8 @@ commit SHA and the closing plan reference.
 - **Route**: agent-tooling backlog (the watch-commands node).
 - **Cause, read at the fifth instance, 2026-09-29** (Nova turns Penumbra): a Monitor on PR 311's
   `--watch` read zero lines in 30 minutes; `runPrWatchTopic` hands `runPrWatchCli` an
-  `OutputBuffer` and returns its text at exit (`agent-tools-cli-topics.ts`, both estates).
-- **Read 2026-10-01**: The candidate cure, unbuilt in both estates (the topic still hands the command an `OutputBuffer`), is to pass `process.stdout` and `process.stderr` when `--watch` is set; the seat's workaround calls `runPrWatchCli` from dist with the real streams.
+  `OutputBuffer` and returns its text at exit (`agent-tools-cli-topics.ts`).
+- **Read 2026-10-01**: The candidate cure, unbuilt (the topic still hands the command an `OutputBuffer`), is to pass `process.stdout` and `process.stderr` when `--watch` is set; the seat's workaround calls `runPrWatchCli` from dist with the real streams.
 
 ### F-165 — `claims open` has no amend verb; a mis-named area path forces close + reopen
 
@@ -2484,9 +2477,9 @@ commit SHA and the closing plan reference.
   declared resume horizon, or until the seat closes it.
 - **Route**: agent-tools backlog (collaboration-state: claims + peer-liveness),
   beside F-170.
-- **Instances, 2026-09-28 and 2026-09-29** (Nova turns Penumbra): a live seat with no open claim
-  in an estate read as silent there, since a heartbeat send refuses a sender with no active claim
-  row; it followed PR 287's landing in OCE and recurred on another Practice repo's stream the next day.
+- **Instance, 2026-09-28** (Nova turns Penumbra): a live seat with no open claim read as
+  silent, since a heartbeat send refuses a sender with no active claim row; it followed PR 287's
+  landing in OCE.
 - **Read 2026-10-01**: The paused state this entry expects extends to a claimless standby seat,
   read from the team-start registration and the watcher's live assertion.
 
@@ -2659,12 +2652,11 @@ commit SHA and the closing plan reference.
   changed 2026-09-30) lists `.agent/hooks/policy.json` for `agent-tools#test` and `#test:e2e` and
   the commit guard for `#test:e2e`, but no `$TURBO_ROOT$/RULES_INDEX.md`, so the entry stays open;
   three root files in one class point to a check that fails when a cached task's tests read a root
-  path its inputs omit (another Practice repo's agent-tools test tasks are `cache: false`).
+  path its inputs omit.
 
-### F-187 — three identity and link-validator defects a transplant seat found, verified and never cured
+### F-187 — three identity and link-validator defects, verified and never cured
 
-- **Observed**: reported 2026-09-12 by Cauldron herds Lustre (880ff9) from
-  another Practice repo's transplant, verified the same day by Nettle guards
+- **Observed**: reported 2026-09-12, verified the same day by Nettle guards
   Pistil (2de368), and re-verified at source on 2026-09-16 at the dedicated
   consolidation, all three still present:
   1. `agent-tools/src/claude/session-identity-hook.ts` builds
@@ -2685,8 +2677,8 @@ commit SHA and the closing plan reference.
   the validator's sources.
 - **Route**: one small source lane, TDD per defect, reviewed by code-expert;
   it was routed on 2026-09-12 as "a small source lane after #136/#138" and no
-  seat took it. The same lane carries two more uncured rows of the transplant
-  findings register (estate-coordination thread record, §"2026-09-13 10:0xZ"),
+  seat took it. The same lane carries two more uncured rows of the
+  findings register (estate-coordination thread record, §"Findings register"),
   both still present on 2026-09-17: T13, the bare `readFile` of
   `docs/strategy/README.md` in `validate-plan-corpus.ts` (ENOENT instead of the
   fail-closed message), and T21, the env-file line appended on every
@@ -2792,8 +2784,7 @@ commit SHA and the closing plan reference.
   three): `branch-touched-files` defaults `--base` to `origin/main` (`cli.ts:111`, and its rule's
   line), and the commit guard passes when `origin/HEAD` names a ref outside `refs/remotes/origin/`.
 - **Read 2026-10-01**: Both cures read the default branch from `origin/HEAD`, failing closed on a
-  malformed one, or from the PR's target; the twin of PR 246's guard in another Practice repo is its guard entry of
-  this consolidation (G049).
+  malformed one, or from the PR's target.
 
 ### F-191 — the context-usage instrument refuses this seat's model and is not named where the 30 % rule fires
 
@@ -2834,11 +2825,9 @@ commit SHA and the closing plan reference.
   Pewter, 2026-09-25); the registry's nearest row is `claude-fable-5` at 200,000.
 - **Status**: partially-addressed. `claude-fable-5-1` is registered at 1,000,000 in
   `agent-tools/src/session-metadata/window-registry.ts` (2026-09-30). The Opus 5 rows
-  (`claude-opus-5`, `claude-opus-5[1m]`, `claude-opus-5-5[1m]`) are in another Practice repo's registry and not in
-  this one. The second observation (the compaction call's usage line) has not been re-read. Neither
-  estate registers the bare `claude-opus-5-5` (another Practice repo has `claude-opus-5`, `claude-opus-5[1m]` and
-  `claude-opus-5-5[1m]`; OCE has none of the three), so a seat on that id is refused in both (read
-  2026-10-01).
+  (`claude-opus-5`, `claude-opus-5[1m]`, `claude-opus-5-5[1m]`) and the bare `claude-opus-5-5`
+  are not registered, so a seat on any of those ids is refused (read 2026-10-01). The second
+  observation (the compaction call's usage line) has not been re-read.
 - **Sixth instance, 2026-09-28** (Myrtle turns Canopy): `session-metadata` printed nothing for
   `claude-fable-5-1`, so the directive context-budget check rested on an estimate (about 357k
   tokens of a window of at least 1M); the model was registered two days later.
@@ -2850,11 +2839,9 @@ commit SHA and the closing plan reference.
   1,000,000, so the reading was 24 % and the edit was in budget. The pattern holds: each new
   model id is refused until a seat registers it, and the status payload already carries the
   window.
-
-- **Another Practice repo (2026-10-02)**: its window registry registers both the Fable 5.1 and the
-  Opus 5 windows; this estate's registers Fable 5.1 (beside its Fable 5, Opus 4.x, Sonnet 4.6 and
-  Haiku 4.5 rows) and none of the Opus 5 ids (checked at the fold, 2026-10-02, Efreet lifts Scorch,
-  7adb15).
+- **Read 2026-10-02**: this estate's registry registers Fable 5.1 (beside its Fable 5, Opus 4.x,
+  Sonnet 4.6 and Haiku 4.5 rows) and none of the Opus 5 ids (checked at the fold, Efreet lifts
+  Scorch, 7adb15).
 
 ### F-192 — a mid-session model change collides with the seat's live identity in the comms route
 
@@ -2958,10 +2945,9 @@ commit SHA and the closing plan reference.
 - **Route**: a validator row (the markdown records' sha form) in the repo validators, with the
   existing bare shas converted in one mechanical sweep in the same lane; until then a seat
   writing a sha into these surfaces prefixes it.
-- **Instances, 2026-09-26 and 2026-09-29** (Copilot on PR 211's fold; Copilot on PR 268 in another Practice repo):
-  four bare commit hashes in the napkin and records, then a plan-node merge commit without its
-  prefix and a mistyped OCE head, each cured by a settlement push after a sweep.
-- **Read 2026-10-01**: The rule's `globs` in both estates list only
+- **Instance, 2026-09-26** (Copilot on PR 211's fold): four bare commit hashes in the napkin
+  and records, cured by a settlement push after a sweep.
+- **Read 2026-10-01**: The rule's `globs` list only
   `.agent/state/collaboration/**` and `.agent/collaboration/**`, so it does not load when the
   napkin, a thread record or a plan node is written; widening them to its in-scope list rides with
   the validator row.
@@ -3002,7 +2988,7 @@ commit SHA and the closing plan reference.
   instances across two seats, this is a pattern.
 - **Instance, 2026-09-25** (a code-expert finding, event c17c34d7): the 180 s backstop
   (`WATCHER_HANG_BACKSTOP_MS = 180_000`) is not above the watcher's worst self-exit, three 60 s
-  steps plus `pollMs`; another Practice repo derives it (`4 * SMOKE_STEP_TIMEOUT_MS + SMOKE_POLL_MS`), the port.
+  steps plus `pollMs`; the cure derives it (`4 * SMOKE_STEP_TIMEOUT_MS + SMOKE_POLL_MS`).
 
 ### F-198 — the merge door does not read the Codex connector's summary comment or its reaction
 
@@ -3019,7 +3005,7 @@ commit SHA and the closing plan reference.
   owner's 2026-09-16 comment-evidence ruling. It reads the summary comment's commit and status
   cells as a tip-bound result, and a quota notice posted as a comment as the same
   scope-declared SKIPPED marker it honours as a review.
-- **Route**: a merge-bot candidate. The door is shared by both estates, so the cure is portable.
+- **Route**: a merge-bot candidate.
 - **Second instance, 2026-10-01** (Crucible binds Slag, first-hand): on OCE pull requests 299,
   313, 309 and 310 the connector reacted with a thumbs-up within about three minutes of each
   head and posted no review; it posted a review only where it had a finding (319). The seat
@@ -3031,9 +3017,8 @@ commit SHA and the closing plan reference.
   summary comment, posting a review object only with findings; 264 landed after PR 274's cure.
 - **Status**: open (read 2026-10-01): the summary-comment arm is cured in OCE by `SHA:c85d4d8e8`
   (2026-09-28, PR 274, "the connector's own edit of its summary is its report"; OCE `pr-lifecycle`
-  reads "unedited or last edited by its author"); another Practice repo's pr-watch and merge-bot carry no editor-aware
-  reading (read 2026-10-01), so the arm stays open there; the quota-notice-as-comment arm and the
-  reaction arm of the 2026-10-01 instance stay open in both.
+  reads "unedited or last edited by its author"); the quota-notice-as-comment arm and the
+  reaction arm of the 2026-10-01 instance stay open.
 
 ### F-199 — the commit queue's `commit` command runs `git commit` without `--author`, so a ceremony commit on the primary is bot-authored
 
@@ -3080,9 +3065,9 @@ commit SHA and the closing plan reference.
   the review-cost gate refusing at the push without the recorded budget, which did
   catch a seat the same day.
 - **Route**: a merge-bot candidate. Two instances, two seats.
-- **Instances, 2026-09-24 and 2026-09-25** (Siren herds Rudder, PR 178 in another Practice repo; Swallow holds Drift,
-  OCE PR 214): each deletion sweep ran after the merge; every deleted line was read afterwards and
-  no silent revert found. Both estates' `merge-cli.ts` still print only the note.
+- **Instance, 2026-09-25** (Swallow holds Drift, OCE PR 214): the deletion sweep ran after the
+  merge; every deleted line was read afterwards and no silent revert found. `merge-cli.ts` still
+  prints only the note.
 
 ### F-202 — `merge-bot push` under redirection writes nothing while the pre-push runs
 
@@ -3189,16 +3174,14 @@ commit SHA and the closing plan reference.
   ran from a cases file as data; a `pgrep -f` after the push word was refused the same day.
 - **Status**: open (read 2026-10-01): the scanner its Route names has changed: the code can segment
   a command line (`segmentCommand`, `blocked-patterns.ts`) and drop here-document bodies, but only
-  for policy entries declared `match: argv`, and neither estate's `policy.json` declares one: the
+  for policy entries declared `match: argv`, and `policy.json` declares none: the
   git entries still match by token subsequence over the whole command, as F-225, F-251 and F-262
   record. This entry is open. (An earlier reading here, and the archive rows for F-102 and F-107,
   called it addressed; a code read on 2026-10-01 corrected that.) Lines 8 and 122 of
-  `hook-policy-substring-discipline` in both estates still call the policy "a substring-matcher" and
-  say `git push --force-with-lease` "is blocked by the `--force` substring". Another Practice repo's open case of the
-  compound-command class is F-225.
-
-- **Another Practice repo (2026-10-02)**: its hook policy handles heredoc bodies (14 lines of its
-  `agent-tools/src/hook-policy` name them). This estate's `agent-tools/src/hook-policy/` names none,
+  `hook-policy-substring-discipline` still call the policy "a substring-matcher" and
+  say `git push --force-with-lease` "is blocked by the `--force` substring". The compound-command
+  class is F-225.
+- **Read 2026-10-02**: this estate's `agent-tools/src/hook-policy/` names no heredoc bodies,
   but its `agent-tools/src/shell/shell-words.ts` carries the heredoc scan (`skipHeredocBodies`,
   `readHeredocOperator`, `scanHeredoc`), reached only through `match: argv` entries, of which
   `policy.json` declares none (checked at the fold, 2026-10-02, Efreet lifts Scorch, 7adb15): the
@@ -3233,8 +3216,7 @@ commit SHA and the closing plan reference.
   settlement push `c312a6930` (run `36193715549`, 2026-09-25 21:50Z): the hub build inside
   the `unit-tests` job failed on the Lexend Google-font module, on a docs-only PR, with no
   network error, and `run-quality-gates` went red behind it. The trigger this entry named has
-  fired; the cure lane is a Director question (the exchange seat's resume report, event
-  `4a423185`). The owner merged PR 240 red under the ruleset bypass at 10:35Z on 2026-09-26,
+  fired; the cure lane is a Director question (a seat's resume report, event `4a423185`). The owner merged PR 240 red under the ruleset bypass at 10:35Z on 2026-09-26,
   so engraph's own push CI on the final tip is the check that tells whether the step fails
   on the default branch; a red run there is the first cure lane.
 - **Owner direction status**: session-scoped (the Director's assignment to record it; the
@@ -3292,8 +3274,7 @@ commit SHA and the closing plan reference.
   CLI's `test:smoke` on the default branch's push or on a schedule; or the check's retirement.
 - **Target surface**: `.github/workflows/` and `turbo.json`.
 - **Status**: open, an observation (recorded 2026-09-26); a code lane for the Director's
-  routing. The directive sentence itself is joint text, settled through the exchange (the
-  another Practice repo's PR 216, ba177801c) as "every test and check the landing's gates run".
+  routing. The directive sentence reads "every test and check the landing's gates run".
 - **Owner direction status**: session-scoped (this seat's record of a reviewer's finding).
 
 ### F-211 — a seat's heartbeat loop attests a seat the harness is not waking
@@ -3321,7 +3302,7 @@ commit SHA and the closing plan reference.
   bullet in `pr-lifecycle` §Phase 7, the seats' wait scripts (`wait-legs.sh` shapes).
 - **Status**: open, an observation with one instance of the stall (recorded 2026-09-27). Cure (b), a
   comms event on completion, is practice in several seats' wait scripts (not in agent-tools); cure
-  (a) is unapplied in both estates' landing-slot bullet (read 2026-10-01).
+  (a) is unapplied in the landing-slot bullet (read 2026-10-01).
 - **Owner direction status**: session-scoped (this seat's own record).
 - **Cure (b) in use, 2026-09-28**: a seat's own leg wait for PR 282 emitted its result as a
   comms event so the watcher woke the seat (Myrtle turns Canopy). It lives in that seat's wait
@@ -3376,7 +3357,7 @@ commit SHA and the closing plan reference.
 ### F-214 — the docs validators' entry decisions have no automated boundary proof
 
 - **Source**: Copilot's overview observation on the lineage's PR 301 (review 5347139525,
-  2026-09-29), Routed by the exchange seat (Myrtle turns Canopy, bf4957); the napkin entry of
+  2026-09-29), routed by Myrtle turns Canopy (bf4957); the napkin entry of
   2026-09-29 ~02:4xZ on the port's description-after-product shape.
 - **Surface**: `agent-tools/src/validators/core-adr-citations/validate-core-adr-citations.ts`
   (`refuse`, `reportCitations`, `main`); the same import-time shape in
@@ -3392,60 +3373,56 @@ commit SHA and the closing plan reference.
 - **Candidate cure**: each entry's decision becomes a pure function over injected readers and
   writers (`run(readers, out): number`), the import-time line reduced to
   `process.exitCode = run(live)`; one cell per exit status per validator; the smokes keep the
-  green path. One lane for the family; another Practice repo takes the same shape with the port-back.
+  green path. One lane for the family.
 - **Target surface**: agent-tools CLI (the three validators named; the pattern for the rest).
-- **Status**: open, an observation (recorded 2026-09-29), sequenced after the exchange's residue.
+- **Status**: open, an observation (recorded 2026-09-29).
 - **Owner direction status**: session-scoped (a reviewer's observation, routed by the seat).
 
 ### F-215 — the health probe in `core` imports the sub-agent declarations module
 
 - **Source**: Copilot's round-two thread on the lineage's PR 305 (review on 3f5751944,
-  2026-09-29), Routed by the exchange seat (Myrtle turns Canopy, bf4957); the code-expert's
-  pre-execution read of the same PR named it first as a port-back candidate.
+  2026-09-29), routed by Myrtle turns Canopy (bf4957); the code-expert's
+  pre-execution read of the same PR named it first.
 - **Surface**: `agent-tools/src/core/health-probe-parity.ts` (its imports of
   `../subagent-declarations/adapter-spec.js`, `declaration-scalars.js` and
-  `declared-adapters.js`); the same file on another Practice repo, byte for byte.
+  `declared-adapters.js`).
 - **Observed**: 2026-09-29. The probe's adapter parity reads the templates' declarations as its
   platform truth, so the first `core/*.ts` module now imports a feature module: an edge no
   dependency-cruiser rule forbids but which inverts the layering the tree otherwise keeps
-  (`core` below the feature modules). The edge arrived with the port of another Practice repo's
-  generator (N1's second slice) under the same-bytes rule, so it is another Practice repo's shape
-  as well.
+  (`core` below the feature modules). The edge arrived with the port of the generator (N1's
+  second slice).
 - **Expected**: `core` imports nothing from a feature module; the probe reads its platform
   truth through an injected reader or from a module that sits above both.
 - **Candidate cure**: move the probe's parity out of `core` (beside the declarations, or into
   a `health-probe` module above both), or have the composition root inject the declared
-  adapters into a pure `core` check; one change on both estates as the same bytes, with a
-  dependency-cruiser rule that refuses the edge afterwards.
-- **Target surface**: agent-tools `core` and the health probe; another Practice repo's twin.
-- **Status**: open, an observation (recorded 2026-09-29), sequenced after the exchange's residue.
+  adapters into a pure `core` check, with a dependency-cruiser rule that refuses the edge
+  afterwards.
+- **Target surface**: agent-tools `core` and the health probe.
+- **Status**: open, an observation (recorded 2026-09-29).
 - **Owner direction status**: session-scoped (a reviewer's observation, routed by the seat).
 
 ### F-216 — the parity probe's surface listing and the no-follow read's host arm are proven by observation only
 
-- **Source**: Copilot's round three on another Practice repo's PR 271 (review 5348585306,
-  2026-09-29, two threads on the pure-sync tip), Routed by the exchange seat (Myrtle turns
-  Canopy, bf4957); the same bytes landed here as PR 305's settlement one and late cure.
+- **Source**: Copilot's review threads of 2026-09-29, routed by Myrtle turns Canopy
+  (bf4957), on the bytes that landed here as PR 305's settlement one and late cure.
 - **Surface**: `agent-tools/src/core/health-probe-parity.ts` (`evaluateReviewerAdapterParity`,
   the live composition that lists the four surfaces after the declaration read succeeded) and
   `agent-tools/src/core/no-follow-read.ts` (`pathEntryIsDescriptorFileSync`, the host arm that
-  composes `lstatSync`); the same two files on another Practice repo.
+  composes `lstatSync`).
 - **Observed**: 2026-09-29. The short-circuit that keeps a declaration refusal from listing any
   surface lives in the composition, which the testing strategy leaves to observation; the pure
   seam's cells would pass with or without it. The host arm's five cells describe the pure
   identity check and never reach the `lstat` branch on a host that enforces no-follow; the
-  lineage's Windows leg observed it, another Practice repo has no such leg.
+  lineage's Windows leg observed it.
 - **Expected**: both behaviours described by a cell with no IO and no query assertion: the seam
   takes the surface listing as a thunk it calls only after a successful read, described by
   relation (a refusal returns the refusal whatever the surfaces would hold); the host arm takes
   its probes injected (the `ReadProbes` pattern of `validators/operator-profile`), each branch
   described over a fake host.
-- **Candidate cure**: one joint design on both estates as the same bytes (the seam's signature
-  and the probes' injection change shared files), with the cells; sequenced with the exchange's
-  residue, after J2.
-- **Target surface**: agent-tools core (the health probe; the no-follow read); another Practice
-  repo's twin.
-- **Status**: open, an observation (recorded 2026-09-29), sequenced after the exchange's residue.
+- **Candidate cure**: one design for the seam's signature and the probes' injection, with the
+  cells.
+- **Target surface**: agent-tools core (the health probe; the no-follow read).
+- **Status**: open, an observation (recorded 2026-09-29).
 - **Owner direction status**: session-scoped (a reviewer's observation, routed by the seat).
 
 ### F-217 — the local statusline settings plant `.logs` directories under whatever cwd the statusline runs from; two validators refuse them (2026-09-29)
@@ -3456,7 +3433,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: a review finding on the coordination fold of 2026-10-01 (the pattern
   `cli-writer-boundary-discipline` claimed an `lstat` seam the writer does not have), verified
-  against the code in both estates by two seats (Crucible binds Slag; Hazel tracks Trunk) and
+  against the code by two seats (Crucible binds Slag; Hazel tracks Trunk) and
   then by `security-expert`, which traced each flag.
 - **Surface**: the collaboration-state CLIs' path flags (`cli-claim-commands.ts`,
   `cli-comms-commands.ts`, `cli-json-commands.ts`, through `state-io.ts`) and the writer they
@@ -3477,29 +3454,25 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Candidate cure**: resolve every path flag through `resolveWriteTargetWithinRepo` at the
   spec-wiring boundary, on the resolved path with defaults included, with the coordination home
   as the base (a worktree seat's `--active` resolves to the primary checkout); cover
-  `--output`, `--file` and `--seen-file`; give `--event-id` a closed grammar. Test first, the
-  same bytes in both estates.
+  `--output`, `--file` and `--seen-file`; give `--event-id` a closed grammar. Test first.
 - **Target surface**: agent-tools CLI (`collaboration-state`).
 - **Status**: open
 - **Owner direction status**: standing
-- **Instance, 2026-09-28** (architecture-expert-fred's routed item on OCE PR 291; lane B's board item of 2026-09-13 in
-  another Practice repo): `atomic-file.ts` has three product importers in both estates, so
-  the no-follow seam lands with its move to `core/`, a test and a header, one same-bytes change.
+- **Instance, 2026-09-28** (architecture-expert-fred's routed item on OCE PR 291):
+  `atomic-file.ts` has three product importers, so the no-follow seam lands with its move to
+  `core/`, a test and a header, one change.
 
 ### F-219 — a comms event written without a render during the pre-push gate fails the push: the generated log is stale (2026-10-01)
 
 - **Source**: Crucible binds Slag, first-hand, the push of the coordination fold on 2026-10-01.
-- **Surface**: Another Practice repo's pre-push `practice-substrate check`, reached through `pnpm check` (in OCE the script `practice:substrate:check` exists and no hook calls it); `collaboration-state -- comms append`.
-- **Observed**: the check renders the comms log from the event files and refuses when the rendered text differs from `shared-comms-log.md` on disk (`live-shared-comms-log.ts`); it makes no age test. `comms send` appends and then renders (`cli-comms-send.ts`, both estates), so a send leaves the log current. The log goes stale for a writer that does not render (`comms append`) and in a race between two renders (the instances of 2026-09-26 and 2026-09-27 below). Which writer made the 2026-10-01 instance stale was not read. Cost: one full gate run. Cure used: `comms render`, then push again. Asking peers to hold `comms send` during a gate is not needed (a reviewer's finding on OCE's pull request 318, verified in the code).
+- **Surface**: the `practice-substrate check` (in OCE the script `practice:substrate:check`; no hook calls it); `collaboration-state -- comms append`.
+- **Observed**: the check renders the comms log from the event files and refuses when the rendered text differs from `shared-comms-log.md` on disk (`live-shared-comms-log.ts`); it makes no age test. `comms send` appends and then renders (`cli-comms-send.ts`), so a send leaves the log current. The log goes stale for a writer that does not render (`comms append`) and in a race between two renders, two sends in one second each rendering without the other's event until the next send, which a render lock cures. Which writer made the 2026-10-01 instance stale was not read. Cost: one full gate run. Cure used: `comms render`, then push again. Asking peers to hold `comms send` during a gate is not needed (a reviewer's finding on OCE's pull request 318, verified in the code).
 - **Expected**: a push does not depend on an untracked, generated file that another seat's
   write can invalidate mid-gate.
 - **Candidate cure**: the check writes the rendered log back before comparing (the repair is deterministic), or the file on disk stops being an input; `comms append` renders.
 - **Target surface**: agent-tools CLI (`practice-substrate`, `collaboration-state`).
 - **Status**: open
 - **Owner direction status**: standing
-- **Instances, 2026-09-26 and 2026-09-27** (the Director and a seat, another Practice repo): the pre-push check
-  refused twice on a stale `shared-comms-log.md`; read first-hand at 11:38Z, two sends in one
-  second each rendered without the other's event until the next send, a race a render lock cures.
 
 ### F-220 — `claims close` requires `--now` and the directed comms commands require both paths, where their siblings default them (2026-10-01)
 
@@ -3510,12 +3483,11 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Observed**: `comms direct` and `comms reply` require `--active` and `--comms-dir`; only
   `comms send`, `comms watch` and `comms validate` resolve the coordination home, as the README
   says since the fold. The README's sentence "`--now` defaults to the wall clock" is unscoped:
-  `claims open` defaults it and `claims close` requires it. Read in both estates' source on
-  2026-10-01.
+  `claims open` defaults it and `claims close` requires it. Read in the source on 2026-10-01.
 - **Expected**: the directed commands and `claims close` take the same defaults as `comms send`
   and `claims open`.
 - **Candidate cure**: wire the send defaults into the directed commands and default `--now` on
-  every claims command, test first, both estates; until then the README scopes the sentence.
+  every claims command, test first; until then the README scopes the sentence.
 - **Target surface**: agent-tools CLI (`collaboration-state`).
 - **Status**: open
 - **Owner direction status**: standing
@@ -3523,7 +3495,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-221 — `codex-exec` reads lines through `node:readline`, which splits on U+2028 and U+2029 (2026-10-01)
 
 - **Source**: the code review of the arc-metrics port, reported by Crucible binds Slag,
-  2026-10-01. The same defect in `arc-metrics/file-system-node.ts` is cured in both estates.
+  2026-10-01. The same defect in `arc-metrics/file-system-node.ts` is cured.
 - **Surface**: `agent-tools/src/codex-exec/cli.ts`.
 - **Observed**: a line reader built on `node:readline` treats the Unicode line and paragraph
   separators as line ends, so a JSON line holding either is split and dropped.
@@ -3535,8 +3507,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-222 — the local gates read the shared working tree, so a peer's uncommitted hunk blocks a commit or a push (2026-09-28)
 
-- **Source**: five comms events of 2026-09-28 across both estates, grouped at the second
-  two-estate consolidation: a push from the primary failing the link validator on another
+- **Source**: five comms events of 2026-09-28, grouped at the consolidation of 2026-10-01: a
+  push from the primary failing the link validator on another
   workspace's uncommitted edits; two seats' records hunks in the same two files; a seat saving a
   peer's hunks as a patch and rewriting the files to stage only its own; a second commit racing
   the index during a gate.
@@ -3553,15 +3525,11 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: hooks; agent-tools CLI (`commit-queue`).
 - **Status**: open
 - **Owner direction status**: standing
-- **Further instance, 2026-10-01** (Hazel tracks Trunk, another Practice repo): the pre-push link check failed a
-  coordination-branch push on two Markdown files in a gitignored analysis directory, copies of
-  another Practice repo's register synced there as scratch. The gate reads ignored files as well as
-  a peer's uncommitted ones. Cure used: the copies were renamed to a non-Markdown extension.
 
 ### F-223 — nothing refuses a process kill by name (2026-09-29)
 
 - **Source**: a seat's incident line, 2026-09-29: stopping its own push with `pkill` by name
-  also ended the Director's hook shell in another Practice repo.
+  also ended the Director's hook shell.
 - **Surface**: the PreToolUse Bash policy (`agent-tools/src/hook-policy`).
 - **Observed**: `no-unbounded-host-load` says "Kill by the pids recorded at launch, never by
   command text", and `comms-all-channels-watcher` forbids a `pkill -f` pattern. The kill by
@@ -3574,7 +3542,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Owner direction status**: standing
 - **Earlier instance, 2026-09-27** (a seat, OCE): stopping its own processes, a seat swept the
   process table for "sleep 240" and signalled a sleep in the Director's pulse loop (one early
-  tick). The 2026-09-29 kill was read from both sides; its napkin entry was owed to the successor.
+  tick).
 
 ### F-224 — OCE's branch-guard smoke's PATH is narrower than the trusted-git allowlist (2026-09-26)
 
@@ -3586,7 +3554,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   `/usr/local/bin/git`. On a host with git only there, the smoke's pass cases fail closed.
 - **Expected**: the smoke can find any git the allowlist admits.
 - **Candidate cure**: the smoke's PATH gains the directory of the resolved trusted git, joined
-  with the platform's delimiter; both estates carry the same list.
+  with the platform's delimiter.
 - **Update (2026-11-06, the Oak 1.186.9 sync)**: `trusted-git.ts` is gone and git runs by name.
   The smoke still runs it on the trusted shell's PATH, so a host whose only git is outside
   `/usr/bin:/bin` still fails closed. The residue travels with `trusted-shell`'s move to by-name.
@@ -3597,8 +3565,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-225 — the Bash policy reads a force push across a whole compound command (2026-10-01)
 
 - **Source**: Crucible binds Slag, first-hand, 2026-10-01.
-- **Surface**: the PreToolUse Bash policy in another Practice repo (`agent-tools/src/hook-policy`); OCE's twin
-  is not checked.
+- **Surface**: the PreToolUse Bash policy (`agent-tools/src/hook-policy`).
 - **Observed**: a compound command holding `gh api graphql -f query=…`, the word "push" inside
   a pull request title, and "git" in prose was refused as a force push. No push was present.
   Cure used: the text goes in files and `-F query=@file` replaces `-f query=`.
@@ -3609,8 +3576,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: agent-tools hook policy.
 - **Status**: open
 - **Owner direction status**: standing
-- **Ported**: from another Practice repo's register on 2026-10-02; the entry above is another Practice repo's reading at its own
-  date. Checked against this estate's code on 2026-10-02: OCE's hook policy carries the force-push
+- **Read 2026-10-02**: OCE's hook policy carries the force-push
   patterns and has the segmenting step (`segmentCommand` in `shell/shell-words.ts`, argv mode), but
   no `match: argv` entry in `policy.json` engages it (checked at the fold, 2026-10-02, Efreet lifts
   Scorch, 7adb15); the refusal was not re-run. See F-207 for the same matcher reading prose.
@@ -3635,8 +3601,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-228 — no command formats or lints a computed file list, so seats pass an unquoted variable (2026-09-30)
 
-- **Source**: the napkin, 2026-09-30 (Hawthorn binds Bracken); the gotchas entry of 2026-09-03 is
-  the first instance.
+- **Source**: the napkin, 2026-09-30; the gotchas entry of 2026-09-03 is the first instance.
 - **Surface**: `prettier` and `markdownlint` run by hand over a shell variable under zsh.
 - **Observed**: an unquoted variable holding a file list reaches the tool as one argument. On
   2026-09-03 prettier exited 2 and markdownlint linted the whole tree; on 2026-09-30 prettier
@@ -3651,28 +3616,27 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-229 — a unit test pins text inside an agent document, and the docs pre-flight does not run it (2026-09-30)
 
-- **Source**: Another Practice repo's napkin, 2026-09-30T17:06Z (Hawthorn binds Bracken): a records edit to
-  the Sif annex failed its pre-commit.
+- **Source**: a napkin entry of 2026-09-30T17:06Z: a records edit to the Sif annex failed its
+  pre-commit.
 - **Surface**: `agent-tools/tests/skills/the-codex-dialogues-probe-lockstep.unit.test.ts`.
 - **Observed**: the test refuses a version literal beside `codex mcp-server` or the CLI name in
   the annex, which may only reference the version pin. `pnpm check:docs` does not run it, so a
   records edit that passes the docs pre-flight fails at the commit's full gate.
 - **Expected**: a records edit is judged by the docs pre-flight alone, or the pre-flight names
   the tests that read documents.
-- **Candidate cure**: the owner assigned the cure to the exchange seat on 2026-10-01; either
-  the pinned fact moves out of prose into the data the test already reads, or the docs
+- **Candidate cure**: either the pinned fact moves out of prose into the data the test already reads, or the docs
   pre-flight runs the document-reading tests.
 - **Target surface**: agent-tools tests; root package scripts.
 - **Status**: open
 - **Owner direction status**: standing
 
-### F-230 — the divergence measure names a directory neither estate has and skips three shared trees (2026-10-01)
+### F-230 — the divergence measure names a directory that does not exist and skips three doctrine trees (2026-10-01)
 
-- **Source**: the second two-estate consolidation, 2026-10-01 (Hazel tracks Trunk): the docs
+- **Source**: the consolidation of 2026-10-01 (Hazel tracks Trunk): the docs
   check refused the rule's scope list for citing `.agent/reviewers/`.
 - **Surface**: the measuring script in the 2026-09-30 retrospective report, which
   `cross-estate-work-must-reduce-divergence` makes the measure.
-- **Observed**: the script's scope lists `.agent/reviewers/`, which neither estate has. The
+- **Observed**: the script's scope lists `.agent/reviewers/`, which does not exist. The
   reviewer templates are under `.agent/sub-agents/`, which it does not read; it does not read
   `.agent/memory/active/patterns/` or `.agent/reference/` either, both shared doctrine.
 - **Expected**: the measure covers every shared doctrine tree, from one tracked command.
@@ -3686,9 +3650,9 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-231 — boundary records sit uncommitted on a cited precedent with no live owner word (2026-09-15)
 
-- **Source**: twenty comms events in both estates, 2026-09-15 to 2026-09-30, grouped at the second
-  two-estate consolidation (2026-10-01); the owner's word for compaction boundary 6, relayed by
-  the Director (Wick binds Temper) on 2026-09-26 at 11:04Z, is "commit and push post-compaction".
+- **Source**: twenty comms events, 2026-09-15 to 2026-09-30, grouped at the consolidation of
+  2026-10-01; the owner's word for compaction boundary 6, relayed by the Director on 2026-09-26
+  at 11:04Z, is "commit and push post-compaction".
 - **Surface**: the boundary block and resume step of `session-handoff`;
   `precedence-is-not-approval`, whose trigger list names "the shape of a prior owner
   intervention".
@@ -3710,34 +3674,33 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-232 — a proven-superseded local branch has no permitted delete command (2026-09-25)
 
 - **Source**: seats' comms events in OCE, 2026-09-25 to 2026-09-28 (Swallow holds Drift and
-  Myrtle turns Canopy among them), grouped at the second two-estate consolidation.
-- **Surface**: the standing prune in `worktree-hygiene` §6 (both estates); `git branch -d`; another Practice repo's
-  `merge-bot retire` (`agent-tools/src/merge-bot/retire-*.ts`); the harness classifier and the
-  seat's Bash guard.
+  Myrtle turns Canopy among them), grouped at the consolidation of 2026-10-01.
+- **Surface**: the standing prune in `worktree-hygiene` §6; `git branch -d`; the harness
+  classifier and the seat's Bash guard.
 - **Observed**: §6 deletes a branch that "landed by squash or is content-superseded" once its
-  content proof is recorded, but `git branch -d` refuses such a branch as not fully merged, and the harness's permission layer refuses `git branch -D` and `git update-ref -d` (OCE's `.claude/settings.json` deny list names both; neither estate's hook policy has such an entry). In
+  content proof is recorded, but `git branch -d` refuses such a branch as not fully merged, and the harness's permission layer refuses `git branch -D` and `git update-ref -d` (OCE's `.claude/settings.json` deny list names both; the hook policy has no such entry). In
   five instances proven branches were held for the owner's word; one was cleared on 2026-09-28
   at the owner's word ("Delete it by the forced path on this word (Recommended)") by removing
-  the loose ref file. Another Practice repo's `merge-bot retire` deletes only a tip that is an ancestor of the
-  default branch (`retire-decision.ts`); OCE has no retire command.
+  the loose ref file. OCE has no retire command.
 - **Expected**: the prune policy names one admissible route for the proven class, so a proven
   branch is deleted without routing to the owner.
-- **Candidate cure**: `merge-bot retire` accepts a content-superseded local branch, recomputing
-  the per-file content proof against a freshly fetched base and recording it before its
-  compare-and-swap `update-ref -d`; OCE takes the command; §6 names it.
-- **Target surface**: agent-tools CLI (`merge-bot retire`); `worktree-hygiene` §6, both estates.
+- **Candidate cure**: a `merge-bot retire` command that deletes a tip that is an ancestor of the
+  default branch, and a content-superseded local branch after recomputing the per-file content
+  proof against a freshly fetched base and recording it before its compare-and-swap
+  `update-ref -d`; §6 names it.
+- **Target surface**: agent-tools CLI (`merge-bot retire`); `worktree-hygiene` §6.
 - **Status**: open; five instances (OCE). Distinct from F-178, a merged branch whose configured
   upstream lacks it.
 - **Owner direction status**: standing
 
 ### F-233 — the WIP limit is hand-counted, and prepared work waits outside a pull request (2026-09-26)
 
-- **Source**: comms events in both estates, 2026-09-26 to 2026-09-29: the Director's rulings of
+- **Source**: comms events, 2026-09-26 to 2026-09-29: the Director's rulings of
   2026-09-26 and 2026-09-27, a landing post of 2026-09-27, and seats' pause closeouts.
-- **Surface**: the work-in-progress limit in `pr-lifecycle` (both estates), with the owner's words
+- **Surface**: the work-in-progress limit in `pr-lifecycle`, with the owner's words
   "The total number of allowed PRs not including coordination PRs is the number of implementer agents, in this case three"
   and the sentence "While the count is full, a seat prepares without a worktree or a commit".
-- **Observed**: no command in either estate's agent-tools computes the count. On 2026-09-27 a
+- **Observed**: no command in agent-tools computes the count. On 2026-09-27 a
   count included a coordination PR until a first-hand read; on 2026-09-28, at 3 of 3, one seat
   pushed a branch as the bot with no PR "so the bytes are safe" and another pushed a branch with
   no PR; on 2026-09-29 J8 B2 and B3 were committed in a worktree and held unpushed. The owner's
@@ -3752,7 +3715,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: agent-tools CLI; `pr-lifecycle`; `set-up-worktree-lane`.
 - **Status**: open; four instances.
 - **Owner direction status**: standing
-- **Further instance, 2026-10-01** (Hazel tracks Trunk, both estates): with its own pull request
+- **Further instance, 2026-10-01** (Hazel tracks Trunk): with its own pull request
   open, the consolidation seat cut, committed and pushed two more branches and cut a third,
   with the sentence "While the count is full, a seat prepares without a worktree or a commit"
   loaded. The text did not hold; five instances.
@@ -3762,8 +3725,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-234 — commitlint refuses the message only after the pre-commit gate has run (2026-09-26)
 
-- **Source**: comms events in both estates, 2026-09-26 to 2026-09-29, from seats (Myrtle turns
-  Canopy among them) and the Director; nine refusals or warnings.
+- **Source**: comms events, 2026-09-26 to 2026-09-29, from seats (Myrtle turns Canopy among
+  them) and the Director; nine refusals or warnings.
 - **Surface**: `.husky/commit-msg` (commitlint), which git runs after `.husky/pre-commit`; the
   commit-queue workflow (`agent-tools/src/commit-queue/commit-workflow.ts`); the seats' records
   ceremony; `pnpm agent-tools:check-commit-message`.
@@ -3773,13 +3736,12 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   only another seat's commit (2026-09-26), and a records ceremony ended exit 2 at an unchanged
   tip four times (2026-09-28 and 2026-09-29). The commit skill says the message is "validated by
   `pnpm agent-tools:check-commit-message` before `git commit` is invoked"; seats ran it by hand
-  after a refusal. Another Practice repo's commit-msg hook runs commitlint without `--strict`, so a warning passes
-  there (one shipped on 2026-09-28); OCE's runs `--strict`.
+  after a refusal. OCE's commit-msg hook runs commitlint with `--strict`, so a warning is refused.
 - **Expected**: a message refusal costs no gate run and needs no seat to remember the step.
 - **Candidate cure**: the commit paths (the commit-queue workflow, the records ceremony, OCE's
   designed `merge-bot commit --message-file`) run `check-commit-message` on the message file
   before any staging or gate and name the offending line; a commit refused at the hook prints
-  "NOT COMMITTED: tip unchanged at <sha>"; another Practice repo's commit-msg hook takes `--strict`.
+  "NOT COMMITTED: tip unchanged at <sha>".
 - **Target surface**: agent-tools CLI (`commit-queue`); `.husky/commit-msg`.
 - **Status**: open; nine instances. F-209 covers commitlint in CI, not this order.
 - **Owner direction status**: standing
@@ -3790,62 +3752,51 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-235 — a stale `.git/index.lock` from a seat's own interrupted git child blocks the primary (2026-09-25)
 
-- **Source**: comms events of 2026-09-25 (OCE, Swallow holds Drift) and 2026-09-28 (another Practice repo, Siren
-  herds Rudder and Nova turns Penumbra; OCE, Nova turns Penumbra), grouped at the second
-  two-estate consolidation.
-- **Surface**: the commit skill's Foreign index lock section; `.agent/hooks/policy.json` (both
-  estates).
-- **Observed**: three stale 0-byte locks with no live holder, each left by the seat's own
-  interrupted git child: a merge-bot push's pre-push hook (OCE primary, 2026-09-25), a heartbeat
-  stopped mid-cycle (another Practice repo's primary, 2026-09-28, git blocked from 17:11Z to 17:15Z) and a build
+- **Source**: comms events of 2026-09-25 (Swallow holds Drift) and 2026-09-28 (Nova turns
+  Penumbra), grouped at the consolidation of 2026-10-01.
+- **Surface**: the commit skill's Foreign index lock section; `.agent/hooks/policy.json`.
+- **Observed**: stale 0-byte locks with no live holder, each left by the seat's own
+  interrupted git child: a merge-bot push's pre-push hook (OCE primary, 2026-09-25) and a build
   backgrounded inside one shell call (an OCE worktree, 2026-09-28). The skill's premise "A
-  foreign lock means another agent is mid-commit" fitted none. Two were removed without the
-  owner's word, one on the Director's no-objection (2026-09-25) and one recorded afterwards as a
-  deviation (2026-09-28); the third went with its worktree under the owner's word,
-  "Yes, remove it (Recommended)". Neither policy file names `index.lock`.
+  foreign lock means another agent is mid-commit" fitted neither. The first was removed without
+  the owner's word, on the Director's no-objection (2026-09-25); the second went with its
+  worktree under the owner's word, "Yes, remove it (Recommended)". The policy file does not name
+  `index.lock`.
 - **Expected**: the moment a seat reaches for the lock carries the skill's direction and names the
   likely own-child causes.
 - **Candidate cure**: a Bash policy entry refusing `rm`, `unlink` or `mv` of a path ending
   `index.lock` (argv patterns, not a substring), whose reappraisal names the Foreign index lock
   section, the own-child causes and the route to the owner through the Director, lock untouched.
 - **Target surface**: agent-tools hook policy; the commit skill's foreign-lock premise.
-- **Status**: open; three instances, two removals without the owner's word.
+- **Status**: open; two instances, one removal without the owner's word.
 - **Owner direction status**: standing; the skill cites the owner's direction of 2026-05-03
 
 ### F-236 — a commit on the shared primary carries a peer's staged or uncommitted hunks (2026-09-25)
 
-- **Source**: comms events in both estates, 2026-09-25 to 2026-09-29, grouped at the second
-  two-estate consolidation; the 2026-09-28 events in the same blocks are F-222's sources.
+- **Source**: comms events, 2026-09-25 to 2026-09-29, grouped at the consolidation of
+  2026-10-01; the 2026-09-28 events in the same blocks are F-222's sources.
 - **Surface**: commit and records scripts staging by pathspec on a primary checkout several seats
   commit from; `stage-by-explicit-pathspec`.
 - **Observed**: staging a shared file by pathspec took a peer's uncommitted edits with it: the
-  napkin (OCE, 2026-09-25), the review-cost ledger and napkin (OCE, 2026-09-27), and a 13-line
-  plan-node hunk through a records script's fixed pathspec (another Practice repo, 2026-09-29). On 2026-09-29 two
-  failed commits left files staged in another Practice repo's primary index: a seat's register rows (its
-  102-character header refused by commitlint) rode the Director's commit, and the Director's
-  napkin stayed staged after a pre-commit failure. The rule says "staging a file captures its
+  napkin (OCE, 2026-09-25) and the review-cost ledger and napkin (OCE, 2026-09-27). The rule says "staging a file captures its
   WHOLE uncommitted state"; F-222 holds the other face, a peer's hunk failing a gate.
 - **Expected**: a commit carries only what its author's own change produced.
 - **Candidate cure**: records and commit scripts stage from the patch they applied, with
-  `git apply --cached` as one records script in another Practice repo now does; the commit path checks the message
+  `git apply --cached`; the commit path checks the message
   before any `git add`; a pre-commit check refuses an index holding paths outside the commit's
   pathspec and lists any staged hunk in a shared live file the seat's patch did not produce (the
   rule's Structural-Enforcement Candidate, shape 1).
 - **Target surface**: agent-tools CLI (`commit-queue`); hooks; `stage-by-explicit-pathspec`.
-- **Status**: open; five instances.
+- **Status**: open; two instances.
 - **Owner direction status**: standing; the rule marks its structural-enforcement choice as
   owner-direction-shaped
 
 ### F-237 — commit and push chains report an outcome not read from the repository (2026-09-26)
 
-- **Source**: comms events in both estates, 2026-09-26 to 2026-09-29: the Director's own
-  corrections (another Practice repo) and seats' gate-done lines (OCE).
+- **Source**: comms events, 2026-09-26 to 2026-09-29: seats' gate-done lines.
 - **Surface**: hand-composed commit, push and sign chains; the seats' records ceremony (gate
-  notice, queued records commit, gate done), which no agent-tools module in either estate names.
-- **Observed**: two push runs in another Practice repo carried nothing, one through an index lock and one through a
-  missing message file (2026-09-26); a "rotation done" line went out against an unmoved head
-  after an index-lock test failed silently (2026-09-27); a chain masked an exit and signed two
-  threads before its push landed (2026-09-28). In OCE a ceremony's entry script reported end 0
+  notice, queued records commit, gate done), which no agent-tools module names.
+- **Observed**: a ceremony's entry script reported end 0
   over a refused push (2026-09-28, cured in that seat's script), and gate-done lines reported
   exit 1 or 2 at tips that already held the commit, once at a tip already reported exit 0, with
   the gate events posted twice (2026-09-26, 2026-09-29). The in-band exit-codes rule names "a
@@ -3857,18 +3808,18 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   equals HEAD, naming the failing step; signing and "done" lines chain on its exit, and the
   records ceremony becomes that tracked command.
 - **Target surface**: agent-tools CLI.
-- **Status**: open; seven instances.
+- **Status**: open.
 - **Owner direction status**: standing
 
 ### F-238 — the Cricket frame is assembled by hand and omits or misstates plan items (2026-09-26)
 
 - **Source**: the Director's check-in frames of 2026-09-26 and the suite judges' readings, five
-  comms events in both estates.
-- **Surface**: `cricket` §Build one identical frame, field 1 (both estates).
+  comms events.
+- **Surface**: `cricket` §Build one identical frame, field 1.
 - **Observed**: one frame left P7 out of READING and NEXT and did not compute the plan's
   §Verification measures (four NARROWED readings); a later frame did not say P7, P6 and P10(a)
-  were done (five judges); check-in 31 reported P7 "not started" when it had landed in pull
-  request 214 of another Practice repo and OCE 249 (CONTRADICTED 6, all on that line). Field 1 asks for "the governing
+  were done (five judges); check-in 31 reported P7 "not started" when it had landed in OCE 249
+  (CONTRADICTED 6, all on that line). Field 1 asks for "the governing
   plan node's todo lines, quoted verbatim with the file and commit they were read at".
 - **Expected**: the frame's sources carry every named item of the governing plan node with its
   true status, so the judges spend no verdicts on omissions.
@@ -3898,19 +3849,16 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: `.husky/pre-push`; agent-tools CLI; `privacy.md`.
 - **Status**: open.
 - **Owner direction status**: standing
-- **Ported**: from another Practice repo's register on 2026-10-02; the entry above is another Practice repo's reading at its own
-  date. Checked against this estate's code on 2026-10-02: OCE's `.husky/pre-push` has no step that
-  reads commit messages or added paths against the privacy directive.
 
 ### F-240 — nothing makes a ruling name the primary surface it read (2026-09-28)
 
-- **Source**: the Director's own corrections of 2026-09-28 on both streams, which count them as
+- **Source**: the Director's own corrections of 2026-09-28, which count them as
   the sixth and seventh read-the-primary-surface instances against that seat in one window.
 - **Surface**: the clause in `verify-dont-trust` that a ruling
   "names what was read: the file's blob at the default branch's tip (never a checkout on a coordination branch), the API response, the run list"
-  (both estates, from 2026-09-26); ruling-bearing comms sends.
-- **Observed**: a review verdict read the coordination branch's copy of the exchange register
-  before the convergence merge, not origin/main; a ruling rested on an unread premise about a
+  (from 2026-09-26); ruling-bearing comms sends.
+- **Observed**: a review verdict read a register's copy on the coordination branch before the
+  convergence merge, not origin/main; a ruling rested on an unread premise about a
   deployed entry point; a lift rested on a review's state, not its body (all 2026-09-28, each
   corrected by a later event).
 - **Expected**: a ruling names its primary surface at the moment it is sent.
@@ -3924,9 +3872,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-241 — a machine-local path written into a channel file blocks another seat's commit (2026-09-25)
 
 - **Source**: seats' comms events of 2026-09-25 (OCE, 11:23Z and 15:24Z) and 2026-09-26.
-- **Surface**: tracked ARC channel files; `validate-no-machine-local-paths` (OCE's pre-commit hook; in another Practice repo it runs at pre-push through `pnpm check`);
-  the comms concept gate's path-scoped `machine-local-path` concept (`comms-concept-gate.ts`,
-  both estates).
+- **Surface**: tracked ARC channel files; `validate-no-machine-local-paths` (OCE's pre-commit hook);
+  the comms concept gate's path-scoped `machine-local-path` concept (`comms-concept-gate.ts`).
 - **Observed**: temporary-directory prefixes written into a pairing channel by two seats sat in
   the tracked file until another seat's commit and coordination-branch push were refused by the
   validator; two commit tries failed before the prefixes were replaced by a placeholder (twice
@@ -3945,8 +3892,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: seats' comms events of 2026-09-26 (OCE), one by the seat whose replies carried the
   earlier shape.
-- **Surface**: `SIGNATURE_SUFFIX` in `agent-tools/src/pr-watch/reviewer-legs.ts` (both
-  estates); `identify-as-agent-under-shared-credentials`.
+- **Surface**: `SIGNATURE_SUFFIX` in `agent-tools/src/pr-watch/reviewer-legs.ts`;
+  `identify-as-agent-under-shared-credentials`.
 - **Observed**: the reader takes a bot-account reply as signed only when its last line starts
   with an em dash and ends with the session prefix, so "— <agent-name> (<prefix>), an agent"
   reads as unsigned and counts as a review round. The rule placed the prefix last at 12:41Z; at
@@ -3961,27 +3908,27 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-243 — nothing lists unanswered ACK-REQUESTED events, so the Director answers them late (2026-09-27)
 
-- **Source**: the Director's recorded defects of 2026-09-27 on both streams.
+- **Source**: the Director's recorded defects of 2026-09-27.
 - **Surface**: the comms CLI (`collaboration-state`); `directed-routing-requires-absorption-ack`;
   `use-monitor-for-event-driven-wake`.
 - **Observed**: a seat's ACK-REQUESTED question was answered 36 minutes late and another seat's
   routing request and ping sat about eighteen minutes, because OCE's stream was not read
   between check-ins. The wake rule says nothing makes the seat "READ the buffer between wakes";
-  no agent-tools source in either estate handles ACK-REQUESTED. The cure applied was by hand,
+  no agent-tools source handles ACK-REQUESTED. The cure applied was by hand,
   "every wake now reads directed events first".
 - **Expected**: the reading order at each wake is the tool's, not the seat's memory.
 - **Candidate cure**: a wake-time line from the comms CLI listing ACK-REQUESTED directed events
   addressed to the reader with no threaded reply, oldest first with their age; the Director's
-  bootstrap arms one Monitor-backed `comms watch` per directed estate stream.
+  bootstrap arms one Monitor-backed `comms watch` per directed stream.
 - **Target surface**: agent-tools CLI (`collaboration-state` comms); the Director's bootstrap.
 - **Status**: open; two instances, one seat, one day.
 - **Owner direction status**: standing
 
 ### F-244 — a script switched the shared primary's branch under a peer's unpushed commit (2026-09-27)
 
-- **Source**: the Director's recorded defect and a seat's lesson, 2026-09-27, on both streams.
+- **Source**: the Director's recorded defect and a seat's lesson, 2026-09-27.
 - **Surface**: the Director's settlement script (untracked); the shared-checkout clause of
-  `worktree-hygiene`; `.agent/hooks/policy.json` (both estates).
+  `worktree-hygiene`; `.agent/hooks/policy.json`.
 - **Observed**: at 15:58Z the script switched OCE's primary to PR 265's branch between
   Swallow holds Drift's commit and push; the push read the switched branch and moved nothing
   (exit 1, up to date), and the seat pushed at 16:07Z. The rule reads
@@ -4014,18 +3961,17 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Candidate cure**: the BUDGET-EXHAUSTED message names PDR-140's rebudget: the lane edits the
   body's budget line and records its reason, once per PR on records-class work.
 - **Target surface**: agent-tools CLI (`review-cost`).
-- **Status**: open; one instance. Another Practice repo has no review-cost gate.
+- **Status**: open; one instance.
 - **Owner direction status**: standing
 
 ### F-246 — no tracked push re-requests reviews, so legs stay bound to the old head (2026-09-29)
 
 - **Source**: a seat's lesson of 2026-09-29 (OCE, PR 312), seen on the legs Monitor.
-- **Surface**: settlement pushes; the configured-legs passage of `pr-lifecycle`; `merge-bot`
-  (both estates).
+- **Surface**: settlement pushes; the configured-legs passage of `pr-lifecycle`; `merge-bot`.
 - **Observed**: a hand-written settlement script pushed without the Copilot and `@codex review`
   re-requests, so both legs stayed bound to the old head until the seat saw it on the legs
   Monitor. `pr-lifecycle` says Copilot "reviews the FIRST push and any tip the bot explicitly
-  requests it on"; no merge-bot source in either estate requests a review.
+  requests it on"; no merge-bot source requests a review.
 - **Expected**: every settlement push re-requests each available configured leg on the new tip.
 - **Candidate cure**: the tracked push step of the door (the merge-bot front door or a settlement
   command) re-requests every available configured leg on the new tip as the bot after it pushes;
@@ -4036,13 +3982,13 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-247 — a template-filled broadcast posted with an unfilled placeholder token (2026-09-28)
 
-- **Source**: the Director's ROTATION line of 2026-09-28 00:37Z (another Practice repo), corrected by a follow-up
+- **Source**: the Director's ROTATION line of 2026-09-28 00:37Z, corrected by a follow-up
   event.
-- **Surface**: `comms send` (`collaboration-state`, both estates); `coordination-fold` step 10.
+- **Surface**: `comms send` (`collaboration-state`); `coordination-fold` step 10.
 - **Observed**: the ROTATION line left `{BASE9}` where the successor's base sha belonged in its
   second mention. The fold skill says "A broadcast filled from a template by substitution is
   re-read whole before posting, not only at its placeholders"; the send path has no
-  template-token check in either estate.
+  template-token check.
 - **Expected**: a substituted broadcast cannot post with a hole.
 - **Candidate cure**: the comms send path refuses a body still carrying an unfilled
   `{UPPER_CASE}` token and names it.
@@ -4052,26 +3998,24 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-248 — the landing slot is a posted line, so two holders can take it (2026-09-28)
 
-- **Source**: the Director's lesson (another Practice repo's stream, check-in 64) and a seat's friction line (Nova
-  turns Penumbra, OCE), both 2026-09-28.
+- **Source**: a seat's friction line (Nova turns Penumbra, OCE), 2026-09-28.
 - **Surface**: the slot turn of `pr-lifecycle` ("slot taken" to "slot released" on the
-  coordination stream), both estates; no landing-slot code in either estate's agent-tools
-  (`gate-slot` is the host gate limit).
-- **Observed**: two go-lines issued at once named no holder, so PRs 281 and 282 were both synced
-  (another Practice repo); after PR 291's release at 23:14:57Z, #293's take and 291's retake came 43 seconds apart,
-  both merges polling (OCE).
+  coordination stream); no landing-slot code in agent-tools (`gate-slot` is the host gate
+  limit).
+- **Observed**: after PR 291's release at 23:14:57Z, #293's take and 291's retake came 43 seconds
+  apart, both merges polling.
 - **Expected**: a second take is refused while the slot is held, naming the holder.
 - **Candidate cure**: a slot state the comms CLI computes from the stream's "slot taken" and "slot
   released" lines, or an atomic claim, refusing a second take or go-line while one is unreleased.
 - **Target surface**: agent-tools CLI (`collaboration-state`); `pr-lifecycle`.
-- **Status**: open; two instances, one day.
+- **Status**: open; one instance.
 - **Owner direction status**: standing
 
 ### F-249 — the Codex seat rules let `git commit -F m --no-verify` skip the hooks (2026-09-26)
 
 - **Source**: the Director's order of 2026-09-26 (event bce7a2ea); the merge-bot commit wrapper
   design report of 2026-09-26; the Director's first-hand refutation of a Codex P2 on 2026-09-27.
-- **Surface**: `.codex/rules/seat-landing.rules` (OCE; another Practice repo has no `.codex/rules`).
+- **Surface**: `.codex/rules/seat-landing.rules`.
 - **Observed**: a `prefix_rule` allows `["git", "commit"]`, and the forbidding rule matches
   `--amend`, `--no-verify` or `-n` only in the third position, so `git commit -F message.txt
   --no-verify` is allowed and skips every hook. The wrapper that would replace the allow,
@@ -4090,53 +4034,50 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-251 — the Bash guard's git entries match whitespace tokens, so a glued redirection hides a flag (2026-09-27)
 
 - **Source**: OCE's security-reviewed scanner cure in PR 261 (merged 2026-09-27); read against
-  both estates' live policy by security-expert on 2026-10-01.
+  the live policy by security-expert on 2026-10-01.
 - **Surface**: `.agent/hooks/policy.json` and `agent-tools/src/hook-policy` (`blocked-patterns.ts`,
-  `shell-words.ts`), both estates; OCE's scanner under `agent-tools/src/shell`.
-- **Observed**: neither estate's `policy.json` has a `match: argv` entry, so `git reset --hard`
+  `shell-words.ts`); OCE's scanner under `agent-tools/src/shell`.
+- **Observed**: `policy.json` has no `match: argv` entry, so `git reset --hard`
   and its siblings are matched by a whitespace tokeniser (`tokenizeCommand`), where
-  `--hard>/dev/null` is one token and passes. Another Practice repo's word scanner also keeps an unquoted `<` or `>`
-  inside the preceding word (its one-character operators are the pipe, the semicolon, the
-  ampersand, newline and the parentheses; unchanged since 2026-09-12). OCE cured its scanner in
+  `--hard>/dev/null` is one token and passes. OCE cured its scanner in
   PR 261, with a literal-last-character state after a security review, and its live guard does
-  not use that scanner either.
+  not use that scanner.
 - **Expected**: a flag glued to a redirection is matched as the flag.
-- **Candidate cure**: port PR 261's scanner to another Practice repo, then move the git entries to `match: argv` in
-  both estates (the same change as the nested-script entry), under a security-expert review.
-- **Target surface**: agent-tools hook policy; `policy.json`, both estates.
+- **Candidate cure**: move the git entries to `match: argv` (the same change as the
+  nested-script entry), under a security-expert review.
+- **Target surface**: agent-tools hook policy; `policy.json`.
 - **Status**: open; the gap is live by the code (read 2026-10-01). Hardening: the matcher's own
   doc calls it accident prevention.
 - **Owner direction status**: standing
 
-### F-252 — OCE's watcher lacks the `--poll-ms` bound and the fs-watch lint guard another Practice repo landed (2026-09-25)
+### F-252 — the watcher has no `--poll-ms` bound and no fs-watch lint guard (2026-09-25)
 
-- **Source**: PR 190's queued watcher follow-ups, offered as a joint set by the exchange seats on
-  2026-09-25 (events 09f9a852 and c17c34d7); read against both estates on 2026-10-01.
+- **Source**: PR 190's queued watcher follow-ups, 2026-09-25 (events 09f9a852 and c17c34d7);
+  read against the code on 2026-10-01.
 - **Surface**: `agent-tools/src/collaboration-state/cli-options.ts`; `agent-tools/eslint.config.ts`
   (OCE).
-- **Observed**: Another Practice repo bounds timer options at `MAX_TIMER_DELAY_MS = 2 ** 31 - 1` and restricts fs
-  watch imports in collaboration-state ("The collaboration-state runtime polls on a plain timer;
-  no fs watch."); OCE has neither, so a `--poll-ms` above 2^31-1, which Node clamps to 1 ms, spins
-  the loop, and a return of the fs-watch stall has no regression guard.
-- **Expected**: both estates carry the same watcher guards.
-- **Candidate cure**: port another Practice repo's bytes for both, with their tests; the wait-seam rename and the
-  remaining F-101 test from the same set follow as the exchange schedules them.
+- **Observed**: a `--poll-ms` above 2^31-1, which Node clamps to 1 ms, spins the loop, and a
+  return of the fs-watch stall has no regression guard.
+- **Expected**: the watcher's timer options are bounded and its runtime cannot import fs watch.
+- **Candidate cure**: bound timer options at `MAX_TIMER_DELAY_MS = 2 ** 31 - 1` and restrict fs
+  watch imports in collaboration-state by lint ("The collaboration-state runtime polls on a plain
+  timer; no fs watch."), with tests; the wait-seam rename and the remaining F-101 test from the
+  same set follow.
 - **Target surface**: agent-tools CLI and lint config (OCE).
 - **Status**: open.
 - **Owner direction status**: standing
 
 ### F-254 — test files set global fake timers against `no-global-state-in-tests` (2026-09-25)
 
-- **Source**: the exchange seats' joint set K4, 2026-09-25 (OCE events 20cc0c88 and 252fb4ce);
-  counted in both estates on 2026-10-01.
+- **Source**: OCE events 20cc0c88 and 252fb4ce, 2026-09-25; counted on 2026-10-01.
 - **Surface**: `agent-tools/tests/collaboration-state/comms-watch-errors.unit.test.ts` and
-  `comms-watch-loop-deadlines.unit.test.ts` (both estates); in OCE also four
-  `packages/libs/logger` tests and three `packages/sdks/oak-curriculum-sdk` tests.
-- **Observed**: these files call `vi.useFakeTimers` or `vi.setSystemTime` (2 in another Practice repo, 9 in OCE),
+  `comms-watch-loop-deadlines.unit.test.ts`; four `packages/libs/logger` tests and three
+  `packages/sdks/oak-curriculum-sdk` tests.
+- **Observed**: these nine files call `vi.useFakeTimers` or `vi.setSystemTime`,
   which `no-global-state-in-tests` and the testing strategy forbid; by the source's read no lint
   rule refuses either call.
 - **Expected**: time enters a test through an injected clock or scheduler.
-- **Candidate cure**: inject a clock in each file, each estate's change its own slice; then a
+- **Candidate cure**: inject a clock in each file; then a
   `no-restricted-properties` entry at error in the test preset.
 - **Target surface**: agent-tools tests; OCE's logger and SDK tests; the lint test preset.
 - **Status**: open.
@@ -4145,10 +4086,10 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-255 — the merge-bot push credential helper is unscoped and admits ambient git config (2026-09-25)
 
 - **Source**: Swallow holds Drift's PR 239 dispositions, 2026-09-25 (events 0b9d9046 and
-  0f5b343d, condition 7), deferred to a credential-narrowing follow-up; read against both estates
+  0f5b343d, condition 7), deferred to a credential-narrowing follow-up; read against the code
   on 2026-10-01.
-- **Surface**: `agent-tools/src/merge-bot/git-credential-chain.ts` (both estates);
-  `agent-tools/src/core/git-remote-url.ts` (both estates since pull request 279 in another Practice repo, 2026-10-01).
+- **Surface**: `agent-tools/src/merge-bot/git-credential-chain.ts`;
+  `agent-tools/src/core/git-remote-url.ts`.
 - **Observed**: the push clears `credential.helper` and sets its own with no `github.com` scope,
   so a `pushInsteadOf` can redirect the token; `http.*` config and `GIT_CONFIG_*` reach the push;
   and remote URLs with default ports are refused, failing closed (its unit test expects
@@ -4158,7 +4099,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   headers on the push argv, since `http.*` and `url.*.pushInsteadOf` also live in config files;
   drop `GIT_CONFIG_*`, `GIT_SSL_NO_VERIFY` and the proxy variables from the push environment;
   compare the host of `git remote get-url --push` with github.com before the token file is
-  staged; accept default ports. One change in both estates under a security-expert review.
+  staged; accept default ports. One change under a security-expert review.
 - **Target surface**: agent-tools CLI (`merge-bot`, `core`).
 - **Status**: open; a review finding, no incident. It needs write access to git config or the
   push environment on the host.
@@ -4169,7 +4110,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Source**: Copilot on OCE PR 257's synced head, 2026-09-26, pre-existing; dispositioned as a
   follow-up for the secret-scan lane and carried by Swallow holds Drift's lane, which then closed
   (events f007a5e7 and 4f858cd8).
-- **Surface**: `agent-tools/src/secret-scan/compute-push-scan-ranges.ts` (both estates).
+- **Surface**: `agent-tools/src/secret-scan/compute-push-scan-ranges.ts`.
 - **Observed**: the exclusion `--not --remotes=<name>` trusts a remote's tracking refs, so refs
   fetched before a `remote.<name>.url` rewrite can exclude commits the new destination did not
   receive, and those go unscanned. By the source's grep, only OCE's review-cost ledger row #257
@@ -4177,8 +4118,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Expected**: the scan excludes only commits the destination holds.
 - **Candidate cure**: take the exclusion from the destination's live ref advertisement
   (`git ls-remote` on the URL git passes the hook), excluding only advertised tips present
-  locally; a failed read prints the DEGRADED warning. Test first, the same bytes in both estates,
-  after another Practice repo takes OCE's URL scoping.
+  locally; a failed read prints the DEGRADED warning. Test first.
 - **Target surface**: agent-tools CLI (`secret-scan`).
 - **Status**: open; a review finding, no incident.
 - **Owner direction status**: standing
@@ -4186,9 +4126,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-258 — the corpus-analysis checkpoint reader resolves a relative path against the working directory (2026-09-29)
 
 - **Source**: Codex's P1 on PR 311, 2026-09-29, reported by Nova turns Penumbra, judged not a
-  regression and named as a follow-up (event c8e26024 in another Practice repo; item 5 of another Practice repo's exchange register J8
-  row).
-- **Surface**: `agent-tools/src/corpus-analysis/post-run/checkpoint-io.ts` (both estates).
+  regression and named as a follow-up.
+- **Surface**: `agent-tools/src/corpus-analysis/post-run/checkpoint-io.ts`.
 - **Observed**: the file documents "A RELATIVE flag path resolves against the invocation working
   directory", while core's `resolveReadPathWithinRepo` (`flag-path-resolve.ts`) anchors a
   relative path at the repo root, as the other agent-tools CLIs do.
@@ -4200,42 +4139,37 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-259 — tree-reading validators resolve their root through `CLAUDE_PROJECT_DIR`, scanning the primary from a worktree (2026-09-28)
 
-- **Source**: Copilot on PR 239 in another Practice repo, routed by Nova turns Penumbra (event e7afa526) and
-  acknowledged by the Director (event 488766da), 2026-09-28; the same seat's finding in OCE's
-  smoke runner that day.
-- **Surface**: `resolveRepoRoot` in `agent-tools/src/core/repo-root.ts` (both estates) and its
-  default callers.
+- **Source**: Nova turns Penumbra's finding in OCE's smoke runner, 2026-09-28.
+- **Surface**: `resolveRepoRoot` in `agent-tools/src/core/repo-root.ts` and its default callers.
 - **Observed**: `resolveRepoRoot` takes `CLAUDE_PROJECT_DIR` before walking up from the caller,
   so a tree-reading gate run in a linked worktree by a session opened in the primary scans the
   primary's tree and can report the wrong tree green. Each found site was cured locally with
-  `projectDir: undefined` (the smoke runner among them); 26 source files in another Practice repo and 46 in OCE still call
+  `projectDir: undefined` (the smoke runner among them); 46 source files in OCE still call
   `resolveRepoRoot(import.meta.url)` with the default (counted 2026-10-01). The route reached only
   an archived napkin.
 - **Expected**: a validator reads the tree it runs in.
 - **Candidate cure**: walk up from the caller's own file by default, with the harness leg an
   explicit option for hooks; proven by a smoke with a decoy `CLAUDE_PROJECT_DIR`.
 - **Target surface**: agent-tools CLI (`core`, validators).
-- **Status**: open; two instances, one day.
+- **Status**: open; one instance.
 - **Owner direction status**: standing
 
 ### F-261 — inline eslint rule-off comments pass unreported, and some workspaces compose no test shape (2026-09-25)
 
-- **Source**: a seat's review finding on PR 196 in another Practice repo (OCE event 0a513742) and the OCE exchange
-  seat's acknowledgement (event cc15b5bf), 2026-09-25; config-expert found the OCE half that day.
+- **Source**: a seat's review finding (OCE event 0a513742), acknowledged in event cc15b5bf,
+  2026-09-25; config-expert found the self-bootstrap configs' half that day.
 - **Surface**: the `no-eslint-disable` rule (`packages/core/oak-eslint/src/rules/`); the
   `oak-eslint` and workspace-config self-bootstrap configs.
 - **Observed**: the rule's pattern matches only `eslint-disable` directives, so an inline
-  `/* eslint <rule>: "off" */` comment switches a rule off unreported, and neither estate sets
-  `noInlineConfig`. Another Practice repo's site config composes no test-shape config, so no vitest skip, only or
-  todo rule reaches its tests (another Practice repo's plugin half was cured on 2026-09-25); by config-expert's
-  finding, OCE's self-bootstrap configs compose neither tier.
+  `/* eslint <rule>: "off" */` comment switches a rule off unreported, and no config sets
+  `noInlineConfig`. By config-expert's finding, OCE's self-bootstrap configs compose neither
+  test-shape tier, so no vitest skip, only or todo rule reaches their tests.
 - **Expected**: a rule is turned off only where a reviewed config says so, and every workspace's
   tests meet the test-shape rules.
 - **Candidate cure**: the rule also reports `eslint` configuration comments, or the configs set
-  `linterOptions.noInlineConfig`; compose the test shape in another Practice repo's site config and in OCE's
-  self-bootstrap configs.
-- **Target surface**: lint configs and the `no-eslint-disable` rule, both estates.
-- **Status**: open; one review finding per estate.
+  `linterOptions.noInlineConfig`; compose the test shape in OCE's self-bootstrap configs.
+- **Target surface**: lint configs and the `no-eslint-disable` rule.
+- **Status**: open; one review finding.
 - **Owner direction status**: standing
 
 ### F-262 — the Bash guard's default-mode git entries do not read a quoted `bash -c` script (2026-09-27)
@@ -4243,9 +4177,9 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Source**: Nova turns Penumbra, OCE event 160ab4ab, 2026-09-27, recorded outside PR 261's
   scope.
 - **Surface**: `agent-tools/src/hook-policy` (`argv-nested.ts`, `argument-matcher.ts`);
-  `.agent/hooks/policy.json` (both estates).
+  `.agent/hooks/policy.json`.
 - **Observed**: the argv mode re-reads an interpreter's script (`argument-matcher.ts`), but no
-  entry in either policy uses it. The git entries ("git push --force" and its siblings) carry no
+  policy entry uses it. The git entries ("git push --force" and its siblings) carry no
   mode, match by token subsequence over whitespace tokens, and miss `bash -c 'git push --force'`,
   where the quotes stay on the tokens (read in the code 2026-10-01).
 - **Expected**: a git shape inside a nested script is refused as it is at top level.
@@ -4260,7 +4194,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: Swallow holds Drift, 2026-09-25 (OCE event 6fbf1cc5), named as later test debt
   outside PR 239.
-- **Surface**: `agent-tools/src/merge-bot/push-args.unit.test.ts` (both estates).
+- **Surface**: `agent-tools/src/merge-bot/push-args.unit.test.ts`.
 - **Observed**: the test runs git on purpose as the oracle for ref legality ("real `git
   check-ref-format` runs here, unfaked"), so a unit test does IO.
 - **Expected**: unit tests do no IO; the oracle cases live in an integration test.
@@ -4270,16 +4204,15 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open; known test debt.
 - **Owner direction status**: standing
 
-### F-265 — OCE's agent-tools lint runs without `--max-warnings 0`, so warnings ship (2026-09-28)
+### F-265 — the agent-tools lint runs without `--max-warnings 0`, so warnings ship (2026-09-28)
 
 - **Source**: a triage by Nova turns Penumbra, 2026-09-28 (event 0f809cae), graduating the flag
   into the recovery lane.
-- **Surface**: the `lint` script in `agent-tools/package.json` (OCE `eslint .`; another Practice repo
-  `eslint --max-warnings 0 .`).
+- **Surface**: the `lint` script in `agent-tools/package.json` (`eslint .`).
 - **Observed**: with the flag, lint fails on the `no-real-io-in-tests` warnings in five
   integration test files (six counted by the seat, seven outside the allowlist in a later gate
   log), so the flag waits on their cure; by the source's grep no plan file names that lane.
-- **Expected**: a warning fails the lint, as `no-warning-toleration` asks and another Practice repo's script does.
+- **Expected**: a warning fails the lint, as `no-warning-toleration` asks.
 - **Candidate cure**: cure the warnings and add the flag in one PR.
 - **Target surface**: `agent-tools/package.json`; the five test files.
 - **Status**: open.
@@ -4287,8 +4220,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-266 — the merge door fails fast when its first poll reads `mergeable=UNKNOWN` (2026-09-24)
 
-- **Source**: Siren herds Rudder, 2026-09-24 (events 539272ad and 05528fd1 in another Practice repo); two instances.
-- **Surface**: `retryLabel` in `agent-tools/src/merge-bot/merge-cli.ts` (both estates).
+- **Source**: a seat's events of 2026-09-24 (539272ad and 05528fd1); two instances.
+- **Surface**: `retryLabel` in `agent-tools/src/merge-bot/merge-cli.ts`.
 - **Observed**: right after main moved, the first merge call for PR 180 and for a later PR exited
   1 with "mergeability not yet computed (mergeable=UNKNOWN)", and the re-run merged; the first
   refusal was also lost behind a tail filter. `retryLabel` retries a `ReadingUnavailableError`
@@ -4303,10 +4236,10 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-267 — the harness's auto-mode classifier refuses the persistent comms watcher (2026-09-29)
 
-- **Source**: a seat's comms events e2324698 (2026-09-29) and 30d92cfd (2026-09-30), another Practice repo; two
+- **Source**: a seat's comms events e2324698 (2026-09-29) and 30d92cfd (2026-09-30); two
   instances.
 - **Surface**: the all-channels watcher launch under Claude Code's auto-mode permission check;
-  `.claude/settings.json`, which names no allow rule for the watcher in either estate.
+  `.claude/settings.json`, which names no allow rule for the watcher.
 - **Observed**: the classifier denied the watcher; the seat read the stream by hand at its
   boundaries, the F-95 gate then refused `claims open`, and the lane ran claimless on broadcasts.
 - **Expected**: the watcher arms in auto mode.
@@ -4320,7 +4253,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: a seat's disclosure, 2026-09-25 (OCE event ed4cd678); one instance.
 - **Surface**: the sub-agent templates' tool sets (`.agent/sub-agents/templates/
-  assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch in both estates).
+assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Observed**: an assumptions-expert review dispatched under a read-only brief ran
   `codex features list` on three releases and one logged-out `codex exec` that sent one
   unauthenticated request to the vendor (401, no model turn); the seat judged it within the
@@ -4333,34 +4266,31 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open, an observation (one instance).
 - **Owner direction status**: standing
 
-### F-269 — OCE's transaction lock is not reclaimed when its holder died before writing `owner.json` (2026-09-24)
+### F-269 — the transaction lock is not reclaimed when its holder died before writing `owner.json` (2026-09-24)
 
-- **Source**: the exchange seat's finding, 2026-09-24 (event 25512039; batch three's second
-  concept, event 309ae8fa); read against both estates on 2026-10-01.
+- **Source**: a seat's finding, 2026-09-24 (event 25512039; batch three's second concept, event
+  309ae8fa); read against the code on 2026-10-01.
 - **Surface**: `removeStaleLock` in `agent-tools/src/collaboration-state/transaction-lock.ts`
   (OCE).
 - **Observed**: `removeStaleLock` returns when the owner metadata is unreadable, so a lock whose
-  holder died before writing it is not reclaimed at any age. Another Practice repo's copy reads the lock directory's
-  modified time and passes it to `isStaleLock`, reclaiming an ownerless lock by age (the work of
-  another Practice repo's `commit-as-the-full-local-gate` plan).
-- **Expected**: an ownerless lock is reclaimed by age in both estates.
-- **Candidate cure**: take another Practice repo's bytes with their tests.
+  holder died before writing it is not reclaimed at any age.
+- **Expected**: an ownerless lock is reclaimed by age.
+- **Candidate cure**: read the lock directory's modified time and pass it to `isStaleLock`, so an
+  ownerless lock is reclaimed by age, test first.
 - **Target surface**: agent-tools CLI (`collaboration-state`, OCE).
 - **Status**: open.
 - **Owner direction status**: standing
 
 ### F-270 — the PreCompact log writer retightens a pre-existing file and then appends (2026-09-25)
 
-- **Source**: the exchange seats' agreed joint cure, 2026-09-25 (events 2a33cf89, 26fc7185 and
-  4aac9303), recorded only as a continuity line.
-- **Surface**: OCE `agent-tools/src/core/owner-only-append.ts` (step 6, `fchmod`); another Practice repo
-  `agent-tools/src/bin/claude-pre-compact-observe-hook.ts` (`fchmodSync`, then `appendFileSync`).
-- **Observed**: both writers set a pre-existing log to 0o600 and then write, so a descriptor
+- **Source**: an agreed cure, 2026-09-25 (events 2a33cf89, 26fc7185 and 4aac9303), recorded
+  only as a continuity line.
+- **Surface**: `agent-tools/src/core/owner-only-append.ts` (step 6, `fchmod`).
+- **Observed**: the writer sets a pre-existing log to 0o600 and then writes, so a descriptor
   another account opened while the mode admitted it still reads the later bytes.
 - **Expected**: "before any byte is written, refuse or replace a pre-existing file whose mode
-  admits another account" (the joint cure's words).
-- **Candidate cure**: one writer. Another Practice repo takes OCE's `core/owner-only-append.ts` and its hook calls
-  it (another Practice repo's writer has no no-follow flag and no owner, link-count or same-file check); the mode
+  admits another account" (the agreed cure's words).
+- **Candidate cure**: the PreCompact hook writes through `core/owner-only-append.ts`; the mode
   refusal lands at the `fstat` step, refusing when `mode & 0o077` is non-zero, before `fchmod`.
   Refuse; do not replace.
 - **Target surface**: agent-tools CLI (`core`, the PreCompact hook).
@@ -4371,8 +4301,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: a seat's routing, 2026-09-04 (events 1a25c9fd and a77022b4), carried in the
   2026-09-25 comms decision table.
-- **Surface**: `agent-tools/src/ci/ci-schema-drift-check.ts` (OCE; another Practice repo has no
-  `agent-tools/src/ci`).
+- **Surface**: `agent-tools/src/ci/ci-schema-drift-check.ts`.
 - **Observed**: the module calls `await main()` at top level (line 156), so no test reaches its
   decisions, and reads the live schema with `response.json()` and no byte bound (line 109).
 - **Expected**: the runner's decisions are testable through injected ports, and the fetch is
@@ -4387,37 +4316,36 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: a security read of 2026-09-20 (event 9000d6ce), hardening items 2 to 4, carried in
   the 2026-09-25 comms decision table.
-- **Surface**: `EXPECT_GRAMMAR` in `agent-tools/src/merge-bot/merge-args.ts` (both estates);
+- **Surface**: `EXPECT_GRAMMAR` in `agent-tools/src/merge-bot/merge-args.ts`;
   pr-watch's login reading.
 - **Observed**: the grammar accepts `unknown`, the login pr-watch gives a deleted account's
-  comment (`harvest-fields.ts` in another Practice repo, `state-fields.ts` in OCE), so an operator who
+  comment (`state-fields.ts`), so an operator who
   declared it would count such a comment; the same read named a `[bot]` suffix trap, Unicode
   format characters passing the sanitiser, and a code-unit slice; those three were not re-read on
-  2026-10-01, and another Practice repo's `pr-watch/printable.ts` drops format characters today.
+  2026-10-01.
 - **Expected**: no expected-reviewer declaration can match a sentinel login.
 - **Candidate cure**: carry a deleted author as a value the login grammar cannot match (null or
   a tagged variant), so no denylist is needed; the grammar refusing `unknown` is then defence in
-  depth. One lane, both estates.
+  depth. One lane.
 - **Target surface**: agent-tools CLI (`merge-bot`, `pr-watch`).
 - **Status**: open; a security read, no incident.
 - **Owner direction status**: standing
 
 ### F-273 — a Copilot finding in the review body under "Findings: None" is invisible to a wait that counts threads (2026-10-01)
 
-- **Source**: Crucible binds Slag (OCE pull request 322, two rounds) and Hazel tracks Trunk
-  (pull request 281 in another Practice repo, rounds two and three), first-hand, 2026-10-01.
+- **Source**: Crucible binds Slag (OCE pull request 322, two rounds), first-hand, 2026-10-01.
 - **Surface**: Copilot's review overview comment; `pr-watch` and the seats' wait scripts; the
   merge door's grounds line.
 - **Observed**: the overview prints "Findings: None" and lists items under "Previously missed"
   or in its summary sentence, with no review thread. A wait that counts unresolved threads
   reports a clean round. The door prints "tally body findings (SKILL item 2) before reading
-  this round as zero-finding" and OCE's door does not read the body itself; another Practice repo's reads the tip-bound body for its headline verdict and suppressed count and holds on those (`suppressed-hold.ts`), and reads no "Previously missed" item.
+  this round as zero-finding" and the door does not read the body itself.
 - **Expected**: a round's body items are counted with its threads.
 - **Candidate cure**: `pr-watch` reads the tip-bound review body for "Previously missed" and
   file-and-line items and reports their count beside the thread count; the door refuses a
   zero-finding reading while that count is above zero and no signed disposition names them.
 - **Target surface**: agent-tools CLI (`pr-watch`, `merge-bot`).
-- **Status**: open; four rounds on two pull requests, two seats.
+- **Status**: open; two rounds on one pull request.
 - **Owner direction status**: standing
 
 ### F-274 — nothing flags a gendered pronoun for an agent at the moment it is written (2026-09-29)
@@ -4425,7 +4353,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Source**: the owner's word of 2026-09-29, at the end of a compaction order, recorded in OCE's
   estate-coordination thread and a handoff record: "STOP assigning gender to agents, I am sick
   of having to say that".
-- **Surface**: `agents-default-no-gender` (both estates); the comms CLI, thread records, handoff
+- **Surface**: `agents-default-no-gender`; the comms CLI, thread records, handoff
   records and commit messages.
 - **Observed**: the rule was loaded and the owner still had to say it again; nothing reads the
   text a seat writes about another seat.
@@ -4443,8 +4371,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   are not going to do anything because you are blocked on me without raising a user card". At
   the end of a compaction order, 2026-09-17: "And when I say cards, I mean use the user question
   UI".
-- **Surface**: `present-verdicts-not-menus` and `route-blocks-and-questions-to-director` (both
-  estates), which name the question tool; the harness's turn end.
+- **Surface**: `present-verdicts-not-menus` and `route-blocks-and-questions-to-director`,
+  which name the question tool; the harness's turn end.
 - **Observed**: both rules say a question reaches the owner as a card, never as prose, and
   questions still end turns as prose. On 2026-10-01 the consolidation seat held fourteen
   questions in report text with the owner away, because a card holds the turn until answered
@@ -4461,13 +4389,12 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-276 — a pull request can be readied, and a test change committed, with no expert verdict on record (2026-09-29)
 
-- **Source**: the owner's words of 2026-09-29 and 2026-09-30, recorded in another Practice repo's thread and
-  handoff records: "use the testing expert and code expert subagent reviewers, you have clearly
+- **Source**: the owner's words of 2026-09-29 and 2026-09-30: "use the testing expert and code expert subagent reviewers, you have clearly
   been decreasing the quality of the repo, breaking rules, creating rework and wasting time";
   "nothing about that test information was new, it is ALL written down in directives, in rules,
   in the test expert, so WHY were bad, wasteful tests written?"; and, of a test that pinned a
   setting, "And we never test for configuration."
-- **Surface**: `invoke-code-experts`, `testing-strategy` and `test-immediate-fails` (both estates) and another Practice repo's `invoke-test-expert` (OCE has no such rule); the ready-for-review step of `pr-lifecycle`; the commit
+- **Surface**: `invoke-code-experts`, `testing-strategy` and `test-immediate-fails`; the ready-for-review step of `pr-lifecycle`; the commit
   path.
 - **Observed**: every rule the tests broke was loaded. Tests of configuration and of call
   sequences were written and committed with no reviewer run, three times in two days in one
@@ -4484,19 +4411,17 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   rule.
 - **Owner direction status**: standing
 
-### F-277 — OCE's merge door does not hold on Copilot's suppressed findings (2026-09-14)
+### F-277 — the merge door does not hold on Copilot's suppressed findings (2026-09-14)
 
 - **Source**: the owner's standing word, recorded in OCE's continuity records: "ALWAYS fetch and
-  analyse the suppressed Copilot comments along with the normal comments"; another Practice repo's hold landed
-  from the owner's card of 2026-09-14.
-- **Surface**: `pr-watch` and `merge-bot` (OCE); `pr-lifecycle`'s Copilot review policy.
-- **Observed**: Another Practice repo's door holds a round as SUPPRESSED-FINDINGS-OPEN until each suppressed
-  finding carries a signed disposition. OCE's `pr-lifecycle` still says its door "does NOT yet
-  consume the tally or disposition state" (read 2026-10-01), so in OCE the harvest depends on
-  the skill passage being read.
-- **Expected**: a tip-bound review body's suppressed count holds the merge in both estates.
-- **Candidate cure**: port another Practice repo's hold (`suppressed-hold.ts`, the pr-watch state and its
-  tests) and the skill sentence to OCE.
+  analyse the suppressed Copilot comments along with the normal comments".
+- **Surface**: `pr-watch` and `merge-bot`; `pr-lifecycle`'s Copilot review policy.
+- **Observed**: `pr-lifecycle` says the door "does NOT yet consume the tally or disposition state"
+  (read 2026-10-01), so the harvest depends on the skill passage being read.
+- **Expected**: a tip-bound review body's suppressed count holds the merge.
+- **Candidate cure**: a hold that keeps a round SUPPRESSED-FINDINGS-OPEN until each suppressed
+  finding carries a signed disposition, in the pr-watch state with its tests, and the skill
+  sentence.
 - **Target surface**: agent-tools CLI (`pr-watch`, `merge-bot`, OCE).
 - **Status**: closed 2026-11-20, not built. Between 2026-10-01 and 2026-11-19 the lifecycle
   skill and `.agent/reference/merge-bot.md` came to describe the hold as present here; no such
@@ -4509,7 +4434,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: the owner's correction of 2026-09-29 to a Director, recorded in OCE's
   estate-coordination thread: "I said acknowledge and stop, not do a bunch of jobs then commit".
-- **Surface**: `owner-signal-interpretation` §Stop Words Are Freezes (both estates); the Bash
+- **Surface**: `owner-signal-interpretation` §Stop Words Are Freezes; the Bash
   guard.
 - **Observed**: the freeze reading was homed and the seat still ran jobs and committed after an
   acknowledge-and-stop word.
@@ -4525,8 +4450,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 - **Source**: the owner's word at two boundaries on 2026-09-25, recorded in OCE's handoff
   records: "Identify assumptions and highlight them".
-- **Surface**: `session-handoff` (the record step) and the handoff record's shape, both estates;
-  PDR-063.
+- **Surface**: `session-handoff` (the record step) and the handoff record's shape; PDR-063.
 - **Observed**: the ledger was written at those boundaries because the owner asked for it by
   name; the PDR clause is not in front of the seat when the record is written.
 - **Expected**: the record's shape carries the ledger.
@@ -4535,22 +4459,22 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Target surface**: `session-handoff`; agent-tools CLI (`collaboration-state`).
 - **Status**: open.
 - **Owner direction status**: standing
-- **Instance, read 2026-10-01**: neither estate holds a `handoff-record.schema.json` or a worked
+- **Instance, read 2026-10-01**: OCE holds no `handoff-record.schema.json` and no worked
   example: the second tranche of the handoff-record decision (OCE's ADR-182), which was to land
   them, never landed, so PDR-063's four sections are the only statement of the record's shape and no
   check reads a record against it.
 
-### F-280 — OCE's agent-tools smoke suites spawn processes and worktrees on every pre-push (2026-10-01)
+### F-280 — the agent-tools smoke suites spawn processes and worktrees on every pre-push (2026-10-01)
 
-- **Source**: the owner's word of 2026-10-01 on the agent-tools smoke suites (the runner runs 31 `*.smoke.ts` files in OCE and 39 in another Practice repo, read 2026-10-01; the record gave 40 and 53, the directories' file counts), recorded in OCE's continuity record: "is not acceptable, make a note that we need to
+- **Source**: the owner's word of 2026-10-01 on the agent-tools smoke suites (the runner runs 31 `*.smoke.ts` files, read 2026-10-01; the record gave 40, the directory's file count), recorded in OCE's continuity record: "is not acceptable, make a note that we need to
   move those into real tests with no IO and with DI".
-- **Surface**: `agent-tools/smoke-tests/` and the pre-push hook (OCE). Another Practice repo's no-IO test boundary plan does not yet name the conversion: its step 3 takes `smoke-tests/` out of the rule's scope by location.
+- **Surface**: `agent-tools/smoke-tests/` and the pre-push hook.
 - **Observed**: each push runs the suites, which create worktrees and child processes; OCE has
   no plan node that owns their conversion.
 - **Expected**: each smoke is a no-IO test over injected fakes, or moves to validation.
-- **Candidate cure**: convert suite by suite, test first, the same shape as another Practice repo's plan step;
-  the owner assigned the code lanes to the implementer seat on 2026-10-01.
-- **Target surface**: agent-tools tests (OCE).
+- **Candidate cure**: convert suite by suite, test first; the owner assigned the code lanes to
+  the implementer seat on 2026-10-01.
+- **Target surface**: agent-tools tests.
 - **Status**: open.
 - **Owner direction status**: standing
 
@@ -4574,7 +4498,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-282 — the context meter's first read after a compaction describes the compaction call (2026-10-02)
 
 - **Source**: this session's own readings on 2026-10-02 (63.9 % then 28.9 %; 0 % then 17 %), and
-  `agent-tools/src/session-metadata/usage.ts`, read the same day in both estates.
+  `agent-tools/src/session-metadata/usage.ts`, read the same day.
 - **Surface**: `agent-tools session-metadata`.
 - **Observed**: `parseLatestUsage` returns the input and cache tokens of the latest transcript
   line that carries a usage object. A read made inside a turn therefore reports the previous
@@ -4587,7 +4511,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   boundary and zero-sum usage lines, and print "no reading since the compaction" with a
   distinct exit until an assistant turn has been recorded after it. Until then the seat reads
   the meter twice, a few calls apart (PDR-052 directive floor).
-- **Target surface**: agent-tools session-metadata (both estates).
+- **Target surface**: agent-tools session-metadata.
 - **Status**: open.
 - **Owner direction status**: unsolicited
 
@@ -4650,9 +4574,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-286 — the commit-queue guard serialises one estate-wide queue and refuses scoped index/head labels that the commit skill still describes (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `agent-tools/src/commit-queue/core.ts`, `guard.ts`; the commit skill
   (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`).
 - **Observed**: `getFreshEntriesAhead` (core.ts lines 38–56) returns every fresh active entry ahead
@@ -4670,9 +4593,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-287 — `agent spawn` builds before it opens the draft pull request, and a failed build leaves the worktree unbuilt with no pull request (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `agent-tools/src/spawn/cli.ts`, `build.ts`, `create.ts`.
 - **Observed**: `prepareWorktree` runs the build (cli.ts lines 114–129) and returns on error before
   `openPr`; the `@remarks` at 103–107 say so. Neither `build.ts` nor `cli.ts` removes the worktree
@@ -4688,9 +4610,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-288 — `baseBranchOf` strips the first path segment of a base branch name, right for `origin/<branch>` and wrong for a base with no remote prefix (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `agent-tools/src/spawn/open-pr.ts` lines 32–34 (`base.replace(/^[^/]+\//u, '')`).
 - **Observed**: `origin/release/1.0` becomes `release/1.0`; `release/1.0` becomes `1.0`.
 - **Expected**: a base given without a remote is used as given.
@@ -4701,13 +4622,11 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-289 — the 250-line `max-lines` error leaves a file at 249 lines one line of headroom, and nothing reports near-cap files (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
-- **Surface**: the ESLint recommended configuration's `max-lines: ['error', 250]` (another Practice repo
-  `tooling/eslint/src/configs/recommended.ts`; OCE `packages/core/oak-eslint/src/configs/recommended.ts`);
-  `agent-tools/src`.
-- **Observed**: files at 249 lines in both estates (`pr-watch/index.ts`, `merge-bot/push-cli.ts`,
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
+- **Surface**: the ESLint recommended configuration's `max-lines: ['error', 250]`
+  (`packages/core/oak-eslint/src/configs/recommended.ts`); `agent-tools/src`.
+- **Observed**: files at 249 lines (`pr-watch/index.ts`, `merge-bot/push-cli.ts`,
   `collaboration-state/cli-comms-watch.ts`, and others); the next one-line edit pays an extraction.
 - **Expected**: a near-cap file is known before the edit that trips the cap.
 - **Candidate cure**: a warn tier at about 230 beside the error at 250, or a repo-check that lists
@@ -4718,9 +4637,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-290 — `ClaimArea.kind` is a closed five-value union in the collaboration-state types, parser and schema, and a plain string where the commit queue reads the same claims (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `agent-tools/src/collaboration-state/types.ts` line 30, `state-parsers.ts` 204–215,
   `cli-claim-areas.ts` 33–38, `schemas/active-claims.schema.json` 301–303;
   `agent-tools/src/commit-queue/types.ts` 40–43.
@@ -4736,9 +4654,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-291 — `worktree-hygiene` §8 says `comms watch` needs `--comms-dir` passed explicitly from a worktree; the CLI defaults it and refuses it alone (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `.agent/rules/worktree-hygiene.md` §8; `agent-tools/src/collaboration-state/comms-watch-paths.ts`
   lines 69–84, `cli-spec-help.ts` 104–105.
 - **Observed**: the rule's sentence is true for `comms list` and `comms inbox`
@@ -4752,9 +4669,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-292 — `comms watch` and the claims commands take `--platform` and `--model` as free text, and nothing compares the watcher's tuple with the registry row's (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `cli-identity.ts` lines 12–26, `cli-self-identity.ts` 73–87, `identity.ts` 77–107,
   `active-agent-routing.ts` 53–62, `watcher-presence.ts` 86–92, all under
   `agent-tools/src/collaboration-state/`.
@@ -4772,9 +4688,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-293 — no authoring-time check requires the agent attribution trailer or the bot signature on a commit or a GitHub write (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `commitlint.config.mjs`, `.husky/commit-msg`, `.agent/hooks/policy.json`; the rule
   `identify-as-agent-under-shared-credentials` §Enforcement.
 - **Observed**: commitlint extends the conventional configuration only; the commit-msg hook runs the
@@ -4789,9 +4704,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 
 ### F-294 — `verify-vendor-call-shapes-at-plan-author-time` fires on a plan body and names the plan author; a brief authored outside a plan is not covered (2026-10-02)
 
-- **Source**: a claim set aside at the records reading of 2026-10-02 (the two-estate thread
-  record's write-list entry), code-checked in both estates the same day; every line named
-  below was read.
+- **Source**: a claim set aside at the records reading of 2026-10-02 (the thread record's
+  write-list entry), code-checked the same day; every line named below was read.
 - **Surface**: `.agent/rules/verify-vendor-call-shapes-at-plan-author-time.md` lines 8–10.
 - **Observed**: the fire condition reads "When a plan body pins the call shape of an external
   dependency … the plan author MUST verify"; the file has no clause for a brief, a dispatch packet
@@ -4810,26 +4724,24 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   branch of 2026-10-02 (refused once; landed on the rerun as SHA:8e2b84150).
 - **Surface**: `agent-tools/src/validators/markdown-links/validate-markdown-links.ts`, run by the
   pre-commit repo-validator chain.
-- **Observed**: the validator scanned 4,708 files, among them two scratch copies of the exchange
-  plan under the gitignored `comms-analysis-*/session-*/` directory (`.agent/state/collaboration/
-  .gitignore`, the `comms-analysis-*/` line), whose relative link resolves from the plan's own
+- **Observed**: the validator scanned 4,708 files, among them two scratch copies of a plan
+  under the gitignored `comms-analysis-*/session-*/` directory (`.agent/state/collaboration/
+.gitignore`, the `comms-analysis-*/` line), whose relative link resolves from the plan's own
   directory and not from the copy's; it refused the commit as BLOCKING on two broken links in files
   no commit carries. Cost: one commit-queue window abandoned and its claim closed, the copies
-  removed by hand in both estates and the scratchpad, one gate rerun.
+  removed by hand, one gate rerun.
 - **Expected**: a pre-commit validator reads the tracked universe (`git ls-files`), never the
   working tree's ignored directories; a file no commit can carry cannot refuse a commit.
-- **Candidate cure**: compute the validator's universe from `git ls-files` (another Practice repo's markdownlint
-  configuration states the discipline: the universe is the tracked tree, computed from `git
-  ls-files`, and the configuration declares only ownership), or honour `.gitignore` in the walk;
-  another Practice repo's copy of the validator is read for the same walk before the cure is scoped.
+- **Candidate cure**: compute the validator's universe from `git ls-files` (the universe is the
+  tracked tree, and the configuration declares only ownership), or honour `.gitignore` in the
+  walk.
 - **Target surface**: the validator (code).
 - **Status**: open; a code lane.
 
 ### F-296 — `session-metadata` derives the transcript directory from the working directory's project path, so a linked worktree reads nothing (2026-10-14)
 
 - **Source**: the consolidation seat's notebook blocks of 2026-10-14 (on lane
-  `docs/consolidation-3` in a linked worktree, working this estate non-resident), the same day in
-  both estates.
+  `docs/consolidation-3` in a linked worktree).
 - **Surface**: `agent-tools session-metadata` (the project-directory derivation in its usage
   reader).
 - **Observed**: from a lane worktree the command looked under a worktree-named project directory
@@ -4839,7 +4751,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   linked worktree included.
 - **Candidate cure**: a `--project-dir` option, defaulting to the primary checkout's project
   directory when the working directory is a linked worktree (`git rev-parse --git-common-dir`).
-- **Target surface**: agent-tools session-metadata (both estates).
+- **Target surface**: agent-tools session-metadata.
 - **Status**: open; the gotchas reference carries the workaround.
 - **Owner direction status**: unsolicited (a seat's tool friction).
 
@@ -4858,7 +4770,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   `pre_commit` with the staged fingerprint verified, or a commit SHA is supplied and
   `git cat-file -e` finds it; a refused guard moves its intent to `abandoned` itself (the F-172
   shape), so the seat's chain has nothing left to complete.
-- **Target surface**: agent-tools commit-queue (both estates).
+- **Target surface**: agent-tools commit-queue.
 - **Status**: open.
 - **Owner direction status**: unsolicited (a seat's tool friction).
 

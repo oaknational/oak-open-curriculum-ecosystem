@@ -11,15 +11,14 @@ search misses — the protocol must be discoverable under every name it is calle
 
 A low-latency, low-ceremony peer dialogue channel for live multi-agent
 sessions: a shared append-only markdown file that each participant tails.
-ARC is standing Practice infrastructure (owner word, 2026-08-03: it is used
-all the time and is no longer evaluation-gated). ARC complements the
+ARC is standing Practice infrastructure (owner word, 2026-08-03: it is used all the time). ARC complements the
 canonical comms-event stream; it never replaces it. This document is the
 tracked home for the protocol, its conventions, its operating constraints,
 and its standing maintenance clauses. The closed evaluation evidence that
 earned the graduation — six observed arcs, measured benefits, and the
 worked-instance histories behind the constraints below — is conserved in
 the dated record
-of 2026-08-03 in OCE, which did not travel with the transplant.
+of 2026-08-03 in OCE.
 
 ## Protocol
 

@@ -212,8 +212,8 @@ judgement. Not an owner catch, so it enters the classification marked as such.
 
 ### `why-a-ruling-took-three-owner-words-and-did-not-land-2026-09-25.md` (whole)
 
-Arc: one owner ruling on doctrine, landed by another Practice repo in an hour, needed three owner
-words here over twenty-three hours and was still unlanded. A seat rested "101 heartbeats 'at
+Arc: one owner ruling on doctrine needed three owner words over twenty-three hours and was still
+unlanded. A seat rested "101 heartbeats 'at
 rest'" for six hours with work owed.
 
 Its mechanism: "An owner ruling on doctrine that is recorded outside the queue waits for the

@@ -3,8 +3,7 @@
 How claude.ai cloud sessions (web, mobile, routines, `claude --cloud`) are
 provisioned for Practice repos, and how to change that safely. The
 environment is shared by every Practice repo; a session may carry one or
-several repos (owner word 2026-08-24, superseding the 2026-08-23
-one-repo ruling), and the environment never knows which in advance —
+several repos (owner word 2026-08-24), and the environment never knows which in advance —
 discovery provisions every Practice repo present. When a document
 references a file in another repo, use a GitHub URL, never a local
 path (owner word 2026-08-24).
@@ -104,8 +103,7 @@ Empty. A setup-time preflight paste on 2026-08-24 ran 12/12 from a true
 fresh builder, positively confirming every previously registered host —
 `nodejs.org`, `registry.npmjs.org`, `keyserver.ubuntu.com`, and the
 gitleaks release-asset redirect target (measured as
-`release-assets.githubusercontent.com`, not `objects.githubusercontent.com`
-as once assumed; the preflight's failure branch now prints the last
+`release-assets.githubusercontent.com`; the preflight's failure branch prints the last
 attempted URL so a future redirect-host change names itself on the card).
 Re-add an entry only when a setup-time card implicates a host.
 

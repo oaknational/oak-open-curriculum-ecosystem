@@ -1472,14 +1472,14 @@
      "cost_signals": "not stated"
     },
     {
-     "name": "Cross-Practice-estate exchange (oak \u2194 another Practice repo), Wolf rides Vigil",
+     "name": "Cross-Practice-estate exchange, Wolf rides Vigil",
      "date": "2026-07-05",
      "shape": "other",
      "scale": "2 estates, 1 session each side",
      "model_tiers": "Fable\u2192Opus mid-session downgrade, kept both names",
      "task_class": "first cross-repo Practice-estate join: exchange teaching material, reconcile doctrine",
      "status": "run",
-     "what_worked": "Identity join-key (session prefix, not model/name) held once corrected; adversarial self-scan before handoff caught an overstated gap before it shipped; both estates' write-governance guards fired correctly on the same travelling artefact; two estates independently converged on the same tiered-conformance protocol architecture from opposite sides.",
+     "what_worked": "Identity join-key (session prefix, not model/name) held once corrected; adversarial self-scan before handoff caught an overstated gap before it shipped; both estates' write-governance guards fired correctly on the same travelling artefact.",
      "what_failed": "First hypothesis (name derives from model) was wrong and recorded as fact before falsification; a teaching-bundle draft put a commit SHA (pointer) into a concept-payload box file, blocked by the moving-targets guard; an unsupervised Monitor watcher on the foreign stream risked orphaning.",
      "lessons": "Cross-estate identity: prefix is the join key, not name. Exchange layering: box file = concept payload (pin-free), comms event = time-bound pointer layer. Read the host estate's write-governance before the first guest write. Flag hypotheses in shared material and falsify cheaply at the next event.",
      "evidence": [
@@ -1491,7 +1491,7 @@
       {
        "file": ".agent/memory/active/archive/napkin-2026-07-06-zenith-dedicated-consolidation.md",
        "lines": "849-853",
-       "quote": "MAR's return bundle independently proposed the protocol ride the plasmid as a Core PDR family with tiered conformance \u2014 CONVERGENT with oak's own design"
+       "quote": "the return bundle independently proposed the protocol ride the plasmid as a Core PDR family with tiered conformance \u2014 CONVERGENT with oak's own design"
       },
       {
        "file": ".agent/memory/active/archive/napkin-2026-07-06-zenith-dedicated-consolidation.md",
@@ -1718,7 +1718,7 @@
      "status": "run",
      "what_worked": "17+5 real findings including two S1-blockers and a security class the builders missed; 'every layer paid'.",
      "what_failed": "not stated",
-     "lessons": "Adversarial review of freshly-built detector tooling is not optional overhead; matches another Practice repo's measured result.",
+     "lessons": "Adversarial review of freshly-built detector tooling is not optional overhead.",
      "evidence": [
       {
        "file": ".agent/memory/active/archive/napkin-2026-07-08-corsair-dedicated-consolidation.md",
@@ -1766,14 +1766,14 @@
      "model_tiers": "not stated",
      "task_class": "shared-host resource contention across two invisible-to-each-other estates' streams",
      "status": "run",
-     "what_worked": "Exchange seat (Kiln) relayed one-heavy-chain-at-a-time sequencing between the two estates' streams, holding while 1-min load >12 at start; converged three chains at load ~19 on an 8-core host.",
+     "what_worked": "The exchange seat relayed one-heavy-chain-at-a-time sequencing between the two estates' streams, holding while 1-min load >12 at start; converged three chains at load ~19 on an 8-core host.",
      "what_failed": "not stated as failing",
      "lessons": "candidate pattern/PDR if a second instance recurs; the relay-seat-as-load-coordinator role is the interesting novel part.",
      "evidence": [
       {
        "file": ".agent/memory/active/archive/napkin-2026-07-08-corsair-dedicated-consolidation.md",
        "lines": "70-75",
-       "quote": "three heavy gate chains (two oak sessions + a merge in another Practice repo, invisible to each other's streams) converged on one host at 1-min load ~19; the exchange seat (Kiln) relayed a one-heavy-chain-at-a-time sequencing between the estates' streams"
+       "quote": "three heavy gate chains (two oak sessions + a merge in a Practice repo, invisible to each other's streams) converged on one host at 1-min load ~19; the exchange seat relayed a one-heavy-chain-at-a-time sequencing between the estates' streams"
       }
      ],
      "cost_signals": "1-min load ~19 on 8-core host at convergence"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The agent tooling's IO census (practice-work-finish, end state 4): every test, helper or setup
+"""The agent tooling's IO census: every test, helper or setup
 file under agent-tools/ at a git ref that touches the filesystem, a process, the network or the
 clock, by the no-IO node's own grep categories (the node's census greps raw text, so a file that
 carries a banned import as a string fixture counts; the census sizes the conversion and is never

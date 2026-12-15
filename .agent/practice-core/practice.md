@@ -324,10 +324,8 @@ then choose the home.
 - **Explorations** — host exploration tier (see the practice-index bridge) — durable design-space
   documents; cited by ADRs and plans
 
-The previous `practice-core/patterns/` and `practice-context/`
-surfaces were retired 2026-04-29 (PDR-007 amendment). Universal
-patterns now graduate as PDRs; engineering patterns live host-side
-at `.agent/memory/active/patterns/`. Inbound exchange uses the
+Universal patterns graduate as PDRs; engineering patterns live
+host-side at `.agent/memory/active/patterns/`. Inbound exchange uses the
 Practice Box at `.agent/practice-core/incoming/`; outbound routes by
 shape per PDR-024.
 
@@ -478,9 +476,7 @@ the verification companion, two entry points (README for humans, index
 for agents), the changelog, the provenance file, and two required
 directories: `decision-records/` (portable Practice-governance decisions
 as PDRs, including universal patterns recorded with `pdr_kind: pattern`)
-and `incoming/` (the Practice Box). The previous `patterns/` Core
-directory and `practice-context/` peer companion were retired
-2026-04-29 (PDR-007 amendment).
+and `incoming/` (the Practice Box).
 
 The Core contract is the **set of surfaces and their roles**, not a
 file count. Growth by explicit decision (future PDR); no accretion.
@@ -508,10 +504,9 @@ The mechanism is documented in [practice-lineage.md](practice-lineage.md), the e
 how exchange, branching, and transplantation move the lineage forward across repos. Portable
 governance decisions and universal patterns travel as **Core content** in
 `practice-core/decision-records/` (the latter as PDRs with `pdr_kind: pattern`).
-The previous `practice-context/` ephemeral exchange surface was retired
-2026-04-29 (PDR-007 amendment); inbound substance now arrives via the
-Practice Box at `.agent/practice-core/incoming/` and outbound substance
-routes by shape per PDR-024.
+Inbound substance arrives via the Practice Box at
+`.agent/practice-core/incoming/`, and outbound substance routes by shape
+per PDR-024.
 
 **Self-containment**: all travelling content must carry the concept
 itself — what it is, how it works, why it matters — never a pointer to

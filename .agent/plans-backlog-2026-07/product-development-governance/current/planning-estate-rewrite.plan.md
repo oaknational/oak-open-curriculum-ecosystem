@@ -194,27 +194,24 @@ These are **directions to confirm** at each workstream, not closures; each works
 empirical pass ratifies or revises them (e.g. the WS6 survey-pattern-reuse warrant is verified at WS6). The
 owner affirmed this confirm-at-the-workstream approach as good agile practice (2026-06-22).
 
-## Design inputs from the inter-Practice exchange (methods from another Practice repo)
+## Design inputs from the inter-Practice exchange
 
-Another Practice repo independently solved a same-shaped problem (conserve every idea across a
-plan-estate re-organisation; make plan state recomputable) and taught oak its methods in the
-2026-07-05→06 exchange. Oak holds its **own durable, self-contained, filesystem-independent copy**
+Methods for a same-shaped problem (conserve every idea across a plan-estate re-organisation; make
+plan state recomputable) came to oak through the inter-Practice exchange of 2026-07-05→06. Oak holds its **own durable, self-contained, filesystem-independent copy**
 of those methods — re-sourced first-hand — in
-[`.agent/reference/practice-exchange-knowledge.md`](../../../reference/practice-exchange-knowledge.md);
-the "why it converges" companion is the
-[shared-model synthesis](../../../reports/agentic-engineering/inter-practice-shared-model-synthesis-2026-07-06.md).
+[`.agent/reference/practice-exchange-knowledge.md`](../../../reference/practice-exchange-knowledge.md).
 These are **design inputs to confirm at each workstream** (same status as the lens-resolved
-directions above) and are cited from oak's copy, **never** from another Practice repo's checkout:
+directions above) and are cited from oak's copy:
 
 - **WS2 (idea-node schema):** model acceptance / realisation / evidence as ONE content-addressed
-  **recomputable-edge** primitive, carrying that repo's closed six-kind typed-proof taxonomy
+  **recomputable-edge** primitive, carrying a closed six-kind typed-proof taxonomy
   (`artifact` / `gate` / `probe` / `git-fact` / `ratified` / `attested`) on acceptance fields;
   mutation-probe the frontmatter↔store validator from day one (reference §2, §4).
 - **WS6 (deep harvest):** run the harvest as a **decision-complete worker fan-out** with refusal
   clauses, verifying every reply by the four-step protocol (format / count-parity / sampled
   byte-fidelity / absence-re-derivation); budget mechanical waves as cheap insurance and reserve
   adversarial passes for meaning (measured economics in reference §1, §3).
-- **WS7 (no-loss audit + retire):** execute the §Acceptance two-direction audit as that repo's
+- **WS7 (no-loss audit + retire):** execute the §Acceptance two-direction audit as a
   **conservation chain** — mechanical freeze → byte-identity → tiling ledger (zero gaps/overlaps)
   → **challenge-the-clean** adversarial pass → **planted synthetic orphan** (prove the
   loss-detector fires before trusting its zero) → repoint-before-retire in one commit; full-set
@@ -226,7 +223,7 @@ The sub-agent-estate and team-state (F-44 / OQ5) integrations are mapped in the 
 ## Corpus refounding inserted as the intermediate step (owner-directed, 2026-07-06)
 
 The owner directed (in-session, 2026-07-06) that the planning corpus be **losslessly
-re-founded around intent first** — the donor-estate method at this estate's scale — as an
+re-founded around intent first** — the exchanged method at this estate's scale — as an
 intermediate, independently valuable step on the road to the idea-graph: near-term value
 (navigable destination lanes, conserved content, recomputable plan state) lands without
 waiting for the graph, and WS6's harvest then runs over a clean corpus whose registries,

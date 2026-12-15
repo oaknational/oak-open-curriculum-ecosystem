@@ -236,7 +236,7 @@ Falsifiers, each reopening the clause it names with the owner:
 
 - An extension awaits promotion for longer than a coordination branch's lifetime (24 hours) while a
   second installation has grown the same shape: the fold's latency has become the bound (§3's
-  promotion rule; the fold-latency mechanics it tests are held in the parity node's §Inputs).
+  promotion rule; the fold-latency mechanics it tests are among the passages the trim below moves out).
 - A repo-local need that is neither configuration nor an additive extension, one that requires the
   canonical to mean different things per host: the content is not Practice at all, or the entity
   is missing a parameter (§1, §2).
@@ -255,8 +255,8 @@ committed. Corrections made in the reflection and the reviews: the route for cod
 owner's choice in PDR-142, not an open question; the scopes are the owner's axis, not a seat's
 layers; the first draft sized every lane against the extraction, which the owner's
 ratified word in PDR-142 forbids, and the clause is gone; the first draft moved distillation to
-the entity, against PDR-119 and this record's own §1. Numbering allotted from the lineage, whose
-set ended at PDR-142.
+the entity, against PDR-119 and this record's own §1. Numbering allotted from OCE, whose set
+ended at PDR-142.
 
 ## Amendment Log
 
@@ -271,8 +271,7 @@ learning rate"; in §4, the gate placement ("at every gate, the pattern the plat
 already follow") and the per-revision cost ("A committed render costs a diff in every repository
 at every revision of the entity; the check is what keeps that diff a render and never an edit").
 
-**Decision.** The three passages leave this record and are held verbatim, host-side, in the delivery
-node `practice-parity-for-extraction` (§Inputs) until
+**Decision.** The three passages leave this record and are held in git, in this record's text before the trim, until
 the extraction's design node takes them; a repository that hydrates this record takes it without
 them, as planning content, and loses nothing it needs to apply the decision. The record's status and its
 decision are unchanged: the direction, the scopes, the membership tests, §3's constraints and its
@@ -296,8 +295,7 @@ configuration, the Practice directory, the tooling, the records) and derived the
 reading; on 2026-10-04 the owner added the family layer ("between the general Practice and a
 contextual instance in a repo, there is the repo tooling family, e.g. Typescript, Python, Rust,
 each family has conventions, for instance I would expect all Typescript family repos to have the
-same package.json scripts, at least for Practice operations, which includes all quality gates")
-and a Python-family instance confirmed it.
+same package.json scripts, at least for Practice operations, which includes all quality gates").
 
 **Decision.** The definition in §Decision is the owner's, ratified 2026-10-04 by card answer
 ("Ratify as canonical"); the status reads Accepted. The seven scopes of §1 stand, read as the five

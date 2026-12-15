@@ -1,9 +1,8 @@
 # F2 — Worker layer: zero-judgement LLM workers for the plan-corpus refounding
 
 Facet designer output, 2026-07-06. Designs the worker layer only; interfaces
-to F1/F3/F4/F5/F6 are named, not designed. Ground truth: one Practice repo's
-synthesis box file, the ARC channel (Kiln's Q1–Q5 answers + draft invariants
-I1–I12), oak's durable practice-knowledge copy (§3 worker doctrine, PDR-125),
+to F1/F3/F4/F5/F6 are named, not designed. Ground truth: the ARC channel's
+draft invariants, oak's durable practice-knowledge copy (§3 worker doctrine),
 and the corpus-mapper/corpus-voter least-privilege envelope precedent
 (`.agent/sub-agents/templates/corpus-mapper.md`,
 `.agent/sub-agents/templates/corpus-voter.md`, wrappers under
@@ -11,9 +10,9 @@ and the corpus-mapper/corpus-voter least-privilege envelope precedent
 
 ## 0. Posture — the worker layer is thin by design
 
-The single most load-bearing fact from the ground truth: one Practice repo's worker
-fan-out for mechanical extraction is on the **do-not-copy list** (Kiln Q5;
-kit item 1). The extraction nets are regex classes, tiling is arithmetic,
+The single most load-bearing fact from the ground truth: worker fan-out for
+mechanical extraction is a context-economics artefact, not a method. The
+extraction nets are regex classes, tiling is arithmetic,
 byte-identity is `diff` — all F1 scripts, zero LLM tokens. Invariant I3:
 *LLM workers appear only where reading is unavoidable*.
 
@@ -24,7 +23,7 @@ Regex cannot recognise "we still need to wire the retry logic" as
 work-bearing prose; deciding what to *do* with that line is judgement (F3).
 The gap between those two is the entire legitimate worker surface.
 
-Everything else one Practice repo used workers for is placed elsewhere here:
+Every other use of workers is placed elsewhere here:
 mechanical extraction → F1 scripts; dispositions, adjudication, segmentation,
 adversarial challenge → F3 judgement agents; reference-class classification →
 F3 (applying the closed Decision Table to a reference requires reading its
@@ -38,11 +37,11 @@ Each decision carries its warrant and its falsifier.
 
 **D1 — Exactly two worker roles: `refound-reader` and `refound-locator`.**
 No worker role exists for counting (scripts count), transcription (`sed`
-transcribes), classification (judgement), summarisation (judgement — the
-33-weakens result IS summary-wording dropping spec detail), or table
+transcribes), classification (judgement), summarisation (judgement — summary
+wording drops spec detail), or table
 application (exact matching is script work).
-*Warrant:* kit item 1 + Kiln Q1.1 (script every deterministic layer; at 618
-files this is feasibility, not optimisation); restraint-by-default from the
+*Warrant:* script every deterministic layer (at 618 files this is
+feasibility, not optimisation); restraint-by-default from the
 brief. *Falsifier:* the calibration batch surfaces a reading task neither
 role's brief covers without judgement → design a third role under the same
 doctrine (never widen an existing brief); OR the pilot set-difference
@@ -56,7 +55,7 @@ omit what you deem trivial or duplicate"). A worker's false positives cost
 one cheap adjudication row; a worker's silent omission is information loss.
 This makes worker error one-directional and bounded by downstream layers.
 *Warrant:* the owner directive verbatim ("if they make judgements we lose
-information"); Kiln's measured judgement-leakage taxonomy (workers
+information"); the measured judgement-leakage taxonomy (workers
 "correcting" numbering and normalising indentation = judgement wearing
 helpfulness clothes). *Falsifier:* pilot false-positive volume makes F3
 adjudication cost explode (> ~40% of reader candidates adjudicated as
@@ -106,10 +105,9 @@ schema version). A task that terminates REFUSED puts its spec hash on a
 blocklist; the dispatcher structurally cannot re-dispatch it. The cure is a
 recorded redesign (split the task, move the judgement to F3, or extend an
 F1 script), which produces a new spec hash plus a design-delta record.
-*Warrant:* Kiln Q2, measured — the refusal clause fired as designed and
-every firing meant the TASK was mis-designed; "never re-word to squeeze
-judgement out of a cheap narrow context — that loses vital information
-silently". *Falsifier:* the blocklist blocks a legitimately redesigned task
+*Warrant:* measured — the refusal clause fires as designed and every firing
+means the TASK was mis-designed; re-wording to squeeze judgement out of a
+cheap narrow context loses vital information silently. *Falsifier:* the blocklist blocks a legitimately redesigned task
 — it cannot: redesign produces a new hash; the friction of recording the
 design delta is the intended cost.
 
@@ -131,7 +129,7 @@ The worker must quote the byte-exact first and last line of every named
 file. Verified against frozen bytes by code. Proves the worker opened the
 right file at the right version at both ends, and detects mid-run drift of
 a staged path for free.
-*Warrant:* kit item 3's drift lesson applied at file grain; near-zero cost.
+*Warrant:* the drift lesson applied at file grain; near-zero cost.
 *Falsifier:* echoes pass while middle content was never read — covered by
 D5's known-answer floor (floors are deliberately selected away from file
 edges by the selection rule).
@@ -508,23 +506,21 @@ assess, choose, or interpret. The response is structural, never verbal:
    construction.
 4. Re-wording the same demand to make a worker comply is forbidden — that
    squeezes the judgement into a minimal context where its information
-   loss is invisible (Kiln Q2, measured).
+   loss is invisible (measured).
 5. The defect records are reviewed at the batched mid-flight owner rulings
    (F3/F4 interface): a recurring defect shape is protocol feedback, not
    worker noise.
 
 ## 9. Cost model sketch
 
-Grounded in: oak denominator 618 files / 165,066 lines; one Practice repo's priors
-(74 dispatches / 45 tasks / ~26 first-round rejections when workers did
-mechanical extraction — which this design scripts away); measured
+Grounded in: oak denominator 618 files / 165,066 lines; measured
 zero-tools voter ≈ 14.9k tokens; mapper-class Read dispatch ≈ window bytes
 + ~2k brief + ~2–4k output.
 
 | Item | Estimate | Basis |
 | --- | --- | --- |
 | Reader windows (live corpus) | ~110–130 | 165k lines / ~1.5k-line windows, ≤10 files each |
-| Reader re-dispatch allowance | +15% | below one Practice repo's 35% (their rejects were extraction-fidelity; byte-anchoring + schema forcing + floors bite earlier) |
+| Reader re-dispatch allowance | +15% | byte-anchoring + schema forcing + floors catch extraction-fidelity rejects early |
 | Tokens per reader dispatch | ~25–35k | window read ~20–25k + brief + structured output |
 | Reader subtotal | ~3.5–5M tokens | ~140 dispatches × ~30k |
 | Locator targets | ~300–700 (F3/F5-driven) | prose completion claims + repoint paraphrase targets; unknown until the two-verdict claim census (open question OQ2) |
@@ -587,12 +583,12 @@ attention line — its guarantees are mechanical.
 
 ## 12. Rejected alternatives
 
-- **Worker fan-out for mechanical extraction** — one Practice repo's own
-  do-not-copy item 1; the dispatcher's recomputation was always the binding
-  proof; at 618 files, scripting is feasibility.
+- **Worker fan-out for mechanical extraction** — the dispatcher's
+  recomputation is the binding proof; at 618 files, scripting is
+  feasibility.
 - **A summarising/atlas reader** ("describe each file's contents") —
-  summary wording is judgement; the 33-weakens result is precisely
-  summary-grade concept-kept/detail-dropped loss.
+  summary wording is judgement, and its loss is concept-kept,
+  detail-dropped.
 - **Workers applying the status-mapping table or the reference-class
   Decision Table** — table application over messy real context is
   interpretation; judgement is placed at the table (F5) and at adjudication
@@ -600,7 +596,7 @@ attention line — its guarantees are mechanical.
 - **Category fields in the reader schema** — classification smuggled into
   extraction; the closed target definition bounds recall without asking
   the worker to type anything.
-- **Sampled byte-fidelity** (one Practice repo's original step iii) — measured to
+- **Sampled byte-fidelity** — measured to
   miss a +1 offset and a single-char truncation; full-set equality is a
   trivial script.
 - **Count-parity-only acceptance** — measured theatre-adjacent: passed
@@ -616,7 +612,7 @@ attention line — its guarantees are mechanical.
 - **Worker-computed line numbers on inlined content** — the measured +1
   offset class; dispatcher-injected numbering eliminates it by
   construction.
-- **Re-wording refused tasks** — Kiln Q2 verbatim; the blocklist makes
+- **Re-wording refused tasks** — the blocklist makes
   this structurally impossible rather than exhortation.
 - **A third agent type for Read-mode location** — envelope reuse
   (`refound-reader` + locator brief) does the job; restraint by default.

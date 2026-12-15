@@ -203,7 +203,7 @@
       "verdict": "carries-unhomed-substance",
       "items": [
         {
-          "summary": "A scheduled import of an external 'wrap' skill (session-handoff/consolidate-docs/metacognition/reason programme) from another Practice repo was named as scheduled via a Linear ticket, a practice-core/incoming capture note, and this record — but no wrap skill exists in .agent/skills, and the named capture note is no longer present in the current tree (only in stale worktree snapshots), indicating the import was never completed and the incoming note was drained without being actioned.",
+          "summary": "A scheduled import of an external 'wrap' skill (session-handoff/consolidate-docs/metacognition/reason programme) was named as scheduled via a Linear ticket, a practice-core/incoming capture note, and this record — but no wrap skill exists in .agent/skills, and the named capture note is no longer present in the current tree (only in stale worktree snapshots), indicating the import was never completed and the incoming note was drained without being actioned.",
           "quote": "the WRAP-SKILL IMPORT (scheduled this closing batch — see §Import)... the capture note at `.agent/practice-core/incoming/practice-exchange-wrap-skill-import-2026-07-20.md`",
           "kind": "pointer",
           "candidateHome": ".agent/skills/ (a wrap skill directory, per the SKILL-CANONICAL.md pattern used by other skills) or .agent/memory/operational/pending-graduations.md",
@@ -1032,7 +1032,7 @@
       "path": ".agent/state/collaboration/handoffs/2026-07-20-consolidation-session-brief.md",
       "verdict": "absorbed-or-noise",
       "items": [],
-      "note": "Checked the two headline items directly: (1) the seven-firing generator graduation onto no-moving-targets-in-permanent-docs.md is verbatim-landed there ('closure claims survive kills by climbing one abstraction level... worked evidence 2026-07-20: seven review arcs across five document classes'). (2) the ROI-exit clause import from another Practice repo into pr-lifecycle is landed there too ('the exit is a JUDGEMENT, capped on ROI and risk... validity is not the exit variable'). The remaining items (cricket tally, retired-seat wrap pointers, frictions-register batch, napkin items) are pointers to material this manifest itself fed into a consolidation PR — a self-discharging input list, not a standalone substance carrier."
+      "note": "Checked the two headline items directly: (1) the seven-firing generator graduation onto no-moving-targets-in-permanent-docs.md is verbatim-landed there ('closure claims survive kills by climbing one abstraction level... worked evidence 2026-07-20: seven review arcs across five document classes'). (2) the ROI-exit clause import into pr-lifecycle is landed there too ('the exit is a JUDGEMENT, capped on ROI and risk... validity is not the exit variable'). The remaining items (cricket tally, retired-seat wrap pointers, frictions-register batch, napkin items) are pointers to material this manifest itself fed into a consolidation PR — a self-discharging input list, not a standalone substance carrier."
     },
     {
       "path": ".agent/state/collaboration/handoffs/2026-07-23-bonfire-implementer-cold-pause-wrap.md",

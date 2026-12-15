@@ -11,7 +11,7 @@ import { type ConformanceFailure, type ConformanceIo } from './types.js';
 /**
  * Phenotype anchors for this estate's detectors. The portable spec names
  * WHAT each floor item is (PDR-125 §Conformance); these paths are WHERE
- * this estate proves it. Another Practice repo's twin carries its own anchors.
+ * this estate proves it. A given Practice repo carries its own anchors.
  */
 const INCOMING_BOX_REL_PATH = '.agent/practice-core/incoming';
 const DECISION_RECORDS_REL_PATH = '.agent/practice-core/decision-records';

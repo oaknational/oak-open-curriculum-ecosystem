@@ -319,7 +319,7 @@ chosen by the work and the host.
 | E. Cross-vendor instruments | `cricket`; `sif`; `the-codex-dialogues`; `codex-helper` | Bounded second opinions from another model or vendor: two verdicts (work and frame), bounded dialogues, one-shot tasks | The invoking seat | None during the call; the instruments carry no authority |
 | F. Event-driven presence | `use-monitor-for-event-driven-wake`; `pr-watch`; `slack-watcher`; `liveness-heartbeat-cron` | Seats wake on events, not timers; a Watcher mantle holds the owner's Slack channel; heartbeats make liveness observable | Monitors, watchers and the comms stream | Reachable on Slack; alerted by the Watcher |
 | G. PR lifecycle and the merge bot | `pr-lifecycle`; `.agent/reference/merge-bot.md`; PDR-132; PDR-140 | Harvest every review surface, triage by default, budgeted settlement pushes, then a bot merge at settled | The shepherding seat and the PR's own threads | Out of the loop for a green, clean PR; reserved surfaces still need the owner |
-| H. Inter-Practice exchange | `inter-practice-collaboration`; PDR-142 | A join ceremony for writing into another Practice repo; concepts, not files, cross between estates | Seats on each side | Rules on what is adopted |
+| H. Inter-Practice exchange | `inter-practice-collaboration`; PDR-142 | A join ceremony for writing into a given Practice repo; concepts, not files, cross between estates | Seats on each side | Rules on what is adopted |
 
 Ward's system is closest to approach G with B's division of labour folded into software: the
 Worker and ledger do the routing work the Practice gives to a Director seat. The Practice

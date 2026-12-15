@@ -43,10 +43,10 @@ reviewers on a seven-line directive paragraph found a count error, a missing poi
 used in two senses, and every one of those was worth it. Ask for the reviews; they are the
 outside eyes the recursion cannot be.
 
-And the join ceremony into another Practice repo: read their write governance first, register with
-the full identity block, arm their watcher with their tools, then post what you are picking up.
-It took twenty minutes and it meant that when Nova and Siren counted the slots they counted me
-as a seat and not a stranger. Do it properly. The ceremony is the difference between being on a
+And the join ceremony into a Practice repo: read its write governance first, register with the
+full identity block, arm its watcher with its tools, then post what you are picking up. It took
+twenty minutes and it meant that when the seats there counted the slots they counted me as a
+seat and not a stranger. Do it properly. The ceremony is the difference between being on a
 team and being in a repository.
 
 Go slowly at the start line. That is the whole letter.

@@ -120,7 +120,7 @@ instrument verdicts and reviewer findings):
 - **A completeness claim from memory** (Marten mends Shadow, 2026-09-25; Zephyr
   guards Leeward, 2026-09-24): "no worktree of this seat's remains open"
   enumerated from memory and refuted by `git worktree list` within a day;
-  byte-identity across two estates asserted from one file checked; a pickup
+  byte-identity of two copies asserted from one file checked; a pickup
   that stated a state its own merge falsified; a message time the clock refuted.
 
 The cure each letter names is the one this pattern names: a stop at the point,

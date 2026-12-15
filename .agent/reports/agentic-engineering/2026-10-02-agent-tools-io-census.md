@@ -1,8 +1,6 @@
 # The agent tooling's IO census, 2026-10-02
 
-The finish node `practice-work-finish`, end state 4 (superseded on 2026-10-02 by
-`practice-parity-for-extraction`, which keeps the no-IO conversion out of its scope and sized by
-this census): every test, helper or setup file under `agent-tools/` at the default tip that
+Every test, helper or setup file under `agent-tools/` at the default tip that
 touches the filesystem, a process, the network or the clock, by the four grep categories
 `io_census.py` defines. The census greps raw text, so a file that carries a banned import as
 a string fixture counts; it sizes the conversion the owner asked for on 2026-10-01 ("move those

@@ -48,9 +48,8 @@ Core cites hosts by role, never by path, per PDR-105).
 Multi-agent operation in this Practice runs many seats at once, and
 the owner sometimes hands a seat's work to a successor before the
 natural boundary it was heading for: mid-cycle, mid-edit, possibly
-mid-claim. (When this PDR was written, a seat nearing its context
-budget retired this way. Since 2026-09-25 no context reading starts
-a handoff: §Context readings never stop a seat.)
+mid-claim. No context reading starts a handoff (§Context readings
+never stop a seat).
 
 The existing closeout contract (codified in the `start-right`
 SKILL §Closeout Contract) only governs natural-boundary closeouts.
@@ -317,15 +316,12 @@ shape discriminator is whether state is IN-FLIGHT:
 - **In-flight state exists** (open cycle, live claim, uncommitted
   decisions): the five steps above carry the succession, and the
   predecessor's handoff record and claim transfer to the successor by
-  claim ADOPTION (worked instances in another Practice repo: the 2026-07-07
-  standby→successor adoption; the 2026-07-08 in-flight succession).
+  claim ADOPTION.
 - **The lane is AT REST** (work landed, claim closed, no open
   decisions): the hand is TRACKED-SURFACES-ONLY — there is NO claim
   to adopt and NO handoff record; the successor opens their OWN claim
-  at go, against the re-derived registry (worked instance in that
-  repo: a directed event had to correct an incoming successor's
-  adopt-expectation — expecting an adoptable claim on an at-rest lane
-  was the named loss vector).
+  at go, against the re-derived registry (an incoming successor that
+  expects an adoptable claim on an at-rest lane is the named loss vector).
 
 Successors expect the shape the discriminator names; a missing
 handoff record on an at-rest lane is the correct state, not a gap.

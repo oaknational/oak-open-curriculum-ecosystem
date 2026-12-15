@@ -301,6 +301,5 @@ all-channels watcher rule (the supervisor pid read from the harness session file
 session's id, the timeout binary the host resolves, the platform and model literals, a Monitor at
 its 30-minute cap, re-armed on each expiry notification with one sweep since the last event). The
 heartbeat is the liveness rule's 4-minute Monitor loop on both legs, comms and claims, armed
-while a consumer exists (a seat of another Practice repo reading this estate's registry counts; one did on
-2026-10-14 and 2026-10-16). Format with the worktree's own toolchain, never the principal's;
+while a consumer exists (any other seat reading this estate's registry counts). Format with the worktree's own toolchain, never the principal's;
 commit by pathspec with the audit line; commitlint is strict.

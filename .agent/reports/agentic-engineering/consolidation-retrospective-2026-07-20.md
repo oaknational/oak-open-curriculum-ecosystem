@@ -37,7 +37,7 @@ into `coordination/estate-2026-07` (merge `aabf46a86`; Phase-8 clean at
 19:20Z). The pass processed the staged napkin window (dated range
 2026-07-14 → 07-20, the multi-seat drive corpus as manifested), graduated the drive's seven-firing closure
 generator into doctrine (the open-set clause + PDR-129), imported the
-wrap family from another Practice repo (AIP-142) with PDR-130, authored one new rule and five
+wrap family with PDR-130, authored one new rule and five
 patterns, amended six rules and two skills, drained three registers to empty
 by decision, rotated the napkin with a byte-identical archive, and rescued a
 machine-local-only owner-approved plan into the canonical estate. The

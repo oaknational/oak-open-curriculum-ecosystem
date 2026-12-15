@@ -392,7 +392,7 @@ first-hand this morning:
 - **Standing owner directives (in force, this window)**: NO new subagents without owner
   approval (temporary; resuming an existing builder via SendMessage is sanctioned — the
   spend-limit death/resume mechanics are in the execution record §4); push authority for the
-  r0a branch stands; all four watchers in another Practice repo are real agents (owner-confirmed).
+  r0a branch stands.
 
 **Next safe steps, in order**: (1) builder cycles 1–2 return → integrator first-hand verify →
 per-cycle atomic landings on the t3 branch; (2) owner gate: subagent approval for the
@@ -402,15 +402,15 @@ rounds (fix inline under the freeze) — merge is the owner's; (5) after #317 me
 t3 branch, open the t3 PR; (6) R0b (F5 one-engine-two-adapters); (7) the G1 owner sitting
 (packet ready). Housekeeping owed: formal frictions-register entries for the two
 commit-queue/PDR-117 worktree findings; queue hygiene (abandoned intents `258714ba`,
-`e38f8da0`); PDR-129/130 citation truing for another Practice repo (Kiln correction 2026-07-07); merged
+`e38f8da0`); merged
 `docs/plan-corpus-refounding` branch-ref deletion (owner-gated; worktree repurposed to t3).
 Worktree-seat commit craft unchanged: pathspec-staged plain `git commit -F`, BACKGROUND task,
 1-min load <12 first (two consecutive sub-11 readings; announce windows AFTER the load read).
 
-## Where We Were (2026-07-06, Wildfire herds Sulphur — corpus REFOUNDING commissioned, designed, cross-estate-reviewed; next = owner gates G1+G-ADR, and WS2 unchanged in parallel)
+## Where We Were (2026-07-06, Wildfire herds Sulphur — corpus REFOUNDING commissioned, designed, reviewed; next = owner gates G1+G-ADR, and WS2 unchanged in parallel)
 
 **Owner direction (2026-07-06, in-session):** losslessly re-found the plan corpus around
-intent FIRST — the method of another Practice repo, the donor, at oak scale — as an independently
+intent FIRST — at oak scale — as an independently
 valuable intermediate step on the road to the ADR-200 intent graph. Not instead of the
 graph: the refounded corpus becomes WS6's harvest substrate; WS2/WS4 proceed in parallel
 and must not wait.
@@ -428,21 +428,14 @@ and must not wait.
 - The design record
   [`plan-estate-refounding-design-2026-07-06.md`](../../../../reports/agentic-engineering/plan-estate-refounding-design-2026-07-06.md)
   — 6-facet design panel + 4-lens adversarial critique (22 critical findings, every one
-  dispositioned) + the donor-seat cross-estate review (sound-with-revisions, zero
+  dispositioned) + an adversarial review (sound-with-revisions, zero
   overturns; B1 planted-loss challenge canaries and B2 the WS6 substrate statement both
-  absorbed) + the adopt/adapt/reject/invert table for the donor's mechanisms.
+  absorbed).
 - The dated additive amendment to
   [`planning-estate-rewrite.plan.md`](../../../../plans-backlog-2026-07/product-development-governance/current/planning-estate-rewrite.plan.md)
   — `ws-r-corpus-refounding` gates ws6; WS6's substrate = refounded corpus + frozen
   archive via binding-clause provenance edges; ADR-200's text stands UNEDITED until the
   G-ADR gate (honesty boundary).
-
-**Provenance of the method:** the first live cross-estate design collaboration under the
-inter-practice protocol — an exchange seat of another Practice repo (oak-side name Kiln tracks Basalt,
-prefix 2a5066) delivered the refounding synthesis + ten-item kit to the incoming box,
-corrected its own invariant mid-exchange (challenge-every-class), and adversarially
-reviewed the synthesis. The exchange dialogue is conserved in
-`.agent/collaboration/rapid-comms/wildfire-herds-sulphur-and-kiln-tracks-basalt.md`.
 
 **Owner ratifications (2026-07-06, same sitting, formal questions put and answered):**
 G-ADR RATIFIED (the ADR-200 Decision amendment is landed — §Consequences Amendment +
@@ -605,10 +598,10 @@ loss-scan):
 | Pelican stirs Buoy | claude-code | claude-opus-4-8[1m] | 7a3b43 | reflected on the session-starter; curated this thread record (conserve-and-delete the finished session history per continuity-practice §Disposition); fixed the rewrite plan's frozen-estate prerequisite; reframed repo-continuity to ADR-200; next = WS2 | 2026-06-22 | 2026-06-22 |
 | Skipper tracks Reef | claude-code | claude-opus-4-8[1m] | 87a7bb | capability-framing copy ("building capabilities") into VISION/README/strategy (`ac7870f4f`); authored the cross-effort curriculum graph estate synthesis report (`40d514fde`) and an SLT single-team brief (held local, not version-controlled); landed the prior session's uncommitted continuity edits (`7fb21e9ae`); did NOT advance the WS2 rewrite lane | 2026-06-22 | 2026-06-22 |
 | Perseus lifts Umbra | claude-code | claude-opus-4-8[1m] | 5af536 | two-altitude knowledge-as-graph research (report `knowledge-as-graph-two-altitudes-2026-06-23.md`, initial-research → incoming engineer's brief); **amended ADR-200 (owner-directed): realisation edges §5 + family-entailment §Future state**; live Aila adaptation experiment + LTAE build-vs-reuse read of Aila's code (evidence in reference-local); added Q-009; did NOT advance the WS2 rewrite lane (WS2 remains the next step) | 2026-06-23 | 2026-06-23 |
-| Wildfire herds Sulphur | claude-code | claude-fable-5 | 839565 | **corpus-refounding commission → protocol design → landing** (owner-directed 2026-07-06): estate-wide identification sweep; cross-estate design collaboration with an exchange seat of another Practice repo (Kiln tracks Basalt, 2a5066) under the inter-practice protocol; 6-designer + 4-critic PDR-123 panel; authored `plan-corpus-refounding.plan.md` (P1–P14, J1–J9, owner-gate register incl. G-ADR) + the design record + the dated `planning-estate-rewrite` amendment (`ws-r-corpus-refounding` gates ws6); donor-seat adversarial review absorbed (sound-with-revisions, zero overturns; B1 planted-loss challenge canaries, B2 WS6 substrate statement); WS2 untouched and unchanged as next parallel step | 2026-07-06 | 2026-07-06 |
+| Wildfire herds Sulphur | claude-code | claude-fable-5 | 839565 | **corpus-refounding commission → protocol design → landing** (owner-directed 2026-07-06): estate-wide identification sweep; 6-designer + 4-critic PDR-123 panel; authored `plan-corpus-refounding.plan.md` (P1–P14, J1–J9, owner-gate register incl. G-ADR) + the design record + the dated `planning-estate-rewrite` amendment (`ws-r-corpus-refounding` gates ws6); adversarial review absorbed (sound-with-revisions, zero overturns; B1 planted-loss challenge canaries, B2 WS6 substrate statement); WS2 untouched and unchanged as next parallel step | 2026-07-06 | 2026-07-06 |
 | Goshawk calls Sundog | claude-code | claude-fable-5 | 970bdc | R0 successor #3 (runway pickup from Leopard): executed the main→t3 merge-forward + the two promised consolidations; opened + shepherded PR #321 to a truly-green self-merge (`af6c285e5` — R0a COMPLETE); ran the owner-approved six-reviewer gateway on cycles 3–4 and absorbed three bot rounds; landed `validate-ratified-lists` (owner correction: doc↔code sync = validator work) + the gate-agenda insertions; ran the in-chat G1 sitting with the owner (all seven rulings; packet §9; freeze rule ratified) and landed it as PR #322; recorded the Walk-A derivation input + WS6 harvest-scope strengthening; closeout handoff on retained claim `7b10679e` | 2026-07-07 | 2026-07-07 |
 | Rigel turns Void | claude-code | claude-fable-5 | c6080b | R0 successor #4 (standby→adoption per the runway pattern): built + landed R0b — the plan-state engine, two adapters, CLI, table v1 (pre-execution review + seven-seat gateway both absorbed; two shared-surface security hardenings); PR #323 shepherded truly-green (owner-merged 751ce9699); trued the r0a todo (7c984a555); registered the pr-lifecycle classifier-merge-boundary candidate; closeout handoff on retained claim `7b10679e` | 2026-07-07 | 2026-07-08 |
-| Pelican calls Spray | claude-code | claude-fable-5 | 55b041 | R0 successor #5 (pull-style standby→adoption): built + merged R0c — the consolidated owner-gate register + the cost ledger + r0b/r0c truings + the owner-ratified OG-2 table flip (both granted review moments absorbed, convergent critical cured; PR #325 via early-armed auto-merge); landed the mergeable≠READY + arm-early doctrine (PR #327); deep-reviewed the remediation bot's #326 and landed the proper S4782/S6661 fixes (PR #329, armed); relayed two owner insights to another Practice repo; restored the #324-dropped Goshawk/Rigel continuity era by concept-union; closeout handoff on retained claim `7b10679e` | 2026-07-08 | 2026-07-08 |
+| Pelican calls Spray | claude-code | claude-fable-5 | 55b041 | R0 successor #5 (pull-style standby→adoption): built + merged R0c — the consolidated owner-gate register + the cost ledger + r0b/r0c truings + the owner-ratified OG-2 table flip (both granted review moments absorbed, convergent critical cured; PR #325 via early-armed auto-merge); landed the mergeable≠READY + arm-early doctrine (PR #327); deep-reviewed the remediation bot's #326 and landed the proper S4782/S6661 fixes (PR #329, armed); restored the #324-dropped Goshawk/Rigel continuity era by concept-union; closeout handoff on retained claim `7b10679e` | 2026-07-08 | 2026-07-08 |
 | Corsair guards Channel | claude-code | claude-fable-5 | ecdd12 | curator (dedicated consolidation): drained the R0 arc's capture debt into permanent homes; trued this record's consolidation next-step; did NOT touch the refounding claim areas or r1 | 2026-07-08 | 2026-07-08 |
 | Bora holds Turbulence | claude-code | claude-fable-5 | 42a4cf | PR #333 review-round fixes: severed ambient `GUARD_BRANCH` in the four non-rebase hooks + added the `pre-rebase` main-in-range refusal (`--update-refs` vector); trued the rule's coverage claim; proven 11/11 in a hand-run scratch harness (never a committed test). Landed+pushed at `ec20d572c` (owner reconciled the branch divergence). Did NOT touch the refounding claim areas or r1 | 2026-07-08 | 2026-07-08 |
 | Elder stirs Chlorophyll | claude-code | claude-fable-5 | 1af3af | pre-r1 seat (owner-named R0 successor #6, standby then owner-paused then bounded resume): resolved the diverged local main (three consolidation commits re-homed); landed the never-commit-to-main rule + shared five-hook branch guard via PR #332 (merged `d89d5c379`; four review rounds + post-merge round, three-reviewer pre-landing chain, all findings fixed-at-source or dispositioned); absorbed the owner's audience-scoping ruling (bypass mechanics out of agent-facing doctrine); r1 assigned on owner recall — first step G2+G3 sitting; claim `7b10679e` closed as stale at the closeout (owner ruling — Pelican long retired; the tracked thread-record block is the r1 pickup, a fresh claim opens at recall) | 2026-07-08 | 2026-07-08 |

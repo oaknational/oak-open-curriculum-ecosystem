@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Editing anything under .agent/practice-core/ (trinity, PDRs, CHANGELOG, incoming): the Core is portable by construction — no host-repo paths (docs/, src/, packages/), no adapter paths (../../skills/), no ADR identifiers, no commit SHAs, no host-context sections; the single permitted outgoing link is the bridge index .agent/practice-index.md. Core-to-Core cross-references and durable external citations (RFCs, vendor specs) stay allowed. Record host adoption in the bridge index and host ADR surface instead. Failure shape: a PDR citing its adopting ADR, dangling in another Practice-bearing repo."
+description: "Editing anything under .agent/practice-core/ (trinity, PDRs, CHANGELOG, incoming): the Core is portable by construction — no host-repo paths (docs/, src/, packages/), no adapter paths (../../skills/), no ADR identifiers, no commit SHAs, no host-context sections; the single permitted outgoing link is the bridge index .agent/practice-index.md. Core-to-Core cross-references and durable external citations (RFCs, vendor specs) stay allowed. Record host adoption in the bridge index and host ADR surface instead. Failure shape: a PDR citing its adopting ADR, dangling in a given Practice repo."
 trigger: surface:practice-core
 globs:
   - .agent/practice-core/**
@@ -18,8 +18,8 @@ This is the **portability axis** of
 [PDR-105](../practice-core/decision-records/PDR-105-reference-direction-invariants.md)
 (reference-direction invariants) applied to the Core: a portable artefact may
 reference only artefacts at least as general as itself, so a Core file referencing a
-repo-specific target (an ADR, a host path) would dangle on arrival in another
-Practice-bearing repo. This rule is that axis's strictest form.
+repo-specific target (an ADR, a host path) would dangle on arrival in a given
+Practice repo. This rule is that axis's strictest form.
 
 ## The Rule
 
@@ -61,21 +61,11 @@ identifiers. It does NOT apply to:
   RFCs, vendor specifications, public standards. These are not
   host-repo paths and are not in this rule's domain.
 
-## Why Stricter Than Prior Framings
+## Why a Single Outgoing Target
 
-This is stricter than the earlier "Core self-containment" framing
-(under PDR-007). The seam is tightened to a **single
-permitted outgoing target** — the stable bridge index — because
-every additional outgoing surface from the Core into the host is a
-future portability defect.
-
-Prior violations ranged across multiple PDRs and `practice.md` /
-`practice-lineage.md` / `CHANGELOG.md` / `practice-bootstrap.md`.
-The first wave of remediation migrated the trinity to the
-post-retirement model; deleted host-context sections across PDRs;
-repaired broken cross-Core links; and re-pointed bridge index
-references to "(host adoption)" framing. Each violation was
-critical-architectural-failure-shaped prior art for this rule.
+The seam is a **single permitted outgoing target** — the stable
+bridge index — because every additional outgoing surface from the
+Core into the host is a future portability defect.
 
 ## What to Do Instead
 
@@ -117,20 +107,19 @@ Three gates in `docs-validators:check` enforce parts of this rule:
   Core to anything outside it.
 - `validate-no-host-names-in-core-headings` enforces the host-name clause
   in the one shape a scanner can hold: a heading in any Core document
-  (the changelog excepted, whose entry tags name the writing repository
-  by convention) that names a repository the Core has lived in. The names
+  (the changelog excepted) that names a repository the Core has lived in. The names
   are derived from the Core's own records — the provenance chain's `repo`
   fields and the changelog's entry tags — and the scanned tree's origin
   owner and repository; nothing is declared in the gate. The cure moves
   the host's adoption to the host's own decision record, pairs it in the
   bridge index (PDR-079) and heads the Core entry by its date and
   subject alone. With a repository root as its one argument it reads a
-  another Practice repo's tree by the same rule. Run it alone with
+  given Practice repo's tree by the same rule. Run it alone with
   `pnpm --filter ./agent-tools validate-no-host-names-in-core-headings`.
 
 An automated reviewer does not know this rule: it reads a Core path or a
 Core-relative link as "does not exist in this repository" and proposes
-localising it (2026-03-06, and again at the 2026-09 transplant). Such a
+localising it (2026-03-06). Such a
 finding is triaged (`review-feedback-defaults-to-triage`) and rejected with
 this rule as the reason; it is never cured by writing a host path into the
 Core.

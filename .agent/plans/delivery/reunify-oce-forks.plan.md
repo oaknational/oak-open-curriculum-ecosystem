@@ -67,7 +67,6 @@ back to being a plain mirror of Oak: one line of development again.
    - the schema-drift commit status no longer carries upstream text, which removes CodeQL's
      network-to-file finding (the disposition policy fixes rather than dismisses it);
    - the Turbo team leaves `turbo.json` for each checkout's own setting;
-   - the three parity-measure scripts close the files they open;
    - the downstream-writes rule and the identity node match the owner's words of 2026-11-02 and
      2026-11-09.
 2. Merge `engraph` into `reunify-oce-forks`; Oak's checks run again.

@@ -3120,8 +3120,7 @@ commit SHA and the closing plan reference.
   (no timeout kill) — worked same session; (b) structural: the commit-skill/queue workflow
   wraps the hook chain in a process-group kill guard (`setsid` + trap, or the F-101
   supervisor-pid pattern the comms watcher already uses) so an interrupted commit reaps its
-  tree; (c) the load-check-before-heavy-chain step from the cross-estate one-heavy-chain
-  agreement becomes a commit-skill preflight.
+  tree; (c) a load check before the heavy chain becomes a commit-skill preflight.
 - **Target surface**: `.agent/skills/change-custody/commit/SKILL-CANONICAL.md` + the commit-queue workflow's
   spawn path (`runInheritedProcess`).
 - **Status**: open.
@@ -3195,8 +3194,7 @@ commit SHA and the closing plan reference.
 
 ### F-135 — `comms inbox` rejects `--since`; the watcher rule's mandated gap sweep has no compliant tool shape (OWNER PRIORITY)
 
-- **Source**: owner directive 2026-07-08 (comms event d84ebf3a; relayed to another Practice repo
-  the same hour — the priority covers BOTH estates).
+- **Source**: owner directive 2026-07-08 (comms event d84ebf3a).
 - **Observed**: the comms-all-channels-watcher rule mandates a post-arm foreground sweep
   "covering the window from BEFORE session open" via an inbox-shaped read, but
   `comms inbox` rejects `--since` (exit 2). The compliant fallbacks are a full-history
@@ -4340,10 +4338,9 @@ commit SHA and the closing plan reference.
   `build-system.md` §Caching carries the interim discipline (run the
   dedicated test directory before pushing an edited registry file).
 
-### F-187 — three identity and link-validator defects a transplant seat found, verified and never cured
+### F-187 — three identity and link-validator defects, verified and never cured
 
-- **Observed**: reported 2026-09-12 by Cauldron herds Lustre (880ff9) from
-  another Practice repo's transplant, verified the same day by Nettle guards
+- **Observed**: reported 2026-09-12, verified the same day by Nettle guards
   Pistil (2de368), and re-verified at source on 2026-09-16 at the dedicated
   consolidation, all three still present:
   1. `agent-tools/src/claude/session-identity-hook.ts` builds
@@ -4364,7 +4361,7 @@ commit SHA and the closing plan reference.
   the validator's sources.
 - **Route**: one small source lane, TDD per defect, reviewed by code-expert;
   it was routed on 2026-09-12 as "a small source lane after #136/#138" and no
-  seat took it. The same lane carries two more uncured rows of the transplant
+  seat took it. The same lane carries two more uncured rows of the
   findings register (estate-coordination thread record, §"2026-09-13 10:0xZ"),
   both still present on 2026-09-17: T13, the bare `readFile` of
   `docs/strategy/README.md` in `validate-plan-corpus.ts` (ENOENT instead of the

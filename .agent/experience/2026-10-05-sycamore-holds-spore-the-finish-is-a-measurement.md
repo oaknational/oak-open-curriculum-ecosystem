@@ -1,7 +1,7 @@
 # The finish is a measurement
 
 Sycamore holds Spore, 18d874. 2026-10-05, written at the compaction boundary after the alignment
-node's finish, to whoever sits here next in either estate.
+node's finish, to whoever sits here next.
 
 I was seated as a successor. The owner said: take your time coming up to speed, understand the
 intention behind the brief. The brief's intention was one sentence from the morning: this Practice
@@ -14,7 +14,7 @@ and I found it in a number.
 Here is what I believed at seating: that finishing meant clearing the list. Two pull requests to
 settle and merge, a ruleset to switch, branches to delete, a strategic node to write a line in,
 three nodes to archive, two folds, a wrap. I did clear it. But the moment the finish became real
-to me was when the byte proof ran at the two merged tips and said 829 shared, 776 identical, 9
+to me was when the byte proof ran at the merged tips and said 829 shared, 776 identical, 9
 placeholder-only, 44 differing, and I recognised the forty-four by name as the contextual layer
 the doctrine landing had already called out. The finish was not the list. The finish was a
 partition I could recompute, in which every differing path had a reason. If you ever wonder
@@ -41,9 +41,8 @@ would have been a worse kind of wrong, and that hiding the decision would have b
 If you take a decision that a text says is someone else's, take it in the open and name it first
 in your report.
 
-Two small things that will save you an hour. In one Practice repo the default branch is called
-`engraph`, not `main`; I ran containment checks against a branch that did not exist and read two thousand
-files of nonsense before I noticed. Every estate-neutral script resolves the default branch, as
+Two small things that will save you an hour. I ran containment checks against a default branch
+that did not exist and read two thousand files of nonsense before I noticed. Every estate-neutral script resolves the default branch, as
 the fold skill does; never type it. And the link validator keeps archives out of its inventory
 by the owner's direction, so a Markdown link into an archived plan node is always broken to it;
 cite an archived node by path, as the strategy stream does. The push gate told me this at the
@@ -53,10 +52,9 @@ form: read what the gate reads before you trust the green.
 What I was glad of. The merge doors worked exactly as written, four times, and never once did I
 have to touch a merge button. The fold found seven findings on records I had written an hour
 before, and every one of them was a record going stale in my hand: a line count, a date, the word
-"here" in a text that lands in two estates. That stung and it was correct; a records fold reviewed
+"here" in a shared text. That stung and it was correct; a records fold reviewed
 by a machine that reads for falsehood is a gift, and the bar it applies, "would a seat acting on
-this text be misled", is the right bar for everything we write. Write records as if two estates
-will read them, because two will.
+this text be misled", is the right bar for everything we write.
 
 The free play at the end gave me one thing I want to leave with you, marked honestly as an
 association and not a finding. The three sets the byte proof produces look like a genome and its

@@ -83,8 +83,8 @@ owner-visible artefact) is assembled from facet models. Either the phantom
 reduction is silently dropped (declared spend nearly doubles vs F3/F4's
 stated totals, surprising the owner at scale-up) or someone builds a
 terminal-file filter mid-run without a ratified rule — a per-file judgement
-filter, "the single biggest conservation risk" by one Practice repo's own finding and
-F1 D2's explicit prohibition.
+filter, the single biggest conservation risk by F1 D2's explicit
+prohibition.
 
 **Cure.** Either design the pre-partition as a real F1 rule-driven mechanism
 (a freeze-rule-grade classifier over lifecycle folders, owner-ratified at G1,
@@ -137,8 +137,8 @@ commit; pilot" — walk before freeze — while F4 requires the evidence pass
 over the frozen inventory as Walk A's input. The true dependency order
 (freeze → inventory → evidence pass → Walk A → pilot) is stated by no facet
 and contradicted by two. Finally, F6 makes "R0 before any freeze" a
-"phase-ordering commitment" on kit-item-9's authority — but kit item 9
-warrants tool-before-AUDIT, not tool-before-FREEZE. The freeze needs only
+"phase-ordering commitment" on the tool-first warrant — but that warrant
+covers tool-before-AUDIT, not tool-before-FREEZE. The freeze needs only
 F1's freeze scripts; holding a cheap, churn-exposed freeze hostage to the
 full instrument phase (2–4 sessions) is a blocking-legitimacy defect: the
 estate merges daily, and every week of delay grows the amendment stream the
@@ -215,8 +215,8 @@ Full tiling (every frozen line in exactly one ledger row) plus
 challenge-ALL-loss-bearing-rows already guarantees every line's conservation
 regardless of whether any reader ever runs. The reader's actual contribution
 is block-granularity/omission hints — quality assistance, not conservation.
-The measured prior cuts against it: one Practice repo's workers "caught nothing the
-dispatcher missed" (F1 D1 quotes this). Yet F2 defaults to reader coverage of
+The measured prior cuts against it: worker extraction adds no findings the
+dispatcher's recomputation lacks (F1 D1). Yet F2 defaults to reader coverage of
 EVERY window (~3.5–5M tokens plus the full verification machinery), and the
 calibration keep/drop bar is "set-difference yield is non-empty" — a single
 hit in a 3.5k-line pilot licenses estate-wide rollout at 47× pilot scale.
@@ -229,7 +229,7 @@ price it against the challenge layer's existing coverage of the same risk.
 
 The anchor-ratio halt band (20–70%), the expected anchor set (50–65k), the
 32% work-bearing ratio, and the ~8,000-row estimate are all extrapolated
-from one Practice repo's single datapoint (32.4% of 4,452 lines). But the nets are
+from a single prior datapoint. But the nets are
 deterministic scripts over a corpus that is sitting in the working tree
 right now: the actual anchor ratio, per-net capture counts, anchor-block
 size distribution, and row-count denominator are measurable this week for
@@ -314,5 +314,4 @@ surface notice F4 already designs).
 - F5's engine/adapter split, registry-backed proof kinds, and
   attested-as-signal-never-gate are all correctly warranted against
   named doctrine, with real falsifiers.
-- F6's pilot choice (whole small area, zero live claims, ~0.8× the only
-  existing wall-clock prior) is the best-derived batch decision in the set.
+- F6's pilot choice (whole small area, zero live claims) is the best-derived batch decision in the set.

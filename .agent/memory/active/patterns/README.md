@@ -17,11 +17,6 @@ reviewer authority, etc.) live as **PDRs** in
 `pdr_kind: pattern` frontmatter to mark themselves as the general
 form of a recurring engineering or governance problem.
 
-The previous `.agent/practice-core/patterns/` directory was retired
-2026-04-29 (PDR-007 amendment): no general patterns had been
-authored there, and Practice-governance abstractions matured as
-PDRs instead. There is no Core-pattern destination.
-
 ## Sibling memory classes
 
 Cross-agent collaboration patterns (multi-agent coordination
@@ -162,10 +157,9 @@ The `layer` field places the pattern in the Practice's layers, by the membership
 `family` when it binds to one tooling ecosystem's tools and conventions, `contextual` when it is
 true only of one host's product, layout or operations.
 
-A `proven_in` path that does not exist in this repository names a file in another Practice repo,
-where the pattern was first recorded: patterns arrive from other Practice repos as the originating
-repo's text, and the proving path may name the originating repo's code. The path is the record of
-where the shape was first seen; the shape is what applies here.
+A pattern can arrive through the exchange from a Practice repo, as the text it was first
+recorded in; its `proven_in` then records where the shape was first seen, and may cite a path
+this repository does not hold. The shape is what applies here.
 
 ### Cross-Plane Span Tag (optional)
 

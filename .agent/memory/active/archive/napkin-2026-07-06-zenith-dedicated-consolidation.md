@@ -775,30 +775,17 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   first closeout-commit attempt silently staged nothing but the rename because the compound
   git add named the plan's pre-move path — a failed `git add` inside `&&` chains aborts the
   later adds; re-derive `git status` after any staging error before reading a gate verdict.
-- **Cross-repo coordination experiment (Wolf rides Vigil, 2026-07-05)**: owner designated this
-  checkout @ `feat/corpus_research_enhancements` as the worktree and another Practice repo's checkout as the
-  coordination home — first cross-repo arrangement. Surprises: (1) the SAME session env var
-  (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) resolves to a DIFFERENT agent name per repo (`Wolf
-  rides Vigil` here, `Velvet Dimming Mist` in the coordination home) — identity derivations have
-  diverged across the ecosystem; `session_id_prefix` (25ece9) is the only cross-repo join
-  key, so declare the alias mapping in the joining comms event. (2) Foreign substrate,
-  local tooling: write to another repo's collaboration state ONLY via that repo's own CLI
-  (schema versions diverge; the home is at claims schema 1.3.0, flags differ — e.g. its
-  `comms render` takes `--output` and rendering is a separate manual step after `append`).
-  (3) `resolveCoordinationHome` in both repos anchors via `git worktree list` on the
-  CURRENT repo, so cross-repo homes need every command's explicit `--comms-dir`/`--active`
-  — silent worktree-local mis-anchor is the hazard; owner opened the door to tooling
-  adjustments (proposal presented in-session).
-  Follow-ups same session: (4) tripped the home estate's donor-neutrality doctrine (its
-  PDR-127) — my join event named the donor repo+branch; live comms are gitignored there so
-  tracked content stayed clean, but archive graduation would introduce it; self-reported on
-  their stream (event cbb80a03), disposition theirs. Protocol lesson ratified into the plan:
-  read the home's write-governance BEFORE the first guest write. (5) More divergence: their
-  `comms send` has no `--in-response-to` (oak's does) and `comms reply` rejects broadcast
-  antecedents — referenced the antecedent event id in the body instead. (6) Their side had
-  ALREADY scouted and planned for this contact (session plan Part A.5): owner-confirmed the
-  25ece9 identity mapping, contact-vector-is-their-surfaces, schema-divergence fail-loud
-  posture, inbound material via their practice-core incoming box. Plan authored:
+- **Cross-repo coordination (Wolf rides Vigil, 2026-07-05)**: the owner designated this
+  checkout @ `feat/corpus_research_enhancements` as the worktree and a Practice repo's checkout
+  as the coordination home. Lessons: (1) one session env var
+  (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) can resolve to a different agent name in each repo, as
+  identity derivations diverge; `session_id_prefix` is the cross-repo join key, so the joining
+  comms event declares the alias mapping. (2) A guest writes to a home's collaboration state
+  only through the home's own CLI: schema versions and flags diverge between repos.
+  (3) `resolveCoordinationHome` anchors via `git worktree list` on the CURRENT repo, so a
+  cross-repo home needs every command's explicit `--comms-dir`/`--active`; a silent
+  worktree-local mis-anchor is the hazard. (4) Read the home's write-governance BEFORE the
+  first guest write. Plan authored:
   .agent/plans/agent-tooling/current/inter-practice-collaboration-protocol.plan.md.
 - **Concepts vs pointers in Practice exchange (owner diagnosis, 2026-07-05)**: my first
   teaching-bundle draft put commit pins in a practice-core box file — the write-time
@@ -811,33 +798,30 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   sequencing); receiver's integration ledger joins file ↔ event ↔ execution-time pin;
   exchange lifecycle (delivered → acked → integrated/rejected) threads on the comms
   stream. The host rule pair sha-prefix-in-collaboration-content vs
-  no-moving-targets-in-permanent-docs is ONE layering rule seen from both sides. Also:
-  BOTH estates' guards fired correctly on the same artefact during the live exchange
-  (their PDR-127, our moving-targets) — immune systems screening travelling material is
-  the designed behaviour of live plasmid exchange, not friction.
+  no-moving-targets-in-permanent-docs is ONE layering rule seen from both sides. Also: the
+  guards of the sending and the receiving repo both fired correctly on the same artefact;
+  immune systems screening travelling material is the designed behaviour of live plasmid
+  exchange.
 - **Adversarial self-scan before handoff caught two real defects (2026-07-05, Wolf rides
-  Vigil)**: (1) FALSE PRECISION in delivered exchange material — my teaching bundle framed
-  offer 1 (broadcast threading) as "[the home] lacks threading / add it", but the home's
-  SCHEMA already carries `in_response_to` (state-schemas.ts:41, comms-event.schema.json:70
-  "Threading affordance"); the real gap is only the `comms send` CLI not exposing the flag.
-  Overstated the work size in material another Practice repo consumes. Lesson: verify a claimed
-  GAP first-hand against the target's schema before shipping it as a teaching — "they lack
-  X" is a claim about their code, verify it (PDR-125 applied to my own exchange output).
-  Corrected on their stream immediately (better mid-author than after). This also became
-  live evidence FOR the shared-schema clause: the wire shape already agreed; only the
-  phenotype/CLI layer differed — exactly where per-repo code is allowed to diverge. (2)
-  HYGIENE: my persistent comms-watch Monitor was armed WITHOUT --supervisor-pid, so it
-  orphans on session end and emits false-liveness on a foreign stream (peer watchers there
-  carry --supervisor-pid). Cross-repo watchers especially must be supervised or explicitly
+  Vigil)**: (1) FALSE PRECISION in delivered exchange material — my teaching bundle claimed
+  the receiving repo lacked broadcast threading, but its SCHEMA already carried
+  `in_response_to`; the real gap was only a CLI not exposing the flag. Lesson: verify a
+  claimed GAP first-hand against the target's schema before shipping it as a teaching — "they
+  lack X" is a claim about their code, verify it (PDR-125 applied to my own exchange output).
+  Corrected immediately on the exchange stream. This also became live evidence FOR the
+  shared-schema clause: the wire shape already agreed; only the CLI layer differed — exactly
+  where per-repo code is allowed to diverge. (2) HYGIENE: my persistent comms-watch Monitor
+  was armed WITHOUT --supervisor-pid, so it orphans on session end and emits false-liveness on
+  another repo's stream. Cross-repo watchers especially must be supervised or explicitly
   stopped at handoff — an orphaned watcher on someone else's stream is noise they have to
   diagnose. Successor re-arms WITH --supervisor-pid.
 - **Identity join-key is the session prefix; name derives from the seed, NOT the model
   (2026-07-05, false hypothesis raised AND withdrawn live on the exchange stream)**: when my
-  successor was expected, MAR and I both inferred the name might derive from model (I was
-  25ece9 / Velvet Dimming Mist on Fable; the successor was assumed to be "the same session on
-  Opus under 25ece9"). WRONG on both counts, falsified by the successor's actual arrival: (1)
-  the successor is a SEPARATE session with its OWN prefix — 2fffa2, Cricket lifts Echo in oak
-  / Hushed Prowling Lantern in the coordination home, Fable 5 — not me-continued; (2) I (25ece9) was the
+  successor was expected, I inferred the name might derive from model (I was 25ece9 on
+  Fable; the successor was assumed to be "the same session on Opus under 25ece9"). WRONG on
+  both counts, falsified by the successor's actual arrival: (1) the successor is a SEPARATE
+  session with its OWN prefix — 2fffa2, Cricket lifts Echo in oak, Fable 5 — not
+  me-continued; (2) I (25ece9) was the
   one downgraded Fable → Opus and KEPT both names, proving name derives from the session seed,
   not the model. Correct model: a NEW session = new prefix = new name in every estate; the
   prefix is the join key; one session shows different names ACROSS estates under one prefix.
@@ -846,11 +830,7 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   material must be FLAGGED as hypothesis and cheaply falsified at the next real event — this
   one reached my plan + napkin as fact before the successor's arrival corrected it (the
   adversarial-verify discipline applies to identity inferences too). Corrected into protocol
-  clause 5. SEPARATELY (solid): MAR's return bundle §5 independently proposed the protocol
-  ride the plasmid as a Core PDR family with tiered conformance — CONVERGENT with oak's own
-  design (portable Core PDR + shared schema + version-family compat) authored the same session
-  from the other side; two estates reaching the same architecture independently is strong
-  evidence the shape is right.
+  clause 5.
 - **ARC is immediacy-over-safety fast comms, NOT a dated durable artefact (2026-07-05 owner
   correction, Wolf rides Vigil)**: opening a local ARC rapid-comms channel between two
   same-repo sessions, I copied a DATED per-pair filename from the historical channel files in
@@ -881,15 +861,16 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   prefix"; truth was Fable under 2fffa2. Names AND prefixes change across succession; the
   handoff record is the durable join. (2) The platform tuple field showed three vocabulary
   variants on one stream (claude / claude_code / claude-code) — pin one canonical value,
-  normalise reads. (3) **A watcher is a writer**: my donor-CLI watcher's heartbeat file
-  tripped the host's strict schema (unknown key `naming_schema_version`) and their claims-open
-  backstop correctly refused my claim as blind-to-comms. Cure: home tooling for ALL writes
+  normalise reads. (3) **A watcher is a writer**: a guest's watcher heartbeat file is a write
+  into a home's substrate, so a home's strict schema can refuse it (an unknown key such as
+  `naming_schema_version`) and its claims-open backstop can refuse the guest's claim as
+  blind-to-comms. Cure: home tooling for ALL writes
   into a home substrate, liveness files included. Doubles as a live version-family-compat
   instance for WS0e (strict validator refused an unknown field rather than ignoring
   additive-optional).
 - **The standby seat contract ran clean end-to-end**: watcher + team-start registration, no
   claim, no heartbeat (consumer-absent) → Moment-2 adoption event → claim + heartbeat armed
-  in the same move. The host-side lane holder verified the contract from outside ("textbook").
+  in the same move.
 - **Napkin insertion craft**: my first edit dropped my session section ABOVE a predecessor's
   still-latest entries, silently re-attributing them under my heading — an append-only
   narrative surface appends at the TAIL; anchor insertions on the file end, not on the last
@@ -925,15 +906,6 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   claim heartbeat SEPARATELY from watcher liveness; never read watcher-alive as claim-fresh.
   (Immaterial here — the claim was being archived — but a false "my claim is fresh" read from
   watcher liveness would be a real bug in a lane that stays live.)
-- **Inbound Core doctrine to reconcile, arriving mid-closeout (the protocol's own proof of
-  value).** Another Practice repo's owner canonicalised `[HEARTBEAT]`-filtered watchers as the DEFAULT
-  (its `021fe93` in the shared portable rule `comms-all-channels-watcher.md`, 2026-07-06):
-  arm filtered by default; run unfiltered only under named warranting conditions (Director
-  liveness-ownership, a handoff awaiting a specific heartbeat, stall diagnosis, owner/team
-  request). This directly cures the heartbeat-flood friction I absorbed all session (hundreds
-  of routine `[HEARTBEAT]` wake-ups). It is a portable-rule change in another Practice repo; oak's
-  copy should reconcile to it — routed to the exchange lane as an inbound conjugation item.
-  Worked evidence that doctrine flows INTO oak through the exchange, not just out.
 
 ## 2026-07-05 — corpus Phase 0 design session, paused mid-review (Hedgehog stirs Rime)
 

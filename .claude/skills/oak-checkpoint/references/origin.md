@@ -9,11 +9,9 @@ Close a session safely — the deep-closeout PROGRAMME. Orchestrates the modes, 
 **Governance**: a PROGRAMME in the
 [skill-composition hierarchy](../../../../.agent/skills/references/skill-composition.md) — it owns
 the sequence, the metaloss loop, and the exit contract, and summons workflows
-for the work. Imported and adapted 2026-07-20 from another Practice repo's
-`wrap` skill (private — no public upstream URL exists;
-source repo-relative path `.agent/skills/wrap/SKILL-CANONICAL.md`, captured via
-the wrap-skill import record of 2026-07-20 in OCE (consumed);
-AIP-142; inter-practice exchange per PDR-125), which conserved
+for the work. Imported and adapted 2026-07-20 through the inter-practice
+exchange (PDR-125; AIP-142; captured via the wrap-skill import record of
+2026-07-20 in OCE). It conserves
 the owner's standing deep-handoff invocation ("a full and deep session
 handoff… a deep scan of the context for what would be lost if the context
 ceased to exist, followed by a second, deeper, recursive exploration of the

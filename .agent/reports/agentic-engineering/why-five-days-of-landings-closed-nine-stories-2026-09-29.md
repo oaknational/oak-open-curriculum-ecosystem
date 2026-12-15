@@ -46,7 +46,7 @@ slower gates, and what is the smallest change that turns both?
 | 09-29 01:12Z | the register reads 8 of 27 units | the register, the count paragraph |
 | 09-29 01:36Z to 06:35Z | 11 lineage landings, one about every 27 minutes, with no remote cache | GitHub |
 | 09-29 07:5xZ | the owner's "17 'residual' PRs" word | the session transcript |
-| 09-29 about 09:06Z | the finishing plan's go: about twelve lineage landings forecast in 3.5 to 4 hours | `.agent/reports/practice-exchange/finishing-plan-2026-09-29.md` |
+| 09-29 about 09:06Z | the finishing plan's go: about twelve lineage landings forecast in 3.5 to 4 hours | the Director's finishing plan |
 | 09-29 09:21Z, 11:27Z | 305 and 311 land; J8 whole | GitHub |
 | 09-29 about 11:3xZ | the register reads 16 of 32 units; the three seats retire on the owner's word | the register; the lineage thread record |
 | 09-29 12:12:05Z | the owner lands 312 by hand: the Turbo remote cache reaches lineage CI by OIDC | GitHub |

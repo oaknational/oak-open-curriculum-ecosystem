@@ -67,11 +67,11 @@ New session observations append below.
   destruction (correct call: no owner direction named it). Phase=abandoned + expired = harmless;
   clear it at the next owner-authorised collaboration-state write. Evidence for its
   completedness: Zodiac's closeout 16:38/16:57Z + merged PRs #310/#312.
-- **Cross-estate host-load serialization worked (novel coordination shape, single instance):**
-  three heavy gate chains (two oak sessions + a merge in another Practice repo, invisible to each
-  other's streams) converged on one host at 1-min load ~19; the exchange seat (Kiln) relayed a
-  one-heavy-chain-at-a-time sequencing between the estates' streams ("announce chain-start on
-  your home stream; hold while 1-min load >12 at start"). candidate: pattern/PDR if a second
+- **Cross-repository host-load serialization worked (novel coordination shape, single
+  instance):** heavy gate chains from sessions of different repositories on one host are
+  invisible to each other's streams; at 1-min load ~19, a seat on both streams relayed a
+  one-heavy-chain-at-a-time sequencing ("announce chain-start on your home stream; hold while
+  1-min load >12 at start"). candidate: pattern/PDR if a second
   instance recurs — the relay-seat-as-load-coordinator is the interesting part.
 - **Quorum operating economics (sizing knowledge for future dedicated passes):** a PDR-101
   four-seat quorum over a ~20-file doctrine batch ran ~70–120K tokens/seat, ~5–7 min
@@ -149,7 +149,7 @@ New session observations append below.
   every hour (exit 124, SIGTERM relay) — designed; the response is re-arm on the same
   seen-file + one inbox-shaped gap sweep. Five arms this session, zero missed events.
 
-## 2026-07-07 — Kiln tracks Basalt (2a5066, visiting seat from another Practice repo): WS0-landing records + conformance-twin captures
+## 2026-07-07 — Kiln tracks Basalt (2a5066): WS0-landing records + conformance-twin captures
 
 - **Cross-estate authoring pattern proven again (WS0c/WS0e twins)**: seed the
   foreign copy from the local landed artefact, transform ONLY the
@@ -160,7 +160,7 @@ New session observations append below.
   reported tier-0 on its first run here because the usage-spec anchor
   assumed double-quoted CLI help and this estate single-quotes — a REAL
   phenotype divergence caught by the detector doing its job. Cure:
-  quote-agnostic anchor, applied to both estates' copies in the same window.
+  quote-agnostic anchor, applied to both copies in the same window.
   The class: porting a detector ports its authoring estate's lexical
   assumptions; the first live run on the receiving estate is the cheapest
   place to catch them.
@@ -556,17 +556,15 @@ New session observations append below.
 ## 2026-07-08 — Pelican calls Spray (55b041, R0 standby successor): session observations
 
 - **Owner directive (2026-07-08, capture surface = this entry + OCE comms event d84ebf3a):
-  `comms inbox --since <iso>` is a PRIORITY for both estates (OCE + another Practice repo).** Worked
+  `comms inbox --since <iso>` is a PRIORITY for OCE.** Worked
   instance the same hour: the watcher rule mandates a post-arm sweep "covering the window from
   BEFORE session open" via an inbox-shaped read, but `comms inbox` rejects `--since` (exit 2) —
   the compliant fallbacks are a full-history replay or a raw jq time-filter (the hand-rolled
-  class the rule itself warns against). Relay delivered into its coordination home
-  (07:17:59Z, to Dusky Masking Mirror baeeec). OCE candidate home: the agent-tools
+  class the rule itself warns against). OCE candidate home: the agent-tools
   CLI-ergonomics lane. candidate: route at the lane's next touch.
-- **Cross-estate identity face, worked instance**: posting via another Practice repo's own
-  `collaboration-state` CLI derived my name there (Lacustrine Drifting Hull) from the
-  SAME session seed (55b041) — per-estate wordlists, one seed, two display names; sign both
-  identities in the body when relaying cross-estate.
+- **Cross-estate identity face**: posting through a home repo's own `collaboration-state`
+  CLI derives a name there from the SAME session seed — per-repo wordlists, one seed, two
+  display names; sign both identities in the body when relaying across repos.
 - **"Duplicates merged" is a claim that can itself perform a lossy merge — and BOTH R0c review
   seats caught it independently (convergent critical, the strong-signal form).** I consolidated
   the owner-gate register, wrote "merges the F3 §6 / F5 §3.6 OG-2 duplicates", and had (a)

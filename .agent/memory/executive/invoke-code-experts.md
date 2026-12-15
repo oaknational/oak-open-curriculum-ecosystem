@@ -343,8 +343,7 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   will find, and on a gate a round's yield is not bounded by the size of its
   last push.
 - **Every reported item gets a decision before the work merges.** The owner's
-  words (2026-11-21, given in a session on another repository; that they
-  hold here is a seat's reading, in line with
+  words (2026-11-21; that they hold here is a seat's reading, in line with
   `review-feedback-defaults-to-triage`): "Subagents DO NOT make decisions, they provide
   information to be checked, you make decisions, and when you are unsure I
   make decisions"; "we don't wave away issues, if it's a 'won't fix' that is
@@ -650,9 +649,7 @@ standing requirement, 2026-06-10):
   the claim is testable); apply true ones. Reply with the verdicts on the PR
   so the adjudication is visible. Verify the flagged findings AND
   adversarially challenge the clean bills — a verification layer scoped to
-  positives leaves false-negatives untouched (another Practice repo's ledger
-  challenge of ALL mappings, clean ones included, found zero overturns but
-  33 real detail-drops the flag-scoped layer missed).
+  positives leaves false-negatives untouched.
 - **Assess the finding's LENS, not only its cited facts.** A reviewer can be
   factually right and model-wrong: screen whether the risk model presupposed
   by a finding fits the artefact's nature before accepting it (worked
@@ -726,17 +723,14 @@ standing requirement, 2026-06-10):
 ## This host's reviewers and triggers
 
 The reviewers and triggers this host adds to the general layer above, for this
-host (OCE). Another Practice repo's copy of this file carries its own section
-here; everything above it is the same text in both. The triggers were carried
-by one `invoke-*` rule per reviewer until the rules collapsed into the one
-reviewer-invocation rule; this section is their home.
+host (OCE). This section is the home of the reviewer-invocation rule's triggers
+for this host.
 
 ### The voice reviewer (P20)
 
 Oak's outward editorial voice is `prose-expert`'s second layer, applied only to
 outward-facing copy (`VISION.md`, strategy, the public README narrative,
-partner-facing material) per `editorial-tone.md`'s scope; there is no separate
-voice reviewer. Universal craft applies to any authored document.
+partner-facing material) per `editorial-tone.md`'s scope. Universal craft applies to any authored document.
 
 ### The domain reviewers
 

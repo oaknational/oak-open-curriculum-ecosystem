@@ -4,7 +4,7 @@ polarity: pattern
 use_this_when: "Designing or refactoring agent infrastructure that spans skills, rules, commands, subagents, or platform adapters"
 category: agent
 layer: general
-proven_in: "Cross-platform skills review plus local Practice integration (2026-03-20, algo-experiments)"
+proven_in: "Cross-platform skills review plus local Practice integration (2026-03-20, a Practice instance)"
 proven_date: 2026-03-20
 barrier:
   broadly_applicable: true

@@ -2,15 +2,13 @@
 
 The knowledge-flow probe of the
 [inter-Practice collaboration protocol plan](../../plans-backlog-2026-07/agent-tooling/current/inter-practice-collaboration-protocol.plan.md)
-(WS6): the adoption assessment of the five-section return bundle received in
-the first live bidirectional Practice exchange. Authored by Cricket lifts Echo
+(WS6): the adoption assessment of a five-section teaching bundle. Authored by Cricket lifts Echo
 (`2fffa2`), successor lane holder, from a first-hand read of
 the bundle (the teaching bundle of 2026-07-05, integrated and cleared
 from the practice box 2026-07-23 — content in git history)
 (committed at `06542b84e`). The bundle is deliberately pin-free per the
 exchange layering clause; every implementation named below is **re-sourced
-from the bundle's source repo at its HEAD at port time**, with pins recorded in the
-porting lane's own ledger then — the bundle's paths are
+at port time**, with pins recorded in the porting lane's own ledger then — the bundle's paths are
 concept-anchors, not live dependencies.
 
 Verdict vocabulary: **transplant** (adopt with an oak phenotype),
@@ -90,8 +88,8 @@ byte-fidelity, absence re-derivation — is that rule applied to delegated
 work; "a worker's *not found* is a claim about its search, never about the
 world" belongs beside it verbatim).
 
-Concrete lane (a sub-agent-estate plan, TDD, re-sourced from the bundle's
-source repo at port time):
+Concrete lane (a sub-agent-estate plan, TDD, re-sourced at port
+time):
 
 1. `agent_class` discriminator on the sub-agent source of truth +
    generator: default `reviewer`, **byte-identical regeneration of every
@@ -124,8 +122,7 @@ clear-only-after-integration), and concept-level bidirectional comparison
 (Practice evolution is not linear) — is WS0b's conjugation-mode substance,
 not a separate adoption. The neutral-vocabulary doctrine in portable form
 joins the propagating Core set so every future transplant carries it from
-day one; oak itself carries no reciprocal donor constraint (the asymmetry
-is explicit and correct, per §5's vocabulary layer). The join-ceremony
+day one. The join-ceremony
 first-read rule this exchange taught is already ratified as protocol
 clause 3.
 
@@ -146,9 +143,9 @@ Convergence confirmed; §5 changes two things in the plan's current draft:
    `artifact` — "speaks the protocol" becomes recomputable, never asserted.
    WS0c's conformance self-report upgrades accordingly.
 
-§5's proportionality guard — two estates is exactly the second-consumer
-moment that justifies canonicalising NOW; discovery, directories, and
-N-party topology wait for a third estate — matches oak's
+§5's proportionality guard — a second exchanging Practice repo is exactly
+the second-consumer moment that justifies canonicalising; discovery,
+directories, and N-party topology wait for a third — matches oak's
 consolidate-at-second-consumer rule and enters the protocol record as a
 named non-goal boundary.
 
@@ -168,10 +165,10 @@ protocol-record work reads it here rather than from the stream:
   `claude_code` / `claude-code` all observed): the identity layer pins one
   canonical value with normalising reads.
 - **A watcher is a writer.** A guest watcher's heartbeat/seen files are
-  writes into the home substrate: my donor-CLI watcher's heartbeat carried
-  `watcher_identity.naming_schema_version`, the host's strict schema
-  refused it, and the host's claims-open backstop correctly classified me
-  blind-to-comms. Cure: home tooling for ALL writes, liveness files
+  writes into the home substrate: a guest watcher's heartbeat carried
+  `watcher_identity.naming_schema_version`, the home's strict schema
+  refused it, and the home's claims-open backstop correctly classified the
+  guest blind-to-comms. Cure: home tooling for ALL writes, liveness files
   included. Twice-corroborated (the predecessor's watcher used the host
   binary and never tripped).
 - **Live version-family instance.** The refusal was a strict validator
@@ -193,6 +190,5 @@ protocol-record work reads it here rather than from the stream:
 
 Acceptance (plan §Proof Contract, `ws6-knowledge-flow-probe`): this
 assessment exists, names a concrete next lane or a reasoned decline per
-capability, and cites the source repo's material by the bundle's
-concept-anchor paths (its PDR-125/127/128/129 and worker material, §§1–5
-above).
+capability, and cites the bundle's material by its concept-anchor
+sections (§§1–5 above).
